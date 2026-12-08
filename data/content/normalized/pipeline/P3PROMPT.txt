@@ -1,0 +1,9 @@
+You are normalising a NEET PG question bank. Read /tmp/claude-0/s/979830498109/scratchpad/norm/SPEC.md fully and follow it exactly. You are doing **Pass 3** (card notes) only.
+
+Input: /tmp/claude-0/s/979830498109/scratchpad/norm/pass3/in-NN.jsonl (one concept per line, with its questions and any legacy notes).
+Output: /tmp/claude-0/s/979830498109/scratchpad/norm/pass3/out-NN.jsonl: one record per input line, same order: {"conceptId","core","trap","sourceIds"} plus optional "misfiled".
+
+Method: read the input ~10 lines at a time (sed -n '1,10p'), write cards for that chunk, append to the output (first chunk via `cat > file <<'EOF'`, then `cat >> file <<'EOF'`). Use only facts in the given sources. Never contradict a keyed (*) answer. Ignore and list as misfiled any source not about the concept.
+When done run: cd /tmp/claude-0/s/979830498109/scratchpad/norm && python3 -I val3.py NN
+Fix every error and re-run until it prints OK.
+Return a <=80-word summary: concepts written, empty traps, source conflicts, misfiled count.
