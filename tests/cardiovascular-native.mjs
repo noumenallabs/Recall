@@ -5,13 +5,14 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createServer} from 'node:net';
 import {Pool} from 'pg';
-import {PG} from './browser/native-tools.mjs';
+import {PG,ownDataDir} from './browser/native-tools.mjs';
 import {records} from '../content/cardiovascular-draft/draft.mjs';
 import {collectPackets} from '../content/cardiovascular-draft/inventory.mjs';
 import {importDraftPacket,packetKey} from '../ops/import-review-packet.mjs';
 
 test('all web-checked drafts enter local reviewer queue but cannot publish',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'recall-cv-draft-'));
+ await ownDataDir(dir);
  const data=join(dir,'pgdata');
  const server=createServer();
  await new Promise((ok,bad)=>server.once('error',bad).listen(0,'127.0.0.1',ok));
