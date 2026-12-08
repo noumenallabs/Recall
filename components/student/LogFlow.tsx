@@ -1,0 +1,463 @@
+'use client';
+
+import {useEffect, useMemo, useState} from 'react';
+import type {FormEvent} from 'react';
+import {useRouter} from 'next/navigation';
+import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
+import {searchConcepts} from '../../lib/concept-search';
+import type {ConceptEntry} from '../../lib/concept-search';
+import type {Subject} from '../../lib/traps';
+import {PREVIEW_INDEX, previewActions, realActions} from './actions';
+import {formatDraftTime, plural, todayLocal} from './format';
+
+const DRAFT_KEY = 'recall.log.v1';
+const DRAFT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const RESULT_LIMIT = 8;
+const PLATFORMS = ['Marrow', 'PrepLadder', 'Cerebellum', 'DAMS', 'eGurukul', 'Other'];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+type Step = 'details' | 'traps';
+type Form = {platform: string; name: string; takenOn: string; nextOn: string; answered: string; flagged: string};
+type EntryStatus = 'saving' | 'saved' | 'failed';
+type Entry = {
+  key: string;
+  serverId: string | null;
+  conceptId: string | null;
+  notListedSubject: string | null;
+  title: string;
+  subject: string;
+  questionNo: string;
+  keyDisputed: boolean;
+  status: EntryStatus;
+};
+type Draft = {v: 1; startedAt: number; step: Step; gtId: string | null; form: Form; entries: Entry[]};
+
+const EMPTY_FORM: Form = {platform: '', name: '', takenOn: '', nextOn: '', answered: '', flagged: ''};
+
+// The concept index is fetched once per page load and shared by every visit to this screen.
+let indexRequest: Promise<ConceptEntry[]> | null = null;
+function loadIndex(): Promise<ConceptEntry[]> {
+  indexRequest ??= fetch('/concept-index.json')
+    .then((res) => {
+      if (!res.ok) throw new Error('concept index');
+      return res.json() as Promise<{concepts: ConceptEntry[]}>;
+    })
+    .then((json) => json.concepts)
+    .catch((error: unknown) => {
+      indexRequest = null;
+      throw error;
+    });
+  return indexRequest;
+}
+
+const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+
+/** Returns the number, null when blank, or undefined when the text is not a whole number from 0 to 300. */
+function optionalCount(text: string): number | null | undefined {
+  if (text.trim() === '') return null;
+  const n = Number(text);
+  return Number.isInteger(n) && n >= 0 && n <= 300 ? n : undefined;
+}
+
+function parseDraft(raw: string): Draft | null {
+  try {
+    const d = JSON.parse(raw) as Partial<Draft>;
+    if (d.v !== 1 || typeof d.startedAt !== 'number') return null;
+    if (d.step !== 'details' && d.step !== 'traps') return null;
+    if (d.gtId !== null && typeof d.gtId !== 'string') return null;
+    if (!d.form || !Array.isArray(d.entries)) return null;
+    return d as Draft;
+  } catch {
+    return null;
+  }
+}
+
+export function LogFlow({subjects, preview = false}: {subjects: readonly Subject[]; preview?: boolean}) {
+  const act = preview ? previewActions : realActions;
+  const router = useRouter();
+
+  const [step, setStep] = useState<Step>('details');
+  const [gtId, setGtId] = useState<string | null>(null);
+  const [form, setForm] = useState<Form>(EMPTY_FORM);
+  const [startedAt, setStartedAt] = useState<number>(() => Date.now());
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [ready, setReady] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const [index, setIndex] = useState<ConceptEntry[] | null>(null);
+  const [indexFailed, setIndexFailed] = useState(false);
+  const [query, setQuery] = useState('');
+  const [questionNo, setQuestionNo] = useState('');
+  const [keyDisputed, setKeyDisputed] = useState(false);
+  const [showNotListed, setShowNotListed] = useState(false);
+  const [notListedSubject, setNotListedSubject] = useState('');
+
+  const detailsValid =
+    form.platform.trim().length > 0 &&
+    form.platform.trim().length <= 40 &&
+    form.name.trim().length > 0 &&
+    form.name.trim().length <= 80 &&
+    DATE.test(form.takenOn) &&
+    (form.nextOn === '' || DATE.test(form.nextOn)) &&
+    optionalCount(form.answered) !== undefined &&
+    optionalCount(form.flagged) !== undefined;
+
+  const results = useMemo(
+    () => (index && query.trim().length >= 2 ? searchConcepts(index, query, RESULT_LIMIT) : []),
+    [index, query],
+  );
+  const noMatch = query.trim().length >= 2 && (indexFailed || (index !== null && results.length === 0));
+
+  // Restore an in-progress log from this phone, or start a fresh one.
+  useEffect(() => {
+    if (preview) {
+      setIndex(PREVIEW_INDEX);
+      setForm((f) => ({...f, takenOn: todayLocal()}));
+      setReady(true);
+      return;
+    }
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    const draft = raw ? parseDraft(raw) : null;
+    if (draft && Date.now() - draft.startedAt < DRAFT_MAX_AGE_MS) {
+      setStep(draft.step);
+      setGtId(draft.gtId);
+      setForm(draft.form);
+      setStartedAt(draft.startedAt);
+      setEntries(draft.entries.map((e) => (e.status === 'saved' ? e : {...e, status: 'failed' as const})));
+      setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
+    } else {
+      window.localStorage.removeItem(DRAFT_KEY);
+      setForm((f) => ({...f, takenOn: todayLocal()}));
+    }
+    setReady(true);
+  }, [preview]);
+
+  // Load the concept index once the traps step is shown.
+  useEffect(() => {
+    if (preview || step !== 'traps' || index || indexFailed) return;
+    loadIndex()
+      .then(setIndex)
+      .catch(() => setIndexFailed(true));
+  }, [step, index, indexFailed, preview]);
+
+  // Save the draft after every change, but only once there is something to keep.
+  useEffect(() => {
+    if (!ready || preview) return;
+    const hasContent = gtId !== null || entries.length > 0 || form.name.trim() !== '' || form.platform.trim() !== '';
+    if (!hasContent) {
+      window.localStorage.removeItem(DRAFT_KEY);
+      return;
+    }
+    const draft: Draft = {v: 1, startedAt, step, gtId, form, entries};
+    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  }, [ready, preview, startedAt, step, gtId, form, entries]);
+
+  function setField(name: keyof Form, value: string) {
+    setForm((f) => ({...f, [name]: value}));
+  }
+
+  async function startLogging(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!detailsValid || busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.logGtAction({
+      platform: form.platform.trim(),
+      name: form.name.trim(),
+      takenOn: form.takenOn,
+      nextOn: form.nextOn === '' ? null : form.nextOn,
+      answered: optionalCount(form.answered) ?? null,
+      flagged: optionalCount(form.flagged) ?? null,
+    });
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setGtId(r.data);
+    setStep('traps');
+  }
+
+  async function save(key: string, gt: string, payload: Pick<Entry, 'conceptId' | 'notListedSubject' | 'questionNo' | 'keyDisputed'>) {
+    setEntries((list) => list.map((e) => (e.key === key ? {...e, status: 'saving'} : e)));
+    const r = await act.addEntryAction({
+      gtId: gt,
+      conceptId: payload.conceptId,
+      notListedSubject: payload.notListedSubject,
+      questionNo: payload.questionNo === '' ? null : payload.questionNo,
+      keyDisputed: payload.keyDisputed,
+    });
+    setEntries((list) =>
+      list.map((e) => {
+        if (e.key !== key) return e;
+        return r.ok ? {...e, status: 'saved', serverId: r.data} : {...e, status: 'failed'};
+      }),
+    );
+  }
+
+  function addEntry(draft: Omit<Entry, 'key' | 'serverId' | 'status'>) {
+    if (!gtId) return;
+    const entry: Entry = {...draft, key: newKey(), serverId: null, status: 'saving'};
+    setEntries((list) => [...list, entry]);
+    setNotice(null);
+    setQuery('');
+    setQuestionNo('');
+    setKeyDisputed(false);
+    setShowNotListed(false);
+    setNotListedSubject('');
+    document.getElementById('concept-search')?.focus();
+    navigator.vibrate?.(10);
+    void save(entry.key, gtId, entry);
+  }
+
+  function addConcept(concept: ConceptEntry) {
+    addEntry({
+      conceptId: concept.id,
+      notListedSubject: null,
+      title: concept.t,
+      subject: concept.s,
+      questionNo,
+      keyDisputed,
+    });
+  }
+
+  function addNotListed() {
+    if (notListedSubject === '') return;
+    addEntry({
+      conceptId: null,
+      notListedSubject,
+      title: query.trim(),
+      subject: notListedSubject,
+      questionNo,
+      keyDisputed,
+    });
+  }
+
+  async function retry(entry: Entry) {
+    if (!gtId) return;
+    await save(entry.key, gtId, entry);
+  }
+
+  async function remove(entry: Entry) {
+    if (entry.serverId) {
+      const r = await act.removeEntryAction(entry.serverId);
+      if (!r.ok) {
+        setNotice(r.message);
+        return;
+      }
+    }
+    setEntries((list) => list.filter((e) => e.key !== entry.key));
+  }
+
+  function finish() {
+    if (!gtId) return;
+    setReady(false);
+    window.localStorage.removeItem(DRAFT_KEY);
+    router.push(`/receipt/${gtId}`);
+  }
+
+  const unsaved = entries.filter((e) => e.status === 'failed').length;
+  const savingNow = entries.some((e) => e.status === 'saving');
+  const moreSummary = [questionNo.trim() ? `question ${questionNo.trim()}` : null, keyDisputed ? 'key looks wrong' : null]
+    .filter(Boolean)
+    .join(', ');
+
+  if (step === 'details') {
+    return (
+      <form className="student-stack" onSubmit={(e) => void startLogging(e)} noValidate>
+        <p className="ui-caption student-muted">Step 1 of 2 · GT details</p>
+        <TextField
+          label="Platform"
+          name="platform"
+          list="platform-options"
+          autoComplete="off"
+          value={form.platform}
+          onChange={(e) => setField('platform', e.target.value)}
+          hint="Where you sat the GT."
+        />
+        <datalist id="platform-options">
+          {PLATFORMS.map((p) => (
+            <option key={p} value={p} />
+          ))}
+        </datalist>
+        <TextField
+          label="GT name"
+          name="gtName"
+          autoComplete="off"
+          value={form.name}
+          onChange={(e) => setField('name', e.target.value)}
+        />
+        <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
+        <DateField
+          label="Next GT date (optional)"
+          name="nextOn"
+          value={form.nextOn}
+          onChange={(e) => setField('nextOn', e.target.value)}
+        />
+        <NumberField
+          label="Questions answered (optional)"
+          name="answered"
+          min={0}
+          max={300}
+          value={form.answered}
+          onChange={(e) => setField('answered', e.target.value)}
+          hint="From your GT result screen. Used only for your rate."
+          error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+        />
+        <NumberField
+          label="Flagged for review (optional)"
+          name="flagged"
+          min={0}
+          max={300}
+          value={form.flagged}
+          onChange={(e) => setField('flagged', e.target.value)}
+          error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+        />
+        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        <div className="student-cta-group">
+          <Button type="submit" size="lg" className="student-cta" disabled={!detailsValid || !ready} loading={busy}>
+            Start logging traps
+          </Button>
+        </div>
+      </form>
+    );
+  }
+
+  return (
+    <>
+      <div className="student-stack">
+        <div>
+          <p className="ui-caption student-muted">Step 2 of 2 · Add traps</p>
+          <h2 className="student-h2">{form.name}</h2>
+          <p className="ui-small student-muted">{form.platform}</p>
+        </div>
+
+        <p>Add each answer you got wrong without flagging it.</p>
+        {notice ? <p className="student-notice" role="status">{notice}</p> : null}
+
+        <TextField
+          id="concept-search"
+          label="Concept"
+          inputMode="search"
+          autoComplete="off"
+          autoFocus
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          hint={indexFailed ? 'The concept list did not load. Refresh to search it.' : undefined}
+        />
+
+        <details className="student-more">
+          <summary>More{moreSummary ? `: ${moreSummary}` : ''}</summary>
+          <div className="student-more__body">
+            <TextField
+              label="Question no."
+              maxLength={12}
+              autoComplete="off"
+              value={questionNo}
+              onChange={(e) => setQuestionNo(e.target.value)}
+              hint="Applies to the next trap you add."
+            />
+            <div>
+              <Chip selected={keyDisputed} onClick={() => setKeyDisputed((v) => !v)}>
+                Key looks wrong
+              </Chip>
+              <p className="ui-small student-muted student-more__hint">
+                Held out until a clinician checks the answer key.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        {query.trim().length >= 2 && results.length > 0 ? (
+          <ul className="student-results" aria-label="Matching concepts">
+            {results.map((c) => (
+              <li key={c.id}>
+                <button type="button" className="student-result" onClick={() => addConcept(c)}>
+                  <span className="student-result__title">{c.t}</span>
+                  <Tag>{c.s}</Tag>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {noMatch ? (
+          <section className="student-notlisted" aria-label="Not listed">
+            {showNotListed ? (
+              <>
+                <SelectField
+                  label="Subject"
+                  value={notListedSubject}
+                  onChange={(e) => setNotListedSubject(e.target.value)}
+                >
+                  <option value="">Choose a subject</option>
+                  {subjects.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </SelectField>
+                <Button size="lg" className="student-cta" disabled={notListedSubject === ''} onClick={addNotListed}>
+                  Add “{query.trim()}”
+                </Button>
+              </>
+            ) : (
+              <Button variant="secondary" size="lg" className="student-cta" onClick={() => setShowNotListed(true)}>
+                Not listed? Add by subject
+              </Button>
+            )}
+          </section>
+        ) : null}
+
+        <section aria-labelledby="added-heading" className="student-section">
+          <div className="student-count-row">
+            <h2 id="added-heading" className="ui-heading">
+              {plural(entries.length, 'trap added', 'traps added')}
+            </h2>
+          </div>
+          {entries.length > 0 ? (
+            <ol className="student-entries">
+              {entries.map((e) => (
+                <li key={e.key} className="student-entry">
+                  <div className="student-entry__main">
+                    <p className="student-entry__title">{e.title}</p>
+                    <p className="ui-small student-muted">
+                      {e.subject}
+                      {e.questionNo ? ` · Q ${e.questionNo}` : ''}
+                      {e.keyDisputed ? ' · key looks wrong' : ''}
+                    </p>
+                  </div>
+                  <div className="student-entry__actions">
+                    {e.status === 'saving' ? <span className="ui-small student-muted">Saving…</span> : null}
+                    {e.status === 'failed' ? (
+                      <>
+                        <span className="ui-small student-error">Not saved — retry</span>
+                        <Button variant="secondary" onClick={() => void retry(e)}>
+                          Retry
+                        </Button>
+                      </>
+                    ) : null}
+                    {e.status !== 'saving' ? (
+                      <Button variant="ghost" onClick={() => void remove(e)}>
+                        Remove<span className="sr-only"> {e.title}</span>
+                      </Button>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="ui-small student-muted">Nothing added yet.</p>
+          )}
+        </section>
+      </div>
+
+      <div className="student-sticky">
+        {unsaved > 0 ? <p className="student-error" role="alert">Retry the {unsaved} unsaved {unsaved === 1 ? 'trap' : 'traps'} before you finish.</p> : null}
+        <Button size="lg" className="student-cta" disabled={savingNow || unsaved > 0} onClick={finish}>
+          Done
+        </Button>
+      </div>
+    </>
+  );
+}

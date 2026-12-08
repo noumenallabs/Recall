@@ -56,3 +56,9 @@ export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as 
 export const deleteMyData=()=>rpc<null>('select traps.delete_my_data() as r');
 
 export {errorCode};
+
+/** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
+export async function requireStudent(){
+ const {redirect}=await import('next/navigation');
+ if(await myRole().catch(()=>undefined)!=='student')redirect('/');
+}

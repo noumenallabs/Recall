@@ -1,0 +1,164 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {Button, LinkButton, Tag} from '../ui';
+import type {Confidence} from '../ui';
+import type {Graded, StudyCard} from '../../lib/traps';
+import {previewActions, realActions} from './actions';
+import {QuestionView} from './QuestionView';
+
+type Phase = 'read' | 'test' | 'done';
+
+export function StudyFlow({initial, preview = false}: {initial: StudyCard | null; preview?: boolean}) {
+  const act = preview ? previewActions : realActions;
+  const [card, setCard] = useState<StudyCard | null>(initial);
+  const [position, setPosition] = useState(1);
+  const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
+  const [selected, setSelected] = useState<number | null>(null);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
+  const [graded, setGraded] = useState<Graded | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const ready = selected !== null && (!card?.askConfidence || confidence !== null);
+
+  async function check() {
+    if (!card || selected === null || !ready || busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.answerAction({
+      itemId: card.itemId,
+      chosen: selected,
+      confidence: card.askConfidence ? confidence : null,
+      mode: card.mode,
+    });
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setGraded(r.data);
+  }
+
+  async function next() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.nextCardAction();
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setSelected(null);
+    setConfidence(null);
+    setGraded(null);
+    if (!r.data.card) {
+      setCard(null);
+      setPhase('done');
+      return;
+    }
+    setCard(r.data.card);
+    setPosition((p) => p + 1);
+    setPhase('read');
+  }
+
+  // Keys: 1 to 4 choose an option, Enter moves on. Native buttons keep their own Enter behaviour.
+  useEffect(() => {
+    if (phase !== 'test' || !card) return;
+    const optionCount = card.options.length;
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName ?? '';
+      if (event.key === 'Enter') {
+        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        event.preventDefault();
+        if (graded) void next();
+        else void check();
+        return;
+      }
+      if (/^[1-4]$/.test(event.key) && !graded && !['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) {
+        const index = Number(event.key) - 1;
+        if (index < optionCount) setSelected(index);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  if (phase === 'done' || !card) {
+    return (
+      <div className="student-stack">
+        <h1 className="student-h1">Clear. Nothing left for today.</h1>
+        <div className="student-cta-group">
+          <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
+            Keep going: trap-hunt
+          </LinkButton>
+          <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
+            Back to today
+          </LinkButton>
+        </div>
+      </div>
+    );
+  }
+
+  const bar = (
+    <div className="student-sticky">
+      {error ? <p className="student-error" role="alert">{error}</p> : null}
+      {phase === 'read' ? (
+        <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
+          I’ve read it — test me
+        </Button>
+      ) : graded ? (
+        <Button size="lg" className="student-cta" loading={busy} onClick={() => void next()}>
+          Next card
+        </Button>
+      ) : (
+        <Button size="lg" className="student-cta" disabled={!ready} loading={busy} onClick={() => void check()}>
+          Check
+        </Button>
+      )}
+    </div>
+  );
+
+  return (
+    <>
+      <div className="student-stack">
+        <div className="student-card-head">
+          <p className="ui-caption student-muted">
+            Card {position} · {card.queueRemaining} left
+          </p>
+          <Tag>{card.subject}</Tag>
+        </div>
+        <h1 className="student-h1">{card.title}</h1>
+
+        {phase === 'read' ? (
+          <div className="student-stack">
+            <p className="student-core">{card.card.core}</p>
+            <section className="student-trap" aria-labelledby={`trap-${card.itemId}`}>
+              <p id={`trap-${card.itemId}`} className="ui-caption">The trap</p>
+              <p>{card.card.trap}</p>
+            </section>
+          </div>
+        ) : (
+          <QuestionView
+            stem={card.stem}
+            options={card.options}
+            selected={selected}
+            onSelect={(index) => {
+              if (!graded) setSelected(index);
+            }}
+            askConfidence={card.askConfidence}
+            confidence={confidence}
+            onConfidence={setConfidence}
+            reveal={graded}
+          />
+        )}
+
+        {graded?.cleared ? <p className="student-cleared">Cleared — off your list.</p> : null}
+      </div>
+      {bar}
+    </>
+  );
+}

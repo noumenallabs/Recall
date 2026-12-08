@@ -1,0 +1,92 @@
+import {test,expect,type Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+// Runs against native PostgreSQL seeded by native-staging.mjs (RECALL_TEST_TRAPS=1):
+// a fictional card + 3 questions under MED-wenckebach, released through the gate.
+async function code(email:string){
+ const r=await fetch('http://127.0.0.1:4181/?email='+encodeURIComponent(email));
+ return (await r.json() as {code:string|null}).code;
+}
+async function signIn(page:Page,email:string){
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
+ await page.getByLabel('Invited email').fill(email);
+ await page.getByRole('button',{name:'Send sign-in code'}).click();
+ await expect.poll(()=>code(email)).toMatch(/^\d{6}$/);
+ await page.getByLabel('Email code').fill((await code(email))!);
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
+}
+const axe=async(page:Page)=>{const v=(await new AxeBuilder({page}).analyze()).violations;for(const x of v)console.log('AXE',x.id,JSON.stringify(x.nodes.map(n=>[n.target,n.any[0]?.message])));expect(v.map(x=>x.id)).toEqual([]);};
+
+test('student: log a GT, read the receipt, study a released card, keys stay on the server',async({page})=>{
+ const bodies:string[]=[];
+ page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
+ await signIn(page,'student@fixture.invalid');
+ await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ await axe(page);
+
+ // Log a GT with one trap found by typing a few letters.
+ await page.getByRole('link',{name:/Log your last GT|Log a GT/}).first().click();
+ await page.getByLabel('Platform').fill('Fixture platform');
+ await page.getByLabel('GT name').fill('Fixture GT 1');
+ await page.getByLabel('Questions answered (optional)').fill('100');
+ await page.getByLabel('Flagged for review (optional)').fill('20');
+ await page.getByRole('button',{name:'Start logging traps'}).click();
+ await page.getByLabel('Concept').fill('wenck');
+ await page.getByRole('button',{name:/Wenckebach \(Mobitz I\)/}).click();
+ await expect(page.getByText(/1 trap/).first()).toBeVisible();
+ await expect(page.getByText('Not saved — retry')).toHaveCount(0);
+ await axe(page);
+ await page.getByRole('button',{name:'Done'}).click();
+
+ // Receipt: 1 of 80 unflagged answers was wrong = 1.3%.
+ await expect(page.getByRole('heading',{name:/1 trap found/})).toBeVisible();
+ await expect(page.getByText(/wrong\s*1%/)).toBeVisible();
+ await axe(page);
+ await page.getByRole('link',{name:'Back to today'}).click();
+
+ // Study: card first, then the question; grading happens on the server.
+ await page.getByRole('link',{name:/Start today’s cards \(1\)/}).click();
+ await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'I’ve read it — test me'}).click();
+ await expect(page.getByText(/Fixture stem \d/)).toBeVisible();
+ const html=await page.content();
+ expect(html).not.toContain('answerIndex');
+ expect(html).not.toContain('Fixture rationale');
+ await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check'}).click();
+ await expect(page.getByText('Fixture rationale: B is keyed.').first()).toBeVisible();
+ await axe(page);
+
+ // A sure-correct answer holds the concept back for 7 days, so the queue is clear.
+ await page.getByRole('button',{name:'Next card'}).click();
+ await expect(page.getByRole('heading',{name:'Clear. Nothing left for today.'})).toBeVisible();
+
+ // No server action response leaked a key before the answer was checked.
+ const beforeCheck=bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale'));
+ for(const b of beforeCheck)expect(b).not.toContain('answerIndex');
+
+ // Traps list shows the concept; settings can export data.
+ await page.goto('/traps');
+ await expect(page.getByText('Wenckebach (Mobitz I)')).toBeVisible();
+ await axe(page);
+ const exp=await page.request.get('/settings/export');
+ expect(exp.status()).toBe(200);
+ expect(await exp.text()).toContain('MED-wenckebach');
+});
+
+test('reviewer is routed to the desk, not the student app',async({page})=>{
+ await signIn(page,'reviewer@fixture.invalid');
+ await expect(page.getByRole('heading',{name:'Review desk'})).toBeVisible();
+ const res=await page.goto('/traps');
+ expect(new URL(page.url()).pathname).toBe('/');
+ expect(res?.status()).toBeLessThan(500);
+});
+
+test('signed-out visitors get no student data',async({page,request})=>{
+ const exp=await request.get('/settings/export');
+ expect(exp.status()).toBe(404);
+ await page.goto('/study');
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
+});

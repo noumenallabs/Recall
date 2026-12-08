@@ -134,45 +134,46 @@ A verified lead can also open `/readiness`. That page is read-only. It shows pen
 
 ## 6. Lead: attest rights and release
 
-**There is no release tool.** No script in `ops/` releases content, and the app has no release button. The readiness page only reads. Release is a SQL call as the lead, shown below. The statements were rehearsed in PGlite against the migrated schema.
+The lead tool is `ops/lead-release.mjs`. It acts as the verified lead member: an owner connection, then `set local role recall_lead` with the lead's member UUID as `sub`. The database enforces every rule, and the tool never writes gate tables. Use the owner URL with TLS `sslmode=verify-full` outside loopback. Run each command from a shell where `$OWNER_URL` is set, and substitute the lead's member UUID for `<lead-uuid>`.
 
-**6a. List approved versions and whether they have rights attestations (owner, read-only):**
+**6a. Status (read-only).** Prints readiness counts, approved versions still lacking rights attestation, and the number eligible to release. It also checks that its own listing agrees with `study_api.release_readiness()`.
 
-```sql
-select i.id as item_id, i.current_version_id as version_id, i.kind, i.tier,
-       a.version_id is not null as attested
-from gate.items i
-join gate.status s on s.id = i.id
-left join gate.rights_attestations a on a.version_id = i.current_version_id
-where s.status = 'approved' and i.purpose = 'normal'
-order by i.kind, i.id;
+```sh
+node ops/lead-release.mjs status --db "$OWNER_URL" --lead <lead-uuid>
 ```
 
-**6b. Attest and release (lead).** The person running this needs a login that can `set local role recall_lead`, which in practice is the owner. The `sub` must be the verified lead's member UUID.
+**6b. Attest rights.** The lead types the evidence. There is no default text. It should name the source of rights, not hold the material, and be 8 to 4000 characters. Only approved, unattested current versions are selected, by `conceptId` or all of them. Output is counts only.
 
-```sql
-begin;
-set local role recall_lead;
-select set_config('request.jwt.claims', json_build_object('sub', '<lead-member-uuid>')::text, true);
-select study_api.attest_rights('<version-uuid>', '<rights reference, 8 to 4000 characters>');
--- repeat attest_rights for every approved version
-select study_api.release(array['<version-uuid>', '<version-uuid>']::uuid[]);
-commit;
+```sh
+node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence "<source of rights>" --concept <conceptId> --dry-run
+node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence "<source of rights>" --concept <conceptId>
+node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence "<source of rights>" --all-approved
 ```
 
-Rules that matter here:
+Repeat `--concept` for several concepts. All attestations for one run are one transaction, so a refusal records none.
 
-- `release` replaces the active release. List every version that should stay visible, or students lose the rest.
-- If any listed version is ineligible or duplicated, the whole release fails and nothing changes.
-- The lead's rights reference should point at the source of rights, not hold the material.
+**6c. Release (lead).** `study_api.release` replaces the active release with exactly the set it is given. The tool therefore passes every eligible current version: approved, normal, attested, and not a transfer proposal. The dry run shows the count and what changes:
 
-**6c. Check (owner):**
+- *kept*: already released and still eligible, so students keep them.
+- *added*: newly eligible, so students gain them.
+- *dropped*: released but no longer eligible, for example quarantined or retired. Students lose them.
+
+```sh
+node ops/lead-release.mjs release --db "$OWNER_URL" --lead <lead-uuid> --dry-run
+node ops/lead-release.mjs release --db "$OWNER_URL" --lead <lead-uuid> --confirm "RELEASE <count>"
+```
+
+`--confirm` must equal `RELEASE <count>` from the dry run exactly, or nothing is written. If the database refuses the release, for example because an item became ineligible after the dry run, nothing changes. Run the dry run again.
+
+**6d. Check (owner):**
 
 ```sql
 select * from gate.active_release;            -- one row
 select count(*) from traps.published_items(); -- released, approved, attested items
 select * from traps.studyable_concepts();     -- concepts with a released note and question
 ```
+
+Then run `ops/assert_published_integrity.sql` as the owner. It checks the live release against the gate's publishing rules, and it must return 0 rows. Any row is a stop-the-line alert.
 
 ## 7. Invite students
 
@@ -203,7 +204,7 @@ Use the same `invite-batch` command as step 4, with `student` rows. Students nee
 
 ## 10. Rollback: quarantine and emergency stop
 
-- **One item.** A lead runs `select study_api.quarantine('<item-uuid>');` in the same role-switch form as step 6b. The item drops out of student view at once.
+- **One item.** A lead runs `select study_api.quarantine('<item-uuid>');` in one transaction, after `set local role recall_lead` and `set_config('request.jwt.claims', json_build_object('sub', '<lead-uuid>')::text, true)`. The item drops out of student view at once. The next release (step 6c) removes it from the active set.
 - **Quarantine cannot be undone.** No function in this repo clears it, and a quarantined item cannot be drafted again. Restoring one needs an owner-approved schema change. Decide before you quarantine.
 - **Stop everything.** The owner runs `delete from gate.active_release;`. Students then see no released items, and `traps.published_items()` returns nothing. This was checked in the rehearsal.
-- **Restore a release.** Run step 6b again with the versions that should be visible. The release recreates the active release. Use the owner's query on `gate.release_items` for the previous set, and drop any version that is now quarantined or no longer approved, or the release will fail.
+- **Restore a release.** Run step 6c again. The tool releases the currently eligible set, so anything quarantined, retired or no longer approved drops out rather than failing the release. The dry run lists the dropped count before you confirm. To compare with the previous set, use the owner's query on `gate.release_items`.
