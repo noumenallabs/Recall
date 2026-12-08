@@ -6,13 +6,45 @@ The single source of progress truth. The agent appends a session report after ev
 
 | Field | Value |
 |---|---|
-| Plan version | v3 (2026-12-06) |
-| Current milestone | M0 — local release candidate; gate remains open |
-| Milestone started | Local M0 implementation; gate remains open |
-| Deployed | medical/reviewer app not deployed; owner-only synthetic demo v1 live |
-| Medical lead | not hired |
-| Verified reviewers | 0 |
-| Active release | none |
+| Product | Traps found (concept v6, see README) |
+| Gate plan | v3 (2026-12-06), unchanged |
+| Current milestone | M0 — local pilot build; gate remains open |
+| Deployed | No hosted deployment is recorded. The unauthenticated demo was removed in commit f111c71 |
+| Medical lead | not named |
+| Verified reviewers | 0 (last recorded value; not re-checked against a database in this session) |
+| Active release | none (last recorded; not re-checked) |
+| Studyable concepts | 0. Nothing is released, so no student can study yet |
+| Students invited | 0 |
+
+## What is built
+
+- **Traps schema and functions** (`postgres/migrations/202612080100_traps.sql`): concepts, Grand Test logs, traps, queue, attempts, preferences, server-graded answers, receipts, hunt, export and delete. Covered by `tests/traps.test.mjs` on PGlite.
+- **Review gate** (migrations 202612060001–202612080100): immutable versions, insert-only reviews, derived status, rights attestation, release and quarantine. Covered by PGlite and native-PostgreSQL tests.
+- **Content bank and importer**: `data/content/normalized/` (2,297 concepts, 6,067 questions, all AI-normalised and not study-ready) and `ops/import-traps-bank.mjs`. Checked with `--dry-run`; the database import is covered by `tests/import-traps.test.mjs`.
+- **Owner tools**: `ops/staging-owner.mjs` (inspect, import-registry, invite, verify, revoke) and `ops/invite-batch.mjs` (CSV invites through the same invite path, with a dry run). Covered by `tests/invite-batch.test.mjs`.
+- **Sign-in and access**: Better Auth email codes, sign-up disabled, two separate database logins, role router.
+- **Review desk and readiness page**: the desk for reviewers and leads, and a read-only readiness view for leads.
+- **Student app**: routes and components are being built in parallel and are not finished.
+
+## What is not built or not true
+
+- **No clinician has reviewed anything.** No approvals, rights attestations or releases exist in any database this session checked. No named clinician exists yet.
+- **No release tool.** A lead releases by SQL (runbook step 6). The app has no release button.
+- **Quarantine cannot be undone.** No function reverses it.
+- **Reminders are stored, not sent.** `traps.prefs.reminder` is written but nothing reads it to send mail or push.
+- **No owner export or full-erasure path** for students. Revoke disables sign-in and keeps history.
+- **`ops/assert_published_integrity.sql` is stale.** It queries a `public` schema that no migration creates.
+- **`ts-fsrs` is installed but unused.** The `workers/` Python code is not called by the app.
+- **Hosting, SMTP and an approved host** are not set up. Gate items in `STAGING.md` remain open.
+
+## Next steps
+
+1. Finish the student UI, then get `npm run build` and `npm run typecheck` green on the same tree.
+2. Name a medical lead and at least two subject reviewers. Run runbook steps 4 to 6 on a private staging database for one subject, with real credential checks and real rights references.
+3. Decide whether quarantine needs a reversal path, and whether release needs a screen or stays SQL.
+4. Rewrite `ops/assert_published_integrity.sql` for the `gate` schema, so it can gate a nightly check.
+5. Decide who sends reminders, and how. Until then, do not describe reminders as working.
+6. Write an owner procedure for full erasure of a sign-in account, covering the append-only audit log.
 
 ## Gate log (founder only)
 
@@ -55,6 +87,15 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 | 2026-12-06 | MedMCQA is eval-only | Splits come from coaching mock series and past AIIMS PG / NEET PG papers | Never for student-facing use |
 
 ## Session reports (newest first)
+
+### Session 2026-12-08 — Traps found: docs, invite batch and pilot rehearsal
+- Added `ops/invite-batch.mjs`: CSV invites (`email,name,role`) through the existing `manage()` invite path. It validates the whole file before connecting, writes only with `--confirm-private-staging`, and never prints addresses or names. `tests/invite-batch.test.mjs`: 7 of 7 passed, including a PGlite run of the invite path with a duplicate and a hard database error.
+- Rewrote `README.md`, `docs/04_ARCHITECTURE.md` and added `docs/OPERATOR-RUNBOOK.md`. Role privileges were read by replaying the migrations in PGlite, not from memory.
+- Rehearsal in disposable PGlite with fictional identities (not hosted, not a clinical check): migrations, two verified reviewers and one verified lead, import of one concept (5 items), approvals, rights attestation, release, quarantine and the emergency stop all behaved as the runbook states. Counts: 5 imported, 5 approved, 5 released, 4 after quarantine, 0 after the stop.
+- Bank counts come from `--dry-run` of the importer (file counts, not a database): 2,297 concepts, 6,067 questions.
+- Findings: no release tool exists; quarantine cannot be reversed; `ops/assert_published_integrity.sql` is stale; the invite tool cannot create `agent_service` members (done by SQL in the runbook).
+- Deployed: no. Review status: 0 verified reviewers and no lead, as last recorded. Nothing committed.
+- Next: finish the student UI and get the build green; then the first real credential-checked pilot on private staging.
 
 ### Session 2026-12-06 — December 7 release candidate
 - Original cardiovascular authoring inventory: 50 concepts, 50 notes, 250 questions with 84 unique source URLs and five proposed slots per concept. 40 immutable notes currently meet the proposed length; ten longer old-note replacements are separate authoring proposals, not imported revisions. Factual authoring checks are not medical sign-off. No proprietary competitor assets or questions were used.
