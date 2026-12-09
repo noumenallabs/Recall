@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 
 /** Says how a card or question was checked. Renders nothing when no review basis is recorded. */
 const LABEL = {
-  ai: {text: 'AI-reviewed', spoken: 'Checked by at least two different AI models, each agreeing with the answer key. Not signed off by doctors.'},
+  ai: {text: 'AI-reviewed', spoken: 'Checked by at least two independent AI reviews, each answering on its own and agreeing with the answer key. Not signed off by doctors.'},
   clinician: {text: 'Clinician-reviewed', spoken: 'Checked and signed off by clinicians'},
 } as const;
 

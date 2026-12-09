@@ -35,10 +35,10 @@ verified_approvals as (
   where r.decision = 'approve'
   group by r.version_id
 ),
--- AI approvals count distinct families of eligible AI reviewers, as gate.status does: verified, and not disabled.
+-- AI approvals count distinct families and reviewers of eligible AI reviewers against gate.ai_policy, as gate.status does: verified, and not disabled.
 -- A missing auth user row is not disabled, so the auth join is a left join here.
 ai_families as (
-  select r.version_id, count(distinct am.family) as ai_families
+  select r.version_id, count(distinct am.family) as ai_families, count(distinct r.reviewer_id) as ai_reviewers
   from gate.reviews r
   join gate.versions v on v.id = r.version_id
   join gate.items i on i.id = v.item_id
@@ -53,10 +53,11 @@ ai_families as (
 select l.release_id, l.item_id, l.kind, l.tier, l.status, l.basis, l.purpose, l.slot, l.attested,
        coalesce(a.subject_approvals, 0) as subject_approvals,
        coalesce(a.lead_approvals, 0) as lead_approvals,
-       coalesce(f.ai_families, 0) as ai_families
+       coalesce(f.ai_families, 0) as ai_families, coalesce(f.ai_reviewers, 0) as ai_reviewers
 from live l
 left join verified_approvals a on a.version_id = l.version_id
 left join ai_families f on f.version_id = l.version_id
+cross join gate.ai_policy p
 where l.status <> 'approved'
    or l.purpose <> 'normal'
    or l.slot = 'transfer-proposal'
@@ -64,4 +65,5 @@ where l.status <> 'approved'
    or (l.basis = 'clinician' and (
         coalesce(a.subject_approvals, 0) + coalesce(a.lead_approvals, 0) < 2
         or (l.tier = 'A' and (coalesce(a.subject_approvals, 0) < 2 or coalesce(a.lead_approvals, 0) < 1))))
-   or (l.basis = 'ai' and coalesce(f.ai_families, 0) < (case when l.tier = 'A' then 3 else 2 end));
+   or (l.basis = 'ai' and (coalesce(f.ai_families, 0) < (case when l.tier = 'A' then p.min_families_tier_a else p.min_families end)
+        or coalesce(f.ai_reviewers, 0) < p.min_reviewers));

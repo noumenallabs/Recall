@@ -371,10 +371,11 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   'select study_api.submit_ai_review($1, $2, $3, $4)', [versionId, decision, 'Hardening rationale', answer]);
  const submit = (who, key, decision, answer) => submitTo(who, versionIds[key], decision, answer);
 
- await t.test('model variants and a second reviewer on one model are refused', async () => {
+ await t.test('model variants are refused; a second account on one model is allowed', async () => {
   await assert.rejects(member({role: 'ai_reviewer', model: 'Claude-Opus-5-5 '}), FK);
   await assert.rejects(member({role: 'ai_reviewer', model: 'claude-opus-5-5-20261001'}), FK);
-  await assert.rejects(member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'}), UNIQUE);
+  // A second account on one model is allowed (202612100200); under the default policy it adds no family.
+  await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
   await assert.rejects(db.query("insert into gate.ai_models(model, family) values ('Claude-Bad', 'bad')"), {code: '23514'});
   await assert.rejects(db.query("insert into gate.ai_models(model, family) values ('claude-bad-1', 'Opus')"), {code: '23514'});
  });
@@ -446,6 +447,59 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   await submitTo(sonnet, revised, 'approve', 2);
   assert.deepEqual(await statusOf('H-5'), {status: 'approved', basis: 'ai'});
  });
+});
+
+test('AI policy: one family with two independent reviewers, when the owner sets it', async t => {
+ const db = await freshGate(); t.after(() => db.close());
+ const as = (who, role, sql, args = []) => db.transaction(async tx => {
+  await tx.exec(`set local role ${role}`);
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+  return tx.query(sql, args);
+ });
+ const member = async (role, model = null) => {
+  const id = crypto.randomUUID();
+  await db.query('insert into recall_auth."user" (id, name, email) values ($1, $2, $3)', [id, role, `${id}@example.test`]);
+  await db.query('insert into gate.members (user_id, role, model, credential_verified_at) values ($1, $2, $3, now())', [id, role, model]);
+  return id;
+ };
+ const q = (itemId, answerIndex, tier = 'B') => ({kind: 'question', tier, body: {itemId, conceptId: 'MED-policy', title: itemId, stem: `Stem ${itemId}?`,
+  options: [0, 1, 2, 3].map(i => ({text: `Option ${i}`, rationale: `Why ${i}`})), answerIndex, anchors: []}});
+ const agent = await member('agent_service');
+ const h1 = await member('ai_reviewer', 'claude-haiku-5-5');
+ const h2 = await member('ai_reviewer', 'claude-haiku-5-5');
+ const h3 = await member('ai_reviewer', 'claude-haiku-5-5');
+ await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)',
+  ['ai-policy-1', JSON.stringify([q('P-1', 1), q('P-2', 2), q('P-3', 0), q('P-A', 3, 'A'), q('P-4', 1)])]);
+ const rows = (await db.query('select record_key, item_id, version_id from gate.draft_packet_entries')).rows;
+ const v = Object.fromEntries(rows.map(r => [r.record_key, r.version_id]));
+ const item = Object.fromEntries(rows.map(r => [r.record_key, r.item_id]));
+ const status = async k => (await db.query('select status, basis from gate.status where id = $1', [item[k]])).rows[0];
+ const review = (who, k, decision, answer) => as(who, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v[k], decision, 'Policy rationale', answer]);
+
+ // Default policy: two Haiku accounts are one family, so not approved.
+ await review(h1, 'P-1', 'approve', 1);
+ await review(h2, 'P-1', 'approve', 1);
+ assert.deepEqual(await status('P-1'), {status: 'in_review', basis: null});
+
+ await db.query('update gate.ai_policy set min_families = 1, min_families_tier_a = 1, min_reviewers = 2');
+ assert.deepEqual(await status('P-1'), {status: 'approved', basis: 'ai'});
+ // The same account twice is not two reviewers (the ledger also refuses a duplicate review).
+ await review(h1, 'P-2', 'approve', 2);
+ await assert.rejects(review(h1, 'P-2', 'approve', 2));
+ assert.deepEqual(await status('P-2'), {status: 'in_review', basis: null});
+ // A blind answer that misses the key cannot approve, and a reject blocks.
+ await review(h2, 'P-3', 'approve', 0);
+ await review(h1, 'P-3', 'reject', 2);
+ assert.deepEqual(await status('P-3'), {status: 'rejected', basis: null});
+ await assert.rejects(review(h3, 'P-3', 'approve', 0), {code: '55000'});
+ await assert.rejects(review(h1, 'P-4', 'approve', 0), {code: '22023'});
+ // Tier A follows its own family setting.
+ await review(h1, 'P-A', 'approve', 3);
+ await review(h2, 'P-A', 'approve', 3);
+ assert.deepEqual(await status('P-A'), {status: 'approved', basis: 'ai'});
+ // The policy is owner-only.
+ await assert.rejects(as(h1, 'recall_ai_reviewer', 'update gate.ai_policy set min_reviewers = 2'), {code: '42501'});
+ await assert.rejects(db.query('update gate.ai_policy set min_reviewers = 1'), {code: '23514'});
 });
 
 test('AI review queue: a disabled AI reviewer is refused (42501); re-enabled, the queue works again', async t => {

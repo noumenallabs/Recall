@@ -27,7 +27,7 @@ A trap can also be marked "key looks wrong". Those traps stay out of the student
 
 ## The hard rule
 
-Students see only items that passed review (two clinicians, or at least two AI model families that each matched the answer key), were attested for rights, and were released by a lead or admin. Each study card says which route approved it. The database checks all three on every read. Students never receive answer keys before they answer: the server grades each answer in `traps.answer`. The app never trusts a client-supplied identity or key.
+Students see only items that passed review (two clinicians, or at least two independent AI reviews that each matched the answer key; how many distinct model families are required is set in `gate.ai_policy`), were attested for rights, and were released by a lead or admin. Each study card says which route approved it. The database checks all three on every read. Students never receive answer keys before they answer: the server grades each answer in `traps.answer`. The app never trusts a client-supplied identity or key.
 
 ## Content pipeline
 
