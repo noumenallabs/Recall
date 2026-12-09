@@ -16,7 +16,19 @@ function fail(error:unknown):{ok:false;message:string}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.'};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
- if(code==='55000')return {ok:false,message:'That is no longer available, or you have hit today’s limit.'};
+ if(code==='55000'){
+  // Only the database's own fixed texts are matched; nothing from it is shown as is.
+  const text=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
+  const known:Record<string,string>={
+   'daily set done':'You have done today’s 20 questions. Come back tomorrow, or try Subject practice.',
+   'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
+   'item not available':'This question has been taken out for review. Skip to the next one.',
+   'not part of an open diagnostic':'This baseline is already finished. Open Progress to see your result.',
+   'already finished':'This baseline is already finished. Open Progress to see your result.',
+   'recheck not open yet':'The recheck opens 30 days after your baseline.',
+  };
+  return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.'};
+ }
  return {ok:false,message:'Something went wrong. Your entries are kept on this phone; try again.'};
 }
 async function run<T>(f:()=>Promise<T|null>):Promise<Result<T>>{

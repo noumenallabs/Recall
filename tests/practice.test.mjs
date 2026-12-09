@@ -89,8 +89,18 @@ test('daily practice, diagnostic, recheck and progress', async t => {
    const r = await answer(s1, item.itemId, i % 2 === 0 ? 2 : 0, i % 2 === 0 ? 'sure' : 'unsure', 'diagnostic');
    assert.equal(r.correct, i % 2 === 0);
    assert.equal(r.answerIndex, 2);
+   if (i === 0) {
+    // A resent answer (dropped connection, second tap) returns the saved grading and writes nothing.
+    const again = await answer(s1, item.itemId, 0, 'guess', 'diagnostic');
+    assert.equal(again.correct, true);
+    assert.equal(again.answerIndex, 2);
+   }
   }
-  await assert.rejects(answer(s1, baseline.items[0].itemId, 2, 'sure', 'diagnostic'), WRONG_STATE);
+  // The diagnostic is now closed; a resent last answer still gets its saved result.
+  const last = baseline.items.at(-1);
+  assert.equal((await answer(s1, last.itemId, 2, 'sure', 'diagnostic')).correct, baseline.items.length % 2 === 1);
+  const saved = (await db.query("select count(*)::int as n from traps.attempts where student_id = $1 and mode = 'diagnostic'", [s1])).rows[0].n;
+  assert.equal(saved, baseline.items.length);
   await assert.rejects(call(s1, 'traps.start_diagnostic($1)', ['baseline']), WRONG_STATE);
   const p = await call(s1, 'traps.progress()');
   assert.equal(p.baseline.correct, 10);
@@ -152,11 +162,14 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   await db.query("update traps.attempts set created_at = created_at - interval '3 days' where student_id = $1", [s2]);
   const d = await call(s2, 'traps.daily()');
   for (const item of d.items) await answer(s2, item.itemId, 0, 'guess', 'daily');
+  // A resent daily answer is not counted twice.
+  if (d.items.length) await answer(s2, d.items[0].itemId, 0, 'guess', 'daily');
   const after = await call(s2, 'traps.daily()');
   assert.equal(after.doneToday, d.items.length);
   if (d.items.length === 20) {
    assert.equal(after.items.length, 0);
-   const any = (await db.query('select item_id from traps.published_items() where kind = $1 limit 1', ['question'])).rows[0].item_id;
+   const any = (await db.query('select item_id from traps.published_items() where kind = $1 and not (item_id = any($2::uuid[])) limit 1',
+    ['question', d.items.map(i => i.itemId)])).rows[0].item_id;
    await assert.rejects(answer(s2, any, 0, 'sure', 'daily'), WRONG_STATE);
   }
  });
