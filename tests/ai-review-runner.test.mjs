@@ -169,10 +169,10 @@ test('parseMessage: refusal and max_tokens are reported, not parsed; malformed o
 
 test('summarise: stays within 3500 characters even with long issues', () => {
  const long = 'x'.repeat(5000);
- const text = summarise({model: 'model-a', kind: 'question', body: QUESTION_A.body,
+ const text = summarise({model: 'claude-opus-5-5', kind: 'question', body: QUESTION_A.body,
   blind: {answer_index: 1, well_formed: true, issues: long}, verify: {key_correct: true, rationale_correct: true, issues: long}, decision: 'approve'});
  assert.ok(text.length <= 3500);
- assert.ok(text.includes('model: model-a'));
+ assert.ok(text.includes('model: claude-opus-5-5'));
  assert.ok(text.includes('keyed answer: B'));
 });
 
@@ -192,8 +192,8 @@ test('argument parsing: the database and reviewer are required; an API key flag 
 test('sync run: two models that agree approve an item with basis ai; a disagreement rejects it', async t => {
  const db = await freshDb(); t.after(() => db.close());
  const {itemIds, versionIds} = await seedItems(db);
- const aiA = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
- const aiB = await addMember(db, {role: 'ai_reviewer', model: 'model-b'});
+ const aiA = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const aiB = await addMember(db, {role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
  const agreeing = judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}, 'N-1': {}});
 
  const runA = await runReview({db, anthropic: fakeClient(agreeing), reviewer: aiA, mode: 'sync', concurrency: 2});
@@ -209,31 +209,31 @@ test('sync run: two models that agree approve an item with basis ai; a disagreem
  // A second run by the same reviewer finds nothing left to do.
  assert.equal((await runReview({db, anthropic: fakeClient(agreeing), reviewer: aiB, mode: 'sync'})).fetched, 0);
  assert.deepEqual(await reviewsOf(db, versionIds['Q-A']), [
-  {model: 'model-a', decision: 'approve', ai_answer: 1},
-  {model: 'model-b', decision: 'approve', ai_answer: 1},
+  {model: 'claude-opus-5-5', decision: 'approve', ai_answer: 1},
+  {model: 'claude-sonnet-5-5', decision: 'approve', ai_answer: 1},
  ]);
  // Each run is one model: the reviewer's model, read from gate.members, is what every call carries.
- assert.ok(fakeB.calls.every(p => p.model === 'model-b'));
+ assert.ok(fakeB.calls.every(p => p.model === 'claude-sonnet-5-5'));
  assert.equal(fakeB.calls.length, 5); // two calls for each question and one for the note
 });
 
 test('sync run: a disagreeing model rejects the item, whatever the other model approved', async t => {
  const db = await freshDb(); t.after(() => db.close());
  const {itemIds, versionIds} = await seedItems(db);
- const aiA = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
- const aiB = await addMember(db, {role: 'ai_reviewer', model: 'model-b'});
+ const aiA = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const aiB = await addMember(db, {role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
  await runReview({db, anthropic: fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}, 'N-1': {}})), reviewer: aiA, mode: 'sync'});
  // Model B's blind answer differs from the key: the question is rejected and the rejection is recorded.
  await runReview({db, anthropic: fakeClient(judge({'Q-A': {blind: 0}, 'Q-B': {blind: 2}, 'N-1': {}})), reviewer: aiB, mode: 'sync'});
  assert.deepEqual(await statusOf(db, itemIds['Q-A']), {status: 'rejected', basis: null});
- assert.equal((await reviewsOf(db, versionIds['Q-A'])).find(r => r.model === 'model-b').decision, 'reject');
+ assert.equal((await reviewsOf(db, versionIds['Q-A'])).find(r => r.model === 'claude-sonnet-5-5').decision, 'reject');
  assert.deepEqual(await statusOf(db, itemIds['N-1']), {status: 'approved', basis: 'ai'});
 });
 
 test('refusal: no review row is written and the item is counted as skipped; one item error does not stop the run', async t => {
  const db = await freshDb(); t.after(() => db.close());
  const {itemIds, versionIds} = await seedItems(db);
- const ai = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
  const client = fakeClient(judge({'Q-A': {blind: 1, refuse: 'blind'}, 'Q-B': {blind: 2, throws: 'blind'}, 'N-1': {}}));
  const summary = await runReview({db, anthropic: client, reviewer: ai, mode: 'sync', concurrency: 1});
  assert.equal(summary.skipped.refusal, 1);
@@ -248,7 +248,7 @@ test('refusal: no review row is written and the item is counted as skipped; one 
 test('batch run: results returned out of order are paired by custom_id', async t => {
  const db = await freshDb(); t.after(() => db.close());
  const {itemIds, versionIds} = await seedItems(db);
- const ai = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
  // Q-B's verify call disagrees with its key. The reverse ordering would swap items if pairing were by position.
  const client = fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2, keyOk: false}, 'N-1': {}}));
  const batchIds = [];
@@ -270,7 +270,7 @@ test('batch run: results returned out of order are paired by custom_id', async t
 test('dry run makes zero client calls and submits nothing', async t => {
  const db = await freshDb(); t.after(() => db.close());
  const {itemIds, versionIds} = await seedItems(db);
- const ai = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
  const client = fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}, 'N-1': {}}));
  const summary = await runReview({db, reviewer: ai, dryRun: true, mode: 'batch', anthropic: client});
  assert.equal(client.calls.length, 0);
@@ -290,7 +290,7 @@ test('the reviewer must be a verified ai_reviewer with a model', async t => {
  const db = await freshDb(); t.after(() => db.close());
  await seedItems(db);
  const human = await addMember(db, {role: 'reviewer'});
- const unverified = await addMember(db, {role: 'ai_reviewer', model: 'model-z', verified: false});
+ const unverified = await addMember(db, {role: 'ai_reviewer', model: 'claude-haiku-5-5', verified: false});
  for (const who of [human, unverified]) {
   await assert.rejects(runReview({db, anthropic: fakeClient(judge({})), reviewer: who, dryRun: true}), /verified ai_reviewer/);
  }
@@ -300,7 +300,7 @@ test('the reviewer must be a verified ai_reviewer with a model', async t => {
 test('an authentication failure stops the run instead of skipping every item', async t => {
  const db = await freshDb(); t.after(() => db.close());
  await seedItems(db);
- const ai = await addMember(db, {role: 'ai_reviewer', model: 'model-a'});
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
  const client = {messages: {create: async () => {
   throw new Anthropic.AuthenticationError(401, undefined, 'unauthorized', undefined);
  }}};

@@ -177,8 +177,8 @@ test('lead release tool: a verified admin runs status, attest and release; a stu
  const rev2 = await member('reviewer');
  const admin = await member('admin');
  const student = await member('student');
- const aiA = await member('ai_reviewer', 'model-a');
- const aiB = await member('ai_reviewer', 'model-b');
+ const aiA = await member('ai_reviewer', 'claude-opus-5-5');
+ const aiB = await member('ai_reviewer', 'claude-sonnet-5-5');
 
  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['admin-release-1', JSON.stringify([
   {kind: 'note', tier: 'C', body: {itemId: 'ADM-N1', conceptId: 'MED-admin', title: 'Admin card', core: 'Core.', trap: 'Trap.', anchors: []}},
@@ -188,8 +188,8 @@ test('lead release tool: a verified admin runs status, attest and release; a stu
  const versions = (await db.query('select version_id from gate.draft_packet_entries where packet_key = $1 order by record_key', ['admin-release-1'])).rows.map(r => r.version_id);
  const [noteV, questionV] = versions;
  // The question is approved by two distinct AI models; the note by two humans.
- for (const v of versions.slice(1)) await as(aiA, 'recall_agent', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);
- for (const v of versions.slice(1)) await as(aiB, 'recall_agent', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);
+ for (const v of versions.slice(1)) await as(aiA, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);
+ for (const v of versions.slice(1)) await as(aiB, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [v, 'approve', 'Fixture', 1]);
  for (const reviewer of [rev1, rev2]) await as(reviewer, 'recall_web', 'select study_api.submit_review($1, $2, $3, array[true,true,true], 14)', [noteV, 'approve', 'Fixture']);
 
  await t.test('status runs for an admin and counts the approved versions', async () => {

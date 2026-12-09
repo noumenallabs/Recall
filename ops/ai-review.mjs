@@ -27,7 +27,7 @@ import {ownerUrl} from './staging-owner.mjs';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MODES = ['sync', 'batch'];
-const AGENT_ROLE = 'recall_agent'; // Constant. The reviewer RPCs are granted to this role only.
+const AGENT_ROLE = 'recall_ai_reviewer'; // Constant. The reviewer RPCs are granted to this role only.
 const MAX_TOKENS = 4096;
 const SUMMARY_MAX = 3500;
 const ISSUES_MAX = 1000;

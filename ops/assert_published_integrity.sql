@@ -8,9 +8,10 @@
 --   * the version is a transfer proposal (kept private from practice)
 --   * no rights attestation exists for the released version
 --   * basis 'clinician' without two verified human approvals (tier A: two subject and one lead)
---   * basis 'ai' without approvals from enough distinct verified models (tier A: three, else two)
+--   * basis 'ai' without approvals from enough distinct model families of eligible AI reviewers
+--     (tier A: three, else two). Eligible means verified and not disabled; see gate.status.
 -- Human approvals are reviews with model null. AI approvals are reviews with a model,
--- counted by distinct model. Each route is checked by its own rule.
+-- counted by the distinct family of the reviewer's canonical model (gate.ai_models). Each route is checked by its own rule.
 -- Run as the database owner. Read-only.
 
 with live as (
@@ -26,20 +27,31 @@ with live as (
 verified_approvals as (
   select r.version_id,
          count(*) filter (where r.model is null and not r.lead_at_review) as subject_approvals,
-         count(*) filter (where r.model is null and r.lead_at_review) as lead_approvals,
-         count(distinct r.model) filter (where r.model is not null) as ai_models
+         count(*) filter (where r.model is null and r.lead_at_review) as lead_approvals
   from gate.reviews r
   join gate.members m on m.user_id = r.reviewer_id and m.credential_verified_at is not null
   join recall_auth."user" u on u.id = m.user_id and u."disabledAt" is null
   where r.decision = 'approve'
   group by r.version_id
+),
+-- AI approvals count distinct families of eligible AI reviewers, as gate.status does: verified, and not disabled.
+-- A missing auth user row is not disabled, so the auth join is a left join here.
+ai_families as (
+  select r.version_id, count(distinct am.family) as ai_families
+  from gate.reviews r
+  join gate.members m on m.user_id = r.reviewer_id and m.role = 'ai_reviewer' and m.credential_verified_at is not null
+  join gate.ai_models am on am.model = m.model
+  left join recall_auth."user" u on u.id = m.user_id
+  where r.decision = 'approve' and r.model is not null and (u.id is null or u."disabledAt" is null)
+  group by r.version_id
 )
 select l.release_id, l.item_id, l.kind, l.tier, l.status, l.basis, l.purpose, l.slot, l.attested,
        coalesce(a.subject_approvals, 0) as subject_approvals,
        coalesce(a.lead_approvals, 0) as lead_approvals,
-       coalesce(a.ai_models, 0) as ai_models
+       coalesce(f.ai_families, 0) as ai_families
 from live l
 left join verified_approvals a on a.version_id = l.version_id
+left join ai_families f on f.version_id = l.version_id
 where l.status <> 'approved'
    or l.purpose <> 'normal'
    or l.slot = 'transfer-proposal'
@@ -47,4 +59,4 @@ where l.status <> 'approved'
    or (l.basis = 'clinician' and (
         coalesce(a.subject_approvals, 0) + coalesce(a.lead_approvals, 0) < 2
         or (l.tier = 'A' and (coalesce(a.subject_approvals, 0) < 2 or coalesce(a.lead_approvals, 0) < 1))))
-   or (l.basis = 'ai' and coalesce(a.ai_models, 0) < (case when l.tier = 'A' then 3 else 2 end));
+   or (l.basis = 'ai' and coalesce(f.ai_families, 0) < (case when l.tier = 'A' then 3 else 2 end));
