@@ -16,6 +16,8 @@ test('local synthetic learner reaches delayed results and can export and reset',
   if(i<5)await expect(page.locator('.lab-progress')).toContainText(`${i+1} of 6`);
  }
  await expect(page.getByRole('heading',{name:'Daily practice'})).toBeVisible();
+ // Next streams metadata after a server-action re-render; scan once the document title is back.
+ await expect(page).toHaveTitle(/\S/);
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  await expect(page.getByRole('button',{name:'Open day-30 assessment'})).toBeDisabled();
  await page.screenshot({path:`lab-test-results/lab-daily-${info.project.name}.png`,fullPage:true});
