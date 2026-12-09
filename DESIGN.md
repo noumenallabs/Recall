@@ -1,4 +1,4 @@
-# Recall · Traps found: design system
+# Recall: design system
 
 Single source of truth for the student app and the review desk. If CSS or components drift from this file, this file wins.
 

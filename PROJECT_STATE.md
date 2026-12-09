@@ -6,7 +6,7 @@ This is the single source of progress. The agent appends a session report after 
 
 | Field | Value |
 |---|---|
-| Product | Traps found (concept v6, see README) |
+| Product | Daily practice app with baseline, day-30 recheck and progress; mock-test traps as a feature (see README). Changed 2026-12-09 at the owner's direction |
 | Gate plan | v3 (2026-12-06), unchanged |
 | Current milestone | M0: local pilot build; gate remains open |
 | Deployed | No hosted deployment is recorded. The unauthenticated demo was removed in commit f111c71 |
@@ -92,6 +92,13 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 | 2026-12-06 | MedMCQA is eval-only | Splits come from coaching mock series and past AIIMS PG / NEET PG papers | Never for student-facing use |
 
 ## Session reports (newest first)
+
+### Session 2026-12-09, study app first; traps become a feature
+- Stage: the owner chose the original study-app scope (daily practice, baseline, delayed results) as the product, with mock-test traps kept as a feature. "Traps found" had been proposed during a design pass and was never chosen by the owner.
+- Verified done: migration 202612100300 (daily set with spaced repetition, baseline and day-30 recheck, progress); `tests/practice.test.mjs` on PGlite; new Today, practice, baseline, recheck and progress screens; bottom navigation Today, Progress, Mock tests, Settings. Guest Start is now a plain form POST to `/start`, so it works before scripts load. Unit tests, typecheck and all browser suites passed locally.
+- Counts (from DB, Neon, earlier this day): questions 5,472 approved / 154 rejected / 441 in review; cards 2,150 / 108 / 39. Active release: none, so students still see no questions until the owner approves attestation and release.
+- Deployed: Vercel (recall-neetpg.vercel.app) runs main; this session's work is on branch claude/focused-lovelace-7h1stv until merged.
+- Next: owner decision on rights attestation and release; merge and verify live.
 
 ### Session 2026-12-08, Traps found: docs, invite batch and pilot rehearsal
 - Added `ops/invite-batch.mjs`: CSV invites (`email,name,role`) through the existing `manage()` invite path. It validates the whole file before connecting, writes only with `--confirm-private-staging`, and never prints addresses or names. `tests/invite-batch.test.mjs`: 7 of 7 passed, including a PGlite run of the invite path with a duplicate and a hard database error.

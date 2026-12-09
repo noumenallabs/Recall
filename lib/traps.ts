@@ -19,6 +19,15 @@ export type StudyCard={conceptId:string;title:string;subject:string;card:{core:s
  itemId:string;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
 export type Graded={correct:boolean;answerIndex:number;options:{text:string;rationale:string}[];cleared:boolean;conceptId:string};
 export type HuntItem={itemId:string;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
+export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
+/** A question before it is answered: no key, no rationales. */
+export type QuizItem=HuntItem&{subject:string|null};
+export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number};
+export type Diagnostic={kind:'baseline'|'recheck';total:number;items:QuizItem[]};
+export type SubjectScore={subject:string;answered:number;correct:number};
+export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:number;answered:number;correct:number;bySubject:SubjectScore[]};
+export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
+ subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;recheckOpensOn:string|null};
 
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
@@ -40,6 +49,9 @@ export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) a
 export const nextCard=()=>rpc<StudyCard|null>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
+export const daily=()=>rpc<Daily>('select traps.daily() as r');
+export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('select traps.start_diagnostic($1) as r',[kind]);
+export const progress=()=>rpc<Progress>('select traps.progress() as r');
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
 export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
@@ -49,7 +61,7 @@ export async function addEntry(input:{gtId:string;conceptId:string|null;notListe
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed]);
 }
 export const removeEntry=(id:string)=>rpc<null>('select traps.remove_entry($1::uuid) as r',[id]);
-export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:'practice'|'retest'|'hunt'}){
+export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:Mode}){
  return rpc<Graded>('select traps.answer($1::uuid,$2,$3,$4) as r',[input.itemId,input.chosen,input.confidence,input.mode]);
 }
 export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);

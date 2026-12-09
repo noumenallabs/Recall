@@ -1,7 +1,7 @@
 {
-  "name": "Recall · Traps found",
+  "name": "Recall · NEET-PG practice",
   "short_name": "Recall",
-  "description": "Log the answers you got wrong without flagging them, and fix them in two minutes a day.",
+  "description": "A short set of reviewed NEET-PG questions every day, spaced around what you miss.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

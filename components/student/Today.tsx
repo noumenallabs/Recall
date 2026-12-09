@@ -1,106 +1,98 @@
 import Link from 'next/link';
-import {Card, LinkButton, Stat} from '../ui';
-import type {GtRow, Overview} from '../../lib/traps';
-import {formatDay, percent, plural} from './format';
+import {Card, LinkButton, Progress as Bar, Stat} from '../ui';
+import type {Overview, Progress} from '../../lib/traps';
+import {formatDay, plural} from './format';
 
-const RECENT_LIMIT = 3;
-
-export default function Today({overview, weakest}: {overview: Overview; weakest: string | null}) {
-  const gts = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn));
-  const rated = gts.filter((g): g is GtRow & {rate: number} => g.rate !== null);
-  const latestRated = rated[0] ?? null;
-  const previousRated = rated[1] ?? null;
-  const latestGt = gts[0] ?? null;
-
+/**
+ * Today: the daily practice set first, then the baseline or recheck when one is due,
+ * then mock-test traps as a side feature that feeds the same queue.
+ */
+export default function Today({overview, progress}: {overview: Overview; progress: Progress}) {
+  const done = Math.min(progress.dailyDoneToday, progress.dailySize);
+  const finished = done >= progress.dailySize;
+  const today = new Date().toISOString().slice(0, 10);
+  const recheckOpen = progress.recheckOpensOn !== null && !progress.recheck?.finishedAt && progress.recheckOpensOn <= today;
   const open = overview.concepts.filter((c) => c.clearedAt === null);
   const studyable = open.filter((c) => c.studyable).length;
-  const huntHref = weakest ? `/hunt?subject=${encodeURIComponent(weakest)}` : '/hunt';
+  const latestGt = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn))[0] ?? null;
 
   return (
     <div className="student-stack">
       <h1 className="student-h1">Today</h1>
 
-      {latestRated ? (
-        <Card as="section" aria-labelledby="calibration" className="student-hero">
-          <p id="calibration" className="student-hero__rate">
-            <strong className="student-hero__num redpen ui-num">{percent(latestRated.rate)}</strong>{' '}
-            <span className="student-hero__sentence">wrong when you didn’t flag an answer</span>
-          </p>
-          {previousRated ? (
-            <p className="ui-small student-muted">was {percent(previousRated.rate)} at {previousRated.name}</p>
-          ) : null}
-        </Card>
-      ) : latestGt ? (
-        <Card as="section" aria-label="Latest GT">
-          <Stat
-            label={`Traps from ${latestGt.name}`}
-            value={latestGt.traps}
-            tone="trap"
-            delta={formatDay(latestGt.takenOn)}
-          />
-        </Card>
-      ) : null}
-
-      {gts.length === 0 ? (
-        <p className="student-intro">
-          After each Grand Test, log only the answers you got wrong <em>and didn’t flag</em>. Those are your traps.
-          Recall turns them into a 2-minute daily queue.
-        </p>
-      ) : null}
-
-      {studyable > 0 ? (
-        <section className="student-cta-group" aria-label="Next step">
-          <LinkButton href="/study" size="lg" className="student-cta">
-            Start today’s cards ({studyable})
-          </LinkButton>
-          <p className="ui-small student-muted">About 2 minutes.</p>
-        </section>
-      ) : open.length > 0 ? (
-        <Card as="section" aria-labelledby="held-back" className="student-held">
-          <h2 id="held-back" className="ui-heading">
-            {open.length === 1 ? 'Your trap is logged.' : `Your ${open.length} traps are logged.`}
+      {!progress.baseline?.finishedAt ? (
+        <Card as="section" aria-labelledby="baseline" className="student-hero">
+          <h2 id="baseline" className="ui-heading">
+            {progress.baseline ? 'Finish your baseline check' : 'Start with a 20-question baseline'}
           </h2>
           <p className="ui-small student-muted">
-            Their cards are still being reviewed, so they can’t be studied yet.
+            One question from each subject first, so Recall knows where to start. About 15 minutes.
           </p>
-          <LinkButton href={huntHref} size="lg" variant="secondary" className="student-cta">
-            Trap-hunt{weakest ? ` in ${weakest}` : ''}
+          <LinkButton href="/diagnostic" size="lg" className="student-cta">
+            {progress.baseline ? `Continue (${progress.baseline.answered}/${progress.baseline.total})` : 'Take the baseline'}
           </LinkButton>
         </Card>
-      ) : (
-        <section className="student-cta-group" aria-label="Next step">
-          <LinkButton href="/log" size="lg" className="student-cta">
-            Log your last GT
-          </LinkButton>
-        </section>
-      )}
+      ) : null}
 
-      {studyable > 0 || open.length > 0 ? (
+      {recheckOpen ? (
+        <Card as="section" aria-labelledby="recheck" className="student-hero">
+          <h2 id="recheck" className="ui-heading">Your day-30 recheck is open</h2>
+          <p className="ui-small student-muted">Your baseline questions again, to see what stuck.</p>
+          <LinkButton href="/recheck" size="lg" className="student-cta">Take the recheck</LinkButton>
+        </Card>
+      ) : null}
+
+      <Card as="section" aria-labelledby="daily" className="student-hero">
+        <h2 id="daily" className="ui-heading">{finished ? 'Today’s practice is done' : 'Today’s practice'}</h2>
+        <Bar label="Today’s questions done" value={done} max={progress.dailySize} />
+        <p className="ui-small student-muted">
+          {finished
+            ? 'Missed questions come back tomorrow; the ones you knew come back later.'
+            : done > 0
+              ? `${done} of ${progress.dailySize} done.`
+              : progress.dueToday > 0
+                ? `${plural(progress.dueToday, 'review', 'reviews')} due, then new questions. About 10 minutes.`
+                : `${progress.dailySize} questions, weakest subjects first. About 10 minutes.`}
+        </p>
+        {finished ? (
+          <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">Practise a subject</LinkButton>
+        ) : (
+          <LinkButton href="/practice" size="lg" variant={progress.baseline?.finishedAt ? 'primary' : 'secondary'} className="student-cta">
+            {done > 0 ? 'Continue practice' : 'Start practice'}
+          </LinkButton>
+        )}
+      </Card>
+
+      {progress.answered > 0 ? (
+        <>
+          <div className="student-stats">
+            <Stat label="Streak" value={plural(progress.streak, 'day', 'days')} />
+            <Stat label="Answered today" value={progress.answeredToday} />
+          </div>
+          <p className="ui-small"><Link href="/progress">See your progress by subject</Link></p>
+        </>
+      ) : null}
+
+      <section className="student-section" aria-labelledby="mock-tests">
+        <h2 id="mock-tests" className="ui-heading">Mock tests</h2>
+        <p className="ui-small student-muted">
+          After a Grand Test, log the questions you got wrong without flagging them. Those concepts move to the front of
+          your practice.
+        </p>
+        {studyable > 0 ? (
+          <LinkButton href="/study" size="lg" variant="secondary" className="student-cta">
+            Review your trap cards ({studyable})
+          </LinkButton>
+        ) : null}
         <div className="student-actions-row">
-          <LinkButton href="/log" variant="secondary" size="lg" className="student-cta">
-            Log a GT
-          </LinkButton>
+          <LinkButton href="/log" variant="secondary" size="lg" className="student-cta">Log a mock test</LinkButton>
+          {latestGt ? (
+            <Link href={`/receipt/${latestGt.gtId}`} className="ui-small">
+              Last: {latestGt.name}, {formatDay(latestGt.takenOn)} ({plural(latestGt.traps, 'trap', 'traps')})
+            </Link>
+          ) : null}
         </div>
-      ) : null}
-
-      {gts.length > 0 ? (
-        <section aria-labelledby="recent-gts" className="student-section">
-          <h2 id="recent-gts" className="ui-caption student-muted">Recent GTs</h2>
-          <ul className="student-list">
-            {gts.slice(0, RECENT_LIMIT).map((g) => (
-              <li key={g.gtId}>
-                <Link href={`/receipt/${g.gtId}`} className="student-row">
-                  <span className="student-row__main">
-                    <span className="student-row__title">{g.name}</span>
-                    <span className="ui-small student-muted">{formatDay(g.takenOn)}</span>
-                  </span>
-                  <span className="ui-small ui-num">{plural(g.traps, 'trap', 'traps')}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      </section>
     </div>
   );
 }

@@ -1,0 +1,19 @@
+import {NextResponse, type NextRequest} from 'next/server';
+import {startGuest} from '../../lib/session';
+
+// Guest start as a plain form POST: the browser follows a normal 303 redirect and stores the
+// session cookie itself, so it works before the page's scripts load and with JavaScript off.
+export async function POST(req: NextRequest) {
+  // Refuse cross-site posts (a page elsewhere must not swap a visitor's guest account).
+  // Browsers send Sec-Fetch-Site; with the site's no-referrer policy, Origin is "null" even for
+  // same-origin form posts, so Origin is only the fallback for clients without Sec-Fetch-Site.
+  const site = req.headers.get('sec-fetch-site');
+  const origin = req.headers.get('origin');
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
+  const sameSite = site ? site === 'same-origin' || site === 'none'
+    : !origin || (origin !== 'null' && new URL(origin).host === host);
+  if (!sameSite) return new NextResponse(null, {status: 403});
+  let ok = false;
+  try { ok = await startGuest(); } catch { /* falls through to the retry message */ }
+  return new NextResponse(null, {status: 303, headers: {Location: ok ? '/' : '/?guest=failed'}});
+}
