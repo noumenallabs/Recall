@@ -1,0 +1,299 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
+import type {Confidence} from '../ui';
+import type {Graded, HuntItem, Subject} from '../../lib/traps';
+import {previewActions, realActions} from './actions';
+import {QuestionView} from './QuestionView';
+import {FocusHeader} from './FocusHeader';
+import {ReviewProvenance} from './ReviewProvenance';
+import {todayLocal} from './format';
+
+const ROUND_SIZE = 5;
+
+type Phase = 'pick' | 'asking' | 'summary' | 'empty';
+type Answer = {conceptId: string; title: string; correct: boolean; sure: boolean};
+
+export function HuntFlow({
+  subjects,
+  defaultSubject,
+  preview = false,
+}: {
+  subjects: readonly Subject[];
+  defaultSubject: Subject;
+  preview?: boolean;
+}) {
+  const act = preview ? previewActions : realActions;
+  const [subject, setSubject] = useState<Subject>(defaultSubject);
+  const [phase, setPhase] = useState<Phase>('pick');
+  const [items, setItems] = useState<HuntItem[]>([]);
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
+  const [reveal, setReveal] = useState<Graded | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [chosenToAdd, setChosenToAdd] = useState<string[]>([]);
+  const [added, setAdded] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (phase !== 'asking') return;
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
+      if (event.key === 'Enter') {
+        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        event.preventDefault();
+        if (reveal) advance();
+        else void check();
+        return;
+      }
+      if (/^[1-4]$/.test(event.key) && !reveal && !['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) {
+        const i = Number(event.key) - 1;
+        const item = items[index];
+        if (item && i < item.options.length) setSelected(i);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  async function start() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.huntAction(subject);
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setAnswers([]);
+    setChosenToAdd([]);
+    setAdded(null);
+    setIndex(0);
+    resetQuestion();
+    if (r.data.length === 0) {
+      setItems([]);
+      setPhase('empty');
+      return;
+    }
+    setItems(r.data);
+    setPhase('asking');
+  }
+
+  function resetQuestion() {
+    setSelected(null);
+    setConfidence(null);
+    setReveal(null);
+  }
+
+  async function check() {
+    const item = items[index];
+    if (!item || selected === null || confidence === null || busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode: 'hunt'});
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setReveal(r.data);
+    setAnswers((list) => [
+      ...list,
+      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: confidence === 'sure'},
+    ]);
+  }
+
+  function advance() {
+    if (index + 1 < items.length) {
+      setIndex(index + 1);
+      resetQuestion();
+    } else {
+      setPhase('summary');
+    }
+  }
+
+  async function addToTraps() {
+    if (busy || chosenToAdd.length === 0) return;
+    setBusy(true);
+    setError(null);
+    const gt = await act.logGtAction({
+      platform: 'Recall',
+      name: `Trap-hunt ${subject}`,
+      takenOn: todayLocal(),
+      nextOn: null,
+      answered: null,
+      flagged: null,
+    });
+    if (!gt.ok) {
+      setBusy(false);
+      setError(gt.message);
+      return;
+    }
+    let count = 0;
+    for (const conceptId of chosenToAdd) {
+      const r = await act.addEntryAction({
+        gtId: gt.data,
+        conceptId,
+        notListedSubject: null,
+        questionNo: null,
+        keyDisputed: false,
+      });
+      if (!r.ok) {
+        setError(r.message);
+        break;
+      }
+      count += 1;
+    }
+    setBusy(false);
+    setAdded(count);
+  }
+
+  const sureWrong = answers.filter((a) => !a.correct && a.sure);
+  const rightCount = answers.filter((a) => a.correct).length;
+
+  if (phase === 'pick') {
+    return (
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
+        <h1 className="student-h1">Trap-hunt</h1>
+        <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
+        <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
+          {subjects.map((s) => (
+            <option key={s} value={s}>{s}</option>
+          ))}
+        </SelectField>
+        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        <div className="student-cta-group">
+          <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
+            Start {ROUND_SIZE} questions
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (phase === 'empty') {
+    return (
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
+        <h1 className="student-h1">Trap-hunt</h1>
+        <EmptyState
+          title={`No reviewed questions in ${subject} yet.`}
+          body="Try another subject. New questions appear here once they have been reviewed."
+          action={<Button variant="secondary" onClick={() => setPhase('pick')}>Pick another subject</Button>}
+        />
+      </div>
+    );
+  }
+
+  if (phase === 'summary') {
+    return (
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
+        <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
+        {sureWrong.length > 0 ? (
+          <p>
+            {sureWrong.length === 1 ? '1 sure-but-wrong:' : `${sureWrong.length} sure-but-wrong:`}{' '}
+            {sureWrong.map((a) => a.title).join(', ')}.
+          </p>
+        ) : (
+          <p className="student-muted">No sure-but-wrong answers this round.</p>
+        )}
+
+        {sureWrong.length > 0 && added === null ? (
+          <section className="student-section" aria-labelledby="add-traps">
+            <h2 id="add-traps" className="ui-heading">Add it to your traps?</h2>
+            <div className="student-chips">
+              {sureWrong.map((a) => (
+                <Chip
+                  key={a.conceptId}
+                  selected={chosenToAdd.includes(a.conceptId)}
+                  onClick={() =>
+                    setChosenToAdd((list) =>
+                      list.includes(a.conceptId) ? list.filter((id) => id !== a.conceptId) : [...list, a.conceptId],
+                    )
+                  }
+                >
+                  {a.title}
+                </Chip>
+              ))}
+            </div>
+            {error ? <p className="student-error" role="alert">{error}</p> : null}
+            <Button size="lg" className="student-cta" disabled={chosenToAdd.length === 0} loading={busy} onClick={() => void addToTraps()}>
+              Add to my traps
+            </Button>
+          </section>
+        ) : null}
+
+        {added !== null ? (
+          <p role="status" className="student-muted">
+            {added === 0 ? 'Nothing added.' : `Added ${added} ${added === 1 ? 'trap' : 'traps'} to your list.`}
+          </p>
+        ) : null}
+
+        <div className="student-cta-group">
+          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+          <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
+            Trap-hunt again
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const item = items[index];
+  if (!item) return null;
+
+  return (
+    <>
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt progress" done={index} total={items.length} />
+        <h1 className="student-h1">Trap-hunt</h1>
+        <div className="student-progress">
+          <div className="student-card-tags">
+            <p className="ui-caption student-muted">
+              Question {index + 1} of {items.length} · {subject}
+            </p>
+            <ReviewProvenance basis={item.reviewBasis} />
+          </div>
+        </div>
+        <QuestionView
+          stem={item.stem}
+          options={item.options}
+          selected={selected}
+          onSelect={(i) => {
+            if (!reveal) setSelected(i);
+          }}
+          askConfidence
+          confidence={confidence}
+          onConfidence={setConfidence}
+          reveal={reveal}
+        />
+        {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+      </div>
+      <div className="student-sticky">
+        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {reveal ? (
+          <Button size="lg" className="student-cta" onClick={advance}>
+            {index + 1 < items.length ? 'Next question' : 'See result'}
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="student-cta"
+            disabled={selected === null || confidence === null}
+            loading={busy}
+            onClick={() => void check()}
+          >
+            Check
+          </Button>
+        )}
+      </div>
+    </>
+  );
+}

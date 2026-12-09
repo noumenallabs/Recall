@@ -1,0 +1,57 @@
+
+## Source conflicts and possible key issues reported by Pass 3 agents (nothing changed)
+When two sources disagreed, the card leaves the point out. A clinician should settle these in the underlying items.
+- **W5I015 (OBG induction of labour):** the key is Bishop score 5, but the rationale adds up to 4. **Possible key error.**
+- **Peripartum cardiomyopathy:** the keyed rationale is inconsistent about enalapril.
+- **Myocarditis:** the sources disagree on NSAIDs (one says they worsen it; another key uses low-dose NSAIDs for myopericarditis).
+- **IPF exacerbation:** RS10-N and W5F300 disagree on steroid use.
+- **Corrected sodium:** W5F418 gives a factor of 1.6 vs 2.4 per 100 mg/dL. RE09-N and MR15-N give different alcohol-specific correction caps.
+- **Obstetrics:**
+  - Antenatal steroid upper limit: 34 vs 33+6 weeks.
+  - Postpartum COC start: 21 days vs 6 weeks.
+  - Ectopic discriminatory zone.
+  - CRL dating accuracy.
+  - Lichen sclerosus SCC risk.
+  - Magnesium reflex-loss levels (mEq/L vs mg/dL).
+  - Anti-D critical titre: 1:16 vs 1:32.
+  - Low-dose aspirin dose: 75 vs 81–150 mg.
+  - Plasma volume and red cell mass rise in pregnancy.
+- **Paediatrics and community medicine:**
+  - Kawasaki aneurysm rates.
+  - ROP screening cut-offs (W5I278 vs W5J278).
+  - Vitamin K dosing weight cut-off (1000 vs 1500 g).
+  - Rotavirus vaccine age limits (CDC vs India NIS).
+  - Vitamin A booster start age.
+  - OPV/JE vial discard time (4 h vs 6 h).
+- **Medicine:**
+  - COPD Group E threshold.
+  - CPPD age cut-off.
+  - Dengue defervescence day.
+  - Troponin duration.
+  - IgA deficiency frequency.
+  - Empyema pleural glucose threshold (60 vs 40 mg/dL).
+  - Acromegaly OGTT GH cut-off (<0.4 vs <1 ng/mL).
+  - ABPA itraconazole as monotherapy.
+- **Pharmacology:** high-dose aspirin threshold (>3 g vs >4 g).
+- **Forensic medicine:** putrefaction onset; time for rigor to pass off.
+- **ENT, dermatology and ophthalmology:**
+  - Retropharyngeal abscess X-ray thresholds.
+  - Pityriasis versicolor Wood's lamp colour.
+  - Pilocarpine timing in acute angle-closure glaucoma.
+- **Surgery and radiology:**
+  - Adult intussusception lead-point share.
+  - CT angiography phase (biphasic vs triphasic).
+- **Physiology:** sympathetic segment for erection (T11–L2 vs T12–L2).
+- **Microbiology:** paracoccidioidomycosis oestrogen block.
+
+## Concepts still too broad (split in a later spine pass)
+- **Bundles:**
+  - SUR-flail-chest ("Thoracic trauma (non-pneumothorax)")
+  - PAT-congenital-heart
+  - PAT-gn
+  - PAT-cirrhosis
+  - PAT-coeliac
+  - Benign breast disease
+  - MDD
+  - "Liver disease drugs"
+- **Title doesn't match content:** MED-acute-hepatitis-b is titled as chronic HBV.

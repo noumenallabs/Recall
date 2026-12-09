@@ -52,7 +52,7 @@ test('authorized local reviewer can read all drafts, including sources and propo
 
 test('private concept filter is usable across phone, tablet and desktop widths',async({page})=>{
  await page.goto('/?unit=CV01');
- await expect(page.getByRole('heading',{name:'Sign in to review'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
  await expect(page.getByRole('heading',{name:/pulmonary and systemic circuits/i})).toHaveCount(0);
  await page.getByLabel('Invited email').fill('lead@fixture.invalid');
  await page.getByRole('button',{name:'Send sign-in code'}).click();

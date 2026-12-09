@@ -1,0 +1,113 @@
+import Link from 'next/link';
+import {EmptyState, LinkButton, Tag} from '../ui';
+import type {Overview} from '../../lib/traps';
+import {formatDay, percent, plural} from './format';
+
+const TRAP_TABS = [
+  {id: 'open', label: 'Open'},
+  {id: 'cleared', label: 'Cleared'},
+  {id: 'gts', label: 'GTs'},
+] as const;
+type TrapTab = (typeof TRAP_TABS)[number]['id'];
+
+export function parseTab(value: string | undefined): TrapTab {
+  return TRAP_TABS.some((t) => t.id === value) ? (value as TrapTab) : 'open';
+}
+
+export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
+  return (
+    <div className="student-stack">
+      <h1 className="student-h1">Traps</h1>
+      <nav aria-label="Trap lists" className="student-tabs">
+        {TRAP_TABS.map((t) => (
+          <Link key={t.id} href={`/traps?tab=${t.id}`} className="student-tab" aria-current={tab === t.id ? 'page' : undefined}>
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+
+      {tab === 'open' ? <OpenList overview={overview} /> : null}
+      {tab === 'cleared' ? <ClearedList overview={overview} /> : null}
+      {tab === 'gts' ? <GtList overview={overview} /> : null}
+    </div>
+  );
+}
+
+function OpenList({overview}: {overview: Overview}) {
+  const open = overview.concepts.filter((c) => c.clearedAt === null);
+  if (open.length === 0) {
+    return (
+      <EmptyState
+        title="No open traps"
+        body="Log a GT to find the answers you got wrong without flagging them."
+        action={<LinkButton href="/log" variant="secondary">Log a GT</LinkButton>}
+      />
+    );
+  }
+  return (
+    <ul className="student-list">
+      {open.map((c) => (
+        <li key={c.conceptId} className="student-item">
+          <div className="student-item__main">
+            <p className="student-row__title">{c.title}</p>
+            <p className="ui-small student-muted">
+              {c.subject} · logged ×{c.timesLogged}
+            </p>
+          </div>
+          <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
+            {c.studyable ? 'Ready to study' : 'Being reviewed'}
+          </Tag>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ClearedList({overview}: {overview: Overview}) {
+  const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
+  if (cleared.length === 0) {
+    return <EmptyState title="Nothing cleared yet" body="A trap clears after you answer its card correctly and sure." />;
+  }
+  return (
+    <ul className="student-list">
+      {cleared.map((c) => (
+        <li key={c.conceptId} className="student-item">
+          <div className="student-item__main">
+            <p className="student-row__title">{c.title}</p>
+            <p className="ui-small student-muted">{c.subject}</p>
+          </div>
+          <span className="ui-small student-muted">Cleared {formatDay((c.clearedAt ?? '').slice(0, 10))}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function GtList({overview}: {overview: Overview}) {
+  if (overview.gts.length === 0) {
+    return (
+      <EmptyState
+        title="No GTs logged yet"
+        body="Log your last GT to start your traps."
+        action={<LinkButton href="/log" variant="secondary">Log a GT</LinkButton>}
+      />
+    );
+  }
+  return (
+    <ul className="student-list">
+      {overview.gts.map((g) => (
+        <li key={g.gtId}>
+          <Link href={`/receipt/${g.gtId}`} className="student-row">
+            <span className="student-row__main">
+              <span className="student-row__title">{g.name}</span>
+              <span className="ui-small student-muted">
+                {formatDay(g.takenOn)} · {g.rate === null ? 'No rate' : `${percent(g.rate)} wrong unflagged`}
+              </span>
+            </span>
+            <span className="ui-small ui-num">{plural(g.traps, 'trap', 'traps')}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

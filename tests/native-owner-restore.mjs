@@ -5,7 +5,7 @@ import {createServer} from 'node:net';
 import {mkdtemp, readdir, readFile, rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {PG} from './browser/native-tools.mjs';
+import {PG,ownDataDir} from './browser/native-tools.mjs';
 import {manage,ownerUrl} from '../ops/staging-owner.mjs';
 
 async function nextPort(){
@@ -17,6 +17,7 @@ async function nextPort(){
 }
 test('native disposable backup and restore: owner attestations and restricted runtime roles',async()=>{
  const data=await mkdtemp(join(tmpdir(),'recall-owner-drill-'));
+ await ownDataDir(data);
  const pgdata=join(data,'db');
  const archive=join(data,'fixture.backup');
  const port=await nextPort();

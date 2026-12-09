@@ -5,7 +5,7 @@ async function code(email:string){
  const d=await r.json() as {code:string|null};
  return d.code;
 }
-test('uninvited role cannot see the private queue',async({page})=>{
+test('a student cannot see the private review queue',async({page})=>{
  await page.goto('/');
  await expect(page.getByText('Synthetic staging item')).toHaveCount(0);
  await page.getByLabel('Invited email').fill('student@fixture.invalid');
@@ -13,7 +13,8 @@ test('uninvited role cannot see the private queue',async({page})=>{
  await expect.poll(()=>code('student@fixture.invalid')).toMatch(/^\d{6}$/);
  await page.getByLabel('Email code').fill((await code('student@fixture.invalid'))!);
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Reviewer access required'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Review desk'})).toHaveCount(0);
  await expect(page.getByText('Synthetic staging item')).toHaveCount(0);
 });
 test('invited reviewer signs in, submits a checked decision and signs out',async({page})=>{
@@ -44,7 +45,7 @@ test('invited reviewer signs in, submits a checked decision and signs out',async
  await page.reload();
  await expect(page.getByRole('heading',{name:'You’re caught up'})).toBeVisible();
  await page.getByRole('button',{name:'Sign out'}).click();
- await expect(page.getByRole('heading',{name:'Sign in to review'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
 });
 
 test('an uninvited address receives no email or access',async({page})=>{
@@ -86,6 +87,7 @@ test('only an invited verified medical lead sees read-only release readiness',as
  await page.screenshot({path:'staging-test-results/lead-readiness-mobile.png',fullPage:true});
  await page.getByRole('link',{name:'Review queue'}).click();
  await page.getByRole('button',{name:'Sign out'}).click();
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
  response=await page.goto('/readiness');
  expect(response?.status()).toBe(404);
 });

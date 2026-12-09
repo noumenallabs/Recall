@@ -1,10 +1,11 @@
 {
-  "name": "Recall — NEET PG & INI-CET",
+  "name": "Recall · Traps found",
   "short_name": "Recall",
-  "description": "Turn every mistake from any prep resource into durable clinical recall.",
-  "start_url": "/today",
+  "description": "Log the answers you got wrong without flagging them, and fix them in two minutes a day.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0D1117",
-  "theme_color": "#0F766E",
-  "icons": []
+  "background_color": "#F4F1EA",
+  "theme_color": "#F4F1EA",
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }

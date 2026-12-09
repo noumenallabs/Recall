@@ -1,0 +1,64 @@
+import 'server-only';
+import {asVerified,authConfig,errorCode} from './session';
+
+// Typed wrappers over the traps.* RPCs. Identity always comes from the server
+// session (asVerified sets request.jwt.claims); nothing here trusts the client.
+
+export type Role='student'|'reviewer'|'lead_reviewer'|'admin'|'agent_service'|null;
+export const SUBJECTS=['Anatomy','Physiology','Biochemistry','Pathology','Microbiology','Pharmacology','Forensic Medicine','Community Medicine','ENT','Ophthalmology','Medicine','Surgery','Obstetrics & Gynaecology','Pediatrics','Orthopaedics','Dermatology','Psychiatry','Anaesthesia','Radiology'] as const;
+export type Subject=typeof SUBJECTS[number];
+
+export type Receipt={gtId:string;name:string;platform:string;takenOn:string;traps:number;notListed:number;disputed:number;
+ bySubject:{subject:string;count:number}[];repeats:{conceptId:string;title:string;timesLogged:number}[];
+ rate:number|null;previousRate:number|null;tomorrow:number};
+export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
+export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
+export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string};mode:'practice'|'retest';
+ itemId:string;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+export type Graded={correct:boolean;answerIndex:number;options:{text:string;rationale:string}[];cleared:boolean;conceptId:string};
+export type HuntItem={itemId:string;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
+
+/** Whether private runtime configuration exists at all. */
+export const configured=()=>Boolean(authConfig());
+
+async function rpc<T>(sql:string,args:unknown[]=[]):Promise<T|null>{
+ return asVerified(async c=>{
+  const {rows}=await c.query(sql,args);
+  return (rows[0]?.r??null) as T;
+ });
+}
+
+export async function myRole():Promise<Role|undefined>{
+ // undefined = signed out; null = signed in but not a member.
+ const r=await asVerified(async c=>({role:((await c.query('select traps.whoami() as r')).rows[0]?.r??null) as Role}));
+ return r===null?undefined:r.role;
+}
+export const overview=()=>rpc<Overview>('select traps.overview() as r');
+export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
+export const nextCard=()=>rpc<StudyCard|null>('select traps.next_card() as r');
+export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
+export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
+export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
+
+export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
+ return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged]);
+}
+export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean}){
+ return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed]);
+}
+export const removeEntry=(id:string)=>rpc<null>('select traps.remove_entry($1::uuid) as r',[id]);
+export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:'practice'|'retest'|'hunt'}){
+ return rpc<Graded>('select traps.answer($1::uuid,$2,$3,$4) as r',[input.itemId,input.chosen,input.confidence,input.mode]);
+}
+export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
+export const deleteMyData=()=>rpc<null>('select traps.delete_my_data() as r');
+
+export {errorCode};
+
+/** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
+export async function requireStudent(){
+ const {redirect}=await import('next/navigation');
+ if(await myRole().catch(()=>undefined)!=='student')redirect('/');
+}

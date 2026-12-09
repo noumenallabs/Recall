@@ -15,6 +15,7 @@ jobs:
       - run: npm run test:e2e
       - run: sudo apt-get update && sudo apt-get install -y postgresql
       - run: npm run test:e2e:staging
+      - run: npm run test:e2e:traps
       - run: npm run test:e2e:lab
       - run: npm run test:draft-native
       - run: npm run test:e2e:draft
