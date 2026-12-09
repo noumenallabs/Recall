@@ -54,15 +54,56 @@ test('normalise strips diacritics, punctuation and case', () => {
   assert.equal(normalise('  Café-Au   LAIT! '), 'cafe au lait');
 });
 
-test('1,000 searches complete in under 500 ms', () => {
-  const queries = ['wenck', 'pheo', 'hco3', 'cardiac arrest', 'pheochromocytma', 'ana', 'cpr', 'left lat', 'dka', 'x'];
-  const run = () => {
+// Performance guard. An absolute millisecond budget alone flaked on shared GitHub
+// Actions runners (best-of-3 still hit 526-554 ms against 500 ms): those machines
+// are ~2.5x slower than a dev machine and their speed varies with neighbours.
+// So the budget is relative: the same 1,000 queries are also run through a naive
+// linear scan (String#includes over every concept, no precomputation, nothing
+// from lib/concept-search.ts) on the same machine, interleaved with the search
+// runs so both see the same load, and the best search time is compared with the
+// best scan time.
+const SEARCH_QUERIES = ['wenck', 'pheo', 'hco3', 'cardiac arrest', 'pheochromocytma', 'ana', 'cpr', 'left lat', 'dka', 'x'];
+// Measured ratio (Node 22, Dec 2026): 2.29-2.38 idle, 2.26-2.50 with the CPU
+// oversubscribed 2x by busy loops, while absolute times doubled. 3.5 leaves ~1.4x
+// headroom over the worst observed ratio, so slowdowns of about 1.5x or more fail.
+// Checked with deliberate regressions: running every search twice gave 4.5 (and
+// 419 ms, which the old 500 ms budget would have passed); dropping the substring
+// pre-check in scoreToken gave 7.9. A 1.3x slowdown (ratio ~3.0) passes.
+// If search gets genuinely faster or slower by design, re-measure and update.
+const MAX_SEARCH_TO_SCAN_RATIO = 3.5;
+// Absolute budget, checked only off CI (GitHub Actions sets CI=true): ~0.5 ms per
+// keystroke search on a developer machine, where this runs at ~215 ms.
+const LOCAL_BUDGET_MS = 500;
+
+test('1,000 searches stay within budget relative to a naive scan on the same machine', () => {
+  const timeSearch = () => {
     const start = performance.now();
-    for (let i = 0; i < 1000; i++) searchConcepts(index, queries[i % queries.length]);
+    for (let i = 0; i < 1000; i++) searchConcepts(index, SEARCH_QUERIES[i % SEARCH_QUERIES.length]);
     return performance.now() - start;
   };
-  run(); // warm-up, so JIT compilation is not timed
-  // Best of three: other test files run in parallel, and one busy slice should not fail the budget.
-  const elapsed = Math.min(run(), run(), run());
-  assert.ok(elapsed < 500, `took ${elapsed.toFixed(1)} ms`);
+  const haystacks = index.map((c) => [c.t, ...c.a].join(' ').toLowerCase());
+  let sink = 0;
+  const timeScan = () => {
+    const start = performance.now();
+    for (let i = 0; i < 1000; i++) {
+      const q = SEARCH_QUERIES[i % SEARCH_QUERIES.length];
+      for (let j = 0; j < haystacks.length; j++) if (haystacks[j].includes(q)) sink++;
+    }
+    return performance.now() - start;
+  };
+  timeSearch(); // warm-up, so JIT compilation is not timed
+  timeScan();
+  // Best of five, interleaved: other test files run in parallel, and the minimum of
+  // each is the run least disturbed by them.
+  let search = Infinity;
+  let scan = Infinity;
+  for (let r = 0; r < 5; r++) {
+    search = Math.min(search, timeSearch());
+    scan = Math.min(scan, timeScan());
+  }
+  assert.ok(sink > 0);
+  const ratio = search / scan;
+  const detail = `search ${search.toFixed(1)} ms, naive scan ${scan.toFixed(1)} ms, ratio ${ratio.toFixed(2)}`;
+  assert.ok(ratio < MAX_SEARCH_TO_SCAN_RATIO, `search is too slow relative to the naive scan (max ${MAX_SEARCH_TO_SCAN_RATIO}): ${detail}`);
+  if (!process.env.CI) assert.ok(search < LOCAL_BUDGET_MS, `took over ${LOCAL_BUDGET_MS} ms: ${detail}`);
 });
