@@ -208,3 +208,40 @@ Use the `invite-batch` command from step 4 with `student` rows. Students need no
 - **Quarantine cannot be undone.** No function in this repo clears it, and a quarantined item cannot be drafted again. Restoring one needs an owner-approved schema change. Decide before you quarantine.
 - **Stop everything.** The owner runs `delete from gate.active_release;`. Students then see no released items, and `traps.published_items()` returns nothing. This was checked in the rehearsal.
 - **Restore a release.** Run step 6c again. The tool releases the currently eligible set, so anything quarantined, retired or no longer approved drops out rather than failing the release. The dry run lists the dropped count before you confirm. To compare with the previous set, query `gate.release_items` as the owner.
+
+## 11. AI review
+
+An AI reviewer checks the drafted items before a human does. The runner is `ops/ai-review.mjs`. Each AI reviewer is one member with one model. An AI approval counts toward release only when the approving models come from enough different families: two for ordinary items, three for tier A. Any AI rejection blocks the version.
+
+**Create the AI reviewers.** As the owner, insert one member per model. Generate each user ID fresh, for example with `select gen_random_uuid();`. The model must be one of the canonical ids in `gate.ai_models`.
+
+```sql
+insert into gate.members (user_id, role, model, credential_verified_at)
+values ('<fresh-uuid>', 'ai_reviewer', 'claude-opus-5-5', now());
+insert into gate.members (user_id, role, model, credential_verified_at)
+values ('<fresh-uuid>', 'ai_reviewer', 'claude-sonnet-5-5', now());
+```
+
+Only one AI reviewer may exist per model. Give each AI reviewer a row in `recall_auth."user"` as well. The disable check reads that row, so a reviewer without one cannot be cut off by setting `disabledAt`.
+
+**Tier A needs a third family.** Before tier A items are reviewed, add a member for `claude-haiku-5-5` or `claude-fable-5-2` the same way. Without a third family, tier A items stay in review.
+
+**Credentials.** The runner connects as the owner and sets the role `recall_ai_reviewer` for its own work. The Anthropic key goes in the runner's environment as `ANTHROPIC_API_KEY`, or in an `ant auth login` profile. Never put the key on the command line or in a file in the repository. The runner's logs carry identifiers and reasons only, never question or note text.
+
+**Run it.** The model comes from `gate.members`, never from the command line. A response from any other model is not used.
+
+```sh
+npm run ai:review -- --reviewer <ai-reviewer-uuid> --dry-run
+npm run ai:review -- --reviewer <ai-reviewer-uuid> --mode batch
+npm run ai:review -- --reviewer <ai-reviewer-uuid> --resume <batch-id>
+```
+
+- `--dry-run` sends nothing and submits nothing. It prints the item count, the number of calls, and the first prompt, so check that no answer or explanation appears in the blind prompt.
+- `--mode batch` is the default. The runner prints the batch id on stdout and waits for the batch to end. If the process stops, rerun with `--resume <batch-id>` to collect the results. A batch made by another reviewer is never submitted.
+- `--mode sync --concurrency 4` sends one request at a time per item, for a small run.
+- The run exits non-zero when every fetched item was skipped. Skips are listed on stderr with an id and a reason.
+- Authentication, permission and not-found errors stop the run. So does a bad request on the first call, which means the request shape is wrong. Rate limits and server errors skip the item.
+
+**Rejections.** An AI reject blocks the version. The item stays out of release until a verified admin or lead redrafts it with `study_api.revise_rejected(<item-uuid>, <current-version-uuid>, '<corrected body as json>'::jsonb, '<reason>')`. The redraft goes back into review, and the AI reviewers review it again.
+
+**Attest and release.** Once the AI and human reviews are complete, follow section 6. Attest rights, then release. A verified admin may run `ops/lead-release.mjs` in place of a lead.

@@ -6,8 +6,9 @@
 //   question: call 1 "blind" sees only the stem and options, and answers. Call 2 "verify" sees the
 //             keyed answer and its rationale and checks them.
 //   note:     one "verify" call checks the card's core and trap statements.
-// Decision: question approve iff blind answer = keyed answer, well_formed, key_correct and
-// rationale_correct; note approve iff factually_correct and trap_correct. Anything else rejects.
+// Decision: question approve iff blind answer = keyed answer, well_formed, key_correct,
+// rationale_correct and explanations_correct; note approve iff factually_correct and trap_correct.
+// Anything else rejects. A response from a model other than the member's own is never used.
 // The submission goes through study_api.submit_ai_review, which enforces the gate rules.
 //
 // Usage:
@@ -21,6 +22,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import pg from 'pg';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ownerUrl} from './staging-owner.mjs';
@@ -28,13 +30,38 @@ import {ownerUrl} from './staging-owner.mjs';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MODES = ['sync', 'batch'];
 const AGENT_ROLE = 'recall_ai_reviewer'; // Constant. The reviewer RPCs are granted to this role only.
-const MAX_TOKENS = 4096;
+const MAX_TOKENS = 16000; // Adaptive thinking at effort high shares this budget with the answer.
 const SUMMARY_MAX = 3500;
 const ISSUES_MAX = 1000;
 const LIMIT_MAX = 500;
 const CONCURRENCY_MAX = 16;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const SKIP_REASONS = ['refusal', 'max_tokens', 'error', 'stale'];
+const SKIP_REASONS = ['refusal', 'max_tokens', 'error', 'stale', 'model_mismatch', 'wrong_reviewer'];
+const SUFFIXES = ['blind', 'verify'];
+
+// The Batches API accepts custom_id only from this set, 1 to 64 characters. The id is
+// `${versionId}_${tag}_${suffix}`: a uuid (hex and '-'), an 8-hex reviewer tag, and blind or verify.
+export const CUSTOM_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+
+// Ties a batch result to the reviewer and model that made the request, so --resume cannot mix reviewers.
+export const reviewerTag = (reviewer, model) => createHash('sha256').update(`${reviewer}|${model}`).digest('hex').slice(0, 8);
+
+export function customIdFor(versionId, tag, suffix) {
+ const id = `${versionId}_${tag}_${suffix}`;
+ if (!CUSTOM_ID_RE.test(id) || !SUFFIXES.includes(suffix)) throw fail(`internal: custom_id does not match the Batches API rule: ${id.slice(0, 12)}...`);
+ return id;
+}
+
+// Splits from the right: the suffix, then the tag, and the rest is the version id.
+export function parseCustomId(id) {
+ if (typeof id !== 'string' || !CUSTOM_ID_RE.test(id)) return null;
+ const parts = id.split('_');
+ const suffix = parts.pop();
+ const tag = parts.pop();
+ const versionId = parts.join('_');
+ if (!SUFFIXES.includes(suffix) || !/^[0-9a-f]{8}$/.test(tag ?? '') || !UUID_RE.test(versionId)) return null;
+ return {versionId, tag, suffix};
+}
 
 export const SYSTEM_BLIND = [
  'You are an exam-question reviewer for NEET PG, the Indian postgraduate medical entrance exam.',
@@ -46,9 +73,11 @@ export const SYSTEM_BLIND = [
 
 export const SYSTEM_VERIFY_QUESTION = [
  'You are an exam-question reviewer for NEET PG.',
- 'You will see a multiple-choice question, its options, the keyed answer and the rationale for it.',
- 'Check that the keyed answer is the single best option, and that the rationale is medically correct and',
- 'supports the key. Briefly describe any problem in issues; leave issues empty if there is none.',
+ 'You will see a multiple-choice question as the student sees it after answering: its title, stem, every option',
+ 'with the explanation shown for that option, and the keyed answer.',
+ 'Check that the keyed answer is the single best option, that the rationale for the key is medically correct and',
+ 'supports the key, that every option explanation is accurate for its own option, and that the title does not',
+ 'mislead. Briefly describe any problem in issues; leave issues empty if there is none.',
  'Reply only with the JSON object requested.',
 ].join(' ');
 
@@ -70,8 +99,13 @@ export const SCHEMAS = {
  },
  questionVerify: {
   type: 'object',
-  properties: {key_correct: {type: 'boolean'}, rationale_correct: {type: 'boolean'}, issues: ISSUES},
-  required: ['key_correct', 'rationale_correct', 'issues'],
+  properties: {
+   key_correct: {type: 'boolean'},
+   rationale_correct: {type: 'boolean'},
+   explanations_correct: {type: 'boolean'},
+   issues: ISSUES,
+  },
+  required: ['key_correct', 'rationale_correct', 'explanations_correct', 'issues'],
   additionalProperties: false,
  },
  noteVerify: {
@@ -109,23 +143,25 @@ export function buildBlindPrompt(body) {
  };
 }
 
-// Verify prompt. A question shows the keyed answer and its rationale; a note shows its card.
+// Verify prompt. Covers every field the student sees after answering a question: the title (when the
+// body has one), the stem, each option text with its own explanation, the keyed letter, and the overall
+// rationale (when the body has one). A note shows its title, core and trap, the only text a card displays.
 export function buildVerifyPrompt(body, kind = isQuestion(body) ? 'question' : 'note') {
  if (kind === 'question') {
   const key = body.answerIndex;
-  const rationale = typeof body.rationale === 'string' && body.rationale.trim()
-   ? body.rationale
-   : String(optionsOf(body)[key]?.rationale ?? '');
-  const lines = [
-   'Question stem:', String(body.stem ?? ''), '',
-   'Options:', renderOptions(body), '',
-   `Keyed answer: ${letter(key)} (index ${key}).`, '',
-   'Rationale for the keyed answer:', rationale.trim() || '(none supplied)',
-  ];
+  const overall = typeof body.rationale === 'string' ? body.rationale.trim() : '';
+  const lines = [];
+  if (typeof body.title === 'string' && body.title.trim()) lines.push(`Title: ${body.title.trim()}`, '');
+  lines.push('Question stem:', String(body.stem ?? ''), '', 'Options, each with the explanation shown for it:');
+  optionsOf(body).forEach((o, i) => {
+   lines.push(`${letter(i)}. ${String(o?.text ?? '')}`, `   Explanation: ${String(o?.rationale ?? '').trim() || '(none supplied)'}`);
+  });
+  lines.push('', `Keyed answer: ${letter(key)} (index ${key}).`);
+  if (overall) lines.push('', 'Overall rationale:', overall);
   if (typeof body.core === 'string' && typeof body.trap === 'string') {
    lines.push('', 'Concept card core:', body.core, 'Concept card trap:', body.trap);
   }
-  lines.push('', 'Reply with key_correct, rationale_correct, and issues.');
+  lines.push('', 'Reply with key_correct, rationale_correct, explanations_correct, and issues.');
   return {system: SYSTEM_VERIFY_QUESTION, text: lines.join('\n')};
  }
  return {
@@ -175,9 +211,18 @@ function hasExactly(value, schema) {
  });
 }
 
+// The response must come from the member's own model: exactly that id, or a dated snapshot of it
+// (`${model}-...`). Without a member model nothing matches, so the response is not trusted.
+export function modelMatches(responseModel, memberModel) {
+ if (!memberModel || typeof responseModel !== 'string') return false;
+ // Exact id, or a dated snapshot of it (claude-opus-5-5-20261001). Nothing else counts as the same model.
+ return responseModel === memberModel || new RegExp(`^${memberModel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-\\d{8}$`).test(responseModel);
+}
+
 // Parses one response. Refusal and max_tokens are reported as skips, never as reviews.
-export function parseMessage(message, schema) {
+export function parseMessage(message, schema, memberModel) {
  if (!message) return {ok: false, reason: 'error'};
+ if (!modelMatches(message.model, memberModel)) return {ok: false, reason: 'model_mismatch'};
  if (message.stop_reason === 'refusal') return {ok: false, reason: 'refusal'};
  if (message.stop_reason === 'max_tokens') return {ok: false, reason: 'max_tokens'};
  const block = (message.content ?? []).find(b => b.type === 'text');
@@ -195,7 +240,7 @@ export function parseMessage(message, schema) {
 export function decide(kind, body, blind, verify) {
  if (kind === 'question') {
   const ok = !!blind && blind.answer_index === body.answerIndex && blind.well_formed === true
-   && verify.key_correct === true && verify.rationale_correct === true;
+   && verify.key_correct === true && verify.rationale_correct === true && verify.explanations_correct === true;
   return ok ? 'approve' : 'reject';
  }
  return verify.factually_correct === true && verify.trap_correct === true ? 'approve' : 'reject';
@@ -212,7 +257,7 @@ export function summarise({model, kind, body, blind, verify, decision}) {
  if (kind === 'question') {
   lines.push(
    `blind answer: ${letter(blind.answer_index)} (index ${blind.answer_index}); keyed answer: ${letter(body.answerIndex)} (index ${body.answerIndex})`,
-   `well_formed: ${blind.well_formed}; key_correct: ${verify.key_correct}; rationale_correct: ${verify.rationale_correct}`,
+   `well_formed: ${blind.well_formed}; key_correct: ${verify.key_correct}; rationale_correct: ${verify.rationale_correct}; explanations_correct: ${verify.explanations_correct}`,
    `blind issues: ${clip(blind.issues)}`,
    `verify issues: ${clip(verify.issues)}`,
   );
@@ -309,25 +354,62 @@ function errorReason(err) {
  return 'unexpected error';
 }
 
-async function syncOutcome(client, params, schema) {
+// Errors that affect every request in the run: a bad key, a key without access, or a bad model or batch id.
+// They stop the run. Returns the message to show, or null for any other error.
+export function fatalMessage(err) {
+ if (err instanceof Anthropic.AuthenticationError) return 'The Anthropic client is not authenticated: set ANTHROPIC_API_KEY or sign in with `ant auth login`.';
+ if (err instanceof Anthropic.PermissionDeniedError) return 'The Anthropic key is not permitted to make this request. Check the key and its access to the reviewer model.';
+ if (err instanceof Anthropic.NotFoundError) return 'Anthropic reported not found: check the reviewer model id in gate.members, or the batch id for --resume.';
+ return null;
+}
+
+// state: {dispatched, stopped}. dispatched counts requests sent in this run. stopped is set by a fatal error.
+async function syncOutcome(client, params, schema, state) {
+ const isFirst = state.dispatched === 0;
+ state.dispatched += 1;
  try {
-  return parseMessage(await client.messages.create(params), schema);
+  return parseMessage(await client.messages.create(params), schema, params.model);
  } catch (err) {
-  // Missing or rejected credentials affect every item, so they stop the run rather than skip items.
-  if (err instanceof Anthropic.AuthenticationError) throw fail('The Anthropic client is not authenticated: set ANTHROPIC_API_KEY or sign in with `ant auth login`.');
+  const fatal = fatalMessage(err);
+  if (fatal) {
+   state.stopped = true;
+   throw fail(fatal);
+  }
+  // A 400 on the first request means the request shape is wrong, which every item would share.
+  if (err instanceof Anthropic.BadRequestError && isFirst) {
+   state.stopped = true;
+   throw fail(`Anthropic rejected the first request as malformed (400). The request shape is wrong; the run stopped and submitted nothing further.`);
+  }
   return {ok: false, reason: 'error', detail: errorReason(err)};
  }
 }
 
-async function mapLimit(items, limit, fn) {
+// Batch endpoint calls: fatal errors and a malformed batch stop the run with a clear message.
+async function batchCall(fn) {
+ try {
+  return await fn();
+ } catch (err) {
+  const fatal = fatalMessage(err);
+  if (fatal) throw fail(fatal);
+  if (err instanceof Anthropic.BadRequestError) throw fail('Anthropic rejected the batch request (400). Nothing further was submitted.');
+  throw err;
+ }
+}
+
+async function mapLimit(items, limit, state, fn) {
  let next = 0;
  const workers = Array.from({length: Math.min(limit, items.length)}, async () => {
-  while (next < items.length) {
+  while (next < items.length && !state.stopped) {
    const i = next++;
    await fn(items[i], i);
   }
  });
  await Promise.all(workers);
+}
+
+// True when the run fetched items and none of them was approved or rejected. The CLI exits non-zero then.
+export function allItemsSkipped(summary) {
+ return summary.fetched > 0 && summary.approved + summary.rejected === 0;
 }
 
 function validate({reviewer, limit, mode, concurrency, resume}) {
@@ -392,11 +474,13 @@ export async function runReview({
   });
  };
 
+ const state = {dispatched: 0, stopped: false};
+
  if (mode === 'sync') {
-  await mapLimit(rows, concurrency, async row => {
+  await mapLimit(rows, concurrency, state, async row => {
    const parsed = {};
    for (const req of requestsFor(model, row.kind, row.body)) {
-    parsed[req.suffix] = await syncOutcome(anthropic, req.params, req.schema);
+    parsed[req.suffix] = await syncOutcome(anthropic, req.params, req.schema, state);
     if (!parsed[req.suffix].ok) break;
    }
    await finish(row, parsed);
@@ -404,37 +488,53 @@ export async function runReview({
   return summary;
  }
 
+ // Batch custom_ids carry this reviewer's tag, so a batch made by another reviewer or model is never submitted.
+ const tag = reviewerTag(reviewer, model);
  let batchId = resume;
  const requests = rows.flatMap(row => requestsFor(model, row.kind, row.body)
-  .map(req => ({custom_id: `${row.version_id}:${req.suffix}`, params: req.params})));
+  .map(req => ({custom_id: customIdFor(row.version_id, tag, req.suffix), params: req.params})));
  if (!batchId) {
   if (requests.length === 0) return summary;
-  const batch = await anthropic.messages.batches.create({requests});
+  for (const r of requests) if (!CUSTOM_ID_RE.test(r.custom_id)) throw fail('internal: a custom_id failed the Batches API rule.');
+  const batch = await batchCall(() => anthropic.messages.batches.create({requests}));
   batchId = batch.id;
  }
  onBatch(batchId);
 
  for (;;) {
-  const batch = await anthropic.messages.batches.retrieve(batchId);
+  const batch = await batchCall(() => anthropic.messages.batches.retrieve(batchId));
   if (batch.processing_status === 'ended') break;
   await sleep(pollIntervalMs);
  }
 
+ // Only results carrying this reviewer's tag are kept. Anything else is counted and never submitted.
+ const known = new Set(rows.map(r => r.version_id));
  const results = new Map();
- for await (const entry of await anthropic.messages.batches.results(batchId)) {
+ const staleVersions = new Set();
+ for await (const entry of await batchCall(() => anthropic.messages.batches.results(batchId))) {
+  const id = parseCustomId(entry.custom_id);
+  if (!id) {
+   summary.skipped.error += 1;
+   continue;
+  }
+  if (id.tag !== tag) {
+   summary.skipped.wrong_reviewer += 1;
+   continue;
+  }
+  // Results for versions that left the queue (e.g. reviewed in an earlier run) are stale.
+  if (!known.has(id.versionId)) {
+   staleVersions.add(id.versionId);
+   continue;
+  }
   results.set(entry.custom_id, entry.result);
  }
-
- // Results for versions that left the queue (e.g. reviewed in an earlier run) are stale.
- const known = new Set(rows.map(r => r.version_id));
- const staleVersions = new Set([...results.keys()].map(k => k.split(':')[0]).filter(v => !known.has(v)));
  summary.skipped.stale += staleVersions.size;
 
  for (const row of rows) {
   const parsed = {};
   for (const req of requestsFor(model, row.kind, row.body)) {
-   const result = results.get(`${row.version_id}:${req.suffix}`);
-   parsed[req.suffix] = parseMessage(result?.type === 'succeeded' ? result.message : null, req.schema);
+   const result = results.get(customIdFor(row.version_id, tag, req.suffix));
+   parsed[req.suffix] = parseMessage(result?.type === 'succeeded' ? result.message : null, req.schema, model);
   }
   await finish(row, parsed);
  }
@@ -463,7 +563,8 @@ export function parseArgs(argv) {
   else if (a === '--dry-run') opts.dryRun = true;
   else throw fail(`unknown argument: ${a}`);
  }
- if (!opts.db) throw fail('--db is required (owner connection URL).');
+ opts.db ??= process.env.STAGING_OWNER_DATABASE_URL;
+ if (!opts.db) throw fail('Set STAGING_OWNER_DATABASE_URL (owner connection URL), or pass --db.');
  if (opts.resume !== null && !/^[A-Za-z0-9_-]{1,128}$/.test(opts.resume)) throw fail('--resume must be a batch id.');
  validate({reviewer: opts.reviewer, limit: opts.limit, mode: opts.mode, concurrency: opts.concurrency, resume: opts.resume});
  return opts;
@@ -497,6 +598,10 @@ export async function main(argv = process.argv.slice(2)) {
    console.log(`first call user content:\n${summary.preview.user}`);
   }
   console.log(JSON.stringify(summary));
+  if (!summary.dryRun && allItemsSkipped(summary)) {
+   console.error(`AI review: all ${summary.fetched} fetched items were skipped; see the skip lines above.`);
+   process.exitCode = 1;
+  }
   return summary;
  } finally {
   await db.end();

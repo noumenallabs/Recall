@@ -447,3 +447,26 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   assert.deepEqual(await statusOf('H-5'), {status: 'approved', basis: 'ai'});
  });
 });
+
+test('AI review queue: a disabled AI reviewer is refused (42501); re-enabled, the queue works again', async t => {
+ const db = new PGlite(); t.after(() => db.close());
+ await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+ for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
+  await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+ }
+ const reviewer = crypto.randomUUID();
+ await db.query('insert into recall_auth."user" (id, name, email) values ($1, $2, $3)', [reviewer, 'ai', `${reviewer}@example.test`]);
+ await db.query(
+  "insert into gate.members (user_id, role, model, credential_verified_at) values ($1, 'ai_reviewer', 'claude-opus-5-5', now())",
+  [reviewer]);
+ const queue = () => db.transaction(async tx => {
+  await tx.exec('set local role recall_ai_reviewer');
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: reviewer})]);
+  return tx.query('select * from study_api.ai_review_queue($1)', [10]);
+ });
+ assert.equal((await queue()).rows.length, 0);
+ await db.query('update recall_auth."user" set "disabledAt" = now() where id = $1', [reviewer]);
+ await assert.rejects(queue(), DENIED);
+ await db.query('update recall_auth."user" set "disabledAt" = null where id = $1', [reviewer]);
+ assert.equal((await queue()).rows.length, 0);
+});
