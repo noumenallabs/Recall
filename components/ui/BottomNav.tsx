@@ -11,6 +11,13 @@ export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: Lucide
   {href: '/traps', label: 'Traps', icon: ListChecks},
 ];
 
+/** Study and trap-hunt sessions are focus mode: the navigation hides so the session has one job. */
+const FOCUS_PATHS = ['/study', '/hunt'];
+
+export function isFocusPath(pathname: string): boolean {
+  return FOCUS_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
 export function isActivePath(current: string, href: string): boolean {
   if (href === '/') return current === '/';
   return current === href || current.startsWith(`${href}/`);
@@ -29,6 +36,7 @@ export type BottomNavProps = {
 export function BottomNav({activePath, inline = false, label = 'Primary', className}: BottomNavProps) {
   const pathname = usePathname();
   const current = activePath ?? pathname ?? '/';
+  if (activePath === undefined && isFocusPath(current)) return null;
   return (
     <nav aria-label={label} className={cx('ui-nav', inline && 'ui-nav--inline', className)}>
       <ul className="ui-nav__list">
@@ -52,6 +60,7 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
 export function TopNav({activePath, inline = false, label = 'Primary', className}: {activePath?: string; inline?: boolean; label?: string; className?: string}) {
   const pathname = usePathname();
   const current = activePath ?? pathname ?? '/';
+  if (activePath === undefined && isFocusPath(current)) return null;
   return (
     <nav aria-label={label} className={cx('ui-topnav', inline && 'ui-topnav--inline', className)}>
       {NAV_ITEMS.map(({href, label, icon: Icon}) => (

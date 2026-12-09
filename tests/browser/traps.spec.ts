@@ -33,22 +33,22 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await page.getByLabel('Flagged for review (optional)').fill('20');
  await page.getByRole('button',{name:'Start logging traps'}).click();
  await page.getByLabel('Concept').fill('wenck');
- await page.getByRole('button',{name:/Wenckebach \(Mobitz I\)/}).click();
+ await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
- await expect(page.getByText('Not saved — retry')).toHaveCount(0);
+ await expect(page.getByText('Not saved.')).toHaveCount(0);
  await axe(page);
  await page.getByRole('button',{name:'Done'}).click();
 
  // Receipt: 1 of 80 unflagged answers was wrong = 1.3%.
  await expect(page.getByRole('heading',{name:/1 trap found/})).toBeVisible();
- await expect(page.getByText(/wrong\s*1%/)).toBeVisible();
+ await expect(page.getByText(/1%\s*wrong when you didn’t flag/)).toBeVisible();
  await axe(page);
  await page.getByRole('link',{name:'Back to today'}).click();
 
  // Study: card first, then the question; grading happens on the server.
  await page.getByRole('link',{name:/Start today’s cards \(1\)/}).click();
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
- await page.getByRole('button',{name:'I’ve read it — test me'}).click();
+ await page.getByRole('button',{name:'I’ve read it. Test me'}).click();
  await expect(page.getByText(/Fixture stem \d/)).toBeVisible();
  const html=await page.content();
  expect(html).not.toContain('answerIndex');

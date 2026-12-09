@@ -44,7 +44,7 @@ The single most important number on a screen (the "wrong when unflagged" rate on
 | `--accent-ink` | `#FFFFFF` | |
 | `--focus` | `#14171A` | 2px ring + 2px offset |
 | `--trap` | `#C2410C` | red pen; AA on white for 16px bold+ |
-| `--trap-soft` | `#FBE9DF` | |
+| `--trap-soft` | `#FDF0E8` | |
 | `--ok` | `#1F6B45` | |
 | `--ok-soft` | `#E1EFE7` | |
 

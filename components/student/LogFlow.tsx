@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useState} from 'react';
-import type {FormEvent} from 'react';
+import type {FormEvent, KeyboardEvent} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
@@ -89,6 +89,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
   const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
   const [showNotListed, setShowNotListed] = useState(false);
@@ -109,6 +110,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     [index, query],
   );
   const noMatch = query.trim().length >= 2 && (indexFailed || (index !== null && results.length === 0));
+  const listOpen = results.length > 0;
+  const activeIndex = listOpen ? Math.min(active, results.length - 1) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
@@ -203,6 +206,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     setEntries((list) => [...list, entry]);
     setNotice(null);
     setQuery('');
+    setActive(0);
     setQuestionNo('');
     setKeyDisputed(false);
     setShowNotListed(false);
@@ -210,6 +214,21 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     document.getElementById('concept-search')?.focus();
     navigator.vibrate?.(10);
     void save(entry.key, gtId, entry);
+  }
+
+  // Combobox keys: arrows move the active result, Enter adds it (or the top result when none is active).
+  function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (!listOpen) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      setActive((i) => (i + 1) % results.length);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      setActive((i) => (i - 1 + results.length) % results.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      addConcept(results[activeIndex] ?? results[0]);
+    }
   }
 
   function addConcept(concept: ConceptEntry) {
@@ -260,9 +279,11 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
 
   const unsaved = entries.filter((e) => e.status === 'failed').length;
   const savingNow = entries.some((e) => e.status === 'saving');
+  const lastEntry = entries[entries.length - 1];
   const moreSummary = [questionNo.trim() ? `question ${questionNo.trim()}` : null, keyDisputed ? 'key looks wrong' : null]
     .filter(Boolean)
     .join(', ');
+  const moreLabel = moreSummary ? `Question no. and key flag: ${moreSummary}` : 'Question no. and key flag';
 
   if (step === 'details') {
     return (
@@ -340,44 +361,42 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
         <TextField
           id="concept-search"
           label="Concept"
+          role="combobox"
+          aria-expanded={listOpen}
+          aria-controls={listOpen ? 'concept-results' : undefined}
+          aria-autocomplete="list"
+          aria-activedescendant={activeIndex >= 0 ? `concept-option-${activeIndex}` : undefined}
           inputMode="search"
           autoComplete="off"
           autoFocus
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setActive(0);
+          }}
+          onKeyDown={onSearchKeyDown}
           hint={indexFailed ? 'The concept list did not load. Refresh to search it.' : undefined}
         />
 
-        <details className="student-more">
-          <summary>More{moreSummary ? `: ${moreSummary}` : ''}</summary>
-          <div className="student-more__body">
-            <TextField
-              label="Question no."
-              maxLength={12}
-              autoComplete="off"
-              value={questionNo}
-              onChange={(e) => setQuestionNo(e.target.value)}
-              hint="Applies to the next trap you add."
-            />
-            <div>
-              <Chip selected={keyDisputed} onClick={() => setKeyDisputed((v) => !v)}>
-                Key looks wrong
-              </Chip>
-              <p className="ui-small student-muted student-more__hint">
-                Held out until a clinician checks the answer key.
-              </p>
-            </div>
-          </div>
-        </details>
+        <p className="ui-small student-muted student-count" role="status">
+          {entries.length === 0 ? 'No traps added yet.' : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
+        </p>
 
-        {query.trim().length >= 2 && results.length > 0 ? (
-          <ul className="student-results" aria-label="Matching concepts">
-            {results.map((c) => (
-              <li key={c.id}>
-                <button type="button" className="student-result" onClick={() => addConcept(c)}>
-                  <span className="student-result__title">{c.t}</span>
-                  <Tag>{c.s}</Tag>
-                </button>
+        {listOpen ? (
+          <ul id="concept-results" role="listbox" aria-label="Search results" className="student-results">
+            {results.map((c, i) => (
+              <li
+                key={c.id}
+                id={`concept-option-${i}`}
+                role="option"
+                aria-selected={i === activeIndex}
+                data-active={i === activeIndex ? 'true' : undefined}
+                className="student-result"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => addConcept(c)}
+              >
+                <span className="student-result__title">{c.t}</span>
+                <Tag>{c.s}</Tag>
               </li>
             ))}
           </ul>
@@ -409,12 +428,29 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
           </section>
         ) : null}
 
-        <section aria-labelledby="added-heading" className="student-section">
-          <div className="student-count-row">
-            <h2 id="added-heading" className="ui-heading">
-              {plural(entries.length, 'trap added', 'traps added')}
-            </h2>
+        <details className="student-more">
+          <summary>{moreLabel}</summary>
+          <div className="student-more__body">
+            <TextField
+              label="Question no."
+              maxLength={12}
+              autoComplete="off"
+              value={questionNo}
+              onChange={(e) => setQuestionNo(e.target.value)}
+              hint="Applies to the next trap you add."
+            />
+            <div>
+              <Chip selected={keyDisputed} onClick={() => setKeyDisputed((v) => !v)}>
+                Key looks wrong
+              </Chip>
+              <p className="ui-small student-muted student-more__hint">
+                Held out until a clinician checks the answer key.
+              </p>
+            </div>
           </div>
+        </details>
+
+        <section aria-label="Added traps" className="student-section">
           {entries.length > 0 ? (
             <ol className="student-entries">
               {entries.map((e) => (
@@ -431,7 +467,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
                     {e.status === 'saving' ? <span className="ui-small student-muted">Saving…</span> : null}
                     {e.status === 'failed' ? (
                       <>
-                        <span className="ui-small student-error">Not saved — retry</span>
+                        <span className="ui-small student-error">Not saved.</span>
                         <Button variant="secondary" onClick={() => void retry(e)}>
                           Retry
                         </Button>
@@ -446,9 +482,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
                 </li>
               ))}
             </ol>
-          ) : (
-            <p className="ui-small student-muted">Nothing added yet.</p>
-          )}
+          ) : null}
         </section>
       </div>
 

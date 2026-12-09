@@ -102,11 +102,13 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   const {screen: name} = await params;
   const content = screen(name, await searchParams);
   if (!content) notFound();
+  // Study and trap-hunt are focus mode in the app, so the preview hides the navigation there too.
+  const focus = name === 'study' || name === 'hunt';
   return (
     <>
-      <AppBar as="p" title="Recall" right={<TopNav />} />
+      <AppBar as="p" title="Recall" right={focus ? null : <TopNav />} />
       <main className="student-main">{content}</main>
-      <BottomNav />
+      {focus ? null : <BottomNav />}
     </>
   );
 }

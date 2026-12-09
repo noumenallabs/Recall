@@ -1,4 +1,4 @@
-import {LinkButton} from '../ui';
+import {Card, LinkButton} from '../ui';
 import type {Receipt} from '../../lib/traps';
 import {percent, plural} from './format';
 
@@ -29,10 +29,13 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
       {sentence ? <p>{sentence}</p> : null}
 
       {r.rate !== null ? (
-        <p className="student-muted">
-          When you didn’t flag an answer, it was wrong <strong className="ui-num">{percent(r.rate)}</strong> of the time
-          {r.previousRate !== null ? ` (was ${percent(r.previousRate)})` : ''}.
-        </p>
+        <Card as="section" aria-label="Rate" className="student-hero">
+          <p className="student-hero__rate">
+            <strong className="student-hero__num redpen ui-num">{percent(r.rate)}</strong>{' '}
+            <span className="student-hero__sentence">wrong when you didn’t flag an answer</span>
+          </p>
+          {r.previousRate !== null ? <p className="ui-small student-muted">was {percent(r.previousRate)} at your last GT</p> : null}
+        </Card>
       ) : null}
 
       <ul className="student-notes">
@@ -41,7 +44,7 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
           <li>Their cards are being reviewed by clinicians. You can trap-hunt meanwhile.</li>
         ) : null}
         {r.disputed > 0 ? (
-          <li>{r.disputed} marked ‘key looks wrong’ — held out until a clinician checks.</li>
+          <li>{r.disputed} marked ‘key looks wrong’. Held out until a clinician checks.</li>
         ) : null}
         {r.notListed > 0 ? <li>{r.notListed} not in the concept list, saved by subject.</li> : null}
       </ul>

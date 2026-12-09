@@ -22,9 +22,9 @@ export default function Today({overview, weakest}: {overview: Overview; weakest:
 
       {latestRated ? (
         <Card as="section" aria-labelledby="calibration" className="student-hero">
-          <p id="calibration" className="student-hero__sentence">
-            When you didn’t flag an answer, it was wrong{' '}
-            <strong className="student-hero__num ui-num">{percent(latestRated.rate)}</strong> of the time.
+          <p id="calibration" className="student-hero__rate">
+            <strong className="student-hero__num redpen ui-num">{percent(latestRated.rate)}</strong>{' '}
+            <span className="student-hero__sentence">wrong when you didn’t flag an answer</span>
           </p>
           {previousRated ? (
             <p className="ui-small student-muted">was {percent(previousRated.rate)} at {previousRated.name}</p>

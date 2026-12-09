@@ -87,6 +87,7 @@ test('only an invited verified medical lead sees read-only release readiness',as
  await page.screenshot({path:'staging-test-results/lead-readiness-mobile.png',fullPage:true});
  await page.getByRole('link',{name:'Review queue'}).click();
  await page.getByRole('button',{name:'Sign out'}).click();
+ await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
  response=await page.goto('/readiness');
  expect(response?.status()).toBe(404);
 });

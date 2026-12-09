@@ -6,6 +6,7 @@ import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
+import {FocusHeader} from './FocusHeader';
 
 type Phase = 'read' | 'test' | 'done';
 
@@ -89,7 +90,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
 
   if (phase === 'done' || !card) {
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Study session" />
         <h1 className="student-h1">Clear. Nothing left for today.</h1>
         <div className="student-cta-group">
           <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
@@ -108,7 +110,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       {error ? <p className="student-error" role="alert">{error}</p> : null}
       {phase === 'read' ? (
         <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
-          I’ve read it — test me
+          I’ve read it. Test me
         </Button>
       ) : graded ? (
         <Button size="lg" className="student-cta" loading={busy} onClick={() => void next()}>
@@ -124,10 +126,11 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
 
   return (
     <>
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} />
         <div className="student-card-head">
           <p className="ui-caption student-muted">
-            Card {position} · {card.queueRemaining} left
+            Card {position} of {position - 1 + card.queueRemaining}
           </p>
           <Tag>{card.subject}</Tag>
         </div>
@@ -137,7 +140,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           <div className="student-stack">
             <p className="student-core">{card.card.core}</p>
             <section className="student-trap" aria-labelledby={`trap-${card.itemId}`}>
-              <p id={`trap-${card.itemId}`} className="ui-caption">The trap</p>
+              <p id={`trap-${card.itemId}`} className="ui-caption student-trap__label">The trap</p>
               <p>{card.card.trap}</p>
             </section>
           </div>
@@ -156,7 +159,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           />
         )}
 
-        {graded?.cleared ? <p className="student-cleared">Cleared — off your list.</p> : null}
+        {graded?.cleared ? <p className="student-cleared">Cleared. Off your list.</p> : null}
       </div>
       {bar}
     </>

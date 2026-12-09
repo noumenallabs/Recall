@@ -1,11 +1,12 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {Button, Chip, EmptyState, LinkButton, Progress, SelectField} from '../ui';
+import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
+import {FocusHeader} from './FocusHeader';
 import {todayLocal} from './format';
 
 const ROUND_SIZE = 5;
@@ -156,7 +157,8 @@ export function HuntFlow({
 
   if (phase === 'pick') {
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
         <h1 className="student-h1">Trap-hunt</h1>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
@@ -176,7 +178,8 @@ export function HuntFlow({
 
   if (phase === 'empty') {
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
         <h1 className="student-h1">Trap-hunt</h1>
         <EmptyState
           title={`No reviewed questions in ${subject} yet.`}
@@ -189,7 +192,8 @@ export function HuntFlow({
 
   if (phase === 'summary') {
     return (
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt" />
         <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
         {sureWrong.length > 0 ? (
           <p>
@@ -246,13 +250,13 @@ export function HuntFlow({
 
   return (
     <>
-      <div className="student-stack">
+      <div className="student-stack focus-session">
+        <FocusHeader label="Trap-hunt progress" done={index} total={items.length} />
         <h1 className="student-h1">Trap-hunt</h1>
         <div className="student-progress">
           <p className="ui-caption student-muted">
             Question {index + 1} of {items.length} · {subject}
           </p>
-          <Progress label="Trap-hunt progress" value={index} max={items.length} />
         </div>
         <QuestionView
           stem={item.stem}
