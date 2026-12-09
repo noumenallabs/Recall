@@ -54,9 +54,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect(await page.content()).not.toContain('Fixture rationale');
  for(const [i,option] of ['B','A','B'].entries()){
   await expect(page.getByText(`Question ${i+1} of 3`)).toBeVisible();
-  await page.getByRole('button',{name:new RegExp(`Fixture option ${option}`)}).click();
+  // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
+  if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
+  else await page.getByRole('button',{name:new RegExp(`Fixture option ${option}`)}).click();
   await page.getByRole('radio',{name:i===1?'Sure':'Unsure',exact:true}).click();
-  await page.getByRole('button',{name:'Check'}).click();
+  if(i===1)await page.keyboard.press('Enter');
+  else await page.getByRole('button',{name:'Check'}).click();
   await expect(page.getByText(option==='B'?'Correct.':/Not this one/).first()).toBeVisible();
   if(i===0)expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
   await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
