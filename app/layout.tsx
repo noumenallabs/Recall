@@ -12,8 +12,8 @@ const displayFace = localFont({
 });
 
 export const metadata:Metadata={
- title:'Recall · Traps found',
- description:'Find the answers you got wrong without doubting them, and fix them in two minutes a day.',
+ title:'Recall · NEET-PG practice',
+ description:'A short set of reviewed NEET-PG questions every day, spaced around what you miss.',
  manifest:'/manifest.json',
  icons:{icon:'/icon.svg',apple:'/icon.svg'},
 };

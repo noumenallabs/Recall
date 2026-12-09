@@ -3,7 +3,7 @@ import ReviewDesk from './review-desk';
 import Access from './access';
 import Today from '../components/student/Today';
 import {canViewReadiness,entries,errorCode,guestMode} from '../lib/session';
-import {configured,myRole,overview,weakestSubject} from '../lib/traps';
+import {configured,myRole,overview,progress} from '../lib/traps';
 import {decodeQueue} from '../lib/queue';
 import {AppBar,BottomNav,TopNav} from '../components/ui';
 
@@ -22,12 +22,12 @@ export default async function Home({searchParams}:{searchParams:Search}){
  if(!configured())return <Shell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></Shell>;
  let role;
  try{role=await myRole();}catch{return <Shell title="Recall couldn’t load"><p>Refresh to try again.</p></Shell>;}
- if(role===undefined&&guestMode())return <Shell title="Find the traps in your mock tests"><p>Log the questions you got wrong, then practise the concepts behind them. No account needed: your progress stays in this browser.</p>{one((await searchParams).guest)==='failed'&&<p className="notice" role="alert">Recall couldn’t start. Try again.</p>}<form method="post" action="/start"><button className="primary">Start</button></form></Shell>;
+ if(role===undefined&&guestMode())return <Shell title="NEET-PG practice that remembers what you miss"><p>A short set of reviewed questions every day. Questions you miss come back tomorrow; ones you know come back later. Start with a 20-question baseline, and see what stuck after 30 days. No account needed: your progress stays in this browser.</p>{one((await searchParams).guest)==='failed'&&<p className="notice" role="alert">Recall couldn’t start. Try again.</p>}<form method="post" action="/start"><button className="primary">Start</button></form></Shell>;
  if(role===undefined)return <Shell title="Sign in to Recall"><p>Recall is invite-only during the pilot. Enter your invited email to get a sign-in code.</p><Access/></Shell>;
  if(role==='student'){
-  const [data,weakest]=await Promise.all([overview(),weakestSubject()]);
-  if(!data)return <Shell title="Sign in to Recall"><Access/></Shell>;
-  return <><AppBar title="Recall" right={<TopNav/>}/><main className="student-main"><Today overview={data} weakest={weakest}/></main><BottomNav/></>;
+  const [data,prog]=await Promise.all([overview(),progress()]);
+  if(!data||!prog)return <Shell title="Sign in to Recall"><Access/></Shell>;
+  return <><AppBar title="Recall" right={<TopNav/>}/><main className="student-main"><Today overview={data} progress={prog}/></main><BottomNav/></>;
  }
  if(role!=='reviewer'&&role!=='lead_reviewer')return <Shell title="Access required"><p>Your account isn’t set up for Recall yet. Contact the pilot team.</p><form action={(await import('./actions')).signOut} className="signout"><button>Sign out</button></form></Shell>;
  const q=await searchParams;

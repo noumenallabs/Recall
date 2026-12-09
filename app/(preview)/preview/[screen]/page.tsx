@@ -7,7 +7,9 @@ import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
-import type {Overview, Receipt, StudyCard} from '../../../../lib/traps';
+import {QuizFlow} from '../../../../components/student/QuizFlow';
+import {ProgressView} from '../../../../components/student/ProgressView';
+import type {Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -30,6 +32,32 @@ const OVERVIEW: Overview = {
 };
 
 const EMPTY_OVERVIEW: Overview = {concepts: [], gts: [], prefs: null};
+
+const PROGRESS: Progress = {
+  streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
+  subjects: [
+    {subject: 'Anatomy', answered: 30, correct: 21},
+    {subject: 'Physiology', answered: 28, correct: 13},
+    {subject: 'Pathology', answered: 28, correct: 19},
+  ],
+  retention: {answered: 24, correct: 17},
+  baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
+    bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
+  recheck: null,
+  recheckOpensOn: '2026-12-20',
+};
+const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
+  subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null};
+
+const QUIZ: QuizItem[] = [1, 2, 3].map((n) => ({
+  itemId: `00000000-0000-4000-8000-00000000000${n}`,
+  conceptId: `FIX-${n}`,
+  title: `Fixture concept ${n}`,
+  subject: 'Fixture subject',
+  stem: `Fixture question ${n}: which option is the placeholder answer?`,
+  options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+  reviewBasis: 'ai',
+}));
 
 const CARD: StudyCard = {
   conceptId: 'FIX-a',
@@ -67,10 +95,16 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today overview={EMPTY_OVERVIEW} weakest={null} />
+        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} />
       ) : (
-        <Today overview={OVERVIEW} weakest="Fixture subject" />
+        <Today overview={OVERVIEW} progress={PROGRESS} />
       );
+    case 'practice':
+      return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
+    case 'diagnostic':
+      return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
+    case 'progress':
+      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} />;
     case 'log':
       return (
         <>
@@ -104,7 +138,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   const content = screen(name, await searchParams);
   if (!content) notFound();
   // Study and trap-hunt are focus mode in the app, so the preview hides the navigation there too.
-  const focus = name === 'study' || name === 'hunt';
+  const focus = ['study', 'hunt', 'practice', 'diagnostic'].includes(name);
   return (
     <>
       <AppBar as="p" title="Recall" right={focus ? null : <TopNav />} />

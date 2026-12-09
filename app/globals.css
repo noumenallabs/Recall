@@ -404,7 +404,7 @@ main:has(.workspace) {
 
 .ui-nav__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0 var(--space-2);
   list-style: none;
@@ -420,7 +420,8 @@ main:has(.workspace) {
   padding: var(--space-2) 0;
   border-radius: var(--radius-s);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
   line-height: 20px;
   font-weight: 600;
   text-decoration: none;
@@ -2089,4 +2090,52 @@ textarea {
 
 .student-main:has(.focus-header) .student-sticky {
   bottom: env(safe-area-inset-bottom);
+}
+
+/* Study app: stat rows, subject table, side-by-side actions. */
+.student-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-4);
+}
+.student-stats .ui-stat__value {
+  font-size: 28px;
+  line-height: 34px;
+}
+.student-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+.student-table caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+}
+.student-table th,
+.student-table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--line-strong);
+  vertical-align: middle;
+}
+.student-table thead th {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.student-table td:last-child {
+  width: 40%;
+}
+.student-table__pct {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+.student-stats .ui-stat {
+  align-content: start;
 }

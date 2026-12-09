@@ -1,0 +1,230 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import {Button, LinkButton} from '../ui';
+import type {Confidence} from '../ui';
+import type {Graded, QuizItem} from '../../lib/traps';
+import {previewActions, realActions} from './actions';
+import {QuestionView} from './QuestionView';
+import {FocusHeader} from './FocusHeader';
+import {ReviewProvenance} from './ReviewProvenance';
+
+type QuizMode = 'daily' | 'diagnostic' | 'recheck';
+type Answer = {title: string; correct: boolean; sure: boolean};
+
+const LABEL: Record<QuizMode, string> = {daily: 'Today’s practice', diagnostic: 'Baseline check', recheck: 'Day-30 recheck'};
+
+/**
+ * One question at a time: answer, say how sure you were, check, read the rationale.
+ * Used for the daily set, the baseline check and its day-30 recheck.
+ * `answeredBefore` counts questions of this session already answered on an earlier visit.
+ */
+export function QuizFlow({
+  mode,
+  items: initialItems,
+  answeredBefore: initialAnsweredBefore = 0,
+  baselineCorrect = null,
+  preview = false,
+}: {
+  mode: QuizMode;
+  items: QuizItem[];
+  answeredBefore?: number;
+  baselineCorrect?: number | null;
+  preview?: boolean;
+}) {
+  const act = preview ? previewActions : realActions;
+  // Answers revalidate the page, which re-renders it with fewer remaining questions:
+  // keep the set this session started with.
+  const [{items, answeredBefore}] = useState({items: initialItems, answeredBefore: initialAnsweredBefore});
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [confidence, setConfidence] = useState<Confidence | null>(null);
+  const [reveal, setReveal] = useState<Graded | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [finished, setFinished] = useState(initialItems.length === 0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const total = answeredBefore + items.length;
+
+  useEffect(() => {
+    if (finished) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
+      if (event.key === 'Enter') {
+        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        event.preventDefault();
+        if (reveal) advance();
+        else void check();
+        return;
+      }
+      if (/^[1-4]$/.test(event.key) && !reveal && !['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) {
+        const i = Number(event.key) - 1;
+        const item = items[index];
+        if (item && i < item.options.length) setSelected(i);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  async function check() {
+    const item = items[index];
+    if (!item || selected === null || confidence === null || busy) return;
+    setBusy(true);
+    setError(null);
+    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode});
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setReveal(r.data);
+    setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: confidence === 'sure'}]);
+  }
+
+  function advance() {
+    if (index + 1 < items.length) {
+      setIndex(index + 1);
+      setSelected(null);
+      setConfidence(null);
+      setReveal(null);
+    } else {
+      setFinished(true);
+    }
+  }
+
+  if (finished) {
+    return <Summary mode={mode} answers={answers} baselineCorrect={baselineCorrect} total={total} />;
+  }
+
+  const item = items[index];
+  if (!item) return null;
+  const position = answeredBefore + index;
+
+  return (
+    <>
+      <div className="student-stack focus-session">
+        <FocusHeader label={`${LABEL[mode]} progress`} done={position} total={total} />
+        <h1 className="student-h1">{LABEL[mode]}</h1>
+        <div className="student-progress">
+          <div className="student-card-tags">
+            <p className="ui-caption student-muted">
+              Question {position + 1} of {total}
+              {item.subject ? ` · ${item.subject}` : ''}
+            </p>
+            <ReviewProvenance basis={item.reviewBasis} />
+          </div>
+        </div>
+        <QuestionView
+          stem={item.stem}
+          options={item.options}
+          selected={selected}
+          onSelect={(i) => {
+            if (!reveal) setSelected(i);
+          }}
+          askConfidence
+          confidence={confidence}
+          onConfidence={setConfidence}
+          reveal={reveal}
+        />
+        {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+      </div>
+      <div className="student-sticky">
+        {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {reveal ? (
+          <Button size="lg" className="student-cta" onClick={advance}>
+            {index + 1 < items.length ? 'Next question' : 'See result'}
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="student-cta"
+            disabled={selected === null || confidence === null}
+            loading={busy}
+            onClick={() => void check()}
+          >
+            Check
+          </Button>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Summary({
+  mode,
+  answers,
+  baselineCorrect,
+  total,
+}: {
+  mode: QuizMode;
+  answers: Answer[];
+  baselineCorrect: number | null;
+  total: number;
+}) {
+  const right = answers.filter((a) => a.correct).length;
+  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
+
+  if (mode === 'daily' && answers.length === 0) {
+    return (
+      <div className="student-stack focus-session">
+        <FocusHeader label={LABEL.daily} />
+        <h1 className="student-h1">Done for today.</h1>
+        <p className="student-muted">
+          Your next set is ready tomorrow. Questions you missed come back then; ones you knew come back later.
+        </p>
+        <div className="student-cta-group">
+          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="student-stack focus-session">
+      <FocusHeader label={LABEL[mode]} />
+      {mode === 'diagnostic' ? (
+        <>
+          <h1 className="student-h1">Baseline done.</h1>
+          <p>
+            {answers.length === total ? `${right} of ${total} right.` : `${right} of ${answers.length} right this sitting.`}{' '}
+            Your daily practice now starts from these answers.
+          </p>
+          <p className="student-muted">The same questions come back as a recheck in 30 days, to show what stuck.</p>
+        </>
+      ) : mode === 'recheck' ? (
+        <>
+          <h1 className="student-h1">Recheck done.</h1>
+          <p>
+            {right} of {answers.length} right
+            {baselineCorrect !== null ? `, against ${baselineCorrect} on your baseline.` : '.'}
+          </p>
+        </>
+      ) : (
+        <>
+          <h1 className="student-h1">{right} of {answers.length} right.</h1>
+          <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
+        </>
+      )}
+      {sureWrong.length > 0 ? (
+        <p>
+          You were sure but wrong on {sureWrong.join(', ')}. Those are traps worth knowing about; they come back tomorrow.
+        </p>
+      ) : null}
+      <div className="student-cta-group">
+        {mode === 'daily' ? (
+          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+        ) : (
+          <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
+        )}
+        {mode === 'diagnostic' ? (
+          <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s practice</LinkButton>
+        ) : (
+          <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+        )}
+      </div>
+    </div>
+  );
+}

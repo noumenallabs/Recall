@@ -53,7 +53,7 @@ function KitSection({theme}: {theme: Theme}) {
 
         <div className="kit-section">
           <h3 className="ui-heading">App bar and navigation</h3>
-          <AppBar as="p" title="Traps found" backHref="/" right={<Tag>Day 4</Tag>} />
+          <AppBar as="p" title="Recall" backHref="/" right={<Tag>Day 4</Tag>} />
           <AppBar as="p" title="A longer screen title that wraps onto a second line" backHref="/traps" backLabel="Traps" />
           <div className="kit-row" style={{marginTop: 12}}>
             <TopNav inline activePath="/log" label={`Primary, top bar demo, ${theme}`} />

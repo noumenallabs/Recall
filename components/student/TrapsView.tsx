@@ -17,7 +17,7 @@ export function parseTab(value: string | undefined): TrapTab {
 export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
   return (
     <div className="student-stack">
-      <h1 className="student-h1">Traps</h1>
+      <h1 className="student-h1">Mock-test traps</h1>
       <nav aria-label="Trap lists" className="student-tabs">
         {TRAP_TABS.map((t) => (
           <Link key={t.id} href={`/traps?tab=${t.id}`} className="student-tab" aria-current={tab === t.id ? 'page' : undefined}>

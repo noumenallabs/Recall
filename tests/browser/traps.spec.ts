@@ -22,11 +22,11 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const bodies:string[]=[];
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await signIn(page,'student@fixture.invalid');
- await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
- await page.getByRole('link',{name:/Log your last GT|Log a GT/}).first().click();
+ await page.getByRole('link',{name:'Log a mock test'}).click();
  await page.getByLabel('Platform').fill('Fixture platform');
  await page.getByLabel('GT name').fill('Fixture GT 1');
  await page.getByLabel('Questions answered (optional)').fill('100');
@@ -46,7 +46,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await page.getByRole('link',{name:'Back to today'}).click();
 
  // Study: card first, then the question; grading happens on the server.
- await page.getByRole('link',{name:/Start today’s cards \(1\)/}).click();
+ await page.getByRole('link',{name:/Review your trap cards \(1\)/}).click();
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
  await expect(page.getByText('Clinician-reviewed',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'I’ve read it. Test me'}).click();

@@ -44,12 +44,16 @@ export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
  return run(async()=>{await traps.removeEntry(id);return true;});
 }
-export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:'practice'|'retest'|'hunt'}){
+const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
+export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode}){
  if(!input||!uuid.test(input.itemId)||!Number.isInteger(input.chosen)||input.chosen<0||input.chosen>9
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence))
-  ||!['practice','retest','hunt'].includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
+  ||!MODES.includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
  const r=await run(()=>traps.answer(input));
- if(r.ok)revalidatePath('/');
+ // Daily, baseline and recheck sessions run on a fixed set: refreshing their page mid-session
+ // would swap the screen (a finished baseline renders as "nothing to take"). Pages are dynamic,
+ // so Today reloads fresh anyway.
+ if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
 }
 export async function nextCardAction(){return run(async()=>({card:await traps.nextCard()}));}

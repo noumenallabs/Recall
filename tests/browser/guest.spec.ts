@@ -7,13 +7,13 @@ const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:41
 
 test('a visitor starts without an account, studies, and keeps progress across reloads',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:'Find the traps in your mock tests'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
  await expect(page.getByLabel('Invited email')).toHaveCount(0);
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
 
- await page.getByRole('link',{name:/Log your last GT|Log a GT/}).first().click();
+ await page.getByRole('link',{name:'Log a mock test'}).click();
  await page.getByLabel('Platform').fill('Fixture platform');
  await page.getByLabel('GT name').fill('Guest GT 1');
  await page.getByRole('button',{name:'Start logging traps'}).click();
@@ -34,7 +34,52 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.goto('/settings');
  await expect(page.getByText(/progress is tied to this browser/)).toBeVisible();
  await page.getByRole('button',{name:'Start over'}).click();
- await expect(page.getByRole('heading',{name:'Find the traps in your mock tests'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
+});
+
+test('baseline check, then daily practice and progress; keys stay on the server',async({page})=>{
+ const bodies:string[]=[];
+ page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
+ await page.goto('/');
+ await page.getByRole('button',{name:'Start'}).click();
+ await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Progress'}).first()).toBeVisible();
+ await expect(page.getByRole('link',{name:'Mock tests'}).first()).toBeVisible();
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ await page.getByRole('link',{name:'Take the baseline'}).click();
+
+ // The fixture bank has 3 released questions, so the baseline has 3.
+ await expect(page.getByText('Question 1 of 3')).toBeVisible();
+ expect(await page.content()).not.toContain('answerIndex');
+ expect(await page.content()).not.toContain('Fixture rationale');
+ for(const [i,option] of ['B','A','B'].entries()){
+  await expect(page.getByText(`Question ${i+1} of 3`)).toBeVisible();
+  await page.getByRole('button',{name:new RegExp(`Fixture option ${option}`)}).click();
+  await page.getByRole('radio',{name:i===1?'Sure':'Unsure',exact:true}).click();
+  await page.getByRole('button',{name:'Check'}).click();
+  await expect(page.getByText(option==='B'?'Correct.':/Not this one/).first()).toBeVisible();
+  if(i===0)expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+  await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
+ }
+ await expect(page.getByRole('heading',{name:'Baseline done.'})).toBeVisible();
+ await expect(page.getByText('2 of 3 right.',{exact:false})).toBeVisible();
+ await expect(page.getByText(/You were sure but wrong on Wenckebach/)).toBeVisible();
+ for(const b of bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale')))expect(b).not.toContain('answerIndex');
+
+ // Every released question has been answered once, so nothing is due today.
+ await page.getByRole('link',{name:'Start today’s practice'}).click();
+ await expect(page.getByRole('heading',{name:'Nothing to practise right now.'})).toBeVisible();
+
+ await page.goto('/progress');
+ await expect(page.getByRole('heading',{name:'Progress'})).toBeVisible();
+ await expect(page.getByText('2/3')).toHaveCount(2);
+ await expect(page.getByText(/opens \d+ \w+/)).toBeVisible();
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:'Today’s practice'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
+ await page.goto('/recheck');
+ await expect(page.getByText(/opens on/)).toBeVisible();
 });
 
 test('guests are students only; invited accounts cannot use the guest path',async({browser})=>{
@@ -61,7 +106,7 @@ test('guests are students only; invited accounts cannot use the guest path',asyn
  const page=await (await browser.newContext()).newPage();
  await page.goto('/traps');
  expect(new URL(page.url()).pathname).toBe('/');
- await expect(page.getByRole('heading',{name:'Find the traps in your mock tests'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
 });
 
 test('Start works before scripts load (JavaScript off), and cross-site posts are refused',async({browser,request})=>{
@@ -69,7 +114,7 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  const page=await ctx.newPage();
  await page.goto('/');
  await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
  await ctx.close();
  const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});
