@@ -44,7 +44,7 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
           <li>Their cards are still being reviewed. You can trap-hunt meanwhile.</li>
         ) : null}
         {r.disputed > 0 ? (
-          <li>{r.disputed} marked ‘key looks wrong’. Held out until the key is re-reviewed.</li>
+          <li>{r.disputed} marked ‘key looks wrong’. Kept out of your study queue.</li>
         ) : null}
         {r.notListed > 0 ? <li>{r.notListed} not in the concept list, saved by subject.</li> : null}
       </ul>

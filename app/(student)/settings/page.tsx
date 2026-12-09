@@ -21,8 +21,10 @@ export default async function SettingsPage() {
         <section className="student-section" aria-labelledby="about-heading">
           <h2 id="about-heading" className="ui-heading">About</h2>
           <p className="ui-small student-muted">
-            Cards and questions are shown only after two AI models independently agree with the answer key. Doctors do not
-            review them. To report a problem, use ‘Key looks wrong’ when logging.
+            Each card and question is labelled with how it was checked. ‘AI-reviewed’ means at least two different AI
+            models independently agreed with the answer key; no doctor checked it. ‘Clinician-reviewed’ means doctors
+            checked it. If you think a key is wrong, mark ‘Key looks wrong’ when logging and that trap stays out of your
+            queue.
           </p>
         </section>
 

@@ -444,7 +444,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
                 Key looks wrong
               </Chip>
               <p className="ui-small student-muted student-more__hint">
-                Held out until the answer key is re-reviewed.
+                Kept out of your study queue.
               </p>
             </div>
           </div>
