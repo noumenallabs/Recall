@@ -44,7 +44,9 @@ export function HuntFlow({
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = (event.target as HTMLElement | null)?.tagName ?? '';
       if (event.key === 'Enter') {
-        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
+        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
+        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
         event.preventDefault();
         if (reveal) advance();
         else void check();
@@ -123,7 +125,7 @@ export function HuntFlow({
     setError(null);
     const gt = await act.logGtAction({
       platform: 'Recall',
-      name: `Trap-hunt ${subject}`,
+      name: `Subject practice: ${subject}`,
       takenOn: todayLocal(),
       nextOn: null,
       answered: null,
@@ -159,8 +161,8 @@ export function HuntFlow({
   if (phase === 'pick') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Trap-hunt" />
-        <h1 className="student-h1">Trap-hunt</h1>
+        <FocusHeader label="Subject practice" />
+        <h1 className="student-h1">Subject practice</h1>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
           {subjects.map((s) => (
@@ -180,8 +182,8 @@ export function HuntFlow({
   if (phase === 'empty') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Trap-hunt" />
-        <h1 className="student-h1">Trap-hunt</h1>
+        <FocusHeader label="Subject practice" />
+        <h1 className="student-h1">Subject practice</h1>
         <EmptyState
           title={`No reviewed questions in ${subject} yet.`}
           body="Try another subject. New questions appear here once they have been reviewed."
@@ -194,7 +196,7 @@ export function HuntFlow({
   if (phase === 'summary') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Trap-hunt" />
+        <FocusHeader label="Subject practice" />
         <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
         {sureWrong.length > 0 ? (
           <p>
@@ -239,7 +241,7 @@ export function HuntFlow({
         <div className="student-cta-group">
           <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
           <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
-            Trap-hunt again
+            Practise again
           </Button>
         </div>
       </div>
@@ -252,8 +254,8 @@ export function HuntFlow({
   return (
     <>
       <div className="student-stack focus-session">
-        <FocusHeader label="Trap-hunt progress" done={index} total={items.length} />
-        <h1 className="student-h1">Trap-hunt</h1>
+        <FocusHeader label="Subject practice progress" done={index} total={items.length} />
+        <h1 className="student-h1">Subject practice</h1>
         <div className="student-progress">
           <div className="student-card-tags">
             <p className="ui-caption student-muted">

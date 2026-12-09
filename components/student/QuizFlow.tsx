@@ -52,7 +52,9 @@ export function QuizFlow({
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = (event.target as HTMLElement | null)?.tagName ?? '';
       if (event.key === 'Enter') {
-        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
+        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
+        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
         event.preventDefault();
         if (reveal) advance();
         else void check();

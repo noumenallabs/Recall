@@ -74,7 +74,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       const target = event.target as HTMLElement | null;
       const tag = target?.tagName ?? '';
       if (event.key === 'Enter') {
-        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
+        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
+        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
         event.preventDefault();
         if (graded) void next();
         else void check();
@@ -96,7 +98,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         <h1 className="student-h1">Clear. Nothing left for today.</h1>
         <div className="student-cta-group">
           <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
-            Keep going: trap-hunt
+            Keep going: practise a subject
           </LinkButton>
           <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
             Back to today
