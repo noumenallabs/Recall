@@ -1,10 +1,10 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Button, LinkButton} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, QuizItem} from '../../lib/traps';
-import {previewActions, realActions} from './actions';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -44,6 +44,11 @@ export function QuizFlow({
   const [finished, setFinished] = useState(initialItems.length === 0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [skippable, setSkippable] = useState(false);
+  // One request key per question, reused if Check is sent again, so a resend is never a second answer.
+  const requestKey = useRef<string | null>(null);
+  // Set synchronously: two taps in one frame both see busy === false.
+  const sending = useRef(false);
   const total = answeredBefore + items.length;
 
   useEffect(() => {
@@ -72,13 +77,17 @@ export function QuizFlow({
 
   async function check() {
     const item = items[index];
-    if (!item || selected === null || confidence === null || busy) return;
+    if (!item || selected === null || confidence === null || sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
-    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode});
+    requestKey.current ??= newRequestKey();
+    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode, requestKey: requestKey.current});
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
+      setSkippable('skippable' in r && Boolean(r.skippable));
       return;
     }
     setReveal(r.data);
@@ -86,6 +95,9 @@ export function QuizFlow({
   }
 
   function advance() {
+    requestKey.current = null;
+    setError(null);
+    setSkippable(false);
     if (index + 1 < items.length) {
       setIndex(index + 1);
       setSelected(null);
@@ -134,6 +146,11 @@ export function QuizFlow({
       </div>
       <div className="student-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {error && skippable && !reveal ? (
+          <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>
+            Skip this question
+          </Button>
+        ) : null}
         {reveal ? (
           <Button size="lg" className="student-cta" onClick={advance}>
             {index + 1 < items.length ? 'Next question' : 'See result'}

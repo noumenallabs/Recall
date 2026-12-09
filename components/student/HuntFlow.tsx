@@ -1,10 +1,10 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {previewActions, realActions} from './actions';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -36,6 +36,11 @@ export function HuntFlow({
   const [chosenToAdd, setChosenToAdd] = useState<string[]>([]);
   const [added, setAdded] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  // Set synchronously: two taps in one frame both see busy === false.
+  const sending = useRef(false);
+  // Request keys stay the same until the write succeeds, so a retry never saves twice.
+  const answerKey = useRef<string | null>(null);
+  const addKeys = useRef<{gt: string; entries: Record<string, string>} | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -63,10 +68,12 @@ export function HuntFlow({
   });
 
   async function start() {
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
     const r = await act.huntAction(subject);
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
@@ -75,6 +82,7 @@ export function HuntFlow({
     setAnswers([]);
     setChosenToAdd([]);
     setAdded(null);
+    addKeys.current = null;
     setIndex(0);
     resetQuestion();
     if (r.data.length === 0) {
@@ -87,6 +95,7 @@ export function HuntFlow({
   }
 
   function resetQuestion() {
+    answerKey.current = null;
     setSelected(null);
     setConfidence(null);
     setReveal(null);
@@ -94,10 +103,13 @@ export function HuntFlow({
 
   async function check() {
     const item = items[index];
-    if (!item || selected === null || confidence === null || busy) return;
+    if (!item || selected === null || confidence === null || sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
-    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode: 'hunt'});
+    answerKey.current ??= newRequestKey();
+    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode: 'hunt', requestKey: answerKey.current});
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
@@ -120,10 +132,14 @@ export function HuntFlow({
   }
 
   async function addToTraps() {
-    if (busy || chosenToAdd.length === 0) return;
+    if (sending.current || chosenToAdd.length === 0) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
+    addKeys.current ??= {gt: newRequestKey(), entries: {}};
+    const keys = addKeys.current;
     const gt = await act.logGtAction({
+      requestKey: keys.gt,
       platform: 'Recall',
       name: `Subject practice: ${subject}`,
       takenOn: todayLocal(),
@@ -132,6 +148,7 @@ export function HuntFlow({
       flagged: null,
     });
     if (!gt.ok) {
+      sending.current = false;
       setBusy(false);
       setError(gt.message);
       return;
@@ -144,6 +161,7 @@ export function HuntFlow({
         notListedSubject: null,
         questionNo: null,
         keyDisputed: false,
+        requestKey: (keys.entries[conceptId] ??= newRequestKey()),
       });
       if (!r.ok) {
         setError(r.message);
@@ -151,6 +169,7 @@ export function HuntFlow({
       }
       count += 1;
     }
+    sending.current = false;
     setBusy(false);
     setAdded(count);
   }

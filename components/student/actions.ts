@@ -13,7 +13,7 @@ import {
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {HuntItem} from '../../lib/traps';
 
-export const realActions = {
+const serverActions = {
   logGtAction,
   addEntryAction,
   removeEntryAction,
@@ -24,7 +24,38 @@ export const realActions = {
   deleteMyDataAction,
 };
 
-export type StudentActions = typeof realActions;
+export type StudentActions = typeof serverActions;
+type Failure = {ok: false; message: string};
+
+/** A request key for one student action: reuse it when the same action is sent again. */
+export const newRequestKey = (): string => crypto.randomUUID();
+
+// A server action throws, instead of returning a result, when the request never completes
+// (signal lost, the phone slept) or when this page predates a new deploy. Without this the
+// flows waited forever with the button spinning. Writes carry request keys and reads are
+// harmless, so one quiet retry is safe; a page from an older deploy is told to reload.
+function resilient<A extends unknown[], R>(action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
+  return async (...args: A) => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await action(...args);
+      } catch (error) {
+        const text = error instanceof Error ? error.message : '';
+        if (/server action/i.test(text)) {
+          return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
+        }
+        if (attempt >= 1) {
+          return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
+        }
+        await new Promise((resolve) => setTimeout(resolve, 800));
+      }
+    }
+  };
+}
+
+export const realActions = Object.fromEntries(
+  Object.entries(serverActions).map(([name, action]) => [name, resilient(action as (...args: unknown[]) => Promise<unknown>)]),
+) as unknown as StudentActions;
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
