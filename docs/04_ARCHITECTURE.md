@@ -1,6 +1,6 @@
 # Architecture
 
-**The review gate lives in the database, not in app code.** Students see only clinician-approved, rights-attested, released items, even if app code, prompts or a merge go wrong.
+**The review gate lives in the database, not in app code.** Students see only reviewed (clinician or AI route), rights-attested, released items, even if app code, prompts or a merge go wrong.
 
 ## 1. Stack
 
