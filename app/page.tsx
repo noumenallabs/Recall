@@ -22,7 +22,7 @@ export default async function Home({searchParams}:{searchParams:Search}){
  if(!configured())return <Shell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></Shell>;
  let role;
  try{role=await myRole();}catch{return <Shell title="Recall couldn’t load"><p>Refresh to try again.</p></Shell>;}
- if(role===undefined&&guestMode())return <Shell title="Find the traps in your mock tests"><p>Log the questions you got wrong, then practise the concepts behind them. No account needed: your progress stays in this browser.</p>{one((await searchParams).guest)==='failed'&&<p className="notice" role="alert">Recall couldn’t start. Try again.</p>}<form action={(await import('./actions')).startAsGuest}><button className="primary">Start</button></form></Shell>;
+ if(role===undefined&&guestMode())return <Shell title="Find the traps in your mock tests"><p>Log the questions you got wrong, then practise the concepts behind them. No account needed: your progress stays in this browser.</p>{one((await searchParams).guest)==='failed'&&<p className="notice" role="alert">Recall couldn’t start. Try again.</p>}<form method="post" action="/start"><button className="primary">Start</button></form></Shell>;
  if(role===undefined)return <Shell title="Sign in to Recall"><p>Recall is invite-only during the pilot. Enter your invited email to get a sign-in code.</p><Access/></Shell>;
  if(role==='student'){
   const [data,weakest]=await Promise.all([overview(),weakestSubject()]);

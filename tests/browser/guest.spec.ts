@@ -63,3 +63,17 @@ test('guests are students only; invited accounts cannot use the guest path',asyn
  expect(new URL(page.url()).pathname).toBe('/');
  await expect(page.getByRole('heading',{name:'Find the traps in your mock tests'})).toBeVisible();
 });
+
+test('Start works before scripts load (JavaScript off), and cross-site posts are refused',async({browser,request})=>{
+ const ctx=await browser.newContext({javaScriptEnabled:false});
+ const page=await ctx.newPage();
+ await page.goto('/');
+ await page.getByRole('button',{name:'Start'}).click();
+ await expect(page.getByRole('heading',{name:'Today'})).toBeVisible();
+ expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
+ await ctx.close();
+ const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});
+ expect(forged.status()).toBe(403);
+ const forgedFetch=await request.post('/start',{headers:{'sec-fetch-site':'cross-site',origin:'null'},maxRedirects:0});
+ expect(forgedFetch.status()).toBe(403);
+});

@@ -1,5 +1,5 @@
 'use server';
-import {endSession,errorCode,otpRequest,otpVerify,review,startGuest} from '../lib/session';
+import {endSession,errorCode,otpRequest,otpVerify,review} from '../lib/session';
 import {redirect} from 'next/navigation';
 import {revalidatePath} from 'next/cache';
 
@@ -21,11 +21,6 @@ export async function signIn(state:SignInState,form:FormData):Promise<SignInStat
  try{ok=await otpVerify(email,token);}catch{/* Show only the generic failure below. */}
  if(!ok)return {step,email,message:'That code is invalid or expired. Try again or request a new code.'};
  redirect('/');
-}
-export async function startAsGuest(){
- let ok=false;
- try{ok=await startGuest();}catch{/* Fall through to the home page, which shows a retry. */}
- redirect(ok?'/':'/?guest=failed');
 }
 export async function signOut(){
  await endSession();
