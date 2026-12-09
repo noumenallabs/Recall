@@ -17,7 +17,9 @@ const postgres=(raw:string)=>{
 // Guest mode: visitors use the app without signing in (an anonymous account per browser). Email sign-in is optional then.
 export const guestMode=()=>process.env.RECALL_GUEST_MODE==='1';
 export function authConfig(){
- const {DATABASE_AUTH_URL,DATABASE_REVIEW_URL,BETTER_AUTH_URL,BETTER_AUTH_SECRET,SMTP_URL,SMTP_FROM}=process.env;
+ const {DATABASE_AUTH_URL,DATABASE_REVIEW_URL,BETTER_AUTH_SECRET,SMTP_URL,SMTP_FROM,VERCEL_PROJECT_PRODUCTION_URL}=process.env;
+ // On Vercel, default to the project's production domain (set by Vercel) when no origin is configured.
+ const BETTER_AUTH_URL=process.env.BETTER_AUTH_URL||(VERCEL_PROJECT_PRODUCTION_URL?`https://${VERCEL_PROJECT_PRODUCTION_URL}`:undefined);
  const guest=guestMode();
  if(!DATABASE_AUTH_URL||!DATABASE_REVIEW_URL||!BETTER_AUTH_URL||!BETTER_AUTH_SECRET)return null;
  if(!guest&&(!SMTP_URL||!SMTP_FROM))return null;
