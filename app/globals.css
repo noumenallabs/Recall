@@ -1189,6 +1189,10 @@ textarea {
   color: var(--ink-2);
 }
 
+.accessmain article > form {
+  margin-top: var(--space-4);
+}
+
 .accessform {
   display: grid;
   gap: var(--space-2);
@@ -1213,7 +1217,7 @@ textarea {
 }
 
 .accessform button,
-.accessmain button,
+.accessmain button:not(.ui-btn),
 .signout button {
   min-height: 44px;
   padding: 0 var(--space-4);

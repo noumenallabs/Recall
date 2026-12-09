@@ -9,6 +9,9 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
  await expect(page.getByLabel('Invited email')).toHaveCount(0);
+ // Start is the solid primary button, not the access page's outline style.
+ const start=page.getByRole('button',{name:'Start'});
+ expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('button',{name:'Start'}).click();
  await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
