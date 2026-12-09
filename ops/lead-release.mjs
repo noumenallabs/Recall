@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Lead release tool. Attests rights and releases approved items, acting as the
-// verified lead member. The database enforces every rule. This tool adds argument
-// checks and a two-step confirmation for release, and never writes gate tables.
+// verified lead member or a verified admin member (the database allows both).
+// The database enforces every rule. This tool adds argument checks and a two-step
+// confirmation for release, and never writes gate tables.
 //
 // Each write runs on an owner connection, inside one transaction:
 //   set local role recall_lead;
@@ -12,7 +13,7 @@
 //
 // Exception: study_api.release_readiness() is granted to recall_web, not recall_lead
 // (202612060005 and 202612060007). status therefore runs it as recall_web with the
-// same lead sub. can_view_readiness() still requires a verified lead.
+// same sub. can_view_readiness() admits a verified lead or admin (202612090100).
 //
 // Release semantics (study_api.release(uuid[]), 202612060007): the call replaces the
 // active release with exactly the versions passed. It refuses unless every listed
@@ -23,7 +24,7 @@
 // (quarantined, retired, superseded) drop out.
 //
 // Usage:
-//   node ops/lead-release.mjs status  --db URL --lead UUID
+//   node ops/lead-release.mjs status  --db URL --lead UUID   (UUID: verified lead or admin)
 //   node ops/lead-release.mjs attest  --db URL --lead UUID --evidence "text" (--concept MED-x ... | --all-approved) [--dry-run]
 //   node ops/lead-release.mjs release --db URL --lead UUID [--dry-run] --confirm "RELEASE <n>"
 //
@@ -47,7 +48,7 @@ const ALLOWED_FLAGS = {
 };
 
 const USAGE = `Usage:
-  node ops/lead-release.mjs status  --db <owner-url> --lead <uuid>
+  node ops/lead-release.mjs status  --db <owner-url> --lead <uuid>   (verified lead or admin)
   node ops/lead-release.mjs attest  --db <owner-url> --lead <uuid> --evidence "<source of rights>" (--concept <conceptId> ... | --all-approved) [--dry-run]
   node ops/lead-release.mjs release --db <owner-url> --lead <uuid> [--dry-run] --confirm "RELEASE <count>"
 
@@ -84,7 +85,7 @@ export function parseArgs(argv) {
     if (!ALLOWED_FLAGS[command].includes(flag)) throw fail(`${flag} is not valid for ${command}`);
   }
   if (!opts.db) throw fail('--db is required (owner connection URL).');
-  if (!UUID_RE.test(opts.lead ?? '')) throw fail('--lead must be the verified lead member UUID.');
+  if (!UUID_RE.test(opts.lead ?? '')) throw fail('--lead must be the verified lead or admin member UUID.');
   return opts;
 }
 

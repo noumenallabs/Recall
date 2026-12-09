@@ -7,12 +7,14 @@
 --   * purpose is not 'normal' (holdout or planted content)
 --   * the version is a transfer proposal (kept private from practice)
 --   * no rights attestation exists for the released version
---   * fewer than two approvals from currently verified, enabled reviewers
---   * tier A without two subject-reviewer approvals and one verified lead approval
+--   * basis 'clinician' without two verified human approvals (tier A: two subject and one lead)
+--   * basis 'ai' without approvals from enough distinct verified models (tier A: three, else two)
+-- Human approvals are reviews with model null. AI approvals are reviews with a model,
+-- counted by distinct model. Each route is checked by its own rule.
 -- Run as the database owner. Read-only.
 
 with live as (
-  select ri.release_id, ri.item_id, ri.version_id, i.kind, i.tier, i.purpose, s.status,
+  select ri.release_id, ri.item_id, ri.version_id, i.kind, i.tier, i.purpose, s.status, s.basis,
          v.body->>'slot' as slot,
          exists (select 1 from gate.rights_attestations a where a.version_id = ri.version_id) as attested
   from gate.active_release ar
@@ -23,22 +25,26 @@ with live as (
 ),
 verified_approvals as (
   select r.version_id,
-         count(*) filter (where not r.lead_at_review) as subject_approvals,
-         count(*) filter (where r.lead_at_review) as lead_approvals
+         count(*) filter (where r.model is null and not r.lead_at_review) as subject_approvals,
+         count(*) filter (where r.model is null and r.lead_at_review) as lead_approvals,
+         count(distinct r.model) filter (where r.model is not null) as ai_models
   from gate.reviews r
   join gate.members m on m.user_id = r.reviewer_id and m.credential_verified_at is not null
   join recall_auth."user" u on u.id = m.user_id and u."disabledAt" is null
   where r.decision = 'approve'
   group by r.version_id
 )
-select l.release_id, l.item_id, l.kind, l.tier, l.status, l.purpose, l.slot, l.attested,
+select l.release_id, l.item_id, l.kind, l.tier, l.status, l.basis, l.purpose, l.slot, l.attested,
        coalesce(a.subject_approvals, 0) as subject_approvals,
-       coalesce(a.lead_approvals, 0) as lead_approvals
+       coalesce(a.lead_approvals, 0) as lead_approvals,
+       coalesce(a.ai_models, 0) as ai_models
 from live l
 left join verified_approvals a on a.version_id = l.version_id
 where l.status <> 'approved'
    or l.purpose <> 'normal'
    or l.slot = 'transfer-proposal'
    or not l.attested
-   or coalesce(a.subject_approvals, 0) + coalesce(a.lead_approvals, 0) < 2
-   or (l.tier = 'A' and (coalesce(a.subject_approvals, 0) < 2 or coalesce(a.lead_approvals, 0) < 1));
+   or (l.basis = 'clinician' and (
+        coalesce(a.subject_approvals, 0) + coalesce(a.lead_approvals, 0) < 2
+        or (l.tier = 'A' and (coalesce(a.subject_approvals, 0) < 2 or coalesce(a.lead_approvals, 0) < 1))))
+   or (l.basis = 'ai' and coalesce(a.ai_models, 0) < (case when l.tier = 'A' then 3 else 2 end));
