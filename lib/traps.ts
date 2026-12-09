@@ -1,4 +1,5 @@
 import 'server-only';
+import {cache} from 'react';
 import {asVerified,authConfig,errorCode} from './session';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
@@ -39,11 +40,12 @@ async function rpc<T>(sql:string,args:unknown[]=[]):Promise<T|null>{
  });
 }
 
-export async function myRole():Promise<Role|undefined>{
+// Memoised per request: student layouts and pages both check the role.
+export const myRole=cache(async():Promise<Role|undefined>=>{
  // undefined = signed out; null = signed in but not a member.
  const r=await asVerified(async c=>({role:((await c.query('select traps.whoami() as r')).rows[0]?.r??null) as Role}));
  return r===null?undefined:r.role;
-}
+});
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpc<StudyCard|null>('select traps.next_card() as r');

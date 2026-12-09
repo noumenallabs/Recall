@@ -187,7 +187,12 @@ export async function attest({client, lead, evidence, concepts = [], allApproved
   if (dryRun || pending.length === 0) return {candidates: pending.length, unmatchedConcepts, attested: 0};
 
   const attested = await asLead(client, lead, LEAD_ROLE, async () => {
-    for (const r of pending) await client.query('select study_api.attest_rights($1::uuid, $2)', [r.version_id, evidence]);
+    // One statement per batch: a remote database makes one call per item take minutes.
+    // Each version still goes through study_api.attest_rights and its checks.
+    for (let i = 0; i < pending.length; i += 1000) {
+      const ids = pending.slice(i, i + 1000).map((r) => r.version_id);
+      await client.query('select count(*) from (select study_api.attest_rights(v, $2) from unnest($1::uuid[]) as v) x', [ids, evidence]);
+    }
     return pending.length;
   });
   return {candidates: pending.length, unmatchedConcepts, attested};
