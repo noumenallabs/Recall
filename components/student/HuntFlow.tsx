@@ -7,6 +7,7 @@ import type {Graded, HuntItem, Subject} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
+import {ReviewProvenance} from './ReviewProvenance';
 import {todayLocal} from './format';
 
 const ROUND_SIZE = 5;
@@ -183,7 +184,7 @@ export function HuntFlow({
         <h1 className="student-h1">Trap-hunt</h1>
         <EmptyState
           title={`No reviewed questions in ${subject} yet.`}
-          body="Try another subject. New questions appear here once clinicians have reviewed them."
+          body="Try another subject. New questions appear here once they have been reviewed."
           action={<Button variant="secondary" onClick={() => setPhase('pick')}>Pick another subject</Button>}
         />
       </div>
@@ -254,9 +255,12 @@ export function HuntFlow({
         <FocusHeader label="Trap-hunt progress" done={index} total={items.length} />
         <h1 className="student-h1">Trap-hunt</h1>
         <div className="student-progress">
-          <p className="ui-caption student-muted">
-            Question {index + 1} of {items.length} · {subject}
-          </p>
+          <div className="student-card-tags">
+            <p className="ui-caption student-muted">
+              Question {index + 1} of {items.length} · {subject}
+            </p>
+            <ReviewProvenance basis={item.reviewBasis} />
+          </div>
         </div>
         <QuestionView
           stem={item.stem}

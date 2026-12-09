@@ -48,6 +48,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  // Study: card first, then the question; grading happens on the server.
  await page.getByRole('link',{name:/Start today’s cards \(1\)/}).click();
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
+ await expect(page.getByText('Clinician-reviewed',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'I’ve read it. Test me'}).click();
  await expect(page.getByText(/Fixture stem \d/)).toBeVisible();
  const html=await page.content();

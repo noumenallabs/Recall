@@ -1751,6 +1751,13 @@ textarea {
   gap: var(--space-2);
 }
 
+.student-card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .student-core {
   font-size: 20px;
   line-height: 28px;

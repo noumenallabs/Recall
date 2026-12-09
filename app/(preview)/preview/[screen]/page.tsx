@@ -42,6 +42,7 @@ const CARD: StudyCard = {
   options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
   askConfidence: true,
   queueRemaining: 4,
+  reviewBasis: 'ai',
 };
 
 const RECEIPT: Receipt = {

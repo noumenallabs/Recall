@@ -61,7 +61,7 @@ export default function Today({overview, weakest}: {overview: Overview; weakest:
             {open.length === 1 ? 'Your trap is logged.' : `Your ${open.length} traps are logged.`}
           </h2>
           <p className="ui-small student-muted">
-            Their cards are still being reviewed by clinicians, so they can’t be studied yet.
+            Their cards are still being reviewed, so they can’t be studied yet.
           </p>
           <LinkButton href={huntHref} size="lg" variant="secondary" className="student-cta">
             Trap-hunt{weakest ? ` in ${weakest}` : ''}

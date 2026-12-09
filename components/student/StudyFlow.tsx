@@ -7,6 +7,7 @@ import type {Graded, StudyCard} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
+import {ReviewProvenance} from './ReviewProvenance';
 
 type Phase = 'read' | 'test' | 'done';
 
@@ -132,7 +133,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           <p className="ui-caption student-muted">
             Card {position} of {position - 1 + card.queueRemaining}
           </p>
-          <Tag>{card.subject}</Tag>
+          <div className="student-card-tags">
+            <Tag>{card.subject}</Tag>
+            <ReviewProvenance basis={card.reviewBasis} />
+          </div>
         </div>
         <h1 className="student-h1">{card.title}</h1>
 

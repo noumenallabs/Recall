@@ -41,10 +41,10 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
       <ul className="student-notes">
         {r.tomorrow > 0 ? <li>Tomorrow: {plural(r.tomorrow, 'card', 'cards')}.</li> : null}
         {r.tomorrow === 0 && r.traps > 0 ? (
-          <li>Their cards are being reviewed by clinicians. You can trap-hunt meanwhile.</li>
+          <li>Their cards are still being reviewed. You can trap-hunt meanwhile.</li>
         ) : null}
         {r.disputed > 0 ? (
-          <li>{r.disputed} marked ‘key looks wrong’. Held out until a clinician checks.</li>
+          <li>{r.disputed} marked ‘key looks wrong’. Held out until the key is re-reviewed.</li>
         ) : null}
         {r.notListed > 0 ? <li>{r.notListed} not in the concept list, saved by subject.</li> : null}
       </ul>

@@ -45,6 +45,7 @@ const PREVIEW_HUNT: HuntItem[] = [1, 2, 3, 4, 5].map((n) => ({
   title: `Fixture concept ${n}`,
   stem: `Fixture question ${n}: which option is the placeholder answer?`,
   options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+  reviewBasis: 'ai',
 }));
 
 export const previewActions: StudentActions = {

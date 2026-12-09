@@ -21,8 +21,8 @@ export default async function SettingsPage() {
         <section className="student-section" aria-labelledby="about-heading">
           <h2 id="about-heading" className="ui-heading">About</h2>
           <p className="ui-small student-muted">
-            Cards and questions are shown only after clinician review. To report a problem, use ‘Key looks wrong’ when
-            logging.
+            Cards and questions are shown only after two AI models independently agree with the answer key. Doctors do not
+            review them. To report a problem, use ‘Key looks wrong’ when logging.
           </p>
         </section>
 

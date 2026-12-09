@@ -16,9 +16,9 @@ export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:numb
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string};mode:'practice'|'retest';
- itemId:string;stem:string;options:string[];askConfidence:boolean;queueRemaining:number};
+ itemId:string;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
 export type Graded={correct:boolean;answerIndex:number;options:{text:string;rationale:string}[];cleared:boolean;conceptId:string};
-export type HuntItem={itemId:string;conceptId:string;title:string;stem:string;options:string[]};
+export type HuntItem={itemId:string;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
