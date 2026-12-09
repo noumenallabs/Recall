@@ -31,6 +31,9 @@ try{
  await denied('recall_auth_test','select * from gate.members');
  await denied('recall_auth_test','select * from study_api.review_entries()');
  await denied('recall_auth_test',"insert into recall_auth.\"user\" (id,name,email) values (gen_random_uuid(),'a','a@fixture.invalid')");
+ // Guest mode lets the runtime create anonymous accounts only; this one is rolled back.
+ {const p=new Pool({connectionString:'postgres://recall_auth_test@127.0.0.1:4183/postgres',max:1});
+  try{await p.query('begin');await p.query(`insert into recall_auth."user" (id,name,email,"isAnonymous") values (gen_random_uuid(),'Anonymous','x@guest.recall.invalid',true)`);await p.query('rollback');}finally{await p.end();}}
  await db.query(`insert into recall_auth."user"(email,name,"disabledAt") values('revoked@fixture.invalid','Revoked',now())`);
  const users=['reviewer','student','author','lead'];
  const id=n=>`10000000-0000-4000-8000-00000000000${n+1}`;

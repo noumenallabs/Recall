@@ -1,6 +1,6 @@
 import 'server-only';
 import { betterAuth } from 'better-auth';
-import { emailOTP } from 'better-auth/plugins';
+import { anonymous, emailOTP } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { Pool } from 'pg';
 import { createTransport } from 'nodemailer';
@@ -14,42 +14,48 @@ const postgres=(raw:string)=>{
  if(!local(u)&&u.searchParams.get('sslmode')!=='verify-full')throw Error('Use verified TLS for remote PostgreSQL connections.');
  return u.toString();
 };
+// Guest mode: visitors use the app without signing in (an anonymous account per browser). Email sign-in is optional then.
+export const guestMode=()=>process.env.RECALL_GUEST_MODE==='1';
 export function authConfig(){
  const {DATABASE_AUTH_URL,DATABASE_REVIEW_URL,BETTER_AUTH_URL,BETTER_AUTH_SECRET,SMTP_URL,SMTP_FROM}=process.env;
- if(!DATABASE_AUTH_URL||!DATABASE_REVIEW_URL||!BETTER_AUTH_URL||!BETTER_AUTH_SECRET||!SMTP_URL||!SMTP_FROM)return null;
+ const guest=guestMode();
+ if(!DATABASE_AUTH_URL||!DATABASE_REVIEW_URL||!BETTER_AUTH_URL||!BETTER_AUTH_SECRET)return null;
+ if(!guest&&(!SMTP_URL||!SMTP_FROM))return null;
  const origin=new URL(BETTER_AUTH_URL);
  if(!['http:','https:'].includes(origin.protocol)||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||(!local(origin)&&origin.protocol!=='https:'))throw Error('Set the exact trusted app origin; require HTTPS outside loopback.');
  if(BETTER_AUTH_SECRET.length<32)throw Error('Authentication secret requires at least 32 characters.');
- const mail=new URL(SMTP_URL);
- if(!['smtp:','smtps:'].includes(mail.protocol)||mail.search||mail.hash||!['','/'].includes(mail.pathname))throw Error('SMTP transport URL required.');
+ const mail=SMTP_URL&&SMTP_FROM?new URL(SMTP_URL):null;
+ if(mail&&(!['smtp:','smtps:'].includes(mail.protocol)||mail.search||mail.hash||!['','/'].includes(mail.pathname)))throw Error('SMTP transport URL required.');
  const authDb=postgres(DATABASE_AUTH_URL),reviewDb=postgres(DATABASE_REVIEW_URL);
  if(new URL(authDb).username===new URL(reviewDb).username)throw Error('Use separate auth and review database login roles.');
- return {authDb,reviewDb,origin:origin.origin,secret:BETTER_AUTH_SECRET,smtp:mail.toString(),from:SMTP_FROM,localMail:local(mail)};
+ return {authDb,reviewDb,origin:origin.origin,secret:BETTER_AUTH_SECRET,smtp:mail?.toString()??null,from:SMTP_FROM??null,localMail:mail?local(mail):false,guest};
 }
 function build(){
  const cfg=authConfig();
  if(!cfg)throw Error('Private staging is not configured.');
  const authDb=new Pool({connectionString:cfg.authDb,max:4});
  const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4});
- const endpoint=new URL(cfg.smtp);
- const secure=endpoint.protocol==='smtps:';
- const mail=createTransport({
+ const endpoint=cfg.smtp?new URL(cfg.smtp):null;
+ const secure=endpoint?.protocol==='smtps:';
+ const mail=endpoint&&createTransport({
   host:endpoint.hostname,port:Number(endpoint.port|| (secure?465:587)),secure,
   auth:endpoint.username?{user:decodeURIComponent(endpoint.username),pass:decodeURIComponent(endpoint.password)}:undefined,
   requireTLS:!secure&&!cfg.localMail,tls:{rejectUnauthorized:true},
   connectionTimeout:5000,greetingTimeout:5000,socketTimeout:10000
  });
- const auth=betterAuth({
-  database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
-  advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
-  session:{expiresIn:8*60*60,disableSessionRefresh:true,cookieCache:{enabled:false}},
-  plugins:[emailOTP({
+ const otp=mail&&emailOTP({
    disableSignUp:true,otpLength:6,expiresIn:300,allowedAttempts:3,storeOTP:'hashed',
    async sendVerificationOTP({email,otp,type}){
     if(type!=='sign-in')return;
-    await mail.sendMail({from:cfg.from,to:email,subject:'Your Recall sign-in code',text:`Your sign-in code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`});
+    await mail.sendMail({from:cfg.from!,to:email,subject:'Your Recall sign-in code',text:`Your sign-in code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`});
    }
-  }),nextCookies()]
+  });
+ const auth=betterAuth({
+  database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
+  advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
+  // Guests keep their progress in a long-lived session (refreshed daily); invited sign-ins stay at 8 hours.
+  session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:8*60*60,disableSessionRefresh:true,cookieCache:{enabled:false}},
+  plugins:[...(otp?[otp]:[]),...(cfg.guest?[anonymous({emailDomainName:'guest.recall.invalid'})]:[]),nextCookies()]
  });
  return {cfg,authDb,reviewDb,auth};
 }
@@ -58,12 +64,30 @@ const provider=()=>runtime??=build();
 
 export async function verifiedUser(){
  const result=await provider().auth.api.getSession({headers:await headers()});
- if(!result?.user.emailVerified)return null;
+ const guest=provider().cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
+ if(!result||(!result.user.emailVerified&&!guest))return null;
  const active=await provider().authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
  return active.rowCount?result.user:null;
 }
+// Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
+export async function startGuest(){
+ const p=provider();
+ if(!p.cfg.guest)return false;
+ const r=await p.auth.api.signInAnonymous({headers:await headers()});
+ if(!r?.user?.id)return false;
+ const c=await p.reviewDb.connect();
+ try{
+  await c.query('begin');
+  await c.query("select set_config('request.jwt.claims',json_build_object('sub',$1::uuid)::text,true)",[r.user.id]);
+  await c.query('select traps.join_as_guest()');
+  await c.query('commit');
+ }catch(error){await c.query('rollback').catch(()=>{});throw error;}
+ finally{c.release();}
+ return true;
+}
 export async function otpRequest(email:string){
  const p=provider();
+ if(!p.cfg.smtp)return;
  // Scope durable limits to pre-invited accounts so random addresses cannot grow the table.
  const invited=await p.authDb.query('select id from recall_auth."user" where email=$1 and "disabledAt" is null',[email]);
  if(!invited.rowCount||!await budget(email,'send',3))return;

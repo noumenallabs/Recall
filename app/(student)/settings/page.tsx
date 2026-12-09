@@ -4,12 +4,14 @@ import {Button} from '../../../components/ui';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {overview} from '../../../lib/traps';
 import {signOut} from '../../actions';
+import {guestMode} from '../../../lib/session';
 
 export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
   await requireStudent();
   const data = await overview();
+  const guest = guestMode();
   if (!data) redirect('/');
   const prefs = data.prefs ?? {exam: 'neetpg' as const, showMarks: false, reminder: null};
   return (
@@ -28,9 +30,15 @@ export default async function SettingsPage() {
           </p>
         </section>
 
+        {guest && (
+          <p className="ui-small student-muted">
+            You’re using Recall without an account. Your progress is tied to this browser; starting over or clearing
+            cookies loses it.
+          </p>
+        )}
         <form action={signOut}>
           <Button type="submit" variant="secondary" size="lg" className="student-cta">
-            Sign out
+            {guest ? 'Start over' : 'Sign out'}
           </Button>
         </form>
       </div>
