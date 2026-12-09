@@ -59,9 +59,10 @@ test('importer loads two real concepts into the gate and is idempotent', async (
 test('importer refuses an actor that is not an agent', async (t) => {
   const db = await migratedDb();
   t.after(() => db.close());
+  const bank = await loadBank();
   const plan = buildEntries({
-    concepts: (await loadBank()).concepts,
-    questions: (await loadBank()).questions,
+    concepts: bank.concepts,
+    questions: bank.questions,
     conceptIds: ['MED-dka'],
   });
   await assert.rejects(importInto(db, plan, {agent: crypto.randomUUID()}));

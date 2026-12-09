@@ -46,7 +46,7 @@ const ALLOWED_FLAGS = {
   release: ['--dry-run', '--confirm'],
 };
 
-export const USAGE = `Usage:
+const USAGE = `Usage:
   node ops/lead-release.mjs status  --db <owner-url> --lead <uuid>
   node ops/lead-release.mjs attest  --db <owner-url> --lead <uuid> --evidence "<source of rights>" (--concept <conceptId> ... | --all-approved) [--dry-run]
   node ops/lead-release.mjs release --db <owner-url> --lead <uuid> [--dry-run] --confirm "RELEASE <count>"
@@ -110,7 +110,7 @@ async function asLead(client, lead, role, fn) {
 }
 
 // Owner read. The lead role cannot read gate tables. Selects identifiers and flags only.
-export async function listApproved(client) {
+async function listApproved(client) {
   const {rows} = await client.query(`
     select i.id::text as item_id, i.current_version_id::text as version_id,
       v.body->>'conceptId' as concept_id,

@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-The single source of progress truth. The agent appends a session report after every working session. The founder records gate decisions. Counts must come from database queries. Paste the query or its output reference with each count.
+This is the single source of progress. The agent appends a session report after each working session. The founder records gate decisions. Every count comes from a database query: paste the query or a reference to its output with each count.
 
 ## Current status
 
@@ -8,13 +8,15 @@ The single source of progress truth. The agent appends a session report after ev
 |---|---|
 | Product | Traps found (concept v6, see README) |
 | Gate plan | v3 (2026-12-06), unchanged |
-| Current milestone | M0 — local pilot build; gate remains open |
+| Current milestone | M0: local pilot build; gate remains open |
 | Deployed | No hosted deployment is recorded. The unauthenticated demo was removed in commit f111c71 |
 | Medical lead | not named |
-| Verified reviewers | 0 (last recorded value; not re-checked against a database in this session) |
+| Verified reviewers | 0 (last recorded; not re-checked against a database this session) |
 | Active release | none (last recorded; not re-checked) |
 | Studyable concepts | 0. Nothing is released, so no student can study yet |
 | Students invited | 0 |
+
+Design system: [DESIGN.md](DESIGN.md).
 
 ## What is built
 
@@ -24,7 +26,7 @@ The single source of progress truth. The agent appends a session report after ev
 - **Owner tools**: `ops/staging-owner.mjs` (inspect, import-registry, invite, verify, revoke) and `ops/invite-batch.mjs` (CSV invites through the same invite path, with a dry run). Covered by `tests/invite-batch.test.mjs`.
 - **Sign-in and access**: Better Auth email codes, sign-up disabled, two separate database logins, role router.
 - **Review desk and readiness page**: the desk for reviewers and leads, and a read-only readiness view for leads.
-- **Student app**: routes and components are being built in parallel and are not finished.
+- **Student app**: routes and components are unfinished.
 
 ## What is not built or not true
 
@@ -32,19 +34,17 @@ The single source of progress truth. The agent appends a session report after ev
 - **No release tool.** A lead releases by SQL (runbook step 6). The app has no release button.
 - **Quarantine cannot be undone.** No function reverses it.
 - **Reminders are stored, not sent.** `traps.prefs.reminder` is written but nothing reads it to send mail or push.
-- **No owner export or full-erasure path** for students. Revoke disables sign-in and keeps history.
-- **`ops/assert_published_integrity.sql` is stale.** It queries a `public` schema that no migration creates.
+- **Students can export and delete their own data** (Settings). Revoking an invite disables sign-in and keeps review history.
 - **`ts-fsrs` is installed but unused.** The `workers/` Python code is not called by the app.
 - **Hosting, SMTP and an approved host** are not set up. Gate items in `STAGING.md` remain open.
 
 ## Next steps
 
-1. Finish the student UI, then get `npm run build` and `npm run typecheck` green on the same tree.
-2. Name a medical lead and at least two subject reviewers. Run runbook steps 4 to 6 on a private staging database for one subject, with real credential checks and real rights references.
-3. Decide whether quarantine needs a reversal path, and whether release needs a screen or stays SQL.
-4. Rewrite `ops/assert_published_integrity.sql` for the `gate` schema, so it can gate a nightly check.
-5. Decide who sends reminders, and how. Until then, do not describe reminders as working.
-6. Write an owner procedure for full erasure of a sign-in account, covering the append-only audit log.
+1. Name a medical lead and at least two subject reviewers. Run runbook steps 4 to 6 on a private staging database for one subject, with real credential checks and real rights references.
+2. Decide whether quarantine needs a reversal path, and whether release needs a screen or stays SQL.
+3. Add `ops/assert_published_integrity.sql` to a nightly job.
+4. Decide who sends reminders, and how. Until then, do not describe reminders as working.
+5. Write an owner procedure for full erasure of a sign-in account, covering the append-only audit log.
 
 ## Gate log (founder only)
 
@@ -55,6 +55,11 @@ The single source of progress truth. The agent appends a session report after ev
 | M2 exit | open | | | |
 | Pilot thresholds pre-registered | open | | founder + lead | |
 | M3 decision (GO / ITERATE / STOP) | open | | | |
+
+## Test commands
+
+- `npm test`: `node:test` suites (database checks use PGlite).
+- Playwright suites: `npm run test:e2e`, `test:e2e:staging`, `test:e2e:lab`, `test:e2e:draft`, `test:e2e:traps`. The full list and what each needs is in [README.md](README.md).
 
 ## Pre-registered pilot thresholds
 
@@ -88,7 +93,7 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 
 ## Session reports (newest first)
 
-### Session 2026-12-08 — Traps found: docs, invite batch and pilot rehearsal
+### Session 2026-12-08, Traps found: docs, invite batch and pilot rehearsal
 - Added `ops/invite-batch.mjs`: CSV invites (`email,name,role`) through the existing `manage()` invite path. It validates the whole file before connecting, writes only with `--confirm-private-staging`, and never prints addresses or names. `tests/invite-batch.test.mjs`: 7 of 7 passed, including a PGlite run of the invite path with a duplicate and a hard database error.
 - Rewrote `README.md`, `docs/04_ARCHITECTURE.md` and added `docs/OPERATOR-RUNBOOK.md`. Role privileges were read by replaying the migrations in PGlite, not from memory.
 - Rehearsal in disposable PGlite with fictional identities (not hosted, not a clinical check): migrations, two verified reviewers and one verified lead, import of one concept (5 items), approvals, rights attestation, release, quarantine and the emergency stop all behaved as the runbook states. Counts: 5 imported, 5 approved, 5 released, 4 after quarantine, 0 after the stop.
@@ -97,50 +102,50 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 - Deployed: no. Review status: 0 verified reviewers and no lead, as last recorded. Nothing committed.
 - Next: finish the student UI and get the build green; then the first real credential-checked pilot on private staging.
 
-### Session 2026-12-06 — December 7 release candidate
+### Session 2026-12-06, December 7 release candidate
 - Original cardiovascular authoring inventory: 50 concepts, 50 notes, 250 questions with 84 unique source URLs and five proposed slots per concept. 40 immutable notes currently meet the proposed length; ten longer old-note replacements are separate authoring proposals, not imported revisions. Factual authoring checks are not medical sign-off. No proprietary competitor assets or questions were used.
 - Disposable PostgreSQL native intake: 50 notes + 250 questions, zero medical reviews, approvals or published medical items. A separate fictional test verified a transfer proposal could not enter a normal release after simulated approval and rights. No real users or invites.
 - Fixed a queue limit revealed by importing more than 100 items, adding 25-item server pages and risk filtering. All 300 were reachable without repeat across pages in the stable native test. Reviewer role and audience restrictions preserved. Learner lab: resume, visible progress, next-due review, and post-submit feedback; synthetic only.
 - Owner-private demo v2 saved but not live. December 7, 2026, 08:00 IST: run tests and make the two separate release decisions in RELEASE-GATE.md. Do not activate a medical/student release without verified host/OTP, real medical lead/reviews/rights and signed gates. No real pilot or full spec claim.
 
-### Session 2026-12-06 — repeatable intake and release readiness
+### Session 2026-12-06, repeatable intake and release readiness
 - Added verified-lead-only release readiness and transactional intake for the private cardiovascular packet. Native PostgreSQL 17.12 imported 10 notes and 30 questions once, including concurrent repeats. Duplicate, changed and truncated packet cases failed closed. Counts: 40 in review, 0 approved, 0 reviews, 0 released or student-visible. The local test actors were fictional and no reviews of medical material were performed.
 - Verified the isolated lead OTP browser path, anonymous/ordinary role/revoked denial, mobile accessibility, production build and TypeScript checks. Proposed a 50-concept sequence and practical acceptance criteria for medical-lead sign-off without inventing curriculum codes.
 - Still local engineering, not an M0 exit or a hosted reviewer or student release. Named medical lead, reference rules and founder gate remain open.
 
 
-### Session 2026-12-06 — web-checked cardiovascular authoring draft
+### Session 2026-12-06, web-checked cardiovascular authoring draft
 - Owner asked to do it end to end and verify facts on the web. Drafted ten cardiovascular foundations notes and 30 original questions using 12 reference pages, with source-section anchors and rationales for all options. No diagnosis, treatment, recall or dosing content. The approved scope and human review gate remain open.
 - Independent arithmetic test recomputed all six numerical item answers. Native disposable reviewer queue accepted all 40 versions as in_review; zero reviews, approvals, releases and published items. Disposable sign-in bound to fictional test identities only.
 - Medical lead must confirm scope, evidence precedence and final positioning. No student saw the content; no live publication or pilot started.
 
 
-### Session 2026-12-06 — local phase rehearsal
+### Session 2026-12-06, local phase rehearsal
 - Owner requested local work without waiting for hosting. Built a loopback-only learner lab with invented, nonmedical lessons that exercise diagnosis, confidence, miss capture, spaced recheck, balanced withholding, a simulated day-30 assessment, expansion fixtures, two profile IDs, anonymous export and correction logging.
 - Lab results are synthetic. Six base and two expansion fixture concepts; zero clinical topics drafted, reviewed or published, zero participants, zero efficacy findings. SQLite lab state is isolated from the pending PostgreSQL medical workflow.
 - Verified build/typecheck, 12 database/engine checks, two local lab browser flows and accessibility checks; mobile and desktop screenshots inspected. Existing native reviewer and restore smoke tests are separate.
 - Actual status: M0 local readiness; founder/medical sign-off still open. Hosted work is deferred per owner, not completed. No real M1–M7 gate has passed. Nothing public.
 
 
-### Session 2026-12-06 — staging-readiness handoff
+### Session 2026-12-06, staging-readiness handoff
 - Added owner-only invite, credential receipt, immediate revocation and metadata import operations, with an append-only owner audit. No invitation was sent to a real person.
 - Native PostgreSQL backup and restore of a disposable test database succeeded, with role isolation, audit and revocation preserved. Build/typecheck, 8 database checks, 2 mobile/desktop fixture checks and 4 native PostgreSQL/SMTP browser checks passed. These are not hosted checks.
 - Added a public-document-only, five-product UX benchmark and the M0–M7 evidence checklist. No clinical claims, questions or student data were drafted, ingested or exposed.
 - Deployment: none. Outstanding M0 gates: approved private HTTPS host, PostgreSQL and SMTP; verified hosted role and mail smoke; qualified medical lead and written founder sign-off. M1–M7 not started.
 
 
-### 2026-12-06 — Portable PostgreSQL/auth migration
+### 2026-12-06, Portable PostgreSQL/auth migration
 - Next.js reviewer desk now uses standard PostgreSQL, Better Auth invite-only OTP and SMTP; Supabase is one optional PostgreSQL host, not a runtime auth or API dependency.
 - App sign-in and SQL review use distinct runtime credentials. Existing version-specific review, rights and release rules remain; no clinical content or deployment.
 - Production build and typecheck, 8 database/registry checks, 2 fixture browser tests, and 3 native PostgreSQL 17.12/loopback SMTP browser tests passed.
 - Hosted PostgreSQL provider, private app hosting, hosted mail verification, and medical lead setup remain open.
 
-### Session 2026-12-06 — M0 integration checkpoint
+### Session 2026-12-06, M0 integration checkpoint
 - Implemented invite-only OTP, blind reviewer queue, evidence links, validated reviewer actions and append-only correction trail. Retained 224 registry metadata rows.
 - Build, typecheck, database checks, mobile/desktop fixture checks and isolated authenticated browser checks passed on Dot. Reviewed mobile/desktop screenshots; mobile picker saves space after visual review. No outdated pinned direct dependencies shown by npm.
 - No deployment, clinical content, activated release or medical verification. Real private staging, signing, mail delivery, hosted role checks and qualified medical lead remain open.
 
-### Session 2026-12-06 — M0 local checkpoint
+### Session 2026-12-06, M0 local checkpoint
 - Verified done: migration, role-gated draft/review/release and rights attestation, quarantine, registry import and non-publishing review desk fixture; local database tests, application build/typecheck, and mobile/desktop Playwright and axe checks passed.
 - Counts: the ephemeral registry query returned 224 metadata rows (221 unverified, 3 not applicable). No durable deployed database, no clinical content drafted, approved or published.
 - Deployed: no.

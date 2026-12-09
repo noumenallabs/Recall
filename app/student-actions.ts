@@ -41,7 +41,7 @@ export async function addEntryAction(input:{gtId:string;conceptId:string|null;no
  return run(()=>traps.addEntry(input));
 }
 export async function removeEntryAction(id:string){
- if(!uuid.test(String(id)))return {ok:false,message:'Check the entry.'} as const;
+ if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
  return run(async()=>{await traps.removeEntry(id);return true;});
 }
 export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:'practice'|'retest'|'hunt'}){

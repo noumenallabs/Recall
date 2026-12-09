@@ -13,7 +13,6 @@ type Prepared = {
 type Corpus = {
   prepared: Prepared[];
   byLength: Map<number, Candidate[]>; // unique words grouped by length (typo candidates)
-  wordEntries: Map<string, number[]>; // unique word -> indexes of entries containing it
 };
 
 const SCORE_EXACT = 100;
@@ -83,14 +82,14 @@ function corpusFor(index: ConceptEntry[]): Corpus {
     }
   });
   const byLength = new Map<number, Candidate[]>();
-  for (const w of wordEntries.keys()) {
-    const cand: Candidate = {w, mask: letterMask(w), entries: wordEntries.get(w) ?? []};
+  for (const [w, entries] of wordEntries) {
+    const cand: Candidate = {w, mask: letterMask(w), entries};
     const list = byLength.get(w.length);
     if (list) list.push(cand);
     else byLength.set(w.length, [cand]);
   }
 
-  const corpus: Corpus = {prepared, byLength, wordEntries};
+  const corpus: Corpus = {prepared, byLength};
   corpora.set(index, corpus);
   return corpus;
 }
@@ -178,7 +177,7 @@ function scoreField(token: string, field: string, words: string[]): number {
 
 // Fills out[i] with the best score of this query word against entry i.
 function scoreToken(token: string, corpus: Corpus, out: Uint8Array): void {
-  const {prepared, byLength, wordEntries} = corpus;
+  const {prepared, byLength} = corpus;
   for (let i = 0; i < prepared.length; i++) {
     const p = prepared[i];
     // Most entries do not contain the token at all; skip the per-field work for them.

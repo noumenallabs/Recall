@@ -1,7 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {PGlite} from '@electric-sql/pglite';
-import {readdir, readFile} from 'node:fs/promises';
+import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 import {parseCsv, parseInvites, inviteAll, main} from '../ops/invite-batch.mjs';
 
 test('parseCsv handles quoted commas, doubled quotes, CRLF and line breaks in quotes', () => {
@@ -65,11 +67,8 @@ test('parseInvites rejects a wrong header, a short row, an empty name and an ove
 });
 
 test('main with --dry-run validates and writes nothing, and refuses a live run without confirmation', async (t) => {
-  const {mkdtemp, writeFile} = await import('node:fs/promises');
-  const {tmpdir} = await import('node:os');
-  const path = await import('node:path');
-  const dir = await mkdtemp(path.join(process.env.TMPDIR || tmpdir(), 'invite-batch-'));
-  t.after(() => import('node:fs/promises').then((fs) => fs.rm(dir, {recursive: true, force: true})));
+  const dir = await mkdtemp(path.join(tmpdir(), 'invite-batch-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
   const good = path.join(dir, 'good.csv');
   const bad = path.join(dir, 'bad.csv');
   await writeFile(good, 'email,name,role\nasha@example.test,Asha,student\n');

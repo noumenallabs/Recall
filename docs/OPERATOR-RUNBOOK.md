@@ -1,8 +1,8 @@
 # Operator runbook: private pilot
 
-This runbook is for a private pilot on a PostgreSQL 17 host you control, after the owner has approved the staging gate in [STAGING.md](STAGING.md). It is not a production procedure. No step publishes content by itself. Nothing is studyable until a verified lead has attested rights and released it.
+This runbook covers a private pilot on a PostgreSQL 17 host you control, after the owner approves the staging gate in [STAGING.md](STAGING.md). It is not a production procedure. No step publishes content by itself. Nothing is studyable until a verified lead attests rights and releases it.
 
-**Secrets.** Keep every connection URL and password in environment variables or a password manager. Do not type them into chat or commit them. Commands below read them from the environment where the tool allows it.
+**Secrets.** Keep connection URLs and passwords in environment variables or a password manager. Never paste them into chat or commit them. Commands below read them from the environment where the tool allows it.
 
 | Variable | Used by | Login |
 |---|---|---|
@@ -33,11 +33,11 @@ Check the result:
 STAGING_OWNER_DATABASE_URL="$OWNER_DATABASE_URL" node ops/staging-owner.mjs inspect
 ```
 
-On a fresh database every count is zero.
+On a fresh database, every count is zero.
 
 ## 2. Create login roles
 
-As the owner. Set each password with psql's `\password`, never in the command itself.
+As the owner, set each password with psql's `\password`, never in the command line.
 
 ```sql
 create role recall_auth_login login;
@@ -54,7 +54,7 @@ create role recall_agent_login login;
 grant recall_agent to recall_agent_login;
 ```
 
-Create the agent's member record. The owner tools cannot create this role, so do it here, with a UUID you generate and keep as `AGENT_MEMBER_UUID`:
+Create the agent's member record. The owner tools cannot create this member, so insert it here. Generate a UUID and keep it as `AGENT_MEMBER_UUID`:
 
 ```sql
 insert into gate.members (user_id, role) values ('<agent-member-uuid>', 'agent_service');
@@ -87,7 +87,7 @@ node ops/invite-batch.mjs --file reviewers.csv --dry-run
 node ops/invite-batch.mjs --file reviewers.csv --confirm-private-staging
 ```
 
-The live run needs `STAGING_OWNER_DATABASE_URL` in the environment. Use `--db` only if you accept the URL appearing in the command line. Each invited row prints an internal user ID. Keep that record privately, because `verify` needs it. Rows that already exist are reported as `already exists`. To find the ID for one of them, as the owner:
+The live run reads `STAGING_OWNER_DATABASE_URL` from the environment. Pass `--db` only if you accept the URL appearing in the command line. Each invited row prints an internal user ID. Keep it private, because `verify` needs it. Rows that already exist are reported as `already exists`. To find the ID for one of them, as the owner:
 
 ```sql
 select u.id, m.role
@@ -95,7 +95,7 @@ from recall_auth."user" u join gate.members m on m.user_id = u.id
 where u.email = '<address>';
 ```
 
-Invites send no email and do not verify anyone. A reviewer or lead cannot review or release until a human has checked their credentials. Record that check in your own credential-review system, then take the receipt ID from it. Write the verification input to a file, not to the command line:
+Invites send no email and verify no one. A reviewer or lead cannot review or release until a human has checked their credentials. Record that check in your own credential-review system, and take the receipt ID from it. Write the verification input to a file, not the command line:
 
 ```json
 {"id": "<internal-user-id>", "receipt": "<opaque-receipt-id>"}
@@ -120,7 +120,7 @@ Verified reviewers and leads see the review desk on the home page. Each reviewer
 
 Approval rules, from `gate.status`: two approvals on the current version. A tier A item also needs two subject-reviewer approvals and one lead approval. A revision starts a new version with no reviews.
 
-To watch progress, as the owner:
+To track progress, run this as the owner:
 
 ```sql
 select s.status, i.kind, i.tier, count(*)
@@ -130,11 +130,11 @@ group by 1, 2, 3
 order by 1, 2, 3;
 ```
 
-A verified lead can also open `/readiness`. That page is read-only. It shows pending review, missing rights and release counts.
+A verified lead can also open `/readiness`, a read-only page showing pending review, missing rights and release counts.
 
 ## 6. Lead: attest rights and release
 
-The lead tool is `ops/lead-release.mjs`. It acts as the verified lead member: an owner connection, then `set local role recall_lead` with the lead's member UUID as `sub`. The database enforces every rule, and the tool never writes gate tables. Use the owner URL with TLS `sslmode=verify-full` outside loopback. Run each command from a shell where `$OWNER_URL` is set, and substitute the lead's member UUID for `<lead-uuid>`.
+The lead tool is `ops/lead-release.mjs`. It connects as the owner, then runs `set local role recall_lead` with the lead's member UUID as `sub`. The database enforces every rule, and the tool never writes gate tables. Outside loopback, use `sslmode=verify-full` on the owner URL. Run each command from a shell where `$OWNER_URL` is set, and replace `<lead-uuid>` with the lead's member UUID.
 
 **6a. Status (read-only).** Prints readiness counts, approved versions still lacking rights attestation, and the number eligible to release. It also checks that its own listing agrees with `study_api.release_readiness()`.
 
@@ -142,7 +142,7 @@ The lead tool is `ops/lead-release.mjs`. It acts as the verified lead member: an
 node ops/lead-release.mjs status --db "$OWNER_URL" --lead <lead-uuid>
 ```
 
-**6b. Attest rights.** The lead types the evidence. There is no default text. It should name the source of rights, not hold the material, and be 8 to 4000 characters. Only approved, unattested current versions are selected, by `conceptId` or all of them. Output is counts only.
+**6b. Attest rights.** The lead types the evidence; there is no default text. It should name the source of rights, not hold the material, and run 8 to 4,000 characters. Selection covers approved, unattested current versions, by `conceptId` or all of them. Output is counts only.
 
 ```sh
 node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence "<source of rights>" --concept <conceptId> --dry-run
@@ -150,7 +150,7 @@ node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence
 node ops/lead-release.mjs attest --db "$OWNER_URL" --lead <lead-uuid> --evidence "<source of rights>" --all-approved
 ```
 
-Repeat `--concept` for several concepts. All attestations for one run are one transaction, so a refusal records none.
+Repeat `--concept` for several concepts. A run is one transaction: a refusal records none of its attestations.
 
 **6c. Release (lead).** `study_api.release` replaces the active release with exactly the set it is given. The tool therefore passes every eligible current version: approved, normal, attested, and not a transfer proposal. The dry run shows the count and what changes:
 
@@ -177,14 +177,14 @@ Then run `ops/assert_published_integrity.sql` as the owner. It checks the live r
 
 ## 7. Invite students
 
-Use the same `invite-batch` command as step 4, with `student` rows. Students need no credential verification: the student functions check only the role. Students see nothing until a release includes their concepts. That is intended.
+Use the `invite-batch` command from step 4 with `student` rows. Students need no credential check, because the student functions check only the role. Students see nothing until a release includes their concepts. This is intended.
 
 ## 8. What students see
 
 - After sign-in, the home page shows Today.
 - **Grand Tests.** A student logs the platform, the test name, the date, the answered and flagged counts, then each trap by concept or by a "Not listed" subject. A receipt follows each test.
 - **Study.** A concept card (core idea and trap warning), then one multiple-choice question. The student marks every answer Sure, Unsure or Guess. The answer index and rationales appear only after answering, because the server grades every answer. A concept clears after two sure-and-correct answers on different items, at least seven days apart.
-- **Trap hunt.** Up to ten unseen released questions in the student's weakest subject.
+- **Trap hunt.** Five unseen released questions in the student's weakest subject.
 - **Key looks wrong.** A trap tagged this way stays out of the queue until a clinician reviews it.
 - Students never see unreleased items, reviewer identities or answer keys before they answer.
 - Reminders are saved but not sent. Nothing in the repo sends them.
@@ -193,18 +193,18 @@ Use the same `invite-batch` command as step 4, with `student` rows. Students nee
 
 - **Student export.** A signed-in student can download their data from the settings export link (`/settings/export`). It holds Grand Test logs, traps, concept progress, attempts and preferences, from `traps.export_my_data()`.
 - **Student deletion.** The in-app delete action runs `traps.delete_my_data()`. It removes the same traps data.
-- **Not covered by those actions:** the sign-in account (`recall_auth."user"`), the membership row (`gate.members`) and the owner audit log. To stop access, revoke the membership, which disables sign-in, ends sessions and clears pending codes but keeps history:
+- **Not covered by those actions:** the sign-in account (`recall_auth."user"`), the membership row (`gate.members`) and the owner audit log. To stop access, revoke the membership. That disables sign-in, ends sessions and clears pending codes, but keeps history:
 
   ```sh
   node ops/staging-owner.mjs revoke --confirm-private-staging < revoke.json   # {"id": "<internal-user-id>"}
   ```
 
-- **Full erasure is not automated.** `gate.member_admin_log` is append-only and references the user row, so deleting that row is not one command. Record the decision and the method before running any delete.
+- **Full erasure is not automated.** `gate.member_admin_log` is append-only and references the user row, so deleting that row is not one command. Record the decision and the method before you run any delete.
 - **Pilot-wide export:** no owner tool exists for this.
 
 ## 10. Rollback: quarantine and emergency stop
 
-- **One item.** A lead runs `select study_api.quarantine('<item-uuid>');` in one transaction, after `set local role recall_lead` and `set_config('request.jwt.claims', json_build_object('sub', '<lead-uuid>')::text, true)`. The item drops out of student view at once. The next release (step 6c) removes it from the active set.
+- **One item.** As a lead, run `select study_api.quarantine('<item-uuid>');` in one transaction, after `set local role recall_lead` and `set_config('request.jwt.claims', json_build_object('sub', '<lead-uuid>')::text, true)`. The item drops out of student view at once. The next release (step 6c) removes it from the active set.
 - **Quarantine cannot be undone.** No function in this repo clears it, and a quarantined item cannot be drafted again. Restoring one needs an owner-approved schema change. Decide before you quarantine.
 - **Stop everything.** The owner runs `delete from gate.active_release;`. Students then see no released items, and `traps.published_items()` returns nothing. This was checked in the rehearsal.
-- **Restore a release.** Run step 6c again. The tool releases the currently eligible set, so anything quarantined, retired or no longer approved drops out rather than failing the release. The dry run lists the dropped count before you confirm. To compare with the previous set, use the owner's query on `gate.release_items`.
+- **Restore a release.** Run step 6c again. The tool releases the currently eligible set, so anything quarantined, retired or no longer approved drops out rather than failing the release. The dry run lists the dropped count before you confirm. To compare with the previous set, query `gate.release_items` as the owner.

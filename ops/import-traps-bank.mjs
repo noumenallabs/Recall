@@ -21,11 +21,11 @@ import pg from 'pg';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NORMALISED_DIR = path.resolve(here, '../data/content/normalized');
-export const CONCEPTS_PATH = path.join(NORMALISED_DIR, 'concepts.json');
-export const QUESTIONS_PATH = path.join(NORMALISED_DIR, 'questions.jsonl');
+const CONCEPTS_PATH = path.join(NORMALISED_DIR, 'concepts.json');
+const QUESTIONS_PATH = path.join(NORMALISED_DIR, 'questions.jsonl');
 
-export const PACKET_SIZE = 250;
-export const UPSERT_CHUNK = 1000;
+const PACKET_SIZE = 250;
+const UPSERT_CHUNK = 1000;
 
 const ITEM_ID_RE = /^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/;
 const PACKET_KEY_RE = /^[a-z0-9][a-z0-9-]{2,79}$/;
@@ -33,7 +33,7 @@ const CONCEPT_ID_RE = /^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HTTPS_RE = /^https:\/\/\S+$/;
 
-export const USAGE = `Usage:
+const USAGE = `Usage:
   node ops/import-traps-bank.mjs --db <postgres-url> --agent <agent-member-uuid> \\
     [--subjects Medicine,Pathology] [--concepts MED-x,MED-y] [--dry-run]
 
@@ -69,7 +69,7 @@ export async function loadBank({concepts = CONCEPTS_PATH, questions = QUESTIONS_
 }
 
 // Subject code used in packet keys: the conceptId prefix, lowercase (e.g. MED -> med).
-export function subjectCode(conceptId) {
+function subjectCode(conceptId) {
   return conceptId.split('-')[0].toLowerCase();
 }
 

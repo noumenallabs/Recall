@@ -1,6 +1,6 @@
 # Architecture
 
-Rule: **the review gate lives in the database, not in app code.** Students must only ever see clinician-approved, rights-attested, released items. That has to hold even if app code, prompts or a merge go wrong.
+**The review gate lives in the database, not in app code.** Students see only clinician-approved, rights-attested, released items, even if app code, prompts or a merge go wrong.
 
 ## 1. Stack
 
@@ -12,7 +12,7 @@ Rule: **the review gate lives in the database, not in app code.** Students must 
 | Database | PostgreSQL 17 or later, native. Migrations in `postgres/migrations/`, applied in filename order after `postgres/bootstrap-roles.sql` |
 | Tests | `node:test`; PGlite for database checks; Playwright for browser checks |
 
-No Supabase SDK, Supabase Auth or Data API is used. Supabase is one possible PostgreSQL host, not a dependency. The `ts-fsrs` package is installed but the Traps path does not use it.
+The app uses no Supabase SDK, Supabase Auth or Data API. Supabase is one possible PostgreSQL host, not a dependency. `ts-fsrs` is installed, but the Traps path does not use it.
 
 ## 2. Repo layout
 
@@ -34,7 +34,7 @@ Owner and agent tools in `ops/`:
 - `import-traps-bank.mjs`: imports the question bank as the agent role.
 - `import-review-packet.mjs`: imports the cardiovascular draft packet as the agent role.
 - `verify-private-url.mjs`: anonymous check of a private HTTPS URL.
-- `assert_published_integrity.sql`: **out of date.** It queries a `public` schema that no migration creates. Do not use it until it is rewritten for `gate`.
+- `assert_published_integrity.sql`: read-only check of the active release against the gate rules (approval status, purpose, rights attestation, reviewer counts, tier A lead approval). It must return 0 rows; run it after every release.
 
 ## 3. Database roles
 
@@ -80,18 +80,18 @@ Functions run as `SECURITY DEFINER` with `search_path` pinned. The migrations re
 - `draft(kind, tier, purpose, body, item)`: agent only; normal purpose only.
 - `import_draft_packet(key, entries)`: agent only; all-or-nothing packet of up to 300 entries; creates drafts that enter review.
 
-**Reviewer desk (`recall_web`):** `review_page`, `review_queue_window`, `review_concept_page`, `submit_review(version, decision, rationale, checklist[3], seconds)`, `can_view_readiness`, `release_readiness`. A verified lead can see readiness counts; nobody can approve, release or publish from that view.
+**Reviewer desk (`recall_web`):** `review_page`, `review_queue_window`, `review_concept_page`, `submit_review(version, decision, rationale, checklist[3], seconds)`, `can_view_readiness`, `release_readiness`. A verified lead can see readiness counts. Nobody can approve, release or publish from that view.
 
 **Lead (`recall_lead`):**
-- `attest_rights(version, evidence)`: approved versions only; evidence is 8 to 4,000 characters and should name the source of rights, not hold the material itself.
-- `release(version_ids uuid[])`: all listed versions must be eligible; replaces the active release.
+- `attest_rights(version, evidence)`: approved versions only. Evidence is 8 to 4,000 characters and should name the source of rights, not hold the material itself.
+- `release(version_ids uuid[])`: all listed versions must be eligible. Replaces the active release.
 - `quarantine(item)`: removes an item from student view immediately. **No function reverses it.**
 - `revise_rejected(item, current_version, body, reason)`: creates a revision of a rejected item.
 
 **Students (`recall_web`, through `traps.*`):**
 - Setup and reading: `whoami`, `overview`, `receipt(gt)`, `weakest_subject`, `set_prefs(exam, show_marks, reminder)`.
 - Logging: `log_gt(platform, name, taken_on, next_gt, answered, flagged)` (20 a day), `add_entry(gt, concept, not_listed_subject, question_no, key_disputed)` (60 per test), `remove_entry(entry)`.
-- Study: `next_card()` returns the question stem and option text only; `answer(item, chosen, confidence, mode)` grades on the server and returns the answer index and rationales only after the answer; `hunt(subject, limit)` returns up to 10 unseen questions.
+- Study: `next_card()` returns the question stem and option text only. `answer(item, chosen, confidence, mode)` grades on the server and returns the answer index and rationales only after the answer. `hunt(subject, limit)` returns unseen questions; the app asks for 5.
 - Data rights: `export_my_data()` and `delete_my_data()`.
 
 **Agent and students (`traps`):** `upsert_concepts(jsonb)` is agent only.
@@ -102,13 +102,13 @@ Internal helpers with no grants: `traps.published_items`, `traps.studyable_conce
 
 ## 6. Traps tables (`traps` schema)
 
-`concepts` (from the bank), `gt_logs` (one per Grand Test), `entries` (one per trap), `student_concepts` (the queue, with `cleared_at`), `attempts` (every answer), `prefs`. None of them is readable by app roles directly.
+`concepts` (from the bank), `gt_logs` (one per Grand Test), `entries` (one per trap), `student_concepts` (the queue, with `cleared_at`), `attempts` (every answer), `prefs`. App roles cannot read any of them directly.
 
 Clearance: two sure-and-correct, non-hunt answers on different items at least seven days apart. A "key looks wrong" trap does not enter the queue.
 
 ## 7. Known gaps
 
 - There is no release screen. Release is a SQL call by a lead (see the runbook).
-- Quarantine cannot be undone by any function in the repo.
-- Reminders are stored in `traps.prefs.reminder` but nothing sends them.
-- The Python `workers/` and `ops/assert_published_integrity.sql` are not on the current path.
+- No function in the repo can undo quarantine.
+- Reminders are stored in `traps.prefs.reminder`, but nothing sends them.
+- The Python `workers/` are not on the current path.

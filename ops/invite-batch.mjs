@@ -27,10 +27,10 @@ import {pathToFileURL} from 'node:url';
 import {Pool} from 'pg';
 import {manage, ownerUrl} from './staging-owner.mjs';
 
-export const HEADER = ['email', 'name', 'role'];
-export const ROLES = ['reviewer', 'lead_reviewer', 'student'];
-export const MAX_ROWS = 500;
-export const MAX_BYTES = 256 * 1024;
+const HEADER = ['email', 'name', 'role'];
+const ROLES = ['reviewer', 'lead_reviewer', 'student'];
+const MAX_ROWS = 500;
+const MAX_BYTES = 256 * 1024;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTROL_RE = /[\u0000-\u001f\u007f]/;
@@ -209,7 +209,7 @@ function parseArgs(argv) {
   return opts;
 }
 
-export const USAGE = `Usage:
+const USAGE = `Usage:
   node ops/invite-batch.mjs --file <people.csv> --dry-run
   node ops/invite-batch.mjs --file <people.csv> --confirm-private-staging [--db <owner-url>]
 
