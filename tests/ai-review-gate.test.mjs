@@ -238,3 +238,88 @@ test('AI review gate: AI reviewers, admin release and reviewBasis', async t => {
   }
  });
 });
+
+test('AI review queue: verified AI reviewers only; reviewed and approved items leave the queue', async t => {
+ const db = new PGlite(); t.after(() => db.close());
+ await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+ for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
+  await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+ }
+ const as = (who, role, sql, args = []) => db.transaction(async tx => {
+  await tx.exec(`set local role ${role}`);
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+  return tx.query(sql, args);
+ });
+ const member = async ({role, model = null, verified = true}) => {
+  const id = crypto.randomUUID();
+  await db.query('insert into recall_auth."user" (id, name, email) values ($1, $2, $3)', [id, role, `${id}@example.test`]);
+  await db.query(
+   'insert into gate.members (user_id, role, model, credential_verified_at) values ($1, $2, $3, $4::timestamptz)',
+   [id, role, model, verified ? new Date().toISOString() : null]);
+  return id;
+ };
+ const agent = await member({role: 'agent_service'});
+ const reviewer = await member({role: 'reviewer'});
+ const student = await member({role: 'student'});
+ const aiA = await member({role: 'ai_reviewer', model: 'model-a'});
+ const aiB = await member({role: 'ai_reviewer', model: 'model-b'});
+ const aiC = await member({role: 'ai_reviewer', model: 'model-c'});
+ const aiUnverified = await member({role: 'ai_reviewer', model: 'model-z', verified: false});
+
+ const entries = [
+  {kind: 'note', tier: 'C', body: {itemId: 'Q-N1', conceptId: 'MED-queue', title: 'Card Q-N1', core: 'Core.', trap: 'Trap.', anchors: []}},
+  ...[['Q-1', 1], ['Q-2', 0], ['Q-3', 2]].map(([id, answerIndex]) => ({kind: 'question', tier: 'C', body: {
+   itemId: id, conceptId: 'MED-queue', title: `Question ${id}`, stem: `Stem for ${id}?`,
+   options: [0, 1, 2, 3].map(i => ({text: `Option ${i} of ${id}`, rationale: `Rationale ${i} of ${id}`})),
+   answerIndex, anchors: []}})),
+ ];
+ await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['ai-queue-1', JSON.stringify(entries)]);
+ const rows = (await db.query('select record_key, item_id, version_id from gate.draft_packet_entries')).rows;
+ const itemIds = Object.fromEntries(rows.map(r => [r.record_key, r.item_id]));
+ const versionIds = Object.fromEntries(rows.map(r => [r.record_key, r.version_id]));
+ const queue = async who => (await as(who, 'recall_agent', 'select item_id from study_api.ai_review_queue($1)', [100])).rows.map(r => r.item_id);
+ const all = Object.values(itemIds).sort();
+ const submit = (who, key, decision, answer) => as(who, 'recall_agent', 'select study_api.submit_ai_review($1, $2, $3, $4)',
+  [versionIds[key], decision, 'Queue test rationale', answer]);
+
+ await t.test('an unverified AI reviewer, a human reviewer and a student are refused', async () => {
+  for (const who of [aiUnverified, reviewer, student]) {
+   await assert.rejects(as(who, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [10]), DENIED);
+  }
+ });
+
+ await t.test('the queue lists every in-review item, with its kind, tier and body', async () => {
+  const rowsA = (await as(aiA, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [100])).rows;
+  assert.deepEqual(rowsA.map(r => r.item_id).sort(), all);
+  const q1 = rowsA.find(r => r.item_id === itemIds['Q-1']);
+  assert.equal(q1.version_id, versionIds['Q-1']);
+  assert.equal(q1.kind, 'question');
+  assert.equal(q1.tier, 'C');
+  assert.equal(q1.body.stem, 'Stem for Q-1?');
+ });
+
+ await t.test('an item this reviewer has reviewed drops out of its queue but stays in another reviewer\'s', async () => {
+  await submit(aiA, 'Q-3', 'approve', 2);
+  assert.equal((await queue(aiA)).includes(itemIds['Q-3']), false);
+  assert.equal((await queue(aiB)).includes(itemIds['Q-3']), true);
+  assert.equal((await status('Q-3')).status, 'in_review');
+ });
+
+ await t.test('an approved item leaves every reviewer\'s queue', async () => {
+  await submit(aiA, 'Q-1', 'approve', 1);
+  await submit(aiB, 'Q-1', 'approve', 1);
+  assert.deepEqual(await status('Q-1'), {status: 'approved', basis: 'ai'});
+  for (const who of [aiA, aiB, aiC]) assert.equal((await queue(who)).includes(itemIds['Q-1']), false);
+ });
+
+ await t.test('the limit is clamped: zero or negative reads as one, large values are capped', async () => {
+  assert.equal((await as(aiC, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [0])).rows.length, 1);
+  assert.equal((await as(aiC, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [-5])).rows.length, 1);
+  assert.equal((await as(aiC, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [1000000])).rows.length, 3);
+  assert.equal((await as(aiC, 'recall_agent', 'select * from study_api.ai_review_queue($1)', [2])).rows.length, 2);
+ });
+
+ async function status(key) {
+  return (await db.query('select status, basis from gate.status where id = $1', [itemIds[key]])).rows[0];
+ }
+});
