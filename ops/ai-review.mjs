@@ -36,15 +36,18 @@ const ISSUES_MAX = 1000;
 const LIMIT_MAX = 500;
 const CONCURRENCY_MAX = 16;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const SKIP_REASONS = ['refusal', 'max_tokens', 'error', 'stale', 'model_mismatch', 'wrong_reviewer'];
+const SKIP_REASONS = ['refusal', 'max_tokens', 'error', 'stale', 'model_mismatch', 'wrong_reviewer', 'invalid_answer'];
 const SUFFIXES = ['blind', 'verify'];
+// Bump this whenever a prompt changes. It is part of the reviewer tag, so a batch made from older prompts
+// is counted as wrong_reviewer on --resume and its results are never submitted.
+export const PROMPT_VERSION = 'v2';
 
 // The Batches API accepts custom_id only from this set, 1 to 64 characters. The id is
 // `${versionId}_${tag}_${suffix}`: a uuid (hex and '-'), an 8-hex reviewer tag, and blind or verify.
 export const CUSTOM_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 
-// Ties a batch result to the reviewer and model that made the request, so --resume cannot mix reviewers.
-export const reviewerTag = (reviewer, model) => createHash('sha256').update(`${reviewer}|${model}`).digest('hex').slice(0, 8);
+// Ties a batch result to the reviewer, model and prompt version that made the request, so --resume cannot mix them.
+export const reviewerTag = (reviewer, model) => createHash('sha256').update(`${reviewer}|${model}|${PROMPT_VERSION}`).digest('hex').slice(0, 8);
 
 export function customIdFor(versionId, tag, suffix) {
  const id = `${versionId}_${tag}_${suffix}`;
@@ -280,7 +283,8 @@ export function evaluate({model, kind, body, parsed}) {
   const blind = parsed.blind.value;
   const n = optionsOf(body).length;
   if (!Number.isInteger(blind.answer_index) || blind.answer_index < 0 || blind.answer_index >= n) {
-   return {action: 'skip', reason: 'error', detail: 'blind answer out of range'};
+   // The database requires an in-range answer, so this item cannot be submitted as either decision.
+   return {action: 'skip', reason: 'invalid_answer', detail: `blind answer ${blind.answer_index} is not one of ${n} options`};
   }
   const decision = decide(kind, body, blind, verify);
   return {action: 'submit', decision, answer: blind.answer_index, rationale: summarise({model, kind, body, blind, verify, decision})};
@@ -450,7 +454,7 @@ export async function runReview({
   return p;
  };
 
- const finish = (row, parsed) => {
+ const finish = (row, parsed, state) => {
   const outcome = evaluate({model, kind: row.kind, body: row.body, parsed});
   if (outcome.action === 'skip') {
    summary.skipped[outcome.reason] += 1;
@@ -467,7 +471,11 @@ export async function runReview({
      summary[outcome.decision === 'approve' ? 'approved' : 'rejected'] += 1;
     }
    } catch (err) {
-    if (err.code === '42501') throw err; // The reviewer is not permitted. Stop the run.
+    if (err.code === '42501') {
+     // The reviewer is not permitted. Set the shared flag before throwing, so no other worker makes another call.
+     state.stopped = true;
+     throw err;
+    }
     summary.skipped.error += 1;
     console.error(`skip ${row.version_id}: database rejected (${err.code ?? 'error'})`);
    }
@@ -480,10 +488,12 @@ export async function runReview({
   await mapLimit(rows, concurrency, state, async row => {
    const parsed = {};
    for (const req of requestsFor(model, row.kind, row.body)) {
+    if (state.stopped) return; // A fatal error stopped the run: no further call for this item.
     parsed[req.suffix] = await syncOutcome(anthropic, req.params, req.schema, state);
     if (!parsed[req.suffix].ok) break;
    }
-   await finish(row, parsed);
+   if (state.stopped) return;
+   await finish(row, parsed, state);
   });
   return summary;
  }
@@ -536,7 +546,7 @@ export async function runReview({
    const result = results.get(customIdFor(row.version_id, tag, req.suffix));
    parsed[req.suffix] = parseMessage(result?.type === 'succeeded' ? result.message : null, req.schema, model);
   }
-  await finish(row, parsed);
+  await finish(row, parsed, state);
  }
  return summary;
 }

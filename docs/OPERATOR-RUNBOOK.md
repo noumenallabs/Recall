@@ -224,6 +224,12 @@ values ('<fresh-uuid>', 'ai_reviewer', 'claude-sonnet-5-5', now());
 
 Only one AI reviewer may exist per model. Give each AI reviewer a row in `recall_auth."user"` as well. The disable check reads that row, so a reviewer without one cannot be cut off by setting `disabledAt`.
 
+**Grant the reviewer role.** `postgres/bootstrap-roles.sql` creates `recall_ai_reviewer` with the other roles. The runner connects as the owner and sets that role, so grant it once to the runner's login role: `grant recall_ai_reviewer to <runner login role>;`.
+
+**Verify each AI reviewer in SQL.** `ops/staging-owner.mjs verify` handles only human reviewers and leads. Verify each AI member with `update gate.members set credential_verified_at = now() where user_id = '<ai-reviewer-uuid>' and role = 'ai_reviewer';`. An unverified AI reviewer cannot submit, and its approvals do not count.
+
+**A model change is a new member.** Once a member has reviewed, the database refuses any change to its role or model, so every past review keeps the model that made it. To move to another model, create a new member for that model with a fresh user ID. The old member stays for history. A model cannot move to a second member, because only one AI member may hold a model.
+
 **Tier A needs a third family.** Before tier A items are reviewed, add a member for `claude-haiku-5-5` or `claude-fable-5-2` the same way. Without a third family, tier A items stay in review.
 
 **Credentials.** The runner connects as the owner and sets the role `recall_ai_reviewer` for its own work. The Anthropic key goes in the runner's environment as `ANTHROPIC_API_KEY`, or in an `ant auth login` profile. Never put the key on the command line or in a file in the repository. The runner's logs carry identifiers and reasons only, never question or note text.
@@ -239,8 +245,15 @@ npm run ai:review -- --reviewer <ai-reviewer-uuid> --resume <batch-id>
 - `--dry-run` sends nothing and submits nothing. It prints the item count, the number of calls, and the first prompt, so check that no answer or explanation appears in the blind prompt.
 - `--mode batch` is the default. The runner prints the batch id on stdout and waits for the batch to end. If the process stops, rerun with `--resume <batch-id>` to collect the results. A batch made by another reviewer is never submitted.
 - `--mode sync --concurrency 4` sends one request at a time per item, for a small run.
-- The run exits non-zero when every fetched item was skipped. Skips are listed on stderr with an id and a reason.
-- Authentication, permission and not-found errors stop the run. So does a bad request on the first call, which means the request shape is wrong. Rate limits and server errors skip the item.
+- The run exits non-zero when every fetched item was skipped. Skips are listed on stderr with an id and a reason. An out-of-range blind answer is skipped as `invalid_answer`, with the version id.
+- Authentication, permission and not-found errors stop the run, and no other call is made after the stop. So does a bad request on the first call, which means the request shape is wrong. Rate limits and server errors skip the item.
+- A resumed batch made from an older prompt (`PROMPT_VERSION` in `ops/ai-review.mjs`) is counted as `wrong_reviewer` and is not submitted. Start a new batch for those items.
+
+**Before a batch, run each reviewer live once.** For each AI reviewer, run `npm run ai:review -- --reviewer <ai-reviewer-uuid> --mode sync --limit 1` first. It checks the key, the model, the grants and the verification before a batch is paid for.
+
+**Independence.** The two AI reviewers are independent because the operator runs each one with its own member ID. They share the one database role `recall_ai_reviewer`, so the database cannot tell them apart by role. Each run must name its own `--reviewer`.
+
+**Disabling or unverifying an AI reviewer.** Disabling or unverifying an approving AI reviewer takes its approvals away at once. An item that it helped approve drops back to in review and leaves what students see, until it is reviewed again. `ops/assert_published_integrity.sql` flags any item on the active release that no longer meets its basis, so run it after either change.
 
 **Rejections.** An AI reject blocks the version. The item stays out of release until a verified admin or lead redrafts it with `study_api.revise_rejected(<item-uuid>, <current-version-uuid>, '<corrected body as json>'::jsonb, '<reason>')`. The redraft goes back into review, and the AI reviewers review it again.
 

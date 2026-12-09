@@ -470,3 +470,120 @@ test('AI review queue: a disabled AI reviewer is refused (42501); re-enabled, th
  await db.query('update recall_auth."user" set "disabledAt" = null where id = $1', [reviewer]);
  assert.equal((await queue()).rows.length, 0);
 });
+
+// ---- integrity (202612090500) -------------------------------------------------
+
+async function freshGate() {
+ const db = new PGlite();
+ await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+ for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
+  await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+ }
+ return db;
+}
+
+test('AI review integrity: the role is bootstrapped, families come from the review, answers match, purpose is enforced, and models are fixed', async t => {
+ const db = await freshGate(); t.after(() => db.close());
+ const as = (who, role, sql, args = []) => db.transaction(async tx => {
+  await tx.exec(`set local role ${role}`);
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+  return tx.query(sql, args);
+ });
+ const member = async ({role, model = null, verified = true}) => {
+  const id = crypto.randomUUID();
+  await db.query('insert into recall_auth."user" (id, name, email) values ($1, $2, $3)', [id, role, `${id}@example.test`]);
+  await db.query(
+   'insert into gate.members (user_id, role, model, credential_verified_at) values ($1, $2, $3, $4::timestamptz)',
+   [id, role, model, verified ? new Date().toISOString() : null]);
+  return id;
+ };
+ const agent = await member({role: 'agent_service'});
+ const aiOpus = await member({role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const aiSonnet = await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
+ const aiHaiku = await member({role: 'ai_reviewer', model: 'claude-haiku-5-5'});
+ const question = (itemId, answerIndex) => ({kind: 'question', tier: 'C', body: {
+  itemId, conceptId: 'MED-integrity', title: `Question ${itemId}`, stem: `Stem for ${itemId}?`,
+  options: [0, 1, 2, 3].map(i => ({text: `Option ${i} of ${itemId}`, rationale: `Rationale ${i} of ${itemId}`})),
+  answerIndex, anchors: []}});
+ await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)',
+  ['integrity-1', JSON.stringify([question('I-1', 1), question('I-2', 1), question('I-3', 1)])]);
+ const rows = (await db.query('select record_key, item_id, version_id from gate.draft_packet_entries')).rows;
+ const versionOf = Object.fromEntries(rows.map(r => [r.record_key, r.version_id]));
+ const itemOf = Object.fromEntries(rows.map(r => [r.record_key, r.item_id]));
+ const statusOf = async key => (await db.query('select status, basis from gate.status where id = $1', [itemOf[key]])).rows[0];
+ const WRONG = {code: '55000'};
+ const DENIED = {code: '42501'};
+
+ await t.test('bootstrap creates recall_ai_reviewer, and running bootstrap again is harmless', async () => {
+  const count = async () => (await db.query("select count(*)::int n from pg_roles where rolname = 'recall_ai_reviewer'")).rows[0].n;
+  assert.equal(await count(), 1);
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  assert.equal(await count(), 1);
+ });
+
+ await t.test('an AI approval counts the family of the review model, so a review whose model is not the member model does not count', async () => {
+  // aiHaiku's review claims sonnet, which is not its own model. It must not count as a sonnet family.
+  await db.query(
+   "insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, model, ai_answer) values ($1, $2, false, 'approve', 'row', 'claude-sonnet-5-5', 1)",
+   [versionOf['I-1'], aiHaiku]);
+  await as(aiOpus, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionOf['I-1'], 'approve', 'ok', 1]);
+  assert.deepEqual(await statusOf('I-1'), {status: 'in_review', basis: null});
+  await as(aiSonnet, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionOf['I-1'], 'approve', 'ok', 1]);
+  assert.deepEqual(await statusOf('I-1'), {status: 'approved', basis: 'ai'});
+ });
+
+ await t.test('a question approval without the keyed answer never counts, whoever inserted it; any reject still counts', async () => {
+  // Owner-inserted approvals: one with no answer, one with a wrong answer. Neither matches the key (1).
+  await db.query(
+   "insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, model, ai_answer) values ($1, $2, false, 'approve', 'no answer', 'claude-opus-5-5', null)",
+   [versionOf['I-2'], aiOpus]);
+  await db.query(
+   "insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, model, ai_answer) values ($1, $2, false, 'approve', 'wrong answer', 'claude-haiku-5-5', 0)",
+   [versionOf['I-2'], aiHaiku]);
+  await as(aiSonnet, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionOf['I-2'], 'approve', 'ok', 1]);
+  assert.deepEqual(await statusOf('I-2'), {status: 'in_review', basis: null}, 'one family with a key-matching answer is not enough');
+
+  await db.query(
+   "insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale, model, ai_answer) values ($1, $2, false, 'reject', 'reject', 'claude-haiku-5-5', null)",
+   [versionOf['I-3'], aiHaiku]);
+  assert.deepEqual(await statusOf('I-3'), {status: 'rejected', basis: null});
+ });
+
+ await t.test('a member cannot change role or model once it has reviewed; unverifying is still allowed', async () => {
+  await assert.rejects(db.query("update gate.members set model = 'claude-sonnet-5-5' where user_id = $1", [aiOpus]), WRONG);
+  await assert.rejects(db.query("update gate.members set role = 'reviewer', model = null where user_id = $1", [aiOpus]), WRONG);
+  await db.query('update gate.members set credential_verified_at = null where user_id = $1', [aiOpus]);
+  await db.query('update gate.members set credential_verified_at = now() where user_id = $1', [aiOpus]);
+  // A member with no reviews may change its model; the model change is then allowed.
+  await db.query("insert into gate.ai_models(model, family) values ('claude-test-1-0', 'test')");
+  const fresh = await member({role: 'ai_reviewer', model: 'claude-fable-5-2'});
+  await db.query("update gate.members set model = 'claude-test-1-0' where user_id = $1", [fresh]);
+  assert.equal((await db.query('select model from gate.members where user_id = $1', [fresh])).rows[0].model, 'claude-test-1-0');
+ });
+
+ await t.test('a canonical model that a member uses cannot be updated or deleted; an unused one can', async () => {
+  await assert.rejects(db.query("update gate.ai_models set family = 'other' where model = 'claude-opus-5-5'"), WRONG);
+  await assert.rejects(db.query("delete from gate.ai_models where model = 'claude-sonnet-5-5'"), WRONG);
+  await db.query("insert into gate.ai_models(model, family) values ('claude-test-2-0', 'test')");
+  await db.query("update gate.ai_models set family = 'testing' where model = 'claude-test-2-0'");
+  await db.query("delete from gate.ai_models where model = 'claude-test-2-0'");
+  assert.equal((await db.query("select count(*)::int n from gate.ai_models where model = 'claude-test-2-0'")).rows[0].n, 0);
+ });
+
+ await t.test('submit_ai_review refuses a holdout or planted item with 55000, and the queue excludes it', async () => {
+  for (const purpose of ['holdout', 'planted']) {
+   const item = (await db.query("insert into gate.items(kind, tier, purpose) values ('note', 'C', $1) returning id", [purpose])).rows[0].id;
+   const body = {itemId: `P-${purpose}`, conceptId: 'MED-integrity', title: 'Card', core: 'Core.', trap: 'Trap.', anchors: []};
+   const version = (await db.query('insert into gate.versions(item_id, body) values ($1, $2::jsonb) returning id', [item, JSON.stringify(body)])).rows[0].id;
+   await db.query('update gate.items set current_version_id = $1 where id = $2', [version, item]);
+   await assert.rejects(as(aiOpus, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [version, 'approve', 'x', null]), WRONG);
+   const queue = (await as(aiOpus, 'recall_ai_reviewer', 'select item_id from study_api.ai_review_queue($1)', [500])).rows.map(r => r.item_id);
+   assert.equal(queue.includes(item), false);
+  }
+ });
+
+ await t.test('the AI reviewer role check is unchanged: a human reviewer and a student are still refused', async () => {
+  const human = await member({role: 'reviewer'});
+  await assert.rejects(as(human, 'recall_ai_reviewer', 'select study_api.submit_ai_review($1, $2, $3, $4)', [versionOf['I-1'], 'approve', 'x', 1]), DENIED);
+ });
+});

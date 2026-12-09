@@ -1,12 +1,13 @@
 import Anthropic from '@anthropic-ai/sdk';
 import {PGlite} from '@electric-sql/pglite';
 import {readdir, readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {
  SYSTEM_BLIND, SYSTEM_VERIFY_QUESTION, SYSTEM_VERIFY_NOTE,
  buildBlindPrompt, buildVerifyPrompt, decide, summarise, parseMessage, evaluate, parseArgs, runReview, SCHEMAS,
- customIdFor, parseCustomId, reviewerTag, modelMatches, allItemsSkipped, requestsFor,
+ customIdFor, parseCustomId, reviewerTag, modelMatches, allItemsSkipped, requestsFor, PROMPT_VERSION,
 } from '../ops/ai-review.mjs';
 
 const CHECK = {code: '23514'};
@@ -541,4 +542,92 @@ test('a batch request rejected as malformed stops the run before anything is sub
   throw new Anthropic.BadRequestError(400, undefined, 'bad batch', undefined);
  }}}};
  await assert.rejects(runReview({db, anthropic: client, reviewer: ai, mode: 'batch'}), /rejected the batch request/);
+});
+
+test('reviewerTag also depends on the prompt version: a tag made without it is not this reviewer\'s', () => {
+ const reviewer = crypto.randomUUID();
+ const oldTag = createHash('sha256').update(`${reviewer}|${MODEL}`).digest('hex').slice(0, 8);
+ assert.equal(PROMPT_VERSION, 'v2');
+ assert.notEqual(reviewerTag(reviewer, MODEL), oldTag);
+});
+
+test('resume: a batch made from an older prompt version submits nothing; its results count as wrong_reviewer', async t => {
+ const db = await freshDb(); t.after(() => db.close());
+ const {versionIds} = await seedItems(db);
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const client = fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}, 'N-1': {}}));
+ const oldTag = createHash('sha256').update(`${ai}|${MODEL}`).digest('hex').slice(0, 8);
+ const requests = [['Q-A', QUESTION_A], ['Q-B', QUESTION_B], ['N-1', NOTE_1]].flatMap(([key, item]) =>
+  requestsFor(MODEL, item.kind, item.body).map(req => ({custom_id: customIdFor(versionIds[key], oldTag, req.suffix), params: req.params})));
+ client.batches.set('msgbatch_old', requests);
+ const summary = await runReview({db, anthropic: client, reviewer: ai, mode: 'batch', resume: 'msgbatch_old', pollIntervalMs: 0, sleep: async () => {}});
+ assert.equal(summary.skipped.wrong_reviewer, 5);
+ assert.equal(summary.approved + summary.rejected, 0);
+ assert.equal((await db.query('select count(*)::int n from gate.reviews')).rows[0].n, 0);
+});
+
+test('an out-of-range blind answer is skipped as invalid_answer, and the log names the version', async t => {
+ const db = await freshDb(); t.after(() => db.close());
+ const {versionIds} = await seedItems(db);
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const logs = [];
+ const saved = console.error;
+ console.error = (...args) => logs.push(args.join(' '));
+ let summary;
+ try {
+  summary = await runReview({db, anthropic: fakeClient(judge({'Q-A': {blind: 9}, 'Q-B': {blind: 2}, 'N-1': {}})),
+   reviewer: ai, mode: 'sync', concurrency: 1});
+ } finally {
+  console.error = saved;
+ }
+ assert.equal(summary.skipped.invalid_answer, 1);
+ assert.equal(summary.approved, 2);
+ assert.ok(logs.some(line => line.includes(versionIds['Q-A']) && line.includes('invalid_answer')), 'log names the version and reason');
+ assert.equal((await reviewsOf(db, versionIds['Q-A'])).length, 0);
+});
+
+test('a fatal authentication error stops the run: a call already in flight is not followed by another', async t => {
+ const db = await freshDb(); t.after(() => db.close());
+ await seedItems(db, [QUESTION_A, QUESTION_B]);
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const base = fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}}));
+ let n = 0;
+ let release;
+ const gate = new Promise(r => { release = r; });
+ const client = {messages: {create: async params => {
+  n += 1;
+  if (n === 1) throw new Anthropic.AuthenticationError(401, undefined, 'unauthorized', undefined);
+  if (n === 2) await gate; // the second worker's blind call is still in flight when the first fails
+  return base.respond(params);
+ }}};
+ await assert.rejects(runReview({db, anthropic: client, reviewer: ai, mode: 'sync', concurrency: 2}), /not authenticated/);
+ const atFailure = n;
+ release();
+ await new Promise(r => setTimeout(r, 50));
+ assert.equal(n, atFailure, 'the in-flight worker makes no further call after the stop');
+ assert.equal((await db.query('select count(*)::int n from gate.reviews')).rows[0].n, 0);
+});
+
+test('a database permission failure during submit stops the other worker before its next call', async t => {
+ const db = await freshDb(); t.after(() => db.close());
+ const {versionIds} = await seedItems(db, [QUESTION_A, QUESTION_B]);
+ const ai = await addMember(db, {role: 'ai_reviewer', model: 'claude-opus-5-5'});
+ const base = fakeClient(judge({'Q-A': {blind: 1}, 'Q-B': {blind: 2}}));
+ let n = 0;
+ let release;
+ const gate = new Promise(r => { release = r; });
+ const client = {messages: {create: async params => {
+  n += 1;
+  const k = n;
+  if (k === 2) await gate; // the second worker's blind call stays in flight until the first has failed
+  if (k === 3) await db.query('update gate.members set credential_verified_at = null where user_id = $1', [ai]); // cut off mid-run
+  return base.respond(params);
+ }}};
+ await assert.rejects(runReview({db, anthropic: client, reviewer: ai, mode: 'sync', concurrency: 2}), {code: '42501'});
+ const atFailure = n;
+ release();
+ await new Promise(r => setTimeout(r, 50));
+ assert.equal(n, atFailure, 'no call is made after the database refused the reviewer');
+ assert.equal((await reviewsOf(db, versionIds['Q-A'])).length, 0);
+ assert.equal((await reviewsOf(db, versionIds['Q-B'])).length, 0);
 });

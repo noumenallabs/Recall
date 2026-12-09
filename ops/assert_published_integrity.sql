@@ -10,8 +10,9 @@
 --   * basis 'clinician' without two verified human approvals (tier A: two subject and one lead)
 --   * basis 'ai' without approvals from enough distinct model families of eligible AI reviewers
 --     (tier A: three, else two). Eligible means verified and not disabled; see gate.status.
--- Human approvals are reviews with model null. AI approvals are reviews with a model,
--- counted by the distinct family of the reviewer's canonical model (gate.ai_models). Each route is checked by its own rule.
+-- Human approvals are reviews with model null. AI approvals are reviews with a model, counted by the distinct
+-- family of the review's model (gate.ai_models). A review counts only when its model is still the reviewer's own
+-- model, and, for a question, its answer is the keyed answer. This mirrors gate.status (202612090500). Each route is checked by its own rule.
 -- Run as the database owner. Read-only.
 
 with live as (
@@ -39,10 +40,14 @@ verified_approvals as (
 ai_families as (
   select r.version_id, count(distinct am.family) as ai_families
   from gate.reviews r
+  join gate.versions v on v.id = r.version_id
+  join gate.items i on i.id = v.item_id
   join gate.members m on m.user_id = r.reviewer_id and m.role = 'ai_reviewer' and m.credential_verified_at is not null
-  join gate.ai_models am on am.model = m.model
+   and m.model = r.model
+  join gate.ai_models am on am.model = r.model
   left join recall_auth."user" u on u.id = m.user_id
   where r.decision = 'approve' and r.model is not null and (u.id is null or u."disabledAt" is null)
+   and (i.kind <> 'question' or r.ai_answer = (v.body->>'answerIndex')::int)
   group by r.version_id
 )
 select l.release_id, l.item_id, l.kind, l.tier, l.status, l.basis, l.purpose, l.slot, l.attested,
