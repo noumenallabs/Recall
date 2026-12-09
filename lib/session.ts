@@ -6,6 +6,7 @@ import { Pool } from 'pg';
 import { createTransport } from 'nodemailer';
 import { createHmac } from 'node:crypto';
 import { headers } from 'next/headers';
+import { cache } from 'react';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -64,12 +65,22 @@ function build(){
 let runtime:ReturnType<typeof build>|undefined;
 const provider=()=>runtime??=build();
 
-export async function verifiedUser(){
+// Memoised per request: a page and its layout share one session lookup.
+export const verifiedUser=cache(async function verifiedUser(){
  const result=await provider().auth.api.getSession({headers:await headers()});
  const guest=provider().cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
  if(!result||(!result.user.emailVerified&&!guest))return null;
  const active=await provider().authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
  return active.rowCount?result.user:null;
+});
+
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Opens the transaction and sets the identity claim in one round trip (the database is far
+// from some app regions, so each round trip counts). The id is a validated uuid, so the
+// literal is safe to inline; anything else is refused.
+async function beginAs(c:import('pg').PoolClient,id:string){
+ if(!UUID.test(id))throw new Error('invalid user id');
+ await c.query(`begin; select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`);
 }
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
 export async function startGuest(){
@@ -79,8 +90,7 @@ export async function startGuest(){
  if(!r?.user?.id)return false;
  const c=await p.reviewDb.connect();
  try{
-  await c.query('begin');
-  await c.query("select set_config('request.jwt.claims',json_build_object('sub',$1::uuid)::text,true)",[r.user.id]);
+  await beginAs(c,r.user.id);
   await c.query('select traps.join_as_guest()');
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}
@@ -122,9 +132,8 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
  const c=await provider().reviewDb.connect();
  let broken=false;
  try{
-  await c.query('begin');
   // Identity comes from a live server-side session, not a browser field or JWT claim.
-  await c.query("select set_config('request.jwt.claims',json_build_object('sub',$1::uuid)::text,true)",[user.id]);
+  await beginAs(c,user.id);
   const result=await query(c);
   await c.query('commit');
   return result;
