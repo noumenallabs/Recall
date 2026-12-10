@@ -228,7 +228,26 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(index[0]))
         w.writeheader()
         w.writerows(index)
+    bundle(index)
     print(f"{len(index)} batches, {sum(i['est_questions'] for i in index)} questions estimated")
+
+
+def bundle(index):
+    """Writes ALL-PROMPTS.md: every batch in order, with a table of contents."""
+    names = {"1-research": "New concepts", "2-deepen": "Go deeper", "3-images": "Images"}
+    out = [f"# All ChatGPT prompts: {len(index)} long-run batches\n",
+           "How to use: run them in order, one per new ChatGPT chat, in **Agent mode** (or a normal chat with web search on).",
+           "Copy everything inside one box, paste, send, and save the file it returns under the batch name "
+           "(for example `B001-RAD-R.jsonl`). Send the files to Claude.\n",
+           "| # | Batch | Subject | Type | Jobs | Questions, about |", "|---|---|---|---|---|---|"]
+    for i, r in enumerate(index, 1):
+        out.append(f"| {i} | [{r['batch']}](#{r['batch'].lower()}) | {r['subject']} | {names[r['prompt']]} | "
+                   f"{r['files'].replace(' ', ', ')} | {r['est_questions']} |")
+    out.append("")
+    for r in index:
+        body = (OUT / f"{r['batch']}.md").read_text().split("\n", 1)[1].strip()
+        out.append(f"## {r['batch']}\n\n{r['subject']}, {names[r['prompt']].lower()}.\n{body}\n")
+    (HERE / "ALL-PROMPTS.md").write_text("\n".join(out))
 
 
 if __name__ == "__main__":
