@@ -1,6 +1,8 @@
 # Speed and offline plan
 
-Status: draft for review, 10 Dec 2026. Nothing here is built yet.
+Status: v2, 10 Dec 2026. v1 was reviewed by a separate agent against the code and the vendored
+Next 16.5 and Better Auth 1.7.29 sources; every finding is folded in below (see "Changes after
+review" at the end). Nothing here is built yet.
 
 ## Where we are
 
@@ -8,247 +10,270 @@ Status: draft for review, 10 Dec 2026. Nothing here is built yet.
 - PR #8 stored the release gate in `traps.published`. Database time per click is now about
   20 ms (answer), 9 ms (Home data), 31 ms (today's paper).
 - From a US test machine: Check click ≈ 0.83 s on screen, server reply ≈ 320 ms, of which
-  roughly 250–300 ms is network. From India we expect a Check to take ~100–200 ms, but we have
-  no real-user numbers.
-- Every request: Better Auth session lookup (cookie cache off, on purpose, so revocation is
-  immediate) + an active-account check + one transaction (`begin; set_config(...)`, RPC, `commit`).
-- `next.config.ts` sends `Cache-Control: private, no-store` on every path. That is right for
-  student pages (shared phones) but it also blocks the landing page from being cached.
-- The landing page is rendered by `app/page.tsx`, which is `force-dynamic` because the same URL
-  serves the landing, the student Home and the reviewer desk depending on the session.
-- `QuizFlow` already holds the whole set (20 questions) in memory, so Next is instant
-  (~90 ms). Only Check waits for the server.
-- Free Neon plan: the database suspends after 5 idle minutes; the first click after that waits
-  ~0.5–1 s.
+  roughly 250–300 ms is network. From India we expect ~100–200 ms, but have no real-user data.
+- Every request: Better Auth session lookup (cookie cache off on purpose, so revocation is
+  immediate) + an active-account check + one transaction per RPC.
+- `next.config.ts` sends `Cache-Control: private, no-store` on every path.
+- `/` (`app/page.tsx`, `force-dynamic`) serves the landing, student Home or reviewer desk by
+  session.
+- `QuizFlow` holds the whole set in memory, so Next is instant; only Check waits for the server.
+- Free Neon plan: the database suspends after 5 idle minutes; the next click waits ~0.5–1 s.
 
-## Principles (unchanged)
+## Principles
 
-1. Answer keys and rationales never reach the browser before the answer is recorded. This is
-   what makes the baseline and day-30 recheck honest. Any scheme that grades in the browser
-   needs the key in the browser, and with 4 options no hash or encoding hides it.
-2. The bank is not synced to browsers (copying risk, and size: tens of MB at 30k questions).
-3. The server is the source of truth for answers and the schedule. Browser storage is a cache
-   or an outbox, never the record.
-4. No change makes a quarantined or retired question reachable again.
+1. Answer keys and rationales never reach the browser before the answer is recorded (keeps the
+   baseline and recheck honest; with 4 options no hash hides a key).
+2. The bank is not synced to browsers (copying risk; tens of MB at 30k questions).
+3. The server is the source of truth. Browser storage is a cache or an outbox, never the record.
+4. Nothing makes a quarantined or retired question reachable again.
+5. Measure before building: later phases are gated on real-user data.
 
-## Phase 0: measure first (do before anything else)
+## Phase 0: measure (first)
 
-**0.1 Real-user monitoring.**
-- Add `@vercel/speed-insights` (`<SpeedInsights />` in `app/layout.tsx`). Reports LCP, INP,
-  CLS and TTFB per route from real phones, with country. Owner must enable Speed Insights in
-  the Vercel project (dashboard toggle; free tier limits apply).
-- No personal data: it sends route names and timings only. Mention it in the privacy note if
-  there is one.
+**0.1 Real-user monitoring.** Add `@vercel/speed-insights` (`<SpeedInsights />` in
+`app/layout.tsx`); owner enables it in the Vercel project. Route names and timings only.
 
-**0.2 Server timing per action.**
-- In `asVerified` (`lib/session.ts`) measure session lookup, connect and query time; return a
-  `Server-Timing` header on page requests (`auth;dur=…, db;dur=…`) and log one structured line
-  per server action (`action`, `ms_auth`, `ms_db`, `ms_total`, no user id). Vercel logs keep
-  them for the plan's retention window.
-- Guard: only durations, never SQL or arguments.
+**0.2 Server timing, as log lines.** Server components cannot set response headers (`headers()`
+is read-only), so no `Server-Timing` header on pages. In `asVerified` (`lib/session.ts`) time
+the session lookup, pool connect and query, and write one structured log line per server action
+and page: `{route|action, ms_auth, ms_connect, ms_db, ms_total}`. Durations only; no SQL,
+arguments or user ids.
 
-**0.3 A performance budget in tests.**
-- Add an ops script `ops/perf-check.mjs` that runs `explain (analyze, summary on)` for
-  `traps.home()`, `traps.daily()`, `traps.progress()`, `traps.overview()` and one
-  `traps.answer()` (in a rolled-back transaction) against a database given by env, and fails
-  if any exceeds its budget (home 50 ms, daily 80 ms, answer 50 ms). Run it on a Neon branch
-  before each release that changes SQL. Document in `docs/OPERATOR-RUNBOOK.md`.
+**0.3 Check-to-verdict timing from the client.** INP only covers the next paint (the button's
+loading state), so it misses the wait for the verdict, the main complaint. In `QuizFlow.check()`
+measure `performance.now()` from Check to verdict and send it with the next `answerAction` call
+(an optional `clientMs` field, range-checked, logged with 0.2's line, never stored in the
+database). Report p50/p75 by country from Vercel logs.
 
-Acceptance: a week of RUM data split by route, with p75 INP for `/practice`, `/diagnostic`
-and `/` from India.
+**0.4 Performance check script.** `ops/perf-check.mjs`: with student claims set in a rolled-back
+transaction, time `select traps.home()`, `traps.daily()`, `traps.progress()`,
+`traps.overview()` and one `traps.answer()` (plain timing; `explain analyze` on security-definer
+plpgsql shows only a wrapper node). Fail above budget: home 50 ms, daily 80 ms, answer 50 ms.
+Run on a Neon branch before releases that change SQL; document in `docs/OPERATOR-RUNBOOK.md`.
+
+Acceptance: a week of data giving p75 Check-to-verdict, p75 INP and TTFB for `/`, `/practice`,
+`/diagnostic`, from India.
 
 ## Phase 1: quick wins
 
-### 1.1 Static landing page
+### 1.1 Static landing page, cached at Vercel's edge only
 
-Goal: first visit (signed out) is served from Vercel's CDN, not rendered per request.
+- New route `app/welcome/page.tsx` rendering `<Landing />`. No `force-static` and no dynamic
+  APIs, so it prerenders as static. The `?guest=failed` notice moves to a small client component
+  that reads `location.search` in an effect (under static rendering `useSearchParams()` is empty).
+- `proxy.ts` (Next 16's middleware), `matcher: ['/']`:
+  - if `RECALL_GUEST_MODE === '1'` and `getSessionCookie(req)` from `better-auth/cookies` finds
+    no session cookie (it checks both `__Secure-better-auth.session_token` and the plain name),
+    rewrite to `/welcome`, copying `req.nextUrl.search` so `?guest=failed` survives;
+  - otherwise pass through; the dynamic `/` still verifies the session. The cookie test is only
+    a routing hint, never trusted.
+- Caching. `next.config.ts` headers run before the proxy and match the incoming path, so a
+  rewritten `/` still gets `private, no-store` from the global rule, which is what we want for
+  browsers (a signed-in user must never get a cached landing). Edge caching is added only on the
+  rewrite response: the proxy sets `Vercel-CDN-Cache-Control: s-maxage=3600,
+  stale-while-revalidate=86400` there. Browsers and other proxies keep seeing `no-store`.
+  Verify on a preview deploy that Vercel's cache key does not mix cookie and no-cookie requests
+  (the proxy runs before the cache lookup on Vercel; confirm with `x-vercel-cache` on `/` with
+  and without a session cookie). If that cannot be confirmed, ship 1.1 without the CDN header:
+  the prerendered `/welcome` alone already removes the per-request render and database calls.
+- Every `/` request now runs the proxy; it is a cookie check (sub-millisecond), measured in 0.2.
+- Tests: guest browser test unchanged (heading and Start with JavaScript off); new Playwright
+  checks against `/` itself: without a cookie it shows the landing with `no-store` for the
+  browser; with a guest session it shows Home; `/?guest=failed` shows the notice.
+- Rollback: delete `proxy.ts`.
 
-- Move the guest landing to its own route `app/welcome/page.tsx` (renders `<Landing />`),
-  `export const dynamic = 'force-static'`. The `?guest=failed` message moves to a tiny client
-  component that reads `useSearchParams()` inside `<Suspense>`, so the page stays static.
-- Add `proxy.ts` (Next 16 name for middleware), matcher `['/']` only:
-  - if guest mode is on and the request has no Better Auth session cookie
-    (`better-auth.session_token` or `__Secure-better-auth.session_token`), rewrite to
-    `/welcome`;
-  - otherwise do nothing (the existing dynamic `/` decides Home, reviewer desk or sign-in).
-  - The proxy only checks that a cookie exists; it does not trust it. A stale or forged cookie
-    just falls through to the dynamic page, which verifies the session as today.
-- Guest mode flag in the proxy: read `process.env.RECALL_GUEST_MODE` (available to proxy at
-  runtime). Without it the proxy is a no-op.
-- Headers: in `next.config.ts` add a rule for `/welcome` with
-  `Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400`, placed so it
-  overrides the global `private, no-store` for that path only (Next applies the last matching
-  header with the same key; verify with `curl -I` on a preview deploy). Keep all security
-  headers.
-- The Start form keeps posting to `/start`; after the 303 the browser has a cookie and `/` is
-  dynamic.
-- Tests: guest browser test still sees the heading and Start with JavaScript off;
-  new check that `/welcome` responds with the public cache header and `/` with a session
-  cookie does not; `x-vercel-cache: HIT` on a second request (preview deploy, manual).
+### 1.2 Loading skeletons
 
-Risk: a signed-in user whose cookie expired sees `/` → dynamic page → sign-in/landing as today.
-Rollback: delete `proxy.ts`.
+- `loading.tsx` for the student routes and `/`: a marked-script skeleton (ruled lines, grey
+  bars, `aria-busy="true"`), shared `components/ui/Skeleton.tsx`, respects reduced motion.
+- With a `loading.tsx`, `<Link>`s to dynamic routes prefetch down to that boundary, which runs
+  the `(student)` layout's `myRole()` (session + account check + transaction). BottomNav and
+  TopNav would trigger that for 4 links on every page view. Set `prefetch={false}` on the nav
+  links: the skeleton still appears the moment a tap starts navigating, without the extra
+  load. In-page CTAs keep default prefetch.
+- Test: throttled navigation shows the skeleton.
 
-### 1.2 Instant feedback on navigation (`loading.tsx`)
+### 1.3 Streaming Home (only if 0.x shows Home TTFB p75 > 300 ms from India)
 
-- Add `loading.tsx` to `app/(student)/progress`, `practice`, `diagnostic`, `recheck`, `blind`,
-  `hunt`, `study`, `log`, `traps`, `settings` and one for `/`: a skeleton in the marked-script
-  style (ruled lines, grey bars), no data. Next shows it immediately on a client navigation,
-  so a tap always responds within a frame even on a slow network.
-- Shared component `components/ui/Skeleton.tsx`; respects `prefers-reduced-motion`.
-- Test: Playwright throttled navigation shows the skeleton (`aria-busy="true"`).
+- Headline and buttons from `progress()`; forecast, register, paper and notes in `<Suspense>`.
+- Also consider fetching Home's three RPCs in one transaction: today they run in parallel with
+  `myRole()` against a pool of 4, so concurrent requests on one instance queue for connections.
 
-### 1.3 Streaming Home
+### 1.4 Check feedback
 
-Database work is now ~10 ms, so the gain is small; do it only if RUM shows Home TTFB above
-~300 ms p75 from India.
-- Split `app/page.tsx` student branch: the headline + buttons render from `progress()` (fast),
-  forecast/register/paper/notes in `<Suspense>` boundaries fed by `home()` and `overview()`.
-- Keep one transaction per RPC as today.
+- On Check, lock the options at once, ink the chosen bubble and show a "marking…" pen stroke
+  in the verdict slot (`aria-live="polite"`) until the reply.
+- No warm-up ping (the page render just warmed the function and database, and server actions
+  run one at a time, so a slow ping would delay the first Check). Instead, on
+  `visibilitychange` back to visible after more than 4 minutes hidden, quietly call a no-op
+  `pingAction()`, which is when the database may be suspended.
+- Keep Check on `click` (a scroll that starts on the button must never commit an answer).
 
-### 1.4 Faster Check
+### 1.5 Auto-retry when the signal drops (new; the cheap version of offline)
 
-What can be instant without the key:
-- On Check: immediately lock the options, show the chosen bubble inked and a "marking…" pen
-  stroke in the verdict slot (`aria-live` polite), before the server replies. Already partly
-  there (`loading` on the button); make the question area itself respond.
-- Start the request on `pointerdown` of Check instead of `click` (saves the tap duration,
-  ~80–120 ms on phones). Guard: if the pointer leaves the button before `pointerup`, the answer
-  is already recorded, so only do this when the selection and confidence are already set and
-  the button is enabled; keep `click` as the keyboard path. Decide after RUM; it changes when
-  the answer is committed.
-- Warm the connection: on entering a quiz, fire a no-op `pingAction()` (session check only) so
-  the first Check does not pay a cold function or a suspended database. Cheap; cancels nothing.
+Patchy signal is more common than being fully offline in India. When `answerAction` fails with
+a network error (not a server refusal):
+- keep the question, the choice and the request key QuizFlow already holds;
+- show "No signal. Your answer is kept and will be sent when you're back." with a Retry button;
+- retry automatically on the `online` event and on `visibilitychange`; the request key makes a
+  resend safe, never a second answer;
+- block Next until it is sent (no queue, no storage, nothing to sync later).
+Tests: Playwright `context.setOffline(true)` during Check, then back online: one attempt
+recorded, verdict shown.
 
-### 1.5 Database connections and wake-ups (owner settings)
+### 1.6 Database connections (owner settings plus one code change)
 
-- Switch `DATABASE_AUTH_URL` and `DATABASE_REVIEW_URL` in Vercel to the pooled host
-  (`ep-…-pooler…`). The app uses only transaction-local `set_config`, which PgBouncer
-  transaction mode supports. Better Auth uses plain queries. Test on a preview deploy first:
-  sign in, answer, Home, sign out.
-- Keep `max: 4` per instance.
-- Free plan suspends after 5 minutes. Options: (a) paid plan with suspend disabled (best);
-  (b) accept it; (c) a keep-warm cron is not recommended on the free plan (it spends the
-  monthly compute allowance).
+- Switch `DATABASE_AUTH_URL` and `DATABASE_REVIEW_URL` to Neon's pooled host. Safe: the app
+  uses transaction-local `set_config` and `pg_advisory_xact_lock`, and the auth role's
+  `search_path` is a role setting. Test on a preview deploy (sign in, answer, Home, sign out).
+- Add `attachDatabasePool(pool)` from `@vercel/functions` for both pools so Fluid compute
+  closes idle clients before an instance is suspended.
+- Free plan suspend: paid plan with suspend off is the fix; a keep-warm cron is not
+  recommended on the free plan.
 
-### 1.6 Smaller items
+### 1.7 Small items
 
-- `app/layout.tsx`: preload only the fonts used above the fold (Source Serif 4 and Inter are
-  variable woff2 via `next/font/local`, already self-hosted; check `display: swap` and that
-  Caveat is not preloaded).
-- Images: none of note.
-- Keep `no-store` on student pages (shared phones; back button must not show another
-  person's data). This also disables the back/forward cache there, deliberately.
+- `app/layout.tsx`: set `preload: false` on the Caveat faces (only short handwritten marks;
+  `next/font/local` preloads by default).
+- iOS home-screen icon: add a 180×180 PNG `apple-touch-icon`; SVG is not supported there
+  (today `apple: '/icon.svg'`).
+- Keep `no-store` on student pages. Chrome may still back/forward-cache some `no-store` pages
+  but drops them when cookies change; sign-out changes cookies, so another person never sees
+  the previous one's page. Add a test: sign out, press Back, no student data.
 
-## Phase 2: installable offline app with an answer outbox
+## Phase 2: offline paper (gated)
 
-Goal: a student with no signal can keep answering today's paper; answers are marked when they
-reconnect. Daily practice only. Baseline, recheck, blind spots, subject practice, study cards
-and GT logging stay online-only (integrity, or they need fresh server data).
+Build only if 1.5's logs show students failing to send answers for longer than a few minutes
+(i.e. real offline use), or the owner asks for it. Size: L.
 
-### 2.1 Service worker
+### 2.1 Transport: a route handler, not a server action
 
-- Hand-written `public/sw.js` (small and auditable) or Serwist; prefer hand-written.
-- Registered from a client component in `app/layout.tsx`, only in production and only when
-  guest mode or a student session is active.
-- Caches: Next static assets (`/_next/static/*`, immutable, cache-first), fonts, icons,
-  `manifest.json`, and one offline page `/offline` (static client page). Never caches HTML or
-  RSC responses of student pages, server action responses, or anything with `no-store`.
-- Navigation fallback: if a navigation request fails (offline), serve `/offline`.
-- Versioned cache names; `activate` deletes old caches; `skipWaiting` only after the user is
-  between questions (message from the page). Kill switch: a `sw.js` that unregisters itself
-  and clears caches, deployable in one commit.
-- Scope `/`; exclude `/api/auth/*`, `/start`, `/review*`, `/readiness`, `/lab`, `/kit`.
+Server action ids change with every build, and `/offline` would run cached code from an older
+build, so a flush after any deploy would fail ("Failed to find Server Action"); Vercel's skew
+protection is a paid feature. A service worker cannot call server actions at all.
+- `POST /api/answers/batch` (route handler, fixed URL), body
+  `{v: 1, userKey, answers: [{itemId, chosen, confidence, requestKey, day}]}`, max 50.
+- Same-site check copied from `app/start/route.ts` (`Sec-Fetch-Site`, with the `Origin`
+  fallback) and `Content-Type: application/json` required; route handlers do not get server
+  actions' origin checks.
+- Session from the cookie as everywhere else. `userKey` must equal the current session's key
+  (an HMAC of the user id with the auth secret); on mismatch refuse the whole batch, so queued
+  answers never land in a different account (lost cookie, a second person tapping Start).
+- Each answer goes through `traps.answer` in its own transaction (one failure does not drop the
+  rest); the response returns graded results per request key.
 
-### 2.2 Offline paper storage (IndexedDB)
+### 2.2 `traps.answer` change (migration)
 
-- Small wrapper `lib/client/store.ts` over IndexedDB (no library, or `idb-keyval`).
-- When `/practice` loads online, the client saves today's set: `{userKey, day, items}` where
-  items are exactly the `QuizItem`s already sent to the page (stem, options, subject, title,
-  review basis; no key, no rationale). `userKey` = a hash of the session's user id provided by
-  the server in the page props, so two people on one phone never see each other's paper.
-- Keep only today's and yesterday's sets; delete older on write.
-- Cleared on sign-out, on "Delete all my data", and when the stored `userKey` differs from the
-  current session.
-- Storage estimate: 20 questions ≈ 20–40 KB.
+- Move the request-key lookup to the top, before the published and range checks, so a resend
+  of an answer that was recorded and then quarantined returns the stored result instead of
+  "item not available" (which would tell the student "not counted" when it was).
+- New column `traps.attempts.offline boolean not null default false`, set by the batch route.
+- Offline attempts count for accuracy and scheduling but not for clearing a trap concept
+  ("cleared" needs an online, committed-at-once answer), since queued answers can be edited in
+  devtools before they are sent. Rehearse, then apply with the owner's OK.
 
-### 2.3 Offline flow
+### 2.3 Storage (IndexedDB)
 
-- `/offline` (static, client-only) reads today's set from IndexedDB and runs a variant of
-  `QuizFlow` with an `offline` flag:
-  - Check records the answer in the outbox and shows "Saved. Marked when you're back online."
-    instead of ✓/✗; the miss picker is not shown (needs the verdict).
-  - Next works as now. Summary shows "N answers waiting to be marked".
-- When the page is online again (`online` event, `visibilitychange`, app start), the outbox is
-  flushed in order through a new server action `answerBatchAction(answers[])` (max 50), each
-  with its existing request key. The server runs the same `traps.answer` per item inside one
-  transaction per item (so one failure does not drop the rest) and returns graded results; the
-  client then shows a "Marked: 14/20" card with the verdicts and rationales.
-- Background Sync API is used where available (Chrome/Android); iOS Safari has none, so the
-  page-driven flush is the main path.
+- Wrapper `lib/client/store.ts` (no library or `idb-keyval`).
+- When `/practice` loads online, save `{userKey, day: traps.today(), items}` where items are the
+  `QuizItem`s already on the page (no keys, no rationales). Only today's set; nothing older.
+- Mark an item answered in the store the moment an online Check succeeds, and on `/offline`
+  offer only unanswered items from a set whose `day` is today (by the server's India-time day
+  saved with it). Never re-ask a question whose key the student has seen.
+- Outbox entries keep their request key and the set's `day`.
+- Clearing: on sign-out and "Delete all my data", first warn if answers are waiting ("3 answers
+  have not reached Recall yet. Delete them?"), then clear. Clear automatically if the stored
+  `userKey` differs from the current session's.
+- Not a safe store: iOS may evict storage for sites unused for 7 days, which would delete
+  unsent answers. Say so in the offline screen.
 
-### 2.4 Server changes for the outbox
+### 2.4 Service worker
 
-- `answerBatchAction` validates each entry like `answerAction`; caps batch size; refuses modes
-  other than `daily`.
-- Request keys make resends safe (PR #5): a flushed answer that already reached the server
-  returns the stored result, never a second attempt.
-- Answer time: the server records its own time (`clock_timestamp()`), as now. An answer given
-  offline on day 1 and flushed on day 2 counts on day 2 for streak and scheduling. Accept this
-  for v1 and say so in the UI ("counts when it reaches Recall"). Trusting a client timestamp
-  would let streaks be faked; revisit only if students complain.
-- Items quarantined or retired while offline: `traps.answer` raises `item not available`;
-  the flush marks that answer as dropped and tells the student ("taken out for review, not
-  counted").
-- Daily limit (600/day) applies at flush time; excess answers are dropped with a message.
+- Serwist (precache manifest from the build, needed for `/offline`'s hashed chunks); confirm
+  it works with the project's build (Turbopack) first, otherwise webpack for production builds
+  or a small post-build script that writes the manifest for a hand-written `public/sw.js`.
+- Fetch handler: same-origin `GET` only; ignore RSC and prefetch requests, server actions,
+  `/api/*`, `/start`, review routes. Cache static assets, fonts, icons and `/offline`.
+  Never cache HTML or RSC of student pages.
+- Navigation that fails offline falls back to `/offline`.
+- Versioned caches, old ones deleted on `activate`; update when the user is between
+  questions; kill-switch `sw.js` ready to deploy.
 
-### 2.5 Install prompt and manifest
+### 2.5 Offline flow
 
-- Update `public/manifest.json` colours to the white paper theme (#FFFFFF), add PNG icons
-  (192, 512, maskable) since some Android launchers ignore SVG.
-- A quiet "Install Recall" item in Settings using `beforeinstallprompt` where supported.
+- `/offline` runs QuizFlow with an `offline` flag: Check queues the answer and shows "Saved.
+  Marked when you're back online." No miss picker (needs the verdict).
+- Flush on `online`, `visibilitychange`, app start, and before `/practice` renders (so
+  `daily()` does not serve questions still in the queue). Background Sync where available
+  (Chrome/Android), calling the same route.
+- Results card: "Marked: 14/20", verdicts and rationales. Answers counted on the day they reach
+  the server (server time; client timestamps would let streaks be faked). Quarantined items:
+  "taken out for review, not counted"; over the daily limit: "not counted, limit reached".
 
-### 2.6 Tests
+### 2.6 Install
 
-- Unit: outbox queue (ordering, retries, request-key reuse, per-user isolation, clearing).
-- PGlite: `answerBatchAction`'s SQL path, duplicates via request key, quarantined item in a
-  batch, cap.
-- Playwright: go offline (`context.setOffline(true)`), answer 3 questions, reload, see them
-  pending, go online, see them marked; sign out clears the store; a second guest on the same
-  browser sees no previous paper.
-- Manual: Android Chrome install, airplane mode, iOS Safari add-to-home-screen.
+- Manifest colours to white paper (#FFFFFF); PNG icons 192, 512 and maskable.
+- iOS: a home-screen app has its own cookies and storage, separate from Safari, so a guest who
+  installs it starts as a new anonymous account with no progress. Before offering install on
+  iOS, say this plainly; a way to carry progress over (a one-time transfer code) is a separate
+  feature to decide with the owner.
 
-Risks: service worker bugs can pin users to an old build (mitigated by versioning and the
-kill switch); storage eviction on iOS after 7 days of no use (only a cache, so harmless).
+### 2.7 Tests
 
-## Phase 3: instant stats from a local cache (only if RUM asks for it)
+- Unit: store and outbox (order, request-key reuse, per-user isolation, today-only, answered
+  items never offered, warning before clearing).
+- PGlite: batch path; request key replayed after quarantine returns the stored result;
+  `offline` attempts do not clear concepts; user-key mismatch refused.
+- Playwright: offline answering, reload, reconnect, marked results; deploy-skew simulation
+  (old `/offline` bundle against a new server) still flushes; sign-out warning; second guest
+  sees nothing.
+- Manual: Android install and airplane mode; iOS add-to-home-screen behaviour.
 
-- Store the last `home()` and `progress()` JSON in IndexedDB after each online render.
-- On navigation to `/` or `/progress`, render from the cache immediately (marked "updating")
-  and replace with the server render when it arrives. Requires moving those pages to a client
-  shell that fetches via a route handler, which undoes part of the server-component design;
-  that cost is why this phase waits for evidence.
+## Phase 3: instant stats from a local cache (gated on 0.x data)
+
+Cache the last `home()`/`progress()` JSON and render it immediately, replaced by the server
+render. Needs a client shell over a route handler for those pages, which undoes part of the
+server-component design, so only with evidence.
 
 ## Rejected
 
-- Grading in the browser (keys in the browser), see principle 1.
-- A full sync engine (ElectricSQL, Zero, PowerSync, PGlite in the browser): single-user data,
-  keys must stay server-side, and the bank must not be copied to clients. Revisit only for
-  collaborative features.
-- Enabling Better Auth's session cookie cache: saves ~2 ms in-region but delays revocation.
+- Grading in the browser (keys in the browser).
+- A full sync engine (ElectricSQL, Zero, PowerSync, PGlite in the browser).
+- Better Auth's session cookie cache (saves ~2 ms, delays revocation).
+- Check on `pointerdown` (a scroll could commit an answer).
+- Warm-up ping on quiz start (see 1.4).
+- Vercel Skew Protection as the outbox fix (paid; the route handler removes the need).
+- Moving regions: Neon has no Mumbai region and the app is already beside the database.
 
 ## Order and size
 
-| Step | Size | Depends on |
+| Step | Size | Gate |
 |---|---|---|
-| 0.1 RUM, 0.2 server timing, 0.3 perf script | S | owner enables Speed Insights |
-| 1.1 static landing | S | — |
-| 1.2 loading skeletons | S | — |
-| 1.4 Check feedback + warm-up ping | S | — |
-| 1.5 pooled host | XS (owner) | preview deploy test |
-| 1.3 streaming Home, 1.4 pointerdown | S | RUM data |
-| 2.x offline outbox | M–L | 1.x merged |
-| 3 local stats cache | M | RUM data |
+| 0.1–0.4 measurement | S | owner enables Speed Insights |
+| 1.1 static landing | S | preview check of edge cache keys |
+| 1.2 skeletons (nav prefetch off) | S | — |
+| 1.4 Check feedback, 1.7 small items | S | — |
+| 1.5 auto-retry on lost signal | S | — |
+| 1.6 pooled host + attachDatabasePool | XS + owner | preview deploy test |
+| 1.3 streaming Home | S | 0.x data |
+| 2.x offline paper (incl. migration) | L | 1.5 logs or owner request |
+| 3 local stats cache | M | 0.x data |
 
-Each step ships as its own PR with tests; database changes only in 2.4 (if any; the batch
-action can reuse `traps.answer`), rehearsed and applied with the owner's OK.
+Each step is its own PR with tests. Database changes only in 2.2, rehearsed and applied with
+the owner's OK.
+
+## Changes after review
+
+Blockers fixed: outbox moved from a server action to a fixed route handler (2.1); edge caching
+done on the proxy's rewrite response instead of a path header that never applied to `/` (1.1);
+offline storage is today-only and never re-asks answered questions (2.3).
+Should-fix folded in: request-key lookup moved first in `traps.answer` (2.2); batches bound to
+the account (2.1) and a warning before clearing unsent answers (2.3); `offline` flag and no
+clearing from offline answers (2.2), flush before `/practice` (2.5); log lines instead of a
+`Server-Timing` header (0.2); client Check-to-verdict timing (0.3); nav prefetch off with
+skeletons (1.2); proxy keeps the query string, uses `getSessionCookie`, no `force-static`
+(1.1); iOS storage, icon and separate-storage realities, precache manifest, fetch filtering
+(2.4, 2.6, 1.7).
+Simplifications: auto-retry on lost signal added as 1.5 and Phase 2 gated on its data; warm-up
+ping and `pointerdown` dropped; Caveat preload off; `attachDatabasePool`; plain timing in the
+perf script; bfcache test.
