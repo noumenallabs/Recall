@@ -1,4 +1,4 @@
-# ChatGPT batch normalisation: instructions for Haiku agents
+# ChatGPT batch normalisation: instructions for AI agents (any model)
 
 The app is a NEET-PG study app built on **concepts**: a student types 2–3 letters of a concept they missed ("wenck", "LAD", "HCO3"); the concept becomes a daily card (short note + trap) and a set of one-tap MCQs.
 Your job is to attach new questions to concepts **without changing any medical fact, wording or answer key**.
@@ -35,7 +35,7 @@ Keep the given subject unless the item clearly tests another one (e.g. a drug me
   Scripts already flag negative stems, long stems, longest-option cues and artificial framing; don't repeat those.
 - `note`: empty unless a flag needs a reason. ≤140 characters.
 
-## Output record
+## Pass 1 output record
 ```json
 {"id":"W01-AN-001","subject":"Anatomy","concept":"ANA-median-nerve","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
 {"id":"W01-AN-002","subject":"Anatomy","concept":"Anterior interosseous nerve","isNew":true,"aliases":["ain","aion","kiloh nevin"],"kind":"trap","yield":"high","flags":[],"note":""}
@@ -45,3 +45,26 @@ Keep the given subject unless the item clearly tests another one (e.g. a drug me
 Read the input ~20 lines at a time (`sed -n '1,20p' <file>`), decide each record, and append to the output (first chunk with `cat > out <<'EOF'`, later chunks with `cat >> out <<'EOF'`). Use grep on the concepts file to find existing concepts. When finished, run the validator, fix every error (rewrite the file if needed) and re-run until it prints OK.
 
 Style for anything you write: UK/Indian medical English, no emoji.
+
+## Pass 2: merge new concepts (one subject per run)
+Input `W01/pass2/in-<CODE>.json`: `proposed` (new concept titles from pass 1, with `count`, `aliases`, `sampleTopics`) and `existing` (the subject's concepts as `conceptId | title`).
+Output `W01/pass2/out-<CODE>.json`, one JSON object:
+```json
+{"subject":"Anatomy",
+ "concepts":[{"conceptId":"ANA-anterior-interosseous-nerve","title":"Anterior interosseous nerve","aliases":["ain","kiloh nevin"],"mergedFrom":["Anterior interosseous nerve","AIN palsy"]}],
+ "toExisting":[{"concept":"Median nerve branches","conceptId":"ANA-median-nerve"}],
+ "wrongSubject":[{"concept":"Digoxin toxicity","subject":"Pharmacology"}]}
+```
+- Every proposed string goes in exactly one place: a new concept's `mergedFrom`, `toExisting` (it is really an existing concept), or `wrongSubject` (rarely).
+- **Merge hard**, to textbook-index level: one disease, drug class, organism, structure or law. A good concept gathers 3–15 questions. Expect about one final concept per 2.5–4 proposals. No catch-alls.
+- New `conceptId` = subject code + `-` + kebab-case slug; it must not already be in `existing`. `title` ≤40 chars; `aliases` 2–6 lowercase strings ≤25 chars.
+- Build the file with a short Python script if it is large, then run `python3 -I val2.py W01 <CODE>` until OK.
+
+## Pass 3: concept cards (new concepts only)
+Input `W01/pass3/in-NN.jsonl`: one concept per line with up to 6 questions (`*` marks the keyed option; each option shows its rationale after ` — `).
+Output `W01/pass3/out-NN.jsonl`: one line per input line, same order: `{"conceptId","core","trap","sourceIds"}` plus optional `"misfiled"`.
+- `core` ≤350 characters: the one idea a student needs, plain sentences, no lists.
+- `trap` ≤160 characters, starts with `Trap: `: the confident wrong belief and its correction; `""` if the sources show none.
+- Use only facts in the given questions; never contradict a keyed answer. `sourceIds` = the question ids you used. `misfiled` = ids clearly about another concept.
+- Unicode ions and units: K⁺, Ca²⁺, HCO₃⁻, °C, µg, ≥, ≤, →.
+- Run `python3 -I val3.py W01 NN` until OK.

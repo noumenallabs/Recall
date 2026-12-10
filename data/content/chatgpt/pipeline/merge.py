@@ -3,7 +3,7 @@ import sys, os, glob, json, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 B = sys.argv[1]; D = bd(B)
-p1 = [r for f in sorted(glob.glob(os.path.join(D, 'pass1', 'out-*.jsonl'))) for r in jl(f)]
+p1 = jl(os.path.join(D, 'pass1', 'good.jsonl'))
 C = {c['conceptId']: c for c in base_concepts() if c.get('provenance', {}).get('batch') != B}
 new = {}; byprop = {}; moves = []
 for f in sorted(glob.glob(os.path.join(D, 'pass2', 'out-*.json'))):

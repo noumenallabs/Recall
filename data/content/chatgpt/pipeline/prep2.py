@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 B = sys.argv[1]; P2 = os.path.join(bd(B), 'pass2'); os.makedirs(P2, exist_ok=True)
 conv = {r['id']: r for r in jl(os.path.join(bd(B), 'converted.jsonl'))}
-p1 = [r for f in sorted(glob.glob(os.path.join(bd(B), 'pass1', 'out-*.jsonl'))) for r in jl(f)]
+p1 = jl(os.path.join(bd(B), 'pass1', 'good.jsonl'))
 by = collections.defaultdict(lambda: collections.defaultdict(list))
 for r in p1:
     if r['isNew']: by[r['subject']][r['concept']].append(r)

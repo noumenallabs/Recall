@@ -1,0 +1,125 @@
+{"id":"W01-BI-067","subject":"Biochemistry","concept":"ATP citrate lyase (ACLY)","isNew":true,"aliases":["acly","atp citrate lyase","citrate lyase","cytosolic acetyl-coa","citrate export"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-068","subject":"Biochemistry","concept":"BIO-refsum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-069","subject":"Biochemistry","concept":"Omega oxidation of fatty acids","isNew":true,"aliases":["omega oxidation","omega-oxidation","dicarboxylic aciduria","microsomal oxidation","cyp4a"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-070","subject":"Biochemistry","concept":"Glucogenic vs ketogenic amino acids","isNew":true,"aliases":["ketogenic amino acid","glucogenic amino acid","glucogenic vs ketogenic","ketogenic","glucogenic"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-071","subject":"Biochemistry","concept":"BIO-bile-acids","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-072","subject":"Biochemistry","concept":"PCSK9 and LDL receptor (LDLR)","isNew":true,"aliases":["pcsk9","ldl receptor","ldlr","ldl receptor recycling","hypercholesterolemia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-073","subject":"Biochemistry","concept":"BIO-epigenetics","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-074","subject":"Biochemistry","concept":"BIO-pyrimidine","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-075","subject":"Biochemistry","concept":"Ribonucleotide reductase (RNR)","isNew":true,"aliases":["rnr","ribonucleotide reductase","dntp synthesis","deoxyribonucleotide","hydroxyurea"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-076","subject":"Biochemistry","concept":"BIO-vitamin-a","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-077","subject":"Biochemistry","concept":"BIO-hartnup","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-078","subject":"Biochemistry","concept":"BIO-vitamin-b5","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-079","subject":"Biochemistry","concept":"BIO-vitamin-e","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-080","subject":"Biochemistry","concept":"BIO-selenium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-081","subject":"Biochemistry","concept":"Thymidylate synthase (TS)","isNew":true,"aliases":["thymidylate synthase","dump to dtmp","dtmp synthesis","5-fu target","methylene thf"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-082","subject":"Biochemistry","concept":"BIO-methionine-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-083","subject":"Biochemistry","concept":"BIO-ada-deficiency","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-084","subject":"Biochemistry","concept":"BIO-pyrimidine","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-085","subject":"Biochemistry","concept":"BIO-uric-acid","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-086","subject":"Biochemistry","concept":"BIO-rbc-glycolysis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-087","subject":"Biochemistry","concept":"Methaemoglobin (MetHb)","isNew":true,"aliases":["methemoglobin","methb","cytochrome b5","b5 reductase","ferric heme"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-089","subject":"Biochemistry","concept":"Sickle cell disease (HbS)","isNew":true,"aliases":["hbs","sickle cell","sickle hemoglobin","hemoglobin s","sickle cell anaemia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-090","subject":"Biochemistry","concept":"Haptoglobin","isNew":true,"aliases":["haptoglobin","free hemoglobin","intravascular hemolysis","hp protein","hemoglobin binding"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-091","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-092","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-093","subject":"Biochemistry","concept":"Biotin assay interference","isNew":true,"aliases":["biotin interference","streptavidin biotin","biotin immunoassay","false tsh","false free t4"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-094","subject":"Biochemistry","concept":"Heterophile antibody interference","isNew":true,"aliases":["heterophile antibody","hama","false high hormone","heterophile ab","immunoassay artefact"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-095","subject":"Biochemistry","concept":"Pseudohyperkalaemia (haemolysis)","isNew":true,"aliases":["pseudohyperkalemia","haemolysed sample","hemolyzed potassium","false high potassium","spurious potassium"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-096","subject":"Biochemistry","concept":"Preanalytical glucose loss","isNew":true,"aliases":["glucose glycolysis","delayed glucose","fluoride tube","sample glycolysis","low glucose sample"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-097","subject":"Biochemistry","concept":"Macroenzyme (macro-AST)","isNew":true,"aliases":["macroenzyme","macro-ast","igg complex","enzyme immunoglobulin","persistent ast"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-098","subject":"Biochemistry","concept":"Monoclonal vs polyclonal gammopathy","isNew":true,"aliases":["mgus","monoclonal gammopathy","m-spike","paraprotein","polyclonal gammopathy"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-099","subject":"Biochemistry","concept":"Serum free light chains","isNew":true,"aliases":["free light chains","sflc","kappa lambda ratio","kappa-lambda","bence jones"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-100","subject":"Biochemistry","concept":"Creatinine assay interference (Jaffe)","isNew":true,"aliases":["jaffe reaction","jaffe method","alkaline picrate","creatinine interference","ketone creatinine"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-101","subject":"Biochemistry","concept":"Anion gap and albumin correction","isNew":true,"aliases":["anion gap","ag","albumin corrected gap","gap acidosis","unmeasured anions"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-102","subject":"Biochemistry","concept":"Normal anion gap acidosis (NAGMA)","isNew":true,"aliases":["nagma","hyperchloremic acidosis","non-gap acidosis","diarrhoeal acidosis","chloride rise"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-103","subject":"Biochemistry","concept":"Osmolal gap","isNew":true,"aliases":["osmolar gap","osmolality gap","calculated osmolality","serum osmolality","osmol gap"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-104","subject":"Biochemistry","concept":"Creatinine clearance and GFR","isNew":true,"aliases":["creatinine clearance","ccr","gfr estimation","inulin clearance","tubular secretion"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-105","subject":"Biochemistry","concept":"Albumin-to-creatinine ratio (ACR)","isNew":true,"aliases":["uacr","acr","microalbuminuria","albuminuria","urine albumin"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-106","subject":"Biochemistry","concept":"BIO-dna-replication","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-107","subject":"Biochemistry","concept":"BIO-dna-replication","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-108","subject":"Biochemistry","concept":"BIO-base-excision-repair","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-109","subject":"Biochemistry","concept":"Nucleotide excision repair (NER)","isNew":true,"aliases":["nucleotide excision","uv dimer repair","pyrimidine dimer","bulky dna lesion","cpd repair"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-110","subject":"Biochemistry","concept":"BIO-telomerase","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-111","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-112","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-113","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-114","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-115","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":"Option necessarily reads a valine codon is an absolute phrasing giveaway"}
+{"id":"W01-BI-116","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-117","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-118","subject":"Biochemistry","concept":"N-linked glycosylation","isNew":true,"aliases":["n-linked glycosylation","n-glycosylation","asparagine glycosylation","dolichol","o-linked glycosylation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-119","subject":"Biochemistry","concept":"BIO-mitochondrial-inheritance","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-120","subject":"Biochemistry","concept":"BIO-prader-willi","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":"Option using always and equally is an absolute giveaway"}
+{"id":"W01-BI-121","subject":"Biochemistry","concept":"BIO-x-inactivation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-122","subject":"Biochemistry","concept":"Intrinsic apoptosis (apoptosome)","isNew":true,"aliases":["apoptosome","apaf-1","caspase-9","cytochrome c apoptosis","intrinsic apoptosis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-123","subject":"Biochemistry","concept":"GPCR desensitization (arrestin)","isNew":true,"aliases":["beta-arrestin","arrestin","gpcr desensitization","beta2 desensitization","receptor desensitization"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-124","subject":"Biochemistry","concept":"Nuclear receptors (steroid hormones)","isNew":true,"aliases":["nuclear receptor","steroid receptor","hormone response element","intracellular receptor","hre"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-125","subject":"Biochemistry","concept":"KDEL retrieval signal","isNew":true,"aliases":["kdel","kdel receptor","er retention signal","golgi retrieval","er retrieval"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-126","subject":"Biochemistry","concept":"Signal recognition particle (SRP)","isNew":true,"aliases":["srp","signal peptide","cotranslational targeting","er targeting","signal sequence"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-127","subject":"Biochemistry","concept":"Mitochondrial protein import","isNew":true,"aliases":["mitochondrial import","presequence","tim23","membrane potential","tom complex"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-128","subject":"Biochemistry","concept":"Ras activation and Sos (GEF)","isNew":true,"aliases":["ras","sos","gtp exchange","gef","ras gtpase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-129","subject":"Biochemistry","concept":"JAK-STAT signalling","isNew":true,"aliases":["jak","jak kinase","stat","jak-stat","cytokine receptor"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-130","subject":"Biochemistry","concept":"Pyruvate kinase regulation","isNew":true,"aliases":["pyruvate kinase","pk-l","pk regulation","glucagon pyruvate kinase","liver pyruvate kinase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-131","subject":"Biochemistry","concept":"IP3 and DAG second messengers","isNew":true,"aliases":["ip3","diacylglycerol","dag","phospholipase c","plc"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-132","subject":"Biochemistry","concept":"Nitric oxide and cGMP","isNew":true,"aliases":["nitric oxide","cgmp","guanylyl cyclase","sgc","no signalling"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-133","subject":"Biochemistry","concept":"TGF-beta and Smad signalling","isNew":true,"aliases":["tgf-beta","tgf-b","smad","smad2","smad4"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-134","subject":"Biochemistry","concept":"HIF-alpha and VHL degradation","isNew":true,"aliases":["hif","hif-1 alpha","vhl","oxygen sensing","hypoxia-inducible factor"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-137","subject":"Biochemistry","concept":"SGLT2 and renal glucose transport","isNew":true,"aliases":["sglt2","sglt","sodium glucose","na-k atpase","renal glucose"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-140","subject":"Biochemistry","concept":"Thyroid hormone synthesis (T4)","isNew":true,"aliases":["t4 synthesis","thyroglobulin","thyroid peroxidase","tpo","iodotyrosine"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-142","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-143","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-144","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-145","subject":"Biochemistry","concept":"5-alpha reductase and DHT","isNew":true,"aliases":["5-alpha reductase","dht","dihydrotestosterone","srd5a2","5ar"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-146","subject":"Biochemistry","concept":"Aromatase (CYP19A1)","isNew":true,"aliases":["aromatase","cyp19a1","cyp19","estrogen synthesis","placental aromatase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-147","subject":"Biochemistry","concept":"BIO-amino-acid-derivatives","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-148","subject":"Biochemistry","concept":"Metanephrines (pheochromocytoma)","isNew":true,"aliases":["metanephrine","normetanephrine","pheochromocytoma","comt","plasma metanephrines"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-149","subject":"Biochemistry","concept":"Pseudohypoparathyroidism (PHP)","isNew":true,"aliases":["php","gnas","albright","pth resistance","gs alpha"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-150","subject":"Biochemistry","concept":"FGF23 and phosphate regulation","isNew":true,"aliases":["fgf23","fgf-23","phosphate wasting","napi-iia","1-alpha hydroxylase"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-151","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-152","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-153","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-154","subject":"Biochemistry","concept":"Phosphatidylserine externalisation","isNew":true,"aliases":["phosphatidylserine","ps exposure","scramblase","flippase","apoptosis membrane"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-155","subject":"Biochemistry","concept":"Phosphatidylcholine synthesis","isNew":true,"aliases":["phosphatidylcholine","pc synthesis","cdp-choline","pemt","pe methylation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-156","subject":"Biochemistry","concept":"Phospholipase A2 and eicosanoids","isNew":true,"aliases":["pla2","phospholipase a2","arachidonic acid","sn-2 acyl","eicosanoid release"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-157","subject":"Biochemistry","concept":"Eicosanoids: COX vs 5-lipoxygenase","isNew":true,"aliases":["5-lox","5-lipoxygenase","leukotrienes","cyclooxygenase","cox pathway"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-158","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-159","subject":"Biochemistry","concept":"BIO-abetalipoproteinaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-160","subject":"Biochemistry","concept":"BIO-tay-sachs","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-161","subject":"Biochemistry","concept":"BIO-gaucher","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-162","subject":"Biochemistry","concept":"BIO-metachromatic-leukodystrophy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-163","subject":"Biochemistry","concept":"BIO-krabbe","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-164","subject":"Biochemistry","concept":"Cerebrotendinous xanthomatosis (CTX)","isNew":true,"aliases":["ctx","cyp27a1","cerebrotendinous","cholestanol","sterol 27-hydroxylase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-165","subject":"Biochemistry","concept":"BIO-sitosterolaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-166","subject":"Biochemistry","concept":"Alpha-1 antitrypsin deficiency","isNew":true,"aliases":["aat","alpha-1 antitrypsin","serpina1","z allele","pi zz"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-167","subject":"Biochemistry","concept":"BIO-cystic-fibrosis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-168","subject":"Biochemistry","concept":"Amyloid fibril structure","isNew":true,"aliases":["amyloid","cross-beta","beta sheet fibril","congo red","amyloidosis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-169","subject":"Biochemistry","concept":"AA amyloidosis (SAA)","isNew":true,"aliases":["aa amyloidosis","serum amyloid a","saa","reactive amyloidosis","secondary amyloidosis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-170","subject":"Biochemistry","concept":"Transthyretin amyloidosis (ATTR)","isNew":true,"aliases":["ttr","transthyretin","attr","prealbumin","tetramer dissociation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-171","subject":"Biochemistry","concept":"BIO-osteogenesis-imperfecta","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-172","subject":"Biochemistry","concept":"BIO-collagen-elastin","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-173","subject":"Biochemistry","concept":"Alport syndrome","isNew":true,"aliases":["alport","col4a5","type iv collagen","gbm collagen","hereditary nephritis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-174","subject":"Biochemistry","concept":"BIO-marfan","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-175","subject":"Biochemistry","concept":"Hyaluronan (glycosaminoglycan)","isNew":true,"aliases":["hyaluronan","hyaluronic acid","has synthase","glycosaminoglycan","synovial fluid"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-176","subject":"Biochemistry","concept":"BIO-mucopolysaccharidoses","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-177","subject":"Biochemistry","concept":"Unfolded protein response (UPR)","isNew":true,"aliases":["upr","ire1","xbp1","perk","atf6"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-178","subject":"Biochemistry","concept":"Unfolded protein response (UPR)","isNew":true,"aliases":["upr","ire1","xbp1","perk","atf6"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-179","subject":"Biochemistry","concept":"ER-associated degradation (ERAD)","isNew":true,"aliases":["erad","retrotranslocation","misfolded protein","er quality control","er stress"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-180","subject":"Biochemistry","concept":"Protein denaturation","isNew":true,"aliases":["denaturation","protein folding","native fold","primary structure","noncovalent bonds"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-181","subject":"Biochemistry","concept":"BIO-glycolysis-regulation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-182","subject":"Biochemistry","concept":"BIO-rbc-glycolysis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-183","subject":"Biochemistry","concept":"Lactate and NAD+ regeneration","isNew":true,"aliases":["lactate dehydrogenase","ldh","nad+ regeneration","lactate","cytosolic redox"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-184","subject":"Biochemistry","concept":"BIO-cori-disease","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-185","subject":"Biochemistry","concept":"Andersen disease (GSD IV)","isNew":true,"aliases":["andersen disease","gsd iv","gsd 4","glycogen branching enzyme","polyglucosan"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-186","subject":"Biochemistry","concept":"BIO-glycogen-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-187","subject":"Biochemistry","concept":"BIO-glycogen-metabolism","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-188","subject":"Biochemistry","concept":"BIO-pdc","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-189","subject":"Biochemistry","concept":"NADH shuttles (MAS and G3P)","isNew":true,"aliases":["malate-aspartate shuttle","malate aspartate","glycerophosphate shuttle","g3p shuttle","nadh shuttle"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-190","subject":"Biochemistry","concept":"NADH shuttles (MAS and G3P)","isNew":true,"aliases":["malate-aspartate shuttle","malate aspartate","glycerophosphate shuttle","g3p shuttle","nadh shuttle"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-191","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-192","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-193","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-194","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-195","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-196","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-197","subject":"Biochemistry","concept":"Glutamine synthetase and ammonia","isNew":true,"aliases":["glutamine synthetase","glutamine","ammonia detox","astrocyte ammonia","glutamate amidation"],"kind":"recall","yield":"high","flags":[],"note":""}

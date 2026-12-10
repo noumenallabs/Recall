@@ -9,7 +9,7 @@ from common import *
 from ions import fix
 B = sys.argv[1]; D = bd(B)
 conv = {r['id']: r for r in jl(os.path.join(D, 'converted.jsonl'))}
-p1 = {r['id']: r for f in glob.glob(os.path.join(D, 'pass1', 'out-*.jsonl')) for r in jl(f)}
+p1 = {r['id']: r for r in jl(os.path.join(D, 'pass1', 'good.jsonl'))}
 qmap = json.load(open(os.path.join(D, 'qmap.json')))
 new = {c['conceptId']: c for c in json.load(open(os.path.join(D, 'new-concepts.json')))}
 cards = {o['conceptId']: o for f in glob.glob(os.path.join(D, 'pass3', 'out-*.jsonl')) for o in jl(f)}
