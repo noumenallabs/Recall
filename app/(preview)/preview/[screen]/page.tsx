@@ -8,6 +8,7 @@ import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
+import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
@@ -124,7 +125,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'progress':
-      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} />;
+      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} home={q('state') === 'first' ? FIRST_HOME : HOME} />;
     case 'log':
       return (
         <>
@@ -155,6 +156,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
 export default async function PreviewPage({params, searchParams}: {params: Promise<{screen: string}>; searchParams: Search}) {
   if (process.env.LOCAL_KIT !== '1') notFound();
   const {screen: name} = await params;
+  if (name === 'landing') return <Landing failed={false} />;
   const content = screen(name, await searchParams);
   if (!content) notFound();
   // Study and trap-hunt are focus mode in the app, so the preview hides the navigation there too.

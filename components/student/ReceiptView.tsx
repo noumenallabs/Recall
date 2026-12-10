@@ -1,6 +1,6 @@
-import {Card, LinkButton} from '../ui';
+import {LinkButton} from '../ui';
 import type {Receipt} from '../../lib/traps';
-import {percent, plural} from './format';
+import {formatDay, percent, plural} from './format';
 
 function summarySentence(r: Receipt): string | null {
   const top = [...r.bySubject].sort((a, b) => b.count - a.count)[0];
@@ -14,44 +14,56 @@ function summarySentence(r: Receipt): string | null {
 
 export function ReceiptView({receipt: r}: {receipt: Receipt}) {
   const sentence = summarySentence(r);
+  const better = r.rate !== null && r.previousRate !== null ? r.rate < r.previousRate : null;
+  const notes: {mark: string; tone?: 'blue'; text: string}[] = [];
+  if (r.tomorrow > 0) notes.push({mark: String(r.tomorrow), tone: 'blue', text: `Tomorrow: ${plural(r.tomorrow, 'card', 'cards')} to study.`});
+  if (r.tomorrow === 0 && r.traps > 0) notes.push({mark: '…', text: 'Their cards are still being reviewed. You can practise their subjects meanwhile.'});
+  if (r.disputed > 0) notes.push({mark: String(r.disputed), text: `${r.disputed} marked ‘key looks wrong’. Kept out of your study queue.`});
+  if (r.notListed > 0) notes.push({mark: String(r.notListed), text: `${r.notListed} not in the concept list, saved by subject.`});
   return (
-    <div className="student-stack">
-      <h1 className="student-h1">
-        {r.traps === 0 ? (
-          <>No traps in {r.name}.</>
-        ) : (
-          <>
-            <strong>{plural(r.traps, 'trap', 'traps')} found</strong> in {r.name}.
-          </>
-        )}
+    <div className="receipt">
+      <p className="home-date">{r.platform} · {formatDay(r.takenOn)}</p>
+      <h1 className="home-h1 receipt-h1">
+        {r.traps === 0 ? <>No traps in {r.name}.</> : <>{plural(r.traps, 'trap', 'traps')} found in {r.name}.</>}
       </h1>
-
-      {sentence ? <p>{sentence}</p> : null}
+      {sentence ? <p className="home-lede">{sentence}</p> : null}
 
       {r.rate !== null ? (
-        <Card as="section" aria-label="Rate" className="student-hero">
-          <p className="student-hero__rate">
-            <strong className="student-hero__num redpen ui-num">{percent(r.rate)}</strong>{' '}
-            <span className="student-hero__sentence">wrong when you didn’t flag an answer</span>
+        <section aria-label="Rate" className="home-paper home-ruled receipt-rate">
+          <p className="receipt-rate__num">{percent(r.rate)}</p>
+          <p className="receipt-rate__text">
+            wrong when you didn’t flag an answer
+            {r.previousRate !== null ? (
+              <span className="home-hand receipt-rate__was" data-tone={better ? 'blue' : undefined}>
+                {' '}was {percent(r.previousRate)} at your last GT{better ? ', better' : ''}
+              </span>
+            ) : null}
           </p>
-          {r.previousRate !== null ? <p className="ui-small student-muted">was {percent(r.previousRate)} at your last GT</p> : null}
-        </Card>
+        </section>
       ) : null}
 
-      <ul className="student-notes">
-        {r.tomorrow > 0 ? <li>Tomorrow: {plural(r.tomorrow, 'card', 'cards')}.</li> : null}
-        {r.tomorrow === 0 && r.traps > 0 ? (
-          <li>Their cards are still being reviewed. You can practise their subjects meanwhile.</li>
-        ) : null}
-        {r.disputed > 0 ? (
-          <li>{r.disputed} marked ‘key looks wrong’. Kept out of your study queue.</li>
-        ) : null}
-        {r.notListed > 0 ? <li>{r.notListed} not in the concept list, saved by subject.</li> : null}
-      </ul>
+      {r.bySubject.length > 0 ? (
+        <section className="receipt-subjects" aria-label="By subject">
+          {r.bySubject.map((s) => (
+            <span key={s.subject} className="receipt-chip">{s.subject} <b>{s.count}</b></span>
+          ))}
+        </section>
+      ) : null}
 
-      <div className="student-cta-group">
-        <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
-        <LinkButton href="/log" size="lg" variant="secondary" className="student-cta">Log another GT</LinkButton>
+      {notes.length > 0 ? (
+        <ul className="notes receipt-notes">
+          {notes.map((n, i) => (
+            <li key={i} className="note">
+              <span className="note__mark" data-tone={n.tone}>{n.mark}</span>
+              <span className="note__text">{n.text}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <div className="home-actions">
+        <LinkButton href="/" size="lg">Back to home</LinkButton>
+        <LinkButton href="/log" size="lg" variant="secondary">Log another GT</LinkButton>
       </div>
     </div>
   );
