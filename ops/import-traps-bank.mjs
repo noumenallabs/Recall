@@ -196,7 +196,7 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
   const packets = [];
   const noteEntries = new Map();
   for (const c of orderedConcepts) {
-    if (c.card === undefined || c.card === null || typeof c.card.core !== 'string' || typeof c.card.trap !== 'string') {
+    if (c.card === undefined || c.card === null || typeof c.card.core !== 'string' || !c.card.core.trim() || typeof c.card.trap !== 'string') {
       skipped.push({id: c.conceptId, reason: 'concept: card missing core or trap; note skipped'});
       continue;
     }

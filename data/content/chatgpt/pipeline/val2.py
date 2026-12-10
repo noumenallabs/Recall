@@ -6,7 +6,7 @@ B, code = sys.argv[1], sys.argv[2]; P2 = os.path.join(bd(B), 'pass2')
 I = json.load(open(os.path.join(P2, f'in-{code}.json')))
 try: O = json.load(open(os.path.join(P2, f'out-{code}.json')))
 except Exception as e: print('ERRORS: bad JSON', e); sys.exit()
-allids = {c['conceptId'] for c in base_concepts()}
+allids = {c['conceptId'] for c in base_concepts() if c.get('provenance', {}).get('batch') != B}
 existing = {l.split(' | ')[0] for l in I['existing']}
 prop = [p['concept'] for p in I['proposed']]; E = []; seen = {}; ids = set()
 for k in O.get('concepts', []):
