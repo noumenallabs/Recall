@@ -67,4 +67,23 @@ test('sourcing files are checked against the work list and the rules', async t =
   const r = await checkFile(await write('XYZ-R999.jsonl', [{...research('A'), file: 'XYZ-R999'}]), ctx);
   assert.match(r.errors[0], /unknown work-list file/);
  });
+ await t.test('a long-run batch file is checked job by job, with no repeats across jobs', async () => {
+  const r2 = (concept, extra = {}) => research(concept, {file: 'RAD-R002', topic: 'Imaging modalities: X-ray, CT, MRI, ultrasound', ...extra});
+  const ok = await checkFile(await write('B001-RAD-R.jsonl', [
+   r2('Ultrasound physics', {quote: undefined, confused_with: [{concept: 'Doppler', difference: 'measures flow'}]}),
+   research('Inverse square law', {file: 'RAD-R003', topic: 'Contrast agents and reactions'}),
+  ]), ctx);
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.jobs, ['RAD-R002', 'RAD-R003']);
+  const bad = await checkFile(await write('B001-RAD-R.jsonl', [
+   r2('Ultrasound physics'),
+   research('ultrasound physics', {file: 'RAD-R003', topic: 'Contrast agents and reactions'}),
+   r2('X-ray production in the diagnostic tube'),
+   r2('Odd link', {facts: [1, 2, 3, 4, 5].map(n => ({...fact(n), source_url: `https://www.who.int/page-${n}.`}))}),
+  ]), ctx);
+  const all = bad.errors.join('\n');
+  assert.match(all, /RAD-R003 line 2: duplicate concept/);
+  assert.match(all, /RAD-R002 line 3: .*earlier file/);
+  assert.ok(bad.warnings.some(w => /probably a typo/.test(w)));
+ });
 });
