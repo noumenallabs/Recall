@@ -1,200 +1,250 @@
-{"id":"W01-AN-182","subject":"Anatomy","concept":"ANA-thoracic-outlet-syndrome","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-183","subject":"Anatomy","concept":"Cervical sympathetic trunk","isNew":true,"aliases":["sympathetic trunk","cervical sympathetic","stellate ganglion","horner syndrome"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-184","subject":"Anatomy","concept":"External carotid artery","isNew":true,"aliases":["external carotid","eca","maxillary artery","superficial temporal"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-185","subject":"Anatomy","concept":"ANA-kiesselbach-plexus","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-186","subject":"Anatomy","concept":"Tonsillar fossa and pillars","isNew":true,"aliases":["tonsil","tonsillar fossa","palatoglossus","palatopharyngeus"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-187","subject":"Anatomy","concept":"ANA-glossopharyngeal-nerve","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-188","subject":"Anatomy","concept":"Vocal fold histology","isNew":true,"aliases":["vocal cord histology","true vocal fold","vocal ligament","reinke space"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-189","subject":"Anatomy","concept":"ANA-lesser-sac-omental-bursa","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-190","subject":"Anatomy","concept":"Greater omentum (gastrocolic ligament)","isNew":true,"aliases":["gastrocolic ligament","greater omentum","omental apron","gastrosplenic"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-191","subject":"Anatomy","concept":"ANA-portal-vein","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-192","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-193","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-194","subject":"Anatomy","concept":"ANA-couinaud-segments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-195","subject":"Anatomy","concept":"ANA-midgut-rotation-and-derivatives","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-196","subject":"Anatomy","concept":"Gastrulation and germ layers","isNew":true,"aliases":["germ layers","gastrulation","primitive streak","definitive endoderm"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-197","subject":"Anatomy","concept":"Somite derivatives and sclerotome","isNew":true,"aliases":["sclerotome","somite","vertebral column development","somitogenesis"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-198","subject":"Anatomy","concept":"ANA-adrenal-gland-embryology","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-199","subject":"Anatomy","concept":"ANA-neural-tube-and-neural-crest","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-200","subject":"Anatomy","concept":"Peritoneum and coelomic lining","isNew":true,"aliases":["parietal peritoneum","visceral peritoneum","mesothelium","lateral plate"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-201","subject":"Anatomy","concept":"Liver development (hepatic bud)","isNew":true,"aliases":["hepatic bud","liver embryology","hepatoblast","septum transversum"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-203","subject":"Anatomy","concept":"Testicular descent and tunica vaginalis","isNew":true,"aliases":["tunica vaginalis","processus vaginalis","testicular descent","hydrocele"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-204","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-208","subject":"Anatomy","concept":"ANA-cartilage-types","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-212","subject":"Anatomy","concept":"ANA-salivary-glands","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-216","subject":"Anatomy","concept":"ANA-calots-triangle","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-217","subject":"Anatomy","concept":"Marginal artery of colon","isNew":true,"aliases":["marginal artery","drummond artery","riolan anastomosis","left colic flexure"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-231","subject":"Anatomy","concept":"ANA-pleura-and-intercostal-space","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-245","subject":"Anatomy","concept":"ANA-ulnar-nerve-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-248","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-249","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-250","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-251","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-255","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-264","subject":"Anatomy","concept":"ANA-muscles-of-mastication","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-265","subject":"Anatomy","concept":"ANA-muscles-of-mastication","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-269","subject":"Anatomy","concept":"ANA-cartilage-types","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-271","subject":"Anatomy","concept":"ANA-tympanic-membrane-and-middle-ear","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-278","subject":"Anatomy","concept":"ANA-trochlear-nerve-cn-iv","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-280","subject":"Anatomy","concept":"ANA-papez-circuit","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-289","subject":"Anatomy","concept":"ANA-hypoglossal-nerve-palsy","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-290","subject":"Anatomy","concept":"Fourth ventricle apertures","isNew":true,"aliases":["foramen of magendie","foramina of luschka","median aperture","lateral aperture"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-302","subject":"Anatomy","concept":"ANA-ureter-in-pelvic-surgery","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-309","subject":"Anatomy","concept":"Renal rib relations (posterior)","isNew":true,"aliases":["11th rib","12th rib","renal bed","kidney rib relation"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-313","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-314","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-323","subject":"Anatomy","concept":"Female gubernaculum derivatives","isNew":true,"aliases":["round ligament","ovarian ligament","gubernaculum","suspensory ligament"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-324","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-325","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-326","subject":"Anatomy","concept":"ANA-transitional-epithelium","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-334","subject":"Anatomy","concept":"ANA-pharyngeal-arches-and-pouches","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-344","subject":"Anatomy","concept":"ANA-salivary-glands","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-346","subject":"Anatomy","concept":"ANA-small-intestine-histology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-355","subject":"Anatomy","concept":"ANA-fetal-circulation-remnants","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-360","subject":"Anatomy","concept":"Subacromial bursa","isNew":true,"aliases":["subacromial bursa","subdeltoid bursa","rotator cuff bursa","bursitis"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-363","subject":"Anatomy","concept":"ANA-thumb-snuffbox-and-cmc-joint","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-364","subject":"Anatomy","concept":"Finger flexor sheath pulleys (A1-A5)","isNew":true,"aliases":["a2 pulley","a1 pulley","trigger finger","annular pulley"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-365","subject":"Anatomy","concept":"ANA-palm-arches-and-fascial-spaces","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-366","subject":"Anatomy","concept":"Iliopsoas and lesser trochanter","isNew":true,"aliases":["iliopsoas","psoas major","lesser trochanter","iliacus"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-367","subject":"Anatomy","concept":"ANA-femoral-triangle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-368","subject":"Anatomy","concept":"ANA-adductor-canal-and-obturator-nerve","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-369","subject":"Anatomy","concept":"ANA-great-saphenous-vein","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-370","subject":"Anatomy","concept":"ANA-popliteal-fossa","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-371","subject":"Anatomy","concept":"Sural nerve","isNew":true,"aliases":["sural nerve","sural cutaneous","short saphenous","lateral foot sensation"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-372","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-373","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-374","subject":"Anatomy","concept":"Chopart (midtarsal) joint","isNew":true,"aliases":["chopart","midtarsal joint","talonavicular","calcaneocuboid"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-375","subject":"Anatomy","concept":"Tibialis anterior insertion","isNew":true,"aliases":["tibialis anterior","medial cuneiform","first metatarsal","anterior compartment"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-376","subject":"Anatomy","concept":"Atlas (C1) ring structure","isNew":true,"aliases":["atlas","c1","anterior arch atlas","lateral mass"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-377","subject":"Anatomy","concept":"Dens (odontoid process)","isNew":true,"aliases":["dens","odontoid","odontoid process","axis c2"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-378","subject":"Anatomy","concept":"Vertebral artery course","isNew":true,"aliases":["vertebral artery","transverse foramen","foramen transversarium","c6 entry"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-379","subject":"Anatomy","concept":"Vertebra prominens (C7)","isNew":true,"aliases":["vertebra prominens","c7","prominens","c7 spinous process"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-380","subject":"Anatomy","concept":"Uncovertebral joints (Luschka)","isNew":true,"aliases":["uncovertebral","luschka joints","uncinate process","cervical spondylosis"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-381","subject":"Anatomy","concept":"Nuchal ligament","isNew":true,"aliases":["nuchal ligament","ligamentum nuchae","external occipital protuberance","nuchal"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-382","subject":"Anatomy","concept":"Spinal ligaments (ALL, PLL, flavum)","isNew":true,"aliases":["anterior longitudinal ligament","all","posterior longitudinal ligament","ligamentum flavum"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-383","subject":"Anatomy","concept":"Intervertebral disc (annulus fibrosus)","isNew":true,"aliases":["annulus fibrosus","nucleus pulposus","intervertebral disc","disc lamellae"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-384","subject":"Anatomy","concept":"Atlanto-occipital joint","isNew":true,"aliases":["ao joint","occipital condyles","atlas occiput","craniovertebral"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-385","subject":"Anatomy","concept":"Sacral hiatus","isNew":true,"aliases":["sacral hiatus","sacral cornua","caudal epidural","sacral canal"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-386","subject":"Anatomy","concept":"Sacrospinous and sacrotuberous ligaments","isNew":true,"aliases":["sacrospinous","sacrotuberous","greater sciatic notch","lesser sciatic notch"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-387","subject":"Anatomy","concept":"ANA-inguinal-canal-and-hernia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-388","subject":"Anatomy","concept":"ANA-rectus-sheath","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-389","subject":"Anatomy","concept":"Lumbar triangles (inferior, superior)","isNew":true,"aliases":["inferior lumbar triangle","petit triangle","lumbar hernia","iliac crest"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-390","subject":"Anatomy","concept":"Quadratus lumborum","isNew":true,"aliases":["ql","quadratus lumborum","twelfth rib","lumbar muscles"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-391","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-392","subject":"Anatomy","concept":"Pelvic brim (pelvic inlet)","isNew":true,"aliases":["pelvic inlet","linea terminalis","false pelvis","true pelvis"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-393","subject":"Anatomy","concept":"Pelvic diameters (obstetric)","isNew":true,"aliases":["obstetric conjugate","diagonal conjugate","interspinous diameter","transverse midpelvic"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-394","subject":"Anatomy","concept":"Pelvic diameters (obstetric)","isNew":true,"aliases":["obstetric conjugate","diagonal conjugate","interspinous diameter","transverse midpelvic"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-395","subject":"Anatomy","concept":"Solitary nucleus (NTS)","isNew":true,"aliases":["solitary nucleus","nts","gustatory nucleus","vagal afferents"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-396","subject":"Anatomy","concept":"Platysma and cervical fascia","isNew":true,"aliases":["platysma","superficial cervical fascia","cervical fascia","neck muscles"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-397","subject":"Anatomy","concept":"Deep cervical fascia layers","isNew":true,"aliases":["alar fascia","prevertebral fascia","buccopharyngeal fascia","retropharyngeal space"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-398","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-399","subject":"Anatomy","concept":"ANA-bronchopulmonary-segments","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-400","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-401","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-402","subject":"Anatomy","concept":"ANA-mediastinum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-563","subject":"Anatomy","concept":"ANA-fetal-circulation-remnants","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-564","subject":"Anatomy","concept":"ANA-heart-chambers-and-sinuses","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-565","subject":"Anatomy","concept":"ANA-fetal-circulation-remnants","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-566","subject":"Anatomy","concept":"Endocardial cushions","isNew":true,"aliases":["av cushions","endocardial cushion","septum primum","heart septation"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-567","subject":"Anatomy","concept":"ANA-neural-tube-and-neural-crest","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-568","subject":"Anatomy","concept":"ANA-brain-vesicles","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-569","subject":"Anatomy","concept":"Limb bud patterning (AER, ZPA)","isNew":true,"aliases":["apical ectodermal ridge","aer","zpa","zone of polarizing activity"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-570","subject":"Anatomy","concept":"Limb bud patterning (AER, ZPA)","isNew":true,"aliases":["apical ectodermal ridge","aer","zpa","zone of polarizing activity"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-571","subject":"Anatomy","concept":"Limb rotation (upper vs lower)","isNew":true,"aliases":["upper limb rotation","lower limb rotation","lateral rotation","medial rotation"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-572","subject":"Anatomy","concept":"Digit separation (apoptosis)","isNew":true,"aliases":["interdigital apoptosis","syndactyly","interdigital mesenchyme","webbed digits"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-573","subject":"Anatomy","concept":"External genitalia development","isNew":true,"aliases":["labioscrotal swelling","labia majora","genital tubercle","sexual differentiation"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-574","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-575","subject":"Anatomy","concept":"Lung development stages","isNew":true,"aliases":["pseudoglandular stage","canalicular stage","saccular stage","alveolar stage"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-576","subject":"Anatomy","concept":"Pituitary gland histology","isNew":true,"aliases":["pars distalis","pars nervosa","pars intermedia","herring bodies"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-577","subject":"Anatomy","concept":"Pituitary gland histology","isNew":true,"aliases":["pars distalis","pars nervosa","pars intermedia","herring bodies"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-578","subject":"Anatomy","concept":"Pituitary gland histology","isNew":true,"aliases":["pars distalis","pars nervosa","pars intermedia","herring bodies"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-579","subject":"Anatomy","concept":"Pituitary gland histology","isNew":true,"aliases":["pars distalis","pars nervosa","pars intermedia","herring bodies"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-580","subject":"Anatomy","concept":"Thyroid gland histology","isNew":true,"aliases":["thyroid follicle","parafollicular cells","c cells","follicular cells"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-581","subject":"Anatomy","concept":"Thyroid gland histology","isNew":true,"aliases":["thyroid follicle","parafollicular cells","c cells","follicular cells"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-582","subject":"Anatomy","concept":"Parathyroid gland histology","isNew":true,"aliases":["oxyphil cells","chief cells","parathyroid histology","parathyroid"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-583","subject":"Anatomy","concept":"Pituitary gland histology","isNew":true,"aliases":["pars distalis","pars nervosa","pars intermedia","herring bodies"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-584","subject":"Anatomy","concept":"Adrenal gland histology","isNew":true,"aliases":["central adrenal vein","adrenal medulla","adrenal cortex","chromaffin"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-585","subject":"Anatomy","concept":"ANA-adrenal-gland-embryology","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-586","subject":"Anatomy","concept":"Spleen histology (red pulp)","isNew":true,"aliases":["red pulp","splenic sinus","white pulp","marginal zone"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-587","subject":"Anatomy","concept":"ANA-thymus","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-588","subject":"Anatomy","concept":"ANA-thymus","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-589","subject":"Anatomy","concept":"Lymph node histology","isNew":true,"aliases":["medullary cords","medullary sinuses","secondary follicles","high endothelial venules"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-590","subject":"Anatomy","concept":"Lymph node histology","isNew":true,"aliases":["medullary cords","medullary sinuses","secondary follicles","high endothelial venules"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-591","subject":"Anatomy","concept":"Lymphatic capillary histology","isNew":true,"aliases":["initial lymphatic","lymphatic capillary","anchoring filaments","blind ending"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-592","subject":"Anatomy","concept":"Plasma cell histology","isNew":true,"aliases":["plasma cell","golgi apparatus","perinuclear halo","immunoglobulin"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-593","subject":"Anatomy","concept":"Testis histology (Leydig cells)","isNew":true,"aliases":["leydig cells","interstitial cells","sertoli cells","peritubular myoid"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-594","subject":"Anatomy","concept":"Prostate histology","isNew":true,"aliases":["corpora amylacea","prostatic concretions","starch bodies","prostate microscopy"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-595","subject":"Anatomy","concept":"Ovarian follicle stages","isNew":true,"aliases":["primordial follicle","primary follicle","secondary follicle","antral follicle"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-596","subject":"Anatomy","concept":"ANA-femoral-triangle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-597","subject":"Anatomy","concept":"ANA-femoral-triangle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-598","subject":"Anatomy","concept":"Midinguinal point","isNew":true,"aliases":["midinguinal point","femoral artery pulse","asis pubic symphysis","inguinal ligament midpoint"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-599","subject":"Anatomy","concept":"ANA-sciatic-nerve-and-branches","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-600","subject":"Anatomy","concept":"Greater sciatic foramen contents","isNew":true,"aliases":["suprapiriform","superior gluteal nerve","superior gluteal artery","infrapiriform"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-601","subject":"Anatomy","concept":"Deep gluteal (lateral rotator) muscles","isNew":true,"aliases":["quadratus femoris","piriformis","obturator internus","gemellus"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-602","subject":"Anatomy","concept":"Deep gluteal (lateral rotator) muscles","isNew":true,"aliases":["quadratus femoris","piriformis","obturator internus","gemellus"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-743","subject":"Anatomy","concept":"Internal thoracic wall muscles","isNew":true,"aliases":["transversus thoracis","subcostal muscles","levatores costarum","innermost intercostal"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-744","subject":"Anatomy","concept":"Internal thoracic wall muscles","isNew":true,"aliases":["transversus thoracis","subcostal muscles","levatores costarum","innermost intercostal"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-745","subject":"Anatomy","concept":"Internal thoracic wall muscles","isNew":true,"aliases":["transversus thoracis","subcostal muscles","levatores costarum","innermost intercostal"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-746","subject":"Anatomy","concept":"ANA-thoracic-outlet-syndrome","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-747","subject":"Anatomy","concept":"Sternoclavicular joint","isNew":true,"aliases":["sternoclavicular","sc joint","articular disc","interclavicular ligament"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-748","subject":"Anatomy","concept":"Costovertebral joints (rib head)","isNew":true,"aliases":["radiate ligament","costotransverse","rib head","intra-articular ligament"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-749","subject":"Anatomy","concept":"Costovertebral joints (rib head)","isNew":true,"aliases":["radiate ligament","costotransverse","rib head","intra-articular ligament"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-750","subject":"Anatomy","concept":"ANA-mediastinum","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-751","subject":"Anatomy","concept":"Oesophagus wall and vascular supply","isNew":true,"aliases":["muscularis externa","oesophageal arteries","esophagus wall","adventitia"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-752","subject":"Anatomy","concept":"Oesophagus wall and vascular supply","isNew":true,"aliases":["muscularis externa","oesophageal arteries","esophagus wall","adventitia"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-753","subject":"Anatomy","concept":"Oesophagus wall and vascular supply","isNew":true,"aliases":["muscularis externa","oesophageal arteries","esophagus wall","adventitia"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-754","subject":"Anatomy","concept":"Pericardiacophrenic artery","isNew":true,"aliases":["pericardiacophrenic","superior phrenic artery","internal thoracic artery","phrenic nerve"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-755","subject":"Anatomy","concept":"ANA-thymus","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-756","subject":"Anatomy","concept":"Internal capsule","isNew":true,"aliases":["anterior limb internal capsule","genu internal capsule","lentiform nucleus","caudate head"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-757","subject":"Anatomy","concept":"ANA-thalamus-and-optic-radiation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-758","subject":"Anatomy","concept":"Thalamic reticular nucleus","isNew":true,"aliases":["trn","reticular nucleus","external medullary lamina","thalamic shell"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-759","subject":"Anatomy","concept":"ANA-thalamus-and-optic-radiation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-760","subject":"Anatomy","concept":"Subthalamic nucleus","isNew":true,"aliases":["subthalamic nucleus","stn","luys body","hemiballismus"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-761","subject":"Anatomy","concept":"Globus pallidus and laminae","isNew":true,"aliases":["medial medullary lamina","lateral medullary lamina","external pallidum","internal pallidum"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-762","subject":"Anatomy","concept":"Zona incerta","isNew":true,"aliases":["zona incerta","subthalamic area","pallidothalamic fibres","h fields"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-763","subject":"Anatomy","concept":"ANA-benedikt-syndrome","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-764","subject":"Anatomy","concept":"Midbrain tectum and tegmentum","isNew":true,"aliases":["tectum","tegmentum","cerebral aqueduct","superior colliculus"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-765","subject":"Anatomy","concept":"Colliculi and brachia","isNew":true,"aliases":["superior brachium","inferior brachium","metathalamus","geniculate bodies"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-766","subject":"Anatomy","concept":"Habenular efferent pathways","isNew":true,"aliases":["fasciculus retroflexus","medial habenula","stria medullaris","interpeduncular nucleus"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-767","subject":"Anatomy","concept":"Rubrospinal tract","isNew":true,"aliases":["rubrospinal","red nucleus","ventral tegmental decussation","forel decussation"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-768","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-769","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-770","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-771","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-772","subject":"Anatomy","concept":"Fourth ventricle roof (velums)","isNew":true,"aliases":["superior medullary velum","inferior medullary velum","tela choroidea","striae medullares"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-773","subject":"Anatomy","concept":"Fourth ventricle apertures","isNew":true,"aliases":["foramen of magendie","foramina of luschka","median aperture","lateral aperture"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-774","subject":"Anatomy","concept":"Basal cisterns of the brain","isNew":true,"aliases":["prepontine cistern","interpeduncular cistern","cerebellomedullary cistern","quadrigeminal cistern"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-775","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-776","subject":"Anatomy","concept":"ANA-sciatic-nerve-and-branches","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-777","subject":"Anatomy","concept":"ANA-sciatic-nerve-and-branches","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-778","subject":"Anatomy","concept":"Sural nerve","isNew":true,"aliases":["sural nerve","sural cutaneous","short saphenous","lateral foot sensation"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-779","subject":"Anatomy","concept":"Tibialis posterior","isNew":true,"aliases":["tibialis posterior","posterior compartment","interosseous membrane","posterior tibial artery"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-780","subject":"Anatomy","concept":"Cruciate anastomosis (thigh)","isNew":true,"aliases":["cruciate anastomosis","medial circumflex femoral","lateral circumflex femoral","first perforating artery"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-781","subject":"Anatomy","concept":"Fibular (peroneal) tendons","isNew":true,"aliases":["fibularis longus","fibularis brevis","peroneal tendons","calcaneal trochlea"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-782","subject":"Anatomy","concept":"Extensor hallucis longus and brevis","isNew":true,"aliases":["ehl","ehb","extensor hallucis","hallux extension"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-783","subject":"Anatomy","concept":"Fibular artery branches (ankle)","isNew":true,"aliases":["perforating fibular","fibular artery","lateral malleolar","anterior tibial artery"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-784","subject":"Anatomy","concept":"ANA-subtalar-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-785","subject":"Anatomy","concept":"Bifurcate ligament","isNew":true,"aliases":["bifurcate ligament","calcaneonavicular","calcaneocuboid","dorsal midfoot ligament"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-786","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-787","subject":"Anatomy","concept":"ANA-adductor-canal-and-obturator-nerve","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-788","subject":"Anatomy","concept":"Deep gluteal (lateral rotator) muscles","isNew":true,"aliases":["quadratus femoris","piriformis","obturator internus","gemellus"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-789","subject":"Anatomy","concept":"ANA-great-saphenous-vein","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-790","subject":"Anatomy","concept":"ANA-lower-limb-lymphatic-drainage","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-791","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-792","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-793","subject":"Anatomy","concept":"ANA-subtalar-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-794","subject":"Anatomy","concept":"Extensor retinacula (ankle)","isNew":true,"aliases":["inferior extensor retinaculum","superior extensor retinaculum","frondiform","ankle retinaculum"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-795","subject":"Anatomy","concept":"Plantar ligaments of the foot","isNew":true,"aliases":["short plantar ligament","long plantar ligament","plantar calcaneonavicular","spring ligament"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-796","subject":"Anatomy","concept":"Deltoid muscle","isNew":true,"aliases":["deltoid","axillary nerve","deltoid tuberosity","anterior deltoid fibres"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-797","subject":"Anatomy","concept":"Axilla: walls and musculature","isNew":true,"aliases":["axillary fold","posterior axillary wall","subscapularis","latissimus dorsi"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-798","subject":"Anatomy","concept":"Humerus: anatomical neck","isNew":true,"aliases":["anatomical neck","surgical neck","humeral head","intertubercular sulcus"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-799","subject":"Anatomy","concept":"ANA-brachial-plexus-branches","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-800","subject":"Anatomy","concept":"ANA-thoracic-outlet-syndrome","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-801","subject":"Anatomy","concept":"ANA-thoracic-outlet-syndrome","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-802","subject":"Anatomy","concept":"ANA-brachial-plexus-branches","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-967","subject":"Anatomy","concept":"ANA-palm-arches-and-fascial-spaces","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-AN-968","subject":"Anatomy","concept":"ANA-palm-arches-and-fascial-spaces","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-969","subject":"Anatomy","concept":"Wrist (radiocarpal) joint","isNew":true,"aliases":["radiocarpal joint","scaphoid fossa","lunate fossa","distal radius"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-970","subject":"Anatomy","concept":"Intercarpal interosseous ligaments","isNew":true,"aliases":["scapholunate ligament","lunotriquetral ligament","interosseous ligament","carpal instability"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-971","subject":"Anatomy","concept":"Midcarpal joint","isNew":true,"aliases":["midcarpal joint","capitate","lunate","triquetrum"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-AN-972","subject":"Anatomy","concept":"ANA-thumb-snuffbox-and-cmc-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-973","subject":"Anatomy","concept":"Distal radioulnar joint","isNew":true,"aliases":["druj","ulnar fovea","tfcc"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-974","subject":"Anatomy","concept":"Elbow arterial anastomosis","isNew":true,"aliases":["elbow anastomosis","radial recurrent artery","profunda brachii"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-975","subject":"Anatomy","concept":"Anconeus muscle","isNew":true,"aliases":["anconeus","posterior elbow muscle"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-976","subject":"Anatomy","concept":"Epidermal layers histology","isNew":true,"aliases":["epidermis","stratum lucidum","thick skin"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-977","subject":"Anatomy","concept":"Epidermal layers histology","isNew":true,"aliases":["epidermis","stratum spinosum","prickle cell layer"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-978","subject":"Anatomy","concept":"Langerhans cell","isNew":true,"aliases":["langerhans cell","birbeck granules","epidermal dendritic"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-979","subject":"Anatomy","concept":"Cutaneous mechanoreceptors","isNew":true,"aliases":["merkel cell","tactile receptors","cutaneous receptors"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-980","subject":"Anatomy","concept":"Cutaneous mechanoreceptors","isNew":true,"aliases":["meissner corpuscle","tactile corpuscle","dermal papilla"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-981","subject":"Anatomy","concept":"Hair follicle histology","isNew":true,"aliases":["hair follicle","follicular bulge","hair stem cells"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-982","subject":"Anatomy","concept":"Hair follicle histology","isNew":true,"aliases":["arrector pili","hair follicle","piloerection"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-983","subject":"Anatomy","concept":"Hair follicle histology","isNew":true,"aliases":["henle layer","inner root sheath","hair follicle"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-984","subject":"Anatomy","concept":"Hair follicle histology","isNew":true,"aliases":["telogen","hair cycle","club hair"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-985","subject":"Anatomy","concept":"Nail unit histology","isNew":true,"aliases":["lunula","nail matrix","nail histology"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-986","subject":"Anatomy","concept":"Nail unit histology","isNew":true,"aliases":["eponychium","hyponychium","nail unit"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-987","subject":"Anatomy","concept":"Sweat gland histology","isNew":true,"aliases":["eccrine gland","apocrine gland","sweat glands"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-988","subject":"Anatomy","concept":"Sweat gland histology","isNew":true,"aliases":["myoepithelial cells","sweat gland","secretory coil"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-989","subject":"Anatomy","concept":"Sweat gland histology","isNew":true,"aliases":["acrosyringium","eccrine duct","sweat pore"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-990","subject":"Anatomy","concept":"Dermal-epidermal junction","isNew":true,"aliases":["dermal papillae","rete ridges","dej"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-991","subject":"Anatomy","concept":"Dermal-epidermal junction","isNew":true,"aliases":["type iv collagen","type vii collagen","anchoring fibrils"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-992","subject":"Anatomy","concept":"ANA-danger-spaces-and-triangles-of-head","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-993","subject":"Anatomy","concept":"ANA-danger-spaces-and-triangles-of-head","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-994","subject":"Anatomy","concept":"Scalp nerve supply","isNew":true,"aliases":["greater occipital nerve","c2 dorsal ramus","scalp innervation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-995","subject":"Anatomy","concept":"Mammary gland histology","isNew":true,"aliases":["montgomery tubercles","areolar glands","breast histology"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-996","subject":"Anatomy","concept":"Capillary histology","isNew":true,"aliases":["pericyte","rouget cell","capillary wall"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-997","subject":"Anatomy","concept":"Blood vessel histology","isNew":true,"aliases":["arteriole","tunica media","vessel wall"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-998","subject":"Anatomy","concept":"Blood vessel histology","isNew":true,"aliases":["elastic artery","muscular artery","tunica media"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-999","subject":"Anatomy","concept":"Blood vessel histology","isNew":true,"aliases":["postcapillary venule","leukocyte diapedesis","microvasculature"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-1000","subject":"Anatomy","concept":"Blood vessel histology","isNew":true,"aliases":["vasa vasorum","tunica adventitia","arterial wall"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-1001","subject":"Anatomy","concept":"Blood vessel histology","isNew":true,"aliases":["venous valves","tunica intima","vein histology"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-1002","subject":"Anatomy","concept":"Lymphatic vessel histology","isNew":true,"aliases":["lymphangion","collecting lymphatic","lymphatic valves"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-1003","subject":"Anatomy","concept":"Tooth histology","isNew":true,"aliases":["odontoblast","dentin","dentinal tubule"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-1004","subject":"Anatomy","concept":"Tongue histology","isNew":true,"aliases":["von ebner glands","circumvallate papilla","serous glands"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-1005","subject":"Anatomy","concept":"Tongue histology","isNew":true,"aliases":["lingual tonsil","waldeyer ring","tongue lymphoid"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-1006","subject":"Anatomy","concept":"Tongue histology","isNew":true,"aliases":["taste bud","basal progenitor","gustatory cells"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-051","subject":"Biochemistry","concept":"BIO-enzyme-kinetics","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-052","subject":"Biochemistry","concept":"BIO-blotting","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-053","subject":"Biochemistry","concept":"BIO-real-time-pcr","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-054","subject":"Biochemistry","concept":"BIO-glucokinase","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-055","subject":"Biochemistry","concept":"BIO-glycolysis-regulation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-056","subject":"Biochemistry","concept":"BIO-glycolysis-regulation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-057","subject":"Biochemistry","concept":"BIO-hepcidin","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-058","subject":"Biochemistry","concept":"BIO-vitamin-d","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-059","subject":"Biochemistry","concept":"BIO-glut-transporters","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-060","subject":"Biochemistry","concept":"BIO-ubiquitin-proteasome","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-061","subject":"Biochemistry","concept":"BIO-pdc","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-062","subject":"Biochemistry","concept":"BIO-pyruvate-carboxylase","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-063","subject":"Biochemistry","concept":"BIO-tca-cycle","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-064","subject":"Biochemistry","concept":"BIO-electron-transport-chain","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-065","subject":"Biochemistry","concept":"BIO-beta-oxidation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-066","subject":"Biochemistry","concept":"BIO-beta-oxidation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-199","subject":"Biochemistry","concept":"BIO-carnitine-cpt","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-200","subject":"Biochemistry","concept":"Primary hyperoxaluria","isNew":true,"aliases":["hyperoxaluria","agxt","oxalate stones"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-201","subject":"Biochemistry","concept":"BIO-hepcidin","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-202","subject":"Biochemistry","concept":"BIO-hepcidin","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-203","subject":"Biochemistry","concept":"BIO-hepcidin","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-204","subject":"Biochemistry","concept":"BIO-hepcidin","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-205","subject":"Biochemistry","concept":"BIO-heme-biosynthesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-206","subject":"Biochemistry","concept":"BIO-heme-biosynthesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-207","subject":"Biochemistry","concept":"BIO-heme-biosynthesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-550","subject":"Biochemistry","concept":"Antigen presentation (MHC)","isNew":true,"aliases":["mhc class i","beta 2 microglobulin","b2m"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-551","subject":"Biochemistry","concept":"Antigen presentation (MHC)","isNew":true,"aliases":["mhc class ii","hla-dm","clip"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-552","subject":"Biochemistry","concept":"Antigen presentation (MHC)","isNew":true,"aliases":["cd1d","lipid presentation","nkt cells"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-553","subject":"Biochemistry","concept":"Complement system","isNew":true,"aliases":["c3b","thioester bond","complement activation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-554","subject":"Biochemistry","concept":"Cytokine receptor signaling","isNew":true,"aliases":["il-6","gp130","trans-signaling"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-555","subject":"Biochemistry","concept":"Apoptosis pathways","isNew":true,"aliases":["granzyme b","bid cleavage","mitochondrial apoptosis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-556","subject":"Biochemistry","concept":"BIO-zinc-deficiency","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-557","subject":"Biochemistry","concept":"Manganese metabolism","isNew":true,"aliases":["slc39a8","manganese transport","glycosylation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-558","subject":"Biochemistry","concept":"Manganese metabolism","isNew":true,"aliases":["slc39a14","slc30a10","manganese excretion"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-559","subject":"Biochemistry","concept":"BIO-electron-transport-chain","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-560","subject":"Biochemistry","concept":"Antioxidant enzymes","isNew":true,"aliases":["sod1","ccs","copper chaperone"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-561","subject":"Biochemistry","concept":"Antioxidant enzymes","isNew":true,"aliases":["sod2","mn-sod","superoxide dismutase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-562","subject":"Biochemistry","concept":"BIO-selenium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-563","subject":"Biochemistry","concept":"BIO-selenium","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-564","subject":"Biochemistry","concept":"Antioxidant enzymes","isNew":true,"aliases":["peroxiredoxin","thioredoxin","redox cycling"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-565","subject":"Biochemistry","concept":"Nrf2-Keap1 oxidative stress","isNew":true,"aliases":["nrf2","keap1","antioxidant response"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-566","subject":"Biochemistry","concept":"BIO-methionine-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-567","subject":"Biochemistry","concept":"BIO-hormone-sensitive-lipase","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-568","subject":"Biochemistry","concept":"BIO-gluconeogenesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-569","subject":"Biochemistry","concept":"Nitrogen balance","isNew":true,"aliases":["nitrogen balance","protein nitrogen","6.25 factor"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-570","subject":"Biochemistry","concept":"Protein quality assessment","isNew":true,"aliases":["diaas","limiting amino acid","protein score"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-571","subject":"Biochemistry","concept":"BIO-niacin","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-572","subject":"Biochemistry","concept":"BIO-folate-deficiency","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-573","subject":"Biochemistry","concept":"BIO-essential-fatty-acids","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-574","subject":"Biochemistry","concept":"BIO-essential-fatty-acids","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-575","subject":"Biochemistry","concept":"BIO-tca-cycle","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-576","subject":"Biochemistry","concept":"Cytochrome P450 monooxygenase","isNew":true,"aliases":["cyp450","monooxygenase","mixed function oxidase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-577","subject":"Biochemistry","concept":"Xenobiotic and detox pathways","isNew":true,"aliases":["glyoxalase","methylglyoxal","d-lactate"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-578","subject":"Biochemistry","concept":"Xenobiotic and detox pathways","isNew":true,"aliases":["gst","glutathione transferase","phase ii conjugation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-579","subject":"Biochemistry","concept":"Xenobiotic and detox pathways","isNew":true,"aliases":["nat2","n-acetylation","phase ii metabolism"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-580","subject":"Biochemistry","concept":"Phospholipid synthesis","isNew":true,"aliases":["kennedy pathway","cdp-choline","phosphatidylcholine"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-581","subject":"Biochemistry","concept":"Phospholipid synthesis","isNew":true,"aliases":["phosphatidylserine","phosphatidylethanolamine","decarboxylation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-582","subject":"Biochemistry","concept":"BIO-cardiolipin","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-583","subject":"Biochemistry","concept":"Phospholipid synthesis","isNew":true,"aliases":["dppc","surfactant","lecithin"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-584","subject":"Biochemistry","concept":"BIO-beta-oxidation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-585","subject":"Biochemistry","concept":"Triacylglycerol synthesis","isNew":true,"aliases":["dgat","tag synthesis","diacylglycerol"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-586","subject":"Biochemistry","concept":"BIO-bile-acids","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-587","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-588","subject":"Biochemistry","concept":"Sphingolipid metabolism","isNew":true,"aliases":["s1p lyase","sphingosine 1-phosphate","sphingolipids"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-589","subject":"Biochemistry","concept":"BIO-zellweger","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-590","subject":"Biochemistry","concept":"Protein glycosylation and GPI","isNew":true,"aliases":["gpi anchor","gpi transamidase","piga"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-591","subject":"Biochemistry","concept":"Protein glycosylation and GPI","isNew":true,"aliases":["dolichol phosphate","n-linked glycosylation","dolichol"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-592","subject":"Biochemistry","concept":"Protein glycosylation and GPI","isNew":true,"aliases":["slc35c1","gdp-fucose","lad ii"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-593","subject":"Biochemistry","concept":"Lactose synthesis","isNew":true,"aliases":["alpha-lactalbumin","lactose synthase","galactosyltransferase"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-594","subject":"Biochemistry","concept":"BIO-glycogen-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-595","subject":"Biochemistry","concept":"BIO-bile-acids","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-596","subject":"Biochemistry","concept":"Triacylglycerol synthesis","isNew":true,"aliases":["mgat","monoacylglycerol","enterocyte tag"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-597","subject":"Biochemistry","concept":"Phospholipid synthesis","isNew":true,"aliases":["phosphatidylinositol","myo-inositol","cdp-dag"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-598","subject":"Biochemistry","concept":"BIO-metachromatic-leukodystrophy","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-599","subject":"Biochemistry","concept":"Triacylglycerol synthesis","isNew":true,"aliases":["lipin 1","phosphatidate phosphatase","rhabdomyolysis"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-600","subject":"Biochemistry","concept":"Sphingolipid metabolism","isNew":true,"aliases":["3-ketosphinganine","spt","sphingolipid"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-601","subject":"Biochemistry","concept":"BIO-vitamin-b2","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-602","subject":"Biochemistry","concept":"BIO-thiamine","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-603","subject":"Biochemistry","concept":"BIO-folate-deficiency","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-605","subject":"Biochemistry","concept":"BIO-biotin","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-606","subject":"Biochemistry","concept":"BIO-vitamin-b12","isNew":false,"kind":"trap","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-BI-607","subject":"Biochemistry","concept":"BIO-vitamin-a","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-608","subject":"Biochemistry","concept":"BIO-vitamin-a","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-609","subject":"Biochemistry","concept":"BIO-vitamin-c","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-610","subject":"Biochemistry","concept":"BIO-niacin","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-752","subject":"Biochemistry","concept":"Eicosanoids and resolvins","isNew":true,"aliases":["lipoxins","15-hete","transcellular synthesis"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-BI-753","subject":"Biochemistry","concept":"Eicosanoids and resolvins","isNew":true,"aliases":["resolvins","epa","dha"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-754","subject":"Biochemistry","concept":"Endocannabinoid metabolism","isNew":true,"aliases":["anandamide","faah","endocannabinoid"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-755","subject":"Biochemistry","concept":"Endocannabinoid metabolism","isNew":true,"aliases":["magl","2-ag","endocannabinoid"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-756","subject":"Biochemistry","concept":"Endocannabinoid metabolism","isNew":true,"aliases":["2-ag","dag lipase","endocannabinoid"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-757","subject":"Biochemistry","concept":"Bioactive lysophospholipids","isNew":true,"aliases":["autotaxin","lpa","lysophosphatidic acid"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-758","subject":"Biochemistry","concept":"Phospholipid synthesis","isNew":true,"aliases":["lpcat3","lands cycle","acyl remodeling"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-759","subject":"Biochemistry","concept":"Eicosanoids and resolvins","isNew":true,"aliases":["cox-2 acetylation","aspirin triggered","15r-hete"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-760","subject":"Biochemistry","concept":"Eicosanoids and resolvins","isNew":true,"aliases":["5-hete","5-oxo-ete","lipoxygenase"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-761","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["copii","sec24d","er export"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-762","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["copi","kkxx","er retrieval"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-763","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["clathrin uncoating","hsc70","auxilin"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-764","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["snare","vamp","syntaxin"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-765","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["nsf","alpha-snap","snare recycling"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-766","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["ap-2","clathrin coated pit","endocytosis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-767","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["retromer","snx27","endosomal recycling"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-768","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["rab5","rab7","endosome maturation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-769","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["eea1","fyve domain","pi3p"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-770","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["pikfyve","pi(3,5)p2","endolysosome"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-771","subject":"Biochemistry","concept":"ER protein folding","isNew":true,"aliases":["calnexin cycle","uggt","er quality control"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-772","subject":"Biochemistry","concept":"Protein glycosylation and GPI","isNew":true,"aliases":["endo h","pngase f","n-glycan processing"],"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-BI-773","subject":"Biochemistry","concept":"ER protein targeting","isNew":true,"aliases":["trc40","tail-anchored protein","er insertion"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-774","subject":"Biochemistry","concept":"ER protein targeting","isNew":true,"aliases":["membrane topology","type i membrane","protease protection"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-775","subject":"Biochemistry","concept":"ER membrane dynamics","isNew":true,"aliases":["atlastin","er fusion","er tubules"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-776","subject":"Biochemistry","concept":"Nuclear transport","isNew":true,"aliases":["ran-gtp","importin","nuclear import"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-777","subject":"Biochemistry","concept":"Lipid droplet structure","isNew":true,"aliases":["lipid droplet","phospholipid monolayer","triacylglycerol"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-778","subject":"Biochemistry","concept":"BIO-zellweger","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-779","subject":"Biochemistry","concept":"BIO-vitamin-a","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-780","subject":"Biochemistry","concept":"Vesicular protein trafficking","isNew":true,"aliases":["exocyst","vesicle tethering","exocytosis"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-781","subject":"Biochemistry","concept":"Histidine metabolism","isNew":true,"aliases":["histidase","urocanate","histidinemia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-782","subject":"Biochemistry","concept":"BIO-folate-deficiency","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-783","subject":"Biochemistry","concept":"Histidine metabolism","isNew":true,"aliases":["carnosine","beta-alanine","muscle dipeptide"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-784","subject":"Biochemistry","concept":"Histidine metabolism","isNew":true,"aliases":["carnosinase","carnosine","histidine dipeptide"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-785","subject":"Biochemistry","concept":"Proline metabolism","isNew":true,"aliases":["proline dehydrogenase","ubiquinone","proline oxidation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-786","subject":"Biochemistry","concept":"Proline metabolism","isNew":true,"aliases":["hyperprolinemia","p5c dehydrogenase","proline catabolism"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-787","subject":"Biochemistry","concept":"Proline metabolism","isNew":true,"aliases":["p5c synthase","aldh18a1","ornithine synthesis"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-788","subject":"Biochemistry","concept":"Primary hyperoxaluria","isNew":true,"aliases":["grhpr","hyperoxaluria type 2","l-glycerate"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-789","subject":"Biochemistry","concept":"Primary hyperoxaluria","isNew":true,"aliases":["hoga1","hyperoxaluria type 3","hydroxyproline"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-790","subject":"Biochemistry","concept":"BIO-methionine-cycle","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-791","subject":"Biochemistry","concept":"One-carbon metabolism","isNew":true,"aliases":["sarcosine dehydrogenase","5,10-methylene thf","folate pool"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-792","subject":"Biochemistry","concept":"Xenobiotic and detox pathways","isNew":true,"aliases":["hippurate","glycine conjugation","benzoate"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-793","subject":"Biochemistry","concept":"Amino acid synthesis","isNew":true,"aliases":["asparagine synthetase","glutamine amide","asparagine"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-794","subject":"Biochemistry","concept":"Lysine catabolism","isNew":true,"aliases":["saccharopine","aass","hyperlysinemia"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-795","subject":"Biochemistry","concept":"BIO-transamination","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-796","subject":"Biochemistry","concept":"Creatine synthesis","isNew":true,"aliases":["agat","guanidinoacetate","creatine biosynthesis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-797","subject":"Biochemistry","concept":"Creatine synthesis","isNew":true,"aliases":["slc6a8","creatine transporter","cerebral creatine"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-798","subject":"Biochemistry","concept":"Amino acid oxidation","isNew":true,"aliases":["d-amino acid oxidase","d-serine","hydroxypyruvate"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-799","subject":"Biochemistry","concept":"Tryptophan-kynurenine pathway","isNew":true,"aliases":["kynurenine","kmo","tryptophan catabolism"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-800","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-BI-801","subject":"Biochemistry","concept":"BIO-molecular-diagnostics","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-802","subject":"Biochemistry","concept":"BIO-pcr","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-803","subject":"Biochemistry","concept":"BIO-molecular-diagnostics","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-BI-804","subject":"Biochemistry","concept":"Cancer genomics and LOH","isNew":true,"aliases":["copy-neutral loh","snp array","uniparental disomy"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-805","subject":"Biochemistry","concept":"Cancer genomics and LOH","isNew":true,"aliases":["vaf","variant allele fraction","tumor purity"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-806","subject":"Biochemistry","concept":"Cancer genomics and LOH","isNew":true,"aliases":["read depth","vaf","sequencing sensitivity"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-807","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-782","subject":"Community Medicine","concept":"COM-national-immunisation-schedule-nis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-783","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["purposive sampling","qualitative sampling","qualitative study"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-784","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["snowball sampling","network bias","qualitative sampling"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-785","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["nonparticipation","selection bias","qualitative reporting"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-786","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["reflexivity","interviewer bias","qualitative research"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-787","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["transferability","thick description","qualitative validity"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-788","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["triangulation","qualitative rigor","mixed sources"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-789","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["member checking","participant checking","qualitative validity"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-790","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["thematic analysis","illustrative quotes","qualitative reporting"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-791","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["coding","thematic analysis","qualitative themes"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-792","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["negative case analysis","deviant cases","thematic analysis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-793","subject":"Community Medicine","concept":"Qualitative research methods","isNew":true,"aliases":["audit trail","codebook","qualitative dependability"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-794","subject":"Community Medicine","concept":"Reporting guidelines","isNew":true,"aliases":["coreq","consort","prisma","stard"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-795","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-796","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-797","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-798","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-799","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-800","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-801","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-802","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-803","subject":"Community Medicine","concept":"COM-pm-poshan-mid-day-meal","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-804","subject":"Community Medicine","concept":"COM-pm-poshan-mid-day-meal","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-805","subject":"Community Medicine","concept":"PMMVY maternity benefit","isNew":true,"aliases":["pmmvy","matru vandana","maternity cash"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-806","subject":"Community Medicine","concept":"COM-icds-supplementary-nutrition","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-807","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["esanjeevani","telemedicine","ab-aam"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-808","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["synchronous","asynchronous","telemedicine"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-809","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine consent","explicit consent","telemedicine guidelines"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-810","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine guidelines","consultation mode","teleconsultation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-811","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["first consultation","follow-up","telemedicine guidelines"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-812","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["e-prescription","telemedicine guidelines","pharmacy consent"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-813","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine guidelines","clinical decision support","ai telemedicine"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-814","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine platform","credential verification","rmp registration"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-815","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["hub and spoke","phc telemedicine","esanjeevani"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-816","subject":"Community Medicine","concept":"Digital health platforms (ABDM)","isNew":true,"aliases":["e-raktkosh","blood bank portal","abdm"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-817","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine evaluation","completion rate","digital divide"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-818","subject":"Community Medicine","concept":"Telemedicine and eSanjeevani","isNew":true,"aliases":["telemedicine guidelines","mutual identification","patient identity"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-819","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["nuhm","uphc","urban vulnerability"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-820","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["nuhm","uphc catchment","urban mapping"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-821","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["nuhm","urban mapping","ground truthing"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-822","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["nuhm","vulnerability score","asha tool"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-823","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["uhnd","urban outreach","nuhm"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-824","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["uhnd","special outreach","nuhm"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-825","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["urban outreach","result follow-up","nuhm"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-826","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["ulb","urban local body","nuhm"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-827","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["mahila arogya samiti","mas","urban asha"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-828","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["urban phc","polyclinic","urban aam"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-829","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["urban aam","population norms","nuhm"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-830","subject":"Community Medicine","concept":"National Urban Health Mission (NUHM)","isNew":true,"aliases":["nuhm","uphc supervision","urban health"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-831","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["maternal near miss","mnm","who near miss"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-832","subject":"Community Medicine","concept":"COM-maternal-mortality-ratio-mmr","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-833","subject":"Community Medicine","concept":"COM-maternal-mortality-ratio-mmr","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-834","subject":"Community Medicine","concept":"COM-maternal-mortality-ratio-mmr","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-835","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["mortality index","maternal near miss","mnm"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-836","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["smor","severe maternal outcome","mnm"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-837","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["smor","mortality index","maternal near miss"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-838","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["maternal near miss","12 hour rule","who near miss"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-839","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["mdsr","maternal death audit","response loop"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-840","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["mdsr","verbal autopsy","cbmdsr"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-841","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["maternal near miss","case finding","icu audit"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-842","subject":"Community Medicine","concept":"Maternal near miss and MDSR","isNew":true,"aliases":["maternal near miss","quality audit","mnm"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-843","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-844","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-845","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-846","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-847","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-848","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-849","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-850","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-851","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-852","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-853","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-854","subject":"Community Medicine","concept":"COM-ayushman-bharat-pm-jay","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-855","subject":"Community Medicine","concept":"Maternal health indicators","isNew":true,"aliases":["skilled birth attendance","institutional delivery","sba"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-856","subject":"Community Medicine","concept":"Maternal health indicators","isNew":true,"aliases":["anc visits","nfhs","antenatal care"],"kind":"recall","yield":"high","flags":[],"note":""}

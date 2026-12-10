@@ -1,0 +1,7697 @@
+{
+"subject": "Ophthalmology",
+"code": "OPH",
+"proposed": [
+{
+"concept": "Optical coherence tomography (OCT)",
+"count": 17,
+"aliases": [
+"oct",
+"rnfl thickness",
+"bmo-mrw",
+"segmentation error",
+"a-scan",
+"b-scan"
+],
+"sampleTopics": [
+"Optical coherence tomography sections",
+"Retinal vascular imaging contrast",
+"OCT minimum rim width geometry"
+]
+},
+{
+"concept": "Clinical optics and lenses",
+"count": 16,
+"aliases": [
+"optics",
+"astigmatism",
+"monochromatic",
+"spectacle magnification",
+"shape factor",
+"lens thickness"
+],
+"sampleTopics": [
+"Spectacle magnification shape factor",
+"Stenopaic slit directional blur",
+"Monochromatic spherical aberration"
+]
+},
+{
+"concept": "Visual psychophysics",
+"count": 14,
+"aliases": [
+"ricco law",
+"spatial summation",
+"visual threshold",
+"psychophysics",
+"orientation",
+"spatial frequency"
+],
+"sampleTopics": [
+"Complete spatial summation in detection",
+"Neutral-density optical scale",
+"Binocular contrast summation versus monocular detection"
+]
+},
+{
+"concept": "Conjunctival tumours",
+"count": 11,
+"aliases": [
+"conjunctival lymphoma",
+"salmon patch",
+"ossn",
+"conjunctival nevus",
+"inclusion cysts",
+"pigmented lesion"
+],
+"sampleTopics": [
+"Conjunctival nevus histology",
+"Limbal dermoid tissue identity",
+"Conjunctival lymphoma and tissue layer"
+]
+},
+{
+"concept": "Ocular motility and gaze",
+"count": 11,
+"aliases": [
+"eye movements",
+"smooth pursuit",
+"version",
+"vergence",
+"saccadic suppression",
+"perisaccadic"
+],
+"sampleTopics": [
+"Version and vergence components of horizontal movement",
+"Perisaccadic sensitivity suppression",
+"Saccadic main sequence versus reaction latency"
+]
+},
+{
+"concept": "Perimetry and visual fields",
+"count": 11,
+"aliases": [
+"perimetry",
+"psd",
+"mean deviation",
+"humphrey field",
+"fixation loss",
+"heijl-krakau"
+],
+"sampleTopics": [
+"Pattern standard deviation in advanced field loss",
+"Pseudofixation loss from blind-spot misregistration",
+"Upper eyelid obstruction and superior field artifact"
+]
+},
+{
+"concept": "Visual perception phenomena",
+"count": 10,
+"aliases": [
+"visual perception",
+"visual attention",
+"negative afterimage",
+"photoreceptor adaptation",
+"motion-induced blindness",
+"troxler"
+],
+"sampleTopics": [
+"Negative luminance afterimage",
+"Motion-induced blindness",
+"Perceptual filling-in at the optic disc blind spot"
+]
+},
+{
+"concept": "Corneal topography and tomography",
+"count": 8,
+"aliases": [
+"corneal tomography",
+"tangential map",
+"axial map",
+"corneal topography",
+"elevation map",
+"best-fit sphere"
+],
+"sampleTopics": [
+"Tangential and axial corneal curvature maps",
+"Corneal elevation map reference surface dependence",
+"Blink-dependent mire distortion"
+]
+},
+{
+"concept": "Corneal anatomy and physiology",
+"count": 7,
+"aliases": [
+"cornea",
+"corneal transparency",
+"stromal collagen",
+"corneal nerves",
+"subbasal plexus",
+"corneal innervation"
+],
+"sampleTopics": [
+"Stromal collagen and transparency",
+"Stromal-to-epithelial corneal nerve course",
+"Bowman layer and epithelial basement membrane"
+]
+},
+{
+"concept": "Tonometry and IOP measurement",
+"count": 7,
+"aliases": [
+"iop",
+"opa",
+"goldmann applanation",
+"imbert-fick",
+"tonometry",
+"air-puff tonometry"
+],
+"sampleTopics": [
+"Opposing corneal and tear forces in applanation",
+"Noncontact air-pulse tonometry signal",
+"Rebound tonometry physical readout"
+]
+},
+{
+"concept": "Phototransduction and visual cycle",
+"count": 6,
+"aliases": [
+"abca4",
+"visual cycle",
+"stargardt",
+"transducin",
+"rhodopsin",
+"pde6"
+],
+"sampleTopics": [
+"ABCA4 function in photoreceptor discs",
+"Rod cascade initiation order",
+"Calcium feedback through photoreceptor guanylyl cyclase"
+]
+},
+{
+"concept": "Retinal anatomy and histology",
+"count": 6,
+"aliases": [
+"rod outer segment",
+"photoreceptor discs",
+"retina",
+"disc shedding",
+"rod renewal",
+"rpe phagocytosis"
+],
+"sampleTopics": [
+"Mature rod disc membrane continuity",
+"Rod outer-segment renewal direction",
+"Primate midget and parasol ganglion cell scale"
+]
+},
+{
+"concept": "Iris disorders and anatomy",
+"count": 6,
+"aliases": [
+"iris transillumination",
+"ocular albinism",
+"iris pigment",
+"iris colour",
+"melanosomes",
+"iris stroma"
+],
+"sampleTopics": [
+"Iris transillumination in established albinism",
+"Normal iris colour and stromal melanosomes",
+"Iris freckle versus stromal nevus"
+]
+},
+{
+"concept": "Pupillary pathway defects",
+"count": 5,
+"aliases": [
+"rapd",
+"efferent pupil defect",
+"pupil reflex",
+"hippus",
+"pupillary unrest",
+"pupil physiology"
+],
+"sampleTopics": [
+"Pupillary efferent defect matrix",
+"Physiological pupillary hippus",
+"Symmetric afferent dysfunction and relative pupil testing"
+]
+},
+{
+"concept": "Retinal electrophysiology",
+"count": 5,
+"aliases": [
+"on bipolar",
+"off bipolar",
+"phototransduction",
+"receptive field",
+"ganglion cell",
+"center-surround"
+],
+"sampleTopics": [
+"Cone ON and OFF bipolar responses",
+"Antagonistic retinal surrounds",
+"Spatial pooling in a rod-channel model"
+]
+},
+{
+"concept": "Lacrimal apparatus anatomy",
+"count": 5,
+"aliases": [
+"lacrimal gland",
+"levator aponeurosis",
+"lateral horn",
+"pterygopalatine ganglion",
+"lacrimal nerve",
+"greater petrosal"
+],
+"sampleTopics": [
+"Lacrimal gland lobe boundary",
+"Lacrimal secretomotor synapse",
+"Blink-driven lacrimal pump"
+]
+},
+{
+"concept": "Eyelid tumours",
+"count": 5,
+"aliases": [
+"sebaceous carcinoma",
+"meibomian carcinoma",
+"pagetoid spread",
+"syringoma",
+"tadpole ducts",
+"eyelid papules"
+],
+"sampleTopics": [
+"Sebaceous carcinoma as an eyelid masquerade",
+"Periocular syringoma duct morphology",
+"Lid apocrine hidrocystoma secretory lining"
+]
+},
+{
+"concept": "Sickle cell retinopathy",
+"count": 5,
+"aliases": [
+"sickle retinopathy",
+"sea fan",
+"scr",
+"salmon patch",
+"psr",
+"black sunburst"
+],
+"sampleTopics": [
+"Proliferative sickle retinopathy vascular shape",
+"Black sunburst lesions in sickle retinopathy",
+"Salmon patch in sickle cell retinopathy"
+]
+},
+{
+"concept": "Binocular vision and stereopsis",
+"count": 5,
+"aliases": [
+"stereopsis",
+"stereoacuity",
+"random dot",
+"arcseconds",
+"horopter",
+"vieth-muller circle"
+],
+"sampleTopics": [
+"Stereoacuity threshold interpretation",
+"Geometric horizontal horopter",
+"Crossed and uncrossed disparity in depth"
+]
+},
+{
+"concept": "Higher visual cortical disorders",
+"count": 5,
+"aliases": [
+"akinetopsia",
+"motion blindness",
+"area v5 mt",
+"achromatopsia",
+"cerebral colour loss",
+"area v4"
+],
+"sampleTopics": [
+"Akinetopsia motion-specific dysfunction",
+"Acquired cerebral achromatopsia versus retinal failure",
+"Colour anomia versus colour loss"
+]
+},
+{
+"concept": "Dry eye disease",
+"count": 5,
+"aliases": [
+"dry eye",
+"ocular gvhd",
+"lacrimal fibrosis",
+"sjogren syndrome",
+"aqueous tear deficiency",
+"filamentary keratitis"
+],
+"sampleTopics": [
+"Chronic ocular graft-versus-host lacrimal fibrosis",
+"Primary Sjögren aqueous tear deficiency within mixed disease",
+"Corneal filament tissue composition"
+]
+},
+{
+"concept": "Retinal angiography and FAF",
+"count": 5,
+"aliases": [
+"fluorescein angiography",
+"staining",
+"leakage",
+"pseudofluorescence",
+"filter crossover",
+"ffa"
+],
+"sampleTopics": [
+"Angiographic staining versus leakage",
+"Pseudofluorescence from filter crossover",
+"Angiographic upstream arrival versus local passage"
+]
+},
+{
+"concept": "Keratometry and corneal optics",
+"count": 4,
+"aliases": [
+"corneal power",
+"keratometry",
+"k reading",
+"corneal curvature",
+"posterior cornea",
+"negative surface"
+],
+"sampleTopics": [
+"Keratometric radius–power relation",
+"Posterior corneal surface sign",
+"Fixed keratometric index and changed surface-ratio error"
+]
+},
+{
+"concept": "Binocular vision and vergence",
+"count": 4,
+"aliases": [
+"vergence",
+"convergence demand",
+"interpupillary distance",
+"ac/a ratio",
+"gradient ac/a",
+"accommodation"
+],
+"sampleTopics": [
+"Geometric convergence demand at a midline target",
+"Stimulus gradient AC/A calculation",
+"Fusional vergence reserve directions"
+]
+},
+{
+"concept": "OCT angiography (OCTA)",
+"count": 4,
+"aliases": [
+"octa",
+"oct angiography",
+"projection artifact",
+"oct angio"
+],
+"sampleTopics": [
+"OCT angiography projection artifact",
+"Flow below OCTA detectability",
+"OCT angiography motion discontinuity"
+]
+},
+{
+"concept": "Corneal metabolic deposits",
+"count": 4,
+"aliases": [
+"mps",
+"hurler syndrome",
+"corneal clouding",
+"fabry disease",
+"cornea verticillata",
+"vortex keratopathy"
+],
+"sampleTopics": [
+"Mucopolysaccharidosis corneal storage",
+"Fabry corneal deposition in systemic context",
+"Cystinosis and corneal crystal identity"
+]
+},
+{
+"concept": "Vitreous humour",
+"count": 4,
+"aliases": [
+"vitreous",
+"vitreous gel",
+"vitreous body"
+],
+"sampleTopics": [
+"Vitreous gel scaffold and water retention",
+"Age-related vitreous collagen surface remodeling",
+"Vitreous oxygen buffering"
+]
+},
+{
+"concept": "Colour vision deficiency",
+"count": 3,
+"aliases": [
+"colour blindness",
+"protanopia",
+"deuteranopia",
+"tritanopia",
+"color blindness",
+"deuteranomaly"
+],
+"sampleTopics": [
+"Types of colour-vision deficiency",
+"Long-wavelength dimming in protanopia",
+"Tritan-type colour phenotype"
+]
+},
+{
+"concept": "Best vitelliform macular dystrophy",
+"count": 3,
+"aliases": [
+"best disease",
+"vitelliform",
+"eog",
+"arden ratio",
+"adult vitelliform",
+"subretinal deposit"
+],
+"sampleTopics": [
+"Best disease electrophysiology",
+"Adult-onset vitelliform lesion compartment",
+"Vitelliform pseudohypopyon layering"
+]
+},
+{
+"concept": "Extraocular muscle anatomy",
+"count": 3,
+"aliases": [
+"inferior oblique",
+"eom origin",
+"orbital floor",
+"superior oblique",
+"trochlea",
+"eom anatomy"
+],
+"sampleTopics": [
+"Inferior oblique origin",
+"Superior oblique tendon reflection",
+"Spiral of Tillaux distance ordering"
+]
+},
+{
+"concept": "Conjunctival anatomy and histology",
+"count": 3,
+"aliases": [
+"goblet cells",
+"muc5ac",
+"tear film mucin",
+"papillae",
+"follicles",
+"conjunctivitis"
+],
+"sampleTopics": [
+"Conjunctival goblet cell mucin",
+"Conjunctival papillary versus follicular morphology",
+"Conjunctival chemosis tissue localization"
+]
+},
+{
+"concept": "Perimetry (visual field testing)",
+"count": 3,
+"aliases": [
+"perimetry",
+"visual field test",
+"humphrey field",
+"false positives"
+],
+"sampleTopics": [
+"Perimetry false-positive bias",
+"Central visual-field sampling density",
+"Perimetric decibel direction"
+]
+},
+{
+"concept": "Visual evoked potential (VEP)",
+"count": 3,
+"aliases": [
+"vep",
+"pattern reversal",
+"visual evoked",
+"pattern-reversal vep",
+"p100",
+"n75 p100 n145"
+],
+"sampleTopics": [
+"Pattern-reversal VEP peak naming",
+"Pattern-reversal VEP and mean luminance",
+"Sweep VEP grating resolution estimate"
+]
+},
+{
+"concept": "Corneal degenerations",
+"count": 3,
+"aliases": [
+"cornea",
+"vogt limbal girdle",
+"white limbal girdle",
+"crocodile shagreen",
+"posterior shagreen",
+"spheroidal degeneration"
+],
+"sampleTopics": [
+"White limbal girdle of Vogt",
+"Posterior crocodile shagreen pattern",
+"Climatic droplet keratopathy"
+]
+},
+{
+"concept": "Ophthalmic prisms",
+"count": 3,
+"aliases": [
+"prism optics",
+"image shift",
+"prism base",
+"prism dioptre",
+"prentice rule",
+"prism power"
+],
+"sampleTopics": [
+"Prism base and apparent image direction",
+"Prism dioptre bench conversion",
+"Equal yoked prisms"
+]
+},
+{
+"concept": "Ischaemic optic neuropathy (AION)",
+"count": 3,
+"aliases": [
+"aaion",
+"giant cell arteritis",
+"short posterior ciliary",
+"naion",
+"disc at risk",
+"altitudinal defect"
+],
+"sampleTopics": [
+"Arteritic anterior ischemic disc and choroidal circulation",
+"Nonarteritic anterior ischemic structure and field",
+"Posterior ischemic optic neuropathy disc time course"
+]
+},
+{
+"concept": "Low vision magnification",
+"count": 3,
+"aliases": [
+"magnification",
+"low vision aid",
+"magnifier",
+"reading magnification"
+],
+"sampleTopics": [
+"Ideal angular magnifier versus reference distance",
+"Print enlargement and visible line span",
+"Reversed Galilean telescope field–size trade-off"
+]
+},
+{
+"concept": "Gonioscopy and angle imaging",
+"count": 3,
+"aliases": [
+"as-oct",
+"gonioscopy",
+"total internal reflection",
+"anterior angle",
+"lens vault",
+"scleral spur"
+],
+"sampleTopics": [
+"Gonioscopy and total internal reflection",
+"Lens vault reference construction",
+"AOD500 versus trabecular–iris space area"
+]
+},
+{
+"concept": "Ocular surface disorders",
+"count": 3,
+"aliases": [
+"mucus fishing syndrome",
+"conjunctival irritation",
+"mucus strands",
+"conjunctival concretions",
+"lithiasis",
+"tarsal conjunctiva"
+],
+"sampleTopics": [
+"Mucus fishing ocular-surface feedback",
+"Conjunctival concretion material",
+"Localized conjunctival amyloid pattern"
+]
+},
+{
+"concept": "White dot syndromes",
+"count": 3,
+"aliases": [
+"aibse",
+"mewds",
+"blind spot enlargement",
+"pic",
+"mcp",
+"multifocal choroiditis"
+],
+"sampleTopics": [
+"Acute blind-spot enlargement from outer retinal disruption",
+"Inflammatory choroiditis and vitreous cells",
+"Serpiginous choroiditis edge progression"
+]
+},
+{
+"concept": "Orbital walls and foramina",
+"count": 3,
+"aliases": [
+"orbital floor",
+"ethmoidal foramina",
+"frontoethmoidal suture",
+"medial orbital wall",
+"haller cell",
+"infraorbital ethmoid"
+],
+"sampleTopics": [
+"Ethmoidal foramina and frontoethmoidal suture",
+"Infraorbital ethmoid cells",
+"Posterior floor palatine contribution"
+]
+},
+{
+"concept": "Pupillary light reflex (PLR)",
+"count": 2,
+"aliases": [
+"plr",
+"pupil reflex",
+"consensual reflex",
+"light reflex",
+"pupillary reflex"
+],
+"sampleTopics": [
+"Pupillary light reflex",
+"Pupillary light reflex and visual cortex"
+]
+},
+{
+"concept": "Perimetry (visual field)",
+"count": 2,
+"aliases": [
+"perimetry",
+"visual field test",
+"vf test",
+"pattern deviation",
+"total deviation",
+"static perimetry"
+],
+"sampleTopics": [
+"Automated perimetry maps",
+"Static and kinetic perimetry"
+]
+},
+{
+"concept": "Dry eye disease (DED)",
+"count": 2,
+"aliases": [
+"dry eye",
+"kcs",
+"tear film",
+"tear breakup",
+"meibomian dysfunction"
+],
+"sampleTopics": [
+"Meibomian glands and tear evaporation",
+"Tear-film breakup time"
+]
+},
+{
+"concept": "Pterygium and pinguecula",
+"count": 2,
+"aliases": [
+"pterygium",
+"pinguecula",
+"surfers eye",
+"limbal lesion",
+"bulbar conjunctiva",
+"elastotic degeneration"
+],
+"sampleTopics": [
+"Pinguecula and pterygium",
+"Pterygium elastotic connective tissue change"
+]
+},
+{
+"concept": "Lens embryology",
+"count": 2,
+"aliases": [
+"lens placode",
+"lens vesicle",
+"surface ectoderm",
+"optic vesicle",
+"lens development"
+],
+"sampleTopics": [
+"Lens embryology",
+"Lens fibre embryology"
+]
+},
+{
+"concept": "Macular hole",
+"count": 2,
+"aliases": [
+"lamellar hole",
+"mh",
+"ftmh",
+"macular hole",
+"macular pseudohole",
+"lmh"
+],
+"sampleTopics": [
+"Macular hole cross-sectional anatomy",
+"Lamellar macular hole"
+]
+},
+{
+"concept": "Corneal topography",
+"count": 2,
+"aliases": [
+"topography",
+"keratometry",
+"placido disc",
+"corneal tomography",
+"corneal mapping"
+],
+"sampleTopics": [
+"Corneal topography and tomography",
+"Corneal pachymetry map"
+]
+},
+{
+"concept": "Tonometry (IOP measurement)",
+"count": 2,
+"aliases": [
+"tonometry",
+"goldmann tonometer",
+"applanation",
+"iop measurement",
+"tonometer",
+"goldmann tonometry"
+],
+"sampleTopics": [
+"Applanation tonometry principle",
+"Corneal thickness and applanation bias"
+]
+},
+{
+"concept": "Granular corneal dystrophy",
+"count": 2,
+"aliases": [
+"granular dystrophy",
+"groenouw dystrophy",
+"granular type 1",
+"tgfbi",
+"corneal granules",
+"avellino dystrophy"
+],
+"sampleTopics": [
+"Granular versus lattice corneal deposits",
+"Combined granular–lattice corneal deposits"
+]
+},
+{
+"concept": "Posterior polymorphous dystrophy (PPMD)",
+"count": 2,
+"aliases": [
+"ppmd",
+"posterior polymorphous",
+"polymorphous dystrophy",
+"schlichting lesions",
+"endothelial vesicles",
+"pp dystrophy"
+],
+"sampleTopics": [
+"Posterior polymorphous corneal dystrophy",
+"Posterior polymorphous corneal dystrophy"
+]
+},
+{
+"concept": "Epiretinal membrane (ERM)",
+"count": 2,
+"aliases": [
+"epiretinal membrane",
+"erm",
+"macular pucker",
+"eifl",
+"ectopic inner foveal"
+],
+"sampleTopics": [
+"Epiretinal membrane traction geometry",
+"Ectopic inner foveal layers in epiretinal membrane"
+]
+},
+{
+"concept": "Horizontal gaze pathways",
+"count": 2,
+"aliases": [
+"pprf",
+"horizontal saccades",
+"gaze palsy",
+"abducens nucleus",
+"conjugate gaze",
+"mlf"
+],
+"sampleTopics": [
+"Horizontal saccadic gaze circuit",
+"Abducens nucleus internuclear output"
+]
+},
+{
+"concept": "Nystagmus",
+"count": 2,
+"aliases": [
+"latent nystagmus",
+"fmns",
+"jerk nystagmus",
+"okn",
+"optokinetic nystagmus",
+"drum nystagmus"
+],
+"sampleTopics": [
+"Fusion maldevelopment nystagmus direction",
+"Optokinetic fast and slow phases"
+]
+},
+{
+"concept": "Orbital fascia and Tenon capsule",
+"count": 2,
+"aliases": [
+"tenon capsule",
+"fascia bulbi",
+"episcleral space",
+"whitnall ligament",
+"levator",
+"superior transverse"
+],
+"sampleTopics": [
+"Tenon fascia and episcleral plane",
+"Whitnall superior transverse ligament"
+]
+},
+{
+"concept": "Retinal haemorrhages",
+"count": 2,
+"aliases": [
+"flame haemorrhage",
+"dot blot",
+"intraretinal blood",
+"roth spot",
+"white centred",
+"retinal haemorrhage"
+],
+"sampleTopics": [
+"Intraretinal haemorrhage geometry",
+"White-centred retinal haemorrhage"
+]
+},
+{
+"concept": "Choroideremia",
+"count": 2,
+"aliases": [
+"chm",
+"choroideremia",
+"choroidal dystrophy",
+"chm carrier",
+"xl choroideremia",
+"choroidal degeneration"
+],
+"sampleTopics": [
+"Choroideremia surviving central island",
+"Female carrier mosaic in choroideremia"
+]
+},
+{
+"concept": "Aniridia",
+"count": 2,
+"aliases": [
+"pax6 aniridia",
+"wagr syndrome",
+"wilms tumour",
+"wt1",
+"aniridia",
+"pax6"
+],
+"sampleTopics": [
+"Aniridia within a contiguous deletion",
+"Residual iris in developmental aniridia"
+]
+},
+{
+"concept": "Axenfeld-Rieger syndrome",
+"count": 2,
+"aliases": [
+"pitx2",
+"axenfeld rieger",
+"posterior embryotoxon",
+"rieger anomaly",
+"axenfeld-rieger",
+"rieger syndrome"
+],
+"sampleTopics": [
+"Axenfeld–Rieger anterior segment pattern",
+"PITX2-related Axenfeld–Rieger extraocular associations"
+]
+},
+{
+"concept": "Vogt-Koyanagi-Harada disease (VKH)",
+"count": 2,
+"aliases": [
+"vkh",
+"vkh uveitis",
+"sunset glow fundus",
+"depigmentation",
+"vkh disease",
+"vogt koyanagi"
+],
+"sampleTopics": [
+"VKH convalescent fundus colour",
+"OCT in acute Vogt–Koyanagi–Harada disease"
+]
+},
+{
+"concept": "Choroidal haemangioma",
+"count": 2,
+"aliases": [
+"choroidal hemangioma",
+"circumscribed haemangioma",
+"cch",
+"haemangioma choroid",
+"sturge-weber",
+"tomato ketchup fundus"
+],
+"sampleTopics": [
+"Circumscribed choroidal haemangioma profile",
+"Diffuse choroidal vascular phenotype in Sturge–Weber syndrome"
+]
+},
+{
+"concept": "Ultrasound biomicroscopy (UBM)",
+"count": 2,
+"aliases": [
+"ubm",
+"high frequency ultrasound",
+"anterior segment ultrasou",
+"ciliary body imaging",
+"high-frequency ultrasound",
+"ultrasound biomicroscope"
+],
+"sampleTopics": [
+"Ultrasound biomicroscopy and ciliary anatomy",
+"Imaging the ciliary body behind the iris"
+]
+},
+{
+"concept": "Retinal vein occlusion (CRVO)",
+"count": 2,
+"aliases": [
+"crvo",
+"ischaemic crvo",
+"retinal vein occlusion",
+"optociliary shunt",
+"disc collaterals"
+],
+"sampleTopics": [
+"Ischaemic central retinal vein occlusion",
+"Optociliary collateral vessels"
+]
+},
+{
+"concept": "CHRPE",
+"count": 2,
+"aliases": [
+"chrpe",
+"rpe hypertrophy",
+"lacunae",
+"bear tracks",
+"grouped pigmentation"
+],
+"sampleTopics": [
+"Solitary congenital hypertrophy of the retinal pigment epithelium",
+"Sectoral congenital grouped RPE pigmentation"
+]
+},
+{
+"concept": "Corneal iron lines",
+"count": 2,
+"aliases": [
+"corneal iron line",
+"hudson-stahli",
+"ferritin line",
+"stocker line",
+"pterygium"
+],
+"sampleTopics": [
+"Hudson–Stähli corneal iron line",
+"Stocker line of pterygium"
+]
+},
+{
+"concept": "Choroidal melanoma",
+"count": 2,
+"aliases": [
+"choroidal melanoma",
+"collar button",
+"mushroom shape",
+"orange pigment",
+"lipofuscin"
+],
+"sampleTopics": [
+"Choroidal melanoma and Bruch membrane",
+"Orange pigment over choroidal melanocytic lesions"
+]
+},
+{
+"concept": "Retinal arteriovenous malformation",
+"count": 2,
+"aliases": [
+"wyburn-mason",
+"racemose angioma",
+"retinal avm",
+"bonnet-dechaume-blanc",
+"midbrain avm"
+],
+"sampleTopics": [
+"Direct retinal arteriovenous malformation",
+"Wyburn–Mason retinocerebral association"
+]
+},
+{
+"concept": "Nystagmus and saccadic intrusions",
+"count": 2,
+"aliases": [
+"ocular flutter",
+"opsoclonus",
+"saccadic intrusions",
+"okan",
+"velocity storage",
+"optokinetic"
+],
+"sampleTopics": [
+"Ocular flutter and opsoclonus waveforms",
+"Optokinetic after-nystagmus and velocity storage"
+]
+},
+{
+"concept": "Secondary open-angle glaucomas",
+"count": 2,
+"aliases": [
+"steroid glaucoma",
+"ocular hypertension",
+"trabecular meshwork",
+"angle recession",
+"blunt ocular trauma",
+"ciliary body band"
+],
+"sampleTopics": [
+"Glucocorticoid-related ocular hypertension",
+"Angle recession anatomy"
+]
+},
+{
+"concept": "Lens-induced glaucomas",
+"count": 2,
+"aliases": [
+"lens particle glaucoma",
+"capsular tear",
+"lens-induced",
+"phacoantigenic uveitis",
+"granulomatous uveitis",
+"lens capsule"
+],
+"sampleTopics": [
+"Lens particle outflow obstruction",
+"Phacoantigenic inflammation pattern"
+]
+},
+{
+"concept": "Iridocorneal endothelial (ICE) syndrome",
+"count": 2,
+"aliases": [
+"ice syndrome",
+"chandler syndrome",
+"essential iris atrophy",
+"cogan-reese syndrome",
+"cogan-reese"
+],
+"sampleTopics": [
+"Iridocorneal endothelial syndrome tissue effects",
+"Cogan–Reese iris surface phenotype"
+]
+},
+{
+"concept": "Point-spread function (PSF)",
+"count": 2,
+"aliases": [
+"psf",
+"point spread",
+"airy disk",
+"optical blur"
+],
+"sampleTopics": [
+"Point-spread function of the eye",
+"Diffraction-limited pupil model"
+]
+},
+{
+"concept": "Macular telangiectasia",
+"count": 2,
+"aliases": [
+"macular telangiectasia",
+"mactel type 2",
+"foveal cavitation",
+"mactel type 1",
+"aneurysmal mactel"
+],
+"sampleTopics": [
+"MacTel type 2 nonexudative cavitations",
+"Type 1 aneurysmal macular telangiectasia"
+]
+},
+{
+"concept": "Toxic and nutritional optic neuropathy",
+"count": 2,
+"aliases": [
+"ethambutol",
+"toxic optic neuropathy",
+"papillomacular",
+"b12 optic neuropathy",
+"nutritional amblyopia",
+"subacute combined"
+],
+"sampleTopics": [
+"Ethambutol-associated optic neural injury",
+"Vitamin B12–associated optic and spinal involvement"
+]
+},
+{
+"concept": "logMAR visual acuity (ETDRS)",
+"count": 2,
+"aliases": [
+"logmar",
+"etdrs chart",
+"letter scoring",
+"visual acuity"
+],
+"sampleTopics": [
+"ETDRS letter-level scoring",
+"Test-distance adjustment to a fixed-size acuity chart"
+]
+},
+{
+"concept": "Stationary night blindness (CSNB)",
+"count": 2,
+"aliases": [
+"csnb",
+"stationary night blindnes",
+"cacna1f",
+"incomplete csnb"
+],
+"sampleTopics": [
+"Incomplete stationary night blindness cone pathways",
+"Riggs-type stationary night blindness localization"
+]
+},
+{
+"concept": "Oxygen permeability (Dk/t)",
+"count": 2,
+"aliases": [
+"dk/t",
+"oxygen transmissibility",
+"contact lens oxygen",
+"dk value"
+],
+"sampleTopics": [
+"Contact lens oxygen permeability and transmissibility",
+"Hydrogel material chemistry and oxygen passage"
+]
+},
+{
+"concept": "Toric lens rotation",
+"count": 2,
+"aliases": [
+"toric lens",
+"toric rotation",
+"lens rotation",
+"cylinder axis"
+],
+"sampleTopics": [
+"Toric lens rotation and axis mismatch",
+"Soft toric lens orientation and eyelid forces"
+]
+},
+{
+"concept": "Scleral contact lens",
+"count": 2,
+"aliases": [
+"scleral lens",
+"scleral lenses",
+"large diameter lens",
+"fluid reservoir lens"
+],
+"sampleTopics": [
+"Scleral lens support and corneal vault",
+"Scleral-lens reservoir particulate haze"
+]
+},
+{
+"concept": "Multifocal ERG",
+"count": 2,
+"aliases": [
+"mferg",
+"multifocal erg",
+"focal erg",
+"response density"
+],
+"sampleTopics": [
+"Multifocal ERG response density normalization",
+"Multifocal ERG fixation displacement artifact"
+]
+},
+{
+"concept": "Extraocular muscle actions",
+"count": 2,
+"aliases": [
+"eom actions",
+"muscle actions",
+"superior rectus",
+"ocular muscles"
+],
+"sampleTopics": [
+"Superior rectus contribution in abducted elevation",
+"Opposing torsional actions of the obliques"
+]
+},
+{
+"concept": "Cicatrizing conjunctivitis",
+"count": 2,
+"aliases": [
+"ocular mmp",
+"ocp",
+"cicatricial pemphigoid",
+"stevens-johnson",
+"sjs",
+"lid margin keratinization"
+],
+"sampleTopics": [
+"Ocular mucous membrane pemphigoid tissue pattern",
+"Chronic Stevens–Johnson lid-margin keratinization"
+]
+},
+{
+"concept": "Tear film physiology",
+"count": 2,
+"aliases": [
+"muc16",
+"glycocalyx",
+"ocular surface",
+"tear ferning",
+"dry eye test",
+"tear film"
+],
+"sampleTopics": [
+"MUC16 ocular surface glycocalyx",
+"Tear ferning physical basis"
+]
+},
+{
+"concept": "Lateral geniculate nucleus",
+"count": 2,
+"aliases": [
+"lgn",
+"lgn layers",
+"lgn laminae"
+],
+"sampleTopics": [
+"Eye-specific LGN laminae",
+"Corticogeniculate feedback versus visual driver"
+]
+},
+{
+"concept": "Vortex veins",
+"count": 2,
+"aliases": [
+"vortex vein",
+"vortex ampulla",
+"ampulla of vortex vein"
+],
+"sampleTopics": [
+"Vortex vein ampulla efferent pathway",
+"Vortex vein ampulla varix dynamics"
+]
+},
+{
+"concept": "Orbital anatomy and exophthalmometry",
+"count": 2,
+"aliases": [
+"hertel",
+"exophthalmometry",
+"proptosis",
+"enophthalmos",
+"parry-romberg",
+"hemifacial atrophy"
+],
+"sampleTopics": [
+"Hertel exophthalmometry reference geometry",
+"Enophthalmos in hemifacial soft-tissue atrophy"
+]
+},
+{
+"concept": "Adaptive optics retinal imaging",
+"count": 2,
+"aliases": [
+"adaptive optics",
+"split detection",
+"cone imaging",
+"deformable mirror",
+"wavefront"
+],
+"sampleTopics": [
+"Adaptive optics split-detection cone structure",
+"Closed-loop ocular adaptive optics compensation"
+]
+},
+{
+"concept": "Lens accommodation",
+"count": 1,
+"aliases": [
+"accommodation",
+"near reflex",
+"ciliary muscle",
+"zonular tension",
+"near focus"
+],
+"sampleTopics": [
+"Lens accommodation"
+]
+},
+{
+"concept": "Rods and cones (scotopic vision)",
+"count": 1,
+"aliases": [
+"rods and cones",
+"scotopic vision",
+"averted vision",
+"dark adaptation",
+"rod cells"
+],
+"sampleTopics": [
+"Scotopic vision"
+]
+},
+{
+"concept": "Physiological blind spot",
+"count": 1,
+"aliases": [
+"blind spot",
+"mariotte spot",
+"optic disc",
+"optic nerve head"
+],
+"sampleTopics": [
+"Physiological blind spot"
+]
+},
+{
+"concept": "Lacrimal drainage system",
+"count": 1,
+"aliases": [
+"nasolacrimal duct",
+"nld",
+"lacrimal sac",
+"tear drainage",
+"canaliculi"
+],
+"sampleTopics": [
+"Lacrimal drainage anatomy"
+]
+},
+{
+"concept": "Retinal pigment epithelium (RPE)",
+"count": 1,
+"aliases": [
+"rpe",
+"retinal pigment epitheliu",
+"rpe cells",
+"11-cis retinal",
+"rpe phagocytosis"
+],
+"sampleTopics": [
+"Retinal pigment epithelium"
+]
+},
+{
+"concept": "Vitreous floaters",
+"count": 1,
+"aliases": [
+"floaters",
+"muscae volitantes",
+"vitreous opacity",
+"entoptic shadow",
+"mouche volante"
+],
+"sampleTopics": [
+"Vitreous floaters"
+]
+},
+{
+"concept": "Vestibulo-ocular reflex (VOR)",
+"count": 1,
+"aliases": [
+"vor",
+"vestibulo-ocular",
+"vestibular reflex",
+"head impulse",
+"oculovestibular reflex"
+],
+"sampleTopics": [
+"Vestibulo-ocular reflex"
+]
+},
+{
+"concept": "Saccades",
+"count": 1,
+"aliases": [
+"saccade",
+"saccadic movement",
+"smooth pursuit",
+"pursuit movement",
+"eye movements"
+],
+"sampleTopics": [
+"Saccades and smooth pursuit"
+]
+},
+{
+"concept": "Posterior staphyloma",
+"count": 1,
+"aliases": [
+"staphyloma",
+"scleral ectasia",
+"high myopia",
+"pathological myopia",
+"posterior ectasia"
+],
+"sampleTopics": [
+"Posterior staphyloma"
+]
+},
+{
+"concept": "Ocular coloboma",
+"count": 1,
+"aliases": [
+"coloboma",
+"optic fissure",
+"fissure closure failure",
+"iris coloboma",
+"choroidal coloboma"
+],
+"sampleTopics": [
+"Optic fissure closure"
+]
+},
+{
+"concept": "Binocular stereopsis",
+"count": 1,
+"aliases": [
+"stereopsis",
+"stereo vision",
+"binocular vision",
+"random dot",
+"retinal disparity"
+],
+"sampleTopics": [
+"Binocular stereopsis"
+]
+},
+{
+"concept": "Aniseikonia",
+"count": 1,
+"aliases": [
+"aniseikonia",
+"unequal image size",
+"image size difference",
+"size disparity"
+],
+"sampleTopics": [
+"Aniseikonia"
+]
+},
+{
+"concept": "Prentice's rule (prism)",
+"count": 1,
+"aliases": [
+"prentice rule",
+"prism dioptre",
+"decentration",
+"optical centre",
+"prism effect"
+],
+"sampleTopics": [
+"Prentice’s rule"
+]
+},
+{
+"concept": "Infraorbital nerve",
+"count": 1,
+"aliases": [
+"infraorbital canal",
+"infraorbital foramen",
+"maxillary nerve",
+"v2",
+"cheek nerve"
+],
+"sampleTopics": [
+"Infraorbital canal anatomy"
+]
+},
+{
+"concept": "Fundus autofluorescence",
+"count": 1,
+"aliases": [
+"faf",
+"autofluorescence",
+"lipofuscin",
+"short-wavelength faf",
+"fundus imaging"
+],
+"sampleTopics": [
+"Fundus autofluorescence contrast"
+]
+},
+{
+"concept": "Trichiasis",
+"count": 1,
+"aliases": [
+"trichiasis",
+"misdirected lashes",
+"inturned lashes",
+"lashes touching cornea",
+"ingrown lashes"
+],
+"sampleTopics": [
+"Entropion versus trichiasis"
+]
+},
+{
+"concept": "Eyelid lamellae",
+"count": 1,
+"aliases": [
+"eyelid layers",
+"anterior lamella",
+"posterior lamella",
+"tarsal plate",
+"palpebral conjunctiva"
+],
+"sampleTopics": [
+"Eyelid lamellae"
+]
+},
+{
+"concept": "Corneal blink reflex",
+"count": 1,
+"aliases": [
+"blink reflex",
+"corneal blink",
+"trigeminal reflex",
+"facial nerve reflex",
+"cornea touch"
+],
+"sampleTopics": [
+"Corneal blink reflex"
+]
+},
+{
+"concept": "Leukocoria (white pupil)",
+"count": 1,
+"aliases": [
+"leukocoria",
+"white pupil",
+"white reflex",
+"cat's eye reflex",
+"absent red reflex"
+],
+"sampleTopics": [
+"Leukocoria as a descriptive finding"
+]
+},
+{
+"concept": "Ophthalmoscopy",
+"count": 1,
+"aliases": [
+"fundoscopy",
+"direct ophthalmoscope",
+"indirect ophthalmoscopy",
+"fundus examination",
+"binocular indirect"
+],
+"sampleTopics": [
+"Ophthalmoscopic image orientation"
+]
+},
+{
+"concept": "Visual acuity (Snellen)",
+"count": 1,
+"aliases": [
+"snellen",
+"logmar",
+"visual acuity",
+"6/6 vision",
+"snellen chart"
+],
+"sampleTopics": [
+"Snellen to logMAR conversion"
+]
+},
+{
+"concept": "Corneal epithelium",
+"count": 1,
+"aliases": [
+"epithelial defect",
+"punctate keratopathy",
+"fluorescein staining",
+"superficial keratitis",
+"pek"
+],
+"sampleTopics": [
+"Surface fluorescein staining"
+]
+},
+{
+"concept": "Posterior vitreous detachment (PVD)",
+"count": 1,
+"aliases": [
+"pvd",
+"vitreous detachment",
+"weiss ring",
+"vitreous separation",
+"posterior vitreous"
+],
+"sampleTopics": [
+"Posterior vitreous separation"
+]
+},
+{
+"concept": "Internuclear ophthalmoplegia (INO)",
+"count": 1,
+"aliases": [
+"ino",
+"mlf lesion",
+"medial longitudinal fasci",
+"internuclear",
+"mlf"
+],
+"sampleTopics": [
+"Internuclear ophthalmoplegia"
+]
+},
+{
+"concept": "Ptosis",
+"count": 1,
+"aliases": [
+"ptosis",
+"droopy eyelid",
+"aponeurotic ptosis",
+"levator dysfunction",
+"myogenic ptosis"
+],
+"sampleTopics": [
+"Aponeurotic ptosis"
+]
+},
+{
+"concept": "Band keratopathy",
+"count": 1,
+"aliases": [
+"calcific band keratopathy",
+"calcium band",
+"chalky band",
+"corneal calcification",
+"band-shaped keratopathy"
+],
+"sampleTopics": [
+"Calcific band keratopathy"
+]
+},
+{
+"concept": "Corneal arcus",
+"count": 1,
+"aliases": [
+"arcus senilis",
+"arcus",
+"lipid keratopathy",
+"grey corneal ring",
+"peripheral corneal ring"
+],
+"sampleTopics": [
+"Corneal arcus"
+]
+},
+{
+"concept": "Hyphema",
+"count": 1,
+"aliases": [
+"hyphema",
+"hyphaema",
+"blood in anterior chamber",
+"hyphema grade",
+"anterior chamber bleed"
+],
+"sampleTopics": [
+"Anterior chamber layering terminology"
+]
+},
+{
+"concept": "Retinal vein occlusion (RVO)",
+"count": 1,
+"aliases": [
+"rvo",
+"brvo",
+"branch retinal vein occlu",
+"retinal venous occlusion",
+"venous occlusion"
+],
+"sampleTopics": [
+"Retinal venous drainage patterns"
+]
+},
+{
+"concept": "Pigment dispersion syndrome (PDS)",
+"count": 1,
+"aliases": [
+"pigment dispersion",
+"pds",
+"krukenberg spindle",
+"transillumination defect",
+"pigmentary glaucoma"
+],
+"sampleTopics": [
+"Iris pigment dispersion anatomy"
+]
+},
+{
+"concept": "Retinoscopy",
+"count": 1,
+"aliases": [
+"skiascopy",
+"neutrality",
+"working distance",
+"retinoscope",
+"retinoscopy reading"
+],
+"sampleTopics": [
+"Retinoscopy working-distance optics"
+]
+},
+{
+"concept": "Iridodialysis",
+"count": 1,
+"aliases": [
+"iridodialysis",
+"iris root detachment",
+"iris root tear",
+"blunt eye trauma",
+"traumatic mydriasis"
+],
+"sampleTopics": [
+"Iridodialysis and cyclodialysis anatomy"
+]
+},
+{
+"concept": "Chromatic aberration",
+"count": 1,
+"aliases": [
+"chromatic aberration",
+"longitudinal chromatic",
+"lca",
+"axial chromatic",
+"colour dispersion"
+],
+"sampleTopics": [
+"Longitudinal chromatic aberration"
+]
+},
+{
+"concept": "Contrast sensitivity",
+"count": 1,
+"aliases": [
+"contrast sensitivity",
+"contrast threshold",
+"low contrast acuity",
+"pelli-robson",
+"contrast vision"
+],
+"sampleTopics": [
+"Contrast sensitivity versus high-contrast acuity"
+]
+},
+{
+"concept": "Ocular ultrasonography (B-scan)",
+"count": 1,
+"aliases": [
+"ultrasound",
+"ocular ultrasound",
+"echography",
+"opaque media",
+"echo imaging"
+],
+"sampleTopics": [
+"Optical versus acoustic imaging through opaque media"
+]
+},
+{
+"concept": "Persistent fetal vasculature (PFV)",
+"count": 1,
+"aliases": [
+"phpv",
+"pfv",
+"persistent hyaloid artery",
+"fetal vasculature",
+"hyaloid artery"
+],
+"sampleTopics": [
+"Persistent fetal vasculature"
+]
+},
+{
+"concept": "Coats disease",
+"count": 1,
+"aliases": [
+"coats disease",
+"coats",
+"retinal telangiectasia",
+"lipid exudation",
+"telangiectasia"
+],
+"sampleTopics": [
+"Coats disease vascular morphology"
+]
+},
+{
+"concept": "Optic disc drusen",
+"count": 1,
+"aliases": [
+"disc drusen",
+"drusen",
+"optic nerve drusen",
+"buried drusen",
+"acoustic shadow"
+],
+"sampleTopics": [
+"Optic disc drusen morphology"
+]
+},
+{
+"concept": "Limbal stem cell deficiency",
+"count": 1,
+"aliases": [
+"lscd",
+"limbal stem cells",
+"conjunctivalisation",
+"corneal stem cells",
+"limbal deficiency"
+],
+"sampleTopics": [
+"Corneal epithelial regeneration"
+]
+},
+{
+"concept": "Fluorescein angiography (FFA)",
+"count": 1,
+"aliases": [
+"ffa",
+"fluorescein angiography",
+"window defect",
+"angiography dye",
+"blocked fluorescence"
+],
+"sampleTopics": [
+"Fluorescein angiographic window defect"
+]
+},
+{
+"concept": "Scleritis",
+"count": 1,
+"aliases": [
+"scleritis",
+"scleral inflammation",
+"anterior scleritis",
+"posterior scleritis",
+"necrotizing scleritis"
+],
+"sampleTopics": [
+"Scleral and episcleral inflammation depth"
+]
+},
+{
+"concept": "Mittendorf dot",
+"count": 1,
+"aliases": [
+"mittendorf",
+"hyaloid remnant",
+"posterior capsular remnan",
+"lenticular dot",
+"congenital lens dot"
+],
+"sampleTopics": [
+"Mittendorf dot landmark"
+]
+},
+{
+"concept": "Intermediate uveitis",
+"count": 1,
+"aliases": [
+"pars planitis",
+"snowball opacities",
+"vitritis",
+"pars plana uveitis",
+"intermediate uveitis"
+],
+"sampleTopics": [
+"Anatomic classification of uveitis"
+]
+},
+{
+"concept": "Retinal histology (layers)",
+"count": 1,
+"aliases": [
+"retinal layers",
+"outer plexiform layer",
+"inner plexiform layer",
+"retinal histology",
+"retina layers"
+],
+"sampleTopics": [
+"Retinal plexiform layers"
+]
+},
+{
+"concept": "Brown syndrome",
+"count": 1,
+"aliases": [
+"brown syndrome",
+"superior oblique tendon",
+"sot syndrome",
+"tendon sheath",
+"trochlea"
+],
+"sampleTopics": [
+"Brown syndrome motility"
+]
+},
+{
+"concept": "Duane retraction syndrome",
+"count": 1,
+"aliases": [
+"duane syndrome",
+"drs",
+"duane retraction",
+"retraction syndrome",
+"globe retraction"
+],
+"sampleTopics": [
+"Duane retraction pattern"
+]
+},
+{
+"concept": "Worth four-dot test",
+"count": 1,
+"aliases": [
+"worth four dot",
+"four dot test",
+"worth test",
+"suppression test",
+"binocular test"
+],
+"sampleTopics": [
+"Worth four-dot test"
+]
+},
+{
+"concept": "Ciliary body",
+"count": 1,
+"aliases": [
+"pars plicata",
+"pars plana",
+"ciliary processes",
+"ciliary epithelium",
+"ora serrata"
+],
+"sampleTopics": [
+"Ciliary body regional anatomy"
+]
+},
+{
+"concept": "Uveal tract",
+"count": 1,
+"aliases": [
+"uvea",
+"uveal tract",
+"choroid",
+"vascular tunic",
+"vascular coat"
+],
+"sampleTopics": [
+"Uveal tract components"
+]
+},
+{
+"concept": "Vitreous base",
+"count": 1,
+"aliases": [
+"vitreous base",
+"ora serrata",
+"vitreous attachment",
+"pars plana attachment",
+"vitreoretinal attachment"
+],
+"sampleTopics": [
+"Vitreous base attachment"
+]
+},
+{
+"concept": "Macular telangiectasia (MacTel)",
+"count": 1,
+"aliases": [
+"mactel",
+"macular telangiectasia",
+"type 2 mactel",
+"parafoveal telangiectasia",
+"mt2"
+],
+"sampleTopics": [
+"Macular telangiectasia type 2"
+]
+},
+{
+"concept": "Retinoschisis",
+"count": 1,
+"aliases": [
+"retinoschisis",
+"schisis",
+"peripheral schisis",
+"splitting of retina",
+"retinal splitting"
+],
+"sampleTopics": [
+"Acquired peripheral retinoschisis"
+]
+},
+{
+"concept": "Morning glory disc anomaly",
+"count": 1,
+"aliases": [
+"morning glory",
+"mgda",
+"morning glory syndrome",
+"funnel disc",
+"disc excavation"
+],
+"sampleTopics": [
+"Morning glory disc pattern"
+]
+},
+{
+"concept": "Foveal hypoplasia",
+"count": 1,
+"aliases": [
+"albinism",
+"absent foveal pit",
+"foveal dysplasia",
+"hypoplastic fovea",
+"albino eye"
+],
+"sampleTopics": [
+"Foveal hypoplasia in albinism"
+]
+},
+{
+"concept": "Cup-to-disc ratio",
+"count": 1,
+"aliases": [
+"cdr",
+"cup disc ratio",
+"physiologic cupping",
+"optic cup",
+"disc size"
+],
+"sampleTopics": [
+"Physiologic optic cup size"
+]
+},
+{
+"concept": "Bagolini striated glasses test",
+"count": 1,
+"aliases": [
+"bagolini",
+"striated glasses",
+"bagolini test",
+"bagolini lenses",
+"binocular function test"
+],
+"sampleTopics": [
+"Bagolini striation optics"
+]
+},
+{
+"concept": "Epithelial basement membrane dystrophy",
+"count": 1,
+"aliases": [
+"ebmd",
+"map-dot-fingerprint",
+"cogan dystrophy",
+"microcystic dystrophy",
+"map dot fingerprint"
+],
+"sampleTopics": [
+"Epithelial basement membrane pattern"
+]
+},
+{
+"concept": "Vortex keratopathy",
+"count": 1,
+"aliases": [
+"cornea verticillata",
+"whorl keratopathy",
+"verticillata",
+"corneal whorl",
+"vortex cornea"
+],
+"sampleTopics": [
+"Vortex keratopathy morphology"
+]
+},
+{
+"concept": "Kayser-Fleischer ring",
+"count": 1,
+"aliases": [
+"kf ring",
+"kayser fleischer",
+"copper deposition",
+"wilson disease",
+"wilson ring"
+],
+"sampleTopics": [
+"Kayser–Fleischer ring deposition"
+]
+},
+{
+"concept": "Asteroid hyalosis",
+"count": 1,
+"aliases": [
+"asteroid bodies",
+"white vitreous bodies",
+"calcium soap",
+"vitreous opacities",
+"synchysis scintillans"
+],
+"sampleTopics": [
+"Asteroid bodies and free vitreous crystals"
+]
+},
+{
+"concept": "Superior limbic keratoconjunctivitis",
+"count": 1,
+"aliases": [
+"slk",
+"superior limbic",
+"theodore slk"
+],
+"sampleTopics": [
+"Superior limbic inflammation distribution"
+]
+},
+{
+"concept": "Ocular tilt reaction",
+"count": 1,
+"aliases": [
+"ocular tilt reaction",
+"skew deviation",
+"otolith"
+],
+"sampleTopics": [
+"Ocular tilt reaction"
+]
+},
+{
+"concept": "Oculomotor nerve (CN III) palsy",
+"count": 1,
+"aliases": [
+"cn iii palsy",
+"third nerve palsy",
+"down and out"
+],
+"sampleTopics": [
+"Remaining force in complete third nerve palsy"
+]
+},
+{
+"concept": "Diplopia classification",
+"count": 1,
+"aliases": [
+"monocular diplopia",
+"binocular diplopia",
+"diplopia"
+],
+"sampleTopics": [
+"Monocular diplopia by viewing condition"
+]
+},
+{
+"concept": "Dark adaptation",
+"count": 1,
+"aliases": [
+"dark adaptation",
+"rod-cone break",
+"kohlrausch kink"
+],
+"sampleTopics": [
+"Rod–cone break in dark adaptation"
+]
+},
+{
+"concept": "Eyelid malpositions",
+"count": 1,
+"aliases": [
+"ectropion",
+"punctal eversion",
+"epiphora"
+],
+"sampleTopics": [
+"Punctal ectropion and tear access"
+]
+},
+{
+"concept": "Low-vision aids",
+"count": 1,
+"aliases": [
+"galilean telescope",
+"low vision",
+"magnifier"
+],
+"sampleTopics": [
+"Galilean low-vision telescope optics"
+]
+},
+{
+"concept": "Slit-lamp biomicroscopy",
+"count": 1,
+"aliases": [
+"slit lamp",
+"retroillumination",
+"optical section"
+],
+"sampleTopics": [
+"Illumination geometry at the slit lamp"
+]
+},
+{
+"concept": "Contact lens optics",
+"count": 1,
+"aliases": [
+"rgp lens",
+"tear lens",
+"irregular astigmatism"
+],
+"sampleTopics": [
+"Rigid lens tear-film optics"
+]
+},
+{
+"concept": "Cystoid macular oedema (CME)",
+"count": 1,
+"aliases": [
+"cme",
+"petaloid leak",
+"macular oedema"
+],
+"sampleTopics": [
+"Cystoid macular edema across two modalities"
+]
+},
+{
+"concept": "Commotio retinae (Berlin oedema)",
+"count": 1,
+"aliases": [
+"commotio retinae",
+"berlin oedema",
+"blunt ocular trauma"
+],
+"sampleTopics": [
+"Commotio retinae layer injury"
+]
+},
+{
+"concept": "Stargardt disease",
+"count": 1,
+"aliases": [
+"stargardt",
+"dark choroid",
+"pisciform flecks",
+"abca4"
+],
+"sampleTopics": [
+"Stargardt macular flecks and masked choroid"
+]
+},
+{
+"concept": "Bietti crystalline dystrophy",
+"count": 1,
+"aliases": [
+"bietti",
+"cyp4v2",
+"crystalline retinopathy"
+],
+"sampleTopics": [
+"Bietti crystalline dystrophy distribution"
+]
+},
+{
+"concept": "Bruch membrane breaks",
+"count": 1,
+"aliases": [
+"angioid streaks",
+"lacquer cracks",
+"bruch membrane"
+],
+"sampleTopics": [
+"Bruch membrane break patterns"
+]
+},
+{
+"concept": "Outer retinal tubulation",
+"count": 1,
+"aliases": [
+"ort",
+"outer retinal tubulation",
+"oct"
+],
+"sampleTopics": [
+"Outer retinal tubulation"
+]
+},
+{
+"concept": "Paracentral acute middle maculopathy",
+"count": 1,
+"aliases": [
+"pamm",
+"inner nuclear layer",
+"retinal ischaemia"
+],
+"sampleTopics": [
+"Paracentral acute middle maculopathy depth"
+]
+},
+{
+"concept": "Hydroxychloroquine retinopathy",
+"count": 1,
+"aliases": [
+"hcq retinopathy",
+"flying saucer sign",
+"parafoveal toxicity",
+"hydroxychloroquine toxici"
+],
+"sampleTopics": [
+"Parafoveal outer retinal toxicity pattern"
+]
+},
+{
+"concept": "Gonioscopy (angle assessment)",
+"count": 1,
+"aliases": [
+"gonioscopy",
+"appositional closure",
+"peripheral anterior synec",
+"pas"
+],
+"sampleTopics": [
+"Appositional and synechial angle closure"
+]
+},
+{
+"concept": "Plateau iris (PI)",
+"count": 1,
+"aliases": [
+"plateau iris syndrome",
+"plateau iris configuratio",
+"iris configuration",
+"pi"
+],
+"sampleTopics": [
+"Plateau iris anatomic mechanism"
+]
+},
+{
+"concept": "Pseudoexfoliation syndrome (PEX)",
+"count": 1,
+"aliases": [
+"pseudoexfoliation",
+"exfoliation syndrome",
+"pxf",
+"pex glaucoma"
+],
+"sampleTopics": [
+"Pseudoexfoliation on the anterior lens capsule"
+]
+},
+{
+"concept": "Optic nerve myelination",
+"count": 1,
+"aliases": [
+"myelination",
+"lamina cribrosa",
+"prelaminar axons",
+"retrolaminar axons"
+],
+"sampleTopics": [
+"Optic nerve head myelination boundary"
+]
+},
+{
+"concept": "Ganglion cell complex (GCC)",
+"count": 1,
+"aliases": [
+"gcc",
+"gcipl",
+"ganglion cell layer",
+"macular oct"
+],
+"sampleTopics": [
+"Macular GCC and GCIPL composition"
+]
+},
+{
+"concept": "Anterior chamber depth (van Herick)",
+"count": 1,
+"aliases": [
+"van herick",
+"acd",
+"shallow anterior chamber",
+"peripheral acd"
+],
+"sampleTopics": [
+"Peripheral anterior chamber depth estimate"
+]
+},
+{
+"concept": "Lens-induced glaucoma",
+"count": 1,
+"aliases": [
+"phacomorphic glaucoma",
+"phacolytic glaucoma",
+"phacogenic glaucoma",
+"lens glaucoma"
+],
+"sampleTopics": [
+"Lens-induced pressure mechanism"
+]
+},
+{
+"concept": "Angle kappa (pseudostrabismus)",
+"count": 1,
+"aliases": [
+"angle kappa",
+"pseudoexotropia",
+"pseudostrabismus",
+"positive kappa"
+],
+"sampleTopics": [
+"Positive angle kappa and apparent exotropia"
+]
+},
+{
+"concept": "V and A pattern strabismus",
+"count": 1,
+"aliases": [
+"v pattern",
+"a pattern",
+"a-v pattern",
+"vertical incomitance"
+],
+"sampleTopics": [
+"V-pattern horizontal strabismus"
+]
+},
+{
+"concept": "Hering's law and secondary deviation",
+"count": 1,
+"aliases": [
+"hering law",
+"secondary deviation",
+"yoke muscles",
+"sixth nerve palsy"
+],
+"sampleTopics": [
+"Primary and secondary deviation in paresis"
+]
+},
+{
+"concept": "Dissociated vertical deviation (DVD)",
+"count": 1,
+"aliases": [
+"dvd",
+"dissociated vertical",
+"upward drift",
+"vertical strabismus"
+],
+"sampleTopics": [
+"Dissociated vertical deviation pattern"
+]
+},
+{
+"concept": "Retinal correspondence (ARC)",
+"count": 1,
+"aliases": [
+"arc",
+"anomalous correspondence",
+"nrc",
+"anomalous retinal corresp"
+],
+"sampleTopics": [
+"Anomalous retinal correspondence"
+]
+},
+{
+"concept": "Monofixation syndrome",
+"count": 1,
+"aliases": [
+"monofixation",
+"central suppression",
+"mfs",
+"peripheral fusion"
+],
+"sampleTopics": [
+"Monofixation sensory arrangement"
+]
+},
+{
+"concept": "Nystagmus and null position",
+"count": 1,
+"aliases": [
+"nystagmus",
+"null zone",
+"face turn",
+"null point"
+],
+"sampleTopics": [
+"Nystagmus null position and face turn"
+]
+},
+{
+"concept": "Optic nerve hypoplasia (ONH)",
+"count": 1,
+"aliases": [
+"onh",
+"double ring sign",
+"septo-optic dysplasia",
+"small optic disc"
+],
+"sampleTopics": [
+"Optic nerve hypoplasia morphology"
+]
+},
+{
+"concept": "Peters anomaly",
+"count": 1,
+"aliases": [
+"peters anomaly",
+"central corneal opacity",
+"posterior corneal defect",
+"pax6 cornea"
+],
+"sampleTopics": [
+"Peters anomaly central posterior corneal defect"
+]
+},
+{
+"concept": "Congenital endothelial dystrophy",
+"count": 1,
+"aliases": [
+"ched",
+"slc4a11",
+"ground-glass cornea",
+"congenital corneal dystro"
+],
+"sampleTopics": [
+"Congenital hereditary endothelial dystrophy pattern"
+]
+},
+{
+"concept": "Marcus Gunn jaw-winking",
+"count": 1,
+"aliases": [
+"jaw winking",
+"marcus gunn",
+"ptosis synkinesis",
+"trigeminal-oculomotor syn"
+],
+"sampleTopics": [
+"Marcus Gunn jaw-winking synkinesis"
+]
+},
+{
+"concept": "Microphthalmia and anophthalmia",
+"count": 1,
+"aliases": [
+"anophthalmia",
+"microphthalmia",
+"small eye",
+"true anophthalmia"
+],
+"sampleTopics": [
+"Developmental globe size versus absence"
+]
+},
+{
+"concept": "Fuchs uveitis syndrome",
+"count": 1,
+"aliases": [
+"fuchs uveitis",
+"fuchs heterochromic irido",
+"keratic precipitates",
+"fuchs heterochromic"
+],
+"sampleTopics": [
+"Fuchs uveitis phenotype"
+]
+},
+{
+"concept": "Posner-Schlossman syndrome",
+"count": 1,
+"aliases": [
+"posner schlossman",
+"glaucomatocyclitic crisis",
+"ps syndrome",
+"hypertensive uveitis"
+],
+"sampleTopics": [
+"Posner–Schlossman pressure–inflammation pattern"
+]
+},
+{
+"concept": "APMPPE (placoid epitheliopathy)",
+"count": 1,
+"aliases": [
+"apmppe",
+"placoid pigment epithelio",
+"placoid epitheliopathy",
+"multifocal placoid"
+],
+"sampleTopics": [
+"Placoid epitheliopathy fluorescein phases"
+]
+},
+{
+"concept": "Evanescent white dot syndrome (MEWDS)",
+"count": 1,
+"aliases": [
+"mewds",
+"multiple evanescent white",
+"white dot syndrome",
+"evanescent white dot"
+],
+"sampleTopics": [
+"MEWDS foveal and lesion arrangement"
+]
+},
+{
+"concept": "Birdshot chorioretinopathy",
+"count": 1,
+"aliases": [
+"birdshot",
+"birdshot retinochoroidopa",
+"hla-a29",
+"vitritis"
+],
+"sampleTopics": [
+"Birdshot chorioretinopathy lesion geography"
+]
+},
+{
+"concept": "Ocular sarcoidosis",
+"count": 1,
+"aliases": [
+"sarcoid uveitis",
+"periphlebitis",
+"candle wax drippings",
+"sarcoidosis eye"
+],
+"sampleTopics": [
+"Sarcoid retinal periphlebitis morphology"
+]
+},
+{
+"concept": "Posterior scleritis",
+"count": 1,
+"aliases": [
+"posterior scleritis",
+"t sign",
+"scleral thickening",
+"sub-tenon fluid"
+],
+"sampleTopics": [
+"Posterior scleritis ultrasound geometry"
+]
+},
+{
+"concept": "Secondary lipid keratopathy",
+"count": 1,
+"aliases": [
+"lipid keratopathy",
+"lipid crystals",
+"corneal lipid",
+"vascularised cornea"
+],
+"sampleTopics": [
+"Secondary corneal lipid deposition"
+]
+},
+{
+"concept": "Tessellated fundus",
+"count": 1,
+"aliases": [
+"tessellation",
+"myopic fundus",
+"choroidal tessellation",
+"tessellated fundus myopia"
+],
+"sampleTopics": [
+"Tessellated myopic fundus"
+]
+},
+{
+"concept": "Ocular myasthenia gravis",
+"count": 1,
+"aliases": [
+"ocular mg",
+"cogan lid twitch",
+"fatigable ptosis",
+"myasthenic ptosis"
+],
+"sampleTopics": [
+"Fatigable ptosis and Cogan lid twitch"
+]
+},
+{
+"concept": "Electro-oculogram (EOG)",
+"count": 1,
+"aliases": [
+"eog",
+"arden ratio",
+"light peak",
+"dark trough"
+],
+"sampleTopics": [
+"Electro-oculogram light peak to dark trough"
+]
+},
+{
+"concept": "Albinism (ocular)",
+"count": 1,
+"aliases": [
+"albinism",
+"oculocutaneous albinism",
+"chiasm misrouting",
+"crossed vep"
+],
+"sampleTopics": [
+"Crossed VEP asymmetry in albinism"
+]
+},
+{
+"concept": "Full-field stimulus threshold (FST)",
+"count": 1,
+"aliases": [
+"fst",
+"full-field threshold",
+"flash threshold",
+"low vision test"
+],
+"sampleTopics": [
+"Full-field stimulus detection threshold"
+]
+},
+{
+"concept": "Achromatopsia",
+"count": 1,
+"aliases": [
+"complete achromatopsia",
+"cngb3",
+"cnga3",
+"cone dysfunction"
+],
+"sampleTopics": [
+"Complete achromatopsia cone–rod pattern"
+]
+},
+{
+"concept": "Photoreceptor univariance",
+"count": 1,
+"aliases": [
+"univariance",
+"principle of univariance",
+"cone univariance",
+"wavelength discrimination"
+],
+"sampleTopics": [
+"Photoreceptor principle of univariance"
+]
+},
+{
+"concept": "Purkinje shift",
+"count": 1,
+"aliases": [
+"purkinje phenomenon",
+"scotopic sensitivity",
+"rod vision",
+"dark adaptation"
+],
+"sampleTopics": [
+"Purkinje shift in relative brightness"
+]
+},
+{
+"concept": "Stiles-Crawford effect",
+"count": 1,
+"aliases": [
+"stiles crawford",
+"directional sensitivity",
+"cone waveguide",
+"sce"
+],
+"sampleTopics": [
+"Stiles–Crawford directional sensitivity"
+]
+},
+{
+"concept": "Colour-opponent retinal pathways",
+"count": 1,
+"aliases": [
+"blue-on cell",
+"small bistratified",
+"koniocellular",
+"opponent pathway"
+],
+"sampleTopics": [
+"Small bistratified colour-opponent pathway"
+]
+},
+{
+"concept": "Macular pigment (MP)",
+"count": 1,
+"aliases": [
+"macular pigment",
+"xanthophyll",
+"lutein",
+"zeaxanthin"
+],
+"sampleTopics": [
+"Macular pigment spectral filter"
+]
+},
+{
+"concept": "Photostress recovery test",
+"count": 1,
+"aliases": [
+"photostress",
+"macular function test",
+"recovery time",
+"macular dysfunction"
+],
+"sampleTopics": [
+"Photostress recovery as a macular signal"
+]
+},
+{
+"concept": "Anton syndrome",
+"count": 1,
+"aliases": [
+"anton syndrome",
+"visual anosognosia",
+"cortical blindness denial",
+"visual confabulation"
+],
+"sampleTopics": [
+"Anton visual anosognosia"
+]
+},
+{
+"concept": "Riddoch phenomenon",
+"count": 1,
+"aliases": [
+"riddoch",
+"motion perception",
+"akinetopsia",
+"cortical motion blindness"
+],
+"sampleTopics": [
+"Riddoch visual motion dissociation"
+]
+},
+{
+"concept": "Balint syndrome",
+"count": 1,
+"aliases": [
+"balint syndrome",
+"simultanagnosia",
+"optic ataxia",
+"psychic paralysis of gaze"
+],
+"sampleTopics": [
+"Bálint syndrome visuospatial components"
+]
+},
+{
+"concept": "Prosopagnosia",
+"count": 1,
+"aliases": [
+"face blindness",
+"face recognition deficit",
+"fusiform face area",
+"visual agnosia"
+],
+"sampleTopics": [
+"Associative face recognition deficit"
+]
+},
+{
+"concept": "Pure alexia (alexia without agraphia)",
+"count": 1,
+"aliases": [
+"alexia without agraphia",
+"pure alexia",
+"splenium lesion",
+"word blindness"
+],
+"sampleTopics": [
+"Pure alexia with preserved writing"
+]
+},
+{
+"concept": "Congenital ocular motor apraxia (COMA)",
+"count": 1,
+"aliases": [
+"coma",
+"head thrust",
+"ocular motor apraxia",
+"cogan apraxia"
+],
+"sampleTopics": [
+"Congenital ocular motor apraxia compensation"
+]
+},
+{
+"concept": "Relative afferent pupil defect (RAPD)",
+"count": 1,
+"aliases": [
+"rapd",
+"marcus gunn pupil",
+"afferent pupil defect",
+"swinging flashlight"
+],
+"sampleTopics": [
+"Relative afferent response balancing"
+]
+},
+{
+"concept": "Tonic pupil (Adie)",
+"count": 1,
+"aliases": [
+"adie pupil",
+"adie syndrome",
+"holmes-adie",
+"sectoral iris palsy"
+],
+"sampleTopics": [
+"Tonic pupil sectoral and temporal signs"
+]
+},
+{
+"concept": "Anisocoria",
+"count": 1,
+"aliases": [
+"physiologic anisocoria",
+"unequal pupils",
+"pupil asymmetry",
+"pupillary asymmetry"
+],
+"sampleTopics": [
+"Physiologic anisocoria pattern"
+]
+},
+{
+"concept": "Melanopsin (ipRGC)",
+"count": 1,
+"aliases": [
+"melanopsin",
+"iprgc",
+"intrinsically photosensit",
+"sustained pupil response"
+],
+"sampleTopics": [
+"Melanopsin sustained pupil response"
+]
+},
+{
+"concept": "Visual extinction",
+"count": 1,
+"aliases": [
+"extinction",
+"sensory extinction",
+"double simultaneous stimu",
+"neglect"
+],
+"sampleTopics": [
+"Visual extinction with simultaneous stimuli"
+]
+},
+{
+"concept": "Charles Bonnet syndrome",
+"count": 1,
+"aliases": [
+"cbs",
+"visual hallucinations",
+"low vision hallucinations",
+"release hallucinations"
+],
+"sampleTopics": [
+"Charles Bonnet visual release pattern"
+]
+},
+{
+"concept": "Posterior subcapsular cataract (PSC)",
+"count": 1,
+"aliases": [
+"psc",
+"posterior subcapsular",
+"glare cataract",
+"steroid cataract"
+],
+"sampleTopics": [
+"Posterior subcapsular lens opacity and glare"
+]
+},
+{
+"concept": "Posterior polar cataract",
+"count": 1,
+"aliases": [
+"posterior polar",
+"ppc",
+"posterior polar plaque",
+"discoid plaque"
+],
+"sampleTopics": [
+"Posterior polar discoid plaque"
+]
+},
+{
+"concept": "Lamellar cataract",
+"count": 1,
+"aliases": [
+"zonular cataract",
+"lamellar opacity",
+"embryonic nucleus",
+"lamellar"
+],
+"sampleTopics": [
+"Lamellar cataract geometry"
+]
+},
+{
+"concept": "Anterior polar cataract",
+"count": 1,
+"aliases": [
+"anterior polar",
+"apc",
+"anterior polar plaque",
+"anterior polar opacity"
+],
+"sampleTopics": [
+"Anterior polar cataract location"
+]
+},
+{
+"concept": "Lens sutures (Y-sutures)",
+"count": 1,
+"aliases": [
+"y suture",
+"fetal suture",
+"lens suture",
+"anterior y suture"
+],
+"sampleTopics": [
+"Lens suture orientations"
+]
+},
+{
+"concept": "Cerulean cataract",
+"count": 1,
+"aliases": [
+"cerulean",
+"blue dots cataract",
+"cerulean lens opacity",
+"congenital dot cataract"
+],
+"sampleTopics": [
+"Cerulean lens opacity morphology"
+]
+},
+{
+"concept": "True exfoliation of lens capsule",
+"count": 1,
+"aliases": [
+"true exfoliation",
+"capsular exfoliation",
+"lens capsule split",
+"exfoliation lens"
+],
+"sampleTopics": [
+"True exfoliation of the lens capsule"
+]
+},
+{
+"concept": "Aphakia (lens absence)",
+"count": 1,
+"aliases": [
+"aphakia",
+"aphakic eye",
+"lensectomy",
+"loss of accommodation"
+],
+"sampleTopics": [
+"Aphakic optical model"
+]
+},
+{
+"concept": "Purkinje images",
+"count": 1,
+"aliases": [
+"purkinje reflections",
+"purkinje reflex",
+"p4 reflection",
+"fourth purkinje"
+],
+"sampleTopics": [
+"Fourth Purkinje reflection"
+]
+},
+{
+"concept": "Lens gradient refractive index",
+"count": 1,
+"aliases": [
+"gradient index",
+"lens gradient index",
+"grin lens",
+"refractive index lens"
+],
+"sampleTopics": [
+"Lens gradient refractive index"
+]
+},
+{
+"concept": "Traumatic cataract (rosette)",
+"count": 1,
+"aliases": [
+"rosette cataract",
+"traumatic rosette",
+"closed globe cataract",
+"traumatic lens opacity"
+],
+"sampleTopics": [
+"Traumatic rosette cataract description"
+]
+},
+{
+"concept": "Christmas tree cataract",
+"count": 1,
+"aliases": [
+"christmas tree",
+"myotonic cataract",
+"myotonic dystrophy catara",
+"iridescent cataract"
+],
+"sampleTopics": [
+"Christmas tree cataract optical appearance"
+]
+},
+{
+"concept": "Lenticonus (anterior)",
+"count": 1,
+"aliases": [
+"anterior lenticonus",
+"alport syndrome",
+"lens cone",
+"oil droplet reflex"
+],
+"sampleTopics": [
+"Anterior lenticonus geometry"
+]
+},
+{
+"concept": "Blood-retinal barrier (BRB)",
+"count": 1,
+"aliases": [
+"brb",
+"inner barrier",
+"outer barrier",
+"retinal capillary tight j"
+],
+"sampleTopics": [
+"Inner versus outer blood–retinal barrier"
+]
+},
+{
+"concept": "Foveal avascular zone (FAZ)",
+"count": 1,
+"aliases": [
+"faz",
+"foveal avascular",
+"capillary-free zone",
+"fovea oct angiography"
+],
+"sampleTopics": [
+"Normal foveal avascular zone"
+]
+},
+{
+"concept": "Muller cells (glia)",
+"count": 1,
+"aliases": [
+"muller cell",
+"muller glia",
+"radial glia",
+"retinal glial cells"
+],
+"sampleTopics": [
+"Müller cell radial architecture"
+]
+},
+{
+"concept": "External limiting membrane (ELM)",
+"count": 1,
+"aliases": [
+"elm",
+"outer limiting membrane",
+"adherens junctions",
+"zonula adherens"
+],
+"sampleTopics": [
+"External limiting membrane ultrastructure"
+]
+},
+{
+"concept": "Henle fibre layer",
+"count": 1,
+"aliases": [
+"henle layer",
+"henle fibres",
+"henle fiber layer",
+"oct band"
+],
+"sampleTopics": [
+"Henle fibre layer reflectivity"
+]
+},
+{
+"concept": "Microglia (retinal immune cells)",
+"count": 1,
+"aliases": [
+"microglia",
+"retinal microglia",
+"resident phagocytes",
+"retinal immune cells"
+],
+"sampleTopics": [
+"Retinal resident immune glia"
+]
+},
+{
+"concept": "AII amacrine cell",
+"count": 1,
+"aliases": [
+"aii amacrine",
+"rod bipolar pathway",
+"rod signal pathway",
+"gap junction"
+],
+"sampleTopics": [
+"Rod signal entry into ON cone bipolar pathway"
+]
+},
+{
+"concept": "Fundus imaging (red-free)",
+"count": 1,
+"aliases": [
+"red-free photography",
+"green filter fundus",
+"fundus photograph",
+"monochrome fundus"
+],
+"sampleTopics": [
+"Red-free fundus contrast"
+]
+},
+{
+"concept": "Indocyanine green angiography (ICG)",
+"count": 1,
+"aliases": [
+"icg",
+"indocyanine green",
+"icg angiography",
+"choroidal angiography"
+],
+"sampleTopics": [
+"Indocyanine green for deeper choroidal imaging"
+]
+},
+{
+"concept": "Eyelid glands (Zeis, Moll)",
+"count": 1,
+"aliases": [
+"glands of zeis",
+"glands of moll",
+"zeis gland",
+"moll gland"
+],
+"sampleTopics": [
+"Ciliary glands of Moll and Zeis"
+]
+},
+{
+"concept": "Caruncle and plica semilunaris",
+"count": 1,
+"aliases": [
+"caruncle",
+"plica semilunaris",
+"medial canthus",
+"lacrimal caruncle"
+],
+"sampleTopics": [
+"Conjunctival plica and caruncle"
+]
+},
+{
+"concept": "Marx line (eyelid margin)",
+"count": 1,
+"aliases": [
+"marx line",
+"lid margin",
+"meibomian orifices",
+"posterior lid margin"
+],
+"sampleTopics": [
+"Marx line at the eyelid margin"
+]
+},
+{
+"concept": "Distichiasis",
+"count": 1,
+"aliases": [
+"distichiasis",
+"accessory eyelashes",
+"ectopic cilia",
+"meibomian cilia"
+],
+"sampleTopics": [
+"Distichiasis and eyelash origin"
+]
+},
+{
+"concept": "Bell phenomenon",
+"count": 1,
+"aliases": [
+"bell sign",
+"upward globe rotation",
+"lagophthalmos",
+"exposure keratopathy"
+],
+"sampleTopics": [
+"Bell phenomenon and eyelid closure"
+]
+},
+{
+"concept": "Canaliculitis",
+"count": 1,
+"aliases": [
+"canalicular infection",
+"actinomycosis canaliculi",
+"punctal inflammation",
+"lacrimal canaliculus"
+],
+"sampleTopics": [
+"Punctal findings in canaliculitis"
+]
+},
+{
+"concept": "Lacrimal gland lesions",
+"count": 1,
+"aliases": [
+"lacrimal gland",
+"lacrimal fossa",
+"lacrimal gland tumour",
+"dacryoadenitis"
+],
+"sampleTopics": [
+"Lacrimal fossa and globe displacement"
+]
+},
+{
+"concept": "Pleomorphic adenoma (lacrimal)",
+"count": 1,
+"aliases": [
+"pleomorphic adenoma",
+"mixed tumour lacrimal",
+"myoepithelial cells",
+"lacrimal gland tumour"
+],
+"sampleTopics": [
+"Pleomorphic adenoma of the lacrimal gland"
+]
+},
+{
+"concept": "Conjunctival lymphangiectasia",
+"count": 1,
+"aliases": [
+"lymphangiectasia",
+"conjunctival lymphatic",
+"beaded conjunctival vesse",
+"lymphangioma conjunctiva"
+],
+"sampleTopics": [
+"Focal conjunctival lymphangiectasia"
+]
+},
+{
+"concept": "Episclera (anatomy)",
+"count": 1,
+"aliases": [
+"episclera",
+"episcleral tissue",
+"episcleral pigment",
+"scleral blue naevus"
+],
+"sampleTopics": [
+"Episcleral pigmentation and tissue depth"
+]
+},
+{
+"concept": "Symblepharon and ankyloblepharon",
+"count": 1,
+"aliases": [
+"symblepharon",
+"ankyloblepharon",
+"conjunctival adhesion",
+"eyelid adhesion"
+],
+"sampleTopics": [
+"Symblepharon and ankyloblepharon"
+]
+},
+{
+"concept": "Conjunctivochalasis",
+"count": 1,
+"aliases": [
+"conjunctivochalasis",
+"redundant conjunctiva",
+"chalasis",
+"lower tear meniscus"
+],
+"sampleTopics": [
+"Conjunctivochalasis and lower tear meniscus"
+]
+},
+{
+"concept": "Floppy eyelid syndrome",
+"count": 1,
+"aliases": [
+"floppy eyelid",
+"fes",
+"tarsal laxity",
+"tarsal elastin"
+],
+"sampleTopics": [
+"Floppy eyelid syndrome and tarsal matrix"
+]
+},
+{
+"concept": "Orbital vascular malformations",
+"count": 1,
+"aliases": [
+"orbital varix",
+"venous malformation",
+"positional proptosis"
+],
+"sampleTopics": [
+"Distensible orbital venous malformation"
+]
+},
+{
+"concept": "Ocular ischaemic syndrome",
+"count": 1,
+"aliases": [
+"ois",
+"ocular ischaemic",
+"choroidal filling"
+],
+"sampleTopics": [
+"Ocular ischaemic syndrome and choroidal inflow"
+]
+},
+{
+"concept": "Retinal arterial macroaneurysm",
+"count": 1,
+"aliases": [
+"ram",
+"macroaneurysm",
+"retinal arteriole"
+],
+"sampleTopics": [
+"Retinal arterial macroaneurysm"
+]
+},
+{
+"concept": "Purtscher retinopathy",
+"count": 1,
+"aliases": [
+"purtscher flecken",
+"purtscher",
+"retinal whitening"
+],
+"sampleTopics": [
+"Purtscher flecken"
+]
+},
+{
+"concept": "Acute macular neuroretinopathy",
+"count": 1,
+"aliases": [
+"amn",
+"macular neuroretinopathy",
+"petaloid scotoma"
+],
+"sampleTopics": [
+"Near-infrared lesion in acute macular neuroretinopathy"
+]
+},
+{
+"concept": "X-linked retinoschisis",
+"count": 1,
+"aliases": [
+"xlrs",
+"rs1",
+"spoke wheel",
+"electronegative erg"
+],
+"sampleTopics": [
+"RS1-associated X-linked retinoschisis"
+]
+},
+{
+"concept": "Frosted branch angiitis",
+"count": 1,
+"aliases": [
+"frosted branch",
+"retinal vasculitis",
+"periphlebitis"
+],
+"sampleTopics": [
+"Frosted branch retinal vascular pattern"
+]
+},
+{
+"concept": "Retinal astrocytic hamartoma",
+"count": 1,
+"aliases": [
+"astrocytic hamartoma",
+"mulberry lesion",
+"tuberous sclerosis"
+],
+"sampleTopics": [
+"Calcified retinal astrocytic hamartoma"
+]
+},
+{
+"concept": "Recurrent corneal erosion",
+"count": 1,
+"aliases": [
+"rces",
+"hemidesmosomes",
+"corneal erosion"
+],
+"sampleTopics": [
+"Corneal epithelial adhesion in recurrent erosion"
+]
+},
+{
+"concept": "Neurotrophic keratopathy",
+"count": 1,
+"aliases": [
+"neurotrophic keratitis",
+"trigeminal cornea",
+"rolled edges"
+],
+"sampleTopics": [
+"Corneal neurotrophic impairment"
+]
+},
+{
+"concept": "Pellucid marginal degeneration",
+"count": 1,
+"aliases": [
+"pmd",
+"crab claw",
+"corneal ectasia"
+],
+"sampleTopics": [
+"Pellucid marginal corneal degeneration"
+]
+},
+{
+"concept": "Terrien marginal degeneration",
+"count": 1,
+"aliases": [
+"terrien",
+"marginal gutter",
+"corneal degeneration"
+],
+"sampleTopics": [
+"Terrien marginal degeneration"
+]
+},
+{
+"concept": "Salzmann nodular degeneration",
+"count": 1,
+"aliases": [
+"salzmann nodules",
+"corneal nodules",
+"subepithelial"
+],
+"sampleTopics": [
+"Salzmann nodular change"
+]
+},
+{
+"concept": "Corneal dellen",
+"count": 1,
+"aliases": [
+"dellen",
+"corneal thinning",
+"tear film break"
+],
+"sampleTopics": [
+"Corneal dellen and tear-film access"
+]
+},
+{
+"concept": "Thygeson superficial punctate keratitis",
+"count": 1,
+"aliases": [
+"thygeson",
+"tspk",
+"punctate keratitis"
+],
+"sampleTopics": [
+"Thygeson superficial punctate keratitis"
+]
+},
+{
+"concept": "Choroidal metastasis",
+"count": 1,
+"aliases": [
+"choroidal metastasis",
+"lumpy bumpy",
+"choroidal tumour"
+],
+"sampleTopics": [
+"Choroidal metastasis contour on OCT"
+]
+},
+{
+"concept": "Choroidal osteoma",
+"count": 1,
+"aliases": [
+"choroidal osteoma",
+"posterior shadowing",
+"choroidal tumour"
+],
+"sampleTopics": [
+"Choroidal osteoma in cross-sectional imaging"
+]
+},
+{
+"concept": "Sclerochoroidal calcification",
+"count": 1,
+"aliases": [
+"sclerochoroidal",
+"scleral calcification",
+"choroidal lesion"
+],
+"sampleTopics": [
+"Sclerochoroidal calcification and scleral origin"
+]
+},
+{
+"concept": "Optic disc melanocytoma",
+"count": 1,
+"aliases": [
+"melanocytoma",
+"optic disc tumour",
+"jet black disc"
+],
+"sampleTopics": [
+"Optic disc melanocytoma"
+]
+},
+{
+"concept": "Combined hamartoma of retina and RPE",
+"count": 1,
+"aliases": [
+"combined hamartoma",
+"retina rpe hamartoma",
+"peripapillary"
+],
+"sampleTopics": [
+"Combined hamartoma of retina and RPE"
+]
+},
+{
+"concept": "Torpedo maculopathy",
+"count": 1,
+"aliases": [
+"torpedo maculopathy",
+"rpe defect",
+"temporal macula"
+],
+"sampleTopics": [
+"Torpedo maculopathy"
+]
+},
+{
+"concept": "Retinal cavernous haemangioma",
+"count": 1,
+"aliases": [
+"cavernous haemangioma",
+"plasma fluid level",
+"grape clusters"
+],
+"sampleTopics": [
+"Retinal cavernous haemangioma fluid levels"
+]
+},
+{
+"concept": "Retinal capillary haemangioblastoma",
+"count": 1,
+"aliases": [
+"vhl",
+"von hippel-lindau",
+"retinal angioma"
+],
+"sampleTopics": [
+"Retinal capillary haemangioblastoma in VHL"
+]
+},
+{
+"concept": "Retinal vasoproliferative tumour",
+"count": 1,
+"aliases": [
+"rvpt",
+"vasoproliferative tumour",
+"retinal tumour"
+],
+"sampleTopics": [
+"Retinal vasoproliferative tumour pattern"
+]
+},
+{
+"concept": "Optic nerve sheath meningioma",
+"count": 1,
+"aliases": [
+"onsm",
+"tram-track sign",
+"optic nerve tumour"
+],
+"sampleTopics": [
+"Optic nerve sheath and tram-track morphology"
+]
+},
+{
+"concept": "Carotid-cavernous fistula (CCF)",
+"count": 1,
+"aliases": [
+"ccf",
+"cavernous sinus fistula",
+"carotid cavernous",
+"cc fistula"
+],
+"sampleTopics": [
+"Anteriorly draining carotid–cavernous fistula"
+]
+},
+{
+"concept": "Sampaolesi line",
+"count": 1,
+"aliases": [
+"sampaolesi",
+"schwalbe line pigment",
+"gonioscopic pigment line",
+"angle pigment line"
+],
+"sampleTopics": [
+"Sampaolesi angle pigment line"
+]
+},
+{
+"concept": "Optic disc pit maculopathy",
+"count": 1,
+"aliases": [
+"optic pit",
+"disc pit",
+"odp maculopathy",
+"optic pit maculopathy"
+],
+"sampleTopics": [
+"Optic disc pit–associated maculopathy"
+]
+},
+{
+"concept": "Tilted disc syndrome",
+"count": 1,
+"aliases": [
+"tilted disc",
+"tilted optic disc",
+"pseudohemianopia",
+"pseudohemianopsia"
+],
+"sampleTopics": [
+"Tilted disc syndrome and pseudohemianopic fields"
+]
+},
+{
+"concept": "Primary megalocornea",
+"count": 1,
+"aliases": [
+"megalocornea",
+"large cornea",
+"x-linked megalocornea",
+"congenital megalocornea"
+],
+"sampleTopics": [
+"Primary megalocornea and segment proportions"
+]
+},
+{
+"concept": "Aqueous misdirection syndrome",
+"count": 1,
+"aliases": [
+"malignant glaucoma",
+"ciliary block",
+"aqueous misdirection",
+"posterior misdirection"
+],
+"sampleTopics": [
+"Central chamber shallowing in aqueous misdirection"
+]
+},
+{
+"concept": "Microspherophakia",
+"count": 1,
+"aliases": [
+"spherophakia",
+"spherical lens",
+"lens microspherophakia",
+"spherophakic glaucoma"
+],
+"sampleTopics": [
+"Microspherophakia lens geometry"
+]
+},
+{
+"concept": "Enhanced S-cone syndrome",
+"count": 1,
+"aliases": [
+"escs",
+"nr2e3 retinopathy",
+"goldmann-favre",
+"enhanced s-cone"
+],
+"sampleTopics": [
+"Enhanced S-cone syndrome electrophysiology"
+]
+},
+{
+"concept": "Cone-rod dystrophy (CORD)",
+"count": 1,
+"aliases": [
+"cord",
+"cone dystrophy",
+"progressive cone-rod",
+"cone-rod degeneration"
+],
+"sampleTopics": [
+"Time course of progressive cone–rod dystrophy"
+]
+},
+{
+"concept": "Congenital stationary night blindness",
+"count": 1,
+"aliases": [
+"csnb",
+"complete csnb",
+"schubert-bornschein",
+"night blindness"
+],
+"sampleTopics": [
+"Complete congenital stationary night blindness and ON signalling"
+]
+},
+{
+"concept": "Oguchi disease (Mizuo-Nakamura)",
+"count": 1,
+"aliases": [
+"oguchi",
+"mizuo-nakamura",
+"mizuo nakamura",
+"golden fundus"
+],
+"sampleTopics": [
+"Mizuo–Nakamura phenomenon"
+]
+},
+{
+"concept": "Fundus albipunctatus",
+"count": 1,
+"aliases": [
+"rdh5",
+"albipunctate dystrophy",
+"white dot fundus",
+"rdh5 retinopathy"
+],
+"sampleTopics": [
+"RDH5-related fundus albipunctatus"
+]
+},
+{
+"concept": "Leber congenital amaurosis",
+"count": 1,
+"aliases": [
+"lca",
+"leber amaurosis",
+"leber congenital",
+"congenital amaurosis"
+],
+"sampleTopics": [
+"Leber congenital amaurosis and early full-field function"
+]
+},
+{
+"concept": "Butterfly pattern dystrophy",
+"count": 1,
+"aliases": [
+"butterfly dystrophy",
+"prph2 dystrophy",
+"pattern dystrophy",
+"macular butterfly"
+],
+"sampleTopics": [
+"Butterfly pattern dystrophy of the macula"
+]
+},
+{
+"concept": "Usher syndrome",
+"count": 1,
+"aliases": [
+"usher type 1",
+"ush1",
+"usher syndrome i",
+"rp with deafness"
+],
+"sampleTopics": [
+"Usher syndrome type I phenotype"
+]
+},
+{
+"concept": "Bardet-Biedl syndrome",
+"count": 1,
+"aliases": [
+"bbs",
+"bardet biedl",
+"laurence-moon",
+"bbs syndrome"
+],
+"sampleTopics": [
+"Bardet–Biedl retinal dystrophy and systemic clues"
+]
+},
+{
+"concept": "Refsum disease",
+"count": 1,
+"aliases": [
+"refsum",
+"refsum syndrome",
+"adult refsum",
+"phytanic acid storage"
+],
+"sampleTopics": [
+"Adult Refsum disease and retinal dystrophy"
+]
+},
+{
+"concept": "Kearns-Sayre syndrome",
+"count": 1,
+"aliases": [
+"kss",
+"kearns sayre",
+"cpeo plus",
+"ophthalmoplegia plus"
+],
+"sampleTopics": [
+"Pigmentary retinopathy in Kearns–Sayre syndrome"
+]
+},
+{
+"concept": "Leber hereditary optic neuropathy",
+"count": 1,
+"aliases": [
+"lhon",
+"leber optic atrophy",
+"mtdna lhon",
+"lhon optic neuropathy"
+],
+"sampleTopics": [
+"Subacute optic disc appearance in Leber hereditary optic neuropathy"
+]
+},
+{
+"concept": "Autosomal dominant optic atrophy",
+"count": 1,
+"aliases": [
+"adoa",
+"kjer optic atrophy",
+"opa1",
+"dominant optic atrophy"
+],
+"sampleTopics": [
+"OPA1-related dominant optic atrophy"
+]
+},
+{
+"concept": "Xerophthalmia (vitamin A deficiency)",
+"count": 1,
+"aliases": [
+"bitot spot",
+"bitot spots",
+"keratomalacia",
+"vitamin a deficiency eye"
+],
+"sampleTopics": [
+"Bitot spot morphology and epithelial compartment"
+]
+},
+{
+"concept": "Pars planitis",
+"count": 1,
+"aliases": [
+"intermediate uveitis",
+"snowball uveitis",
+"snowbank",
+"pars plana uveitis"
+],
+"sampleTopics": [
+"Snowballs and snowbanks in pars planitis"
+]
+},
+{
+"concept": "Behcet uveitis",
+"count": 1,
+"aliases": [
+"behcet",
+"behcet disease",
+"behcet retinal vasculitis",
+"occlusive retinal vasculi"
+],
+"sampleTopics": [
+"Retinal vasculitis imaging in Behçet uveitis"
+]
+},
+{
+"concept": "TINU syndrome",
+"count": 1,
+"aliases": [
+"tinu",
+"tubulointerstitial nephri",
+"tinu uveitis",
+"nephritis uveitis"
+],
+"sampleTopics": [
+"Tubulointerstitial nephritis and uveitis syndrome"
+]
+},
+{
+"concept": "Ocular toxoplasmosis",
+"count": 1,
+"aliases": [
+"toxoplasmosis",
+"toxo retinitis",
+"toxoplasma retinitis",
+"retinochoroiditis"
+],
+"sampleTopics": [
+"Recurrent toxoplasma retinochoroiditis morphology"
+]
+},
+{
+"concept": "Cytomegalovirus retinitis (CMV)",
+"count": 1,
+"aliases": [
+"cmv retinitis",
+"cmv retinopathy",
+"hiv retinitis",
+"cmv eye disease"
+],
+"sampleTopics": [
+"Haemorrhagic morphology in cytomegalovirus retinitis"
+]
+},
+{
+"concept": "Acute retinal necrosis (ARN)",
+"count": 1,
+"aliases": [
+"arn",
+"acute retinal necrosis sy",
+"varicella retinitis",
+"herpetic retinal necrosis"
+],
+"sampleTopics": [
+"Acute retinal necrosis pattern"
+]
+},
+{
+"concept": "Trachoma",
+"count": 1,
+"aliases": [
+"trachomatous scarring",
+"arlt line",
+"herbert pits",
+"trachoma scarring"
+],
+"sampleTopics": [
+"Trachomatous conjunctival and limbal scars"
+]
+},
+{
+"concept": "Corneal phlyctenule",
+"count": 1,
+"aliases": [
+"phlyctenule",
+"phlyctenular keratitis",
+"phlyctenulosis",
+"limbal phlyctenule"
+],
+"sampleTopics": [
+"Phlyctenule at the corneal limbus"
+]
+},
+{
+"concept": "Parinaud oculoglandular syndrome",
+"count": 1,
+"aliases": [
+"oculoglandular",
+"parinaud oculoglandular",
+"granulomatous conjunctivi",
+"preauricular adenopathy"
+],
+"sampleTopics": [
+"Parinaud oculoglandular syndrome description"
+]
+},
+{
+"concept": "Ligneous conjunctivitis",
+"count": 1,
+"aliases": [
+"plasminogen deficiency",
+"wooden conjunctivitis",
+"ligneous conj",
+"plg deficiency"
+],
+"sampleTopics": [
+"Ligneous conjunctivitis and fibrin clearance"
+]
+},
+{
+"concept": "Preretinal haemorrhage",
+"count": 1,
+"aliases": [
+"premacular haemorrhage",
+"preretinal bleed",
+"sub-ilm haemorrhage",
+"premacular bleed"
+],
+"sampleTopics": [
+"Preretinal hemorrhage plane"
+]
+},
+{
+"concept": "Lattice degeneration",
+"count": 1,
+"aliases": [
+"lattice",
+"lattice retinal degenerat",
+"peripheral lattice",
+"retinal lattice"
+],
+"sampleTopics": [
+"Peripheral lattice structure"
+]
+},
+{
+"concept": "Retinal tear",
+"count": 1,
+"aliases": [
+"horseshoe tear",
+"flap tear",
+"retinal break",
+"peripheral tear"
+],
+"sampleTopics": [
+"Flap retinal tear morphology"
+]
+},
+{
+"concept": "Retinal dialysis",
+"count": 1,
+"aliases": [
+"dialysis",
+"ora dialysis",
+"peripheral dialysis",
+"retinal disinsertion"
+],
+"sampleTopics": [
+"Retinal dialysis anatomy"
+]
+},
+{
+"concept": "Giant retinal tear",
+"count": 1,
+"aliases": [
+"grt",
+"giant tear",
+"circumferential tear",
+"giant retinal break"
+],
+"sampleTopics": [
+"Giant retinal tear extent"
+]
+},
+{
+"concept": "Proliferative vitreoretinopathy (PVR)",
+"count": 1,
+"aliases": [
+"pvr",
+"vitreoretinopathy",
+"retinal fold pvr",
+"pvr detachment"
+],
+"sampleTopics": [
+"Proliferative vitreoretinopathy"
+]
+},
+{
+"concept": "Vitreomacular traction (VMT)",
+"count": 1,
+"aliases": [
+"vmt",
+"vma",
+"vitreomacular adhesion",
+"macular traction"
+],
+"sampleTopics": [
+"Vitreomacular adhesion versus traction"
+]
+},
+{
+"concept": "Macular pseudohole",
+"count": 1,
+"aliases": [
+"pseudohole",
+"pseudomacular hole",
+"epiretinal membrane hole",
+"pseudo macular hole"
+],
+"sampleTopics": [
+"Macular pseudohole geometry"
+]
+},
+{
+"concept": "Vitreoschisis",
+"count": 1,
+"aliases": [
+"vitreous schisis",
+"posterior vitreous schisi",
+"vitreous splitting",
+"cortical vitreous split"
+],
+"sampleTopics": [
+"Vitreoschisis plane"
+]
+},
+{
+"concept": "Bergmeister papilla",
+"count": 1,
+"aliases": [
+"bergmeister",
+"hyaloid remnant",
+"glial sheath papilla",
+"fetal vitreous remnant"
+],
+"sampleTopics": [
+"Posterior fetal vitreous remnant"
+]
+},
+{
+"concept": "Congenital ectropion uveae",
+"count": 1,
+"aliases": [
+"ectropion uveae",
+"uveal ectropion",
+"iris ectropion"
+],
+"sampleTopics": [
+"Congenital ectropion uveae"
+]
+},
+{
+"concept": "Posterior microphthalmos",
+"count": 1,
+"aliases": [
+"microphthalmos",
+"posterior microphthalmia",
+"papillomacular fold",
+"short posterior eye"
+],
+"sampleTopics": [
+"Posterior microphthalmos"
+]
+},
+{
+"concept": "Uveal effusion syndrome",
+"count": 1,
+"aliases": [
+"ues",
+"nanophthalmos",
+"uveal effusion",
+"nanophthalmic effusion"
+],
+"sampleTopics": [
+"Nanophthalmic uveal effusion"
+]
+},
+{
+"concept": "CHARGE syndrome",
+"count": 1,
+"aliases": [
+"charge association",
+"chd7 syndrome",
+"charge syndrome",
+"coloboma choanal atresia"
+],
+"sampleTopics": [
+"Coloboma in CHARGE spectrum"
+]
+},
+{
+"concept": "Familial exudative vitreoretinopathy",
+"count": 1,
+"aliases": [
+"fevr",
+"fevr disease",
+"familial exudative",
+"fevr retinopathy"
+],
+"sampleTopics": [
+"Familial exudative vitreoretinopathy"
+]
+},
+{
+"concept": "Norrie disease",
+"count": 1,
+"aliases": [
+"ndp",
+"norrie syndrome",
+"norrie pseudoglioma",
+"retinal dysplasia"
+],
+"sampleTopics": [
+"Norrie disease phenotype"
+]
+},
+{
+"concept": "Optic disc situs inversus",
+"count": 1,
+"aliases": [
+"situs inversus disc",
+"disc situs inversus",
+"inverted disc",
+"situs inversus"
+],
+"sampleTopics": [
+"Optic disc situs inversus"
+]
+},
+{
+"concept": "Persistent pupillary membrane",
+"count": 1,
+"aliases": [
+"ppm",
+"pupillary membrane",
+"pupillary remnant",
+"embryonic pupillary membr"
+],
+"sampleTopics": [
+"Persistent pupillary membrane landmarks"
+]
+},
+{
+"concept": "Waardenburg syndrome",
+"count": 1,
+"aliases": [
+"waardenburg",
+"waardenburg type 1",
+"pax3 syndrome",
+"white forelock deafness"
+],
+"sampleTopics": [
+"Auditory–pigmentary eye phenotype"
+]
+},
+{
+"concept": "Birth-related Descemet tear",
+"count": 1,
+"aliases": [
+"descemet tear",
+"birth corneal tear",
+"forceps corneal tear",
+"descemet membrane tear"
+],
+"sampleTopics": [
+"Acquired neonatal corneal tear morphology"
+]
+},
+{
+"concept": "Michelson contrast",
+"count": 1,
+"aliases": [
+"michelson",
+"contrast formula",
+"luminance contrast",
+"grating contrast"
+],
+"sampleTopics": [
+"Michelson grating contrast"
+]
+},
+{
+"concept": "Spatial frequency (cpd)",
+"count": 1,
+"aliases": [
+"cycles per degree",
+"cpd",
+"grating frequency",
+"spatial frequency"
+],
+"sampleTopics": [
+"Retinal grating spatial frequency"
+]
+},
+{
+"concept": "Modulation transfer function (MTF)",
+"count": 1,
+"aliases": [
+"mtf",
+"optical mtf",
+"retinal mtf",
+"contrast transfer"
+],
+"sampleTopics": [
+"Optical modulation transfer"
+]
+},
+{
+"concept": "Retinal illuminance (trolands)",
+"count": 1,
+"aliases": [
+"trolands",
+"troland",
+"retinal illuminance",
+"td"
+],
+"sampleTopics": [
+"Troland retinal illuminance"
+]
+},
+{
+"concept": "Disability glare",
+"count": 1,
+"aliases": [
+"veiling luminance",
+"veiling glare",
+"glare",
+"stray light glare"
+],
+"sampleTopics": [
+"Disability glare and veiling luminance"
+]
+},
+{
+"concept": "Bloch law (temporal summation)",
+"count": 1,
+"aliases": [
+"bloch law",
+"bloch's law",
+"temporal summation",
+"bloch integration"
+],
+"sampleTopics": [
+"Bloch temporal summation"
+]
+},
+{
+"concept": "Ferry-Porter law",
+"count": 1,
+"aliases": [
+"ferry porter",
+"flicker fusion",
+"critical flicker frequenc",
+"cff"
+],
+"sampleTopics": [
+"Ferry–Porter flicker fusion relation"
+]
+},
+{
+"concept": "Troxler fading",
+"count": 1,
+"aliases": [
+"troxler effect",
+"peripheral fading",
+"troxler phenomenon",
+"stabilized image fading"
+],
+"sampleTopics": [
+"Troxler fading during fixation"
+]
+},
+{
+"concept": "Visual crowding",
+"count": 1,
+"aliases": [
+"crowding",
+"flanker effect",
+"peripheral crowding",
+"letter crowding"
+],
+"sampleTopics": [
+"Peripheral visual crowding"
+]
+},
+{
+"concept": "Vernier acuity",
+"count": 1,
+"aliases": [
+"vernier",
+"hyperacuity",
+"alignment acuity",
+"vernier hyperacuity"
+],
+"sampleTopics": [
+"Vernier hyperacuity"
+]
+},
+{
+"concept": "Cortical magnification",
+"count": 1,
+"aliases": [
+"cmf",
+"v1 magnification",
+"foveal magnification",
+"cortical magnification fa"
+],
+"sampleTopics": [
+"Cortical magnification in V1"
+]
+},
+{
+"concept": "Motion aftereffect",
+"count": 1,
+"aliases": [
+"waterfall illusion",
+"motion adaptation",
+"waterfall effect",
+"motion afterimage"
+],
+"sampleTopics": [
+"Motion aftereffect"
+]
+},
+{
+"concept": "Pulfrich phenomenon",
+"count": 1,
+"aliases": [
+"pulfrich effect",
+"pulfrich illusion",
+"binocular latency",
+"neutral density pulfrich"
+],
+"sampleTopics": [
+"Pulfrich binocular latency illusion"
+]
+},
+{
+"concept": "Capsulopalpebral fascia",
+"count": 1,
+"aliases": [
+"cpf",
+"capsulopalpebral",
+"lower lid retractor",
+"inferior rectus fascia"
+],
+"sampleTopics": [
+"Capsulopalpebral fascia"
+]
+},
+{
+"concept": "Subperiosteal orbital haematoma",
+"count": 1,
+"aliases": [
+"subperiosteal haematoma",
+"orbital haematoma",
+"orbital roof haematoma",
+"subperiosteal bleed"
+],
+"sampleTopics": [
+"Orbital roof subperiosteal compartment"
+]
+},
+{
+"concept": "Lateral canthal tendon",
+"count": 1,
+"aliases": [
+"lateral canthal ligament",
+"lct",
+"lateral canthus",
+"canthal tendon"
+],
+"sampleTopics": [
+"Lateral canthal tendon anchorage"
+]
+},
+{
+"concept": "Lacrimal pump (Horner's muscle)",
+"count": 1,
+"aliases": [
+"lacrimal pump",
+"horners muscle",
+"deep lacrimal orbicularis",
+"lacrimal portion orbicula"
+],
+"sampleTopics": [
+"Lacrimal part of orbicularis oculi attachment"
+]
+},
+{
+"concept": "BPES (blepharophimosis syndrome)",
+"count": 1,
+"aliases": [
+"bpes",
+"blepharophimosis",
+"epicanthus inversus",
+"telecanthus"
+],
+"sampleTopics": [
+"Epicanthus inversus and blepharophimosis"
+]
+},
+{
+"concept": "Demodex blepharitis",
+"count": 1,
+"aliases": [
+"demodex",
+"demodicosis",
+"lash collarette",
+"cylindrical dandruff"
+],
+"sampleTopics": [
+"Lash-base collarette morphology"
+]
+},
+{
+"concept": "Eyelash trichomegaly",
+"count": 1,
+"aliases": [
+"trichomegaly",
+"trichomegaly lashes",
+"long eyelashes",
+"lash hypertrophy"
+],
+"sampleTopics": [
+"Eyelash trichomegaly phenotype"
+]
+},
+{
+"concept": "Eyelash poliosis",
+"count": 1,
+"aliases": [
+"poliosis",
+"white eyelashes",
+"poliosis of lashes",
+"white lashes"
+],
+"sampleTopics": [
+"Lash poliosis versus loss"
+]
+},
+{
+"concept": "Eyelid squamous papilloma",
+"count": 1,
+"aliases": [
+"papilloma eyelid",
+"eyelid papilloma",
+"benign papilloma",
+"fibrovascular papilloma"
+],
+"sampleTopics": [
+"Eyelid squamous papilloma architecture"
+]
+},
+{
+"concept": "Basal cell carcinoma (eyelid)",
+"count": 1,
+"aliases": [
+"bcc eyelid",
+"nodular bcc",
+"periocular bcc",
+"eyelid bcc"
+],
+"sampleTopics": [
+"Nodular basal cell carcinoma of the eyelid"
+]
+},
+{
+"concept": "Margin reflex distance (MRD)",
+"count": 1,
+"aliases": [
+"mrd1",
+"mrd2",
+"margin reflex distance",
+"lid reflex distance"
+],
+"sampleTopics": [
+"Margin–reflex distance geometry"
+]
+},
+{
+"concept": "Blink and eyelid muscles",
+"count": 1,
+"aliases": [
+"orbicularis oculi",
+"levator palpebrae",
+"blink muscles",
+"eyelid mechanics"
+],
+"sampleTopics": [
+"Blink closure and opening muscle pair"
+]
+},
+{
+"concept": "Gustatory lacrimation",
+"count": 1,
+"aliases": [
+"crocodile tears",
+"bogorad syndrome",
+"gustatory tearing",
+"facial nerve regeneration"
+],
+"sampleTopics": [
+"Gustatory lacrimation after facial palsy"
+]
+},
+{
+"concept": "Hemifacial spasm",
+"count": 1,
+"aliases": [
+"hfs",
+"facial spasm",
+"hemifacial spasm eye",
+"facial nerve spasm"
+],
+"sampleTopics": [
+"Hemifacial spasm distribution"
+]
+},
+{
+"concept": "Dorsal midbrain syndrome",
+"count": 1,
+"aliases": [
+"parinaud dorsal midbrain",
+"collier sign",
+"upgaze palsy",
+"dorsal midbrain"
+],
+"sampleTopics": [
+"Dorsal midbrain ocular syndrome"
+]
+},
+{
+"concept": "Rostral interstitial nucleus of MLF",
+"count": 1,
+"aliases": [
+"rimlf",
+"vertical saccade generato",
+"vertical burst generator"
+],
+"sampleTopics": [
+"Vertical saccadic burst generator"
+]
+},
+{
+"concept": "Neural integrator (gaze holding)",
+"count": 1,
+"aliases": [
+"gaze holding",
+"gaze-holding failure",
+"integrator failure",
+"horizontal integrator"
+],
+"sampleTopics": [
+"Horizontal neural gaze holding"
+]
+},
+{
+"concept": "One-and-a-half syndrome",
+"count": 1,
+"aliases": [
+"one and a half",
+"1.5 syndrome",
+"horizontal gaze palsy",
+"inf with gaze palsy"
+],
+"sampleTopics": [
+"One-and-a-half syndrome motor pattern"
+]
+},
+{
+"concept": "Square-wave jerks",
+"count": 1,
+"aliases": [
+"swj",
+"square wave jerks",
+"saccadic intrusion",
+"ocular intrusion"
+],
+"sampleTopics": [
+"Square-wave jerk waveform"
+]
+},
+{
+"concept": "Nystagmus (jerk vs pendular)",
+"count": 1,
+"aliases": [
+"jerk nystagmus",
+"pendular nystagmus",
+"nystagmus",
+"pendular oscillation"
+],
+"sampleTopics": [
+"Jerk versus pendular waveform"
+]
+},
+{
+"concept": "See-saw nystagmus",
+"count": 1,
+"aliases": [
+"see saw nystagmus",
+"see-saw",
+"hemi-see-saw",
+"seesaw nystagmus"
+],
+"sampleTopics": [
+"See-saw nystagmus movement pairing"
+]
+},
+{
+"concept": "Periodic alternating nystagmus",
+"count": 1,
+"aliases": [
+"pan",
+"periodic alternating",
+"alternating nystagmus",
+"pan nystagmus"
+],
+"sampleTopics": [
+"Periodic alternating nystagmus at fixed gaze"
+]
+},
+{
+"concept": "Downbeat nystagmus",
+"count": 1,
+"aliases": [
+"dbn",
+"downbeat",
+"down beat nystagmus",
+"vestibulocerebellar downb"
+],
+"sampleTopics": [
+"Downbeat nystagmus associated findings"
+]
+},
+{
+"concept": "Ocular bobbing",
+"count": 1,
+"aliases": [
+"bobbing",
+"ocular bob",
+"bobbing eyes",
+"coma eye movements"
+],
+"sampleTopics": [
+"Ocular bobbing versus ocular dipping"
+]
+},
+{
+"concept": "Oculopalatal tremor",
+"count": 1,
+"aliases": [
+"opt",
+"palatal tremor",
+"palatal myoclonus",
+"hypertrophic olivary dege"
+],
+"sampleTopics": [
+"Oculopalatal tremor"
+]
+},
+{
+"concept": "Spasm of the near reflex",
+"count": 1,
+"aliases": [
+"spasm near reflex",
+"convergence spasm",
+"near response spasm",
+"pseudo sixth nerve palsy"
+],
+"sampleTopics": [
+"Spasm of the near response"
+]
+},
+{
+"concept": "Saccadic hypermetria",
+"count": 1,
+"aliases": [
+"hypermetria",
+"overshooting saccades",
+"saccade overshoot",
+"hypermetric saccades"
+],
+"sampleTopics": [
+"Saccadic hypermetria versus gaze-holding drift"
+]
+},
+{
+"concept": "Smooth pursuit gain",
+"count": 1,
+"aliases": [
+"pursuit gain",
+"smooth pursuit",
+"catch-up saccades",
+"pursuit velocity"
+],
+"sampleTopics": [
+"Smooth-pursuit gain and catch-up movement"
+]
+},
+{
+"concept": "OCT axial resolution",
+"count": 1,
+"aliases": [
+"axial resolution",
+"oct resolution",
+"coherence length",
+"bandwidth resolution"
+],
+"sampleTopics": [
+"OCT axial resolution and optical bandwidth"
+]
+},
+{
+"concept": "Speckle noise in OCT",
+"count": 1,
+"aliases": [
+"oct speckle",
+"speckle averaging",
+"coherent speckle",
+"speckle"
+],
+"sampleTopics": [
+"OCT speckle and repeated-image averaging"
+]
+},
+{
+"concept": "Vessel density (OCTA)",
+"count": 1,
+"aliases": [
+"area density",
+"length density",
+"vessel density",
+"skeleton density"
+],
+"sampleTopics": [
+"OCTA area density versus length density"
+]
+},
+{
+"concept": "Corneal subbasal nerve plexus",
+"count": 1,
+"aliases": [
+"subbasal nerves",
+"corneal nerves",
+"subbasal plexus",
+"sbnp"
+],
+"sampleTopics": [
+"Confocal imaging of corneal subbasal nerves"
+]
+},
+{
+"concept": "Scheimpflug principle",
+"count": 1,
+"aliases": [
+"scheimpflug",
+"scheimpflug camera",
+"oblique focus",
+"scheimpflug imaging"
+],
+"sampleTopics": [
+"Scheimpflug imaging geometry"
+]
+},
+{
+"concept": "Ultra-widefield retinal imaging",
+"count": 1,
+"aliases": [
+"uwf imaging",
+"widefield imaging",
+"uwf",
+"peripheral retinal imagin"
+],
+"sampleTopics": [
+"Ultra-widefield image projection and retinal area"
+]
+},
+{
+"concept": "Scanning laser polarimetry",
+"count": 1,
+"aliases": [
+"gdx",
+"rnfl polarimetry",
+"polarimetry",
+"retardation"
+],
+"sampleTopics": [
+"Retinal nerve fibre layer polarimetry"
+]
+},
+{
+"concept": "Potential acuity (interferometry)",
+"count": 1,
+"aliases": [
+"potential vision",
+"interferometric acuity",
+"laser interferometry",
+"potential acuity"
+],
+"sampleTopics": [
+"Interferometric potential vision principle"
+]
+},
+{
+"concept": "Macular corneal dystrophy",
+"count": 1,
+"aliases": [
+"mcd",
+"keratan sulphate dystroph",
+"macular cornea",
+"keratan sulfate dystrophy"
+],
+"sampleTopics": [
+"Macular corneal dystrophy deposit chemistry"
+]
+},
+{
+"concept": "Schnyder corneal dystrophy",
+"count": 1,
+"aliases": [
+"scd",
+"schnyder dystrophy",
+"crystalline corneal dystr",
+"ubiad1 dystrophy"
+],
+"sampleTopics": [
+"Schnyder corneal dystrophy and noncrystalline lipid"
+]
+},
+{
+"concept": "Reis-Bucklers corneal dystrophy",
+"count": 1,
+"aliases": [
+"reis-bucklers",
+"rbcd",
+"thiel-behnke",
+"bowman layer dystrophy"
+],
+"sampleTopics": [
+"Ultrastructure of Reis–Bücklers and Thiel–Behnke dystrophies"
+]
+},
+{
+"concept": "Gelatinous drop-like corneal dystrophy",
+"count": 1,
+"aliases": [
+"gdld",
+"gelatinous drop-like",
+"tacstd2 dystrophy",
+"gelatinous drop"
+],
+"sampleTopics": [
+"Gelatinous drop-like stromal amyloid"
+]
+},
+{
+"concept": "Lisch epithelial corneal dystrophy",
+"count": 1,
+"aliases": [
+"lisch dystrophy",
+"microcystic epithelial dy",
+"lecd",
+"lisch corneal dystrophy"
+],
+"sampleTopics": [
+"Lisch epithelial corneal dystrophy"
+]
+},
+{
+"concept": "Meesmann epithelial corneal dystrophy",
+"count": 1,
+"aliases": [
+"meesmann dystrophy",
+"mecd",
+"krt3 krt12",
+"meesmann corneal dystroph"
+],
+"sampleTopics": [
+"Meesmann epithelial keratin phenotype"
+]
+},
+{
+"concept": "Posterior amorphous corneal dystrophy",
+"count": 1,
+"aliases": [
+"pacd",
+"posterior amorphous",
+"amorphous corneal dystrop",
+"pa dystrophy"
+],
+"sampleTopics": [
+"Posterior amorphous corneal dystrophy"
+]
+},
+{
+"concept": "Pre-Descemet corneal dystrophy",
+"count": 1,
+"aliases": [
+"pre-descemet dystrophy",
+"punctiform pre-descemet",
+"pdcd",
+"ppd cornea"
+],
+"sampleTopics": [
+"Punctiform and polychromatic pre-Descemet dystrophy"
+]
+},
+{
+"concept": "Fleck corneal dystrophy",
+"count": 1,
+"aliases": [
+"fleck dystrophy",
+"pikfyve dystrophy",
+"fleck cornea",
+"fcd"
+],
+"sampleTopics": [
+"Fleck corneal dystrophy stromal distribution"
+]
+},
+{
+"concept": "Corneal dystrophies",
+"count": 1,
+"aliases": [
+"meretoja syndrome",
+"gelsolin amyloidosis",
+"lattice dystrophy"
+],
+"sampleTopics": [
+"Gelsolin-related corneal lattice pattern"
+]
+},
+{
+"concept": "Polypoidal choroidal vasculopathy",
+"count": 1,
+"aliases": [
+"pcv",
+"icga",
+"branching vascular"
+],
+"sampleTopics": [
+"Aneurysmal branching pattern in polypoidal choroidal vasculopathy"
+]
+},
+{
+"concept": "Pachychoroid spectrum",
+"count": 1,
+"aliases": [
+"pachychoroid",
+"pachyvessels",
+"choriocapillaris"
+],
+"sampleTopics": [
+"Regional pachychoroid architecture"
+]
+},
+{
+"concept": "Sorsby fundus dystrophy",
+"count": 1,
+"aliases": [
+"sorsby dystrophy",
+"timp3",
+"bruch membrane"
+],
+"sampleTopics": [
+"Sorsby fundus dystrophy phenotype"
+]
+},
+{
+"concept": "Wavefront aberrometry",
+"count": 1,
+"aliases": [
+"shack-hartmann",
+"wavefront sensor",
+"lenslet array"
+],
+"sampleTopics": [
+"Shack–Hartmann spot displacement"
+]
+},
+{
+"concept": "Retrograde transsynaptic degeneration",
+"count": 1,
+"aliases": [
+"transsynaptic degeneratio",
+"retrograde degeneration",
+"hemifield gcl loss",
+"occipital hemianopia oct"
+],
+"sampleTopics": [
+"Retrograde transsynaptic retinal thinning after occipital injury"
+]
+},
+{
+"concept": "Optic disc cupping",
+"count": 1,
+"aliases": [
+"disc cupping",
+"cup-to-disc ratio",
+"optic disc excavation",
+"rim pallor"
+],
+"sampleTopics": [
+"Cupping with disproportionate rim pallor"
+]
+},
+{
+"concept": "Myelinated retinal nerve fibres",
+"count": 1,
+"aliases": [
+"medullated nerve fibres",
+"myelinated nfl",
+"white patch disc",
+"myelinated fibres"
+],
+"sampleTopics": [
+"Myelinated retinal nerve fibre morphology"
+]
+},
+{
+"concept": "Traumatic mydriasis (sphincter tear)",
+"count": 1,
+"aliases": [
+"sphincter tear",
+"traumatic mydriasis",
+"iris sphincter rupture",
+"irregular pupil"
+],
+"sampleTopics": [
+"Pupillary sphincter discontinuity"
+]
+},
+{
+"concept": "Vossius ring",
+"count": 1,
+"aliases": [
+"vossius",
+"iris pigment print",
+"lens pigment ring",
+"traumatic iris imprint"
+],
+"sampleTopics": [
+"Vossius ring pigment location"
+]
+},
+{
+"concept": "Weill-Marchesani syndrome (WMS)",
+"count": 1,
+"aliases": [
+"wms",
+"weill marchesani",
+"microspherophakia",
+"short stature syndrome"
+],
+"sampleTopics": [
+"Weill–Marchesani systemic clues in microspherophakia"
+]
+},
+{
+"concept": "Ghost cell glaucoma",
+"count": 1,
+"aliases": [
+"ghost cells",
+"hemolytic glaucoma",
+"old blood glaucoma",
+"ghost cell"
+],
+"sampleTopics": [
+"Ghost cell glaucoma mechanism"
+]
+},
+{
+"concept": "Siderosis bulbi",
+"count": 1,
+"aliases": [
+"siderosis",
+"iron foreign body",
+"ferrous fragment",
+"ocular siderosis"
+],
+"sampleTopics": [
+"Siderosis bulbi tissue and function"
+]
+},
+{
+"concept": "Sunflower cataract (chalcosis)",
+"count": 1,
+"aliases": [
+"sunflower cataract",
+"chalcosis",
+"copper cataract",
+"ocular copper"
+],
+"sampleTopics": [
+"Sunflower lens deposits in chalcosis"
+]
+},
+{
+"concept": "Diffuse lamellar keratitis (DLK)",
+"count": 1,
+"aliases": [
+"dlk",
+"lasik inflammation",
+"interface keratitis",
+"flap inflammation"
+],
+"sampleTopics": [
+"Diffuse lamellar keratitis tissue plane"
+]
+},
+{
+"concept": "Epithelial ingrowth (LASIK)",
+"count": 1,
+"aliases": [
+"epithelial ingrowth",
+"lasik ingrowth",
+"flap ingrowth",
+"interface epithelium"
+],
+"sampleTopics": [
+"Epithelial ingrowth under a corneal flap"
+]
+},
+{
+"concept": "Descemet membrane detachment",
+"count": 1,
+"aliases": [
+"dmd",
+"descemet detachment",
+"descemet membrane tear",
+"posterior corneal detachm"
+],
+"sampleTopics": [
+"Postoperative Descemet membrane detachment"
+]
+},
+{
+"concept": "Negative dysphotopsia",
+"count": 1,
+"aliases": [
+"dark crescent",
+"dysphotopsia",
+"iol dysphotopsia",
+"pseudophakic dysphotopsia"
+],
+"sampleTopics": [
+"Negative dysphotopsia optical account"
+]
+},
+{
+"concept": "Orbital apex syndrome",
+"count": 1,
+"aliases": [
+"oas",
+"orbital apex",
+"sof syndrome",
+"superior orbital fissure"
+],
+"sampleTopics": [
+"Orbital apex versus isolated superior orbital fissure pattern"
+]
+},
+{
+"concept": "Annulus of Zinn (CTR)",
+"count": 1,
+"aliases": [
+"zinn annulus",
+"common tendinous ring",
+"annular tendon",
+"common tendon"
+],
+"sampleTopics": [
+"Common orbital rectus origin"
+]
+},
+{
+"concept": "Intraconal orbital mass",
+"count": 1,
+"aliases": [
+"intraconal mass",
+"axial proptosis",
+"orbital mass",
+"intraconal tumour"
+],
+"sampleTopics": [
+"Intraconal orbital mass and axial displacement"
+]
+},
+{
+"concept": "Optic nerve glioma",
+"count": 1,
+"aliases": [
+"optic glioma",
+"nerve glioma",
+"optic pathway glioma",
+"nf1 optic glioma"
+],
+"sampleTopics": [
+"Optic nerve glioma nerve-centred enlargement"
+]
+},
+{
+"concept": "Cavernous venous malformation (orbit)",
+"count": 1,
+"aliases": [
+"cavernous haemangioma",
+"orbital cavernoma",
+"cavernous hemangioma",
+"cvm"
+],
+"sampleTopics": [
+"Orbital cavernous venous malformation enhancement"
+]
+},
+{
+"concept": "Orbital lymphatic malformation",
+"count": 1,
+"aliases": [
+"lymphangioma",
+"lymphatic malformation",
+"cystic lymphangioma",
+"fluid-fluid level"
+],
+"sampleTopics": [
+"Orbital lymphatic malformation compartment pattern"
+]
+},
+{
+"concept": "IgG4-related ophthalmic disease",
+"count": 1,
+"aliases": [
+"igg4 disease",
+"igg4-rod",
+"igg4 orbitopathy",
+"dacryoadenitis igg4"
+],
+"sampleTopics": [
+"IgG4-related orbital lacrimal and nerve pattern"
+]
+},
+{
+"concept": "Silent sinus syndrome",
+"count": 1,
+"aliases": [
+"silent sinus",
+"sss",
+"maxillary atelectasis",
+"orbital floor sinking"
+],
+"sampleTopics": [
+"Silent sinus syndrome orbital-floor geometry"
+]
+},
+{
+"concept": "Oculocardiac reflex",
+"count": 1,
+"aliases": [
+"ocr",
+"oculocardiac",
+"trigeminal-vagal reflex",
+"vagal reflex eye"
+],
+"sampleTopics": [
+"Oculocardiac reflex circuit"
+]
+},
+{
+"concept": "Heavy eye syndrome",
+"count": 1,
+"aliases": [
+"heavy eye",
+"myopic strabismus",
+"superotemporal globe",
+"muscle path shift"
+],
+"sampleTopics": [
+"Heavy eye syndrome muscle-displacement geometry"
+]
+},
+{
+"concept": "Sagging eye syndrome",
+"count": 1,
+"aliases": [
+"sagging eye",
+"pulley laxity",
+"lateral rectus sag",
+"orbital pulley"
+],
+"sampleTopics": [
+"Sagging eye syndrome tissue support"
+]
+},
+{
+"concept": "Orbital dermoid cyst",
+"count": 1,
+"aliases": [
+"orbital dermoid",
+"dermoid cyst",
+"frontozygomatic dermoid",
+"dermoid"
+],
+"sampleTopics": [
+"Superolateral orbital dermoid at a suture"
+]
+},
+{
+"concept": "Weber contrast",
+"count": 1,
+"aliases": [
+"weber contrast",
+"luminance contrast",
+"contrast formula"
+],
+"sampleTopics": [
+"Weber contrast of an isolated luminous target"
+]
+},
+{
+"concept": "Counting fingers (CF)",
+"count": 1,
+"aliases": [
+"cf",
+"counting fingers",
+"hand motion",
+"low vision acuity"
+],
+"sampleTopics": [
+"Counting fingers and hand-motion acuity categories"
+]
+},
+{
+"concept": "Preferential looking test",
+"count": 1,
+"aliases": [
+"preferential looking",
+"teller acuity",
+"grating acuity",
+"pl test"
+],
+"sampleTopics": [
+"Preferential-looking grating acuity"
+]
+},
+{
+"concept": "LEA symbols (matching test)",
+"count": 1,
+"aliases": [
+"lea symbols",
+"matching optotypes",
+"lea test",
+"paediatric acuity"
+],
+"sampleTopics": [
+"Paediatric matching optotypes"
+]
+},
+{
+"concept": "Vanishing optotype (Cardiff card)",
+"count": 1,
+"aliases": [
+"cardiff card",
+"vanishing optotype",
+"cardiff acuity",
+"cardiff test"
+],
+"sampleTopics": [
+"Cardiff vanishing-optotype geometry"
+]
+},
+{
+"concept": "Landolt C (optotype)",
+"count": 1,
+"aliases": [
+"landolt c",
+"landolt ring",
+"c optotype",
+"gap acuity"
+],
+"sampleTopics": [
+"Landolt C gap-scale geometry"
+]
+},
+{
+"concept": "Critical print size (reading)",
+"count": 1,
+"aliases": [
+"critical print size",
+"reading acuity",
+"mnread",
+"reading speed"
+],
+"sampleTopics": [
+"Critical print size on a reading curve"
+]
+},
+{
+"concept": "Preferred retinal locus (PRL)",
+"count": 1,
+"aliases": [
+"prl",
+"eccentric fixation",
+"preferred retinal locus",
+"central scotoma"
+],
+"sampleTopics": [
+"Preferred retinal locus in central vision loss"
+]
+},
+{
+"concept": "Bioptic telescope (ring scotoma)",
+"count": 1,
+"aliases": [
+"bioptic telescope",
+"ring scotoma",
+"telescope scotoma",
+"bioptic"
+],
+"sampleTopics": [
+"Bioptic telescope ring scotoma geometry"
+]
+},
+{
+"concept": "Cotton-wool spots",
+"count": 1,
+"aliases": [
+"cws",
+"soft exudates",
+"cotton wool spot",
+"nerve fibre infarct"
+],
+"sampleTopics": [
+"Cotton-wool spot subcellular mechanism"
+]
+},
+{
+"concept": "Macular star (hard exudates)",
+"count": 1,
+"aliases": [
+"macular star",
+"star figure",
+"hard exudate star",
+"macular exudates"
+],
+"sampleTopics": [
+"Radial macular star lipid distribution"
+]
+},
+{
+"concept": "Siegrist streaks",
+"count": 1,
+"aliases": [
+"siegrist",
+"choroidal streaks",
+"hypertensive choroidopath",
+"siegrist streak"
+],
+"sampleTopics": [
+"Siegrist streaks linear choroidal morphology"
+]
+},
+{
+"concept": "Eales disease",
+"count": 1,
+"aliases": [
+"eales",
+"retinal periphlebitis",
+"peripheral periphlebitis",
+"retinal vasculitis"
+],
+"sampleTopics": [
+"Eales disease sequence of peripheral vascular findings"
+]
+},
+{
+"concept": "IRVAN syndrome",
+"count": 1,
+"aliases": [
+"irvan",
+"retinal vasculitis aneury",
+"idiopathic retinal vascul",
+"neuroretinitis"
+],
+"sampleTopics": [
+"IRVAN arterial aneurysm distribution"
+]
+},
+{
+"concept": "Susac syndrome",
+"count": 1,
+"aliases": [
+"susac",
+"retinocochleocerebral",
+"retinal branch occlusion",
+"corpus callosum lesion"
+],
+"sampleTopics": [
+"Susac syndrome multisystem pattern"
+]
+},
+{
+"concept": "Hyperviscosity retinopathy",
+"count": 1,
+"aliases": [
+"hyperviscosity",
+"waldenstrom retinopathy",
+"igm hyperviscosity",
+"retinal venous engorgemen"
+],
+"sampleTopics": [
+"Waldenström-associated bilateral hyperviscosity retinopathy"
+]
+},
+{
+"concept": "Leukaemic retinopathy",
+"count": 1,
+"aliases": [
+"leukemic retinopathy",
+"retinal leukaemia",
+"leukaemia",
+"leukaemic infiltrate"
+],
+"sampleTopics": [
+"Direct and indirect retinal effects of leukemia"
+]
+},
+{
+"concept": "Terson syndrome",
+"count": 1,
+"aliases": [
+"terson",
+"sah vitreous",
+"vitreous haemorrhage",
+"intracranial bleed eye"
+],
+"sampleTopics": [
+"Terson syndrome descriptive association"
+]
+},
+{
+"concept": "Valsalva retinopathy",
+"count": 1,
+"aliases": [
+"valsalva",
+"premacular haemorrhage",
+"valsalva haemorrhage",
+"pre-macular bleed"
+],
+"sampleTopics": [
+"Valsalva retinopathy pressure mechanism"
+]
+},
+{
+"concept": "Lipaemia retinalis",
+"count": 1,
+"aliases": [
+"lipemia retinalis",
+"creamy retinal vessels",
+"hyperlipidaemia eye",
+"retinal lipaemia"
+],
+"sampleTopics": [
+"Lipemia retinalis vessel colour"
+]
+},
+{
+"concept": "Gyrate atrophy of choroid",
+"count": 1,
+"aliases": [
+"gyrate atrophy",
+"ornithine aminotransferas",
+"ota deficiency",
+"hyperornithinaemia"
+],
+"sampleTopics": [
+"Gyrate atrophy of choroid and retina"
+]
+},
+{
+"concept": "Bestrophinopathy (BEST1)",
+"count": 1,
+"aliases": [
+"best1",
+"best disease",
+"vitelliform dystrophy",
+"bestrophin"
+],
+"sampleTopics": [
+"BEST1-related peripheral vitreoretinochoroidopathy"
+]
+},
+{
+"concept": "CAPN5 vitreoretinopathy",
+"count": 1,
+"aliases": [
+"capn5",
+"adniv",
+"neovascular vitreoretinop",
+"hereditary vitreoretinopa"
+],
+"sampleTopics": [
+"CAPN5-associated inflammatory vitreoretinopathy"
+]
+},
+{
+"concept": "Wagner vitreoretinopathy",
+"count": 1,
+"aliases": [
+"wagner",
+"wagner syndrome",
+"vcan",
+"hyaloid degeneration"
+],
+"sampleTopics": [
+"Wagner vitreoretinopathy vitreous architecture"
+]
+},
+{
+"concept": "Stickler syndrome",
+"count": 1,
+"aliases": [
+"stickler",
+"stickler syndrome",
+"col2a1",
+"col11a1"
+],
+"sampleTopics": [
+"Stickler vitreous phenotype by collagen gene"
+]
+},
+{
+"concept": "Knobloch syndrome",
+"count": 1,
+"aliases": [
+"knobloch",
+"col18a1",
+"occipital encephalocele",
+"vitreoretinal degeneratio"
+],
+"sampleTopics": [
+"Knobloch eye–occipital phenotype"
+]
+},
+{
+"concept": "Retinitis punctata albescens",
+"count": 1,
+"aliases": [
+"rpa",
+"rlbp1",
+"punctate retinal degenera",
+"white dot retinopathy"
+],
+"sampleTopics": [
+"RLBP1-associated punctate retinal degeneration"
+]
+},
+{
+"concept": "EFEMP1 dominant drusen",
+"count": 1,
+"aliases": [
+"efemp1",
+"malattia leventinese",
+"doyne honeycomb",
+"radial drusen"
+],
+"sampleTopics": [
+"EFEMP1-associated radial dominant drusen"
+]
+},
+{
+"concept": "North Carolina macular dystrophy",
+"count": 1,
+"aliases": [
+"ncmd",
+"prdm13",
+"macular dystrophy",
+"congenital macular dystro"
+],
+"sampleTopics": [
+"North Carolina macular dystrophy developmental course"
+]
+},
+{
+"concept": "Blue cone monochromacy (BCM)",
+"count": 1,
+"aliases": [
+"bcm",
+"blue cone monochromatism",
+"s-cone",
+"x-linked colour blindness"
+],
+"sampleTopics": [
+"Blue cone monochromacy residual photoreceptor classes"
+]
+},
+{
+"concept": "Jalili syndrome",
+"count": 1,
+"aliases": [
+"jalili",
+"cnnm4",
+"cone-rod enamel",
+"amelogenesis imperfecta"
+],
+"sampleTopics": [
+"Jalili syndrome eye–enamel phenotype"
+]
+},
+{
+"concept": "Alström syndrome",
+"count": 1,
+"aliases": [
+"alstrom",
+"alms1",
+"cone-rod hearing loss",
+"obesity blindness"
+],
+"sampleTopics": [
+"Alström syndromic cone–rod phenotype"
+]
+},
+{
+"concept": "Sclerocornea",
+"count": 1,
+"aliases": [
+"sclerocornea",
+"congenital corneal opacit",
+"corneal opacity",
+"sclerocornea congenita"
+],
+"sampleTopics": [
+"Sclerocornea limbal transition"
+]
+},
+{
+"concept": "Congenital anterior staphyloma",
+"count": 1,
+"aliases": [
+"anterior staphyloma",
+"staphyloma",
+"corneal staphyloma",
+"anterior protrusion"
+],
+"sampleTopics": [
+"Congenital anterior staphyloma tissue composition"
+]
+},
+{
+"concept": "Keratoglobus",
+"count": 1,
+"aliases": [
+"keratoglobus",
+"globular cornea",
+"diffuse corneal thinning",
+"peripheral thinning"
+],
+"sampleTopics": [
+"Keratoglobus diffuse geometry"
+]
+},
+{
+"concept": "Posterior embryotoxon",
+"count": 1,
+"aliases": [
+"embryotoxon",
+"schwalbe line",
+"axenfeld rieger",
+"corneal ring"
+],
+"sampleTopics": [
+"Isolated posterior embryotoxon interpretation"
+]
+},
+{
+"concept": "Iris pigment epithelial cyst",
+"count": 1,
+"aliases": [
+"ipec",
+"iris cyst",
+"posterior iris cyst",
+"pigment epithelial cyst"
+],
+"sampleTopics": [
+"Posterior iris pigment epithelial cyst on section"
+]
+},
+{
+"concept": "Iris mammillations",
+"count": 1,
+"aliases": [
+"mammillation",
+"iris mammillation",
+"iris bumps",
+"iris surface nodules"
+],
+"sampleTopics": [
+"Iris mammillation surface pattern"
+]
+},
+{
+"concept": "Iris flocculi",
+"count": 1,
+"aliases": [
+"flocculi",
+"iris flocculi",
+"pupillary tags",
+"iris pigment tags"
+],
+"sampleTopics": [
+"Iris flocculi in an ACTA2 pedigree"
+]
+},
+{
+"concept": "Iris microhemangiomatosis",
+"count": 1,
+"aliases": [
+"cobb tufts",
+"iris microhemangioma",
+"iris angiography",
+"pupillary tufts"
+],
+"sampleTopics": [
+"Cobb pupillary vascular tufts"
+]
+},
+{
+"concept": "Brushfield spots",
+"count": 1,
+"aliases": [
+"brushfield",
+"brushfield spots",
+"down syndrome iris",
+"trisomy 21 iris"
+],
+"sampleTopics": [
+"Brushfield spots and iris localization"
+]
+},
+{
+"concept": "Oculodermal melanocytosis",
+"count": 1,
+"aliases": [
+"ota naevus",
+"nevus of ota",
+"oculodermal melanosis",
+"ocular melanocytosis"
+],
+"sampleTopics": [
+"Oculodermal melanocytosis compartment distinction"
+]
+},
+{
+"concept": "Congenital microcoria",
+"count": 1,
+"aliases": [
+"microcoria",
+"small pupils",
+"iris dilator hypoplasia",
+"congenital miosis"
+],
+"sampleTopics": [
+"Congenital microcoria iris muscle defect"
+]
+},
+{
+"concept": "Tear lens (rigid contact lens)",
+"count": 1,
+"aliases": [
+"tear lens",
+"rigid lens",
+"rgp lens",
+"fluorescein fit"
+],
+"sampleTopics": [
+"Rigid lens tear layer power sign"
+]
+},
+{
+"concept": "Multifocal contact lens",
+"count": 1,
+"aliases": [
+"multifocal lens",
+"bifocal contact lens",
+"simultaneous vision",
+"near annulus"
+],
+"sampleTopics": [
+"Multifocal optical zone sampling"
+]
+},
+{
+"concept": "Contact lens wettability",
+"count": 1,
+"aliases": [
+"wettability",
+"contact angle",
+"lens wetting",
+"surface wetting"
+],
+"sampleTopics": [
+"Surface wetting contact angle"
+]
+},
+{
+"concept": "Fluorescein tear-film imaging",
+"count": 1,
+"aliases": [
+"fluorescein",
+"tear film fluorescence",
+"fluorescence depth",
+"tear film imaging"
+],
+"sampleTopics": [
+"Fluorescent tear-film depth appearance"
+]
+},
+{
+"concept": "Orthokeratology (ortho-k)",
+"count": 1,
+"aliases": [
+"ortho-k",
+"orthokeratology",
+"corneal reshaping",
+"overnight lens"
+],
+"sampleTopics": [
+"Corneal epithelial thickness pattern after orthokeratology"
+]
+},
+{
+"concept": "Corneal topography (warpage)",
+"count": 1,
+"aliases": [
+"topography",
+"corneal warpage",
+"epithelial mapping",
+"topographic map"
+],
+"sampleTopics": [
+"Corneal warpage and epithelial thickness maps"
+]
+},
+{
+"concept": "Giant papillary conjunctivitis (GPC)",
+"count": 1,
+"aliases": [
+"gpc",
+"giant papillary",
+"contact lens conjunctivit",
+"papillary conjunctivitis"
+],
+"sampleTopics": [
+"Contact lens–associated giant papillary conjunctivitis site"
+]
+},
+{
+"concept": "Superior epithelial arcuate lesion",
+"count": 1,
+"aliases": [
+"seal",
+"superior arcuate lesion",
+"arcuate epithelial defect",
+"superior corneal arc"
+],
+"sampleTopics": [
+"Superior epithelial arcuate lesion"
+]
+},
+{
+"concept": "Electro-oculography (EOG)",
+"count": 1,
+"aliases": [
+"eog",
+"electrooculography",
+"standing potential",
+"arden ratio"
+],
+"sampleTopics": [
+"EOG standing-potential geometry"
+]
+},
+{
+"concept": "Photopic negative response (PhNR)",
+"count": 1,
+"aliases": [
+"phnr",
+"photopic negative",
+"rgc response",
+"pnr"
+],
+"sampleTopics": [
+"Full-field photopic negative response component"
+]
+},
+{
+"concept": "Pattern ERG (PERG)",
+"count": 1,
+"aliases": [
+"perg",
+"pattern erg",
+"p50",
+"n95"
+],
+"sampleTopics": [
+"Pattern ERG N95 peak-to-trough amplitude"
+]
+},
+{
+"concept": "Krimsky test",
+"count": 1,
+"aliases": [
+"krimsky",
+"prism reflex",
+"hirschberg test",
+"prism reflex test"
+],
+"sampleTopics": [
+"Krimsky versus Hirschberg measurement principle"
+]
+},
+{
+"concept": "Intermittent exotropia (XT)",
+"count": 1,
+"aliases": [
+"xt",
+"exotropia",
+"idiopathic exotropia",
+"intermittent exo"
+],
+"sampleTopics": [
+"Intermittent exotropia control versus angle"
+]
+},
+{
+"concept": "Pseudo-divergence excess",
+"count": 1,
+"aliases": [
+"pseudo divergence excess",
+"simulated divergence exce",
+"divergence excess",
+"pseudo xt"
+],
+"sampleTopics": [
+"Simulated divergence excess near-deviation change"
+]
+},
+{
+"concept": "Divergence insufficiency",
+"count": 1,
+"aliases": [
+"divergence insufficiency",
+"di esotropia",
+"distance esotropia",
+"dist esotropia"
+],
+"sampleTopics": [
+"Divergence-insufficiency-type esotropia pattern"
+]
+},
+{
+"concept": "Restrictive strabismus",
+"count": 1,
+"aliases": [
+"restrictive strabismus",
+"forced duction",
+"mechanical restriction",
+"paretic strabismus"
+],
+"sampleTopics": [
+"Passive restriction versus weakness model"
+]
+},
+{
+"concept": "Monocular elevation deficiency",
+"count": 1,
+"aliases": [
+"med",
+"monocular elevation",
+"elevation deficiency",
+"restrictive elevation"
+],
+"sampleTopics": [
+"Monocular elevation deficiency label"
+]
+},
+{
+"concept": "Hess screen",
+"count": 1,
+"aliases": [
+"hess chart",
+"hess plot",
+"ocular motor field",
+"hess test"
+],
+"sampleTopics": [
+"Hess screen ocular motor field"
+]
+},
+{
+"concept": "Listing's law",
+"count": 1,
+"aliases": [
+"listing law",
+"listing plane",
+"rotation plane",
+"eye torsion"
+],
+"sampleTopics": [
+"Listing plane orientation constraint"
+]
+},
+{
+"concept": "Extraocular muscle pulleys",
+"count": 1,
+"aliases": [
+"pulley",
+"orbital pulleys",
+"rectus pulleys",
+"functional origin"
+],
+"sampleTopics": [
+"Extraocular rectus functional pulley"
+]
+},
+{
+"concept": "Goldmann tonometry",
+"count": 1,
+"aliases": [
+"goldmann",
+"applanation tonometry",
+"gat",
+"iop measurement"
+],
+"sampleTopics": [
+"Split-prism tonometer optical endpoint"
+]
+},
+{
+"concept": "Allergic conjunctivitis",
+"count": 1,
+"aliases": [
+"akc",
+"atopic kc",
+"allergic eye"
+],
+"sampleTopics": [
+"Atopic keratoconjunctivitis phenotype clue"
+]
+},
+{
+"concept": "Lacrimal gland tumours",
+"count": 1,
+"aliases": [
+"adenoid cystic",
+"perineural invasion",
+"lacrimal tumour"
+],
+"sampleTopics": [
+"Lacrimal adenoid cystic carcinoma along named nerves"
+]
+},
+{
+"concept": "AZOOR (acute zonal occult retinopathy)",
+"count": 1,
+"aliases": [
+"azoor",
+"acute zonal occult",
+"zonal occult retinopathy"
+],
+"sampleTopics": [
+"AZOOR zonal transition on multimodal imaging"
+]
+},
+{
+"concept": "Autoimmune retinopathy (AIR)",
+"count": 1,
+"aliases": [
+"air",
+"antiretinal antibody",
+"retinal autoantibody"
+],
+"sampleTopics": [
+"Autoimmune retinopathy antibody specificity limits"
+]
+},
+{
+"concept": "Melanoma-associated retinopathy (MAR)",
+"count": 1,
+"aliases": [
+"mar",
+"trpm1",
+"melanoma retinopathy"
+],
+"sampleTopics": [
+"Melanoma-associated retinal ON-bipolar target"
+]
+},
+{
+"concept": "Acute retinal pigment epitheliitis",
+"count": 1,
+"aliases": [
+"arpe",
+"foveal rpe lesion",
+"pigment epitheliitis"
+],
+"sampleTopics": [
+"Acute retinal pigment epitheliitis foveal lesion"
+]
+},
+{
+"concept": "Persistent placoid maculopathy (PPM)",
+"count": 1,
+"aliases": [
+"ppm",
+"placoid maculopathy",
+"persistent placoid"
+],
+"sampleTopics": [
+"Persistent placoid maculopathy geography"
+]
+},
+{
+"concept": "Unilateral acute idiopathic maculopathy",
+"count": 1,
+"aliases": [
+"uaim",
+"acute idiopathic maculopa",
+"idiopathic maculopathy"
+],
+"sampleTopics": [
+"Unilateral acute idiopathic maculopathy compartment"
+]
+},
+{
+"concept": "Unilateral RPE dysgenesis",
+"count": 1,
+"aliases": [
+"rpe dysgenesis",
+"unilateral rpe lesion",
+"congenital rpe lesion"
+],
+"sampleTopics": [
+"Unilateral RPE dysgenesis plaque pattern"
+]
+},
+{
+"concept": "Diffuse uveal melanocytic proliferation",
+"count": 1,
+"aliases": [
+"bdump",
+"bilateral diffuse uveal",
+"uveal melanocytic"
+],
+"sampleTopics": [
+"Bilateral diffuse uveal melanocytic proliferation pattern"
+]
+},
+{
+"concept": "Leopard-spot RPE change",
+"count": 1,
+"aliases": [
+"leopard spot",
+"leopard-spot rpe",
+"uveal effusion"
+],
+"sampleTopics": [
+"Leopard-spot RPE change after uveal effusion"
+]
+},
+{
+"concept": "Congenital rubella retinopathy",
+"count": 1,
+"aliases": [
+"crr",
+"rubella retinopathy",
+"salt-and-pepper fundus"
+],
+"sampleTopics": [
+"Congenital rubella retinopathy pigment and function"
+]
+},
+{
+"concept": "Paravenous chorioretinal atrophy",
+"count": 1,
+"aliases": [
+"ppcra",
+"paravenous atrophy",
+"pigmented paravenous"
+],
+"sampleTopics": [
+"Pigmented paravenous chorioretinal atrophy distribution"
+]
+},
+{
+"concept": "Lens capsule",
+"count": 1,
+"aliases": [
+"lens capsule thickness",
+"anterior lens capsule",
+"capsule thickness"
+],
+"sampleTopics": [
+"Lens capsule regional thickness"
+]
+},
+{
+"concept": "Lens gap junctions (connexin 46/50)",
+"count": 1,
+"aliases": [
+"lens gap junction",
+"connexin 46",
+"connexin 50"
+],
+"sampleTopics": [
+"Lens fibre electrical coupling"
+]
+},
+{
+"concept": "Aquaporin-0 (AQP0)",
+"count": 1,
+"aliases": [
+"aqp0",
+"aquaporin 0",
+"lens water pore"
+],
+"sampleTopics": [
+"Aquaporin-0 and lens fibre architecture"
+]
+},
+{
+"concept": "Alpha-crystallin (chaperone)",
+"count": 1,
+"aliases": [
+"alpha crystallin",
+"crystallin chaperone",
+"lens chaperone"
+],
+"sampleTopics": [
+"Lens α-crystallin chaperone activity"
+]
+},
+{
+"concept": "Lens glutathione and ageing",
+"count": 1,
+"aliases": [
+"lens glutathione",
+"gsh lens",
+"lens antioxidant"
+],
+"sampleTopics": [
+"Glutathione delivery to the aging lens nucleus"
+]
+},
+{
+"concept": "Diabetic refractive shift",
+"count": 1,
+"aliases": [
+"diabetic refraction",
+"glycaemic refraction",
+"transient hyperopia"
+],
+"sampleTopics": [
+"Transient metabolic refractive shift"
+]
+},
+{
+"concept": "Ciliary body medulloepithelioma",
+"count": 1,
+"aliases": [
+"medulloepithelioma",
+"diktyoma",
+"ciliary body tumour"
+],
+"sampleTopics": [
+"Ciliary body medulloepithelioma morphology"
+]
+},
+{
+"concept": "Coronal adenoma (Fuchs)",
+"count": 1,
+"aliases": [
+"fuchs adenoma",
+"ciliary process adenoma",
+"ciliary adenoma"
+],
+"sampleTopics": [
+"Coronal adenoma of ciliary processes"
+]
+},
+{
+"concept": "Magnocellular vs parvocellular pathways",
+"count": 1,
+"aliases": [
+"magnocellular",
+"parvocellular",
+"lgn streams"
+],
+"sampleTopics": [
+"Lateral geniculate contrast gain"
+]
+},
+{
+"concept": "Ocular dominance columns",
+"count": 1,
+"aliases": [
+"ocular dominance",
+"odc",
+"layer 4c"
+],
+"sampleTopics": [
+"Human V1 ocular dominance architecture"
+]
+},
+{
+"concept": "Superior colliculus",
+"count": 1,
+"aliases": [
+"sc",
+"saccade map",
+"superior colliculus map"
+],
+"sampleTopics": [
+"Superior colliculus saccade map"
+]
+},
+{
+"concept": "Pulvinar (thalamus)",
+"count": 1,
+"aliases": [
+"pulvinar",
+"pulvinar attention",
+"thalamic pulvinar"
+],
+"sampleTopics": [
+"Pulvinar and selective visual attention"
+]
+},
+{
+"concept": "Apperceptive agnosia",
+"count": 1,
+"aliases": [
+"visual form agnosia",
+"shape agnosia",
+"form agnosia"
+],
+"sampleTopics": [
+"Apperceptive failure of shape construction"
+]
+},
+{
+"concept": "Optic aphasia",
+"count": 1,
+"aliases": [
+"visual naming deficit",
+"pantomime naming"
+],
+"sampleTopics": [
+"Optic aphasia with preserved object semantics"
+]
+},
+{
+"concept": "Cerebral achromatopsia",
+"count": 1,
+"aliases": [
+"colour agnosia",
+"acquired achromatopsia",
+"cerebral dyschromatopsia"
+],
+"sampleTopics": [
+"Cerebral hue discrimination versus colour naming"
+]
+},
+{
+"concept": "Blindsight",
+"count": 1,
+"aliases": [
+"blind sight",
+"occult vision"
+],
+"sampleTopics": [
+"Blindsight and forced-choice dissociation"
+]
+},
+{
+"concept": "Prefixed and postfixed optic chiasm",
+"count": 1,
+"aliases": [
+"prefixed chiasm",
+"postfixed chiasm",
+"chiasm variant"
+],
+"sampleTopics": [
+"Prefixed optic chiasm geometry"
+]
+},
+{
+"concept": "Hyaloid canal (Cloquet canal)",
+"count": 1,
+"aliases": [
+"cloquet canal",
+"hyaloid remnant",
+"hyaloid artery"
+],
+"sampleTopics": [
+"Central vitreous developmental canal"
+]
+},
+{
+"concept": "Berger space",
+"count": 1,
+"aliases": [
+"retrolental space",
+"berger's space",
+"wieger ligament"
+],
+"sampleTopics": [
+"Berger space boundary"
+]
+},
+{
+"concept": "Premacular bursa",
+"count": 1,
+"aliases": [
+"premacular space",
+"precortical pocket"
+],
+"sampleTopics": [
+"Premacular bursa optical compartment"
+]
+},
+{
+"concept": "Hyalocytes",
+"count": 1,
+"aliases": [
+"hyalocyte",
+"vitreous macrophage",
+"vitreous cells"
+],
+"sampleTopics": [
+"Hyalocyte tissue identity"
+]
+},
+{
+"concept": "Brown-McLean syndrome",
+"count": 1,
+"aliases": [
+"brown mclean",
+"aphakic corneal edema",
+"peripheral corneal edema"
+],
+"sampleTopics": [
+"Brown–McLean peripheral corneal edema"
+]
+},
+{
+"concept": "Intraocular lens glistenings",
+"count": 1,
+"aliases": [
+"iol glistenings",
+"glistenings",
+"iol calcification"
+],
+"sampleTopics": [
+"Implant glistenings and calcific deposits"
+]
+},
+{
+"concept": "Meridional retinal fold",
+"count": 1,
+"aliases": [
+"meridional fold",
+"retinal fold",
+"peripheral retinal fold"
+],
+"sampleTopics": [
+"Meridional retinal fold at the ora"
+]
+},
+{
+"concept": "Microcystoid degeneration",
+"count": 1,
+"aliases": [
+"peripheral microcystoid",
+"blessig-iwanoff",
+"microcystic degeneration"
+],
+"sampleTopics": [
+"Typical peripheral microcystoid degeneration"
+]
+},
+{
+"concept": "Retinal macrocyst",
+"count": 1,
+"aliases": [
+"macrocyst",
+"secondary macrocyst"
+],
+"sampleTopics": [
+"Retinal macrocyst of chronic detachment"
+]
+},
+{
+"concept": "White without pressure",
+"count": 1,
+"aliases": [
+"wwp",
+"peripheral white retina",
+"retinal whitening"
+],
+"sampleTopics": [
+"Peripheral white without pressure"
+]
+},
+{
+"concept": "Pavingstone degeneration",
+"count": 1,
+"aliases": [
+"pavingstone",
+"paving stone",
+"pavingstone atrophy"
+],
+"sampleTopics": [
+"Pavingstone peripheral chorioretinal atrophy"
+]
+},
+{
+"concept": "Accommodative facility",
+"count": 1,
+"aliases": [
+"flipper test",
+"facility of accommodation",
+"accommodation speed"
+],
+"sampleTopics": [
+"Accommodative facility versus amplitude"
+]
+},
+{
+"concept": "Consensual accommodation",
+"count": 1,
+"aliases": [
+"covered eye accommodation",
+"fellow eye accommodation"
+],
+"sampleTopics": [
+"Consensual accommodation in a covered eye"
+]
+},
+{
+"concept": "Tonic accommodation",
+"count": 1,
+"aliases": [
+"dark focus",
+"resting accommodation"
+],
+"sampleTopics": [
+"Tonic accommodation and dark focus"
+]
+},
+{
+"concept": "Convergence accommodation",
+"count": 1,
+"aliases": [
+"vergence accommodation",
+"vergence focusing"
+],
+"sampleTopics": [
+"Vergence-driven accommodation"
+]
+},
+{
+"concept": "Accommodative microfluctuations",
+"count": 1,
+"aliases": [
+"microfluctuations",
+"accommodative fluctuation"
+],
+"sampleTopics": [
+"Accommodation microfluctuations"
+]
+},
+{
+"concept": "Badal optometer",
+"count": 1,
+"aliases": [
+"badal lens",
+"badal principle"
+],
+"sampleTopics": [
+"Badal optometer invariant angular size"
+]
+},
+{
+"concept": "Plane-parallel plate optics",
+"count": 1,
+"aliases": [
+"plane parallel plate",
+"parallel plate shift",
+"plate focus shift"
+],
+"sampleTopics": [
+"Plane-parallel plate effect in converging optics"
+]
+},
+{
+"concept": "Back vertex power",
+"count": 1,
+"aliases": [
+"bvp",
+"back vertex",
+"lensmeter reading"
+],
+"sampleTopics": [
+"Lensmeter back-vertex power reference"
+]
+},
+{
+"concept": "Fresnel prism",
+"count": 1,
+"aliases": [
+"fresnel membrane",
+"prism contrast",
+"fresnel prism lens"
+],
+"sampleTopics": [
+"Fresnel prism deviation versus image quality"
+]
+},
+{
+"concept": "Anti-reflection coating",
+"count": 1,
+"aliases": [
+"arc coating",
+"anti reflective coating",
+"thin film coating"
+],
+"sampleTopics": [
+"Spectacle thin-film antireflection"
+]
+},
+{
+"concept": "Polarised spectacle lenses",
+"count": 1,
+"aliases": [
+"polarized lenses",
+"polarized sunglasses",
+"glare reduction"
+],
+"sampleTopics": [
+"Polarized eyewear and reflected water glare"
+]
+},
+{
+"concept": "Trefoil (wavefront aberration)",
+"count": 1,
+"aliases": [
+"wavefront trefoil",
+"third-order trefoil"
+],
+"sampleTopics": [
+"Trefoil on an ocular wavefront map"
+]
+},
+{
+"concept": "Double-pass retinal imaging",
+"count": 1,
+"aliases": [
+"double pass",
+"double-pass aberrometry"
+],
+"sampleTopics": [
+"Symmetric double-pass phase loss"
+]
+},
+{
+"concept": "Intraocular straylight",
+"count": 1,
+"aliases": [
+"straylight",
+"lens forward scatter",
+"lens haze"
+],
+"sampleTopics": [
+"Forward retinal straylight versus slit-lamp backscatter"
+]
+},
+{
+"concept": "Choroidal vascular layers",
+"count": 1,
+"aliases": [
+"haller layer",
+"sattler layer",
+"choriocapillaris"
+],
+"sampleTopics": [
+"Human choroidal vascular sublayers"
+]
+},
+{
+"concept": "Choriocapillaris",
+"count": 1,
+"aliases": [
+"choriocapillary fenestrat",
+"choriocapillaris pores",
+"choroidal capillaries"
+],
+"sampleTopics": [
+"Polarized choriocapillaris fenestration"
+]
+},
+{
+"concept": "Choroidal watershed zone",
+"count": 1,
+"aliases": [
+"choroidal watershed",
+"watershed zone",
+"posterior ciliary watersh"
+],
+"sampleTopics": [
+"Choroidal arterial watershed geometry"
+]
+},
+{
+"concept": "Major arterial circle of iris",
+"count": 1,
+"aliases": [
+"major iris circle",
+"iris arterial circle",
+"circulus iridis major"
+],
+"sampleTopics": [
+"Arterial inputs to the major iris circle"
+]
+},
+{
+"concept": "Minor arterial circle of iris",
+"count": 1,
+"aliases": [
+"minor iris circle",
+"circulus iridis minor",
+"collarette arcade"
+],
+"sampleTopics": [
+"Minor iris arterial circle landmark"
+]
+},
+{
+"concept": "Anterior ciliary arteries",
+"count": 1,
+"aliases": [
+"anterior ciliary artery",
+"aca",
+"ciliary arteries"
+],
+"sampleTopics": [
+"Anterior ciliary arterial asymmetry across rectus tendons"
+]
+},
+{
+"concept": "Retinal capillary plexuses",
+"count": 1,
+"aliases": [
+"deep capillary plexus",
+"dcp",
+"superficial capillary ple"
+],
+"sampleTopics": [
+"Deep retinal capillary plexus layer"
+]
+},
+{
+"concept": "Radial peripapillary capillaries",
+"count": 1,
+"aliases": [
+"rpc",
+"radial peripapillary",
+"peripapillary capillaries"
+],
+"sampleTopics": [
+"Radial peripapillary capillary alignment"
+]
+},
+{
+"concept": "Retinal vascular response to oxygen",
+"count": 1,
+"aliases": [
+"hyperoxia retina",
+"retinal hyperoxia",
+"oxygen retinal flow"
+],
+"sampleTopics": [
+"Retinal flow response during systemic hyperoxia"
+]
+},
+{
+"concept": "Flicker-induced retinal hyperaemia",
+"count": 1,
+"aliases": [
+"flicker hyperemia",
+"retinal neurovascular",
+"flicker response"
+],
+"sampleTopics": [
+"Flicker-evoked retinal hyperemia"
+]
+},
+{
+"concept": "Spontaneous venous pulsation",
+"count": 1,
+"aliases": [
+"srvp",
+"venous pulsation",
+"retinal venous pulsation"
+],
+"sampleTopics": [
+"Spontaneous retinal venous pulsation limits"
+]
+},
+{
+"concept": "Retinal oximetry",
+"count": 1,
+"aliases": [
+"retinal oximetry",
+"retinal o2 saturation",
+"dual wavelength oximetry"
+],
+"sampleTopics": [
+"Retinal oximetry tissue and vessel confounds"
+]
+},
+{
+"concept": "Choroidal thickness (OCT)",
+"count": 1,
+"aliases": [
+"subfoveal choroid",
+"diurnal variation",
+"choroidal thickness"
+],
+"sampleTopics": [
+"Diurnal choroidal thickness confounding"
+]
+},
+{
+"concept": "Corneal keloid",
+"count": 1,
+"aliases": [
+"keloid cornea",
+"corneal scar",
+"lowe corneal"
+],
+"sampleTopics": [
+"Corneal keloid in Lowe syndrome"
+]
+},
+{
+"concept": "Oil-drop cataract (galactosaemia)",
+"count": 1,
+"aliases": [
+"oil drop cataract",
+"galactosaemic cataract",
+"galactose cataract"
+],
+"sampleTopics": [
+"Oil-drop morphology in a galactosemic cataract"
+]
+},
+{
+"concept": "Ocular ochronosis",
+"count": 1,
+"aliases": [
+"alkaptonuria eye",
+"ochronotic pigment",
+"alkaptonuria"
+],
+"sampleTopics": [
+"Ocular ochronosis at extraocular muscle insertions"
+]
+},
+{
+"concept": "Tyrosinaemia type II",
+"count": 1,
+"aliases": [
+"richner-hanhart",
+"tyrosinemia ii",
+"tyrosine keratopathy"
+],
+"sampleTopics": [
+"Tyrosinemia type II pseudodendritic corneal phenotype"
+]
+},
+{
+"concept": "Mucopolysaccharidoses (MPS)",
+"count": 1,
+"aliases": [
+"mps",
+"hurler syndrome",
+"hunter syndrome"
+],
+"sampleTopics": [
+"Corneal clouding across mucopolysaccharidoses"
+]
+},
+{
+"concept": "Mucolipidosis IV",
+"count": 1,
+"aliases": [
+"mliv",
+"mcoln1",
+"mucolipidosis 4"
+],
+"sampleTopics": [
+"Mucolipidosis IV two ocular compartments"
+]
+},
+{
+"concept": "Cobalamin C disease",
+"count": 1,
+"aliases": [
+"cblc",
+"cbl c disease",
+"cobalamin c"
+],
+"sampleTopics": [
+"Early cobalamin C maculopathy tissue loss"
+]
+},
+{
+"concept": "Wolfram syndrome",
+"count": 1,
+"aliases": [
+"wolfram",
+"didmoad",
+"wfs1"
+],
+"sampleTopics": [
+"Wolfram syndrome visual pathway extent"
+]
+},
+{
+"concept": "Abetalipoproteinaemia",
+"count": 1,
+"aliases": [
+"bassen-kornzweig",
+"vitamin e deficiency"
+],
+"sampleTopics": [
+"Abetalipoproteinemia retinal phenotype"
+]
+},
+{
+"concept": "Cockayne syndrome",
+"count": 1,
+"aliases": [
+"cockayne",
+"cockayne pigmentary"
+],
+"sampleTopics": [
+"Cockayne pigmentary fundus pattern and visual function"
+]
+},
+{
+"concept": "Maternally inherited diabetes (MIDD)",
+"count": 1,
+"aliases": [
+"midd",
+"m.3243a>g",
+"mitochondrial diabetes"
+],
+"sampleTopics": [
+"MIDD circumfoveal pattern dystrophy"
+]
+},
+{
+"concept": "Spinocerebellar ataxia type 7",
+"count": 1,
+"aliases": [
+"sca7",
+"sca 7",
+"cone-rod dystrophy"
+],
+"sampleTopics": [
+"Subtle early foveal change in spinocerebellar ataxia type 7"
+]
+},
+{
+"concept": "Senior-Løken syndrome",
+"count": 1,
+"aliases": [
+"senior-loken",
+"renal retinal syndrome",
+"nephronophthisis"
+],
+"sampleTopics": [
+"Senior–Løken spectrum of photoreceptor dysfunction"
+]
+},
+{
+"concept": "Coats plus syndrome",
+"count": 1,
+"aliases": [
+"coats plus",
+"cerebroretinal angiopathy"
+],
+"sampleTopics": [
+"Coats plus cerebroretinal association"
+]
+},
+{
+"concept": "Cerebrotendinous xanthomatosis",
+"count": 1,
+"aliases": [
+"cerebrotendinous",
+"ctx",
+"cholestanol"
+],
+"sampleTopics": [
+"Juvenile cataract timing in cerebrotendinous xanthomatosis"
+]
+},
+{
+"concept": "Lamina papyracea",
+"count": 1,
+"aliases": [
+"orbital lamina",
+"medial orbital wall",
+"ethmoid lamina"
+],
+"sampleTopics": [
+"Lamina papyracea bone and interface"
+]
+},
+{
+"concept": "Inferomedial orbital strut",
+"count": 1,
+"aliases": [
+"orbital strut",
+"inferomedial strut",
+"orbital floor strut"
+],
+"sampleTopics": [
+"Inferomedial orbital strut and wall junction"
+]
+},
+{
+"concept": "Orbital roof",
+"count": 1,
+"aliases": [
+"orbital roof bones",
+"frontal orbital plate",
+"orbital plate of frontal"
+],
+"sampleTopics": [
+"Orbital roof bone changes with depth"
+]
+},
+{
+"concept": "Lateral orbital wall",
+"count": 1,
+"aliases": [
+"lateral orbit",
+"zygomatic sphenoid",
+"lateral orbital bones"
+],
+"sampleTopics": [
+"Lateral orbital wall major bone junction"
+]
+},
+{
+"concept": "Orbital apex and fissures",
+"count": 1,
+"aliases": [
+"annulus of zinn",
+"superior orbital fissure",
+"orbital apex"
+],
+"sampleTopics": [
+"Motor nerve path relative to the orbital tendinous ring"
+]
+},
+{
+"concept": "Orbital autonomic nerves",
+"count": 1,
+"aliases": [
+"short ciliary nerves",
+"long ciliary nerves",
+"ciliary ganglion"
+],
+"sampleTopics": [
+"Short and long ciliary autonomic routes"
+]
+},
+{
+"concept": "Paediatric retinal vascular disorders",
+"count": 1,
+"aliases": [
+"incontinentia pigmenti",
+"peripheral avascular",
+"retinal ischaemia"
+],
+"sampleTopics": [
+"Incontinentia pigmenti retinal vascular compartment"
+]
+},
+{
+"concept": "Retinal vascular anomalies",
+"count": 1,
+"aliases": [
+"familial tortuosity",
+"retinal arterioles",
+"corkscrew vessels"
+],
+"sampleTopics": [
+"Selective branch order in familial retinal arteriolar tortuosity"
+]
+},
+{
+"concept": "Radiation retinopathy",
+"count": 1,
+"aliases": [
+"radiation retinopathy",
+"capillary closure",
+"endothelial loss"
+],
+"sampleTopics": [
+"Radiation retinopathy endothelial loss and closure"
+]
+},
+{
+"concept": "Ocular embryology",
+"count": 1,
+"aliases": [
+"sphincter pupillae",
+"dilator pupillae",
+"neuroectoderm"
+],
+"sampleTopics": [
+"Iris smooth-muscle optic-cup lineage"
+]
+},
+{
+"concept": "ICE syndrome",
+"count": 1,
+"aliases": [
+"ice syndrome",
+"corectopia",
+"essential iris atrophy"
+],
+"sampleTopics": [
+"Progressive iris atrophy in ICE spectrum"
+]
+},
+{
+"concept": "Eye movement physiology",
+"count": 1,
+"aliases": [
+"saccade",
+"fixation gap",
+"saccadic latency"
+],
+"sampleTopics": [
+"Fixation-offset gap and saccadic latency"
+]
+},
+{
+"concept": "Optokinetic nystagmus",
+"count": 1,
+"aliases": [
+"okn",
+"optokinetic",
+"nasalward tracking"
+],
+"sampleTopics": [
+"Infant monocular optokinetic directional asymmetry"
+]
+},
+{
+"concept": "Dynamic visual acuity",
+"count": 1,
+"aliases": [
+"dva",
+"vor",
+"gaze stabilisation"
+],
+"sampleTopics": [
+"Dynamic visual acuity during head motion"
+]
+},
+{
+"concept": "Visual adaptation",
+"count": 1,
+"aliases": [
+"mccollough effect",
+"colour aftereffect",
+"orientation adaptation"
+],
+"sampleTopics": [
+"Visual adaptation · Orientation-contingent hue"
+]
+}
+],
+"existing": [
+"OPH-acanthamoeba-keratitis | Acanthamoeba keratitis",
+"OPH-aacg | Acute angle-closure glaucoma (AACG)",
+"OPH-amd | Age-related macular degeneration (AMD)",
+"OPH-amblyopia | Amblyopia",
+"OPH-anterior-uveitis | Anterior uveitis (iridocyclitis)",
+"OPH-aqueous-humour | Aqueous humour",
+"OPH-argyll-robertson-pupil | Argyll Robertson pupil",
+"OPH-cataract-lens | Cataract and lens disorders",
+"OPH-cataract-surgery-complications | Cataract surgery complications",
+"OPH-crao | Central retinal artery occlusion (CRAO)",
+"OPH-cscr | Central serous chorioretinopathy (CSCR)",
+"OPH-chalazion | Chalazion",
+"OPH-chemical-eye-burns | Chemical eye burns",
+"OPH-congenital-glaucoma | Congenital glaucoma (buphthalmos)",
+"OPH-corneal-endothelium | Corneal endothelium",
+"OPH-corneal-storage-media | Corneal storage media",
+"OPH-diabetic-retinopathy | Diabetic retinopathy (DR)",
+"OPH-erg | Electroretinogram (ERG)",
+"OPH-fungal-keratitis | Fungal keratitis",
+"OPH-hsv-keratitis | Herpes simplex keratitis (HSV)",
+"OPH-herpes-zoster-ophthalmicus | Herpes zoster ophthalmicus (HZO)",
+"OPH-horner-syndrome | Horner syndrome",
+"OPH-hypertensive-retinopathy | Hypertensive retinopathy",
+"OPH-keratoconus | Keratoconus",
+"OPH-mydriatics-cycloplegics | Mydriatics and cycloplegics",
+"OPH-cnldo | Nasolacrimal duct obstruction",
+"OPH-neovascular-glaucoma | Neovascular glaucoma (NVG)",
+"OPH-ophthalmia-neonatorum | Ophthalmia neonatorum",
+"OPH-optic-neuritis | Optic neuritis",
+"OPH-blowout-fracture | Orbital blowout fracture",
+"OPH-orbital-cellulitis | Orbital cellulitis",
+"OPH-papilledema | Papilledema",
+"OPH-poag | Primary open-angle glaucoma (POAG)",
+"OPH-refractive-errors | Refractive errors",
+"OPH-retinal-detachment | Retinal detachment",
+"OPH-retinitis-pigmentosa | Retinitis pigmentosa",
+"OPH-retinoblastoma | Retinoblastoma",
+"OPH-rop | Retinopathy of prematurity (ROP)",
+"OPH-strabismus | Strabismus (squint)",
+"OPH-sympathetic-ophthalmia | Sympathetic ophthalmia",
+"OPH-thyroid-eye-disease | Thyroid eye disease (TED)",
+"OPH-trochlear-palsy | Trochlear nerve (CN IV) palsy",
+"OPH-vkc | Vernal keratoconjunctivitis (VKC)",
+"OPH-visual-field-defects | Visual field defects"
+]
+}

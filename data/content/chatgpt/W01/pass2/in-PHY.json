@@ -1,0 +1,2736 @@
+{
+"subject": "Physiology",
+"code": "PHY",
+"proposed": [
+{
+"concept": "Pregnancy and parturition physiology",
+"count": 7,
+"aliases": [
+"parturition",
+"cervical ripening",
+"hyaluronan",
+"chorion",
+"pge2",
+"15-pgdh"
+],
+"sampleTopics": [
+"An increase in cervical hyaluronan need not be required for all softening",
+"The chorion can metabolically attenuate prostaglandin signals from the amnion",
+"Intramembranous transfer is an amniotic-fluid removal route independent of swallowing"
+]
+},
+{
+"concept": "Coagulation cascade",
+"count": 5,
+"aliases": [
+"coagulation",
+"clotting cascade",
+"tissue factor",
+"tenase",
+"prothrombinase",
+"coagulation cascade"
+],
+"sampleTopics": [
+"Tissue factor-dependent initiation of coagulation",
+"Intrinsic tenase amplification of factor X activation",
+"Prothrombinase activity after normal factor X activation"
+]
+},
+{
+"concept": "Placental transport physiology",
+"count": 5,
+"aliases": [
+"placental igg",
+"fcrn",
+"igg subclass",
+"amino acid transport",
+"placental exchanger",
+"syncytiotrophoblast"
+],
+"sampleTopics": [
+"Maternal-to-cord IgG ratios can differ by subclass",
+"A placental amino acid exchanger can be trans-stimulated by intracellular substrate",
+"Trophoblast fusion renews a continuous placental surface"
+]
+},
+{
+"concept": "Epidermal barrier and cornification",
+"count": 4,
+"aliases": [
+"epidermal barrier",
+"stratum corneum",
+"lamellar bodies",
+"ceramide",
+"desquamation"
+],
+"sampleTopics": [
+"Keratinocyte lipid delivery to extracellular lamellae",
+"Acidic skin-surface environment and barrier lipid processing",
+"Proteolytic corneodesmosome turnover during normal shedding"
+]
+},
+{
+"concept": "Mucociliary clearance",
+"count": 3,
+"aliases": [
+"mucociliary",
+"cilia",
+"airway mucus",
+"periciliary layer",
+"ciliary beating",
+"kartagener"
+],
+"sampleTopics": [
+"Ciliary transport of airway surface mucus",
+"Dehydrated airway mucus compresses the periciliary brush",
+"The airway mucus gel is an active part of mucociliary transport"
+]
+},
+{
+"concept": "Blood viscosity and rheology",
+"count": 3,
+"aliases": [
+"blood viscosity",
+"rouleaux",
+"fahraeus-lindqvist",
+"red cell aggregation"
+],
+"sampleTopics": [
+"Erythrocyte aggregation contributes to low-shear viscosity",
+"Fåhræus–Lindqvist phenomenon in microtube viscosity",
+"Different mean velocities separate tube and discharge hematocrit"
+]
+},
+{
+"concept": "Esophageal impedance-pH monitoring",
+"count": 3,
+"aliases": [
+"impedance-ph",
+"ph monitoring",
+"reflux monitoring",
+"mii-ph"
+],
+"sampleTopics": [
+"Esophageal impedance can detect liquid reflux without a large pH fall",
+"A propagated esophageal pressure wave is not a direct measurement of bolus clearance",
+"Esophageal acid exposure time weights event duration rather than count"
+]
+},
+{
+"concept": "Insulin action and signalling",
+"count": 2,
+"aliases": [
+"insulin signalling",
+"glut4",
+"pi3k-akt",
+"insulin action",
+"pde3b"
+],
+"sampleTopics": [
+"Insulin target-cell signaling and GLUT4",
+"Insulin-dependent suppression of adipocyte lipolysis"
+]
+},
+{
+"concept": "Retinal ganglion cell receptive fields",
+"count": 2,
+"aliases": [
+"centre surround",
+"on-centre cell",
+"midget pathway",
+"receptive field",
+"ganglion cell"
+],
+"sampleTopics": [
+"ON-center retinal ganglion-cell surround antagonism",
+"Foveal spatial sampling"
+]
+},
+{
+"concept": "Platelet adhesion and aggregation",
+"count": 2,
+"aliases": [
+"gpib",
+"von willebrand",
+"vwf",
+"gpiib-iiia",
+"platelet plug"
+],
+"sampleTopics": [
+"Initial platelet capture at high shear",
+"Fibrinogen bridges in platelet aggregation"
+]
+},
+{
+"concept": "Fibrinolysis (plasmin)",
+"count": 2,
+"aliases": [
+"plasmin",
+"fibrinolysis",
+"tpa",
+"plasminogen",
+"fibrin breakdown",
+"alpha2-antiplasmin"
+],
+"sampleTopics": [
+"Fibrin-localized plasmin generation",
+"Neutralization of free plasmin by alpha₂-antiplasmin"
+]
+},
+{
+"concept": "Anti-Müllerian hormone (AMH)",
+"count": 2,
+"aliases": [
+"amh",
+"anti-mullerian hormone",
+"mis substance",
+"ovarian reserve",
+"mis"
+],
+"sampleTopics": [
+"Ovarian anti-Müllerian hormone and follicle quantity",
+"Fetal anti-Müllerian hormone and selective duct regression"
+]
+},
+{
+"concept": "Placental nutrient transport",
+"count": 2,
+"aliases": [
+"system a",
+"amino acid transport",
+"placental transport",
+"na-dependent transport",
+"syncytiotrophoblast"
+],
+"sampleTopics": [
+"Placental facilitated transfer of glucose",
+"Sodium-gradient-dependent placental uptake of small neutral amino acids"
+]
+},
+{
+"concept": "Platelet ADP signalling (P2Y12)",
+"count": 2,
+"aliases": [
+"p2y12",
+"cd39",
+"platelet adp",
+"adp receptor",
+"adp signalling"
+],
+"sampleTopics": [
+"Endothelial CD39 limits extracellular ADP signaling",
+"ADP signaling through platelet P2Y₁₂"
+]
+},
+{
+"concept": "Red cell indices (MCV, RDW)",
+"count": 2,
+"aliases": [
+"mcv",
+"mean corpuscular volume",
+"rdw",
+"red cell indices",
+"mchc"
+],
+"sampleTopics": [
+"Mean corpuscular volume from hematocrit and cell count",
+"Red-cell size dispersion despite identical mean volume"
+]
+},
+{
+"concept": "EEG generation and rhythms",
+"count": 2,
+"aliases": [
+"eeg",
+"alpha rhythm",
+"scalp eeg",
+"eeg source",
+"cortical current"
+],
+"sampleTopics": [
+"Posterior resting alpha rhythm and its attenuation",
+"Cortical current sources for routine scalp EEG"
+]
+},
+{
+"concept": "Lactation and milk secretion",
+"count": 2,
+"aliases": [
+"milk secretion",
+"lactation",
+"lactogenesis",
+"milk ejection",
+"lactogenesis ii",
+"milk fat globules"
+],
+"sampleTopics": [
+"Progesterone withdrawal and postpartum secretory activation",
+"Milk lipid globules acquire a membrane during apical release"
+]
+},
+{
+"concept": "Blastocyst formation and hatching",
+"count": 2,
+"aliases": [
+"blastocyst",
+"blastocoel",
+"hatching",
+"trophectoderm",
+"compaction"
+],
+"sampleTopics": [
+"Blastocyst hatching before attachment",
+"Fluid accumulation in the forming blastocoel"
+]
+},
+{
+"concept": "Sclerostin and bone loading",
+"count": 2,
+"aliases": [
+"sclerostin",
+"sost",
+"wnt brake",
+"bone loading"
+],
+"sampleTopics": [
+"Osteocyte sclerostin response to mechanical loading",
+"Fluid shear as a candidate immediate osteocyte load signal"
+]
+},
+{
+"concept": "Capnography (ETCO2)",
+"count": 2,
+"aliases": [
+"etco2",
+"capnography",
+"capnogram",
+"end-tidal co2",
+"rebreathing"
+],
+"sampleTopics": [
+"End-tidal carbon dioxide as a pulmonary blood-flow-dependent signal",
+"Raised inspiratory capnogram baseline indicates inhaled carbon dioxide"
+]
+},
+{
+"concept": "Fibrinolysis and D-dimer",
+"count": 2,
+"aliases": [
+"fibrinolysis",
+"d-dimer",
+"tafi",
+"plasmin",
+"fibrin degradation"
+],
+"sampleTopics": [
+"Activated TAFI suppresses fibrinolysis by modifying fibrin docking sites",
+"D-dimer formation requires cross-linked fibrin that has been degraded"
+]
+},
+{
+"concept": "Cerebellar cortex circuitry",
+"count": 2,
+"aliases": [
+"cerebellum",
+"purkinje cell",
+"climbing fibre",
+"granule cell",
+"cerebellar cortex"
+],
+"sampleTopics": [
+"Purkinje complex spikes signal a subset of movement errors",
+"Feedforward inhibitory gating at the cerebellar input layer"
+]
+},
+{
+"concept": "Melanin and UV photoprotection",
+"count": 2,
+"aliases": [
+"melanin",
+"melanocyte",
+"uv protection",
+"pigment cap",
+"melanosome"
+],
+"sampleTopics": [
+"Rapid pigment darkening versus delayed melanin production",
+"Position-dependent melanin protection of keratinocyte nuclei"
+]
+},
+{
+"concept": "Endochondral bone growth",
+"count": 2,
+"aliases": [
+"growth plate",
+"chondrocyte hypertrophy",
+"endochondral ossification",
+"physis",
+"bone elongation"
+],
+"sampleTopics": [
+"Chondrocyte hypertrophy contributes to bone elongation",
+"Local PTH-related peptide delays growth-plate differentiation"
+]
+},
+{
+"concept": "Fetal lung liquid and growth",
+"count": 2,
+"aliases": [
+"fetal lung liquid",
+"lung liquid",
+"fetal lung fluid",
+"chloride secretion",
+"lung growth"
+],
+"sampleTopics": [
+"Prenatal lung liquid depends on epithelial chloride secretion",
+"Fetal lung distention serves as a developmental mechanical signal"
+]
+},
+{
+"concept": "Glia-neuron metabolic coupling",
+"count": 2,
+"aliases": [
+"glial lactate",
+"mct1",
+"oligodendrocyte",
+"astrocyte",
+"glutamate-glutamine cycle"
+],
+"sampleTopics": [
+"Oligodendroglia deliver metabolic substrates independent of insulation",
+"Glutamine supply to neurons supports transmitter replenishment"
+]
+},
+{
+"concept": "Intestinal mucus layers (MUC2)",
+"count": 2,
+"aliases": [
+"muc2",
+"colonic mucus",
+"inner mucus layer",
+"goblet cells"
+],
+"sampleTopics": [
+"Inner colonic mucus separates commensals from the epithelium",
+"Bicarbonate promotes postsecretory mucin expansion"
+]
+},
+{
+"concept": "Band 3 (AE1) and membrane skeleton",
+"count": 2,
+"aliases": [
+"band 3",
+"ae1",
+"anion exchanger 1",
+"ankyrin"
+],
+"sampleTopics": [
+"Band 3 can couple oxygenation state to erythrocyte metabolic flux",
+"Anion exchanger AE1 helps tether the erythrocyte cytoskeleton"
+]
+},
+{
+"concept": "Splenic blood reservoir",
+"count": 2,
+"aliases": [
+"splenic reservoir",
+"splenic sequestration",
+"spleen red cells",
+"hypersplenism"
+],
+"sampleTopics": [
+"The spleen contains an exchangeable platelet pool",
+"Splenic contraction can transiently add stored erythrocytes to the circulation"
+]
+},
+{
+"concept": "Insulin signalling and resistance",
+"count": 2,
+"aliases": [
+"foxo1",
+"gluconeogenesis",
+"insulin signalling",
+"insulin receptor",
+"downregulation",
+"resistance"
+],
+"sampleTopics": [
+"Hepatic insulin signaling can suppress the FOXO1 gluconeogenic program",
+"Sustained insulin exposure can reduce surface insulin receptor availability"
+]
+},
+{
+"concept": "Renal scintigraphy (MAG3/DTPA)",
+"count": 2,
+"aliases": [
+"mag3",
+"dtpa",
+"renogram",
+"renal scan"
+],
+"sampleTopics": [
+"Split cortical tracer uptake does not measure absolute combined filtration",
+"Dynamic renal tracers can differ by route of entry into urine"
+]
+},
+{
+"concept": "Near-infrared spectroscopy (NIRS)",
+"count": 2,
+"aliases": [
+"nirs",
+"tissue oximetry",
+"stno2",
+"cerebral oximetry",
+"muscle nirs",
+"optical oximetry"
+],
+"sampleTopics": [
+"Superficial fat can alter a muscle near-infrared spectroscopy signal",
+"Muscle oxygen use from the slope of an isolated optical signal"
+]
+},
+{
+"concept": "Leukocyte extravasation",
+"count": 2,
+"aliases": [
+"leukocyte adhesion",
+"transendothelial migratio",
+"neutrophil rolling",
+"pecam-1"
+],
+"sampleTopics": [
+"Leukocytes can adhere firmly yet fail to cross an endothelial junction",
+"L-selectin helps circulating lymphocytes tether at lymph-node high endothelial venules"
+]
+},
+{
+"concept": "Tympanometry",
+"count": 2,
+"aliases": [
+"tympanometry",
+"middle ear pressure",
+"tympanogram",
+"admittance"
+],
+"sampleTopics": [
+"Tympanometric peak and resting middle-ear pressure",
+"Ear-canal volume in a flat tympanogram"
+]
+},
+{
+"concept": "Bone conduction and masking",
+"count": 2,
+"aliases": [
+"bone conduction",
+"bone vibrator",
+"masking",
+"cross hearing"
+],
+"sampleTopics": [
+"Ear specificity of unmasked bone-conduction thresholds",
+"Low-frequency bone-conduction occlusion effect"
+]
+},
+{
+"concept": "GnRH pulsatility and desensitisation",
+"count": 1,
+"aliases": [
+"gnrh",
+"gnrh pulsatility",
+"gnrh receptor",
+"gonadotropin releasing",
+"gnrh desensitisation"
+],
+"sampleTopics": [
+"GnRH pulsatility and gonadotrope desensitization"
+]
+},
+{
+"concept": "Milk ejection (let-down reflex)",
+"count": 1,
+"aliases": [
+"let-down reflex",
+"milk letdown",
+"oxytocin milk",
+"milk ejection",
+"lactation reflex"
+],
+"sampleTopics": [
+"Milk production versus milk ejection"
+]
+},
+{
+"concept": "Prostacyclin (PGI2)",
+"count": 1,
+"aliases": [
+"pgi2",
+"prostacyclin",
+"ip receptor",
+"antiplatelet",
+"endothelium camp"
+],
+"sampleTopics": [
+"Endothelial prostacyclin inhibition of platelets"
+]
+},
+{
+"concept": "Protein C and thrombomodulin",
+"count": 1,
+"aliases": [
+"protein c",
+"thrombomodulin",
+"activated protein c",
+"apc",
+"tm thrombin"
+],
+"sampleTopics": [
+"Thrombomodulin-dependent thrombin activity"
+]
+},
+{
+"concept": "Clot retraction",
+"count": 1,
+"aliases": [
+"clot retraction",
+"clot contraction",
+"thrombosthenin",
+"platelet myosin",
+"retraction"
+],
+"sampleTopics": [
+"Mechanical platelet contraction after clot formation"
+]
+},
+{
+"concept": "Factor XIII (transglutaminase)",
+"count": 1,
+"aliases": [
+"factor xiii",
+"fxiii",
+"transglutaminase",
+"fibrin crosslinking",
+"crosslinking"
+],
+"sampleTopics": [
+"Fibrin crosslinking and stability"
+]
+},
+{
+"concept": "Vitamin B12 absorption",
+"count": 1,
+"aliases": [
+"vitamin b12",
+"cobalamin",
+"intrinsic factor",
+"haptocorrin",
+"b12 absorption"
+],
+"sampleTopics": [
+"Duodenal transfer of cobalamin from haptocorrin to intrinsic factor"
+]
+},
+{
+"concept": "Short-chain fatty acids (SCFA)",
+"count": 1,
+"aliases": [
+"butyrate",
+"scfa",
+"colonic fermentation",
+"short chain fatty acids",
+"colonocyte fuel"
+],
+"sampleTopics": [
+"Microbial butyrate as a colonic epithelial fuel"
+]
+},
+{
+"concept": "Intestinal secretion and CFTR",
+"count": 1,
+"aliases": [
+"cftr",
+"cftr channel",
+"crypt secretion",
+"chloride secretion",
+"intestinal chloride"
+],
+"sampleTopics": [
+"CFTR-dependent intestinal chloride and fluid secretion"
+]
+},
+{
+"concept": "Sucrase-isomaltase (SI)",
+"count": 1,
+"aliases": [
+"isomaltase",
+"sucrase",
+"sucrase isomaltase",
+"alpha-dextrinase",
+"starch digestion"
+],
+"sampleTopics": [
+"Brush-border debranching of starch digestion products"
+]
+},
+{
+"concept": "Estriol (feto-placental unit)",
+"count": 1,
+"aliases": [
+"estriol",
+"e3",
+"fetoplacental unit",
+"16-alpha hydroxylase",
+"dhea-s"
+],
+"sampleTopics": [
+"Fetal hepatic contribution to placental estriol synthesis"
+]
+},
+{
+"concept": "Respiratory changes in pregnancy",
+"count": 1,
+"aliases": [
+"pregnancy ventilation",
+"pregnant lung",
+"pregnancy respiration",
+"respiratory pregnancy",
+"pregnancy tidal volume"
+],
+"sampleTopics": [
+"Respiratory adaptation in healthy pregnancy"
+]
+},
+{
+"concept": "Neonatal lung liquid clearance",
+"count": 1,
+"aliases": [
+"lung liquid clearance",
+"alveolar fluid clearance",
+"enac",
+"fetal lung fluid",
+"neonatal lung"
+],
+"sampleTopics": [
+"Epithelial sodium uptake during perinatal lung liquid clearance"
+]
+},
+{
+"concept": "Myoglobin (muscle oxygen store)",
+"count": 1,
+"aliases": [
+"myoglobin",
+"mb",
+"muscle oxygen",
+"oxygen store",
+"heme protein"
+],
+"sampleTopics": [
+"Myoglobin’s local oxygen-binding role in skeletal muscle"
+]
+},
+{
+"concept": "Contraction-induced glucose uptake",
+"count": 1,
+"aliases": [
+"exercise glucose uptake",
+"contraction glut4",
+"ampk",
+"muscle glucose uptake",
+"exercise glut4"
+],
+"sampleTopics": [
+"Contraction-induced GLUT4 recruitment independent of increased insulin"
+]
+},
+{
+"concept": "Cerebellar output (deep nuclei)",
+"count": 1,
+"aliases": [
+"deep cerebellar nuclei",
+"purkinje cells",
+"cerebellar nuclei",
+"dentate nucleus",
+"cerebellar output"
+],
+"sampleTopics": [
+"Cerebellar cortical output"
+]
+},
+{
+"concept": "Central pattern generators (CPG)",
+"count": 1,
+"aliases": [
+"cpg",
+"central pattern generator",
+"locomotor rhythm",
+"spinal rhythm",
+"rhythm generation"
+],
+"sampleTopics": [
+"Spinal locomotor pattern generation"
+]
+},
+{
+"concept": "Distal tubule NaCl cotransport (NCC)",
+"count": 1,
+"aliases": [
+"ncc",
+"thiazide",
+"slc12a3",
+"distal tubule",
+"na-cl cotransporter"
+],
+"sampleTopics": [
+"Electroneutral NaCl entry in early distal convoluted tubule"
+]
+},
+{
+"concept": "Lymphatic vessels and valves",
+"count": 1,
+"aliases": [
+"lymphatics",
+"lymph valves",
+"lymphangion",
+"lymphatic pump",
+"lymph flow"
+],
+"sampleTopics": [
+"Directional roles of lymphatic muscle and valves"
+]
+},
+{
+"concept": "Intestinal epithelial renewal",
+"count": 1,
+"aliases": [
+"crypt stem cells",
+"crypt villus axis",
+"lgr5",
+"paneth cells",
+"intestinal stem cells"
+],
+"sampleTopics": [
+"Crypt–villus epithelial renewal"
+]
+},
+{
+"concept": "Microfold (M) cells",
+"count": 1,
+"aliases": [
+"m cells",
+"microfold cells",
+"peyer patch",
+"peyer's patch",
+"follicle epithelium"
+],
+"sampleTopics": [
+"M-cell sampling of intestinal luminal particles"
+]
+},
+{
+"concept": "Astrocytes and potassium buffering",
+"count": 1,
+"aliases": [
+"astrocyte",
+"kir4.1",
+"k+ buffering",
+"spatial buffering",
+"glial buffering"
+],
+"sampleTopics": [
+"Astrocytic buffering of extracellular potassium"
+]
+},
+{
+"concept": "Ferguson reflex (parturition)",
+"count": 1,
+"aliases": [
+"ferguson reflex",
+"parturition reflex",
+"oxytocin surge",
+"labour reflex",
+"cervical stretch"
+],
+"sampleTopics": [
+"Cervical stretch and the Ferguson reflex"
+]
+},
+{
+"concept": "Human placental lactogen (hPL)",
+"count": 1,
+"aliases": [
+"hpl",
+"placental lactogen",
+"placental gh",
+"hcs",
+"lactogenic hormone"
+],
+"sampleTopics": [
+"Human placental lactogen across gestation"
+]
+},
+{
+"concept": "Amniotic fluid balance",
+"count": 1,
+"aliases": [
+"amniotic fluid",
+"polyhydramnios",
+"oligohydramnios",
+"fetal swallowing",
+"amniotic volume"
+],
+"sampleTopics": [
+"Amniotic fluid inputs and removal in late pregnancy"
+]
+},
+{
+"concept": "Corticotropin-releasing hormone (CRH)",
+"count": 1,
+"aliases": [
+"crh",
+"placental crh",
+"hypothalamic crh",
+"hpa axis",
+"crf"
+],
+"sampleTopics": [
+"Placental CRH response to glucocorticoids"
+]
+},
+{
+"concept": "Kisspeptin and GnRH pulsatility",
+"count": 1,
+"aliases": [
+"kisspeptin",
+"kiss1",
+"kiss1r",
+"gpr54",
+"gnrh pulses"
+],
+"sampleTopics": [
+"Kisspeptin signaling upstream of GnRH release"
+]
+},
+{
+"concept": "Antithrombin (AT)",
+"count": 1,
+"aliases": [
+"antithrombin",
+"antithrombin iii",
+"at iii",
+"heparin cofactor",
+"heparin action"
+],
+"sampleTopics": [
+"Antithrombin as a plasma protease inhibitor"
+]
+},
+{
+"concept": "Tissue factor pathway inhibitor",
+"count": 1,
+"aliases": [
+"tfpi",
+"tfpi feedback",
+"extrinsic inhibitor",
+"tf-viia inhibitor"
+],
+"sampleTopics": [
+"Tissue factor pathway inhibitor and product-dependent feedback"
+]
+},
+{
+"concept": "Thrombopoietin (TPO)",
+"count": 1,
+"aliases": [
+"tpo",
+"thrombopoietin",
+"c-mpl",
+"mpl ligand",
+"mgdf"
+],
+"sampleTopics": [
+"Thrombopoietin uptake and platelet mass feedback"
+]
+},
+{
+"concept": "Hepcidin and erythroferrone",
+"count": 1,
+"aliases": [
+"hepcidin",
+"erythroferrone",
+"iron regulation",
+"ferroportin",
+"ef"
+],
+"sampleTopics": [
+"Erythroferrone links marrow demand to iron availability"
+]
+},
+{
+"concept": "Reticulocyte production index",
+"count": 1,
+"aliases": [
+"rpi",
+"reticulocyte index",
+"reticulocyte count",
+"retic count",
+"reticulocytes"
+],
+"sampleTopics": [
+"Reticulocyte production index and denominator correction"
+]
+},
+{
+"concept": "Osmotic fragility of red cells",
+"count": 1,
+"aliases": [
+"osmotic fragility",
+"hypotonic lysis",
+"red cell fragility",
+"rbc fragility"
+],
+"sampleTopics": [
+"Red-cell surface–volume reserve and osmotic fragility"
+]
+},
+{
+"concept": "Neutrophil demargination",
+"count": 1,
+"aliases": [
+"margination",
+"marginated pool",
+"demargination",
+"stress leukocytosis",
+"leukocyte pools"
+],
+"sampleTopics": [
+"Rapid neutrophil demargination during physiological stress"
+]
+},
+{
+"concept": "ABO blood group system",
+"count": 1,
+"aliases": [
+"abo",
+"abo grouping",
+"blood group a",
+"blood group b",
+"forward reverse grouping"
+],
+"sampleTopics": [
+"Concordant forward and reverse ABO grouping"
+]
+},
+{
+"concept": "Rh (RhD) alloimmunisation",
+"count": 1,
+"aliases": [
+"rhd",
+"anti-d",
+"rh alloimmunisation",
+"rh disease",
+"hdfn"
+],
+"sampleTopics": [
+"Maternal RhD sensitization and fetal exposure to IgG"
+]
+},
+{
+"concept": "Antiglobulin (Coombs) tests",
+"count": 1,
+"aliases": [
+"coombs test",
+"dat",
+"iat",
+"direct antiglobulin",
+"indirect antiglobulin"
+],
+"sampleTopics": [
+"What direct and indirect antiglobulin assays detect"
+]
+},
+{
+"concept": "Evoked potentials (SSEP, MEP)",
+"count": 1,
+"aliases": [
+"ssep",
+"mep",
+"evoked potentials",
+"somatosensory evoked",
+"motor evoked"
+],
+"sampleTopics": [
+"Ascending sensory and descending motor evoked responses"
+]
+},
+{
+"concept": "Lactate shuttle and fuel use",
+"count": 1,
+"aliases": [
+"lactate shuttle",
+"lactate oxidation",
+"lactate fuel"
+],
+"sampleTopics": [
+"Exercise lactate as transferable oxidative fuel"
+]
+},
+{
+"concept": "WNK-NCC pathway",
+"count": 1,
+"aliases": [
+"wnk kinase",
+"ncc",
+"pseudohypoaldosteronism",
+"gordon syndrome",
+"chloride sensing"
+],
+"sampleTopics": [
+"Renal distal chloride sensing and potassium conservation"
+]
+},
+{
+"concept": "Renal medullary oxygenation",
+"count": 1,
+"aliases": [
+"medullary hypoxia",
+"outer medulla oxygen",
+"renal oxygen",
+"medullary oxygen supply",
+"renal tubular o2"
+],
+"sampleTopics": [
+"Oxygen supply–demand mismatch in the outer renal medulla"
+]
+},
+{
+"concept": "ENaC regulation (Nedd4-2, SGK1)",
+"count": 1,
+"aliases": [
+"enac",
+"nedd4-2",
+"sgk1",
+"sodium channel",
+"aldosterone action"
+],
+"sampleTopics": [
+"Aldosterone-linked maintenance of epithelial sodium channels at the surface"
+]
+},
+{
+"concept": "Thirst and water intake",
+"count": 1,
+"aliases": [
+"thirst",
+"dipsogenic",
+"preabsorptive satiation",
+"drinking",
+"osmoreceptor thirst"
+],
+"sampleTopics": [
+"Preabsorptive satiation of thirst"
+]
+},
+{
+"concept": "Glucagon-like peptide-2 (GLP-2)",
+"count": 1,
+"aliases": [
+"glp-2",
+"glp2",
+"intestinal adaptation",
+"mucosal growth",
+"villus growth"
+],
+"sampleTopics": [
+"GLP-2 and growth of small-intestinal mucosa"
+]
+},
+{
+"concept": "T-type calcium channels (thalamus)",
+"count": 1,
+"aliases": [
+"t-type calcium",
+"low threshold spike",
+"thalamic burst",
+"rebound burst",
+"cav3"
+],
+"sampleTopics": [
+"Postinhibitory thalamic relay bursts through T-type calcium channels"
+]
+},
+{
+"concept": "Decidualisation (endometrial stroma)",
+"count": 1,
+"aliases": [
+"decidualisation",
+"decidua",
+"decidual cells",
+"endometrial stroma",
+"prolactin igfbp-1"
+],
+"sampleTopics": [
+"Decidual differentiation of human endometrial stroma"
+]
+},
+{
+"concept": "Klotho (FGF23 co-receptor)",
+"count": 1,
+"aliases": [
+"klotho",
+"alpha-klotho",
+"fgf23 co-receptor",
+"fgf23 resistance"
+],
+"sampleTopics": [
+"Klotho confers endocrine FGF23 responsiveness"
+]
+},
+{
+"concept": "PIEZO2 (mechanotransduction)",
+"count": 1,
+"aliases": [
+"piezo2",
+"piezo channel",
+"mechanotransduction",
+"proprioception loss"
+],
+"sampleTopics": [
+"PIEZO2-dependent human proprioception and visual compensation"
+]
+},
+{
+"concept": "Fibrin polymerisation",
+"count": 1,
+"aliases": [
+"fibrin polymerisation",
+"fibrinopeptide a",
+"fibrin knobs",
+"thrombin fibrin"
+],
+"sampleTopics": [
+"Thrombin exposure of fibrin polymerization sites"
+]
+},
+{
+"concept": "Cerebellar long-term depression",
+"count": 1,
+"aliases": [
+"cerebellar ltd",
+"ltd",
+"parallel fibre",
+"marr-albus",
+"purkinje ltd"
+],
+"sampleTopics": [
+"Conjunctive parallel and climbing fiber activity can weaken an active cerebellar synapse"
+]
+},
+{
+"concept": "Amygdala and fear conditioning",
+"count": 1,
+"aliases": [
+"amygdala",
+"fear conditioning",
+"conditioned fear",
+"skin conductance",
+"emotional memory"
+],
+"sampleTopics": [
+"Amygdala contribution to learned autonomic conditioning"
+]
+},
+{
+"concept": "Grid cells and spatial coding",
+"count": 1,
+"aliases": [
+"grid cell",
+"place cell",
+"entorhinal cortex",
+"head direction",
+"spatial memory"
+],
+"sampleTopics": [
+"Entorhinal grid coding of spatial position"
+]
+},
+{
+"concept": "P3 (P300) event-related potential",
+"count": 1,
+"aliases": [
+"p3",
+"p300",
+"p3b",
+"oddball",
+"late positive potential"
+],
+"sampleTopics": [
+"Late target positivity depends on task relevance at equal stimulus probability"
+]
+},
+{
+"concept": "Cerebellum and eyeblink conditioning",
+"count": 1,
+"aliases": [
+"eyeblink conditioning",
+"interpositus",
+"cerebellar learning",
+"classical conditioning",
+"blink reflex"
+],
+"sampleTopics": [
+"Cerebellar contribution to conditioned eyelid movement"
+]
+},
+{
+"concept": "Acoustic startle reflex",
+"count": 1,
+"aliases": [
+"startle reflex",
+"acoustic startle",
+"startle habituation",
+"habituation",
+"startle"
+],
+"sampleTopics": [
+"Acoustic startle habituation is distinct from a permanently raised sensory threshold"
+]
+},
+{
+"concept": "Prepulse inhibition (PPI)",
+"count": 1,
+"aliases": [
+"prepulse inhibition",
+"ppi",
+"sensorimotor gating",
+"prepulse",
+"startle gating"
+],
+"sampleTopics": [
+"Prepulse inhibition measures immediate sensorimotor gating"
+]
+},
+{
+"concept": "Hair follicle cycle",
+"count": 1,
+"aliases": [
+"hair cycle",
+"anagen",
+"telogen",
+"catagen",
+"hair growth"
+],
+"sampleTopics": [
+"Hair growth, rest, and release as distinct cycle events"
+]
+},
+{
+"concept": "Eccrine sweat secretion",
+"count": 1,
+"aliases": [
+"eccrine sweat",
+"sweat gland",
+"sweat sodium",
+"sweating",
+"sweat electrolytes"
+],
+"sampleTopics": [
+"Eccrine sweat sodium balance at different flow rates"
+]
+},
+{
+"concept": "Articular cartilage mechanics",
+"count": 1,
+"aliases": [
+"articular cartilage",
+"cartilage",
+"interstitial pressure",
+"cartilage compression",
+"fluid pressurisation"
+],
+"sampleTopics": [
+"Interstitial pressure supports load in initially compressed articular cartilage"
+]
+},
+{
+"concept": "Bone formation rate (MAR)",
+"count": 1,
+"aliases": [
+"mineral apposition rate",
+"mar",
+"double labelling",
+"bone formation rate",
+"osteoblast"
+],
+"sampleTopics": [
+"Mineral apposition rate from double bone labels"
+]
+},
+{
+"concept": "Placental IgG transfer (FcRn)",
+"count": 1,
+"aliases": [
+"fcrn",
+"placental igg",
+"neonatal fc receptor",
+"igg transfer",
+"maternal antibodies"
+],
+"sampleTopics": [
+"Placental FcRn-dependent transport of maternal IgG"
+]
+},
+{
+"concept": "BOLD fMRI signal",
+"count": 1,
+"aliases": [
+"bold",
+"fmri",
+"bold contrast",
+"deoxyhaemoglobin",
+"neurovascular coupling"
+],
+"sampleTopics": [
+"Positive BOLD contrast can reflect flow rising more than local oxygen consumption"
+]
+},
+{
+"concept": "Interhemispheric inhibition (IHI)",
+"count": 1,
+"aliases": [
+"ihi",
+"callosal inhibition",
+"transcallosal inhibition",
+"ipsilateral silent period"
+],
+"sampleTopics": [
+"Ipsilateral motor silent period reflects transcallosal coupling"
+]
+},
+{
+"concept": "Split-belt locomotor adaptation",
+"count": 1,
+"aliases": [
+"split-belt",
+"split belt walking",
+"locomotor aftereffect",
+"sensorimotor adaptation"
+],
+"sampleTopics": [
+"Locomotor aftereffect reveals adaptation beyond immediate stabilization"
+]
+},
+{
+"concept": "Reward prediction error (RPE)",
+"count": 1,
+"aliases": [
+"rpe",
+"dopamine rpe",
+"td error",
+"prediction error"
+],
+"sampleTopics": [
+"Dopamine activity can encode reward prediction error"
+]
+},
+{
+"concept": "Kupffer cells",
+"count": 1,
+"aliases": [
+"kupffer",
+"kupffer cell",
+"hepatic macrophage",
+"liver macrophage"
+],
+"sampleTopics": [
+"Sinusoidal phagocytes clear suspended particulate material"
+]
+},
+{
+"concept": "Enterochromaffin cells",
+"count": 1,
+"aliases": [
+"ec cells",
+"piezo2",
+"gut serotonin",
+"serotonin release"
+],
+"sampleTopics": [
+"Enterochromaffin cells convert deformation into serotonin release"
+]
+},
+{
+"concept": "Breath hydrogen test",
+"count": 1,
+"aliases": [
+"breath hydrogen",
+"hydrogen breath test",
+"lactose breath test",
+"lactulose breath test"
+],
+"sampleTopics": [
+"Intestinal microbial hydrogen can appear in expired breath"
+]
+},
+{
+"concept": "Thin ascending limb (ClC-K1)",
+"count": 1,
+"aliases": [
+"thin ascending limb",
+"clc-k1",
+"clcnka",
+"loop of henle thin limb"
+],
+"sampleTopics": [
+"Thin ascending limb chloride permeability differs from thick-limb active uptake"
+]
+},
+{
+"concept": "Moment arm and joint torque",
+"count": 1,
+"aliases": [
+"moment arm",
+"joint torque",
+"lever arm",
+"torque"
+],
+"sampleTopics": [
+"Moment arm changes joint torque at matched muscle force"
+]
+},
+{
+"concept": "Satellite cells (muscle stem cells)",
+"count": 1,
+"aliases": [
+"satellite cells",
+"muscle stem cells",
+"myonuclei",
+"pax7"
+],
+"sampleTopics": [
+"Satellite-cell fusion can contribute new myonuclei to loaded fibers"
+]
+},
+{
+"concept": "Viscoelasticity and stress relaxation",
+"count": 1,
+"aliases": [
+"stress relaxation",
+"viscoelastic",
+"creep",
+"viscoelasticity"
+],
+"sampleTopics": [
+"Time-dependent stress relaxation at fixed detrusor length"
+]
+},
+{
+"concept": "Erythrocyte deformability",
+"count": 1,
+"aliases": [
+"red cell deformability",
+"rbc deformability",
+"erythrocyte rheology",
+"filterability"
+],
+"sampleTopics": [
+"Erythrocyte deformation permits transit through narrow capillaries"
+]
+},
+{
+"concept": "Erythrocyte ageing and vesiculation",
+"count": 1,
+"aliases": [
+"red cell aging",
+"rbc ageing",
+"eryptosis",
+"microvesicles"
+],
+"sampleTopics": [
+"Red-cell vesiculation can remove hemoglobin without whole-cell destruction"
+]
+},
+{
+"concept": "Erythrocyte sedimentation rate (ESR)",
+"count": 1,
+"aliases": [
+"esr",
+"sedimentation rate",
+"westergren",
+"sed rate"
+],
+"sampleTopics": [
+"Erythrocyte sedimentation depends on both fibrinogen and hematocrit"
+]
+},
+{
+"concept": "von Willebrand factor (vWF)",
+"count": 1,
+"aliases": [
+"vwf",
+"willebrand factor",
+"vwd",
+"platelet adhesion"
+],
+"sampleTopics": [
+"Shear can change von Willebrand factor conformation"
+]
+},
+{
+"concept": "Platelet integrin αIIbβ3 (GPIIb-IIIa)",
+"count": 1,
+"aliases": [
+"gpiib-iiia",
+"glycoprotein iib-iiia",
+"glanzmann thrombasthenia",
+"integrin beta3"
+],
+"sampleTopics": [
+"Platelet integrin outside-in signaling follows ligand occupancy"
+]
+},
+{
+"concept": "Platelet aggregation and ADP feedback",
+"count": 1,
+"aliases": [
+"platelet aggregation",
+"adp feedback",
+"dense granules",
+"platelet activation"
+],
+"sampleTopics": [
+"Released nucleotides amplify platelet recruitment after initial activation"
+]
+},
+{
+"concept": "Coagulation screening tests",
+"count": 1,
+"aliases": [
+"reptilase time",
+"thrombin time",
+"aptt",
+"prothrombin time"
+],
+"sampleTopics": [
+"Reptilase clotting assay can distinguish thrombin inhibition from fibrinogen failure in vitro"
+]
+},
+{
+"concept": "Fibrin clot structure and permeability",
+"count": 1,
+"aliases": [
+"fibrin clot",
+"clot permeability",
+"fibrin network",
+"darcy permeability"
+],
+"sampleTopics": [
+"Fibrin network arrangement sets clot hydraulic permeability"
+]
+},
+{
+"concept": "Neutrophil reverse migration",
+"count": 1,
+"aliases": [
+"reverse migration",
+"neutrophil clearance",
+"resolution of inflammatio",
+"neutrophil apoptosis"
+],
+"sampleTopics": [
+"Neutrophils can leave an inflamed site alive during resolution"
+]
+},
+{
+"concept": "Ageing neutrophil homing (CXCR4)",
+"count": 1,
+"aliases": [
+"cxcr4",
+"aged neutrophils",
+"neutrophil ageing",
+"marrow homing"
+],
+"sampleTopics": [
+"Chemokine receptors regulate marrow return of aged neutrophils"
+]
+},
+{
+"concept": "Reticulocyte haemoglobin (CHr)",
+"count": 1,
+"aliases": [
+"chr",
+"reticulocyte hb",
+"ret-he",
+"iron deficiency"
+],
+"sampleTopics": [
+"Reticulocyte hemoglobin reflects recent iron delivery to erythropoiesis"
+]
+},
+{
+"concept": "Joint and cartilage physiology",
+"count": 1,
+"aliases": [
+"lubricin",
+"boundary lubrication",
+"cartilage"
+],
+"sampleTopics": [
+"Cartilage surface friction can depend on a boundary lubricant"
+]
+},
+{
+"concept": "Female reproductive physiology",
+"count": 1,
+"aliases": [
+"vaginal ph",
+"d-lactate",
+"lactobacilli"
+],
+"sampleTopics": [
+"D-lactate can distinguish a microbial contribution to vaginal acidity"
+]
+},
+{
+"concept": "Lactation physiology",
+"count": 1,
+"aliases": [
+"lactogenesis",
+"tight junctions",
+"milk composition"
+],
+"sampleTopics": [
+"Closure of mammary epithelial junctions changes milk composition"
+]
+},
+{
+"concept": "Urothelial barrier (uroplakin)",
+"count": 1,
+"aliases": [
+"uroplakin",
+"umbrella cells",
+"urothelium",
+"bladder permeability"
+],
+"sampleTopics": [
+"Uroplakins contribute to the apical permeability barrier of bladder umbrella cells"
+]
+},
+{
+"concept": "Electrodermal response (EDA)",
+"count": 1,
+"aliases": [
+"skin conductance",
+"gsr",
+"eda",
+"galvanic skin response"
+],
+"sampleTopics": [
+"A brief electrodermal response need not reflect heating"
+]
+},
+{
+"concept": "Denervation supersensitivity",
+"count": 1,
+"aliases": [
+"supersensitivity",
+"denervation supersens",
+"receptor supersensitivity"
+],
+"sampleTopics": [
+"Denervation can increase target sensitivity despite loss of neural input"
+]
+},
+{
+"concept": "Nasal cycle",
+"count": 1,
+"aliases": [
+"nasal congestion cycle",
+"turbinate cycle",
+"alternating nostril"
+],
+"sampleTopics": [
+"A physiological nasal cycle can alternate side dominance"
+]
+},
+{
+"concept": "Nasal air conditioning",
+"count": 1,
+"aliases": [
+"nasal humidification",
+"nose warming",
+"nasal conditioning",
+"nasal heat exchange"
+],
+"sampleTopics": [
+"The nose transfers heat and water to inspired air"
+]
+},
+{
+"concept": "Tear secretion and film",
+"count": 1,
+"aliases": [
+"tears",
+"lacrimal gland",
+"basal tear",
+"tear film",
+"schirmer"
+],
+"sampleTopics": [
+"Corneal cooling can link tear evaporation to basal tear output"
+]
+},
+{
+"concept": "Colonic motility",
+"count": 1,
+"aliases": [
+"colonic motility",
+"colonic mmc",
+"colonic propagation",
+"colonic motor activity"
+],
+"sampleTopics": [
+"Colonic propagated motor activity can increase on waking apart from a meal"
+]
+},
+{
+"concept": "Rectal sensation and distension",
+"count": 1,
+"aliases": [
+"rectal sensation",
+"rectal distension",
+"rectal balloon",
+"rectal compliance"
+],
+"sampleTopics": [
+"Rectal sensation thresholds depend on distension pattern"
+]
+},
+{
+"concept": "Belching (supragastric)",
+"count": 1,
+"aliases": [
+"supragastric belch",
+"gastric belching",
+"belching",
+"aerophagia"
+],
+"sampleTopics": [
+"Supragastric belching does not require air entry into the stomach"
+]
+},
+{
+"concept": "Endoscopic swallow study (FEES)",
+"count": 1,
+"aliases": [
+"fees",
+"endoscopic swallow",
+"laryngeal view",
+"swallow study"
+],
+"sampleTopics": [
+"Endoscopic swallow white-out limits visualization at the instant of pharyngeal passage"
+]
+},
+{
+"concept": "Intestinal gas and bloating",
+"count": 1,
+"aliases": [
+"bloating",
+"intestinal gas",
+"flatulence",
+"abdominal distension"
+],
+"sampleTopics": [
+"Intestinal gas symptoms need not track total retained gas volume"
+]
+},
+{
+"concept": "Urine albumin-creatinine ratio",
+"count": 1,
+"aliases": [
+"uacr",
+"acr",
+"albuminuria",
+"spot urine albumin"
+],
+"sampleTopics": [
+"Urinary albumin-to-creatinine ratio reduces common dilution effects"
+]
+},
+{
+"concept": "Pressure natriuresis",
+"count": 1,
+"aliases": [
+"pressure diuresis",
+"renal pressure natriuresi",
+"pressure-natriuresis"
+],
+"sampleTopics": [
+"Pressure natriuresis can increase sodium excretion without higher filtered sodium load"
+]
+},
+{
+"concept": "Distal convoluted tubule transport",
+"count": 1,
+"aliases": [
+"dct",
+"ncc",
+"thiazide",
+"kir4.1"
+],
+"sampleTopics": [
+"Basolateral Kir4.1 helps distal tubular cells sense extracellular potassium"
+]
+},
+{
+"concept": "Urate handling (URAT1, GLUT9)",
+"count": 1,
+"aliases": [
+"urate",
+"uric acid",
+"urat1",
+"glut9"
+],
+"sampleTopics": [
+"Basolateral GLUT9 can complete proximal tubular urate recovery"
+]
+},
+{
+"concept": "Pulse oximetry (SpO2)",
+"count": 1,
+"aliases": [
+"spo2",
+"pulse oximeter",
+"oximetry",
+"spo2 error"
+],
+"sampleTopics": [
+"Venous pulsation can contaminate a pulse oximeter’s pulsatile signal"
+]
+},
+{
+"concept": "Alveolar epithelial cell types",
+"count": 1,
+"aliases": [
+"type ii cells",
+"type i cells",
+"pneumocytes",
+"alveolar type ii"
+],
+"sampleTopics": [
+"Adult alveolar type II cells can supply type I cells during epithelial repair"
+]
+},
+{
+"concept": "Lung development and septation",
+"count": 1,
+"aliases": [
+"lung development",
+"secondary septation",
+"alveolarisation",
+"alveolar septation"
+],
+"sampleTopics": [
+"Secondary septation subdivides pre-existing distal air spaces"
+]
+},
+{
+"concept": "Alveolar fluid clearance",
+"count": 1,
+"aliases": [
+"alveolar liquid clearance",
+"alveolar fluid",
+"lung oedema clearance"
+],
+"sampleTopics": [
+"A retained protein tracer can reveal alveolar liquid clearance by concentration"
+]
+},
+{
+"concept": "Cough reflex and mechanism",
+"count": 1,
+"aliases": [
+"cough",
+"cough reflex",
+"expiratory reflex",
+"cough mechanism"
+],
+"sampleTopics": [
+"Cough can build expiratory pressure before producing outward flow"
+]
+},
+{
+"concept": "Laryngeal chemoreflex",
+"count": 1,
+"aliases": [
+"laryngeal reflex",
+"sli reflex",
+"laryngeal apnoea",
+"neonatal apnoea"
+],
+"sampleTopics": [
+"Laryngeal sensory stimulation can transiently suppress breathing in newborn mammals"
+]
+},
+{
+"concept": "Pulmonary neuroepithelial bodies",
+"count": 1,
+"aliases": [
+"neuroepithelial bodies",
+"neuroepithelial cells",
+"pulmonary chemoreceptor",
+"pulmonary oxygen sensing"
+],
+"sampleTopics": [
+"Intrapulmonary neuroepithelial bodies can respond to local hypoxia"
+]
+},
+{
+"concept": "Physiological tremor",
+"count": 1,
+"aliases": [
+"physiological tremor",
+"tremor frequency",
+"mechanical resonance",
+"enhanced tremor"
+],
+"sampleTopics": [
+"Mechanical resonance can shape the frequency of physiological tremor"
+]
+},
+{
+"concept": "Cross-education (strength)",
+"count": 1,
+"aliases": [
+"cross education",
+"contralateral training",
+"cross-transfer",
+"untrained limb"
+],
+"sampleTopics": [
+"Training one limb can alter strength in the opposite limb without local size gain"
+]
+},
+{
+"concept": "Satellite cells (muscle repair)",
+"count": 1,
+"aliases": [
+"satellite cells",
+"pax7",
+"muscle stem cells",
+"myogenic progenitors"
+],
+"sampleTopics": [
+"Adult muscle satellite cells provide progenitors for regenerative myogenesis"
+]
+},
+{
+"concept": "Tendon elastic energy storage",
+"count": 1,
+"aliases": [
+"tendon mechanics",
+"tendon hysteresis",
+"elastic energy",
+"tendon recoil"
+],
+"sampleTopics": [
+"A tendon loading–unloading loop separates stored from returned energy"
+]
+},
+{
+"concept": "Motor learning (practice schedule)",
+"count": 1,
+"aliases": [
+"motor learning",
+"interleaved practice",
+"blocked practice",
+"motor retention"
+],
+"sampleTopics": [
+"Practice performance can diverge from delayed motor retention"
+]
+},
+{
+"concept": "N400 (ERP semantic)",
+"count": 1,
+"aliases": [
+"n400",
+"erp",
+"semantic congruity",
+"event-related potential"
+],
+"sampleTopics": [
+"The N400 can reflect semantic expectancy rather than stimulus intensity"
+]
+},
+{
+"concept": "Error-related negativity (ERN)",
+"count": 1,
+"aliases": [
+"ern",
+"error negativity",
+"performance monitoring",
+"ern signal"
+],
+"sampleTopics": [
+"Error-related negativity can precede external correctness feedback"
+]
+},
+{
+"concept": "Readiness potential (RP)",
+"count": 1,
+"aliases": [
+"bereitschaftspotential",
+"rp eeg",
+"movement potential",
+"libet"
+],
+"sampleTopics": [
+"The readiness potential can begin before measurable voluntary movement"
+]
+},
+{
+"concept": "Saccadic updating (double-step)",
+"count": 1,
+"aliases": [
+"double-step saccade",
+"saccade updating",
+"corollary discharge",
+"saccadic remapping"
+],
+"sampleTopics": [
+"A double-step saccade can reveal internal updating of eye position"
+]
+},
+{
+"concept": "Rubber hand illusion",
+"count": 1,
+"aliases": [
+"rubber hand",
+"body ownership",
+"rhi",
+"visuotactile"
+],
+"sampleTopics": [
+"Synchronous seen and felt touch can influence body ownership"
+]
+},
+{
+"concept": "Auditory stream segregation",
+"count": 1,
+"aliases": [
+"stream segregation",
+"auditory streaming",
+"sequential grouping",
+"streaming"
+],
+"sampleTopics": [
+"Auditory stream segregation can impair timing comparisons across streams"
+]
+},
+{
+"concept": "Prism adaptation (aftereffect)",
+"count": 1,
+"aliases": [
+"prism adaptation",
+"prism aftereffect",
+"sensorimotor adaptation",
+"visuomotor adaptation"
+],
+"sampleTopics": [
+"A post-prism pointing aftereffect can reveal sensorimotor recalibration"
+]
+},
+{
+"concept": "McGurk effect (audiovisual)",
+"count": 1,
+"aliases": [
+"mcgurk",
+"mcgurk effect",
+"visual speech",
+"audiovisual speech"
+],
+"sampleTopics": [
+"Visible articulation can change the perceived identity of an unchanged speech sound"
+]
+},
+{
+"concept": "Gap detection (auditory)",
+"count": 1,
+"aliases": [
+"gap detection",
+"temporal resolution",
+"auditory gap",
+"temporal processing"
+],
+"sampleTopics": [
+"Auditory gap detection measures temporal resolution apart from tone threshold"
+]
+},
+{
+"concept": "Dichotic listening",
+"count": 1,
+"aliases": [
+"dichotic listening",
+"ear advantage",
+"dichotic task",
+"attention ear"
+],
+"sampleTopics": [
+"Directed attention can alter apparent ear advantage in dichotic listening"
+]
+},
+{
+"concept": "Hippocampal place cells",
+"count": 1,
+"aliases": [
+"place cells",
+"place field",
+"remapping",
+"hippocampal place"
+],
+"sampleTopics": [
+"Hippocampal place firing can remap with environmental context"
+]
+},
+{
+"concept": "Hippocampal replay (sleep)",
+"count": 1,
+"aliases": [
+"replay",
+"sleep replay",
+"hippocampal replay",
+"memory consolidation"
+],
+"sampleTopics": [
+"Hippocampal sleep activity can reinstate previously observed neuronal relationships"
+]
+},
+{
+"concept": "Extinction learning (renewal)",
+"count": 1,
+"aliases": [
+"extinction",
+"renewal effect",
+"context renewal",
+"fear extinction"
+],
+"sampleTopics": [
+"Extinction can suppress a learned response in a context-dependent manner"
+]
+},
+{
+"concept": "Auditory feedback (speech)",
+"count": 1,
+"aliases": [
+"auditory feedback",
+"pitch shift",
+"vocal feedback",
+"speech feedback"
+],
+"sampleTopics": [
+"Auditory feedback can rapidly adjust the output pitch of an ongoing voice"
+]
+},
+{
+"concept": "Eyeblink conditioning (trace)",
+"count": 1,
+"aliases": [
+"eyeblink conditioning",
+"trace conditioning",
+"blink conditioning",
+"trace interval"
+],
+"sampleTopics": [
+"A stimulus-free interval can increase forebrain demands during blink conditioning"
+]
+},
+{
+"concept": "Working memory (phonological loop)",
+"count": 1,
+"aliases": [
+"phonological loop",
+"articulatory suppression",
+"verbal rehearsal",
+"baddeley"
+],
+"sampleTopics": [
+"Articulatory suppression can selectively disrupt short-term verbal rehearsal"
+]
+},
+{
+"concept": "Source memory",
+"count": 1,
+"aliases": [
+"source memory",
+"recognition memory",
+"item recognition",
+"source monitoring"
+],
+"sampleTopics": [
+"Recognizing an item and remembering its source are separate outcomes"
+]
+},
+{
+"concept": "Attentional blink",
+"count": 1,
+"aliases": [
+"attentional blink",
+"rsvp blink",
+"attention blink",
+"ab"
+],
+"sampleTopics": [
+"The attentional blink can impair the second rapid target without changing its optics"
+]
+},
+{
+"concept": "Offset analgesia (pain)",
+"count": 1,
+"aliases": [
+"offset analgesia",
+"pain temporal contrast",
+"endogenous analgesia",
+"step-down pain"
+],
+"sampleTopics": [
+"Offset analgesia reflects temporal contrast in pain perception"
+]
+},
+{
+"concept": "Prolactin (PRL)",
+"count": 1,
+"aliases": [
+"prolactin",
+"prl",
+"lactation",
+"lactogenic hormone"
+],
+"sampleTopics": [
+"Prolactin uses a STAT5-linked transcriptional pathway in mammary epithelium"
+]
+},
+{
+"concept": "FGF21 (fasting hormone)",
+"count": 1,
+"aliases": [
+"fgf21",
+"fgf-21",
+"ppar alpha",
+"fasting hormone"
+],
+"sampleTopics": [
+"A hepatic fasting sensor can induce a circulating FGF21 signal"
+]
+},
+{
+"concept": "Red cell indices (MCH, MCHC)",
+"count": 1,
+"aliases": [
+"mch",
+"mchc",
+"mcv",
+"red cell indices"
+],
+"sampleTopics": [
+"MCH and MCHC use different denominators"
+]
+},
+{
+"concept": "Immature platelet fraction (IPF)",
+"count": 1,
+"aliases": [
+"ipf",
+"immature platelets",
+"reticulated platelets",
+"platelet production"
+],
+"sampleTopics": [
+"Immature platelet percentage and absolute immature count can move in different directions"
+]
+},
+{
+"concept": "Red cell survival studies",
+"count": 1,
+"aliases": [
+"red cell survival",
+"cr-51 labelling",
+"rbc survival",
+"tracer labelling"
+],
+"sampleTopics": [
+"The amount of a red-cell tracer label can itself affect apparent survival"
+]
+},
+{
+"concept": "Splenic red cell filtration",
+"count": 1,
+"aliases": [
+"splenic filtration",
+"splenic slits",
+"red cell pitting",
+"spleen red cells"
+],
+"sampleTopics": [
+"Splenic transit can select against red cells with low excess surface area"
+]
+},
+{
+"concept": "Erythrocyte ATP release",
+"count": 1,
+"aliases": [
+"red cell atp",
+"erythrocyte atp",
+"atp release",
+"rbc atp"
+],
+"sampleTopics": [
+"Extracellular ATP can be confounded by red-cell rupture"
+]
+},
+{
+"concept": "Immune complex clearance (CR1)",
+"count": 1,
+"aliases": [
+"cr1",
+"cd35",
+"red cell immune clearance",
+"complement receptor 1"
+],
+"sampleTopics": [
+"Red-cell complement receptors can carry immune complexes for clearance"
+]
+},
+{
+"concept": "Pseudothrombocytopenia (EDTA)",
+"count": 1,
+"aliases": [
+"pseudothrombocytopenia",
+"edta clumping",
+"platelet clumping",
+"fake thrombocytopenia"
+],
+"sampleTopics": [
+"In-tube platelet clumping can cause a falsely low automated platelet count"
+]
+},
+{
+"concept": "Platelet function testing (PFA)",
+"count": 1,
+"aliases": [
+"pfa",
+"platelet function analyze",
+"closure time",
+"platelet function"
+],
+"sampleTopics": [
+"Flow-based platelet closure time is influenced by whole-blood conditions"
+]
+},
+{
+"concept": "Thrombin generation (ETP)",
+"count": 1,
+"aliases": [
+"thrombin generation",
+"endogenous thrombin poten",
+"etp",
+"thrombin peak"
+],
+"sampleTopics": [
+"Thrombin peak and endogenous thrombin potential are different measurements"
+]
+},
+{
+"concept": "Viscoelastic clot testing (TEG)",
+"count": 1,
+"aliases": [
+"teg",
+"rotem",
+"viscoelastic testing",
+"clot strength"
+],
+"sampleTopics": [
+"Viscoelastic clot assays separate onset of clotting from maximal mechanical strength"
+]
+},
+{
+"concept": "Pseudohyperkalaemia (serum)",
+"count": 1,
+"aliases": [
+"pseudohyperkalaemia",
+"serum potassium",
+"plasma potassium",
+"clotting potassium"
+],
+"sampleTopics": [
+"Clot formation in a tube can raise serum potassium relative to plasma"
+]
+},
+{
+"concept": "Protein C and S pathway",
+"count": 1,
+"aliases": [
+"protein s",
+"activated protein c",
+"apc",
+"factor va"
+],
+"sampleTopics": [
+"Protein S can enhance the action of activated protein C"
+]
+},
+{
+"concept": "Erythrocyte shape and deformability",
+"count": 1,
+"aliases": [
+"red cell shape",
+"rbc deformability",
+"polygonal erythrocytes",
+"erythrocyte deformability"
+],
+"sampleTopics": [
+"Mechanical clot compaction can reshape entrapped erythrocytes without cell lysis"
+]
+},
+{
+"concept": "Fibrin network formation",
+"count": 1,
+"aliases": [
+"fibrin",
+"fibrinogen",
+"fibrin clot",
+"thrombin fibrin"
+],
+"sampleTopics": [
+"Fibrin architecture depends on the local rate of coagulation as well as fibrinogen supply"
+]
+},
+{
+"concept": "Reticulocyte count",
+"count": 1,
+"aliases": [
+"reticulocyte",
+"retic count",
+"reticulocytosis",
+"immature rbc"
+],
+"sampleTopics": [
+"An immature reticulocyte signal can precede broader red-cell recovery"
+]
+},
+{
+"concept": "Mucosal IgA transport (pIgR)",
+"count": 1,
+"aliases": [
+"pigr",
+"dimeric iga",
+"secretory iga",
+"transcytosis"
+],
+"sampleTopics": [
+"Polymeric immunoglobulin receptor transports dimeric IgA across epithelium"
+]
+},
+{
+"concept": "Wideband acoustic immittance",
+"count": 1,
+"aliases": [
+"wideband tympanometry",
+"absorbance",
+"wai",
+"acoustic reflectance"
+],
+"sampleTopics": [
+"Wideband acoustic power balance"
+]
+},
+{
+"concept": "Speech audiometry (SRT, WRS)",
+"count": 1,
+"aliases": [
+"srt",
+"speech audiometry",
+"word recognition",
+"speech discrimination"
+],
+"sampleTopics": [
+"Speech threshold versus suprathreshold word recognition"
+]
+},
+{
+"concept": "Auditory brainstem response (ABR)",
+"count": 1,
+"aliases": [
+"abr",
+"bera",
+"wave v",
+"interpeak latency"
+],
+"sampleTopics": [
+"ABR interpeak versus absolute latency"
+]
+},
+{
+"concept": "Loudness recruitment",
+"count": 1,
+"aliases": [
+"recruitment",
+"sensorineural loss",
+"loudness growth",
+"hearing loss"
+],
+"sampleTopics": [
+"Loudness recruitment versus a simple conductive level offset"
+]
+},
+{
+"concept": "Binaural masking release (BMLD)",
+"count": 1,
+"aliases": [
+"bmld",
+"binaural masking",
+"interaural phase",
+"binaural release"
+],
+"sampleTopics": [
+"Binaural release from auditory masking"
+]
+},
+{
+"concept": "Airway heat and humidity exchange",
+"count": 1,
+"aliases": [
+"airway conditioning",
+"air conditioning",
+"heat exchange airway",
+"bronchial warming"
+],
+"sampleTopics": [
+"Lower-airway air conditioning during high ventilation"
+]
+},
+{
+"concept": "Core body temperature measurement",
+"count": 1,
+"aliases": [
+"core temperature",
+"esophageal temperature",
+"rectal temperature",
+"deep body temperature"
+],
+"sampleTopics": [
+"Site-specific response times for deep-body temperature"
+]
+}
+],
+"existing": [
+"PHY-accommodation-reflex | Accommodation reflex",
+"PHY-acid-base-disorders | Acid-base disorders",
+"PHY-catecholamines | Adrenal medulla catecholamines",
+"PHY-aerospace | Aerospace physiology",
+"PHY-ageing | Ageing physiology",
+"PHY-alveolar-gas-equation | Alveolar gas equation",
+"PHY-alveolar-ventilation | Alveolar ventilation and dead space",
+"PHY-appetite-hormones | Appetite hormones (ghrelin, leptin)",
+"PHY-arterial-compliance | Arterial compliance and pulse",
+"PHY-auditory-pathway | Auditory pathway and middle ear",
+"PHY-autonomic-nervous-system | Autonomic nervous system",
+"PHY-basal-ganglia | Basal ganglia pathways",
+"PHY-bile-fat-digestion | Bile salts and fat digestion",
+"PHY-blood-pressure-resistance | Blood pressure, flow and resistance",
+"PHY-blood-brain-barrier-csf | Blood-brain barrier and CSF",
+"PHY-body-fluid-compartments | Body fluid compartments",
+"PHY-calcium-phosphate | Calcium and phosphate homeostasis",
+"PHY-co2-transport | Carbon dioxide transport",
+"PHY-cardiac-action-potential | Cardiac action potential",
+"PHY-cardiac-conduction | Cardiac conduction and pacemaker",
+"PHY-cardiac-cycle | Cardiac cycle and JVP",
+"PHY-cardiac-output | Cardiac output and venous return",
+"PHY-cardiovascular-reflexes | Cardiovascular reflexes",
+"PHY-cell-junctions | Cell junctions",
+"PHY-synapse | Chemical synapse transmission",
+"PHY-circadian-melatonin | Circadian rhythm and melatonin",
+"PHY-cochlea | Cochlea: transduction and tonotopy",
+"PHY-respiratory-control | Control of breathing",
+"PHY-cortical-areas | Cortical areas and syndromes",
+"PHY-cortisol-androgens | Cortisol and adrenal androgens",
+"PHY-countercurrent | Countercurrent multiplier",
+"PHY-diving-hyperbaric | Diving and hyperbaric physiology",
+"PHY-double-bohr-effect | Double Bohr effect (placenta)",
+"PHY-electromyography | Electromyography and muscle disease",
+"PHY-energy-metabolism | Energy expenditure and metabolism",
+"PHY-enteric-reflexes | Enteric nervous system reflexes",
+"PHY-erection-ejaculation | Erection and ejaculation",
+"PHY-exercise-physiology | Exercise physiology",
+"PHY-feedback-control | Feedback and feedforward control",
+"PHY-fetal-circulation | Fetal circulation shunts",
+"PHY-frank-starling | Frank-Starling law and contractility",
+"PHY-gas-diffusion | Gas diffusion and DLCO",
+"PHY-gastric-acid | Gastric acid secretion",
+"PHY-gastric-motility | Gastric motility and emptying",
+"PHY-glomerular-filtration | Glomerular filtration (GFR)",
+"PHY-glucagon | Glucagon and counter-regulation",
+"PHY-glycoprotein-hormones | Glycoprotein hormones and inhibin",
+"PHY-growth-hormone | Growth hormone",
+"PHY-haematopoiesis | Haematopoiesis and blood cells",
+"PHY-heart-sounds | Heart sounds: S2 and S4",
+"PHY-high-altitude | High altitude physiology",
+"PHY-hippocampus-ltp | Hippocampus, LTP and memory",
+"PHY-hypocalcaemia | Hypocalcaemia and tetany",
+"PHY-hypothalamus-pituitary | Hypothalamic nuclei and pituitary",
+"PHY-hypoxia-cyanosis | Hypoxia and cyanosis",
+"PHY-insulin-secretion | Insulin secretion",
+"PHY-intestinal-absorption | Intestinal absorption",
+"PHY-signalling | Intracellular signalling pathways",
+"PHY-laplace-law | Laplace law (wall stress)",
+"PHY-liver-blood-flow | Liver acinus and hepatic flow",
+"PHY-local-flow-control | Local blood flow control",
+"PHY-lung-volumes-compliance | Lung volumes and compliance",
+"PHY-male-hpg-axis | Male reproductive hormones",
+"PHY-membrane-trafficking | Membrane fluidity and trafficking",
+"PHY-membrane-transport | Membrane transport",
+"PHY-menstrual-cycle | Menstrual cycle",
+"PHY-micturition | Micturition and urinary outflow",
+"PHY-motor-units | Motor units and fibre types",
+"PHY-spindle-gto | Muscle spindle and Golgi tendon organ",
+"PHY-nerve-action-potential | Nerve action potential",
+"PHY-nerve-conduction | Nerve conduction and fibre types",
+"PHY-neuromuscular-junction | Neuromuscular junction",
+"PHY-oogenesis-fertilisation | Oogenesis and fertilisation",
+"PHY-ovarian-steroids | Ovarian steroid synthesis",
+"PHY-oxygen-content | Oxygen content and Hb derivatives",
+"PHY-oxygen-hb-dissociation | Oxygen–haemoglobin dissociation curve",
+"PHY-pain | Pain modulation",
+"PHY-pancreatic-duodenal | Pancreatic and duodenal secretion",
+"PHY-potassium-homeostasis | Potassium homeostasis",
+"PHY-proximal-tubule | Proximal tubule transport",
+"PHY-pulmonary-circulation | Pulmonary circulation",
+"PHY-pulmonary-surfactant | Pulmonary surfactant",
+"PHY-regional-circulation | Regional circulation",
+"PHY-renal-acid-base | Renal acid-base handling",
+"PHY-renal-autoregulation | Renal autoregulation and TGF",
+"PHY-renal-clearance | Renal clearance",
+"PHY-raas | Renin–angiotensin–aldosterone system",
+"PHY-membrane-potential | Resting membrane potential",
+"PHY-retinal-phototransduction | Retinal phototransduction",
+"PHY-shock-tamponade | Shock and cardiac tamponade",
+"PHY-skeletal-muscle-contraction | Skeletal muscle contraction",
+"PHY-sleep | Sleep physiology",
+"PHY-small-bowel-motility | Small bowel motility (MMC)",
+"PHY-smooth-muscle | Smooth muscle contraction",
+"PHY-somatosensory | Somatosensory pathways",
+"PHY-spermatogenesis | Spermatogenesis and sperm function",
+"PHY-spinal-reflexes | Spinal reflexes",
+"PHY-spirometry | Spirometry and airway mechanics",
+"PHY-starling-forces | Starling forces",
+"PHY-swallowing-saliva | Swallowing, saliva and achalasia",
+"PHY-taste-smell | Taste and smell",
+"PHY-thermoregulation | Thermoregulation",
+"PHY-thick-ascending-limb | Thick ascending limb (NKCC2)",
+"PHY-thyroid-hormones | Thyroid hormones",
+"PHY-tonicity-osmolality | Tonicity and osmolality",
+"PHY-vq-mismatch-shunt | V/Q mismatch and shunt",
+"PHY-vasopressin | Vasopressin (ADH)",
+"PHY-vestibular | Vestibular system"
+]
+}

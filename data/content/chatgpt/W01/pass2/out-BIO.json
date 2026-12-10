@@ -1,0 +1,1259 @@
+{
+  "subject": "Biochemistry",
+  "concepts": [
+    {
+      "conceptId": "BIO-protein-trafficking-er",
+      "title": "Protein folding, ER and trafficking",
+      "aliases": [
+        "er trafficking",
+        "upr",
+        "vesicular transport",
+        "protein folding"
+      ],
+      "mergedFrom": [
+        "Vesicular protein trafficking",
+        "Mitochondrial protein import",
+        "Unfolded protein response (UPR)",
+        "ER protein targeting",
+        "KDEL retrieval signal",
+        "Signal recognition particle (SRP)",
+        "Protein denaturation",
+        "Asialoglycoprotein receptor (ASGPR)",
+        "ESCRT (endosomal sorting)",
+        "Protein disulfide isomerase (PDI)",
+        "Integrated stress response (ATF4)",
+        "Protein folding helpers (PPIase)",
+        "ER protein folding",
+        "ER membrane dynamics",
+        "Nuclear transport"
+      ]
+    },
+    {
+      "conceptId": "BIO-autophagy-lysosomes",
+      "title": "Autophagy and lysosomal disorders",
+      "aliases": [
+        "autophagy",
+        "mitophagy",
+        "lysosomal storage",
+        "mtorc1"
+      ],
+      "mergedFrom": [
+        "Aspartylglucosaminuria",
+        "Chaperone-mediated autophagy (CMA)",
+        "p62/SQSTM1 selective autophagy",
+        "Ferritinophagy (NCOA4)",
+        "Autophagic flux (LC3-II)",
+        "PINK1-Parkin mitophagy",
+        "TFEB (lysosomal biogenesis)",
+        "mTORC1 lysosomal recruitment",
+        "Lysosomal acidification (V-ATPase)",
+        "GM1 gangliosidosis (GLB1)",
+        "Galactosialidosis (PPCA)",
+        "Free sialic acid storage disease",
+        "Neuronal ceroid lipofuscinosis (NCL)"
+      ]
+    },
+    {
+      "conceptId": "BIO-glycobiology-glycosylation",
+      "title": "Glycosylation and sugar chemistry",
+      "aliases": [
+        "glycosylation",
+        "hexosamine",
+        "cdg",
+        "anomers"
+      ],
+      "mergedFrom": [
+        "Protein glycosylation and GPI",
+        "Hexosamine pathway (GFAT, UDP-GlcNAc)",
+        "Mannose metabolism (MPI, PMM2)",
+        "Sialic acid synthesis (GNE)",
+        "N-linked glycosylation",
+        "Epimers and stereoisomers",
+        "Mutarotation and anomers",
+        "Reducing and nonreducing sugars",
+        "O-GlcNAc modification",
+        "Congenital disorders of glycosylation",
+        "Lactose synthesis",
+        "GDP-fucose synthesis",
+        "UDP-glucuronate synthesis",
+        "O-glycosylation (core 1, Cosmc)",
+        "N-glycan fucosylation (FUT8)"
+      ]
+    },
+    {
+      "conceptId": "BIO-phospholipids-sphingolipids",
+      "title": "Phospholipid and sphingolipid metabolism",
+      "aliases": [
+        "phospholipids",
+        "sphingolipids",
+        "triacylglycerol",
+        "plasmalogens"
+      ],
+      "mergedFrom": [
+        "Phospholipid synthesis",
+        "Sphingolipid metabolism",
+        "Triacylglycerol synthesis",
+        "Glycosphingolipid synthesis",
+        "Fatty acid synthase (FAS)",
+        "Phosphatidylserine externalisation",
+        "Phosphatidylcholine synthesis",
+        "Sjogren-Larsson syndrome (SLS)",
+        "X-linked ichthyosis (STS)",
+        "Plasmalogens (vinyl ether lipids)",
+        "Bioactive lysophospholipids",
+        "Sphingosine-1-phosphate (S1P)",
+        "ATP8B1 (phospholipid flippase)"
+      ]
+    },
+    {
+      "conceptId": "BIO-eicosanoids-bioactive-lipids",
+      "title": "Eicosanoids and bioactive lipids",
+      "aliases": [
+        "prostaglandins",
+        "leukotrienes",
+        "eicosanoids",
+        "endocannabinoids"
+      ],
+      "mergedFrom": [
+        "Prostaglandin synthesis (COX, PGH2)",
+        "Eicosanoids and resolvins",
+        "Leukotriene synthesis (5-LO, LTA4)",
+        "Endocannabinoid metabolism",
+        "Phospholipase A2 and eicosanoids",
+        "Eicosanoids: COX vs 5-lipoxygenase",
+        "Epoxyeicosatrienoic acid (EET)",
+        "Isoprostanes (F2-isoprostanes)"
+      ]
+    },
+    {
+      "conceptId": "BIO-bioenergetics-mitochondria",
+      "title": "Bioenergetics and mitochondrial biology",
+      "aliases": [
+        "gibbs free energy",
+        "mitochondrial dynamics",
+        "ampk",
+        "iron-sulfur clusters"
+      ],
+      "mergedFrom": [
+        "Gibbs free energy and coupling",
+        "Mitochondrial fusion and fission",
+        "Mitochondrial calcium uniporter (MCU)",
+        "Magnesium–ATP complex",
+        "ETHE1 deficiency",
+        "Mitochondrial nucleoside salvage",
+        "Iron-sulfur cluster biogenesis",
+        "MICOS (cristae junctions)",
+        "TFAM (mtDNA packaging)",
+        "Monocarboxylate transporter (MCT)",
+        "ABCB7 (mitochondrial Fe-S export)",
+        "SERCA and sarcolipin",
+        "AMP-activated protein kinase (AMPK)",
+        "Monocarboxylate transporters (MCT)",
+        "Adenylate energy charge",
+        "GCN2 (amino-acid sensing)",
+        "Cysteine desulfurase (NFS1)"
+      ]
+    },
+    {
+      "conceptId": "BIO-amino-acid-disorders",
+      "title": "Amino acid metabolism and disorders",
+      "aliases": [
+        "hyperoxaluria",
+        "tyrosinaemia",
+        "glutaric aciduria",
+        "histidine metabolism"
+      ],
+      "mergedFrom": [
+        "Primary hyperoxaluria",
+        "Histidine metabolism",
+        "Proline metabolism",
+        "N-acetylaspartate (NAA) metabolism",
+        "Tyrosinaemia (types I and II)",
+        "Glutaric aciduria type I",
+        "Nonketotic hyperglycinaemia",
+        "Serine biosynthesis (PHGDH)",
+        "Glutaric aciduria",
+        "Protein quality assessment",
+        "System xc- (cystine-glutamate exchange)",
+        "Amino acid synthesis",
+        "Lysine catabolism"
+      ]
+    },
+    {
+      "conceptId": "BIO-neurotransmitter-biochemistry",
+      "title": "Neurotransmitter biochemistry",
+      "aliases": [
+        "acetylcholine",
+        "gaba",
+        "dopamine",
+        "histamine"
+      ],
+      "mergedFrom": [
+        "Acetylcholine synthesis and hydrolysis",
+        "GABA synthesis and shunt",
+        "Dopamine metabolism (MAO, COMT)",
+        "Histamine (histidine decarboxylase)",
+        "Glutamate transport and clearance",
+        "Nitric oxide synthase (NOS)",
+        "Histamine catabolism",
+        "Acetylcholine and choline uptake",
+        "Acetylcholinesterase (AChE) anchoring",
+        "Dibucaine number (pseudocholinesterase)",
+        "Melatonin hepatic metabolism",
+        "GAT1 (GABA transporter)"
+      ]
+    },
+    {
+      "conceptId": "BIO-cell-signalling-apoptosis",
+      "title": "Cell signalling and apoptosis",
+      "aliases": [
+        "gpcr",
+        "jak-stat",
+        "apoptosis",
+        "hif-alpha"
+      ],
+      "mergedFrom": [
+        "Intrinsic apoptosis (apoptosome)",
+        "GPCR desensitization (arrestin)",
+        "Nuclear receptors (steroid hormones)",
+        "Ras activation and Sos (GEF)",
+        "JAK-STAT signalling",
+        "IP3 and DAG second messengers",
+        "Nitric oxide and cGMP",
+        "TGF-beta and Smad signalling",
+        "HIF-alpha and VHL degradation",
+        "CREB (cAMP response element)",
+        "Cytokine receptor signaling",
+        "Apoptosis pathways",
+        "A-kinase anchoring proteins (AKAP)"
+      ]
+    },
+    {
+      "conceptId": "BIO-endocrine-biochemistry",
+      "title": "Endocrine and peptide biochemistry",
+      "aliases": [
+        "thyroid synthesis",
+        "glp-1",
+        "fgf23",
+        "metanephrines"
+      ],
+      "mergedFrom": [
+        "Glucagon-like peptide-1 (GLP-1)",
+        "ACE and ACE2 (angiotensin peptides)",
+        "Thyroid hormone synthesis (T4)",
+        "Metanephrines (pheochromocytoma)",
+        "Pseudohypoparathyroidism (PHP)",
+        "FGF23 and phosphate regulation",
+        "Thyroid iodide transport (NIS)",
+        "Peptide C-terminal amidation",
+        "Proopiomelanocortin (POMC)",
+        "MCT8 deficiency (Allan-Herndon-Dudley)",
+        "Iodotyrosine deiodinase (IYD)",
+        "Thyroid hormone synthesis (TPO)",
+        "Deiodinases (DIO1-3)",
+        "hCG (human chorionic gonadotropin)",
+        "Calcium-sensing receptor (CaSR)",
+        "Insulin receptor (tyrosine kinase)",
+        "Adiponectin (oligomer assembly)",
+        "FGF21 (beta-Klotho co-receptor)",
+        "PTH-related peptide (PTHrP)",
+        "Calcitonin gene (CALCA)",
+        "Atrial natriuretic peptide (ANP)",
+        "FGF23 (intact vs C-terminal)",
+        "Alpha-MSH (melanocortins)"
+      ]
+    },
+    {
+      "conceptId": "BIO-oxidative-stress-detox",
+      "title": "Oxidative stress and xenobiotic detox",
+      "aliases": [
+        "antioxidants",
+        "glutathione",
+        "cyp450",
+        "xenobiotics"
+      ],
+      "mergedFrom": [
+        "Xenobiotic and detox pathways",
+        "Antioxidant enzymes",
+        "Catalase and hydrogen peroxide",
+        "Glutathione synthesis (GSH)",
+        "Sulfation and PAPS",
+        "Respiratory burst (DHR assay)",
+        "Nrf2-Keap1 oxidative stress",
+        "Cytochrome P450 monooxygenase"
+      ]
+    },
+    {
+      "conceptId": "BIO-haemoglobin-rbc-biochemistry",
+      "title": "Haemoglobin and RBC biochemistry",
+      "aliases": [
+        "sickle cell",
+        "methaemoglobin",
+        "hba2",
+        "p50"
+      ],
+      "mergedFrom": [
+        "Sickle cell disease (HbS)",
+        "Methaemoglobin (MetHb)",
+        "Haptoglobin",
+        "Hemoglobin A2 (HbA2)",
+        "Hemoglobin variants and electrophoresis",
+        "Nitrite to nitric oxide reduction",
+        "Hemoglobin oxygen affinity (P50)",
+        "Holocytochrome c synthase (HCCS)",
+        "Methaemoglobinaemia (CYB5R3)",
+        "Carbonic anhydrase II deficiency",
+        "Alpha-haemoglobin stabilising protein",
+        "Congenital dyserythropoietic anaemia (CD",
+        "Nitric oxide and oxyhaemoglobin",
+        "HbS polymerisation (sickling)",
+        "Oxygen saturation (SO2)"
+      ]
+    },
+    {
+      "conceptId": "BIO-immunochemistry-complement",
+      "title": "Immunochemistry and complement",
+      "aliases": [
+        "mhc",
+        "complement",
+        "abo antigens",
+        "immunoglobulins"
+      ],
+      "mergedFrom": [
+        "ABO blood group antigens",
+        "Antigen presentation (MHC)",
+        "Duffy antigen (ACKR1)",
+        "Antibody avidity versus affinity",
+        "Secretory IgA (pIgR)",
+        "FcRn (IgG recycling)",
+        "IgG Fc glycosylation",
+        "Activation-induced cytidine deaminase (A",
+        "Terminal deoxynucleotidyl transferase (T",
+        "V(D)J recombination (RAG)",
+        "IgM and IgD co-expression",
+        "TCR signalling (ZAP-70)",
+        "NFAT and calcineurin signalling",
+        "Complement pathways (CH50/AH50)",
+        "C3 convertases (C4b2a, C3bBb)",
+        "C3b opsonins (iC3b, CR3)",
+        "MHC class I antigen presentation",
+        "Complement system",
+        "Cold agglutinins (spurious MCV)"
+      ]
+    },
+    {
+      "conceptId": "BIO-dna-damage-cancer-genetics",
+      "title": "DNA repair and cancer genomics",
+      "aliases": [
+        "dsb repair",
+        "cancer genomics",
+        "loh",
+        "fish"
+      ],
+      "mergedFrom": [
+        "Cancer genomics and LOH",
+        "Double-strand break repair",
+        "BRCA and PARP inhibition",
+        "Fanconi anaemia pathway",
+        "Myotonic dystrophy type 1 (DM1)",
+        "Spinal muscular atrophy (SMN)",
+        "Facioscapulohumeral dystrophy (DUX4)",
+        "DNA double-strand break response",
+        "Haplotype phasing (cis vs trans)",
+        "Break-apart FISH",
+        "Balanced translocation",
+        "TDP1 (topoisomerase I repair)",
+        "ATR-ATRIP checkpoint signalling",
+        "PNKP (DNA end processing)",
+        "End resection (MRN-CtIP)"
+      ]
+    },
+    {
+      "conceptId": "BIO-extracellular-matrix-amyloid",
+      "title": "Extracellular matrix and amyloid",
+      "aliases": [
+        "basement membrane",
+        "amyloidosis",
+        "fibronectin",
+        "laminin"
+      ],
+      "mergedFrom": [
+        "Basement membrane (laminin, nidogen)",
+        "Amyloid fibril structure",
+        "AA amyloidosis (SAA)",
+        "Transthyretin amyloidosis (ATTR)",
+        "Macular corneal dystrophy",
+        "Fibronectin (RGD, integrin)",
+        "Osteopontin (mineral nucleation)"
+      ]
+    },
+    {
+      "conceptId": "BIO-trace-elements-minerals",
+      "title": "Trace elements and mineral metabolism",
+      "aliases": [
+        "copper",
+        "wilson disease",
+        "manganese",
+        "ionised calcium"
+      ],
+      "mergedFrom": [
+        "Manganese metabolism",
+        "Wilson disease (ATP7B)",
+        "Ionized calcium and pH",
+        "Refeeding hypophosphataemia",
+        "Ceruloplasmin (copper transport)",
+        "Blood lead level",
+        "Ceruloplasmin and copper"
+      ]
+    },
+    {
+      "conceptId": "BIO-gi-digestion-absorption",
+      "title": "GI digestion and faecal biomarkers",
+      "aliases": [
+        "pancreatic lipase",
+        "faecal elastase",
+        "calprotectin",
+        "steatorrhoea"
+      ],
+      "mergedFrom": [
+        "Amylase isoenzymes",
+        "Pepsinogen and gastric digestion",
+        "Pancreatic lipase and colipase",
+        "Mixed micelles and fat absorption",
+        "Starch digestion (alpha-amylase)",
+        "Faecal elastase-1 test",
+        "Lipase assay (activity vs mass)",
+        "Faecal calprotectin (S100A8/A9)",
+        "Faecal occult blood (globin/heme)",
+        "Fat absorption and steatorrhoea",
+        "Protein-losing enteropathy (faecal AAT)"
+      ]
+    },
+    {
+      "conceptId": "BIO-glycaemic-markers",
+      "title": "Glycaemic monitoring and HbA1c",
+      "aliases": [
+        "hba1c",
+        "fructosamine",
+        "glucose meter",
+        "1,5-ag"
+      ],
+      "mergedFrom": [
+        "HbA1c (glycated haemoglobin)",
+        "Fructosamine (glycated serum protein)",
+        "Glucose meter interference",
+        "HbA1c and red cell lifespan",
+        "Preanalytical glucose loss",
+        "Protein glycation (fructosamine)",
+        "1,5-anhydroglucitol (1,5-AG)"
+      ]
+    },
+    {
+      "conceptId": "BIO-acid-base-electrolytes",
+      "title": "Acid-base and electrolyte biochemistry",
+      "aliases": [
+        "anion gap",
+        "osmolal gap",
+        "pseudohyponatraemia",
+        "d-lactate"
+      ],
+      "mergedFrom": [
+        "Osmolal gap",
+        "Pseudohyponatraemia (lipaemia)",
+        "Henderson-Hasselbalch equation",
+        "Pseudohyperkalaemia (haemolysis)",
+        "Anion gap and albumin correction",
+        "Normal anion gap acidosis (NAGMA)",
+        "Lactate assay interference",
+        "EDTA contamination of samples",
+        "Total CO2 (bicarbonate) measurement",
+        "Phosphate measurement interference",
+        "Hyperglycaemic hyponatraemia",
+        "D-lactate (D-lactic acidosis)",
+        "Anion gap"
+      ]
+    },
+    {
+      "conceptId": "BIO-renal-urinary-biochemistry",
+      "title": "Renal function and urine biochemistry",
+      "aliases": [
+        "creatinine",
+        "cystatin c",
+        "bun",
+        "urine dipstick"
+      ],
+      "mergedFrom": [
+        "Blood urea nitrogen (BUN)",
+        "Urine dipstick (blood, protein)",
+        "Cystatin C",
+        "Creatinine assay interference (Jaffe)",
+        "Creatinine clearance and GFR",
+        "Albumin-to-creatinine ratio (ACR)",
+        "Serum creatinine and eGFR",
+        "Urinary tubular protein markers",
+        "Urine specific gravity",
+        "Fractional excretion (FE) indices",
+        "Creatinine as a GFR marker",
+        "Timed urine collection (24-h)",
+        "Enzymatic creatinine assay",
+        "Uromodulin (Tamm-Horsfall protein)",
+        "Calcium oxalate stones and citrate"
+      ]
+    },
+    {
+      "conceptId": "BIO-plasma-proteins-electrophoresis",
+      "title": "Plasma proteins and electrophoresis",
+      "aliases": [
+        "spep",
+        "albumin",
+        "oligoclonal bands",
+        "aat deficiency"
+      ],
+      "mergedFrom": [
+        "Alpha-1 antitrypsin deficiency",
+        "Serum protein electrophoresis (SPEP)",
+        "Monoclonal vs polyclonal gammopathy",
+        "Serum free light chains",
+        "C-reactive protein (CRP)",
+        "Capillary electrophoresis",
+        "CSF IgG index",
+        "Albumin Cys34 (mixed disulfide)",
+        "Serum albumin (dye binding)",
+        "Alpha-1 acid glycoprotein (AAG)",
+        "Oligoclonal bands (CSF IgG)",
+        "Beta-2 transferrin (CSF leak)",
+        "Biuret reaction (total protein)"
+      ]
+    },
+    {
+      "conceptId": "BIO-clinical-biomarkers",
+      "title": "Cardiac, bone and tumour biomarkers",
+      "aliases": [
+        "troponin",
+        "nt-probnp",
+        "alp",
+        "psa"
+      ],
+      "mergedFrom": [
+        "Alkaline phosphatase (ALP) sources",
+        "NT-proBNP and BNP assays",
+        "Serum tryptase (TPSAB1)",
+        "Alpha-fetoprotein (AFP)",
+        "Prostate-specific antigen (PSA)",
+        "CA 19-9 tumour marker",
+        "Copeptin (vasopressin surrogate)",
+        "CK-MB (creatine kinase isoenzymes)",
+        "Cardiac troponin (hs-cTn)",
+        "Tissue-nonspecific alkaline phosphatase"
+      ]
+    },
+    {
+      "conceptId": "BIO-immunoassay-interferences",
+      "title": "Immunoassay and analytical interference",
+      "aliases": [
+        "hook effect",
+        "biotin interference",
+        "heterophile",
+        "macroprolactin"
+      ],
+      "mergedFrom": [
+        "Hook effect (prozone)",
+        "Biotin assay interference",
+        "Heterophile antibody interference",
+        "Macroenzyme (macro-AST)",
+        "PTH immunoassay (fragment specificity)",
+        "Thyroglobulin antibody interference",
+        "Free thyroxine (free T4) measurement",
+        "Macroprolactinaemia",
+        "IGF-I (binding protein interference)",
+        "Proinsulin immunoassay",
+        "Cortisol and cortisone (assays)",
+        "Corticosteroid-binding globulin (CBG)",
+        "Triglyceride assay (free glycerol)"
+      ]
+    },
+    {
+      "conceptId": "BIO-analytical-biochemistry",
+      "title": "Chromatography, spectrometry and QC",
+      "aliases": [
+        "chromatography",
+        "mass spectrometry",
+        "beer-lambert",
+        "quality control"
+      ],
+      "mergedFrom": [
+        "Chromatography principles",
+        "Limits of blank, detection, quantitation",
+        "Method comparison and bias",
+        "Peptide mass spectrometry (y ions)",
+        "Isoelectric focusing",
+        "Disulfide bonds",
+        "Size-exclusion chromatography",
+        "Beer-Lambert law",
+        "Isotope dilution mass spectrometry",
+        "Standard addition method",
+        "Mass spectrometry identity confirmation",
+        "Co-immunoprecipitation",
+        "Calibrators and quality control",
+        "Coefficient of variation (CV)",
+        "Stray light in spectrophotometry",
+        "Diagnostic sensitivity and specificity",
+        "Reference intervals",
+        "Reference change value (RCV)",
+        "External quality assessment (EQA)",
+        "Coulometric titration",
+        "Protein salting out",
+        "Dialysis (solute diffusion)",
+        "Circular dichroism (CD) spectroscopy",
+        "Protein thermal stability (Tm)",
+        "FRET (fluorescence energy transfer)",
+        "Nucleic acid quantification (A260)",
+        "Commutability (reference materials)",
+        "Sample carryover (analyser)",
+        "RNA-seq normalisation",
+        "Single-cell doublets",
+        "Density gradient centrifugation",
+        "Light scattering (SEC-MALS)",
+        "A280 protein absorbance",
+        "Bradford protein assay",
+        "BCA protein assay",
+        "Fluorescence quenching (inner filter)",
+        "Isotope-labelled quantitative proteomics",
+        "FRAP (mobile fraction)",
+        "Ouchterlony double diffusion",
+        "Nephelometry and turbidimetry"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Pyruvate kinase regulation",
+      "conceptId": "BIO-glycolysis-regulation"
+    },
+    {
+      "concept": "Lactate and NAD+ regeneration",
+      "conceptId": "BIO-glycolysis-regulation"
+    },
+    {
+      "concept": "Glycolysis net ATP yield",
+      "conceptId": "BIO-glycolysis-regulation"
+    },
+    {
+      "concept": "Omega oxidation of fatty acids",
+      "conceptId": "BIO-beta-oxidation"
+    },
+    {
+      "concept": "Electron transfer flavoprotein (ETF)",
+      "conceptId": "BIO-beta-oxidation"
+    },
+    {
+      "concept": "Peroxisomal beta-oxidation",
+      "conceptId": "BIO-beta-oxidation"
+    },
+    {
+      "concept": "Peroxisomal beta-oxidation (ACOX1)",
+      "conceptId": "BIO-beta-oxidation"
+    },
+    {
+      "concept": "Cerebrotendinous xanthomatosis (CTX)",
+      "conceptId": "BIO-bile-acids"
+    },
+    {
+      "concept": "Bile salt conjugates (taurine, glycine)",
+      "conceptId": "BIO-bile-acids"
+    },
+    {
+      "concept": "Bilirubin measurement (interference)",
+      "conceptId": "BIO-bilirubin"
+    },
+    {
+      "concept": "Mevalonate kinase deficiency",
+      "conceptId": "BIO-cholesterol-biosynthesis"
+    },
+    {
+      "concept": "Smith-Lemli-Opitz syndrome",
+      "conceptId": "BIO-cholesterol-biosynthesis"
+    },
+    {
+      "concept": "Oxysterols (24S-hydroxycholesterol)",
+      "conceptId": "BIO-cholesterol-biosynthesis"
+    },
+    {
+      "concept": "Protein prenylation (farnesylation)",
+      "conceptId": "BIO-cholesterol-biosynthesis"
+    },
+    {
+      "concept": "Alport syndrome",
+      "conceptId": "BIO-collagen-elastin"
+    },
+    {
+      "concept": "P1NP (procollagen I propeptide)",
+      "conceptId": "BIO-collagen-elastin"
+    },
+    {
+      "concept": "DNA ligase (nick sealing)",
+      "conceptId": "BIO-dna-replication"
+    },
+    {
+      "concept": "RNase H2 (ribonucleotide excision)",
+      "conceptId": "BIO-dna-replication"
+    },
+    {
+      "concept": "DNA topoisomerase II",
+      "conceptId": "BIO-dna-replication"
+    },
+    {
+      "concept": "Origin licensing (MCM loading)",
+      "conceptId": "BIO-dna-replication"
+    },
+    {
+      "concept": "G-quadruplex DNA",
+      "conceptId": "BIO-dna-replication"
+    },
+    {
+      "concept": "Purine nucleoside phosphorylase (PNP)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "APRT deficiency (2,8-DHA stones)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "CD73 (ecto-5-nucleotidase)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "AMP deaminase (AMPD1)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "Adenylate kinase (myokinase)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "Adenylosuccinate lyase (ADSL)",
+      "conceptId": "BIO-de-novo-purine"
+    },
+    {
+      "concept": "Adenosine deaminase (ADA) excess",
+      "conceptId": "BIO-ada-deficiency"
+    },
+    {
+      "concept": "NADH shuttles (MAS and G3P)",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "IF1 (ATP synthase inhibitor)",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "Coenzyme Q (ubiquinone) synthesis",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "TMEM70 (ATP synthase assembly)",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "NADH shuttles (malate-aspartate, G3P)",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "P/O ratio (ATP per oxygen)",
+      "conceptId": "BIO-electron-transport-chain"
+    },
+    {
+      "concept": "Cooperative binding (Hill coefficient)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Chymotrypsin (serine protease)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Kinetic isotope effect",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Enzyme activity units (U, katal)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Ligand binding (Kd and occupancy)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Peptide bond hydrolysis (proteases)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Coupled enzyme assays (reporter)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Enzyme pH-activity (bell curve)",
+      "conceptId": "BIO-enzyme-kinetics"
+    },
+    {
+      "concept": "Centromere identity (CENP-A)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "Rett syndrome (MeCP2)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "5-methylcytosine oxidation (TET)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "5-hydroxymethylcytosine (5hmC)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "ATAC-seq (chromatin accessibility)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "Chromatin immunoprecipitation (ChIP)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "FACT complex (histone chaperone)",
+      "conceptId": "BIO-epigenetics"
+    },
+    {
+      "concept": "Stearoyl-CoA desaturase (SCD1)",
+      "conceptId": "BIO-essential-fatty-acids"
+    },
+    {
+      "concept": "Cis and trans fatty acids",
+      "conceptId": "BIO-essential-fatty-acids"
+    },
+    {
+      "concept": "One-carbon metabolism (SHMT)",
+      "conceptId": "BIO-folate-deficiency"
+    },
+    {
+      "concept": "Dihydrofolate reductase (DHFR)",
+      "conceptId": "BIO-folate-deficiency"
+    },
+    {
+      "concept": "Folate polyglutamylation (FPGS)",
+      "conceptId": "BIO-folate-deficiency"
+    },
+    {
+      "concept": "One-carbon metabolism",
+      "conceptId": "BIO-folate-deficiency"
+    },
+    {
+      "concept": "Malic enzyme (NADPH)",
+      "conceptId": "BIO-g6pd"
+    },
+    {
+      "concept": "Hexose-6-phosphate dehydrogenase (H6PD)",
+      "conceptId": "BIO-g6pd"
+    },
+    {
+      "concept": "NAD kinase (NADP+ synthesis)",
+      "conceptId": "BIO-g6pd"
+    },
+    {
+      "concept": "Glyceroneogenesis",
+      "conceptId": "BIO-gluconeogenesis"
+    },
+    {
+      "concept": "Phosphoglucomutase 1 (PGM1)",
+      "conceptId": "BIO-gluconeogenesis"
+    },
+    {
+      "concept": "Andersen disease (GSD IV)",
+      "conceptId": "BIO-glycogen-metabolism"
+    },
+    {
+      "concept": "SR-BI (scavenger receptor B1)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "ABCG1 (cholesterol efflux)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "Endothelial lipase (EL)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "Hepatic lipase (HL)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "PLTP (phospholipid transfer protein)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "Paraoxonase 1 (PON1)",
+      "conceptId": "BIO-hdl-metabolism"
+    },
+    {
+      "concept": "Variegate porphyria (VP)",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Erythrocyte protoporphyrin (FEP/ZPP)",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Heme scavenging (hemopexin)",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Heme-regulated inhibitor (HRI)",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Heme transport and recycling",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Methemalbumin",
+      "conceptId": "BIO-heme-biosynthesis"
+    },
+    {
+      "concept": "Transferrin receptor recycling",
+      "conceptId": "BIO-hepcidin"
+    },
+    {
+      "concept": "Soluble transferrin receptor (sTfR)",
+      "conceptId": "BIO-hepcidin"
+    },
+    {
+      "concept": "Ferritin (iron storage)",
+      "conceptId": "BIO-hepcidin"
+    },
+    {
+      "concept": "Perls stain (iron)",
+      "conceptId": "BIO-hepcidin"
+    },
+    {
+      "concept": "Transferrin iron uptake (STEAP3)",
+      "conceptId": "BIO-hepcidin"
+    },
+    {
+      "concept": "Lipid droplet structure",
+      "conceptId": "BIO-hormone-sensitive-lipase"
+    },
+    {
+      "concept": "Perilipin-1 (lipid droplet)",
+      "conceptId": "BIO-hormone-sensitive-lipase"
+    },
+    {
+      "concept": "PCSK9 and LDL receptor (LDLR)",
+      "conceptId": "BIO-hyperlipoproteinaemia"
+    },
+    {
+      "concept": "Familial hypercholesterolaemia (FH)",
+      "conceptId": "BIO-hyperlipoproteinaemia"
+    },
+    {
+      "concept": "GPIHBP1 (LPL shuttle)",
+      "conceptId": "BIO-hyperlipoproteinaemia"
+    },
+    {
+      "concept": "LMF1 (lipase maturation factor)",
+      "conceptId": "BIO-hyperlipoproteinaemia"
+    },
+    {
+      "concept": "ANGPTL3",
+      "conceptId": "BIO-hyperlipoproteinaemia"
+    },
+    {
+      "concept": "3-Methylcrotonyl-CoA carboxylase",
+      "conceptId": "BIO-isovaleric-acidemia"
+    },
+    {
+      "concept": "3-Methylglutaconic aciduria",
+      "conceptId": "BIO-isovaleric-acidemia"
+    },
+    {
+      "concept": "HMG-CoA lyase deficiency",
+      "conceptId": "BIO-ketone-bodies"
+    },
+    {
+      "concept": "Mitochondrial thiolase deficiency",
+      "conceptId": "BIO-ketone-bodies"
+    },
+    {
+      "concept": "Lipoprotein X (LpX)",
+      "conceptId": "BIO-lipoproteins"
+    },
+    {
+      "concept": "ATOX1 (copper chaperone)",
+      "conceptId": "BIO-menkes"
+    },
+    {
+      "concept": "Taurine synthesis",
+      "conceptId": "BIO-methionine-cycle"
+    },
+    {
+      "concept": "Methionine sulfoxide reductase",
+      "conceptId": "BIO-methionine-cycle"
+    },
+    {
+      "concept": "Sulfite oxidase",
+      "conceptId": "BIO-molybdenum-cofactor"
+    },
+    {
+      "concept": "Glycosaminoglycan synthesis",
+      "conceptId": "BIO-mucopolysaccharidoses"
+    },
+    {
+      "concept": "Aggrecan (cartilage proteoglycan)",
+      "conceptId": "BIO-mucopolysaccharidoses"
+    },
+    {
+      "concept": "Hyaluronan (glycosaminoglycan)",
+      "conceptId": "BIO-mucopolysaccharidoses"
+    },
+    {
+      "concept": "Multiple sulfatase deficiency (MSD)",
+      "conceptId": "BIO-mucopolysaccharidoses"
+    },
+    {
+      "concept": "NAD+ metabolism",
+      "conceptId": "BIO-niacin"
+    },
+    {
+      "concept": "Tryptophan-kynurenine pathway",
+      "conceptId": "BIO-niacin"
+    },
+    {
+      "concept": "No-RT control (gDNA contamination)",
+      "conceptId": "BIO-pcr"
+    },
+    {
+      "concept": "Tetrahydrobiopterin (BH4) synthesis",
+      "conceptId": "BIO-pku"
+    },
+    {
+      "concept": "Ribonucleotide reductase (RNR)",
+      "conceptId": "BIO-pyrimidine"
+    },
+    {
+      "concept": "Thymidylate synthase (TS)",
+      "conceptId": "BIO-pyrimidine"
+    },
+    {
+      "concept": "MNGIE syndrome",
+      "conceptId": "BIO-pyrimidine"
+    },
+    {
+      "concept": "Pyrimidine 5' nucleotidase deficiency",
+      "conceptId": "BIO-pyrimidine"
+    },
+    {
+      "concept": "Glutamine anaplerosis",
+      "conceptId": "BIO-pyruvate-carboxylase"
+    },
+    {
+      "concept": "Mitochondrial pyruvate carrier (MPC)",
+      "conceptId": "BIO-pyruvate-carboxylase"
+    },
+    {
+      "concept": "Lipoic acid synthesis (LIAS)",
+      "conceptId": "BIO-pdc"
+    },
+    {
+      "concept": "Oncometabolites",
+      "conceptId": "BIO-tca-cycle"
+    },
+    {
+      "concept": "ATP citrate lyase (ACLY)",
+      "conceptId": "BIO-tca-cycle"
+    },
+    {
+      "concept": "D/L-2-hydroxyglutaric aciduria",
+      "conceptId": "BIO-tca-cycle"
+    },
+    {
+      "concept": "Acetyl-CoA thioester bond",
+      "conceptId": "BIO-tca-cycle"
+    },
+    {
+      "concept": "Acetate metabolism (ACSS2)",
+      "conceptId": "BIO-tca-cycle"
+    },
+    {
+      "concept": "Terminal restriction fragment (TRF)",
+      "conceptId": "BIO-telomerase"
+    },
+    {
+      "concept": "Glucogenic vs ketogenic amino acids",
+      "conceptId": "BIO-transamination"
+    },
+    {
+      "concept": "Glutamine synthetase and ammonia",
+      "conceptId": "BIO-transamination"
+    },
+    {
+      "concept": "Nitrogen balance",
+      "conceptId": "BIO-transamination"
+    },
+    {
+      "concept": "Amino acid oxidation",
+      "conceptId": "BIO-transamination"
+    },
+    {
+      "concept": "mRNA decay (decapping, CCR4-NOT)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "Nonsense-mediated decay (NMD)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "tRNA processing (RNase P, Z)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "Ribosomal RNA synthesis (47S)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "snoRNA-guided rRNA modification",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "RNA exosome (3' to 5' decay)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "RNA editing (ADAR, A-to-I)",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "N6-methyladenosine (m6A) in mRNA",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "RNA degradation and poly(A) selection",
+      "conceptId": "BIO-transcription"
+    },
+    {
+      "concept": "Mitochondrial tRNA modification",
+      "conceptId": "BIO-translation"
+    },
+    {
+      "concept": "Mitochondrial translation initiation",
+      "conceptId": "BIO-translation"
+    },
+    {
+      "concept": "ER-associated degradation (ERAD)",
+      "conceptId": "BIO-ubiquitin-proteasome"
+    },
+    {
+      "concept": "Plasma ammonia measurement",
+      "conceptId": "BIO-urea-cycle"
+    },
+    {
+      "concept": "Lysinuric protein intolerance (LPI)",
+      "conceptId": "BIO-urea-cycle"
+    },
+    {
+      "concept": "Vitamin D2 vs D3 (ergocalciferol)",
+      "conceptId": "BIO-vitamin-d"
+    },
+    {
+      "concept": "Carbonic anhydrase (zinc enzyme)",
+      "conceptId": "BIO-zinc-deficiency"
+    },
+    {
+      "concept": "Metallothionein (zinc-copper)",
+      "conceptId": "BIO-zinc-deficiency"
+    },
+    {
+      "concept": "MTF1 (zinc-responsive transcription)",
+      "conceptId": "BIO-zinc-deficiency"
+    },
+    {
+      "concept": "Direct reversal repair (ALKBH)",
+      "conceptId": "BIO-base-excision-repair"
+    },
+    {
+      "concept": "XRCC1 (single-strand break repair)",
+      "conceptId": "BIO-base-excision-repair"
+    },
+    {
+      "concept": "MUTYH and 8-oxoguanine repair",
+      "conceptId": "BIO-base-excision-repair"
+    },
+    {
+      "concept": "MTH1 (NUDT1) nucleotide pool",
+      "conceptId": "BIO-base-excision-repair"
+    },
+    {
+      "concept": "Nucleotide excision repair (NER)",
+      "conceptId": "BIO-xeroderma-pigmentosum"
+    },
+    {
+      "concept": "Phosphatidylethanol (PEth)",
+      "conceptId": "BIO-alcohol-hypoglycaemia"
+    },
+    {
+      "concept": "Ethanol metabolism (ADH, ALDH)",
+      "conceptId": "BIO-alcohol-hypoglycaemia"
+    },
+    {
+      "concept": "Enzymatic ethanol assay",
+      "conceptId": "BIO-alcohol-hypoglycaemia"
+    },
+    {
+      "concept": "Carbohydrate-deficient transferrin",
+      "conceptId": "BIO-alcohol-hypoglycaemia"
+    },
+    {
+      "concept": "Alcohol dehydrogenase (ADH1)",
+      "conceptId": "BIO-alcohol-hypoglycaemia"
+    },
+    {
+      "concept": "5-alpha reductase and DHT",
+      "conceptId": "BIO-steroidogenesis"
+    },
+    {
+      "concept": "Aromatase (CYP19A1)",
+      "conceptId": "BIO-steroidogenesis"
+    },
+    {
+      "concept": "Neurosteroids (allopregnanolone)",
+      "conceptId": "BIO-steroidogenesis"
+    },
+    {
+      "concept": "Aldosterone synthase (CYP11B2)",
+      "conceptId": "BIO-steroidogenesis"
+    },
+    {
+      "concept": "Cortisol 6-beta hydroxylase (CYP3A4)",
+      "conceptId": "BIO-steroidogenesis"
+    },
+    {
+      "concept": "SGLT2 and renal glucose transport",
+      "conceptId": "BIO-glut-transporters"
+    },
+    {
+      "concept": "Creatine synthesis",
+      "conceptId": "BIO-amino-acid-derivatives"
+    },
+    {
+      "concept": "Polyamine synthesis (ODC)",
+      "conceptId": "BIO-amino-acid-derivatives"
+    },
+    {
+      "concept": "Creatine synthesis and deficiency",
+      "conceptId": "BIO-amino-acid-derivatives"
+    },
+    {
+      "concept": "Creatine and phosphocreatine",
+      "conceptId": "BIO-amino-acid-derivatives"
+    }
+  ],
+  "wrongSubject": []
+}

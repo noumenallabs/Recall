@@ -1,0 +1,146 @@
+# Pediatrics: 145 concepts already in Recall (id | title | questions)
+PED-rheumatic-fever | Acute rheumatic fever (ARF) | 8
+PED-awd | Acute watery diarrhoea (AWD) | 8
+PED-adolescent-gynaecology-eating | Adolescent gynaecology and eating | 11
+PED-apgar-score | Apgar score | 3
+PED-apnoea-prematurity | Apnoea of prematurity (AOP) | 4
+PED-arpkd | ARPKD (autosomal recessive PKD) | 5
+PED-asthma | Asthma in children | 11
+PED-asd | Atrial septal defect (ASD) | 4
+PED-bartter | Bartter syndrome | 6
+PED-bre | Benign rolandic epilepsy (BRE) | 2
+PED-birth-scalp-injuries | Birth injuries of the scalp | 8
+PED-breastfeeding-contraindications | Breastfeeding contraindications | 16
+PED-breath-holding-spells | Breath-holding spells | 2
+PED-rsv-bronchiolitis | Bronchiolitis (RSV) | 4
+PED-bpd | Bronchopulmonary dysplasia (BPD) | 3
+PED-button-battery | Button battery ingestion | 1
+PED-cardiomyopathy-myocarditis | Cardiomyopathy and myocarditis | 7
+PED-cerebral-palsy | Cerebral palsy | 15
+PED-childhood-absence-epilepsy | Childhood absence epilepsy | 4
+PED-cns-malformations-craniosynostosis | Congenital CNS and cranial anomalies | 15
+PED-cdh | Congenital diaphragmatic hernia | 6
+PED-chd-structural | Congenital heart disease and Fontan | 23
+PED-cxr-signs-chd | Congenital heart disease: CXR signs | 1
+PED-congenital-hypothyroidism | Congenital hypothyroidism | 8
+PED-congenital-syphilis | Congenital syphilis | 3
+PED-congenital-torch | Congenital TORCH infections | 10
+PED-constitutional-growth-delay | Constitutional growth delay | 3
+PED-corrected-age | Corrected age (preterm infant) | 4
+PED-cows-milk | Cow's milk in infancy | 2
+PED-croup | Croup (laryngotracheobronchitis) | 4
+PED-dandy-walker | Dandy-Walker malformation | 2
+PED-developmental-milestones | Developmental milestones | 28
+PED-digeorge | DiGeorge syndrome (22q11.2) | 6
+PED-diphtheria | Diphtheria | 4
+PED-drta | Distal renal tubular acidosis (RTA) | 5
+PED-duodenal-atresia | Duodenal atresia | 4
+PED-ebstein | Ebstein anomaly | 2
+PED-edwards | Edwards syndrome (trisomy 18) | 1
+PED-erythema-infectiosum | Erythema infectiosum (fifth disease) | 4
+PED-failure-to-thrive | Failure to thrive (FTT) | 3
+PED-febrile-seizures | Febrile seizures | 5
+PED-foreign-body-aspiration | Foreign body aspiration | 2
+PED-gastroschisis | Gastroschisis | 3
+PED-genetic-dysmorphology | Genetic and dysmorphology syndromes | 22
+PED-growth-milestones | Growth milestones (infant) | 33
+PED-haemolytic-disease-newborn | Haemolytic disease of newborn | 4
+PED-hfmd | Hand, foot and mouth disease | 2
+PED-heart-failure-infants | Heart failure in infants | 2
+PED-hsp | Henoch-Schonlein purpura (HSP) | 5
+PED-hirschsprung | Hirschsprung disease | 4
+PED-hyperoxia-test | Hyperoxia test (cyanotic newborn) | 1
+PED-hlhs | Hypoplastic left heart syndrome (HLHS) | 2
+PED-hie | Hypoxic-ischaemic encephalopathy (HIE) | 5
+PED-inborn-errors-metabolism | Inborn errors of metabolism | 30
+PED-innocent-murmur | Innocent (Still) murmur | 3
+PED-ivh | Intraventricular haemorrhage (IVH) | 2
+PED-kawasaki | Kawasaki disease | 11
+PED-long-qt | Long QT syndrome | 3
+PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar) | 4
+PED-mas | Meconium aspiration syndrome (MAS) | 1
+PED-micronutrient-deficiencies | Micronutrient and vitamin deficiencies | 13
+PED-mis-c | MIS-C (multisystem inflammatory) | 2
+PED-mumps | Mumps | 2
+PED-nec | Necrotising enterocolitis (NEC) | 5
+PED-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS) | 1
+PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia | 1
+PED-neonatal-hypothermia | Neonatal hypothermia (KMC) | 5
+PED-neonatal-jaundice | Neonatal jaundice | 11
+PED-neonatal-polycythaemia | Neonatal polycythaemia | 2
+PED-neonatal-resuscitation | Neonatal resuscitation (NRP) | 22
+PED-neonatal-seizures | Neonatal seizures | 5
+PED-neonatal-sepsis | Neonatal sepsis and meningitis | 10
+PED-nephrotic-syndrome | Nephrotic syndrome in children | 9
+PED-neurodevelopmental-behaviour | Neurodevelopmental and behaviour | 22
+PED-nf1 | Neurofibromatosis type 1 (NF1) | 3
+PED-new-ballard-score | New Ballard score (gestational age) | 2
+PED-newborn-benign-skin | Newborn findings and dermatology | 30
+PED-nocturnal-enuresis | Nocturnal enuresis | 7
+PED-non-accidental-trauma | Non-accidental trauma (child abuse) | 1
+PED-noonan | Noonan syndrome | 3
+PED-nutritional-rickets | Nutritional rickets (vitamin D) | 12
+PED-oesophageal-atresia | Oesophageal atresia with TEF | 2
+PED-airway-pulmonary-disorders | Paediatric airway and chronic lung | 28
+PED-allergy-atopy-anaphylaxis | Paediatric allergy and anaphylaxis | 22
+PED-haemoglobinopathies-anaemia | Paediatric anaemias and sickle cell | 33
+PED-bleeding-platelet-disorders | Paediatric bleeding and platelets | 21
+PED-diabetes-dka | Paediatric diabetes and DKA | 17
+PED-endocrinology-dsd | Paediatric endocrinology and DSD | 25
+PED-epilepsy-neurology | Paediatric epilepsy and neuroimmunology | 18
+PED-gi-surgical-functional | Paediatric GI and surgical disorders | 32
+PED-paediatric-headache | Paediatric headache (red flags) | 13
+PED-hepatobiliary-disorders | Paediatric hepatobiliary disorders | 13
+PED-paediatric-hypertension | Paediatric hypertension (AAP) | 5
+PED-infectious-diseases | Paediatric infectious diseases | 26
+PED-nephrology-aki-urology | Paediatric nephrology and urology | 33
+PED-neuromuscular-disorders | Paediatric neuromuscular disorders | 18
+PED-paediatric-oncology | Paediatric oncology and leukaemias | 31
+PED-orthopaedics-skeletal | Paediatric orthopaedics and dysplasias | 55
+PED-rheumatology-autoinflammatory | Paediatric rheumatology and fevers | 24
+PED-critical-care-trauma | Paediatric shock, sepsis and trauma | 7
+PED-sleep-disorders | Paediatric sleep disorders | 15
+PED-patau | Patau syndrome (trisomy 13) | 3
+PED-pda | Patent ductus arteriosus (PDA) | 7
+PED-persistent-diarrhoea | Persistent diarrhoea | 5
+PED-truncus-arteriosus | Persistent truncus arteriosus | 2
+PED-pertussis | Pertussis (whooping cough) | 3
+PED-pneumonia-imnci | Pneumonia in children (IMNCI) | 5
+PED-psgn | Post-streptococcal GN (PSGN) | 4
+PED-puv | Posterior urethral valves (PUV) | 4
+PED-precocious-puberty | Precocious puberty | 3
+PED-immunodeficiency-hlh | Primary immunodeficiency and HLH | 9
+PED-primary-teeth | Primary teeth eruption | 23
+PED-primitive-reflexes | Primitive reflexes | 4
+PED-puberty-onset | Puberty onset (Tanner staging) | 11
+PED-pulmonary-sequestration | Pulmonary sequestration | 4
+PED-pyloric-stenosis | Pyloric stenosis | 5
+PED-rds | Respiratory distress syndrome (RDS) | 6
+PED-reye | Reye syndrome | 4
+PED-roseola | Roseola infantum (HHV-6) | 3
+PED-scarlet-fever | Scarlet fever | 3
+PED-scurvy | Scurvy (vitamin C deficiency) | 5
+PED-sam | Severe acute malnutrition (SAM) | 13
+PED-silverman-anderson-score | Silverman-Anderson score | 2
+PED-speech-language-hearing | Speech, language and hearing disorders | 21
+PED-sma | Spinal muscular atrophy (SMA) | 5
+PED-staph-pneumonia | Staphylococcal pneumonia | 1
+PED-sspe | Subacute sclerosing panencephalitis | 2
+PED-svt | Supraventricular tachycardia (SVT) | 12
+PED-tof | Tetralogy of Fallot | 8
+PED-tapvr | Total anomalous pulmonary return (TAPVR) | 4
+PED-ttn | Transient tachypnoea of newborn (TTN) | 2
+PED-tga | Transposition of great arteries (TGA) | 4
+PED-tricuspid-atresia | Tricuspid atresia | 2
+PED-turner | Turner syndrome (45,X) | 4
+PED-umbilical-granuloma | Umbilical granuloma | 2
+PED-umbilical-hernia | Umbilical hernia | 1
+PED-varicella | Varicella (chickenpox) | 4
+PED-vsd | Ventricular septal defect (VSD) | 5
+PED-vur | Vesicoureteric reflux (VUR) | 10
+PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia) | 2
+PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding | 5
+PED-west-syndrome | West syndrome (infantile spasms) | 6
+PED-williams | Williams syndrome | 4
+PED-wilms | Wilms tumour (nephroblastoma) | 8
+PED-xlh | X-linked hypophosphatemic rickets (XLH) | 2

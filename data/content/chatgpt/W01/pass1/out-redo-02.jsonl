@@ -1,125 +1,250 @@
-{"id":"W01-BI-067","subject":"Biochemistry","concept":"ATP citrate lyase (ACLY)","isNew":true,"aliases":["acly","atp citrate lyase","citrate lyase","cytosolic acetyl-coa","citrate export"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-068","subject":"Biochemistry","concept":"BIO-refsum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-069","subject":"Biochemistry","concept":"Omega oxidation of fatty acids","isNew":true,"aliases":["omega oxidation","omega-oxidation","dicarboxylic aciduria","microsomal oxidation","cyp4a"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-070","subject":"Biochemistry","concept":"Glucogenic vs ketogenic amino acids","isNew":true,"aliases":["ketogenic amino acid","glucogenic amino acid","glucogenic vs ketogenic","ketogenic","glucogenic"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-071","subject":"Biochemistry","concept":"BIO-bile-acids","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-072","subject":"Biochemistry","concept":"PCSK9 and LDL receptor (LDLR)","isNew":true,"aliases":["pcsk9","ldl receptor","ldlr","ldl receptor recycling","hypercholesterolemia"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-073","subject":"Biochemistry","concept":"BIO-epigenetics","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-074","subject":"Biochemistry","concept":"BIO-pyrimidine","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-075","subject":"Biochemistry","concept":"Ribonucleotide reductase (RNR)","isNew":true,"aliases":["rnr","ribonucleotide reductase","dntp synthesis","deoxyribonucleotide","hydroxyurea"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-076","subject":"Biochemistry","concept":"BIO-vitamin-a","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-077","subject":"Biochemistry","concept":"BIO-hartnup","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-078","subject":"Biochemistry","concept":"BIO-vitamin-b5","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-079","subject":"Biochemistry","concept":"BIO-vitamin-e","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-080","subject":"Biochemistry","concept":"BIO-selenium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-081","subject":"Biochemistry","concept":"Thymidylate synthase (TS)","isNew":true,"aliases":["thymidylate synthase","dump to dtmp","dtmp synthesis","5-fu target","methylene thf"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-082","subject":"Biochemistry","concept":"BIO-methionine-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-083","subject":"Biochemistry","concept":"BIO-ada-deficiency","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-084","subject":"Biochemistry","concept":"BIO-pyrimidine","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-085","subject":"Biochemistry","concept":"BIO-uric-acid","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-086","subject":"Biochemistry","concept":"BIO-rbc-glycolysis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-087","subject":"Biochemistry","concept":"Methaemoglobin (MetHb)","isNew":true,"aliases":["methemoglobin","methb","cytochrome b5","b5 reductase","ferric heme"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-089","subject":"Biochemistry","concept":"Sickle cell disease (HbS)","isNew":true,"aliases":["hbs","sickle cell","sickle hemoglobin","hemoglobin s","sickle cell anaemia"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-090","subject":"Biochemistry","concept":"Haptoglobin","isNew":true,"aliases":["haptoglobin","free hemoglobin","intravascular hemolysis","hp protein","hemoglobin binding"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-091","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-092","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-093","subject":"Biochemistry","concept":"Biotin assay interference","isNew":true,"aliases":["biotin interference","streptavidin biotin","biotin immunoassay","false tsh","false free t4"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-094","subject":"Biochemistry","concept":"Heterophile antibody interference","isNew":true,"aliases":["heterophile antibody","hama","false high hormone","heterophile ab","immunoassay artefact"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-095","subject":"Biochemistry","concept":"Pseudohyperkalaemia (haemolysis)","isNew":true,"aliases":["pseudohyperkalemia","haemolysed sample","hemolyzed potassium","false high potassium","spurious potassium"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-096","subject":"Biochemistry","concept":"Preanalytical glucose loss","isNew":true,"aliases":["glucose glycolysis","delayed glucose","fluoride tube","sample glycolysis","low glucose sample"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-097","subject":"Biochemistry","concept":"Macroenzyme (macro-AST)","isNew":true,"aliases":["macroenzyme","macro-ast","igg complex","enzyme immunoglobulin","persistent ast"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-098","subject":"Biochemistry","concept":"Monoclonal vs polyclonal gammopathy","isNew":true,"aliases":["mgus","monoclonal gammopathy","m-spike","paraprotein","polyclonal gammopathy"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-099","subject":"Biochemistry","concept":"Serum free light chains","isNew":true,"aliases":["free light chains","sflc","kappa lambda ratio","kappa-lambda","bence jones"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-100","subject":"Biochemistry","concept":"Creatinine assay interference (Jaffe)","isNew":true,"aliases":["jaffe reaction","jaffe method","alkaline picrate","creatinine interference","ketone creatinine"],"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-101","subject":"Biochemistry","concept":"Anion gap and albumin correction","isNew":true,"aliases":["anion gap","ag","albumin corrected gap","gap acidosis","unmeasured anions"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-102","subject":"Biochemistry","concept":"Normal anion gap acidosis (NAGMA)","isNew":true,"aliases":["nagma","hyperchloremic acidosis","non-gap acidosis","diarrhoeal acidosis","chloride rise"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-103","subject":"Biochemistry","concept":"Osmolal gap","isNew":true,"aliases":["osmolar gap","osmolality gap","calculated osmolality","serum osmolality","osmol gap"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-104","subject":"Biochemistry","concept":"Creatinine clearance and GFR","isNew":true,"aliases":["creatinine clearance","ccr","gfr estimation","inulin clearance","tubular secretion"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-105","subject":"Biochemistry","concept":"Albumin-to-creatinine ratio (ACR)","isNew":true,"aliases":["uacr","acr","microalbuminuria","albuminuria","urine albumin"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-106","subject":"Biochemistry","concept":"BIO-dna-replication","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-107","subject":"Biochemistry","concept":"BIO-dna-replication","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-108","subject":"Biochemistry","concept":"BIO-base-excision-repair","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-109","subject":"Biochemistry","concept":"Nucleotide excision repair (NER)","isNew":true,"aliases":["nucleotide excision","uv dimer repair","pyrimidine dimer","bulky dna lesion","cpd repair"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-110","subject":"Biochemistry","concept":"BIO-telomerase","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-111","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-112","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-113","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-114","subject":"Biochemistry","concept":"BIO-transcription","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-115","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":"Option necessarily reads a valine codon is an absolute phrasing giveaway"}
-{"id":"W01-BI-116","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-117","subject":"Biochemistry","concept":"BIO-translation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-118","subject":"Biochemistry","concept":"N-linked glycosylation","isNew":true,"aliases":["n-linked glycosylation","n-glycosylation","asparagine glycosylation","dolichol","o-linked glycosylation"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-119","subject":"Biochemistry","concept":"BIO-mitochondrial-inheritance","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-120","subject":"Biochemistry","concept":"BIO-prader-willi","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":"Option using always and equally is an absolute giveaway"}
-{"id":"W01-BI-121","subject":"Biochemistry","concept":"BIO-x-inactivation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-122","subject":"Biochemistry","concept":"Intrinsic apoptosis (apoptosome)","isNew":true,"aliases":["apoptosome","apaf-1","caspase-9","cytochrome c apoptosis","intrinsic apoptosis"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-123","subject":"Biochemistry","concept":"GPCR desensitization (arrestin)","isNew":true,"aliases":["beta-arrestin","arrestin","gpcr desensitization","beta2 desensitization","receptor desensitization"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-124","subject":"Biochemistry","concept":"Nuclear receptors (steroid hormones)","isNew":true,"aliases":["nuclear receptor","steroid receptor","hormone response element","intracellular receptor","hre"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-125","subject":"Biochemistry","concept":"KDEL retrieval signal","isNew":true,"aliases":["kdel","kdel receptor","er retention signal","golgi retrieval","er retrieval"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-126","subject":"Biochemistry","concept":"Signal recognition particle (SRP)","isNew":true,"aliases":["srp","signal peptide","cotranslational targeting","er targeting","signal sequence"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-127","subject":"Biochemistry","concept":"Mitochondrial protein import","isNew":true,"aliases":["mitochondrial import","presequence","tim23","membrane potential","tom complex"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-128","subject":"Biochemistry","concept":"Ras activation and Sos (GEF)","isNew":true,"aliases":["ras","sos","gtp exchange","gef","ras gtpase"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-129","subject":"Biochemistry","concept":"JAK-STAT signalling","isNew":true,"aliases":["jak","jak kinase","stat","jak-stat","cytokine receptor"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-130","subject":"Biochemistry","concept":"Pyruvate kinase regulation","isNew":true,"aliases":["pyruvate kinase","pk-l","pk regulation","glucagon pyruvate kinase","liver pyruvate kinase"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-131","subject":"Biochemistry","concept":"IP3 and DAG second messengers","isNew":true,"aliases":["ip3","diacylglycerol","dag","phospholipase c","plc"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-132","subject":"Biochemistry","concept":"Nitric oxide and cGMP","isNew":true,"aliases":["nitric oxide","cgmp","guanylyl cyclase","sgc","no signalling"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-133","subject":"Biochemistry","concept":"TGF-beta and Smad signalling","isNew":true,"aliases":["tgf-beta","tgf-b","smad","smad2","smad4"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-134","subject":"Biochemistry","concept":"HIF-alpha and VHL degradation","isNew":true,"aliases":["hif","hif-1 alpha","vhl","oxygen sensing","hypoxia-inducible factor"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-137","subject":"Biochemistry","concept":"SGLT2 and renal glucose transport","isNew":true,"aliases":["sglt2","sglt","sodium glucose","na-k atpase","renal glucose"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-140","subject":"Biochemistry","concept":"Thyroid hormone synthesis (T4)","isNew":true,"aliases":["t4 synthesis","thyroglobulin","thyroid peroxidase","tpo","iodotyrosine"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-142","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-143","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-144","subject":"Biochemistry","concept":"BIO-steroidogenesis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-145","subject":"Biochemistry","concept":"5-alpha reductase and DHT","isNew":true,"aliases":["5-alpha reductase","dht","dihydrotestosterone","srd5a2","5ar"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-146","subject":"Biochemistry","concept":"Aromatase (CYP19A1)","isNew":true,"aliases":["aromatase","cyp19a1","cyp19","estrogen synthesis","placental aromatase"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-147","subject":"Biochemistry","concept":"BIO-amino-acid-derivatives","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-148","subject":"Biochemistry","concept":"Metanephrines (pheochromocytoma)","isNew":true,"aliases":["metanephrine","normetanephrine","pheochromocytoma","comt","plasma metanephrines"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-149","subject":"Biochemistry","concept":"Pseudohypoparathyroidism (PHP)","isNew":true,"aliases":["php","gnas","albright","pth resistance","gs alpha"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-150","subject":"Biochemistry","concept":"FGF23 and phosphate regulation","isNew":true,"aliases":["fgf23","fgf-23","phosphate wasting","napi-iia","1-alpha hydroxylase"],"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-151","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-152","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-153","subject":"Biochemistry","concept":"BIO-hdl-metabolism","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-154","subject":"Biochemistry","concept":"Phosphatidylserine externalisation","isNew":true,"aliases":["phosphatidylserine","ps exposure","scramblase","flippase","apoptosis membrane"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-155","subject":"Biochemistry","concept":"Phosphatidylcholine synthesis","isNew":true,"aliases":["phosphatidylcholine","pc synthesis","cdp-choline","pemt","pe methylation"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-156","subject":"Biochemistry","concept":"Phospholipase A2 and eicosanoids","isNew":true,"aliases":["pla2","phospholipase a2","arachidonic acid","sn-2 acyl","eicosanoid release"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-157","subject":"Biochemistry","concept":"Eicosanoids: COX vs 5-lipoxygenase","isNew":true,"aliases":["5-lox","5-lipoxygenase","leukotrienes","cyclooxygenase","cox pathway"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-158","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-159","subject":"Biochemistry","concept":"BIO-abetalipoproteinaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-160","subject":"Biochemistry","concept":"BIO-tay-sachs","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-161","subject":"Biochemistry","concept":"BIO-gaucher","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-162","subject":"Biochemistry","concept":"BIO-metachromatic-leukodystrophy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-163","subject":"Biochemistry","concept":"BIO-krabbe","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-164","subject":"Biochemistry","concept":"Cerebrotendinous xanthomatosis (CTX)","isNew":true,"aliases":["ctx","cyp27a1","cerebrotendinous","cholestanol","sterol 27-hydroxylase"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-165","subject":"Biochemistry","concept":"BIO-sitosterolaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-166","subject":"Biochemistry","concept":"Alpha-1 antitrypsin deficiency","isNew":true,"aliases":["aat","alpha-1 antitrypsin","serpina1","z allele","pi zz"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-167","subject":"Biochemistry","concept":"BIO-cystic-fibrosis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-168","subject":"Biochemistry","concept":"Amyloid fibril structure","isNew":true,"aliases":["amyloid","cross-beta","beta sheet fibril","congo red","amyloidosis"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-169","subject":"Biochemistry","concept":"AA amyloidosis (SAA)","isNew":true,"aliases":["aa amyloidosis","serum amyloid a","saa","reactive amyloidosis","secondary amyloidosis"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-170","subject":"Biochemistry","concept":"Transthyretin amyloidosis (ATTR)","isNew":true,"aliases":["ttr","transthyretin","attr","prealbumin","tetramer dissociation"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-171","subject":"Biochemistry","concept":"BIO-osteogenesis-imperfecta","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-172","subject":"Biochemistry","concept":"BIO-collagen-elastin","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-173","subject":"Biochemistry","concept":"Alport syndrome","isNew":true,"aliases":["alport","col4a5","type iv collagen","gbm collagen","hereditary nephritis"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-174","subject":"Biochemistry","concept":"BIO-marfan","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-175","subject":"Biochemistry","concept":"Hyaluronan (glycosaminoglycan)","isNew":true,"aliases":["hyaluronan","hyaluronic acid","has synthase","glycosaminoglycan","synovial fluid"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-176","subject":"Biochemistry","concept":"BIO-mucopolysaccharidoses","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-177","subject":"Biochemistry","concept":"Unfolded protein response (UPR)","isNew":true,"aliases":["upr","ire1","xbp1","perk","atf6"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-178","subject":"Biochemistry","concept":"Unfolded protein response (UPR)","isNew":true,"aliases":["upr","ire1","xbp1","perk","atf6"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-179","subject":"Biochemistry","concept":"ER-associated degradation (ERAD)","isNew":true,"aliases":["erad","retrotranslocation","misfolded protein","er quality control","er stress"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-180","subject":"Biochemistry","concept":"Protein denaturation","isNew":true,"aliases":["denaturation","protein folding","native fold","primary structure","noncovalent bonds"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-181","subject":"Biochemistry","concept":"BIO-glycolysis-regulation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-182","subject":"Biochemistry","concept":"BIO-rbc-glycolysis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-183","subject":"Biochemistry","concept":"Lactate and NAD+ regeneration","isNew":true,"aliases":["lactate dehydrogenase","ldh","nad+ regeneration","lactate","cytosolic redox"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-184","subject":"Biochemistry","concept":"BIO-cori-disease","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-185","subject":"Biochemistry","concept":"Andersen disease (GSD IV)","isNew":true,"aliases":["andersen disease","gsd iv","gsd 4","glycogen branching enzyme","polyglucosan"],"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-186","subject":"Biochemistry","concept":"BIO-glycogen-metabolism","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-187","subject":"Biochemistry","concept":"BIO-glycogen-metabolism","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-188","subject":"Biochemistry","concept":"BIO-pdc","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-189","subject":"Biochemistry","concept":"NADH shuttles (MAS and G3P)","isNew":true,"aliases":["malate-aspartate shuttle","malate aspartate","glycerophosphate shuttle","g3p shuttle","nadh shuttle"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-190","subject":"Biochemistry","concept":"NADH shuttles (MAS and G3P)","isNew":true,"aliases":["malate-aspartate shuttle","malate aspartate","glycerophosphate shuttle","g3p shuttle","nadh shuttle"],"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-191","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-192","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-193","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-194","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
-{"id":"W01-BI-195","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-196","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
-{"id":"W01-BI-197","subject":"Biochemistry","concept":"Glutamine synthetase and ammonia","isNew":true,"aliases":["glutamine synthetase","glutamine","ammonia detox","astrocyte ammonia","glutamate amidation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-857","subject":"Community Medicine","concept":"COM-protein-energy-malnutrition-pem","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-858","subject":"Community Medicine","concept":"COM-exclusive-breastfeeding","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-859","subject":"Community Medicine","concept":"COM-total-fertility-rate-tfr","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-860","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs","nfhs-6","health insurance coverage"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-861","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs","women empowerment","bank account"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-862","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs","ever use","internet use"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-863","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs-6","anaemia survey","icmr survey"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-864","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs","counterfactual","causal inference"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-865","subject":"Community Medicine","concept":"COM-national-immunisation-schedule-nis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-866","subject":"Community Medicine","concept":"NFHS survey indicators","isNew":true,"aliases":["nfhs","ari symptoms","survey prevalence"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-867","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["multistage sampling","selection probability","survey design"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-868","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["survey weights","nhanes","subsample weight"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-869","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["sampling frame","coverage error","nonresponse weights"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-870","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["poststratification","survey calibration","survey weights"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-871","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["item nonresponse","survey weights","nhanes"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-872","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["subsample overlap","survey weights","nhanes"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-873","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["domain estimation","survey variance","subgroup analysis"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-874","subject":"Community Medicine","concept":"COM-cluster-sampling-who-30x7","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-875","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["degrees of freedom","psu","strata"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-876","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["masked strata","psu","variance estimation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-877","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["response rate","conditional response","survey completion"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-878","subject":"Community Medicine","concept":"Complex survey design","isNew":true,"aliases":["pooling cycles","survey weights","nhanes"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-879","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-880","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-881","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-882","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-883","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-884","subject":"Community Medicine","concept":"Intraclass correlation (ICC)","isNew":true,"aliases":["icc","absolute agreement","consistency"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-885","subject":"Community Medicine","concept":"Intraclass correlation (ICC)","isNew":true,"aliases":["icc","single measure","average measure"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-886","subject":"Community Medicine","concept":"Intraclass correlation (ICC)","isNew":true,"aliases":["icc","two-way mixed","two-way random"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-887","subject":"Community Medicine","concept":"Intraclass correlation (ICC)","isNew":true,"aliases":["icc","between-subject variance","reliability"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-888","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-889","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-890","subject":"Community Medicine","concept":"COM-cohen-kappa-inter-rater-agreement","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-891","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-892","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-893","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-894","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-895","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-896","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-897","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-898","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-899","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-900","subject":"Community Medicine","concept":"COM-sullivan-index","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-901","subject":"Community Medicine","concept":"COM-sullivan-index","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-902","subject":"Community Medicine","concept":"COM-daly-disability-adjusted-life-year","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-903","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-904","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-905","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-906","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-907","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-908","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-909","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-910","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-911","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-912","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-913","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-914","subject":"Community Medicine","concept":"COM-air-pollution-indicators","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-915","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","underlying cause","death certificate"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-916","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","part ii","death certificate"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-917","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","mode of dying","death certificate"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-918","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","external cause","death certificate"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-919","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","duration","death certificate"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-920","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd","part i","death certificate"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-921","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["form 4","form 4a","mccd"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-922","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["mccd coverage","death registration","vital statistics"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-923","subject":"Community Medicine","concept":"Verbal autopsy","isNew":true,"aliases":["verbal autopsy","cause of death","who va"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-924","subject":"Community Medicine","concept":"Verbal autopsy","isNew":true,"aliases":["verbal autopsy","cause assignment","who va"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-925","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["doris","icd-11","underlying cause"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-926","subject":"Community Medicine","concept":"Medical certification of death","isNew":true,"aliases":["multiple cause","underlying cause","mortality coding"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-927","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["cotpa","section 6","tobacco act"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-928","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["cotpa","100 yards","educational institution"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-929","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["cotpa","health warning","tobacco pack"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-930","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["cotpa","chewing tobacco","smokeless tobacco"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-931","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["cotpa","section 5","tobacco sponsorship"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-932","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["e-cigarette act","peca 2019","vaping ban"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-933","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["e-cigarette act","peca 2019","tobacco law"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-934","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["mpower","who fctc","smoke-free"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-935","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["mpower","who fctc","tobacco control"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-936","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["mpower","tobacco surveillance","smokeless tobacco"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-937","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["fctc","article 5.3","tobacco industry"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-938","subject":"Community Medicine","concept":"Tobacco control and COTPA","isNew":true,"aliases":["fctc","article 5.3","tobacco regulation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-939","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","dental caries","oral health"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-940","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","primary dentition","mixed dentition"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-941","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","who oral survey","filled tooth"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-942","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","missing tooth","orthodontic extraction"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-943","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","fissure sealant","dental caries"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-944","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["dmft","caries components","oral epidemiology"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-945","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["caries prevalence","dmft","oral epidemiology"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-946","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["who index age","12 years","dmft"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-947","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["who index age","5 years","dmft"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-948","subject":"Community Medicine","concept":"National Oral Health Programme","isNew":true,"aliases":["nohp","oral health programme","dental units"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-949","subject":"Community Medicine","concept":"National Oral Health Programme","isNew":true,"aliases":["iphs","shc-hwc","oral screening"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-950","subject":"Community Medicine","concept":"Dental caries indices (DMFT)","isNew":true,"aliases":["caries definition","toothache","oral survey"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-951","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["24-hour recall","dietary survey","nutrition assessment"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-952","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["food diary","reactivity","dietary assessment"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-953","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["ffq","food frequency","dietary assessment"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-954","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["supplement intake","usual intake","dietary assessment"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-955","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["repeat recalls","usual intake","24-hour recall"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-956","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-957","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-958","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-959","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-960","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-961","subject":"Community Medicine","concept":"Dietary assessment methods","isNew":true,"aliases":["recipe coding","mixed dish","dietary survey"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-962","subject":"Community Medicine","concept":"COM-icmr-nin-rda-2020","isNew":false,"kind":"trap","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-963","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg 3.8.2","uhc","financial hardship"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-964","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["uhc sci","service coverage index","sdg 3.8.1"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-965","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["uhc sci","geometric mean","sdg 3.8.1"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-966","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["uhc tracers","sdg 3.8.1","who sci"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-967","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg 3.c.1","health workforce","workforce density"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-968","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg 3.d.1","ihr","health security"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-969","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg 3.5.1","substance use","sdg 3"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-970","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg india index","niti aayog","normalization"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-971","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg india index","niti aayog","score cap"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-972","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["front runner","sdg index","niti aayog"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-973","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["goal 17","sdg india index","niti aayog"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-974","subject":"Community Medicine","concept":"SDG 3 and UHC indicators","isNew":true,"aliases":["sdg 3.8.2","nif","metadata"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-975","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-976","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-977","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-978","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-979","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-980","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-981","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-982","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-983","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-CM-984","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-985","subject":"Community Medicine","concept":"COM-tuberculosis-tb","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-CM-987","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["mcar","missing data","biostatistics"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-988","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["mnar","missing data","biostatistics"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-989","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["locf","imputation","missing data"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-990","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["multiple imputation","rubin rules","missing data"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-991","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["tipping point","sensitivity analysis","missing data"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-992","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["monotone missingness","intermittent missing","dropout"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-993","subject":"Community Medicine","concept":"COM-intention-to-treat-analysis","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-994","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["truncation by death","estimand","clinical trials"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-995","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["composite estimand","intercurrent event","clinical trials"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-996","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["while-on-treatment","estimand","ich e9"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-997","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["principal stratum","estimand","clinical trials"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-998","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["estimand","sensitivity analysis","supplementary analysis"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-999","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["manski bounds","missing data","worst-case bounds"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-CM-1000","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["differential dropout","missingness","clinical trials"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-CM-1001","subject":"Community Medicine","concept":"Missing data and estimands","isNew":true,"aliases":["ipw","inverse probability","positivity"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-143","subject":"Ophthalmology","concept":"Epiretinal membrane (ERM)","isNew":true,"aliases":["erm","epiretinal membrane","macular pucker"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-144","subject":"Ophthalmology","concept":"Superior limbic keratoconjunctivitis","isNew":true,"aliases":["slk","superior limbic","theodore slk"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-145","subject":"Ophthalmology","concept":"OPH-visual-field-defects","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-146","subject":"Ophthalmology","concept":"Pupillary pathway defects","isNew":true,"aliases":["efferent pupil defect","rapd","pupil reflex"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-148","subject":"Ophthalmology","concept":"Ocular tilt reaction","isNew":true,"aliases":["ocular tilt reaction","skew deviation","otolith"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-149","subject":"Ophthalmology","concept":"Horizontal gaze pathways","isNew":true,"aliases":["pprf","horizontal saccades","gaze palsy"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-150","subject":"Ophthalmology","concept":"Oculomotor nerve (CN III) palsy","isNew":true,"aliases":["cn iii palsy","third nerve palsy","down and out"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-151","subject":"Ophthalmology","concept":"Nystagmus","isNew":true,"aliases":["latent nystagmus","fmns","jerk nystagmus"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-152","subject":"Ophthalmology","concept":"Diplopia classification","isNew":true,"aliases":["monocular diplopia","binocular diplopia","diplopia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-153","subject":"Ophthalmology","concept":"Best vitelliform macular dystrophy","isNew":true,"aliases":["best disease","eog","arden ratio","vitelliform"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-154","subject":"Ophthalmology","concept":"Retinal electrophysiology","isNew":true,"aliases":["on bipolar","off bipolar","phototransduction"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-155","subject":"Ophthalmology","concept":"Retinal electrophysiology","isNew":true,"aliases":["receptive field","ganglion cell","center-surround"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-156","subject":"Ophthalmology","concept":"Dark adaptation","isNew":true,"aliases":["dark adaptation","rod-cone break","kohlrausch kink"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-157","subject":"Ophthalmology","concept":"Visual psychophysics","isNew":true,"aliases":["ricco law","spatial summation","visual threshold"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-158","subject":"Ophthalmology","concept":"Visual psychophysics","isNew":true,"aliases":["neutral density filter","optical density","photometry"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-159","subject":"Ophthalmology","concept":"Nystagmus","isNew":true,"aliases":["okn","optokinetic nystagmus","drum nystagmus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-160","subject":"Ophthalmology","concept":"Lacrimal apparatus anatomy","isNew":true,"aliases":["lacrimal gland","levator aponeurosis","lateral horn"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-161","subject":"Ophthalmology","concept":"Lacrimal apparatus anatomy","isNew":true,"aliases":["pterygopalatine ganglion","lacrimal nerve","greater petrosal"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-162","subject":"Ophthalmology","concept":"Lacrimal apparatus anatomy","isNew":true,"aliases":["lacrimal pump","horner muscle","orbicularis oculi"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-163","subject":"Ophthalmology","concept":"OPH-cnldo","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-164","subject":"Ophthalmology","concept":"Extraocular muscle anatomy","isNew":true,"aliases":["inferior oblique","eom origin","orbital floor"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-165","subject":"Ophthalmology","concept":"Orbital fascia and Tenon capsule","isNew":true,"aliases":["tenon capsule","fascia bulbi","episcleral space"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-166","subject":"Ophthalmology","concept":"Lacrimal apparatus anatomy","isNew":true,"aliases":["glands of krause","glands of wolfring","accessory lacrimal"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-167","subject":"Ophthalmology","concept":"Conjunctival anatomy and histology","isNew":true,"aliases":["goblet cells","muc5ac","tear film mucin"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-168","subject":"Ophthalmology","concept":"Conjunctival anatomy and histology","isNew":true,"aliases":["papillae","follicles","conjunctivitis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-169","subject":"Ophthalmology","concept":"Conjunctival tumours","isNew":true,"aliases":["conjunctival nevus","inclusion cysts","pigmented lesion"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-170","subject":"Ophthalmology","concept":"Conjunctival tumours","isNew":true,"aliases":["limbal dermoid","choristoma","goldenhar"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-171","subject":"Ophthalmology","concept":"Eyelid malpositions","isNew":true,"aliases":["ectropion","punctal eversion","epiphora"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-172","subject":"Ophthalmology","concept":"OPH-thyroid-eye-disease","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-173","subject":"Ophthalmology","concept":"Eyelid tumours","isNew":true,"aliases":["sebaceous carcinoma","meibomian carcinoma","pagetoid spread"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-174","subject":"Ophthalmology","concept":"Orbital fascia and Tenon capsule","isNew":true,"aliases":["whitnall ligament","levator","superior transverse"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-175","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-176","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-177","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-178","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-179","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-180","subject":"Ophthalmology","concept":"Keratometry and corneal optics","isNew":true,"aliases":["keratometry","k reading","corneal curvature"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-181","subject":"Ophthalmology","concept":"Clinical optics and lenses","isNew":true,"aliases":["spectacle magnification","shape factor","lens thickness"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-182","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-183","subject":"Ophthalmology","concept":"Clinical optics and lenses","isNew":true,"aliases":["stenopaic slit","astigmatism","optics"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-184","subject":"Ophthalmology","concept":"Low-vision aids","isNew":true,"aliases":["galilean telescope","low vision","magnifier"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-185","subject":"Ophthalmology","concept":"Clinical optics and lenses","isNew":true,"aliases":["spherical aberration","monochromatic","optics"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-186","subject":"Ophthalmology","concept":"Slit-lamp biomicroscopy","isNew":true,"aliases":["slit lamp","retroillumination","optical section"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-187","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-188","subject":"Ophthalmology","concept":"Clinical optics and lenses","isNew":true,"aliases":["scheiner disc","double aperture","defocus"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-189","subject":"Ophthalmology","concept":"Contact lens optics","isNew":true,"aliases":["rgp lens","tear lens","irregular astigmatism"],"kind":"recall","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-OP-190","subject":"Ophthalmology","concept":"Retinal haemorrhages","isNew":true,"aliases":["flame haemorrhage","dot blot","intraretinal blood"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-191","subject":"Ophthalmology","concept":"Retinal haemorrhages","isNew":true,"aliases":["roth spot","white centred","retinal haemorrhage"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-192","subject":"Ophthalmology","concept":"OPH-diabetic-retinopathy","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-193","subject":"Ophthalmology","concept":"Cystoid macular oedema (CME)","isNew":true,"aliases":["cme","petaloid leak","macular oedema"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-194","subject":"Ophthalmology","concept":"OPH-cscr","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-195","subject":"Ophthalmology","concept":"Commotio retinae (Berlin oedema)","isNew":true,"aliases":["commotio retinae","berlin oedema","blunt ocular trauma"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-196","subject":"Ophthalmology","concept":"Stargardt disease","isNew":true,"aliases":["stargardt","dark choroid","pisciform flecks","abca4"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-197","subject":"Ophthalmology","concept":"Choroideremia","isNew":true,"aliases":["choroideremia","chm","choroidal dystrophy"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-198","subject":"Ophthalmology","concept":"Bietti crystalline dystrophy","isNew":true,"aliases":["bietti","cyp4v2","crystalline retinopathy"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-199","subject":"Ophthalmology","concept":"Bruch membrane breaks","isNew":true,"aliases":["angioid streaks","lacquer cracks","bruch membrane"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-200","subject":"Ophthalmology","concept":"Sickle cell retinopathy","isNew":true,"aliases":["sea fan","sickle retinopathy","psr"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-201","subject":"Ophthalmology","concept":"OPH-crao","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-202","subject":"Ophthalmology","concept":"Outer retinal tubulation","isNew":true,"aliases":["ort","outer retinal tubulation","oct"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-203","subject":"Ophthalmology","concept":"Paracentral acute middle maculopathy","isNew":true,"aliases":["pamm","inner nuclear layer","retinal ischaemia"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-324","subject":"Ophthalmology","concept":"Orbital vascular malformations","isNew":true,"aliases":["orbital varix","venous malformation","positional proptosis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-325","subject":"Ophthalmology","concept":"Retinal vein occlusion (CRVO)","isNew":true,"aliases":["crvo","ischaemic crvo","retinal vein occlusion"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-326","subject":"Ophthalmology","concept":"Ocular ischaemic syndrome","isNew":true,"aliases":["ois","ocular ischaemic","choroidal filling"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-327","subject":"Ophthalmology","concept":"Retinal vein occlusion (CRVO)","isNew":true,"aliases":["optociliary shunt","disc collaterals","crvo"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-328","subject":"Ophthalmology","concept":"Retinal arterial macroaneurysm","isNew":true,"aliases":["ram","macroaneurysm","retinal arteriole"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-329","subject":"Ophthalmology","concept":"Purtscher retinopathy","isNew":true,"aliases":["purtscher flecken","purtscher","retinal whitening"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-330","subject":"Ophthalmology","concept":"OPH-hypertensive-retinopathy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-331","subject":"Ophthalmology","concept":"OPH-hypertensive-retinopathy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-332","subject":"Ophthalmology","concept":"OPH-diabetic-retinopathy","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-333","subject":"Ophthalmology","concept":"OPH-diabetic-retinopathy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-334","subject":"Ophthalmology","concept":"Acute macular neuroretinopathy","isNew":true,"aliases":["amn","macular neuroretinopathy","petaloid scotoma"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-335","subject":"Ophthalmology","concept":"X-linked retinoschisis","isNew":true,"aliases":["xlrs","rs1","spoke wheel","electronegative erg"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-336","subject":"Ophthalmology","concept":"Sickle cell retinopathy","isNew":true,"aliases":["black sunburst","sickle retinopathy","rpe hyperplasia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-337","subject":"Ophthalmology","concept":"Frosted branch angiitis","isNew":true,"aliases":["frosted branch","retinal vasculitis","periphlebitis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-338","subject":"Ophthalmology","concept":"Retinal astrocytic hamartoma","isNew":true,"aliases":["astrocytic hamartoma","mulberry lesion","tuberous sclerosis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-339","subject":"Ophthalmology","concept":"CHRPE","isNew":true,"aliases":["chrpe","rpe hypertrophy","lacunae"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-340","subject":"Ophthalmology","concept":"Corneal anatomy and physiology","isNew":true,"aliases":["corneal transparency","stromal collagen","cornea"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-341","subject":"Ophthalmology","concept":"Corneal anatomy and physiology","isNew":true,"aliases":["corneal nerves","subbasal plexus","corneal innervation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-342","subject":"Ophthalmology","concept":"Corneal anatomy and physiology","isNew":true,"aliases":["bowman layer","corneal layers","cornea"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-343","subject":"Ophthalmology","concept":"Recurrent corneal erosion","isNew":true,"aliases":["rces","hemidesmosomes","corneal erosion"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-344","subject":"Ophthalmology","concept":"Neurotrophic keratopathy","isNew":true,"aliases":["neurotrophic keratitis","trigeminal cornea","rolled edges"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-345","subject":"Ophthalmology","concept":"Corneal anatomy and physiology","isNew":true,"aliases":["corneal oxygen","tear film","palpebral conjunctiva"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-346","subject":"Ophthalmology","concept":"Pellucid marginal degeneration","isNew":true,"aliases":["pmd","crab claw","corneal ectasia"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-347","subject":"Ophthalmology","concept":"Terrien marginal degeneration","isNew":true,"aliases":["terrien","marginal gutter","corneal degeneration"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-348","subject":"Ophthalmology","concept":"Salzmann nodular degeneration","isNew":true,"aliases":["salzmann nodules","corneal nodules","subepithelial"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-349","subject":"Ophthalmology","concept":"Corneal dellen","isNew":true,"aliases":["dellen","corneal thinning","tear film break"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-350","subject":"Ophthalmology","concept":"Corneal degenerations","isNew":true,"aliases":["vogt limbal girdle","white limbal girdle","cornea"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-351","subject":"Ophthalmology","concept":"Corneal iron lines","isNew":true,"aliases":["hudson-stahli","corneal iron line","ferritin line"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-352","subject":"Ophthalmology","concept":"Corneal degenerations","isNew":true,"aliases":["crocodile shagreen","posterior shagreen","cornea"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-353","subject":"Ophthalmology","concept":"Corneal degenerations","isNew":true,"aliases":["spheroidal degeneration","climatic droplet","labrador keratopathy"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-354","subject":"Ophthalmology","concept":"Thygeson superficial punctate keratitis","isNew":true,"aliases":["thygeson","tspk","punctate keratitis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-355","subject":"Ophthalmology","concept":"Choroidal melanoma","isNew":true,"aliases":["choroidal melanoma","collar button","mushroom shape"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-356","subject":"Ophthalmology","concept":"Choroidal melanoma","isNew":true,"aliases":["orange pigment","lipofuscin","choroidal melanoma"],"kind":"recall","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-OP-357","subject":"Ophthalmology","concept":"Choroidal metastasis","isNew":true,"aliases":["choroidal metastasis","lumpy bumpy","choroidal tumour"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-358","subject":"Ophthalmology","concept":"Choroidal osteoma","isNew":true,"aliases":["choroidal osteoma","posterior shadowing","choroidal tumour"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-359","subject":"Ophthalmology","concept":"Sclerochoroidal calcification","isNew":true,"aliases":["sclerochoroidal","scleral calcification","choroidal lesion"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-360","subject":"Ophthalmology","concept":"Optic disc melanocytoma","isNew":true,"aliases":["melanocytoma","optic disc tumour","jet black disc"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-361","subject":"Ophthalmology","concept":"Combined hamartoma of retina and RPE","isNew":true,"aliases":["combined hamartoma","retina rpe hamartoma","peripapillary"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-362","subject":"Ophthalmology","concept":"Torpedo maculopathy","isNew":true,"aliases":["torpedo maculopathy","rpe defect","temporal macula"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-363","subject":"Ophthalmology","concept":"Retinal cavernous haemangioma","isNew":true,"aliases":["cavernous haemangioma","plasma fluid level","grape clusters"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-364","subject":"Ophthalmology","concept":"Retinal capillary haemangioblastoma","isNew":true,"aliases":["vhl","von hippel-lindau","retinal angioma"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-365","subject":"Ophthalmology","concept":"Retinal arteriovenous malformation","isNew":true,"aliases":["wyburn-mason","racemose angioma","retinal avm"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-366","subject":"Ophthalmology","concept":"Retinal vasoproliferative tumour","isNew":true,"aliases":["rvpt","vasoproliferative tumour","retinal tumour"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-367","subject":"Ophthalmology","concept":"Conjunctival tumours","isNew":true,"aliases":["conjunctival lymphoma","salmon patch","malt lymphoma"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-368","subject":"Ophthalmology","concept":"Conjunctival tumours","isNew":true,"aliases":["ossn","squamous neoplasia","anterior segment oct"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-369","subject":"Ophthalmology","concept":"Optic nerve sheath meningioma","isNew":true,"aliases":["onsm","tram-track sign","optic nerve tumour"],"kind":"recall","yield":"high","flags":[],"note":""}

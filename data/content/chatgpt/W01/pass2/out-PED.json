@@ -1,0 +1,1256 @@
+{
+  "subject": "Pediatrics",
+  "concepts": [
+    {
+      "conceptId": "PED-speech-language-hearing",
+      "title": "Speech, language and hearing disorders",
+      "aliases": [
+        "speech delay",
+        "hearing loss",
+        "cleft palate",
+        "newborn hearing"
+      ],
+      "mergedFrom": [
+        "Childhood speech and language disorders",
+        "Paediatric sensorineural hearing loss",
+        "Newborn hearing screening",
+        "Cleft palate and velopharyngeal",
+        "Auditory neuropathy spectrum disorder",
+        "Cleft lip and palate"
+      ]
+    },
+    {
+      "conceptId": "PED-neurodevelopmental-behaviour",
+      "title": "Neurodevelopmental and behaviour",
+      "aliases": [
+        "adhd",
+        "autism",
+        "learning disorders",
+        "paediatric anxiety"
+      ],
+      "mergedFrom": [
+        "Paediatric anxiety and OCD",
+        "Attention deficit hyperactivity (ADHD)",
+        "Specific learning disorders",
+        "Paediatric disruptive behaviour",
+        "Paediatric behavioural disorders",
+        "Autism spectrum disorder",
+        "Intellectual developmental disorder",
+        "Dyslexia (specific learning disorder)",
+        "Developmental coordination (DCD)",
+        "Tic disorders and Tourette syndrome",
+        "Depression in adolescents",
+        "Selective mutism",
+        "School refusal (anxious)",
+        "Tourette syndrome",
+        "Intellectual disability"
+      ]
+    },
+    {
+      "conceptId": "PED-sleep-disorders",
+      "title": "Paediatric sleep disorders",
+      "aliases": [
+        "narcolepsy",
+        "paediatric osa",
+        "sleep terrors",
+        "insomnia"
+      ],
+      "mergedFrom": [
+        "Narcolepsy",
+        "Sleep terrors and nightmares",
+        "Obstructive sleep apnoea (OSA)",
+        "Delayed sleep phase disorder",
+        "Narcolepsy and cataplexy",
+        "Sleep-onset association",
+        "Sleep efficiency",
+        "Actigraphy (sleep)",
+        "Sleep hypoventilation",
+        "Primary snoring",
+        "Restless legs syndrome (RLS)",
+        "Periodic limb movements (PLMS)",
+        "REM sleep behaviour disorder",
+        "Sleep paralysis"
+      ]
+    },
+    {
+      "conceptId": "PED-adolescent-gynaecology-eating",
+      "title": "Adolescent gynaecology and eating",
+      "aliases": [
+        "dysmenorrhoea",
+        "pcos",
+        "anorexia",
+        "arfid"
+      ],
+      "mergedFrom": [
+        "Functional hypothalamic amenorrhoea",
+        "Adolescent menstrual irregularity",
+        "Heavy menstrual bleeding",
+        "Primary dysmenorrhoea",
+        "PCOS in adolescents",
+        "Atypical anorexia nervosa",
+        "Avoidant/restrictive food intake (ARFID)",
+        "Relative energy deficiency (REDs)",
+        "Amenorrhoea (primary and secondary)",
+        "Prepubertal vulvovaginitis",
+        "Adolescent eating disorders"
+      ]
+    },
+    {
+      "conceptId": "PED-genetic-dysmorphology",
+      "title": "Genetic and dysmorphology syndromes",
+      "aliases": [
+        "down syndrome",
+        "marfan",
+        "prader-willi",
+        "fragile x"
+      ],
+      "mergedFrom": [
+        "Genetic dysmorphology syndromes",
+        "Klinefelter syndrome (47,XXY)",
+        "Rett syndrome",
+        "Angelman syndrome",
+        "Tuberous sclerosis complex (TSC)",
+        "Down syndrome (trisomy 21)",
+        "Cell-free DNA screening",
+        "Marfan syndrome",
+        "Loeys-Dietz syndrome (LDS)",
+        "Penetrance and expressivity",
+        "Balanced translocation carrier",
+        "Mosaicism (tissue-limited)",
+        "Fragile X syndrome (FXS)",
+        "Prader-Willi syndrome (PWS)",
+        "CHARGE syndrome",
+        "Overgrowth syndromes",
+        "VACTERL association",
+        "RASopathies"
+      ]
+    },
+    {
+      "conceptId": "PED-inborn-errors-metabolism",
+      "title": "Inborn errors of metabolism",
+      "aliases": [
+        "urea cycle",
+        "galactosaemia",
+        "pku",
+        "organic acidaemias"
+      ],
+      "mergedFrom": [
+        "Inborn errors of metabolism",
+        "Urea cycle disorders",
+        "Classic galactosaemia",
+        "Biotinidase deficiency",
+        "Phenylketonuria (PKU)",
+        "Fatty acid oxidation disorders",
+        "Maple syrup urine disease",
+        "Pompe disease (GSD II)",
+        "Glycogen storage disease (GSD)",
+        "Carnitine deficiency",
+        "Glutaric acidaemia type 1",
+        "Tyrosinaemia type I",
+        "Hereditary fructose intolerance",
+        "Zellweger spectrum disorder",
+        "Isovaleric acidaemia",
+        "Propionic acidaemia",
+        "Cobalamin C disease (cblC)",
+        "Lysosomal acid lipase deficiency",
+        "Niemann-Pick disease type C",
+        "Mucopolysaccharidoses",
+        "Menkes disease"
+      ]
+    },
+    {
+      "conceptId": "PED-micronutrient-deficiencies",
+      "title": "Micronutrient and vitamin deficiencies",
+      "aliases": [
+        "vitamin b12",
+        "iron absorption",
+        "zinc deficiency",
+        "pellagra"
+      ],
+      "mergedFrom": [
+        "Vitamin B12 deficiency",
+        "Dietary iron absorption",
+        "Ferritin and iron stores",
+        "Fat-soluble vitamins",
+        "Vitamin E deficiency",
+        "Copper deficiency",
+        "Acrodermatitis enteropathica",
+        "Pellagra",
+        "Thiamine deficiency (beriberi)",
+        "Essential fatty acid deficiency",
+        "Vitamin B12 deficiency (infant)"
+      ]
+    },
+    {
+      "conceptId": "PED-newborn-benign-skin",
+      "title": "Newborn findings and dermatology",
+      "aliases": [
+        "infantile haemangioma",
+        "atopic dermatitis",
+        "benign newborn",
+        "ichthyosis"
+      ],
+      "mergedFrom": [
+        "Benign newborn findings",
+        "Infantile haemangioma",
+        "PHACE syndrome",
+        "Diaper dermatitis",
+        "Atopic dermatitis (eczema)",
+        "Seborrhoeic dermatitis (cradle cap)",
+        "Congenital dermal melanocytosis",
+        "Transient neonatal pustular melanosis",
+        "Epidermolysis bullosa (EB)",
+        "X-linked ichthyosis (XLI)",
+        "Acanthosis nigricans",
+        "Cutis marmorata",
+        "Newborn stool transition",
+        "Aplasia cutis congenita",
+        "Sturge-Weber syndrome",
+        "Congenital melanocytic nevus",
+        "Nevus simplex (salmon patch)",
+        "Subcutaneous fat necrosis",
+        "Incontinentia pigmenti",
+        "Cutaneous mastocytosis",
+        "Juvenile xanthogranuloma",
+        "Pityriasis alba",
+        "Ichthyosis vulgaris",
+        "Asymmetric crying facies (CAF)",
+        "Low coccygeal pit (sacral dimple)",
+        "Neonatal withdrawal bleeding"
+      ]
+    },
+    {
+      "conceptId": "PED-allergy-atopy-anaphylaxis",
+      "title": "Paediatric allergy and anaphylaxis",
+      "aliases": [
+        "food allergy",
+        "anaphylaxis",
+        "urticaria",
+        "fpies"
+      ],
+      "mergedFrom": [
+        "Paediatric urticaria and angioedema",
+        "Paediatric food allergy",
+        "Paediatric anaphylaxis",
+        "FPIES and allergic proctocolitis",
+        "Paediatric atopic dermatitis",
+        "Food-dependent exercise anaphylaxis",
+        "Birch pollen-food syndrome",
+        "Alpha-gal syndrome",
+        "Drug rash and penicillin allergy",
+        "Allergic rhinoconjunctivitis",
+        "Allergic contact dermatitis",
+        "Serum sickness-like reaction",
+        "Allergic rhinitis in children"
+      ]
+    },
+    {
+      "conceptId": "PED-chd-structural",
+      "title": "Congenital heart disease and Fontan",
+      "aliases": [
+        "coarctation",
+        "fontan",
+        "aortic stenosis",
+        "vascular ring"
+      ],
+      "mergedFrom": [
+        "Coarctation of the aorta",
+        "Fontan circulation complications",
+        "Congenital aortic stenosis",
+        "Pulmonary atresia",
+        "Anomalous left coronary from PA",
+        "Vascular ring",
+        "Single ventricle physiology",
+        "Bicuspid aortic valve",
+        "Anomalous aortic coronary origin",
+        "Aortopulmonary window",
+        "Fontan circulation",
+        "Scimitar syndrome",
+        "Absent pulmonary valve syndrome",
+        "Left pulmonary artery sling",
+        "Corrected transposition (ccTGA)",
+        "Interrupted aortic arch (IAA)",
+        "Double-outlet right ventricle (DORV)",
+        "Double-chambered right ventricle",
+        "Congenital left-heart anomalies",
+        "Vascular rings"
+      ]
+    },
+    {
+      "conceptId": "PED-cardiomyopathy-myocarditis",
+      "title": "Cardiomyopathy and myocarditis",
+      "aliases": [
+        "cardiomyopathy",
+        "myocarditis",
+        "lv hypertrophy"
+      ],
+      "mergedFrom": [
+        "Paediatric cardiomyopathies",
+        "Pediatric LV wall thickness",
+        "Left ventricular hypertrabeculation",
+        "Myocarditis",
+        "Paediatric myocarditis"
+      ]
+    },
+    {
+      "conceptId": "PED-airway-pulmonary-disorders",
+      "title": "Paediatric airway and chronic lung",
+      "aliases": [
+        "cystic fibrosis",
+        "laryngomalacia",
+        "pcd",
+        "bronchiectasis"
+      ],
+      "mergedFrom": [
+        "Congenital airway anomalies",
+        "Paediatric respiratory failure",
+        "Cystic fibrosis (CF)",
+        "Paediatric airway disorders",
+        "Cystic fibrosis",
+        "Laryngomalacia",
+        "Primary ciliary dyskinesia (PCD)",
+        "Choanal atresia",
+        "Pulse oximetry and ventilation",
+        "Pierre Robin sequence",
+        "Paediatric swallowing and aspiration",
+        "Paediatric bronchiectasis",
+        "Swyer-James-MacLeod syndrome",
+        "Childhood interstitial lung disease"
+      ]
+    },
+    {
+      "conceptId": "PED-gi-surgical-functional",
+      "title": "Paediatric GI and surgical disorders",
+      "aliases": [
+        "coeliac disease",
+        "paediatric ibd",
+        "malrotation",
+        "intussusception"
+      ],
+      "mergedFrom": [
+        "Coeliac disease",
+        "Short bowel syndrome",
+        "Paediatric inflammatory bowel disease",
+        "Eosinophilic oesophagitis",
+        "Intestinal malrotation",
+        "Exocrine pancreatic insufficiency",
+        "Paediatric functional GI disorders",
+        "Anorectal malformation",
+        "Intussusception",
+        "Sandifer syndrome",
+        "Protein-losing enteropathy (PLE)",
+        "Acute appendicitis",
+        "Meckel diverticulum",
+        "Omphalomesenteric duct remnant",
+        "Infant dyschezia",
+        "Constipation (overflow soiling)",
+        "Rumination syndrome",
+        "Achalasia cardia",
+        "Dumping syndrome in children",
+        "Paediatric acute pancreatitis"
+      ]
+    },
+    {
+      "conceptId": "PED-hepatobiliary-disorders",
+      "title": "Paediatric hepatobiliary disorders",
+      "aliases": [
+        "biliary atresia",
+        "wilson disease",
+        "alagille",
+        "paediatric liver"
+      ],
+      "mergedFrom": [
+        "Biliary atresia",
+        "Wilson disease",
+        "ATP8B1 cholestasis (PFIC1)",
+        "Alagille syndrome",
+        "Alpha-1 antitrypsin deficiency",
+        "Neonatal hemochromatosis",
+        "Acute liver failure (paediatric)",
+        "Portosystemic shunt",
+        "Steatotic liver disease (MASLD)",
+        "Extrahepatic portal vein obstruction",
+        "Paediatric autoimmune hepatitis"
+      ]
+    },
+    {
+      "conceptId": "PED-nephrology-aki-urology",
+      "title": "Paediatric nephrology and urology",
+      "aliases": [
+        "nephrolithiasis",
+        "upj obstruction",
+        "alport",
+        "paediatric aki"
+      ],
+      "mergedFrom": [
+        "Paediatric nephrology",
+        "Paediatric nephrolithiasis",
+        "Ureteropelvic junction obstruction",
+        "Hypospadias and epispadias",
+        "Undescended testis",
+        "Renal agenesis",
+        "Prune belly syndrome",
+        "OEIS complex",
+        "Horseshoe kidney",
+        "Ureteral duplication",
+        "Ectopic ureter",
+        "Alport syndrome",
+        "Dent disease",
+        "Hypercalciuria",
+        "Syndrome of inappropriate ADH (SIADH)",
+        "Neonatal creatinine",
+        "Cystatin C",
+        "CKiD U25 creatinine equation",
+        "Serum creatinine interpretation",
+        "Complement-mediated HUS",
+        "Communicating hydrocele",
+        "Bladder exstrophy",
+        "Zinner syndrome",
+        "Complete duplex collecting system",
+        "Ureterocele",
+        "Paediatric proteinuria",
+        "Nutcracker syndrome",
+        "Paediatric acute kidney injury",
+        "Neonatal renal vein thrombosis"
+      ]
+    },
+    {
+      "conceptId": "PED-haemoglobinopathies-anaemia",
+      "title": "Paediatric anaemias and sickle cell",
+      "aliases": [
+        "sickle cell",
+        "thalassaemia",
+        "haemolytic anaemia",
+        "ida"
+      ],
+      "mergedFrom": [
+        "Paediatric haemoglobinopathies",
+        "Paediatric haemolytic anaemias",
+        "Physiologic anaemia of infancy",
+        "Neonatal haemoglobin development",
+        "G6PD deficiency",
+        "Anaemia of prematurity",
+        "Sickle cell trait and malaria",
+        "Iron deficiency anaemia",
+        "Beta-thalassaemia trait",
+        "Phlebotomy blood loss in newborns",
+        "Diamond-Blackfan anaemia",
+        "Transfusional iron overload",
+        "Dyskeratosis congenita",
+        "Shwachman-Diamond syndrome",
+        "Transient erythroblastopenia (TEC)",
+        "Hereditary spherocytosis (HS)",
+        "Paroxysmal cold haemoglobinuria",
+        "Splenic sequestration crisis",
+        "Sickle cell dactylitis",
+        "Sickle cell stroke screening (TCD)",
+        "Acute chest syndrome",
+        "Pigment gallstones"
+      ]
+    },
+    {
+      "conceptId": "PED-bleeding-platelet-disorders",
+      "title": "Paediatric bleeding and platelets",
+      "aliases": [
+        "haemophilia",
+        "vwd",
+        "itp",
+        "platelet disorders"
+      ],
+      "mergedFrom": [
+        "Haemophilia A",
+        "von Willebrand disease",
+        "Immune thrombocytopenia (ITP)",
+        "Inherited platelet disorders",
+        "Coagulation mixing studies",
+        "Disseminated intravascular coagulation",
+        "MYH9-related disease",
+        "Neonatal alloimmune thrombocytopenia",
+        "Wiskott-Aldrich syndrome (WAS)",
+        "Amegakaryocytic thrombocytopenia (CAMT)",
+        "Developmental haemostasis",
+        "Factor XIII deficiency",
+        "Neonatal purpura fulminans"
+      ]
+    },
+    {
+      "conceptId": "PED-immunodeficiency-hlh",
+      "title": "Primary immunodeficiency and HLH",
+      "aliases": [
+        "scid",
+        "hlh",
+        "iga deficiency",
+        "chediak-higashi"
+      ],
+      "mergedFrom": [
+        "Severe combined immunodeficiency",
+        "Chediak-Higashi syndrome",
+        "IPEX syndrome",
+        "Selective IgA deficiency",
+        "Terminal complement pathway",
+        "Familial HLH (FHL)",
+        "Hemophagocytic lymphohistiocytosis",
+        "Cyclic neutropenia (ELANE)",
+        "Autoimmune lymphoproliferative syndrome"
+      ]
+    },
+    {
+      "conceptId": "PED-paediatric-oncology",
+      "title": "Paediatric oncology and leukaemias",
+      "aliases": [
+        "neuroblastoma",
+        "paediatric all",
+        "brain tumours",
+        "lch"
+      ],
+      "mergedFrom": [
+        "Neuroblastoma",
+        "Paediatric bone tumours",
+        "Paediatric brain tumours",
+        "Paediatric leukaemias",
+        "Langerhans cell histiocytosis",
+        "Paediatric non-Hodgkin lymphoma",
+        "Alpha-fetoprotein (AFP) in infancy",
+        "Acute lymphoblastic leukaemia (ALL)",
+        "Tumour lysis syndrome (TLS)",
+        "Osteosarcoma",
+        "Li-Fraumeni syndrome (TP53)",
+        "Transient abnormal myelopoiesis",
+        "Hepatoblastoma",
+        "Sacrococcygeal teratoma",
+        "Adrenocortical carcinoma (childhood)",
+        "Solid pseudopapillary neoplasm (SPN)",
+        "Paediatric germ cell tumours",
+        "Cancer predisposition syndromes"
+      ]
+    },
+    {
+      "conceptId": "PED-diabetes-dka",
+      "title": "Paediatric diabetes and DKA",
+      "aliases": [
+        "dka",
+        "type 1 diabetes",
+        "mody",
+        "cgm"
+      ],
+      "mergedFrom": [
+        "Diabetic ketoacidosis (DKA)",
+        "Monogenic diabetes (MODY)",
+        "Diabetes mellitus in children",
+        "Corrected sodium in hyperglycaemia",
+        "Type 1 diabetes staging (ISPAD)",
+        "Honeymoon phase (T1D)",
+        "Time below range (CGM)",
+        "Hyperglycaemic hyperosmolar state (HHS)",
+        "Continuous glucose monitoring (CGM)",
+        "Diabetes type in youth",
+        "MIDD (mitochondrial diabetes)",
+        "Wolfram syndrome (WFS1)",
+        "6q24 neonatal diabetes",
+        "Type 1 diabetes (T1D)"
+      ]
+    },
+    {
+      "conceptId": "PED-endocrinology-dsd",
+      "title": "Paediatric endocrinology and DSD",
+      "aliases": [
+        "cah",
+        "gh deficiency",
+        "dsd",
+        "diabetes insipidus"
+      ],
+      "mergedFrom": [
+        "Growth hormone deficiency",
+        "Congenital hypopituitarism",
+        "Paediatric adrenal insufficiency",
+        "Congenital adrenal hyperplasia",
+        "Diabetes insipidus",
+        "Adrenal insufficiency",
+        "Growth hormone insensitivity",
+        "Graves disease",
+        "Pseudohypoparathyroidism (PHP)",
+        "Cushing syndrome (hypercortisolism)",
+        "Congenital adrenal hyperplasia (CAH)",
+        "Neonatal hypocalcaemia",
+        "Complete androgen insensitivity (CAIS)",
+        "Mullerian agenesis (MRKH)",
+        "Complete gonadal dysgenesis (46,XY)",
+        "5-alpha reductase 2 deficiency",
+        "46,XX testicular DSD",
+        "Ovotesticular DSD",
+        "Placental aromatase deficiency",
+        "Hypothalamic obesity",
+        "Central diabetes insipidus",
+        "Thyroid hormone resistance"
+      ]
+    },
+    {
+      "conceptId": "PED-epilepsy-neurology",
+      "title": "Paediatric epilepsy and neuroimmunology",
+      "aliases": [
+        "dravet",
+        "lennox-gastaut",
+        "leukodystrophy",
+        "adem"
+      ],
+      "mergedFrom": [
+        "Paediatric leukodystrophies",
+        "Paediatric epilepsy",
+        "Dravet syndrome",
+        "Lennox-Gastaut syndrome",
+        "Epilepsy with autonomic seizures",
+        "Juvenile myoclonic epilepsy",
+        "Eyelid myoclonia with absences",
+        "Myoclonic-atonic epilepsy",
+        "Guillain-Barre syndrome in children",
+        "Acute flaccid myelitis",
+        "Acute transverse myelitis",
+        "Acute disseminated encephalomyelitis",
+        "Acute cerebellar ataxia",
+        "Perinatal arterial ischaemic stroke",
+        "Moyamoya disease"
+      ]
+    },
+    {
+      "conceptId": "PED-neuromuscular-disorders",
+      "title": "Paediatric neuromuscular disorders",
+      "aliases": [
+        "duchenne",
+        "congenital myopathy",
+        "hypotonia",
+        "myotonic dystrophy"
+      ],
+      "mergedFrom": [
+        "Duchenne muscular dystrophy",
+        "Paediatric rehabilitation scales",
+        "Congenital muscular dystrophies",
+        "Congenital myopathies",
+        "Neonatal hypotonia",
+        "Myotonic dystrophy",
+        "Congenital myasthenic syndromes"
+      ]
+    },
+    {
+      "conceptId": "PED-cns-malformations-craniosynostosis",
+      "title": "Congenital CNS and cranial anomalies",
+      "aliases": [
+        "hydrocephalus",
+        "craniosynostosis",
+        "neural tube defects",
+        "holoprosencephaly"
+      ],
+      "mergedFrom": [
+        "Congenital brain malformations",
+        "Neural tube defects",
+        "Congenital hydrocephalus",
+        "Craniosynostosis and plagiocephaly",
+        "Hydrocephalus",
+        "Sagittal craniosynostosis",
+        "Holoprosencephaly",
+        "Tethered spinal cord",
+        "Benign enlargement of subarachnoid space",
+        "Joubert syndrome"
+      ]
+    },
+    {
+      "conceptId": "PED-rheumatology-autoinflammatory",
+      "title": "Paediatric rheumatology and fevers",
+      "aliases": [
+        "jia",
+        "periodic fevers",
+        "jdm",
+        "paediatric sle"
+      ],
+      "mergedFrom": [
+        "Juvenile idiopathic arthritis (JIA)",
+        "Autoinflammatory periodic fevers",
+        "Juvenile dermatomyositis",
+        "Systemic juvenile idiopathic arthritis",
+        "Neonatal lupus erythematosus",
+        "Juvenile localised scleroderma",
+        "Juvenile idiopathic arthritis",
+        "Chronic nonbacterial osteomyelitis",
+        "Childhood Sjogren disease",
+        "Paediatric Raynaud phenomenon",
+        "Antiphospholipid syndrome",
+        "Mixed connective tissue disease",
+        "Childhood-onset SLE"
+      ]
+    },
+    {
+      "conceptId": "PED-orthopaedics-skeletal",
+      "title": "Paediatric orthopaedics and dysplasias",
+      "aliases": [
+        "skeletal dysplasia",
+        "scfe",
+        "perthes",
+        "salter-harris"
+      ],
+      "mergedFrom": [
+        "Paediatric orthopaedics",
+        "Skeletal dysplasias",
+        "Congenital limb anomalies",
+        "Paediatric knee disorders",
+        "Congenital upper-limb anomalies",
+        "Paediatric overuse injuries",
+        "Paediatric septic arthritis",
+        "Salter-Harris fractures",
+        "Greenstick and torus fractures",
+        "Paediatric fracture remodelling",
+        "Slipped capital femoral epiphysis (SCFE)",
+        "Legg-Calve-Perthes disease",
+        "Hip pathology in children",
+        "Toddler's fracture",
+        "Osgood-Schlatter disease",
+        "Patellar sleeve fracture",
+        "Growing pains",
+        "Acute compartment syndrome",
+        "Transient synovitis of the hip",
+        "Paediatric osteomyelitis",
+        "Radiocapitellar line (elbow)",
+        "Pulled elbow (nursemaid's elbow)",
+        "Congenital vertical talus (CVT)",
+        "Flexible flatfoot",
+        "Blount disease (tibia vara)",
+        "Physiologic genu varum and valgum",
+        "Adolescent idiopathic scoliosis",
+        "Leg-length discrepancy",
+        "Spondylolysis and spondylolisthesis",
+        "Sever disease (calcaneal apophysitis)",
+        "Paediatric apophysitis",
+        "Osteochondritis dissecans",
+        "Klippel-Feil syndrome",
+        "DXA bone densitometry",
+        "Paediatric osteoporosis",
+        "Osteopetrosis",
+        "Caffey disease",
+        "Osteogenesis imperfecta",
+        "Achondroplasia"
+      ]
+    },
+    {
+      "conceptId": "PED-infectious-diseases",
+      "title": "Paediatric infectious diseases",
+      "aliases": [
+        "dengue",
+        "paediatric tb",
+        "malaria",
+        "otitis media"
+      ],
+      "mergedFrom": [
+        "Dengue fever",
+        "Malaria in children",
+        "Tuberculosis in children",
+        "Infectious mononucleosis (EBV)",
+        "Deep neck space infections",
+        "Measles (rubeola)",
+        "Rubella (German measles)",
+        "Impetigo",
+        "Acute otitis media (AOM)",
+        "Otitis media with effusion",
+        "Acute mastoiditis",
+        "Oral candidiasis (thrush)",
+        "Enteric fever (typhoid)",
+        "BCG vaccination",
+        "Chikungunya",
+        "Scrub typhus",
+        "Paediatric tuberculous meningitis",
+        "Paediatric acute bacterial sinusitis",
+        "Paediatric viral exanthems",
+        "Paediatric cervical lymphadenitis"
+      ]
+    },
+    {
+      "conceptId": "PED-critical-care-trauma",
+      "title": "Paediatric shock, sepsis and trauma",
+      "aliases": [
+        "paediatric shock",
+        "paediatric sepsis",
+        "burns",
+        "drowning"
+      ],
+      "mergedFrom": [
+        "Paediatric shock",
+        "Paediatric sepsis",
+        "Paediatric trauma and coma",
+        "Paediatric burns",
+        "Paediatric drowning"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Paediatric anthropometry",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Stunting, wasting and underweight",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Growth reference charts",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Recumbent length vs standing height",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Percentiles and z scores",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Head circumference growth",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Bone age assessment",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Disproportionate short stature",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Mid-parental height",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Epiphyseal closure",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "BMI-for-age percentile",
+      "conceptId": "PED-growth-milestones"
+    },
+    {
+      "concept": "Developmental screening",
+      "conceptId": "PED-developmental-milestones"
+    },
+    {
+      "concept": "Play development",
+      "conceptId": "PED-developmental-milestones"
+    },
+    {
+      "concept": "Developmental regression",
+      "conceptId": "PED-developmental-milestones"
+    },
+    {
+      "concept": "Global developmental delay",
+      "conceptId": "PED-developmental-milestones"
+    },
+    {
+      "concept": "Adaptive behaviour",
+      "conceptId": "PED-developmental-milestones"
+    },
+    {
+      "concept": "Infant complementary feeding",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Responsive feeding",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Minimum dietary diversity",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Lactation physiology",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Breast milk immunity",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Local control of milk synthesis",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Breast milk transfer",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Colostrum",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Human milk fat",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Human milk oligosaccharides",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Lactoferrin",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Bile salt-stimulated lipase",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Infant suckling and milk flow",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Infant nutrition and feeds",
+      "conceptId": "PED-breastfeeding-contraindications"
+    },
+    {
+      "concept": "Fetal circulation",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Umbilical cord blood gas",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Neonatal circulatory transition",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Newborn lung volumes",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Preductal and postductal circulation",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Neonatal lung aeration",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Body water in newborns",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Preterm skin barrier",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Preterm feeding coordination",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Fetal growth restriction (FGR)",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Fetal cerebral redistribution",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Twin anemia-polycythaemia sequence",
+      "conceptId": "PED-neonatal-resuscitation"
+    },
+    {
+      "concept": "Erb palsy (brachial plexus)",
+      "conceptId": "PED-birth-scalp-injuries"
+    },
+    {
+      "concept": "Diaphragmatic paralysis (unilateral)",
+      "conceptId": "PED-birth-scalp-injuries"
+    },
+    {
+      "concept": "Neonatal clavicle fracture",
+      "conceptId": "PED-birth-scalp-injuries"
+    },
+    {
+      "concept": "Fibromatosis colli",
+      "conceptId": "PED-birth-scalp-injuries"
+    },
+    {
+      "concept": "Neonatal head moulding",
+      "conceptId": "PED-birth-scalp-injuries"
+    },
+    {
+      "concept": "Urine output (mL/kg/hour)",
+      "conceptId": "PED-maintenance-fluids"
+    },
+    {
+      "concept": "Hypernatraemic dehydration",
+      "conceptId": "PED-maintenance-fluids"
+    },
+    {
+      "concept": "Dental enamel defects",
+      "conceptId": "PED-primary-teeth"
+    },
+    {
+      "concept": "Paediatric dental caries",
+      "conceptId": "PED-primary-teeth"
+    },
+    {
+      "concept": "Paediatric dental trauma",
+      "conceptId": "PED-primary-teeth"
+    },
+    {
+      "concept": "Paediatric malocclusion",
+      "conceptId": "PED-primary-teeth"
+    },
+    {
+      "concept": "Vitamin D-dependent rickets",
+      "conceptId": "PED-nutritional-rickets"
+    },
+    {
+      "concept": "Metabolic bone disease of prematurity",
+      "conceptId": "PED-nutritional-rickets"
+    },
+    {
+      "concept": "Vitamin D status (25-OHD)",
+      "conceptId": "PED-nutritional-rickets"
+    },
+    {
+      "concept": "Hypophosphatasia",
+      "conceptId": "PED-nutritional-rickets"
+    },
+    {
+      "concept": "Paediatric pulmonary function",
+      "conceptId": "PED-asthma"
+    },
+    {
+      "concept": "Allergic bronchopulmonary aspergillosis",
+      "conceptId": "PED-asthma"
+    },
+    {
+      "concept": "Preschool wheeze",
+      "conceptId": "PED-asthma"
+    },
+    {
+      "concept": "Paediatric spirometry",
+      "conceptId": "PED-asthma"
+    },
+    {
+      "concept": "Congenital lung malformations",
+      "conceptId": "PED-pulmonary-sequestration"
+    },
+    {
+      "concept": "Persistent pulmonary hypertension",
+      "conceptId": "PED-rds"
+    },
+    {
+      "concept": "Periodic breathing (infant)",
+      "conceptId": "PED-apnoea-prematurity"
+    },
+    {
+      "concept": "Parapneumonic pleural effusion",
+      "conceptId": "PED-pneumonia-imnci"
+    },
+    {
+      "concept": "Paediatric pleural empyema",
+      "conceptId": "PED-pneumonia-imnci"
+    },
+    {
+      "concept": "Migraine with aura",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Abdominal migraine",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Cyclic vomiting syndrome",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Benign paroxysmal vertigo",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Benign paroxysmal torticollis",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Tension-type headache (TTH)",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Ventriculoperitoneal shunt malfunction",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Chiari I malformation headache",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Spontaneous intracranial hypotension",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Concussion in children",
+      "conceptId": "PED-paediatric-headache"
+    },
+    {
+      "concept": "Febrile seizures plus (GEFS+)",
+      "conceptId": "PED-febrile-seizures"
+    },
+    {
+      "concept": "Benign neonatal sleep myoclonus",
+      "conceptId": "PED-neonatal-seizures"
+    },
+    {
+      "concept": "Hereditary hyperekplexia",
+      "conceptId": "PED-neonatal-seizures"
+    },
+    {
+      "concept": "Bladder-bowel dysfunction (BBD)",
+      "conceptId": "PED-nocturnal-enuresis"
+    },
+    {
+      "concept": "Dysfunctional voiding",
+      "conceptId": "PED-nocturnal-enuresis"
+    },
+    {
+      "concept": "Giggle incontinence",
+      "conceptId": "PED-nocturnal-enuresis"
+    },
+    {
+      "concept": "Minipuberty (infancy)",
+      "conceptId": "PED-puberty-onset"
+    },
+    {
+      "concept": "Pubertal gynaecomastia",
+      "conceptId": "PED-puberty-onset"
+    },
+    {
+      "concept": "Kallmann syndrome",
+      "conceptId": "PED-puberty-onset"
+    },
+    {
+      "concept": "McCune-Albright syndrome",
+      "conceptId": "PED-precocious-puberty"
+    },
+    {
+      "concept": "Omphalocele",
+      "conceptId": "PED-gastroschisis"
+    },
+    {
+      "concept": "Jejunal atresia (apple-peel)",
+      "conceptId": "PED-duodenal-atresia"
+    },
+    {
+      "concept": "Neonatal immune maturation",
+      "conceptId": "PED-neonatal-sepsis"
+    },
+    {
+      "concept": "Neonatal tetanus",
+      "conceptId": "PED-neonatal-sepsis"
+    },
+    {
+      "concept": "Perinatal hepatitis B",
+      "conceptId": "PED-congenital-torch"
+    },
+    {
+      "concept": "Urinary tract infection (UTI)",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Antenatal hydronephrosis",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Asymptomatic bacteriuria",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Acute pyelonephritis (children)",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Paediatric hydronephrosis",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Paediatric urinary tract infection",
+      "conceptId": "PED-vur"
+    },
+    {
+      "concept": "Multicystic dysplastic kidney",
+      "conceptId": "PED-arpkd"
+    },
+    {
+      "concept": "Autosomal dominant PKD (ADPKD)",
+      "conceptId": "PED-arpkd"
+    },
+    {
+      "concept": "Nephronophthisis",
+      "conceptId": "PED-arpkd"
+    },
+    {
+      "concept": "Liddle syndrome",
+      "conceptId": "PED-bartter"
+    },
+    {
+      "concept": "Lowe syndrome",
+      "conceptId": "PED-bartter"
+    },
+    {
+      "concept": "Paediatric tubulopathies",
+      "conceptId": "PED-bartter"
+    },
+    {
+      "concept": "Peripheral pulmonary flow murmur",
+      "conceptId": "PED-innocent-murmur"
+    },
+    {
+      "concept": "Pulse oximetry screening",
+      "conceptId": "PED-pda"
+    },
+    {
+      "concept": "Patent foramen ovale (PFO)",
+      "conceptId": "PED-pda"
+    },
+    {
+      "concept": "Atrioventricular septal defect",
+      "conceptId": "PED-asd"
+    },
+    {
+      "concept": "Paediatric arrhythmias",
+      "conceptId": "PED-svt"
+    },
+    {
+      "concept": "Neonatal ECG interpretation",
+      "conceptId": "PED-svt"
+    },
+    {
+      "concept": "Syncope in children",
+      "conceptId": "PED-svt"
+    },
+    {
+      "concept": "Congenital heart block",
+      "conceptId": "PED-svt"
+    },
+    {
+      "concept": "Postural tachycardia syndrome (POTS)",
+      "conceptId": "PED-svt"
+    },
+    {
+      "concept": "Cow's milk protein allergy",
+      "conceptId": "PED-cows-milk"
+    },
+    {
+      "concept": "Congenital diarrhoeal disorders",
+      "conceptId": "PED-persistent-diarrhoea"
+    },
+    {
+      "concept": "Congenital chloride diarrhoea",
+      "conceptId": "PED-persistent-diarrhoea"
+    },
+    {
+      "concept": "Paediatric Behcet disease",
+      "conceptId": "PED-hsp"
+    },
+    {
+      "concept": "Autoinflammatory vasculopathies",
+      "conceptId": "PED-hsp"
+    },
+    {
+      "concept": "Beckwith-Wiedemann syndrome (BWS)",
+      "conceptId": "PED-wilms"
+    }
+  ],
+  "wrongSubject": []
+}

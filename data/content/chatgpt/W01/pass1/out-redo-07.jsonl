@@ -1,0 +1,250 @@
+{"id": "W01-PE-870", "subject": "Pediatrics", "concept": "Genetic dysmorphology syndromes", "isNew": true, "aliases": ["smith-magenis", "inverted melatonin", "17p11.2"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-871", "subject": "Pediatrics", "concept": "Overgrowth syndromes", "isNew": true, "aliases": ["sotos syndrome", "nsd1", "advanced bone age"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-872", "subject": "Pediatrics", "concept": "Genetic dysmorphology syndromes", "isNew": true, "aliases": ["silver-russell", "relative macrocephaly", "iugr"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-874", "subject": "Pediatrics", "concept": "VACTERL association", "isNew": true, "aliases": ["vacterl", "hemivertebrae", "anal atresia"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-875", "subject": "Pediatrics", "concept": "RASopathies", "isNew": true, "aliases": ["costello syndrome", "cfc syndrome", "hras", "papillomas"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-876", "subject": "Pediatrics", "concept": "PED-hirschsprung", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-877", "subject": "Pediatrics", "concept": "Growth hormone deficiency", "isNew": true, "aliases": ["gh deficiency", "random gh", "pulsatile secretion"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-878", "subject": "Pediatrics", "concept": "Growth hormone deficiency", "isNew": true, "aliases": ["igf-1", "pubertal stage", "growth hormone"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-879", "subject": "Pediatrics", "concept": "Congenital hypopituitarism", "isNew": true, "aliases": ["psis", "ectopic neurohypophysis", "pituitary stalk"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-880", "subject": "Pediatrics", "concept": "Congenital hypopituitarism", "isNew": true, "aliases": ["hypopituitarism", "micropenis", "neonatal hypoglycaemia"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-882", "subject": "Pediatrics", "concept": "Hypothalamic obesity", "isNew": true, "aliases": ["craniopharyngioma", "hypothalamic obesity"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-883", "subject": "Pediatrics", "concept": "Central diabetes insipidus", "isNew": true, "aliases": ["triphasic response", "siadh", "avp deficiency"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-884", "subject": "Pediatrics", "concept": "Paediatric adrenal insufficiency", "isNew": true, "aliases": ["fgd", "mc2r", "acth resistance", "glucocorticoid"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-885", "subject": "Pediatrics", "concept": "Paediatric adrenal insufficiency", "isNew": true, "aliases": ["nr0b1", "dax1", "adrenal hypoplasia", "hypogonadism"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-887", "subject": "Pediatrics", "concept": "PED-failure-to-thrive", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-888", "subject": "Pediatrics", "concept": "Thyroid hormone resistance", "isNew": true, "aliases": ["rth beta", "thrb", "inappropriate tsh"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-889", "subject": "Pediatrics", "concept": "Infectious mononucleosis (EBV)", "isNew": true, "aliases": ["ebv", "heterophile antibody", "monospot"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-890", "subject": "Pediatrics", "concept": "Infectious mononucleosis (EBV)", "isNew": true, "aliases": ["ebv serology", "vca igm", "ebna", "ebv"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-891", "subject": "Pediatrics", "concept": "Paediatric acute bacterial sinusitis", "isNew": true, "aliases": ["sinusitis", "double sickening", "double worsening"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-892", "subject": "Pediatrics", "concept": "PED-erythema-infectiosum", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-893", "subject": "Pediatrics", "concept": "Paediatric viral exanthems", "isNew": true, "aliases": ["gianotti-crosti", "papular acrodermatitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-894", "subject": "Pediatrics", "concept": "Paediatric urticaria and angioedema", "isNew": true, "aliases": ["urticaria multiforme", "erythema multiforme"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-895", "subject": "Pediatrics", "concept": "Deep neck space infections", "isNew": true, "aliases": ["peritonsillar abscess", "quinsy", "trismus"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-896", "subject": "Pediatrics", "concept": "Deep neck space infections", "isNew": true, "aliases": ["retropharyngeal abscess", "torticollis", "neck pain"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-897", "subject": "Pediatrics", "concept": "Paediatric septic arthritis", "isNew": true, "aliases": ["septic hip", "kocher criteria", "transient synovitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-898", "subject": "Pediatrics", "concept": "Paediatric septic arthritis", "isNew": true, "aliases": ["kingella kingae", "septic arthritis", "toddler"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-899", "subject": "Pediatrics", "concept": "Paediatric pleural empyema", "isNew": true, "aliases": ["empyema", "parapneumonic effusion", "loculated"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-900", "subject": "Pediatrics", "concept": "Paediatric cervical lymphadenitis", "isNew": true, "aliases": ["cervical lymphadenitis", "bacterial adenitis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-901", "subject": "Pediatrics", "concept": "Neonatal haemoglobin development", "isNew": true, "aliases": ["hba2", "haemoglobin switching", "thalassaemia"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-902", "subject": "Pediatrics", "concept": "Neonatal haemoglobin development", "isNew": true, "aliases": ["newborn screening", "post-transfusion", "hplc"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-903", "subject": "Pediatrics", "concept": "Physiologic anaemia of infancy", "isNew": true, "aliases": ["anaemia of prematurity", "physiologic nadir"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-904", "subject": "Pediatrics", "concept": "Developmental haemostasis", "isNew": true, "aliases": ["protein c", "neonatal coagulation", "reference range"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-905", "subject": "Pediatrics", "concept": "Factor XIII deficiency", "isNew": true, "aliases": ["factor xiii", "umbilical bleeding", "clot stability"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-906", "subject": "Pediatrics", "concept": "von Willebrand disease", "isNew": true, "aliases": ["vwd", "acute phase", "vwf elevation"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-907", "subject": "Pediatrics", "concept": "von Willebrand disease", "isNew": true, "aliases": ["type 2b vwd", "gpib", "thrombocytopenia"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-908", "subject": "Pediatrics", "concept": "Inherited platelet disorders", "isNew": true, "aliases": ["bernard-soulier", "gpib", "giant platelets"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-909", "subject": "Pediatrics", "concept": "Inherited platelet disorders", "isNew": true, "aliases": ["glanzmann", "gpiib/iiia", "ristocetin"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-910", "subject": "Pediatrics", "concept": "Immune thrombocytopenia (ITP)", "isNew": true, "aliases": ["pseudothrombocytopenia", "edta clumping", "platelets"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-911", "subject": "Pediatrics", "concept": "Neonatal purpura fulminans", "isNew": true, "aliases": ["protein c deficiency", "purpura fulminans"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-912", "subject": "Pediatrics", "concept": "Paediatric leukaemias", "isNew": true, "aliases": ["jmml", "monocytosis", "splenomegaly"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-913", "subject": "Pediatrics", "concept": "Metabolic bone disease of prematurity", "isNew": true, "aliases": ["osteopenia of prematurity", "preterm nutrition"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-914", "subject": "Pediatrics", "concept": "Metabolic bone disease of prematurity", "isNew": true, "aliases": ["mbdp", "low phosphate", "high alp", "preterm bone"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-915", "subject": "Pediatrics", "concept": "Infant complementary feeding", "isNew": true, "aliases": ["weaning", "complementary feeding", "oral motor"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-916", "subject": "Pediatrics", "concept": "Infant complementary feeding", "isNew": true, "aliases": ["gagging", "choking", "airway obstruction"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-917", "subject": "Pediatrics", "concept": "Congenital diarrhoeal disorders", "isNew": true, "aliases": ["dgat1", "enteric protein loss", "diarrhoea"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-918", "subject": "Pediatrics", "concept": "Congenital diarrhoeal disorders", "isNew": true, "aliases": ["microvillus inclusion", "secretory diarrhoea"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-919", "subject": "Pediatrics", "concept": "Congenital diarrhoeal disorders", "isNew": true, "aliases": ["congenital lactase", "alactasia", "neonatal diarrhoea"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-920", "subject": "Pediatrics", "concept": "Paediatric swallowing and aspiration", "isNew": true, "aliases": ["silent aspiration", "vfss", "dysphagia"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-921", "subject": "Pediatrics", "concept": "Infant nutrition and feeds", "isNew": true, "aliases": ["caloric density", "infant formula", "energy"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-922", "subject": "Pediatrics", "concept": "Short bowel syndrome", "isNew": true, "aliases": ["plasma citrulline", "enterocyte mass", "short bowel"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-923", "subject": "Pediatrics", "concept": "Short bowel syndrome", "isNew": true, "aliases": ["intestinal failure", "parenteral nutrition"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-924", "subject": "Pediatrics", "concept": "Dumping syndrome in children", "isNew": true, "aliases": ["late dumping", "fundoplication", "hypoglycaemia"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-925", "subject": "Pediatrics", "concept": "Paediatric shock", "isNew": true, "aliases": ["compensated shock", "paediatric shock", "normotensive"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-926", "subject": "Pediatrics", "concept": "Paediatric sepsis", "isNew": true, "aliases": ["phoenix score", "septic shock", "paediatric sepsis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-927", "subject": "Pediatrics", "concept": "Paediatric sepsis", "isNew": true, "aliases": ["serum lactate", "sepsis", "prognosis"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-928", "subject": "Pediatrics", "concept": "Paediatric respiratory failure", "isNew": true, "aliases": ["impending arrest", "hypercapnia", "respiratory fatigue"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-929", "subject": "Pediatrics", "concept": "Paediatric respiratory failure", "isNew": true, "aliases": ["vbg", "abg", "pao2", "venous blood gas"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-930", "subject": "Pediatrics", "concept": "Paediatric trauma and coma", "isNew": true, "aliases": ["paediatric gcs", "intubated gcs", "coma scale"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-931", "subject": "Pediatrics", "concept": "PED-pneumonia-imnci", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-932", "subject": "Pediatrics", "concept": "Paediatric burns", "isNew": true, "aliases": ["lund-browder", "tbsa", "body surface area"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-933", "subject": "Pediatrics", "concept": "Paediatric drowning", "isNew": true, "aliases": ["drowning", "who definition", "nonfatal drowning"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-934", "subject": "Pediatrics", "concept": "Paediatric shock", "isNew": true, "aliases": ["capillary refill", "crt", "ambient temperature"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-935", "subject": "Pediatrics", "concept": "Paediatric respiratory failure", "isNew": true, "aliases": ["oxygenation index", "oi", "ards"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-936", "subject": "Pediatrics", "concept": "Paediatric respiratory failure", "isNew": true, "aliases": ["pulse oximetry", "spo2", "poor perfusion"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-937", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["msud", "bicycling movements", "maple syrup urine"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-938", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["gale deficiency", "galactosaemia", "epimerase"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-939", "subject": "Pediatrics", "concept": "Urea cycle disorders", "isNew": true, "aliases": ["hyperammonaemia", "respiratory alkalosis", "ucd"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-940", "subject": "Pediatrics", "concept": "Urea cycle disorders", "isNew": true, "aliases": ["arginase deficiency", "spastic diplegia", "ucd"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-942", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["nkh", "glycine encephalopathy", "hiccups", "apnoea"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-943", "subject": "Pediatrics", "concept": "PED-neonatal-seizures", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-945", "subject": "Pediatrics", "concept": "Menkes disease", "isNew": true, "aliases": ["menkes", "pili torti", "atp7a", "copper deficiency"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-946", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["creatine deficiency", "slc6a8", "speech delay"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-947", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["pmm2-cdg", "inverted nipples", "fat pads"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-948", "subject": "Pediatrics", "concept": "Inborn errors of metabolism", "isNew": true, "aliases": ["smith-lemli-opitz", "2-3 toe syndactyly", "dhcr7"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-949", "subject": "Pediatrics", "concept": "Cystic fibrosis", "isNew": true, "aliases": ["cystic fibrosis", "lci", "lung clearance index"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-950", "subject": "Pediatrics", "concept": "Paediatric spirometry", "isNew": true, "aliases": ["spirometry", "early termination", "fev1/fvc"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-951", "subject": "Pediatrics", "concept": "Paediatric bronchiectasis", "isNew": true, "aliases": ["bronchoarterial ratio", "bronchiectasis", "ct chest"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-952", "subject": "Pediatrics", "concept": "Congenital lung malformations", "isNew": true, "aliases": ["cle", "lobar emphysema", "lobar overinflation"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-953", "subject": "Pediatrics", "concept": "PED-pulmonary-sequestration", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-954", "subject": "Pediatrics", "concept": "Congenital lung malformations", "isNew": true, "aliases": ["cbfm", "oesophageal bronchus", "foregut malformation"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-955", "subject": "Pediatrics", "concept": "PED-cdh", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-956", "subject": "Pediatrics", "concept": "Swyer-James-MacLeod syndrome", "isNew": true, "aliases": ["swyer-james", "macleod", "bronchiolitis obliterans"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-957", "subject": "Pediatrics", "concept": "Fontan circulation complications", "isNew": true, "aliases": ["plastic bronchitis", "bronchial casts", "fontan"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-958", "subject": "Pediatrics", "concept": "Childhood interstitial lung disease", "isNew": true, "aliases": ["nehi", "child", "ground glass", "tachypnoea"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-959", "subject": "Pediatrics", "concept": "PED-rds", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-960", "subject": "Pediatrics", "concept": "Laryngomalacia", "isNew": true, "aliases": ["laryngomalacia", "stridor", "feeding difficulty"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-961", "subject": "Pediatrics", "concept": "Paediatric proteinuria", "isNew": true, "aliases": ["upcr", "protein creatinine ratio", "proteinuria"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-962", "subject": "Pediatrics", "concept": "Nutcracker syndrome", "isNew": true, "aliases": ["nutcracker", "left renal vein", "haematuria"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-963", "subject": "Pediatrics", "concept": "PED-nephrotic-syndrome", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-964", "subject": "Pediatrics", "concept": "PED-psgn", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-965", "subject": "Pediatrics", "concept": "Paediatric acute kidney injury", "isNew": true, "aliases": ["aki", "non-oliguric aki", "kdigo", "creatinine"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-966", "subject": "Pediatrics", "concept": "PED-nephrotic-syndrome", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-967", "subject": "Pediatrics", "concept": "Paediatric hydronephrosis", "isNew": true, "aliases": ["diuretic renogram", "mag3", "hydronephrosis"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-968", "subject": "Pediatrics", "concept": "Paediatric nephrolithiasis", "isNew": true, "aliases": ["primary hyperoxaluria", "oxalosis", "nephrolithiasis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-969", "subject": "Pediatrics", "concept": "Paediatric nephrolithiasis", "isNew": true, "aliases": ["cystinuria", "hexagonal crystals", "kidney stones"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-970", "subject": "Pediatrics", "concept": "Paediatric tubulopathies", "isNew": true, "aliases": ["cldn16", "fhhnc", "hypomagnesaemia", "nephrocalcinosis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-971", "subject": "Pediatrics", "concept": "Paediatric urinary tract infection", "isNew": true, "aliases": ["uti", "bag urine", "contamination", "urine culture"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-972", "subject": "Pediatrics", "concept": "Neonatal renal vein thrombosis", "isNew": true, "aliases": ["rvt", "renal vein thrombosis", "haematuria"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-973", "subject": "Pediatrics", "concept": "PED-wilms", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-974", "subject": "Pediatrics", "concept": "PED-wilms", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-975", "subject": "Pediatrics", "concept": "Neuroblastoma", "isNew": true, "aliases": ["neuroblastoma", "stage ms", "spontaneous regression"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-976", "subject": "Pediatrics", "concept": "Paediatric brain tumours", "isNew": true, "aliases": ["medulloblastoma", "chang staging", "m1"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-977", "subject": "Pediatrics", "concept": "Paediatric brain tumours", "isNew": true, "aliases": ["dipg", "pontine glioma", "abducens palsy"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-978", "subject": "Pediatrics", "concept": "Langerhans cell histiocytosis", "isNew": true, "aliases": ["lch", "diabetes insipidus", "pituitary stalk"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-979", "subject": "Pediatrics", "concept": "Paediatric leukaemias", "isNew": true, "aliases": ["b-all", "mrd", "residual disease"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-980", "subject": "Pediatrics", "concept": "Paediatric leukaemias", "isNew": true, "aliases": ["all", "testicular relapse", "extramedullary"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-981", "subject": "Pediatrics", "concept": "Paediatric germ cell tumours", "isNew": true, "aliases": ["yolk sac tumour", "afp", "germ cell tumour"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-982", "subject": "Pediatrics", "concept": "Paediatric bone tumours", "isNew": true, "aliases": ["ewing sarcoma", "osteomyelitis", "bone mri"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-983", "subject": "Pediatrics", "concept": "Paediatric bone tumours", "isNew": true, "aliases": ["osteosarcoma", "skip metastasis", "femur"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-984", "subject": "Pediatrics", "concept": "Cancer predisposition syndromes", "isNew": true, "aliases": ["dicer1", "pleuropulmonary blastoma", "cystic nephroma"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-986", "subject": "Pediatrics", "concept": "Benign newborn findings", "isNew": true, "aliases": ["epstein pearls", "bohn nodules", "dental lamina"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-988", "subject": "Pediatrics", "concept": "Benign newborn findings", "isNew": true, "aliases": ["witch's milk", "neonatal mastauxe", "breast bud"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-989", "subject": "Pediatrics", "concept": "PED-umbilical-granuloma", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-990", "subject": "Pediatrics", "concept": "PED-primitive-reflexes", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-991", "subject": "Pediatrics", "concept": "PED-primitive-reflexes", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-992", "subject": "Pediatrics", "concept": "PED-growth-milestones", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-993", "subject": "Pediatrics", "concept": "PED-growth-milestones", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-994", "subject": "Pediatrics", "concept": "Immune thrombocytopenia (ITP)", "isNew": true, "aliases": ["maternal itp", "neonatal itp", "sibling history"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-995", "subject": "Pediatrics", "concept": "Benign newborn findings", "isNew": true, "aliases": ["sucking blister", "newborn skin", "congenital blister"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-996", "subject": "Pediatrics", "concept": "Benign newborn findings", "isNew": true, "aliases": ["subconjunctival bleed", "retinal haemorrhage"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-997", "subject": "Pediatrics", "concept": "Paediatric Behcet disease", "isNew": true, "aliases": ["pedbd", "behcet disease", "paediatric vasculitis"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-998", "subject": "Pediatrics", "concept": "Juvenile idiopathic arthritis (JIA)", "isNew": true, "aliases": ["jia", "tmj arthritis", "micrognathia", "retrognathia"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-999", "subject": "Pediatrics", "concept": "Juvenile localised scleroderma", "isNew": true, "aliases": ["en coup de sabre", "craniofacial scleroderma"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-1000", "subject": "Pediatrics", "concept": "Childhood Sjogren disease", "isNew": true, "aliases": ["sjogren", "recurrent parotitis", "sicca"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1001", "subject": "Pediatrics", "concept": "Paediatric Raynaud phenomenon", "isNew": true, "aliases": ["raynaud", "nailfold capillaroscopy", "secondary raynaud"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1002", "subject": "Pediatrics", "concept": "Antiphospholipid syndrome", "isNew": true, "aliases": ["aps", "anticardiolipin", "12 weeks", "thrombosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1003", "subject": "Pediatrics", "concept": "Juvenile dermatomyositis", "isNew": true, "aliases": ["jdm", "anti-mda5", "skin ulceration", "arthritis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1004", "subject": "Pediatrics", "concept": "Juvenile dermatomyositis", "isNew": true, "aliases": ["jdm", "normal ck", "muscle enzymes"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1005", "subject": "Pediatrics", "concept": "Mixed connective tissue disease", "isNew": true, "aliases": ["mctd", "anti-u1-rnp", "puffy hands", "raynaud"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1006", "subject": "Pediatrics", "concept": "Autoinflammatory vasculopathies", "isNew": true, "aliases": ["dada2", "ada2 deficiency", "livedo", "childhood stroke"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1007", "subject": "Pediatrics", "concept": "Autoinflammatory periodic fevers", "isNew": true, "aliases": ["blau syndrome", "nod2", "boggy arthritis"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-1008", "subject": "Pediatrics", "concept": "Childhood-onset SLE", "isNew": true, "aliases": ["sle", "eular/acr", "ana entry criterion"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1009", "subject": "Pediatrics", "concept": "PED-tapvr", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1010", "subject": "Pediatrics", "concept": "Congenital left-heart anomalies", "isNew": true, "aliases": ["cor triatriatum", "divided left atrium"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1011", "subject": "Pediatrics", "concept": "PED-williams", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1012", "subject": "Pediatrics", "concept": "Neonatal lupus erythematosus", "isNew": true, "aliases": ["neonatal lupus", "congenital heart block", "anti-ro"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1013", "subject": "Pediatrics", "concept": "Congenital aortic stenosis", "isNew": true, "aliases": ["aortic stenosis", "doppler gradient", "peak-to-peak"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1014", "subject": "Pediatrics", "concept": "Duchenne muscular dystrophy", "isNew": true, "aliases": ["dmd", "cardiac mri", "lge", "cardiomyopathy"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1015", "subject": "Pediatrics", "concept": "Paediatric cardiomyopathies", "isNew": true, "aliases": ["hcm", "genotype positive", "incomplete penetrance"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1016", "subject": "Pediatrics", "concept": "Congenital aortic stenosis", "isNew": true, "aliases": ["subaortic membrane", "aortic regurgitation", "lvot"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1017", "subject": "Pediatrics", "concept": "PED-kawasaki", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1018", "subject": "Pediatrics", "concept": "Vascular rings", "isNew": true, "aliases": ["double aortic arch", "vascular ring", "stridor"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1019", "subject": "Pediatrics", "concept": "Fontan circulation complications", "isNew": true, "aliases": ["fontan fenestration", "right-to-left shunt"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1020", "subject": "Pediatrics", "concept": "Paediatric myocarditis", "isNew": true, "aliases": ["myocarditis", "lake louise criteria", "cardiac mri"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1021", "subject": "Pediatrics", "concept": "Coeliac disease", "isNew": true, "aliases": ["celiac disease", "espghan", "ttg iga", "ema"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1022", "subject": "Pediatrics", "concept": "Paediatric functional GI disorders", "isNew": true, "aliases": ["rome iv", "functional constipation", "ibs-c"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1023", "subject": "Pediatrics", "concept": "Paediatric functional GI disorders", "isNew": true, "aliases": ["functional dyspepsia", "rome iv", "early satiation"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PE-1024", "subject": "Pediatrics", "concept": "Eosinophilic oesophagitis", "isNew": true, "aliases": ["eoe", "patchy eosinophils", "oesophageal biopsy"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1025", "subject": "Pediatrics", "concept": "Paediatric inflammatory bowel disease", "isNew": true, "aliases": ["ulcerative colitis", "rectal sparing", "porto criteria"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1026", "subject": "Pediatrics", "concept": "Paediatric inflammatory bowel disease", "isNew": true, "aliases": ["faecal calprotectin", "infant reference", "ibd"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1027", "subject": "Pediatrics", "concept": "Exocrine pancreatic insufficiency", "isNew": true, "aliases": ["faecal elastase", "stool dilution", "pancreas"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PE-1028", "subject": "Pediatrics", "concept": "Paediatric autoimmune hepatitis", "isNew": true, "aliases": ["aih type 2", "anti-lkm1", "anti-lc1"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1029", "subject": "Pediatrics", "concept": "Wilson disease", "isNew": true, "aliases": ["wilson disease", "kayser-fleischer ring", "copper"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PE-1030", "subject": "Pediatrics", "concept": "Paediatric acute pancreatitis", "isNew": true, "aliases": ["acute pancreatitis", "insppire", "lipase"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-738", "subject": "Physiology", "concept": "PHY-vasopressin", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-739", "subject": "Physiology", "concept": "PHY-vasopressin", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-740", "subject": "Physiology", "concept": "PHY-vasopressin", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-741", "subject": "Physiology", "concept": "PHY-vasopressin", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-742", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-743", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-745", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-746", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-747", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-748", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-749", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-750", "subject": "Physiology", "concept": "PHY-male-hpg-axis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-751", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-752", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-753", "subject": "Physiology", "concept": "PHY-glucagon", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-754", "subject": "Physiology", "concept": "Insulin signalling and resistance", "isNew": true, "aliases": ["foxo1", "gluconeogenesis", "insulin signalling"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-755", "subject": "Physiology", "concept": "PHY-appetite-hormones", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-756", "subject": "Physiology", "concept": "PHY-appetite-hormones", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-757", "subject": "Physiology", "concept": "Insulin signalling and resistance", "isNew": true, "aliases": ["insulin receptor", "downregulation", "resistance"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-758", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-759", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-760", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-761", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-762", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-763", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-764", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-765", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-766", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-767", "subject": "Physiology", "concept": "PHY-circadian-melatonin", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-768", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-769", "subject": "Physiology", "concept": "PHY-circadian-melatonin", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-770", "subject": "Physiology", "concept": "PHY-circadian-melatonin", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-771", "subject": "Physiology", "concept": "PHY-circadian-melatonin", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-772", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-773", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-774", "subject": "Physiology", "concept": "PHY-pain", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-775", "subject": "Physiology", "concept": "PHY-pain", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-776", "subject": "Physiology", "concept": "PHY-pain", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-777", "subject": "Physiology", "concept": "PHY-somatosensory", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-778", "subject": "Physiology", "concept": "PHY-somatosensory", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-779", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-780", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-781", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-782", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-783", "subject": "Physiology", "concept": "PHY-nerve-action-potential", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-784", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-785", "subject": "Physiology", "concept": "PHY-membrane-transport", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-786", "subject": "Physiology", "concept": "PHY-cell-junctions", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-787", "subject": "Physiology", "concept": "PHY-membrane-trafficking", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-788", "subject": "Physiology", "concept": "PHY-signalling", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-789", "subject": "Physiology", "concept": "PHY-membrane-trafficking", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-790", "subject": "Physiology", "concept": "PHY-nerve-action-potential", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-792", "subject": "Physiology", "concept": "PHY-electromyography", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-793", "subject": "Physiology", "concept": "PHY-electromyography", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-794", "subject": "Physiology", "concept": "PHY-nerve-conduction", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-795", "subject": "Physiology", "concept": "PHY-nerve-conduction", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-796", "subject": "Physiology", "concept": "PHY-cell-junctions", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-797", "subject": "Physiology", "concept": "Joint and cartilage physiology", "isNew": true, "aliases": ["lubricin", "boundary lubrication", "cartilage"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-800", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["cervical ripening", "hyaluronan", "parturition"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-801", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["chorion", "pge2", "15-pgdh", "parturition"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-802", "subject": "Physiology", "concept": "Female reproductive physiology", "isNew": true, "aliases": ["vaginal ph", "d-lactate", "lactobacilli"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-803", "subject": "Physiology", "concept": "Placental transport physiology", "isNew": true, "aliases": ["placental igg", "fcrn", "igg subclass"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-804", "subject": "Physiology", "concept": "Placental transport physiology", "isNew": true, "aliases": ["amino acid transport", "placental exchanger"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-805", "subject": "Physiology", "concept": "Placental transport physiology", "isNew": true, "aliases": ["syncytiotrophoblast", "cytotrophoblast", "syncytin"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-806", "subject": "Physiology", "concept": "Placental transport physiology", "isNew": true, "aliases": ["placental iron", "ferroportin", "transferrin"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-807", "subject": "Physiology", "concept": "PHY-fetal-circulation", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-808", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["amniotic fluid", "intramembranous", "fetal water"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-809", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["living ligatures", "myometrium", "haemostasis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-810", "subject": "Physiology", "concept": "Lactation physiology", "isNew": true, "aliases": ["lactogenesis", "tight junctions", "milk composition"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-811", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-812", "subject": "Physiology", "concept": "PHY-respiratory-control", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-813", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["progesterone withdrawal", "pr-a/pr-b", "labour"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-814", "subject": "Physiology", "concept": "PHY-oogenesis-fertilisation", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-815", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-816", "subject": "Physiology", "concept": "Placental transport physiology", "isNew": true, "aliases": ["placental lipase", "fatty acid transfer"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-817", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["beta cell mass", "pregnancy metabolism"], "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-818", "subject": "Physiology", "concept": "Pregnancy and parturition physiology", "isNew": true, "aliases": ["accelerated starvation", "pregnancy ketosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-819", "subject": "Physiology", "concept": "PHY-micturition", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-820", "subject": "Physiology", "concept": "PHY-micturition", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-821", "subject": "Physiology", "concept": "PHY-micturition", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-1008", "subject": "Physiology", "concept": "PHY-spirometry", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-1009", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-1010", "subject": "Physiology", "concept": "PHY-tonicity-osmolality", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-1011", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1012", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1013", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1014", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1015", "subject": "Physiology", "concept": "PHY-starling-forces", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-1016", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1017", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1018", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-1019", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1020", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1022", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "trap", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-1023", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-1024", "subject": "Physiology", "concept": "PHY-motor-units", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}

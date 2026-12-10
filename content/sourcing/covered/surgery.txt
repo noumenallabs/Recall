@@ -1,0 +1,137 @@
+# Surgery: 136 concepts already in Recall (id | title | questions)
+SUR-abdominal-aortic-aneurysm | Abdominal aortic aneurysm (AAA) | 3
+SUR-abdominal-compartment-syndrome | Abdominal compartment syndrome | 2
+SUR-achalasia | Achalasia | 1
+SUR-appendicitis | Acute appendicitis | 6
+SUR-acute-cholangitis | Acute cholangitis | 4
+SUR-acute-cholecystitis | Acute cholecystitis | 5
+SUR-acute-limb-ischaemia | Acute limb ischaemia (ALI) | 4
+SUR-adrenal-incidentaloma | Adrenal tumours (pheo, incidentaloma) | 3
+SUR-airway-cricothyroidotomy | Airway management and cricothyroidotomy | 3
+SUR-anal-cancer | Anal cancer | 1
+SUR-anal-fissure | Anal fissure | 2
+SUR-anal-fistula | Anal fistula and perianal abscess | 3
+SUR-anaplastic-thyroid-carcinoma | Anaplastic thyroid carcinoma | 2
+SUR-animal-bite | Animal bite and tetanus prophylaxis | 2
+SUR-anorectal-malformation | Anorectal malformation (ARM) | 1
+SUR-arteriovenous-fistula | Arteriovenous fistula (AVF) | 1
+SUR-bariatric-surgery | Bariatric surgery and complications | 4
+SUR-basilar-skull-fracture | Basilar skull fracture | 1
+SUR-breast-cyst | Benign breast disease | 4
+SUR-bile-duct-injury | Bile duct injury | 2
+SUR-biliary-atresia | Biliary atresia | 3
+SUR-gallbladder-carcinoma | Biliary tract cancer (GB, hilar) | 4
+SUR-bladder-cancer | Bladder cancer | 1
+SUR-blunt-abdominal-trauma | Blunt abdominal trauma (FAST) | 10
+SUR-blunt-bowel-injury | Blunt bowel injury | 2
+SUR-branchial-cleft-cyst | Branchial cleft cyst | 2
+SUR-breast-cancer-pregnancy | Breast cancer in pregnancy | 1
+SUR-breast-cancer-subtypes | Breast cancer subtypes and therapy | 4
+SUR-breast-workup | Breast cancer work-up and staging | 6
+SUR-axillary-management | Breast surgery: BCT and axilla | 3
+SUR-burn-parkland | Burns: resuscitation and wound care | 11
+SUR-carcinoid-tumours | Carcinoid tumours and syndrome | 2
+SUR-carotid-body-tumour | Carotid body tumour | 1
+SUR-carotid-stenosis | Carotid stenosis | 2
+SUR-central-venous-catheter | Central venous catheterisation | 1
+SUR-child-pugh-meld | Child-Pugh and MELD-Na scores | 2
+SUR-choledochal-cyst | Choledochal cyst | 1
+SUR-chronic-pancreatitis | Chronic pancreatitis | 3
+SUR-cleft-lip-palate | Cleft lip and palate | 1
+SUR-colonic-volvulus | Colonic volvulus (sigmoid, caecal) | 7
+SUR-colorectal-cancer | Colorectal cancer (colon and rectal) | 3
+SUR-cabg | Coronary artery bypass (CABG) | 2
+SUR-critical-view-of-safety | Critical view of safety (Calot) | 2
+SUR-crush-syndrome | Crush syndrome (rhabdomyolysis) | 1
+SUR-cystic-hygroma | Cystic hygroma | 1
+SUR-desmoid-tumour | Desmoid tumour | 1
+SUR-diverticulitis | Diverticulitis | 2
+SUR-enterocutaneous-fistula | Enterocutaneous fistula | 2
+SUR-eras | ERAS and enteral nutrition | 2
+SUR-escharotomy | Escharotomy and inhalation injury | 3
+SUR-extradural-haematoma | Extradural vs subdural haematoma | 6
+SUR-extremity-vascular-trauma | Extremity vascular trauma | 2
+SUR-femoral-hernia | Femoral hernia | 3
+SUR-frostbite | Frostbite | 1
+SUR-gastric-cancer | Gastric cancer and GIST | 2
+SUR-gastric-outlet-obstruction | Gastric outlet obstruction | 1
+SUR-gi-bleeding | Gastrointestinal bleeding | 2
+SUR-haemorrhagic-shock | Haemorrhagic shock and resuscitation | 9
+SUR-haemorrhoids | Haemorrhoids (piles) | 1
+SUR-hepatic-adenoma | Hepatic adenoma | 2
+SUR-hereditary-crc | Hereditary colorectal cancer | 3
+SUR-hiatal-hernia-gerd | Hiatal hernia and GERD | 3
+SUR-hydatid-cyst | Hydatid cyst | 2
+SUR-hyperchloraemic-acidosis | Hyperchloraemic acidosis | 1
+SUR-hypospadias | Hypospadias | 1
+SUR-iliopsoas-abscess | Iliopsoas abscess | 1
+SUR-incisional-hernia | Incisional hernia | 2
+SUR-inguinal-hernia | Inguinal hernia | 15
+SUR-intussusception | Intussusception | 8
+SUR-liver-resection | Liver resection (Couinaud, FLR) | 5
+SUR-lobular-carcinoma-in-situ | Lobular carcinoma in situ (LCIS) | 1
+SUR-lymphoedema | Lymphoedema (Stewart-Treves) | 2
+SUR-male-breast-cancer | Male breast cancer | 1
+SUR-malrotation | Malrotation with volvulus | 1
+SUR-meckel-diverticulum | Meckel diverticulum | 2
+SUR-meconium-ileus | Meconium ileus | 1
+SUR-medullary-thyroid-carcinoma | Medullary thyroid carcinoma (MEN2) | 3
+SUR-acute-mesenteric-ischaemia | Mesenteric ischaemia (acute, colitis) | 5
+SUR-mucinous-cystic-neoplasm | Mucinous cystic neoplasm | 1
+SUR-necrotising-fasciitis | Necrotising soft tissue infection | 5
+SUR-nipple-discharge-paget | Nipple discharge and Paget disease | 2
+SUR-obturator-hernia | Obturator hernia | 1
+SUR-oesophageal-atresia-tef | Oesophageal atresia and TEF | 1
+SUR-oesophageal-cancer | Oesophageal cancer | 1
+SUR-oesophageal-perforation | Oesophageal perforation (Boerhaave) | 3
+SUR-ogilvie-syndrome | Ogilvie syndrome | 2
+SUR-oral-cavity-cancer | Oral cavity cancer and neck dissection | 2
+SUR-pancreatic-head-cancer | Pancreatic head cancer (Whipple) | 3
+SUR-pancreatic-neuroendocrine-tumours | Pancreatic neuroendocrine tumours | 3
+SUR-pancreatic-pseudocyst | Pancreatic pseudocyst and necrosis | 3
+SUR-parotid-tumours | Parotid and salivary gland tumours | 5
+SUR-penetrating-neck-trauma | Penetrating neck trauma | 2
+SUR-penile-emergencies | Penile emergencies (priapism, fracture) | 2
+SUR-peptic-ulcer-disease | Peptic ulcer (perforation, bleed) | 4
+SUR-peripheral-arterial-disease | Peripheral arterial disease | 2
+SUR-phyllodes-tumour | Phyllodes tumour | 1
+SUR-pilonidal-sinus | Pilonidal sinus | 1
+SUR-pneumothorax | Pneumothorax (tension, open) | 11
+SUR-portal-hypertension | Portal hypertension (varices, TIPS) | 7
+SUR-post-thyroidectomy-hypocalcaemia | Post-thyroidectomy complications | 6
+SUR-pressure-injury | Pressure injury and diabetic foot | 2
+SUR-primary-hyperparathyroidism | Primary hyperparathyroidism | 12
+SUR-bph | Prostate disease (BPH, cancer) | 7
+SUR-radiation-enteritis | Radiation enteritis | 1
+SUR-raised-icp | Raised ICP and traumatic brain injury | 4
+SUR-ranula | Ranula | 1
+SUR-rectal-prolapse | Rectal prolapse | 1
+SUR-rectus-sheath-haematoma | Rectus sheath haematoma | 1
+SUR-retrosternal-goitre | Retrosternal goitre | 1
+SUR-richter-hernia | Richter hernia | 1
+SUR-sacrococcygeal-teratoma | Sacrococcygeal teratoma (SCT) | 1
+SUR-short-bowel-syndrome | Short bowel syndrome | 1
+SUR-sialolithiasis | Sialolithiasis | 1
+SUR-small-bowel-obstruction | Small bowel obstruction (SBO) | 6
+SUR-spigelian-hernia | Spigelian hernia | 1
+SUR-spinal-shock | Spinal cord injury (shock, NEXUS) | 3
+SUR-splenectomy | Splenectomy (OPSI, ITP) | 2
+SUR-splenic-artery-aneurysm | Splenic artery aneurysm | 1
+SUR-subclavian-steal | Subclavian steal syndrome | 3
+SUR-surgical-site-infection | Surgical site infection (SSI) | 6
+SUR-testicular-germ-cell-tumour | Testicular germ cell tumour | 3
+SUR-testicular-torsion | Testicular torsion | 5
+SUR-flail-chest | Thoracic trauma (non-pneumothorax) | 10
+SUR-thyroglossal-duct-cyst | Thyroglossal duct cyst | 1
+SUR-trauma-in-pregnancy | Trauma in pregnancy | 1
+SUR-undescended-testis | Undescended testis | 1
+SUR-ureteric-injury | Ureteric injury | 1
+SUR-ureterocele | Ureterocele | 1
+SUR-urethral-injury | Urethral and bladder trauma | 7
+SUR-overactive-bladder | Urinary incontinence and retention | 2
+SUR-urolithiasis | Urolithiasis (stones, obstruction) | 8
+SUR-varicocele | Varicocele | 2
+SUR-varicose-veins | Varicose veins and venous leg ulcer | 2
+SUR-vesicoureteral-reflux | Vesicoureteral reflux (VUR) | 1
+SUR-skin-grafts | Wound closure and reconstruction | 4
+SUR-wound-dehiscence | Wound dehiscence and evisceration | 2

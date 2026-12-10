@@ -1,0 +1,69 @@
+# Ophthalmology: 68 concepts already in Recall (id | title | questions)
+OPH-acanthamoeba-keratitis | Acanthamoeba keratitis | 2
+OPH-aacg | Acute angle-closure glaucoma (AACG) | 7
+OPH-amd | Age-related macular degeneration (AMD) | 16
+OPH-amblyopia | Amblyopia | 5
+OPH-anterior-segment-anomalies | Anterior segment and iris anomalies | 34
+OPH-anterior-uveitis | Anterior uveitis (iridocyclitis) | 9
+OPH-aqueous-humour | Aqueous humour | 11
+OPH-argyll-robertson-pupil | Argyll Robertson pupil | 3
+OPH-binocular-vision | Binocular vision and stereopsis | 10
+OPH-cataract-lens | Cataract and lens disorders | 43
+OPH-cataract-surgery-complications | Cataract surgery complications | 9
+OPH-crao | Central retinal artery occlusion (CRAO) | 8
+OPH-cscr | Central serous chorioretinopathy (CSCR) | 3
+OPH-chalazion | Chalazion | 2
+OPH-chemical-eye-burns | Chemical eye burns | 1
+OPH-clinical-optics-lenses | Clinical optics, prisms and lenses | 37
+OPH-congenital-glaucoma | Congenital glaucoma (buphthalmos) | 2
+OPH-ocular-tumours | Conjunctival and intraocular tumours | 30
+OPH-contact-lenses | Contact lens optics and fitting | 12
+OPH-corneal-anatomy-surface | Corneal anatomy and ocular surface | 46
+OPH-corneal-dystrophies-degenerations | Corneal dystrophies and degenerations | 33
+OPH-corneal-endothelium | Corneal endothelium | 10
+OPH-corneal-storage-media | Corneal storage media | 1
+OPH-corneal-topography-optics | Corneal topography and aberrometry | 18
+OPH-diabetic-retinopathy | Diabetic retinopathy (DR) | 14
+OPH-erg | Electroretinogram (ERG) | 22
+OPH-eyelid-lacrimal-disorders | Eyelid and lacrimal gland disorders | 31
+OPH-fungal-keratitis | Fungal keratitis | 5
+OPH-hsv-keratitis | Herpes simplex keratitis (HSV) | 5
+OPH-herpes-zoster-ophthalmicus | Herpes zoster ophthalmicus (HZO) | 1
+OPH-horner-syndrome | Horner syndrome | 3
+OPH-hypertensive-retinopathy | Hypertensive retinopathy | 6
+OPH-inherited-retinal-dystrophies | Inherited retinal dystrophies | 35
+OPH-keratoconus | Keratoconus | 5
+OPH-low-vision-rehabilitation | Low vision aids and rehabilitation | 6
+OPH-mydriatics-cycloplegics | Mydriatics and cycloplegics | 1
+OPH-cnldo | Nasolacrimal duct obstruction | 13
+OPH-neovascular-glaucoma | Neovascular glaucoma (NVG) | 2
+OPH-oct-retinal-imaging | OCT, OCTA and retinal imaging | 45
+OPH-ocular-motility-nystagmus | Ocular motility, gaze and nystagmus | 48
+OPH-ocular-trauma-toxicity | Ocular trauma and drug toxicity | 7
+OPH-ophthalmia-neonatorum | Ophthalmia neonatorum | 3
+OPH-optic-neuritis | Optic neuritis | 5
+OPH-optic-neuropathies | Optic neuropathies and disc anomalies | 21
+OPH-orbit-anatomy-pathology | Orbital anatomy and pathology | 30
+OPH-blowout-fracture | Orbital blowout fracture | 3
+OPH-orbital-cellulitis | Orbital cellulitis | 2
+OPH-papilledema | Papilledema | 7
+OPH-poag | Primary open-angle glaucoma (POAG) | 21
+OPH-pupillary-pathways | Pupillary pathways and anisocoria | 12
+OPH-refractive-errors | Refractive errors | 28
+OPH-retinal-anatomy-phototransduction | Retinal anatomy and phototransduction | 36
+OPH-retinal-detachment | Retinal detachment | 20
+OPH-retinal-vascular-disorders | Retinal vascular disorders | 31
+OPH-retinitis-pigmentosa | Retinitis pigmentosa | 11
+OPH-retinoblastoma | Retinoblastoma | 11
+OPH-rop | Retinopathy of prematurity (ROP) | 12
+OPH-strabismus | Strabismus (squint) | 32
+OPH-sympathetic-ophthalmia | Sympathetic ophthalmia | 4
+OPH-thyroid-eye-disease | Thyroid eye disease (TED) | 5
+OPH-tonometry-gonioscopy | Tonometry and gonioscopy | 15
+OPH-trochlear-palsy | Trochlear nerve (CN IV) palsy | 5
+OPH-uveitis-scleritis-infections | Uveitis, scleritis and ocular infections | 28
+OPH-vkc | Vernal keratoconjunctivitis (VKC) | 5
+OPH-visual-cortex-agnosias | Visual cortex and higher visual defects | 22
+OPH-visual-field-defects | Visual field defects | 29
+OPH-visual-psychophysics | Visual psychophysics and acuity | 64
+OPH-vitreous-macular-interface | Vitreous and vitreomacular disorders | 22

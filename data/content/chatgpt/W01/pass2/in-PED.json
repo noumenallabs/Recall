@@ -1,0 +1,7680 @@
+{
+"subject": "Pediatrics",
+"code": "PED",
+"proposed": [
+{
+"concept": "Childhood speech and language disorders",
+"count": 12,
+"aliases": [
+"articulation",
+"fluency disorder",
+"speech sound disorder",
+"phonology",
+"stuttering",
+"disfluency"
+],
+"sampleTopics": [
+"Childhood speech: sound production versus message formulation",
+"Childhood fluency: type of repetition",
+"Childhood apraxia of speech: motor planning features"
+]
+},
+{
+"concept": "Paediatric haemoglobinopathies",
+"count": 8,
+"aliases": [
+"newborn screen",
+"sickle trait",
+"fas pattern",
+"sickle inheritance",
+"hbb",
+"autosomal recessive"
+],
+"sampleTopics": [
+"Newborn hemoglobin screening",
+"HBB inheritance",
+"Sickling mechanism"
+]
+},
+{
+"concept": "Duchenne muscular dystrophy",
+"count": 7,
+"aliases": [
+"dmd",
+"dystrophinopathy",
+"cardiomyopathy",
+"gowers sign",
+"proximal weakness",
+"x-linked recessive"
+],
+"sampleTopics": [
+"Gowers maneuver and proximal weakness",
+"X-linked transmission of a DMD variant",
+"Dystrophinopathy: muscle sources of aminotransferases"
+]
+},
+{
+"concept": "Paediatric anthropometry",
+"count": 7,
+"aliases": [
+"anthropometry",
+"bmi",
+"body composition",
+"skinfold thickness",
+"body fat",
+"bioimpedance"
+],
+"sampleTopics": [
+"BMI and pediatric body compartments",
+"Site-specific skinfold estimates",
+"Bioimpedance estimates in children"
+]
+},
+{
+"concept": "Paediatric orthopaedics",
+"count": 6,
+"aliases": [
+"intoeing",
+"ddh",
+"hip dysplasia",
+"shallow acetabulum",
+"clubfoot",
+"ctev"
+],
+"sampleTopics": [
+"Developmental hip dysplasia",
+"Congenital clubfoot geometry",
+"Forefoot deformity localization"
+]
+},
+{
+"concept": "Neuroblastoma",
+"count": 6,
+"aliases": [
+"nb",
+"vma",
+"homovanillic acid",
+"opsoclonus myoclonus",
+"neuroblastoma",
+"inrg staging"
+],
+"sampleTopics": [
+"Neuroblastoma urinary metabolites",
+"INRG stage MS distribution",
+"Paraneoplastic neurologic association"
+]
+},
+{
+"concept": "Dental enamel defects",
+"count": 6,
+"aliases": [
+"hypomineralisation",
+"dental fluorosis",
+"fluorosis",
+"enamel formation",
+"mih",
+"enamel defect"
+],
+"sampleTopics": [
+"Dental fluorosis and enamel timing",
+"Molar-incisor hypomineralization distribution",
+"Quantitative versus qualitative enamel defects"
+]
+},
+{
+"concept": "Paediatric arrhythmias",
+"count": 6,
+"aliases": [
+"brugada syndrome",
+"coved st",
+"fever ecg",
+"cpvt",
+"bidirectional vt",
+"exertional syncope"
+],
+"sampleTopics": [
+"Fever-associated Brugada ECG pattern",
+"Catecholaminergic polymorphic ventricular tachycardia",
+"Ventricular pre-excitation on an adolescent ECG"
+]
+},
+{
+"concept": "Inborn errors of metabolism",
+"count": 6,
+"aliases": [
+"msud",
+"bicycling movements",
+"maple syrup urine",
+"gale deficiency",
+"galactosaemia",
+"epimerase"
+],
+"sampleTopics": [
+"Classic MSUD neonatal neurologic course",
+"Peripheral and generalized galactose epimerase deficiency",
+"Neonatal nonketotic hyperglycinemia phenotype"
+]
+},
+{
+"concept": "Genetic dysmorphology syndromes",
+"count": 5,
+"aliases": [
+"iugr",
+"kabuki syndrome",
+"fetal finger pads",
+"cornelia de lange",
+"limb reduction",
+"rubinstein-taybi"
+],
+"sampleTopics": [
+"Kabuki syndrome dysmorphology",
+"Classic Cornelia de Lange phenotype",
+"Rubinstein–Taybi digit pattern"
+]
+},
+{
+"concept": "Fetal circulation",
+"count": 4,
+"aliases": [
+"fetal circulation",
+"foramen ovale",
+"ductus venosus",
+"umbilical vein",
+"fetal shunts"
+],
+"sampleTopics": [
+"Fetal circulatory shunts",
+"Foramen ovale functional closure",
+"Ductus venosus and fetal liver flow"
+]
+},
+{
+"concept": "Skeletal dysplasias",
+"count": 4,
+"aliases": [
+"osteogenesis imperfecta",
+"col1a1",
+"type i collagen",
+"cleidocranial",
+"absent clavicles",
+"open fontanelles"
+],
+"sampleTopics": [
+"Inherited bone fragility",
+"Cleidocranial dysplasia pattern",
+"Spondyloepiphyseal dysplasia congenita: body proportions and imaging"
+]
+},
+{
+"concept": "Paediatric nephrology",
+"count": 4,
+"aliases": [
+"glomerular haematuria",
+"rbc casts",
+"acanthocytes",
+"orthostatic proteinuria",
+"postural protein",
+"benign proteinuria"
+],
+"sampleTopics": [
+"Glomerular hematuria localization",
+"Postural urine protein variation",
+"Kidney-predominant thrombotic microangiopathy"
+]
+},
+{
+"concept": "Coeliac disease",
+"count": 4,
+"aliases": [
+"celiac disease",
+"coeliac",
+"ttg iga",
+"iga deficiency",
+"hla-dq2",
+"hla-dq8"
+],
+"sampleTopics": [
+"Coeliac serology and total IgA",
+"Coeliac HLA risk versus diagnosis",
+"Celiac-associated dental enamel patterns"
+]
+},
+{
+"concept": "Juvenile idiopathic arthritis (JIA)",
+"count": 4,
+"aliases": [
+"jia",
+"oligoarthritis",
+"ilar",
+"juvenile arthritis",
+"psoriatic arthritis",
+"dactylitis"
+],
+"sampleTopics": [
+"ILAR oligoarthritis classification",
+"Juvenile psoriatic arthritis: evidence without active skin plaques",
+"Juvenile spondyloarthritis: symptoms versus sacroiliac imaging"
+]
+},
+{
+"concept": "Haemophilia A",
+"count": 4,
+"aliases": [
+"haemophilia a",
+"factor viii deficiency",
+"hemophilia",
+"factor viii",
+"hemophilia a",
+"f8"
+],
+"sampleTopics": [
+"Pediatric bleeding by anatomical site",
+"Hemophilia A and screening clotting times",
+"Hemophilia A and residual factor activity"
+]
+},
+{
+"concept": "Congenital airway anomalies",
+"count": 4,
+"aliases": [
+"vocal fold palsy",
+"glottic closure",
+"aspiration",
+"pyriform aperture",
+"cnpas",
+"nasal obstruction"
+],
+"sampleTopics": [
+"Unilateral vocal fold immobility and swallowing",
+"Congenital nasal pyriform aperture stenosis",
+"Congenital complete tracheal rings"
+]
+},
+{
+"concept": "Autoinflammatory periodic fevers",
+"count": 4,
+"aliases": [
+"fmf",
+"familial mediterranean",
+"serositis",
+"mefv",
+"pfapa",
+"periodic fever"
+],
+"sampleTopics": [
+"Familial Mediterranean fever: short serositis attacks",
+"PFAPA syndrome: between-episode state",
+"Familial cold autoinflammatory syndrome: systemic findings"
+]
+},
+{
+"concept": "Paediatric urticaria and angioedema",
+"count": 4,
+"aliases": [
+"wheals",
+"urticaria",
+"migratory hives",
+"cold urticaria",
+"physical urticaria",
+"hereditary angioedema"
+],
+"sampleTopics": [
+"Childhood urticaria: changing location of individual wheals",
+"Cold urticaria: skin response versus ordinary color change",
+"Pediatric hereditary angioedema: cutaneous and abdominal phenotype"
+]
+},
+{
+"concept": "Paediatric leukodystrophies",
+"count": 4,
+"aliases": [
+"x-ald",
+"adrenoleukodystrophy",
+"adrenal failure",
+"mld",
+"metachromatic",
+"leukodystrophy"
+],
+"sampleTopics": [
+"Childhood cerebral adrenoleukodystrophy",
+"Metachromatic leukodystrophy",
+"Infantile Krabbe disease"
+]
+},
+{
+"concept": "Paediatric anxiety and OCD",
+"count": 4,
+"aliases": [
+"separation anxiety",
+"school refusal",
+"attachment",
+"social anxiety",
+"performance anxiety",
+"ocd"
+],
+"sampleTopics": [
+"Separation anxiety in school refusal",
+"Social anxiety in adolescence",
+"Obsessions and compulsions"
+]
+},
+{
+"concept": "Paediatric rehabilitation scales",
+"count": 4,
+"aliases": [
+"rehabilitation",
+"disability",
+"pedi-cat",
+"who icf",
+"environmental barrier",
+"6mwt"
+],
+"sampleTopics": [
+"PEDI–CAT responsibility domain",
+"Environmental factors in childhood disability",
+"Six-minute walk reference interpretation"
+]
+},
+{
+"concept": "Paediatric respiratory failure",
+"count": 4,
+"aliases": [
+"impending arrest",
+"hypercapnia",
+"respiratory fatigue",
+"vbg",
+"abg",
+"pao2"
+],
+"sampleTopics": [
+"Declining respiratory effort and deterioration",
+"Venous versus arterial oxygen tension",
+"Oxygenation index in pediatric respiratory assessment"
+]
+},
+{
+"concept": "Benign newborn findings",
+"count": 4,
+"aliases": [
+"epstein pearls",
+"bohn nodules",
+"dental lamina",
+"witch's milk",
+"neonatal mastauxe",
+"breast bud"
+],
+"sampleTopics": [
+"Newborn oral examination: inclusion cysts",
+"Newborn breast examination: transient enlargement",
+"Newborn skin: congenital sucking blister"
+]
+},
+{
+"concept": "Stunting, wasting and underweight",
+"count": 3,
+"aliases": [
+"stunting",
+"wasting",
+"underweight",
+"z score",
+"haz"
+],
+"sampleTopics": [
+"Linear growth and stunting",
+"Concurrent anthropometric classifications",
+"Limitations of weight-for-age"
+]
+},
+{
+"concept": "Growth reference charts",
+"count": 3,
+"aliases": [
+"who growth chart",
+"cdc growth chart",
+"iap chart",
+"bmi for age",
+"weight for length"
+],
+"sampleTopics": [
+"Growth-chart transition artifact",
+"Indian childhood growth-chart scope",
+"Weight-for-age during adolescent growth"
+]
+},
+{
+"concept": "Cystic fibrosis (CF)",
+"count": 3,
+"aliases": [
+"cftr",
+"cf",
+"newborn cf screen",
+"immunoreactive trypsinoge",
+"cystic fibrosis",
+"sweat chloride"
+],
+"sampleTopics": [
+"Meconium ileus in cystic fibrosis",
+"Immunoreactive trypsinogen as a newborn screen marker",
+"Pancreatic exocrine insufficiency in cystic fibrosis"
+]
+},
+{
+"concept": "Urea cycle disorders",
+"count": 3,
+"aliases": [
+"hyperammonaemia",
+"ucd",
+"urea cycle",
+"otc deficiency",
+"ammonia toxicity",
+"otc"
+],
+"sampleTopics": [
+"Ornithine transcarbamylase and nitrogen disposal",
+"Acid–base clue in acute neonatal urea-cycle failure",
+"Arginase 1 deficiency and progressive motor impairment"
+]
+},
+{
+"concept": "Congenital limb anomalies",
+"count": 3,
+"aliases": [
+"polydactyly",
+"preaxial",
+"postaxial",
+"syndactyly",
+"simple complex",
+"fused digits"
+],
+"sampleTopics": [
+"Digit duplication nomenclature",
+"Syndactyly classification",
+"Longitudinal limb deficiency"
+]
+},
+{
+"concept": "Paediatric haemolytic anaemias",
+"count": 3,
+"aliases": [
+"spherocytosis",
+"ema binding",
+"red cell membrane",
+"splenic clearance",
+"extravascular",
+"g6pd"
+],
+"sampleTopics": [
+"Erythrocyte membrane testing",
+"Membrane defects and red cell clearance",
+"G6PD activity measurement"
+]
+},
+{
+"concept": "Paediatric airway disorders",
+"count": 3,
+"aliases": [
+"tracheomalacia",
+"dynamic collapse",
+"expiratory stridor",
+"pcd",
+"kartagener",
+"situs inversus"
+],
+"sampleTopics": [
+"Intrathoracic tracheomalacia mechanics",
+"Primary ciliary dyskinesia phenotype",
+"Exercise-induced laryngeal obstruction location"
+]
+},
+{
+"concept": "Cystic fibrosis",
+"count": 3,
+"aliases": [
+"cftr",
+"cystic fibrosis",
+"sweat chloride",
+"airway hydration",
+"thick mucus",
+"lci"
+],
+"sampleTopics": [
+"CFTR function in sweat ducts",
+"CFTR and airway mucus",
+"Washout and spirometry discordance in childhood cystic fibrosis"
+]
+},
+{
+"concept": "Short bowel syndrome",
+"count": 3,
+"aliases": [
+"short bowel",
+"terminal ileum",
+"b12 absorption",
+"bile acid",
+"plasma citrulline",
+"enterocyte mass"
+],
+"sampleTopics": [
+"Terminal ileal absorptive specialization",
+"Plasma citrulline in childhood short bowel",
+"Intestinal failure versus short-bowel anatomy"
+]
+},
+{
+"concept": "Paediatric inflammatory bowel disease",
+"count": 3,
+"aliases": [
+"crohn disease",
+"pediatric ibd",
+"growth velocity",
+"ulcerative colitis",
+"rectal sparing",
+"porto criteria"
+],
+"sampleTopics": [
+"Linear growth in paediatric Crohn disease",
+"Pediatric IBD: atypical colonic distribution",
+"Pediatric stool biomarker: age dependence"
+]
+},
+{
+"concept": "Eosinophilic oesophagitis",
+"count": 3,
+"aliases": [
+"eoe",
+"oesophageal biopsy",
+"eosinophilic esophagitis",
+"food impaction",
+"peripheral eosinophils",
+"patchy eosinophils"
+],
+"sampleTopics": [
+"Age-related eosinophilic esophagitis presentation",
+"Pediatric eosinophilic esophagitis: blood versus tissue",
+"Pediatric eosinophilic esophagitis: regional pathology"
+]
+},
+{
+"concept": "Neonatal immune maturation",
+"count": 3,
+"aliases": [
+"maternal igg",
+"placental igg",
+"preterm immunity",
+"physiologic hypogamma",
+"igg nadir",
+"polysaccharide vaccine"
+],
+"sampleTopics": [
+"Placental transport and gestational age",
+"Physiologic infant IgG nadir",
+"Age-related polysaccharide response"
+]
+},
+{
+"concept": "Diabetic ketoacidosis (DKA)",
+"count": 3,
+"aliases": [
+"dka",
+"ketoacidosis",
+"kussmaul breathing",
+"dka hyperventilation",
+"dka potassium",
+"potassium deficit"
+],
+"sampleTopics": [
+"Potassium balance in pediatric DKA",
+"Pediatric ketoacidosis: interpretation of deep breathing",
+"Cerebral injury in pediatric DKA: timing inference"
+]
+},
+{
+"concept": "Dengue fever",
+"count": 3,
+"aliases": [
+"dengue",
+"dhf",
+"dengue shock",
+"plasma leakage"
+],
+"sampleTopics": [
+"Dengue paired hematocrit and platelet trends",
+"Dengue defervescence interpretation",
+"Pulse pressure in an educational dengue scenario"
+]
+},
+{
+"concept": "von Willebrand disease",
+"count": 3,
+"aliases": [
+"vwd",
+"type 2n vwd",
+"factor viii",
+"vwf",
+"acute phase",
+"vwf elevation"
+],
+"sampleTopics": [
+"Von Willebrand factor as a carrier",
+"Transient von Willebrand factor elevation",
+"Type 2B von Willebrand disease phenotype"
+]
+},
+{
+"concept": "Immune thrombocytopenia (ITP)",
+"count": 3,
+"aliases": [
+"itp",
+"thrombocytopenia",
+"isolated low platelets",
+"pseudothrombocytopenia",
+"edta clumping",
+"platelets"
+],
+"sampleTopics": [
+"Typical pediatric immune thrombocytopenia",
+"True thrombocytopenia versus specimen artifact",
+"Neonatal hematology: maternal ITP history"
+]
+},
+{
+"concept": "Paediatric dental caries",
+"count": 3,
+"aliases": [
+"dental caries",
+"white spot lesion",
+"demineralisation",
+"dental erosion",
+"gerd",
+"acid erosion"
+],
+"sampleTopics": [
+"Early carious mineral loss",
+"Erosive tooth wear in a child with reflux",
+"Primary molar with pulpal disease: interradicular imaging location"
+]
+},
+{
+"concept": "Paediatric dental trauma",
+"count": 3,
+"aliases": [
+"dental trauma",
+"intrusive luxation",
+"enamel hypoplasia",
+"intrusion",
+"avulsion",
+"subluxation"
+],
+"sampleTopics": [
+"Primary incisor injury and the permanent successor",
+"Primary dental trauma: intrusion and avulsion",
+"Primary dental trauma: subluxation versus displacement"
+]
+},
+{
+"concept": "Paediatric sensorineural hearing loss",
+"count": 3,
+"aliases": [
+"eva",
+"vestibular aqueduct",
+"fluctuating snhl",
+"bor syndrome",
+"branchiootorenal",
+"branchial cleft"
+],
+"sampleTopics": [
+"Enlarged vestibular aqueduct and hearing trajectory",
+"Branchiootorenal developmental pattern",
+"Pendred syndrome and delayed thyroid enlargement"
+]
+},
+{
+"concept": "Paediatric food allergy",
+"count": 3,
+"aliases": [
+"food allergy",
+"specific ige",
+"sensitisation",
+"egg allergy",
+"peanut allergy",
+"natural history"
+],
+"sampleTopics": [
+"Food-specific IgE versus clinical allergy",
+"Different natural histories of egg and peanut allergy",
+"Latex–food cross-reactivity: clinical possibilities"
+]
+},
+{
+"concept": "Paediatric anaphylaxis",
+"count": 3,
+"aliases": [
+"anaphylaxis",
+"wao criteria",
+"no urticaria",
+"tryptase",
+"baseline tryptase",
+"insect sting"
+],
+"sampleTopics": [
+"Anaphylaxis can occur without skin findings",
+"Anaphylaxis documentation: serum tryptase limitations",
+"Pediatric sting reaction: large local versus systemic"
+]
+},
+{
+"concept": "Juvenile dermatomyositis",
+"count": 3,
+"aliases": [
+"jdm",
+"dermatomyositis",
+"gottron papules",
+"heliotrope rash",
+"anti-mda5",
+"skin ulceration"
+],
+"sampleTopics": [
+"Juvenile dermatomyositis: characteristic skin sites",
+"Juvenile dermatomyositis: anti-MDA5 phenotype",
+"Juvenile dermatomyositis: enzymes versus weakness"
+]
+},
+{
+"concept": "Paediatric knee disorders",
+"count": 3,
+"aliases": [
+"discoid meniscus",
+"lateral meniscus",
+"tibial spine avulsion",
+"acl avulsion",
+"patellofemoral pain",
+"anterior knee pain"
+],
+"sampleTopics": [
+"Discoid lateral meniscus: morphology and symptoms",
+"Pediatric tibial-spine avulsion: ACL insertion",
+"Patellofemoral pain: meaningful load pattern"
+]
+},
+{
+"concept": "Congenital upper-limb anomalies",
+"count": 3,
+"aliases": [
+"sprengel deformity",
+"elevated scapula",
+"trigger thumb",
+"notta nodule",
+"thumb flexion",
+"madelung deformity"
+],
+"sampleTopics": [
+"Sprengel deformity: scapular position and movement",
+"Pediatric trigger thumb: joint and local nodule",
+"Madelung deformity: local growth disturbance"
+]
+},
+{
+"concept": "Paediatric bone tumours",
+"count": 3,
+"aliases": [
+"ewing sarcoma",
+"pelvic bone tumour",
+"soft tissue ewing",
+"osteomyelitis",
+"bone mri",
+"osteosarcoma"
+],
+"sampleTopics": [
+"Ewing sarcoma: possible primary tissue compartments",
+"Pediatric bone lesions: comparative imaging",
+"Pediatric bone tumors: osteosarcoma extent"
+]
+},
+{
+"concept": "Paediatric brain tumours",
+"count": 3,
+"aliases": [
+"ependymoma",
+"foramen of luschka",
+"fourth ventricle",
+"medulloblastoma",
+"chang staging",
+"m1"
+],
+"sampleTopics": [
+"Posterior fossa ependymoma: direct outlet extension",
+"Pediatric brain tumors: medulloblastoma",
+"Pediatric brain tumors: pontine localization"
+]
+},
+{
+"concept": "Congenital brain malformations",
+"count": 3,
+"aliases": [
+"corpus callosum",
+"colpocephaly",
+"racing car sign",
+"lissencephaly",
+"agyria",
+"pachygyria"
+],
+"sampleTopics": [
+"Callosal agenesis and ventricular geometry",
+"Classic lissencephaly imaging",
+"Schizencephaly and cortical clefts"
+]
+},
+{
+"concept": "Paediatric cardiomyopathies",
+"count": 3,
+"aliases": [
+"dilated cardiomyopathy",
+"dcm",
+"volume overload",
+"restrictive",
+"rcm",
+"diastolic dysfunction"
+],
+"sampleTopics": [
+"Dilated cardiomyopathy versus secondary chamber loading",
+"Pediatric restrictive cardiomyopathy",
+"Childhood hypertrophic cardiomyopathy: genotype and phenotype"
+]
+},
+{
+"concept": "Paediatric leukaemias",
+"count": 3,
+"aliases": [
+"jmml",
+"monocytosis",
+"splenomegaly",
+"b-all",
+"mrd",
+"residual disease"
+],
+"sampleTopics": [
+"Juvenile myelomonocytic leukemia clinical profile",
+"Pediatric leukemia: response assessment",
+"Pediatric leukemia: extramedullary relapse"
+]
+},
+{
+"concept": "Congenital diarrhoeal disorders",
+"count": 3,
+"aliases": [
+"dgat1",
+"enteric protein loss",
+"diarrhoea",
+"microvillus inclusion",
+"secretory diarrhoea",
+"congenital lactase"
+],
+"sampleTopics": [
+"DGAT1-related infant enteropathy",
+"Secretory pattern in microvillus inclusion disease",
+"Congenital lactase deficiency timing"
+]
+},
+{
+"concept": "Recumbent length vs standing height",
+"count": 2,
+"aliases": [
+"recumbent length",
+"standing height",
+"length measurement",
+"length vs height",
+"length conversion"
+],
+"sampleTopics": [
+"Recumbent length and standing height",
+"Length measurement error in anthropometry"
+]
+},
+{
+"concept": "Coarctation of the aorta",
+"count": 2,
+"aliases": [
+"coarctation",
+"aortic coarctation",
+"coa",
+"radiofemoral delay",
+"upper limb hypertension",
+"four-limb bp"
+],
+"sampleTopics": [
+"Aortic coarctation pattern",
+"Limits of newborn limb pressure as a standalone screen"
+]
+},
+{
+"concept": "Neural tube defects",
+"count": 2,
+"aliases": [
+"neural tube defect",
+"ntd",
+"spina bifida",
+"meningocele",
+"anencephaly"
+],
+"sampleTopics": [
+"Spinal dysraphism sac contents",
+"Cranial neural tube defect morphology"
+]
+},
+{
+"concept": "Vitamin B12 deficiency",
+"count": 2,
+"aliases": [
+"b12 deficiency",
+"cobalamin deficiency",
+"methylmalonic acid",
+"mma",
+"homocysteine",
+"cobalamin"
+],
+"sampleTopics": [
+"Cobalamin versus folate metabolic markers",
+"Maternal B12 status and infant nutritional risk"
+]
+},
+{
+"concept": "Dietary iron absorption",
+"count": 2,
+"aliases": [
+"iron absorption",
+"phytate",
+"nonheme iron",
+"non-heme iron",
+"ascorbic acid"
+],
+"sampleTopics": [
+"Nonheme iron bioavailability",
+"Infant iron amount versus bioavailability"
+]
+},
+{
+"concept": "Physiologic anaemia of infancy",
+"count": 2,
+"aliases": [
+"physiologic anaemia",
+"physiological anemia",
+"erythropoietin",
+"anaemia of infancy",
+"epo",
+"anaemia of prematurity"
+],
+"sampleTopics": [
+"Physiologic neonatal erythropoiesis",
+"Physiologic infant hemoglobin nadir by maturity"
+]
+},
+{
+"concept": "Newborn hearing screening",
+"count": 2,
+"aliases": [
+"hearing screen",
+"oae",
+"otoacoustic emissions",
+"aabr",
+"abr"
+],
+"sampleTopics": [
+"Newborn hearing tests and the signal measured",
+"External ear interference in newborn OAE screening"
+]
+},
+{
+"concept": "Laryngomalacia",
+"count": 2,
+"aliases": [
+"laryngomalacia",
+"stridor in infants",
+"supraglottic collapse",
+"dynamic airway collapse",
+"infant stridor",
+"stridor"
+],
+"sampleTopics": [
+"Laryngomalacia and dynamic upper-airway collapse",
+"Laryngomalacia and severity interpretation"
+]
+},
+{
+"concept": "Classic galactosaemia",
+"count": 2,
+"aliases": [
+"galactosemia",
+"galt deficiency",
+"galactosaemia",
+"galactose-1-phosphate",
+"galt",
+"classic galactosemia"
+],
+"sampleTopics": [
+"Classic galactosemia and lactose digestion",
+"Galactosemia: neonatal screen interference"
+]
+},
+{
+"concept": "Biotinidase deficiency",
+"count": 2,
+"aliases": [
+"biotinidase",
+"biotin deficiency",
+"biocytin",
+"multiple carboxylase",
+"biotin recycling",
+"btd"
+],
+"sampleTopics": [
+"Biotinidase and vitamin recycling",
+"Profound biotinidase deficiency: multisystem signs"
+]
+},
+{
+"concept": "Intestinal malrotation",
+"count": 2,
+"aliases": [
+"malrotation",
+"midgut volvulus",
+"narrow mesentery",
+"ladd bands",
+"dj flexure"
+],
+"sampleTopics": [
+"Intestinal malrotation mechanical risk",
+"Intestinal malrotation: duodenojejunal junction on imaging"
+]
+},
+{
+"concept": "Biliary atresia",
+"count": 2,
+"aliases": [
+"biliary atresia",
+"acholic stool",
+"neonatal cholestasis",
+"ba",
+"extrahepatic atresia",
+"kasai procedure"
+],
+"sampleTopics": [
+"Biliary obstruction, pigment and bilirubin",
+"Biliary atresia and choledochal dilation contrasted anatomically"
+]
+},
+{
+"concept": "Exocrine pancreatic insufficiency",
+"count": 2,
+"aliases": [
+"faecal elastase",
+"fecal elastase",
+"pancreatic test",
+"stool dilution",
+"pancreas"
+],
+"sampleTopics": [
+"Faecal elastase specimen dilution",
+"Pancreatic function testing: preanalytic stool dilution"
+]
+},
+{
+"concept": "Monogenic diabetes (MODY)",
+"count": 2,
+"aliases": [
+"mody",
+"monogenic diabetes",
+"gck",
+"hnf1a"
+],
+"sampleTopics": [
+"Age at onset and monogenic diabetes",
+"Monogenic hyperglycemia phenotypes"
+]
+},
+{
+"concept": "Attention deficit hyperactivity (ADHD)",
+"count": 2,
+"aliases": [
+"adhd",
+"hyperactivity",
+"inattention",
+"attention deficit"
+],
+"sampleTopics": [
+"ADHD contextual information",
+"ADHD symptom-domain classification"
+]
+},
+{
+"concept": "Infantile haemangioma",
+"count": 2,
+"aliases": [
+"hemangioma",
+"strawberry naevus",
+"ih",
+"capillary haemangioma",
+"beard haemangioma",
+"subglottic haemangioma"
+],
+"sampleTopics": [
+"Infantile hemangioma growth history",
+"Beard-distribution infantile hemangioma"
+]
+},
+{
+"concept": "Malaria in children",
+"count": 2,
+"aliases": [
+"malaria",
+"cerebral malaria",
+"plasmodium falciparum",
+"malarial anaemia"
+],
+"sampleTopics": [
+"Cerebral malaria and altered consciousness",
+"Malaria-associated anemia production and loss"
+]
+},
+{
+"concept": "Tuberculosis in children",
+"count": 2,
+"aliases": [
+"tb",
+"scrofula",
+"cervical lymphadenitis",
+"pott disease"
+],
+"sampleTopics": [
+"Peripheral lymph node tuberculosis pattern",
+"Spinal tuberculosis and fixed angular deformity"
+]
+},
+{
+"concept": "Cleft palate and velopharyngeal",
+"count": 2,
+"aliases": [
+"submucous cleft",
+"cleft palate",
+"bifid uvula",
+"velopharyngeal",
+"hypernasality",
+"nasal emission"
+],
+"sampleTopics": [
+"Submucous cleft palate structure",
+"Velopharyngeal gaps and speech output"
+]
+},
+{
+"concept": "FPIES and allergic proctocolitis",
+"count": 2,
+"aliases": [
+"fpies",
+"non-ige allergy",
+"delayed vomiting",
+"fpiap",
+"allergic proctocolitis",
+"bloody stool"
+],
+"sampleTopics": [
+"Acute food protein-induced enterocolitis syndrome",
+"Food protein-induced allergic proctocolitis"
+]
+},
+{
+"concept": "Paediatric atopic dermatitis",
+"count": 2,
+"aliases": [
+"atopic dermatitis",
+"filaggrin",
+"flg",
+"skin barrier",
+"atopic march",
+"atopy"
+],
+"sampleTopics": [
+"Atopic dermatitis and filaggrin barrier function",
+"Childhood atopy: multiple longitudinal trajectories"
+]
+},
+{
+"concept": "Wilson disease",
+"count": 2,
+"aliases": [
+"wilson disease",
+"wilsons",
+"hepatolenticular",
+"copper overload",
+"kayser-fleischer ring",
+"copper"
+],
+"sampleTopics": [
+"Nonimmune hemolysis in acute hepatic Wilson disease",
+"Wilson disease: absent corneal ring in hepatic disease"
+]
+},
+{
+"concept": "Primary ciliary dyskinesia (PCD)",
+"count": 2,
+"aliases": [
+"pcd",
+"kartagener",
+"nasal nitric oxide",
+"ciliary dyskinesia"
+],
+"sampleTopics": [
+"Low nasal nitric oxide as context-dependent evidence",
+"Ciliary beat frequency compared with beat pattern"
+]
+},
+{
+"concept": "Langerhans cell histiocytosis",
+"count": 2,
+"aliases": [
+"lch",
+"histiocytosis x",
+"langerhans histiocytosis",
+"cutaneous lch",
+"diabetes insipidus",
+"pituitary stalk"
+],
+"sampleTopics": [
+"Seborrheic-appearing scalp disease in pediatric LCH",
+"Pediatric histiocytosis: pituitary follow-up"
+]
+},
+{
+"concept": "Systemic juvenile idiopathic arthritis",
+"count": 2,
+"aliases": [
+"sjia",
+"systemic jia",
+"still disease",
+"systemic arthritis"
+],
+"sampleTopics": [
+"Systemic juvenile idiopathic arthritis: episode-linked skin findings",
+"Systemic juvenile idiopathic arthritis: concerning laboratory trends"
+]
+},
+{
+"concept": "Neonatal lupus erythematosus",
+"count": 2,
+"aliases": [
+"neonatal lupus",
+"anti-ro",
+"cutaneous nle",
+"congenital heart block"
+],
+"sampleTopics": [
+"Cutaneous neonatal lupus: maternal symptoms and infant course",
+"Cardiac neonatal lupus: structural persistence"
+]
+},
+{
+"concept": "Juvenile localised scleroderma",
+"count": 2,
+"aliases": [
+"linear scleroderma",
+"morphoea",
+"joint contracture",
+"en coup de sabre",
+"craniofacial scleroderma"
+],
+"sampleTopics": [
+"Juvenile linear localized scleroderma: joint effect",
+"Craniofacial localized scleroderma: neuroimaging"
+]
+},
+{
+"concept": "Paediatric overuse injuries",
+"count": 2,
+"aliases": [
+"little league shoulder",
+"proximal humeral physis",
+"little league elbow",
+"medial epicondyle",
+"capitellum"
+],
+"sampleTopics": [
+"Little League shoulder: local growth-plate stress",
+"Thrower’s medial elbow: apophyseal versus articular lesions"
+]
+},
+{
+"concept": "Paediatric non-Hodgkin lymphoma",
+"count": 2,
+"aliases": [
+"t-lbl",
+"lymphoblastic lymphoma",
+"mediastinal mass",
+"burkitt lymphoma",
+"endemic burkitt",
+"jaw mass"
+],
+"sampleTopics": [
+"T-cell lymphoblastic lymphoma: typical disease compartment",
+"Burkitt lymphoma: site varies across series"
+]
+},
+{
+"concept": "Narcolepsy",
+"count": 2,
+"aliases": [
+"narcolepsy",
+"cataplexy",
+"sleep attacks",
+"narcolepsy type 1"
+],
+"sampleTopics": [
+"Pediatric narcolepsy: overlapping daytime behavior",
+"Pediatric narcolepsy evaluation: sleep latency and stage at onset"
+]
+},
+{
+"concept": "Vitamin D-dependent rickets",
+"count": 2,
+"aliases": [
+"vddr1a",
+"cyp27b1",
+"1-alpha-hydroxylase",
+"vddr2a",
+"vdr",
+"alopecia"
+],
+"sampleTopics": [
+"Vitamin D-dependent rickets type 1A: precursor and product",
+"Hereditary vitamin D resistance: biochemical and skin clues"
+]
+},
+{
+"concept": "Congenital muscular dystrophies",
+"count": 2,
+"aliases": [
+"lama2",
+"merosin deficient",
+"white matter",
+"ullrich cmd",
+"collagen vi",
+"distal laxity"
+],
+"sampleTopics": [
+"LAMA2-related muscular dystrophy: brain imaging association",
+"Ullrich collagen VI muscular dystrophy: joint distribution"
+]
+},
+{
+"concept": "Congenital myopathies",
+"count": 2,
+"aliases": [
+"nemaline myopathy",
+"respiratory weakness",
+"myotubular myopathy",
+"mtm1",
+"ophthalmoparesis"
+],
+"sampleTopics": [
+"Nemaline myopathy: respiratory and ambulatory function",
+"Severe X-linked myotubular myopathy: clinical combination"
+]
+},
+{
+"concept": "Congenital hydrocephalus",
+"count": 2,
+"aliases": [
+"aqueductal stenosis",
+"triventricular",
+"hydrocephalus",
+"l1cam",
+"l1 syndrome",
+"adducted thumbs"
+],
+"sampleTopics": [
+"Congenital aqueductal stenosis",
+"L1 syndrome phenotype"
+]
+},
+{
+"concept": "Craniosynostosis and plagiocephaly",
+"count": 2,
+"aliases": [
+"plagiocephaly",
+"lambdoid synostosis",
+"parallelogram",
+"trigonocephaly",
+"metopic synostosis",
+"metopic ridge"
+],
+"sampleTopics": [
+"Positional posterior plagiocephaly",
+"Metopic ridge versus trigonocephaly"
+]
+},
+{
+"concept": "Specific learning disorders",
+"count": 2,
+"aliases": [
+"learning disorder",
+"dysgraphia",
+"written expression",
+"dyscalculia",
+"maths disorder"
+],
+"sampleTopics": [
+"Written-expression learning impairment",
+"Mathematics learning impairment"
+]
+},
+{
+"concept": "Paediatric disruptive behaviour",
+"count": 2,
+"aliases": [
+"conduct disorder",
+"odd",
+"oppositional defiant",
+"dmdd",
+"disruptive mood",
+"chronic irritability"
+],
+"sampleTopics": [
+"Oppositional versus conduct patterns",
+"Disruptive mood dysregulation"
+]
+},
+{
+"concept": "Paediatric behavioural disorders",
+"count": 2,
+"aliases": [
+"gaming disorder",
+"icd-11",
+"behavioural addiction",
+"pica",
+"non-nutritive eating",
+"feeding disorder"
+],
+"sampleTopics": [
+"Gaming disorder versus high engagement",
+"Pica and developmental context"
+]
+},
+{
+"concept": "Umbilical cord blood gas",
+"count": 2,
+"aliases": [
+"cord gas",
+"umbilical artery",
+"umbilical vein",
+"paired sampling",
+"vessel error"
+],
+"sampleTopics": [
+"Paired umbilical blood gas physiology",
+"Quality of paired cord gas data"
+]
+},
+{
+"concept": "Growth hormone deficiency",
+"count": 2,
+"aliases": [
+"gh deficiency",
+"random gh",
+"pulsatile secretion",
+"igf-1",
+"pubertal stage",
+"growth hormone"
+],
+"sampleTopics": [
+"Random growth hormone sampling",
+"Age and puberty in IGF-I interpretation"
+]
+},
+{
+"concept": "Congenital hypopituitarism",
+"count": 2,
+"aliases": [
+"psis",
+"ectopic neurohypophysis",
+"pituitary stalk",
+"hypopituitarism",
+"micropenis",
+"neonatal hypoglycaemia"
+],
+"sampleTopics": [
+"Pituitary stalk interruption MRI",
+"Congenital combined pituitary deficiency"
+]
+},
+{
+"concept": "Paediatric adrenal insufficiency",
+"count": 2,
+"aliases": [
+"fgd",
+"mc2r",
+"acth resistance",
+"glucocorticoid",
+"nr0b1",
+"dax1"
+],
+"sampleTopics": [
+"Familial glucocorticoid deficiency",
+"NR0B1-related adrenal hypoplasia endocrine pattern"
+]
+},
+{
+"concept": "Infectious mononucleosis (EBV)",
+"count": 2,
+"aliases": [
+"ebv",
+"heterophile antibody",
+"monospot",
+"ebv serology",
+"vca igm",
+"ebna"
+],
+"sampleTopics": [
+"Pediatric heterophile testing limitation",
+"Interpretation of pediatric EBV serology"
+]
+},
+{
+"concept": "Deep neck space infections",
+"count": 2,
+"aliases": [
+"peritonsillar abscess",
+"quinsy",
+"trismus",
+"retropharyngeal abscess",
+"torticollis",
+"neck pain"
+],
+"sampleTopics": [
+"Peritonsillar abscess examination pattern",
+"Retropharyngeal abscess presentation"
+]
+},
+{
+"concept": "Paediatric septic arthritis",
+"count": 2,
+"aliases": [
+"septic hip",
+"kocher criteria",
+"transient synovitis",
+"kingella kingae",
+"septic arthritis",
+"toddler"
+],
+"sampleTopics": [
+"Septically inflamed hip versus transient synovitis",
+"Mild systemic profile in young-child Kingella arthritis"
+]
+},
+{
+"concept": "Neonatal haemoglobin development",
+"count": 2,
+"aliases": [
+"hba2",
+"haemoglobin switching",
+"thalassaemia",
+"newborn screening",
+"post-transfusion",
+"hplc"
+],
+"sampleTopics": [
+"Infant hemoglobin A2 maturation",
+"Transfusion and newborn hemoglobin fractions"
+]
+},
+{
+"concept": "Inherited platelet disorders",
+"count": 2,
+"aliases": [
+"bernard-soulier",
+"gpib",
+"giant platelets",
+"glanzmann",
+"gpiib/iiia",
+"ristocetin"
+],
+"sampleTopics": [
+"Bernard–Soulier laboratory phenotype",
+"Glanzmann platelet aggregation pattern"
+]
+},
+{
+"concept": "Metabolic bone disease of prematurity",
+"count": 2,
+"aliases": [
+"osteopenia of prematurity",
+"preterm nutrition",
+"mbdp",
+"low phosphate",
+"high alp",
+"preterm bone"
+],
+"sampleTopics": [
+"Very preterm infant mineral supply",
+"Metabolic bone disease of prematurity indicators"
+]
+},
+{
+"concept": "Infant complementary feeding",
+"count": 2,
+"aliases": [
+"weaning",
+"complementary feeding",
+"oral motor",
+"gagging",
+"choking",
+"airway obstruction"
+],
+"sampleTopics": [
+"Complementary food texture and developmental ability",
+"Food-related gagging versus airway obstruction"
+]
+},
+{
+"concept": "Paediatric shock",
+"count": 2,
+"aliases": [
+"compensated shock",
+"paediatric shock",
+"normotensive",
+"capillary refill",
+"crt",
+"ambient temperature"
+],
+"sampleTopics": [
+"Preserved pressure in compensating pediatric shock",
+"Ambient temperature and capillary refill interpretation"
+]
+},
+{
+"concept": "Paediatric sepsis",
+"count": 2,
+"aliases": [
+"phoenix score",
+"septic shock",
+"paediatric sepsis",
+"serum lactate",
+"sepsis",
+"prognosis"
+],
+"sampleTopics": [
+"Phoenix pediatric sepsis versus septic shock",
+"Lactate in suspected pediatric sepsis"
+]
+},
+{
+"concept": "Congenital lung malformations",
+"count": 2,
+"aliases": [
+"cle",
+"lobar emphysema",
+"lobar overinflation",
+"cbfm",
+"oesophageal bronchus",
+"foregut malformation"
+],
+"sampleTopics": [
+"Congenital lobar overinflation imaging",
+"Communicating bronchopulmonary foregut malformation"
+]
+},
+{
+"concept": "Fontan circulation complications",
+"count": 2,
+"aliases": [
+"plastic bronchitis",
+"bronchial casts",
+"fontan",
+"fontan fenestration",
+"right-to-left shunt"
+],
+"sampleTopics": [
+"Fontan-associated plastic bronchitis",
+"Fontan physiology: fenestration tradeoff"
+]
+},
+{
+"concept": "Paediatric nephrolithiasis",
+"count": 2,
+"aliases": [
+"primary hyperoxaluria",
+"oxalosis",
+"nephrolithiasis",
+"cystinuria",
+"hexagonal crystals",
+"kidney stones"
+],
+"sampleTopics": [
+"Primary hyperoxaluria and systemic deposition",
+"Cystinuria crystal morphology"
+]
+},
+{
+"concept": "Congenital aortic stenosis",
+"count": 2,
+"aliases": [
+"aortic stenosis",
+"doppler gradient",
+"peak-to-peak",
+"subaortic membrane",
+"aortic regurgitation",
+"lvot"
+],
+"sampleTopics": [
+"Pediatric aortic stenosis: pressure gradient definitions",
+"Congenital cardiology: discrete subaortic obstruction"
+]
+},
+{
+"concept": "Paediatric functional GI disorders",
+"count": 2,
+"aliases": [
+"rome iv",
+"functional constipation",
+"ibs-c",
+"functional dyspepsia",
+"early satiation"
+],
+"sampleTopics": [
+"Pediatric bowel symptoms: constipation-linked pain",
+"Pediatric functional dyspepsia: distinguish symptom clusters"
+]
+},
+{
+"concept": "Developmental screening",
+"count": 1,
+"aliases": [
+"developmental screening",
+"surveillance",
+"autism screen",
+"dq screen",
+"screening test"
+],
+"sampleTopics": [
+"Developmental surveillance versus screening"
+]
+},
+{
+"concept": "Percentiles and z scores",
+"count": 1,
+"aliases": [
+"percentile",
+"z score",
+"centile",
+"sd score",
+"reference chart"
+],
+"sampleTopics": [
+"Percentile interpretation"
+]
+},
+{
+"concept": "Neonatal circulatory transition",
+"count": 1,
+"aliases": [
+"circulatory transition",
+"transitional circulation",
+"pulmonary vascular resist",
+"neonatal circulation",
+"pvr"
+],
+"sampleTopics": [
+"Pulmonary versus systemic transition"
+]
+},
+{
+"concept": "Ferritin and iron stores",
+"count": 1,
+"aliases": [
+"ferritin",
+"iron stores",
+"serum ferritin",
+"iron deficiency",
+"inflammation ferritin"
+],
+"sampleTopics": [
+"Ferritin and inflammation"
+]
+},
+{
+"concept": "Pulse oximetry screening",
+"count": 1,
+"aliases": [
+"pulse oximetry",
+"cchd screen",
+"ox screen",
+"newborn screening",
+"critical chd"
+],
+"sampleTopics": [
+"Newborn cardiac screening limits"
+]
+},
+{
+"concept": "Play development",
+"count": 1,
+"aliases": [
+"play development",
+"symbolic play",
+"parallel play",
+"peer play",
+"pretend play"
+],
+"sampleTopics": [
+"Symbolic play"
+]
+},
+{
+"concept": "Developmental regression",
+"count": 1,
+"aliases": [
+"regression",
+"loss of skills",
+"developmental regression",
+"regressive course",
+"skill loss"
+],
+"sampleTopics": [
+"Developmental regression versus delay"
+]
+},
+{
+"concept": "Head circumference growth",
+"count": 1,
+"aliases": [
+"head circumference",
+"hc",
+"microcephaly",
+"macrocephaly",
+"head size"
+],
+"sampleTopics": [
+"Head circumference growth standard"
+]
+},
+{
+"concept": "Responsive feeding",
+"count": 1,
+"aliases": [
+"responsive feeding",
+"complementary feeding",
+"feeding cues",
+"infant feeding",
+"feeding practices"
+],
+"sampleTopics": [
+"Responsive feeding"
+]
+},
+{
+"concept": "Minimum dietary diversity",
+"count": 1,
+"aliases": [
+"dietary diversity",
+"food groups",
+"mdd",
+"iycf",
+"food group count"
+],
+"sampleTopics": [
+"Minimum dietary diversity survey indicator"
+]
+},
+{
+"concept": "Atrioventricular septal defect",
+"count": 1,
+"aliases": [
+"avsd",
+"complete avsd",
+"endocardial cushion",
+"common av valve",
+"av canal"
+],
+"sampleTopics": [
+"Complete atrioventricular septal defect"
+]
+},
+{
+"concept": "Patent foramen ovale (PFO)",
+"count": 1,
+"aliases": [
+"pfo",
+"patent foramen ovale",
+"fossa ovalis",
+"septum primum",
+"flap valve"
+],
+"sampleTopics": [
+"Patent foramen ovale versus atrial septal defect"
+]
+},
+{
+"concept": "Pulmonary atresia",
+"count": 1,
+"aliases": [
+"pulmonary atresia",
+"pulmonary valve atresia",
+"valvar atresia",
+"pa ivs",
+"pa"
+],
+"sampleTopics": [
+"Pulmonary valve atresia versus stenosis"
+]
+},
+{
+"concept": "Omphalocele",
+"count": 1,
+"aliases": [
+"omphalocele",
+"omphalocoele",
+"umbilical sac",
+"sac rupture",
+"exomphalos"
+],
+"sampleTopics": [
+"Abdominal-wall defect after sac rupture"
+]
+},
+{
+"concept": "Vitamin D status (25-OHD)",
+"count": 1,
+"aliases": [
+"vitamin d status",
+"25-ohd",
+"calcidiol",
+"1,25-ohd",
+"vitamin d"
+],
+"sampleTopics": [
+"Vitamin D status versus hormonal activity"
+]
+},
+{
+"concept": "Lactation physiology",
+"count": 1,
+"aliases": [
+"lactation",
+"prolactin",
+"oxytocin",
+"milk ejection",
+"lactogenesis"
+],
+"sampleTopics": [
+"Lactation hormones and function"
+]
+},
+{
+"concept": "Breast milk immunity",
+"count": 1,
+"aliases": [
+"secretory iga",
+"colostrum",
+"breast milk immunity",
+"siga",
+"iga in milk"
+],
+"sampleTopics": [
+"Passive mucosal immunity from colostrum"
+]
+},
+{
+"concept": "Fat-soluble vitamins",
+"count": 1,
+"aliases": [
+"fat soluble vitamin",
+"bile salt",
+"vitamin a",
+"vitamin k",
+"fat malabsorption"
+],
+"sampleTopics": [
+"Bile-dependent absorption of vitamins"
+]
+},
+{
+"concept": "Newborn lung volumes",
+"count": 1,
+"aliases": [
+"frc",
+"lung volumes",
+"tidal volume",
+"eelv",
+"end expiratory volume"
+],
+"sampleTopics": [
+"Early newborn lung volumes"
+]
+},
+{
+"concept": "Preductal and postductal circulation",
+"count": 1,
+"aliases": [
+"preductal",
+"postductal",
+"ductal shunt",
+"differential cyanosis",
+"ductal flow"
+],
+"sampleTopics": [
+"Preductal and postductal circulation"
+]
+},
+{
+"concept": "Neonatal lung aeration",
+"count": 1,
+"aliases": [
+"lung aeration",
+"airway liquid",
+"lung fluid",
+"fluid clearance",
+"lung liquid"
+],
+"sampleTopics": [
+"Airway liquid movement during the first breaths"
+]
+},
+{
+"concept": "Bone age assessment",
+"count": 1,
+"aliases": [
+"bone age",
+"skeletal maturity",
+"greulich pyle",
+"tw method",
+"skeletal age"
+],
+"sampleTopics": [
+"Bone age and skeletal maturity"
+]
+},
+{
+"concept": "Disproportionate short stature",
+"count": 1,
+"aliases": [
+"rhizomelic",
+"mesomelic",
+"short limbs",
+"skeletal dysplasia",
+"acromelic"
+],
+"sampleTopics": [
+"Limb proportion terminology"
+]
+},
+{
+"concept": "Mid-parental height",
+"count": 1,
+"aliases": [
+"target height",
+"mid-parental height",
+"mph",
+"genetic potential",
+"parental height"
+],
+"sampleTopics": [
+"Mid-parental height estimate"
+]
+},
+{
+"concept": "Klinefelter syndrome (47,XXY)",
+"count": 1,
+"aliases": [
+"klinefelter",
+"47,xxy",
+"testicular insufficiency",
+"small testes",
+"kleinfelter"
+],
+"sampleTopics": [
+"Primary gonadal insufficiency in 47,XXY"
+]
+},
+{
+"concept": "Epiphyseal closure",
+"count": 1,
+"aliases": [
+"epiphyseal closure",
+"epiphyseal fusion",
+"growth plate closure",
+"estrogen receptor",
+"aromatase"
+],
+"sampleTopics": [
+"Sex-steroid effects on growth plates"
+]
+},
+{
+"concept": "Global developmental delay",
+"count": 1,
+"aliases": [
+"gdd",
+"global delay",
+"developmental delay",
+"global developmental dela",
+"intellectual disability"
+],
+"sampleTopics": [
+"Global versus domain-specific developmental delay"
+]
+},
+{
+"concept": "Adaptive behaviour",
+"count": 1,
+"aliases": [
+"adaptive behavior",
+"adaptive skills",
+"adaptive functioning",
+"practical skills",
+"vineland"
+],
+"sampleTopics": [
+"Practical adaptive behavior"
+]
+},
+{
+"concept": "Auditory neuropathy spectrum disorder",
+"count": 1,
+"aliases": [
+"auditory neuropathy",
+"ansd",
+"abr absent",
+"oae present",
+"neural synchrony"
+],
+"sampleTopics": [
+"Auditory neuropathy physiology"
+]
+},
+{
+"concept": "Cleft lip and palate",
+"count": 1,
+"aliases": [
+"cleft palate",
+"palatal cleft",
+"cleft lip",
+"clp",
+"velopharyngeal"
+],
+"sampleTopics": [
+"Cleft palate and infant feeding mechanics"
+]
+},
+{
+"concept": "Choanal atresia",
+"count": 1,
+"aliases": [
+"choanal atresia",
+"nasal atresia",
+"bilateral choanal",
+"posterior nasal",
+"nasal obstruction"
+],
+"sampleTopics": [
+"Bilateral choanal atresia"
+]
+},
+{
+"concept": "Phenylketonuria (PKU)",
+"count": 1,
+"aliases": [
+"pku",
+"phenylalanine hydroxylase",
+"phenylalanine",
+"pah",
+"hyperphenylalaninaemia"
+],
+"sampleTopics": [
+"Phenylalanine hydroxylation"
+]
+},
+{
+"concept": "Fatty acid oxidation disorders",
+"count": 1,
+"aliases": [
+"fao disorder",
+"mcad",
+"beta oxidation",
+"medium chain fatty acid",
+"fatty acid oxidation"
+],
+"sampleTopics": [
+"Medium-chain fatty acid oxidation"
+]
+},
+{
+"concept": "Maple syrup urine disease",
+"count": 1,
+"aliases": [
+"msud",
+"maple syrup",
+"branched chain",
+"bcaa disorder",
+"alpha ketoacid"
+],
+"sampleTopics": [
+"Branched-chain amino acids in maple syrup urine disease"
+]
+},
+{
+"concept": "Congenital adrenal hyperplasia",
+"count": 1,
+"aliases": [
+"cah",
+"21-hydroxylase",
+"21-ohd",
+"adrenal hyperplasia",
+"21 hydroxylase"
+],
+"sampleTopics": [
+"Adrenal steroid pathway in 21-hydroxylase deficiency"
+]
+},
+{
+"concept": "G6PD deficiency",
+"count": 1,
+"aliases": [
+"g6pd",
+"glucose-6-phosphate dehyd",
+"favism",
+"g6pd def",
+"oxidant injury"
+],
+"sampleTopics": [
+"G6PD and red-cell oxidative defense"
+]
+},
+{
+"concept": "Pompe disease (GSD II)",
+"count": 1,
+"aliases": [
+"pompe",
+"gsd ii",
+"acid maltase",
+"acid alpha-glucosidase",
+"glycogen storage"
+],
+"sampleTopics": [
+"Infantile Pompe disease and lysosomal glycogen"
+]
+},
+{
+"concept": "Glycogen storage disease (GSD)",
+"count": 1,
+"aliases": [
+"gsd",
+"gsd i",
+"von gierke",
+"glucose-6-phosphatase",
+"gsd ia"
+],
+"sampleTopics": [
+"Glycogen storage disease type Ia and glucose release"
+]
+},
+{
+"concept": "Severe combined immunodeficiency",
+"count": 1,
+"aliases": [
+"scid",
+"trec",
+"trec screen",
+"t cell lymphopenia",
+"t-cell deficiency"
+],
+"sampleTopics": [
+"TREC signal and thymic output"
+]
+},
+{
+"concept": "Ureteropelvic junction obstruction",
+"count": 1,
+"aliases": [
+"upjo",
+"pelvi-ureteric junction",
+"hydronephrosis",
+"upj",
+"renal pelvis obstruction"
+],
+"sampleTopics": [
+"Ureteropelvic junction obstruction"
+]
+},
+{
+"concept": "Hypospadias and epispadias",
+"count": 1,
+"aliases": [
+"hypospadias",
+"epispadias",
+"urethral meatus",
+"penile curvature",
+"meatal position"
+],
+"sampleTopics": [
+"Urethral meatus position vocabulary"
+]
+},
+{
+"concept": "Undescended testis",
+"count": 1,
+"aliases": [
+"undescended testis",
+"cryptorchidism",
+"orchidopexy",
+"retractile testis",
+"testicular descent"
+],
+"sampleTopics": [
+"Cryptorchidism versus absent testis"
+]
+},
+{
+"concept": "Renal agenesis",
+"count": 1,
+"aliases": [
+"renal agenesis",
+"solitary kidney",
+"unilateral agenesis",
+"compensatory growth",
+"absent kidney"
+],
+"sampleTopics": [
+"Solitary kidney compensatory growth"
+]
+},
+{
+"concept": "Prune belly syndrome",
+"count": 1,
+"aliases": [
+"prune belly",
+"eagle barrett",
+"abdominal wall deficiency",
+"bladder dilatation",
+"megacystis"
+],
+"sampleTopics": [
+"Prune belly syndrome feature set"
+]
+},
+{
+"concept": "OEIS complex",
+"count": 1,
+"aliases": [
+"oeis",
+"omphalocele exstrophy",
+"exstrophy",
+"imperforate anus",
+"cloacal exstrophy"
+],
+"sampleTopics": [
+"OEIS association"
+]
+},
+{
+"concept": "Anorectal malformation",
+"count": 1,
+"aliases": [
+"anorectal atresia",
+"imperforate anus",
+"arm",
+"rectal pouch",
+"anorectal anomaly"
+],
+"sampleTopics": [
+"Anorectal atresia versus functional obstruction"
+]
+},
+{
+"concept": "Horseshoe kidney",
+"count": 1,
+"aliases": [
+"horseshoe kidney",
+"renal fusion",
+"lower pole fusion",
+"renal ectopia",
+"isthmus"
+],
+"sampleTopics": [
+"Horseshoe kidney anatomy"
+]
+},
+{
+"concept": "Ureteral duplication",
+"count": 1,
+"aliases": [
+"duplex kidney",
+"incomplete duplication",
+"bifid ureter",
+"duplicated ureter",
+"double ureter"
+],
+"sampleTopics": [
+"Incomplete ureteral duplication"
+]
+},
+{
+"concept": "Ectopic ureter",
+"count": 1,
+"aliases": [
+"ectopic ureter",
+"urinary incontinence",
+"continuous leakage",
+"ureteral ectopia",
+"ectopic orifice"
+],
+"sampleTopics": [
+"Ectopic ureter below the continence mechanism"
+]
+},
+{
+"concept": "Paediatric pulmonary function",
+"count": 1,
+"aliases": [
+"spirometry",
+"restrictive pattern",
+"tlc"
+],
+"sampleTopics": [
+"Restriction versus low forced vital capacity"
+]
+},
+{
+"concept": "Paediatric epilepsy",
+"count": 1,
+"aliases": [
+"ilae",
+"focal seizure",
+"impaired awareness"
+],
+"sampleTopics": [
+"Focal seizure consciousness classification"
+]
+},
+{
+"concept": "Neonatal hypotonia",
+"count": 1,
+"aliases": [
+"floppy infant",
+"central hypotonia",
+"peripheral hypotonia"
+],
+"sampleTopics": [
+"Neonatal hypotonia localization"
+]
+},
+{
+"concept": "Rett syndrome",
+"count": 1,
+"aliases": [
+"rett",
+"mecp2",
+"hand stereotypies",
+"regression"
+],
+"sampleTopics": [
+"Rett developmental regression"
+]
+},
+{
+"concept": "Angelman syndrome",
+"count": 1,
+"aliases": [
+"angelman",
+"ube3a",
+"genomic imprinting",
+"15q11"
+],
+"sampleTopics": [
+"Angelman parent-of-origin mechanism"
+]
+},
+{
+"concept": "Intussusception",
+"count": 1,
+"aliases": [
+"intussusception",
+"ileocolic",
+"bowel telescoping"
+],
+"sampleTopics": [
+"Intussusception anatomy"
+]
+},
+{
+"concept": "Chediak-Higashi syndrome",
+"count": 1,
+"aliases": [
+"chediak higashi",
+"giant granules",
+"albinism",
+"lyst"
+],
+"sampleTopics": [
+"Chediak–Higashi syndrome phenotype"
+]
+},
+{
+"concept": "IPEX syndrome",
+"count": 1,
+"aliases": [
+"ipex",
+"foxp3",
+"treg",
+"autoimmune enteropathy"
+],
+"sampleTopics": [
+"FOXP3 and immune tolerance"
+]
+},
+{
+"concept": "Selective IgA deficiency",
+"count": 1,
+"aliases": [
+"sigad",
+"iga deficiency",
+"low iga",
+"selective iga"
+],
+"sampleTopics": [
+"Selective IgA deficiency pattern"
+]
+},
+{
+"concept": "Terminal complement pathway",
+"count": 1,
+"aliases": [
+"mac",
+"c5b-9",
+"membrane attack complex",
+"c5 deficiency"
+],
+"sampleTopics": [
+"Terminal complement and upstream opsonization"
+]
+},
+{
+"concept": "Familial HLH (FHL)",
+"count": 1,
+"aliases": [
+"fhl",
+"hlh",
+"haemophagocytic lymphohis",
+"prf1 mutation"
+],
+"sampleTopics": [
+"Familial HLH cytotoxic mechanism"
+]
+},
+{
+"concept": "Diabetes mellitus in children",
+"count": 1,
+"aliases": [
+"t1dm",
+"type 1 diabetes",
+"diabetes mellitus",
+"osmotic diuresis"
+],
+"sampleTopics": [
+"Hyperglycemic polyuria mechanism"
+]
+},
+{
+"concept": "Corrected sodium in hyperglycaemia",
+"count": 1,
+"aliases": [
+"corrected sodium",
+"pseudohyponatraemia",
+"hyponatraemia",
+"sodium correction"
+],
+"sampleTopics": [
+"Hyperglycemia and sodium interpretation"
+]
+},
+{
+"concept": "Diabetes insipidus",
+"count": 1,
+"aliases": [
+"di",
+"central di",
+"nephrogenic di",
+"vasopressin resistance"
+],
+"sampleTopics": [
+"Vasopressin deficiency versus resistance"
+]
+},
+{
+"concept": "Adrenal insufficiency",
+"count": 1,
+"aliases": [
+"addison disease",
+"primary adrenal failure",
+"secondary adrenal insuffi",
+"hypocortisolism"
+],
+"sampleTopics": [
+"Adrenal versus pituitary hormone pattern"
+]
+},
+{
+"concept": "Growth hormone insensitivity",
+"count": 1,
+"aliases": [
+"laron",
+"laron syndrome",
+"gh receptor defect",
+"gh resistance"
+],
+"sampleTopics": [
+"Growth hormone resistance endocrine pattern"
+]
+},
+{
+"concept": "Functional hypothalamic amenorrhoea",
+"count": 1,
+"aliases": [
+"fha",
+"hypothalamic amenorrhoea",
+"low energy availability",
+"amenorrhoea"
+],
+"sampleTopics": [
+"Functional hypothalamic amenorrhea physiology"
+]
+},
+{
+"concept": "Graves disease",
+"count": 1,
+"aliases": [
+"graves",
+"hyperthyroidism",
+"thyrotoxicosis",
+"trab"
+],
+"sampleTopics": [
+"Pediatric Graves hormone source"
+]
+},
+{
+"concept": "Pseudohypoparathyroidism (PHP)",
+"count": 1,
+"aliases": [
+"php",
+"pth resistance",
+"albright hereditary",
+"hypocalcaemia"
+],
+"sampleTopics": [
+"PTH resistance biochemical reasoning"
+]
+},
+{
+"concept": "Cushing syndrome (hypercortisolism)",
+"count": 1,
+"aliases": [
+"cushing",
+"hypercortisolism",
+"cushing disease",
+"steroid excess"
+],
+"sampleTopics": [
+"Discordant height and weight trajectories"
+]
+},
+{
+"concept": "Urine output (mL/kg/hour)",
+"count": 1,
+"aliases": [
+"urine output",
+"oliguria",
+"ml/kg/h",
+"ml/kg/hr"
+],
+"sampleTopics": [
+"Comparing urine output across body sizes"
+]
+},
+{
+"concept": "Body water in newborns",
+"count": 1,
+"aliases": [
+"total body water",
+"neonatal body water",
+"preterm body water",
+"body composition"
+],
+"sampleTopics": [
+"Newborn body-water fractions"
+]
+},
+{
+"concept": "Preterm skin barrier",
+"count": 1,
+"aliases": [
+"tewl",
+"transepidermal water loss",
+"immature skin",
+"preterm skin"
+],
+"sampleTopics": [
+"Premature skin barrier"
+]
+},
+{
+"concept": "Preterm feeding coordination",
+"count": 1,
+"aliases": [
+"suck swallow breathe",
+"feeding coordination",
+"oral feeding preterm",
+"safe feeding"
+],
+"sampleTopics": [
+"Coordinated infant feeding physiology"
+]
+},
+{
+"concept": "Anaemia of prematurity",
+"count": 1,
+"aliases": [
+"anaemia of prematurity",
+"preterm anaemia",
+"erythropoietin",
+"epo deficiency"
+],
+"sampleTopics": [
+"Blunted erythropoiesis in anemia of prematurity"
+]
+},
+{
+"concept": "Beckwith-Wiedemann syndrome (BWS)",
+"count": 1,
+"aliases": [
+"bws",
+"beckwith wiedemann",
+"macroglossia",
+"hemihypertrophy"
+],
+"sampleTopics": [
+"Beckwith–Wiedemann spectrum phenotype"
+]
+},
+{
+"concept": "Alpha-fetoprotein (AFP) in infancy",
+"count": 1,
+"aliases": [
+"afp",
+"alpha fetoprotein",
+"hepatoblastoma",
+"afp reference"
+],
+"sampleTopics": [
+"Age-dependent alpha-fetoprotein interpretation"
+]
+},
+{
+"concept": "Acute lymphoblastic leukaemia (ALL)",
+"count": 1,
+"aliases": [
+"all",
+"childhood all",
+"marrow failure",
+"leukaemia"
+],
+"sampleTopics": [
+"Marrow replacement in childhood ALL"
+]
+},
+{
+"concept": "Tumour lysis syndrome (TLS)",
+"count": 1,
+"aliases": [
+"tls",
+"hyperphosphataemia",
+"hyperkalaemia",
+"cell lysis"
+],
+"sampleTopics": [
+"Tumor lysis phosphate and calcium relation"
+]
+},
+{
+"concept": "Osteosarcoma",
+"count": 1,
+"aliases": [
+"osteogenic sarcoma",
+"bone sarcoma",
+"distal femur",
+"proximal tibia"
+],
+"sampleTopics": [
+"Typical bone sites in adolescent osteosarcoma"
+]
+},
+{
+"concept": "Hydrocephalus",
+"count": 1,
+"aliases": [
+"obstructive hydrocephalus",
+"raised icp",
+"vp shunt",
+"ventriculomegaly"
+],
+"sampleTopics": [
+"Posterior fossa tumor and cerebrospinal fluid flow"
+]
+},
+{
+"concept": "Tuberous sclerosis complex (TSC)",
+"count": 1,
+"aliases": [
+"tsc",
+"tuberous sclerosis",
+"ash leaf spots",
+"cardiac rhabdomyoma"
+],
+"sampleTopics": [
+"Tuberous sclerosis complex organ findings"
+]
+},
+{
+"concept": "Li-Fraumeni syndrome (TP53)",
+"count": 1,
+"aliases": [
+"lfs",
+"tp53",
+"germline tp53",
+"li fraumeni"
+],
+"sampleTopics": [
+"Tumor-only TP53 result"
+]
+},
+{
+"concept": "Autism spectrum disorder",
+"count": 1,
+"aliases": [
+"autism",
+"social communication",
+"restricted repetitive",
+"autistic spectrum"
+],
+"sampleTopics": [
+"Core autism criteria domains"
+]
+},
+{
+"concept": "Intellectual developmental disorder",
+"count": 1,
+"aliases": [
+"intellectual disability",
+"idd",
+"adaptive functioning",
+"global developmental dela"
+],
+"sampleTopics": [
+"Intellectual developmental disorder severity"
+]
+},
+{
+"concept": "Dyslexia (specific learning disorder)",
+"count": 1,
+"aliases": [
+"dyslexia",
+"reading disorder",
+"sld",
+"word decoding"
+],
+"sampleTopics": [
+"Word decoding profile"
+]
+},
+{
+"concept": "Developmental coordination (DCD)",
+"count": 1,
+"aliases": [
+"dcd",
+"clumsy child",
+"motor coordination",
+"dyspraxia"
+],
+"sampleTopics": [
+"Developmental coordination disorder exclusion logic"
+]
+},
+{
+"concept": "Tic disorders and Tourette syndrome",
+"count": 1,
+"aliases": [
+"tics",
+"tourette",
+"tourette syndrome",
+"premonitory urge"
+],
+"sampleTopics": [
+"Tic semiology"
+]
+},
+{
+"concept": "Sleep terrors and nightmares",
+"count": 1,
+"aliases": [
+"night terrors",
+"nightmares",
+"parasomnia",
+"sleep terror"
+],
+"sampleTopics": [
+"Childhood sleep terrors versus nightmares"
+]
+},
+{
+"concept": "Obstructive sleep apnoea (OSA)",
+"count": 1,
+"aliases": [
+"osa",
+"obstructive sleep apnea",
+"adenotonsillar hypertroph",
+"snoring"
+],
+"sampleTopics": [
+"Childhood obstructive sleep apnea mechanics"
+]
+},
+{
+"concept": "Delayed sleep phase disorder",
+"count": 1,
+"aliases": [
+"dspd",
+"delayed sleep phase",
+"circadian rhythm sleep",
+"night owl"
+],
+"sampleTopics": [
+"Delayed sleep–wake timing"
+]
+},
+{
+"concept": "Narcolepsy and cataplexy",
+"count": 1,
+"aliases": [
+"narcolepsy",
+"cataplexy",
+"sudden weakness",
+"hypersomnia"
+],
+"sampleTopics": [
+"Cataplexy phenomenology"
+]
+},
+{
+"concept": "PHACE syndrome",
+"count": 1,
+"aliases": [
+"phace",
+"posterior fossa malformat",
+"facial haemangioma",
+"aortic arch anomaly"
+],
+"sampleTopics": [
+"Segmental infantile hemangioma syndromic association"
+]
+},
+{
+"concept": "Diaper dermatitis",
+"count": 1,
+"aliases": [
+"nappy rash",
+"irritant diaper dermatiti",
+"candidal diaper rash",
+"napkin dermatitis"
+],
+"sampleTopics": [
+"Diaper-area dermatitis distribution"
+]
+},
+{
+"concept": "Atopic dermatitis (eczema)",
+"count": 1,
+"aliases": [
+"atopic eczema",
+"eczema",
+"infantile eczema",
+"flexural eczema"
+],
+"sampleTopics": [
+"Age-related atopic dermatitis distribution"
+]
+},
+{
+"concept": "Seborrhoeic dermatitis (cradle cap)",
+"count": 1,
+"aliases": [
+"cradle cap",
+"infantile seborrhoeic der",
+"scalp scale",
+"seborrhoea"
+],
+"sampleTopics": [
+"Infant cradle cap appearance"
+]
+},
+{
+"concept": "Congenital dermal melanocytosis",
+"count": 1,
+"aliases": [
+"mongolian spot",
+"dermal melanocytosis",
+"blue nevus",
+"lumbosacral patch"
+],
+"sampleTopics": [
+"Congenital dermal melanocytosis pattern"
+]
+},
+{
+"concept": "Transient neonatal pustular melanosis",
+"count": 1,
+"aliases": [
+"tnpm",
+"neonatal pustular melanos",
+"neonatal pustules",
+"pustular melanosis"
+],
+"sampleTopics": [
+"Transient neonatal pustular melanosis chronology"
+]
+},
+{
+"concept": "Epidermolysis bullosa (EB)",
+"count": 1,
+"aliases": [
+"eb",
+"epidermolysis bullosa sim",
+"dystrophic eb",
+"collagen vii"
+],
+"sampleTopics": [
+"Epidermolysis bullosa structural proteins"
+]
+},
+{
+"concept": "X-linked ichthyosis (XLI)",
+"count": 1,
+"aliases": [
+"xli",
+"steroid sulfatase deficie",
+"sts deficiency",
+"ichthyosis"
+],
+"sampleTopics": [
+"X-linked ichthyosis enzyme"
+]
+},
+{
+"concept": "Acanthosis nigricans",
+"count": 1,
+"aliases": [
+"acanthosis",
+"velvety neck",
+"insulin resistance",
+"black skin folds"
+],
+"sampleTopics": [
+"Acanthosis nigricans as a clue"
+]
+},
+{
+"concept": "Cutis marmorata",
+"count": 1,
+"aliases": [
+"marbled skin",
+"physiologic mottling",
+"neonatal mottling",
+"cold skin mottling"
+],
+"sampleTopics": [
+"Neonatal physiological mottling"
+]
+},
+{
+"concept": "Salter-Harris fractures",
+"count": 1,
+"aliases": [
+"salter harris",
+"growth plate injury",
+"physeal fracture",
+"physis fracture"
+],
+"sampleTopics": [
+"Salter–Harris growth plate injury"
+]
+},
+{
+"concept": "Greenstick and torus fractures",
+"count": 1,
+"aliases": [
+"greenstick fracture",
+"torus fracture",
+"buckle fracture",
+"incomplete fracture"
+],
+"sampleTopics": [
+"Incomplete childhood fracture patterns"
+]
+},
+{
+"concept": "Paediatric fracture remodelling",
+"count": 1,
+"aliases": [
+"fracture remodeling",
+"growth remodeling",
+"angular deformity",
+"physeal growth"
+],
+"sampleTopics": [
+"Growth contribution and pediatric remodeling"
+]
+},
+{
+"concept": "Slipped capital femoral epiphysis (SCFE)",
+"count": 1,
+"aliases": [
+"scfe",
+"slipped epiphysis",
+"drehmann sign",
+"hip pain adolescent"
+],
+"sampleTopics": [
+"SCFE and coupled hip movement"
+]
+},
+{
+"concept": "Legg-Calve-Perthes disease",
+"count": 1,
+"aliases": [
+"perthes",
+"lcpd",
+"avascular necrosis hip",
+"femoral head necrosis"
+],
+"sampleTopics": [
+"Perthes disease vascular mechanism"
+]
+},
+{
+"concept": "Hip pathology in children",
+"count": 1,
+"aliases": [
+"referred knee pain",
+"hip pain child",
+"limp",
+"knee pain"
+],
+"sampleTopics": [
+"Referred pain in the limping child"
+]
+},
+{
+"concept": "Toddler's fracture",
+"count": 1,
+"aliases": [
+"toddler fracture",
+"tibial spiral fracture",
+"occult tibia fracture",
+"child fracture"
+],
+"sampleTopics": [
+"Toddler fracture morphology"
+]
+},
+{
+"concept": "Osgood-Schlatter disease",
+"count": 1,
+"aliases": [
+"osgood schlatter",
+"tibial tubercle apophysit",
+"osgood",
+"tibial tubercle"
+],
+"sampleTopics": [
+"Osgood–Schlatter load transfer"
+]
+},
+{
+"concept": "Patellar sleeve fracture",
+"count": 1,
+"aliases": [
+"sleeve fracture",
+"patella sleeve",
+"patellar fracture child",
+"extensor mechanism"
+],
+"sampleTopics": [
+"Patellar sleeve fracture and radiographic limitation"
+]
+},
+{
+"concept": "Growing pains",
+"count": 1,
+"aliases": [
+"benign nocturnal limb pai",
+"nocturnal limb pain",
+"limb pains",
+"night pain child"
+],
+"sampleTopics": [
+"Typical benign nocturnal limb pain pattern"
+]
+},
+{
+"concept": "Acute compartment syndrome",
+"count": 1,
+"aliases": [
+"compartment syndrome",
+"compartment pressure",
+"acs",
+"pulseless limb"
+],
+"sampleTopics": [
+"Compartment pressure and distal arterial pulse"
+]
+},
+{
+"concept": "Measles (rubeola)",
+"count": 1,
+"aliases": [
+"koplik spots",
+"rubeola",
+"measles",
+"koplik"
+],
+"sampleTopics": [
+"Koplik spot localization"
+]
+},
+{
+"concept": "Rubella (German measles)",
+"count": 1,
+"aliases": [
+"german measles",
+"rubella",
+"postauricular nodes",
+"congenital rubella"
+],
+"sampleTopics": [
+"Rubella lymph-node distribution"
+]
+},
+{
+"concept": "Impetigo",
+"count": 1,
+"aliases": [
+"nonbullous impetigo",
+"honey crust",
+"impetigo contagiosa",
+"strep impetigo"
+],
+"sampleTopics": [
+"Nonbullous impetigo lesion evolution"
+]
+},
+{
+"concept": "Pulse oximetry and ventilation",
+"count": 1,
+"aliases": [
+"spo2",
+"pulse oximeter",
+"oxygen saturation",
+"hypercapnia"
+],
+"sampleTopics": [
+"Oximetry versus ventilation"
+]
+},
+{
+"concept": "Parapneumonic pleural effusion",
+"count": 1,
+"aliases": [
+"parapneumonic effusion",
+"pleural effusion",
+"empyema",
+"pleural fluid"
+],
+"sampleTopics": [
+"Parapneumonic effusion physical findings"
+]
+},
+{
+"concept": "Acute otitis media (AOM)",
+"count": 1,
+"aliases": [
+"aom",
+"otitis media",
+"bulging drum",
+"middle ear effusion"
+],
+"sampleTopics": [
+"Acute otitis media examination specificity"
+]
+},
+{
+"concept": "Otitis media with effusion",
+"count": 1,
+"aliases": [
+"ome",
+"glue ear",
+"serous otitis media",
+"muffled hearing"
+],
+"sampleTopics": [
+"Middle-ear effusion effect on hearing"
+]
+},
+{
+"concept": "Acute mastoiditis",
+"count": 1,
+"aliases": [
+"mastoiditis",
+"mastoid",
+"mastoid air cells",
+"mastoid infection"
+],
+"sampleTopics": [
+"Mastoid complication anatomical continuity"
+]
+},
+{
+"concept": "Oral candidiasis (thrush)",
+"count": 1,
+"aliases": [
+"thrush",
+"oral thrush",
+"candida",
+"candidiasis"
+],
+"sampleTopics": [
+"Oral thrush distribution in infancy"
+]
+},
+{
+"concept": "Neonatal ECG interpretation",
+"count": 1,
+"aliases": [
+"newborn ecg",
+"right axis",
+"rv dominance",
+"neonatal axis"
+],
+"sampleTopics": [
+"Normal neonatal ECG right-sided forces"
+]
+},
+{
+"concept": "Peripheral pulmonary flow murmur",
+"count": 1,
+"aliases": [
+"pplm",
+"flow murmur newborn",
+"branch pulmonary stenosis",
+"physiologic murmur"
+],
+"sampleTopics": [
+"Newborn peripheral pulmonary flow murmur"
+]
+},
+{
+"concept": "Syncope in children",
+"count": 1,
+"aliases": [
+"syncope",
+"exertional syncope",
+"faint",
+"vasovagal syncope"
+],
+"sampleTopics": [
+"Timing of exertional pediatric syncope"
+]
+},
+{
+"concept": "Anomalous left coronary from PA",
+"count": 1,
+"aliases": [
+"alcapa",
+"anomalous left coronary",
+"bland-white-garland",
+"left coronary from pa"
+],
+"sampleTopics": [
+"ALCAPA and early postnatal hemodynamics"
+]
+},
+{
+"concept": "Congenital heart block",
+"count": 1,
+"aliases": [
+"congenital av block",
+"anti-ro",
+"ssa antibody",
+"neonatal lupus"
+],
+"sampleTopics": [
+"Congenital atrioventricular block and maternal antibodies"
+]
+},
+{
+"concept": "Vascular ring",
+"count": 1,
+"aliases": [
+"vascular ring",
+"double aortic arch",
+"dysphagia lusoria",
+"stridor"
+],
+"sampleTopics": [
+"Vascular ring compression mechanics"
+]
+},
+{
+"concept": "Down syndrome (trisomy 21)",
+"count": 1,
+"aliases": [
+"trisomy 21",
+"down syndrome",
+"robertsonian translocatio",
+"t21"
+],
+"sampleTopics": [
+"Chromosome count versus chromosome-arm dosage"
+]
+},
+{
+"concept": "Cell-free DNA screening",
+"count": 1,
+"aliases": [
+"cfdna",
+"cell-free dna",
+"nipt",
+"prenatal screening"
+],
+"sampleTopics": [
+"Prenatal cell-free DNA screening limits"
+]
+},
+{
+"concept": "Transient abnormal myelopoiesis",
+"count": 1,
+"aliases": [
+"tam",
+"transient leukaemia",
+"down syndrome leukaemia",
+"myeloid proliferation"
+],
+"sampleTopics": [
+"Transient abnormal myelopoiesis in Down syndrome"
+]
+},
+{
+"concept": "Marfan syndrome",
+"count": 1,
+"aliases": [
+"fbn1",
+"marfan",
+"aortic root dilation",
+"aortic dissection"
+],
+"sampleTopics": [
+"FBN1-related Marfan vascular site"
+]
+},
+{
+"concept": "Loeys-Dietz syndrome (LDS)",
+"count": 1,
+"aliases": [
+"lds",
+"bifid uvula",
+"arterial tortuosity",
+"tgfb receptor"
+],
+"sampleTopics": [
+"Loeys–Dietz structural phenotype"
+]
+},
+{
+"concept": "Penetrance and expressivity",
+"count": 1,
+"aliases": [
+"penetrance",
+"variable expressivity",
+"incomplete penetrance",
+"genetic penetrance"
+],
+"sampleTopics": [
+"Penetrance versus variable expressivity"
+]
+},
+{
+"concept": "Balanced translocation carrier",
+"count": 1,
+"aliases": [
+"balanced translocation",
+"reciprocal translocation",
+"unbalanced offspring",
+"translocation carrier"
+],
+"sampleTopics": [
+"Balanced translocation and possible offspring imbalance"
+]
+},
+{
+"concept": "Mosaicism (tissue-limited)",
+"count": 1,
+"aliases": [
+"mosaicism",
+"somatic mosaicism",
+"tissue mosaic",
+"variant allele fraction"
+],
+"sampleTopics": [
+"Limits of a single tissue for mosaic findings"
+]
+},
+{
+"concept": "Multicystic dysplastic kidney",
+"count": 1,
+"aliases": [
+"mcdk",
+"multicystic kidney",
+"dysplastic kidney",
+"mcdkd"
+],
+"sampleTopics": [
+"Multicystic dysplastic kidney architecture"
+]
+},
+{
+"concept": "Autosomal dominant PKD (ADPKD)",
+"count": 1,
+"aliases": [
+"adpkd",
+"polycystic kidney",
+"pkd1",
+"cyst hypertension"
+],
+"sampleTopics": [
+"Pediatric ADPKD and blood pressure"
+]
+},
+{
+"concept": "Nephronophthisis",
+"count": 1,
+"aliases": [
+"nphp",
+"juvenile nephronophthisis",
+"polyuria",
+"concentrating defect"
+],
+"sampleTopics": [
+"Nephronophthisis concentrating physiology"
+]
+},
+{
+"concept": "Alport syndrome",
+"count": 1,
+"aliases": [
+"alport",
+"hereditary nephritis",
+"col4a5",
+"sensorineural hearing los"
+],
+"sampleTopics": [
+"Alport syndrome extra-renal association"
+]
+},
+{
+"concept": "Dent disease",
+"count": 1,
+"aliases": [
+"dent disease",
+"clcn5",
+"low molecular weight prot",
+"proximal tubulopathy"
+],
+"sampleTopics": [
+"Dent disease low-molecular-weight proteinuria"
+]
+},
+{
+"concept": "Hypercalciuria",
+"count": 1,
+"aliases": [
+"idiopathic hypercalciuria",
+"urinary calcium",
+"renal calcium loss",
+"calciuria"
+],
+"sampleTopics": [
+"Urinary calcium excretion versus serum calcium"
+]
+},
+{
+"concept": "Syndrome of inappropriate ADH (SIADH)",
+"count": 1,
+"aliases": [
+"siadh",
+"inappropriate antidiuresi",
+"hypotonic hyponatraemia",
+"adh excess"
+],
+"sampleTopics": [
+"Inappropriate antidiuresis physiology"
+]
+},
+{
+"concept": "Urinary tract infection (UTI)",
+"count": 1,
+"aliases": [
+"uti",
+"urine nitrite",
+"pyuria",
+"febrile uti"
+],
+"sampleTopics": [
+"Negative urine nitrite limitation"
+]
+},
+{
+"concept": "Antenatal hydronephrosis",
+"count": 1,
+"aliases": [
+"hydronephrosis",
+"renal pelvis dilation",
+"apd",
+"ureteropelvic junction"
+],
+"sampleTopics": [
+"Prenatal urinary tract dilation interpretation"
+]
+},
+{
+"concept": "Enteric fever (typhoid)",
+"count": 1,
+"aliases": [
+"typhoid",
+"enteric fever",
+"widal",
+"salmonella typhi"
+],
+"sampleTopics": [
+"Widal serology interpretation"
+]
+},
+{
+"concept": "Sickle cell trait and malaria",
+"count": 1,
+"aliases": [
+"sickle trait",
+"hbs trait",
+"hbb genotype",
+"malaria protection"
+],
+"sampleTopics": [
+"Sickle trait and relative malaria risk"
+]
+},
+{
+"concept": "BCG vaccination",
+"count": 1,
+"aliases": [
+"bcg",
+"bcg scar",
+"tb vaccine",
+"bcg record"
+],
+"sampleTopics": [
+"Limits of a BCG scar as evidence"
+]
+},
+{
+"concept": "Chikungunya",
+"count": 1,
+"aliases": [
+"chikungunya",
+"chikv",
+"arthralgia",
+"viral arthritis"
+],
+"sampleTopics": [
+"Chikungunya joint symptom persistence"
+]
+},
+{
+"concept": "Scrub typhus",
+"count": 1,
+"aliases": [
+"scrub typhus",
+"eschar",
+"tsutsugamushi",
+"orientia tsutsugamushi"
+],
+"sampleTopics": [
+"Scrub typhus eschar morphology"
+]
+},
+{
+"concept": "Vitamin E deficiency",
+"count": 1,
+"aliases": [
+"vitamin e deficiency",
+"tocopherol",
+"gait ataxia",
+"peripheral neuropathy"
+],
+"sampleTopics": [
+"Vitamin E deficiency neurologic phenotype"
+]
+},
+{
+"concept": "Copper deficiency",
+"count": 1,
+"aliases": [
+"copper deficiency",
+"anaemia copper",
+"neutropenia",
+"myeloneuropathy"
+],
+"sampleTopics": [
+"Copper deficiency and marrow output"
+]
+},
+{
+"concept": "Acrodermatitis enteropathica",
+"count": 1,
+"aliases": [
+"ae",
+"zinc deficiency",
+"acrodermatitis",
+"zinc"
+],
+"sampleTopics": [
+"Zinc deficiency skin distribution"
+]
+},
+{
+"concept": "Pellagra",
+"count": 1,
+"aliases": [
+"niacin deficiency",
+"vitamin b3",
+"nicotinic acid",
+"casal necklace"
+],
+"sampleTopics": [
+"Pellagra symptom constellation"
+]
+},
+{
+"concept": "Thiamine deficiency (beriberi)",
+"count": 1,
+"aliases": [
+"beriberi",
+"vitamin b1",
+"wet beriberi",
+"thiamine"
+],
+"sampleTopics": [
+"Infantile thiamine-deficiency phenotype"
+]
+},
+{
+"concept": "Essential fatty acid deficiency",
+"count": 1,
+"aliases": [
+"efad",
+"essential fatty acids",
+"linoleic acid",
+"fatty acid deficiency"
+],
+"sampleTopics": [
+"Clinical essential fatty acid deficiency"
+]
+},
+{
+"concept": "BMI-for-age percentile",
+"count": 1,
+"aliases": [
+"bmi for age",
+"body mass index",
+"bmi percentile",
+"overweight screening"
+],
+"sampleTopics": [
+"BMI-for-age and body composition"
+]
+},
+{
+"concept": "Coagulation mixing studies",
+"count": 1,
+"aliases": [
+"mixing study",
+"prolonged aptt",
+"factor inhibitor"
+],
+"sampleTopics": [
+"Correction in a plasma mixing study"
+]
+},
+{
+"concept": "Disseminated intravascular coagulation",
+"count": 1,
+"aliases": [
+"dic",
+"consumptive coagulopathy",
+"fibrinogen"
+],
+"sampleTopics": [
+"Consumptive coagulopathy in children"
+]
+},
+{
+"concept": "Hypophosphatasia",
+"count": 1,
+"aliases": [
+"hypophosphatasia",
+"low alp",
+"early tooth loss"
+],
+"sampleTopics": [
+"Hypophosphatasia and primary tooth loss"
+]
+},
+{
+"concept": "Paediatric malocclusion",
+"count": 1,
+"aliases": [
+"thumb sucking",
+"anterior open bite",
+"crossbite"
+],
+"sampleTopics": [
+"Prolonged nonnutritive sucking and occlusion"
+]
+},
+{
+"concept": "Pierre Robin sequence",
+"count": 1,
+"aliases": [
+"robin sequence",
+"micrognathia",
+"glossoptosis"
+],
+"sampleTopics": [
+"Robin sequence and tongue position"
+]
+},
+{
+"concept": "Cow's milk protein allergy",
+"count": 1,
+"aliases": [
+"cmpa",
+"milk allergy",
+"lactose-free milk"
+],
+"sampleTopics": [
+"Milk protein in lactose-free cow’s milk"
+]
+},
+{
+"concept": "Food-dependent exercise anaphylaxis",
+"count": 1,
+"aliases": [
+"food-dependent eia",
+"exercise anaphylaxis",
+"fdeia"
+],
+"sampleTopics": [
+"Food-dependent exercise-induced anaphylaxis"
+]
+},
+{
+"concept": "Birch pollen-food syndrome",
+"count": 1,
+"aliases": [
+"pollen food syndrome",
+"birch pollen allergy",
+"oral allergy syndrome",
+"ofs"
+],
+"sampleTopics": [
+"Birch-related pollen-food syndrome"
+]
+},
+{
+"concept": "Alpha-gal syndrome",
+"count": 1,
+"aliases": [
+"alpha gal",
+"alpha-gal allergy",
+"delayed meat allergy",
+"mammalian meat allergy"
+],
+"sampleTopics": [
+"Delayed food reactions in alpha-gal syndrome"
+]
+},
+{
+"concept": "Drug rash and penicillin allergy",
+"count": 1,
+"aliases": [
+"penicillin rash",
+"aminopenicillin rash",
+"drug allergy label",
+"penicillin allergy"
+],
+"sampleTopics": [
+"Delayed exanthem while taking an antibiotic"
+]
+},
+{
+"concept": "Allergic rhinoconjunctivitis",
+"count": 1,
+"aliases": [
+"hay fever",
+"seasonal allergy",
+"allergic rhinitis",
+"rhinoconjunctivitis"
+],
+"sampleTopics": [
+"Pediatric allergic rhinoconjunctivitis symptom pairing"
+]
+},
+{
+"concept": "Congenital adrenal hyperplasia (CAH)",
+"count": 1,
+"aliases": [
+"cah",
+"21-hydroxylase deficiency",
+"cyp21a2 deficiency",
+"salt wasting"
+],
+"sampleTopics": [
+"Salt-wasting adrenal hyperplasia despite usual external appearance"
+]
+},
+{
+"concept": "Minipuberty (infancy)",
+"count": 1,
+"aliases": [
+"minipuberty",
+"infant minipuberty",
+"infantile gonadal activat"
+],
+"sampleTopics": [
+"Physiologic minipuberty in boys"
+]
+},
+{
+"concept": "Neonatal hypocalcaemia",
+"count": 1,
+"aliases": [
+"neonatal hypocalcemia",
+"maternal hyperparathyroid",
+"neonatal tetany",
+"hypocalcaemia"
+],
+"sampleTopics": [
+"Maternal hypercalcemia and neonatal parathyroid suppression"
+]
+},
+{
+"concept": "McCune-Albright syndrome",
+"count": 1,
+"aliases": [
+"mccune-albright",
+"mccune albright",
+"mcal"
+],
+"sampleTopics": [
+"Autonomous ovarian estrogen in McCune–Albright syndrome"
+]
+},
+{
+"concept": "Migraine with aura",
+"count": 1,
+"aliases": [
+"migraine aura",
+"visual aura",
+"typical aura",
+"scintillating scotoma"
+],
+"sampleTopics": [
+"Typical positive visual migraine aura"
+]
+},
+{
+"concept": "Abdominal migraine",
+"count": 1,
+"aliases": [
+"abdominal migraine",
+"migraine equivalent",
+"midline abdominal pain"
+],
+"sampleTopics": [
+"Abdominal migraine under ICHD-3"
+]
+},
+{
+"concept": "Cyclic vomiting syndrome",
+"count": 1,
+"aliases": [
+"cyclic vomiting",
+"cvs",
+"cyclical vomiting",
+"periodic vomiting"
+],
+"sampleTopics": [
+"Cyclic vomiting: episodic pattern"
+]
+},
+{
+"concept": "Benign paroxysmal vertigo",
+"count": 1,
+"aliases": [
+"bpv",
+"vertigo of childhood",
+"paroxysmal vertigo",
+"benign paroxysmal vertigo"
+],
+"sampleTopics": [
+"Benign paroxysmal vertigo in the ICHD-3 classification"
+]
+},
+{
+"concept": "Benign paroxysmal torticollis",
+"count": 1,
+"aliases": [
+"bpt",
+"paroxysmal torticollis",
+"episodic torticollis"
+],
+"sampleTopics": [
+"Benign paroxysmal torticollis phenotype"
+]
+},
+{
+"concept": "Tension-type headache (TTH)",
+"count": 1,
+"aliases": [
+"tth",
+"tension headache",
+"episodic tension headache"
+],
+"sampleTopics": [
+"Frequent episodic tension-type headache phenotype"
+]
+},
+{
+"concept": "Ventriculoperitoneal shunt malfunction",
+"count": 1,
+"aliases": [
+"vp shunt",
+"shunt malfunction",
+"shunt obstruction",
+"vp shunt failure"
+],
+"sampleTopics": [
+"Pediatric shunt malfunction and stable ventricular dimensions"
+]
+},
+{
+"concept": "Chiari I malformation headache",
+"count": 1,
+"aliases": [
+"chiari i",
+"chiari malformation",
+"cough headache",
+"chiari"
+],
+"sampleTopics": [
+"Chiari I and cough-triggered headache phenotype"
+]
+},
+{
+"concept": "Spontaneous intracranial hypotension",
+"count": 1,
+"aliases": [
+"sih",
+"orthostatic headache",
+"low csf pressure headache",
+"csf leak headache"
+],
+"sampleTopics": [
+"Orthostatic headache in pediatric spontaneous intracranial hypotension"
+]
+},
+{
+"concept": "Concussion in children",
+"count": 1,
+"aliases": [
+"concussion",
+"head injury",
+"post-concussion symptoms"
+],
+"sampleTopics": [
+"Concussion symptom timing in children"
+]
+},
+{
+"concept": "Transient synovitis of the hip",
+"count": 1,
+"aliases": [
+"transient synovitis",
+"nonbacterial synovitis",
+"toxic synovitis"
+],
+"sampleTopics": [
+"Pediatric hip effusion and etiologic uncertainty"
+]
+},
+{
+"concept": "Paediatric osteomyelitis",
+"count": 1,
+"aliases": [
+"osteomyelitis",
+"bone infection",
+"metaphyseal osteomyelitis"
+],
+"sampleTopics": [
+"Pediatric osteomyelitis versus a joint-centered process"
+]
+},
+{
+"concept": "Radiocapitellar line (elbow)",
+"count": 1,
+"aliases": [
+"radiocapitellar line",
+"rcl",
+"elbow alignment",
+"radiocapitellar"
+],
+"sampleTopics": [
+"Radiocapitellar alignment and normal variation"
+]
+},
+{
+"concept": "Pulled elbow (nursemaid's elbow)",
+"count": 1,
+"aliases": [
+"nursemaid elbow",
+"pulled elbow",
+"annular ligament",
+"radial head subluxation"
+],
+"sampleTopics": [
+"Pulled elbow and the affected articulation"
+]
+},
+{
+"concept": "Congenital vertical talus (CVT)",
+"count": 1,
+"aliases": [
+"cvt",
+"vertical talus",
+"rocker bottom foot",
+"convex pes valgus"
+],
+"sampleTopics": [
+"Congenital vertical talus morphology"
+]
+},
+{
+"concept": "Flexible flatfoot",
+"count": 1,
+"aliases": [
+"pes planus",
+"flat foot",
+"flexible pes planus",
+"pes valgus"
+],
+"sampleTopics": [
+"Flexible flatfoot and arch reconstitution"
+]
+},
+{
+"concept": "Blount disease (tibia vara)",
+"count": 1,
+"aliases": [
+"blount disease",
+"tibia vara",
+"infantile blount",
+"tibial varus"
+],
+"sampleTopics": [
+"Growth disturbance in infantile Blount disease"
+]
+},
+{
+"concept": "Physiologic genu varum and valgum",
+"count": 1,
+"aliases": [
+"physiologic bow legs",
+"genu varum",
+"genu valgum",
+"knee alignment"
+],
+"sampleTopics": [
+"Developmental changes in coronal knee alignment"
+]
+},
+{
+"concept": "Adolescent idiopathic scoliosis",
+"count": 1,
+"aliases": [
+"ais",
+"idiopathic scoliosis",
+"curve progression",
+"scoliosis"
+],
+"sampleTopics": [
+"Curve progression in a growing child with scoliosis"
+]
+},
+{
+"concept": "Leg-length discrepancy",
+"count": 1,
+"aliases": [
+"lld",
+"apparent leg length",
+"functional leg length",
+"limb length discrepancy"
+],
+"sampleTopics": [
+"Functional versus structural leg-length difference"
+]
+},
+{
+"concept": "Spondylolysis and spondylolisthesis",
+"count": 1,
+"aliases": [
+"spondylolysis",
+"spondylolisthesis",
+"pars defect",
+"pars stress fracture"
+],
+"sampleTopics": [
+"Adolescent spondylolysis versus spondylolisthesis"
+]
+},
+{
+"concept": "Sever disease (calcaneal apophysitis)",
+"count": 1,
+"aliases": [
+"sever disease",
+"calcaneal apophysitis",
+"heel pain child",
+"apophysitis heel"
+],
+"sampleTopics": [
+"Calcaneal apophysitis and the Achilles insertion"
+]
+},
+{
+"concept": "Adolescent menstrual irregularity",
+"count": 1,
+"aliases": [
+"postmenarchal cycles",
+"irregular periods",
+"adolescent menstruation",
+"irregular cycles"
+],
+"sampleTopics": [
+"Early postmenarchal cycle variation"
+]
+},
+{
+"concept": "Heavy menstrual bleeding",
+"count": 1,
+"aliases": [
+"hmb",
+"menorrhagia",
+"teen bleeding disorder",
+"bleeding disorder clue"
+],
+"sampleTopics": [
+"Heavy menstrual bleeding as a bleeding-disorder clue"
+]
+},
+{
+"concept": "Primary dysmenorrhoea",
+"count": 1,
+"aliases": [
+"dysmenorrhea",
+"period pain",
+"menstrual cramps",
+"primary dysmenorrhea"
+],
+"sampleTopics": [
+"Prostaglandins in primary dysmenorrhea"
+]
+},
+{
+"concept": "PCOS in adolescents",
+"count": 1,
+"aliases": [
+"pcos",
+"polycystic ovaries",
+"pcos diagnosis",
+"ovarian morphology"
+],
+"sampleTopics": [
+"Adolescent PCOS and single test limitations"
+]
+},
+{
+"concept": "Atypical anorexia nervosa",
+"count": 1,
+"aliases": [
+"atypical anorexia",
+"atypical an",
+"eating disorder",
+"anorexia nervosa"
+],
+"sampleTopics": [
+"Atypical anorexia nervosa and current body size"
+]
+},
+{
+"concept": "Avoidant/restrictive food intake (ARFID)",
+"count": 1,
+"aliases": [
+"arfid",
+"selective eating",
+"food avoidance",
+"picky eating disorder"
+],
+"sampleTopics": [
+"ARFID motivations distinct from weight or shape concerns"
+]
+},
+{
+"concept": "Relative energy deficiency (REDs)",
+"count": 1,
+"aliases": [
+"reds",
+"red-s",
+"low energy availability",
+"athlete energy deficiency"
+],
+"sampleTopics": [
+"Relative energy deficiency in sport and bone accrual"
+]
+},
+{
+"concept": "Pubertal gynaecomastia",
+"count": 1,
+"aliases": [
+"gynecomastia",
+"pubertal gynecomastia",
+"male breast enlargement",
+"breast enlargement boys"
+],
+"sampleTopics": [
+"Natural history of ordinary pubertal gynecomastia"
+]
+},
+{
+"concept": "Depression in adolescents",
+"count": 1,
+"aliases": [
+"adolescent depression",
+"teen depression",
+"irritable depression",
+"youth depression"
+],
+"sampleTopics": [
+"Irritability in adolescent depression"
+]
+},
+{
+"concept": "Selective mutism",
+"count": 1,
+"aliases": [
+"selective mutism",
+"school mutism",
+"elective mutism",
+"sm"
+],
+"sampleTopics": [
+"Selective mutism across social settings"
+]
+},
+{
+"concept": "School refusal (anxious)",
+"count": 1,
+"aliases": [
+"school refusal",
+"school avoidance",
+"anxious school refusal",
+"school phobia"
+],
+"sampleTopics": [
+"Anxious school refusal as a descriptive presentation"
+]
+},
+{
+"concept": "Kallmann syndrome",
+"count": 1,
+"aliases": [
+"kallmann",
+"kallmann syndrome",
+"anosmic hypogonadism",
+"olfactory gnrh deficiency"
+],
+"sampleTopics": [
+"Olfactory impairment in Kallmann syndrome"
+]
+},
+{
+"concept": "Local control of milk synthesis",
+"count": 1,
+"aliases": [
+"milk synthesis",
+"breast emptying",
+"local milk removal",
+"lactation control"
+],
+"sampleTopics": [
+"Breast-specific control of milk synthesis"
+]
+},
+{
+"concept": "Breast milk transfer",
+"count": 1,
+"aliases": [
+"milk transfer",
+"breastfeeding intake",
+"infant milk intake",
+"feeding duration"
+],
+"sampleTopics": [
+"Breastfeed duration versus measured transfer"
+]
+},
+{
+"concept": "Colostrum",
+"count": 1,
+"aliases": [
+"colostrum",
+"early milk",
+"first milk",
+"colostrum protein"
+],
+"sampleTopics": [
+"Colostrum protein concentration versus production volume"
+]
+},
+{
+"concept": "Human milk fat",
+"count": 1,
+"aliases": [
+"milk fat",
+"hind milk",
+"fore milk",
+"breast milk fat"
+],
+"sampleTopics": [
+"Human milk fat concentration during a feed"
+]
+},
+{
+"concept": "Human milk oligosaccharides",
+"count": 1,
+"aliases": [
+"hmo",
+"hmos",
+"milk oligosaccharides",
+"oligosaccharides"
+],
+"sampleTopics": [
+"Human milk oligosaccharides: digestive fate"
+]
+},
+{
+"concept": "Lactoferrin",
+"count": 1,
+"aliases": [
+"lactoferrin",
+"lactotransferrin",
+"milk iron binder"
+],
+"sampleTopics": [
+"Lactoferrin’s biochemical role in milk"
+]
+},
+{
+"concept": "Bile salt-stimulated lipase",
+"count": 1,
+"aliases": [
+"bsl",
+"bile salt lipase",
+"human milk lipase"
+],
+"sampleTopics": [
+"Loss of human milk lipase activity after heat processing"
+]
+},
+{
+"concept": "Newborn stool transition",
+"count": 1,
+"aliases": [
+"meconium",
+"transitional stool",
+"newborn stools",
+"meconium passage"
+],
+"sampleTopics": [
+"Early newborn stool transition"
+]
+},
+{
+"concept": "Hypernatraemic dehydration",
+"count": 1,
+"aliases": [
+"hypernatremic dehydration",
+"hypernatraemia",
+"breastfeeding dehydration",
+"hypernatremia"
+],
+"sampleTopics": [
+"Hypernatremic dehydration from poor intake in a newborn"
+]
+},
+{
+"concept": "Infant suckling and milk flow",
+"count": 1,
+"aliases": [
+"suckling",
+"infant suck",
+"intraoral pressure",
+"milk flow"
+],
+"sampleTopics": [
+"Infant intraoral vacuum and milk movement"
+]
+},
+{
+"concept": "ATP8B1 cholestasis (PFIC1)",
+"count": 1,
+"aliases": [
+"pfic1",
+"atp8b1",
+"byler disease",
+"familial intrahepatic cho"
+],
+"sampleTopics": [
+"Low or normal GGT in genetic pediatric cholestasis"
+]
+},
+{
+"concept": "Alagille syndrome",
+"count": 1,
+"aliases": [
+"alagille",
+"arteriohepatic dysplasia",
+"jag1",
+"butterfly vertebrae"
+],
+"sampleTopics": [
+"Extrahepatic features of Alagille syndrome"
+]
+},
+{
+"concept": "Alpha-1 antitrypsin deficiency",
+"count": 1,
+"aliases": [
+"aat deficiency",
+"a1at",
+"alpha-1 antitrypsin",
+"a1ad"
+],
+"sampleTopics": [
+"Alpha-1 antitrypsin deficiency and variable liver course"
+]
+},
+{
+"concept": "Neonatal hemochromatosis",
+"count": 1,
+"aliases": [
+"neonatal haemochromatosis",
+"gald",
+"nh phenotype"
+],
+"sampleTopics": [
+"Extrahepatic siderosis in the neonatal hemochromatosis phenotype"
+]
+},
+{
+"concept": "Acute liver failure (paediatric)",
+"count": 1,
+"aliases": [
+"alf",
+"pediatric alf",
+"acute liver failure",
+"fulminant hepatic failure"
+],
+"sampleTopics": [
+"Pediatric acute liver failure without overt encephalopathy"
+]
+},
+{
+"concept": "Portosystemic shunt",
+"count": 1,
+"aliases": [
+"portosystemic shunt",
+"cps",
+"hyperammonaemia",
+"hyperammonemia"
+],
+"sampleTopics": [
+"Congenital portosystemic shunting and ammonia clearance"
+]
+},
+{
+"concept": "Steatotic liver disease (MASLD)",
+"count": 1,
+"aliases": [
+"nafld",
+"masld",
+"fatty liver",
+"steatotic liver"
+],
+"sampleTopics": [
+"Normal ALT and steatotic liver disease in childhood"
+]
+},
+{
+"concept": "Extrahepatic portal vein obstruction",
+"count": 1,
+"aliases": [
+"epvo",
+"portal vein thrombosis",
+"pvt",
+"portal hypertension"
+],
+"sampleTopics": [
+"Prehepatic portal hypertension with preserved liver synthesis"
+]
+},
+{
+"concept": "Single ventricle physiology",
+"count": 1,
+"aliases": [
+"single ventricle",
+"univentricular heart",
+"single ventricle output",
+"univentricular"
+],
+"sampleTopics": [
+"Parallel single-ventricle output allocation"
+]
+},
+{
+"concept": "Bicuspid aortic valve",
+"count": 1,
+"aliases": [
+"bav",
+"bicuspid valve",
+"bicuspid aortic",
+"aortic dilation"
+],
+"sampleTopics": [
+"Bicuspid aortic valve and aortic dimension"
+]
+},
+{
+"concept": "Pediatric LV wall thickness",
+"count": 1,
+"aliases": [
+"hcm child",
+"lv wall thickness",
+"pediatric z score",
+"pediatric hcm"
+],
+"sampleTopics": [
+"Pediatric ventricular wall thickness and body-size reference"
+]
+},
+{
+"concept": "Left ventricular hypertrabeculation",
+"count": 1,
+"aliases": [
+"lv hypertrabeculation",
+"lvnc",
+"noncompaction",
+"prominent trabeculation"
+],
+"sampleTopics": [
+"Left ventricular hypertrabeculation as a morphological trait"
+]
+},
+{
+"concept": "Anomalous aortic coronary origin",
+"count": 1,
+"aliases": [
+"aaco",
+"anomalous coronary",
+"interarterial course",
+"coronary anomaly"
+],
+"sampleTopics": [
+"Interarterial and intramural coronary course"
+]
+},
+{
+"concept": "Myocarditis",
+"count": 1,
+"aliases": [
+"myocarditis",
+"cardiac troponin",
+"troponin elevation",
+"myocardial injury"
+],
+"sampleTopics": [
+"Pediatric troponin as injury marker rather than etiology"
+]
+},
+{
+"concept": "Postural tachycardia syndrome (POTS)",
+"count": 1,
+"aliases": [
+"pots",
+"postural tachycardia",
+"orthostatic intolerance",
+"orthostatic tachycardia"
+],
+"sampleTopics": [
+"Postural tachycardia versus orthostatic hypotension"
+]
+},
+{
+"concept": "Allergic bronchopulmonary aspergillosis",
+"count": 1,
+"aliases": [
+"abpa",
+"aspergillus sensitisation",
+"aspergillosis",
+"aspergillus allergy"
+],
+"sampleTopics": [
+"Immunologic components in allergic bronchopulmonary aspergillosis"
+]
+},
+{
+"concept": "Preschool wheeze",
+"count": 1,
+"aliases": [
+"preschool wheezing",
+"recurrent wheeze",
+"wheeze",
+"ers wheeze"
+],
+"sampleTopics": [
+"Preschool wheeze trigger labels and their limits"
+]
+},
+{
+"concept": "Persistent pulmonary hypertension",
+"count": 1,
+"aliases": [
+"persistent pulmonary hype",
+"neonatal pulmonary hypert",
+"neonatal pph"
+],
+"sampleTopics": [
+"Small preductal–postductal saturation difference in a PPHN model"
+]
+},
+{
+"concept": "Neonatal creatinine",
+"count": 1,
+"aliases": [
+"neonatal creatinine",
+"maternal creatinine",
+"newborn kidney function",
+"creatinine in newborn"
+],
+"sampleTopics": [
+"Maternal contribution to creatinine near birth"
+]
+},
+{
+"concept": "Cystatin C",
+"count": 1,
+"aliases": [
+"cystatin c",
+"cys c",
+"serum cystatin",
+"gfr marker"
+],
+"sampleTopics": [
+"Developmental variation in pediatric cystatin C"
+]
+},
+{
+"concept": "CKiD U25 creatinine equation",
+"count": 1,
+"aliases": [
+"ckid u25",
+"ckid equation",
+"u25 creatinine",
+"pediatric egfr"
+],
+"sampleTopics": [
+"CKiD U25 creatinine equation inputs"
+]
+},
+{
+"concept": "Serum creatinine interpretation",
+"count": 1,
+"aliases": [
+"creatinine",
+"serum creatinine",
+"creatinine dilution",
+"gfr estimate"
+],
+"sampleTopics": [
+"Fluid-related dilution of serum creatinine"
+]
+},
+{
+"concept": "Complement-mediated HUS",
+"count": 1,
+"aliases": [
+"ahus",
+"complement hus",
+"atypical hus",
+"hemolytic uremic syndrome"
+],
+"sampleTopics": [
+"Complement-mediated thrombotic microangiopathy"
+]
+},
+{
+"concept": "Asymptomatic bacteriuria",
+"count": 1,
+"aliases": [
+"asb",
+"bacteriuria",
+"asymptomatic bacteriuria"
+],
+"sampleTopics": [
+"Asymptomatic bacteriuria versus symptomatic urinary infection"
+]
+},
+{
+"concept": "Liddle syndrome",
+"count": 1,
+"aliases": [
+"liddle",
+"liddle syndrome",
+"enac gain",
+"pseudohyperaldosteronism"
+],
+"sampleTopics": [
+"Liddle syndrome sodium-channel activity and hormone feedback"
+]
+},
+{
+"concept": "Lowe syndrome",
+"count": 1,
+"aliases": [
+"lowe syndrome",
+"ocrl",
+"oculocerebrorenal"
+],
+"sampleTopics": [
+"Extra-renal clues in Lowe syndrome"
+]
+},
+{
+"concept": "Iron deficiency anaemia",
+"count": 1,
+"aliases": [
+"iron deficiency",
+"ida",
+"ferritin",
+"iron stores"
+],
+"sampleTopics": [
+"Iron store depletion before anemia"
+]
+},
+{
+"concept": "Beta-thalassaemia trait",
+"count": 1,
+"aliases": [
+"beta thalassemia trait",
+"thalassaemia minor",
+"thal trait",
+"microcytosis"
+],
+"sampleTopics": [
+"Red cell count as an imperfect microcytosis clue"
+]
+},
+{
+"concept": "Phlebotomy blood loss in newborns",
+"count": 1,
+"aliases": [
+"phlebotomy loss",
+"iatrogenic anaemia",
+"blood sampling",
+"neonatal phlebotomy"
+],
+"sampleTopics": [
+"Blood sampling losses relative to neonatal blood volume"
+]
+},
+{
+"concept": "Diamond-Blackfan anaemia",
+"count": 1,
+"aliases": [
+"dba",
+"diamond blackfan",
+"pure red cell aplasia"
+],
+"sampleTopics": [
+"Congenital findings accompanying Diamond–Blackfan anemia syndrome"
+]
+},
+{
+"concept": "Transfusional iron overload",
+"count": 1,
+"aliases": [
+"iron overload",
+"transfusional iron",
+"haemosiderosis",
+"tif"
+],
+"sampleTopics": [
+"Transfusion-associated iron accumulation in childhood thalassemia"
+]
+},
+{
+"concept": "Dyskeratosis congenita",
+"count": 1,
+"aliases": [
+"dkc",
+"dyskeratosis",
+"telomere disease"
+],
+"sampleTopics": [
+"Mucocutaneous clues in classic dyskeratosis congenita"
+]
+},
+{
+"concept": "Shwachman-Diamond syndrome",
+"count": 1,
+"aliases": [
+"sds",
+"shwachman diamond",
+"shwachman syndrome"
+],
+"sampleTopics": [
+"Pancreatic and marrow involvement in Shwachman–Diamond syndrome"
+]
+},
+{
+"concept": "MYH9-related disease",
+"count": 1,
+"aliases": [
+"myh9",
+"myh9 disease",
+"macrothrombocytopenia",
+"epstein syndrome"
+],
+"sampleTopics": [
+"Late extrahematologic manifestations of MYH9-related disease"
+]
+},
+{
+"concept": "Neonatal alloimmune thrombocytopenia",
+"count": 1,
+"aliases": [
+"fnait",
+"nait",
+"fetal alloimmune",
+"neonatal alloimmune"
+],
+"sampleTopics": [
+"Normal maternal platelets in fetal/neonatal alloimmune thrombocytopenia"
+]
+},
+{
+"concept": "Hemophagocytic lymphohistiocytosis",
+"count": 1,
+"aliases": [
+"hlh",
+"hlh-2004",
+"hemophagocytic syndrome",
+"hlh criteria"
+],
+"sampleTopics": [
+"Ferritin as one finding in the HLH-2004 framework"
+]
+},
+{
+"concept": "Vitamin B12 deficiency (infant)",
+"count": 1,
+"aliases": [
+"b12 deficiency",
+"cobalamin deficiency",
+"infant b12",
+"vitamin b12"
+],
+"sampleTopics": [
+"Infantile cobalamin deficiency without anemia"
+]
+},
+{
+"concept": "Aplasia cutis congenita",
+"count": 1,
+"aliases": [
+"acc",
+"aplasia cutis",
+"scalp defect",
+"congenital skin defect"
+],
+"sampleTopics": [
+"Congenital localized absence of scalp skin"
+]
+},
+{
+"concept": "Sturge-Weber syndrome",
+"count": 1,
+"aliases": [
+"sturge weber",
+"sws",
+"port-wine stain",
+"capillary malformation"
+],
+"sampleTopics": [
+"Forehead port-wine birthmark and neurologic risk"
+]
+},
+{
+"concept": "Congenital melanocytic nevus",
+"count": 1,
+"aliases": [
+"cmn",
+"giant nevus",
+"large nevus",
+"hairy nevus"
+],
+"sampleTopics": [
+"Hair within a congenital melanocytic nevus"
+]
+},
+{
+"concept": "Nevus simplex (salmon patch)",
+"count": 1,
+"aliases": [
+"salmon patch",
+"nevus simplex",
+"naevus simplex"
+],
+"sampleTopics": [
+"Typical distribution of newborn nevus simplex"
+]
+},
+{
+"concept": "Subcutaneous fat necrosis",
+"count": 1,
+"aliases": [
+"scfn",
+"newborn fat necrosis",
+"sc fat necrosis"
+],
+"sampleTopics": [
+"Delayed calcium change after subcutaneous fat necrosis"
+]
+},
+{
+"concept": "Incontinentia pigmenti",
+"count": 1,
+"aliases": [
+"ip",
+"bloch-sulzberger",
+"blaschko linear",
+"incontinentia"
+],
+"sampleTopics": [
+"Staged skin findings in incontinentia pigmenti"
+]
+},
+{
+"concept": "Cutaneous mastocytosis",
+"count": 1,
+"aliases": [
+"urticaria pigmentosa",
+"mastocytosis",
+"darier sign",
+"mast cell disease"
+],
+"sampleTopics": [
+"Lesion-local swelling in pediatric cutaneous mastocytosis"
+]
+},
+{
+"concept": "Juvenile xanthogranuloma",
+"count": 1,
+"aliases": [
+"jxg",
+"xanthogranuloma",
+"juvenile xanthoma"
+],
+"sampleTopics": [
+"Clinical course of cutaneous juvenile xanthogranuloma"
+]
+},
+{
+"concept": "Pityriasis alba",
+"count": 1,
+"aliases": [
+"pityriasis alba",
+"facial hypopigmentation",
+"pale facial patches"
+],
+"sampleTopics": [
+"Pityriasis alba clinical morphology in children"
+]
+},
+{
+"concept": "Ichthyosis vulgaris",
+"count": 1,
+"aliases": [
+"ichthyosis",
+"ichthyosis vulgaris",
+"palmar hyperlinearity",
+"xerosis"
+],
+"sampleTopics": [
+"Palmar hyperlinearity in ichthyosis vulgaris"
+]
+},
+{
+"concept": "Carnitine deficiency",
+"count": 1,
+"aliases": [
+"carnitine deficiency",
+"low free carnitine",
+"carnitine screen",
+"primary carnitine"
+],
+"sampleTopics": [
+"Newborn screening: free carnitine"
+]
+},
+{
+"concept": "Glutaric acidaemia type 1",
+"count": 1,
+"aliases": [
+"ga1",
+"glutaric acidemia",
+"glutaric aciduria",
+"gcdh"
+],
+"sampleTopics": [
+"Glutaric acidemia type 1: neurological phenotype"
+]
+},
+{
+"concept": "Tyrosinaemia type I",
+"count": 1,
+"aliases": [
+"tyrosinemia type i",
+"succinylacetone",
+"hepatorenal tyrosinaemia"
+],
+"sampleTopics": [
+"Tyrosinemia type I: informative screening marker"
+]
+},
+{
+"concept": "Hereditary fructose intolerance",
+"count": 1,
+"aliases": [
+"hfi",
+"aldolase b",
+"fructose intolerance",
+"hereditary fructose"
+],
+"sampleTopics": [
+"Hereditary fructose intolerance: symptom timing"
+]
+},
+{
+"concept": "Zellweger spectrum disorder",
+"count": 1,
+"aliases": [
+"zellweger",
+"zsd",
+"peroxisomal biogenesis",
+"cerebrohepatorenal syndro"
+],
+"sampleTopics": [
+"Zellweger spectrum disorder: severe neonatal phenotype"
+]
+},
+{
+"concept": "Isovaleric acidaemia",
+"count": 1,
+"aliases": [
+"iva",
+"isovaleric acidemia",
+"sweaty feet disease",
+"isovaleric acid"
+],
+"sampleTopics": [
+"Classic isovaleric acidemia: bedside clue"
+]
+},
+{
+"concept": "Propionic acidaemia",
+"count": 1,
+"aliases": [
+"propionic acidemia",
+"propionyl coa carboxylase",
+"pcc deficiency"
+],
+"sampleTopics": [
+"Propionic acidemia: acute biochemical phenotype"
+]
+},
+{
+"concept": "Cobalamin C disease (cblC)",
+"count": 1,
+"aliases": [
+"cblc",
+"cobalamin c",
+"intracellular cobalamin"
+],
+"sampleTopics": [
+"Infantile cobalamin C disease: extrahematologic findings"
+]
+},
+{
+"concept": "Lysosomal acid lipase deficiency",
+"count": 1,
+"aliases": [
+"lal deficiency",
+"wolman disease",
+"lysosomal acid lipase",
+"lal-d"
+],
+"sampleTopics": [
+"Infantile lysosomal acid lipase deficiency: imaging"
+]
+},
+{
+"concept": "Niemann-Pick disease type C",
+"count": 1,
+"aliases": [
+"niemann-pick c",
+"npc",
+"npc1",
+"niemann pick c"
+],
+"sampleTopics": [
+"Niemann-Pick disease type C: age-dependent involvement"
+]
+},
+{
+"concept": "Dravet syndrome",
+"count": 1,
+"aliases": [
+"dravet",
+"scn1a",
+"smei",
+"hemiclonic seizures"
+],
+"sampleTopics": [
+"Dravet syndrome: evolving infant phenotype"
+]
+},
+{
+"concept": "Lennox-Gastaut syndrome",
+"count": 1,
+"aliases": [
+"lgs",
+"lennox gastaut",
+"tonic seizures",
+"slow spike wave"
+],
+"sampleTopics": [
+"Lennox-Gastaut syndrome: EEG combination"
+]
+},
+{
+"concept": "Epilepsy with autonomic seizures",
+"count": 1,
+"aliases": [
+"seleas",
+"panayiotopoulos",
+"autonomic seizures",
+"panayiotopoulos syndrome"
+],
+"sampleTopics": [
+"Self-limited epilepsy with autonomic seizures: onset"
+]
+},
+{
+"concept": "Juvenile myoclonic epilepsy",
+"count": 1,
+"aliases": [
+"jme",
+"janz syndrome",
+"myoclonic epilepsy",
+"morning myoclonic"
+],
+"sampleTopics": [
+"Juvenile myoclonic epilepsy: time-of-day pattern"
+]
+},
+{
+"concept": "Eyelid myoclonia with absences",
+"count": 1,
+"aliases": [
+"eyelid myoclonia",
+"jeavons syndrome",
+"eyelid myoclonia epilepsy"
+],
+"sampleTopics": [
+"Epilepsy with eyelid myoclonia: recorded appearance"
+]
+},
+{
+"concept": "Myoclonic-atonic epilepsy",
+"count": 1,
+"aliases": [
+"mae",
+"doose syndrome",
+"myoclonic atonic seizure",
+"atonic drop attacks"
+],
+"sampleTopics": [
+"Myoclonic-atonic seizures: order of movements"
+]
+},
+{
+"concept": "Febrile seizures plus (GEFS+)",
+"count": 1,
+"aliases": [
+"gefs+",
+"gefs plus",
+"febrile seizures plus",
+"familial febrile seizures"
+],
+"sampleTopics": [
+"Familial fever-associated epilepsy: phenotype breadth"
+]
+},
+{
+"concept": "Benign neonatal sleep myoclonus",
+"count": 1,
+"aliases": [
+"neonatal sleep myoclonus",
+"sleep myoclonus",
+"benign sleep myoclonus",
+"bnsm"
+],
+"sampleTopics": [
+"Benign neonatal sleep myoclonus: vigilance state"
+]
+},
+{
+"concept": "Hereditary hyperekplexia",
+"count": 1,
+"aliases": [
+"hyperekplexia",
+"startle disease",
+"startle syndrome"
+],
+"sampleTopics": [
+"Hereditary hyperekplexia: neonatal posture pattern"
+]
+},
+{
+"concept": "Sandifer syndrome",
+"count": 1,
+"aliases": [
+"sandifer",
+"reflux posturing",
+"gerd posturing"
+],
+"sampleTopics": [
+"Sandifer syndrome: reflux-associated posturing"
+]
+},
+{
+"concept": "Tourette syndrome",
+"count": 1,
+"aliases": [
+"tourette",
+"tics",
+"tic disorder",
+"motor and vocal tics"
+],
+"sampleTopics": [
+"Tourette syndrome: motor and vocal history"
+]
+},
+{
+"concept": "Juvenile idiopathic arthritis",
+"count": 1,
+"aliases": [
+"jia",
+"juvenile arthritis",
+"oligoarthritis",
+"juvenile arthritis growth"
+],
+"sampleTopics": [
+"Juvenile arthritis: local bone growth"
+]
+},
+{
+"concept": "Chronic nonbacterial osteomyelitis",
+"count": 1,
+"aliases": [
+"cno",
+"crmo",
+"multifocal osteomyelitis"
+],
+"sampleTopics": [
+"Chronic nonbacterial osteomyelitis: lesion distribution"
+]
+},
+{
+"concept": "Paediatric apophysitis",
+"count": 1,
+"aliases": [
+"sinding-larsen",
+"apophysitis",
+"patellar pole"
+],
+"sampleTopics": [
+"Sinding-Larsen-Johansson disease: knee traction site"
+]
+},
+{
+"concept": "Osteochondritis dissecans",
+"count": 1,
+"aliases": [
+"ocd",
+"osteochondritis",
+"subchondral bone"
+],
+"sampleTopics": [
+"Juvenile knee osteochondritis dissecans: lesion compartment"
+]
+},
+{
+"concept": "Klippel-Feil syndrome",
+"count": 1,
+"aliases": [
+"klippel-feil",
+"cervical fusion",
+"short neck"
+],
+"sampleTopics": [
+"Klippel-Feil syndrome: variable external signs"
+]
+},
+{
+"concept": "Hepatoblastoma",
+"count": 1,
+"aliases": [
+"hepatoblastoma",
+"paediatric liver tumour",
+"lung mets"
+],
+"sampleTopics": [
+"Hepatoblastoma: frequent distant site"
+]
+},
+{
+"concept": "Sacrococcygeal teratoma",
+"count": 1,
+"aliases": [
+"sct",
+"altman type iv",
+"presacral teratoma"
+],
+"sampleTopics": [
+"Sacrococcygeal teratoma: internal anatomy"
+]
+},
+{
+"concept": "Adrenocortical carcinoma (childhood)",
+"count": 1,
+"aliases": [
+"acc",
+"adrenal carcinoma",
+"adrenocortical tumour",
+"androgen secreting tumour"
+],
+"sampleTopics": [
+"Childhood adrenocortical carcinoma: secretory phenotype"
+]
+},
+{
+"concept": "Solid pseudopapillary neoplasm (SPN)",
+"count": 1,
+"aliases": [
+"spn",
+"frantz tumour",
+"solid pseudopapillary",
+"pancreatic spn"
+],
+"sampleTopics": [
+"Pediatric pancreatic solid pseudopapillary neoplasm: demographic association"
+]
+},
+{
+"concept": "Aortopulmonary window",
+"count": 1,
+"aliases": [
+"apw",
+"aortopulmonary septal",
+"aorto-pulmonary window",
+"ao-pa window"
+],
+"sampleTopics": [
+"Aortopulmonary window: exact communication site"
+]
+},
+{
+"concept": "Fontan circulation",
+"count": 1,
+"aliases": [
+"fontan",
+"fontan procedure",
+"fontan physiology",
+"univentricular heart"
+],
+"sampleTopics": [
+"Fontan circulation: pulmonary resistance and forward flow"
+]
+},
+{
+"concept": "Protein-losing enteropathy (PLE)",
+"count": 1,
+"aliases": [
+"ple",
+"fontan protein loss",
+"intestinal protein loss",
+"alpha-1 antitrypsin"
+],
+"sampleTopics": [
+"Fontan-associated protein loss: intestinal marker"
+]
+},
+{
+"concept": "Scimitar syndrome",
+"count": 1,
+"aliases": [
+"scimitar",
+"hypogenetic lung",
+"scimitar vein",
+"venolobar syndrome"
+],
+"sampleTopics": [
+"Scimitar syndrome: thoracic findings beyond the vein"
+]
+},
+{
+"concept": "Absent pulmonary valve syndrome",
+"count": 1,
+"aliases": [
+"apvs",
+"absent pulmonary valve",
+"bronchial compression",
+"absent pv"
+],
+"sampleTopics": [
+"Absent pulmonary valve syndrome: bronchial compression"
+]
+},
+{
+"concept": "Left pulmonary artery sling",
+"count": 1,
+"aliases": [
+"lpa sling",
+"pa sling",
+"aberrant lpa",
+"pulmonary artery sling"
+],
+"sampleTopics": [
+"Left pulmonary artery sling: aberrant origin and course"
+]
+},
+{
+"concept": "Corrected transposition (ccTGA)",
+"count": 1,
+"aliases": [
+"cctga",
+"l-transposition",
+"levo-transposition",
+"ventricular inversion"
+],
+"sampleTopics": [
+"Congenitally corrected transposition: two reversals"
+]
+},
+{
+"concept": "Interrupted aortic arch (IAA)",
+"count": 1,
+"aliases": [
+"iaa",
+"aortic arch interruption",
+"interrupted arch",
+"interrupted aortic"
+],
+"sampleTopics": [
+"Interrupted aortic arch: continuity versus caliber"
+]
+},
+{
+"concept": "Double-outlet right ventricle (DORV)",
+"count": 1,
+"aliases": [
+"dorv",
+"double outlet rv",
+"dorv with vsd",
+"right ventricle outlet"
+],
+"sampleTopics": [
+"Double-outlet right ventricle: ventricular exit route"
+]
+},
+{
+"concept": "Double-chambered right ventricle",
+"count": 1,
+"aliases": [
+"dcrv",
+"double chambered rv",
+"rv muscular band",
+"right ventricle band"
+],
+"sampleTopics": [
+"Double-chambered right ventricle: level of pressure drop"
+]
+},
+{
+"concept": "Erb palsy (brachial plexus)",
+"count": 1,
+"aliases": [
+"erb palsy",
+"erb-duchenne",
+"waiter tip",
+"upper plexus palsy"
+],
+"sampleTopics": [
+"Neonatal upper brachial plexus weakness: movement pattern"
+]
+},
+{
+"concept": "Diaphragmatic paralysis (unilateral)",
+"count": 1,
+"aliases": [
+"diaphragm paralysis",
+"paradoxical diaphragm",
+"phrenic palsy",
+"phrenic nerve palsy"
+],
+"sampleTopics": [
+"Unilateral neonatal diaphragmatic paralysis: respiratory motion"
+]
+},
+{
+"concept": "Neonatal clavicle fracture",
+"count": 1,
+"aliases": [
+"clavicle fracture",
+"birth clavicle fracture",
+"pseudoparalysis",
+"birth fracture"
+],
+"sampleTopics": [
+"Neonatal clavicular fracture: apparent weakness"
+]
+},
+{
+"concept": "Fibromatosis colli",
+"count": 1,
+"aliases": [
+"sternomastoid tumour",
+"scm tumour",
+"infant neck mass",
+"wry neck"
+],
+"sampleTopics": [
+"Fibromatosis colli: compartment of a neonatal neck mass"
+]
+},
+{
+"concept": "Neonatal head moulding",
+"count": 1,
+"aliases": [
+"head moulding",
+"overriding sutures",
+"skull bone overlap",
+"moulding"
+],
+"sampleTopics": [
+"Physiologic newborn head molding"
+]
+},
+{
+"concept": "Sagittal craniosynostosis",
+"count": 1,
+"aliases": [
+"scaphocephaly",
+"sagittal synostosis",
+"dolichocephaly",
+"sagittal suture fusion"
+],
+"sampleTopics": [
+"Sagittal craniosynostosis: direction of constrained growth"
+]
+},
+{
+"concept": "Asymmetric crying facies (CAF)",
+"count": 1,
+"aliases": [
+"caf",
+"crying face",
+"crying facies",
+"depressor anguli oris"
+],
+"sampleTopics": [
+"Congenital asymmetric crying facies: localized movement"
+]
+},
+{
+"concept": "Low coccygeal pit (sacral dimple)",
+"count": 1,
+"aliases": [
+"sacral dimple",
+"coccygeal pit",
+"dimple sinus",
+"spinal dysraphism"
+],
+"sampleTopics": [
+"Low coccygeal pit: descriptor pattern"
+]
+},
+{
+"concept": "Fetal growth restriction (FGR)",
+"count": 1,
+"aliases": [
+"fgr",
+"iugr",
+"growth restriction",
+"placental insufficiency"
+],
+"sampleTopics": [
+"Fetal growth restriction: trajectory versus size"
+]
+},
+{
+"concept": "Fetal cerebral redistribution",
+"count": 1,
+"aliases": [
+"brain sparing",
+"cerebral redistribution",
+"mca doppler",
+"mca pi"
+],
+"sampleTopics": [
+"Fetal cerebral redistribution: meaning of falling MCA pulsatility"
+]
+},
+{
+"concept": "Neonatal withdrawal bleeding",
+"count": 1,
+"aliases": [
+"pseudomenstruation",
+"withdrawal bleed",
+"neonatal vaginal bleed",
+"pseudomenses"
+],
+"sampleTopics": [
+"Transient neonatal withdrawal bleeding: endocrine mechanism"
+]
+},
+{
+"concept": "Jejunal atresia (apple-peel)",
+"count": 1,
+"aliases": [
+"apple peel",
+"apple-peel atresia",
+"type iiib atresia",
+"jejunal atresia"
+],
+"sampleTopics": [
+"Jejunal atresia type IIIb: intestinal and vascular geometry"
+]
+},
+{
+"concept": "Acute appendicitis",
+"count": 1,
+"aliases": [
+"appendicitis",
+"mcburney point",
+"appendix inflammation",
+"rlq pain"
+],
+"sampleTopics": [
+"Childhood appendicitis: pain location over time"
+]
+},
+{
+"concept": "Meckel diverticulum",
+"count": 1,
+"aliases": [
+"meckel",
+"meckel scan",
+"ectopic gastric",
+"rule of 2s"
+],
+"sampleTopics": [
+"Meckel scintigraphy: tissue producing the tracer focus"
+]
+},
+{
+"concept": "Omphalomesenteric duct remnant",
+"count": 1,
+"aliases": [
+"omd",
+"patent omphalomesenteric",
+"vitelline duct",
+"umbilical discharge"
+],
+"sampleTopics": [
+"Patent omphalomesenteric duct: complete luminal communication"
+]
+},
+{
+"concept": "Communicating hydrocele",
+"count": 1,
+"aliases": [
+"hydrocele",
+"ppv",
+"processus vaginalis",
+"scrotal swelling"
+],
+"sampleTopics": [
+"Communicating hydrocele: changing fluid volume"
+]
+},
+{
+"concept": "Congenital chloride diarrhoea",
+"count": 1,
+"aliases": [
+"ccd",
+"chloride diarrhea",
+"slc26a3",
+"hypochloremic alkalosis"
+],
+"sampleTopics": [
+"Congenital chloride diarrhea: paradoxical serum acid-base pattern"
+]
+},
+{
+"concept": "Infant dyschezia",
+"count": 1,
+"aliases": [
+"dyschezia",
+"infant straining",
+"normal straining",
+"bowel straining"
+],
+"sampleTopics": [
+"Infant dyschezia: texture versus effort"
+]
+},
+{
+"concept": "Constipation (overflow soiling)",
+"count": 1,
+"aliases": [
+"overflow soiling",
+"encopresis",
+"faecal soiling",
+"retentive encopresis"
+],
+"sampleTopics": [
+"Pediatric constipation: overflow soiling"
+]
+},
+{
+"concept": "Rumination syndrome",
+"count": 1,
+"aliases": [
+"rumination",
+"effortless regurgitation",
+"merycism",
+"food regurgitation"
+],
+"sampleTopics": [
+"Pediatric rumination syndrome: post-meal behavior"
+]
+},
+{
+"concept": "Achalasia cardia",
+"count": 1,
+"aliases": [
+"achalasia",
+"cardiospasm",
+"oesophageal achalasia",
+"megaoesophagus"
+],
+"sampleTopics": [
+"Childhood achalasia: swallowing and regurgitation history"
+]
+},
+{
+"concept": "Transient erythroblastopenia (TEC)",
+"count": 1,
+"aliases": [
+"tec",
+"transient erythroblastope",
+"pure red cell aplasia",
+"red cell aplasia"
+],
+"sampleTopics": [
+"Transient erythroblastopenia of childhood: recovery signal"
+]
+},
+{
+"concept": "Hereditary spherocytosis (HS)",
+"count": 1,
+"aliases": [
+"spherocytosis",
+"spectrin defect",
+"ankyrin defect",
+"hs anaemia"
+],
+"sampleTopics": [
+"Neonatal hereditary spherocytosis: incomplete clinical triad"
+]
+},
+{
+"concept": "Paroxysmal cold haemoglobinuria",
+"count": 1,
+"aliases": [
+"pch",
+"donath landsteiner",
+"cold haemolysis",
+"cold haemoglobinuria"
+],
+"sampleTopics": [
+"Paroxysmal cold hemoglobinuria: origin of urinary pigment"
+]
+},
+{
+"concept": "Splenic sequestration crisis",
+"count": 1,
+"aliases": [
+"sequestration crisis",
+"sickle spleen",
+"splenic pooling",
+"sickle sequestration"
+],
+"sampleTopics": [
+"Sickle cell disease: splenic sequestration"
+]
+},
+{
+"concept": "Sickle cell dactylitis",
+"count": 1,
+"aliases": [
+"dactylitis",
+"hand foot syndrome",
+"sickle hand",
+"painful digits"
+],
+"sampleTopics": [
+"Sickle cell dactylitis: early childhood recognition"
+]
+},
+{
+"concept": "Sickle cell stroke screening (TCD)",
+"count": 1,
+"aliases": [
+"tcd",
+"tcd velocity",
+"stroke screening",
+"sickle stroke risk"
+],
+"sampleTopics": [
+"Transcranial Doppler in pediatric sickle cell disease: risk versus event"
+]
+},
+{
+"concept": "Acute chest syndrome",
+"count": 1,
+"aliases": [
+"acs",
+"sickle chest syndrome",
+"sickle lung",
+"chest crisis"
+],
+"sampleTopics": [
+"Acute chest syndrome: paired findings"
+]
+},
+{
+"concept": "Pigment gallstones",
+"count": 1,
+"aliases": [
+"pigment stones",
+"bilirubin stones",
+"haemolytic gallstones",
+"sickle gallstones"
+],
+"sampleTopics": [
+"Sickle cell disease and gallstones: chronic bilirubin load"
+]
+},
+{
+"concept": "Cyclic neutropenia (ELANE)",
+"count": 1,
+"aliases": [
+"elane",
+"periodic neutropenia",
+"cyclical neutropenia",
+"cn"
+],
+"sampleTopics": [
+"ELANE-related cyclic neutropenia: longitudinal pattern"
+]
+},
+{
+"concept": "Autoimmune lymphoproliferative syndrome",
+"count": 1,
+"aliases": [
+"alps",
+"fas deficiency",
+"double negative t cells",
+"dntc"
+],
+"sampleTopics": [
+"Autoimmune lymphoproliferative syndrome: atypical T-cell subset"
+]
+},
+{
+"concept": "Wiskott-Aldrich syndrome (WAS)",
+"count": 1,
+"aliases": [
+"was",
+"wiskott aldrich",
+"wasp gene",
+"eczema thrombocytopenia"
+],
+"sampleTopics": [
+"Wiskott-Aldrich syndrome: immune and skin manifestations"
+]
+},
+{
+"concept": "Amegakaryocytic thrombocytopenia (CAMT)",
+"count": 1,
+"aliases": [
+"camt",
+"mpl gene",
+"congenital thrombocytopen",
+"mpl deficiency"
+],
+"sampleTopics": [
+"MPL-related congenital amegakaryocytic thrombocytopenia: course"
+]
+},
+{
+"concept": "Type 1 diabetes staging (ISPAD)",
+"count": 1,
+"aliases": [
+"t1d staging",
+"ispad staging",
+"islet autoantibodies",
+"presymptomatic t1d"
+],
+"sampleTopics": [
+"Presymptomatic type 1 diabetes: phenotype stages"
+]
+},
+{
+"concept": "Honeymoon phase (T1D)",
+"count": 1,
+"aliases": [
+"honeymoon phase",
+"honeymoon period",
+"remission phase",
+"t1d remission"
+],
+"sampleTopics": [
+"Partial remission after type 1 diabetes onset"
+]
+},
+{
+"concept": "Time below range (CGM)",
+"count": 1,
+"aliases": [
+"tbr",
+"time below range",
+"cgm hypoglycaemia",
+"hypoglycaemia cgm"
+],
+"sampleTopics": [
+"Pediatric glucose monitoring: duration versus episode count"
+]
+},
+{
+"concept": "Hyperglycaemic hyperosmolar state (HHS)",
+"count": 1,
+"aliases": [
+"hhs",
+"hyperosmolar state",
+"hhns",
+"hyperosmolar coma"
+],
+"sampleTopics": [
+"Pediatric hyperglycemic hyperosmolar state: comparative biochemistry"
+]
+},
+{
+"concept": "Continuous glucose monitoring (CGM)",
+"count": 1,
+"aliases": [
+"cgm",
+"interstitial glucose",
+"flash glucose",
+"isf lag"
+],
+"sampleTopics": [
+"Glucose monitoring in adolescents: compartment lag"
+]
+},
+{
+"concept": "Diabetes type in youth",
+"count": 1,
+"aliases": [
+"youth onset diabetes",
+"t2d youth",
+"obesity diabetes",
+"diabetes classification"
+],
+"sampleTopics": [
+"Youth-onset diabetes: limits of body habitus"
+]
+},
+{
+"concept": "MIDD (mitochondrial diabetes)",
+"count": 1,
+"aliases": [
+"midd",
+"mitochondrial diabetes",
+"diabetes and deafness",
+"mt3243g"
+],
+"sampleTopics": [
+"Mitochondrial diabetes and deafness: familial fit"
+]
+},
+{
+"concept": "Wolfram syndrome (WFS1)",
+"count": 1,
+"aliases": [
+"wfs1",
+"didmoad",
+"wolfram",
+"central diabetes insipidu"
+],
+"sampleTopics": [
+"WFS1 spectrum: two distinct causes of polyuria"
+]
+},
+{
+"concept": "6q24 neonatal diabetes",
+"count": 1,
+"aliases": [
+"tndm",
+"6q24",
+"neonatal diabetes",
+"remitting diabetes"
+],
+"sampleTopics": [
+"6q24-related neonatal diabetes: remission and recurrence"
+]
+},
+{
+"concept": "Type 1 diabetes (T1D)",
+"count": 1,
+"aliases": [
+"t1d",
+"autoimmune diabetes",
+"juvenile diabetes",
+"t1dm"
+],
+"sampleTopics": [
+"Pediatric type 1 diabetes: associated autoimmune conditions"
+]
+},
+{
+"concept": "Sleep-onset association",
+"count": 1,
+"aliases": [
+"sleep onset association",
+"sleep association",
+"sleep dependence",
+"bedtime cue"
+],
+"sampleTopics": [
+"Pediatric sleep: sleep-onset associations"
+]
+},
+{
+"concept": "Sleep efficiency",
+"count": 1,
+"aliases": [
+"se",
+"time in bed",
+"sleep ratio",
+"actigraphy sleep"
+],
+"sampleTopics": [
+"Pediatric sleep report: time in bed versus time asleep"
+]
+},
+{
+"concept": "Actigraphy (sleep)",
+"count": 1,
+"aliases": [
+"actigraphy",
+"actigraph",
+"wrist actigraphy",
+"sleep actigraphy"
+],
+"sampleTopics": [
+"Actigraphy: what is measured directly"
+]
+},
+{
+"concept": "Sleep hypoventilation",
+"count": 1,
+"aliases": [
+"sleep hypoventilation",
+"hypoventilation",
+"hypercapnia sleep",
+"co2 retention"
+],
+"sampleTopics": [
+"Pediatric sleep hypoventilation: sustained gas exchange abnormality"
+]
+},
+{
+"concept": "Primary snoring",
+"count": 1,
+"aliases": [
+"habitual snoring",
+"simple snoring",
+"pediatric snoring",
+"snoring child"
+],
+"sampleTopics": [
+"Pediatric snoring: history versus sleep-study phenotype"
+]
+},
+{
+"concept": "Periodic breathing (infant)",
+"count": 1,
+"aliases": [
+"periodic breathing",
+"cyclical breathing",
+"breathing pauses",
+"central apnoea"
+],
+"sampleTopics": [
+"Term infant periodic breathing: relationship between pauses"
+]
+},
+{
+"concept": "Restless legs syndrome (RLS)",
+"count": 1,
+"aliases": [
+"rls",
+"restless legs",
+"willis-ekbom",
+"ekbom syndrome"
+],
+"sampleTopics": [
+"Pediatric restless legs: state and relief"
+]
+},
+{
+"concept": "Periodic limb movements (PLMS)",
+"count": 1,
+"aliases": [
+"plms",
+"periodic limb movement",
+"limb movements sleep",
+"plmd"
+],
+"sampleTopics": [
+"Periodic limb movements: observation versus disorder"
+]
+},
+{
+"concept": "REM sleep behaviour disorder",
+"count": 1,
+"aliases": [
+"rbd",
+"rem sleep behavior disord",
+"dream enactment",
+"rem atonia loss"
+],
+"sampleTopics": [
+"Childhood REM sleep behavior disorder: findings"
+]
+},
+{
+"concept": "Sleep paralysis",
+"count": 1,
+"aliases": [
+"isolated sleep paralysis",
+"sleep atonia",
+"hypnopompic paralysis",
+"rem atonia"
+],
+"sampleTopics": [
+"Sleep paralysis in adolescence: transition and awareness"
+]
+},
+{
+"concept": "Complete androgen insensitivity (CAIS)",
+"count": 1,
+"aliases": [
+"cais",
+"testicular feminization",
+"androgen insensitivity",
+"tfs"
+],
+"sampleTopics": [
+"Complete androgen insensitivity: pubertal phenotype"
+]
+},
+{
+"concept": "Mullerian agenesis (MRKH)",
+"count": 1,
+"aliases": [
+"mrkh",
+"mullerian agenesis",
+"rokitansky",
+"absent uterus"
+],
+"sampleTopics": [
+"Müllerian agenesis: ovarian function and reproductive tract"
+]
+},
+{
+"concept": "Complete gonadal dysgenesis (46,XY)",
+"count": 1,
+"aliases": [
+"swyer syndrome",
+"gonadal dysgenesis",
+"xy gonadal dysgenesis",
+"gonadal failure"
+],
+"sampleTopics": [
+"Complete gonadal dysgenesis: untreated puberty pattern"
+]
+},
+{
+"concept": "Amenorrhoea (primary and secondary)",
+"count": 1,
+"aliases": [
+"amenorrhea",
+"primary amenorrhea",
+"secondary amenorrhea",
+"absent periods"
+],
+"sampleTopics": [
+"Adolescent amenorrhea: menstruation history"
+]
+},
+{
+"concept": "5-alpha reductase 2 deficiency",
+"count": 1,
+"aliases": [
+"5ar2 deficiency",
+"5-ard2",
+"srd5a2",
+"dht deficiency"
+],
+"sampleTopics": [
+"5-alpha reductase 2 deficiency: puberty changes"
+]
+},
+{
+"concept": "46,XX testicular DSD",
+"count": 1,
+"aliases": [
+"46xx dsd",
+"sry positive 46xx",
+"46xx male",
+"xx male"
+],
+"sampleTopics": [
+"SRY-positive 46,XX testicular difference of sex development"
+]
+},
+{
+"concept": "Ovotesticular DSD",
+"count": 1,
+"aliases": [
+"ovotesticular",
+"ovotesticular dsd",
+"true hermaphroditism",
+"ovotestis"
+],
+"sampleTopics": [
+"Ovotesticular difference of sex development: tissue distinction"
+]
+},
+{
+"concept": "Placental aromatase deficiency",
+"count": 1,
+"aliases": [
+"aromatase deficiency",
+"cyp19 deficiency",
+"maternal virilisation",
+"placental aromatase"
+],
+"sampleTopics": [
+"Placental aromatase deficiency: effects across two compartments"
+]
+},
+{
+"concept": "Fragile X syndrome (FXS)",
+"count": 1,
+"aliases": [
+"fxs",
+"fragile x",
+"fmr1",
+"macroorchidism"
+],
+"sampleTopics": [
+"Fragile X syndrome: age-related physical phenotype"
+]
+},
+{
+"concept": "Prader-Willi syndrome (PWS)",
+"count": 1,
+"aliases": [
+"pws",
+"prader willi",
+"15q11 deletion",
+"hypogonadotropic pws"
+],
+"sampleTopics": [
+"Prader-Willi syndrome: variable hypogonadism localization"
+]
+},
+{
+"concept": "Prepubertal vulvovaginitis",
+"count": 1,
+"aliases": [
+"vulvovaginitis",
+"irritant vulvitis",
+"vaginitis child",
+"prepubertal vaginitis"
+],
+"sampleTopics": [
+"Prepubertal vulvovaginitis: explanation for dysuria"
+]
+},
+{
+"concept": "Acute pyelonephritis (children)",
+"count": 1,
+"aliases": [
+"pyelonephritis",
+"renal scarring",
+"dmsa scan",
+"upper utis"
+],
+"sampleTopics": [
+"Pediatric kidney imaging after pyelonephritis"
+]
+},
+{
+"concept": "Bladder-bowel dysfunction (BBD)",
+"count": 1,
+"aliases": [
+"bbd",
+"bladder bowel dysfunction",
+"functional constipation",
+"dysfunctional voiding"
+],
+"sampleTopics": [
+"Pediatric bladder–bowel dysfunction: related observations"
+]
+},
+{
+"concept": "Dysfunctional voiding",
+"count": 1,
+"aliases": [
+"staccato voiding",
+"interrupted stream",
+"dyssynergia",
+"dv"
+],
+"sampleTopics": [
+"Dysfunctional voiding: outlet coordination"
+]
+},
+{
+"concept": "Giggle incontinence",
+"count": 1,
+"aliases": [
+"giggle incontinence",
+"laughter incontinence",
+"giggle urination",
+"urine loss laughing"
+],
+"sampleTopics": [
+"Giggle incontinence: trigger specificity"
+]
+},
+{
+"concept": "Bladder exstrophy",
+"count": 1,
+"aliases": [
+"exstrophy",
+"epispadias",
+"exstrophy bladder",
+"extrophy"
+],
+"sampleTopics": [
+"Classic bladder exstrophy: source of exposed mucosa"
+]
+},
+{
+"concept": "Zinner syndrome",
+"count": 1,
+"aliases": [
+"zinner",
+"seminal vesicle cyst",
+"renal agenesis zinner",
+"ejaculatory duct cyst"
+],
+"sampleTopics": [
+"Pediatric Zinner syndrome: sided developmental association"
+]
+},
+{
+"concept": "Complete duplex collecting system",
+"count": 1,
+"aliases": [
+"duplex kidney",
+"weigert-meyer",
+"duplex system",
+"ureteric duplication"
+],
+"sampleTopics": [
+"Complete duplex urinary system: usual insertion and reflux association"
+]
+},
+{
+"concept": "Ureterocele",
+"count": 1,
+"aliases": [
+"ureterocele",
+"ectopic ureterocele",
+"cystic ureter",
+"intravesical ureterocele"
+],
+"sampleTopics": [
+"Pediatric ureterocele: lesion compartment"
+]
+},
+{
+"concept": "DXA bone densitometry",
+"count": 1,
+"aliases": [
+"dxa",
+"dexa",
+"bone density",
+"areal bmd"
+],
+"sampleTopics": [
+"Pediatric bone densitometry: projected measurement"
+]
+},
+{
+"concept": "Paediatric osteoporosis",
+"count": 1,
+"aliases": [
+"osteoporosis",
+"vertebral fracture",
+"iscd"
+],
+"sampleTopics": [
+"Pediatric osteoporosis framework: vertebral fracture"
+]
+},
+{
+"concept": "Osteopetrosis",
+"count": 1,
+"aliases": [
+"osteopetrosis",
+"tcirg1",
+"marble bone",
+"emh"
+],
+"sampleTopics": [
+"Infantile osteopetrosis: marrow and organ effects"
+]
+},
+{
+"concept": "Caffey disease",
+"count": 1,
+"aliases": [
+"caffey disease",
+"cortical hyperostosis",
+"mandible"
+],
+"sampleTopics": [
+"Caffey disease: pattern of infantile cortical hyperostosis"
+]
+},
+{
+"concept": "Osteogenesis imperfecta",
+"count": 1,
+"aliases": [
+"oi",
+"blue sclerae",
+"brittle bone",
+"hearing loss"
+],
+"sampleTopics": [
+"Classic non-deforming osteogenesis imperfecta: extraskeletal age features"
+]
+},
+{
+"concept": "Achondroplasia",
+"count": 1,
+"aliases": [
+"achondroplasia",
+"foramen magnum",
+"fgfr3"
+],
+"sampleTopics": [
+"Achondroplasia: cervicomedullary compression site"
+]
+},
+{
+"concept": "Mucopolysaccharidoses",
+"count": 1,
+"aliases": [
+"morquio",
+"mps iva",
+"normal intelligence"
+],
+"sampleTopics": [
+"Mucopolysaccharidosis IVA: skeletal and cognitive dissociation"
+]
+},
+{
+"concept": "Allergic contact dermatitis",
+"count": 1,
+"aliases": [
+"nickel allergy",
+"contact dermatitis",
+"belt buckle"
+],
+"sampleTopics": [
+"Nickel allergic contact dermatitis: exposure geometry"
+]
+},
+{
+"concept": "Serum sickness-like reaction",
+"count": 1,
+"aliases": [
+"sslr",
+"serum sickness",
+"drug reaction"
+],
+"sampleTopics": [
+"Pediatric serum sickness-like reaction: phenotype and mechanism boundary"
+]
+},
+{
+"concept": "Allergic rhinitis in children",
+"count": 1,
+"aliases": [
+"allergic shiners",
+"allergic rhinitis"
+],
+"sampleTopics": [
+"Allergic rhinitis: infraorbital clinical sign"
+]
+},
+{
+"concept": "Myotonic dystrophy",
+"count": 1,
+"aliases": [
+"dm1",
+"anticipation",
+"congenital myotonic"
+],
+"sampleTopics": [
+"Congenital myotonic dystrophy: anticipation and parent-of-origin tendency"
+]
+},
+{
+"concept": "Congenital myasthenic syndromes",
+"count": 1,
+"aliases": [
+"cms",
+"fatigable weakness",
+"ptosis"
+],
+"sampleTopics": [
+"Congenital myasthenic syndrome: temporal weakness pattern"
+]
+},
+{
+"concept": "Neonatal tetanus",
+"count": 1,
+"aliases": [
+"neonatal tetanus",
+"tetanus neonatorum",
+"spasms"
+],
+"sampleTopics": [
+"Neonatal tetanus: feeding and motor chronology"
+]
+},
+{
+"concept": "Perinatal hepatitis B",
+"count": 1,
+"aliases": [
+"hepatitis b",
+"chronic hbv",
+"vertical transmission"
+],
+"sampleTopics": [
+"Hepatitis B: age at infection and chronic illness"
+]
+},
+{
+"concept": "Paediatric tuberculous meningitis",
+"count": 1,
+"aliases": [
+"tbm",
+"tb meningitis",
+"basal exudate",
+"hydrocephalus"
+],
+"sampleTopics": [
+"Pediatric tuberculous meningitis: basal involvement"
+]
+},
+{
+"concept": "Guillain-Barre syndrome in children",
+"count": 1,
+"aliases": [
+"gbs",
+"guillain-barre",
+"csf protein",
+"areflexia"
+],
+"sampleTopics": [
+"Guillain–Barré syndrome"
+]
+},
+{
+"concept": "Acute flaccid myelitis",
+"count": 1,
+"aliases": [
+"afm",
+"anterior horn",
+"flaccid paralysis"
+],
+"sampleTopics": [
+"Acute flaccid myelitis"
+]
+},
+{
+"concept": "Acute transverse myelitis",
+"count": 1,
+"aliases": [
+"transverse myelitis",
+"sensory level",
+"urinary retention"
+],
+"sampleTopics": [
+"Acute transverse myelitis"
+]
+},
+{
+"concept": "Acute disseminated encephalomyelitis",
+"count": 1,
+"aliases": [
+"adem",
+"encephalopathy",
+"demyelination"
+],
+"sampleTopics": [
+"Acute disseminated encephalomyelitis"
+]
+},
+{
+"concept": "Acute cerebellar ataxia",
+"count": 1,
+"aliases": [
+"cerebellar ataxia",
+"dysmetria",
+"wide-based gait"
+],
+"sampleTopics": [
+"Acute pediatric cerebellar ataxia"
+]
+},
+{
+"concept": "Perinatal arterial ischaemic stroke",
+"count": 1,
+"aliases": [
+"perinatal stroke",
+"neonatal stroke",
+"mca infarct"
+],
+"sampleTopics": [
+"Perinatal arterial ischemic stroke"
+]
+},
+{
+"concept": "Moyamoya disease",
+"count": 1,
+"aliases": [
+"moyamoya",
+"carotid stenosis",
+"puff of smoke"
+],
+"sampleTopics": [
+"Pediatric moyamoya angiographic pattern"
+]
+},
+{
+"concept": "Holoprosencephaly",
+"count": 1,
+"aliases": [
+"holoprosencephaly",
+"forebrain cleavage",
+"shh"
+],
+"sampleTopics": [
+"Holoprosencephaly"
+]
+},
+{
+"concept": "Tethered spinal cord",
+"count": 1,
+"aliases": [
+"tethered cord",
+"spinal dysraphism",
+"bladder"
+],
+"sampleTopics": [
+"Pediatric tethered cord"
+]
+},
+{
+"concept": "Benign enlargement of subarachnoid space",
+"count": 1,
+"aliases": [
+"bess",
+"cortical vein sign",
+"macrocephaly"
+],
+"sampleTopics": [
+"Extra-axial fluid in infant macrocephaly"
+]
+},
+{
+"concept": "Joubert syndrome",
+"count": 1,
+"aliases": [
+"joubert syndrome",
+"molar tooth sign",
+"vermis"
+],
+"sampleTopics": [
+"Joubert syndrome and the molar tooth sign"
+]
+},
+{
+"concept": "Intellectual disability",
+"count": 1,
+"aliases": [
+"intellectual disability",
+"adaptive functioning"
+],
+"sampleTopics": [
+"Intellectual disability assessment"
+]
+},
+{
+"concept": "Adolescent eating disorders",
+"count": 1,
+"aliases": [
+"binge-eating disorder",
+"bulimia nervosa",
+"eating"
+],
+"sampleTopics": [
+"Binge eating and compensatory behavior"
+]
+},
+{
+"concept": "Twin anemia-polycythaemia sequence",
+"count": 1,
+"aliases": [
+"taps",
+"monochorionic twins",
+"ttts"
+],
+"sampleTopics": [
+"Twin anemia–polycythemia sequence"
+]
+},
+{
+"concept": "CHARGE syndrome",
+"count": 1,
+"aliases": [
+"charge",
+"chd7",
+"semicircular canals",
+"vestibular"
+],
+"sampleTopics": [
+"CHD7-related vestibular phenotype"
+]
+},
+{
+"concept": "Overgrowth syndromes",
+"count": 1,
+"aliases": [
+"sotos syndrome",
+"nsd1",
+"advanced bone age"
+],
+"sampleTopics": [
+"Sotos growth phenotype"
+]
+},
+{
+"concept": "VACTERL association",
+"count": 1,
+"aliases": [
+"vacterl",
+"hemivertebrae",
+"anal atresia"
+],
+"sampleTopics": [
+"VACTERL component disorders"
+]
+},
+{
+"concept": "RASopathies",
+"count": 1,
+"aliases": [
+"costello syndrome",
+"cfc syndrome",
+"hras",
+"papillomas"
+],
+"sampleTopics": [
+"Costello syndrome versus cardiofaciocutaneous syndrome"
+]
+},
+{
+"concept": "Hypothalamic obesity",
+"count": 1,
+"aliases": [
+"craniopharyngioma",
+"hypothalamic obesity"
+],
+"sampleTopics": [
+"Acquired hypothalamic obesity"
+]
+},
+{
+"concept": "Central diabetes insipidus",
+"count": 1,
+"aliases": [
+"triphasic response",
+"siadh",
+"avp deficiency"
+],
+"sampleTopics": [
+"Triphasic water-balance pattern after pituitary-region surgery"
+]
+},
+{
+"concept": "Thyroid hormone resistance",
+"count": 1,
+"aliases": [
+"rth beta",
+"thrb",
+"inappropriate tsh"
+],
+"sampleTopics": [
+"Thyroid hormone resistance and feedback"
+]
+},
+{
+"concept": "Paediatric acute bacterial sinusitis",
+"count": 1,
+"aliases": [
+"sinusitis",
+"double sickening",
+"double worsening"
+],
+"sampleTopics": [
+"Double worsening in pediatric sinusitis"
+]
+},
+{
+"concept": "Paediatric viral exanthems",
+"count": 1,
+"aliases": [
+"gianotti-crosti",
+"papular acrodermatitis"
+],
+"sampleTopics": [
+"Gianotti–Crosti distribution"
+]
+},
+{
+"concept": "Paediatric pleural empyema",
+"count": 1,
+"aliases": [
+"empyema",
+"parapneumonic effusion",
+"loculated"
+],
+"sampleTopics": [
+"Parapneumonic empyema anatomy"
+]
+},
+{
+"concept": "Paediatric cervical lymphadenitis",
+"count": 1,
+"aliases": [
+"cervical lymphadenitis",
+"bacterial adenitis"
+],
+"sampleTopics": [
+"Acute pediatric cervical lymphadenitis pattern"
+]
+},
+{
+"concept": "Developmental haemostasis",
+"count": 1,
+"aliases": [
+"protein c",
+"neonatal coagulation",
+"reference range"
+],
+"sampleTopics": [
+"Developmental protein C reference intervals"
+]
+},
+{
+"concept": "Factor XIII deficiency",
+"count": 1,
+"aliases": [
+"factor xiii",
+"umbilical bleeding",
+"clot stability"
+],
+"sampleTopics": [
+"Factor XIII deficiency neonatal bleeding phenotype"
+]
+},
+{
+"concept": "Neonatal purpura fulminans",
+"count": 1,
+"aliases": [
+"protein c deficiency",
+"purpura fulminans"
+],
+"sampleTopics": [
+"Severe neonatal protein C deficiency"
+]
+},
+{
+"concept": "Paediatric swallowing and aspiration",
+"count": 1,
+"aliases": [
+"silent aspiration",
+"vfss",
+"dysphagia"
+],
+"sampleTopics": [
+"Silent aspiration in infants"
+]
+},
+{
+"concept": "Infant nutrition and feeds",
+"count": 1,
+"aliases": [
+"caloric density",
+"infant formula",
+"energy"
+],
+"sampleTopics": [
+"Energy density and equivalent feeding volumes"
+]
+},
+{
+"concept": "Dumping syndrome in children",
+"count": 1,
+"aliases": [
+"late dumping",
+"fundoplication",
+"hypoglycaemia"
+],
+"sampleTopics": [
+"Late postprandial hypoglycemia after fundoplication"
+]
+},
+{
+"concept": "Paediatric trauma and coma",
+"count": 1,
+"aliases": [
+"paediatric gcs",
+"intubated gcs",
+"coma scale"
+],
+"sampleTopics": [
+"Pediatric Glasgow Coma Scale documentation"
+]
+},
+{
+"concept": "Paediatric burns",
+"count": 1,
+"aliases": [
+"lund-browder",
+"tbsa",
+"body surface area"
+],
+"sampleTopics": [
+"Pediatric body surface proportions"
+]
+},
+{
+"concept": "Paediatric drowning",
+"count": 1,
+"aliases": [
+"drowning",
+"who definition",
+"nonfatal drowning"
+],
+"sampleTopics": [
+"Drowning case-definition logic"
+]
+},
+{
+"concept": "Menkes disease",
+"count": 1,
+"aliases": [
+"menkes",
+"pili torti",
+"atp7a",
+"copper deficiency"
+],
+"sampleTopics": [
+"Menkes disease hair morphology"
+]
+},
+{
+"concept": "Paediatric spirometry",
+"count": 1,
+"aliases": [
+"spirometry",
+"early termination",
+"fev1/fvc"
+],
+"sampleTopics": [
+"Early termination of pediatric spirometry"
+]
+},
+{
+"concept": "Paediatric bronchiectasis",
+"count": 1,
+"aliases": [
+"bronchoarterial ratio",
+"bronchiectasis",
+"ct chest"
+],
+"sampleTopics": [
+"Pediatric bronchoarterial ratio reference"
+]
+},
+{
+"concept": "Swyer-James-MacLeod syndrome",
+"count": 1,
+"aliases": [
+"swyer-james",
+"macleod",
+"bronchiolitis obliterans"
+],
+"sampleTopics": [
+"Swyer–James–MacLeod radiologic phenotype"
+]
+},
+{
+"concept": "Childhood interstitial lung disease",
+"count": 1,
+"aliases": [
+"nehi",
+"child",
+"ground glass",
+"tachypnoea"
+],
+"sampleTopics": [
+"Neuroendocrine cell hyperplasia of infancy imaging"
+]
+},
+{
+"concept": "Paediatric proteinuria",
+"count": 1,
+"aliases": [
+"upcr",
+"protein creatinine ratio",
+"proteinuria"
+],
+"sampleTopics": [
+"Spot urine protein ratio and creatinine denominator"
+]
+},
+{
+"concept": "Nutcracker syndrome",
+"count": 1,
+"aliases": [
+"nutcracker",
+"left renal vein",
+"haematuria"
+],
+"sampleTopics": [
+"Pediatric nutcracker syndrome"
+]
+},
+{
+"concept": "Paediatric acute kidney injury",
+"count": 1,
+"aliases": [
+"aki",
+"non-oliguric aki",
+"kdigo",
+"creatinine"
+],
+"sampleTopics": [
+"Acute kidney injury with preserved urine output"
+]
+},
+{
+"concept": "Paediatric hydronephrosis",
+"count": 1,
+"aliases": [
+"diuretic renogram",
+"mag3",
+"hydronephrosis"
+],
+"sampleTopics": [
+"Reading a drainage curve in pediatric hydronephrosis"
+]
+},
+{
+"concept": "Paediatric tubulopathies",
+"count": 1,
+"aliases": [
+"cldn16",
+"fhhnc",
+"hypomagnesaemia",
+"nephrocalcinosis"
+],
+"sampleTopics": [
+"CLDN16-related paired mineral results"
+]
+},
+{
+"concept": "Paediatric urinary tract infection",
+"count": 1,
+"aliases": [
+"uti",
+"bag urine",
+"contamination",
+"urine culture"
+],
+"sampleTopics": [
+"Pediatric urine collection contamination"
+]
+},
+{
+"concept": "Neonatal renal vein thrombosis",
+"count": 1,
+"aliases": [
+"rvt",
+"renal vein thrombosis",
+"haematuria"
+],
+"sampleTopics": [
+"Neonatal renal vein thrombosis presentation"
+]
+},
+{
+"concept": "Paediatric germ cell tumours",
+"count": 1,
+"aliases": [
+"yolk sac tumour",
+"afp",
+"germ cell tumour"
+],
+"sampleTopics": [
+"Pediatric germ cell tumors: marker trends"
+]
+},
+{
+"concept": "Cancer predisposition syndromes",
+"count": 1,
+"aliases": [
+"dicer1",
+"pleuropulmonary blastoma",
+"cystic nephroma"
+],
+"sampleTopics": [
+"Pediatric cancer predisposition: DICER1"
+]
+},
+{
+"concept": "Paediatric Behcet disease",
+"count": 1,
+"aliases": [
+"pedbd",
+"behcet disease",
+"paediatric vasculitis"
+],
+"sampleTopics": [
+"Pediatric rheumatology: PEDBD categories"
+]
+},
+{
+"concept": "Childhood Sjogren disease",
+"count": 1,
+"aliases": [
+"sjogren",
+"recurrent parotitis",
+"sicca"
+],
+"sampleTopics": [
+"Childhood Sjögren disease: presenting gland pattern"
+]
+},
+{
+"concept": "Paediatric Raynaud phenomenon",
+"count": 1,
+"aliases": [
+"raynaud",
+"nailfold capillaroscopy",
+"secondary raynaud"
+],
+"sampleTopics": [
+"Pediatric Raynaud phenomenon: features of secondary risk"
+]
+},
+{
+"concept": "Antiphospholipid syndrome",
+"count": 1,
+"aliases": [
+"aps",
+"anticardiolipin",
+"12 weeks",
+"thrombosis"
+],
+"sampleTopics": [
+"Adolescent thrombosis: persistent antiphospholipid antibody"
+]
+},
+{
+"concept": "Mixed connective tissue disease",
+"count": 1,
+"aliases": [
+"mctd",
+"anti-u1-rnp",
+"puffy hands",
+"raynaud"
+],
+"sampleTopics": [
+"Juvenile mixed connective tissue disease: clinical constellation"
+]
+},
+{
+"concept": "Autoinflammatory vasculopathies",
+"count": 1,
+"aliases": [
+"dada2",
+"ada2 deficiency",
+"livedo",
+"childhood stroke"
+],
+"sampleTopics": [
+"Adenosine deaminase 2 deficiency: vascular phenotype"
+]
+},
+{
+"concept": "Childhood-onset SLE",
+"count": 1,
+"aliases": [
+"sle",
+"eular/acr",
+"ana entry criterion"
+],
+"sampleTopics": [
+"Childhood-onset SLE research classification"
+]
+},
+{
+"concept": "Congenital left-heart anomalies",
+"count": 1,
+"aliases": [
+"cor triatriatum",
+"divided left atrium"
+],
+"sampleTopics": [
+"Congenital cardiology: divided left atrium"
+]
+},
+{
+"concept": "Vascular rings",
+"count": 1,
+"aliases": [
+"double aortic arch",
+"vascular ring",
+"stridor"
+],
+"sampleTopics": [
+"Vascular rings: linked aerodigestive effects"
+]
+},
+{
+"concept": "Paediatric myocarditis",
+"count": 1,
+"aliases": [
+"myocarditis",
+"lake louise criteria",
+"cardiac mri"
+],
+"sampleTopics": [
+"Pediatric myocarditis: MRI evidence domains"
+]
+},
+{
+"concept": "Paediatric autoimmune hepatitis",
+"count": 1,
+"aliases": [
+"aih type 2",
+"anti-lkm1",
+"anti-lc1"
+],
+"sampleTopics": [
+"Pediatric autoimmune liver disease: type 2 antibodies"
+]
+},
+{
+"concept": "Paediatric acute pancreatitis",
+"count": 1,
+"aliases": [
+"acute pancreatitis",
+"insppire",
+"lipase"
+],
+"sampleTopics": [
+"Acute pancreatitis in children: reported criteria"
+]
+}
+],
+"existing": [
+"PED-arpkd | ARPKD (autosomal recessive PKD)",
+"PED-rheumatic-fever | Acute rheumatic fever (ARF)",
+"PED-awd | Acute watery diarrhoea (AWD)",
+"PED-apgar-score | Apgar score",
+"PED-apnoea-prematurity | Apnoea of prematurity (AOP)",
+"PED-asthma | Asthma in children",
+"PED-asd | Atrial septal defect (ASD)",
+"PED-bartter | Bartter syndrome",
+"PED-bre | Benign rolandic epilepsy (BRE)",
+"PED-birth-scalp-injuries | Birth injuries of the scalp",
+"PED-breastfeeding-contraindications | Breastfeeding contraindications",
+"PED-breath-holding-spells | Breath-holding spells",
+"PED-rsv-bronchiolitis | Bronchiolitis (RSV)",
+"PED-bpd | Bronchopulmonary dysplasia (BPD)",
+"PED-button-battery | Button battery ingestion",
+"PED-cerebral-palsy | Cerebral palsy",
+"PED-childhood-absence-epilepsy | Childhood absence epilepsy",
+"PED-congenital-torch | Congenital TORCH infections",
+"PED-cdh | Congenital diaphragmatic hernia",
+"PED-cxr-signs-chd | Congenital heart disease: CXR signs",
+"PED-congenital-hypothyroidism | Congenital hypothyroidism",
+"PED-congenital-syphilis | Congenital syphilis",
+"PED-constitutional-growth-delay | Constitutional growth delay",
+"PED-corrected-age | Corrected age (preterm infant)",
+"PED-cows-milk | Cow's milk in infancy",
+"PED-croup | Croup (laryngotracheobronchitis)",
+"PED-dandy-walker | Dandy-Walker malformation",
+"PED-developmental-milestones | Developmental milestones",
+"PED-digeorge | DiGeorge syndrome (22q11.2)",
+"PED-diphtheria | Diphtheria",
+"PED-drta | Distal renal tubular acidosis (RTA)",
+"PED-duodenal-atresia | Duodenal atresia",
+"PED-ebstein | Ebstein anomaly",
+"PED-edwards | Edwards syndrome (trisomy 18)",
+"PED-erythema-infectiosum | Erythema infectiosum (fifth disease)",
+"PED-failure-to-thrive | Failure to thrive (FTT)",
+"PED-febrile-seizures | Febrile seizures",
+"PED-foreign-body-aspiration | Foreign body aspiration",
+"PED-gastroschisis | Gastroschisis",
+"PED-growth-milestones | Growth milestones (infant)",
+"PED-haemolytic-disease-newborn | Haemolytic disease of newborn",
+"PED-hfmd | Hand, foot and mouth disease",
+"PED-heart-failure-infants | Heart failure in infants",
+"PED-hsp | Henoch-Schonlein purpura (HSP)",
+"PED-hirschsprung | Hirschsprung disease",
+"PED-hyperoxia-test | Hyperoxia test (cyanotic newborn)",
+"PED-hlhs | Hypoplastic left heart syndrome (HLHS)",
+"PED-hie | Hypoxic-ischaemic encephalopathy (HIE)",
+"PED-innocent-murmur | Innocent (Still) murmur",
+"PED-ivh | Intraventricular haemorrhage (IVH)",
+"PED-kawasaki | Kawasaki disease",
+"PED-long-qt | Long QT syndrome",
+"PED-mis-c | MIS-C (multisystem inflammatory)",
+"PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar)",
+"PED-mas | Meconium aspiration syndrome (MAS)",
+"PED-mumps | Mumps",
+"PED-nec | Necrotising enterocolitis (NEC)",
+"PED-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS)",
+"PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia",
+"PED-neonatal-hypothermia | Neonatal hypothermia (KMC)",
+"PED-neonatal-jaundice | Neonatal jaundice",
+"PED-neonatal-polycythaemia | Neonatal polycythaemia",
+"PED-neonatal-resuscitation | Neonatal resuscitation (NRP)",
+"PED-neonatal-seizures | Neonatal seizures",
+"PED-neonatal-sepsis | Neonatal sepsis and meningitis",
+"PED-nephrotic-syndrome | Nephrotic syndrome in children",
+"PED-nf1 | Neurofibromatosis type 1 (NF1)",
+"PED-new-ballard-score | New Ballard score (gestational age)",
+"PED-nocturnal-enuresis | Nocturnal enuresis",
+"PED-non-accidental-trauma | Non-accidental trauma (child abuse)",
+"PED-noonan | Noonan syndrome",
+"PED-nutritional-rickets | Nutritional rickets (vitamin D)",
+"PED-oesophageal-atresia | Oesophageal atresia with TEF",
+"PED-paediatric-headache | Paediatric headache (red flags)",
+"PED-paediatric-hypertension | Paediatric hypertension (AAP)",
+"PED-patau | Patau syndrome (trisomy 13)",
+"PED-pda | Patent ductus arteriosus (PDA)",
+"PED-persistent-diarrhoea | Persistent diarrhoea",
+"PED-truncus-arteriosus | Persistent truncus arteriosus",
+"PED-pertussis | Pertussis (whooping cough)",
+"PED-pneumonia-imnci | Pneumonia in children (IMNCI)",
+"PED-psgn | Post-streptococcal GN (PSGN)",
+"PED-puv | Posterior urethral valves (PUV)",
+"PED-precocious-puberty | Precocious puberty",
+"PED-primary-teeth | Primary teeth eruption",
+"PED-primitive-reflexes | Primitive reflexes",
+"PED-puberty-onset | Puberty onset (Tanner staging)",
+"PED-pulmonary-sequestration | Pulmonary sequestration",
+"PED-pyloric-stenosis | Pyloric stenosis",
+"PED-rds | Respiratory distress syndrome (RDS)",
+"PED-reye | Reye syndrome",
+"PED-roseola | Roseola infantum (HHV-6)",
+"PED-scarlet-fever | Scarlet fever",
+"PED-scurvy | Scurvy (vitamin C deficiency)",
+"PED-sam | Severe acute malnutrition (SAM)",
+"PED-silverman-anderson-score | Silverman-Anderson score",
+"PED-sma | Spinal muscular atrophy (SMA)",
+"PED-staph-pneumonia | Staphylococcal pneumonia",
+"PED-sspe | Subacute sclerosing panencephalitis",
+"PED-svt | Supraventricular tachycardia (SVT)",
+"PED-tof | Tetralogy of Fallot",
+"PED-tapvr | Total anomalous pulmonary return (TAPVR)",
+"PED-ttn | Transient tachypnoea of newborn (TTN)",
+"PED-tga | Transposition of great arteries (TGA)",
+"PED-tricuspid-atresia | Tricuspid atresia",
+"PED-turner | Turner syndrome (45,X)",
+"PED-umbilical-granuloma | Umbilical granuloma",
+"PED-umbilical-hernia | Umbilical hernia",
+"PED-varicella | Varicella (chickenpox)",
+"PED-vsd | Ventricular septal defect (VSD)",
+"PED-vur | Vesicoureteric reflux (VUR)",
+"PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia)",
+"PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding",
+"PED-west-syndrome | West syndrome (infantile spasms)",
+"PED-williams | Williams syndrome",
+"PED-wilms | Wilms tumour (nephroblastoma)",
+"PED-xlh | X-linked hypophosphatemic rickets (XLH)"
+]
+}

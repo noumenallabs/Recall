@@ -1,0 +1,1228 @@
+{
+  "subject": "Ophthalmology",
+  "concepts": [
+    {
+      "conceptId": "OPH-clinical-optics-lenses",
+      "title": "Clinical optics, prisms and lenses",
+      "aliases": [
+        "clinical optics",
+        "prisms",
+        "accommodation",
+        "retinoscopy"
+      ],
+      "mergedFrom": [
+        "Clinical optics and lenses",
+        "Ophthalmic prisms",
+        "Lens accommodation",
+        "Prentice's rule (prism)",
+        "Retinoscopy",
+        "Chromatic aberration",
+        "Purkinje images",
+        "Accommodative facility",
+        "Consensual accommodation",
+        "Tonic accommodation",
+        "Convergence accommodation",
+        "Accommodative microfluctuations",
+        "Badal optometer",
+        "Plane-parallel plate optics",
+        "Back vertex power",
+        "Fresnel prism",
+        "Anti-reflection coating",
+        "Polarised spectacle lenses",
+        "Double-pass retinal imaging",
+        "Intraocular straylight"
+      ]
+    },
+    {
+      "conceptId": "OPH-contact-lenses",
+      "title": "Contact lens optics and fitting",
+      "aliases": [
+        "contact lenses",
+        "toric lens",
+        "scleral lens",
+        "ortho-k"
+      ],
+      "mergedFrom": [
+        "Oxygen permeability (Dk/t)",
+        "Toric lens rotation",
+        "Scleral contact lens",
+        "Contact lens optics",
+        "Tear lens (rigid contact lens)",
+        "Multifocal contact lens",
+        "Contact lens wettability",
+        "Orthokeratology (ortho-k)",
+        "Superior epithelial arcuate lesion"
+      ]
+    },
+    {
+      "conceptId": "OPH-visual-psychophysics",
+      "title": "Visual psychophysics and acuity",
+      "aliases": [
+        "psychophysics",
+        "visual acuity",
+        "colour vision",
+        "contrast sensitivity"
+      ],
+      "mergedFrom": [
+        "Visual psychophysics",
+        "Visual perception phenomena",
+        "Colour vision deficiency",
+        "Point-spread function (PSF)",
+        "logMAR visual acuity (ETDRS)",
+        "Visual acuity (Snellen)",
+        "Contrast sensitivity",
+        "Dark adaptation",
+        "Full-field stimulus threshold (FST)",
+        "Achromatopsia",
+        "Photoreceptor univariance",
+        "Purkinje shift",
+        "Stiles-Crawford effect",
+        "Colour-opponent retinal pathways",
+        "Macular pigment (MP)",
+        "Photostress recovery test",
+        "Michelson contrast",
+        "Spatial frequency (cpd)",
+        "Modulation transfer function (MTF)",
+        "Retinal illuminance (trolands)",
+        "Disability glare",
+        "Bloch law (temporal summation)",
+        "Ferry-Porter law",
+        "Troxler fading",
+        "Visual crowding",
+        "Vernier acuity",
+        "Cortical magnification",
+        "Motion aftereffect",
+        "Pulfrich phenomenon",
+        "Weber contrast",
+        "Counting fingers (CF)",
+        "Preferential looking test",
+        "LEA symbols (matching test)",
+        "Vanishing optotype (Cardiff card)",
+        "Landolt C (optotype)",
+        "Critical print size (reading)",
+        "Dynamic visual acuity",
+        "Visual adaptation"
+      ]
+    },
+    {
+      "conceptId": "OPH-low-vision-rehabilitation",
+      "title": "Low vision aids and rehabilitation",
+      "aliases": [
+        "low vision",
+        "magnification",
+        "prl",
+        "bioptic telescope"
+      ],
+      "mergedFrom": [
+        "Low vision magnification",
+        "Low-vision aids",
+        "Preferred retinal locus (PRL)",
+        "Bioptic telescope (ring scotoma)"
+      ]
+    },
+    {
+      "conceptId": "OPH-binocular-vision",
+      "title": "Binocular vision and stereopsis",
+      "aliases": [
+        "binocular vision",
+        "stereopsis",
+        "vergence"
+      ],
+      "mergedFrom": [
+        "Binocular vision and stereopsis",
+        "Binocular vision and vergence",
+        "Binocular stereopsis"
+      ]
+    },
+    {
+      "conceptId": "OPH-oct-retinal-imaging",
+      "title": "OCT, OCTA and retinal imaging",
+      "aliases": [
+        "oct",
+        "octa",
+        "ffa",
+        "autofluorescence"
+      ],
+      "mergedFrom": [
+        "Optical coherence tomography (OCT)",
+        "Retinal angiography and FAF",
+        "OCT angiography (OCTA)",
+        "Ultrasound biomicroscopy (UBM)",
+        "Adaptive optics retinal imaging",
+        "Fundus autofluorescence",
+        "Ophthalmoscopy",
+        "Ocular ultrasonography (B-scan)",
+        "Fluorescein angiography (FFA)",
+        "Slit-lamp biomicroscopy",
+        "Ganglion cell complex (GCC)",
+        "Fundus imaging (red-free)",
+        "Indocyanine green angiography (ICG)",
+        "OCT axial resolution",
+        "Speckle noise in OCT",
+        "Vessel density (OCTA)",
+        "Ultra-widefield retinal imaging",
+        "Scanning laser polarimetry",
+        "Potential acuity (interferometry)",
+        "Choroidal thickness (OCT)"
+      ]
+    },
+    {
+      "conceptId": "OPH-corneal-topography-optics",
+      "title": "Corneal topography and aberrometry",
+      "aliases": [
+        "corneal topography",
+        "keratometry",
+        "scheimpflug",
+        "aberrometry"
+      ],
+      "mergedFrom": [
+        "Corneal topography and tomography",
+        "Keratometry and corneal optics",
+        "Corneal topography",
+        "Scheimpflug principle",
+        "Wavefront aberrometry",
+        "Corneal topography (warpage)",
+        "Trefoil (wavefront aberration)"
+      ]
+    },
+    {
+      "conceptId": "OPH-tonometry-gonioscopy",
+      "title": "Tonometry and gonioscopy",
+      "aliases": [
+        "tonometry",
+        "iop",
+        "gonioscopy",
+        "van herick"
+      ],
+      "mergedFrom": [
+        "Tonometry and IOP measurement",
+        "Gonioscopy and angle imaging",
+        "Tonometry (IOP measurement)",
+        "Gonioscopy (angle assessment)",
+        "Anterior chamber depth (van Herick)",
+        "Goldmann tonometry"
+      ]
+    },
+    {
+      "conceptId": "OPH-corneal-anatomy-surface",
+      "title": "Corneal anatomy and ocular surface",
+      "aliases": [
+        "dry eye",
+        "corneal anatomy",
+        "pterygium",
+        "tear film"
+      ],
+      "mergedFrom": [
+        "Corneal anatomy and physiology",
+        "Dry eye disease",
+        "Conjunctival anatomy and histology",
+        "Ocular surface disorders",
+        "Dry eye disease (DED)",
+        "Pterygium and pinguecula",
+        "Cicatrizing conjunctivitis",
+        "Tear film physiology",
+        "Corneal epithelium",
+        "Limbal stem cell deficiency",
+        "Superior limbic keratoconjunctivitis",
+        "Conjunctival lymphangiectasia",
+        "Episclera (anatomy)",
+        "Symblepharon and ankyloblepharon",
+        "Conjunctivochalasis",
+        "Recurrent corneal erosion",
+        "Neurotrophic keratopathy",
+        "Corneal dellen",
+        "Thygeson superficial punctate keratitis",
+        "Trachoma",
+        "Corneal phlyctenule",
+        "Parinaud oculoglandular syndrome",
+        "Ligneous conjunctivitis",
+        "Corneal subbasal nerve plexus",
+        "Diffuse lamellar keratitis (DLK)",
+        "Epithelial ingrowth (LASIK)",
+        "Fluorescein tear-film imaging",
+        "Corneal keloid"
+      ]
+    },
+    {
+      "conceptId": "OPH-corneal-dystrophies-degenerations",
+      "title": "Corneal dystrophies and degenerations",
+      "aliases": [
+        "corneal dystrophy",
+        "corneal deposits",
+        "band keratopathy",
+        "arcus"
+      ],
+      "mergedFrom": [
+        "Corneal metabolic deposits",
+        "Corneal degenerations",
+        "Granular corneal dystrophy",
+        "Corneal iron lines",
+        "Band keratopathy",
+        "Corneal arcus",
+        "Epithelial basement membrane dystrophy",
+        "Vortex keratopathy",
+        "Kayser-Fleischer ring",
+        "Secondary lipid keratopathy",
+        "Terrien marginal degeneration",
+        "Salzmann nodular degeneration",
+        "Macular corneal dystrophy",
+        "Schnyder corneal dystrophy",
+        "Reis-Bucklers corneal dystrophy",
+        "Gelatinous drop-like corneal dystrophy",
+        "Lisch epithelial corneal dystrophy",
+        "Meesmann epithelial corneal dystrophy",
+        "Posterior amorphous corneal dystrophy",
+        "Pre-Descemet corneal dystrophy",
+        "Fleck corneal dystrophy",
+        "Corneal dystrophies",
+        "Ocular ochronosis",
+        "Tyrosinaemia type II",
+        "Mucopolysaccharidoses (MPS)",
+        "Mucolipidosis IV"
+      ]
+    },
+    {
+      "conceptId": "OPH-anterior-segment-anomalies",
+      "title": "Anterior segment and iris anomalies",
+      "aliases": [
+        "aniridia",
+        "axenfeld-rieger",
+        "ice syndrome",
+        "iris disorders"
+      ],
+      "mergedFrom": [
+        "Iris disorders and anatomy",
+        "Aniridia",
+        "Axenfeld-Rieger syndrome",
+        "Iridocorneal endothelial (ICE) syndrome",
+        "Ocular coloboma",
+        "Ciliary body",
+        "Uveal tract",
+        "Peters anomaly",
+        "Primary megalocornea",
+        "Congenital ectropion uveae",
+        "Posterior microphthalmos",
+        "Persistent pupillary membrane",
+        "Waardenburg syndrome",
+        "Birth-related Descemet tear",
+        "Sclerocornea",
+        "Congenital anterior staphyloma",
+        "Posterior embryotoxon",
+        "Iris pigment epithelial cyst",
+        "Iris mammillations",
+        "Iris flocculi",
+        "Iris microhemangiomatosis",
+        "Brushfield spots",
+        "Oculodermal melanocytosis",
+        "Congenital microcoria",
+        "Ocular embryology",
+        "ICE syndrome"
+      ]
+    },
+    {
+      "conceptId": "OPH-eyelid-lacrimal-disorders",
+      "title": "Eyelid and lacrimal gland disorders",
+      "aliases": [
+        "eyelid tumours",
+        "ptosis",
+        "blepharitis",
+        "lacrimal gland"
+      ],
+      "mergedFrom": [
+        "Eyelid tumours",
+        "Trichiasis",
+        "Eyelid lamellae",
+        "Ptosis",
+        "Eyelid malpositions",
+        "Marcus Gunn jaw-winking",
+        "Eyelid glands (Zeis, Moll)",
+        "Caruncle and plica semilunaris",
+        "Marx line (eyelid margin)",
+        "Distichiasis",
+        "Bell phenomenon",
+        "Lacrimal gland lesions",
+        "Pleomorphic adenoma (lacrimal)",
+        "Floppy eyelid syndrome",
+        "Capsulopalpebral fascia",
+        "Lateral canthal tendon",
+        "BPES (blepharophimosis syndrome)",
+        "Demodex blepharitis",
+        "Eyelash trichomegaly",
+        "Eyelash poliosis",
+        "Eyelid squamous papilloma",
+        "Basal cell carcinoma (eyelid)",
+        "Margin reflex distance (MRD)",
+        "Blink and eyelid muscles",
+        "Gustatory lacrimation",
+        "Hemifacial spasm",
+        "Lacrimal gland tumours"
+      ]
+    },
+    {
+      "conceptId": "OPH-orbit-anatomy-pathology",
+      "title": "Orbital anatomy and pathology",
+      "aliases": [
+        "orbital walls",
+        "orbital apex",
+        "orbital masses",
+        "tenon capsule"
+      ],
+      "mergedFrom": [
+        "Orbital walls and foramina",
+        "Orbital fascia and Tenon capsule",
+        "Orbital anatomy and exophthalmometry",
+        "Infraorbital nerve",
+        "Microphthalmia and anophthalmia",
+        "Orbital vascular malformations",
+        "Optic nerve sheath meningioma",
+        "Carotid-cavernous fistula (CCF)",
+        "CHARGE syndrome",
+        "Subperiosteal orbital haematoma",
+        "Orbital apex syndrome",
+        "Annulus of Zinn (CTR)",
+        "Intraconal orbital mass",
+        "Optic nerve glioma",
+        "Cavernous venous malformation (orbit)",
+        "Orbital lymphatic malformation",
+        "IgG4-related ophthalmic disease",
+        "Silent sinus syndrome",
+        "Oculocardiac reflex",
+        "Orbital dermoid cyst",
+        "Lamina papyracea",
+        "Inferomedial orbital strut",
+        "Orbital roof",
+        "Lateral orbital wall",
+        "Orbital apex and fissures",
+        "Orbital autonomic nerves"
+      ]
+    },
+    {
+      "conceptId": "OPH-ocular-tumours",
+      "title": "Conjunctival and intraocular tumours",
+      "aliases": [
+        "conjunctival tumours",
+        "choroidal melanoma",
+        "chrpe",
+        "haemangioma"
+      ],
+      "mergedFrom": [
+        "Conjunctival tumours",
+        "Choroidal haemangioma",
+        "CHRPE",
+        "Choroidal melanoma",
+        "Retinal astrocytic hamartoma",
+        "Choroidal metastasis",
+        "Choroidal osteoma",
+        "Sclerochoroidal calcification",
+        "Optic disc melanocytoma",
+        "Combined hamartoma of retina and RPE",
+        "Torpedo maculopathy",
+        "Retinal cavernous haemangioma",
+        "Retinal capillary haemangioblastoma",
+        "Retinal vasoproliferative tumour",
+        "Diffuse uveal melanocytic proliferation",
+        "Ciliary body medulloepithelioma",
+        "Coronal adenoma (Fuchs)"
+      ]
+    },
+    {
+      "conceptId": "OPH-retinal-anatomy-phototransduction",
+      "title": "Retinal anatomy and phototransduction",
+      "aliases": [
+        "phototransduction",
+        "retinal layers",
+        "rpe",
+        "choroidal circulation"
+      ],
+      "mergedFrom": [
+        "Phototransduction and visual cycle",
+        "Retinal anatomy and histology",
+        "Vortex veins",
+        "Rods and cones (scotopic vision)",
+        "Retinal pigment epithelium (RPE)",
+        "Retinal histology (layers)",
+        "Blood-retinal barrier (BRB)",
+        "Foveal avascular zone (FAZ)",
+        "Muller cells (glia)",
+        "External limiting membrane (ELM)",
+        "Henle fibre layer",
+        "Microglia (retinal immune cells)",
+        "AII amacrine cell",
+        "Choroidal vascular layers",
+        "Choriocapillaris",
+        "Choroidal watershed zone",
+        "Major arterial circle of iris",
+        "Minor arterial circle of iris",
+        "Anterior ciliary arteries",
+        "Retinal capillary plexuses",
+        "Radial peripapillary capillaries",
+        "Retinal vascular response to oxygen",
+        "Flicker-induced retinal hyperaemia",
+        "Spontaneous venous pulsation",
+        "Retinal oximetry"
+      ]
+    },
+    {
+      "conceptId": "OPH-vitreous-macular-interface",
+      "title": "Vitreous and vitreomacular disorders",
+      "aliases": [
+        "vitreous humour",
+        "macular hole",
+        "erm",
+        "vmt"
+      ],
+      "mergedFrom": [
+        "Vitreous humour",
+        "Macular hole",
+        "Epiretinal membrane (ERM)",
+        "Vitreous floaters",
+        "Vitreous base",
+        "Retinoschisis",
+        "Asteroid hyalosis",
+        "Cystoid macular oedema (CME)",
+        "Vitreomacular traction (VMT)",
+        "Macular pseudohole",
+        "Vitreoschisis",
+        "Bergmeister papilla",
+        "Uveal effusion syndrome",
+        "Hyaloid canal (Cloquet canal)",
+        "Berger space",
+        "Premacular bursa",
+        "Hyalocytes"
+      ]
+    },
+    {
+      "conceptId": "OPH-retinal-vascular-disorders",
+      "title": "Retinal vascular disorders",
+      "aliases": [
+        "crvo",
+        "sickle cell retinopathy",
+        "mactel",
+        "retinal haemorrhage"
+      ],
+      "mergedFrom": [
+        "Sickle cell retinopathy",
+        "Retinal haemorrhages",
+        "Retinal vein occlusion (CRVO)",
+        "Retinal arteriovenous malformation",
+        "Macular telangiectasia",
+        "Retinal vein occlusion (RVO)",
+        "Macular telangiectasia (MacTel)",
+        "Paracentral acute middle maculopathy",
+        "Retinal arterial macroaneurysm",
+        "Purtscher retinopathy",
+        "Acute macular neuroretinopathy",
+        "Frosted branch angiitis",
+        "Preretinal haemorrhage",
+        "Eales disease",
+        "IRVAN syndrome",
+        "Susac syndrome",
+        "Hyperviscosity retinopathy",
+        "Leukaemic retinopathy",
+        "Terson syndrome",
+        "Valsalva retinopathy",
+        "Lipaemia retinalis",
+        "Retinal vascular anomalies",
+        "Radiation retinopathy"
+      ]
+    },
+    {
+      "conceptId": "OPH-inherited-retinal-dystrophies",
+      "title": "Inherited retinal dystrophies",
+      "aliases": [
+        "best disease",
+        "stargardt",
+        "csnb",
+        "choroideremia"
+      ],
+      "mergedFrom": [
+        "Best vitelliform macular dystrophy",
+        "Choroideremia",
+        "Stationary night blindness (CSNB)",
+        "Stargardt disease",
+        "Bietti crystalline dystrophy",
+        "Bruch membrane breaks",
+        "Outer retinal tubulation",
+        "Albinism (ocular)",
+        "X-linked retinoschisis",
+        "Enhanced S-cone syndrome",
+        "Cone-rod dystrophy (CORD)",
+        "Congenital stationary night blindness",
+        "Oguchi disease (Mizuo-Nakamura)",
+        "Fundus albipunctatus",
+        "Leber congenital amaurosis",
+        "Butterfly pattern dystrophy",
+        "Gyrate atrophy of choroid",
+        "Bestrophinopathy (BEST1)",
+        "CAPN5 vitreoretinopathy",
+        "Wagner vitreoretinopathy",
+        "Stickler syndrome",
+        "Knobloch syndrome",
+        "North Carolina macular dystrophy",
+        "Blue cone monochromacy (BCM)",
+        "Jalili syndrome",
+        "Cobalamin C disease",
+        "Abetalipoproteinaemia",
+        "Cockayne syndrome",
+        "Maternally inherited diabetes (MIDD)",
+        "Spinocerebellar ataxia type 7",
+        "Cerebrotendinous xanthomatosis"
+      ]
+    },
+    {
+      "conceptId": "OPH-uveitis-scleritis-infections",
+      "title": "Uveitis, scleritis and ocular infections",
+      "aliases": [
+        "white dot syndromes",
+        "vkh",
+        "scleritis",
+        "cmv retinitis"
+      ],
+      "mergedFrom": [
+        "White dot syndromes",
+        "Vogt-Koyanagi-Harada disease (VKH)",
+        "Scleritis",
+        "Intermediate uveitis",
+        "APMPPE (placoid epitheliopathy)",
+        "Evanescent white dot syndrome (MEWDS)",
+        "Birdshot chorioretinopathy",
+        "Ocular sarcoidosis",
+        "Posterior scleritis",
+        "Pars planitis",
+        "Behcet uveitis",
+        "TINU syndrome",
+        "Ocular toxoplasmosis",
+        "Cytomegalovirus retinitis (CMV)",
+        "Acute retinal necrosis (ARN)",
+        "AZOOR (acute zonal occult retinopathy)",
+        "Autoimmune retinopathy (AIR)",
+        "Melanoma-associated retinopathy (MAR)",
+        "Acute retinal pigment epitheliitis",
+        "Persistent placoid maculopathy (PPM)",
+        "Unilateral acute idiopathic maculopathy",
+        "Unilateral RPE dysgenesis",
+        "Leopard-spot RPE change",
+        "Congenital rubella retinopathy",
+        "Paravenous chorioretinal atrophy"
+      ]
+    },
+    {
+      "conceptId": "OPH-ocular-trauma-toxicity",
+      "title": "Ocular trauma and drug toxicity",
+      "aliases": [
+        "hyphaema",
+        "commotio retinae",
+        "hcq retinopathy",
+        "siderosis"
+      ],
+      "mergedFrom": [
+        "Hyphema",
+        "Iridodialysis",
+        "Commotio retinae (Berlin oedema)",
+        "Hydroxychloroquine retinopathy",
+        "Xerophthalmia (vitamin A deficiency)",
+        "Traumatic mydriasis (sphincter tear)",
+        "Siderosis bulbi"
+      ]
+    },
+    {
+      "conceptId": "OPH-optic-neuropathies",
+      "title": "Optic neuropathies and disc anomalies",
+      "aliases": [
+        "aion",
+        "lhon",
+        "optic disc drusen",
+        "vep"
+      ],
+      "mergedFrom": [
+        "Visual evoked potential (VEP)",
+        "Ischaemic optic neuropathy (AION)",
+        "Toxic and nutritional optic neuropathy",
+        "Optic disc drusen",
+        "Morning glory disc anomaly",
+        "Foveal hypoplasia",
+        "Optic nerve myelination",
+        "Optic nerve hypoplasia (ONH)",
+        "Optic disc pit maculopathy",
+        "Tilted disc syndrome",
+        "Leber hereditary optic neuropathy",
+        "Autosomal dominant optic atrophy",
+        "Optic disc situs inversus",
+        "Retrograde transsynaptic degeneration",
+        "Myelinated retinal nerve fibres",
+        "Wolfram syndrome"
+      ]
+    },
+    {
+      "conceptId": "OPH-pupillary-pathways",
+      "title": "Pupillary pathways and anisocoria",
+      "aliases": [
+        "rapd",
+        "pupillary reflex",
+        "adie pupil",
+        "anisocoria"
+      ],
+      "mergedFrom": [
+        "Pupillary pathway defects",
+        "Pupillary light reflex (PLR)",
+        "Corneal blink reflex",
+        "Relative afferent pupil defect (RAPD)",
+        "Tonic pupil (Adie)",
+        "Anisocoria",
+        "Melanopsin (ipRGC)"
+      ]
+    },
+    {
+      "conceptId": "OPH-ocular-motility-nystagmus",
+      "title": "Ocular motility, gaze and nystagmus",
+      "aliases": [
+        "nystagmus",
+        "ino",
+        "extraocular muscles",
+        "gaze palsy"
+      ],
+      "mergedFrom": [
+        "Ocular motility and gaze",
+        "Extraocular muscle anatomy",
+        "Horizontal gaze pathways",
+        "Nystagmus",
+        "Nystagmus and saccadic intrusions",
+        "Extraocular muscle actions",
+        "Vestibulo-ocular reflex (VOR)",
+        "Saccades",
+        "Internuclear ophthalmoplegia (INO)",
+        "Ocular tilt reaction",
+        "Oculomotor nerve (CN III) palsy",
+        "Nystagmus and null position",
+        "Ocular myasthenia gravis",
+        "Congenital ocular motor apraxia (COMA)",
+        "Dorsal midbrain syndrome",
+        "Rostral interstitial nucleus of MLF",
+        "Neural integrator (gaze holding)",
+        "One-and-a-half syndrome",
+        "Square-wave jerks",
+        "Nystagmus (jerk vs pendular)",
+        "See-saw nystagmus",
+        "Periodic alternating nystagmus",
+        "Downbeat nystagmus",
+        "Ocular bobbing",
+        "Oculopalatal tremor",
+        "Spasm of the near reflex",
+        "Saccadic hypermetria",
+        "Smooth pursuit gain",
+        "Listing's law",
+        "Extraocular muscle pulleys",
+        "Eye movement physiology",
+        "Optokinetic nystagmus"
+      ]
+    },
+    {
+      "conceptId": "OPH-visual-cortex-agnosias",
+      "title": "Visual cortex and higher visual defects",
+      "aliases": [
+        "anton syndrome",
+        "prosopagnosia",
+        "lgn",
+        "blindsight"
+      ],
+      "mergedFrom": [
+        "Higher visual cortical disorders",
+        "Lateral geniculate nucleus",
+        "Anton syndrome",
+        "Riddoch phenomenon",
+        "Balint syndrome",
+        "Prosopagnosia",
+        "Pure alexia (alexia without agraphia)",
+        "Visual extinction",
+        "Charles Bonnet syndrome",
+        "Magnocellular vs parvocellular pathways",
+        "Ocular dominance columns",
+        "Superior colliculus",
+        "Pulvinar (thalamus)",
+        "Apperceptive agnosia",
+        "Optic aphasia",
+        "Cerebral achromatopsia",
+        "Blindsight"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Plateau iris (PI)",
+      "conceptId": "OPH-aacg"
+    },
+    {
+      "concept": "Aqueous misdirection syndrome",
+      "conceptId": "OPH-aacg"
+    },
+    {
+      "concept": "Polypoidal choroidal vasculopathy",
+      "conceptId": "OPH-amd"
+    },
+    {
+      "concept": "Pachychoroid spectrum",
+      "conceptId": "OPH-amd"
+    },
+    {
+      "concept": "Sorsby fundus dystrophy",
+      "conceptId": "OPH-amd"
+    },
+    {
+      "concept": "EFEMP1 dominant drusen",
+      "conceptId": "OPH-amd"
+    },
+    {
+      "concept": "Fuchs uveitis syndrome",
+      "conceptId": "OPH-anterior-uveitis"
+    },
+    {
+      "concept": "Posner-Schlossman syndrome",
+      "conceptId": "OPH-anterior-uveitis"
+    },
+    {
+      "concept": "Lens embryology",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Mittendorf dot",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Posterior subcapsular cataract (PSC)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Posterior polar cataract",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lamellar cataract",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Anterior polar cataract",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lens sutures (Y-sutures)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Cerulean cataract",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "True exfoliation of lens capsule",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Aphakia (lens absence)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lens gradient refractive index",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Traumatic cataract (rosette)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Christmas tree cataract",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lenticonus (anterior)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Microspherophakia",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Vossius ring",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Weill-Marchesani syndrome (WMS)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Sunflower cataract (chalcosis)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lens capsule",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lens gap junctions (connexin 46/50)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Aquaporin-0 (AQP0)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Alpha-crystallin (chaperone)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Lens glutathione and ageing",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Oil-drop cataract (galactosaemia)",
+      "conceptId": "OPH-cataract-lens"
+    },
+    {
+      "concept": "Negative dysphotopsia",
+      "conceptId": "OPH-cataract-surgery-complications"
+    },
+    {
+      "concept": "Brown-McLean syndrome",
+      "conceptId": "OPH-cataract-surgery-complications"
+    },
+    {
+      "concept": "Intraocular lens glistenings",
+      "conceptId": "OPH-cataract-surgery-complications"
+    },
+    {
+      "concept": "Ocular ischaemic syndrome",
+      "conceptId": "OPH-crao"
+    },
+    {
+      "concept": "Cotton-wool spots",
+      "conceptId": "OPH-crao"
+    },
+    {
+      "concept": "Lacrimal apparatus anatomy",
+      "conceptId": "OPH-cnldo"
+    },
+    {
+      "concept": "Lacrimal drainage system",
+      "conceptId": "OPH-cnldo"
+    },
+    {
+      "concept": "Canaliculitis",
+      "conceptId": "OPH-cnldo"
+    },
+    {
+      "concept": "Lacrimal pump (Horner's muscle)",
+      "conceptId": "OPH-cnldo"
+    },
+    {
+      "concept": "Posterior polymorphous dystrophy (PPMD)",
+      "conceptId": "OPH-corneal-endothelium"
+    },
+    {
+      "concept": "Congenital endothelial dystrophy",
+      "conceptId": "OPH-corneal-endothelium"
+    },
+    {
+      "concept": "Descemet membrane detachment",
+      "conceptId": "OPH-corneal-endothelium"
+    },
+    {
+      "concept": "Diabetic refractive shift",
+      "conceptId": "OPH-diabetic-retinopathy"
+    },
+    {
+      "concept": "Retinal electrophysiology",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Multifocal ERG",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Electro-oculogram (EOG)",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Electro-oculography (EOG)",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Photopic negative response (PhNR)",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Pattern ERG (PERG)",
+      "conceptId": "OPH-erg"
+    },
+    {
+      "concept": "Macular star (hard exudates)",
+      "conceptId": "OPH-hypertensive-retinopathy"
+    },
+    {
+      "concept": "Siegrist streaks",
+      "conceptId": "OPH-hypertensive-retinopathy"
+    },
+    {
+      "concept": "Pellucid marginal degeneration",
+      "conceptId": "OPH-keratoconus"
+    },
+    {
+      "concept": "Keratoglobus",
+      "conceptId": "OPH-keratoconus"
+    },
+    {
+      "concept": "Secondary open-angle glaucomas",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Lens-induced glaucomas",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Pigment dispersion syndrome (PDS)",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Cup-to-disc ratio",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Pseudoexfoliation syndrome (PEX)",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Lens-induced glaucoma",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Sampaolesi line",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Optic disc cupping",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Ghost cell glaucoma",
+      "conceptId": "OPH-poag"
+    },
+    {
+      "concept": "Posterior staphyloma",
+      "conceptId": "OPH-refractive-errors"
+    },
+    {
+      "concept": "Aniseikonia",
+      "conceptId": "OPH-refractive-errors"
+    },
+    {
+      "concept": "Tessellated fundus",
+      "conceptId": "OPH-refractive-errors"
+    },
+    {
+      "concept": "Posterior vitreous detachment (PVD)",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Lattice degeneration",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Retinal tear",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Retinal dialysis",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Giant retinal tear",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Proliferative vitreoretinopathy (PVR)",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Meridional retinal fold",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Microcystoid degeneration",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Retinal macrocyst",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "White without pressure",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Pavingstone degeneration",
+      "conceptId": "OPH-retinal-detachment"
+    },
+    {
+      "concept": "Usher syndrome",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Bardet-Biedl syndrome",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Refsum disease",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Kearns-Sayre syndrome",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Retinitis punctata albescens",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Alström syndrome",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Senior-Løken syndrome",
+      "conceptId": "OPH-retinitis-pigmentosa"
+    },
+    {
+      "concept": "Leukocoria (white pupil)",
+      "conceptId": "OPH-retinoblastoma"
+    },
+    {
+      "concept": "Persistent fetal vasculature (PFV)",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Coats disease",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Familial exudative vitreoretinopathy",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Norrie disease",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Coats plus syndrome",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Paediatric retinal vascular disorders",
+      "conceptId": "OPH-rop"
+    },
+    {
+      "concept": "Brown syndrome",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Duane retraction syndrome",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Worth four-dot test",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Bagolini striated glasses test",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Diplopia classification",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Angle kappa (pseudostrabismus)",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "V and A pattern strabismus",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Hering's law and secondary deviation",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Dissociated vertical deviation (DVD)",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Retinal correspondence (ARC)",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Monofixation syndrome",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Heavy eye syndrome",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Sagging eye syndrome",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Krimsky test",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Intermittent exotropia (XT)",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Pseudo-divergence excess",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Divergence insufficiency",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Restrictive strabismus",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Monocular elevation deficiency",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Hess screen",
+      "conceptId": "OPH-strabismus"
+    },
+    {
+      "concept": "Giant papillary conjunctivitis (GPC)",
+      "conceptId": "OPH-vkc"
+    },
+    {
+      "concept": "Allergic conjunctivitis",
+      "conceptId": "OPH-vkc"
+    },
+    {
+      "concept": "Perimetry and visual fields",
+      "conceptId": "OPH-visual-field-defects"
+    },
+    {
+      "concept": "Perimetry (visual field testing)",
+      "conceptId": "OPH-visual-field-defects"
+    },
+    {
+      "concept": "Perimetry (visual field)",
+      "conceptId": "OPH-visual-field-defects"
+    },
+    {
+      "concept": "Physiological blind spot",
+      "conceptId": "OPH-visual-field-defects"
+    },
+    {
+      "concept": "Prefixed and postfixed optic chiasm",
+      "conceptId": "OPH-visual-field-defects"
+    }
+  ],
+  "wrongSubject": []
+}

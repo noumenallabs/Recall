@@ -1,0 +1,5281 @@
+{
+"subject": "Community Medicine",
+"code": "COM",
+"proposed": [
+{
+"concept": "Missing data and estimands",
+"count": 14,
+"aliases": [
+"missing data",
+"estimand",
+"clinical trials",
+"biostatistics",
+"sensitivity analysis",
+"mcar"
+],
+"sampleTopics": [
+"Completely random record loss",
+"Unobserved severity and response",
+"Last observation carried forward"
+]
+},
+{
+"concept": "Qualitative research methods",
+"count": 12,
+"aliases": [
+"thematic analysis",
+"qualitative research",
+"qualitative study",
+"qualitative sampling",
+"qualitative reporting",
+"qualitative validity"
+],
+"sampleTopics": [
+"Qualitative key informants",
+"Purposive selection for information-rich experiences",
+"Snowball recruitment and network bias"
+]
+},
+{
+"concept": "Water safety plan (WSP)",
+"count": 12,
+"aliases": [
+"wsp",
+"water safety plan",
+"hazard analysis",
+"drinking water risk",
+"risk management"
+],
+"sampleTopics": [
+"Water-safety plan scope",
+"Operational monitoring versus verification",
+"Independent surveillance function"
+]
+},
+{
+"concept": "National Urban Health Mission (NUHM)",
+"count": 12,
+"aliases": [
+"nuhm",
+"urban mapping",
+"uhnd",
+"urban outreach",
+"urban aam",
+"uphc"
+],
+"sampleTopics": [
+"Vulnerability assessment parallel tracks",
+"UPHC catchment completeness in mapping",
+"Field-check conflicting urban map sources"
+]
+},
+{
+"concept": "Tobacco control and COTPA",
+"count": 12,
+"aliases": [
+"cotpa",
+"mpower",
+"smokeless tobacco",
+"e-cigarette act",
+"peca 2019",
+"who fctc"
+],
+"sampleTopics": [
+"Independent age and location restrictions",
+"Statutory educational buffer unit",
+"Visible warning before opening"
+]
+},
+{
+"concept": "SDG 3 and UHC indicators",
+"count": 12,
+"aliases": [
+"niti aayog",
+"sdg 3.8.1",
+"sdg india index",
+"sdg 3.8.2",
+"uhc sci",
+"uhc"
+],
+"sampleTopics": [
+"UHC score versus financial hardship",
+"Index score is not person-level prevalence of complete coverage",
+"Geometric aggregation in the WHO SCI model"
+]
+},
+{
+"concept": "Telemedicine and eSanjeevani",
+"count": 11,
+"aliases": [
+"telemedicine guidelines",
+"esanjeevani",
+"telemedicine",
+"ab-aam",
+"synchronous",
+"asynchronous"
+],
+"sampleTopics": [
+"Provider-assisted teleconsultation pathway",
+"Timing independent of communication medium",
+"Explicit consent triggered by initiating party"
+]
+},
+{
+"concept": "Complex survey design",
+"count": 11,
+"aliases": [
+"survey weights",
+"nhanes",
+"psu",
+"multistage sampling",
+"selection probability",
+"survey design"
+],
+"sampleTopics": [
+"Joint survey inclusion from conditional stages",
+"Weight selection for a named special component",
+"Frame omission versus sampling nonresponse"
+]
+},
+{
+"concept": "Medical certification of death",
+"count": 10,
+"aliases": [
+"mccd",
+"death certificate",
+"underlying cause",
+"part ii",
+"mode of dying",
+"external cause"
+],
+"sampleTopics": [
+"Immediate versus initiating cause",
+"Part II contributing condition",
+"Mode of dying versus fatal disease"
+]
+},
+{
+"concept": "Dental caries indices (DMFT)",
+"count": 10,
+"aliases": [
+"dmft",
+"dental caries",
+"oral epidemiology",
+"who index age",
+"oral health",
+"primary dentition"
+],
+"sampleTopics": [
+"DMFT from a young adult's component counts",
+"Separate primary and permanent dentition indices",
+"A filled crown with current decay"
+]
+},
+{
+"concept": "Programme coverage indicator",
+"count": 9,
+"aliases": [
+"coverage",
+"service coverage",
+"coverage indicator",
+"unique beneficiaries",
+"hmis coverage"
+],
+"sampleTopics": [
+"Programme counts versus population coverage",
+"Administrative coverage above 100 percent",
+"Mismatched cohort periods"
+]
+},
+{
+"concept": "Indian Public Health Standards (IPHS)",
+"count": 9,
+"aliases": [
+"iphs",
+"public health standards",
+"iphs 2022",
+"essential criteria",
+"desirable criteria"
+],
+"sampleTopics": [
+"IPHS standards versus observed readiness",
+"Essential versus desirable facility criteria",
+"Planning beyond population counts"
+]
+},
+{
+"concept": "Maternal near miss and MDSR",
+"count": 9,
+"aliases": [
+"maternal near miss",
+"mnm",
+"who near miss",
+"mortality index",
+"smor",
+"mdsr"
+],
+"sampleTopics": [
+"Identification of maternal near miss from survival",
+"Mortality index for women with life-threatening conditions",
+"Severe maternal outcome ratio compared with near-miss ratio"
+]
+},
+{
+"concept": "ICF (functioning classification)",
+"count": 8,
+"aliases": [
+"icf",
+"functioning",
+"impairment",
+"activity limitation",
+"icf qualifier"
+],
+"sampleTopics": [
+"Impairment versus task limitation",
+"Participation restriction despite unchanged function",
+"Capacity versus performance"
+]
+},
+{
+"concept": "Community-based rehabilitation (CBR)",
+"count": 8,
+"aliases": [
+"cbr",
+"cbr matrix",
+"who cbr",
+"community based rehabilit",
+"cbr components"
+],
+"sampleTopics": [
+"Nonclinical additions in the CBR matrix",
+"Inclusive planning and lived experience",
+"Health component vs education component"
+]
+},
+{
+"concept": "Ottawa Charter (health promotion)",
+"count": 7,
+"aliases": [
+"ottawa charter",
+"ottawa",
+"ottawa action areas",
+"enable advocate mediate",
+"health promotion"
+],
+"sampleTopics": [
+"Enabling residents to act on health information",
+"Mediating conflicting interests during health promotion",
+"Healthy public policy beyond health-sector regulation"
+]
+},
+{
+"concept": "AEFI classification and causality",
+"count": 7,
+"aliases": [
+"aefi",
+"aefi classification",
+"adverse events following ",
+"causality assessment",
+"vaccine safety"
+],
+"sampleTopics": [
+"AEFI timing is a notification category not proven cause",
+"Serious outcome criterion versus symptom intensity",
+"Investigation despite suspected coincidence"
+]
+},
+{
+"concept": "National Health Accounts (India)",
+"count": 6,
+"aliases": [
+"nha",
+"nha india",
+"national health accounts",
+"health expenditure",
+"nha 2023-24"
+],
+"sampleTopics": [
+"India NHA current and capital components",
+"Government share versus economy-wide government spending ratio",
+"Government share of the government budget"
+]
+},
+{
+"concept": "System of Health Accounts (SHA)",
+"count": 6,
+"aliases": [
+"sha",
+"system of health accounts",
+"sha 2011",
+"resident-based",
+"provider-based"
+],
+"sampleTopics": [
+"Resident-based measurement of cross-border health consumption",
+"Healthcare function versus provider entity",
+"Financing scheme versus source of revenue"
+]
+},
+{
+"concept": "NFHS survey indicators",
+"count": 6,
+"aliases": [
+"nfhs",
+"nfhs-6",
+"health insurance coverage",
+"women empowerment",
+"bank account",
+"ever use"
+],
+"sampleTopics": [
+"Household finance coverage versus individual universal access",
+"Personally using an account versus having one registered",
+"Ever use is not regular use"
+]
+},
+{
+"concept": "Dietary assessment methods",
+"count": 6,
+"aliases": [
+"dietary assessment",
+"24-hour recall",
+"dietary survey",
+"usual intake",
+"nutrition assessment",
+"food diary"
+],
+"sampleTopics": [
+"Recall versus food diary",
+"Food-record reactivity",
+"Food frequency time horizon"
+]
+},
+{
+"concept": "National Family Health Survey (NFHS)",
+"count": 5,
+"aliases": [
+"nfhs",
+"nfhs-5",
+"nfhs 5",
+"national family health su",
+"household survey"
+],
+"sampleTopics": [
+"NFHS versus a facility-only frame",
+"NFHS denominator by survey module",
+"NFHS administrative comparison"
+]
+},
+{
+"concept": "Levesque access framework",
+"count": 5,
+"aliases": [
+"levesque",
+"access dimensions",
+"approachability",
+"acceptability",
+"patient-centred access"
+],
+"sampleTopics": [
+"Approachability barrier",
+"Acceptability barrier",
+"Availability and accommodation"
+]
+},
+{
+"concept": "Event-based surveillance (EBS)",
+"count": 5,
+"aliases": [
+"ebs",
+"event based surveillance",
+"indicator-based",
+"ibs",
+"event-based reporting"
+],
+"sampleTopics": [
+"Complementary early-warning sources",
+"Signal verification before treating as event",
+"Verified event versus assessed public-health risk"
+]
+},
+{
+"concept": "NPHCE (elderly health care)",
+"count": 5,
+"aliases": [
+"nphce",
+"elderly care",
+"older persons health",
+"geriatric care",
+"homebound elderly"
+],
+"sampleTopics": [
+"Community outreach for older adults",
+"Elderly care rehabilitation function",
+"Comprehensive geriatric assessment domains"
+]
+},
+{
+"concept": "Multidimensional Poverty Index (MPI)",
+"count": 5,
+"aliases": [
+"mpi",
+"national mpi",
+"multidimensional poverty",
+"poverty headcount",
+"niti aayog mpi"
+],
+"sampleTopics": [
+"MPI poverty cutoff uses weighted deprivation",
+"Compute multidimensional headcount and intensity separately",
+"Composite MPI change at unchanged headcount"
+]
+},
+{
+"concept": "NPCCHH (climate and health)",
+"count": 5,
+"aliases": [
+"npcchh",
+"heat action plan",
+"heat health",
+"heatstroke",
+"climate change and health"
+],
+"sampleTopics": [
+"Heat action plan within climate health plan",
+"Heat health surveillance versus weather readings",
+"Warnings include planned actions"
+]
+},
+{
+"concept": "Impact evaluation",
+"count": 4,
+"aliases": [
+"impact evaluation",
+"counterfactual",
+"comparison group",
+"difference in differences",
+"programme impact"
+],
+"sampleTopics": [
+"Impact evaluation and counterfactual",
+"Evaluation after service change",
+"Difference-in-differences calculation"
+]
+},
+{
+"concept": "Stepped-wedge design",
+"count": 4,
+"aliases": [
+"stepped wedge",
+"stepped-wedge",
+"staggered rollout",
+"transition period",
+"stepped wedge trial",
+"roll-out design"
+],
+"sampleTopics": [
+"Rollout order and secular trends",
+"Transition periods in staggered rollout",
+"Repeated cross-sectional stepped-wedge sampling"
+]
+},
+{
+"concept": "Informed consent (research ethics)",
+"count": 4,
+"aliases": [
+"informed consent",
+"consent form",
+"gatekeeper permission",
+"voluntary consent",
+"community permission"
+],
+"sampleTopics": [
+"Consent after community permission",
+"Consent comprehension versus form completion",
+"Documenting re-consent after material changes"
+]
+},
+{
+"concept": "SSBSK (home-based continuum)",
+"count": 4,
+"aliases": [
+"ssbsk",
+"home-based continuum",
+"36 month continuum",
+"hbyc successor",
+"integrated home care"
+],
+"sampleTopics": [
+"SSBSK's integrated scope",
+"SSBSK's differentiated follow-up",
+"SSBSK historical guidance distinction"
+]
+},
+{
+"concept": "Hierarchy of controls",
+"count": 4,
+"aliases": [
+"hierarchy of controls",
+"elimination",
+"substitution",
+"engineering control",
+"administrative control"
+],
+"sampleTopics": [
+"Control hierarchy: removal versus substitution",
+"Engineering control vs worker behavior",
+"Administrative control goal"
+]
+},
+{
+"concept": "Life table functions (q, m, e)",
+"count": 4,
+"aliases": [
+"life table",
+"q(x)",
+"m(x) rate",
+"nqx",
+"life table functions"
+],
+"sampleTopics": [
+"Life table mortality probability versus rate",
+"Life table deaths in an interval",
+"Abridged table interpretation"
+]
+},
+{
+"concept": "Bland-Altman analysis",
+"count": 4,
+"aliases": [
+"bland-altman",
+"limits of agreement",
+"method comparison",
+"loa",
+"agreement plot"
+],
+"sampleTopics": [
+"Limits of agreement calculation",
+"Orientation of paired difference",
+"Proportional bias across scale"
+]
+},
+{
+"concept": "Tele MANAS (tele-mental health)",
+"count": 4,
+"aliases": [
+"tele manas",
+"tele-manas",
+"tele mental health",
+"manas helpline",
+"tele mh counselling"
+],
+"sampleTopics": [
+"Tele MANAS first-line and specialist pathways",
+"Scheduled routine callbacks and user choice",
+"Tele support plus referral, not equivalent to diagnosis"
+]
+},
+{
+"concept": "Test-negative design (VE)",
+"count": 4,
+"aliases": [
+"test-negative",
+"test negative design",
+"tnd",
+"tn design",
+"vaccine effectiveness"
+],
+"sampleTopics": [
+"Test-negative controls within clinically assessed callers",
+"Test-negative odds ratio orientation",
+"VE from adjusted odds ratio in test-negative design"
+]
+},
+{
+"concept": "Haddon matrix",
+"count": 4,
+"aliases": [
+"haddon",
+"haddon matrix",
+"pre-crash",
+"injury matrix",
+"user vehicle environment"
+],
+"sampleTopics": [
+"Haddon matrix axes",
+"Pre-crash environment intervention",
+"Crash phase vehicle safety"
+]
+},
+{
+"concept": "Road injury rate denominators",
+"count": 4,
+"aliases": [
+"vehicle-km",
+"vehicle km",
+"exposure denominator",
+"per million vkm",
+"travel denominator"
+],
+"sampleTopics": [
+"Exposure per distance versus population burden",
+"Aggregate travel rate calculation",
+"Fatal and nonfatal denominators differ"
+]
+},
+{
+"concept": "Nutrition labelling (per 100 g)",
+"count": 4,
+"aliases": [
+"per 100 g",
+"nutrition label",
+"serving size",
+"nutrition facts",
+"per serving"
+],
+"sampleTopics": [
+"Nutrition comparison per equal food mass",
+"Pack amount versus percentage per serving",
+"Added sugars and total sugars"
+]
+},
+{
+"concept": "Employees' State Insurance Act",
+"count": 4,
+"aliases": [
+"esi act",
+"esic",
+"esi",
+"employees state insurance",
+"esi fund"
+],
+"sampleTopics": [
+"Benefit recipient after fatal employment injury",
+"Financing purpose of the ESI fund",
+"Qualifying relatives versus universal family entitlement"
+]
+},
+{
+"concept": "JMP water service ladder",
+"count": 4,
+"aliases": [
+"jmp water",
+"safely managed water",
+"basic water",
+"water ladder",
+"improved water"
+],
+"sampleTopics": [
+"Improved water versus safely managed water",
+"Include queue time when comparing the basic water threshold",
+"Water quality measurement beyond visual appearance"
+]
+},
+{
+"concept": "Intraclass correlation (ICC)",
+"count": 4,
+"aliases": [
+"icc",
+"absolute agreement",
+"consistency",
+"single measure",
+"average measure",
+"two-way mixed"
+],
+"sampleTopics": [
+"ICC absolute agreement versus consistency",
+"ICC single reader versus mean of readers",
+"Fixed rater set versus sampled rater population"
+]
+},
+{
+"concept": "Logic model (programme evaluation)",
+"count": 3,
+"aliases": [
+"logic model",
+"inputs outputs outcomes",
+"programme outputs",
+"theory of change",
+"programme impact"
+],
+"sampleTopics": [
+"Logic model: direct programme outputs",
+"Logic model: resources versus activity",
+"Evaluation purpose and primary outcome"
+]
+},
+{
+"concept": "Immunisation dropout rate",
+"count": 3,
+"aliases": [
+"dropout rate",
+"dropout",
+"penta dropout",
+"drop out rate",
+"immunisation dropout"
+],
+"sampleTopics": [
+"Immunization series dropout",
+"High initial reach with lower continuing uptake",
+"Interpreting negative reported dropout"
+]
+},
+{
+"concept": "Interrupted time series",
+"count": 3,
+"aliases": [
+"its",
+"segmented regression",
+"level change",
+"segmented time series",
+"interrupted series"
+],
+"sampleTopics": [
+"Interrupted time series level change",
+"Time series concurrent policy",
+"Controlled interrupted time series"
+]
+},
+{
+"concept": "Data privacy and confidentiality",
+"count": 3,
+"aliases": [
+"data privacy",
+"confidentiality",
+"data minimisation",
+"anonymisation",
+"re-identification"
+],
+"sampleTopics": [
+"Collection of proportionate personal data",
+"Indirect identification in a public table",
+"Selective disclosure for legitimate functions"
+]
+},
+{
+"concept": "Paired t-test",
+"count": 3,
+"aliases": [
+"paired t test",
+"paired t-test",
+"one-sample t test",
+"before and after",
+"paired comparison",
+"paired t"
+],
+"sampleTopics": [
+"Paired mean comparison",
+"Paired test degrees of freedom",
+"Within-person intervention-site dependence"
+]
+},
+{
+"concept": "Financial protection (out-of-pocket)",
+"count": 3,
+"aliases": [
+"financial protection",
+"out-of-pocket",
+"oop spending",
+"direct payments",
+"health financing"
+],
+"sampleTopics": [
+"Numerator capturing financial protection",
+"Non-use and financial protection",
+"Out-of-pocket share of total expenditure"
+]
+},
+{
+"concept": "Right censoring in survival data",
+"count": 3,
+"aliases": [
+"censoring",
+"right censored",
+"informative censoring",
+"lost to follow-up",
+"loss to follow-up"
+],
+"sampleTopics": [
+"Right-censored contribution",
+"Risk-set adjustment after a censoring time",
+"Censoring can be informative"
+]
+},
+{
+"concept": "WHO air quality guidelines",
+"count": 3,
+"aliases": [
+"who air guideline",
+"annual pm2.5 guideline",
+"who aqg",
+"air quality guideline",
+"interim targets"
+],
+"sampleTopics": [
+"Averaging window for guideline comparison",
+"WHO guideline versus jurisdictional standards",
+"Interim target versus ultimate health-based benchmark"
+]
+},
+{
+"concept": "Financial hardship (SDG 3.8.2)",
+"count": 3,
+"aliases": [
+"sdg 3.8.2",
+"financial hardship",
+"catastrophic expenditure",
+"discretionary budget",
+"hardship threshold"
+],
+"sampleTopics": [
+"Revised 2025 financial hardship threshold",
+"Discretionary versus total budget arithmetic",
+"Population share versus household share of hardship"
+]
+},
+{
+"concept": "WHO mental health action plan",
+"count": 3,
+"aliases": [
+"who mhap",
+"mental health action plan",
+"who action plan",
+"mh action plan",
+"mhap"
+],
+"sampleTopics": [
+"Promotive intervention versus direct treatment",
+"Lived experience in policy setting",
+"Distinguishing promotion, prevention, and service support"
+]
+},
+{
+"concept": "Disaster risk and vulnerability",
+"count": 3,
+"aliases": [
+"disaster risk",
+"vulnerability",
+"hazard exposure",
+"risk equation",
+"disaster vulnerability"
+],
+"sampleTopics": [
+"Hazard versus disaster risk",
+"Exposure rather than vulnerability",
+"Subgroup-specific resilience design"
+]
+},
+{
+"concept": "Disaster risk reduction (DRR)",
+"count": 3,
+"aliases": [
+"drr",
+"disaster risk reduction",
+"sendai framework",
+"build back better",
+"resilience"
+],
+"sampleTopics": [
+"Cross-agency responsibility as risk governance",
+"Investment in continuity resilience",
+"Build Back Better recovery"
+]
+},
+{
+"concept": "Diagnostic service network (hub-spoke)",
+"count": 3,
+"aliases": [
+"hub and spoke",
+"hub-spoke",
+"diagnostic hub",
+"free diagnostics",
+"diagnostics network"
+],
+"sampleTopics": [
+"Hub-and-spoke public diagnostics",
+"On-site capacity versus selective external provision",
+"Diagnostics financial protection purpose"
+]
+},
+{
+"concept": "Health inequality measures",
+"count": 3,
+"aliases": [
+"absolute gap",
+"relative inequality",
+"concentration index",
+"health inequality",
+"inequity measure"
+],
+"sampleTopics": [
+"Absolute and relative inequality may diverge",
+"Population share and crude subgroup motivation",
+"Ordered socioeconomic comparison"
+]
+},
+{
+"concept": "Efficacy vs effectiveness",
+"count": 3,
+"aliases": [
+"efficacy",
+"effectiveness",
+"real world effectiveness",
+"ve",
+"trial efficacy"
+],
+"sampleTopics": [
+"Randomized efficacy versus operational effectiveness",
+"Endpoint-specific effectiveness",
+"Coverage gain does not give estimated individual efficacy"
+]
+},
+{
+"concept": "IDSP S, P and L reporting forms",
+"count": 3,
+"aliases": [
+"s form",
+"p form",
+"l form",
+"idsp forms",
+"syndromic reporting"
+],
+"sampleTopics": [
+"Syndromic surveillance reporting form",
+"Presumptive and lab-confirmed reporting streams",
+"Reporting form totals not additive unique cases"
+]
+},
+{
+"concept": "NQAS quality assessment",
+"count": 3,
+"aliases": [
+"nqas",
+"nqas scoring",
+"nhsrc quality",
+"checkpoint scoring",
+"nqas standards"
+],
+"sampleTopics": [
+"NQAS weighted checklist score",
+"Partial versus full checkpoint compliance",
+"Department percentage versus simple average"
+]
+},
+{
+"concept": "PDSA cycle (quality improvement)",
+"count": 3,
+"aliases": [
+"pdsa",
+"plan do study act",
+"quality improvement",
+"improvement cycle",
+"pdsa cycle"
+],
+"sampleTopics": [
+"Prediction in the Plan phase",
+"Study phase and predicted observations",
+"Small trial before wider rollout"
+]
+},
+{
+"concept": "Outcome and process measures",
+"count": 3,
+"aliases": [
+"outcome measure",
+"process measure",
+"balancing measure",
+"qi measures",
+"improvement measures"
+],
+"sampleTopics": [
+"Primary improvement outcome",
+"Balancing measure for redirected workload",
+"Process adoption measure"
+]
+},
+{
+"concept": "OSH (Central) Rules 2026",
+"count": 3,
+"aliases": [
+"osh central rules",
+"central rules 2026",
+"osh rules",
+"rule 5",
+"safety committee rules"
+],
+"sampleTopics": [
+"Central Rules age boundary for selected sectors",
+"Medical examination certification recipients",
+"Safety committee composition under Central Rules"
+]
+},
+{
+"concept": "Occupational Safety Health Code (OSH)",
+"count": 3,
+"aliases": [
+"osh code",
+"osh 2020",
+"working conditions code",
+"occupational safety code",
+"osh act"
+],
+"sampleTopics": [
+"Safety committee meeting schedule",
+"Safety officer threshold for mines versus factories",
+"Employee safety information right"
+]
+},
+{
+"concept": "Substandard, falsified, unregistered",
+"count": 3,
+"aliases": [
+"substandard",
+"falsified",
+"counterfeit",
+"spurious",
+"unregistered"
+],
+"sampleTopics": [
+"Substandard authorized medical product",
+"Falsified versus unregistered product",
+"Unregistered product in a particular market"
+]
+},
+{
+"concept": "Minimum acceptable diet (MAD)",
+"count": 3,
+"aliases": [
+"minimum acceptable diet",
+"minimum dietary diversity",
+"minimum meal frequency",
+"mdd indicator",
+"iycf indicators"
+],
+"sampleTopics": [
+"Infant dietary diversity counts categories not individual foods",
+"Minimum meal frequency as an age-dependent measure",
+"Minimum acceptable diet requires a joint count"
+]
+},
+{
+"concept": "B. G. Prasad scale (SES)",
+"count": 3,
+"aliases": [
+"bg prasad",
+"b g prasad",
+"prasad scale",
+"prasad class",
+"per capita income"
+],
+"sampleTopics": [
+"Per capita income in B. G. Prasad scale",
+"Household size makes income scales diverge",
+"Use the specified scale version and reference period"
+]
+},
+{
+"concept": "JMP sanitation ladder",
+"count": 3,
+"aliases": [
+"jmp sanitation",
+"sanitation ladder",
+"shared toilet",
+"limited service",
+"safely managed sanitation"
+],
+"sampleTopics": [
+"Shared improved sanitation service",
+"Sanitation service chain at unshared improved facility",
+"Household and provider data support different parts of the chain"
+]
+},
+{
+"concept": "JMP hygiene ladder",
+"count": 3,
+"aliases": [
+"jmp hygiene",
+"hygiene ladder",
+"handwashing",
+"limited hygiene",
+"basic hygiene"
+],
+"sampleTopics": [
+"Basic hygiene demands joint observation",
+"Mobile handwashing station can meet basic",
+"Observed hygiene service is not behavior frequency"
+]
+},
+{
+"concept": "Health Belief Model",
+"count": 3,
+"aliases": [
+"hbm",
+"health belief model",
+"perceived susceptibility",
+"perceived severity",
+"perceived barriers"
+],
+"sampleTopics": [
+"Perceived susceptibility versus severity",
+"Perceived barrier despite expected benefit",
+"Cue to action and other HBM constructs"
+]
+},
+{
+"concept": "Disease control vs eradication",
+"count": 3,
+"aliases": [
+"control vs elimination",
+"elimination",
+"eradication",
+"extinction",
+"disease control"
+],
+"sampleTopics": [
+"Control achievement without eradication",
+"Transmission elimination and geographic scope",
+"Extinction adds a distinct condition"
+]
+},
+{
+"concept": "Incidence rate (person-time)",
+"count": 2,
+"aliases": [
+"incidence rate",
+"person-time",
+"incidence density",
+"person-years",
+"rate per 100 py"
+],
+"sampleTopics": [
+"Person-time incidence",
+"Combining crude rates"
+]
+},
+{
+"concept": "Active vs passive surveillance",
+"count": 2,
+"aliases": [
+"active surveillance",
+"passive surveillance",
+"case finding",
+"notification",
+"surveillance types"
+],
+"sampleTopics": [
+"Surveillance approaches",
+"Changing detection effort"
+]
+},
+{
+"concept": "Case definition",
+"count": 2,
+"aliases": [
+"case definition",
+"suspected case",
+"confirmed case",
+"case criteria",
+"outbreak case definition"
+],
+"sampleTopics": [
+"Case definition design",
+"Case classification boundaries"
+]
+},
+{
+"concept": "Nonresponse bias",
+"count": 2,
+"aliases": [
+"nonresponse bias",
+"non-response",
+"response rate",
+"survey nonresponse",
+"selection bias"
+],
+"sampleTopics": [
+"Nonresponse bias",
+"Forecasting selection effects under nonresponse"
+]
+},
+{
+"concept": "Verification bias",
+"count": 2,
+"aliases": [
+"partial verification",
+"incorporation bias",
+"verification bias",
+"reference standard",
+"workup bias",
+"differential verification"
+],
+"sampleTopics": [
+"Verification bias",
+"Differential reference verification"
+]
+},
+{
+"concept": "Missing outcome data",
+"count": 2,
+"aliases": [
+"missing outcomes",
+"attrition bias",
+"loss to follow-up",
+"lost to follow-up",
+"withdrawals"
+],
+"sampleTopics": [
+"Missing outcomes after randomization",
+"Observed-covariate dependent missingness"
+]
+},
+{
+"concept": "Civil Registration System (CRS)",
+"count": 2,
+"aliases": [
+"crs",
+"civil registration",
+"vital events registration",
+"birth and death registrat",
+"registrar"
+],
+"sampleTopics": [
+"Civil Registration System purpose",
+"Legal intent versus observed registration completeness"
+]
+},
+{
+"concept": "Cohort study",
+"count": 2,
+"aliases": [
+"cohort study",
+"retrospective cohort",
+"historical cohort",
+"prospective cohort",
+"incidence study"
+],
+"sampleTopics": [
+"Retrospective cohort design",
+"Retrospective cohort denominator"
+]
+},
+{
+"concept": "Selective outcome reporting",
+"count": 2,
+"aliases": [
+"selective reporting",
+"outcome switching",
+"selective non-reporting",
+"reporting bias",
+"trial registry"
+],
+"sampleTopics": [
+"Selective outcome reporting",
+"Protocol-to-publication comparison"
+]
+},
+{
+"concept": "GRADE (certainty of evidence)",
+"count": 2,
+"aliases": [
+"grade",
+"indirectness",
+"certainty of evidence",
+"imprecision",
+"risk of bias"
+],
+"sampleTopics": [
+"GRADE indirectness",
+"Imprecision versus heterogeneity"
+]
+},
+{
+"concept": "Misclassification bias",
+"count": 2,
+"aliases": [
+"misclassification",
+"nondifferential",
+"differential misclassific",
+"exposure misclassificatio",
+"information bias"
+],
+"sampleTopics": [
+"Nondifferential ascertainment error",
+"Outcome versus comparator measurement drift"
+]
+},
+{
+"concept": "Disease mapping",
+"count": 2,
+"aliases": [
+"spot map",
+"choropleth",
+"rate map",
+"disease map",
+"geographic map"
+],
+"sampleTopics": [
+"Spot map versus rate map",
+"Choosing exposure geography"
+]
+},
+{
+"concept": "Regression discontinuity design",
+"count": 2,
+"aliases": [
+"regression discontinuity",
+"rdd",
+"eligibility cutoff",
+"threshold design",
+"cutoff score"
+],
+"sampleTopics": [
+"Regression discontinuity at eligibility cutoff",
+"Threshold manipulation as design threat"
+]
+},
+{
+"concept": "Sensitivity analysis",
+"count": 2,
+"aliases": [
+"sensitivity analysis",
+"robustness check",
+"alternative models",
+"model sensitivity",
+"assumptions"
+],
+"sampleTopics": [
+"Sensitivity analysis for interpretation",
+"Parameter versus structural uncertainty"
+]
+},
+{
+"concept": "Household water storage",
+"count": 2,
+"aliases": [
+"household storage",
+"safe storage",
+"recontamination",
+"point of use",
+"household water"
+],
+"sampleTopics": [
+"Source vs household contamination timing",
+"Handling as recontamination route"
+]
+},
+{
+"concept": "LASI (Longitudinal Ageing Study)",
+"count": 2,
+"aliases": [
+"lasi",
+"longitudinal ageing study",
+"lasi wave 1",
+"ageing study india",
+"india ageing survey"
+],
+"sampleTopics": [
+"LASI Wave 1 spouse eligibility",
+"LASI pilot vs national estimates"
+]
+},
+{
+"concept": "Incremental cost-effectiveness ratio",
+"count": 2,
+"aliases": [
+"icer",
+"incremental cost",
+"cost per additional case",
+"incremental ratio",
+"cost-effectiveness"
+],
+"sampleTopics": [
+"Incremental cost-effectiveness ratio",
+"Extended dominance"
+]
+},
+{
+"concept": "Confidentiality and data coding",
+"count": 2,
+"aliases": [
+"confidentiality",
+"anonymised data",
+"coded data",
+"data coding",
+"de-identification"
+],
+"sampleTopics": [
+"Waiver does not remove confidentiality",
+"Anonymized vs coded data"
+]
+},
+{
+"concept": "Clinical trial registry (CTRI)",
+"count": 2,
+"aliases": [
+"ctri",
+"trial registration",
+"prospective registration",
+"trial registry",
+"registry policy"
+],
+"sampleTopics": [
+"Prospective registry timing",
+"Registration and research ethics approval"
+]
+},
+{
+"concept": "Overdiagnosis",
+"count": 2,
+"aliases": [
+"overdiagnosis",
+"over diagnosis",
+"overtreatment",
+"screen-detected lesions",
+"indolent disease"
+],
+"sampleTopics": [
+"Overdiagnosis definition",
+"Incidence rise versus mortality increase"
+]
+},
+{
+"concept": "LaQshya (labour room quality)",
+"count": 2,
+"aliases": [
+"laqshya",
+"labour room quality",
+"maternity ot quality",
+"labour room",
+"quality improvement"
+],
+"sampleTopics": [
+"LaQshya scope versus coverage counts",
+"LaQshya quality circle composition"
+]
+},
+{
+"concept": "RKSK (adolescent health)",
+"count": 2,
+"aliases": [
+"rksk",
+"adolescent health program",
+"out-of-school adolescents",
+"adolescent scheme",
+"adolescent wellness"
+],
+"sampleTopics": [
+"Out-of-school eligibility under broad RKSK",
+"RKSK thematic breadth"
+]
+},
+{
+"concept": "Time zero alignment",
+"count": 2,
+"aliases": [
+"time zero",
+"index date",
+"cohort entry",
+"target trial",
+"follow-up start"
+],
+"sampleTopics": [
+"Harmonized time zero",
+"Common measurement frame and cohort origin"
+]
+},
+{
+"concept": "Target trial emulation",
+"count": 2,
+"aliases": [
+"target trial",
+"trial emulation",
+"tte",
+"observational emulation",
+"registry emulation"
+],
+"sampleTopics": [
+"What trial emulation can and cannot repair",
+"Observational report: describing strategy grace periods"
+]
+},
+{
+"concept": "Life expectancy (period)",
+"count": 2,
+"aliases": [
+"life expectancy",
+"period life expectancy",
+"e0",
+"life expectancy at birth",
+"remaining life expectancy"
+],
+"sampleTopics": [
+"Period life expectancy not a future prediction",
+"Conditional life expectancy at older age"
+]
+},
+{
+"concept": "National Health Accounts (NHA)",
+"count": 2,
+"aliases": [
+"nha",
+"health accounts",
+"capital expenditure",
+"current expenditure",
+"health expenditure"
+],
+"sampleTopics": [
+"Capital versus current health spending",
+"Health account providers vs functions"
+]
+},
+{
+"concept": "WHO haemoglobin cut-offs",
+"count": 2,
+"aliases": [
+"hb cut-off",
+"who hb threshold",
+"altitude adjustment",
+"anaemia threshold",
+"hemoglobin threshold"
+],
+"sampleTopics": [
+"Anemia measurement baseline standard",
+"Altitude adjustment rationale"
+]
+},
+{
+"concept": "District Mental Health Programme (DMHP)",
+"count": 2,
+"aliases": [
+"dmhp",
+"district mental health",
+"district mh",
+"district mh care",
+"mental health district"
+],
+"sampleTopics": [
+"DMHP district service scope",
+"Role of a linked primary facility after district assessment"
+]
+},
+{
+"concept": "Continuity of health services",
+"count": 2,
+"aliases": [
+"service continuity",
+"essential services",
+"service disruption",
+"routine services",
+"continuity planning"
+],
+"sampleTopics": [
+"Continuity of health services during response",
+"Post-event service indicators and counts"
+]
+},
+{
+"concept": "Disaggregated equity reporting",
+"count": 2,
+"aliases": [
+"disaggregation",
+"double disaggregation",
+"equity report",
+"subgroup reporting",
+"disaggregated data"
+],
+"sampleTopics": [
+"Disaggregation and aggregate improvement",
+"Reporting combined equity dimensions"
+]
+},
+{
+"concept": "Health literacy (AHRQ)",
+"count": 2,
+"aliases": [
+"health literacy",
+"ahrq",
+"universal precautions",
+"plain language",
+"literacy"
+],
+"sampleTopics": [
+"Universal health literacy precautions",
+"Accessible messaging versus passive advertisement count"
+]
+},
+{
+"concept": "Teach-back method",
+"count": 2,
+"aliases": [
+"teach back",
+"teach-back",
+"comprehension check",
+"understanding check",
+"closing the loop"
+],
+"sampleTopics": [
+"Teach-back versus repetition by counselor",
+"Responding to an incorrect teach-back"
+]
+},
+{
+"concept": "Global Youth Tobacco Survey (GYTS)",
+"count": 2,
+"aliases": [
+"gyts",
+"global youth tobacco",
+"youth tobacco survey",
+"school tobacco survey",
+"gyts survey"
+],
+"sampleTopics": [
+"Global Youth Tobacco Survey frame",
+"Generalizing a school survey"
+]
+},
+{
+"concept": "National Tobacco Control (NTCP)",
+"count": 2,
+"aliases": [
+"ntcp",
+"tobacco control",
+"tobacco cessation",
+"state tobacco cell",
+"district tobacco cell"
+],
+"sampleTopics": [
+"Cessation programme function versus surveillance",
+"NTCP administrative support structure"
+]
+},
+{
+"concept": "Demand satisfied (family planning)",
+"count": 2,
+"aliases": [
+"demand satisfied",
+"fp demand",
+"modern method demand",
+"family planning demand",
+"demand for fp"
+],
+"sampleTopics": [
+"Modern contraceptive use versus demand satisfied",
+"Demand satisfied calculation"
+]
+},
+{
+"concept": "Unmet need for contraception",
+"count": 2,
+"aliases": [
+"unmet need",
+"unmet need contraception",
+"contraceptive unmet need",
+"need for family planning",
+"fp unmet need"
+],
+"sampleTopics": [
+"Unmet need is not all nonuse",
+"Service data versus household demand estimates"
+]
+},
+{
+"concept": "Couple-years of protection (CYP)",
+"count": 2,
+"aliases": [
+"cyp",
+"couple years",
+"couple-years",
+"cyp conversion",
+"programme output"
+],
+"sampleTopics": [
+"Couple-years protection as modelled output",
+"Combining different methods in a supply indicator"
+]
+},
+{
+"concept": "NPPCD (deafness programme)",
+"count": 2,
+"aliases": [
+"nppcd",
+"deafness programme",
+"hearing loss",
+"hearing impairment",
+"deafness"
+],
+"sampleTopics": [
+"National programme for hearing impairment",
+"Hearing screening requires follow-up links"
+]
+},
+{
+"concept": "Mobile medical units (MMU)",
+"count": 2,
+"aliases": [
+"mmu",
+"mobile clinic",
+"mobile health unit",
+"outreach clinic",
+"mobile medical unit"
+],
+"sampleTopics": [
+"Mobile health units and referral system",
+"Mobile outreach versus people reached"
+]
+},
+{
+"concept": "PRISMA flow diagram",
+"count": 2,
+"aliases": [
+"prisma",
+"prisma flow",
+"study flow",
+"reports vs studies",
+"systematic review flow"
+],
+"sampleTopics": [
+"Reports versus included studies",
+"Full text not retrieved in a review"
+]
+},
+{
+"concept": "Occupational asthma (work-related)",
+"count": 2,
+"aliases": [
+"occupational asthma",
+"work-aggravated asthma",
+"work related asthma",
+"aggravated asthma",
+"asthma at work"
+],
+"sampleTopics": [
+"Work-aggravated versus new-onset asthma surveillance",
+"Repeated work and away observation"
+]
+},
+{
+"concept": "WHO essential medicines list (EML)",
+"count": 2,
+"aliases": [
+"who model list",
+"eml",
+"essential medicines",
+"core list",
+"who essential medicines"
+],
+"sampleTopics": [
+"Essential medicines selection evidence",
+"Complementary section of the WHO Model List"
+]
+},
+{
+"concept": "Defined daily dose (DDD)",
+"count": 2,
+"aliases": [
+"ddd",
+"defined daily dose",
+"drug utilisation",
+"atc ddd",
+"ddd unit"
+],
+"sampleTopics": [
+"Defined daily dose is not patient treatment advice",
+"Convert drug amount into standardized utilization units"
+]
+},
+{
+"concept": "International Health Regulations (IHR)",
+"count": 2,
+"aliases": [
+"ihr",
+"ihr 2005",
+"ihr authority",
+"national focal point",
+"ihr focal point"
+],
+"sampleTopics": [
+"National IHR coordination versus communications",
+"Purpose of the international health regulations"
+]
+},
+{
+"concept": "Codex Alimentarius Commission",
+"count": 2,
+"aliases": [
+"codex",
+"codex alimentarius",
+"codex standards",
+"codex commission",
+"fao who commission"
+],
+"sampleTopics": [
+"Codex joint institutional parentage",
+"Codex market role and national legal status"
+]
+},
+{
+"concept": "Basic health-care waste service (JMP)",
+"count": 2,
+"aliases": [
+"jmp",
+"basic waste service",
+"hcf waste service",
+"who unicef jmp",
+"wash health care"
+],
+"sampleTopics": [
+"Basic WASH waste service includes more than container presence",
+"Unit of analysis in WASH facility coverage"
+]
+},
+{
+"concept": "Health-care waste generation rate",
+"count": 2,
+"aliases": [
+"waste generation rate",
+"kg per bed",
+"waste per visit",
+"waste generation",
+"hcw waste quantity"
+],
+"sampleTopics": [
+"Global waste estimates versus facility assumptions",
+"Policy evaluation by waste amount per activity"
+]
+},
+{
+"concept": "Fortification vs supplementation",
+"count": 2,
+"aliases": [
+"fortification",
+"supplementation",
+"food fortification",
+"+f mark",
+"micronutrient supplements"
+],
+"sampleTopics": [
+"Fortification does not prove dietary adequacy",
+"Fortification versus individual supplementation"
+]
+},
+{
+"concept": "Disaster Management Act (2005)",
+"count": 2,
+"aliases": [
+"dm act",
+"disaster management act",
+"ndma act",
+"ndma",
+"national plan"
+],
+"sampleTopics": [
+"National Authority plan coordination",
+"Plan review and update intervals"
+]
+},
+{
+"concept": "Urban Disaster Management Authority",
+"count": 2,
+"aliases": [
+"udma",
+"urban disaster authority",
+"urban authority",
+"section 41a",
+"urban plan"
+],
+"sampleTopics": [
+"Urban planning preparation and approval",
+"Municipal commissioner and district collector roles"
+]
+},
+{
+"concept": "National Health Policy 2017",
+"count": 2,
+"aliases": [
+"nhp 2017",
+"nhp",
+"health policy 2017",
+"2.5% gdp",
+"health expenditure target"
+],
+"sampleTopics": [
+"Health expenditure target versus observed spending",
+"Primary care allocation in health policy"
+]
+},
+{
+"concept": "Climate vulnerability framework",
+"count": 2,
+"aliases": [
+"vulnerability",
+"exposure sensitivity",
+"adaptive capacity",
+"ipcc vulnerability",
+"heat vulnerability"
+],
+"sampleTopics": [
+"Exposure and sensitivity in climate vulnerability",
+"Adaptive capacity versus exposure signal"
+]
+},
+{
+"concept": "ABHA health ID",
+"count": 2,
+"aliases": [
+"abha",
+"abha number",
+"health id",
+"abha id",
+"abdm id"
+],
+"sampleTopics": [
+"ABHA identification and record permissions",
+"Digital identity versus financial protection programme"
+]
+},
+{
+"concept": "ABDM participant roles",
+"count": 2,
+"aliases": [
+"hip",
+"hiu",
+"health information provid",
+"health information user",
+"consent manager"
+],
+"sampleTopics": [
+"Health Information Provider role",
+"Consent management versus source storage"
+]
+},
+{
+"concept": "Prevention paradox",
+"count": 2,
+"aliases": [
+"prevention paradox",
+"population strategy",
+"high risk strategy",
+"rose paradox",
+"population approach"
+],
+"sampleTopics": [
+"Population prevention paradox in numbers",
+"Distribution shift versus high-risk tail alone"
+]
+},
+{
+"concept": "Social cognitive theory",
+"count": 2,
+"aliases": [
+"sct",
+"self-efficacy",
+"outcome expectation",
+"social cognitive theory",
+"bandura"
+],
+"sampleTopics": [
+"Self-efficacy versus expected health outcome",
+"Observational learning rather than a direct reward"
+]
+},
+{
+"concept": "Theory of planned behaviour",
+"count": 2,
+"aliases": [
+"tpb",
+"theory of planned behavio",
+"subjective norm",
+"perceived behavioural con",
+"planned behaviour"
+],
+"sampleTopics": [
+"Subjective norm in planned behavior",
+"Perceived behavioral control as a determinant of intention"
+]
+},
+{
+"concept": "Transtheoretical model (TTM)",
+"count": 2,
+"aliases": [
+"ttm",
+"transtheoretical model",
+"stages of change",
+"precontemplation",
+"preparation stage"
+],
+"sampleTopics": [
+"Preparation stage rather than contemplation",
+"Stage-matched help for maintenance"
+]
+},
+{
+"concept": "Leprosy elimination target",
+"count": 2,
+"aliases": [
+"leprosy",
+"leprosy prevalence",
+"registered prevalence",
+"1 per 10000",
+"leprosy elimination"
+],
+"sampleTopics": [
+"Historic leprosy target is prevalence not incidence",
+"National prevalence average and subnational distribution"
+]
+},
+{
+"concept": "Maternal health indicators",
+"count": 2,
+"aliases": [
+"skilled birth attendance",
+"institutional delivery",
+"sba",
+"anc visits",
+"nfhs",
+"antenatal care"
+],
+"sampleTopics": [
+"Institutional delivery and skilled attendance are distinct",
+"Antenatal contact timing versus count"
+]
+},
+{
+"concept": "Verbal autopsy",
+"count": 2,
+"aliases": [
+"verbal autopsy",
+"who va",
+"cause of death",
+"cause assignment"
+],
+"sampleTopics": [
+"Population purpose of verbal autopsy",
+"Collection and automated cause assignment in verbal autopsy"
+]
+},
+{
+"concept": "National Oral Health Programme",
+"count": 2,
+"aliases": [
+"nohp",
+"oral health programme",
+"dental units",
+"iphs",
+"shc-hwc",
+"oral screening"
+],
+"sampleTopics": [
+"National oral service integration",
+"Community oral-health services and referral responsibilities"
+]
+},
+{
+"concept": "Proportionate mortality",
+"count": 1,
+"aliases": [
+"proportionate mortality",
+"proportional mortality",
+"share of deaths",
+"cause-specific proportion",
+"death proportion"
+],
+"sampleTopics": [
+"Proportionate mortality"
+]
+},
+{
+"concept": "Cross-sectional study",
+"count": 1,
+"aliases": [
+"cross-sectional",
+"cross-sectional study",
+"prevalence survey",
+"survey design",
+"snapshot study"
+],
+"sampleTopics": [
+"Cross-sectional temporality"
+]
+},
+{
+"concept": "Surveillance attributes",
+"count": 1,
+"aliases": [
+"timeliness",
+"representativeness",
+"surveillance attributes",
+"surveillance evaluation",
+"sensitivity of surveillan"
+],
+"sampleTopics": [
+"Representativeness of surveillance"
+]
+},
+{
+"concept": "Health promotion",
+"count": 1,
+"aliases": [
+"health promotion",
+"ottawa charter",
+"health promotion policy",
+"settings approach",
+"environmental change"
+],
+"sampleTopics": [
+"Health promotion policy"
+]
+},
+{
+"concept": "Survey sampling weights",
+"count": 1,
+"aliases": [
+"design weight",
+"sampling weight",
+"survey weights",
+"selection probability",
+"inverse probability"
+],
+"sampleTopics": [
+"Base design weights"
+]
+},
+{
+"concept": "Sampling frame undercoverage",
+"count": 1,
+"aliases": [
+"sampling frame",
+"undercoverage",
+"coverage bias",
+"frame bias",
+"sampling frame bias"
+],
+"sampleTopics": [
+"Source population and coverage"
+]
+},
+{
+"concept": "Crude death rate",
+"count": 1,
+"aliases": [
+"crude death rate",
+"crude mortality",
+"crude mortality rate",
+"all-cause mortality",
+"cdr"
+],
+"sampleTopics": [
+"Life-cycle timing of outcome reporting"
+]
+},
+{
+"concept": "Target population",
+"count": 1,
+"aliases": [
+"target population",
+"study population",
+"generalisability",
+"external validity",
+"population inference"
+],
+"sampleTopics": [
+"Restricted generalization from subgroup sampling"
+]
+},
+{
+"concept": "National Health Mission (NHM)",
+"count": 1,
+"aliases": [
+"nhm",
+"nrhm",
+"nuhm",
+"national health mission",
+"health mission"
+],
+"sampleTopics": [
+"Rural and urban NHM sub-missions"
+]
+},
+{
+"concept": "Ayushman Arogya Mandir (HWC)",
+"count": 1,
+"aliases": [
+"arogya mandir",
+"hwc",
+"health wellness centre",
+"wellness centre",
+"ayushman arogya mandir"
+],
+"sampleTopics": [
+"Comprehensive primary health care"
+]
+},
+{
+"concept": "VHSNC (village health committee)",
+"count": 1,
+"aliases": [
+"vhsnc",
+"village health committee",
+"village health plan",
+"village health nutrition",
+"village health sanitation"
+],
+"sampleTopics": [
+"Village health planning"
+]
+},
+{
+"concept": "HMIS (health information system)",
+"count": 1,
+"aliases": [
+"hmis",
+"facility reporting",
+"routine health informatio",
+"monthly reports",
+"health management informa"
+],
+"sampleTopics": [
+"Routine facility reporting"
+]
+},
+{
+"concept": "Process evaluation",
+"count": 1,
+"aliases": [
+"process evaluation",
+"programme implementation",
+"fidelity",
+"implementation indicator",
+"delivered as intended"
+],
+"sampleTopics": [
+"Process evaluation: delivered as intended"
+]
+},
+{
+"concept": "Referral completion rate",
+"count": 1,
+"aliases": [
+"referral completion",
+"referral uptake",
+"completed referral",
+"referral conversion",
+"referral audit"
+],
+"sampleTopics": [
+"Service pathway completion"
+]
+},
+{
+"concept": "Bed occupancy rate (BOR)",
+"count": 1,
+"aliases": [
+"bed occupancy",
+"bor",
+"occupancy rate",
+"bed-days",
+"bed utilisation"
+],
+"sampleTopics": [
+"Bed occupancy rate"
+]
+},
+{
+"concept": "Average length of stay (ALOS)",
+"count": 1,
+"aliases": [
+"alos",
+"length of stay",
+"mean length of stay",
+"hospital stay",
+"bed-days per discharge"
+],
+"sampleTopics": [
+"Average length of stay"
+]
+},
+{
+"concept": "Bed turnover",
+"count": 1,
+"aliases": [
+"bed turnover",
+"btr",
+"turnover interval",
+"discharges per bed",
+"throughput"
+],
+"sampleTopics": [
+"Bed turnover"
+]
+},
+{
+"concept": "Mixed methods research",
+"count": 1,
+"aliases": [
+"mixed methods",
+"sequential explanatory",
+"explanatory design",
+"triangulation",
+"convergent design"
+],
+"sampleTopics": [
+"Mixed methods sequencing"
+]
+},
+{
+"concept": "Focus group discussion (FGD)",
+"count": 1,
+"aliases": [
+"focus group",
+"fgd",
+"group discussion",
+"purposive sampling",
+"social norms"
+],
+"sampleTopics": [
+"Focus group limitations"
+]
+},
+{
+"concept": "Universal health coverage (UHC)",
+"count": 1,
+"aliases": [
+"uhc",
+"universal health coverage",
+"financial protection",
+"financial hardship",
+"service coverage"
+],
+"sampleTopics": [
+"Universal health coverage dimensions"
+]
+},
+{
+"concept": "Cluster randomised trial",
+"count": 1,
+"aliases": [
+"cluster randomisation",
+"cluster rct",
+"unit of allocation",
+"clinic-level randomisatio",
+"cluster design"
+],
+"sampleTopics": [
+"Why cluster randomize for a shared intervention"
+]
+},
+{
+"concept": "Narrative synthesis",
+"count": 1,
+"aliases": [
+"narrative synthesis",
+"systematic review",
+"meta-analysis",
+"pooling",
+"non-pooled synthesis"
+],
+"sampleTopics": [
+"Narrative synthesis versus unjustified pooling"
+]
+},
+{
+"concept": "Social desirability bias",
+"count": 1,
+"aliases": [
+"social desirability",
+"desirability bias",
+"response bias",
+"interviewer bias",
+"self-report bias"
+],
+"sampleTopics": [
+"Social desirability in interviews"
+]
+},
+{
+"concept": "Outbreak signal detection",
+"count": 1,
+"aliases": [
+"outbreak detection",
+"excess cases",
+"baseline comparison",
+"epidemic threshold",
+"aberration detection"
+],
+"sampleTopics": [
+"Observed versus historically expected"
+]
+},
+{
+"concept": "Line list (outbreak data)",
+"count": 1,
+"aliases": [
+"line list",
+"linelist",
+"case line list",
+"episode record",
+"case register"
+],
+"sampleTopics": [
+"Line list unit of observation"
+]
+},
+{
+"concept": "Missing data coding",
+"count": 1,
+"aliases": [
+"missing data",
+"unknown code",
+"data dictionary",
+"missing values",
+"data coding"
+],
+"sampleTopics": [
+"Unknown exposure encoding"
+]
+},
+{
+"concept": "Data cleaning and audit trail",
+"count": 1,
+"aliases": [
+"data cleaning",
+"raw data",
+"audit trail",
+"data dictionary",
+"timezone conversion"
+],
+"sampleTopics": [
+"Analysis code and raw fields"
+]
+},
+{
+"concept": "Reporting completeness",
+"count": 1,
+"aliases": [
+"completeness",
+"timeliness",
+"reporting rate",
+"reports received",
+"reporting completeness"
+],
+"sampleTopics": [
+"Facility reporting completeness"
+]
+},
+{
+"concept": "Regression to the mean",
+"count": 1,
+"aliases": [
+"regression to the mean",
+"rtm",
+"regression artefact",
+"selection on extremes",
+"statistical artefact"
+],
+"sampleTopics": [
+"Regression to mean after extreme selection"
+]
+},
+{
+"concept": "Synthetic control method",
+"count": 1,
+"aliases": [
+"synthetic control",
+"donor pool",
+"synthetic comparator",
+"comparative case study",
+"donor cities"
+],
+"sampleTopics": [
+"Synthetic control comparator construction"
+]
+},
+{
+"concept": "Propensity score matching",
+"count": 1,
+"aliases": [
+"propensity score",
+"psm",
+"common support",
+"overlap",
+"matching"
+],
+"sampleTopics": [
+"Propensity-score overlap"
+]
+},
+{
+"concept": "Evaluation independence",
+"count": 1,
+"aliases": [
+"evaluation independence",
+"prespecified outcomes",
+"conflict of interest",
+"independent review",
+"outcome switching"
+],
+"sampleTopics": [
+"Independent evaluation safeguards"
+]
+},
+{
+"concept": "Prediction interval (meta-analysis)",
+"count": 1,
+"aliases": [
+"prediction interval",
+"predictive interval",
+"new setting",
+"random effects",
+"tau-squared"
+],
+"sampleTopics": [
+"Prediction interval in meta-analysis"
+]
+},
+{
+"concept": "Inverse-variance weighting",
+"count": 1,
+"aliases": [
+"inverse variance",
+"study weights",
+"weight ratio",
+"fixed effect",
+"meta-analysis weights"
+],
+"sampleTopics": [
+"Inverse-variance weighting"
+]
+},
+{
+"concept": "Panel study (longitudinal survey)",
+"count": 1,
+"aliases": [
+"panel study",
+"panel survey",
+"longitudinal survey",
+"repeated measures",
+"linked waves"
+],
+"sampleTopics": [
+"Panel data for person-specific change"
+]
+},
+{
+"concept": "Self-report vs measured data",
+"count": 1,
+"aliases": [
+"self-report",
+"self-reported diagnosis",
+"measured data",
+"validity of self-report",
+"recall of diagnosis"
+],
+"sampleTopics": [
+"Survey responses and physical measures"
+]
+},
+{
+"concept": "National Health Profile (NHP)",
+"count": 1,
+"aliases": [
+"nhp",
+"national health profile",
+"cbhi",
+"health profile",
+"health indicators india"
+],
+"sampleTopics": [
+"National Health Profile data compilation"
+]
+},
+{
+"concept": "Field water test kits (JJM)",
+"count": 1,
+"aliases": [
+"field test kit",
+"jjm",
+"jal jeevan mission",
+"water quality testing",
+"field kit"
+],
+"sampleTopics": [
+"Field test and reference-laboratory function"
+]
+},
+{
+"concept": "Net monetary benefit (NMB)",
+"count": 1,
+"aliases": [
+"nmb",
+"net monetary benefit",
+"willingness to pay",
+"threshold",
+"inmb"
+],
+"sampleTopics": [
+"Incremental net monetary benefit"
+]
+},
+{
+"concept": "Discounting (present value)",
+"count": 1,
+"aliases": [
+"discounting",
+"present value",
+"discount rate",
+"net present value",
+"npv cost"
+],
+"sampleTopics": [
+"Discounted present value"
+]
+},
+{
+"concept": "Budget impact analysis",
+"count": 1,
+"aliases": [
+"budget impact",
+"affordability",
+"budget impact analysis",
+"bia",
+"cost to payer"
+],
+"sampleTopics": [
+"Cost-effectiveness uncertainty versus affordability"
+]
+},
+{
+"concept": "Probabilistic sensitivity analysis (PSA)",
+"count": 1,
+"aliases": [
+"psa",
+"probabilistic sensitivity",
+"sensitivity analysis",
+"monte carlo",
+"one-way sensitivity"
+],
+"sampleTopics": [
+"One-way sensitivity versus probabilistic analysis"
+]
+},
+{
+"concept": "Incremental cost-effectiveness (ICER)",
+"count": 1,
+"aliases": [
+"icer",
+"incremental ratio",
+"incremental analysis",
+"added cost per effect",
+"incremental cost"
+],
+"sampleTopics": [
+"Average versus incremental ratios"
+]
+},
+{
+"concept": "Economic model extrapolation",
+"count": 1,
+"aliases": [
+"model extrapolation",
+"long-term projection",
+"markov model",
+"surrogate endpoint",
+"modelled outcomes"
+],
+"sampleTopics": [
+"Balance between evidence and model predictions"
+]
+},
+{
+"concept": "Dominance in cost-effectiveness analysis",
+"count": 1,
+"aliases": [
+"dominance",
+"dominant option",
+"dominated option",
+"negative icer",
+"dominated strategy"
+],
+"sampleTopics": [
+"Interpretation of dominant negative ratios"
+]
+},
+{
+"concept": "Opportunity cost",
+"count": 1,
+"aliases": [
+"donated resources",
+"societal perspective",
+"economic cost",
+"displaced alternative",
+"resource valuation"
+],
+"sampleTopics": [
+"Programme cost and expenditure are not identical"
+]
+},
+{
+"concept": "Constant prices and inflation adjustment",
+"count": 1,
+"aliases": [
+"constant prices",
+"price year",
+"inflation adjustment",
+"real vs nominal",
+"deflator"
+],
+"sampleTopics": [
+"Prespecified price year"
+]
+},
+{
+"concept": "Undue influence in recruitment",
+"count": 1,
+"aliases": [
+"undue influence",
+"coercion",
+"power relationship",
+"voluntariness",
+"student recruitment"
+],
+"sampleTopics": [
+"Implied consent and genuine refusal"
+]
+},
+{
+"concept": "Waiver of informed consent",
+"count": 1,
+"aliases": [
+"consent waiver",
+"ethics waiver",
+"waiver criteria",
+"icmr waiver",
+"waiver"
+],
+"sampleTopics": [
+"Waiver authority"
+]
+},
+{
+"concept": "Child assent in research",
+"count": 1,
+"aliases": [
+"child assent",
+"assent",
+"guardian permission",
+"minor participants",
+"paediatric assent"
+],
+"sampleTopics": [
+"Child assent complements permission"
+]
+},
+{
+"concept": "Therapeutic misconception",
+"count": 1,
+"aliases": [
+"therapeutic misconception",
+"research vs treatment",
+"individual benefit",
+"research purpose",
+"trial benefit"
+],
+"sampleTopics": [
+"Research purpose versus therapeutic benefit"
+]
+},
+{
+"concept": "Withdrawal from research",
+"count": 1,
+"aliases": [
+"right to withdraw",
+"withdraw consent",
+"voluntary participation",
+"withdrawal",
+"data after withdrawal"
+],
+"sampleTopics": [
+"Withdrawal and consequence-free participation"
+]
+},
+{
+"concept": "Justice in participant selection",
+"count": 1,
+"aliases": [
+"justice",
+"equitable selection",
+"vulnerable groups",
+"research burden",
+"exploitation"
+],
+"sampleTopics": [
+"Equitable participant selection"
+]
+},
+{
+"concept": "Conflict of interest (research)",
+"count": 1,
+"aliases": [
+"conflict of interest",
+"coi",
+"commercial relationship",
+"disclosure",
+"undisclosed interest"
+],
+"sampleTopics": [
+"Conflicts of interest disclosure"
+]
+},
+{
+"concept": "Ethics committee approval",
+"count": 1,
+"aliases": [
+"ethics approval",
+"ec approval",
+"ethics committee",
+"irb approval",
+"approval before recruitme"
+],
+"sampleTopics": [
+"Ethical approval before recruitment"
+]
+},
+{
+"concept": "Indirect identification in publication",
+"count": 1,
+"aliases": [
+"indirect identification",
+"quotes in publication",
+"identifiability",
+"jigsaw identification",
+"publication privacy"
+],
+"sampleTopics": [
+"Controlled dissemination and participant privacy"
+]
+},
+{
+"concept": "Secondary use of research data",
+"count": 1,
+"aliases": [
+"secondary data use",
+"data reuse",
+"data sharing",
+"reuse of data",
+"data governance"
+],
+"sampleTopics": [
+"Auditing permissions for dataset reuse"
+]
+},
+{
+"concept": "Median survival (survival analysis)",
+"count": 1,
+"aliases": [
+"median survival",
+"median survival time",
+"survival median",
+"median not reached",
+"survival time"
+],
+"sampleTopics": [
+"Median survival not reached"
+]
+},
+{
+"concept": "Hazard ratio (Cox model)",
+"count": 1,
+"aliases": [
+"hazard ratio",
+"hr",
+"cox model",
+"proportional hazards",
+"hazard"
+],
+"sampleTopics": [
+"Hazard ratio versus probability ratio"
+]
+},
+{
+"concept": "Proportional hazards assumption",
+"count": 1,
+"aliases": [
+"proportional hazards",
+"ph assumption",
+"cox model",
+"nonproportional hazards",
+"time-varying hazard"
+],
+"sampleTopics": [
+"Nonproportional hazards"
+]
+},
+{
+"concept": "Log-rank test",
+"count": 1,
+"aliases": [
+"log-rank",
+"logrank",
+"log rank test",
+"mantel-cox",
+"survival comparison"
+],
+"sampleTopics": [
+"Log-rank hypothesis"
+]
+},
+{
+"concept": "Relative survival ratio",
+"count": 1,
+"aliases": [
+"relative survival",
+"relative survival ratio",
+"expected survival",
+"life table",
+"observed survival"
+],
+"sampleTopics": [
+"Relative survival calculation"
+]
+},
+{
+"concept": "Cause-specific survival",
+"count": 1,
+"aliases": [
+"cause-specific survival",
+"all-cause survival",
+"overall survival",
+"disease-specific survival",
+"competing risks"
+],
+"sampleTopics": [
+"All-cause versus cause-specific survival"
+]
+},
+{
+"concept": "Conditional survival",
+"count": 1,
+"aliases": [
+"conditional survival",
+"conditional probability",
+"survival given survival",
+"time-dependent survival",
+"landmark analysis"
+],
+"sampleTopics": [
+"Conditional survival calculation"
+]
+},
+{
+"concept": "Evidence of screening mortality benefit",
+"count": 1,
+"aliases": [
+"screening trial",
+"mortality benefit",
+"randomised screening",
+"disease-specific mortalit",
+"screening evidence"
+],
+"sampleTopics": [
+"Evidence for screening mortality benefit"
+]
+},
+{
+"concept": "Observed survival and follow-up limits",
+"count": 1,
+"aliases": [
+"observed survival",
+"follow-up limits",
+"registry survival",
+"truncated follow-up",
+"projection vs observed"
+],
+"sampleTopics": [
+"Registry observation-window limits"
+]
+},
+{
+"concept": "Competing risks",
+"count": 1,
+"aliases": [
+"competing risks",
+"competing event",
+"competing mortality",
+"cumulative incidence",
+"death as competing event"
+],
+"sampleTopics": [
+"Competing outcomes for cumulative probability"
+]
+},
+{
+"concept": "PMSMA (fixed-day antenatal care)",
+"count": 1,
+"aliases": [
+"pmsma",
+"pradhan mantri surakshit ",
+"fixed-day antenatal",
+"9th of month",
+"antenatal fixed-day"
+],
+"sampleTopics": [
+"PMSMA fixed-day prenatal service"
+]
+},
+{
+"concept": "Newborn Care Corner (NBCC)",
+"count": 1,
+"aliases": [
+"nbcc",
+"newborn care corner",
+"delivery point newborn",
+"immediate newborn care",
+"newborn corner"
+],
+"sampleTopics": [
+"Recognizing the immediate delivery-point function within NHM newborn care"
+]
+},
+{
+"concept": "Programme policy vs local implementation",
+"count": 1,
+"aliases": [
+"policy vs implementation",
+"launch notice",
+"local rollout",
+"coverage verification",
+"programme evaluation"
+],
+"sampleTopics": [
+"Documented policy versus active local implementation"
+]
+},
+{
+"concept": "Home-Based Newborn Care (HBNC)",
+"count": 1,
+"aliases": [
+"hbnc",
+"home based newborn care",
+"day-one home visit",
+"newborn home visits",
+"legacy newborn visits"
+],
+"sampleTopics": [
+"Legacy day-one newborn visit distinction"
+]
+},
+{
+"concept": "Adolescent Friendly Clinic (AFHC)",
+"count": 1,
+"aliases": [
+"afhc",
+"adolescent friendly clini",
+"adolescent clinic",
+"youth clinic",
+"confidential counselling"
+],
+"sampleTopics": [
+"Adolescent-friendly clinic versus a teacher-led session"
+]
+},
+{
+"concept": "Adolescent peer educators",
+"count": 1,
+"aliases": [
+"peer educator",
+"peer education",
+"peer communication",
+"peer linkage",
+"adolescent peers"
+],
+"sampleTopics": [
+"Peer education scope"
+]
+},
+{
+"concept": "Health and Wellness Ambassadors",
+"count": 1,
+"aliases": [
+"health ambassadors",
+"wellness ambassadors",
+"school health ambassadors",
+"school health and wellnes",
+"hw ambassadors"
+],
+"sampleTopics": [
+"School health ambassadors"
+]
+},
+{
+"concept": "Process vs outcome indicators",
+"count": 1,
+"aliases": [
+"process indicators",
+"outcome indicators",
+"implementation fidelity",
+"programme monitoring",
+"output vs outcome"
+],
+"sampleTopics": [
+"School promotion versus measuring actual health outcomes"
+]
+},
+{
+"concept": "Personal noise dosimetry",
+"count": 1,
+"aliases": [
+"personal dosimeter",
+"noise dosimetry",
+"full-shift exposure",
+"time-weighted average",
+"twa noise"
+],
+"sampleTopics": [
+"Noise dosimetry and task map"
+]
+},
+{
+"concept": "Audiometric baseline (hearing)",
+"count": 1,
+"aliases": [
+"baseline audiogram",
+"audiogram baseline",
+"hearing conservation",
+"audiometry",
+"standard threshold shift"
+],
+"sampleTopics": [
+"Hearing test comparison baseline"
+]
+},
+{
+"concept": "Temporary threshold shift",
+"count": 1,
+"aliases": [
+"tts",
+"temporary threshold shift",
+"noise-induced shift",
+"post-exposure audiogram",
+"threshold shift"
+],
+"sampleTopics": [
+"Temporary threshold shift interpretation"
+]
+},
+{
+"concept": "Monitoring site representativeness",
+"count": 1,
+"aliases": [
+"site representativeness",
+"monitoring station",
+"population exposure",
+"exposure misclassificatio",
+"monitor location"
+],
+"sampleTopics": [
+"Site representativeness versus instrument precision"
+]
+},
+{
+"concept": "Immortal time bias",
+"count": 1,
+"aliases": [
+"immortal time",
+"immortal time bias",
+"time-dependent bias",
+"misclassified person-time",
+"survival bias"
+],
+"sampleTopics": [
+"Immortal time allocation"
+]
+},
+{
+"concept": "Prevalent user bias",
+"count": 1,
+"aliases": [
+"prevalent user",
+"new user design",
+"prevalent user bias",
+"channelling bias",
+"user vs non-user"
+],
+"sampleTopics": [
+"New users versus prevalent users"
+]
+},
+{
+"concept": "Confounding by indication",
+"count": 1,
+"aliases": [
+"confounding by indication",
+"indication bias",
+"channelling",
+"baseline risk confounding",
+"treatment selection"
+],
+"sampleTopics": [
+"Confounding by indication"
+]
+},
+{
+"concept": "Baseline covariate timing",
+"count": 1,
+"aliases": [
+"baseline covariate",
+"pre-exposure measure",
+"baseline severity",
+"covariate timing",
+"adjustment variables"
+],
+"sampleTopics": [
+"Measuring covariates before assignment"
+]
+},
+{
+"concept": "Time-varying confounding",
+"count": 1,
+"aliases": [
+"time-varying confounding",
+"time-varying confounder",
+"g-methods",
+"marginal structural model",
+"treatment-confounder feed"
+],
+"sampleTopics": [
+"Time-varying severity affected by earlier exposure"
+]
+},
+{
+"concept": "Active comparator design",
+"count": 1,
+"aliases": [
+"active comparator",
+"new user active comparato",
+"comparator choice",
+"alternative pathway",
+"treatment comparator"
+],
+"sampleTopics": [
+"Active comparator at treatment entry"
+]
+},
+{
+"concept": "Post-baseline selection bias",
+"count": 1,
+"aliases": [
+"conditioning on response",
+"responder analysis",
+"intermediate outcome",
+"post-enrolment selection",
+"time-dependent selection"
+],
+"sampleTopics": [
+"Eligibility based on postbaseline observations"
+]
+},
+{
+"concept": "Differential outcome ascertainment",
+"count": 1,
+"aliases": [
+"detection bias",
+"ascertainment bias",
+"differential ascertainmen",
+"outcome surveillance",
+"differential surveillance"
+],
+"sampleTopics": [
+"Equally valid outcome extraction"
+]
+},
+{
+"concept": "Negative control outcome",
+"count": 1,
+"aliases": [
+"negative control",
+"negative control outcome",
+"healthy user bias",
+"residual confounding",
+"pre-period outcome"
+],
+"sampleTopics": [
+"Choosing a negative-control outcome"
+]
+},
+{
+"concept": "Diagnostic threshold trade-off",
+"count": 1,
+"aliases": [
+"cut-off value",
+"threshold trade-off",
+"sensitivity specificity t",
+"positivity threshold",
+"test cut-off"
+],
+"sampleTopics": [
+"Sensitivity–specificity threshold movement"
+]
+},
+{
+"concept": "Spectrum bias",
+"count": 1,
+"aliases": [
+"spectrum bias",
+"spectrum effect",
+"case-mix bias",
+"extreme groups",
+"clinical spectrum"
+],
+"sampleTopics": [
+"Spectrum differences in test evaluations"
+]
+},
+{
+"concept": "Incorporation bias",
+"count": 1,
+"aliases": [
+"incorporation bias",
+"review bias",
+"composite reference stand",
+"index test incorporation",
+"circular verification"
+],
+"sampleTopics": [
+"Index result incorporation into reference label"
+]
+},
+{
+"concept": "Blinded interpretation of reference",
+"count": 1,
+"aliases": [
+"blinded reading",
+"reader blinding",
+"unblinded reference",
+"blinding of readers",
+"diagnostic blinding"
+],
+"sampleTopics": [
+"Unblinded interpretation versus incorporation"
+]
+},
+{
+"concept": "Flow and timing in diagnostic studies",
+"count": 1,
+"aliases": [
+"quadas",
+"flow and timing",
+"verification delay",
+"reference timing",
+"diagnostic review domains"
+],
+"sampleTopics": [
+"Delay between index and reference"
+]
+},
+{
+"concept": "Test positivity proportion",
+"count": 1,
+"aliases": [
+"positivity rate",
+"test positivity",
+"screen positive proportio",
+"positive rate",
+"observed positivity"
+],
+"sampleTopics": [
+"Positive rate is not PPV"
+]
+},
+{
+"concept": "Cut-off validation",
+"count": 1,
+"aliases": [
+"cut-off validation",
+"external validation",
+"optimism bias",
+"prespecified threshold",
+"validation sample"
+],
+"sampleTopics": [
+"External validation of a test threshold"
+]
+},
+{
+"concept": "Population balancing equation",
+"count": 1,
+"aliases": [
+"population change",
+"balancing equation",
+"vital events",
+"net migration",
+"closed population"
+],
+"sampleTopics": [
+"Population balancing equation"
+]
+},
+{
+"concept": "Natural increase rate",
+"count": 1,
+"aliases": [
+"natural increase",
+"rni",
+"net migration rate",
+"overall growth",
+"growth rate"
+],
+"sampleTopics": [
+"Natural increase vs total change"
+]
+},
+{
+"concept": "Age-specific fertility rate",
+"count": 1,
+"aliases": [
+"asfr",
+"age-specific fertility",
+"fertility by age",
+"births per 1000 women",
+"age-specific rate"
+],
+"sampleTopics": [
+"Age-specific fertility denominator"
+]
+},
+{
+"concept": "Age pyramid",
+"count": 1,
+"aliases": [
+"population pyramid",
+"age pyramid",
+"age structure",
+"pyramid shape",
+"narrow base"
+],
+"sampleTopics": [
+"Narrowing cohort base versus disability inference"
+]
+},
+{
+"concept": "Demographic dividend",
+"count": 1,
+"aliases": [
+"demographic dividend",
+"demographic window",
+"working age population",
+"demographic opportunity",
+"dependency ratio"
+],
+"sampleTopics": [
+"Demographic opportunity not automatic dividend"
+]
+},
+{
+"concept": "Observed-to-expected ratio",
+"count": 1,
+"aliases": [
+"o/e ratio",
+"observed expected ratio",
+"calibration-in-the-large",
+"predicted events",
+"oe ratio"
+],
+"sampleTopics": [
+"Calibration-in-the-large from O/E"
+]
+},
+{
+"concept": "Calibration slope",
+"count": 1,
+"aliases": [
+"calibration slope",
+"overfitting",
+"shrinkage",
+"calibration plot",
+"recalibration"
+],
+"sampleTopics": [
+"Calibration slope below 1"
+]
+},
+{
+"concept": "Brier score",
+"count": 1,
+"aliases": [
+"brier score",
+"brier",
+"mean squared error",
+"probability score",
+"predictive accuracy"
+],
+"sampleTopics": [
+"Compute Brier score"
+]
+},
+{
+"concept": "External validation (prediction models)",
+"count": 1,
+"aliases": [
+"external validation",
+"validation cohort",
+"model validation",
+"transportability",
+"independent validation"
+],
+"sampleTopics": [
+"External dataset retains fixed model at evaluation"
+]
+},
+{
+"concept": "Data leakage in model validation",
+"count": 1,
+"aliases": [
+"data leakage",
+"leakage",
+"information leakage",
+"apparent validation",
+"hold-out contamination"
+],
+"sampleTopics": [
+"Training and evaluation data leakage"
+]
+},
+{
+"concept": "Subgroup calibration",
+"count": 1,
+"aliases": [
+"subgroup calibration",
+"subgroup performance",
+"calibration by subgroup",
+"pooled calibration",
+"aggregate calibration"
+],
+"sampleTopics": [
+"Validation subgroups versus pooled validity"
+]
+},
+{
+"concept": "Decision curve analysis",
+"count": 1,
+"aliases": [
+"decision curve",
+"net benefit",
+"decision analysis",
+"dca",
+"clinical usefulness"
+],
+"sampleTopics": [
+"Decision threshold and harm-weighted utility"
+]
+},
+{
+"concept": "Health financing functions",
+"count": 1,
+"aliases": [
+"revenue raising",
+"pooling",
+"purchasing",
+"health financing function",
+"provider payment"
+],
+"sampleTopics": [
+"Revenue collection, pooling and purchasing"
+]
+},
+{
+"concept": "Risk pooling and fund fragmentation",
+"count": 1,
+"aliases": [
+"risk pooling",
+"fund fragmentation",
+"pooled funds",
+"fragmented budgets",
+"risk sharing"
+],
+"sampleTopics": [
+"Pooling fragmented budgets"
+]
+},
+{
+"concept": "Capitation payment",
+"count": 1,
+"aliases": [
+"capitation",
+"per capita payment",
+"per enrollee payment",
+"capitation fee",
+"prepaid per head"
+],
+"sampleTopics": [
+"Capitation payment unit"
+]
+},
+{
+"concept": "Case-based payment (DRG)",
+"count": 1,
+"aliases": [
+"case based payment",
+"drg",
+"diagnosis related group",
+"case payment",
+"package rate"
+],
+"sampleTopics": [
+"Case-based hospital payment unit"
+]
+},
+{
+"concept": "Fee-for-service payment",
+"count": 1,
+"aliases": [
+"fee for service",
+"ffs",
+"per service payment",
+"fee per item",
+"unbundled payment"
+],
+"sampleTopics": [
+"Fee-for-service incentive logic"
+]
+},
+{
+"concept": "Global budget (hospital)",
+"count": 1,
+"aliases": [
+"global budget",
+"hospital budget",
+"lump sum payment",
+"prospective budget",
+"budget payment"
+],
+"sampleTopics": [
+"Global budget payment amount"
+]
+},
+{
+"concept": "Strategic purchasing",
+"count": 1,
+"aliases": [
+"strategic purchasing",
+"health purchasing",
+"benefit package",
+"provider contracting",
+"purchaser provider split"
+],
+"sampleTopics": [
+"Purchaser benefit design and supply capacity"
+]
+},
+{
+"concept": "Adverse selection (insurance)",
+"count": 1,
+"aliases": [
+"adverse selection",
+"moral hazard",
+"risk pool",
+"voluntary enrolment",
+"insurance selection bias"
+],
+"sampleTopics": [
+"Voluntary enrollment and adverse selection"
+]
+},
+{
+"concept": "Dietary diversity indicators",
+"count": 1,
+"aliases": [
+"dietary diversity",
+"food group diversity",
+"programme indicator",
+"diet diversification",
+"fortified food"
+],
+"sampleTopics": [
+"Dietary diversification action not single-food proxy"
+]
+},
+{
+"concept": "Ferritin interpretation (inflammation)",
+"count": 1,
+"aliases": [
+"serum ferritin",
+"ferritin cut-off",
+"inflammation marker",
+"ferritin inflammation",
+"ferritin masking"
+],
+"sampleTopics": [
+"Ferritin and inflammation interpretation"
+]
+},
+{
+"concept": "Inflammation-adjusted biomarkers (CRP)",
+"count": 1,
+"aliases": [
+"crp",
+"c-reactive protein",
+"acute phase",
+"retinol and crp",
+"inflammation adjustment"
+],
+"sampleTopics": [
+"CRP and concurrent micronutrient markers"
+]
+},
+{
+"concept": "Anaemia prevalence vs aetiology",
+"count": 1,
+"aliases": [
+"anaemia prevalence",
+"hb survey",
+"anaemia survey",
+"etiologic anaemia",
+"iron deficiency anaemia"
+],
+"sampleTopics": [
+"Anemia prevalence versus iron deficiency anemia"
+]
+},
+{
+"concept": "Clinical importance vs significance",
+"count": 1,
+"aliases": [
+"clinical significance",
+"statistical significance",
+"minimal important diff",
+"clinically important",
+"clinical importance"
+],
+"sampleTopics": [
+"Clinical importance versus statistical significance"
+]
+},
+{
+"concept": "Equivalence and non-inferiority",
+"count": 1,
+"aliases": [
+"equivalence trial",
+"non-inferiority",
+"equivalence margin",
+"ni trial",
+"equivalence test"
+],
+"sampleTopics": [
+"Equivalence requires a margin rather than nonsignificance"
+]
+},
+{
+"concept": "Mental health referral linkage",
+"count": 1,
+"aliases": [
+"referral linkage",
+"referral follow-up",
+"referral loop",
+"shared referral",
+"mh referral"
+],
+"sampleTopics": [
+"Integrating transitions out of isolated services"
+]
+},
+{
+"concept": "Intersectoral action (health)",
+"count": 1,
+"aliases": [
+"intersectoral",
+"intersectoral action",
+"health in all policies",
+"multisectoral action",
+"whole-of-government"
+],
+"sampleTopics": [
+"Mental health financing not the only determinant"
+]
+},
+{
+"concept": "mhGAP Action Programme",
+"count": 1,
+"aliases": [
+"mhgap",
+"mhgap guideline",
+"mental health gap",
+"non-specialist mh",
+"who mhgap"
+],
+"sampleTopics": [
+"mhGAP intended audience"
+]
+},
+{
+"concept": "Mental health treatment gap",
+"count": 1,
+"aliases": [
+"treatment gap",
+"unmet need mental",
+"service gap",
+"need vs use",
+"mh coverage gap"
+],
+"sampleTopics": [
+"Who needs care versus who receives it"
+]
+},
+{
+"concept": "Rapid needs assessment",
+"count": 1,
+"aliases": [
+"rapid assessment",
+"needs assessment",
+"rapid needs survey",
+"disaster needs",
+"needs estimate"
+],
+"sampleTopics": [
+"Rapid needs assessment versus reported attendance"
+]
+},
+{
+"concept": "Public warning systems",
+"count": 1,
+"aliases": [
+"warning dissemination",
+"emergency alerts",
+"public warnings",
+"alert communication",
+"warning message"
+],
+"sampleTopics": [
+"Early warning communicability"
+]
+},
+{
+"concept": "Preparedness exercises (drills)",
+"count": 1,
+"aliases": [
+"tabletop exercise",
+"drills",
+"preparedness drill",
+"mock drill",
+"readiness exercise"
+],
+"sampleTopics": [
+"Preparedness exercises detect gaps"
+]
+},
+{
+"concept": "Emergency after-action review",
+"count": 1,
+"aliases": [
+"after action review",
+"aar",
+"lessons learned",
+"post-event review",
+"debrief"
+],
+"sampleTopics": [
+"Emergency after-action review"
+]
+},
+{
+"concept": "Jan Arogya Samiti (JAS)",
+"count": 1,
+"aliases": [
+"jas",
+"jas-shc",
+"jan arogya samiti",
+"jas fund",
+"untied fund"
+],
+"sampleTopics": [
+"JAS-SHC untied fund accountability"
+]
+},
+{
+"concept": "Social gradient in health",
+"count": 1,
+"aliases": [
+"social gradient",
+"deprivation gradient",
+"graded association",
+"socioeconomic gradient",
+"gradient"
+],
+"sampleTopics": [
+"Meaning of a social gradient"
+]
+},
+{
+"concept": "Health equity vs inequality",
+"count": 1,
+"aliases": [
+"health equity",
+"inequity",
+"equity vs equality",
+"avoidable inequality",
+"inequity definition"
+],
+"sampleTopics": [
+"Health equity versus descriptive inequality"
+]
+},
+{
+"concept": "Proportionate universalism",
+"count": 1,
+"aliases": [
+"proportionate universalis",
+"targeted universalism",
+"universal provision",
+"universal eligibility",
+"equity scale"
+],
+"sampleTopics": [
+"Scope of intervention across the social gradient"
+]
+},
+{
+"concept": "Social determinants of health",
+"count": 1,
+"aliases": [
+"social determinants",
+"upstream determinants",
+"determinants of health",
+"housing and health",
+"social determinant"
+],
+"sampleTopics": [
+"Upstream determinants versus individual behavior"
+]
+},
+{
+"concept": "Language interpreter services",
+"count": 1,
+"aliases": [
+"interpreter",
+"language barrier",
+"qualified interpreter",
+"language support",
+"translation"
+],
+"sampleTopics": [
+"Qualified language support and comprehension"
+]
+},
+{
+"concept": "Global Adult Tobacco Survey (GATS)",
+"count": 1,
+"aliases": [
+"gats",
+"global adult tobacco",
+"adult tobacco survey",
+"adult tobacco prevalence",
+"gats survey"
+],
+"sampleTopics": [
+"Adult versus youth survey result labels"
+]
+},
+{
+"concept": "Informed choice (family planning)",
+"count": 1,
+"aliases": [
+"informed choice",
+"counselling quality",
+"voluntary family planning",
+"fp counselling",
+"informed contraception"
+],
+"sampleTopics": [
+"Measuring informed and voluntary contraceptive counseling"
+]
+},
+{
+"concept": "Contraceptive method mix",
+"count": 1,
+"aliases": [
+"method mix",
+"method choice",
+"contraceptive mix",
+"method availability",
+"supply constraints"
+],
+"sampleTopics": [
+"Availability versus actual choice"
+]
+},
+{
+"concept": "Contraceptive discontinuation",
+"count": 1,
+"aliases": [
+"discontinuation",
+"method switching",
+"continuation rate",
+"method discontinuation",
+"switching"
+],
+"sampleTopics": [
+"Discontinuation versus method switching"
+]
+},
+{
+"concept": "One Health surveillance",
+"count": 1,
+"aliases": [
+"one health",
+"animal health linkage",
+"zoonoses",
+"multisector surveillance",
+"human animal environment"
+],
+"sampleTopics": [
+"One Health surveillance information linkage"
+]
+},
+{
+"concept": "Safe System approach (road)",
+"count": 1,
+"aliases": [
+"safe system",
+"vision zero",
+"road safety",
+"human error design",
+"road injury design"
+],
+"sampleTopics": [
+"Safe System and human error"
+]
+},
+{
+"concept": "Linked injury surveillance data",
+"count": 1,
+"aliases": [
+"police hospital linkage",
+"record linkage",
+"deduplication",
+"linked registry",
+"injury registry"
+],
+"sampleTopics": [
+"Multiple-source injury surveillance"
+]
+},
+{
+"concept": "Vulnerable road users (VRU)",
+"count": 1,
+"aliases": [
+"vru",
+"pedestrians",
+"cyclists",
+"vulnerable road user",
+"non-occupant injury"
+],
+"sampleTopics": [
+"Vulnerable road users and design"
+]
+},
+{
+"concept": "Time-to-care indicator (road)",
+"count": 1,
+"aliases": [
+"time to care",
+"response time",
+"golden hour",
+"time from notification",
+"emergency response time"
+],
+"sampleTopics": [
+"Time-to-care as pathway indicator"
+]
+},
+{
+"concept": "Eye donation and keratoplasty",
+"count": 1,
+"aliases": [
+"eye donation",
+"eye bank",
+"corneal transplant",
+"keratoplasty",
+"corneal graft"
+],
+"sampleTopics": [
+"Corneal eye donation and domain"
+]
+},
+{
+"concept": "Cluster- vs individual-weighted effect",
+"count": 1,
+"aliases": [
+"cluster weighting",
+"equal weight clinics",
+"participant weighted",
+"average treatment effect",
+"clinic weighting"
+],
+"sampleTopics": [
+"Cluster- versus participant-average contrast"
+]
+},
+{
+"concept": "Indeterminate (uninterpretable) tests",
+"count": 1,
+"aliases": [
+"uninterpretable",
+"indeterminate test",
+"inconclusive test",
+"invalid test result",
+"test failure"
+],
+"sampleTopics": [
+"Unevaluable test-result frequency"
+]
+},
+{
+"concept": "Shared control group (multi-arm)",
+"count": 1,
+"aliases": [
+"shared control",
+"multi-arm trial",
+"multiarm",
+"double counting",
+"control counted twice"
+],
+"sampleTopics": [
+"Shared comparator in pairwise meta-analysis"
+]
+},
+{
+"concept": "Systematic review search reporting",
+"count": 1,
+"aliases": [
+"search strategy",
+"search reporting",
+"prisma-s",
+"search limits",
+"database search"
+],
+"sampleTopics": [
+"Publication limits versus eligibility criteria"
+]
+},
+{
+"concept": "Independent duplicate extraction",
+"count": 1,
+"aliases": [
+"dual extraction",
+"double data extraction",
+"blinded extraction",
+"independent extraction",
+"extraction reconciliation"
+],
+"sampleTopics": [
+"Independent duplicate extraction"
+]
+},
+{
+"concept": "Futility stopping (interim analysis)",
+"count": 1,
+"aliases": [
+"futility",
+"interim analysis",
+"stopping rules",
+"early stopping",
+"dsmb"
+],
+"sampleTopics": [
+"Stopping for futility"
+]
+},
+{
+"concept": "Adverse event proportions",
+"count": 1,
+"aliases": [
+"adverse events",
+"ae rate",
+"ae denominator",
+"episodes vs participants",
+"adverse event"
+],
+"sampleTopics": [
+"Denominator for observed harms"
+]
+},
+{
+"concept": "GRADE certainty of evidence",
+"count": 1,
+"aliases": [
+"grade",
+"certainty of evidence",
+"quality of evidence",
+"summary of findings",
+"evidence rating"
+],
+"sampleTopics": [
+"Certainty rated per outcome"
+]
+},
+{
+"concept": "Kayakalp (sanitation assessment)",
+"count": 1,
+"aliases": [
+"kayakalp",
+"sanitation assessment",
+"hygiene promotion",
+"nhm facility",
+"waste management"
+],
+"sampleTopics": [
+"Kayakalp and environmental quality"
+]
+},
+{
+"concept": "MusQan (paediatric quality)",
+"count": 1,
+"aliases": [
+"musqan",
+"paediatric quality",
+"neonatal quality",
+"child-friendly quality",
+"pediatric quality"
+],
+"sampleTopics": [
+"MusQan priority public services"
+]
+},
+{
+"concept": "Mera Aspataal (patient feedback)",
+"count": 1,
+"aliases": [
+"mera aspataal",
+"patient feedback",
+"patient experience",
+"patient satisfaction",
+"nhm feedback"
+],
+"sampleTopics": [
+"Patient feedback is not clinical compliance"
+]
+},
+{
+"concept": "Run chart",
+"count": 1,
+"aliases": [
+"run chart",
+"time series",
+"shift detection",
+"annotated chart",
+"trend chart"
+],
+"sampleTopics": [
+"Visualizing temporal patterns"
+]
+},
+{
+"concept": "Hand-arm and whole-body vibration",
+"count": 1,
+"aliases": [
+"hand arm vibration",
+"whole body vibration",
+"hav",
+"wbv",
+"vibration exposure"
+],
+"sampleTopics": [
+"Local versus whole-body vibration"
+]
+},
+{
+"concept": "Heat acclimatization",
+"count": 1,
+"aliases": [
+"acclimatisation",
+"heat acclimation",
+"heat adaptation",
+"heat stress",
+"acclimatization"
+],
+"sampleTopics": [
+"Acclimatization after interruption"
+]
+},
+{
+"concept": "Time-weighted average (TWA)",
+"count": 1,
+"aliases": [
+"twa",
+"time weighted average",
+"8-hour average",
+"exposure average",
+"time weighted"
+],
+"sampleTopics": [
+"Time-weighted air concentration"
+]
+},
+{
+"concept": "Biological monitoring (exposure)",
+"count": 1,
+"aliases": [
+"biomonitoring",
+"biomarker",
+"internal dose",
+"internal exposure",
+"biological monitoring"
+],
+"sampleTopics": [
+"Internal exposure marker versus external air reading"
+]
+},
+{
+"concept": "Peak and short-term exposure",
+"count": 1,
+"aliases": [
+"stel",
+"peak exposure",
+"excursions",
+"short-term exposure",
+"ceiling limit"
+],
+"sampleTopics": [
+"Averages can conceal transient peaks"
+]
+},
+{
+"concept": "Occupational injury rate (NIOSH)",
+"count": 1,
+"aliases": [
+"injury rate",
+"per 200000 hours",
+"niosh injury rate",
+"recordable injury",
+"work-hour rate"
+],
+"sampleTopics": [
+"Hours-normalized occupational injury rate"
+]
+},
+{
+"concept": "Occupational disease causation (ILO)",
+"count": 1,
+"aliases": [
+"ilo occupational disease",
+"work-related causation",
+"occupational causation",
+"exposure history",
+"occupational attribution"
+],
+"sampleTopics": [
+"Occupational disease recognition evidence"
+]
+},
+{
+"concept": "National List of Essential Medicines",
+"count": 1,
+"aliases": [
+"nlem",
+"nlem 2022",
+"india essential medicines",
+"nlem india",
+"indian essential medicine"
+],
+"sampleTopics": [
+"National list versus international model list"
+]
+},
+{
+"concept": "Drug quantification (forecasting)",
+"count": 1,
+"aliases": [
+"morbidity method",
+"quantification",
+"forecasting drugs",
+"morbidity forecast",
+"procurement forecast"
+],
+"sampleTopics": [
+"Morbidity-based procurement forecast"
+]
+},
+{
+"concept": "Average monthly consumption (AMC)",
+"count": 1,
+"aliases": [
+"amc",
+"average consumption",
+"monthly consumption",
+"stock-out adjustment",
+"consumption method"
+],
+"sampleTopics": [
+"Consumption adjusted for time out of stock"
+]
+},
+{
+"concept": "Stock cover (months of stock)",
+"count": 1,
+"aliases": [
+"stock cover",
+"months of stock",
+"nominal cover",
+"stock level",
+"stock cover months"
+],
+"sampleTopics": [
+"Stock cover projection"
+]
+},
+{
+"concept": "Procurement quantity calculation",
+"count": 1,
+"aliases": [
+"procurement quantity",
+"order quantity",
+"net procurement",
+"quantity to order",
+"buffer stock"
+],
+"sampleTopics": [
+"Net procurement after confirmed stock and pipeline"
+]
+},
+{
+"concept": "Pandemic emergency (IHR amendment)",
+"count": 1,
+"aliases": [
+"pandemic emergency",
+"ihr amendment",
+"ihr 2024",
+"pheic",
+"pandemic alert"
+],
+"sampleTopics": [
+"Pandemic emergency relationship to PHEIC"
+]
+},
+{
+"concept": "WHO Pandemic Agreement",
+"count": 1,
+"aliases": [
+"pandemic agreement",
+"who pandemic treaty",
+"pandemic accord",
+"who pandemic",
+"article 22"
+],
+"sampleTopics": [
+"WHO Pandemic Agreement and national policy authority"
+]
+},
+{
+"concept": "UNICEF",
+"count": 1,
+"aliases": [
+"unicef",
+"united nations children",
+"unicef supply",
+"child health agency",
+"unicef immunisation"
+],
+"sampleTopics": [
+"UNICEF child-health supply function"
+]
+},
+{
+"concept": "ILO tripartite structure",
+"count": 1,
+"aliases": [
+"tripartite",
+"ilo tripartite",
+"ilo",
+"tripartism",
+"governments employers wor"
+],
+"sampleTopics": [
+"ILO tripartite participation"
+]
+},
+{
+"concept": "ILO Conventions and Recommendations",
+"count": 1,
+"aliases": [
+"ilo convention",
+"ilo recommendation",
+"ratification",
+"convention vs recommendat",
+"ilo instruments"
+],
+"sampleTopics": [
+"Convention compared with Recommendation"
+]
+},
+{
+"concept": "IHR core capacities",
+"count": 1,
+"aliases": [
+"ihr capacities",
+"core capacities",
+"ihr core capacity",
+"national capacity",
+"capacity building"
+],
+"sampleTopics": [
+"WHO support versus Member State action"
+]
+},
+{
+"concept": "Waste minimisation (health care)",
+"count": 1,
+"aliases": [
+"waste minimisation",
+"waste reduction",
+"waste prevention",
+"source reduction",
+"hcw waste reduction"
+],
+"sampleTopics": [
+"Reducing unnecessary waste without mixing streams"
+]
+},
+{
+"concept": "Hazardous vs nonhazardous waste",
+"count": 1,
+"aliases": [
+"hazardous waste",
+"non-hazardous waste",
+"general waste",
+"hcw classification",
+"hazard categories"
+],
+"sampleTopics": [
+"Hazardous and nonhazardous health-care waste"
+]
+},
+{
+"concept": "Cooked vs raw food composition",
+"count": 1,
+"aliases": [
+"cooked weight",
+"raw food value",
+"yield factor",
+"recipe conversion",
+"food composition table"
+],
+"sampleTopics": [
+"Cooked mass versus raw food-composition values"
+]
+},
+{
+"concept": "NIN balanced diet",
+"count": 1,
+"aliases": [
+"balanced diet",
+"nin diet",
+"food groups",
+"dietary variety",
+"nin food groups"
+],
+"sampleTopics": [
+"Variation in protein source across a modeled day"
+]
+},
+{
+"concept": "Medical board (ESI disablement)",
+"count": 1,
+"aliases": [
+"medical board",
+"disablement assessment",
+"permanent disablement",
+"earning capacity",
+"esi medical board"
+],
+"sampleTopics": [
+"Permanent disablement earning-capacity determination"
+]
+},
+{
+"concept": "Employees' Insurance Court",
+"count": 1,
+"aliases": [
+"employees insurance court",
+"esi court",
+"insurance court",
+"esi appeals",
+"esi dispute forum"
+],
+"sampleTopics": [
+"Dispute forum under the ESI chapter"
+]
+},
+{
+"concept": "ESI coverage (First Schedule)",
+"count": 1,
+"aliases": [
+"esi coverage",
+"ten employees",
+"first schedule",
+"hazardous occupation",
+"esi applicability"
+],
+"sampleTopics": [
+"Hazardous notified establishment coverage exception"
+]
+},
+{
+"concept": "National Crisis Management Committee",
+"count": 1,
+"aliases": [
+"ncmc",
+"crisis management committ",
+"cabinet secretary committ",
+"section 8a",
+"national crisis committee"
+],
+"sampleTopics": [
+"National nodal handling of major crises"
+]
+},
+{
+"concept": "High Level Committee (DM Act)",
+"count": 1,
+"aliases": [
+"high level committee",
+"hlc",
+"section 8b",
+"financial assistance",
+"disaster financing"
+],
+"sampleTopics": [
+"Disaster financing versus incident coordination"
+]
+},
+{
+"concept": "SACHET national alert portal",
+"count": 1,
+"aliases": [
+"sachet",
+"sachet portal",
+"ndma alert",
+"cap alerts",
+"disaster alert portal"
+],
+"sampleTopics": [
+"Authorized disaster warning channel"
+]
+},
+{
+"concept": "Aapda Mitra volunteers",
+"count": 1,
+"aliases": [
+"aapda mitra",
+"community volunteers",
+"ndma volunteers",
+"disaster volunteers",
+"aapda mitra scheme"
+],
+"sampleTopics": [
+"Community volunteer readiness programme"
+]
+},
+{
+"concept": "Consumer Price Index (CPI-IW)",
+"count": 1,
+"aliases": [
+"cpi-iw",
+"cpi",
+"cpi linking",
+"consumer price index",
+"labour bureau cpi"
+],
+"sampleTopics": [
+"CPI linkage to older price-index base"
+]
+},
+{
+"concept": "Health facility resilience",
+"count": 1,
+"aliases": [
+"facility resilience",
+"service continuity",
+"climate resilient health",
+"hospital resilience",
+"safe hospitals"
+],
+"sampleTopics": [
+"Facility resilience and service continuity"
+]
+},
+{
+"concept": "Home injury prevention",
+"count": 1,
+"aliases": [
+"home injury",
+"falls prevention",
+"housing injury",
+"home safety",
+"injury prevention"
+],
+"sampleTopics": [
+"Housing injury prevention beyond occupant education"
+]
+},
+{
+"concept": "Housing accessibility",
+"count": 1,
+"aliases": [
+"accessible housing",
+"step-free access",
+"accessibility",
+"universal design",
+"route continuity"
+],
+"sampleTopics": [
+"Accessibility preserved through the entire home route"
+]
+},
+{
+"concept": "Indoor thermal exposure",
+"count": 1,
+"aliases": [
+"indoor temperature",
+"indoor heat",
+"thermal exposure",
+"dwelling temperature",
+"housing insulation"
+],
+"sampleTopics": [
+"Indoor temperature not inferred directly from outdoor monitor"
+]
+},
+{
+"concept": "Health record exchange (FHIR)",
+"count": 1,
+"aliases": [
+"fhir",
+"fhir r4",
+"fhir bundle",
+"health information exchan",
+"ndhm fhir"
+],
+"sampleTopics": [
+"ABDM shared record exchange format"
+]
+},
+{
+"concept": "Health Facility Registry (HFR)",
+"count": 1,
+"aliases": [
+"hfr",
+"health facility registry",
+"facility directory",
+"abdm registry",
+"facility registry"
+],
+"sampleTopics": [
+"Facility registry versus individual professional record"
+]
+},
+{
+"concept": "Personal health records (PHR)",
+"count": 1,
+"aliases": [
+"phr",
+"phr app",
+"personal health record",
+"health locker",
+"phr consent"
+],
+"sampleTopics": [
+"PHR app longitudinal view across authorized records"
+]
+},
+{
+"concept": "Unified Health Interface (UHI)",
+"count": 1,
+"aliases": [
+"uhi",
+"unified health interface",
+"abdm uhi",
+"provider discovery",
+"service discovery"
+],
+"sampleTopics": [
+"UHI service discovery versus longitudinal records"
+]
+},
+{
+"concept": "Swasth Bharat platform",
+"count": 1,
+"aliases": [
+"swasth bharat",
+"swasth",
+"mohfw platform",
+"programme portals",
+"single entry"
+],
+"sampleTopics": [
+"Swasth Bharat platform purpose"
+]
+},
+{
+"concept": "Coded lab results",
+"count": 1,
+"aliases": [
+"coded lab results",
+"structured lab data",
+"lab interoperability",
+"test units",
+"lab report data"
+],
+"sampleTopics": [
+"Structured lab fields versus a readable PDF"
+]
+},
+{
+"concept": "Resource-constrained scheduling",
+"count": 1,
+"aliases": [
+"resource leveling",
+"resource constraint",
+"capacity conflict",
+"resource scheduling",
+"instructor capacity"
+],
+"sampleTopics": [
+"Resource-constrained schedule versus logic-only network"
+]
+},
+{
+"concept": "Gantt chart",
+"count": 1,
+"aliases": [
+"gantt",
+"gantt chart",
+"bar chart schedule",
+"project timeline",
+"dependency lines"
+],
+"sampleTopics": [
+"Gantt display versus dependency proof"
+]
+},
+{
+"concept": "Baseline data (pre-post)",
+"count": 1,
+"aliases": [
+"baseline",
+"baseline data",
+"pre-post comparison",
+"pre programme data",
+"before after"
+],
+"sampleTopics": [
+"Baseline before change interpretation"
+]
+},
+{
+"concept": "Implementation plan (action plan)",
+"count": 1,
+"aliases": [
+"action plan",
+"implementation plan",
+"responsibility",
+"monitoring arrangements",
+"multisectoral plan"
+],
+"sampleTopics": [
+"Responsibility in implementation plan"
+]
+},
+{
+"concept": "Adaptive programme planning",
+"count": 1,
+"aliases": [
+"adaptive planning",
+"programme review",
+"equity in coverage",
+"access evidence",
+"review driven"
+],
+"sampleTopics": [
+"Review-driven adaptation versus abandoning the goal"
+]
+},
+{
+"concept": "Natural history of disease",
+"count": 1,
+"aliases": [
+"natural history",
+"natural course",
+"untreated progression",
+"disease course",
+"progression without treat"
+],
+"sampleTopics": [
+"Natural history observed apart from a clinical intervention"
+]
+},
+{
+"concept": "Diagnostic delay",
+"count": 1,
+"aliases": [
+"diagnostic delay",
+"symptom to diagnosis",
+"patient delay",
+"health system delay",
+"time to diagnosis"
+],
+"sampleTopics": [
+"Biologic onset, symptom onset and diagnosis as separate milestones"
+]
+},
+{
+"concept": "Community diagnosis",
+"count": 1,
+"aliases": [
+"community diagnosis",
+"need assessment",
+"community needs",
+"population need",
+"community health needs"
+],
+"sampleTopics": [
+"Community diagnosis beyond service volume"
+]
+},
+{
+"concept": "Two-way risk communication",
+"count": 1,
+"aliases": [
+"two-way communication",
+"feedback loop",
+"risk communication",
+"community feedback",
+"communication feedback"
+],
+"sampleTopics": [
+"Feedback loop versus one-direction broadcasting"
+]
+},
+{
+"concept": "Social listening (health)",
+"count": 1,
+"aliases": [
+"social listening",
+"social media monitoring",
+"infodemic",
+"public messages",
+"non-representative sample"
+],
+"sampleTopics": [
+"Social listening does not estimate population prevalence by itself"
+]
+},
+{
+"concept": "Co-design (community engagement)",
+"count": 1,
+"aliases": [
+"co-design",
+"community participation",
+"community engagement",
+"participatory design",
+"audience involvement"
+],
+"sampleTopics": [
+"Co-design rather than late consultation"
+]
+},
+{
+"concept": "Elimination as PHP (WHO validation)",
+"count": 1,
+"aliases": [
+"validation",
+"php",
+"elimination as php",
+"who validation",
+"ntd elimination"
+],
+"sampleTopics": [
+"Validation of elimination as a public health problem"
+]
+},
+{
+"concept": "Yaws (eradication milestones)",
+"count": 1,
+"aliases": [
+"yaws",
+"yaws-free",
+"yaws eradication",
+"frambesia",
+"yaws milestone"
+],
+"sampleTopics": [
+"Separate domestic yaws announcement from WHO recognition"
+]
+},
+{
+"concept": "Guinea worm (dracunculiasis)",
+"count": 1,
+"aliases": [
+"guinea worm",
+"dracunculiasis",
+"dracunculus",
+"guinea worm eradication",
+"gw surveillance"
+],
+"sampleTopics": [
+"Guinea worm milestone and continued surveillance"
+]
+},
+{
+"concept": "Surveillance completeness",
+"count": 1,
+"aliases": [
+"surveillance completeness",
+"zero reports",
+"reporting completeness",
+"absence of disease",
+"passive surveillance"
+],
+"sampleTopics": [
+"Zero reports versus verified absence"
+]
+},
+{
+"concept": "Background rate (expected events)",
+"count": 1,
+"aliases": [
+"background rate",
+"expected events",
+"coincidental events",
+"background incidence",
+"expected rate"
+],
+"sampleTopics": [
+"Use background rates to estimate coincidental events"
+]
+},
+{
+"concept": "Passive AEFI reporting",
+"count": 1,
+"aliases": [
+"passive surveillance",
+"reporting ratio",
+"underreporting",
+"crude reporting rate",
+"notifications"
+],
+"sampleTopics": [
+"Passive reports are not a complete incidence numerator"
+]
+},
+{
+"concept": "Zero-dose children (IA2030)",
+"count": 1,
+"aliases": [
+"zero-dose",
+"zero dose",
+"ia2030",
+"dtp zero dose",
+"immunisation agenda 2030"
+],
+"sampleTopics": [
+"Zero-dose indicator has an operational proxy"
+]
+},
+{
+"concept": "Reporting guidelines",
+"count": 1,
+"aliases": [
+"coreq",
+"consort",
+"prisma",
+"stard"
+],
+"sampleTopics": [
+"COREQ and study design fit"
+]
+},
+{
+"concept": "PMMVY maternity benefit",
+"count": 1,
+"aliases": [
+"pmmvy",
+"matru vandana",
+"maternity cash"
+],
+"sampleTopics": [
+"PMMVY as a separate conditional benefit mechanism"
+]
+},
+{
+"concept": "Digital health platforms (ABDM)",
+"count": 1,
+"aliases": [
+"e-raktkosh",
+"blood bank portal",
+"abdm"
+],
+"sampleTopics": [
+"Digital blood-stock listing versus clinical suitability"
+]
+}
+],
+"existing": [
+"COM-abc-ved-analysis | ABC-VED analysis",
+"COM-anova-one-way-and-repeated | ANOVA (one-way and repeated)",
+"COM-asha-worker | ASHA worker",
+"COM-adult-vaccination-schedule | Adult vaccination schedule",
+"COM-aedes-aegypti | Aedes aegypti",
+"COM-air-pollution-indicators | Air pollution indicators",
+"COM-annual-parasite-incidence-api | Annual parasite incidence (API)",
+"COM-attributable-risk-ar-and-par | Attributable risk (AR and PAR)",
+"COM-ayushman-bharat-pm-jay | Ayushman Bharat PM-JAY",
+"COM-bcg-vaccine | BCG vaccine",
+"COM-bagassosis | Bagassosis",
+"COM-berkson-bias | Berkson bias",
+"COM-biochemical-oxygen-demand-bod | Biochemical oxygen demand (BOD)",
+"COM-biomedical-waste-segregation-bmw | Biomedical waste segregation (BMW)",
+"COM-blinding-in-clinical-trials | Blinding in clinical trials",
+"COM-blindness-npcbvi | Blindness (NPCBVI)",
+"COM-blindness-definition | Blindness definition (NPCB&VI)",
+"COM-box-and-whisker-plot | Box-and-whisker plot",
+"COM-bradford-hill-criteria | Bradford Hill criteria",
+"COM-byssinosis-monday-fever | Byssinosis (Monday fever)",
+"COM-case-fatality-rate-cfr | Case fatality rate (CFR)",
+"COM-case-control-study | Case-control study",
+"COM-case-crossover-study | Case-crossover study",
+"COM-cataract | Cataract",
+"COM-catheter-associated-uti-cauti | Catheter-associated UTI (CAUTI)",
+"COM-chi-square-and-fisher-exact-tests | Chi-square and Fisher exact tests",
+"COM-clinical-trial-phases | Clinical trial phases",
+"COM-cluster-sampling-who-30x7 | Cluster sampling (WHO 30x7)",
+"COM-coefficient-of-variation-cv | Coefficient of variation (CV)",
+"COM-cohen-kappa-inter-rater-agreement | Cohen kappa (inter-rater agreement)",
+"COM-confidence-interval-ci | Confidence interval (CI)",
+"COM-confounding | Confounding",
+"COM-couple-protection-rate-cpr | Couple protection rate (CPR)",
+"COM-critical-path-method-cpm | Critical path method (CPM)",
+"COM-crossover-randomised-trial | Crossover randomised trial",
+"COM-daly-disability-adjusted-life-year | DALY (disability-adjusted life year)",
+"COM-demographic-transition-theory | Demographic transition theory",
+"COM-dependency-ratio | Dependency ratio",
+"COM-drinking-water-quality-and-purification | Drinking water quality and purification",
+"COM-esi-sickness-benefit | ESI sickness benefit",
+"COM-ecological-fallacy | Ecological fallacy",
+"COM-effect-modification | Effect modification",
+"COM-ergonomics | Ergonomics",
+"COM-exclusive-breastfeeding | Exclusive breastfeeding",
+"COM-factories-act-1948 | Factories Act 1948",
+"COM-first-referral-unit-fru | First referral unit (FRU)",
+"COM-fluorosis-fluoride-excess | Fluorosis (fluoride excess)",
+"COM-funnel-plot-and-publication-bias | Funnel plot and publication bias",
+"COM-gobi-fff-unicef | GOBI-FFF (UNICEF)",
+"COM-group-discussion-health-education | Group discussion (health education)",
+"COM-hiv-aids-programme-nacp | HIV/AIDS programme (NACP)",
+"COM-hpv-vaccine | HPV vaccine (nonavalent)",
+"COM-hand-hygiene | Hand hygiene",
+"COM-health-economic-evaluation-cua | Health economic evaluation (CUA)",
+"COM-healthy-worker-effect | Healthy worker effect",
+"COM-hepatitis-b-hbv | Hepatitis B (HBV)",
+"COM-herd-immunity | Herd immunity",
+"COM-heterogeneity-i-in-meta-analysis | Heterogeneity (I²) in meta-analysis",
+"COM-hib-chemoprophylaxis | Hib chemoprophylaxis",
+"COM-histogram | Histogram",
+"COM-human-development-index-hdi | Human Development Index (HDI)",
+"COM-icds-supplementary-nutrition | ICDS supplementary nutrition",
+"COM-icmr-nin-rda-2020 | ICMR-NIN RDA (2020)",
+"COM-iceberg-phenomenon | Iceberg phenomenon",
+"COM-indian-health-committees | Indian health committees",
+"COM-infant-mortality-rate-imr | Infant mortality rate (IMR)",
+"COM-intention-to-treat-analysis | Intention-to-treat analysis",
+"COM-iodised-salt-niddcp | Iodised salt (NIDDCP)",
+"COM-iron-folic-acid-ifa-prophylaxis | Iron-folic acid (IFA) prophylaxis",
+"COM-jssk-free-maternal-services | JSSK (free maternal services)",
+"COM-japanese-encephalitis-je | Japanese encephalitis (JE)",
+"COM-kaplan-meier-survival-analysis | Kaplan-Meier survival analysis",
+"COM-kuppuswamy-scale-ses | Kuppuswamy scale (SES)",
+"COM-larval-control-mosquito | Larval control (mosquito)",
+"COM-lead-time-and-length-time-bias | Lead-time and length-time bias",
+"COM-legionnaires-disease | Legionnaires' disease",
+"COM-leptospirosis-prophylaxis | Leptospirosis prophylaxis",
+"COM-levels-of-prevention | Levels of prevention",
+"COM-likelihood-ratios | Likelihood ratios",
+"COM-live-vaccine-contraindications | Live vaccine contraindications",
+"COM-logistic-regression | Logistic regression",
+"COM-lymphatic-filariasis-lf | Lymphatic filariasis (LF)",
+"COM-mann-whitney-u-test | Mann-Whitney U test",
+"COM-maternal-mortality-ratio-mmr | Maternal mortality ratio (MMR)",
+"COM-mcnemar-test | McNemar test",
+"COM-measurement-scales | Measurement scales",
+"COM-measures-of-central-tendency | Measures of central tendency",
+"COM-meningococcal-disease | Meningococcal disease",
+"COM-np-ncd-screening | NP-NCD screening",
+"COM-national-immunisation-schedule-nis | National immunisation schedule (NIS)",
+"COM-net-reproduction-rate-nrr | Net reproduction rate (NRR)",
+"COM-neurolathyrism-lathyrus-sativus | Neurolathyrism (Lathyrus sativus)",
+"COM-neyman-bias | Neyman bias",
+"COM-noise-exposure-limit | Noise exposure limit",
+"COM-normal-distribution | Normal distribution",
+"COM-number-needed-to-treat-nnt | Number needed to treat (NNT)",
+"COM-occupational-needlestick-exposure | Occupational needlestick exposure",
+"COM-odds-ratio | Odds ratio",
+"COM-open-vial-policy-ovp | Open vial policy (OVP)",
+"COM-outbreak-investigation | Outbreak investigation",
+"COM-overcrowding-housing | Overcrowding (housing)",
+"COM-p-value | P-value",
+"COM-pm-poshan-mid-day-meal | PM POSHAN (mid-day meal)",
+"COM-pearl-index | Pearl index",
+"COM-pentavalent-vaccine | Pentavalent vaccine",
+"COM-perinatal-mortality-rate-pmr | Perinatal mortality rate (PMR)",
+"COM-pneumococcal-vaccines | Pneumococcal vaccines",
+"COM-poliomyelitis | Poliomyelitis",
+"COM-population-doubling-time | Population doubling time",
+"COM-positive-predictive-value-ppv | Positive predictive value (PPV)",
+"COM-prevalence-and-incidence | Prevalence and incidence",
+"COM-primary-health-care-alma-ata | Primary health care (Alma-Ata)",
+"COM-primary-health-centre-phc | Primary health centre (PHC)",
+"COM-protein-quality-and-complementation | Protein quality and complementation",
+"COM-protein-energy-malnutrition-pem | Protein-energy malnutrition (PEM)",
+"COM-quarantine-and-isolation | Quarantine and isolation",
+"COM-rbsk-4-ds | RBSK (4 Ds)",
+"COM-roc-curve | ROC curve",
+"COM-rabies | Rabies",
+"COM-randomisation-rct | Randomisation (RCT)",
+"COM-recall-bias | Recall bias",
+"COM-relative-risk-rr | Relative risk (RR)",
+"COM-reliability-vs-validity | Reliability vs validity",
+"COM-respirable-dust-particles | Respirable dust particles",
+"COM-rotavirus-vaccine | Rotavirus vaccine",
+"COM-rubella | Rubella",
+"COM-safe-strategy | SAFE strategy (trachoma)",
+"COM-sample-registration-system-srs | Sample Registration System (SRS)",
+"COM-screening-criteria-wilson-jungner | Screening criteria (Wilson-Jungner)",
+"COM-secondary-attack-rate | Secondary attack rate",
+"COM-sentinel-surveillance-and-idsp | Sentinel surveillance and IDSP",
+"COM-serial-interval | Serial interval",
+"COM-serial-vs-parallel-testing | Serial vs parallel testing",
+"COM-sex-ratio | Sex ratio",
+"COM-silicosis | Silicosis",
+"COM-smallpox-eradication | Smallpox eradication",
+"COM-spearman-rank-correlation | Spearman rank correlation",
+"COM-standard-error-of-the-mean-sem | Standard error of the mean (SEM)",
+"COM-standardisation-direct-and-indirect | Standardisation (direct and indirect)",
+"COM-statistical-power | Statistical power",
+"COM-stratified-random-sampling | Stratified random sampling",
+"COM-sullivan-index | Sullivan index",
+"COM-tetanus-wound-and-neonatal | Tetanus (wound and neonatal)",
+"COM-total-fertility-rate-tfr | Total fertility rate (TFR)",
+"COM-transmission-based-precautions | Transmission-based precautions",
+"COM-triage-start-protocol | Triage (START protocol)",
+"COM-tuberculosis-tb | Tuberculosis (TB)",
+"COM-type-i-and-type-ii-errors | Type I and Type II errors",
+"COM-unpaired-student-t-test | Unpaired Student t-test",
+"COM-vaccine-cold-chain-ilr | Vaccine cold chain (ILR)",
+"COM-vaccine-vial-monitor-vvm | Vaccine vial monitor (VVM)",
+"COM-ventilator-associated-pneumonia-vap | Ventilator-associated pneumonia (VAP)",
+"COM-visceral-leishmaniasis-kala-azar | Visceral leishmaniasis (kala-azar)",
+"COM-vitamin-a-prophylaxis | Vitamin A prophylaxis",
+"COM-who-growth-standards | WHO growth standards",
+"COM-who-regional-offices | WHO regional offices",
+"COM-wet-bulb-globe-temperature-wbgt | Wet bulb globe temperature (WBGT)",
+"COM-yellow-fever-vaccination | Yellow fever vaccination",
+"COM-z-score | Z-score"
+]
+}

@@ -1,0 +1,4 @@
+{"id":"W01-PY-1025","subject":"Physiology","concept":"PHY-synapse","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-1026","subject":"Physiology","concept":"PHY-nerve-action-potential","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-1027","subject":"Physiology","concept":"PHY-local-flow-control","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-1028","subject":"Physiology","concept":"Near-infrared spectroscopy (NIRS)","isNew":true,"aliases":["nirs","muscle nirs","optical oximetry"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
