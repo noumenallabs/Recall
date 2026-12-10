@@ -112,7 +112,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             Keep going: practise a subject
           </LinkButton>
           <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
-            Back to today
+            Back to home
           </LinkButton>
         </div>
       </div>

@@ -258,7 +258,7 @@ export function HuntFlow({
         ) : null}
 
         <div className="student-cta-group">
-          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
           <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
             Practise again
           </Button>

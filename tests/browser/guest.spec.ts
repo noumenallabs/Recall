@@ -95,7 +95,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('heading',{name:'Nothing to practise right now.'})).toBeVisible();
 
  await page.goto('/progress');
- await expect(page.getByRole('heading',{name:'Progress'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Mark sheet'})).toBeVisible();
  await expect(page.getByText('2/3')).toHaveCount(2);
  await expect(page.getByText(/opens \d+ \w+/)).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
