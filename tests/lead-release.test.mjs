@@ -26,7 +26,7 @@ async function migratedDb() {
 }
 
 test('lead release tool: attest and release through the database rules', async t => {
- const db = await migratedDb(); t.after(() => db.close());
+ const db = await migratedDb(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
 
  // Runs one statement as an app role, with the JWT subject set to who.
  const as = (who, role, sql, args = []) => db.transaction(async tx => {
@@ -160,7 +160,7 @@ test('lead release tool: attest and release through the database rules', async t
 });
 
 test('lead release tool: a verified admin runs status, attest and release; a student does not', async t => {
- const db = await migratedDb(); t.after(() => db.close());
+ const db = await migratedDb(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  const as = (who, role, sql, args = []) => db.transaction(async tx => {
   await tx.exec(`set local role ${role}`);
   await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);

@@ -21,7 +21,7 @@ const ENTRIES = CONCEPTS.flatMap(c => [
 ]);
 
 test('daily practice, diagnostic, recheck and progress', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
@@ -259,6 +259,29 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal((await db.query('select count(*)::int as n from traps.attempts where request_key = $1', [k1])).rows[0].n, 2);
   // The lock helper is not callable from the web role.
   await assert.rejects(call(s3, 'traps.lock_student($1::uuid)', [s3]), DENIED);
+ });
+
+ await t.test('the stored release list follows the gate at once: quarantine, retire, policy', async () => {
+  const pub = async id => (await db.query('select count(*)::int as n from traps.published_items() where item_id = $1', [id])).rows[0].n;
+  const drift = async () => Number((await db.query('select traps.published_drift() as n')).rows[0].n);
+  const id = (await db.query("select item_id from traps.published_items() where kind = 'question' order by item_id limit 1")).rows[0].item_id;
+  assert.equal(await pub(id), 1);
+  await db.query('update gate.items set quarantined_at = now() where id = $1', [id]);
+  assert.equal(await pub(id), 0, 'a quarantined question leaves practice in the same transaction');
+  await assert.rejects(answer(s2, id, 0, 'sure', 'practice'), /not available/);
+  await db.query('update gate.items set quarantined_at = null where id = $1', [id]);
+  assert.equal(await pub(id), 1);
+  await db.query('update gate.items set retired_at = now() where id = $1', [id]);
+  assert.equal(await pub(id), 0, 'a retired question leaves at once');
+  // A change to a global input (the AI policy) rebuilds the whole list.
+  await db.query('update gate.ai_policy set min_reviewers = min_reviewers');
+  assert.equal(await pub(id), 0);
+  assert.equal(await drift(), 0);
+  // The drift check itself notices a list that is out of step.
+  await db.query('delete from traps.published where item_id = (select item_id from traps.published limit 1)');
+  assert.equal(await drift(), 1);
+  await db.query('select traps.refresh_published(null)');
+  assert.equal(await drift(), 0);
  });
 
  await t.test('export includes the schedule and diagnostics; delete removes them', async () => {

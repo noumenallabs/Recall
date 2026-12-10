@@ -31,7 +31,7 @@ const CONCEPTS = [
 ];
 
 test('traps schema, RPCs and grants', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
