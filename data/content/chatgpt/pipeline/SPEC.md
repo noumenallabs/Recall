@@ -56,7 +56,7 @@ Output `W01/pass2/out-<CODE>.json`, one JSON object:
  "wrongSubject":[{"concept":"Digoxin toxicity","subject":"Pharmacology"}]}
 ```
 - Every proposed string goes in exactly one place: a new concept's `mergedFrom`, `toExisting` (it is really an existing concept), or `wrongSubject` (rarely).
-- **Merge hard**, to textbook-index level: one disease, drug class, organism, structure or law. A good concept gathers 3–15 questions. Expect about one final concept per 2.5–4 proposals. No catch-alls.
+- Merge synonyms and near-duplicates, preferring textbook-index level (one disease, drug class, organism, structure or law). There is no limit on questions per concept: a broader concept is fine when it helps. No catch-alls ("Miscellaneous", "Basics").
 - New `conceptId` = subject code + `-` + kebab-case slug; it must not already be in `existing`. `title` ≤40 chars; `aliases` 2–6 lowercase strings ≤25 chars.
 - Build the file with a short Python script if it is large, then run `python3 -I val2.py W01 <CODE>` until OK.
 
