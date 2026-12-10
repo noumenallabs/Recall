@@ -9,6 +9,7 @@ import {
   nextCardAction,
   removeEntryAction,
   setPrefsAction,
+  tagMissAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {HuntItem} from '../../lib/traps';
@@ -22,6 +23,7 @@ const serverActions = {
   huntAction,
   setPrefsAction,
   deleteMyDataAction,
+  tagMissAction,
 };
 
 export type StudentActions = typeof serverActions;
@@ -121,6 +123,10 @@ export const previewActions: StudentActions = {
     return {ok: true, data: true};
   },
   deleteMyDataAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  tagMissAction: async () => {
     await wait();
     return {ok: true, data: true};
   },

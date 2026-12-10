@@ -69,8 +69,8 @@ export function QuestionView({
 
       {reveal ? (
         <div className="student-reveal">
-          <p className="student-reveal__verdict">
-            {reveal.correct ? 'Correct.' : 'Not this one.'}
+          <p className="student-reveal__verdict" data-correct={reveal.correct}>
+            {reveal.correct ? '✓ Right.' : '✗ Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
           </p>
           <section className="student-rationale" aria-label="Rationale">

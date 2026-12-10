@@ -9,7 +9,7 @@ import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ProgressView} from '../../../../components/student/ProgressView';
-import type {Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
+import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -48,6 +48,26 @@ const PROGRESS: Progress = {
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
   subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null};
+
+const REGISTER_SIZES: [string, number][] = [['Anatomy', 223], ['Medicine', 1171], ['Pathology', 593], ['Pharmacology', 568], ['Physiology', 394], ['Radiology', 11]];
+const HOME: Home = {
+  today: '2026-12-10',
+  dueNow: 5,
+  forecast: [3, 5, 4, 11, 6, 8, 9].map((count, i) => ({day: `2026-12-${String(11 + i).padStart(2, '0')}`, count})),
+  register: REGISTER_SIZES.map(([subject, total], i) => {
+    const seen = Math.round(total * (0.2 + 0.1 * i));
+    const slipping = [4, 6, 2, 9, 1, 3][i];
+    const solid = Math.round(seen * 0.45);
+    return {subject, total, unseen: total - seen, slipping, solid, holding: Math.max(0, seen - solid - slipping)};
+  }),
+  paper: [[1, 1, 0], [2, 0, 0], [3, 3, 0], [1, 2, 1], [0, 0, 0], [2, 2, 0], [3, 1, 1]].map(([chosen, key, sure]) => ({
+    correct: chosen === key, sure: Boolean(sure) || chosen === key, missReason: chosen === key ? null : 'mixed_up', chosen, key, options: 4,
+  })),
+  blindSpots: {count: 14, subjects: [{subject: 'Pharmacology', count: 6}, {subject: 'Radiology', count: 3}]},
+  missReasons: {mixed_up: 9, didnt_know: 6, misread: 2},
+};
+const FIRST_HOME: Home = {...HOME, dueNow: 0, forecast: HOME.forecast.map((f) => ({...f, count: 0})),
+  register: HOME.register.map((r) => ({...r, unseen: r.total, slipping: 0, solid: 0, holding: 0})), paper: [], blindSpots: {count: 0, subjects: []}, missReasons: {}};
 
 const QUIZ: QuizItem[] = [1, 2, 3].map((n) => ({
   itemId: `00000000-0000-4000-8000-00000000000${n}`,
@@ -95,9 +115,9 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} />
+        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
-        <Today overview={OVERVIEW} progress={PROGRESS} />
+        <Today overview={OVERVIEW} progress={PROGRESS} home={HOME} />
       );
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;

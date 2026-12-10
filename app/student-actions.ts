@@ -22,11 +22,11 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean}{
   // Only the database's own fixed texts are matched; nothing from it is shown as is.
   const text=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
   const known:Record<string,string>={
-   'daily set done':'You have done today’s 20 questions. Come back tomorrow, or try Subject practice.',
    'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
    'item not available':'This question has been taken out for review. Skip to the next one.',
    'not part of an open diagnostic':'This baseline is already finished. Open Progress to see your result.',
    'already finished':'This baseline is already finished. Open Progress to see your result.',
+   'no recent wrong answer':'That answer could not be found. Carry on with the next question.',
    'recheck not open yet':'The recheck opens 30 days after your baseline.',
   };
   return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.',skippable:text==='item not available'};
@@ -69,6 +69,11 @@ export async function answerAction(input:{itemId:string;chosen:number;confidence
  // so Today reloads fresh anyway.
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
+}
+const REASONS=['didnt_know','mixed_up','misread','trap'];
+export async function tagMissAction(itemId:string,reason:traps.MissReason){
+ if(!uuid.test(itemId)||!REASONS.includes(reason))return {ok:false,message:'Pick a reason.'} as const;
+ return run(async()=>{await traps.tagMiss(itemId,reason);return true;});
 }
 export async function nextCardAction(){return run(async()=>({card:await traps.nextCard()}));}
 export async function huntAction(subject:string){

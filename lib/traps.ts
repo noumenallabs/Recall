@@ -30,6 +30,12 @@ export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:numb
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;recheckOpensOn:string|null};
 
+export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
+export type RegisterRow={subject:string;total:number;unseen:number;slipping:number;solid:number;holding:number};
+export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[];register:RegisterRow[];
+ paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number;options:number}[];
+ blindSpots:{count:number;subjects:{subject:string;count:number}[]};missReasons:Partial<Record<MissReason,number>>};
+
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
 
@@ -54,6 +60,9 @@ export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($
 export const daily=()=>rpc<Daily>('select traps.daily() as r');
 export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('select traps.start_diagnostic($1) as r',[kind]);
 export const progress=()=>rpc<Progress>('select traps.progress() as r');
+export const home=()=>rpc<Home>('select traps.home() as r');
+export const blindSpots=(limit=20)=>rpc<QuizItem[]>('select traps.blind_spots($1) as r',[limit]);
+export const tagMiss=(itemId:string,reason:MissReason)=>rpc<null>('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
 // requestKey: made once per student action and reused on retries; the database saves each key once.
