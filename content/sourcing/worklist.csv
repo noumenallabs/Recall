@@ -1,0 +1,391 @@
+file,subject,prompt,topic,part,count,concepts,est_questions,status
+RAD-R001,Radiology,1-research,Radiation physics and protection,1 of 1,15,,42,todo
+RAD-R002,Radiology,1-research,"Imaging modalities: X-ray, CT, MRI, ultrasound",1 of 1,15,,42,todo
+RAD-R003,Radiology,1-research,Contrast agents and reactions,1 of 1,15,,42,todo
+RAD-R004,Radiology,1-research,Chest X-ray signs,1 of 1,15,,42,todo
+RAD-R005,Radiology,1-research,Lung and pleura imaging,1 of 1,15,,42,todo
+RAD-R006,Radiology,1-research,Cardiac and vascular imaging,1 of 1,15,,42,todo
+RAD-R007,Radiology,1-research,GI tract imaging and barium signs,1 of 1,15,,42,todo
+RAD-R008,Radiology,1-research,Hepatobiliary and pancreatic imaging,1 of 1,15,,42,todo
+RAD-R009,Radiology,1-research,Genitourinary imaging,1 of 1,15,,42,todo
+RAD-R010,Radiology,1-research,Neuroradiology: brain CT and MRI,1 of 1,15,,42,todo
+RAD-D011,Radiology,2-deepen,,,10,Subdural haematoma | Bergonié-Tribondeau law | Classic radiological signs | Deterministic vs stochastic effects | Epidural haematoma | Hounsfield units (HU) | MRI T1 and T2 signal | Occupational radiation dose limits | Pneumoperitoneum | Ultrasound probe frequency,28,todo
+RAD-D012,Radiology,2-deepen,,,1,Gadolinium-based contrast agents,3,todo
+RAD-I013,Radiology,3-images,Radiation physics and protection,,10,,7,todo
+RAD-I014,Radiology,3-images,"Imaging modalities: X-ray, CT, MRI, ultrasound",,10,,7,todo
+RAD-I015,Radiology,3-images,Contrast agents and reactions,,10,,7,todo
+RAD-I016,Radiology,3-images,Chest X-ray signs,,10,,7,todo
+RAD-I017,Radiology,3-images,Lung and pleura imaging,,10,,7,todo
+RAD-I018,Radiology,3-images,Cardiac and vascular imaging,,10,,7,todo
+RAD-I019,Radiology,3-images,GI tract imaging and barium signs,,10,,7,todo
+RAD-I020,Radiology,3-images,Hepatobiliary and pancreatic imaging,,10,,7,todo
+RAD-I021,Radiology,3-images,Genitourinary imaging,,10,,7,todo
+RAD-I022,Radiology,3-images,Neuroradiology: brain CT and MRI,,10,,7,todo
+RAD-I023,Radiology,3-images,Spine imaging,,10,,7,todo
+RAD-I024,Radiology,3-images,Musculoskeletal imaging and bone tumours,,10,,7,todo
+RAD-I025,Radiology,3-images,Paediatric radiology,,10,,7,todo
+RAD-I026,Radiology,3-images,Obstetric and gynaecological ultrasound,,10,,7,todo
+RAD-I027,Radiology,3-images,Interventional radiology,,10,,7,todo
+RAD-I028,Radiology,3-images,Radiotherapy basics,,10,,7,todo
+RAD-I029,Radiology,3-images,Nuclear medicine scans,,10,,7,todo
+RAD-I030,Radiology,3-images,Radiation physics and protection,,10,,7,todo
+RAD-I031,Radiology,3-images,"Imaging modalities: X-ray, CT, MRI, ultrasound",,10,,7,todo
+RAD-I032,Radiology,3-images,Contrast agents and reactions,,10,,7,todo
+RAD-I033,Radiology,3-images,Chest X-ray signs,,10,,7,todo
+RAD-I034,Radiology,3-images,Lung and pleura imaging,,10,,7,todo
+RAD-I035,Radiology,3-images,Cardiac and vascular imaging,,10,,7,todo
+RAD-I036,Radiology,3-images,GI tract imaging and barium signs,,10,,7,todo
+RAD-I037,Radiology,3-images,Hepatobiliary and pancreatic imaging,,10,,7,todo
+RAD-I038,Radiology,3-images,Genitourinary imaging,,10,,7,todo
+RAD-I039,Radiology,3-images,Neuroradiology: brain CT and MRI,,10,,7,todo
+RAD-I040,Radiology,3-images,Spine imaging,,10,,7,todo
+RAD-I041,Radiology,3-images,Musculoskeletal imaging and bone tumours,,10,,7,todo
+RAD-I042,Radiology,3-images,Paediatric radiology,,10,,7,todo
+RAD-I043,Radiology,3-images,Obstetric and gynaecological ultrasound,,10,,7,todo
+RAD-I044,Radiology,3-images,Interventional radiology,,10,,7,todo
+RAD-I045,Radiology,3-images,Radiotherapy basics,,10,,7,todo
+RAD-I046,Radiology,3-images,Nuclear medicine scans,,10,,7,todo
+RAD-I047,Radiology,3-images,Radiation physics and protection,,10,,7,todo
+RAD-I048,Radiology,3-images,"Imaging modalities: X-ray, CT, MRI, ultrasound",,10,,7,todo
+PSY-R001,Psychiatry,1-research,Psychopathology: signs and symptoms,1 of 1,15,,42,todo
+PSY-R002,Psychiatry,1-research,Schizophrenia and other psychoses,1 of 1,15,,42,todo
+PSY-R003,Psychiatry,1-research,Mood disorders,1 of 1,15,,42,todo
+PSY-R004,Psychiatry,1-research,"Anxiety, OCD and trauma-related disorders",1 of 1,15,,42,todo
+PSY-R005,Psychiatry,1-research,Somatic symptom and dissociative disorders,1 of 1,15,,42,todo
+PSY-R006,Psychiatry,1-research,Alcohol use disorders,1 of 1,15,,42,todo
+PSY-R007,Psychiatry,1-research,"Opioid, cannabis and other substance use",1 of 1,15,,42,todo
+PSY-R008,Psychiatry,1-research,Personality disorders,1 of 1,15,,42,todo
+PSY-R009,Psychiatry,1-research,"Child psychiatry: ADHD, autism, intellectual disability",1 of 1,15,,42,todo
+PSY-R010,Psychiatry,1-research,Eating and sleep disorders,1 of 1,15,,42,todo
+PSY-R011,Psychiatry,1-research,Sexual dysfunction and gender,1 of 1,15,,42,todo
+PSY-R012,Psychiatry,1-research,Delirium and dementia,1 of 1,15,,42,todo
+PSY-R013,Psychiatry,1-research,Antipsychotics,1 of 1,15,,42,todo
+PSY-D014,Psychiatry,2-deepen,,,10,"Bipolar disorder | Cognitive screening (MMSE, MoCA) | Tourette syndrome | Beck's cognitive triad | Borderline personality disorder | Cannabis | Capgras syndrome | Catatonia | Conduct disorder | Defence mechanisms",28,todo
+PSY-D015,Psychiatry,2-deepen,,,10,"Dissociative amnesia (fugue) | Eating disorders (anorexia, bulimia) | Electroconvulsive therapy (ECT) | Illusion (perceptual disturbance) | Mirtazapine | Panic disorder | Pimavanserin | Postpartum psychosis | Premature ejaculation | Sleep terrors (pavor nocturnus)",28,todo
+PSY-D016,Psychiatry,2-deepen,,,10,Systematic desensitisation | Tangentiality | ADHD (attention-deficit hyperactivity) | Delirium | Factitious disorder | Major depressive disorder (MDD) | Obsessive-compulsive disorder (OCD) | Post-traumatic stress disorder (PTSD) | Alcohol use disorder (AUD) | Alcohol withdrawal (delirium tremens),28,todo
+PSY-D017,Psychiatry,2-deepen,,,4,Autism spectrum disorder (ASD) | Neuroleptic malignant syndrome (NMS) | Schizophrenia | Extrapyramidal side effects (EPS),11,todo
+ANA-R001,Anaesthesia,1-research,Preoperative assessment and ASA grading,1 of 1,15,,42,todo
+ANA-R002,Anaesthesia,1-research,Airway assessment and management,1 of 1,15,,42,todo
+ANA-R003,Anaesthesia,1-research,Inhalational agents,1 of 1,15,,42,todo
+ANA-R004,Anaesthesia,1-research,Intravenous induction agents,1 of 1,15,,42,todo
+ANA-R005,Anaesthesia,1-research,Opioids and analgesia,1 of 1,15,,42,todo
+ANA-R006,Anaesthesia,1-research,Neuromuscular blockers and reversal,1 of 1,15,,42,todo
+ANA-R007,Anaesthesia,1-research,Local anaesthetics,1 of 1,15,,42,todo
+ANA-R008,Anaesthesia,1-research,Spinal and epidural anaesthesia,1 of 1,15,,42,todo
+ANA-R009,Anaesthesia,1-research,Peripheral nerve blocks,1 of 1,15,,42,todo
+ANA-R010,Anaesthesia,1-research,Monitoring in anaesthesia,1 of 1,15,,42,todo
+ANA-R011,Anaesthesia,1-research,Anaesthesia machine and breathing circuits,1 of 1,15,,42,todo
+ANA-R012,Anaesthesia,1-research,Oxygen therapy and mechanical ventilation,1 of 1,15,,42,todo
+ANA-R013,Anaesthesia,1-research,"Fluids, electrolytes and blood transfusion",1 of 1,15,,42,todo
+ANA-R014,Anaesthesia,1-research,"CPR, BLS and ACLS",1 of 1,15,,42,todo
+ANA-D015,Anaesthesia,2-deepen,,,10,Antisialagogues (glycopyrrolate) | ASA physical status classification | Breathing circuits and soda lime | Dexmedetomidine | Oxygen delivery and cylinders | Preoperative fasting (NPO) | Vasoplegic shock | Ventilator high-pressure alarm | Air embolism | Capnography (ETCO2),28,todo
+ANA-D016,Anaesthesia,2-deepen,,,10,"Opioids (fentanyl, WHO ladder) | Pudendal nerve block | Cardiac arrest and CPR | Difficult airway | Non-depolarising NMBs and sugammadex | Local anaesthetic toxicity (LAST) | Neuraxial block (spinal and epidural) | Inhalational agents and N2O | Succinylcholine (suxamethonium) | IV induction agents",28,todo
+ANA-D017,Anaesthesia,2-deepen,,,1,Malignant hyperthermia (MH),3,todo
+DER-R001,Dermatology,1-research,Skin structure and lesion terminology,1 of 1,15,,42,todo
+DER-R002,Dermatology,1-research,Bacterial skin infections,1 of 1,15,,42,todo
+DER-R003,Dermatology,1-research,Leprosy,1 of 1,15,,42,todo
+DER-R004,Dermatology,1-research,Fungal infections,1 of 1,15,,42,todo
+DER-R005,Dermatology,1-research,Viral skin infections,1 of 1,15,,42,todo
+DER-R006,Dermatology,1-research,Scabies and pediculosis,1 of 1,15,,42,todo
+DER-R007,Dermatology,1-research,Sexually transmitted infections,1 of 1,15,,42,todo
+DER-D008,Dermatology,2-deepen,,,10,Acanthosis nigricans | Donovanosis (granuloma inguinale) | Hot-tub folliculitis | Mycosis fungoides | Pyoderma gangrenosum | Alopecia areata | Atopic dermatitis | Contact dermatitis | Cutaneous larva migrans | DRESS syndrome,28,todo
+DER-D009,Dermatology,2-deepen,,,10,Dystrophic epidermolysis bullosa | Erythema multiforme | Erythema nodosum (EN) | Erythema toxicum neonatorum | Erythrasma | Fixed drug eruption | Herpes zoster | Hidradenitis suppurativa | Impetigo | Leprosy reactions (type 1 and 2),28,todo
+DER-D010,Dermatology,2-deepen,,,10,Lupus vulgaris | Mycoplasma-induced rash (MIRM) | Scalded skin syndrome (SSSS) | Seborrheic keratosis | Tuberous sclerosis (TSC) | Urticaria pigmentosa (mastocytosis) | Yaws (endemic treponematoses) | Acrodermatitis enteropathica | Allergic contact dermatitis | Basal cell carcinoma (BCC),28,todo
+DER-D011,Dermatology,2-deepen,,,10,Bullous pemphigoid | Chancroid | Dermatitis herpetiformis | Molluscum contagiosum | Pityriasis rosea | Pityriasis versicolor | Sporotrichosis | Vitiligo | Erythema nodosum leprosum (ENL) | Lichen planus,28,todo
+DER-D012,Dermatology,2-deepen,,,7,Malignant melanoma | SJS and toxic epidermal necrolysis | Pemphigus vulgaris | Scabies | Tinea (dermatophytosis) | Leprosy (Hansen disease) | Psoriasis,20,todo
+DER-I013,Dermatology,3-images,Skin structure and lesion terminology,,10,,7,todo
+DER-I014,Dermatology,3-images,Bacterial skin infections,,10,,7,todo
+DER-I015,Dermatology,3-images,Leprosy,,10,,7,todo
+DER-I016,Dermatology,3-images,Fungal infections,,10,,7,todo
+DER-I017,Dermatology,3-images,Viral skin infections,,10,,7,todo
+DER-I018,Dermatology,3-images,Scabies and pediculosis,,10,,7,todo
+DER-I019,Dermatology,3-images,Sexually transmitted infections,,10,,7,todo
+DER-I020,Dermatology,3-images,Eczema and dermatitis,,10,,7,todo
+DER-I021,Dermatology,3-images,Psoriasis and papulosquamous disorders,,10,,7,todo
+DER-I022,Dermatology,3-images,Vesiculobullous disorders,,10,,7,todo
+DER-I023,Dermatology,3-images,Pigmentary disorders,,10,,7,todo
+DER-I024,Dermatology,3-images,Acne and rosacea,,10,,7,todo
+DER-I025,Dermatology,3-images,Hair and nail disorders,,10,,7,todo
+DER-I026,Dermatology,3-images,Genodermatoses,,10,,7,todo
+DER-I027,Dermatology,3-images,Drug reactions: SJS/TEN and others,,10,,7,todo
+DER-I028,Dermatology,3-images,Cutaneous signs of systemic disease,,10,,7,todo
+DER-I029,Dermatology,3-images,Skin tumours,,10,,7,todo
+DER-I030,Dermatology,3-images,Dermatological therapy,,10,,7,todo
+DER-I031,Dermatology,3-images,Skin structure and lesion terminology,,10,,7,todo
+DER-I032,Dermatology,3-images,Bacterial skin infections,,10,,7,todo
+DER-I033,Dermatology,3-images,Leprosy,,10,,7,todo
+DER-I034,Dermatology,3-images,Fungal infections,,10,,7,todo
+DER-I035,Dermatology,3-images,Viral skin infections,,10,,7,todo
+DER-I036,Dermatology,3-images,Scabies and pediculosis,,10,,7,todo
+DER-I037,Dermatology,3-images,Sexually transmitted infections,,10,,7,todo
+DER-I038,Dermatology,3-images,Eczema and dermatitis,,10,,7,todo
+DER-I039,Dermatology,3-images,Psoriasis and papulosquamous disorders,,10,,7,todo
+DER-I040,Dermatology,3-images,Vesiculobullous disorders,,10,,7,todo
+DER-I041,Dermatology,3-images,Pigmentary disorders,,10,,7,todo
+ENT-R001,ENT,1-research,Ear anatomy and physiology,1 of 1,15,,42,todo
+ENT-R002,ENT,1-research,Hearing tests and audiology,1 of 1,15,,42,todo
+ENT-R003,ENT,1-research,External ear disorders,1 of 1,15,,42,todo
+ENT-R004,ENT,1-research,Otitis media and its complications,1 of 1,15,,42,todo
+ENT-R005,ENT,1-research,Otosclerosis,1 of 1,15,,42,todo
+ENT-R006,ENT,1-research,"Inner ear, vertigo and tinnitus",1 of 1,15,,42,todo
+ENT-R007,ENT,1-research,Facial nerve,1 of 1,15,,42,todo
+ENT-R008,ENT,1-research,Nose and paranasal sinus anatomy,1 of 1,15,,42,todo
+ENT-R009,ENT,1-research,Sinusitis,1 of 1,15,,42,todo
+ENT-R010,ENT,1-research,Epistaxis,1 of 1,15,,42,todo
+ENT-R011,ENT,1-research,Nasal polyps and sinonasal tumours,1 of 1,15,,42,todo
+ENT-R012,ENT,1-research,"Tonsils, adenoids and pharyngeal abscesses",1 of 1,15,,42,todo
+ENT-R013,ENT,1-research,Nasopharynx: angiofibroma and carcinoma,1 of 1,15,,42,todo
+ENT-R014,ENT,1-research,Larynx anatomy and benign disorders,1 of 1,15,,42,todo
+ENT-R015,ENT,1-research,Laryngeal cancer,1 of 1,15,,42,todo
+ENT-R016,ENT,1-research,Airway and tracheostomy,1 of 1,15,,42,todo
+ENT-D017,ENT,2-deepen,,,10,Antrochoanal polyp | Atrophic rhinitis (ozaena) | CSF rhinorrhea | Eagle syndrome | Frey syndrome | Glomus tympanicum (paraganglioma) | Inverted papilloma | Laryngeal papillomatosis (RRP) | Lemierre syndrome | Nasal septal haematoma,28,todo
+ENT-D018,ENT,2-deepen,,,10,Newborn hearing screening | Palatine tonsil | Pleomorphic adenoma | Plummer-Vinson syndrome | Rhinoscleroma | Sudden sensorineural hearing loss | Tullio phenomenon | Tympanometry | Vincent angina (trench mouth) | Vocal nodules (singer's nodes),28,todo
+ENT-D019,ENT,2-deepen,,,10,"Acute epiglottitis | Cholesteatoma | Congenital neck swellings | Epistaxis | Laryngeal nerve injury (RLN, SLN) | Laryngomalacia | Nasopharyngeal carcinoma (NPC) | Osteomeatal complex | Peritonsillar abscess (quinsy) | Retropharyngeal abscess",28,todo
+ENT-D020,ENT,2-deepen,,,10,"Acoustic neuroma | Acute otitis media (AOM) | BPPV (benign positional vertigo) | Chronic suppurative otitis media | Juvenile nasopharyngeal angiofibroma | Laryngeal carcinoma | Otitis externa (malignant, fungal) | Otosclerosis | Rinne and Weber tests | Tracheostomy",28,todo
+ENT-D021,ENT,2-deepen,,,4,Zenker diverticulum | Ludwig angina | Meniere disease | Facial nerve palsy (Bell palsy),11,todo
+ENT-I022,ENT,3-images,Ear anatomy and physiology,,10,,7,todo
+ENT-I023,ENT,3-images,Hearing tests and audiology,,10,,7,todo
+ENT-I024,ENT,3-images,External ear disorders,,10,,7,todo
+ENT-I025,ENT,3-images,Otitis media and its complications,,10,,7,todo
+ENT-I026,ENT,3-images,Otosclerosis,,10,,7,todo
+ENT-I027,ENT,3-images,"Inner ear, vertigo and tinnitus",,10,,7,todo
+ENT-I028,ENT,3-images,Facial nerve,,10,,7,todo
+ENT-I029,ENT,3-images,Nose and paranasal sinus anatomy,,10,,7,todo
+ENT-I030,ENT,3-images,Sinusitis,,10,,7,todo
+OPH-R001,Ophthalmology,1-research,Eye anatomy and embryology,1 of 1,15,,42,todo
+OPH-R002,Ophthalmology,1-research,Optics and refraction,1 of 1,15,,42,todo
+OPH-R003,Ophthalmology,1-research,Conjunctiva,1 of 1,15,,42,todo
+OPH-R004,Ophthalmology,1-research,Cornea,1 of 1,15,,42,todo
+OPH-R005,Ophthalmology,1-research,Sclera and uvea,1 of 1,15,,42,todo
+OPH-R006,Ophthalmology,1-research,Lens and cataract,1 of 1,15,,42,todo
+OPH-R007,Ophthalmology,1-research,Glaucoma,1 of 1,15,,42,todo
+OPH-R008,Ophthalmology,1-research,Diabetic and hypertensive retinopathy,1 of 1,15,,42,todo
+OPH-R009,Ophthalmology,1-research,Retinal vascular occlusions and detachment,1 of 1,15,,42,todo
+OPH-R010,Ophthalmology,1-research,Retinoblastoma and ocular tumours,1 of 1,15,,42,todo
+OPH-R011,Ophthalmology,1-research,"Pupil, optic nerve and visual pathway",1 of 1,15,,42,todo
+OPH-R012,Ophthalmology,1-research,Squint and ocular motility,1 of 1,15,,42,todo
+OPH-R013,Ophthalmology,1-research,Orbit,1 of 1,15,,42,todo
+OPH-R014,Ophthalmology,1-research,Eyelids and lacrimal system,1 of 1,15,,42,todo
+OPH-D015,Ophthalmology,2-deepen,,,10,Acanthamoeba keratitis | Age-related macular degeneration (AMD) | Aqueous humour | Cataract surgery complications | Central retinal artery occlusion (CRAO) | Central serous chorioretinopathy (CSCR) | Chalazion | Chemical eye burns | Congenital glaucoma (buphthalmos) | Corneal endothelium,28,todo
+OPH-D016,Ophthalmology,2-deepen,,,10,Corneal storage media | Electroretinogram (ERG) | Herpes zoster ophthalmicus (HZO) | Horner syndrome | Keratoconus | Mydriatics and cycloplegics | Nasolacrimal duct obstruction | Neovascular glaucoma (NVG) | Orbital cellulitis | Papilledema,28,todo
+OPH-D017,Ophthalmology,2-deepen,,,10,Retinitis pigmentosa | Retinopathy of prematurity (ROP) | Thyroid eye disease (TED) | Trochlear nerve (CN IV) palsy | Vernal keratoconjunctivitis (VKC) | Visual field defects | Amblyopia | Argyll Robertson pupil | Cataract and lens disorders | Hypertensive retinopathy,28,todo
+OPH-D018,Ophthalmology,2-deepen,,,10,Ophthalmia neonatorum | Optic neuritis | Orbital blowout fracture | Refractive errors | Sympathetic ophthalmia | Anterior uveitis (iridocyclitis) | Retinal detachment | Strabismus (squint) | Acute angle-closure glaucoma (AACG) | Fungal keratitis,28,todo
+OPH-D019,Ophthalmology,2-deepen,,,4,Herpes simplex keratitis (HSV) | Primary open-angle glaucoma (POAG) | Retinoblastoma | Diabetic retinopathy (DR),11,todo
+OPH-I020,Ophthalmology,3-images,Eye anatomy and embryology,,10,,7,todo
+OPH-I021,Ophthalmology,3-images,Optics and refraction,,10,,7,todo
+OPH-I022,Ophthalmology,3-images,Conjunctiva,,10,,7,todo
+OPH-I023,Ophthalmology,3-images,Cornea,,10,,7,todo
+OPH-I024,Ophthalmology,3-images,Sclera and uvea,,10,,7,todo
+OPH-I025,Ophthalmology,3-images,Lens and cataract,,10,,7,todo
+OPH-I026,Ophthalmology,3-images,Glaucoma,,10,,7,todo
+OPH-I027,Ophthalmology,3-images,Diabetic and hypertensive retinopathy,,10,,7,todo
+OPH-I028,Ophthalmology,3-images,Retinal vascular occlusions and detachment,,10,,7,todo
+OPH-I029,Ophthalmology,3-images,Retinoblastoma and ocular tumours,,10,,7,todo
+OPH-I030,Ophthalmology,3-images,"Pupil, optic nerve and visual pathway",,10,,7,todo
+OPH-I031,Ophthalmology,3-images,Squint and ocular motility,,10,,7,todo
+OPH-I032,Ophthalmology,3-images,Orbit,,10,,7,todo
+OPH-I033,Ophthalmology,3-images,Eyelids and lacrimal system,,10,,7,todo
+OPH-I034,Ophthalmology,3-images,Ocular trauma,,10,,7,todo
+OPH-I035,Ophthalmology,3-images,Community ophthalmology and national programme,,10,,7,todo
+OPH-I036,Ophthalmology,3-images,Ocular pharmacology,,10,,7,todo
+OPH-I037,Ophthalmology,3-images,Eye anatomy and embryology,,10,,7,todo
+OPH-I038,Ophthalmology,3-images,Optics and refraction,,10,,7,todo
+OPH-I039,Ophthalmology,3-images,Conjunctiva,,10,,7,todo
+OPH-I040,Ophthalmology,3-images,Cornea,,10,,7,todo
+FMT-R001,Forensic Medicine,1-research,"Legal procedure: BNS, BNSS, BSA and courts",1 of 1,15,,42,todo
+FMT-R002,Forensic Medicine,1-research,"Medical ethics, consent and negligence",1 of 1,15,,42,todo
+FMT-R003,Forensic Medicine,1-research,"Identification: age, sex, fingerprints, DNA",1 of 1,15,,42,todo
+FMT-R004,Forensic Medicine,1-research,Death and postmortem changes,1 of 1,15,,42,todo
+FMT-R005,Forensic Medicine,1-research,Autopsy,1 of 1,15,,42,todo
+FMT-R006,Forensic Medicine,1-research,Mechanical injuries,1 of 1,15,,42,todo
+FMT-R007,Forensic Medicine,1-research,Firearm injuries,1 of 1,15,,42,todo
+FMT-R008,Forensic Medicine,1-research,Regional injuries,1 of 1,15,,42,todo
+FMT-R009,Forensic Medicine,1-research,Thermal and electrical injuries,1 of 1,15,,42,todo
+FMT-R010,Forensic Medicine,1-research,Asphyxial deaths,1 of 1,15,,42,todo
+FMT-R011,Forensic Medicine,1-research,Sexual offences and POCSO,1 of 1,15,,42,todo
+FMT-R012,Forensic Medicine,1-research,Infanticide and child abuse,1 of 1,15,,42,todo
+FMT-R013,Forensic Medicine,1-research,General toxicology,1 of 1,15,,42,todo
+FMT-D014,Forensic Medicine,2-deepen,,,10,Adipocere (saponification) | Mental Healthcare Act 2017 | Professional misconduct | Abrin (Abrus precatorius) poisoning | Age of consent for treatment | Brainstem death (THOA) | Burns: antemortem vs postmortem | Calcium channel blocker overdose | Carbon tetrachloride toxicity | Contusion (bruise) dating,28,todo
+FMT-D015,Forensic Medicine,2-deepen,,,10,Corrosive acid poisoning | Dactylography (fingerprints) | Dental age estimation (Gustafson) | Dialysable toxins (I STUMBLE) | Dimercaprol (BAL) | Dinitrophenol poisoning | Drowning (antemortem) | Dying declaration | Epidemic dropsy (argemone oil) | Fetal age estimation (Haase),28,todo
+FMT-D016,Forensic Medicine,2-deepen,,,10,Firearm wounds: range of fire | Fluoroacetate poisoning | Hydrostatic test (lungs) | Inquest (Indian criminal procedure) | Isoniazid toxicity | Jamaican vomiting sickness | Lacerated wounds | Lathyrism (kesari dal) | Lightning injury | Livor mortis (postmortem lividity),28,todo
+FMT-D017,Forensic Medicine,2-deepen,,,10,McNaughton rule (insanity) | Medical confidentiality | Medical termination of pregnancy (MTP) | Mercury poisoning | Paraquat poisoning | Phenol (carbolic acid) poisoning | POCSO Act (child sexual abuse) | Poisoning antidotes (general) | Rigor mortis and cadaveric spasm | Scorpion sting,28,todo
+FMT-D018,Forensic Medicine,2-deepen,,,10,Sulfonylurea toxicity | Tetrodotoxin (TTX) | Thallium poisoning | Time since death (PMI) | Toxicology sample preservation | Tricyclic antidepressant (TCA) overdose | Yellow oleander poisoning | Activated charcoal | Aluminium phosphide poisoning | Amanita (alpha-amanitin) poisoning,28,todo
+FMT-D019,Forensic Medicine,2-deepen,,,10,Arsenic poisoning | Digoxin toxicity | Hanging and ligature strangulation | Head injury: skull and brain | Iron poisoning | Opioid overdose and naloxone | Putrefaction (postmortem) | Res ipsa loquitur | Snakebite envenoming | Strychnine poisoning,28,todo
+FMT-D020,Forensic Medicine,2-deepen,,,10,"Anticholinergic poisoning (datura) | Benzodiazepine overdose (flumazenil) | Beta-blocker poisoning | Cocaine toxicity | Salicylate poisoning | Toxic alcohols (methanol, EG) | Cyanide poisoning | Carbon monoxide poisoning (CO) | Lead poisoning (plumbism) | Paracetamol (acetaminophen) poisoning",28,todo
+FMT-D021,Forensic Medicine,2-deepen,,,1,Organophosphate poisoning,3,todo
+FMT-I022,Forensic Medicine,3-images,"Legal procedure: BNS, BNSS, BSA and courts",,10,,7,todo
+FMT-I023,Forensic Medicine,3-images,"Medical ethics, consent and negligence",,10,,7,todo
+FMT-I024,Forensic Medicine,3-images,"Identification: age, sex, fingerprints, DNA",,10,,7,todo
+FMT-I025,Forensic Medicine,3-images,Death and postmortem changes,,10,,7,todo
+FMT-I026,Forensic Medicine,3-images,Autopsy,,10,,7,todo
+FMT-I027,Forensic Medicine,3-images,Mechanical injuries,,10,,7,todo
+FMT-I028,Forensic Medicine,3-images,Firearm injuries,,10,,7,todo
+FMT-I029,Forensic Medicine,3-images,Regional injuries,,10,,7,todo
+FMT-I030,Forensic Medicine,3-images,Thermal and electrical injuries,,10,,7,todo
+FMT-I031,Forensic Medicine,3-images,Asphyxial deaths,,10,,7,todo
+FMT-I032,Forensic Medicine,3-images,Sexual offences and POCSO,,10,,7,todo
+ORT-R001,Orthopaedics,1-research,Fracture basics and healing,1 of 1,15,,42,todo
+ORT-R002,Orthopaedics,1-research,Upper limb fractures,1 of 1,15,,42,todo
+ORT-R003,Orthopaedics,1-research,Lower limb fractures,1 of 1,15,,42,todo
+ORT-R004,Orthopaedics,1-research,Spinal injuries,1 of 1,15,,42,todo
+ORT-R005,Orthopaedics,1-research,Dislocations,1 of 1,15,,42,todo
+ORT-R006,Orthopaedics,1-research,Peripheral nerve injuries,1 of 1,15,,42,todo
+ORT-R007,Orthopaedics,1-research,"Bone and joint infections, including spinal TB",1 of 1,15,,42,todo
+ORT-R008,Orthopaedics,1-research,Bone tumours,1 of 1,15,,42,todo
+ORT-D009,Orthopaedics,2-deepen,,,10,Bone tumour epicentres | Osteopetrosis | Piriformis syndrome | Posterior hip dislocation | Total hip arthroplasty dislocation | Adhesive capsulitis (frozen shoulder) | Adolescent idiopathic scoliosis (AIS) | Adult flatfoot (PTT dysfunction) | Anterior cruciate ligament (ACL) | Atypical femoral fracture,28,todo
+ORT-D010,Orthopaedics,2-deepen,,,10,Bennett fracture | Blount disease (tibia vara) | Bucket-handle meniscal tear | Calcaneus fracture | Carpal tunnel syndrome | Cervical spondylotic myelopathy | Charcot neuroarthropathy | Chondroblastoma | Chondrosarcoma | Chordoma,28,todo
+ORT-D011,Orthopaedics,2-deepen,,,10,Chronic osteomyelitis (Brodie abscess) | Clubfoot (CTEV) | Common peroneal nerve palsy | Complex regional pain syndrome (CRPS) | Congenital muscular torticollis | Femoral shaft fracture | Fracture healing (primary vs secondary) | Hallux valgus | Hook of hamate fracture | Housemaid's knee (prepatellar),28,todo
+ORT-D012,Orthopaedics,2-deepen,,,10,Impending pathologic fracture | Intertrochanteric fracture | Klippel-Feil syndrome | Knee dislocation | Lateral epicondylitis | Lateral humeral condyle fracture | Legg-Calve-Perthes disease | Lisfranc injury | Lumbar spinal stenosis | Lunate dislocation,28,todo
+ORT-D013,Orthopaedics,2-deepen,,,10,Madelung deformity | Melorheostosis | Myositis ossificans | Non-ossifying fibroma | Olecranon bursitis | Ollier and Maffucci syndromes | Osgood-Schlatter disease | Osteochondritis dissecans | Osteochondroma | Osteoid osteoma,28,todo
+ORT-D014,Orthopaedics,2-deepen,,,10,Patella fracture | Patellar dislocation (lateral) | Pelvic ring fracture (Young-Burgess) | Pigmented villonodular synovitis (PVNS) | Plantar fasciitis | Posterior shoulder dislocation | Pyogenic flexor tenosynovitis | Radial head fracture | Salter-Harris fractures | Skier's thumb (UCL injury),28,todo
+ORT-D015,Orthopaedics,2-deepen,,,10,Spinal cord injury syndromes | Spondylolysis and spondylolisthesis | Talus neck fracture | Tarsal tunnel syndrome | Thoracolumbar fracture (Denis) | Tibial plateau fracture | Toddler's fracture | Trendelenburg gait | Trigger finger | Unhappy triad (O'Donoghue),28,todo
+ORT-D016,Orthopaedics,2-deepen,,,8,"Achilles tendon rupture | Achondroplasia | Ankle fracture (Weber, Maisonneuve) | Avascular necrosis of femoral head | Baker cyst (popliteal cyst) | Biceps tendon rupture | Brachial plexus: Erb's palsy | Cauda equina syndrome",22,todo
+ORT-I017,Orthopaedics,3-images,Fracture basics and healing,,10,,7,todo
+ORT-I018,Orthopaedics,3-images,Upper limb fractures,,10,,7,todo
+ORT-I019,Orthopaedics,3-images,Lower limb fractures,,10,,7,todo
+ORT-I020,Orthopaedics,3-images,Spinal injuries,,10,,7,todo
+ORT-I021,Orthopaedics,3-images,Dislocations,,10,,7,todo
+ORT-I022,Orthopaedics,3-images,Peripheral nerve injuries,,10,,7,todo
+ORT-I023,Orthopaedics,3-images,"Bone and joint infections, including spinal TB",,10,,7,todo
+ORT-I024,Orthopaedics,3-images,Bone tumours,,10,,7,todo
+ORT-I025,Orthopaedics,3-images,Metabolic bone disease,,10,,7,todo
+ORT-I026,Orthopaedics,3-images,"Paediatric orthopaedics: CTEV, DDH, Perthes, SCFE",,10,,7,todo
+ORT-I027,Orthopaedics,3-images,Arthritis,,10,,7,todo
+PED-R001,Pediatrics,1-research,Growth and anthropometry,1 of 1,15,,42,todo
+PED-R002,Pediatrics,1-research,Developmental milestones,1 of 1,15,,42,todo
+PED-R003,Pediatrics,1-research,Nutrition and severe acute malnutrition,1 of 1,15,,42,todo
+PED-R004,Pediatrics,1-research,Neonatology,1 of 1,15,,42,todo
+PED-R005,Pediatrics,1-research,Immunisation: Universal Immunisation Programme,1 of 1,15,,42,todo
+PED-R006,Pediatrics,1-research,Genetic syndromes,1 of 1,15,,42,todo
+PED-R007,Pediatrics,1-research,Paediatric infections,1 of 1,15,,42,todo
+PED-R008,Pediatrics,1-research,Paediatric respiratory disorders,1 of 1,15,,42,todo
+PED-R009,Pediatrics,1-research,Congenital heart disease,1 of 1,15,,42,todo
+PED-R010,Pediatrics,1-research,Paediatric GI and liver,1 of 1,15,,42,todo
+PED-R011,Pediatrics,1-research,Paediatric nephrology,1 of 1,15,,42,todo
+PED-R012,Pediatrics,1-research,Paediatric neurology,1 of 1,15,,42,todo
+PED-R013,Pediatrics,1-research,Paediatric haematology and oncology,1 of 1,15,,42,todo
+PED-R014,Pediatrics,1-research,Paediatric endocrinology,1 of 1,15,,42,todo
+PED-R015,Pediatrics,1-research,Inborn errors of metabolism,1 of 1,15,,42,todo
+PED-R016,Pediatrics,1-research,IMNCI and adolescent health,1 of 1,15,,42,todo
+PED-D017,Pediatrics,2-deepen,,,10,Atrial septal defect (ASD) | Button battery ingestion | Corrected age (preterm infant) | Edwards syndrome (trisomy 18) | Maintenance IV fluids (Holliday-Segar) | Vitamin K deficiency bleeding | Apgar score | ARPKD (autosomal recessive PKD) | Bartter syndrome | Benign rolandic epilepsy (BRE),28,todo
+PED-D018,Pediatrics,2-deepen,,,10,Breastfeeding contraindications | Breath-holding spells | Bronchopulmonary dysplasia (BPD) | Congenital heart disease: CXR signs | Cow's milk in infancy | Croup (laryngotracheobronchitis) | Dandy-Walker malformation | Distal renal tubular acidosis (RTA) | Ebstein anomaly | Erythema infectiosum (fifth disease),28,todo
+PED-D019,Pediatrics,2-deepen,,,10,"Foreign body aspiration | Haemolytic disease of newborn | Hand, foot and mouth disease | Heart failure in infants | Henoch-Schonlein purpura (HSP) | Hyperoxia test (cyanotic newborn) | Hypoplastic left heart syndrome (HLHS) | Innocent (Still) murmur | Intraventricular haemorrhage (IVH) | Meconium aspiration syndrome (MAS)",28,todo
+PED-D020,Pediatrics,2-deepen,,,10,MIS-C (multisystem inflammatory) | Mumps | Neonatal abstinence syndrome (NAS) | Neonatal hypoglycaemia | Neonatal polycythaemia | Neonatal seizures | Neurofibromatosis type 1 (NF1) | New Ballard score (gestational age) | Nocturnal enuresis | Non-accidental trauma (child abuse),28,todo
+PED-D021,Pediatrics,2-deepen,,,10,Oesophageal atresia with TEF | Paediatric headache (red flags) | Paediatric hypertension (AAP) | Persistent diarrhoea | Persistent truncus arteriosus | Post-streptococcal GN (PSGN) | Precocious puberty | Primary teeth eruption | Pulmonary sequestration | Scarlet fever,28,todo
+PED-D022,Pediatrics,2-deepen,,,10,"Silverman-Anderson score | Staphylococcal pneumonia | Supraventricular tachycardia (SVT) | Total anomalous pulmonary return (TAPVR) | Transient tachypnoea of newborn (TTN) | Tricuspid atresia | Turner syndrome (45,X) | Umbilical granuloma | Umbilical hernia | Ventricular septal defect (VSD)",28,todo
+PED-D023,Pediatrics,2-deepen,,,10,Vesicoureteric reflux (VUR) | Vitamin A deficiency (xerophthalmia) | Williams syndrome | X-linked hypophosphatemic rickets (XLH) | Apnoea of prematurity (AOP) | Birth injuries of the scalp | Cerebral palsy | Congenital hypothyroidism | Congenital syphilis | Constitutional growth delay,28,todo
+PED-D024,Pediatrics,2-deepen,,,10,Duodenal atresia | Failure to thrive (FTT) | Gastroschisis | Long QT syndrome | Neonatal hypothermia (KMC) | Noonan syndrome | Patau syndrome (trisomy 13) | Pertussis (whooping cough) | Pneumonia in children (IMNCI) | Posterior urethral valves (PUV),28,todo
+PED-D025,Pediatrics,2-deepen,,,10,Primitive reflexes | Respiratory distress syndrome (RDS) | Roseola infantum (HHV-6) | Spinal muscular atrophy (SMA) | Subacute sclerosing panencephalitis | Acute watery diarrhoea (AWD) | Asthma in children | Bronchiolitis (RSV) | Childhood absence epilepsy | Congenital TORCH infections,28,todo
+PED-D026,Pediatrics,2-deepen,,,10,Diphtheria | Febrile seizures | Growth milestones (infant) | Hirschsprung disease | Hypoxic-ischaemic encephalopathy (HIE) | Neonatal jaundice | Patent ductus arteriosus (PDA) | Puberty onset (Tanner staging) | Pyloric stenosis | Reye syndrome,28,todo
+PED-D027,Pediatrics,2-deepen,,,10,Scurvy (vitamin C deficiency) | Transposition of great arteries (TGA) | Varicella (chickenpox) | Wilms tumour (nephroblastoma) | Acute rheumatic fever (ARF) | Congenital diaphragmatic hernia | DiGeorge syndrome (22q11.2) | Neonatal sepsis and meningitis | Nephrotic syndrome in children | Nutritional rickets (vitamin D),28,todo
+PED-D028,Pediatrics,2-deepen,,,7,Necrotising enterocolitis (NEC) | Neonatal resuscitation (NRP) | West syndrome (infantile spasms) | Kawasaki disease | Tetralogy of Fallot | Developmental milestones | Severe acute malnutrition (SAM),20,todo
+PED-I029,Pediatrics,3-images,Growth and anthropometry,,10,,7,todo
+PED-I030,Pediatrics,3-images,Developmental milestones,,10,,7,todo
+PED-I031,Pediatrics,3-images,Nutrition and severe acute malnutrition,,10,,7,todo
+PED-I032,Pediatrics,3-images,Neonatology,,10,,7,todo
+BIO-R001,Biochemistry,1-research,Carbohydrate metabolism,1 of 2,15,,42,todo
+BIO-R002,Biochemistry,1-research,Carbohydrate metabolism,2 of 2,15,,42,todo
+BIO-R003,Biochemistry,1-research,Lipid metabolism,1 of 1,15,,42,todo
+BIO-R004,Biochemistry,1-research,Amino acid metabolism and disorders,1 of 1,15,,42,todo
+BIO-R005,Biochemistry,1-research,Proteins and enzymes,1 of 1,15,,42,todo
+BIO-R006,Biochemistry,1-research,Fat-soluble vitamins,1 of 1,15,,42,todo
+BIO-R007,Biochemistry,1-research,Water-soluble vitamins,1 of 1,15,,42,todo
+BIO-R008,Biochemistry,1-research,Minerals and trace elements,1 of 1,15,,42,todo
+BIO-R009,Biochemistry,1-research,Nucleotide metabolism,1 of 1,15,,42,todo
+BIO-R010,Biochemistry,1-research,"DNA replication, transcription and translation",1 of 1,15,,42,todo
+BIO-R011,Biochemistry,1-research,"Molecular techniques: PCR, blotting, sequencing",1 of 1,15,,42,todo
+BIO-R012,Biochemistry,1-research,Heme and bilirubin metabolism,1 of 1,15,,42,todo
+BIO-R013,Biochemistry,1-research,Bioenergetics and oxidative phosphorylation,1 of 1,15,,42,todo
+BIO-R014,Biochemistry,1-research,Acid-base balance and electrolytes,1 of 1,15,,42,todo
+BIO-R015,Biochemistry,1-research,Organ function tests,1 of 1,15,,42,todo
+BIO-R016,Biochemistry,1-research,Hormones and signal transduction,1 of 1,15,,42,todo
+BIO-D017,Biochemistry,2-deepen,,,10,Chargaff rules | Real-time PCR (Ct value) | Vitamin B2 (riboflavin) | Ataxia-telangiectasia | Bacterial conjugation | Bacterial transduction | Bacterial transformation | Base excision repair (BER) | Biotin (vitamin B7) | Birt-Hogg-Dubé syndrome,28,todo
+BIO-D018,Biochemistry,2-deepen,,,10,Cardiolipin | Charcot-Marie-Tooth disease (CMT) | Cori disease (GSD III) | Cystinosis | De novo purine synthesis | Essential fatty acids | Farber disease | Fetal hemoglobin (HbF) | Folate deficiency | Gaucher disease,28,todo
+BIO-D019,Biochemistry,2-deepen,,,10,"Glucokinase and hexokinase | Gunther disease (CEP) | Isovaleric acidemia | Krabbe disease | Lac operon | Marfan syndrome (fibrillin-1) | Metachromatic leukodystrophy | MicroRNA (miRNA) | Molecular diagnostics (PCR, RFLP) | Molybdenum cofactor deficiency",28,todo
+BIO-D020,Biochemistry,2-deepen,,,10,Neurofibromatosis type 2 (NF2) | Niemann-Pick disease | Oculocutaneous albinism | Pleiotropy | Refsum disease | Short-chain fatty acids | Sirtuins (SIRT1) | Sitosterolaemia | Telomerase | Transposons,28,todo
+BIO-D021,Biochemistry,2-deepen,,,10,Uric acid metabolism | Vitamin B6 (PLP) | Vitamin D activation (calcitriol) | Wolman disease (LAL deficiency) | X-linked adrenoleukodystrophy | Zinc deficiency (acrodermatitis) | Acetyl-CoA carboxylase (ACC) | Adenosine deaminase (ADA) deficiency | Alcohol-induced hypoglycaemia | Bilirubin metabolism,28,todo
+BIO-D022,Biochemistry,2-deepen,,,10,Blotting techniques | Cholesterol biosynthesis | Collagen and elastin synthesis | CRISPR-Cas9 | Cystinuria | Ehlers-Danlos syndrome | Fabry disease | Fragile X syndrome | Glycogen synthesis and breakdown | Hardy-Weinberg equilibrium,28,todo
+BIO-D023,Biochemistry,2-deepen,,,10,"Hartnup disease | HDL metabolism (Tangier, LCAT) | Heme biosynthesis | Hepcidin and iron regulation | Hereditary fructose intolerance (HFI) | Homocystinuria | Hormone-sensitive lipase | Hyperlipoproteinaemia (types I, III) | I-cell disease (mucolipidosis II) | Lesch-Nyhan syndrome",28,todo
+BIO-D024,Biochemistry,2-deepen,,,10,Menkes disease (ATP7A) | Methionine cycle and homocysteine | Methylmalonic acidemia | Mucopolysaccharidoses (MPS) | p53 and Li-Fraumeni syndrome | Pantothenic acid (vitamin B5) | PCR (polymerase chain reaction) | Pompe disease (GSD II) | Pyrimidine synthesis and catabolism | Pyruvate carboxylase and anaplerosis,28,todo
+BIO-D025,Biochemistry,2-deepen,,,10,"Selenium (trace element) | Steroidogenesis and CAH | Ubiquitin-proteasome system | Vitamin E (tocopherol) | Vitamin K | X-chromosome inactivation (Barr body) | X-linked inheritance | Xeroderma pigmentosum | 2,3-BPG and RBC glycolysis | Abetalipoproteinaemia",28,todo
+BIO-D026,Biochemistry,2-deepen,,,10,"Acute intermittent porphyria | Alkaptonuria | Amino acid derivatives | Carnitine shuttle and CPT deficiency | Epigenetics and chromatin | Galactosaemia (classic, GALT) | GLUT transporters | Huntington disease | Lynch syndrome (HNPCC) | Maple syrup urine disease (MSUD)",28,todo
+BIO-D027,Biochemistry,2-deepen,,,10,McArdle disease (GSD V) | Mitochondrial inheritance and MERRF | Niacin (vitamin B3) deficiency | Phenylketonuria (PKU) | Polyol pathway (sorbitol) | Prader-Willi syndrome | Pyruvate dehydrogenase complex (PDC) | Retinoblastoma (RB) protein | Tay-Sachs disease (GM2) | Transamination and deamination,28,todo
+BIO-D028,Biochemistry,2-deepen,,,10,"Transcription and splicing | Vitamin A and xerophthalmia | Warburg effect (aerobic glycolysis) | Zellweger syndrome (peroxisomal) | Amino acid properties | Beta-oxidation and MCAD deficiency | Bile acid synthesis | DNA replication enzymes | Duchenne muscular dystrophy | Enzyme kinetics (Km, Vmax, inhibition)",28,todo
+BIO-D029,Biochemistry,2-deepen,,,10,Gluconeogenesis | Glycolysis regulation (PFK-1) | Osteogenesis imperfecta (OI) | Porphyria cutanea tarda | TCA cycle | Vitamin C (ascorbic acid) and scurvy | Von Gierke disease (GSD I) | Cystic fibrosis (CFTR) | Lipoproteins and apolipoproteins | Translation (protein synthesis),28,todo
+BIO-D030,Biochemistry,2-deepen,,,6,G6PD deficiency and HMP shunt | Ketone bodies | Thiamine and Wernicke encephalopathy | Electron transport chain | Urea cycle and hyperammonemia | Vitamin B12 (cobalamin) deficiency,17,todo
+ANT-R001,Anatomy,1-research,General anatomy,1 of 3,15,,42,todo
+ANT-R002,Anatomy,1-research,General anatomy,2 of 3,15,,42,todo
+ANT-R003,Anatomy,1-research,General anatomy,3 of 3,15,,42,todo
+ANT-R004,Anatomy,1-research,General embryology,1 of 3,15,,42,todo
+ANT-R005,Anatomy,1-research,General embryology,2 of 3,15,,42,todo
+ANT-R006,Anatomy,1-research,General embryology,3 of 3,15,,42,todo
+ANT-R007,Anatomy,1-research,Histology,1 of 3,15,,42,todo
+ANT-R008,Anatomy,1-research,Histology,2 of 3,15,,42,todo
+ANT-R009,Anatomy,1-research,Histology,3 of 3,15,,42,todo
+ANT-R010,Anatomy,1-research,Upper limb,1 of 3,15,,42,todo
+ANT-R011,Anatomy,1-research,Upper limb,2 of 3,15,,42,todo
+ANT-R012,Anatomy,1-research,Upper limb,3 of 3,15,,42,todo
+ANT-R013,Anatomy,1-research,Lower limb,1 of 3,15,,42,todo
+ANT-R014,Anatomy,1-research,Lower limb,2 of 3,15,,42,todo
+ANT-R015,Anatomy,1-research,Lower limb,3 of 3,15,,42,todo
+ANT-R016,Anatomy,1-research,Thorax,1 of 2,15,,42,todo
+ANT-R017,Anatomy,1-research,Thorax,2 of 2,15,,42,todo
+ANT-R018,Anatomy,1-research,Abdomen,1 of 2,15,,42,todo
+ANT-R019,Anatomy,1-research,Abdomen,2 of 2,15,,42,todo
+ANT-R020,Anatomy,1-research,Pelvis and perineum,1 of 2,15,,42,todo
+ANT-R021,Anatomy,1-research,Pelvis and perineum,2 of 2,15,,42,todo
+ANT-R022,Anatomy,1-research,Head and neck,1 of 2,15,,42,todo
+ANT-R023,Anatomy,1-research,Head and neck,2 of 2,15,,42,todo
+ANT-R024,Anatomy,1-research,Neuroanatomy,1 of 2,15,,42,todo
+ANT-R025,Anatomy,1-research,Neuroanatomy,2 of 2,15,,42,todo
+ANT-R026,Anatomy,1-research,Genetics,1 of 2,15,,42,todo
+ANT-R027,Anatomy,1-research,Genetics,2 of 2,15,,42,todo
+ANT-D028,Anatomy,2-deepen,,,10,Fetal circulation remnants | Hand intrinsic muscles | Hip joint ligaments | Adrenal gland embryology | Area postrema | Axillary artery injury | Benedikt syndrome | Brown-Sequard syndrome | Cardiac muscle histology | Couinaud segments,28,todo
+ANT-D029,Anatomy,2-deepen,,,10,Cranial parasympathetic ganglia | CSF pathways | Cubital fossa | Dorsalis pedis artery | Hypoglossal nerve palsy | Infrahyoid muscles | Internal iliac artery | Kiesselbach plexus | Lower limb lymphatic drainage | Medial medullary syndrome,28,todo
+ANT-D030,Anatomy,2-deepen,,,10,Meralgia paresthetica | Microglia origin | Millard-Gubler syndrome | Muscles of mastication | Notochord remnant | Papez circuit | Peripheral nerve layers | Pleura and intercostal space | Posterior cricoarytenoid (PCA) | Prostate zones (McNeal),28,todo
+ANT-D031,Anatomy,2-deepen,,,10,Rectus sheath | Respiratory bronchiole histology | Small intestine histology | Spinal accessory nerve injury | Subtalar joint | Thoracic outlet syndrome | Thymus | Thyroid isthmus | Transitional epithelium | Ureter in pelvic surgery,28,todo
+ANT-D032,Anatomy,2-deepen,,,10,Brain vesicles | Calot's triangle | Carotid sheath | Colonic watershed | Erb's palsy (upper trunk) | Glossopharyngeal nerve | Horseshoe kidney | Klumpke palsy (lower trunk) | Knee joint | Lateral medullary syndrome,28,todo
+ANT-D033,Anatomy,2-deepen,,,10,Layers of the sole | Long thoracic nerve injury | Retroperitoneal organs | Rotator cuff | Thalamus and optic radiation | Thumb: snuffbox and CMC joint | Trendelenburg sign | Trochlear nerve (CN IV) | Tympanic membrane and middle ear | Bronchopulmonary segments,28,todo
+ANT-D034,Anatomy,2-deepen,,,10,Coronary artery dominance | Danger spaces and triangles of head | External laryngeal nerve | Great saphenous vein | Lesser sac (omental bursa) | Oculomotor nerve palsy | Palm: arches and fascial spaces | Popliteal fossa | Recurrent laryngeal nerve | Spinal cord: termination and supply,28,todo
+ANT-D035,Anatomy,2-deepen,,,10,Syringomyelia | Urogenital embryology | Adductor canal and obturator nerve | Axillary lymph node levels | Brachial plexus branches | Cartilage types | Cavernous sinus | Diaphragm: openings and thoracic duct | Femoral triangle | Heart: chambers and sinuses,28,todo
+ANT-D036,Anatomy,2-deepen,,,10,Midgut: rotation and derivatives | Neural tube and neural crest | Pelvic floor and perineum | Portal vein | Radial nerve injury | Salivary glands | Inguinal canal and hernia | Mediastinum | Meninges and skull base | Ulnar nerve injury,28,todo
+ANT-D037,Anatomy,2-deepen,,,4,Cerebellum | Median nerve injury | Pharyngeal arches and pouches | Sciatic nerve and branches,11,todo
+ANT-I038,Anatomy,3-images,General anatomy,,10,,7,todo
+ANT-I039,Anatomy,3-images,General embryology,,10,,7,todo
+ANT-I040,Anatomy,3-images,Histology,,10,,7,todo
+ANT-I041,Anatomy,3-images,Upper limb,,10,,7,todo
+ANT-I042,Anatomy,3-images,Lower limb,,10,,7,todo
+ANT-I043,Anatomy,3-images,Thorax,,10,,7,todo
+ANT-I044,Anatomy,3-images,Abdomen,,10,,7,todo
+ANT-I045,Anatomy,3-images,Pelvis and perineum,,10,,7,todo
+ANT-I046,Anatomy,3-images,Head and neck,,10,,7,todo
+ANT-I047,Anatomy,3-images,Neuroanatomy,,10,,7,todo
+ANT-I048,Anatomy,3-images,Genetics,,10,,7,todo
+ANT-I049,Anatomy,3-images,General anatomy,,10,,7,todo
+ANT-I050,Anatomy,3-images,General embryology,,10,,7,todo
+ANT-I051,Anatomy,3-images,Histology,,10,,7,todo
+ANT-I052,Anatomy,3-images,Upper limb,,10,,7,todo
+ANT-I053,Anatomy,3-images,Lower limb,,10,,7,todo
+ANT-I054,Anatomy,3-images,Thorax,,10,,7,todo
+ANT-I055,Anatomy,3-images,Abdomen,,10,,7,todo
+ANT-I056,Anatomy,3-images,Pelvis and perineum,,10,,7,todo
+ANT-I057,Anatomy,3-images,Head and neck,,10,,7,todo
+ANT-I058,Anatomy,3-images,Neuroanatomy,,10,,7,todo
+PHY-R001,Physiology,1-research,General physiology,1 of 1,15,,42,todo
+PHY-R002,Physiology,1-research,Nerve and muscle,1 of 1,15,,42,todo
+PHY-R003,Physiology,1-research,Blood,1 of 1,15,,42,todo
+PHY-R004,Physiology,1-research,Cardiovascular physiology,1 of 1,15,,42,todo
+PHY-R005,Physiology,1-research,Respiratory physiology,1 of 1,15,,42,todo
+PHY-R006,Physiology,1-research,Renal physiology,1 of 1,15,,42,todo
+PHY-R007,Physiology,1-research,Gastrointestinal physiology,1 of 1,15,,42,todo
+PHY-R008,Physiology,1-research,Endocrine physiology,1 of 1,15,,42,todo
+PHY-R009,Physiology,1-research,Reproductive physiology,1 of 1,15,,42,todo
+PHY-D010,Physiology,2-deepen,,,10,Alveolar gas equation | Accommodation reflex | Aerospace physiology | Ageing physiology | Alveolar ventilation and dead space | Basal ganglia pathways | Double Bohr effect (placenta) | Growth hormone | Liver acinus and hepatic flow | Neuromuscular junction,28,todo
+PHY-D011,Physiology,2-deepen,,,10,"Adrenal medulla catecholamines | Appetite hormones (ghrelin, leptin) | Auditory pathway and middle ear | Blood-brain barrier and CSF | Body fluid compartments | Cardiac action potential | Cardiac conduction and pacemaker | Cell junctions | Circadian rhythm and melatonin | Cortisol and adrenal androgens",28,todo
+PHY-D012,Physiology,2-deepen,,,10,Electromyography and muscle disease | Feedback and feedforward control | Fetal circulation shunts | Gas diffusion and DLCO | Gastric motility and emptying | Glomerular filtration (GFR) | Glucagon and counter-regulation | Hypocalcaemia and tetany | Laplace law (wall stress) | Oogenesis and fertilisation,28,todo
+PHY-D013,Physiology,2-deepen,,,10,Oxygen content and Hb derivatives | Shock and cardiac tamponade | Spermatogenesis and sperm function | Spinal reflexes | Taste and smell | Thick ascending limb (NKCC2) | Vestibular system | Arterial compliance and pulse | Bile salts and fat digestion | Cortical areas and syndromes,28,todo
+PHY-D014,Physiology,2-deepen,,,10,"Energy expenditure and metabolism | Erection and ejaculation | Glycoprotein hormones and inhibin | High altitude physiology | Hippocampus, LTP and memory | Hypothalamic nuclei and pituitary | Male reproductive hormones | Membrane transport | Micturition and urinary outflow | Motor units and fibre types",28,todo
+PHY-D015,Physiology,2-deepen,,,10,Pain modulation | Potassium homeostasis | Pulmonary circulation | Pulmonary surfactant | Renal acid-base handling | Renal clearance | Autonomic nervous system | Carbon dioxide transport | Cardiac cycle and JVP | Cardiac output and venous return,28,todo
+PHY-D016,Physiology,2-deepen,,,10,Cochlea: transduction and tonotopy | Countercurrent multiplier | Enteric nervous system reflexes | Frank-Starling law and contractility | Haematopoiesis and blood cells | Heart sounds: S2 and S4 | Hypoxia and cyanosis | Insulin secretion | Membrane fluidity and trafficking | Muscle spindle and Golgi tendon organ,28,todo
+PHY-D017,Physiology,2-deepen,,,10,"Nerve action potential | Oxygen–haemoglobin dissociation curve | Renal autoregulation and TGF | Sleep physiology | Somatosensory pathways | Swallowing, saliva and achalasia | Thermoregulation | V/Q mismatch and shunt | Blood pressure, flow and resistance | Chemical synapse transmission",28,todo
+PHY-D018,Physiology,2-deepen,,,10,Local blood flow control | Ovarian steroid synthesis | Pancreatic and duodenal secretion | Proximal tubule transport | Retinal phototransduction | Small bowel motility (MMC) | Smooth muscle contraction | Spirometry and airway mechanics | Thyroid hormones | Vasopressin (ADH),28,todo
