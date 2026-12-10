@@ -104,6 +104,30 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
  await page.goto('/recheck');
  await expect(page.getByText(/opens on/)).toBeVisible();
+
+ // All questions: every released question by subject, with no cap or cool-down.
+ await page.goto('/');
+ await page.getByRole('link',{name:'Questions',exact:true}).first().click();
+ await expect(page.getByRole('heading',{name:'All questions'})).toBeVisible();
+ await expect(page.getByText(/3 of 3 answered · 1 to fix/)).toBeVisible();
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ await page.getByRole('link',{name:/3 of 3 answered/}).click();
+ await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
+ await expect(page.getByText('Question 1 of 1')).toBeVisible();
+ expect(await page.content()).not.toContain('answerIndex');
+ await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check'}).click();
+ await expect(page.getByText('Correct.').first()).toBeVisible();
+ await page.getByRole('button',{name:'See result'}).click();
+ await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
+ await page.getByRole('link',{name:'Next 20 questions'}).click();
+ await expect(page.getByRole('heading',{name:'No questions here.'})).toBeVisible();
+ await page.getByRole('link',{name:'Back'}).click();
+ await page.getByRole('link',{name:'Mix of everything'}).click();
+ await expect(page.getByText('Question 1 of 3')).toBeVisible();
 });
 
 test('guests are students only; invited accounts cannot use the guest path',async({browser})=>{

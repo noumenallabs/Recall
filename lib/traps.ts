@@ -63,6 +63,12 @@ export const progress=()=>rpc<Progress>('select traps.progress() as r');
 export const home=()=>rpc<Home>('select traps.home() as r');
 export const blindSpots=(limit=20)=>rpc<QuizItem[]>('select traps.blind_spots($1) as r',[limit]);
 export const tagMiss=(itemId:string,reason:MissReason)=>rpc<null>('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
+export type BankSubject={subject:string;total:number;answered:number;correct:number;wrong:number;concepts:number};
+export type BankConcept={conceptId:string;title:string;total:number;answered:number;correct:number;wrong:number};
+export type BankFilter='unseen'|'wrong'|'all';
+export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() as r');
+export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
+export const bankSet=(subject:string|null,concept:string|null,filter:BankFilter)=>rpc<QuizItem[]>('select traps.bank_set($1,$2,$3) as r',[subject,concept,filter]);
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
 // requestKey: made once per student action and reused on retries; the database saves each key once.

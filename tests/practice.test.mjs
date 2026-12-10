@@ -284,6 +284,41 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal(await drift(), 0);
  });
 
+ await t.test('all questions: browse by subject or concept, unseen / wrong / all, no cool-down', async () => {
+  const s3 = await newId('student');
+  for (const who of [agent, rev1, lead, null]) {
+   await assert.rejects(call(who, 'traps.bank_subjects()'), DENIED);
+   await assert.rejects(call(who, 'traps.bank_set($1, null, $2)', ['Medicine', 'all']), DENIED);
+  }
+  await assert.rejects(call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'other']), INVALID);
+  await assert.rejects(call(s3, 'traps.bank_set(null, null, $1)', ['all']), INVALID);
+  await assert.rejects(as(s3, 'recall_web', 'select * from traps.my_latest()'), DENIED);
+  const subjects = await call(s3, 'traps.bank_subjects()');
+  assert.deepEqual(subjects.map(s => s.subject), ['Medicine', 'Pathology', 'Surgery']);
+  const live = Object.fromEntries((await db.query("select c.subject, count(*)::int as n from traps.published p join traps.concepts c using (concept_id) where p.kind = 'question' group by 1")).rows.map(r => [r.subject, r.n]));
+  assert.ok(subjects.every(s => s.total === live[s.subject] && s.answered === 0));
+  const medTotal = live.Medicine;
+  const concepts = await call(s3, 'traps.bank_concepts($1)', ['Medicine']);
+  assert.equal(concepts.reduce((n, c) => n + c.total, 0), medTotal);
+
+  const set = await call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'unseen']);
+  assert.ok(medTotal >= 4);
+  assert.equal(set.length, medTotal);
+  assert.ok(set.every(i => i.subject === 'Medicine'));
+  assert.ok(!JSON.stringify(set).includes('answerIndex') && !JSON.stringify(set).includes('Rationale'));
+  // Answer two: one right, one wrong. Answering the same question again straight away is allowed.
+  await answer(s3, set[0].itemId, 2, 'sure', 'practice');
+  await answer(s3, set[1].itemId, 0, 'guess', 'practice');
+  await answer(s3, set[1].itemId, 0, 'guess', 'practice');
+  assert.equal((await call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'unseen'])).length, medTotal - 2);
+  assert.deepEqual((await call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'wrong'])).map(i => i.itemId), [set[1].itemId]);
+  assert.equal((await call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'all'])).length, medTotal);
+  const byConcept = await call(s3, 'traps.bank_set(null, $1, $2)', [set[0].conceptId, 'all']);
+  assert.ok(byConcept.length >= 1 && byConcept.every(i => i.conceptId === set[0].conceptId));
+  const med = (await call(s3, 'traps.bank_subjects()')).find(s => s.subject === 'Medicine');
+  assert.deepEqual([med.answered, med.correct, med.wrong], [2, 1, 1]);
+ });
+
  await t.test('export includes the schedule and diagnostics; delete removes them', async () => {
   const data = await call(s1, 'traps.export_my_data()');
   assert.ok(data.schedule.length > 0);

@@ -404,9 +404,9 @@ main:has(.workspace) {
 
 .ui-nav__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-1);
   list-style: none;
 }
 
@@ -420,11 +420,19 @@ main:has(.workspace) {
   padding: var(--space-2) 0;
   border-radius: var(--radius-s);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   line-height: 20px;
   font-weight: 600;
   text-decoration: none;
+}
+
+@media (max-width: 340px) {
+  .ui-nav__link {
+    font-size: 10.5px;
+    letter-spacing: -0.02em;
+  }
 }
 
 .ui-nav__link[aria-current="page"] {
