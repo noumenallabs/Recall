@@ -45,6 +45,7 @@ Options:
   --agent <uuid>     Agent member UUID that the import runs as (not needed with --dry-run)
   --subjects <list>  Comma-separated subject names to import (default: all)
   --concepts <list>  Comma-separated conceptIds to import (default: all)
+  --batch <code>     Only one source batch's packets: W01, W02, ... or base (the original bank)
   --dry-run          Validate the bank and print counts; do not connect
   --help             Show this message
 
@@ -138,7 +139,7 @@ function validQuestion(q) {
 
 // Builds the import plan from the bank. Pure: no database access.
 // Returns {concepts, packets, skipped, stats}. Throws on unknown subjects or conceptIds.
-export function buildEntries({concepts, questions, subjects = null, conceptIds = null}) {
+export function buildEntries({concepts, questions, subjects = null, conceptIds = null, batch = null}) {
   const knownSubjects = new Set(concepts.map((c) => c.subject));
   if (subjects) {
     const byLower = new Set([...knownSubjects].map((s) => s.toLowerCase()));
@@ -221,21 +222,29 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
         entries.push({conceptId: c.conceptId, ...questionEntry(q)});
       }
     }
-    // One packet per concept, keyed by the concept itself, so any selection
-    // (one concept, one subject, the whole bank) re-imports idempotently.
-    const byConcept = new Map();
+    // One packet per concept and source batch. The original bank keeps its keys
+    // (traps-<conceptId>); questions from a later batch (provenance.batch, e.g. W01) get
+    // their own packet (traps-<conceptId>-w01), because an imported packet can never grow.
+    // A concept's note travels with the batch that created the concept. Any selection
+    // re-imports idempotently.
+    const conceptBatch = new Map(list.map((c) => [c.conceptId, (c.provenance?.batch ?? '').toLowerCase()]));
+    const byPacket = new Map();
     for (const e of entries) {
-      if (!byConcept.has(e.conceptId)) byConcept.set(e.conceptId, []);
-      byConcept.get(e.conceptId).push(e);
+      const batch = e.kind === 'note' ? conceptBatch.get(e.conceptId) ?? '' : (e.body.provenance?.batch ?? '').toLowerCase();
+      const id = `${e.conceptId}\u0000${batch}`;
+      if (!byPacket.has(id)) byPacket.set(id, {conceptId: e.conceptId, batch, items: []});
+      byPacket.get(id).items.push(e);
     }
-    for (const [conceptId, batch] of byConcept) {
+    for (const {conceptId, batch: source, items: batch} of byPacket.values()) {
       if (batch.length > PACKET_SIZE) throw fail(`concept ${conceptId} has more than ${PACKET_SIZE} entries`);
-      let key = `traps-${conceptId.toLowerCase()}`;
-      if (!PACKET_KEY_RE.test(key)) key = `traps-${createHash('sha256').update(conceptId).digest('hex').slice(0, 24)}`;
+      const base = `traps-${conceptId.toLowerCase()}`;
+      let key = source ? `${base}-${source}` : base;
+      if (!PACKET_KEY_RE.test(key)) key = `traps-${createHash('sha256').update(conceptId + (source ? `/${source}` : '')).digest('hex').slice(0, 24)}`;
       packets.push({
         key,
         subjectCode: code,
         conceptIds: [conceptId],
+        source,
         entries: batch.map((e) => ({kind: e.kind, tier: e.tier, body: e.body})),
         questionCount: batch.filter((e) => e.kind === 'question').length,
         noteCount: batch.filter((e) => e.kind === 'note').length,
@@ -243,7 +252,14 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
     }
   }
 
-  const upserts = selected.map((c) => ({conceptId: c.conceptId, subject: c.subject, title: c.title, aliases: c.aliases}));
+  // --batch W01: only that batch's packets (and the concepts they touch); --batch base: only the original bank's.
+  if (batch) {
+    const want = batch.toLowerCase() === 'base' ? '' : batch.toLowerCase();
+    const kept = packets.filter((p) => p.source === want);
+    packets.length = 0; packets.push(...kept);
+  }
+  const touched = new Set(packets.flatMap((p) => p.conceptIds));
+  const upserts = selected.filter((c) => !batch || touched.has(c.conceptId)).map((c) => ({conceptId: c.conceptId, subject: c.subject, title: c.title, aliases: c.aliases}));
   const stats = {
     concepts: upserts.length,
     notes: packets.reduce((n, p) => n + p.noteCount, 0),
@@ -309,7 +325,7 @@ export async function importInto(client, plan, {agent} = {}) {
 }
 
 function parseArgs(argv) {
-  const opts = {db: null, agent: null, subjects: null, concepts: null, dryRun: false, help: false};
+  const opts = {db: null, agent: null, subjects: null, concepts: null, batch: null, dryRun: false, help: false};
   const takeValue = (i, flag) => {
     const v = argv[i + 1];
     if (v === undefined || v.startsWith('--')) throw fail(`${flag} needs a value`);
@@ -322,6 +338,7 @@ function parseArgs(argv) {
     else if (a === '--db') opts.db = takeValue(i++, a);
     else if (a === '--agent') opts.agent = takeValue(i++, a);
     else if (a === '--subjects') opts.subjects = takeValue(i++, a).split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--batch') opts.batch = takeValue(i++, a);
     else if (a === '--concepts') opts.concepts = takeValue(i++, a).split(',').map((s) => s.trim()).filter(Boolean);
     else throw fail(`unknown argument: ${a}`);
   }
@@ -358,6 +375,7 @@ export async function main(argv = process.argv.slice(2)) {
     questions: bank.questions,
     subjects: opts.subjects,
     conceptIds: opts.concepts,
+    batch: opts.batch,
   });
   printPlan(plan);
   if (opts.dryRun) {

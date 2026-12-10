@@ -1,92 +1,105 @@
-# Obstetrics & Gynaecology: 91 concepts already in Recall (id | title | questions)
-OBG-abnormal-uterine-bleeding | Abnormal uterine bleeding (AUB) | 4
-OBG-aflp | Acute fatty liver of pregnancy (AFLP) | 2
-OBG-adenomyosis | Adenomyosis | 2
-OBG-amniotic-fluid | Amniotic fluid disorders | 3
-OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE) | 3
-OBG-anaemia-in-pregnancy | Anaemia in pregnancy | 3
+# Obstetrics & Gynaecology: 104 concepts already in Recall (id | title | questions)
+OBG-abnormal-uterine-bleeding | Abnormal uterine bleeding (AUB) | 7
+OBG-aflp | Acute fatty liver of pregnancy (AFLP) | 6
+OBG-adenomyosis | Adenomyosis | 7
+OBG-amniotic-fluid | Amniotic fluid disorders | 4
+OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE) | 5
+OBG-anaemia-in-pregnancy | Anaemia in pregnancy | 4
 OBG-cais | Androgen insensitivity (CAIS) | 4
 OBG-antenatal-corticosteroids | Antenatal corticosteroids | 3
-OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH) | 2
-OBG-asherman | Asherman syndrome | 2
-OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS) | 2
-OBG-cardiac-disease-in-pregnancy | Cardiac disease in pregnancy | 3
-OBG-cervical-cancer | Cervical cancer | 7
+OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH) | 3
+OBG-asherman | Asherman syndrome | 3
+OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS) | 3
+OBG-benign-uterine-and-pelvic-disorders | Benign uterine and pelvic disorders | 247
+OBG-cardiac-disease-in-pregnancy | Cardiac disease in pregnancy | 6
+OBG-cervical-cancer | Cervical cancer | 18
 OBG-cervical-screening-cin | Cervical screening & CIN | 5
-OBG-cholestasis-of-pregnancy | Cholestasis of pregnancy (ICP) | 3
-OBG-combined-oral-contraceptives | Combined oral contraceptives (COC) | 6
+OBG-cholestasis-of-pregnancy | Cholestasis of pregnancy (ICP) | 5
+OBG-combined-oral-contraceptives | Combined oral contraceptives (COC) | 7
 OBG-torch-infections | Congenital infections (TORCH) | 2
-OBG-gestational-diabetes | Diabetes in pregnancy (GDM) | 7
+OBG-contraception-and-family-planning | Contraception and family planning | 28
+OBG-gestational-diabetes | Diabetes in pregnancy (GDM) | 12
 OBG-pregnancy-dating | Diagnosis & dating of pregnancy | 4
 OBG-down-syndrome | Down syndrome (trisomy 21) | 9
-OBG-ectopic-pregnancy | Ectopic pregnancy | 10
-OBG-emergency-contraception | Emergency contraception | 4
-OBG-endometrial-cancer | Endometrial cancer | 5
-OBG-endometriosis | Endometriosis | 6
+OBG-early-pregnancy-complications-and-gtd | Early pregnancy complications and GTD | 29
+OBG-ectopic-pregnancy | Ectopic pregnancy | 16
+OBG-emergency-contraception | Emergency contraception | 5
+OBG-endometrial-cancer | Endometrial cancer | 9
+OBG-endometriosis | Endometriosis | 35
 OBG-epithelial-ovarian-cancer | Epithelial ovarian cancer | 7
-OBG-fgr | Fetal growth restriction (FGR) | 1
-OBG-fetal-monitoring | Fetal monitoring (CTG, NST, BPP) | 7
-OBG-granulosa-cell-tumour | Granulosa cell tumour | 2
-OBG-gbs | Group B streptococcus (GBS) | 1
-OBG-hellp-syndrome | HELLP syndrome | 4
+OBG-fgr | Fetal growth restriction (FGR) | 5
+OBG-fetal-monitoring | Fetal monitoring (CTG, NST, BPP) | 9
+OBG-fetal-surveillance-and-antenatal-imaging | Fetal surveillance and antenatal imaging | 212
+OBG-granulosa-cell-tumour | Granulosa cell tumour | 4
+OBG-gbs | Group B streptococcus (GBS) | 2
+OBG-gynaecologic-oncology-and-imaging | Gynaecologic oncology and imaging | 66
+OBG-gynaecological-infections-and-anomalies | Gynaecological infections and anomalies | 8
+OBG-hellp-syndrome | HELLP syndrome | 5
 OBG-hiv-in-pregnancy | HIV in pregnancy | 1
-OBG-hormones-of-pregnancy | Hormones of pregnancy | 4
-OBG-hydatidiform-mole | Hydatidiform mole | 6
+OBG-hormones-of-pregnancy | Hormones of pregnancy | 7
+OBG-hydatidiform-mole | Hydatidiform mole | 8
 OBG-hyperemesis-gravidarum | Hyperemesis gravidarum (NVP) | 2
-OBG-hypertension-in-pregnancy | Hypertension in pregnancy | 1
-OBG-induction-of-labour | Induction of labour | 2
-OBG-infertility-work-up | Infertility work-up | 3
-OBG-lactation | Lactation physiology | 4
-OBG-lichen-sclerosus | Lichen sclerosus & vulvar cancer | 4
-OBG-larc | Long-acting contraception (LARC) | 5
+OBG-hypertension-in-pregnancy | Hypertension in pregnancy | 3
+OBG-hypertensive-disorders-of-pregnancy | Hypertensive disorders of pregnancy | 6
+OBG-induction-of-labour | Induction of labour | 3
+OBG-infertility-and-assisted-reproduction | Infertility and assisted reproduction | 29
+OBG-infertility-work-up | Infertility work-up | 6
+OBG-labour-delivery-and-puerperium | Labour, delivery and puerperium | 70
+OBG-lactation | Lactation physiology | 5
+OBG-lichen-sclerosus | Lichen sclerosus & vulvar cancer | 6
+OBG-larc | Long-acting contraception (LARC) | 6
 OBG-magnesium-sulfate | Magnesium sulfate (MgSO4) | 6
-OBG-malpresentation | Malpresentation (breech, face) | 3
+OBG-malpresentation | Malpresentation (breech, face) | 6
 OBG-maternal-pku | Maternal phenylketonuria | 1
-OBG-mechanism-of-labour | Mechanism of labour | 4
-OBG-meigs-syndrome | Meigs syndrome | 4
-OBG-menopause | Menopause & hormone therapy | 4
-OBG-miscarriage | Miscarriage & septic abortion | 2
-OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate) | 2
+OBG-mechanism-of-labour | Mechanism of labour | 5
+OBG-medical-disorders-in-pregnancy | Medical disorders in pregnancy | 36
+OBG-meigs-syndrome | Meigs syndrome | 5
+OBG-menopause | Menopause & hormone therapy | 5
+OBG-miscarriage | Miscarriage & septic abortion | 4
+OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate) | 3
+OBG-multiple-pregnancy-and-complications | Multiple pregnancy and complications | 18
 OBG-neural-tube-defects | Neural tube defects (NTD) | 2
 OBG-operative-vaginal-delivery | Operative vaginal delivery | 2
 OBG-ovarian-cysts | Ovarian cysts & adnexal mass | 3
-OBG-ovarian-germ-cell-tumours | Ovarian germ cell tumours | 4
-OBG-partograph-labour-arrest | Partograph & arrest of labour | 4
+OBG-ovarian-germ-cell-tumours | Ovarian germ cell tumours | 5
+OBG-partograph-labour-arrest | Partograph & arrest of labour | 7
 OBG-pelvic-inflammatory-disease | Pelvic inflammatory disease (PID) | 3
-OBG-pelvic-organ-prolapse | Pelvic organ prolapse (POP) | 5
+OBG-pelvic-organ-prolapse | Pelvic organ prolapse (POP) | 6
 OBG-perimortem-cesarean | Perimortem caesarean delivery | 1
 OBG-physiological-changes | Physiological changes in pregnancy | 10
-OBG-placenta-accreta | Placenta accreta spectrum (PAS) | 2
-OBG-placenta-praevia | Placenta praevia | 3
-OBG-placental-abruption | Placental abruption | 4
+OBG-placenta-accreta | Placenta accreta spectrum (PAS) | 7
+OBG-placenta-praevia | Placenta praevia | 8
+OBG-placental-abruption | Placental abruption | 5
+OBG-placental-disorders-and-haemorrhage | Placental disorders and haemorrhage | 22
 OBG-pcos | Polycystic ovary syndrome (PCOS) | 7
-OBG-postmenopausal-bleeding | Postmenopausal bleeding | 2
-OBG-postpartum-haemorrhage | Postpartum haemorrhage (PPH) | 18
-OBG-pprom | PPROM | 2
-OBG-pre-eclampsia | Pre-eclampsia (PE) | 15
-OBG-preterm-labour | Preterm labour | 4
-OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann) | 2
-OBG-primary-dysmenorrhoea | Primary dysmenorrhoea | 1
-OBG-puerperal-sepsis | Puerperal sepsis & mastitis | 3
-OBG-puerperium | Puerperium: lochia & blues | 2
-OBG-rh-alloimmunisation | Rh alloimmunisation (anti-D) | 8
-OBG-shoulder-dystocia | Shoulder dystocia | 2
+OBG-postmenopausal-bleeding | Postmenopausal bleeding | 3
+OBG-postpartum-haemorrhage | Postpartum haemorrhage (PPH) | 19
+OBG-pprom | PPROM | 6
+OBG-pre-eclampsia | Pre-eclampsia (PE) | 22
+OBG-preterm-labour | Preterm labour | 6
+OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann) | 3
+OBG-primary-dysmenorrhoea | Primary dysmenorrhoea | 2
+OBG-puerperal-sepsis | Puerperal sepsis & mastitis | 4
+OBG-puerperium | Puerperium: lochia & blues | 3
+OBG-reproductive-endocrinology-and-pcos | Reproductive endocrinology and PCOS | 45
+OBG-rh-alloimmunisation | Rh alloimmunisation (anti-D) | 11
+OBG-shoulder-dystocia | Shoulder dystocia | 5
 OBG-sle-in-pregnancy | SLE in pregnancy | 2
-OBG-sterilisation | Sterilisation (male & female) | 2
+OBG-sterilisation | Sterilisation (male & female) | 3
 OBG-third-stage-of-labour | Third stage of labour | 3
-OBG-thyroid-in-pregnancy | Thyroid disease in pregnancy | 3
+OBG-thyroid-in-pregnancy | Thyroid disease in pregnancy | 5
 OBG-tolac-uterine-rupture | TOLAC & uterine rupture | 4
-OBG-gtn | Trophoblastic neoplasia (GTN) | 3
+OBG-gtn | Trophoblastic neoplasia (GTN) | 6
 OBG-tubal-factor-infertility | Tubal factor infertility | 2
-OBG-twin-chorionicity | Twin chorionicity | 4
-OBG-ttts | Twin-twin transfusion syndrome (TTTS) | 2
-OBG-cord-prolapse | Umbilical cord prolapse | 2
-OBG-urinary-incontinence | Urinary incontinence | 2
+OBG-twin-chorionicity | Twin chorionicity | 10
+OBG-ttts | Twin-twin transfusion syndrome (TTTS) | 6
+OBG-cord-prolapse | Umbilical cord prolapse | 3
+OBG-urinary-incontinence | Urinary incontinence | 3
 OBG-urinary-tract-injury | Urinary tract injury (VVF, ureter) | 2
-OBG-uterine-fibroids | Uterine fibroids (leiomyoma) | 5
+OBG-uterine-fibroids | Uterine fibroids (leiomyoma) | 7
 OBG-uterotonic-drugs | Uterotonic drugs | 2
-OBG-uti-in-pregnancy | UTI in pregnancy | 2
-OBG-vaginitis | Vaginitis (BV, VVC, trichomonas) | 4
+OBG-uti-in-pregnancy | UTI in pregnancy | 3
+OBG-vaginitis | Vaginitis (BV, VVC, trichomonas) | 8
 OBG-vasa-praevia | Vasa praevia | 3
-OBG-vte-in-pregnancy | VTE in pregnancy | 2
-OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma) | 2
+OBG-vte-in-pregnancy | VTE in pregnancy | 3
+OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma) | 4

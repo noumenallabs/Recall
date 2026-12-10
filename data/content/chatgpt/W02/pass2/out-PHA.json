@@ -1,0 +1,174 @@
+{
+  "concepts": [
+    {
+      "conceptId": "PHA-receptor-pharmacology-and-signalling",
+      "title": "Receptor pharmacology and signalling",
+      "aliases": [
+        "receptor pharmacology",
+        "agonist",
+        "antagonist",
+        "g protein",
+        "receptor"
+      ],
+      "mergedFrom": [
+        "Receptor pharmacology and signalling"
+      ]
+    },
+    {
+      "conceptId": "PHA-pharmacokinetics-and-drug-metabolism",
+      "title": "Pharmacokinetics and drug metabolism",
+      "aliases": [
+        "pharmacokinetics",
+        "clearance",
+        "cyp450",
+        "prodrug",
+        "pharmacokinetics and"
+      ],
+      "mergedFrom": [
+        "Pharmacokinetics and drug metabolism"
+      ]
+    },
+    {
+      "conceptId": "PHA-enzyme-inhibitors-and-ion-channels",
+      "title": "Enzyme inhibitors and ion channels",
+      "aliases": [
+        "enzyme inhibitor",
+        "ion channel",
+        "transporter",
+        "kinase",
+        "enzyme inhibitors"
+      ],
+      "mergedFrom": [
+        "Enzyme inhibitors and ion channels"
+      ]
+    },
+    {
+      "conceptId": "PHA-drug-response-curves-and-selectivity",
+      "title": "Drug-response curves and selectivity",
+      "aliases": [
+        "ec50",
+        "potency",
+        "efficacy",
+        "dose response",
+        "drug response"
+      ],
+      "mergedFrom": [
+        "Drug-response curves and selectivity"
+      ]
+    },
+    {
+      "conceptId": "PHA-cardiovascular-and-haem-pharmacology",
+      "title": "Cardiovascular and haem pharmacology",
+      "aliases": [
+        "anticoagulant",
+        "antiplatelet",
+        "lipid lowering",
+        "heart failure drugs",
+        "cardiovascular and"
+      ],
+      "mergedFrom": [
+        "Cardiovascular and haem pharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-immunopharmacology-and-oncology-drugs",
+      "title": "Immunopharmacology and oncology drugs",
+      "aliases": [
+        "monoclonal antibody",
+        "immunosuppressant",
+        "chemotherapy",
+        "kinase inhibitor",
+        "immunopharmacology and"
+      ],
+      "mergedFrom": [
+        "Immunopharmacology and oncology drugs"
+      ]
+    },
+    {
+      "conceptId": "PHA-respiratory-gi-and-antidote-drugs",
+      "title": "Respiratory, GI and antidote drugs",
+      "aliases": [
+        "respiratory drugs",
+        "gi pharmacology",
+        "nsaid",
+        "antidotes",
+        "respiratory and"
+      ],
+      "mergedFrom": [
+        "Respiratory, GI and antidote drugs"
+      ]
+    },
+    {
+      "conceptId": "PHA-antimicrobial-pharmacology",
+      "title": "Antimicrobial pharmacology",
+      "aliases": [
+        "antibiotics",
+        "antivirals",
+        "antifungals",
+        "antimalarials",
+        "antimicrobial"
+      ],
+      "mergedFrom": [
+        "Antimicrobial pharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-endocrine-pharmacology",
+      "title": "Endocrine pharmacology",
+      "aliases": [
+        "antidiabetic",
+        "incretin",
+        "steroid",
+        "endocrine drugs",
+        "endocrine pharmacology"
+      ],
+      "mergedFrom": [
+        "Endocrine pharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-cns-pharmacology-and-psychopharmacology",
+      "title": "CNS pharmacology and psychopharmacology",
+      "aliases": [
+        "antiseizure",
+        "antidepressant",
+        "antipsychotic",
+        "cns drugs",
+        "cns pharmacology"
+      ],
+      "mergedFrom": [
+        "CNS pharmacology and psychopharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-autonomic-and-neuromuscular-pharmacology",
+      "title": "Autonomic and neuromuscular pharmacology",
+      "aliases": [
+        "autonomic pharmacology",
+        "anticholinergic",
+        "beta blocker",
+        "sugammadex",
+        "autonomic and"
+      ],
+      "mergedFrom": [
+        "Autonomic and neuromuscular pharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-pharmacovigilance-and-clinical-trials",
+      "title": "Pharmacovigilance and clinical trials",
+      "aliases": [
+        "pharmacovigilance",
+        "pvpi",
+        "adverse drug reaction",
+        "clinical trial",
+        "pharmacovigilance and"
+      ],
+      "mergedFrom": [
+        "Pharmacovigilance and clinical trials"
+      ]
+    }
+  ],
+  "toExisting": [],
+  "wrongSubject": []
+}

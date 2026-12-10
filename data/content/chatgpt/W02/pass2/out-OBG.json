@@ -1,0 +1,187 @@
+{
+  "concepts": [
+    {
+      "conceptId": "OBG-benign-uterine-and-pelvic-disorders",
+      "title": "Benign uterine and pelvic disorders",
+      "aliases": [
+        "endometriosis",
+        "leiomyoma",
+        "aub",
+        "pelvic prolapse",
+        "benign uterine"
+      ],
+      "mergedFrom": [
+        "Benign uterine and pelvic disorders"
+      ]
+    },
+    {
+      "conceptId": "OBG-fetal-surveillance-and-antenatal-imaging",
+      "title": "Fetal surveillance and antenatal imaging",
+      "aliases": [
+        "fetal doppler",
+        "antenatal dating",
+        "ctg",
+        "fetal growth",
+        "fetal surveillance"
+      ],
+      "mergedFrom": [
+        "Fetal surveillance and antenatal imaging"
+      ]
+    },
+    {
+      "conceptId": "OBG-labour-delivery-and-puerperium",
+      "title": "Labour, delivery and puerperium",
+      "aliases": [
+        "labour management",
+        "induction",
+        "preterm labour",
+        "caesarean",
+        "labour delivery"
+      ],
+      "mergedFrom": [
+        "Labour, delivery and puerperium"
+      ]
+    },
+    {
+      "conceptId": "OBG-gynaecologic-oncology-and-imaging",
+      "title": "Gynaecologic oncology and imaging",
+      "aliases": [
+        "o-rads",
+        "figo staging",
+        "endometrial cancer",
+        "ovarian cancer",
+        "gynaecologic oncology"
+      ],
+      "mergedFrom": [
+        "Gynaecologic oncology and imaging"
+      ]
+    },
+    {
+      "conceptId": "OBG-reproductive-endocrinology-and-pcos",
+      "title": "Reproductive endocrinology and PCOS",
+      "aliases": [
+        "pcos",
+        "amenorrhoea",
+        "menopause",
+        "reproductive"
+      ],
+      "mergedFrom": [
+        "Reproductive endocrinology and PCOS"
+      ]
+    },
+    {
+      "conceptId": "OBG-medical-disorders-in-pregnancy",
+      "title": "Medical disorders in pregnancy",
+      "aliases": [
+        "carpreg",
+        "gdm",
+        "obstetric aps",
+        "medical disorders",
+        "medical"
+      ],
+      "mergedFrom": [
+        "Medical disorders in pregnancy"
+      ]
+    },
+    {
+      "conceptId": "OBG-early-pregnancy-complications-and-gtd",
+      "title": "Early pregnancy complications and GTD",
+      "aliases": [
+        "early pregnancy loss",
+        "ectopic",
+        "hyperemesis",
+        "gtn",
+        "early pregnancy"
+      ],
+      "mergedFrom": [
+        "Early pregnancy complications and GTD"
+      ]
+    },
+    {
+      "conceptId": "OBG-infertility-and-assisted-reproduction",
+      "title": "Infertility and assisted reproduction",
+      "aliases": [
+        "infertility",
+        "ivf",
+        "semen analysis",
+        "tubal factor",
+        "infertility and"
+      ],
+      "mergedFrom": [
+        "Infertility and assisted reproduction"
+      ]
+    },
+    {
+      "conceptId": "OBG-contraception-and-family-planning",
+      "title": "Contraception and family planning",
+      "aliases": [
+        "contraception",
+        "iud",
+        "oral contraceptives",
+        "who mec",
+        "contraception and"
+      ],
+      "mergedFrom": [
+        "Contraception and family planning"
+      ]
+    },
+    {
+      "conceptId": "OBG-placental-disorders-and-haemorrhage",
+      "title": "Placental disorders and haemorrhage",
+      "aliases": [
+        "placenta accreta",
+        "vasa praevia",
+        "pph",
+        "placenta praevia",
+        "placental disorders"
+      ],
+      "mergedFrom": [
+        "Placental disorders and haemorrhage"
+      ]
+    },
+    {
+      "conceptId": "OBG-multiple-pregnancy-and-complications",
+      "title": "Multiple pregnancy and complications",
+      "aliases": [
+        "twin pregnancy",
+        "ttts",
+        "chorionicity",
+        "multiple gestation",
+        "multiple pregnancy"
+      ],
+      "mergedFrom": [
+        "Multiple pregnancy and complications"
+      ]
+    },
+    {
+      "conceptId": "OBG-gynaecological-infections-and-anomalies",
+      "title": "Gynaecological infections and anomalies",
+      "aliases": [
+        "pid",
+        "vaginitis",
+        "mullerian anomaly",
+        "sti",
+        "gynaecological infections"
+      ],
+      "mergedFrom": [
+        "Gynaecological infections and anomalies"
+      ]
+    },
+    {
+      "conceptId": "OBG-hypertensive-disorders-of-pregnancy",
+      "title": "Hypertensive disorders of pregnancy",
+      "aliases": [
+        "pre-eclampsia",
+        "eclampsia",
+        "hellp",
+        "gestational hypertension",
+        "hypertensive disorders"
+      ],
+      "mergedFrom": [
+        "Hypertensive disorders of pregnancy"
+      ]
+    }
+  ],
+  "toExisting": [],
+  "wrongSubject": []
+}

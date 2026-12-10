@@ -1,0 +1,38 @@
+{
+ "batch": "W02",
+ "files": 14,
+ "checksumFailures": [],
+ "questions": 7000,
+ "converted": 7000,
+ "problems": [],
+ "byFormat": {
+  "single_best": 6189,
+  "multi_statement": 811
+ },
+ "bySubject": {
+  "Forensic Medicine": 1000,
+  "Surgery": 1000,
+  "Medicine": 1000,
+  "Microbiology": 1000,
+  "Obstetrics & Gynaecology": 1000,
+  "ENT": 1000,
+  "Pharmacology": 1000
+ },
+ "flags": {
+  "absolute_word_cue": 3872,
+  "chatgpt_clinical_gate": 3265,
+  "long_stem": 2292,
+  "artificial_frame": 1234,
+  "held_clinical": 1142,
+  "longest_option_cue": 813,
+  "converted_select_two": 811,
+  "chatgpt_revise": 335,
+  "held_editorial": 130,
+  "image_ref": 18,
+  "negative_stem": 15,
+  "synthetic_table": 7,
+  "aota": 6
+ },
+ "duplicates": 0,
+ "duplicateSample": []
+}

@@ -1,106 +1,107 @@
-# Medicine: 500 concepts already in Recall (id | title | questions)
+# Medicine: 512 concepts already in Recall (id | title | questions)
 MED-5-oxoproline-acidosis | 5-oxoproline acidosis | 1
 MED-aa-amyloidosis | AA (secondary) amyloidosis | 1
 MED-accelerated-idioventricular | Accelerated idioventricular rhythm | 1
 MED-achalasia | Achalasia cardia | 4
-MED-acromegaly | Acromegaly | 5
+MED-acromegaly | Acromegaly | 8
 MED-acute-copd-exacerbation | Acute COPD exacerbation | 4
-MED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis | 1
-MED-acute-eosinophilic-pneumonia | Acute eosinophilic pneumonia | 1
+MED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis | 2
+MED-acute-eosinophilic-pneumonia | Acute eosinophilic pneumonia | 2
 MED-acute-interstitial-nephritis | Acute interstitial nephritis (AIN) | 1
 MED-acute-ischaemic-stroke | Acute ischaemic stroke (AIS) | 8
-MED-acute-kidney-injury | Acute kidney injury (AKI) | 5
+MED-acute-kidney-injury | Acute kidney injury (AKI) | 7
 MED-acute-liver-failure | Acute liver failure (ALF) | 1
-MED-acute-migraine | Acute migraine treatment | 1
-MED-aml | Acute myeloid leukaemia (AML) | 2
-MED-acute-pancreatitis | Acute pancreatitis | 14
+MED-acute-migraine | Acute migraine treatment | 2
+MED-aml | Acute myeloid leukaemia (AML) | 3
+MED-acute-pancreatitis | Acute pancreatitis | 15
 MED-acute-pericarditis | Acute pericarditis | 4
 MED-acute-promyelocytic-leukaemia | Acute promyelocytic leukaemia (APL) | 4
-MED-acute-severe-asthma | Acute severe asthma | 2
+MED-acute-severe-asthma | Acute severe asthma | 4
 MED-acute-tubular-necrosis | Acute tubular necrosis (ATN) | 5
 MED-adrenal-incidentaloma | Adrenal incidentaloma | 1
-MED-adrenal-insufficiency | Adrenal insufficiency (Addison) | 9
+MED-adrenal-insufficiency | Adrenal insufficiency (Addison) | 10
 MED-atll | Adult T-cell leukaemia/lymphoma (ATLL) | 1
-MED-adult-onset-still-disease | Adult-onset Still disease (AOSD) | 1
-MED-advanced-heart-failure | Advanced heart failure therapies | 2
+MED-adult-onset-still-disease | Adult-onset Still disease (AOSD) | 2
+MED-advanced-heart-failure | Advanced heart failure therapies | 4
 MED-af-anticoagulation | AF anticoagulation | 4
 MED-al-amyloidosis | AL amyloidosis | 1
 MED-alcoholic-cardiomyopathy | Alcoholic cardiomyopathy | 1
 MED-alcoholic-hepatitis | Alcoholic hepatitis | 2
 MED-alexia-without-agraphia | Alexia without agraphia | 1
-MED-abpa | Allergic bronchopulmonary aspergillosis | 3
-MED-alpha-1-antitrypsin | Alpha-1 antitrypsin deficiency | 2
+MED-abpa | Allergic bronchopulmonary aspergillosis | 6
+MED-alpha-1-antitrypsin | Alpha-1 antitrypsin deficiency | 3
 MED-alport-syndrome | Alport syndrome | 4
 MED-amoebic-liver-abscess | Amoebic liver abscess | 4
 MED-amyotrophic-lateral-sclerosis | Amyotrophic lateral sclerosis (ALS) | 2
-MED-anaphylaxis | Anaphylaxis | 7
+MED-anaphylaxis | Anaphylaxis | 11
 MED-anca-vasculitis | ANCA-associated vasculitis | 7
 MED-anion-gap | Anion gap | 1
-MED-ankylosing-spondylitis | Ankylosing spondylitis (AS) | 11
+MED-ankylosing-spondylitis | Ankylosing spondylitis (AS) | 12
 MED-aca-stroke | Anterior cerebral artery (ACA) stroke | 4
 MED-anti-nmda-receptor-encephalitis | Anti-NMDA receptor encephalitis | 2
 MED-anticoagulant-reversal | Anticoagulant reversal | 5
-MED-antiphospholipid | Antiphospholipid syndrome (APS) | 8
-MED-antisynthetase | Antisynthetase syndrome | 2
-MED-antithrombin-deficiency | Antithrombin deficiency | 1
-MED-aortic-dissection | Aortic dissection | 5
-MED-aortic-regurgitation | Aortic regurgitation (AR) | 2
-MED-aortic-stenosis | Aortic stenosis (AS) | 6
-MED-aphasia | Aphasia | 3
+MED-antiphospholipid | Antiphospholipid syndrome (APS) | 10
+MED-antisynthetase | Antisynthetase syndrome | 3
+MED-antithrombin-deficiency | Antithrombin deficiency | 2
+MED-aortic-dissection | Aortic dissection | 6
+MED-aortic-regurgitation | Aortic regurgitation (AR) | 3
+MED-aortic-stenosis | Aortic stenosis (AS) | 8
+MED-aphasia | Aphasia | 4
 MED-aplastic-anaemia | Aplastic anaemia | 1
 MED-apparent-mineralocorticoid-excess | Apparent mineralocorticoid excess (AME) | 1
-MED-aps-1 | APS-1 (autoimmune polyglandular) | 1
-MED-ards | ARDS | 12
+MED-aps-1 | APS-1 (autoimmune polyglandular) | 4
+MED-ards | ARDS | 18
 MED-aromatase-deficiency | Aromatase deficiency | 1
 MED-arvc | Arrhythmogenic RV cardiomyopathy (ARVC) | 1
-MED-ascites-saag | Ascites (SAAG) | 3
+MED-ascites-saag | Ascites (SAAG) | 8
 MED-aspergilloma | Aspergilloma | 1
 MED-aspirin-exacerbated-respiratory | Aspirin-exacerbated respiratory disease | 2
-MED-asplenia | Asplenia | 1
-MED-asthma | Asthma | 11
+MED-asplenia | Asplenia | 2
+MED-asthma | Asthma | 13
 MED-asthma-copd-overlap | Asthma-COPD overlap (ACO) | 1
 MED-atheroembolic-renal | Atheroembolic renal disease | 1
-MED-atrial-fibrillation | Atrial fibrillation | 5
-MED-atrial-flutter | Atrial flutter (typical) | 1
-MED-atrial-myxoma | Atrial myxoma | 1
+MED-atrial-fibrillation | Atrial fibrillation | 8
+MED-atrial-flutter | Atrial flutter (typical) | 2
+MED-atrial-myxoma | Atrial myxoma | 2
 MED-av-block | Atrioventricular (AV) block | 3
-MED-auto-peep | Auto-PEEP (dynamic hyperinflation) | 1
+MED-auto-peep | Auto-PEEP (dynamic hyperinflation) | 2
 MED-autoimmune-hepatitis | Autoimmune hepatitis (AIH) | 1
-MED-autoimmune-pancreatitis | Autoimmune pancreatitis (AIP) | 1
-MED-autosomal-dominant-pkd | Autosomal dominant PKD (ADPKD) | 4
+MED-autoimmune-pancreatitis | Autoimmune pancreatitis (AIP) | 2
+MED-autosomal-dominant-pkd | Autosomal dominant PKD (ADPKD) | 5
 MED-avnrt | AVNRT (AV nodal re-entry) | 1
-MED-bacterial-meningitis | Bacterial meningitis | 6
+MED-bacterial-meningitis | Bacterial meningitis | 8
 MED-bacterial-overgrowth | Bacterial overgrowth (SIBO) | 1
-MED-barrett-oesophagus | Barrett oesophagus | 1
+MED-barrett-oesophagus | Barrett oesophagus | 2
 MED-behcet | Behçet disease | 2
 MED-bell-palsy | Bell palsy | 1
 MED-benign-positional-vertigo | Benign positional vertigo (BPPV) | 1
 MED-bernard-soulier | Bernard-Soulier syndrome | 1
 MED-berylliosis | Berylliosis | 1
-MED-beta-thalassaemia | Beta-thalassaemia (major and trait) | 3
+MED-beta-thalassaemia | Beta-thalassaemia (major and trait) | 4
 MED-bicuspid-aortic-valve | Bicuspid aortic valve | 1
 MED-bile-acid-diarrhoea | Bile acid diarrhoea | 1
 MED-biotin-interference | Biotin interference (thyroid tests) | 1
 MED-transfusion-threshold | Blood transfusion threshold | 1
-MED-bortezomib | Bortezomib | 2
+MED-bortezomib | Bortezomib | 4
 MED-brain-abscess | Brain abscess | 1
 MED-brain-death | Brain death | 1
-MED-brown-sequard | Brown-Séquard syndrome | 2
+MED-brown-sequard | Brown-Séquard syndrome | 3
 MED-brucellosis | Brucellosis | 1
 MED-brugada | Brugada syndrome | 2
-MED-budd-chiari | Budd-Chiari syndrome | 1
+MED-budd-chiari | Budd-Chiari syndrome | 4
 MED-buerger-disease | Buerger disease (TAO) | 1
-MED-cppd | Calcium pyrophosphate deposition (CPPD) | 2
+MED-cppd | Calcium pyrophosphate deposition (CPPD) | 4
 MED-candidaemia | Candidaemia | 1
 MED-carcinoid-syndrome | Carcinoid syndrome | 3
-MED-cardiac-amyloidosis | Cardiac amyloidosis (ATTR) | 2
+MED-cardiac-amyloidosis | Cardiac amyloidosis (ATTR) | 5
 MED-cardiac-biomarkers | Cardiac biomarkers (troponin) | 2
 MED-cardiac-rehabilitation | Cardiac rehabilitation | 1
 MED-cardiac-tamponade | Cardiac tamponade | 6
-MED-cardiogenic-shock | Cardiogenic shock | 6
+MED-cardiogenic-shock | Cardiogenic shock | 8
+MED-cardiology-clinical-diagnostics | Cardiology clinical diagnostics | 59
 MED-cardiorenal | Cardiorenal syndrome | 2
 MED-carotid-artery-dissection | Carotid artery dissection | 1
-MED-carotid-sinus-hypersensitivity | Carotid sinus hypersensitivity | 1
+MED-carotid-sinus-hypersensitivity | Carotid sinus hypersensitivity | 2
 MED-catecholaminergic-polymorphic-vt | Catecholaminergic polymorphic VT | 1
 MED-catheter-bloodstream-infection | Catheter-related bloodstream infection | 4
 MED-central-sleep-apnoea | Central sleep apnoea (CSA) | 1
@@ -109,60 +110,61 @@ MED-cerebral-toxoplasmosis | Cerebral toxoplasmosis | 2
 MED-cerebral-venous-sinus-thrombosis | Cerebral venous sinus thrombosis | 1
 MED-cha2ds2-vasc | CHA2DS2-VASc score | 1
 MED-chagas-disease | Chagas disease | 3
-MED-acute-hepatitis-b | Chronic hepatitis B (HBV) | 8
-MED-chronic-kidney-disease | Chronic kidney disease (CKD) | 2
-MED-lung-allograft-dysfunction | Chronic lung allograft dysfunction | 1
+MED-acute-hepatitis-b | Chronic hepatitis B (HBV) | 9
+MED-chronic-kidney-disease | Chronic kidney disease (CKD) | 4
+MED-lung-allograft-dysfunction | Chronic lung allograft dysfunction | 2
 MED-cll | Chronic lymphocytic leukaemia (CLL) | 2
-MED-cmml | Chronic myelomonocytic leukaemia (CMML) | 1
-MED-copd | Chronic obstructive pulmonary disease | 12
+MED-cmml | Chronic myelomonocytic leukaemia (CMML) | 2
+MED-copd | Chronic obstructive pulmonary disease | 13
 MED-cteph | Chronic thromboembolic PH (CTEPH) | 1
 MED-chylothorax | Chylothorax | 1
-MED-cidp | CIDP (chronic inflammatory neuropathy) | 1
+MED-cidp | CIDP (chronic inflammatory neuropathy) | 7
 MED-cirrhotic-ascites | Cirrhotic ascites | 3
 MED-ckd-mineral-bone-disorder | CKD-mineral bone disorder | 4
+MED-clinical-reasoning-and-diagnostic-tests | Clinical reasoning and diagnostic tests | 74
 MED-clostridioides-difficile | Clostridioides difficile infection (CDI) | 4
-MED-cluster-headache | Cluster headache | 3
+MED-cluster-headache | Cluster headache | 4
 MED-cmv-infection | CMV infection (transplant) | 1
 MED-coarctation | Coarctation of the aorta | 2
-MED-coeliac-disease | Coeliac disease | 6
-MED-cold-agglutinin | Cold agglutinin disease | 2
+MED-coeliac-disease | Coeliac disease | 7
+MED-cold-agglutinin | Cold agglutinin disease | 3
 MED-community-acquired-pneumonia | Community-acquired pneumonia (CAP) | 1
 MED-complement-deficiency | Complement deficiency (C1q) | 1
 MED-complete-heart-block | Complete heart block (CHB) | 1
 MED-congenital-adrenal-hyperplasia | Congenital adrenal hyperplasia (CAH) | 7
-MED-constrictive-pericarditis | Constrictive pericarditis | 5
+MED-constrictive-pericarditis | Constrictive pericarditis | 6
 MED-contrast-associated-aki | Contrast-associated AKI (CA-AKI) | 3
 MED-conus-medullaris-syndrome | Conus medullaris syndrome | 1
 MED-coronary-microvascular | Coronary microvascular dysfunction | 1
 MED-coronary-stent-complications | Coronary stent complications | 2
 MED-craniopharyngioma | Craniopharyngioma | 1
 MED-creutzfeldt-jakob-disease | Creutzfeldt-Jakob disease (CJD) | 3
-MED-crohn-disease | Crohn disease | 2
-MED-cryptococcal-meningitis | Cryptococcal meningitis | 2
+MED-crohn-disease | Crohn disease | 4
+MED-cryptococcal-meningitis | Cryptococcal meningitis | 3
 MED-cryptogenic-organising-pneumonia | Cryptogenic organising pneumonia | 1
 MED-cryptosporidiosis | Cryptosporidiosis | 1
-MED-cushing-syndrome | Cushing syndrome | 10
-MED-cytokine-release-syndrome | Cytokine release syndrome (CRS) | 2
+MED-cushing-syndrome | Cushing syndrome | 12
+MED-cytokine-release-syndrome | Cytokine release syndrome (CRS) | 4
 MED-d-lactic-acidosis | D-lactic acidosis | 1
-MED-dementia-with-lewy-bodies | Dementia with Lewy bodies | 1
-MED-dengue-fever | Dengue fever | 3
+MED-dementia-with-lewy-bodies | Dementia with Lewy bodies | 2
+MED-dengue-fever | Dengue fever | 5
 MED-denosumab | Denosumab | 1
-MED-dermatomyositis | Dermatomyositis | 4
+MED-dermatomyositis | Dermatomyositis | 5
 MED-desquamative-interstitial-pneumonia | Desquamative interstitial pneumonia | 1
 MED-diabetes-insipidus | Diabetes insipidus | 7
-MED-dka | Diabetic ketoacidosis (DKA) | 12
+MED-dka | Diabetic ketoacidosis (DKA) | 19
 MED-diabetic-kidney-disease | Diabetic kidney disease (DKD) | 7
 MED-diabetic-neuropathy | Diabetic neuropathy | 2
-MED-dialysis | Dialysis (haemodialysis) | 3
+MED-dialysis | Dialysis (haemodialysis) | 11
 MED-diamond-blackfan | Diamond-Blackfan anaemia | 1
 MED-dieulafoy-lesion | Dieulafoy lesion | 1
-MED-diffuse-alveolar-haemorrhage | Diffuse alveolar haemorrhage | 1
+MED-diffuse-alveolar-haemorrhage | Diffuse alveolar haemorrhage | 2
 MED-dlbcl | Diffuse large B-cell lymphoma (DLBCL) | 1
 MED-dish | DISH (Forestier disease) | 1
 MED-dgi | Disseminated gonococcal infection (DGI) | 2
-MED-dic | Disseminated intravascular coagulation | 4
+MED-dic | Disseminated intravascular coagulation | 5
 MED-diuretic-resistance | Diuretic resistance | 1
-MED-dressler | Dressler syndrome | 1
+MED-dressler | Dressler syndrome | 2
 MED-drug-resistant-tb | Drug-resistant TB (MDR/RR-TB) | 4
 MED-drug-sensitive-tb | Drug-sensitive TB (NTEP) | 2
 MED-dapt | Dual antiplatelet therapy (DAPT) | 1
@@ -171,15 +173,16 @@ MED-early-repolarization | Early repolarization pattern | 1
 MED-ecmo | ECMO (membrane oxygenation) | 1
 MED-eisenmenger | Eisenmenger syndrome | 2
 MED-electrical-storm | Electrical storm (VT storm) | 1
-MED-emphysema | Emphysema | 2
-MED-empyema | Empyema (parapneumonic effusion) | 4
+MED-emphysema | Emphysema | 5
+MED-empyema | Empyema (parapneumonic effusion) | 5
+MED-endocrinology-and-metabolism | Endocrinology and metabolism | 34
 MED-emf | Endomyocardial fibrosis (EMF) | 1
-MED-enteral-nutrition-in-icu | Enteral nutrition in ICU | 1
+MED-enteral-nutrition-in-icu | Enteral nutrition in ICU | 2
 MED-enteric-fever | Enteric fever (typhoid) | 2
-MED-enteric-hyperoxaluria | Enteric hyperoxaluria | 1
+MED-enteric-hyperoxaluria | Enteric hyperoxaluria | 3
 MED-eosinophilia-hes | Eosinophilia and HES | 2
 MED-eosinophilic-fasciitis | Eosinophilic fasciitis | 1
-MED-egpa | Eosinophilic granulomatosis (EGPA) | 2
+MED-egpa | Eosinophilic granulomatosis (EGPA) | 3
 MED-eosinophilic-oesophagitis | Eosinophilic oesophagitis (EoE) | 1
 MED-epilepsy-pregnancy | Epilepsy in pregnancy | 1
 MED-essential-thrombocythaemia | Essential thrombocythaemia (ET) | 1
@@ -192,91 +195,95 @@ MED-factor-v-leiden | Factor V Leiden | 1
 MED-factor-xiii-deficiency | Factor XIII deficiency | 1
 MED-faecal-calprotectin | Faecal calprotectin | 1
 MED-falciparum-malaria | Falciparum malaria | 5
-MED-familial-hypocalciuric-hypercalcaemia | Familial hypocalciuric hypercalcaemia | 5
-MED-familial-mediterranean-fever | Familial Mediterranean fever (FMF) | 2
+MED-familial-hypocalciuric-hypercalcaemia | Familial hypocalciuric hypercalcaemia | 7
+MED-familial-mediterranean-fever | Familial Mediterranean fever (FMF) | 3
 MED-fascicular-vt | Fascicular VT (Belhassen) | 1
 MED-febrile-neutropenia | Febrile neutropenia | 5
-MED-felty-syndrome | Felty syndrome | 2
+MED-felty-syndrome | Felty syndrome | 3
 MED-fibromyalgia | Fibromyalgia | 1
 MED-fluid-responsiveness | Fluid responsiveness | 2
 MED-focal-segmental-glomerulosclerosis | Focal segmental glomerulosclerosis | 3
 MED-follicular-lymphoma | Follicular lymphoma | 1
-MED-fractional-excretion-of-urea | Fractional excretion of urea | 1
+MED-fractional-excretion-of-urea | Fractional excretion of urea | 2
 MED-friedreich-ataxia | Friedreich ataxia | 1
-MED-gastroparesis | Gastroparesis | 1
+MED-gastroenterology-and-hepatology | Gastroenterology and hepatology | 47
+MED-gastroparesis | Gastroparesis | 3
+MED-geriatrics-and-general-medicine | Geriatrics and general medicine | 183
 MED-gerstmann-syndrome | Gerstmann syndrome | 2
-MED-giant-cell-arteritis | Giant cell arteritis (GCA) | 3
+MED-giant-cell-arteritis | Giant cell arteritis (GCA) | 5
 MED-gilbert-syndrome | Gilbert syndrome | 1
 MED-gitelman-syndrome | Gitelman syndrome | 1
 MED-glomerular-haematuria | Glomerular haematuria | 2
-MED-goodpasture | Goodpasture syndrome | 6
-MED-gout | Gout | 11
+MED-goodpasture | Goodpasture syndrome | 7
+MED-gout | Gout | 15
 MED-graft-versus-host-disease | Graft-versus-host disease (GVHD) | 3
 MED-graves-disease | Graves disease | 5
 MED-graves-orbitopathy | Graves orbitopathy (TED) | 2
-MED-guillain-barre-syndrome | Guillain-Barré syndrome (GBS) | 5
-MED-haemochromatosis | Haemochromatosis | 6
+MED-guillain-barre-syndrome | Guillain-Barré syndrome (GBS) | 6
+MED-haematology-clinical-diagnostics | Haematology clinical diagnostics | 35
+MED-haemochromatosis | Haemochromatosis | 7
 MED-hus | Haemolytic uraemic syndrome (HUS) | 4
 MED-hlh | Haemophagocytic syndrome (HLH) | 1
 MED-haemophilia-a | Haemophilia A | 1
 MED-hairy-cell | Hairy cell leukaemia | 1
-MED-hba1c | HbA1c (glycated haemoglobin) | 1
-MED-heart-failure | Heart failure (HFrEF and HFpEF) | 15
-MED-hfref | Heart failure with reduced EF (HFrEF) | 2
+MED-hba1c | HbA1c (glycated haemoglobin) | 2
+MED-heart-failure | Heart failure (HFrEF and HFpEF) | 21
+MED-hfref | Heart failure with reduced EF (HFrEF) | 3
 MED-heart-sounds | Heart sounds (S3 and S4) | 2
-MED-heat-stroke | Heat stroke | 1
-MED-h-pylori | Helicobacter pylori (H. pylori) | 6
+MED-heat-stroke | Heat stroke | 2
+MED-h-pylori | Helicobacter pylori (H. pylori) | 7
 MED-hemiballismus | Hemiballismus | 4
 MED-hit | Heparin-induced thrombocytopenia (HIT) | 3
-MED-hepatic-encephalopathy | Hepatic encephalopathy | 3
+MED-hepatic-encephalopathy | Hepatic encephalopathy | 4
 MED-hbv-reactivation | Hepatitis B reactivation | 3
-MED-hepatitis-d | Hepatitis D (HDV) | 1
+MED-hepatitis-d | Hepatitis D (HDV) | 2
 MED-hepatitis-e | Hepatitis E (HEV) | 1
-MED-hepatopulmonary | Hepatopulmonary syndrome | 2
-MED-hepatorenal-syndrome | Hepatorenal syndrome (HRS) | 3
-MED-hereditary-angioedema | Hereditary angioedema (HAE) | 1
+MED-hepatopulmonary | Hepatopulmonary syndrome | 3
+MED-hepatorenal-syndrome | Hepatorenal syndrome (HRS) | 9
+MED-hereditary-angioedema | Hereditary angioedema (HAE) | 5
 MED-herpes-simplex-virus | Herpes simplex virus (HSV) | 4
 MED-hape | High-altitude pulmonary oedema (HAPE) | 2
 MED-histoplasmosis | Histoplasmosis | 2
 MED-hiv-art | HIV antiretroviral therapy (ART) | 4
 MED-hiv-opportunistic-infections | HIV opportunistic infections | 2
-MED-hypercalcaemia | Hypercalcaemia of malignancy | 7
-MED-hyperkalaemia | Hyperkalaemia | 7
+MED-hypercalcaemia | Hypercalcaemia of malignancy | 8
+MED-hyperkalaemia | Hyperkalaemia | 8
 MED-hypernatraemia | Hypernatraemia | 1
-MED-hyperprolactinaemia | Hyperprolactinaemia | 3
-MED-hypersensitivity-pneumonitis | Hypersensitivity pneumonitis (HP) | 1
-MED-hypertension | Hypertension (ACC/AHA) | 5
+MED-hyperprolactinaemia | Hyperprolactinaemia | 4
+MED-hypersensitivity-pneumonitis | Hypersensitivity pneumonitis (HP) | 3
+MED-hypertension | Hypertension (ACC/AHA) | 15
 MED-hypertensive-emergency | Hypertensive emergency | 1
-MED-hcm | Hypertrophic cardiomyopathy (HCM) | 5
+MED-hcm | Hypertrophic cardiomyopathy (HCM) | 7
 MED-hypocalcaemia | Hypocalcaemia | 3
-MED-hypoglycaemia | Hypoglycaemia | 3
-MED-hypokalaemia | Hypokalaemia | 1
+MED-hypoglycaemia | Hypoglycaemia | 5
+MED-hypokalaemia | Hypokalaemia | 2
 MED-hypomagnesaemia | Hypomagnesaemia | 2
-MED-hyponatraemia | Hyponatraemia | 7
-MED-hypopituitarism | Hypopituitarism | 2
+MED-hyponatraemia | Hyponatraemia | 9
+MED-hypopituitarism | Hypopituitarism | 3
 MED-hypothermia-osborn | Hypothermia (Osborn waves) | 1
 MED-hypothyroidism | Hypothyroidism | 4
-MED-icu-delirium | ICU delirium | 1
+MED-icu-delirium | ICU delirium | 6
 MED-icu-glycaemic-control | ICU glycaemic control | 2
 MED-icu-acquired-weakness | ICU-acquired weakness | 1
-MED-idiopathic-intracranial-hypertension | Idiopathic intracranial hypertension | 1
-MED-ipf | Idiopathic pulmonary fibrosis (IPF) | 5
+MED-idiopathic-intracranial-hypertension | Idiopathic intracranial hypertension | 2
+MED-ipf | Idiopathic pulmonary fibrosis (IPF) | 7
 MED-ie-prophylaxis | IE antibiotic prophylaxis | 3
-MED-iga-nephropathy | IgA nephropathy | 6
-MED-iga-vasculitis | IgA vasculitis (HSP) | 2
-MED-igg4-related-disease | IgG4-related disease | 1
+MED-iga-nephropathy | IgA nephropathy | 11
+MED-iga-vasculitis | IgA vasculitis (HSP) | 5
+MED-igg4-related-disease | IgG4-related disease | 2
 MED-ici-myocarditis | Immune checkpoint inhibitor myocarditis | 1
 MED-immune-checkpoint-toxicity | Immune checkpoint inhibitor toxicity | 1
 MED-itp | Immune thrombocytopenia (ITP) | 2
 MED-inappropriate-sinus-tachycardia | Inappropriate sinus tachycardia | 1
-MED-inclusion-body-myositis | Inclusion body myositis (IBM) | 2
+MED-inclusion-body-myositis | Inclusion body myositis (IBM) | 5
+MED-infectious-diseases-in-medicine | Infectious diseases in medicine | 11
 MED-infectious-mononucleosis | Infectious mononucleosis | 1
-MED-infective-endocarditis | Infective endocarditis (IE) | 10
-MED-ibd | Inflammatory bowel disease (IBD) | 9
-MED-intensive-bp-control | Intensive BP control (SPRINT) | 1
+MED-infective-endocarditis | Infective endocarditis (IE) | 13
+MED-ibd | Inflammatory bowel disease (IBD) | 10
+MED-intensive-bp-control | Intensive BP control (SPRINT) | 5
 MED-internal-capsule-lacunar-infarct | Internal capsule lacunar infarct | 1
 MED-internuclear-ophthalmoplegia | Internuclear ophthalmoplegia (INO) | 3
-MED-intracerebral-haemorrhage | Intracerebral haemorrhage (ICH) | 2
+MED-intracerebral-haemorrhage | Intracerebral haemorrhage (ICH) | 3
 MED-invasive-aspergillosis | Invasive aspergillosis | 3
 MED-iron-deficiency-anaemia | Iron-deficiency anaemia (IDA) | 4
 MED-ischaemic-colitis | Ischaemic colitis | 1
@@ -286,42 +293,43 @@ MED-juvenile-myoclonic-epilepsy | Juvenile myoclonic epilepsy | 2
 MED-kallmann-syndrome | Kallmann syndrome | 2
 MED-kidney-biopsy | Kidney biopsy | 1
 MED-killip | Killip classification | 1
-MED-klinefelter-syndrome | Klinefelter syndrome | 4
-MED-lambert-eaton | Lambert-Eaton myasthenic syndrome | 5
+MED-klinefelter-syndrome | Klinefelter syndrome | 5
+MED-lambert-eaton | Lambert-Eaton myasthenic syndrome | 6
 MED-lassa-fever | Lassa fever | 1
 MED-latent-tb | Latent TB infection | 2
-MED-lbbb | Left bundle branch block | 1
+MED-lbbb | Left bundle branch block | 4
 MED-left-main-cad | Left main coronary artery disease | 1
-MED-leptospirosis | Leptospirosis | 3
+MED-leptospirosis | Leptospirosis | 5
 MED-liddle-syndrome | Liddle syndrome | 2
-MED-listeria | Listeria monocytogenes | 3
+MED-listeria | Listeria monocytogenes | 4
 MED-liver-abscess | Liver abscess | 1
 MED-locked-in-syndrome | Locked-in syndrome | 1
 MED-long-qt | Long QT syndrome and torsades | 3
 MED-lmwh | Low-molecular-weight heparin | 1
-MED-lupus-nephritis | Lupus nephritis | 6
+MED-lupus-nephritis | Lupus nephritis | 8
 MED-lyme-disease | Lyme disease | 3
 MED-lymphangioleiomyomatosis | Lymphangioleiomyomatosis (LAM) | 1
 MED-mac-infection | MAC infection (AIDS) | 1
 MED-malignant-pleural-effusion | Malignant pleural effusion | 1
 MED-mesothelioma | Malignant pleural mesothelioma | 1
 MED-malignant-spinal-cord-compression | Malignant spinal cord compression | 3
-MED-gastric-malt-lymphoma | MALT lymphoma (gastric, parotid) | 2
+MED-gastric-malt-lymphoma | MALT lymphoma (gastric, parotid) | 3
 MED-masld | MASLD (NAFLD) | 1
 MED-mechanical-ventilation | Mechanical ventilation | 7
 MED-mals | Median arcuate ligament syndrome | 1
+MED-medical-oncology-and-paraneoplastic | Medical oncology and paraneoplastic | 13
 MED-melas-syndrome | MELAS syndrome | 1
-MED-meld-score | MELD score (liver allocation) | 1
+MED-meld-score | MELD score (liver allocation) | 2
 MED-membranoproliferative-gn | Membranoproliferative GN (MPGN) | 3
-MED-membranous-nephropathy | Membranous nephropathy | 6
+MED-membranous-nephropathy | Membranous nephropathy | 7
 MED-men1-syndrome | MEN1 syndrome | 1
-MED-mesial-temporal-lobe-epilepsy | Mesial temporal lobe epilepsy | 1
-MED-metabolic-alkalosis | Metabolic alkalosis | 2
-MED-microscopic-colitis | Microscopic colitis | 1
-MED-milk-alkali-syndrome | Milk-alkali syndrome | 1
+MED-mesial-temporal-lobe-epilepsy | Mesial temporal lobe epilepsy | 2
+MED-metabolic-alkalosis | Metabolic alkalosis | 4
+MED-microscopic-colitis | Microscopic colitis | 2
+MED-milk-alkali-syndrome | Milk-alkali syndrome | 2
 MED-minimal-change-disease | Minimal change disease | 2
-MED-minoca | MINOCA (non-obstructive MI) | 1
-MED-mitral-regurgitation | Mitral regurgitation (MR) | 3
+MED-minoca | MINOCA (non-obstructive MI) | 2
+MED-mitral-regurgitation | Mitral regurgitation (MR) | 6
 MED-mitral-stenosis | Mitral stenosis (MS) | 2
 MED-mitral-valve-prolapse | Mitral valve prolapse (MVP) | 1
 MED-mixed-acid-base-disorders | Mixed acid-base disorders | 4
@@ -331,40 +339,42 @@ MED-mody | MODY (monogenic diabetes) | 2
 MED-motor-neuron-lesions | Motor neuron lesions (UMN vs LMN) | 1
 MED-mucormycosis-2 | Mucormycosis | 6
 MED-multicentric-castleman-disease | Multicentric Castleman disease | 1
-MED-mat | Multifocal atrial tachycardia (MAT) | 1
+MED-mat | Multifocal atrial tachycardia (MAT) | 2
 MED-multiple-endocrine-neoplasia | Multiple endocrine neoplasia (MEN) | 7
-MED-multiple-sclerosis | Multiple sclerosis (MS) | 4
-MED-multiple-system-atrophy | Multiple system atrophy (MSA) | 1
-MED-myasthenia-gravis | Myasthenia gravis (MG) | 6
-MED-myocarditis | Myocarditis | 3
+MED-multiple-sclerosis | Multiple sclerosis (MS) | 5
+MED-multiple-system-atrophy | Multiple system atrophy (MSA) | 4
+MED-myasthenia-gravis | Myasthenia gravis (MG) | 7
+MED-myocarditis | Myocarditis | 7
 MED-myotonic-dystrophy | Myotonic dystrophy (DM1) | 1
-MED-myxedema-coma | Myxedema coma | 3
+MED-myxedema-coma | Myxedema coma | 4
 MED-menetrier-disease | Ménétrier disease | 1
-MED-narcolepsy | Narcolepsy | 2
-MED-nephrotic-syndrome | Nephrotic syndrome | 8
+MED-narcolepsy | Narcolepsy | 4
+MED-nephrology-and-electrolytes | Nephrology and electrolytes | 43
+MED-nephrotic-syndrome | Nephrotic syndrome | 10
 MED-neurocysticercosis | Neurocysticercosis | 2
 MED-neurogenic-shock | Neurogenic shock | 2
+MED-neurology-clinical-syndromes | Neurology clinical syndromes | 70
 MED-nmosd | Neuromyelitis optica (NMOSD) | 2
 MED-neurosyphilis | Neurosyphilis | 1
 MED-nocardia | Nocardia infection | 1
-MED-nsclc | Non-small cell lung cancer (NSCLC) | 2
+MED-nsclc | Non-small cell lung cancer (NSCLC) | 3
 MED-normal-anion-gap-acidosis | Normal anion gap acidosis | 1
 MED-normal-pressure-hydrocephalus | Normal pressure hydrocephalus (NPH) | 2
 MED-nstemi | NSTEMI (non-ST elevation MI) | 2
 MED-nutcracker-syndrome | Nutcracker syndrome | 1
-MED-obesity-hypoventilation | Obesity hypoventilation syndrome | 1
-MED-osa | Obstructive sleep apnoea (OSA) | 4
+MED-obesity-hypoventilation | Obesity hypoventilation syndrome | 2
+MED-osa | Obstructive sleep apnoea (OSA) | 6
 MED-occupational-asthma | Occupational asthma | 1
 MED-ortner-syndrome | Ortner syndrome | 2
 MED-osmotic-demyelination-syndrome | Osmotic demyelination syndrome | 3
 MED-osmotic-vs-secretory-diarrhoea | Osmotic vs secretory diarrhoea | 2
-MED-osteoarthritis | Osteoarthritis (OA) | 3
-MED-osteomalacia | Osteomalacia | 2
-MED-osteoporosis | Osteoporosis | 4
+MED-osteoarthritis | Osteoarthritis (OA) | 5
+MED-osteomalacia | Osteomalacia | 3
+MED-osteoporosis | Osteoporosis | 7
 MED-oxygen-therapy | Oxygen therapy | 2
 MED-pacemaker-codes | Pacemaker codes (NBG) | 1
 MED-pacemaker-mediated-tachycardia | Pacemaker-mediated tachycardia | 1
-MED-paget-disease-of-bone | Paget disease of bone | 4
+MED-paget-disease-of-bone | Paget disease of bone | 5
 MED-parinaud-syndrome | Parinaud syndrome | 1
 MED-parkinson | Parkinson disease (PD) | 4
 MED-paroxysmal-hemicrania | Paroxysmal hemicrania | 1
@@ -372,39 +382,40 @@ MED-parvovirus-b19 | Parvovirus B19 arthropathy | 1
 MED-perioperative-beta-blockers | Perioperative beta-blockers | 1
 MED-peripartum-cardiomyopathy | Peripartum cardiomyopathy (PPCM) | 1
 MED-pheochromocytoma | Pheochromocytoma | 9
-MED-pleural-effusion | Pleural effusion (Light criteria) | 9
+MED-pleural-effusion | Pleural effusion (Light criteria) | 10
 MED-pml | PML (JC virus infection) | 1
-MED-pneumocystis-pneumonia | Pneumocystis pneumonia (PJP) | 4
+MED-pneumocystis-pneumonia | Pneumocystis pneumonia (PJP) | 5
 MED-poems-syndrome | POEMS syndrome | 1
 MED-polyarteritis-nodosa | Polyarteritis nodosa | 4
 MED-polycythaemia-vera | Polycythaemia vera (PV) | 1
-MED-polymyalgia-rheumatica | Polymyalgia rheumatica (PMR) | 1
+MED-polymyalgia-rheumatica | Polymyalgia rheumatica (PMR) | 2
 MED-post-cardiac-arrest | Post-cardiac arrest care | 1
 MED-post-infectious-gn | Post-infectious glomerulonephritis | 3
 MED-post-mi-drugs | Post-MI drug therapy | 2
 MED-post-mi-mechanical | Post-MI mechanical complications | 4
 MED-post-obstructive-diuresis | Post-obstructive diuresis | 1
-MED-pres | Posterior reversible encephalopathy | 1
-MED-primary-aldosteronism | Primary aldosteronism | 9
-MED-primary-biliary-cholangitis | Primary biliary cholangitis (PBC) | 2
-MED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia (PCD) | 3
+MED-pres | Posterior reversible encephalopathy | 2
+MED-primary-aldosteronism | Primary aldosteronism | 11
+MED-primary-biliary-cholangitis | Primary biliary cholangitis (PBC) | 4
+MED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia (PCD) | 4
 MED-primary-cns-vasculitis | Primary CNS vasculitis (PACNS) | 1
 MED-primary-myelofibrosis | Primary myelofibrosis | 1
 MED-primary-prevention-icd | Primary prevention ICD | 3
-MED-psc | Primary sclerosing cholangitis (PSC) | 4
+MED-psc | Primary sclerosing cholangitis (PSC) | 6
 MED-primary-thyroid-lymphoma | Primary thyroid lymphoma | 1
-MED-progressive-supranuclear-palsy | Progressive supranuclear palsy (PSP) | 2
-MED-prolactinoma | Prolactinoma | 3
+MED-progressive-supranuclear-palsy | Progressive supranuclear palsy (PSP) | 3
+MED-prolactinoma | Prolactinoma | 4
 MED-prosthetic-valves | Prosthetic heart valves | 3
 MED-pseudohypoparathyroidism | Pseudohypoparathyroidism | 3
 MED-pseudothrombocytopenia | Pseudothrombocytopenia | 1
-MED-psoriatic-arthritis | Psoriatic arthritis | 2
-MED-pap | Pulmonary alveolar proteinosis (PAP) | 1
+MED-psoriatic-arthritis | Psoriatic arthritis | 7
+MED-pap | Pulmonary alveolar proteinosis (PAP) | 2
 MED-pah | Pulmonary arterial hypertension (PAH) | 11
 MED-pavm | Pulmonary arteriovenous malformation | 1
-MED-pulmonary-embolism | Pulmonary embolism (PE) | 11
+MED-pulmonary-embolism | Pulmonary embolism (PE) | 12
 MED-plch | Pulmonary Langerhans cell histiocytosis | 1
-MED-pure-red-cell-aplasia | Pure red cell aplasia (PRCA) | 1
+MED-pulmonology-and-critical-care | Pulmonology and critical care | 49
+MED-pure-red-cell-aplasia | Pure red cell aplasia (PRCA) | 2
 MED-rabies-post-exposure-prophylaxis | Rabies post-exposure prophylaxis | 3
 MED-radiation-pneumonitis | Radiation pneumonitis | 1
 MED-raised-intracranial-pressure | Raised intracranial pressure | 1
@@ -412,42 +423,43 @@ MED-rapidly-progressive-gn | Rapidly progressive GN (RPGN) | 1
 MED-raynaud-phenomenon | Raynaud phenomenon | 2
 MED-re-expansion-oedema | Re-expansion pulmonary oedema | 1
 MED-reactive-arthritis | Reactive arthritis | 1
-MED-refeeding-syndrome | Refeeding syndrome | 5
+MED-refeeding-syndrome | Refeeding syndrome | 8
 MED-relapsing-polychondritis | Relapsing polychondritis | 1
 MED-renal-artery-stenosis | Renal artery stenosis (RAS) | 4
 MED-renal-tubular-acidosis | Renal tubular acidosis (RTA) | 6
-MED-restless-legs-syndrome | Restless legs syndrome (RLS) | 1
+MED-restless-legs-syndrome | Restless legs syndrome (RLS) | 4
 MED-restrictive-lung-disease | Restrictive lung disease | 2
-MED-rheumatoid-arthritis | Rheumatoid arthritis (RA) | 12
+MED-rheumatoid-arthritis | Rheumatoid arthritis (RA) | 17
+MED-rheumatology-and-autoimmune-disease | Rheumatology and autoimmune disease | 35
 MED-sapho-syndrome | SAPHO syndrome | 1
-MED-sarcoidosis | Sarcoidosis | 11
+MED-sarcoidosis | Sarcoidosis | 14
 MED-scrub-typhus | Scrub typhus | 3
 MED-sepsis | Sepsis | 3
-MED-septic-shock | Septic shock | 13
+MED-septic-shock | Septic shock | 18
 MED-sgarbossa | Sgarbossa criteria (LBBB) | 1
 MED-shigellosis | Shigellosis (bacillary dysentery) | 1
-MED-shock-classification | Shock classification | 1
-MED-sick-sinus-syndrome | Sick sinus syndrome | 1
+MED-shock-classification | Shock classification | 2
+MED-sick-sinus-syndrome | Sick sinus syndrome | 2
 MED-sickle-cell-disease | Sickle cell disease | 2
 MED-sideroblastic-anaemia | Sideroblastic anaemia | 2
-MED-silent-ischaemia | Silent myocardial ischaemia | 1
+MED-silent-ischaemia | Silent myocardial ischaemia | 6
 MED-sinus-arrhythmia | Sinus arrhythmia | 1
 MED-sinusoidal-obstruction | Sinusoidal obstruction syndrome (SOS) | 1
 MED-sjogren-syndrome | Sjogren syndrome | 6
-MED-spikes-protocol | SPIKES protocol | 1
+MED-spikes-protocol | SPIKES protocol | 2
 MED-spirometry-flow-volume | Spirometry and flow-volume loops | 5
 MED-spontaneous-bacterial-peritonitis-2 | Spontaneous bacterial peritonitis (SBP) | 5
 MED-scad | Spontaneous coronary artery dissection | 1
 MED-spontaneous-intracranial-hypotension | Spontaneous intracranial hypotension | 1
 MED-spur-cell-anaemia | Spur cell anaemia | 1
-MED-statin-therapy-in-acs | Statin therapy in ACS | 2
+MED-statin-therapy-in-acs | Statin therapy in ACS | 3
 MED-status-epilepticus | Status epilepticus | 6
 MED-steatorrhoea | Steatorrhoea (malabsorption) | 1
 MED-stemi | STEMI (ST-elevation MI) | 7
 MED-stress-testing-in-lbbb | Stress testing in LBBB | 1
 MED-stress-ulcer-prophylaxis | Stress ulcer prophylaxis | 1
 MED-sturge-weber-syndrome | Sturge-Weber syndrome | 2
-MED-subacute-combined-degeneration | Subacute combined degeneration | 4
+MED-subacute-combined-degeneration | Subacute combined degeneration | 5
 MED-subarachnoid-haemorrhage | Subarachnoid haemorrhage | 1
 MED-superior-vena-cava-syndrome | Superior vena cava (SVC) syndrome | 1
 MED-swyer-james | Swyer-James-MacLeod syndrome | 1
@@ -455,37 +467,37 @@ MED-siadh | Syndrome of inappropriate ADH (SIADH) | 2
 MED-synovial-fluid-analysis | Synovial fluid analysis | 1
 MED-sle | Systemic lupus erythematosus (SLE) | 10
 MED-systemic-mastocytosis | Systemic mastocytosis | 1
-MED-systemic-sclerosis | Systemic sclerosis (SSc) | 11
+MED-systemic-sclerosis | Systemic sclerosis (SSc) | 14
 MED-sezary-syndrome | Sézary syndrome (CTCL) | 1
 MED-tachycardia-cardiomyopathy | Tachycardia-induced cardiomyopathy | 1
-MED-takayasu | Takayasu arteritis | 2
-MED-takotsubo | Takotsubo cardiomyopathy | 1
+MED-takayasu | Takayasu arteritis | 3
+MED-takotsubo | Takotsubo cardiomyopathy | 2
 MED-third-nerve-palsy | Third nerve palsy (CN III) | 2
-MED-ttp | Thrombotic thrombocytopenic purpura | 2
+MED-ttp | Thrombotic thrombocytopenic purpura | 5
 MED-thyroid-nodule | Thyroid nodule | 2
-MED-thyroid-storm | Thyroid storm | 3
+MED-thyroid-storm | Thyroid storm | 5
 MED-thyroiditis | Thyroiditis (subacute, postpartum) | 4
-MED-thyrotoxicosis | Thyrotoxicosis (hyperthyroidism) | 1
-MED-transient-global-amnesia | Transient global amnesia | 1
+MED-thyrotoxicosis | Thyrotoxicosis (hyperthyroidism) | 5
+MED-transient-global-amnesia | Transient global amnesia | 2
 MED-trapped-lung | Trapped lung | 1
-MED-tricuspid-regurgitation | Tricuspid regurgitation (TR) | 1
+MED-tricuspid-regurgitation | Tricuspid regurgitation (TR) | 2
 MED-trifascicular-block | Trifascicular block | 1
 MED-trigeminal-neuralgia | Trigeminal neuralgia | 2
 MED-tropical-sprue | Tropical sprue | 1
 MED-tsh-secreting-adenoma | TSH-secreting pituitary adenoma | 1
 MED-tuberculous-meningitis | Tuberculous meningitis | 4
-MED-tumour-lysis-syndrome-2 | Tumour lysis syndrome (TLS) | 5
+MED-tumour-lysis-syndrome-2 | Tumour lysis syndrome (TLS) | 6
 MED-tumour-induced-osteomalacia | Tumour-induced osteomalacia | 1
 MED-type-1-diabetes | Type 1 diabetes (T1DM) | 3
 MED-type-2-mi | Type 2 myocardial infarction | 1
-MED-ulcerative-colitis | Ulcerative colitis (UC) | 4
+MED-ulcerative-colitis | Ulcerative colitis (UC) | 5
 MED-uncal-herniation | Uncal herniation | 1
 MED-upper-gi-bleeding | Upper GI bleeding | 4
 MED-uraemic-bleeding | Uraemic bleeding | 1
-MED-variceal-bleeding | Variceal bleeding | 3
+MED-variceal-bleeding | Variceal bleeding | 4
 MED-vasospastic-angina | Vasospastic angina (Prinzmetal) | 2
-MED-venous-thromboembolism | Venous thromboembolism (VTE) | 9
-MED-ventricular-tachycardia | Ventricular tachycardia (VT) | 4
+MED-venous-thromboembolism | Venous thromboembolism (VTE) | 11
+MED-ventricular-tachycardia | Ventricular tachycardia (VT) | 6
 MED-vipoma | VIPoma (WDHA syndrome) | 2
 MED-vivax-malaria | Vivax malaria (P. vivax) | 3
 MED-vocal-cord-dysfunction | Vocal cord dysfunction (VCD) | 1
@@ -494,8 +506,8 @@ MED-wallenberg-syndrome | Wallenberg syndrome (lateral medullary) | 3
 MED-weber-syndrome | Weber syndrome (midbrain) | 3
 MED-wellens | Wellens syndrome | 1
 MED-wenckebach | Wenckebach (Mobitz I) | 2
-MED-wernicke-encephalopathy | Wernicke encephalopathy | 2
-MED-wilson-disease | Wilson disease | 6
+MED-wernicke-encephalopathy | Wernicke encephalopathy | 4
+MED-wilson-disease | Wilson disease | 9
 MED-wpw | WPW syndrome | 5
 MED-yellow-nail | Yellow nail syndrome | 1
 MED-zollinger-ellison | Zollinger-Ellison syndrome | 3

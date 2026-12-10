@@ -1,0 +1,180 @@
+COM-abc-ved-analysis | ABC-VED analysis | abc-ved, abc analysis, ved, inventory, epinephrine
+COM-adult-vaccination-schedule | Adult vaccination schedule | influenza vaccine, pneumococcal, post-splenectomy, cirrhosis vaccines, hepatitis a vaccine
+COM-aedes-aegypti | Aedes aegypti | aedes, aedes aegypti, dengue vector, tiger mosquito, eip
+COM-aefi-vaccine-safety | AEFI and vaccine safety surveillance | aefi, vaccine safety, causality assessment, background rate
+COM-air-pollution-indicators | Air pollution indicators | sox, spm, pm2.5, smoke, air pollution
+COM-annual-parasite-incidence-api | Annual parasite incidence (API) | api, slide positivity, malaria incidence, ncvbdc, irs
+COM-anova-one-way-and-repeated | ANOVA (one-way and repeated) | anova, repeated measures, family-wise error, multiple comparisons, kruskal-wallis
+COM-asha-worker | ASHA worker | asha, community health worker, nhm, link worker, asha norms
+COM-attributable-risk-ar-and-par | Attributable risk (AR and PAR) | ar%, par%, attributable fraction, etiologic fraction, pop attributable fraction
+COM-ayushman-bharat-pm-jay | Ayushman Bharat PM-JAY | pm-jay, ayushman bharat, senior citizens, pmjay, health insurance
+COM-bagassosis | Bagassosis | bagassosis, bagasse, sugarcane, propionic acid, moldy
+COM-bcg-vaccine | BCG vaccine | bcg, bcg strain, tb vaccine, bcg dose, intradermal
+COM-berkson-bias | Berkson bias | berkson, admission bias, hospital bias, collider bias, selection bias
+COM-biochemical-oxygen-demand-bod | Biochemical oxygen demand (BOD) | bod, sewage, organic strength, dissolved oxygen, sanitation
+COM-biomedical-waste-segregation-bmw | Biomedical waste segregation (BMW) | bmw, red bag, yellow bag, colour code, bmw rules
+COM-blinding-in-clinical-trials | Blinding in clinical trials | blinding, masking, double blind, triple blind, open label
+COM-blindness-definition | Blindness definition (NPCB&VI) | 3/60, blindness, npcb, pva, visual impairment
+COM-blindness-npcbvi | Blindness (NPCBVI) | npcbvi, visual acuity 3/60, presenting vision, better eye, blindness
+COM-box-and-whisker-plot | Box-and-whisker plot | box plot, boxplot, quartiles, iqr, whiskers
+COM-bradford-hill-criteria | Bradford Hill criteria | bradford hill, causation criteria, temporality, sine qua non, causality
+COM-byssinosis-monday-fever | Byssinosis (Monday fever) | byssinosis, monday fever, cotton dust, textile, brown lung
+COM-case-control-study | Case-control study | case-control, nested case control, retrospective, rare disease, biobank
+COM-case-crossover-study | Case-crossover study | case-crossover, self-matched, transient triggers, acute exposure, myocardial infarction
+COM-case-fatality-rate-cfr | Case fatality rate (CFR) | cfr, case fatality, mortality rate, outbreak, case fatality rate
+COM-cataract | Cataract | blindness, cataract, cataract surgery, nbvs, senile cataract
+COM-catheter-associated-uti-cauti | Catheter-associated UTI (CAUTI) | cauti, foley, urinary catheter, asymptomatic bacteriuria, uti
+COM-chi-square-and-fisher-exact-tests | Chi-square and Fisher exact tests | chi-square, chi square, fisher exact, fisher, small sample
+COM-climate-sanitation-wash | Climate, health and sanitation (WASH) | npcchh, heat action plan, jmp sanitation, climate vulnerability
+COM-clinical-prediction-models | Clinical prediction model validation | calibration, brier score, decision curve, external validation, data leakage
+COM-clinical-trial-phases | Clinical trial phases | phase 1, phase i, mtd, phase 3, phase iv
+COM-cluster-sampling-who-30x7 | Cluster sampling (WHO 30x7) | 30x7, 30 by 7, cluster sampling, design effect, deff
+COM-coefficient-of-variation-cv | Coefficient of variation (CV) | cv, coefficient of variation, relative variability, dispersion, variance
+COM-cohen-kappa-inter-rater-agreement | Cohen kappa (inter-rater agreement) | kappa, cohen kappa, inter-rater, interobserver agreement, agreement
+COM-confidence-interval-ci | Confidence interval (CI) | ci, 95% ci, null value, significance, confidence interval
+COM-confounding | Confounding | confounder, confounding variable, crude estimate, stratification, mantel-haenszel
+COM-couple-protection-rate-cpr | Couple protection rate (CPR) | cpr, couple protection, contraceptive prevalence, family welfare, fp indicator
+COM-critical-path-method-cpm | Critical path method (CPM) | cpm, pert, critical path, network analysis, slack
+COM-crossover-randomised-trial | Crossover randomised trial | crossover trial, carryover effect, crossover design, washout, carry over
+COM-daly-disability-adjusted-life-year | DALY (disability-adjusted life year) | daly, yll, yld, years of life lost, global burden of disease
+COM-demographic-transition-theory | Demographic transition theory | demographic transition, demographic cycle, dtt, stage 3, population growth
+COM-dependency-ratio | Dependency ratio | dependency ratio, age dependency, working age, 0-14, 65 and above
+COM-digital-health-abdm | Digital health, ABDM and telemedicine | abdm, abha, esanjeevani, telemedicine, fhir, uhi
+COM-disability-icf-cbr | Disability, ICF and CBR | icf, cbr, cbr matrix, impairment, rehabilitation
+COM-drinking-water-quality-and-purification | Drinking water quality and purification | chlorination, frc, breakpoint chlorination, e coli, coliform
+COM-ecological-fallacy | Ecological fallacy | ecological bias, group-level correlation, ecological study, aggregate data, individual inference
+COM-effect-modification | Effect modification | effect modifier, interaction, stratification, mantel-haenszel, stratum-specific
+COM-ergonomics | Ergonomics | ergonomics, workstation, rsi, repetitive strain, occupational
+COM-esi-sickness-benefit | ESI sickness benefit | esi, extended sickness, esi act, sickness benefit, esi benefit
+COM-essential-medicines-ihr | Essential medicines and global health | ihr, eml, nlem, ddd, codex, ilo
+COM-exclusive-breastfeeding | Exclusive breastfeeding | ebf, iycf, complementary feeding, breastfeeding, breast milk
+COM-factories-act-1948 | Factories Act 1948 | factories act, creche, welfare officer, factory, women workers
+COM-first-referral-unit-fru | First referral unit (FRU) | fru, chc, emergency obstetric, 24x7, referral
+COM-fluorosis-fluoride-excess | Fluorosis (fluoride excess) | fluorosis, fluorapatite, dental fluorosis, fluoride, nalgonda
+COM-funnel-plot-and-publication-bias | Funnel plot and publication bias | funnel plot, publication bias, asymmetry, small study effect, meta-analysis
+COM-gobi-fff-unicef | GOBI-FFF (UNICEF) | gobi-fff, gobi, ort, unicef, child survival
+COM-group-discussion-health-education | Group discussion (health education) | group discussion, health education, symposium, lecture, communication
+COM-hand-hygiene | Hand hygiene | hand hygiene, my 5 moments, who, infection control, handwashing, alcohol rub
+COM-health-economic-evaluation-cua | Health economic evaluation (CUA) | cua, qaly, cost-effectiveness, cost-benefit, cost utility
+COM-health-financing-accounts | Health financing and health accounts | national health accounts, sha, out-of-pocket, sdg 3.8.2, capitation, nhp 2017
+COM-health-promotion-behaviour | Health promotion and behaviour models | ottawa charter, health belief model, teach-back, health literacy, ttm
+COM-healthy-worker-effect | Healthy worker effect | hwe, occupational bias, smr, selection bias, healthy worker
+COM-hepatitis-b-hbv | Hepatitis B (HBV) | hbv, hbig, hep b vaccine, vertical transmission, hbeag
+COM-herd-immunity | Herd immunity | herd immunity, herd immunity threshold, r0, vaccination coverage, basic reproduction number
+COM-heterogeneity-i-in-meta-analysis | Heterogeneity (I²) in meta-analysis | i2, i-squared, heterogeneity, random effects, forest plot
+COM-hib-chemoprophylaxis | Hib chemoprophylaxis | hib, haemophilus, household contacts, chemoprophylaxis, rifampin
+COM-histogram | Histogram | histogram, frequency distribution, class intervals, continuous data, bar chart
+COM-hiv-aids-programme-nacp | HIV/AIDS programme (NACP) | nacp, hiv testing, ictc, art, naco
+COM-hpv-vaccine | HPV vaccine (nonavalent) | gardasil, gardasil 9, hpv vaccine, vlp, cervarix, hpv
+COM-human-development-index-hdi | Human Development Index (HDI) | hdi, undp, human development, gni per capita, life expectancy
+COM-icds-supplementary-nutrition | ICDS supplementary nutrition | icds, supplementary nutrition, anganwadi, kcal, protein
+COM-iceberg-phenomenon | Iceberg phenomenon | iceberg, subclinical, asymptomatic cases, natural history, subclinical infection
+COM-icmr-nin-rda-2020 | ICMR-NIN RDA (2020) | rda, reference body weight, protein requirement, icmr, body weight
+COM-indian-health-committees | Indian health committees | bhore committee, kartar singh, shrivastava, jungalwalla, bhore
+COM-infant-mortality-rate-imr | Infant mortality rate (IMR) | imr, infant mortality, neonatal death, neonatal mortality, nmr
+COM-intention-to-treat-analysis | Intention-to-treat analysis | itt, per protocol, non-adherence, itt analysis, intention to treat
+COM-iodised-salt-niddcp | Iodised salt (NIDDCP) | iodised salt, iodized salt, niddcp, iodine, ppm
+COM-iron-folic-acid-ifa-prophylaxis | Iron-folic acid (IFA) prophylaxis | ifa, anemia mukt, amb, iron folic, anaemia
+COM-japanese-encephalitis-je | Japanese encephalitis (JE) | je, jev, culex, piggery, japanese encephalitis, pig amplifier
+COM-jssk-free-maternal-services | JSSK (free maternal services) | jssk, jsy, free delivery, janani shishu, zero expense
+COM-kaplan-meier-survival-analysis | Kaplan-Meier survival analysis | kaplan meier, km curve, censoring, log rank, survival curve
+COM-kuppuswamy-scale-ses | Kuppuswamy scale (SES) | kuppuswamy, ses, socioeconomic status, modified kuppuswamy, family income
+COM-larval-control-mosquito | Larval control (mosquito) | larvivorous, gambusia, paris green, larvicide, copper acetoarsenite
+COM-lead-time-and-length-time-bias | Lead-time and length-time bias | lead time, length-time bias, screening bias, sojourn time, survival bias
+COM-legionnaires-disease | Legionnaires' disease | legionella, legionnaires, pontiac fever, water system, legionellosis
+COM-leptospirosis-prophylaxis | Leptospirosis prophylaxis | leptospirosis, doxycycline, floodwater, chemoprophylaxis, lepto
+COM-levels-of-prevention | Levels of prevention | primary prevention, secondary prevention, tertiary prevention, primordial prevention, quaternary prevention
+COM-life-tables-expectancy | Life tables and life expectancy | life table, life expectancy, period life table, nqx
+COM-likelihood-ratios | Likelihood ratios | lr+, lr-, positive likelihood ratio, sensitivity, specificity
+COM-live-vaccine-contraindications | Live vaccine contraindications | live vaccine, immunosuppression, chemotherapy, egg allergy, scid
+COM-logistic-regression | Logistic regression | logistic, odds ratio, multivariable, regression, binary outcome
+COM-lymphatic-filariasis-lf | Lymphatic filariasis (LF) | lf, ida, mda, dec, ivermectin, wuchereria
+COM-mann-whitney-u-test | Mann-Whitney U test | mann-whitney, wilcoxon rank-sum, rank sum, non-parametric t-test, mann whitney
+COM-maternal-mortality-ratio-mmr | Maternal mortality ratio (MMR) | mmr, live births, maternal mortality, maternal deaths, srs
+COM-mcnemar-test | McNemar test | mcnemar, paired proportions, paired binary, discordant pairs, matched pairs
+COM-measurement-scales | Measurement scales | ratio scale, ordinal, nominal, interval scale, absolute zero
+COM-measures-of-central-tendency | Measures of central tendency | mean, median, iqr, central tendency, skewed
+COM-meningococcal-disease | Meningococcal disease | meningococcal, rifampin, menb, menacwy, serogroup b, meningococcus
+COM-mental-health-programmes | Mental health programmes (DMHP/mhGAP) | dmhp, tele manas, mhgap, who mhap, treatment gap
+COM-national-immunisation-schedule-nis | National immunisation schedule (NIS) | nis, uip, birth dose, indradhanush, immunization schedule
+COM-net-reproduction-rate-nrr | Net reproduction rate (NRR) | nrr, net reproduction, replacement, reproduction rate, daughters
+COM-neurolathyrism-lathyrus-sativus | Neurolathyrism (Lathyrus sativus) | lathyrism, khesari dal, boaa, spastic paraparesis, lathyrus
+COM-neyman-bias | Neyman bias | neyman, prevalence-incidence bias, survivor bias, fatal cases, selection bias
+COM-nhm-national-surveys | NHM and national health surveys | nhm, nuhm, nfhs, rksk, nphce, ssbsk
+COM-noise-exposure-limit | Noise exposure limit | noise, 85 db, decibel, hearing loss, nihl
+COM-normal-distribution | Normal distribution | gaussian, bell curve, empirical rule, standard deviation, 68-95-99.7
+COM-np-ncd-screening | NP-NCD screening | np-ncd, npcdcs, ncd screening, hypertension screening, 30 years
+COM-number-needed-to-treat-nnt | Number needed to treat (NNT) | nnt, absolute risk reduction, arr, nnh, risk difference
+COM-observational-causal-designs | Observational and quasi-experimental | cohort study, impact evaluation, target trial, test-negative, propensity score
+COM-occupational-health-osh | Occupational health and OSH Code | osh code, hierarchy of controls, occupational asthma, twa, biomonitoring
+COM-occupational-needlestick-exposure | Occupational needlestick exposure | hbv, needlestick, occupational exposure, rule of 3s
+COM-odds-ratio | Odds ratio | or, odds, 2x2 table, case control, odds ratio
+COM-open-vial-policy-ovp | Open vial policy (OVP) | ovp, open vial, multi-dose vial, lyophilised, toxic shock
+COM-oral-health-epidemiology | Oral health epidemiology and NOHP | dmft, nohp, dental caries, oral health
+COM-outbreak-investigation | Outbreak investigation | outbreak, epidemic curve, point source, common source, propagated outbreak
+COM-overcrowding-housing | Overcrowding (housing) | overcrowding, persons per room, housing, crowding, adult equivalent
+COM-p-value | P-value | p value, null hypothesis, significance level, alpha
+COM-pearl-index | Pearl index | pearl, pearl index, woman-years, contraceptive failure, pregnancy rate
+COM-pentavalent-vaccine | Pentavalent vaccine | pentavalent, dpt hib hepb, liquid pentavalent, hib, dpt
+COM-perinatal-mortality-rate-pmr | Perinatal mortality rate (PMR) | pmr, perinatal mortality, late fetal death, stillbirth, total births
+COM-pm-poshan-mid-day-meal | PM POSHAN (mid-day meal) | pm poshan, mid-day meal, midday meal, poshan, school meal
+COM-pneumococcal-vaccines | Pneumococcal vaccines | pcv13, ppsv23, conjugate vaccine, pneumococcal vaccine, streptococcus pneumoniae
+COM-poliomyelitis | Poliomyelitis | polio, bopv, fipv, ipv, cvdpv, opv
+COM-population-doubling-time | Population doubling time | doubling time, rule of 70, growth rate, rule of 100, population growth
+COM-positive-predictive-value-ppv | Positive predictive value (PPV) | ppv, npv, predictive value, prevalence, sensitivity
+COM-prevalence-and-incidence | Prevalence and incidence | prevalence, incidence, hiv, antiretroviral, life-prolonging therapy
+COM-primary-health-care-alma-ata | Primary health care (Alma-Ata) | alma-ata, alma ata, phc, primary health care, pillars
+COM-primary-health-centre-phc | Primary health centre (PHC) | phc, population norms, iphs, rural norms, tribal area
+COM-programme-planning-qi | Programme evaluation and QI | nqas, pdsa, logic model, laqshya, hmis, bed occupancy
+COM-protein-energy-malnutrition-pem | Protein-energy malnutrition (PEM) | sam, wasting, stunting, gomez, waterlow
+COM-protein-quality-and-complementation | Protein quality and complementation | npu, biological value, reference protein, complementary proteins, lysine
+COM-qualitative-mixed-methods | Qualitative and mixed methods | qualitative research, mixed methods, thematic analysis, coreq
+COM-quarantine-and-isolation | Quarantine and isolation | quarantine, isolation, pneumonic plague, contacts, plague
+COM-rabies | Rabies | rabies, rig, negri bodies, dog bite, rabies pep
+COM-randomisation-rct | Randomisation (RCT) | randomisation, randomization, random allocation, allocation concealment, rct
+COM-rbsk-4-ds | RBSK (4 Ds) | rbsk, 4 ds, defects at birth, bal swasthya, child screening
+COM-recall-bias | Recall bias | recall bias, case-control, information bias, neural tube defect, bias
+COM-relative-risk-rr | Relative risk (RR) | rr, relative risk, risk ratio, attack rate, odds ratio
+COM-reliability-vs-validity | Reliability vs validity | reliability, validity, systematic error, precision, accuracy
+COM-research-ethics-governance | Research ethics and trial governance | informed consent, ctri, child assent, data privacy, ethics committee
+COM-respirable-dust-particles | Respirable dust particles | respirable, particle size, pneumoconiosis, alveoli, dust
+COM-road-safety-injuries | Road traffic injury epidemiology | haddon matrix, safe system, road injury, vru, vehicle-km
+COM-roc-curve | ROC curve | roc, auc, specificity, 1 - specificity, receiver operating
+COM-rotavirus-vaccine | Rotavirus vaccine | rotavirus, rota, intussusception, rotarix, live vaccine
+COM-rubella | Rubella | rubella, mmr, pregnancy vaccine, igg negative, postpartum vaccination
+COM-safe-strategy | SAFE strategy (trachoma) | azithromycin, safe, safe strategy, trachoma, trichiasis
+COM-sample-registration-system-srs | Sample Registration System (SRS) | srs, dual record, vital statistics, census, registration
+COM-screening-criteria-wilson-jungner | Screening criteria (Wilson-Jungner) | wilson jungner, wilson-jungner, wj criteria, screening, newborn screening
+COM-secondary-attack-rate | Secondary attack rate | sar, attack rate, household contacts, susceptible contacts, incubation period
+COM-sentinel-surveillance-and-idsp | Sentinel surveillance and IDSP | sentinel, idsp, passive surveillance, syndromic surveillance, weekly surveillance
+COM-serial-interval | Serial interval | generation time, serial interval, infectiousness, incubation period, transmission
+COM-serial-vs-parallel-testing | Serial vs parallel testing | serial testing, parallel testing, confirmatory test, series testing, elisa
+COM-sex-ratio | Sex ratio | sex ratio, census of india, females per 1000, males per 1000, census
+COM-silicosis | Silicosis | silicosis, silica, eggshell calcification, silicotuberculosis, quarry worker, sandblaster
+COM-smallpox-eradication | Smallpox eradication | smallpox, variola, ring vaccination, eradication, vaccinia
+COM-social-determinants-equity | Social determinants and health equity | health equity, social determinants, mpi, social gradient, disaggregation
+COM-spearman-rank-correlation | Spearman rank correlation | spearman, rank correlation, pearson, ordinal, monotonic
+COM-standard-error-of-the-mean-sem | Standard error of the mean (SEM) | sem, standard error, standard deviation, sample size, confidence interval
+COM-standardisation-direct-and-indirect | Standardisation (direct and indirect) | direct standardisation, indirect standardisation, standard population, smr, age-specific rates
+COM-statistical-power | Statistical power | power, beta, sample size, type ii error, power of study
+COM-stratified-random-sampling | Stratified random sampling | stratified sampling, strata, cluster sampling, sampling, random sampling
+COM-sullivan-index | Sullivan index | sullivan, disability-free life exp, healthy life expectancy, hale, bed disability
+COM-systematic-reviews-grade | Systematic reviews and GRADE | grade, prisma, systematic review, certainty of evidence
+COM-tetanus-wound-and-neonatal | Tetanus (wound and neonatal) | tetanus, tig, tdap, tetanus toxoid, ntt, tetanospasmin
+COM-tobacco-control-cotpa | Tobacco control (COTPA and NTCP) | cotpa, ntcp, gyts, gats, mpower
+COM-total-fertility-rate-tfr | Total fertility rate (TFR) | tfr, replacement level, replacement fertility, 2.1, fertility rate
+COM-transmission-based-precautions | Transmission-based precautions | airborne, droplet, isolation precautions, n95, isolation
+COM-triage-start-protocol | Triage (START protocol) | start triage, mass casualty, triage colour, yellow tag, triage
+COM-tuberculosis-tb | Tuberculosis (TB) | tb, ntep, hrze, mdr-tb, nikshay poshan, tubercle
+COM-type-i-and-type-ii-errors | Type I and Type II errors | type 1 error, type 2 error, alpha, beta, false positive
+COM-unpaired-student-t-test | Unpaired Student t-test | t-test, unpaired t test, student t, independent t-test, anova
+COM-vaccine-cold-chain-ilr | Vaccine cold chain (ILR) | ilr, cold chain, freeze sensitive, heat sensitive, shake test
+COM-vaccine-vial-monitor-vvm | Vaccine vial monitor (VVM) | vvm, vial monitor, stage 3, cold chain, vaccine vial monitor
+COM-ventilator-associated-pneumonia-vap | Ventilator-associated pneumonia (VAP) | vap, ventilator, late-onset vap, head of bed, ventilator pneumonia, vap bundle
+COM-visceral-leishmaniasis-kala-azar | Visceral leishmaniasis (kala-azar) | kala-azar, vl, rk39, phlebotomus, pkdl, liposomal amphotericin
+COM-vitamin-a-prophylaxis | Vitamin A prophylaxis | vitamin a, nvap, 2 lakh iu, 1 lakh iu, vit a
+COM-wet-bulb-globe-temperature-wbgt | Wet bulb globe temperature (WBGT) | wbgt, heat stress, globe temperature, thermal comfort, sling psychrometer
+COM-who-growth-standards | WHO growth standards | who growth, growth charts, icds, mcp card, growth reference
+COM-who-regional-offices | WHO regional offices | searo, who, world health day, who regional, new delhi
+COM-yellow-fever-vaccination | Yellow fever vaccination | yellow fever, yf, 17d, international certificate, yf certificate
+COM-z-score | Z-score | z-score, z score, percentile, sd score, standard deviation

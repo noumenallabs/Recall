@@ -1,0 +1,986 @@
+{
+"subject": "Forensic Medicine",
+"code": "FMT",
+"proposed": [
+{
+"concept": "Medicolegal documentation and evidence",
+"count": 162,
+"aliases": [
+"medicolegal evidence",
+"expert testimony",
+"forensic report",
+"medicolegal documentation",
+"medicolegal"
+],
+"sampleTopics": [
+"A low probability of observations under an alternative is not low probability that the alternative is true",
+"Reporting yield alongside error among conclusive comparisons",
+"A corrected report should show what changed and by whom"
+]
+},
+{
+"concept": "Indian criminal and medical statutes",
+"count": 149,
+"aliases": [
+"medical statutes",
+"bns",
+"bnss",
+"criminal law",
+"indian criminal"
+],
+"sampleTopics": [
+"Calendar applicability of phased statutory commencement",
+"Named contact restriction versus all electronic mail",
+"Near-relative status and foreign nationality in living donation"
+]
+},
+{
+"concept": "Hospital governance and patient rights",
+"count": 76,
+"aliases": [
+"hospital governance",
+"patient rights",
+"clinical establishments",
+"hospital"
+],
+"sampleTopics": [
+"Service complaint route after an unsatisfactory response",
+"Patient consent versus a partner’s preference in the stated routine adult case",
+"Conditional written acknowledgment for a person who assisted"
+]
+},
+{
+"concept": "Biomedical research ethics and trials",
+"count": 41,
+"aliases": [
+"research ethics",
+"icmr guidelines",
+"clinical trial",
+"iec",
+"biomedical research"
+],
+"sampleTopics": [
+"Research-only charges are distinct from usual clinical care charges",
+"Multicentre single ethics review and local responsibilities",
+"Choice about human genetic research results"
+]
+},
+{
+"concept": "Medical ethics and professional duties",
+"count": 39,
+"aliases": [
+"medical ethics",
+"duty of care",
+"autonomy",
+"euthanasia",
+"medical"
+],
+"sampleTopics": [
+"Donor family and specified retrieval-related costs",
+"A third-party publisher does not erase responsibility for authorized content",
+"Patient consent does not override a separate professional advertising restriction"
+]
+},
+{
+"concept": "Disability law (RPwD Act)",
+"count": 25,
+"aliases": [
+"rpwd act",
+"disability law",
+"inclusive education",
+"disability"
+],
+"sampleTopics": [
+"A legitimate aim does not establish proportionality",
+"Limited guardianship is joint and bounded",
+"Public-service reassignment preserves the specified terms"
+]
+},
+{
+"concept": "Forensic quality control and probability",
+"count": 18,
+"aliases": [
+"likelihood ratio",
+"forensic qc",
+"bayesian",
+"confirmatory test",
+"forensic quality"
+],
+"sampleTopics": [
+"Blind reexamination versus a second signature",
+"An external assessment can reveal a post-analytic error even when instruments were correct",
+"Document update at the actual point of use"
+]
+},
+{
+"concept": "Forensic personal identification",
+"count": 13,
+"aliases": [
+"identification",
+"corpus delicti",
+"superimposition",
+"forensic personal",
+"forensic"
+],
+"sampleTopics": [
+"An identification discrepancy cannot be cured by a matching expected result",
+"A short no-error series does not establish infallibility",
+"Disaster victim identification addresses deceased persons in this framework"
+]
+},
+{
+"concept": "Medical certificates and records",
+"count": 8,
+"aliases": [
+"medical certificate",
+"clinical record",
+"documentation",
+"medical certificates",
+"medical"
+],
+"sampleTopics": [
+"A class-reactive urine result does not identify an individual drug",
+"Decision support is not independent platform-based counselling",
+"Read permission is not edit authority for a clinical record"
+]
+},
+{
+"concept": "Death certification and registration",
+"count": 7,
+"aliases": [
+"mccd",
+"death certificate",
+"cause of death",
+"civil registration",
+"death certification"
+],
+"sampleTopics": [
+"Unknown cause remains uncertain rather than requiring a fabricated diagnosis",
+"Early versus late stillbirth depends on completed gestational weeks",
+"Different gestational inclusion thresholds can distort population comparisons"
+]
+},
+{
+"concept": "Patient safety and clinical governance",
+"count": 7,
+"aliases": [
+"patient safety",
+"clinical governance",
+"root cause",
+"sentinel event",
+"patient"
+],
+"sampleTopics": [
+"Patient safety governance comprises an officer and a multidisciplinary committee",
+"Prospective mapping of where a new process may fail",
+"A hard-to-bypass interface control versus a reminder"
+]
+},
+{
+"concept": "Custodial deaths and torture",
+"count": 7,
+"aliases": [
+"custodial death",
+"istanbul protocol",
+"torture",
+"custodial deaths",
+"custodial"
+],
+"sampleTopics": [
+"Public service training scope includes custodial medical officers",
+"State care is broader than convicted imprisonment",
+"Custodial placement: closeness to home is weighed with care and services"
+]
+},
+{
+"concept": "Drug safety and forensic pharmacology",
+"count": 3,
+"aliases": [
+"pharmacovigilance",
+"drug safety",
+"schedule h",
+"ndps",
+"drug"
+],
+"sampleTopics": [
+"Product-label safety concern in G6PD deficiency",
+"A plausible competing cause can keep a temporal drug association Possible",
+"Causality tiers do not supply precise patient risk probabilities"
+]
+},
+{
+"concept": "Telemedicine practice guidelines",
+"count": 2,
+"aliases": [
+"telemedicine",
+"teleconsultation",
+"e-prescription",
+"telemedicine practice"
+],
+"sampleTopics": [
+"Critical examination not supplied by the teleconsultation mode",
+"New unrelated symptoms are not automatically a follow-up"
+]
+},
+{
+"concept": "Good Samaritan and accident law",
+"count": 2,
+"aliases": [
+"good samaritan",
+"motor vehicle act",
+"cashless scheme",
+"good"
+],
+"sampleTopics": [
+"Language access for an already willing Good Samaritan witness",
+"Cashless road-accident scheme limit is measured from the accident"
+]
+},
+{
+"concept": "Related analyses from the same data sour",
+"count": 1,
+"aliases": [
+"related analyses",
+"related"
+],
+"sampleTopics": [
+"Related analyses from the same data source should be linked transparently"
+]
+},
+{
+"concept": "Name the human authors and disclose AI a",
+"count": 1,
+"aliases": [
+"name the",
+"name"
+],
+"sampleTopics": [
+"Name the human authors and disclose AI assistance separately"
+]
+},
+{
+"concept": "A demonstrated spinal reflex is not trea",
+"count": 1,
+"aliases": [
+"demonstrated spinal",
+"demonstrated"
+],
+"sampleTopics": [
+"A demonstrated spinal reflex is not treated as a demonstrated brain response"
+]
+},
+{
+"concept": "An examination element that cannot be me",
+"count": 1,
+"aliases": [
+"examination element",
+"examination"
+],
+"sampleTopics": [
+"An examination element that cannot be measured is not an absent response"
+]
+},
+{
+"concept": "An uninformative proposed method can be",
+"count": 1,
+"aliases": [
+"uninformative proposed",
+"uninformative"
+],
+"sampleTopics": [
+"An uninformative proposed method can be identified before commissioning"
+]
+},
+{
+"concept": "Multi-site timestamps need a common time",
+"count": 1,
+"aliases": [
+"multi site",
+"multi"
+],
+"sampleTopics": [
+"Multi-site timestamps need a common time reference"
+]
+},
+{
+"concept": "A defined manifest and an unknown expose",
+"count": 1,
+"aliases": [
+"defined manifest",
+"defined"
+],
+"sampleTopics": [
+"A defined manifest and an unknown exposed group form a mixed scenario"
+]
+},
+{
+"concept": "One biological maturity stage can contai",
+"count": 1,
+"aliases": [
+"one biological",
+"one"
+],
+"sampleTopics": [
+"One biological maturity stage can contain several chronological ages"
+]
+},
+{
+"concept": "Check the reference age distribution bef",
+"count": 1,
+"aliases": [
+"check the",
+"check"
+],
+"sampleTopics": [
+"Check the reference age distribution before using a model near a threshold"
+]
+},
+{
+"concept": "Documented nonimmune acute hemolysis is",
+"count": 1,
+"aliases": [
+"documented nonimmune",
+"documented"
+],
+"sampleTopics": [
+"Documented nonimmune acute hemolysis is still within surveillance scope"
+]
+},
+{
+"concept": "A surveillance fever criterion depends o",
+"count": 1,
+"aliases": [
+"surveillance fever",
+"surveillance"
+],
+"sampleTopics": [
+"A surveillance fever criterion depends on both absolute temperature and change"
+]
+},
+{
+"concept": "A response linked to the preceding sampl",
+"count": 1,
+"aliases": [
+"response linked",
+"response"
+],
+"sampleTopics": [
+"A response linked to the preceding sample suggests carry-over"
+]
+},
+{
+"concept": "An improbable onset relationship with an",
+"count": 1,
+"aliases": [
+"improbable onset",
+"improbable"
+],
+"sampleTopics": [
+"An improbable onset relationship with another plausible explanation supports Unlikely"
+]
+},
+{
+"concept": "Product-related and quality-defect-relat",
+"count": 1,
+"aliases": [
+"product related",
+"product"
+],
+"sampleTopics": [
+"Product-related and quality-defect-related reactions are not interchangeable"
+]
+},
+{
+"concept": "Using data in a decision affecting someo",
+"count": 1,
+"aliases": [
+"using data",
+"using"
+],
+"sampleTopics": [
+"Using data in a decision affecting someone calls for accuracy and completeness safeguards"
+]
+},
+{
+"concept": "A breach notice has two audiences under",
+"count": 1,
+"aliases": [
+"breach notice",
+"breach"
+],
+"sampleTopics": [
+"A breach notice has two audiences under the stated provision"
+]
+},
+{
+"concept": "An enrollment window does not give obser",
+"count": 1,
+"aliases": [
+"enrollment window",
+"enrollment"
+],
+"sampleTopics": [
+"An enrollment window does not give observation time for late recruits"
+]
+},
+{
+"concept": "Short Set recommended threshold uses any",
+"count": 1,
+"aliases": [
+"short set",
+"short"
+],
+"sampleTopics": [
+"Short Set recommended threshold uses any qualifying domain"
+]
+},
+{
+"concept": "A functioning flag does not itself measu",
+"count": 1,
+"aliases": [
+"functioning flag",
+"functioning"
+],
+"sampleTopics": [
+"A functioning flag does not itself measure employment participation"
+]
+},
+{
+"concept": "The multilingual form can retain one cor",
+"count": 1,
+"aliases": [
+"the multilingual",
+"the"
+],
+"sampleTopics": [
+"The multilingual form can retain one core instrument"
+]
+},
+{
+"concept": "A planned review of external material do",
+"count": 1,
+"aliases": [
+"planned review",
+"planned"
+],
+"sampleTopics": [
+"A planned review of external material does not become global monitoring"
+]
+},
+{
+"concept": "Regulator case identifiers let records b",
+"count": 1,
+"aliases": [
+"regulator case",
+"regulator"
+],
+"sampleTopics": [
+"Regulator case identifiers let records be cross-referenced"
+]
+},
+{
+"concept": "Receiving an authority’s case is not a r",
+"count": 1,
+"aliases": [
+"receiving authoritys",
+"receiving"
+],
+"sampleTopics": [
+"Receiving an authority’s case is not a reason to send it straight back unchanged"
+]
+},
+{
+"concept": "Time and location describe an incident w",
+"count": 1,
+"aliases": [
+"time and",
+"time"
+],
+"sampleTopics": [
+"Time and location describe an incident without proving why it happened"
+]
+},
+{
+"concept": "Reducing alert overload takes more than",
+"count": 1,
+"aliases": [
+"reducing alert",
+"reducing"
+],
+"sampleTopics": [
+"Reducing alert overload takes more than sending a correct message"
+]
+},
+{
+"concept": "One disease must not be turned into seve",
+"count": 1,
+"aliases": [
+"one disease",
+"one"
+],
+"sampleTopics": [
+"One disease must not be turned into several causal steps by splitting its name"
+]
+},
+{
+"concept": "An unchanged estimation target matters w",
+"count": 1,
+"aliases": [
+"unchanged estimation",
+"unchanged"
+],
+"sampleTopics": [
+"An unchanged estimation target matters when pooled tables replace individual summaries"
+]
+},
+{
+"concept": "A pooled survey standard error may omit",
+"count": 1,
+"aliases": [
+"pooled survey",
+"pooled"
+],
+"sampleTopics": [
+"A pooled survey standard error may omit design effects"
+]
+},
+{
+"concept": "A screening record is not a confirmed ve",
+"count": 1,
+"aliases": [
+"screening record",
+"screening"
+],
+"sampleTopics": [
+"A screening record is not a confirmed venous record"
+]
+},
+{
+"concept": "Poverty qualification is not contingent",
+"count": 1,
+"aliases": [
+"poverty qualification",
+"poverty"
+],
+"sampleTopics": [
+"Poverty qualification is not contingent on possession of a specific card"
+]
+},
+{
+"concept": "Homelessness alone is not a reason to re",
+"count": 1,
+"aliases": [
+"homelessness alone",
+"homelessness"
+],
+"sampleTopics": [
+"Homelessness alone is not a reason to remain in a mental health institution"
+]
+},
+{
+"concept": "A protected household link is not limite",
+"count": 1,
+"aliases": [
+"protected household",
+"protected"
+],
+"sampleTopics": [
+"A protected household link is not limited to current co-residence"
+]
+},
+{
+"concept": "Employer assertion is not the named inde",
+"count": 1,
+"aliases": [
+"employer assertion",
+"employer"
+],
+"sampleTopics": [
+"Employer assertion is not the named independent assessment"
+]
+},
+{
+"concept": "A false place-of-origin claim can be mis",
+"count": 1,
+"aliases": [
+"false place",
+"false"
+],
+"sampleTopics": [
+"A false place-of-origin claim can be misbranding without unsafe composition"
+]
+},
+{
+"concept": "Document a plausible reason for a differ",
+"count": 1,
+"aliases": [
+"document plausible",
+"document"
+],
+"sampleTopics": [
+"Document a plausible reason for a difference rather than treating all differences equally"
+]
+},
+{
+"concept": "Total calcium does not replace ionized c",
+"count": 1,
+"aliases": [
+"total calcium",
+"total"
+],
+"sampleTopics": [
+"Total calcium does not replace ionized calcium when interpreting the recorded mechanism"
+]
+},
+{
+"concept": "Donor subgroup counts require denominato",
+"count": 1,
+"aliases": [
+"donor subgroup",
+"donor"
+],
+"sampleTopics": [
+"Donor subgroup counts require denominators from the same subgroup"
+]
+},
+{
+"concept": "Emergency assistance takes account of co",
+"count": 1,
+"aliases": [
+"emergency assistance",
+"emergency"
+],
+"sampleTopics": [
+"Emergency assistance takes account of competence, safety and viable alternatives"
+]
+},
+{
+"concept": "A private social channel does not suspen",
+"count": 1,
+"aliases": [
+"private social",
+"private"
+],
+"sampleTopics": [
+"A private social channel does not suspend the current clinician’s boundaries"
+]
+},
+{
+"concept": "A difference of preference alone does no",
+"count": 1,
+"aliases": [
+"difference preference",
+"difference"
+],
+"sampleTopics": [
+"A difference of preference alone does not erase a colleague’s patient relationship"
+]
+},
+{
+"concept": "Incompatibility with one role does not a",
+"count": 1,
+"aliases": [
+"incompatibility with",
+"incompatibility"
+],
+"sampleTopics": [
+"Incompatibility with one role does not answer whether work can continue elsewhere"
+]
+},
+{
+"concept": "A workplace education effort should invo",
+"count": 1,
+"aliases": [
+"workplace education",
+"workplace"
+],
+"sampleTopics": [
+"A workplace education effort should involve both sides in design and implementation"
+]
+},
+{
+"concept": "Refusal to address a documented undue ha",
+"count": 1,
+"aliases": [
+"refusal address",
+"refusal"
+],
+"sampleTopics": [
+"Refusal to address a documented undue hazard is not a reason to drop the concern"
+]
+},
+{
+"concept": "Even honest error can require retraction",
+"count": 1,
+"aliases": [
+"even honest",
+"even"
+],
+"sampleTopics": [
+"Even honest error can require retraction and reviewed republication"
+]
+},
+{
+"concept": "Retraction status should remain visible",
+"count": 1,
+"aliases": [
+"retraction status",
+"retraction"
+],
+"sampleTopics": [
+"Retraction status should remain visible across the actual formats people use"
+]
+},
+{
+"concept": "An online-first journal article already",
+"count": 1,
+"aliases": [
+"online first",
+"online"
+],
+"sampleTopics": [
+"An online-first journal article already belongs to the published record"
+]
+},
+{
+"concept": "Independent specialty review can help re",
+"count": 1,
+"aliases": [
+"independent specialty",
+"independent"
+],
+"sampleTopics": [
+"Independent specialty review can help resolve a disagreement"
+]
+},
+{
+"concept": "A missing terminal label does not make i",
+"count": 1,
+"aliases": [
+"missing terminal",
+"missing"
+],
+"sampleTopics": [
+"A missing terminal label does not make individualized discussion categorically unavailable"
+]
+},
+{
+"concept": "A materially different examination is no",
+"count": 1,
+"aliases": [
+"materially different",
+"materially"
+],
+"sampleTopics": [
+"A materially different examination is not explained retroactively"
+]
+},
+{
+"concept": "A chaperone’s role requires ability to c",
+"count": 1,
+"aliases": [
+"chaperones role",
+"chaperones"
+],
+"sampleTopics": [
+"A chaperone’s role requires ability to cover the encounter"
+]
+},
+{
+"concept": "A support person and a trained impartial",
+"count": 1,
+"aliases": [
+"support person",
+"support"
+],
+"sampleTopics": [
+"A support person and a trained impartial observer are not interchangeable"
+]
+},
+{
+"concept": "Rescheduling for a suitable chaperone is",
+"count": 1,
+"aliases": [
+"rescheduling for",
+"rescheduling"
+],
+"sampleTopics": [
+"Rescheduling for a suitable chaperone is conditional on safe delay"
+]
+},
+{
+"concept": "Timeliness is relative to the clinical o",
+"count": 1,
+"aliases": [
+"timeliness relative",
+"timeliness"
+],
+"sampleTopics": [
+"Timeliness is relative to the clinical opportunity and consequences"
+]
+},
+{
+"concept": "GMC information withholding",
+"count": 1,
+"aliases": [
+"gmc information",
+"gmc"
+],
+"sampleTopics": [
+"GMC information withholding: possible refusal is not serious harm"
+]
+},
+{
+"concept": "GMC information",
+"count": 1,
+"aliases": [
+"gmc information",
+"gmc"
+],
+"sampleTopics": [
+"GMC information: a preferred alternative can be relevant even if not locally offered"
+]
+},
+{
+"concept": "NICE antenatal screening choices",
+"count": 1,
+"aliases": [
+"nice antenatal",
+"nice"
+],
+"sampleTopics": [
+"NICE antenatal screening choices: a programme offer does not require every part"
+]
+},
+{
+"concept": "Infant-food packages",
+"count": 1,
+"aliases": [
+"infant-food packages",
+"infant food",
+"infant"
+],
+"sampleTopics": [
+"Infant-food packages: baby image and humanised equivalence term"
+]
+},
+{
+"concept": "WHO 2016 cross-promotion",
+"count": 1,
+"aliases": [
+"who 2016 cross-promotion",
+"who 2016",
+"who"
+],
+"sampleTopics": [
+"WHO 2016 cross-promotion: coordinated consumer branding across product categories"
+]
+},
+{
+"concept": "Disciplinary response during pregnancy o",
+"count": 1,
+"aliases": [
+"disciplinary response",
+"disciplinary"
+],
+"sampleTopics": [
+"Disciplinary response during pregnancy or caregiving: close confinement is restricted"
+]
+},
+{
+"concept": "System learning from several related saf",
+"count": 1,
+"aliases": [
+"system learning",
+"system"
+],
+"sampleTopics": [
+"System learning from several related safety incidents: thematic analysis can be proportionate"
+]
+},
+{
+"concept": "Supported interview",
+"count": 1,
+"aliases": [
+"supported interview",
+"supported"
+],
+"sampleTopics": [
+"Supported interview: a companion’s role is not to give the interviewee’s answers"
+]
+}
+],
+"existing": [
+"FMT-abrin-poisoning | Abrin (Abrus precatorius) poisoning",
+"FMT-activated-charcoal | Activated charcoal",
+"FMT-adipocere | Adipocere (saponification)",
+"FMT-consent-age-treatment | Age of consent for treatment",
+"FMT-aluminium-phosphide-poisoning | Aluminium phosphide poisoning",
+"FMT-amanita-poisoning | Amanita (alpha-amanitin) poisoning",
+"FMT-anticholinergic-poisoning | Anticholinergic poisoning (datura)",
+"FMT-arsenic-poisoning | Arsenic poisoning",
+"FMT-benzodiazepine-overdose | Benzodiazepine overdose (flumazenil)",
+"FMT-beta-blocker-poisoning | Beta-blocker poisoning",
+"FMT-brainstem-death | Brainstem death (THOA)",
+"FMT-thermal-burns | Burns: antemortem vs postmortem",
+"FMT-calcium-channel-blocker-overdose | Calcium channel blocker overdose",
+"FMT-carbon-monoxide-poisoning | Carbon monoxide poisoning (CO)",
+"FMT-carbon-tetrachloride-toxicity | Carbon tetrachloride toxicity",
+"FMT-cocaine-toxicity | Cocaine toxicity",
+"FMT-contusion-dating | Contusion (bruise) dating",
+"FMT-corrosive-acid-poisoning | Corrosive acid poisoning",
+"FMT-cyanide-poisoning | Cyanide poisoning",
+"FMT-dactylography | Dactylography (fingerprints)",
+"FMT-dental-age-estimation | Dental age estimation (Gustafson)",
+"FMT-dialysable-toxins | Dialysable toxins (I STUMBLE)",
+"FMT-digoxin-toxicity | Digoxin toxicity",
+"FMT-dimercaprol-bal | Dimercaprol (BAL)",
+"FMT-dinitrophenol-poisoning | Dinitrophenol poisoning",
+"FMT-drowning | Drowning (antemortem)",
+"FMT-dying-declaration | Dying declaration",
+"FMT-epidemic-dropsy | Epidemic dropsy (argemone oil)",
+"FMT-fetal-age-haase | Fetal age estimation (Haase)",
+"FMT-firearm-wounds | Firearm wounds: range of fire",
+"FMT-fluoroacetate-poisoning | Fluoroacetate poisoning",
+"FMT-hanging | Hanging and ligature strangulation",
+"FMT-head-injury | Head injury: skull and brain",
+"FMT-hydrostatic-test-lungs | Hydrostatic test (lungs)",
+"FMT-inquest | Inquest (Indian criminal procedure)",
+"FMT-iron-poisoning | Iron poisoning",
+"FMT-isoniazid-toxicity | Isoniazid toxicity",
+"FMT-jamaican-vomiting-sickness | Jamaican vomiting sickness",
+"FMT-lacerated-wounds | Lacerated wounds",
+"FMT-lathyrism | Lathyrism (kesari dal)",
+"FMT-lead-poisoning | Lead poisoning (plumbism)",
+"FMT-lightning-injury | Lightning injury",
+"FMT-livor-mortis | Livor mortis (postmortem lividity)",
+"FMT-mcnaughton-rule | McNaughton rule (insanity)",
+"FMT-medical-confidentiality | Medical confidentiality",
+"FMT-mtp-act | Medical termination of pregnancy (MTP)",
+"FMT-mental-healthcare-act-2017 | Mental Healthcare Act 2017",
+"FMT-mercury-poisoning | Mercury poisoning",
+"FMT-opioid-overdose-naloxone | Opioid overdose and naloxone",
+"FMT-organophosphate-poisoning | Organophosphate poisoning",
+"FMT-pocso-act | POCSO Act (child sexual abuse)",
+"FMT-paracetamol-poisoning | Paracetamol (acetaminophen) poisoning",
+"FMT-paraquat-poisoning | Paraquat poisoning",
+"FMT-phenol-poisoning | Phenol (carbolic acid) poisoning",
+"FMT-poisoning-antidotes-general | Poisoning antidotes (general)",
+"FMT-professional-misconduct | Professional misconduct",
+"FMT-putrefaction | Putrefaction (postmortem)",
+"FMT-res-ipsa-loquitur | Res ipsa loquitur",
+"FMT-rigor-mortis | Rigor mortis and cadaveric spasm",
+"FMT-salicylate-poisoning | Salicylate poisoning",
+"FMT-scorpion-sting | Scorpion sting",
+"FMT-snakebite-envenoming | Snakebite envenoming",
+"FMT-strychnine-poisoning | Strychnine poisoning",
+"FMT-sulfonylurea-toxicity | Sulfonylurea toxicity",
+"FMT-tetrodotoxin | Tetrodotoxin (TTX)",
+"FMT-thallium-poisoning | Thallium poisoning",
+"FMT-time-since-death | Time since death (PMI)",
+"FMT-toxic-alcohols | Toxic alcohols (methanol, EG)",
+"FMT-toxicology-sample-preservation | Toxicology sample preservation",
+"FMT-tca-overdose | Tricyclic antidepressant (TCA) overdose",
+"FMT-yellow-oleander-poisoning | Yellow oleander poisoning"
+]
+}

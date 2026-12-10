@@ -2,18 +2,19 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {ClipboardList, FileCheck2, Home, Settings, type LucideIcon} from 'lucide-react';
+import {ClipboardList, FileCheck2, Home, Library, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
 
 export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
   {href: '/', label: 'Home', icon: Home},
+  {href: '/bank', label: 'Questions', icon: Library},
   {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
   {href: '/traps', label: 'Mock tests', icon: ClipboardList},
   {href: '/settings', label: 'Settings', icon: Settings},
 ];
 
 /** Question sessions are focus mode: the navigation hides so the session has one job. */
-const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind'];
+const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice'];
 
 export function isFocusPath(pathname: string): boolean {
   return FOCUS_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));

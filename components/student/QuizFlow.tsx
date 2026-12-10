@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import {Button, LinkButton} from '../ui';
+import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, QuizItem} from '../../lib/traps';
 import {newRequestKey, previewActions, realActions} from './actions';
@@ -9,12 +9,12 @@ import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 
-type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind';
+type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
 
-const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots'};
-// Blind-spot questions are answered as ordinary practice.
-const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice'} as const;
+const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots', bank: 'All questions'};
+// Blind-spot and all-questions answers count as ordinary practice.
+const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
 
 /**
  * One question at a time: answer, say how sure you were, check, read the rationale.
@@ -27,12 +27,20 @@ export function QuizFlow({
   answeredBefore: initialAnsweredBefore = 0,
   baselineCorrect = null,
   preview = false,
+  title,
+  nextHref,
+  backHref,
 }: {
   mode: QuizMode;
   items: QuizItem[];
   answeredBefore?: number;
   baselineCorrect?: number | null;
   preview?: boolean;
+  /** Heading in place of the mode's own label (all questions: the subject or concept). */
+  title?: string;
+  /** All questions: where "Next 20 questions" and "Back" lead. */
+  nextHref?: string;
+  backHref?: string;
 }) {
   const act = preview ? previewActions : realActions;
   // Answers revalidate the page, which re-renders it with fewer remaining questions:
@@ -111,7 +119,7 @@ export function QuizFlow({
   }
 
   if (finished) {
-    return <Summary mode={mode} answers={answers} baselineCorrect={baselineCorrect} total={total} />;
+    return <Summary mode={mode} answers={answers} baselineCorrect={baselineCorrect} total={total} nextHref={nextHref} backHref={backHref} />;
   }
 
   const item = items[index];
@@ -122,7 +130,7 @@ export function QuizFlow({
     <>
       <div className="student-stack focus-session">
         <FocusHeader label={`${LABEL[mode]} progress`} done={position} total={total} />
-        <h1 className="student-h1">{LABEL[mode]}</h1>
+        <h1 className="student-h1">{title ?? LABEL[mode]}</h1>
         <div className="student-progress">
           <div className="student-card-tags">
             <p className="ui-caption student-muted">
@@ -212,14 +220,31 @@ function Summary({
   answers,
   baselineCorrect,
   total,
+  nextHref = '/bank',
+  backHref = '/bank',
 }: {
   mode: QuizMode;
   answers: Answer[];
   baselineCorrect: number | null;
   total: number;
+  nextHref?: string;
+  backHref?: string;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
+
+  if (mode === 'bank' && answers.length === 0) {
+    return (
+      <div className="student-stack focus-session">
+        <FocusHeader label={LABEL.bank} />
+        <h1 className="student-h1">No questions here.</h1>
+        <p className="student-muted">Nothing matches this choice. Try another filter, or pick a different subject or concept.</p>
+        <div className="student-cta-group">
+          <LinkButton href={backHref} size="lg" className="student-cta">Back</LinkButton>
+        </div>
+      </div>
+    );
+  }
 
   if (mode === 'daily' && answers.length === 0) {
     return (
@@ -257,6 +282,11 @@ function Summary({
             {baselineCorrect !== null ? `, against ${baselineCorrect} on your baseline.` : '.'}
           </p>
         </>
+      ) : mode === 'bank' ? (
+        <>
+          <h1 className="student-h1">{right} of {answers.length} right.</h1>
+          <p className="student-muted">Missed questions also come back in your daily paper. Keep going with the next 20, or change the filter.</p>
+        </>
       ) : (
         <>
           <h1 className="student-h1">{right} of {answers.length} right.</h1>
@@ -271,6 +301,9 @@ function Summary({
       <div className="student-cta-group">
         {mode === 'daily' ? (
           <LinkButton href="/practice" size="lg" className="student-cta">Next 20 questions</LinkButton>
+        ) : mode === 'bank' ? (
+          // A full link, so the page fetches a fresh set.
+          <a href={nextHref} className={buttonClassName('primary', 'lg', 'student-cta')}>Next 20 questions</a>
         ) : mode === 'blind' ? (
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
         ) : (
@@ -278,6 +311,8 @@ function Summary({
         )}
         {mode === 'daily' ? (
           <LinkButton href="/" variant="secondary" size="lg" className="student-cta">Back to home</LinkButton>
+        ) : mode === 'bank' ? (
+          <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">Change filter</LinkButton>
         ) : mode === 'diagnostic' ? (
           <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s paper</LinkButton>
         ) : (

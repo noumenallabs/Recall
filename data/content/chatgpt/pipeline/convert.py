@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); BD = os.path.join(HERE, '..',
 BANK = os.path.join(HERE, '../../normalized/questions.jsonl')
 LEDGER = os.path.join(HERE, '../ledger.csv')
 SUBJECTS = {"Anatomy","Physiology","Biochemistry","Pathology","Microbiology","Pharmacology","Forensic Medicine","Community Medicine","ENT","Ophthalmology","Medicine","Surgery","Obstetrics & Gynaecology","Pediatrics","Orthopaedics","Dermatology","Psychiatry","Anaesthesia","Radiology"}
-ALIAS = {"Paediatrics":"Pediatrics","OBG":"Obstetrics & Gynaecology","Obstetrics and Gynaecology":"Obstetrics & Gynaecology","PSM":"Community Medicine","Anesthesia":"Anaesthesia","Orthopedics":"Orthopaedics","Forensic Medicine and Toxicology":"Forensic Medicine"}
+ALIAS = {"Paediatrics":"Pediatrics","OBG":"Obstetrics & Gynaecology","Obstetrics and Gynaecology":"Obstetrics & Gynaecology","PSM":"Community Medicine","Anesthesia":"Anaesthesia","Orthopedics":"Orthopaedics","Forensic Medicine and Toxicology":"Forensic Medicine","Forensic Medicine and Ethics":"Forensic Medicine","Internal Medicine":"Medicine","General Surgery":"Surgery","Obstetrics and Gynecology":"Obstetrics & Gynaecology","Obstetrics & Gynecology":"Obstetrics & Gynaecology","Medical Microbiology and Human Immunology":"Microbiology","Medical Microbiology and Immunology":"Microbiology","Otorhinolaryngology":"ENT","Pediatrics":"Pediatrics"}
 
 # ---- 1. unpack (zip members read in memory; nothing executed) and check checksums
 z = zipfile.ZipFile(os.path.join(BD, 'raw.zip'))
