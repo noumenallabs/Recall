@@ -1,0 +1,450 @@
+{
+"subject": "ENT",
+"code": "ENT",
+"proposed": [
+{
+"concept": "Laryngeal and voice disorders",
+"count": 159,
+"aliases": [
+"dysphonia",
+"laryngitis",
+"lpr",
+"glottic web",
+"laryngeal and"
+],
+"sampleTopics": [
+"Voice · Dysphonia vs reflux hypothesis",
+"Voice · Arytenoid fixation vs neuropathy",
+"Head and neck · Laryngeal subsite and early signal"
+]
+},
+{
+"concept": "Audiology and audiometry",
+"count": 124,
+"aliases": [
+"audiometry",
+"pure tone",
+"speech audiometry",
+"air bone gap",
+"audiology and audiometry"
+],
+"sampleTopics": [
+"Audiology · Mixed threshold loss",
+"Audiology · Speech versus tonal results",
+"Otology · Noise history and audiometric notches"
+]
+},
+{
+"concept": "Rhinosinusitis and nasal disorders",
+"count": 87,
+"aliases": [
+"rhinosinusitis",
+"allergic rhinitis",
+"nasal valve",
+"dns",
+"rhinosinusitis and"
+],
+"sampleTopics": [
+"Rhinology · Chronic rhinosinusitis confirmation",
+"Rhinology · Incidental isolated sphenoid opacity",
+"Rhinology · Recurrent unilateral nosebleed"
+]
+},
+{
+"concept": "Eustachian tube and middle ear",
+"count": 81,
+"aliases": [
+"eustachian tube",
+"ome",
+"glue ear",
+"tympanoplasty",
+"eustachian"
+],
+"sampleTopics": [
+"Middle ear · Breathing-synchronous eardrum movement",
+"Otology · External canal source",
+"Otology · Retraction plus trapped epithelium"
+]
+},
+{
+"concept": "Vestibular disorders and testing",
+"count": 51,
+"aliases": [
+"vestibular",
+"vemp",
+"caloric test",
+"vestibular neuritis",
+"vestibular disorders"
+],
+"sampleTopics": [
+"Vestibular medicine · Bilateral patterns",
+"Vestibular medicine · Visual-motion–sensitive chronic dizziness",
+"Vestibular medicine · Vestibular migraine and aura"
+]
+},
+{
+"concept": "Dysphagia and swallowing disorders",
+"count": 33,
+"aliases": [
+"dysphagia",
+"fees",
+"aspiration",
+"velopharyngeal",
+"dysphagia and"
+],
+"sampleTopics": [
+"Swallowing · Oral versus pharyngeal measures",
+"Swallowing · Timing of observed aspiration",
+"Swallowing · Globus versus food transit difficulty"
+]
+},
+{
+"concept": "Olfaction and smell disorders",
+"count": 33,
+"aliases": [
+"olfaction",
+"anosmia",
+"hyposmia",
+"parosmia",
+"olfaction and"
+],
+"sampleTopics": [
+"Olfaction · Parosmia and phantosmia",
+"Olfaction · Nasal irritant versus odor detection",
+"Olfaction: direction of odorant access"
+]
+},
+{
+"concept": "Salivary gland disorders",
+"count": 32,
+"aliases": [
+"sialolithiasis",
+"sialadenitis",
+"ranula",
+"parotid",
+"salivary gland disorders"
+],
+"sampleTopics": [
+"Head and neck · Salivary symptom timing",
+"Parkinson-related drooling: saliva production versus handling",
+"Salivary disorders · First-bite pattern"
+]
+},
+{
+"concept": "Oral cavity and head-neck oncology",
+"count": 25,
+"aliases": [
+"oral cancer",
+"neck dissection",
+"oropharynx",
+"hypopharynx",
+"oral cavity"
+],
+"sampleTopics": [
+"Head and neck · Adult cystic neck finding",
+"Nasopharynx · Ear symptoms with adjacent mass",
+"Head and neck · Cervical nodal tissue and primary-site hypothesis"
+]
+},
+{
+"concept": "Hearing aids and cochlear implants",
+"count": 25,
+"aliases": [
+"cochlear implant",
+"hearing aid",
+"baha",
+"amplification",
+"hearing aids"
+],
+"sampleTopics": [
+"Cochlear implantation: temporal outcome measurement",
+"Hearing-aid verification: ear and coupler",
+"Open-fit hearing device: competing arrival paths"
+]
+},
+{
+"concept": "Obstructive sleep apnoea (ENT)",
+"count": 20,
+"aliases": [
+"osa",
+"sleep apnoea",
+"dise",
+"snoring",
+"obstructive sleep apnoea"
+],
+"sampleTopics": [
+"Sleep-related breathing · Test discordance",
+"Sleep-related laryngeal sound: stridor as a separate finding",
+"Sleep-related epiglottic collapse: primary versus displaced"
+]
+},
+{
+"concept": "Gustation and taste disorders",
+"count": 17,
+"aliases": [
+"gustation",
+"dysgeusia",
+"ageusia",
+"taste",
+"gustation and"
+],
+"sampleTopics": [
+"Salivary disorders · Gustatory cutaneous response",
+"Transient nasal secretion: food-associated pattern",
+"Taste assessment: local versus whole-mouth performance"
+]
+},
+{
+"concept": "Head and neck vascular and space lesions",
+"count": 17,
+"aliases": [
+"deep neck space",
+"vascular anomaly",
+"petrous apex",
+"hemangioma",
+"head and"
+],
+"sampleTopics": [
+"Floor-of-mouth infection: diffuse connected pattern",
+"Asymmetric aeration and fatty marrow at the petrous apex",
+"Masticator-space involvement and limited mouth opening"
+]
+},
+{
+"concept": "External ear and pinna disorders",
+"count": 5,
+"aliases": [
+"pinna",
+"perichondritis",
+"auricular pseudocyst",
+"microtia",
+"external ear"
+],
+"sampleTopics": [
+"Pinna inflammation: cartilage-directed distribution",
+"Pinna swelling: auricular pseudocyst compartment",
+"Otologic symptom linkage: brief reflex cough"
+]
+},
+{
+"concept": "Tinnitus and sound tolerance",
+"count": 4,
+"aliases": [
+"tinnitus",
+"hyperacusis",
+"myoclonus",
+"tinnitus and"
+],
+"sampleTopics": [
+"Otology · Sound selectivity and tolerance",
+"Tinnitus: suppression after stimulus offset",
+"Tinnitus phenotype: somatic modulation and evidentiary limits"
+]
+},
+{
+"concept": "Wideband absorbance and verified effusio",
+"count": 1,
+"aliases": [
+"wideband absorbance",
+"wideband"
+],
+"sampleTopics": [
+"Wideband absorbance and verified effusion extent"
+]
+},
+{
+"concept": "Mal de débarquement",
+"count": 1,
+"aliases": [
+"mal de dbarquement",
+"mal dbarquement",
+"mal"
+],
+"sampleTopics": [
+"Mal de débarquement: retrospective time-course labels"
+]
+},
+{
+"concept": "Motion sickness disorder",
+"count": 1,
+"aliases": [
+"motion sickness disorder",
+"motion sickness",
+"motion"
+],
+"sampleTopics": [
+"Motion sickness disorder: attenuation across repeated exposure"
+]
+},
+{
+"concept": "CSF biomarker assay",
+"count": 1,
+"aliases": [
+"csf biomarker assay",
+"csf biomarker",
+"csf"
+],
+"sampleTopics": [
+"CSF biomarker assay: matrix interference by serum transferrin"
+]
+},
+{
+"concept": "Expiratory disproportion index",
+"count": 1,
+"aliases": [
+"expiratory disproportion",
+"expiratory"
+],
+"sampleTopics": [
+"Expiratory disproportion index: correct flow units"
+]
+},
+{
+"concept": "PVL histology",
+"count": 1,
+"aliases": [
+"pvl histology",
+"pvl"
+],
+"sampleTopics": [
+"PVL histology: surface keratin versus bulky viable epithelium"
+]
+},
+{
+"concept": "Actinic cheilitis",
+"count": 1,
+"aliases": [
+"actinic cheilitis",
+"actinic"
+],
+"sampleTopics": [
+"Actinic cheilitis: connective-tissue photodamage is not a dysplasia grade"
+]
+},
+{
+"concept": "PCD genetic evidence",
+"count": 1,
+"aliases": [
+"pcd genetic evidence",
+"pcd genetic",
+"pcd"
+],
+"sampleTopics": [
+"PCD genetic evidence: variant phase determines zygosity"
+]
+},
+{
+"concept": "PCD ultrastructure",
+"count": 1,
+"aliases": [
+"pcd ultrastructure",
+"pcd"
+],
+"sampleTopics": [
+"PCD ultrastructure: central apparatus evidence category"
+]
+},
+{
+"concept": "DNAH11-associated PCD",
+"count": 1,
+"aliases": [
+"dnah11-associated pcd",
+"dnah11 associated",
+"dnah11"
+],
+"sampleTopics": [
+"DNAH11-associated PCD: normal-looking routine structure"
+]
+},
+{
+"concept": "Ciliary pathology language",
+"count": 1,
+"aliases": [
+"ciliary pathology",
+"ciliary"
+],
+"sampleTopics": [
+"Ciliary pathology language: historically mislabeled radial spoke defect"
+]
+},
+{
+"concept": "Radial spoke head–associated PCD",
+"count": 1,
+"aliases": [
+"radial spoke",
+"radial"
+],
+"sampleTopics": [
+"Radial spoke head–associated PCD: relevant internal compartment"
+]
+},
+{
+"concept": "Respiratory ciliary motility observation",
+"count": 1,
+"aliases": [
+"respiratory ciliary",
+"respiratory"
+],
+"sampleTopics": [
+"Respiratory ciliary motility observations: persistence versus transient perturbation"
+]
+},
+{
+"concept": "PCD diagnostic transportability",
+"count": 1,
+"aliases": [
+"pcd diagnostic",
+"pcd"
+],
+"sampleTopics": [
+"PCD diagnostic transportability: local functional panels need replication"
+]
+}
+],
+"existing": [
+"ENT-acoustic-neuroma | Acoustic neuroma",
+"ENT-acute-epiglottitis | Acute epiglottitis",
+"ENT-acute-otitis-media | Acute otitis media (AOM)",
+"ENT-antrochoanal-polyp | Antrochoanal polyp",
+"ENT-atrophic-rhinitis | Atrophic rhinitis (ozaena)",
+"ENT-bppv | BPPV (benign positional vertigo)",
+"ENT-csf-rhinorrhea | CSF rhinorrhea",
+"ENT-cholesteatoma | Cholesteatoma",
+"ENT-chronic-suppurative-otitis-media | Chronic suppurative otitis media",
+"ENT-congenital-neck-swellings | Congenital neck swellings",
+"ENT-eagle-syndrome | Eagle syndrome",
+"ENT-epistaxis | Epistaxis",
+"ENT-facial-nerve-palsy | Facial nerve palsy (Bell palsy)",
+"ENT-frey-syndrome | Frey syndrome",
+"ENT-glomus-tympanicum | Glomus tympanicum (paraganglioma)",
+"ENT-inverted-papilloma | Inverted papilloma",
+"ENT-juvenile-nasopharyngeal-angiofibroma | Juvenile nasopharyngeal angiofibroma",
+"ENT-laryngeal-carcinoma | Laryngeal carcinoma",
+"ENT-laryngeal-nerve-injury | Laryngeal nerve injury (RLN, SLN)",
+"ENT-laryngeal-papillomatosis | Laryngeal papillomatosis (RRP)",
+"ENT-laryngomalacia | Laryngomalacia",
+"ENT-lemierre-syndrome | Lemierre syndrome",
+"ENT-ludwig-angina | Ludwig angina",
+"ENT-meniere-disease | Meniere disease",
+"ENT-nasal-septal-haematoma | Nasal septal haematoma",
+"ENT-nasopharyngeal-carcinoma | Nasopharyngeal carcinoma (NPC)",
+"ENT-newborn-hearing-screening | Newborn hearing screening",
+"ENT-osteomeatal-complex | Osteomeatal complex",
+"ENT-otitis-externa | Otitis externa (malignant, fungal)",
+"ENT-otosclerosis | Otosclerosis",
+"ENT-palatine-tonsil | Palatine tonsil",
+"ENT-peritonsillar-abscess | Peritonsillar abscess (quinsy)",
+"ENT-pleomorphic-adenoma | Pleomorphic adenoma",
+"ENT-plummer-vinson | Plummer-Vinson syndrome",
+"ENT-retropharyngeal-abscess | Retropharyngeal abscess",
+"ENT-rhinoscleroma | Rhinoscleroma",
+"ENT-rinne-weber-tests | Rinne and Weber tests",
+"ENT-sudden-sensorineural-hearing-loss | Sudden sensorineural hearing loss",
+"ENT-tracheostomy | Tracheostomy",
+"ENT-tullio-phenomenon | Tullio phenomenon",
+"ENT-tympanometry | Tympanometry",
+"ENT-vincent-angina | Vincent angina (trench mouth)",
+"ENT-vocal-nodules | Vocal nodules (singer's nodes)",
+"ENT-zenker-diverticulum | Zenker diverticulum"
+]
+}

@@ -1,0 +1,216 @@
+{
+  "concepts": [
+    {
+      "conceptId": "MIC-clinical-serology-and-immunoassays",
+      "title": "Clinical serology and immunoassays",
+      "aliases": [
+        "serology",
+        "immunoassay",
+        "elisa",
+        "flow cytometry",
+        "clinical serology"
+      ],
+      "mergedFrom": [
+        "Clinical serology and immunoassays"
+      ]
+    },
+    {
+      "conceptId": "MIC-autoimmunity-and-transplant-immunology",
+      "title": "Autoimmunity and transplant immunology",
+      "aliases": [
+        "autoimmunity",
+        "transplant immunology",
+        "autoantibodies",
+        "gvhd",
+        "autoimmunity and"
+      ],
+      "mergedFrom": [
+        "Autoimmunity and transplant immunology"
+      ]
+    },
+    {
+      "conceptId": "MIC-b-cell-immunology-and-humoral-immunity",
+      "title": "B-cell immunology and humoral immunity",
+      "aliases": [
+        "b cell",
+        "germinal centre",
+        "humoral immunity",
+        "immunoglobulin",
+        "cell immunology"
+      ],
+      "mergedFrom": [
+        "B-cell immunology and humoral immunity"
+      ]
+    },
+    {
+      "conceptId": "MIC-t-cell-immunology-and-regulation",
+      "title": "T-cell immunology and regulation",
+      "aliases": [
+        "t cell",
+        "treg",
+        "ctla-4",
+        "t cell tolerance",
+        "cell immunology"
+      ],
+      "mergedFrom": [
+        "T-cell immunology and regulation"
+      ]
+    },
+    {
+      "conceptId": "MIC-innate-immunity-and-nk-cells",
+      "title": "Innate immunity and NK cells",
+      "aliases": [
+        "nk cell",
+        "innate immunity",
+        "complement",
+        "inflammasome",
+        "innate"
+      ],
+      "mergedFrom": [
+        "Innate immunity and NK cells"
+      ]
+    },
+    {
+      "conceptId": "MIC-cytokines-autoinflammation-and-pid",
+      "title": "Cytokines, autoinflammation and PID",
+      "aliases": [
+        "autoinflammation",
+        "cytokine",
+        "immunodeficiency",
+        "interferon",
+        "cytokines"
+      ],
+      "mergedFrom": [
+        "Cytokines, autoinflammation and PID"
+      ]
+    },
+    {
+      "conceptId": "MIC-mhc-and-antigen-presentation",
+      "title": "MHC and antigen presentation",
+      "aliases": [
+        "mhc",
+        "hla",
+        "antigen presentation",
+        "cross-presentation",
+        "mhc and"
+      ],
+      "mergedFrom": [
+        "MHC and antigen presentation"
+      ]
+    },
+    {
+      "conceptId": "MIC-general-microbiology-and-diagnostics",
+      "title": "General microbiology and diagnostics",
+      "aliases": [
+        "microbiology diagnostics",
+        "antimicrobial resistance",
+        "infection control",
+        "sterilisation",
+        "general microbiology"
+      ],
+      "mergedFrom": [
+        "General microbiology and diagnostics"
+      ]
+    },
+    {
+      "conceptId": "MIC-hypersensitivity-and-allergic-immunology",
+      "title": "Hypersensitivity and allergic immunology",
+      "aliases": [
+        "hypersensitivity",
+        "allergy",
+        "ige",
+        "anaphylaxis",
+        "hypersensitivity and"
+      ],
+      "mergedFrom": [
+        "Hypersensitivity and allergic immunology"
+      ]
+    },
+    {
+      "conceptId": "MIC-complement-system-and-disorders",
+      "title": "Complement system and disorders",
+      "aliases": [
+        "complement",
+        "c1 inhibitor",
+        "factor h",
+        "membrane attack",
+        "complement system"
+      ],
+      "mergedFrom": [
+        "Complement system and disorders"
+      ]
+    },
+    {
+      "conceptId": "MIC-microbiome-and-metagenomics",
+      "title": "Microbiome and metagenomics",
+      "aliases": [
+        "microbiome",
+        "microbiota",
+        "metagenomics",
+        "dysbiosis",
+        "microbiome and"
+      ],
+      "mergedFrom": [
+        "Microbiome and metagenomics"
+      ]
+    },
+    {
+      "conceptId": "MIC-medical-parasitology",
+      "title": "Medical parasitology",
+      "aliases": [
+        "parasitology",
+        "protozoa",
+        "helminth",
+        "malaria",
+        "medical parasitology"
+      ],
+      "mergedFrom": [
+        "Medical parasitology"
+      ]
+    },
+    {
+      "conceptId": "MIC-medical-mycology",
+      "title": "Medical mycology",
+      "aliases": [
+        "mycology",
+        "candida",
+        "aspergillus",
+        "dimorphic fungi",
+        "medical mycology"
+      ],
+      "mergedFrom": [
+        "Medical mycology"
+      ]
+    },
+    {
+      "conceptId": "MIC-gram-positive-bacteriology",
+      "title": "Gram-positive bacteriology",
+      "aliases": [
+        "gram positive",
+        "staphylococcus",
+        "streptococcus",
+        "clostridium",
+        "gram"
+      ],
+      "mergedFrom": [
+        "Gram-positive bacteriology"
+      ]
+    },
+    {
+      "conceptId": "MIC-gram-negative-bacteriology",
+      "title": "Gram-negative bacteriology",
+      "aliases": [
+        "gram negative",
+        "enterobacterales",
+        "pseudomonas",
+        "neisseria",
+        "gram"
+      ],
+      "mergedFrom": [
+        "Gram-negative bacteriology"
+      ]
+    }
+  ],
+  "toExisting": [],
+  "wrongSubject": []
+}

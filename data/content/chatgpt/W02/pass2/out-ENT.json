@@ -1,0 +1,231 @@
+{
+  "concepts": [
+    {
+      "conceptId": "ENT-laryngeal-and-voice-disorders",
+      "title": "Laryngeal and voice disorders",
+      "aliases": [
+        "dysphonia",
+        "laryngitis",
+        "lpr",
+        "vocal fold",
+        "glottic web"
+      ],
+      "mergedFrom": [
+        "Laryngeal and voice disorders",
+        "Expiratory disproportion index"
+      ]
+    },
+    {
+      "conceptId": "ENT-audiology-and-audiometry",
+      "title": "Audiology and audiometry",
+      "aliases": [
+        "audiometry",
+        "pure tone",
+        "speech audiometry",
+        "air bone gap"
+      ],
+      "mergedFrom": [
+        "Audiology and audiometry"
+      ]
+    },
+    {
+      "conceptId": "ENT-rhinosinusitis-and-nasal-disorders",
+      "title": "Rhinosinusitis and nasal disorders",
+      "aliases": [
+        "rhinosinusitis",
+        "allergic rhinitis",
+        "nasal valve",
+        "dns"
+      ],
+      "mergedFrom": [
+        "Rhinosinusitis and nasal disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-eustachian-tube-and-middle-ear",
+      "title": "Eustachian tube and middle ear",
+      "aliases": [
+        "eustachian tube",
+        "ome",
+        "glue ear",
+        "tympanoplasty"
+      ],
+      "mergedFrom": [
+        "Eustachian tube and middle ear",
+        "Wideband absorbance and verified effusio"
+      ]
+    },
+    {
+      "conceptId": "ENT-vestibular-disorders-and-testing",
+      "title": "Vestibular disorders and testing",
+      "aliases": [
+        "vestibular",
+        "vemp",
+        "caloric test",
+        "vestibular neuritis"
+      ],
+      "mergedFrom": [
+        "Vestibular disorders and testing",
+        "Mal de débarquement",
+        "Motion sickness disorder"
+      ]
+    },
+    {
+      "conceptId": "ENT-dysphagia-and-swallowing-disorders",
+      "title": "Dysphagia and swallowing disorders",
+      "aliases": [
+        "dysphagia",
+        "fees",
+        "aspiration",
+        "velopharyngeal"
+      ],
+      "mergedFrom": [
+        "Dysphagia and swallowing disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-olfaction-and-smell-disorders",
+      "title": "Olfaction and smell disorders",
+      "aliases": [
+        "olfaction",
+        "anosmia",
+        "hyposmia",
+        "parosmia"
+      ],
+      "mergedFrom": [
+        "Olfaction and smell disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-salivary-gland-disorders",
+      "title": "Salivary gland disorders",
+      "aliases": [
+        "sialolithiasis",
+        "sialadenitis",
+        "ranula",
+        "parotid"
+      ],
+      "mergedFrom": [
+        "Salivary gland disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-oral-cavity-and-head-neck-oncology",
+      "title": "Oral cavity and head-neck oncology",
+      "aliases": [
+        "oral cancer",
+        "neck dissection",
+        "oropharynx",
+        "hypopharynx"
+      ],
+      "mergedFrom": [
+        "Oral cavity and head-neck oncology",
+        "PVL histology",
+        "Actinic cheilitis"
+      ]
+    },
+    {
+      "conceptId": "ENT-hearing-aids-and-cochlear-implants",
+      "title": "Hearing aids and cochlear implants",
+      "aliases": [
+        "cochlear implant",
+        "hearing aid",
+        "baha",
+        "amplification"
+      ],
+      "mergedFrom": [
+        "Hearing aids and cochlear implants"
+      ]
+    },
+    {
+      "conceptId": "ENT-obstructive-sleep-apnoea-ent",
+      "title": "Obstructive sleep apnoea (ENT)",
+      "aliases": [
+        "osa",
+        "sleep apnoea",
+        "dise",
+        "snoring"
+      ],
+      "mergedFrom": [
+        "Obstructive sleep apnoea (ENT)"
+      ]
+    },
+    {
+      "conceptId": "ENT-gustation-and-taste-disorders",
+      "title": "Gustation and taste disorders",
+      "aliases": [
+        "gustation",
+        "dysgeusia",
+        "ageusia",
+        "taste"
+      ],
+      "mergedFrom": [
+        "Gustation and taste disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-head-and-neck-vascular-and-space-lesions",
+      "title": "Head and neck vascular and space lesions",
+      "aliases": [
+        "deep neck space",
+        "vascular anomaly",
+        "petrous apex",
+        "hemangioma"
+      ],
+      "mergedFrom": [
+        "Head and neck vascular and space lesions"
+      ]
+    },
+    {
+      "conceptId": "ENT-external-ear-and-pinna-disorders",
+      "title": "External ear and pinna disorders",
+      "aliases": [
+        "pinna",
+        "perichondritis",
+        "auricular pseudocyst",
+        "microtia"
+      ],
+      "mergedFrom": [
+        "External ear and pinna disorders"
+      ]
+    },
+    {
+      "conceptId": "ENT-tinnitus-and-sound-tolerance",
+      "title": "Tinnitus and sound tolerance",
+      "aliases": [
+        "tinnitus",
+        "hyperacusis",
+        "myoclonus"
+      ],
+      "mergedFrom": [
+        "Tinnitus and sound tolerance"
+      ]
+    },
+    {
+      "conceptId": "ENT-primary-ciliary-dyskinesia-ent",
+      "title": "Primary ciliary dyskinesia (ENT)",
+      "aliases": [
+        "pcd",
+        "ciliary dyskinesia",
+        "kartagener",
+        "dynein"
+      ],
+      "mergedFrom": [
+        "PCD genetic evidence",
+        "PCD ultrastructure",
+        "DNAH11-associated PCD",
+        "Ciliary pathology language",
+        "Radial spoke head–associated PCD",
+        "Respiratory ciliary motility observation",
+        "PCD diagnostic transportability"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "CSF biomarker assay",
+      "conceptId": "ENT-csf-rhinorrhea"
+    }
+  ],
+  "wrongSubject": []
+}

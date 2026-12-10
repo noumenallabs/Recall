@@ -1,0 +1,400 @@
+{
+"subject": "Pharmacology",
+"code": "PHA",
+"proposed": [
+{
+"concept": "Receptor pharmacology and signalling",
+"count": 251,
+"aliases": [
+"receptor pharmacology",
+"agonist",
+"antagonist",
+"g protein",
+"receptor"
+],
+"sampleTopics": [
+"Daprodustat versus direct erythropoietin-receptor agonism",
+"Pregabalin binding is not direct GABA receptor activation",
+"CGRP ligand sequestration versus receptor binding"
+]
+},
+{
+"concept": "Pharmacokinetics and drug metabolism",
+"count": 137,
+"aliases": [
+"pharmacokinetics",
+"clearance",
+"cyp450",
+"prodrug",
+"pharmacokinetics and"
+],
+"sampleTopics": [
+"Carvedilol stereoisomers and receptor effects",
+"Phenytoin exposure near capacity-limited metabolism",
+"Oxcarbazepine and the active 10-monohydroxy metabolite"
+]
+},
+{
+"concept": "Enzyme inhibitors and ion channels",
+"count": 61,
+"aliases": [
+"enzyme inhibitor",
+"ion channel",
+"transporter",
+"kinase",
+"enzyme inhibitors"
+],
+"sampleTopics": [
+"IL-6 blockade and acute-phase readouts",
+"Nintedanib across distinct ligand-stimulated receptor families",
+"Acarbose and a carbohydrate that bypasses luminal hydrolysis"
+]
+},
+{
+"concept": "Drug-response curves and selectivity",
+"count": 50,
+"aliases": [
+"ec50",
+"potency",
+"efficacy",
+"dose response",
+"drug response"
+],
+"sampleTopics": [
+"Kinetic selectivity of tiotropium",
+"Lasmiditan receptor selectivity and an isolated artery readout",
+"Kinetic and equilibrium affinity"
+]
+},
+{
+"concept": "Cardiovascular and haem pharmacology",
+"count": 28,
+"aliases": [
+"anticoagulant",
+"antiplatelet",
+"lipid lowering",
+"heart failure drugs",
+"cardiovascular and"
+],
+"sampleTopics": [
+"Liver-predominant activation of bempedoic acid",
+"Argatroban and interpretation of a clot-based INR",
+"Natriuretic peptide assays after neprilysin inhibition"
+]
+},
+{
+"concept": "Immunopharmacology and oncology drugs",
+"count": 26,
+"aliases": [
+"monoclonal antibody",
+"immunosuppressant",
+"chemotherapy",
+"kinase inhibitor",
+"immunopharmacology and"
+],
+"sampleTopics": [
+"Daratumumab in pretransfusion serology",
+"Benralizumab and effector-cell-dependent eosinophil depletion",
+"Obinutuzumab and Fc-mediated effector activity"
+]
+},
+{
+"concept": "Respiratory, GI and antidote drugs",
+"count": 25,
+"aliases": [
+"respiratory drugs",
+"gi pharmacology",
+"nsaid",
+"antidotes",
+"respiratory and"
+],
+"sampleTopics": [
+"PDE4 inhibition without immediate bronchodilation",
+"Cromolyn and mast-cell release compared with direct blocker effects",
+"Pegloticase: removal versus suppression of urate formation"
+]
+},
+{
+"concept": "Antimicrobial pharmacology",
+"count": 22,
+"aliases": [
+"antibiotics",
+"antivirals",
+"antifungals",
+"antimalarials",
+"antimicrobial"
+],
+"sampleTopics": [
+"Rifampicin and acute hepatic uptake",
+"Isoniazid and slow acetylator phenotype",
+"Pyrazinamide and urate retention"
+]
+},
+{
+"concept": "Endocrine pharmacology",
+"count": 20,
+"aliases": [
+"antidiabetic",
+"incretin",
+"steroid",
+"endocrine drugs",
+"endocrine pharmacology"
+],
+"sampleTopics": [
+"DPP-4 inhibition distinguishes active from total incretin measurements",
+"Postprandial amylin-like effects of pramlintide",
+"Rapid-acting insulin and assembly-dependent absorption"
+]
+},
+{
+"concept": "CNS pharmacology and psychopharmacology",
+"count": 18,
+"aliases": [
+"antiseizure",
+"antidepressant",
+"antipsychotic",
+"cns drugs",
+"cns pharmacology"
+],
+"sampleTopics": [
+"Rasagiline and stereochemically distinct metabolic product patterns",
+"Dalfampridine and conduction despite absent myelin repair",
+"Daridorexant: both orexin inputs"
+]
+},
+{
+"concept": "Autonomic and neuromuscular pharmacology",
+"count": 13,
+"aliases": [
+"autonomic pharmacology",
+"anticholinergic",
+"beta blocker",
+"sugammadex",
+"autonomic and"
+],
+"sampleTopics": [
+"Glycopyrrolate and access across the blood–brain barrier",
+"Sugammadex and the free steroidal neuromuscular blocker pool",
+"Dantrolene and skeletal muscle calcium release"
+]
+},
+{
+"concept": "Pharmacovigilance and clinical trials",
+"count": 8,
+"aliases": [
+"pharmacovigilance",
+"pvpi",
+"adverse drug reaction",
+"clinical trial",
+"pharmacovigilance and"
+],
+"sampleTopics": [
+"India PvPI: distinguish report validity from completeness",
+"India PvPI: a suspected report is not a causal ruling",
+"Biosimilar extrapolation scope"
+]
+}
+],
+"existing": [
+"PHA-ace-inhibitors | ACE inhibitors",
+"PHA-acromegaly-drugs | Acromegaly drugs",
+"PHA-acyclovir | Acyclovir",
+"PHA-adenosine | Adenosine",
+"PHA-adr-types | Adverse drug reactions (types A-D)",
+"PHA-alkylating-agents | Alkylating agents",
+"PHA-alpha1-blockers | Alpha-1 blockers",
+"PHA-alpha2-agonists | Alpha-2 adrenergic agonists",
+"PHA-aminoglycosides | Aminoglycosides",
+"PHA-amiodarone | Amiodarone",
+"PHA-amphotericin-b | Amphotericin B",
+"PHA-sex-steroids | Androgens, estrogens and 5-ARIs",
+"PHA-arb | Angiotensin receptor blockers",
+"PHA-antacids | Antacids",
+"PHA-anthelmintics | Anthelminthic drugs",
+"PHA-anti-cd20-cd19 | Anti-CD20 and CD19 antibodies",
+"PHA-anti-vegf-egfr | Anti-VEGF and anti-EGFR antibodies",
+"PHA-anti-tubercular | Anti-tubercular drugs",
+"PHA-antiarrhythmics | Antiarrhythmic drugs",
+"PHA-antibiotic-pkpd | Antibiotic PK/PD and killing",
+"PHA-antidiarrhoeal | Antidiarrhoeal drugs",
+"PHA-antiemetics | Antiemetic drugs",
+"PHA-antimalarials | Antimalarial drugs",
+"PHA-antimuscarinics | Antimuscarinic agents",
+"PHA-antiprotozoal | Antiprotozoal drugs",
+"PHA-antithyroid | Antithyroid drugs",
+"PHA-antitussives | Antitussives",
+"PHA-aromatase-inhibitors | Aromatase inhibitors",
+"PHA-aspirin | Aspirin (ASA)",
+"PHA-asthma-atopy-biologics | Asthma and atopy biologics",
+"PHA-atypical-antipsychotics | Atypical antipsychotics",
+"PHA-azole-antifungals | Azole antifungals",
+"PHA-benzodiazepines | Benzodiazepines",
+"PHA-beta-adrenergic-agonists | Beta-adrenergic agonists",
+"PHA-beta-blockers | Beta-blockers",
+"PHA-beta-lactams | Beta-lactam antibiotics",
+"PHA-bioavailability | Bioavailability and bioequivalence",
+"PHA-botulinum-toxin | Botulinum toxin",
+"PHA-bupropion | Bupropion",
+"PHA-cyp450-interactions | CYP450 drug interactions",
+"PHA-calcineurin-inhibitors | Calcineurin inhibitors",
+"PHA-calcium-channel-blockers | Calcium channel blockers",
+"PHA-carbamazepine | Carbamazepine",
+"PHA-carbapenems | Carbapenems",
+"PHA-carbonic-anhydrase-inhibitors | Carbonic anhydrase inhibitors",
+"PHA-cephalosporins | Cephalosporins",
+"PHA-chemo-rescue | Chemotherapy rescue agents",
+"PHA-chloramphenicol | Chloramphenicol",
+"PHA-cinacalcet | Cinacalcet",
+"PHA-clindamycin | Clindamycin",
+"PHA-clozapine | Clozapine",
+"PHA-colchicine | Colchicine",
+"PHA-eculizumab-complement | Complement inhibitors",
+"PHA-constipation-drugs | Constipation drugs",
+"PHA-conventional-dmards | Conventional DMARDs",
+"PHA-corticosteroids | Corticosteroids",
+"PHA-cotrimoxazole | Cotrimoxazole (TMP-SMX)",
+"PHA-cytarabine | Cytarabine",
+"PHA-cytotoxic-antibiotics | Cytotoxic antibiotics",
+"PHA-doacs | DOACs (direct oral anticoagulants)",
+"PHA-dapsone | Dapsone",
+"PHA-daptomycin | Daptomycin",
+"PHA-dermatophyte-antifungals | Dermatophyte antifungals",
+"PHA-diazoxide | Diazoxide",
+"PHA-digoxin | Digoxin",
+"PHA-direct-vasodilators | Direct arterial vasodilators",
+"PHA-donepezil | Donepezil",
+"PHA-dopamine-agonists | Dopamine agonists",
+"PHA-drug-antagonism | Drug antagonism",
+"PHA-drug-development | Drug development and trials",
+"PHA-dili | Drug-induced liver injury (DILI)",
+"PHA-drug-induced-lupus | Drug-induced lupus",
+"PHA-drug-nephrotoxicity | Drug-induced nephrotoxicity",
+"PHA-echinocandins | Echinocandins",
+"PHA-emicizumab | Emicizumab",
+"PHA-ethosuximide | Ethosuximide",
+"PHA-ezetimibe-bempedoic | Ezetimibe and bempedoic acid",
+"PHA-ferric-carboxymaltose | Ferric carboxymaltose (FCM)",
+"PHA-fibrates | Fibrates (PPAR-alpha)",
+"PHA-fidaxomicin | Fidaxomicin",
+"PHA-fingolimod | Fingolimod",
+"PHA-flucytosine | Flucytosine (5-FC)",
+"PHA-fluoroquinolones | Fluoroquinolones",
+"PHA-fluorouracil | Fluorouracil (5-FU)",
+"PHA-g-csf | G-CSF (filgrastim)",
+"PHA-glp1 | GLP-1 receptor agonists",
+"PHA-gpiib-iiia | GPIIb/IIIa inhibitors",
+"PHA-ganciclovir-foscarnet | Ganciclovir and foscarnet",
+"PHA-mucosal-protection | Gastric mucosal protection",
+"PHA-gnrh-analogues | GnRH analogues",
+"PHA-h1-antihistamines | H1 antihistamines",
+"PHA-h2-blockers | H2 receptor blockers",
+"PHA-half-life-steady-state | Half-life and steady state",
+"PHA-heparins | Heparins and fondaparinux",
+"PHA-hepatitis-c-drugs | Hepatitis C drugs",
+"PHA-hormonal-contraceptives | Hormonal contraceptives",
+"PHA-hydroxyurea | Hydroxyurea",
+"PHA-ibd-drugs | IBD drugs",
+"PHA-checkpoint-inhibitors | Immune checkpoint inhibitors",
+"PHA-inborn-error-drugs | Inborn errors of metabolism drugs",
+"PHA-indirect-sympathomimetics | Indirect sympathomimetics",
+"PHA-influenza-antivirals | Influenza antivirals",
+"PHA-inhalational-anaesthetics | Inhalational anaesthetics",
+"PHA-inhaled-corticosteroids | Inhaled corticosteroids",
+"PHA-insulin-analogues | Insulin analogues",
+"PHA-ion-trapping | Ion trapping",
+"PHA-jak-inhibitors | JAK inhibitors",
+"PHA-jarisch-herxheimer | Jarisch-Herxheimer reaction",
+"PHA-asparaginase | L-asparaginase",
+"PHA-levodopa | Levodopa and COMT inhibitors",
+"PHA-levothyroxine | Levothyroxine",
+"PHA-linezolid | Linezolid",
+"PHA-lithium | Lithium",
+"PHA-liver-disease-drugs | Liver disease drugs",
+"PHA-loading-maintenance-dose | Loading vs maintenance dose",
+"PHA-local-anaesthetics | Local anaesthetics",
+"PHA-loop-diuretics | Loop diuretics",
+"PHA-maoi | MAO inhibitors",
+"PHA-macrolides | Macrolides",
+"PHA-mannitol | Mannitol",
+"PHA-metformin | Metformin",
+"PHA-methaemoglobinaemia | Methaemoglobinaemia",
+"PHA-methotrexate | Methotrexate and antifolates",
+"PHA-metyrosine | Metyrosine",
+"PHA-mifepristone | Mifepristone",
+"PHA-migraine-drugs | Migraine drugs",
+"PHA-montelukast | Montelukast",
+"PHA-morphine | Morphine",
+"PHA-mupirocin | Mupirocin",
+"PHA-muscarinic-agonists | Muscarinic agonists",
+"PHA-mycophenolate | Mycophenolate",
+"PHA-nmda-antagonists | NMDA receptor antagonists",
+"PHA-nrtis | NRTIs (tenofovir, abacavir)",
+"PHA-nsaids | NSAIDs",
+"PHA-nmbas | Neuromuscular blockers",
+"PHA-newer-antiepileptics | Newer antiepileptic drugs",
+"PHA-niacin | Niacin (nicotinic acid)",
+"PHA-nitrates | Nitrates (organic)",
+"PHA-antidepressants | Non-TCA antidepressants",
+"PHA-non-tnf-biologics | Non-TNF biologics",
+"PHA-opioid-analgesics | Opioid analgesics",
+"PHA-opioid-antagonists | Opioid antagonists",
+"PHA-oral-hypoglycaemics | Oral hypoglycaemic agents",
+"PHA-osteoporosis-drugs | Osteoporosis drugs",
+"PHA-other-antiretrovirals | Other antiretroviral classes",
+"PHA-p-glycoprotein | P-glycoprotein (P-gp) efflux",
+"PHA-p2y12 | P2Y12 inhibitors",
+"PHA-parp-inhibitors | PARP inhibitors",
+"PHA-pcsk9 | PCSK9 inhibitors",
+"PHA-paracetamol | Paracetamol (acetaminophen)",
+"PHA-pde-inhibitors | Phosphodiesterase inhibitors",
+"PHA-platinum-agents | Platinum agents",
+"PHA-polymyxins | Polymyxins (colistin)",
+"PHA-potassium-sparing-diuretics | Potassium-sparing diuretics",
+"PHA-potency-efficacy | Potency, efficacy, therapeutic index",
+"PHA-propofol-infusion-syndrome | Propofol infusion syndrome",
+"PHA-prostaglandin-glaucoma | Prostaglandin analogues (glaucoma)",
+"PHA-ppi | Proton pump inhibitors",
+"PHA-pulmonary-hypertension | Pulmonary hypertension drugs",
+"PHA-ranolazine-ivabradine | Ranolazine and ivabradine",
+"PHA-receptor-signalling | Receptor signalling pathways",
+"PHA-ritonavir-boosting | Ritonavir and CYP3A4 boosting",
+"PHA-serms | SERMs (tamoxifen, clomiphene)",
+"PHA-sglt2 | SGLT2 inhibitors",
+"PHA-serotonin-receptors | Serotonin (5-HT) receptor drugs",
+"PHA-serotonin-syndrome | Serotonin syndrome",
+"PHA-sirolimus | Sirolimus",
+"PHA-statin-associated-myopathy | Statin-associated myopathy",
+"PHA-statins | Statins (HMG-CoA reductase)",
+"PHA-steroidogenesis-inhibitors | Steroidogenesis inhibitors",
+"PHA-stevens-johnson | Stevens-Johnson syndrome (SJS/TEN)",
+"PHA-tnf-inhibitors | TNF-alpha inhibitors",
+"PHA-teratogenic-drugs | Teratogenic drugs",
+"PHA-tetracyclines | Tetracyclines",
+"PHA-thiazide-diuretics | Thiazide diuretics",
+"PHA-thiopurines | Thiopurines (azathioprine, 6-MP)",
+"PHA-thrombolytics | Thrombolytics (tPA)",
+"PHA-tirzepatide | Tirzepatide",
+"PHA-tocolytics | Tocolytic drugs",
+"PHA-topoisomerase-inhibitors | Topoisomerase inhibitors",
+"PHA-tranexamic-acid | Tranexamic acid",
+"PHA-transplant-biologics | Transplant biologics",
+"PHA-trastuzumab | Trastuzumab (HER2 therapy)",
+"PHA-typical-antipsychotics | Typical antipsychotics",
+"PHA-tyrosine-kinase-inhibitors | Tyrosine kinase inhibitors",
+"PHA-uricosurics | Uricosuric agents",
+"PHA-urinary-antibiotics | Urinary antibiotics",
+"PHA-valproate | Valproate",
+"PHA-vancomycin | Vancomycin",
+"PHA-vasopressin-drugs | Vasopressin analogues and antagonists",
+"PHA-vasopressors-inotropes | Vasopressors and inotropes",
+"PHA-vedolizumab | Vedolizumab",
+"PHA-venetoclax | Venetoclax",
+"PHA-microtubule-agents | Vinca alkaloids and taxanes",
+"PHA-volume-of-distribution | Volume of distribution",
+"PHA-warfarin | Warfarin",
+"PHA-xanthine-oxidase-inhibitors | Xanthine oxidase inhibitors",
+"PHA-yohimbine-ganglion-blockers | Yohimbine and ganglion blockers",
+"PHA-z-drugs-dora | Z-drugs and orexin antagonists",
+"PHA-zero-order-kinetics | Zero-order (saturable) kinetics"
+]
+}
