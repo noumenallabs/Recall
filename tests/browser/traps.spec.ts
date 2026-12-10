@@ -22,11 +22,11 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const bodies:string[]=[];
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await signIn(page,'student@fixture.invalid');
- await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
- await page.getByRole('link',{name:'Log a mock test'}).click();
+ await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
  await page.getByLabel('Platform').fill('Fixture platform');
  await page.getByLabel('GT name').fill('Fixture GT 1');
  await page.getByLabel('Questions answered (optional)').fill('100');

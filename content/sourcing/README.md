@@ -12,6 +12,9 @@ ChatGPT never writes the questions, and nothing from coaching apps, question ban
 | `prompts/1-research.md` | Prompt 1: research 15 new concepts in a topic. |
 | `prompts/2-deepen.md` | Prompt 2: go deeper on up to 10 concepts we already have. |
 | `prompts/3-images.md` | Prompt 3: find 10 licensed images for a topic. |
+| `prompts/4-long-run.md` | **Long-run tasks (recommended):** how to run a batch of 4 jobs in one ChatGPT agent run. |
+| `batches/` | 110 ready-to-paste long-run tasks and `index.csv`, built by `build-batches.py`. |
+| `received/` | Files you have sent back. Their concepts are skipped by later batches. |
 | `existing/<subject>.txt` | Concepts already in the bank, pasted into prompt 1 so ChatGPT skips them. |
 | `build-worklist.py` | Rebuilds the work list from the live bank (run when the bank changes). |
 
@@ -35,6 +38,10 @@ ChatGPT never writes the questions, and nothing from coaching apps, question ban
 
 How the numbers work: one concept's notes give about 4 questions, and about 30% of notes fail the checks, so each research job (15 concepts) is worth about 42 questions, each deepen job (10 concepts) about 28, and each image job (10 images) about 7.
 At 3 jobs a day, the 390 jobs take about 4 months; at 5 a day, about 11 weeks.
+
+## Fastest way: long-run batches
+
+Use `batches/` and follow `prompts/4-long-run.md`: each batch is one long ChatGPT agent run that does 4 jobs and returns one file. The one-job prompts below still work for single jobs or retries.
 
 ## How to do one job
 

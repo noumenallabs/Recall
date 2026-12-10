@@ -9,10 +9,12 @@ import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 
-type QuizMode = 'daily' | 'diagnostic' | 'recheck';
+type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind';
 type Answer = {title: string; correct: boolean; sure: boolean};
 
-const LABEL: Record<QuizMode, string> = {daily: 'Today’s practice', diagnostic: 'Baseline check', recheck: 'Day-30 recheck'};
+const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots'};
+// Blind-spot questions are answered as ordinary practice.
+const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice'} as const;
 
 /**
  * One question at a time: answer, say how sure you were, check, read the rationale.
@@ -82,7 +84,7 @@ export function QuizFlow({
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode, requestKey: requestKey.current});
+    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode: ANSWER_MODE[mode], requestKey: requestKey.current});
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
@@ -143,6 +145,7 @@ export function QuizFlow({
           reveal={reveal}
         />
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} /> : null}
       </div>
       <div className="student-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
@@ -171,6 +174,39 @@ export function QuizFlow({
   );
 }
 
+const REASONS = [
+  {value: 'didnt_know', label: 'Didn’t know'},
+  {value: 'mixed_up', label: 'Mixed it up'},
+  {value: 'misread', label: 'Misread'},
+  {value: 'trap', label: 'Fell for a trap'},
+] as const;
+
+/** After a wrong answer: one optional tap saying why. Saved on that answer and summed on Home. */
+function MissPicker({itemId, act}: {itemId: string; act: typeof realActions}) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  async function pick(reason: (typeof REASONS)[number]['value']) {
+    if (picked === reason) return;
+    setPicked(reason);
+    setNote(null);
+    const r = await act.tagMissAction(itemId, reason);
+    setNote(r.ok ? 'Noted. It counts towards your examiner’s notes.' : r.message);
+  }
+  return (
+    <div className="miss" role="group" aria-labelledby={`miss-${itemId}`}>
+      <p id={`miss-${itemId}`} className="miss__title">Why did you miss it?</p>
+      <div className="miss__chips">
+        {REASONS.map((r) => (
+          <button key={r.value} type="button" className="miss__chip" aria-pressed={picked === r.value} onClick={() => void pick(r.value)}>
+            {r.label}
+          </button>
+        ))}
+      </div>
+      <p className="miss__note" aria-live="polite">{note ?? 'Optional. One tap helps Recall spot the mistakes you repeat.'}</p>
+    </div>
+  );
+}
+
 function Summary({
   mode,
   answers,
@@ -189,12 +225,12 @@ function Summary({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL.daily} />
-        <h1 className="student-h1">Done for today.</h1>
+        <h1 className="student-h1">You have answered everything available.</h1>
         <p className="student-muted">
-          Your next set is ready tomorrow. Questions you missed come back then; ones you knew come back later.
+          New questions appear as they pass review. Questions you missed come back tomorrow; ones you knew come back later.
         </p>
         <div className="student-cta-group">
-          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
           <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         </div>
       </div>
@@ -234,12 +270,16 @@ function Summary({
       ) : null}
       <div className="student-cta-group">
         {mode === 'daily' ? (
-          <LinkButton href="/" size="lg" className="student-cta">Back to today</LinkButton>
+          <LinkButton href="/practice" size="lg" className="student-cta">Next 20 questions</LinkButton>
+        ) : mode === 'blind' ? (
+          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
         ) : (
           <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
         )}
-        {mode === 'diagnostic' ? (
-          <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s practice</LinkButton>
+        {mode === 'daily' ? (
+          <LinkButton href="/" variant="secondary" size="lg" className="student-cta">Back to home</LinkButton>
+        ) : mode === 'diagnostic' ? (
+          <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s paper</LinkButton>
         ) : (
           <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         )}

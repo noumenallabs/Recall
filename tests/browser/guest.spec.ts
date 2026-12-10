@@ -14,9 +14,9 @@ test('a visitor starts without an account, studies, and keeps progress across re
  expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
 
- await page.getByRole('link',{name:'Log a mock test'}).click();
+ await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
  await page.getByLabel('Platform').fill('Fixture platform');
  await page.getByLabel('GT name').fill('Guest GT 1');
  await page.getByRole('button',{name:'Start logging traps'}).click();
@@ -52,7 +52,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect(again.headers()['location']).toBe('/');
  await page.reload();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
- await expect(page.getByRole('link',{name:'Progress'}).first()).toBeVisible();
+ await expect(page.getByRole('link',{name:'Mark sheet'}).first()).toBeVisible();
  await expect(page.getByRole('link',{name:'Mock tests'}).first()).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('link',{name:'Take the baseline'}).click();
@@ -91,7 +91,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  for(const b of bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale')))expect(b).not.toContain('answerIndex');
 
  // Every released question has been answered once, so nothing is due today.
- await page.getByRole('link',{name:'Start today’s practice'}).click();
+ await page.getByRole('link',{name:'Start today’s paper'}).click();
  await expect(page.getByRole('heading',{name:'Nothing to practise right now.'})).toBeVisible();
 
  await page.goto('/progress');
@@ -100,7 +100,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText(/opens \d+ \w+/)).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.goto('/');
- await expect(page.getByRole('heading',{name:'Today’s practice'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today’s paper'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
  await page.goto('/recheck');
  await expect(page.getByText(/opens on/)).toBeVisible();
@@ -138,7 +138,7 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  const page=await ctx.newPage();
  await page.goto('/');
  await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
  await ctx.close();
  const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});

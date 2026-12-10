@@ -158,7 +158,7 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal(new Set(d.items.slice(3, 6).map(i => i.subject)).size, 3);
  });
 
- await t.test('the daily set is capped at 20 answers a day', async () => {
+ await t.test('daily practice has no cap: after 20 the next set is served', async () => {
   await db.query("update traps.attempts set created_at = created_at - interval '3 days' where student_id = $1", [s2]);
   const d = await call(s2, 'traps.daily()');
   for (const item of d.items) await answer(s2, item.itemId, 0, 'guess', 'daily');
@@ -166,12 +166,47 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   if (d.items.length) await answer(s2, d.items[0].itemId, 0, 'guess', 'daily');
   const after = await call(s2, 'traps.daily()');
   assert.equal(after.doneToday, d.items.length);
-  if (d.items.length === 20) {
-   assert.equal(after.items.length, 0);
-   const any = (await db.query('select item_id from traps.published_items() where kind = $1 and not (item_id = any($2::uuid[])) limit 1',
-    ['question', d.items.map(i => i.itemId)])).rows[0].item_id;
-   await assert.rejects(answer(s2, any, 0, 'sure', 'daily'), WRONG_STATE);
+  // The next set holds only questions not answered today, and they can be answered.
+  const done = new Set(d.items.map(i => i.itemId));
+  assert.ok(after.items.every(i => !done.has(i.itemId)));
+  if (after.items.length) assert.equal(typeof (await answer(s2, after.items[0].itemId, 2, 'sure', 'daily')).correct, 'boolean');
+ });
+
+ await t.test('home: forecast, register, paper, blind spots and miss reasons', async () => {
+  const s4 = await newId('student');
+  for (const who of [agent, rev1, lead, null]) {
+   await assert.rejects(call(who, 'traps.home()'), DENIED);
+   await assert.rejects(call(who, 'traps.blind_spots($1)', [5]), DENIED);
   }
+  let h = await call(s4, 'traps.home()');
+  assert.equal(h.forecast.length, 7);
+  assert.equal(h.register.length, 3);
+  assert.equal(h.register.reduce((n, r) => n + r.unseen, 0), 27);
+  assert.deepEqual(h.paper, []);
+  assert.equal(h.blindSpots.count, 0);
+
+  const d = await call(s4, 'traps.daily()');
+  const [a, b, c] = d.items;
+  await answer(s4, a.itemId, 0, 'sure', 'daily');
+  await answer(s4, b.itemId, 2, 'sure', 'daily');
+  await answer(s4, c.itemId, 1, 'unsure', 'daily');
+  await call(s4, 'traps.tag_miss($1::uuid, $2)', [a.itemId, 'mixed_up']);
+  await assert.rejects(call(s4, 'traps.tag_miss($1::uuid, $2)', [b.itemId, 'misread']), WRONG_STATE);
+  await assert.rejects(call(s4, 'traps.tag_miss($1::uuid, $2)', [c.itemId, 'lazy']), INVALID);
+  h = await call(s4, 'traps.home()');
+  assert.deepEqual(h.paper.map(p => [p.correct, p.sure, p.missReason, p.chosen, p.key, p.options]), [[false, true, 'mixed_up', 0, 2, 4], [true, true, null, 2, 2, 4], [false, false, null, 1, 2, 4]]);
+  assert.equal(h.blindSpots.count, 1);
+  assert.deepEqual(h.missReasons, {mixed_up: 1});
+  // Wrong answers are due tomorrow, so all three fall inside the forecast or are slipping.
+  assert.equal(h.forecast.reduce((n, f) => n + f.count, 0), 3);
+  assert.equal(h.register.reduce((n, r) => n + r.slipping, 0), 3);
+
+  const blind = await call(s4, 'traps.blind_spots($1)', [10]);
+  assert.deepEqual(blind.map(i => i.itemId), [a.itemId]);
+  assert.equal(blind[0].answerIndex, undefined);
+  // Answering it correctly clears the blind spot.
+  await answer(s4, a.itemId, 2, 'sure', 'practice');
+  assert.equal((await call(s4, 'traps.home()')).blindSpots.count, 0);
  });
 
  await t.test('the recheck opens 30 days after the baseline and asks the same questions', async () => {

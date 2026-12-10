@@ -14,12 +14,12 @@ export default async function PracticePage() {
     return (
       <main className="student-main">
         <div className="student-stack focus-session">
-          <FocusHeader label="Today’s practice" />
-          <h1 className="student-h1">Today’s practice</h1>
+          <FocusHeader label="Today’s paper" />
+          <h1 className="student-h1">Today’s paper</h1>
           <EmptyState
             title="Nothing to practise right now."
             body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-            action={<LinkButton href="/" variant="secondary">Back to today</LinkButton>}
+            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
           />
         </div>
       </main>
