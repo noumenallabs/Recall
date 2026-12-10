@@ -1,6 +1,6 @@
 # ChatGPT batch W01: normalisation report
 
-Questions: 7000 added (0 unmapped). Importable now (not held, not a repeat, key not in doubt): **6183**.
+Questions: 7000 added (0 unmapped). Importable now (not held, not a repeat, key not in doubt): **6815**.
 
 Concepts: 154 new; 657 existing concepts gained questions. Cards written for new concepts: 136.
 
@@ -15,7 +15,7 @@ Concepts: 154 new; 657 existing concepts gained questions. Cards written for new
 | Microbiology | 1 | 1 | 1 | 0 |
 | Ophthalmology | 1000 | 984 | 337 | 24 |
 | Pathology | 1000 | 977 | 394 | 19 |
-| Pediatrics | 1000 | 324 | 125 | 28 |
+| Pediatrics | 1000 | 956 | 125 | 28 |
 | Physiology | 1005 | 994 | 429 | 15 |
 
 ## Yield (Haiku's estimate of NEET-PG relevance)
@@ -35,10 +35,11 @@ Concepts: 154 new; 657 existing concepts gained questions. Cards written for new
 | low_yield | 1941 |
 | converted_select_two | 1625 |
 | weak_distractor | 742 |
-| held_clinical | 737 |
+| chatgpt_clinical_gate | 633 |
 | longest_option_cue | 545 |
 | artificial_frame | 348 |
 | chatgpt_revise | 106 |
+| held_clinical | 104 |
 | held_editorial | 72 |
 | synthetic_table | 46 |
 | image_ref | 25 |

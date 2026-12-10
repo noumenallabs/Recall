@@ -33,6 +33,10 @@ K = {r['id']: r for r in jl(files[find('answer-keys.jsonl')[0]])} if find('answe
 R = {r['id']: r for r in jl(files[find('blind-reviews.jsonl')[0]])} if find('blind-reviews.jsonl') else {}
 H = {r['id']: r for r in csv.DictReader(io.StringIO(files[find('holds.csv')[0]].decode()))} if find('holds.csv') else {}
 
+# holds the owner reviewed and released (W01/release-holds.json): kept as a visible flag, not a hold
+RP = os.path.join(BD, 'release-holds.json')
+RELEASED = set(json.load(open(RP))['ids']) if os.path.exists(RP) else set()
+
 # ---- 2. convert
 NEG = re.compile(r'\b(EXCEPT|NOT|false|incorrect)\b'); AOTA = re.compile(r'all of the above|none of the above|both (a|b)\b|all of these|none of these', re.I)
 IMG = re.compile(r'\b(image shown|shown below|picture|photograph|figure|depicted|given below)\b', re.I)
@@ -118,7 +122,8 @@ for q in Q:
     if FRAME.search(q['stem']): flags.add('artificial_frame')
     if len(stem) > 300: flags.add('long_stem')
     st = q.get('review_state', ''); note = ''
-    if st.startswith('held_'): flags.add(st); note = (H.get(qid, {}).get('issues') or '')[:140]
+    if st.startswith('held_') and qid in RELEASED: flags.add('chatgpt_clinical_gate')
+    elif st.startswith('held_'): flags.add(st); note = (H.get(qid, {}).get('issues') or '')[:140]
     rv = R.get(qid, {})
     if rv.get('blind_disposition') == 'revise': flags.add('chatgpt_revise')
     if rv and rv.get('blind_key_agrees') is False: flags.add('key_doubtful'); note = note or 'ChatGPT blind solve disagreed with the key'
