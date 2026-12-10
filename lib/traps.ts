@@ -56,15 +56,16 @@ export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('selec
 export const progress=()=>rpc<Progress>('select traps.progress() as r');
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
-export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
- return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged]);
+// requestKey: made once per student action and reused on retries; the database saves each key once.
+export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey:string|null}){
+ return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6,$7::uuid) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged,input.requestKey]);
 }
-export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean}){
- return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed]);
+export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null}){
+ return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
 }
 export const removeEntry=(id:string)=>rpc<null>('select traps.remove_entry($1::uuid) as r',[id]);
-export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:Mode}){
- return rpc<Graded>('select traps.answer($1::uuid,$2,$3,$4) as r',[input.itemId,input.chosen,input.confidence,input.mode]);
+export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null}){
+ return rpc<Graded>('select traps.answer($1::uuid,$2,$3,$4,$5::uuid) as r',[input.itemId,input.chosen,input.confidence,input.mode,input.requestKey]);
 }
 export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
 export const deleteMyData=()=>rpc<null>('select traps.delete_my_data() as r');

@@ -5,18 +5,32 @@ import * as traps from '../lib/traps';
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
 
-type Result<T>={ok:true;data:T}|{ok:false;message:string};
+// skippable: this question cannot be answered now; the flow may move past it.
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
+const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
 
-function fail(error:unknown):{ok:false;message:string}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean}{
  const code=traps.errorCode(error);
  if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.'};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
- if(code==='55000')return {ok:false,message:'That is no longer available, or you have hit today’s limit.'};
+ if(code==='55000'){
+  // Only the database's own fixed texts are matched; nothing from it is shown as is.
+  const text=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
+  const known:Record<string,string>={
+   'daily set done':'You have done today’s 20 questions. Come back tomorrow, or try Subject practice.',
+   'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
+   'item not available':'This question has been taken out for review. Skip to the next one.',
+   'not part of an open diagnostic':'This baseline is already finished. Open Progress to see your result.',
+   'already finished':'This baseline is already finished. Open Progress to see your result.',
+   'recheck not open yet':'The recheck opens 30 days after your baseline.',
+  };
+  return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.',skippable:text==='item not available'};
+ }
  return {ok:false,message:'Something went wrong. Your entries are kept on this phone; try again.'};
 }
 async function run<T>(f:()=>Promise<T|null>):Promise<Result<T>>{
@@ -27,29 +41,29 @@ async function run<T>(f:()=>Promise<T|null>):Promise<Result<T>>{
  }catch(e){return fail(e);}
 }
 
-export async function logGtAction(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null}){
+export async function logGtAction(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey?:string|null}){
  if(!input||!text(input.platform,40)||!text(input.name,80)||!date.test(input.takenOn)||(input.nextOn!==null&&!date.test(input.nextOn))
   ||!optInt(input.answered,300)||!optInt(input.flagged,300))return {ok:false,message:'Check the GT details.'} as const;
- return run(()=>traps.logGt({...input,platform:input.platform.trim(),name:input.name.trim()}));
+ return run(()=>traps.logGt({...input,platform:input.platform.trim(),name:input.name.trim(),requestKey:optKey(input.requestKey)}));
 }
-export async function addEntryAction(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean}){
+export async function addEntryAction(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey?:string|null}){
  if(!input||!uuid.test(input.gtId)||typeof input.keyDisputed!=='boolean'
   ||(input.conceptId===null)===(input.notListedSubject===null)
   ||(input.conceptId!==null&&!conceptId.test(input.conceptId))
   ||(input.notListedSubject!==null&&!(traps.SUBJECTS as readonly string[]).includes(input.notListedSubject))
   ||(input.questionNo!==null&&(typeof input.questionNo!=='string'||input.questionNo.length>12)))return {ok:false,message:'Check the entry.'} as const;
- return run(()=>traps.addEntry(input));
+ return run(()=>traps.addEntry({...input,requestKey:optKey(input.requestKey)}));
 }
 export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
  return run(async()=>{await traps.removeEntry(id);return true;});
 }
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
-export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode}){
+export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
  if(!input||!uuid.test(input.itemId)||!Number.isInteger(input.chosen)||input.chosen<0||input.chosen>9
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence))
   ||!MODES.includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
- const r=await run(()=>traps.answer(input));
+ const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
  // Daily, baseline and recheck sessions run on a fixed set: refreshing their page mid-session
  // would swap the screen (a finished baseline renders as "nothing to take"). Pages are dynamic,
  // so Today reloads fresh anyway.

@@ -9,6 +9,9 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
  await expect(page.getByLabel('Invited email')).toHaveCount(0);
+ // Start is the solid primary button, not the access page's outline style.
+ const start=page.getByRole('button',{name:'Start'});
+ expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('button',{name:'Start'}).click();
  await expect(page.getByRole('heading',{name:'Today',exact:true})).toBeVisible();
@@ -43,6 +46,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.goto('/');
  await page.getByRole('button',{name:'Start'}).click();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
+ // A second Start (double tap, back button) keeps this guest instead of failing.
+ const again=await page.request.post('/start',{headers:{'sec-fetch-site':'same-origin'},maxRedirects:0});
+ expect(again.status()).toBe(303);
+ expect(again.headers()['location']).toBe('/');
+ await page.reload();
+ await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
  await expect(page.getByRole('link',{name:'Progress'}).first()).toBeVisible();
  await expect(page.getByRole('link',{name:'Mock tests'}).first()).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
@@ -52,6 +61,16 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('Question 1 of 3')).toBeVisible();
  expect(await page.content()).not.toContain('answerIndex');
  expect(await page.content()).not.toContain('Fixture rationale');
+ // The first answer reaches the server and is saved, but its response is lost (a phone losing
+ // signal). The app sends it again with the same request key and shows the saved result.
+ let dropped=0;
+ await page.route('**/diagnostic',async route=>{
+  if(dropped===0&&route.request().method()==='POST'&&route.request().headers()['next-action']){
+   dropped++;
+   await route.fetch();
+   await route.abort('connectionreset');
+  }else await route.fallback();
+ });
  for(const [i,option] of ['B','A','B'].entries()){
   await expect(page.getByText(`Question ${i+1} of 3`)).toBeVisible();
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
@@ -65,6 +84,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
  }
  await expect(page.getByRole('heading',{name:'Baseline done.'})).toBeVisible();
+ expect(dropped).toBe(1);
+ await page.unrouteAll();
  await expect(page.getByText('2 of 3 right.',{exact:false})).toBeVisible();
  await expect(page.getByText(/You were sure but wrong on Wenckebach/)).toBeVisible();
  for(const b of bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale')))expect(b).not.toContain('answerIndex');

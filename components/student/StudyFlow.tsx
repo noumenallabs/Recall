@@ -1,10 +1,10 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
-import {previewActions, realActions} from './actions';
+import {newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -21,19 +21,27 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set synchronously: two taps in one frame both see busy === false.
+  const sending = useRef(false);
+  // One request key per card answer, reused if Check is sent again.
+  const answerKey = useRef<string | null>(null);
 
   const ready = selected !== null && (!card?.askConfidence || confidence !== null);
 
   async function check() {
-    if (!card || selected === null || !ready || busy) return;
+    if (!card || selected === null || !ready || sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
+    answerKey.current ??= newRequestKey();
     const r = await act.answerAction({
+      requestKey: answerKey.current,
       itemId: card.itemId,
       chosen: selected,
       confidence: card.askConfidence ? confidence : null,
       mode: card.mode,
     });
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
@@ -43,15 +51,18 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   }
 
   async function next() {
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
     const r = await act.nextCardAction();
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
       return;
     }
+    answerKey.current = null;
     setSelected(null);
     setConfidence(null);
     setGraded(null);

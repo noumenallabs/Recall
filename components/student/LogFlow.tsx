@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
@@ -50,7 +50,8 @@ function loadIndex(): Promise<ConceptEntry[]> {
   return indexRequest;
 }
 
-const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+// An entry's key doubles as its request key, so retrying a failed save never saves it twice.
+const newKey = () => crypto.randomUUID();
 
 /** Returns the number, null when blank, or undefined when the text is not a whole number from 0 to 300. */
 function optionalCount(text: string): number | null | undefined {
@@ -85,6 +86,10 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Set synchronously: two taps in one frame both see busy === false.
+  const sending = useRef(false);
+  // One request key per GT until it is logged, reused if the form is sent again.
+  const gtKey = useRef<string | null>(null);
 
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
@@ -163,10 +168,13 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
 
   async function startLogging(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!detailsValid || busy) return;
+    if (!detailsValid || sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError(null);
+    gtKey.current ??= newKey();
     const r = await act.logGtAction({
+      requestKey: gtKey.current,
       platform: form.platform.trim(),
       name: form.name.trim(),
       takenOn: form.takenOn,
@@ -174,6 +182,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       answered: optionalCount(form.answered) ?? null,
       flagged: optionalCount(form.flagged) ?? null,
     });
+    sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
@@ -191,6 +200,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       notListedSubject: payload.notListedSubject,
       questionNo: payload.questionNo === '' ? null : payload.questionNo,
       keyDisputed: payload.keyDisputed,
+      requestKey: key,
     });
     setEntries((list) =>
       list.map((e) => {

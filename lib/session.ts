@@ -86,11 +86,16 @@ async function beginAs(c:import('pg').PoolClient,id:string){
 export async function startGuest(){
  const p=provider();
  if(!p.cfg.guest)return false;
- const r=await p.auth.api.signInAnonymous({headers:await headers()});
- if(!r?.user?.id)return false;
+ // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
+ // Start stopped after sign-in (or a second tap) would otherwise fail every time. Joining is
+ // idempotent. A signed-in account simply goes on to Today.
+ const existing=await verifiedUser();
+ if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return true;
+ const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
+ if(!id)return false;
  const c=await p.reviewDb.connect();
  try{
-  await beginAs(c,r.user.id);
+  await beginAs(c,id);
   await c.query('select traps.join_as_guest()');
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}

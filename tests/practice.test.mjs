@@ -89,8 +89,18 @@ test('daily practice, diagnostic, recheck and progress', async t => {
    const r = await answer(s1, item.itemId, i % 2 === 0 ? 2 : 0, i % 2 === 0 ? 'sure' : 'unsure', 'diagnostic');
    assert.equal(r.correct, i % 2 === 0);
    assert.equal(r.answerIndex, 2);
+   if (i === 0) {
+    // A resent answer (dropped connection, second tap) returns the saved grading and writes nothing.
+    const again = await answer(s1, item.itemId, 0, 'guess', 'diagnostic');
+    assert.equal(again.correct, true);
+    assert.equal(again.answerIndex, 2);
+   }
   }
-  await assert.rejects(answer(s1, baseline.items[0].itemId, 2, 'sure', 'diagnostic'), WRONG_STATE);
+  // The diagnostic is now closed; a resent last answer still gets its saved result.
+  const last = baseline.items.at(-1);
+  assert.equal((await answer(s1, last.itemId, 2, 'sure', 'diagnostic')).correct, baseline.items.length % 2 === 1);
+  const saved = (await db.query("select count(*)::int as n from traps.attempts where student_id = $1 and mode = 'diagnostic'", [s1])).rows[0].n;
+  assert.equal(saved, baseline.items.length);
   await assert.rejects(call(s1, 'traps.start_diagnostic($1)', ['baseline']), WRONG_STATE);
   const p = await call(s1, 'traps.progress()');
   assert.equal(p.baseline.correct, 10);
@@ -152,11 +162,14 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   await db.query("update traps.attempts set created_at = created_at - interval '3 days' where student_id = $1", [s2]);
   const d = await call(s2, 'traps.daily()');
   for (const item of d.items) await answer(s2, item.itemId, 0, 'guess', 'daily');
+  // A resent daily answer is not counted twice.
+  if (d.items.length) await answer(s2, d.items[0].itemId, 0, 'guess', 'daily');
   const after = await call(s2, 'traps.daily()');
   assert.equal(after.doneToday, d.items.length);
   if (d.items.length === 20) {
    assert.equal(after.items.length, 0);
-   const any = (await db.query('select item_id from traps.published_items() where kind = $1 limit 1', ['question'])).rows[0].item_id;
+   const any = (await db.query('select item_id from traps.published_items() where kind = $1 and not (item_id = any($2::uuid[])) limit 1',
+    ['question', d.items.map(i => i.itemId)])).rows[0].item_id;
    await assert.rejects(answer(s2, any, 0, 'sure', 'daily'), WRONG_STATE);
   }
  });
@@ -174,6 +187,43 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal(p.baseline.correct, 10);
   assert.ok(p.retention.answered >= 20);
   await assert.rejects(call(s1, 'traps.start_diagnostic($1)', ['recheck']), WRONG_STATE);
+ });
+
+ await t.test('a request key makes every write safe to send again', async () => {
+  const s3 = await newId('student');
+  const items = (await db.query('select item_id from traps.published_items() where kind = $1 order by item_id limit 2', ['question'])).rows.map(r => r.item_id);
+  const keyed = (key, item, chosen) => call(s3, 'traps.answer($1::uuid, $2, $3, $4, $5::uuid)', [item, chosen, 'sure', 'hunt', key]);
+  const count = async (table) => (await db.query(`select count(*)::int as n from traps.${table} where student_id = $1`, [s3])).rows[0].n;
+  const k1 = crypto.randomUUID();
+  assert.equal((await keyed(k1, items[0], 2)).correct, true);
+  // The resend returns the saved grading, even if the second copy carries another choice.
+  assert.equal((await keyed(k1, items[0], 0)).correct, true);
+  assert.equal(await count('attempts'), 1);
+  // A key belongs to one question.
+  await assert.rejects(keyed(k1, items[1], 2), INVALID);
+  // Without a key, hunt answers are saved each time (the old signature still works).
+  await answer(s3, items[1], 2, null, 'hunt');
+  assert.equal(await count('attempts'), 2);
+
+  const kg = crypto.randomUUID();
+  const gtArgs = ['Fixture', 'GT 1', new Date().toISOString().slice(0, 10), null, 200, 20, kg];
+  const gt = await call(s3, 'traps.log_gt($1, $2, $3::date, $4::date, $5, $6, $7::uuid)', gtArgs);
+  assert.equal(await call(s3, 'traps.log_gt($1, $2, $3::date, $4::date, $5, $6, $7::uuid)', gtArgs), gt);
+  assert.equal(await count('gt_logs'), 1);
+  const ke = crypto.randomUUID();
+  const entryArgs = [gt, 'MED-fixture-1', null, '12', false, ke];
+  const entry = await call(s3, 'traps.add_entry($1::uuid, $2, $3, $4, $5, $6::uuid)', entryArgs);
+  assert.equal(await call(s3, 'traps.add_entry($1::uuid, $2, $3, $4, $5, $6::uuid)', entryArgs), entry);
+  // The same trap logged twice on purpose (two keys) is two entries.
+  await call(s3, 'traps.add_entry($1::uuid, $2, $3, $4, $5, $6::uuid)', [gt, 'MED-fixture-1', null, '12', false, crypto.randomUUID()]);
+  assert.equal(await count('entries'), 2);
+  assert.equal((await db.query('select times_logged from traps.student_concepts where student_id = $1', [s3])).rows[0].times_logged, 2);
+  // Keys are per student: another student's identical key is a separate write.
+  const s4 = await newId('student');
+  await call(s4, 'traps.answer($1::uuid, $2, $3, $4, $5::uuid)', [items[0], 2, 'sure', 'hunt', k1]);
+  assert.equal((await db.query('select count(*)::int as n from traps.attempts where request_key = $1', [k1])).rows[0].n, 2);
+  // The lock helper is not callable from the web role.
+  await assert.rejects(call(s3, 'traps.lock_student($1::uuid)', [s3]), DENIED);
  });
 
  await t.test('export includes the schedule and diagnostics; delete removes them', async () => {
