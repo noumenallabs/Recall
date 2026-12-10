@@ -112,3 +112,42 @@ Clearance: two sure-and-correct, non-hunt answers on different items at least se
 - No function in the repo can undo quarantine.
 - Reminders are stored in `traps.prefs.reminder`, but nothing sends them.
 - The Python `workers/` are not on the current path.
+
+## Request speed (December 2026)
+
+Every click is one server action: session check, one transaction, one database function. App
+(Vercel `sin1`) and database (Neon `ap-southeast-1`) are in the same region, so round trips are
+about 1–2 ms. The work inside the database is what decides speed.
+
+**Released questions are stored, not recomputed.** The release gate (`gate.status` over every
+item, review and reviewer) used to run on every request through `traps.published_items()`: about
+235 ms per call, several calls per page. `traps.published` now holds the result, and triggers on
+every table the gate reads keep it in step inside the same transaction as the change, so a
+quarantine, retirement or disabled reviewer still takes effect the moment it commits.
+`traps.published_drift()` must be 0 (the DB tests assert it after every suite).
+
+Measured on a branch of the live data:
+
+| Function | Before | After |
+|---|---|---|
+| `traps.home()` (Home page) | 705 ms warm, 2,675 ms cold | 9 ms |
+| `traps.daily()` (today's paper) | 284–301 ms | 31 ms |
+| `traps.answer()` (each Check) | 220 ms | about 20 ms |
+
+**Rules for new database functions**
+- Read released questions from `traps.published_items()` (inlined) or `traps.published`, never
+  from `traps.compute_published()` on a request path.
+- Sort and filter on ids and keys; join question bodies only for the rows you return.
+- Check a new function with `explain (analyze, summary on)` on a branch of the live data before
+  release; anything over ~50 ms on a request path needs a reason.
+
+**Scale.** At about 20–50 ms of database time per click, 1,000 active students clicking every
+20 seconds is about 50 requests a second, or 1–2.5 database CPU-seconds a second: within the
+current autoscaling limit (2 CU). Two settings matter before that:
+- Use Neon's pooled host (`-pooler`) for `DATABASE_AUTH_URL` and `DATABASE_REVIEW_URL`, so many
+  app instances share a few hundred server connections. The app only uses transaction-local
+  settings, which transaction pooling supports.
+- On the free plan the database suspends after 5 minutes idle; the next click waits for it to
+  wake (around half a second to a second). A paid plan can keep it running.
+`traps.daily()` still reads every released question once per call, so it grows with the bank
+(roughly 100 ms at 30,000 questions); a per-student queue is the next step if that matters.

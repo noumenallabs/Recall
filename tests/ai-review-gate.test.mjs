@@ -32,7 +32,7 @@ const CONCEPTS = [
 ];
 
 test('AI review gate: AI reviewers, admin release and reviewBasis', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
@@ -241,7 +241,7 @@ test('AI review gate: AI reviewers, admin release and reviewBasis', async t => {
 });
 
 test('AI review queue: verified AI reviewers only; reviewed and approved items leave the queue', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
@@ -326,7 +326,7 @@ test('AI review queue: verified AI reviewers only; reviewed and approved items l
 });
 
 test('AI review hardening: canonical models, family counts, eligibility, role split and admin redraft', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
@@ -450,7 +450,7 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
 });
 
 test('AI policy: one family with two independent reviewers, when the owner sets it', async t => {
- const db = await freshGate(); t.after(() => db.close());
+ const db = await freshGate(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  const as = (who, role, sql, args = []) => db.transaction(async tx => {
   await tx.exec(`set local role ${role}`);
   await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
@@ -503,7 +503,7 @@ test('AI policy: one family with two independent reviewers, when the owner sets 
 });
 
 test('AI review queue: a disabled AI reviewer is refused (42501); re-enabled, the queue works again', async t => {
- const db = new PGlite(); t.after(() => db.close());
+ const db = new PGlite(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
   await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
@@ -537,7 +537,7 @@ async function freshGate() {
 }
 
 test('AI review integrity: the role is bootstrapped, families come from the review, answers match, purpose is enforced, and models are fixed', async t => {
- const db = await freshGate(); t.after(() => db.close());
+ const db = await freshGate(); t.after(async () => { assert.equal(Number((await db.query('select traps.published_drift() as n')).rows[0].n), 0, 'traps.published drifted from the release gate'); await db.close(); });
  const as = (who, role, sql, args = []) => db.transaction(async tx => {
   await tx.exec(`set local role ${role}`);
   await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
