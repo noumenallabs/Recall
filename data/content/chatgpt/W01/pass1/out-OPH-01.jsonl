@@ -1,0 +1,140 @@
+{"id":"W01-OP-001","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-002","subject":"Ophthalmology","concept":"Lens accommodation","isNew":true,"aliases":["accommodation","near reflex","ciliary muscle","zonular tension","near focus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-003","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-004","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-005","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-006","subject":"Ophthalmology","concept":"Rods and cones (scotopic vision)","isNew":true,"aliases":["rods and cones","scotopic vision","averted vision","dark adaptation","rod cells"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-007","subject":"Ophthalmology","concept":"Physiological blind spot","isNew":true,"aliases":["blind spot","mariotte spot","optic disc","optic nerve head"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-008","subject":"Ophthalmology","concept":"OPH-aqueous-humour","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-010","subject":"Ophthalmology","concept":"OPH-visual-field-defects","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-011","subject":"Ophthalmology","concept":"Pupillary light reflex (PLR)","isNew":true,"aliases":["plr","pupil reflex","consensual reflex","light reflex","pupillary reflex"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-012","subject":"Ophthalmology","concept":"OPH-trochlear-palsy","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-013","subject":"Ophthalmology","concept":"OPH-corneal-endothelium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-014","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-015","subject":"Ophthalmology","concept":"OPH-diabetic-retinopathy","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-016","subject":"Ophthalmology","concept":"OPH-anterior-uveitis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-017","subject":"Ophthalmology","concept":"OPH-anterior-uveitis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-018","subject":"Ophthalmology","concept":"Lacrimal drainage system","isNew":true,"aliases":["nasolacrimal duct","nld","lacrimal sac","tear drainage","canaliculi"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-019","subject":"Ophthalmology","concept":"Retinal pigment epithelium (RPE)","isNew":true,"aliases":["rpe","retinal pigment epithelium","rpe cells","11-cis retinal","rpe phagocytosis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-021","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-022","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-023","subject":"Ophthalmology","concept":"Perimetry (visual field)","isNew":true,"aliases":["perimetry","visual field test","pattern deviation","total deviation","vf test"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-024","subject":"Ophthalmology","concept":"OPH-poag","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-025","subject":"Ophthalmology","concept":"Vitreous floaters","isNew":true,"aliases":["floaters","muscae volitantes","vitreous opacity","entoptic shadow","mouche volante"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-026","subject":"Ophthalmology","concept":"OPH-retinal-detachment","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-027","subject":"Ophthalmology","concept":"OPH-crao","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-028","subject":"Ophthalmology","concept":"OPH-crao","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-029","subject":"Ophthalmology","concept":"Dry eye disease (DED)","isNew":true,"aliases":["dry eye","kcs","tear film","tear breakup","meibomian dysfunction"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-030","subject":"Ophthalmology","concept":"Dry eye disease (DED)","isNew":true,"aliases":["dry eye","kcs","tear film","tear breakup","meibomian dysfunction"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-031","subject":"Ophthalmology","concept":"OPH-keratoconus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-032","subject":"Ophthalmology","concept":"OPH-aacg","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-033","subject":"Ophthalmology","concept":"OPH-strabismus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-034","subject":"Ophthalmology","concept":"Vestibulo-ocular reflex (VOR)","isNew":true,"aliases":["vor","vestibulo-ocular","vestibular reflex","head impulse","oculovestibular reflex"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-035","subject":"Ophthalmology","concept":"Saccades","isNew":true,"aliases":["saccade","saccadic movement","smooth pursuit","pursuit movement","eye movements"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-036","subject":"Ophthalmology","concept":"Optical coherence tomography (OCT)","isNew":true,"aliases":["oct","a-scan","b-scan","oct angiography","optical coherence"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-037","subject":"Ophthalmology","concept":"Optical coherence tomography (OCT)","isNew":true,"aliases":["oct","a-scan","b-scan","oct angiography","optical coherence"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-038","subject":"Ophthalmology","concept":"Posterior staphyloma","isNew":true,"aliases":["staphyloma","scleral ectasia","high myopia","pathological myopia","posterior ectasia"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-039","subject":"Ophthalmology","concept":"OPH-amblyopia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-040","subject":"Ophthalmology","concept":"Pterygium and pinguecula","isNew":true,"aliases":["pterygium","pinguecula","surfers eye","limbal lesion","bulbar conjunctiva"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-041","subject":"Ophthalmology","concept":"OPH-horner-syndrome","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-042","subject":"Ophthalmology","concept":"Lens embryology","isNew":true,"aliases":["lens placode","lens vesicle","surface ectoderm","optic vesicle","lens development"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-043","subject":"Ophthalmology","concept":"Ocular coloboma","isNew":true,"aliases":["coloboma","optic fissure","fissure closure failure","iris coloboma","choroidal coloboma"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-044","subject":"Ophthalmology","concept":"OPH-papilledema","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-045","subject":"Ophthalmology","concept":"Binocular stereopsis","isNew":true,"aliases":["stereopsis","stereo vision","binocular vision","random dot","retinal disparity"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-046","subject":"Ophthalmology","concept":"Aniseikonia","isNew":true,"aliases":["aniseikonia","unequal image size","image size difference","size disparity"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-047","subject":"Ophthalmology","concept":"Prentice's rule (prism)","isNew":true,"aliases":["prentice rule","prism dioptre","decentration","optical centre","prism effect"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-048","subject":"Ophthalmology","concept":"Infraorbital nerve","isNew":true,"aliases":["infraorbital canal","infraorbital foramen","maxillary nerve","v2","cheek nerve"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-049","subject":"Ophthalmology","concept":"Macular hole","isNew":true,"aliases":["mh","ftmh","macular hole","lamellar hole","macular pseudohole"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-050","subject":"Ophthalmology","concept":"Fundus autofluorescence","isNew":true,"aliases":["faf","autofluorescence","lipofuscin","short-wavelength faf","fundus imaging"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-OP-051","subject":"Ophthalmology","concept":"OPH-retinitis-pigmentosa","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-052","subject":"Ophthalmology","concept":"OPH-amd","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-053","subject":"Ophthalmology","concept":"Colour vision deficiency","isNew":true,"aliases":["colour blindness","color blindness","deuteranomaly","protanopia","ishihara"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-054","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-055","subject":"Ophthalmology","concept":"OPH-chalazion","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-056","subject":"Ophthalmology","concept":"Trichiasis","isNew":true,"aliases":["trichiasis","misdirected lashes","inturned lashes","lashes touching cornea","ingrown lashes"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-057","subject":"Ophthalmology","concept":"Eyelid lamellae","isNew":true,"aliases":["eyelid layers","anterior lamella","posterior lamella","tarsal plate","palpebral conjunctiva"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-058","subject":"Ophthalmology","concept":"Corneal blink reflex","isNew":true,"aliases":["blink reflex","corneal blink","trigeminal reflex","facial nerve reflex","cornea touch"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-059","subject":"Ophthalmology","concept":"OPH-visual-field-defects","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-060","subject":"Ophthalmology","concept":"OPH-poag","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-061","subject":"Ophthalmology","concept":"OPH-thyroid-eye-disease","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-062","subject":"Ophthalmology","concept":"OPH-strabismus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-063","subject":"Ophthalmology","concept":"Leukocoria (white pupil)","isNew":true,"aliases":["leukocoria","white pupil","white reflex","cat's eye reflex","absent red reflex"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-064","subject":"Ophthalmology","concept":"OPH-visual-field-defects","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-065","subject":"Ophthalmology","concept":"Perimetry (visual field)","isNew":true,"aliases":["perimetry","visual field test","static perimetry","kinetic perimetry","vf test"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-066","subject":"Ophthalmology","concept":"Ophthalmoscopy","isNew":true,"aliases":["fundoscopy","direct ophthalmoscope","indirect ophthalmoscopy","fundus examination","binocular indirect"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-067","subject":"Ophthalmology","concept":"Visual acuity (Snellen)","isNew":true,"aliases":["snellen","logmar","visual acuity","6/6 vision","snellen chart"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-068","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-069","subject":"Ophthalmology","concept":"Corneal epithelium","isNew":true,"aliases":["epithelial defect","punctate keratopathy","fluorescein staining","superficial keratitis","pek"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-070","subject":"Ophthalmology","concept":"Posterior vitreous detachment (PVD)","isNew":true,"aliases":["pvd","vitreous detachment","weiss ring","vitreous separation","posterior vitreous"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-071","subject":"Ophthalmology","concept":"Internuclear ophthalmoplegia (INO)","isNew":true,"aliases":["ino","mlf lesion","medial longitudinal fasciculus","internuclear","mlf"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-072","subject":"Ophthalmology","concept":"Ptosis","isNew":true,"aliases":["ptosis","droopy eyelid","aponeurotic ptosis","levator dysfunction","myogenic ptosis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-073","subject":"Ophthalmology","concept":"OPH-hsv-keratitis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-074","subject":"Ophthalmology","concept":"Band keratopathy","isNew":true,"aliases":["calcific band keratopathy","calcium band","chalky band","corneal calcification","band-shaped keratopathy"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-075","subject":"Ophthalmology","concept":"Corneal arcus","isNew":true,"aliases":["arcus senilis","arcus","lipid keratopathy","grey corneal ring","peripheral corneal ring"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-076","subject":"Ophthalmology","concept":"OPH-orbital-cellulitis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-077","subject":"Ophthalmology","concept":"Hyphema","isNew":true,"aliases":["hyphema","hyphaema","blood in anterior chamber","hyphema grade","anterior chamber bleed"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-078","subject":"Ophthalmology","concept":"OPH-aqueous-humour","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-079","subject":"Ophthalmology","concept":"Retinal vein occlusion (RVO)","isNew":true,"aliases":["rvo","brvo","branch retinal vein occlusion","retinal venous occlusion","venous occlusion"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-080","subject":"Ophthalmology","concept":"OPH-diabetic-retinopathy","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-081","subject":"Ophthalmology","concept":"Pigment dispersion syndrome (PDS)","isNew":true,"aliases":["pigment dispersion","pds","krukenberg spindle","transillumination defect","pigmentary glaucoma"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-082","subject":"Ophthalmology","concept":"OPH-argyll-robertson-pupil","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-083","subject":"Ophthalmology","concept":"OPH-corneal-endothelium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-084","subject":"Ophthalmology","concept":"Retinoscopy","isNew":true,"aliases":["skiascopy","neutrality","working distance","retinoscope","retinoscopy reading"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-085","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-086","subject":"Ophthalmology","concept":"Iridodialysis","isNew":true,"aliases":["iridodialysis","iris root detachment","iris root tear","blunt eye trauma","traumatic mydriasis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-087","subject":"Ophthalmology","concept":"Corneal topography","isNew":true,"aliases":["topography","keratometry","placido disc","corneal tomography","corneal mapping"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-088","subject":"Ophthalmology","concept":"Corneal topography","isNew":true,"aliases":["topography","keratometry","placido disc","corneal tomography","corneal mapping"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-089","subject":"Ophthalmology","concept":"Chromatic aberration","isNew":true,"aliases":["chromatic aberration","longitudinal chromatic","lca","axial chromatic","colour dispersion"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-090","subject":"Ophthalmology","concept":"Contrast sensitivity","isNew":true,"aliases":["contrast sensitivity","contrast threshold","low contrast acuity","pelli-robson","contrast vision"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-091","subject":"Ophthalmology","concept":"OPH-erg","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-092","subject":"Ophthalmology","concept":"OPH-erg","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-093","subject":"Ophthalmology","concept":"OPH-optic-neuritis","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-094","subject":"Ophthalmology","concept":"OPH-visual-field-defects","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-095","subject":"Ophthalmology","concept":"OPH-amd","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-096","subject":"Ophthalmology","concept":"OPH-cnldo","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-097","subject":"Ophthalmology","concept":"OPH-strabismus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-098","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-099","subject":"Ophthalmology","concept":"Ocular ultrasonography (B-scan)","isNew":true,"aliases":["ultrasound","ocular ultrasound","echography","opaque media","echo imaging"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-100","subject":"Ophthalmology","concept":"OPH-congenital-glaucoma","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-101","subject":"Ophthalmology","concept":"Persistent fetal vasculature (PFV)","isNew":true,"aliases":["phpv","pfv","persistent hyaloid artery","fetal vasculature","hyaloid artery"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-102","subject":"Ophthalmology","concept":"OPH-rop","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-103","subject":"Ophthalmology","concept":"OPH-retinoblastoma","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-104","subject":"Ophthalmology","concept":"Coats disease","isNew":true,"aliases":["coats disease","coats","retinal telangiectasia","lipid exudation","telangiectasia"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-105","subject":"Ophthalmology","concept":"Optic disc drusen","isNew":true,"aliases":["disc drusen","drusen","optic nerve drusen","buried drusen","acoustic shadow"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-106","subject":"Ophthalmology","concept":"OPH-amd","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-107","subject":"Ophthalmology","concept":"Limbal stem cell deficiency","isNew":true,"aliases":["lscd","limbal stem cells","conjunctivalisation","corneal stem cells","limbal deficiency"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-108","subject":"Ophthalmology","concept":"OPH-anterior-uveitis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-109","subject":"Ophthalmology","concept":"Fluorescein angiography (FFA)","isNew":true,"aliases":["ffa","fluorescein angiography","window defect","angiography dye","blocked fluorescence"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-110","subject":"Ophthalmology","concept":"Scleritis","isNew":true,"aliases":["scleritis","scleral inflammation","anterior scleritis","posterior scleritis","necrotizing scleritis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-111","subject":"Ophthalmology","concept":"Mittendorf dot","isNew":true,"aliases":["mittendorf","hyaloid remnant","posterior capsular remnant","lenticular dot","congenital lens dot"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-112","subject":"Ophthalmology","concept":"Intermediate uveitis","isNew":true,"aliases":["pars planitis","snowball opacities","vitritis","pars plana uveitis","intermediate uveitis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-113","subject":"Ophthalmology","concept":"Retinal histology (layers)","isNew":true,"aliases":["retinal layers","outer plexiform layer","inner plexiform layer","retinal histology","retina layers"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-114","subject":"Ophthalmology","concept":"Tonometry (IOP measurement)","isNew":true,"aliases":["tonometry","goldmann tonometer","applanation","iop measurement","tonometer"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-115","subject":"Ophthalmology","concept":"Brown syndrome","isNew":true,"aliases":["brown syndrome","superior oblique tendon","sot syndrome","tendon sheath","trochlea"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-116","subject":"Ophthalmology","concept":"Duane retraction syndrome","isNew":true,"aliases":["duane syndrome","drs","duane retraction","retraction syndrome","globe retraction"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-117","subject":"Ophthalmology","concept":"Worth four-dot test","isNew":true,"aliases":["worth four dot","four dot test","worth test","suppression test","binocular test"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-118","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-119","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-120","subject":"Ophthalmology","concept":"Ciliary body","isNew":true,"aliases":["pars plicata","pars plana","ciliary processes","ciliary epithelium","ora serrata"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-121","subject":"Ophthalmology","concept":"Uveal tract","isNew":true,"aliases":["uvea","uveal tract","choroid","vascular tunic","vascular coat"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-122","subject":"Ophthalmology","concept":"Vitreous base","isNew":true,"aliases":["vitreous base","ora serrata","vitreous attachment","pars plana attachment","vitreoretinal attachment"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-123","subject":"Ophthalmology","concept":"OPH-aqueous-humour","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-124","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-125","subject":"Ophthalmology","concept":"Lens embryology","isNew":true,"aliases":["lens placode","lens vesicle","surface ectoderm","optic vesicle","lens development"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-126","subject":"Ophthalmology","concept":"Pupillary light reflex (PLR)","isNew":true,"aliases":["plr","pupil reflex","consensual reflex","light reflex","pupillary reflex"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-127","subject":"Ophthalmology","concept":"OPH-refractive-errors","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-128","subject":"Ophthalmology","concept":"OPH-strabismus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-129","subject":"Ophthalmology","concept":"OPH-cataract-lens","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-130","subject":"Ophthalmology","concept":"Macular telangiectasia (MacTel)","isNew":true,"aliases":["mactel","macular telangiectasia","type 2 mactel","parafoveal telangiectasia","mt2"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-131","subject":"Ophthalmology","concept":"Retinoschisis","isNew":true,"aliases":["retinoschisis","schisis","peripheral schisis","splitting of retina","retinal splitting"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-132","subject":"Ophthalmology","concept":"Morning glory disc anomaly","isNew":true,"aliases":["morning glory","mgda","morning glory syndrome","funnel disc","disc excavation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-133","subject":"Ophthalmology","concept":"Foveal hypoplasia","isNew":true,"aliases":["albinism","absent foveal pit","foveal dysplasia","hypoplastic fovea","albino eye"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-134","subject":"Ophthalmology","concept":"Cup-to-disc ratio","isNew":true,"aliases":["cdr","cup disc ratio","physiologic cupping","optic cup","disc size"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-135","subject":"Ophthalmology","concept":"OPH-crao","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-136","subject":"Ophthalmology","concept":"Bagolini striated glasses test","isNew":true,"aliases":["bagolini","striated glasses","bagolini test","bagolini lenses","binocular function test"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-137","subject":"Ophthalmology","concept":"Epithelial basement membrane dystrophy","isNew":true,"aliases":["ebmd","map-dot-fingerprint","cogan dystrophy","microcystic dystrophy","map dot fingerprint"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-138","subject":"Ophthalmology","concept":"Granular corneal dystrophy","isNew":true,"aliases":["granular dystrophy","groenouw dystrophy","granular type 1","tgfbi","corneal granules"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-139","subject":"Ophthalmology","concept":"Posterior polymorphous dystrophy (PPMD)","isNew":true,"aliases":["ppmd","posterior polymorphous","polymorphous dystrophy","schlichting lesions","endothelial vesicles"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-140","subject":"Ophthalmology","concept":"Vortex keratopathy","isNew":true,"aliases":["cornea verticillata","whorl keratopathy","verticillata","corneal whorl","vortex cornea"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-OP-141","subject":"Ophthalmology","concept":"Kayser-Fleischer ring","isNew":true,"aliases":["kf ring","kayser fleischer","copper deposition","wilson disease","wilson ring"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-OP-142","subject":"Ophthalmology","concept":"Asteroid hyalosis","isNew":true,"aliases":["asteroid bodies","white vitreous bodies","calcium soap","vitreous opacities","synchysis scintillans"],"kind":"trap","yield":"medium","flags":[],"note":""}

@@ -1,0 +1,1537 @@
+{
+  "subject": "Pathology",
+  "concepts": [
+    {
+      "conceptId": "PAT-placental-gtd",
+      "title": "Placental pathology and GTD",
+      "aliases": [
+        "placenta",
+        "hydatidiform mole",
+        "gtd",
+        "placenta accreta"
+      ],
+      "mergedFrom": [
+        "Placental pathology",
+        "Gestational trophoblastic disease",
+        "Hydatidiform mole",
+        "Placenta accreta spectrum (PAS)"
+      ]
+    },
+    {
+      "conceptId": "PAT-female-genital-pathology",
+      "title": "Uterine, cervical and vulvar pathology",
+      "aliases": [
+        "endometrial carcinoma",
+        "leiomyoma",
+        "cervical pathology",
+        "vulvar lesions"
+      ],
+      "mergedFrom": [
+        "Uterine mesenchymal tumours",
+        "Cervical and vaginal pathology",
+        "Vulvovaginal mesenchymal tumours",
+        "Endometrial carcinoma",
+        "Fallopian tube pathology",
+        "Uterine leiomyoma (fibroid)",
+        "Endometrial hyperplasia",
+        "Endometrial polyp",
+        "Vulvar dermatoses",
+        "Endosalpingiosis",
+        "Uterine benign pathology"
+      ]
+    },
+    {
+      "conceptId": "PAT-male-genital-uropathology",
+      "title": "Testicular, penile and bladder lesions",
+      "aliases": [
+        "bladder lesions",
+        "testicular lesions",
+        "penile pathology",
+        "epididymis"
+      ],
+      "mergedFrom": [
+        "Bladder non-neoplastic lesions",
+        "Testicular non-neoplastic lesions",
+        "Male genital tract mimics",
+        "Papillary cystadenoma of epididymis",
+        "Paratesticular fibrous pseudotumour",
+        "Mesothelioma of tunica vaginalis",
+        "Differentiated penile IN (dPIN)",
+        "Vasitis nodosa",
+        "Carcinoma cuniculatum",
+        "Plasma cell balanitis",
+        "Peyronie disease"
+      ]
+    },
+    {
+      "conceptId": "PAT-ibd-colitis-appendix",
+      "title": "IBD, colitis and appendiceal pathology",
+      "aliases": [
+        "colitis",
+        "crohn disease",
+        "appendiceal tumours",
+        "ibd"
+      ],
+      "mergedFrom": [
+        "Colitis patterns",
+        "Appendiceal tumours",
+        "Gastric-type metaplasia (small bowel)",
+        "Crohn disease (CD)",
+        "Acute appendicitis",
+        "Pseudomembranous colitis",
+        "Pneumatosis cystoides intestinalis",
+        "Eosinophilic gastroenteritis",
+        "Small-bowel diaphragm disease",
+        "Rectal mucosal prolapse",
+        "Colitis cystica profunda",
+        "Diffuse ganglioneuromatosis",
+        "Inflammatory bowel disease"
+      ]
+    },
+    {
+      "conceptId": "PAT-hepatobiliary-pathology",
+      "title": "Cholestatic and biliary liver pathology",
+      "aliases": [
+        "cholestasis",
+        "psc",
+        "biliary tumours",
+        "gallbladder"
+      ],
+      "mergedFrom": [
+        "Cholestatic liver injury",
+        "Biliary tract tumours",
+        "Biliary tract anomalies",
+        "Metabolic liver pathology",
+        "Primary sclerosing cholangitis (PSC)",
+        "Inherited hyperbilirubinaemia",
+        "Vascular liver lesions",
+        "Sinusoidal obstruction syndrome",
+        "Obliterative portal venopathy",
+        "Ciliated hepatic foregut cyst",
+        "Bile duct adenoma",
+        "Intraductal papillary neoplasm (IPNB)",
+        "Biliary adenofibroma",
+        "Gallbladder adenomyomatosis",
+        "Pancreatic heterotopia (gallbladder)",
+        "Xanthogranulomatous cholecystitis"
+      ]
+    },
+    {
+      "conceptId": "PAT-pancreatic-neoplasms",
+      "title": "Pancreatic cystic and endocrine tumours",
+      "aliases": [
+        "pancreatic net",
+        "pancreatic cysts",
+        "serous cystadenoma",
+        "ipmn"
+      ],
+      "mergedFrom": [
+        "Pancreatic neuroendocrine tumours",
+        "Pancreatic cystic neoplasms",
+        "Serous cystadenoma (pancreas)",
+        "Pancreatic endocrine pathology"
+      ]
+    },
+    {
+      "conceptId": "PAT-tubulointerstitial-renal",
+      "title": "Tubulointerstitial and vascular renal",
+      "aliases": [
+        "atn",
+        "ain",
+        "nephrotoxicity",
+        "cast nephropathy"
+      ],
+      "mergedFrom": [
+        "Acute tubular necrosis (ATN)",
+        "Acute interstitial nephritis (AIN)",
+        "Tubulointerstitial nephropathy",
+        "Vascular renal injury",
+        "Heme pigment nephropathy",
+        "Bile cast nephropathy",
+        "Osmotic nephrosis",
+        "Lithium nephropathy",
+        "Lead nephropathy",
+        "Calcineurin inhibitor nephrotoxicity"
+      ]
+    },
+    {
+      "conceptId": "PAT-paediatric-pulmonary-vascular",
+      "title": "Paediatric lung and pulmonary vascular",
+      "aliases": [
+        "cpam",
+        "pulmonary vascular",
+        "bronchogenic cyst",
+        "ppb"
+      ],
+      "mergedFrom": [
+        "Neonatal and airway pathology",
+        "Pulmonary vascular pathology",
+        "Congenital lung anomalies",
+        "Congenital pulmonary airway malformation",
+        "Pleuropulmonary blastoma",
+        "Bronchogenic cyst",
+        "Congenital lobar overinflation",
+        "Alveolar capillary dysplasia (ACD)",
+        "Pulmonary lymphangiectasia",
+        "Pulmonary hypoplasia"
+      ]
+    },
+    {
+      "conceptId": "PAT-inflammatory-dermatoses",
+      "title": "Inflammatory and blistering dermatoses",
+      "aliases": [
+        "psoriasis",
+        "pemphigus",
+        "lichen planus",
+        "panniculitis"
+      ],
+      "mergedFrom": [
+        "Inflammatory dermatoses",
+        "Follicular and hair disorders",
+        "Pemphigus vulgaris (PV)",
+        "Psoriasis",
+        "Spongiosis and spongiotic dermatitis",
+        "Lichen planus (LP)",
+        "Immunobullous dermatoses",
+        "Panniculitis",
+        "Paraneoplastic pemphigus",
+        "Hailey-Hailey disease",
+        "Subepidermal autoimmune blistering",
+        "Sweet syndrome",
+        "Pyoderma gangrenosum",
+        "Granuloma annulare",
+        "Pancreatic panniculitis",
+        "Calciphylaxis",
+        "Livedoid vasculopathy",
+        "PLEVA (acute pityriasis lichenoides)",
+        "Pityriasis rubra pilaris",
+        "Lichen nitidus",
+        "Lichen striatus"
+      ]
+    },
+    {
+      "conceptId": "PAT-cutaneous-adnexal-deposits",
+      "title": "Cutaneous adnexal and deposition lesions",
+      "aliases": [
+        "adnexal tumours",
+        "cutaneous mucinoses",
+        "xanthoma",
+        "acanthosis nigricans"
+      ],
+      "mergedFrom": [
+        "Cutaneous adnexal tumours",
+        "Cutaneous mucinoses",
+        "Acral fibrous lesions",
+        "Acanthosis nigricans",
+        "Xanthomas (foam cell lesions)",
+        "Lichen amyloidosis",
+        "Cutaneous deposition disorders"
+      ]
+    },
+    {
+      "conceptId": "PAT-cns-tumours-glioneuronal",
+      "title": "Glioneuronal and rare CNS tumours",
+      "aliases": [
+        "dnet",
+        "ganglioglioma",
+        "diffuse glioma",
+        "haemangioblastoma"
+      ],
+      "mergedFrom": [
+        "Rare CNS tumours",
+        "Choroid plexus papilloma",
+        "DNET (dysembryoplastic tumour)",
+        "Haemangioblastoma (CNS)",
+        "IDH-mutant diffuse glioma",
+        "Diffuse midline glioma (H3K27M)",
+        "CNS embryonal tumour (C19MC)",
+        "Central neurocytoma",
+        "Ganglioglioma",
+        "Pleomorphic xanthoastrocytoma",
+        "DLGNT (leptomeningeal glioneuronal)",
+        "Subependymal giant cell astrocytoma"
+      ]
+    },
+    {
+      "conceptId": "PAT-demyelinating-toxic-cns",
+      "title": "Demyelinating, toxic and congenital CNS",
+      "aliases": [
+        "multiple sclerosis",
+        "nmo",
+        "leukodystrophy",
+        "wernicke"
+      ],
+      "mergedFrom": [
+        "Neonatal neuropathology",
+        "Multiple sclerosis (MS)",
+        "Wernicke encephalopathy",
+        "Periventricular nodular heterotopia",
+        "Polymicrogyria",
+        "Syringomyelia (syrinx)",
+        "Neuromyelitis optica (NMO)",
+        "MOG antibody-associated disease",
+        "Metachromatic leukodystrophy",
+        "Krabbe disease (globoid)",
+        "Canavan disease",
+        "Marchiafava-Bignami disease",
+        "Hepatic encephalopathy",
+        "Split cord malformation (Pang)",
+        "CNS inflammatory pathology",
+        "Toxic neuropathology"
+      ]
+    },
+    {
+      "conceptId": "PAT-bone-tumours",
+      "title": "Bone tumours and tumour-like lesions",
+      "aliases": [
+        "osteosarcoma",
+        "ewing sarcoma",
+        "osteochondroma",
+        "aneurysmal bone cyst"
+      ],
+      "mergedFrom": [
+        "Osteosarcoma",
+        "Osteochondroma",
+        "Enchondroma",
+        "Chondroblastoma",
+        "Aneurysmal bone cyst (ABC)",
+        "Osteoid osteoma",
+        "Ewing sarcoma",
+        "Central ossifying fibroma",
+        "Adamantinoma of tibia",
+        "Chondromyxoid fibroma",
+        "Intraosseous lipoma",
+        "Intraosseous hibernoma"
+      ]
+    },
+    {
+      "conceptId": "PAT-arthritis-joint-pathology",
+      "title": "Arthritis and synovial pathology",
+      "aliases": [
+        "gout",
+        "rheumatoid arthritis",
+        "osteoarthritis",
+        "synovial lesions"
+      ],
+      "mergedFrom": [
+        "Gout and pseudogout (crystals)",
+        "Rheumatoid arthritis (RA)",
+        "Osteoarthritis (OA)",
+        "Ankylosing spondylitis",
+        "Tenosynovial giant cell tumour",
+        "Synovial chondromatosis",
+        "Gout and gouty tophus",
+        "Alkaptonuria and ochronotic arthropathy",
+        "Charcot neuroarthropathy",
+        "Osteochondritis dissecans (OCD)",
+        "Subchondral insufficiency fracture",
+        "Haemophilic arthropathy"
+      ]
+    },
+    {
+      "conceptId": "PAT-odontogenic-oral-pathology",
+      "title": "Odontogenic and oral mucosal pathology",
+      "aliases": [
+        "odontogenic tumours",
+        "odontogenic cysts",
+        "oral lesions",
+        "ameloblastoma"
+      ],
+      "mergedFrom": [
+        "Odontogenic tumours and cysts",
+        "Congenital granular cell epulis",
+        "Calcifying epithelial odontogenic tumour",
+        "Adenomatoid odontogenic tumour",
+        "Odontogenic myxoma",
+        "Cementoblastoma",
+        "Periapical cemento-osseous dysplasia",
+        "Ameloblastic carcinoma",
+        "Calcifying odontogenic cyst",
+        "Glandular odontogenic cyst",
+        "Nasopalatine duct cyst",
+        "Simple bone cyst (jaw)",
+        "Central giant cell granuloma",
+        "Peripheral ossifying fibroma",
+        "Pyogenic granuloma (oral)",
+        "Verrucous carcinoma (oral)",
+        "Verruciform xanthoma",
+        "Oral focal mucinosis",
+        "Oral melanotic macule",
+        "Traumatic ulcerative granuloma"
+      ]
+    },
+    {
+      "conceptId": "PAT-head-neck-sinonasal",
+      "title": "Head, neck and sinonasal pathology",
+      "aliases": [
+        "sinonasal tumours",
+        "nut carcinoma",
+        "thyroglossal cyst",
+        "olfactory neuroblastoma"
+      ],
+      "mergedFrom": [
+        "Head and neck tumours",
+        "Thyroglossal duct cyst",
+        "Nasal glial heterotopia",
+        "Cervical thymic cyst",
+        "Congenital cholesteatoma",
+        "Chondrocutaneous branchial remnant",
+        "NUT carcinoma",
+        "Olfactory neuroblastoma",
+        "Sinonasal teratocarcinosarcoma",
+        "Sinonasal glomangiopericytoma",
+        "Biphenotypic sinonasal sarcoma",
+        "Adenomatoid hamartoma (respiratory)",
+        "Nasal chondromesenchymal hamartoma",
+        "Sinonasal intestinal-type adenocarcinoma",
+        "Organising haematoma (sinonasal)",
+        "Laryngeal contact ulcer"
+      ]
+    },
+    {
+      "conceptId": "PAT-parathyroid-pathology",
+      "title": "Parathyroid pathology",
+      "aliases": [
+        "parathyroid adenoma",
+        "hpt-jt",
+        "parathyroid tumour"
+      ],
+      "mergedFrom": [
+        "Hyperparathyroidism-jaw tumour (HPT-JT)",
+        "Water-clear cell parathyroid adenoma",
+        "Parathyroid lipoadenoma",
+        "Atypical parathyroid tumour"
+      ]
+    },
+    {
+      "conceptId": "PAT-reactive-lymphadenopathy",
+      "title": "Reactive lymphadenopathy and spleen",
+      "aliases": [
+        "kikuchi disease",
+        "kimura disease",
+        "dermatopathic node",
+        "littoral cell angioma"
+      ],
+      "mergedFrom": [
+        "Dermatopathic lymphadenopathy",
+        "Kikuchi-Fujimoto disease",
+        "Progressive transformation of GCs",
+        "Kimura disease",
+        "Toxic granulation",
+        "Splenic littoral cell angioma"
+      ]
+    },
+    {
+      "conceptId": "PAT-autoimmune-ctd",
+      "title": "Autoimmune connective tissue diseases",
+      "aliases": [
+        "sjogren syndrome",
+        "systemic sclerosis",
+        "scleroderma"
+      ],
+      "mergedFrom": [
+        "Sjogren syndrome",
+        "Systemic sclerosis (SSc)"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Efferocytosis",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Charcot-Leyden crystals (CLC)",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "DAMPs and sterile inflammation",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "IgG4-related disease",
+      "conceptId": "PAT-chronic-inflammation"
+    },
+    {
+      "concept": "Rheumatoid nodule",
+      "conceptId": "PAT-chronic-inflammation"
+    },
+    {
+      "concept": "TGF-beta activation and fibrosis",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Sprouting angiogenesis",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Serosal adhesions",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Complement opsonins and anaphylatoxins",
+      "conceptId": "PAT-complement"
+    },
+    {
+      "concept": "Minimal change disease (MCD)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Membranous nephropathy (MN)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "FSGS (focal segmental sclerosis)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Dense deposit disease (DDD)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Lupus nephritis (SLE)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Glomerular deposition diseases",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Fibrillary glomerulonephritis",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Immunotactoid glomerulopathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Fibronectin glomerulopathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Collagenofibrotic glomerulopathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Zebra bodies and phospholipidosis",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Collapsing glomerulopathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Thin basement membrane nephropathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Medullary thyroid carcinoma (MTC)",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Non-invasive follicular neoplasm (NIFTP)",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Hyalinising trabecular tumour",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Cribriform-morular thyroid carcinoma",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Ultimobranchial body remnant",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Intrathyroid thymic carcinoma",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Spindle epithelial thymus-like tumour",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Sclerosing mucoepidermoid carcinoma (thy",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Dyshormonogenetic goitre",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Black thyroid (pigmentation)",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Haemochromatosis (HFE)",
+      "conceptId": "PAT-cirrhosis"
+    },
+    {
+      "concept": "Nodular regenerative hyperplasia (NRH)",
+      "conceptId": "PAT-cirrhosis"
+    },
+    {
+      "concept": "Autoimmune hepatitis (AIH)",
+      "conceptId": "PAT-cirrhosis"
+    },
+    {
+      "concept": "Congenital hepatic fibrosis",
+      "conceptId": "PAT-cirrhosis"
+    },
+    {
+      "concept": "Desmoid-type fibromatosis",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Nodular fasciitis",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Desmoplastic fibroblastoma",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Myositis ossificans",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Alveolar soft part sarcoma",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Solitary fibrous tumour",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Desmoplastic small round cell tumour",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Granular cell tumour",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "CIC-rearranged sarcoma",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "BCOR::CCNB3 sarcoma",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "NTRK-rearranged spindle cell neoplasm",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Osteomalacia",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Paget disease of bone",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Brown tumour (hyperparathyroidism)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Secondary hyperparathyroidism",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Osteonecrosis (avascular necrosis)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Fracture healing (callus)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Infantile cortical hyperostosis (Caffey)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Gorham-Stout disease",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Skeletal oxalosis",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Renal osteodystrophy (adynamic)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Dysplasia epiphysealis hemimelica",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Melorheostosis",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Hypertrophic osteoarthropathy (HOA)",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Tumoral calcinosis",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Endometriosis and endometrioma",
+      "conceptId": "PAT-ovarian"
+    },
+    {
+      "concept": "Mature cystic teratoma (dermoid)",
+      "conceptId": "PAT-ovarian"
+    },
+    {
+      "concept": "Leydig cell tumour",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Germ cell neoplasia in situ (GCNIS)",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Embryonal carcinoma (testis)",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Prepubertal-type teratoma",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Regressed germ cell tumour (testis)",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Testicular epidermoid cyst",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Large-cell calcifying Sertoli tumour",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Juvenile granulosa cell tumour",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Renal angiomyolipoma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Renal oncocytoma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Chromophobe renal cell carcinoma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Papillary renal cell carcinoma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Acquired cystic kidney disease",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Renal dysplasia",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Nephrogenic rests",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Congenital mesoblastic nephroma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Clear cell papillary RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Mucinous tubular and spindle cell RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Eosinophilic solid and cystic RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Fumarate hydratase-deficient RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "SDH-deficient RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "TFE3-rearranged RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "TFEB-rearranged RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Renomedullary interstitial cell tumour",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Metanephric adenoma",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Metanephric stromal tumour",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Tubulocystic RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Acquired cystic disease-associated RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Low-grade oncocytic tumour",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Eosinophilic vacuolated tumour",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "ALK-rearranged RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Thyroid-like follicular RCC",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Anastomosing haemangioma (renal)",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Adult mixed epithelial-stromal tumour",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Oesophageal motility and tears",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Eosinophilic oesophagitis (EoE)",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Cervical inlet patch",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Sloughing oesophagitis",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Oesophageal epidermoid metaplasia",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Lymphocytic oesophagitis",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Intramural pseudodiverticulosis",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Sessile serrated lesion (SSL)",
+      "conceptId": "PAT-crc"
+    },
+    {
+      "concept": "Pulmonary alveolar proteinosis",
+      "conceptId": "PAT-ild"
+    },
+    {
+      "concept": "Organizing pneumonia (OP)",
+      "conceptId": "PAT-ild"
+    },
+    {
+      "concept": "Malignant mesothelioma",
+      "conceptId": "PAT-asbestos"
+    },
+    {
+      "concept": "Reid index (chronic bronchitis)",
+      "conceptId": "PAT-copd"
+    },
+    {
+      "concept": "Meckel diverticulum",
+      "conceptId": "PAT-congenital-gi"
+    },
+    {
+      "concept": "Enteric duplication cyst",
+      "conceptId": "PAT-congenital-gi"
+    },
+    {
+      "concept": "Focal nodular hyperplasia (FNH)",
+      "conceptId": "PAT-hcc"
+    },
+    {
+      "concept": "Epithelioid angiomyolipoma",
+      "conceptId": "PAT-hcc"
+    },
+    {
+      "concept": "Small and large cell change",
+      "conceptId": "PAT-hcc"
+    },
+    {
+      "concept": "Combined hepatocellular-cholangiocarcino",
+      "conceptId": "PAT-hcc"
+    },
+    {
+      "concept": "Cavernous haemangioma",
+      "conceptId": "PAT-vascular-tumours"
+    },
+    {
+      "concept": "Pancreatic acinar cell carcinoma",
+      "conceptId": "PAT-pdac"
+    },
+    {
+      "concept": "Chronic pancreatitis",
+      "conceptId": "PAT-pancreatitis"
+    },
+    {
+      "concept": "Vesicoureteral reflux (VUR)",
+      "conceptId": "PAT-chronic-pyelo"
+    },
+    {
+      "concept": "Neurodegenerative pathology",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Lewy body disease (PD/DLB)",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Huntington disease (HD)",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Amyotrophic lateral sclerosis (ALS)",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Tauopathies (PSP, CBD)",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Multiple system atrophy",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Friedreich ataxia",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Cerebrovascular pathology",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "Traumatic axonal injury (TAI)",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "Hippocampal sclerosis",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "CADASIL",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "Binswanger disease (SIVD)",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "Posterior reversible encephalopathy",
+      "conceptId": "PAT-intracranial-haem"
+    },
+    {
+      "concept": "IgA vasculitis (HSP)",
+      "conceptId": "PAT-medium-vasculitis"
+    },
+    {
+      "concept": "EGPA (Churg-Strauss syndrome)",
+      "conceptId": "PAT-medium-vasculitis"
+    },
+    {
+      "concept": "Target cells (codocytes)",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Copper deficiency and cytopenias",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Pappenheimer bodies",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Basophilic stippling",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Congenital dyserythropoietic anaemia",
+      "conceptId": "PAT-fanconi"
+    },
+    {
+      "concept": "Aplastic anaemia",
+      "conceptId": "PAT-fanconi"
+    },
+    {
+      "concept": "Gelatinous marrow transformation",
+      "conceptId": "PAT-fanconi"
+    },
+    {
+      "concept": "GATA2 deficiency",
+      "conceptId": "PAT-fanconi"
+    },
+    {
+      "concept": "Light chain cast nephropathy",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "Rouleaux formation",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "Light-chain proximal tubulopathy",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "Cryoglobulinaemia",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "Primary plasma cell leukaemia",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "Rosai-Dorfman disease",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Systemic mastocytosis",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Cutaneous histiocytic lesions",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Crystal-storing histiocytosis",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "ALK-positive histiocytosis",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Histiocytic sarcoma",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Follicular dendritic cell sarcoma",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Indeterminate DC histiocytosis",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Erdheim-Chester disease",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "Pseudo-Gaucher cells",
+      "conceptId": "PAT-histiocytic"
+    },
+    {
+      "concept": "DNA repair in cancer",
+      "conceptId": "PAT-tumour-suppressors"
+    },
+    {
+      "concept": "MEN syndromes",
+      "conceptId": "PAT-tumour-suppressors"
+    },
+    {
+      "concept": "Malabsorption disorders",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Microvillus inclusion disease",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Congenital tufting enteropathy",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Autoimmune enteropathy",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Tropical sprue",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Congenital and metabolic myopathies",
+      "conceptId": "PAT-muscle"
+    },
+    {
+      "concept": "Neuromuscular pathology",
+      "conceptId": "PAT-muscle"
+    },
+    {
+      "concept": "Congenital muscular dystrophy (LAMA2)",
+      "conceptId": "PAT-muscle"
+    },
+    {
+      "concept": "Dystroglycanopathy (alpha-DG)",
+      "conceptId": "PAT-muscle"
+    },
+    {
+      "concept": "Crooke hyaline change",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Sparsely granulated somatotroph tumour",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Lymphocytic hypophysitis",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Silent corticotroph pituitary tumour",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Pituitary blastoma",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Adrenal myelolipoma",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Phaeochromocytoma (PCC)",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Adrenal cortical atrophy",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "PPNAD (pigmented nodular adrenal)",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Pheochromocytoma and paraganglioma",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Adrenocortical tumour (SF-1)",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Oncocytic adrenocortical tumour",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Adrenal cytomegaly (neonatal)",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Adrenal endothelial cyst",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Amegakaryocytic thrombocytopenia (CAMT)",
+      "conceptId": "PAT-platelet-glycoprotein"
+    },
+    {
+      "concept": "Gray platelet syndrome",
+      "conceptId": "PAT-platelet-glycoprotein"
+    },
+    {
+      "concept": "Hermansky-Pudlak syndrome",
+      "conceptId": "PAT-platelet-glycoprotein"
+    },
+    {
+      "concept": "MYH9-related disease",
+      "conceptId": "PAT-platelet-glycoprotein"
+    },
+    {
+      "concept": "Dysfibrinogenaemia",
+      "conceptId": "PAT-coag-tests"
+    },
+    {
+      "concept": "Disseminated intravascular coagulation",
+      "conceptId": "PAT-coag-tests"
+    },
+    {
+      "concept": "Hereditary xerocytosis (PIEZO1)",
+      "conceptId": "PAT-hereditary-spherocytosis"
+    },
+    {
+      "concept": "Peripheral neuropathy pathology",
+      "conceptId": "PAT-wallerian"
+    },
+    {
+      "concept": "Central chromatolysis",
+      "conceptId": "PAT-wallerian"
+    },
+    {
+      "concept": "Primary CNS lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Intravascular large B-cell lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Primary cutaneous DLBCL (leg type)",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "T-cell/histiocyte-rich LBCL",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Fibrin-associated large B-cell lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Plasmablastic lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Splenic B-cell lymphoma/leukaemia",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Hepatosplenic T-cell lymphoma",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Enteropathy-associated T-cell lymphoma",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Lymphomatoid papulosis",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Panniculitis-like T-cell lymphoma",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Indolent GI T-cell proliferation",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Breast implant-associated ALCL",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "T-cell prolymphocytic leukaemia",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "NK-cell LGL leukaemia",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Acute megakaryoblastic leukaemia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Acute erythroid leukaemia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Blastic plasmacytoid DC neoplasm",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Inv(16) AML (CBFB::MYH11)",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Therapy-related myeloid neoplasia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "T/myeloid mixed phenotype leukaemia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Haematogones",
+      "conceptId": "PAT-all"
+    },
+    {
+      "concept": "Early T-cell precursor ALL",
+      "conceptId": "PAT-all"
+    },
+    {
+      "concept": "Chronic neutrophilic leukaemia",
+      "conceptId": "PAT-myelofibrosis"
+    },
+    {
+      "concept": "Hypereosinophilic syndrome (FIP1L1)",
+      "conceptId": "PAT-myelofibrosis"
+    },
+    {
+      "concept": "WHIM syndrome (myelokathexis)",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "X-linked lymphoproliferative disease",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "DOCK8 deficiency",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "STAT3 hyper-IgE syndrome",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "IL-10 receptor deficiency",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "Autoimmune lymphoproliferative syndrome",
+      "conceptId": "PAT-was"
+    },
+    {
+      "concept": "Medullary sponge kidney",
+      "conceptId": "PAT-hereditary-kidney"
+    },
+    {
+      "concept": "Melanocytic naevi",
+      "conceptId": "PAT-melanoma"
+    },
+    {
+      "concept": "Seborrhoeic keratosis (SK)",
+      "conceptId": "PAT-bcc"
+    },
+    {
+      "concept": "Solar elastosis (photoaging)",
+      "conceptId": "PAT-bcc"
+    },
+    {
+      "concept": "Cutaneous neuroendocrine tumours",
+      "conceptId": "PAT-bcc"
+    },
+    {
+      "concept": "Benign epidermal lesions",
+      "conceptId": "PAT-bcc"
+    },
+    {
+      "concept": "Low-grade adenosquamous carcinoma",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Mammary acinic cell carcinoma",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Tall-cell carcinoma (breast)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Encapsulated papillary carcinoma (EPC)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Solid papillary carcinoma (breast)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Apocrine carcinoma (breast)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Tubular carcinoma (breast)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Neuroendocrine carcinoma (breast)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Lobular neoplasia (LCIS)",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Fibromatosis-like metaplastic carcinoma",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Benign breast lesions",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Fibroadenoma (breast)",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Fibrocystic change (breast)",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Intraductal papilloma (breast)",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Collagenous spherulosis",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Mucocele-like lesion (breast)",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Juvenile papillomatosis (breast)",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Mammary hamartoma",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "Ductal adenocarcinoma of prostate",
+      "conceptId": "PAT-prostate-ca"
+    },
+    {
+      "concept": "Basal cell carcinoma of prostate",
+      "conceptId": "PAT-prostate-ca"
+    },
+    {
+      "concept": "Proliferative inflammatory atrophy (PIA)",
+      "conceptId": "PAT-prostate-ca"
+    },
+    {
+      "concept": "Gastric mucosal pathology",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Gastritis (chronic, active)",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Autoimmune gastritis",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Gastric antral vascular ectasia (GAVE)",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Reactive gastropathy",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Gastric hyperplastic polyp",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Pyloric gland adenoma",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Inflammatory fibroid polyp",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Plexiform fibromyxoma",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Gastric xanthoma",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Russell body gastritis",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Iron pill gastric injury",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Chronic peptic ulcer",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Fundic gland-type gastric carcinoma",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Rare pulmonary tumours",
+      "conceptId": "PAT-lung-carcinoma"
+    },
+    {
+      "concept": "Salivary gland tumours",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Salivary gland non-neoplastic",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Acinic cell carcinoma (salivary)",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Hyalinising clear cell carcinoma",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Canalicular adenoma",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Nodular oncocytic hyperplasia",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Sclerosing polycystic adenoma",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Salivary intraductal carcinoma",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Salivary carcinosarcoma",
+      "conceptId": "PAT-warthin"
+    },
+    {
+      "concept": "Polymorphous adenocarcinoma",
+      "conceptId": "PAT-warthin"
+    }
+  ],
+  "wrongSubject": []
+}

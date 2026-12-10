@@ -1,0 +1,1924 @@
+{
+  "subject": "Anatomy",
+  "concepts": [
+    {
+      "conceptId": "ANA-upper-limb-joints",
+      "title": "Upper limb joints (SC, elbow, wrist)",
+      "aliases": [
+        "elbow joint",
+        "sternoclavicular",
+        "tfcc",
+        "wrist joint",
+        "druj"
+      ],
+      "mergedFrom": [
+        "Elbow joint",
+        "Sternoclavicular joint",
+        "Elbow arterial anastomosis",
+        "Dorsal wrist extensor compartments",
+        "Annular ligament of radius",
+        "Coracoclavicular ligament",
+        "Triangular fibrocartilage complex (TFCC)",
+        "Distal radioulnar joint (DRUJ)",
+        "Forearm interosseous membrane",
+        "Flexor carpi radialis (FCR)",
+        "Oblique cord (forearm)",
+        "Pisiform bone",
+        "Wrist (radiocarpal) joint",
+        "Intercarpal interosseous ligaments",
+        "Midcarpal joint",
+        "Distal radioulnar joint"
+      ]
+    },
+    {
+      "conceptId": "ANA-breast-anatomy",
+      "title": "Breast anatomy and histology",
+      "aliases": [
+        "breast",
+        "cooper ligaments",
+        "mammary gland",
+        "retromammary"
+      ],
+      "mergedFrom": [
+        "Breast anatomy",
+        "Breast suspensory ligaments (Cooper)",
+        "Breast histology (lactation)",
+        "Mammary gland histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-vertebral-column-ligaments",
+      "title": "Vertebral column and craniocervical",
+      "aliases": [
+        "atlas",
+        "dens",
+        "vertebral artery",
+        "ligamentum flavum",
+        "sacral hiatus"
+      ],
+      "mergedFrom": [
+        "Vertebral artery",
+        "Transverse ligament of atlas",
+        "Facet joint orientation",
+        "Ligamentum flavum",
+        "Atlas (C1) ring structure",
+        "Dens (odontoid process)",
+        "Vertebral artery course",
+        "Vertebra prominens (C7)",
+        "Uncovertebral joints (Luschka)",
+        "Nuchal ligament",
+        "Spinal ligaments (ALL, PLL, flavum)",
+        "Intervertebral disc (annulus fibrosus)",
+        "Atlanto-occipital joint",
+        "Sacral hiatus",
+        "Spinal ligaments",
+        "Alar ligaments",
+        "Tectorial membrane",
+        "Apical ligament of the dens"
+      ]
+    },
+    {
+      "conceptId": "ANA-palate-pharynx",
+      "title": "Soft palate, pharynx and tonsils",
+      "aliases": [
+        "soft palate",
+        "pharyngeal constrictors",
+        "waldeyer ring",
+        "nasopharynx"
+      ],
+      "mergedFrom": [
+        "Soft palate muscles",
+        "Tonsillar fossa and pillars",
+        "Tonsils (Waldeyer ring)",
+        "Pharyngeal constrictors",
+        "Pharyngeal raphe",
+        "Nasopharynx"
+      ]
+    },
+    {
+      "conceptId": "ANA-pterygopalatine-fossa",
+      "title": "Pterygopalatine fossa (PPF)",
+      "aliases": [
+        "pterygopalatine fossa",
+        "ppf",
+        "maxillary artery"
+      ],
+      "mergedFrom": [
+        "Pterygopalatine fossa (PPF)",
+        "Pterygopalatine fossa"
+      ]
+    },
+    {
+      "conceptId": "ANA-facial-nerve-anatomy",
+      "title": "Facial nerve course and branches",
+      "aliases": [
+        "facial nerve",
+        "chorda tympani",
+        "buccinator",
+        "cn vii"
+      ],
+      "mergedFrom": [
+        "Facial nerve branches",
+        "Chorda tympani",
+        "Buccinator muscle",
+        "Facial nerve extratemporal branches",
+        "Facial nerve course"
+      ]
+    },
+    {
+      "conceptId": "ANA-cerebral-circulation",
+      "title": "Cerebral and cerebellar vasculature",
+      "aliases": [
+        "circle of willis",
+        "basilar artery",
+        "aica",
+        "lenticulostriate"
+      ],
+      "mergedFrom": [
+        "Cerebellar arteries",
+        "Basilar artery",
+        "Lenticulostriate arteries",
+        "Circle of Willis",
+        "Anterior cerebral artery branches",
+        "Anterior choroidal artery"
+      ]
+    },
+    {
+      "conceptId": "ANA-basal-ganglia-motor-tracts",
+      "title": "Basal ganglia, internal capsule, tracts",
+      "aliases": [
+        "internal capsule",
+        "basal ganglia",
+        "corticospinal",
+        "corpus callosum",
+        "insula"
+      ],
+      "mergedFrom": [
+        "Internal capsule",
+        "Corticospinal tract",
+        "Anterior commissure",
+        "Cortical sensory map (homunculus)",
+        "Broca's area",
+        "Periaqueductal gray (PAG)",
+        "Substantia nigra",
+        "Striatum (caudate and putamen)",
+        "Corpus callosum",
+        "Claustrum",
+        "Insula",
+        "Uncinate fasciculus",
+        "Inferior longitudinal fasciculus",
+        "Caudate nucleus",
+        "Heschl gyrus",
+        "Cuneus",
+        "Inferior parietal lobule",
+        "Subthalamic nucleus",
+        "Globus pallidus and laminae",
+        "Midbrain tectum and tegmentum",
+        "Colliculi and brachia",
+        "Rubrospinal tract"
+      ]
+    },
+    {
+      "conceptId": "ANA-oesophagus-stomach",
+      "title": "Oesophagus and stomach anatomy",
+      "aliases": [
+        "oesophagus",
+        "stomach",
+        "vagal trunks",
+        "gastric arteries",
+        "pylorus"
+      ],
+      "mergedFrom": [
+        "Oesophagus wall and vascular supply",
+        "Vagal trunks (anterior, posterior)",
+        "Oesophageal-gastric junction histology",
+        "Gastric fundic glands",
+        "Gastric arteries (lesser curvature)",
+        "Pyloric sphincter",
+        "Oesophagus histology",
+        "Stomach histology",
+        "Oesophagus: relations and narrowings",
+        "Gastric arteries"
+      ]
+    },
+    {
+      "conceptId": "ANA-duodenum-pancreas",
+      "title": "Duodenum and pancreas anatomy",
+      "aliases": [
+        "duodenum",
+        "pancreas",
+        "ampulla of vater",
+        "gastroduodenal artery"
+      ],
+      "mergedFrom": [
+        "Pancreas: parts and relations",
+        "Duodenum",
+        "Duodenum (parts and course)",
+        "Ampulla of Vater",
+        "Pancreatic ductal system",
+        "Gastroduodenal artery",
+        "Suspensory muscle of duodenum",
+        "Duodenal papillae"
+      ]
+    },
+    {
+      "conceptId": "ANA-spleen-lymphoid-histology",
+      "title": "Spleen and lymph node histology",
+      "aliases": [
+        "spleen",
+        "lymph node",
+        "white pulp",
+        "red pulp",
+        "hev"
+      ],
+      "mergedFrom": [
+        "Spleen",
+        "Lymph node compartments",
+        "Lymph node histology",
+        "Spleen: white pulp",
+        "Spleen: red pulp circulation",
+        "Splenic artery",
+        "Spleen histology (red pulp)",
+        "Lymphatic capillary histology",
+        "Plasma cell histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-kidney-adrenal-anatomy",
+      "title": "Kidney and adrenal anatomy",
+      "aliases": [
+        "renal artery",
+        "renal cortex",
+        "jga",
+        "adrenal cortex",
+        "renal fascia"
+      ],
+      "mergedFrom": [
+        "Renal tubule histology",
+        "Renal pyramids and calyces",
+        "Renal arteries",
+        "Juxtaglomerular apparatus",
+        "Adrenal cortex zones",
+        "Renal hilum",
+        "Suprarenal (adrenal) veins",
+        "Suprarenal arteries",
+        "Renal rib relations (posterior)",
+        "Renal arterial branches",
+        "Renal corpuscle (glomerulus)",
+        "Renal fascia and perirenal fat",
+        "Adrenal gland histology",
+        "Renal hilum and sinus",
+        "Kidney cortex histology",
+        "Renal lymphatic drainage"
+      ]
+    },
+    {
+      "conceptId": "ANA-female-reproductive-anatomy",
+      "title": "Female reproductive anatomy",
+      "aliases": [
+        "uterus",
+        "ovary",
+        "broad ligament",
+        "endometrium",
+        "uterine tube"
+      ],
+      "mergedFrom": [
+        "Uterine lymphatic drainage",
+        "Uterine version and flexion",
+        "Cardinal ligament",
+        "Suspensory ligament of ovary",
+        "Ovarian follicle (antral)",
+        "Corpus luteum",
+        "Endometrium layers",
+        "Cervix histology",
+        "Uterine tube segments",
+        "Broad ligament",
+        "Ovarian ligaments",
+        "Uterine tube",
+        "Ovarian follicle stages",
+        "Uterine supporting ligaments",
+        "Vaginal fornices",
+        "Ovarian veins",
+        "Cervical canal (os)"
+      ]
+    },
+    {
+      "conceptId": "ANA-male-reproductive-histology",
+      "title": "Testis and male reproductive histology",
+      "aliases": [
+        "blood-testis barrier",
+        "leydig cells",
+        "epididymis",
+        "testicular lymph"
+      ],
+      "mergedFrom": [
+        "Testicular and scrotal lymphatics",
+        "Efferent ductules vs epididymis",
+        "Blood-testis barrier",
+        "Testis histology (Leydig cells)"
+      ]
+    },
+    {
+      "conceptId": "ANA-pituitary-thyroid-histology",
+      "title": "Endocrine gland histology",
+      "aliases": [
+        "pituitary histology",
+        "thyroid histology",
+        "parathyroid",
+        "pars tuberalis"
+      ],
+      "mergedFrom": [
+        "Pituitary gland histology",
+        "Thyroid gland histology",
+        "Hypothalamo-hypophyseal tract",
+        "Parathyroid gland histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-vascular-histology",
+      "title": "Blood vessel and capillary histology",
+      "aliases": [
+        "arteriole",
+        "capillary types",
+        "vascular histology",
+        "lymphatic vessel"
+      ],
+      "mergedFrom": [
+        "Blood vessel histology",
+        "Capillary types",
+        "Capillary histology",
+        "Lymphatic vessel histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-liver-biliary-histology",
+      "title": "Liver and gallbladder histology",
+      "aliases": [
+        "hepatic lobule",
+        "portal triad",
+        "gallbladder histology"
+      ],
+      "mergedFrom": [
+        "Hepatic lobule and portal triad",
+        "Gallbladder wall histology",
+        "Gallbladder histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-skin-appendages-histology",
+      "title": "Skin, hair, nail and sweat histology",
+      "aliases": [
+        "hair follicle",
+        "sweat gland",
+        "epidermis",
+        "pacinian",
+        "nail unit"
+      ],
+      "mergedFrom": [
+        "Hair follicle histology",
+        "Sweat gland histology",
+        "Hair follicle",
+        "Epidermal layers histology",
+        "Cutaneous mechanoreceptors",
+        "Nail unit histology",
+        "Dermal-epidermal junction",
+        "Eccrine sweat gland",
+        "Thick skin (palmar and plantar)",
+        "Melanocytes and melanosome transfer",
+        "Epidermal layers",
+        "Papillary and reticular dermis",
+        "Pacinian corpuscle",
+        "Sebaceous gland",
+        "Nail matrix",
+        "Hair shaft",
+        "Langerhans cell"
+      ]
+    },
+    {
+      "conceptId": "ANA-oral-dental-histology",
+      "title": "Oral cavity, tongue and tooth histology",
+      "aliases": [
+        "tongue histology",
+        "lingual papillae",
+        "ameloblasts",
+        "periodontal",
+        "tooth"
+      ],
+      "mergedFrom": [
+        "Tongue histology",
+        "Dental papilla",
+        "Ameloblasts",
+        "Rests of Malassez",
+        "Periodontal ligament",
+        "Cementum",
+        "Enamel knot",
+        "Vestibular lamina",
+        "Oral mucosa types",
+        "Lingual papillae",
+        "Tooth histology"
+      ]
+    },
+    {
+      "conceptId": "ANA-bone-ossification-histology",
+      "title": "Bone histology and ossification",
+      "aliases": [
+        "endochondral",
+        "haversian",
+        "osteoclast",
+        "growth plate",
+        "sharpey fibres"
+      ],
+      "mergedFrom": [
+        "Endochondral ossification",
+        "Epiphyseal growth plate",
+        "Intramembranous ossification",
+        "Haversian and Volkmann canals",
+        "Canaliculi",
+        "Periosteum and endosteum",
+        "Osteoid",
+        "Howship lacuna",
+        "Osteoclast",
+        "Woven bone",
+        "Osteon (Haversian system)",
+        "Sharpey fibres",
+        "Bone matrix: collagen and mineral",
+        "Osteocyte",
+        "Growth plate (physis)"
+      ]
+    },
+    {
+      "conceptId": "ANA-general-histology-tissues",
+      "title": "Epithelium, connective and muscle tissue",
+      "aliases": [
+        "cell junctions",
+        "cilia",
+        "microvilli",
+        "collagen iii",
+        "skeletal triad"
+      ],
+      "mergedFrom": [
+        "Epithelial cell junctions",
+        "Mucous connective tissue",
+        "Skeletal muscle triad (T-tubule, SR)",
+        "White vs brown adipose tissue",
+        "Satellite cells",
+        "Cilia and axoneme",
+        "Microvilli and terminal web",
+        "Reticular fibres (collagen III)",
+        "Dense regular connective tissue",
+        "Elastic fibres (elastin, fibrillin)",
+        "Fibroblast",
+        "Mast cell",
+        "Mesothelium",
+        "Neuromuscular junction",
+        "Muscle connective tissue coverings",
+        "Smooth muscle histology",
+        "Myotendinous junction",
+        "Skeletal muscle fibre types"
+      ]
+    },
+    {
+      "conceptId": "ANA-early-embryology-placenta",
+      "title": "Early embryology and placentation",
+      "aliases": [
+        "chorionic villi",
+        "gastrulation",
+        "somites",
+        "trophoblast",
+        "decidua"
+      ],
+      "mergedFrom": [
+        "Chorionic villus development",
+        "Placental villi and intervillous space",
+        "Gastrulation and germ layers",
+        "Somite derivatives and sclerotome",
+        "Peritoneum and coelomic lining",
+        "Placenta: fetal and maternal parts",
+        "Decidua layers",
+        "Trophoblast layers",
+        "Extraembryonic coelom",
+        "Umbilical cord development",
+        "Syncytiotrophoblast",
+        "Intervillous space",
+        "Amniotic cavity and amnion",
+        "Chorionic and basal plates",
+        "Hofbauer cell",
+        "Bilaminar embryonic disc",
+        "Somite derivatives",
+        "Vertebral resegmentation",
+        "Myotomes (epaxial and hypaxial)",
+        "Sternal bars",
+        "Triradiate cartilage"
+      ]
+    },
+    {
+      "conceptId": "ANA-limb-lung-special-senses-dev",
+      "title": "Limb, lung and special senses embryology",
+      "aliases": [
+        "limb bud",
+        "aer",
+        "zpa",
+        "otic vesicle",
+        "optic cup",
+        "lung development"
+      ],
+      "mergedFrom": [
+        "Nasolacrimal duct",
+        "Limb bud patterning (AER, ZPA)",
+        "Otic vesicle (otocyst)",
+        "Hyaloid artery",
+        "Optic cup",
+        "Lung development",
+        "Limb rotation (upper vs lower)",
+        "Digit separation (apoptosis)",
+        "Lung development stages",
+        "Corneal development",
+        "Lens placode and induction",
+        "Lens vesicle"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Quadrangular space",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Suprascapular notch",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Triangular space of shoulder",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Teres major muscle",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Biceps brachii long head",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Dorsal scapular nerve",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Scapular upward rotation",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Subacromial bursa",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Scapulothoracic articulation",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Rotator interval",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Coracoacromial arch",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Shoulder joint ligaments (IGHL)",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Glenoid labrum",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Deltoid muscle",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Humerus: anatomical neck",
+      "conceptId": "ANA-rotator-cuff"
+    },
+    {
+      "concept": "Serratus anterior",
+      "conceptId": "ANA-long-thoracic-nerve-injury"
+    },
+    {
+      "concept": "Axilla: apex and boundaries",
+      "conceptId": "ANA-axillary-artery-injury"
+    },
+    {
+      "concept": "Posterior circumflex humeral artery",
+      "conceptId": "ANA-axillary-artery-injury"
+    },
+    {
+      "concept": "Subscapular artery",
+      "conceptId": "ANA-axillary-artery-injury"
+    },
+    {
+      "concept": "Axilla: walls and musculature",
+      "conceptId": "ANA-axillary-artery-injury"
+    },
+    {
+      "concept": "Epitrochlear lymph nodes",
+      "conceptId": "ANA-axillary-lymph-node-levels"
+    },
+    {
+      "concept": "Parasternal lymph nodes",
+      "conceptId": "ANA-axillary-lymph-node-levels"
+    },
+    {
+      "concept": "Rotter nodes",
+      "conceptId": "ANA-axillary-lymph-node-levels"
+    },
+    {
+      "concept": "Intercostobrachial nerve",
+      "conceptId": "ANA-brachial-plexus-branches"
+    },
+    {
+      "concept": "Posterior antebrachial cutaneous nerve",
+      "conceptId": "ANA-brachial-plexus-branches"
+    },
+    {
+      "concept": "Brachialis",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Coracoid process muscles",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Triceps brachii",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Brachial artery bifurcation",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Cephalic and basilic veins",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Common flexor origin",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Biceps brachii",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Brachialis muscle",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Pronator teres muscle",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Anconeus muscle",
+      "conceptId": "ANA-cubital-fossa"
+    },
+    {
+      "concept": "Anterior interosseous nerve",
+      "conceptId": "ANA-median-nerve-injury"
+    },
+    {
+      "concept": "Carpal tunnel",
+      "conceptId": "ANA-median-nerve-injury"
+    },
+    {
+      "concept": "Flexor retinaculum",
+      "conceptId": "ANA-median-nerve-injury"
+    },
+    {
+      "concept": "Pronator quadratus (PQ)",
+      "conceptId": "ANA-median-nerve-injury"
+    },
+    {
+      "concept": "Posterior interosseous nerve",
+      "conceptId": "ANA-radial-nerve-injury"
+    },
+    {
+      "concept": "Superficial radial nerve",
+      "conceptId": "ANA-radial-nerve-injury"
+    },
+    {
+      "concept": "Guyon canal",
+      "conceptId": "ANA-ulnar-nerve-injury"
+    },
+    {
+      "concept": "Scaphoid blood supply",
+      "conceptId": "ANA-thumb-snuffbox-and-cmc-joint"
+    },
+    {
+      "concept": "Thumb MCP collateral ligaments",
+      "conceptId": "ANA-thumb-snuffbox-and-cmc-joint"
+    },
+    {
+      "concept": "Carpometacarpal joints",
+      "conceptId": "ANA-thumb-snuffbox-and-cmc-joint"
+    },
+    {
+      "concept": "Flexor pollicis longus",
+      "conceptId": "ANA-thumb-snuffbox-and-cmc-joint"
+    },
+    {
+      "concept": "Extensor mechanism of the finger",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Flexor tendons of the fingers",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Volar plate of PIP joint",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Flexor digitorum profundus",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Finger extensor apparatus",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Finger flexor sheath pulleys (A1-A5)",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Sagittal bands",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Flexor digitorum profundus (FDP)",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Flexor tendon sheaths",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Finger collateral ligaments",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Digital nerves (hand)",
+      "conceptId": "ANA-hand-intrinsic-muscles"
+    },
+    {
+      "concept": "Dorsal carpal arch",
+      "conceptId": "ANA-palm-arches-and-fascial-spaces"
+    },
+    {
+      "concept": "Hip bursae",
+      "conceptId": "ANA-hip-joint-ligaments"
+    },
+    {
+      "concept": "Femoral head blood supply",
+      "conceptId": "ANA-hip-joint-ligaments"
+    },
+    {
+      "concept": "Iliopsoas and lesser trochanter",
+      "conceptId": "ANA-hip-joint-ligaments"
+    },
+    {
+      "concept": "Femoral version",
+      "conceptId": "ANA-hip-joint-ligaments"
+    },
+    {
+      "concept": "Deep gluteal (lateral rotator) muscles",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Gluteus maximus",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Greater sciatic foramen contents",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Obturator externus",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Gluteus medius and minimus",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Posterior femoral cutaneous nerve",
+      "conceptId": "ANA-trendelenburg-sign"
+    },
+    {
+      "concept": "Profunda femoris artery",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Midinguinal point",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Lateral circumflex femoral artery (LCFA)",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Pectineus muscle",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Cruciate anastomosis (thigh)",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Rectus femoris",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Femoral nerve",
+      "conceptId": "ANA-femoral-triangle"
+    },
+    {
+      "concept": "Adductor hiatus",
+      "conceptId": "ANA-adductor-canal-and-obturator-nerve"
+    },
+    {
+      "concept": "Adductor magnus",
+      "conceptId": "ANA-adductor-canal-and-obturator-nerve"
+    },
+    {
+      "concept": "Thigh adductor muscles",
+      "conceptId": "ANA-adductor-canal-and-obturator-nerve"
+    },
+    {
+      "concept": "Anterior cruciate ligament (ACL)",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Patella and extensor mechanism",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Genicular arterial network",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Meniscofemoral ligaments",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Proximal tibiofibular joint",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Iliotibial tract",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Patella",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Biceps femoris",
+      "conceptId": "ANA-knee-joint"
+    },
+    {
+      "concept": "Calcaneal (Achilles) tendon",
+      "conceptId": "ANA-popliteal-fossa"
+    },
+    {
+      "concept": "Gastrocnemius muscle",
+      "conceptId": "ANA-popliteal-fossa"
+    },
+    {
+      "concept": "Interosseous membrane of leg",
+      "conceptId": "ANA-popliteal-fossa"
+    },
+    {
+      "concept": "Calf perforating veins",
+      "conceptId": "ANA-popliteal-fossa"
+    },
+    {
+      "concept": "Sural nerve",
+      "conceptId": "ANA-sciatic-nerve-and-branches"
+    },
+    {
+      "concept": "Deep fibular nerve",
+      "conceptId": "ANA-sciatic-nerve-and-branches"
+    },
+    {
+      "concept": "Ankle joint ligaments",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Spring (calcaneonavicular) ligament",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Tarsal tunnel",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Lateral ankle ligaments",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Talocrural (ankle) joint",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Chopart (midtarsal) joint",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Lisfranc (tarsometatarsal) joint",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Fibular artery branches (ankle)",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Bifurcate ligament",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Extensor retinacula (ankle)",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Plantar ligaments of the foot",
+      "conceptId": "ANA-subtalar-joint"
+    },
+    {
+      "concept": "Fibularis longus tendon",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Tibialis anterior and posterior",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Flexor hallucis longus",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Hallux sesamoids",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Tibialis anterior insertion",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Fibularis (peroneal) tendons",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Tibialis posterior tendon (PTT)",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Extensor digitorum brevis (EDB)",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Tibialis posterior",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Fibular (peroneal) tendons",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Extensor hallucis longus and brevis",
+      "conceptId": "ANA-layers-of-the-sole"
+    },
+    {
+      "concept": "Internal thoracic wall muscles",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Ribs: true, false and floating",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Costovertebral joints (rib head)",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Internal thoracic artery",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Typical rib articulations",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Supreme intercostal artery",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Rib movements in respiration",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Intercostal muscles and membranes",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Suprapleural membrane",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Costal facets of thoracic vertebrae",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Anterior intercostal arteries",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Pericardiacophrenic artery",
+      "conceptId": "ANA-pleura-and-intercostal-space"
+    },
+    {
+      "concept": "Pulmonary veins",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Pulmonary artery and bronchus relation",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Bronchial arteries",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Pulmonary fissures",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Bronchopulmonary lymph nodes",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Tracheobronchial lymph nodes",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Trachealis muscle",
+      "conceptId": "ANA-bronchopulmonary-segments"
+    },
+    {
+      "concept": "Azygos venous system",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Phrenic nerve",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Thoracic splanchnic nerves",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Sympathetic trunk and rami",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Brachiocephalic trunk",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Rami communicantes",
+      "conceptId": "ANA-mediastinum"
+    },
+    {
+      "concept": "Transverse mesocolon",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Greater omentum (gastrocolic ligament)",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Hepatoduodenal ligament",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Mesentery of small intestine",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Gastrosplenic ligament",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Paracolic gutters",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Infracolic compartments",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Hepatorenal recess",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Subphrenic spaces",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Gastrophrenic ligament",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Ventral mesentery (foregut)",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Paraduodenal fold",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Ileocecal fold",
+      "conceptId": "ANA-lesser-sac-omental-bursa"
+    },
+    {
+      "concept": "Gallbladder",
+      "conceptId": "ANA-calots-triangle"
+    },
+    {
+      "concept": "Cystic duct",
+      "conceptId": "ANA-calots-triangle"
+    },
+    {
+      "concept": "Liver ligaments",
+      "conceptId": "ANA-couinaud-segments"
+    },
+    {
+      "concept": "Hepatic veins",
+      "conceptId": "ANA-couinaud-segments"
+    },
+    {
+      "concept": "Ligamentum teres hepatis",
+      "conceptId": "ANA-couinaud-segments"
+    },
+    {
+      "concept": "Hepatic artery (common and proper)",
+      "conceptId": "ANA-couinaud-segments"
+    },
+    {
+      "concept": "Hepatic artery variants",
+      "conceptId": "ANA-couinaud-segments"
+    },
+    {
+      "concept": "Ascending and descending colon",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Marginal artery of colon",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Inferior mesenteric artery (IMA)",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Colonic taeniae and muscularis",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Appendix",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Ileocaecal valve",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Epiploic appendages",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Caecal arteries",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Colic flexures",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Vermiform appendix",
+      "conceptId": "ANA-colonic-watershed"
+    },
+    {
+      "concept": "Lumbar triangles (inferior, superior)",
+      "conceptId": "ANA-retroperitoneal-organs"
+    },
+    {
+      "concept": "Quadratus lumborum",
+      "conceptId": "ANA-retroperitoneal-organs"
+    },
+    {
+      "concept": "Inferior vena cava (IVC)",
+      "conceptId": "ANA-retroperitoneal-organs"
+    },
+    {
+      "concept": "Lumbar plexus branches",
+      "conceptId": "ANA-retroperitoneal-organs"
+    },
+    {
+      "concept": "Thoracoabdominal nerves",
+      "conceptId": "ANA-rectus-sheath"
+    },
+    {
+      "concept": "Pelvic diameters (obstetric)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "External urethral sphincter",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Pouch of Douglas (rectouterine)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Vestibular glands (Bartholin)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Retropubic space (Retzius)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Rectoprostatic fascia (Denonvilliers)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Sacrospinous and sacrotuberous ligaments",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Pelvic brim (pelvic inlet)",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Rectum: peritoneal coverage",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Anal sphincters",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Pelvic splanchnic nerves",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Hypogastric nerves",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Bulbourethral glands",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Female urethra",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Male urethra",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Penile fasciae",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Penile veins",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Anal canal",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Pelvic peritoneal pouches",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Cavernous nerves",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Penile arteries",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Prostatic urethra",
+      "conceptId": "ANA-pelvic-floor-and-perineum"
+    },
+    {
+      "concept": "Uterine artery",
+      "conceptId": "ANA-internal-iliac-artery"
+    },
+    {
+      "concept": "Vesical arteries",
+      "conceptId": "ANA-internal-iliac-artery"
+    },
+    {
+      "concept": "Ductus deferens",
+      "conceptId": "ANA-ureter-in-pelvic-surgery"
+    },
+    {
+      "concept": "Urinary bladder trigone",
+      "conceptId": "ANA-ureter-in-pelvic-surgery"
+    },
+    {
+      "concept": "Ureterovesical junction",
+      "conceptId": "ANA-ureter-in-pelvic-surgery"
+    },
+    {
+      "concept": "Ureter: course and crossings",
+      "conceptId": "ANA-ureter-in-pelvic-surgery"
+    },
+    {
+      "concept": "Seminal vesicles",
+      "conceptId": "ANA-prostate-zones-mcneal"
+    },
+    {
+      "concept": "Seminal colliculus (verumontanum)",
+      "conceptId": "ANA-prostate-zones-mcneal"
+    },
+    {
+      "concept": "Prostate histology",
+      "conceptId": "ANA-prostate-zones-mcneal"
+    },
+    {
+      "concept": "Deep cervical fascia",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Cervical sympathetic trunk",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Emissary veins",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Scalp layers (SCALP)",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Great auricular nerve",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "External jugular vein",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Platysma and cervical fascia",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Deep cervical fascia layers",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Posterior triangle of neck",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Carotid triangle of neck",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Jugulodigastric node",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Jugulo-omohyoid node",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Sternocleidomastoid (SCM)",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Lesser occipital nerve",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Parapharyngeal space",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Prelaryngeal node (Delphian)",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Deep facial vein",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Scalp nerve supply",
+      "conceptId": "ANA-danger-spaces-and-triangles-of-head"
+    },
+    {
+      "concept": "Retromandibular vein",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Facial artery",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "External carotid artery",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Carotid sinus and carotid body",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Lingual artery",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Carotid bifurcation",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Posterior auricular artery",
+      "conceptId": "ANA-carotid-sheath"
+    },
+    {
+      "concept": "Thyroid suspensory ligament (Berry)",
+      "conceptId": "ANA-thyroid-isthmus"
+    },
+    {
+      "concept": "Inferior thyroid artery",
+      "conceptId": "ANA-thyroid-isthmus"
+    },
+    {
+      "concept": "Thyroid veins",
+      "conceptId": "ANA-thyroid-isthmus"
+    },
+    {
+      "concept": "Digastric muscle",
+      "conceptId": "ANA-infrahyoid-muscles"
+    },
+    {
+      "concept": "Inferior alveolar nerve",
+      "conceptId": "ANA-muscles-of-mastication"
+    },
+    {
+      "concept": "Mandibular nerve (V3)",
+      "conceptId": "ANA-muscles-of-mastication"
+    },
+    {
+      "concept": "Temporomandibular joint (TMJ)",
+      "conceptId": "ANA-muscles-of-mastication"
+    },
+    {
+      "concept": "Lingual nerve",
+      "conceptId": "ANA-muscles-of-mastication"
+    },
+    {
+      "concept": "Sphenoid sinus",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Superior alveolar nerves",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Maxillary sinus drainage",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Olfactory epithelium",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Descending palatine artery",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Ethmoidal air cells",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Frontal recess",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Hiatus semilunaris",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Inferior nasal concha",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Nasal septum",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Anterior ethmoidal nerve",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Nasopalatine nerve",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Greater palatine foramen",
+      "conceptId": "ANA-kiesselbach-plexus"
+    },
+    {
+      "concept": "Nucleus ambiguus",
+      "conceptId": "ANA-glossopharyngeal-nerve"
+    },
+    {
+      "concept": "Stylopharyngeus muscle",
+      "conceptId": "ANA-glossopharyngeal-nerve"
+    },
+    {
+      "concept": "Solitary nucleus (NTS)",
+      "conceptId": "ANA-glossopharyngeal-nerve"
+    },
+    {
+      "concept": "Vocal fold histology",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Thyrohyoid membrane",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Laryngeal membranes and ligaments",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Arytenoid cartilage",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Intrinsic laryngeal muscles",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Laryngeal ventricle",
+      "conceptId": "ANA-posterior-cricoarytenoid"
+    },
+    {
+      "concept": "Semicircular canals",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Pharyngotympanic tube",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "External acoustic meatus",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Cochlea",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Cochlear spiral ganglion",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Cochlear duct",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Endolymphatic duct and sac",
+      "conceptId": "ANA-tympanic-membrane-and-middle-ear"
+    },
+    {
+      "concept": "Optic canal",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Pterion",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Dural venous sinuses",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Great cerebral vein",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Basal cisterns",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Basal cisterns of the brain",
+      "conceptId": "ANA-meninges-and-skull-base"
+    },
+    {
+      "concept": "Rhomboid fossa (4th ventricle)",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Fourth ventricle apertures",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Choroid plexus (blood-CSF barrier)",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Calcar avis",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Lateral ventricles",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Fourth ventricle roof (velums)",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Ependymal cells",
+      "conceptId": "ANA-csf-pathways"
+    },
+    {
+      "concept": "Optic chiasm",
+      "conceptId": "ANA-thalamus-and-optic-radiation"
+    },
+    {
+      "concept": "Auditory pathway",
+      "conceptId": "ANA-thalamus-and-optic-radiation"
+    },
+    {
+      "concept": "Thalamic reticular nucleus",
+      "conceptId": "ANA-thalamus-and-optic-radiation"
+    },
+    {
+      "concept": "Zona incerta",
+      "conceptId": "ANA-thalamus-and-optic-radiation"
+    },
+    {
+      "concept": "Stria terminalis",
+      "conceptId": "ANA-papez-circuit"
+    },
+    {
+      "concept": "Habenular commissure",
+      "conceptId": "ANA-papez-circuit"
+    },
+    {
+      "concept": "Hippocampal trisynaptic circuit",
+      "conceptId": "ANA-papez-circuit"
+    },
+    {
+      "concept": "Cingulum",
+      "conceptId": "ANA-papez-circuit"
+    },
+    {
+      "concept": "Habenular efferent pathways",
+      "conceptId": "ANA-papez-circuit"
+    },
+    {
+      "concept": "Dorsal nucleus of Clarke",
+      "conceptId": "ANA-cerebellum"
+    },
+    {
+      "concept": "Spinocerebellar tracts",
+      "conceptId": "ANA-cerebellum"
+    },
+    {
+      "concept": "Cuneocerebellar tract",
+      "conceptId": "ANA-cerebellum"
+    },
+    {
+      "concept": "Lumbar spinal nerve roots",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Spinal nerve rami",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Dorsal root ganglion",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Internal vertebral venous plexus",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Rexed laminae and dorsal horn",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Onuf nucleus",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Dermatomes",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Autonomic spinal outflow",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Tract of Lissauer",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Spinal nerve roots and exits",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Epidural space",
+      "conceptId": "ANA-spinal-cord-termination-and-supply"
+    },
+    {
+      "concept": "Jejunum vs ileum blood supply",
+      "conceptId": "ANA-small-intestine-histology"
+    },
+    {
+      "concept": "Enteric plexuses (Auerbach, Meissner)",
+      "conceptId": "ANA-small-intestine-histology"
+    },
+    {
+      "concept": "Peyer patches",
+      "conceptId": "ANA-small-intestine-histology"
+    },
+    {
+      "concept": "Large intestine histology",
+      "conceptId": "ANA-small-intestine-histology"
+    },
+    {
+      "concept": "Intestinal lymphatic drainage",
+      "conceptId": "ANA-small-intestine-histology"
+    },
+    {
+      "concept": "Airway wall histology",
+      "conceptId": "ANA-respiratory-bronchiole-histology"
+    },
+    {
+      "concept": "Oligodendrocyte",
+      "conceptId": "ANA-peripheral-nerve-layers"
+    },
+    {
+      "concept": "Remak bundle",
+      "conceptId": "ANA-peripheral-nerve-layers"
+    },
+    {
+      "concept": "Schmidt-Lanterman incisure",
+      "conceptId": "ANA-peripheral-nerve-layers"
+    },
+    {
+      "concept": "Synovial membrane",
+      "conceptId": "ANA-cartilage-types"
+    },
+    {
+      "concept": "Articular cartilage zones",
+      "conceptId": "ANA-cartilage-types"
+    },
+    {
+      "concept": "Tidemark",
+      "conceptId": "ANA-cartilage-types"
+    },
+    {
+      "concept": "Enthesis",
+      "conceptId": "ANA-cartilage-types"
+    },
+    {
+      "concept": "Facial prominences",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Pharyngeal arch arteries",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Thyroglossal duct",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Secondary palate (development)",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Auricle development",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Tongue development",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Laryngeal development",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Palate development",
+      "conceptId": "ANA-pharyngeal-arches-and-pouches"
+    },
+    {
+      "concept": "Pancreas: dorsal and ventral buds",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Liver development (hepatic bud)",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Tracheoesophageal septum",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Physiological umbilical herniation",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Primitive gut tube",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Anal canal development",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Pancreas development",
+      "conceptId": "ANA-midgut-rotation-and-derivatives"
+    },
+    {
+      "concept": "Metanephric kidney development",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Mullerian ducts and uterus",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Cloaca and urorectal septum",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Testicular descent and tunica vaginalis",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Female gubernaculum derivatives",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "External genitalia development",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Intermediate mesoderm",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Efferent ductules",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Testicular appendages",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Vaginal development",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Duplex ureter (complete duplication)",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Genital tubercle",
+      "conceptId": "ANA-urogenital-embryology"
+    },
+    {
+      "concept": "Pituitary gland development",
+      "conceptId": "ANA-brain-vesicles"
+    },
+    {
+      "concept": "Endocardial cushions",
+      "conceptId": "ANA-fetal-circulation-remnants"
+    }
+  ],
+  "wrongSubject": []
+}

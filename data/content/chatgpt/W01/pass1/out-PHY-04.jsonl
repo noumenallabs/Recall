@@ -1,0 +1,120 @@
+{"id":"W01-PY-616","subject":"Physiology","concept":"Interhemispheric inhibition (IHI)","isNew":true,"aliases":["ihi","callosal inhibition","transcallosal inhibition","ipsilateral silent period"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-618","subject":"Physiology","concept":"Split-belt locomotor adaptation","isNew":true,"aliases":["split-belt","split belt walking","locomotor aftereffect","sensorimotor adaptation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-619","subject":"Physiology","concept":"PHY-basal-ganglia","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-620","subject":"Physiology","concept":"Reward prediction error (RPE)","isNew":true,"aliases":["rpe","dopamine rpe","td error","prediction error"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-621","subject":"Physiology","concept":"PHY-swallowing-saliva","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-622","subject":"Physiology","concept":"PHY-gastric-acid","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-623","subject":"Physiology","concept":"PHY-pancreatic-duodenal","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-624","subject":"Physiology","concept":"PHY-pancreatic-duodenal","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-625","subject":"Physiology","concept":"PHY-pancreatic-duodenal","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-626","subject":"Physiology","concept":"PHY-bile-fat-digestion","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-627","subject":"Physiology","concept":"PHY-liver-blood-flow","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-628","subject":"Physiology","concept":"PHY-liver-blood-flow","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-629","subject":"Physiology","concept":"Kupffer cells","isNew":true,"aliases":["kupffer","kupffer cell","hepatic macrophage","liver macrophage"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-630","subject":"Physiology","concept":"PHY-enteric-reflexes","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-631","subject":"Physiology","concept":"Enterochromaffin cells","isNew":true,"aliases":["ec cells","piezo2","gut serotonin","serotonin release"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-632","subject":"Physiology","concept":"Intestinal mucus layers (MUC2)","isNew":true,"aliases":["muc2","colonic mucus","inner mucus layer","goblet cells"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-633","subject":"Physiology","concept":"Intestinal mucus layers (MUC2)","isNew":true,"aliases":["muc2","colonic mucus","inner mucus layer","goblet cells"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-634","subject":"Physiology","concept":"PHY-signalling","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-635","subject":"Physiology","concept":"PHY-intestinal-absorption","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-636","subject":"Physiology","concept":"PHY-tonicity-osmolality","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-637","subject":"Physiology","concept":"Breath hydrogen test","isNew":true,"aliases":["breath hydrogen","hydrogen breath test","lactose breath test","lactulose breath test"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-638","subject":"Physiology","concept":"PHY-small-bowel-motility","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-639","subject":"Physiology","concept":"PHY-renal-clearance","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-640","subject":"Physiology","concept":"PHY-renal-clearance","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-641","subject":"Physiology","concept":"PHY-regional-circulation","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-642","subject":"Physiology","concept":"PHY-cell-junctions","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-643","subject":"Physiology","concept":"PHY-renal-clearance","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-644","subject":"Physiology","concept":"PHY-thick-ascending-limb","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-645","subject":"Physiology","concept":"PHY-potassium-homeostasis","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-646","subject":"Physiology","concept":"PHY-renal-autoregulation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-647","subject":"Physiology","concept":"PHY-renal-autoregulation","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-648","subject":"Physiology","concept":"PHY-glomerular-filtration","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-649","subject":"Physiology","concept":"PHY-glomerular-filtration","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-650","subject":"Physiology","concept":"Thin ascending limb (ClC-K1)","isNew":true,"aliases":["thin ascending limb","clc-k1","clcnka","loop of henle thin limb"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-651","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-652","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-653","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-654","subject":"Physiology","concept":"PHY-renal-clearance","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-655","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-656","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-657","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-658","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-659","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-660","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-661","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-662","subject":"Physiology","concept":"Moment arm and joint torque","isNew":true,"aliases":["moment arm","joint torque","lever arm","torque"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-663","subject":"Physiology","concept":"PHY-motor-units","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-664","subject":"Physiology","concept":"PHY-electromyography","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-665","subject":"Physiology","concept":"PHY-motor-units","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-666","subject":"Physiology","concept":"PHY-electromyography","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-667","subject":"Physiology","concept":"Satellite cells (muscle stem cells)","isNew":true,"aliases":["satellite cells","muscle stem cells","myonuclei","pax7"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-668","subject":"Physiology","concept":"Viscoelasticity and stress relaxation","isNew":true,"aliases":["stress relaxation","viscoelastic","creep","viscoelasticity"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-669","subject":"Physiology","concept":"PHY-small-bowel-motility","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-670","subject":"Physiology","concept":"PHY-thermoregulation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-671","subject":"Physiology","concept":"PHY-local-flow-control","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-672","subject":"Physiology","concept":"PHY-local-flow-control","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-673","subject":"Physiology","concept":"PHY-local-flow-control","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-674","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-675","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-676","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-677","subject":"Physiology","concept":"PHY-electromyography","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-678","subject":"Physiology","concept":"PHY-membrane-transport","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-679","subject":"Physiology","concept":"Erythrocyte deformability","isNew":true,"aliases":["red cell deformability","rbc deformability","erythrocyte rheology","filterability"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-680","subject":"Physiology","concept":"Blood viscosity and rheology","isNew":true,"aliases":["blood viscosity","rouleaux","fahraeus-lindqvist","red cell aggregation"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-681","subject":"Physiology","concept":"Blood viscosity and rheology","isNew":true,"aliases":["blood viscosity","rouleaux","fahraeus-lindqvist","red cell aggregation"],"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-682","subject":"Physiology","concept":"Blood viscosity and rheology","isNew":true,"aliases":["blood viscosity","rouleaux","fahraeus-lindqvist","red cell aggregation"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-683","subject":"Physiology","concept":"Erythrocyte ageing and vesiculation","isNew":true,"aliases":["red cell aging","rbc ageing","eryptosis","microvesicles"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-684","subject":"Physiology","concept":"Band 3 (AE1) and membrane skeleton","isNew":true,"aliases":["band 3","ae1","anion exchanger 1","ankyrin"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-685","subject":"Physiology","concept":"PHY-co2-transport","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-686","subject":"Physiology","concept":"PHY-oxygen-hb-dissociation","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-687","subject":"Physiology","concept":"Band 3 (AE1) and membrane skeleton","isNew":true,"aliases":["band 3","ae1","anion exchanger 1","ankyrin"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-688","subject":"Physiology","concept":"Erythrocyte sedimentation rate (ESR)","isNew":true,"aliases":["esr","sedimentation rate","westergren","sed rate"],"kind":"recall","yield":"high","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-689","subject":"Physiology","concept":"von Willebrand factor (vWF)","isNew":true,"aliases":["vwf","willebrand factor","vwd","platelet adhesion"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-690","subject":"Physiology","concept":"Platelet integrin αIIbβ3 (GPIIb-IIIa)","isNew":true,"aliases":["gpiib-iiia","glycoprotein iib-iiia","glanzmann thrombasthenia","integrin beta3"],"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-691","subject":"Physiology","concept":"Platelet aggregation and ADP feedback","isNew":true,"aliases":["platelet aggregation","adp feedback","dense granules","platelet activation"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-692","subject":"Physiology","concept":"Coagulation screening tests","isNew":true,"aliases":["reptilase time","thrombin time","aptt","prothrombin time"],"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-693","subject":"Physiology","concept":"Fibrin clot structure and permeability","isNew":true,"aliases":["fibrin clot","clot permeability","fibrin network","darcy permeability"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-694","subject":"Physiology","concept":"Splenic blood reservoir","isNew":true,"aliases":["splenic reservoir","splenic sequestration","spleen red cells","hypersplenism"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-695","subject":"Physiology","concept":"Neutrophil reverse migration","isNew":true,"aliases":["reverse migration","neutrophil clearance","resolution of inflammation","neutrophil apoptosis"],"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-696","subject":"Physiology","concept":"Ageing neutrophil homing (CXCR4)","isNew":true,"aliases":["cxcr4","aged neutrophils","neutrophil ageing","marrow homing"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-697","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-698","subject":"Physiology","concept":"Reticulocyte haemoglobin (CHr)","isNew":true,"aliases":["chr","reticulocyte hb","ret-he","iron deficiency"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-699","subject":"Physiology","concept":"PHY-cardiac-output","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-700","subject":"Physiology","concept":"PHY-raas","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-701","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-702","subject":"Physiology","concept":"PHY-diving-hyperbaric","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-703","subject":"Physiology","concept":"Splenic blood reservoir","isNew":true,"aliases":["splenic reservoir","splenic sequestration","spleen red cells","hypersplenism"],"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-704","subject":"Physiology","concept":"PHY-alveolar-gas-equation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-705","subject":"Physiology","concept":"PHY-oxygen-content","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-706","subject":"Physiology","concept":"PHY-respiratory-control","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-707","subject":"Physiology","concept":"PHY-regional-circulation","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-708","subject":"Physiology","concept":"PHY-respiratory-control","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-709","subject":"Physiology","concept":"PHY-respiratory-control","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-710","subject":"Physiology","concept":"PHY-regional-circulation","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-711","subject":"Physiology","concept":"PHY-blood-pressure-resistance","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-712","subject":"Physiology","concept":"PHY-cardiac-output","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-713","subject":"Physiology","concept":"PHY-aerospace","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-714","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-715","subject":"Physiology","concept":"PHY-gas-diffusion","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-716","subject":"Physiology","concept":"PHY-oxygen-hb-dissociation","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-717","subject":"Physiology","concept":"PHY-sleep","isNew":false,"kind":"recall","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-718","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-719","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-720","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-721","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-722","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-723","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-724","subject":"Physiology","concept":"PHY-oxygen-content","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-725","subject":"Physiology","concept":"PHY-tonicity-osmolality","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-726","subject":"Physiology","concept":"PHY-starling-forces","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-727","subject":"Physiology","concept":"PHY-starling-forces","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-729","subject":"Physiology","concept":"PHY-starling-forces","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-730","subject":"Physiology","concept":"PHY-body-fluid-compartments","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-731","subject":"Physiology","concept":"PHY-body-fluid-compartments","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-732","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"recall","yield":"medium","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-733","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-734","subject":"Physiology","concept":"PHY-oxygen-content","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-735","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"trap","yield":"low","flags":["weak_distractor"],"note":""}
+{"id":"W01-PY-736","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-737","subject":"Physiology","concept":"PHY-acid-base-disorders","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":""}

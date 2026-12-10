@@ -1,0 +1,305 @@
+{
+  "subject": "Physiology",
+  "concepts": [
+    {
+      "conceptId": "PHY-coagulation-cascade",
+      "title": "Coagulation and anticoagulation",
+      "aliases": ["coagulation", "clotting cascade", "protein c", "antithrombin", "fibrin", "teg"],
+      "mergedFrom": [
+        "Coagulation cascade",
+        "Protein C and thrombomodulin",
+        "Protein C and S pathway",
+        "Antithrombin (AT)",
+        "Tissue factor pathway inhibitor",
+        "Factor XIII (transglutaminase)",
+        "Fibrin polymerisation",
+        "Fibrin clot structure and permeability",
+        "Fibrin network formation",
+        "Coagulation screening tests",
+        "Thrombin generation (ETP)",
+        "Viscoelastic clot testing (TEG)"
+      ]
+    },
+    {
+      "conceptId": "PHY-platelets-haemostasis",
+      "title": "Platelet function and haemostasis",
+      "aliases": ["platelets", "primary haemostasis", "vwf", "p2y12", "gpiib-iiia", "clot retraction"],
+      "mergedFrom": [
+        "Platelet adhesion and aggregation",
+        "Platelet ADP signalling (P2Y12)",
+        "Prostacyclin (PGI2)",
+        "Clot retraction",
+        "von Willebrand factor (vWF)",
+        "Platelet integrin αIIbβ3 (GPIIb-IIIa)",
+        "Platelet aggregation and ADP feedback",
+        "Pseudothrombocytopenia (EDTA)",
+        "Platelet function testing (PFA)"
+      ]
+    },
+    {
+      "conceptId": "PHY-fibrinolysis",
+      "title": "Fibrinolysis and plasmin",
+      "aliases": ["fibrinolysis", "plasmin", "tpa", "d-dimer", "tafi"],
+      "mergedFrom": [
+        "Fibrinolysis (plasmin)",
+        "Fibrinolysis and D-dimer"
+      ]
+    },
+    {
+      "conceptId": "PHY-erythrocyte-physiology",
+      "title": "Erythrocyte physiology and indices",
+      "aliases": ["red cell indices", "mcv", "rdw", "band 3", "osmotic fragility", "esr"],
+      "mergedFrom": [
+        "Red cell indices (MCV, RDW)",
+        "Red cell indices (MCH, MCHC)",
+        "Band 3 (AE1) and membrane skeleton",
+        "Osmotic fragility of red cells",
+        "Erythrocyte deformability",
+        "Erythrocyte ageing and vesiculation",
+        "Erythrocyte sedimentation rate (ESR)",
+        "Red cell survival studies",
+        "Splenic blood reservoir",
+        "Splenic red cell filtration",
+        "Erythrocyte ATP release",
+        "Immune complex clearance (CR1)",
+        "Erythrocyte shape and deformability"
+      ]
+    },
+    {
+      "conceptId": "PHY-blood-groups-transfusion",
+      "title": "Blood groups and alloimmunisation",
+      "aliases": ["abo", "rhd", "coombs test", "dat", "alloimmunisation"],
+      "mergedFrom": [
+        "ABO blood group system",
+        "Rh (RhD) alloimmunisation",
+        "Antiglobulin (Coombs) tests"
+      ]
+    },
+    {
+      "conceptId": "PHY-pregnancy-parturition",
+      "title": "Pregnancy and parturition physiology",
+      "aliases": ["parturition", "ferguson reflex", "hpl", "estriol", "amniotic fluid", "blastocyst"],
+      "mergedFrom": [
+        "Pregnancy and parturition physiology",
+        "Estriol (feto-placental unit)",
+        "Ferguson reflex (parturition)",
+        "Human placental lactogen (hPL)",
+        "Amniotic fluid balance",
+        "Blastocyst formation and hatching"
+      ]
+    },
+    {
+      "conceptId": "PHY-placental-transport",
+      "title": "Placental transport physiology",
+      "aliases": ["placental transport", "fcrn", "syncytiotrophoblast", "placental igg"],
+      "mergedFrom": [
+        "Placental transport physiology",
+        "Placental nutrient transport",
+        "Placental IgG transfer (FcRn)"
+      ]
+    },
+    {
+      "conceptId": "PHY-lactation-physiology",
+      "title": "Lactation and milk secretion",
+      "aliases": ["lactation", "lactogenesis", "milk ejection", "let-down reflex"],
+      "mergedFrom": [
+        "Lactation and milk secretion",
+        "Lactation physiology",
+        "Milk ejection (let-down reflex)"
+      ]
+    },
+    {
+      "conceptId": "PHY-insulin-signalling",
+      "title": "Insulin signalling and glucose uptake",
+      "aliases": ["insulin signalling", "glut4", "foxo1", "insulin resistance"],
+      "mergedFrom": [
+        "Insulin action and signalling",
+        "Insulin signalling and resistance",
+        "Contraction-induced glucose uptake"
+      ]
+    },
+    {
+      "conceptId": "PHY-skin-barrier-pigment",
+      "title": "Skin barrier and melanogenesis",
+      "aliases": ["epidermal barrier", "stratum corneum", "melanin", "hair cycle"],
+      "mergedFrom": [
+        "Epidermal barrier and cornification",
+        "Melanin and UV photoprotection",
+        "Hair follicle cycle"
+      ]
+    },
+    {
+      "conceptId": "PHY-bone-cartilage-physiology",
+      "title": "Bone and cartilage physiology",
+      "aliases": ["sclerostin", "endochondral", "articular cartilage", "lubricin", "bone loading"],
+      "mergedFrom": [
+        "Sclerostin and bone loading",
+        "Endochondral bone growth",
+        "Bone formation rate (MAR)",
+        "Articular cartilage mechanics",
+        "Joint and cartilage physiology"
+      ]
+    },
+    {
+      "conceptId": "PHY-mucociliary-airway",
+      "title": "Airway conditioning and clearance",
+      "aliases": ["mucociliary clearance", "nasal cycle", "airway conditioning", "cilia"],
+      "mergedFrom": [
+        "Mucociliary clearance",
+        "Nasal cycle",
+        "Nasal air conditioning",
+        "Airway heat and humidity exchange"
+      ]
+    },
+    {
+      "conceptId": "PHY-cerebellum-motor-learning",
+      "title": "Cerebellum and motor adaptation",
+      "aliases": ["cerebellum", "purkinje cell", "cerebellar ltd", "motor learning", "prism adaptation"],
+      "mergedFrom": [
+        "Cerebellar cortex circuitry",
+        "Cerebellar output (deep nuclei)",
+        "Cerebellar long-term depression",
+        "Cerebellum and eyeblink conditioning",
+        "Eyeblink conditioning (trace)",
+        "Split-belt locomotor adaptation",
+        "Prism adaptation (aftereffect)",
+        "Motor learning (practice schedule)"
+      ]
+    },
+    {
+      "conceptId": "PHY-eeg-evoked-potentials",
+      "title": "EEG and event-related potentials",
+      "aliases": ["eeg", "evoked potentials", "p300", "n400", "ern", "readiness potential"],
+      "mergedFrom": [
+        "EEG generation and rhythms",
+        "Evoked potentials (SSEP, MEP)",
+        "P3 (P300) event-related potential",
+        "N400 (ERP semantic)",
+        "Error-related negativity (ERN)",
+        "Readiness potential (RP)"
+      ]
+    },
+    {
+      "conceptId": "PHY-renal-scintigraphy",
+      "title": "Renal scintigraphy (MAG3/DTPA)",
+      "aliases": ["mag3", "dtpa", "renogram", "renal scan"],
+      "mergedFrom": [
+        "Renal scintigraphy (MAG3/DTPA)"
+      ]
+    }
+  ],
+  "toExisting": [
+    {"concept": "Vitamin B12 absorption", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Short-chain fatty acids (SCFA)", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Intestinal secretion and CFTR", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Sucrase-isomaltase (SI)", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Intestinal epithelial renewal", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Microfold (M) cells", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Glucagon-like peptide-2 (GLP-2)", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Intestinal mucus layers (MUC2)", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Breath hydrogen test", "conceptId": "PHY-intestinal-absorption"},
+    {"concept": "Enterochromaffin cells", "conceptId": "PHY-enteric-reflexes"},
+    {"concept": "Colonic motility", "conceptId": "PHY-enteric-reflexes"},
+    {"concept": "Rectal sensation and distension", "conceptId": "PHY-enteric-reflexes"},
+    {"concept": "Intestinal gas and bloating", "conceptId": "PHY-enteric-reflexes"},
+    {"concept": "Esophageal impedance-pH monitoring", "conceptId": "PHY-swallowing-saliva"},
+    {"concept": "Belching (supragastric)", "conceptId": "PHY-swallowing-saliva"},
+    {"concept": "Endoscopic swallow study (FEES)", "conceptId": "PHY-swallowing-saliva"},
+    {"concept": "Kupffer cells", "conceptId": "PHY-liver-blood-flow"},
+    {"concept": "GnRH pulsatility and desensitisation", "conceptId": "PHY-hypothalamus-pituitary"},
+    {"concept": "Kisspeptin and GnRH pulsatility", "conceptId": "PHY-hypothalamus-pituitary"},
+    {"concept": "Prolactin (PRL)", "conceptId": "PHY-hypothalamus-pituitary"},
+    {"concept": "Corticotropin-releasing hormone (CRH)", "conceptId": "PHY-cortisol-androgens"},
+    {"concept": "Anti-Müllerian hormone (AMH)", "conceptId": "PHY-male-hpg-axis"},
+    {"concept": "Decidualisation (endometrial stroma)", "conceptId": "PHY-menstrual-cycle"},
+    {"concept": "Female reproductive physiology", "conceptId": "PHY-menstrual-cycle"},
+    {"concept": "Klotho (FGF23 co-receptor)", "conceptId": "PHY-calcium-phosphate"},
+    {"concept": "FGF21 (fasting hormone)", "conceptId": "PHY-energy-metabolism"},
+    {"concept": "Retinal ganglion cell receptive fields", "conceptId": "PHY-retinal-phototransduction"},
+    {"concept": "Tympanometry", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Bone conduction and masking", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Wideband acoustic immittance", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Speech audiometry (SRT, WRS)", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Auditory brainstem response (ABR)", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Loudness recruitment", "conceptId": "PHY-cochlea"},
+    {"concept": "Binaural masking release (BMLD)", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Auditory stream segregation", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Gap detection (auditory)", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Dichotic listening", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "Auditory feedback (speech)", "conceptId": "PHY-auditory-pathway"},
+    {"concept": "McGurk effect (audiovisual)", "conceptId": "PHY-cortical-areas"},
+    {"concept": "PIEZO2 (mechanotransduction)", "conceptId": "PHY-somatosensory"},
+    {"concept": "Offset analgesia (pain)", "conceptId": "PHY-pain"},
+    {"concept": "Astrocytes and potassium buffering", "conceptId": "PHY-blood-brain-barrier-csf"},
+    {"concept": "Glia-neuron metabolic coupling", "conceptId": "PHY-blood-brain-barrier-csf"},
+    {"concept": "Central pattern generators (CPG)", "conceptId": "PHY-spinal-reflexes"},
+    {"concept": "Acoustic startle reflex", "conceptId": "PHY-spinal-reflexes"},
+    {"concept": "Prepulse inhibition (PPI)", "conceptId": "PHY-spinal-reflexes"},
+    {"concept": "T-type calcium channels (thalamus)", "conceptId": "PHY-sleep"},
+    {"concept": "Hippocampal place cells", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Hippocampal replay (sleep)", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Grid cells and spatial coding", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Extinction learning (renewal)", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Amygdala and fear conditioning", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Working memory (phonological loop)", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Source memory", "conceptId": "PHY-hippocampus-ltp"},
+    {"concept": "Reward prediction error (RPE)", "conceptId": "PHY-basal-ganglia"},
+    {"concept": "Interhemispheric inhibition (IHI)", "conceptId": "PHY-cortical-areas"},
+    {"concept": "Attentional blink", "conceptId": "PHY-cortical-areas"},
+    {"concept": "Rubber hand illusion", "conceptId": "PHY-cortical-areas"},
+    {"concept": "Saccadic updating (double-step)", "conceptId": "PHY-cortical-areas"},
+    {"concept": "BOLD fMRI signal", "conceptId": "PHY-regional-circulation"},
+    {"concept": "Denervation supersensitivity", "conceptId": "PHY-autonomic-nervous-system"},
+    {"concept": "Electrodermal response (EDA)", "conceptId": "PHY-autonomic-nervous-system"},
+    {"concept": "Eccrine sweat secretion", "conceptId": "PHY-thermoregulation"},
+    {"concept": "Core body temperature measurement", "conceptId": "PHY-thermoregulation"},
+    {"concept": "Distal tubule NaCl cotransport (NCC)", "conceptId": "PHY-thick-ascending-limb"},
+    {"concept": "WNK-NCC pathway", "conceptId": "PHY-thick-ascending-limb"},
+    {"concept": "Distal convoluted tubule transport", "conceptId": "PHY-thick-ascending-limb"},
+    {"concept": "Thin ascending limb (ClC-K1)", "conceptId": "PHY-countercurrent"},
+    {"concept": "Renal medullary oxygenation", "conceptId": "PHY-countercurrent"},
+    {"concept": "ENaC regulation (Nedd4-2, SGK1)", "conceptId": "PHY-raas"},
+    {"concept": "Pressure natriuresis", "conceptId": "PHY-raas"},
+    {"concept": "Thirst and water intake", "conceptId": "PHY-vasopressin"},
+    {"concept": "Urate handling (URAT1, GLUT9)", "conceptId": "PHY-proximal-tubule"},
+    {"concept": "Urine albumin-creatinine ratio", "conceptId": "PHY-glomerular-filtration"},
+    {"concept": "Urothelial barrier (uroplakin)", "conceptId": "PHY-micturition"},
+    {"concept": "Viscoelasticity and stress relaxation", "conceptId": "PHY-smooth-muscle"},
+    {"concept": "Capnography (ETCO2)", "conceptId": "PHY-alveolar-ventilation"},
+    {"concept": "Pulse oximetry (SpO2)", "conceptId": "PHY-oxygen-content"},
+    {"concept": "Near-infrared spectroscopy (NIRS)", "conceptId": "PHY-oxygen-content"},
+    {"concept": "Myoglobin (muscle oxygen store)", "conceptId": "PHY-oxygen-hb-dissociation"},
+    {"concept": "Lactate shuttle and fuel use", "conceptId": "PHY-exercise-physiology"},
+    {"concept": "Cross-education (strength)", "conceptId": "PHY-exercise-physiology"},
+    {"concept": "Moment arm and joint torque", "conceptId": "PHY-skeletal-muscle-contraction"},
+    {"concept": "Tendon elastic energy storage", "conceptId": "PHY-skeletal-muscle-contraction"},
+    {"concept": "Physiological tremor", "conceptId": "PHY-motor-units"},
+    {"concept": "Satellite cells (muscle stem cells)", "conceptId": "PHY-skeletal-muscle-contraction"},
+    {"concept": "Satellite cells (muscle repair)", "conceptId": "PHY-skeletal-muscle-contraction"},
+    {"concept": "Lymphatic vessels and valves", "conceptId": "PHY-starling-forces"},
+    {"concept": "Blood viscosity and rheology", "conceptId": "PHY-blood-pressure-resistance"},
+    {"concept": "Pseudohyperkalaemia (serum)", "conceptId": "PHY-potassium-homeostasis"},
+    {"concept": "Cough reflex and mechanism", "conceptId": "PHY-respiratory-control"},
+    {"concept": "Laryngeal chemoreflex", "conceptId": "PHY-respiratory-control"},
+    {"concept": "Pulmonary neuroepithelial bodies", "conceptId": "PHY-respiratory-control"},
+    {"concept": "Alveolar epithelial cell types", "conceptId": "PHY-pulmonary-surfactant"},
+    {"concept": "Alveolar fluid clearance", "conceptId": "PHY-lung-volumes-compliance"},
+    {"concept": "Neonatal lung liquid clearance", "conceptId": "PHY-lung-volumes-compliance"},
+    {"concept": "Fetal lung liquid and growth", "conceptId": "PHY-lung-volumes-compliance"},
+    {"concept": "Lung development and septation", "conceptId": "PHY-lung-volumes-compliance"},
+    {"concept": "Respiratory changes in pregnancy", "conceptId": "PHY-alveolar-ventilation"},
+    {"concept": "Thrombopoietin (TPO)", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Hepcidin and erythroferrone", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Reticulocyte production index", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Reticulocyte haemoglobin (CHr)", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Reticulocyte count", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Immature platelet fraction (IPF)", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Neutrophil demargination", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Neutrophil reverse migration", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Ageing neutrophil homing (CXCR4)", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Leukocyte extravasation", "conceptId": "PHY-haematopoiesis"},
+    {"concept": "Tear secretion and film", "conceptId": "PHY-autonomic-nervous-system"},
+    {"concept": "Mucosal IgA transport (pIgR)", "conceptId": "PHY-membrane-trafficking"}
+  ],
+  "wrongSubject": []
+}

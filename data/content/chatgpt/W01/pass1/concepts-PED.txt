@@ -1,0 +1,117 @@
+PED-apgar-score | Apgar score | apgar, 1 minute apgar, neonatal score
+PED-apnoea-prematurity | Apnoea of prematurity (AOP) | aop, caffeine, caffeine citrate, apnea of prematurity
+PED-arpkd | ARPKD (autosomal recessive PKD) | arpkd, pkhd1, fibrocystin, potter sequence
+PED-asd | Atrial septal defect (ASD) | asd, fixed split, secundum, split s2
+PED-asthma | Asthma in children | asthma, status asthmaticus, salbutamol, eib
+PED-awd | Acute watery diarrhoea (AWD) | ors, zinc, plan c, rehydration, dehydration
+PED-bartter | Bartter syndrome | gitelman, nkcc2, hypercalciuria, bartter
+PED-birth-scalp-injuries | Birth injuries of the scalp | cephalohaematoma, subgaleal, scalp swelling, scalp bleed, sgh
+PED-bpd | Bronchopulmonary dysplasia (BPD) | bpd, chronic lung disease, oxygen dependence, bronchopulmonary
+PED-bre | Benign rolandic epilepsy (BRE) | rolandic, selects, centrotemporal spikes, bre
+PED-breastfeeding-contraindications | Breastfeeding contraindications | breastfeeding, galactosemia, contraindication, hbsag
+PED-breath-holding-spells | Breath-holding spells | bhs, syncope, cyanotic spell, breath holding
+PED-button-battery | Button battery ingestion | button battery, coin battery, lithium battery, foreign body
+PED-cdh | Congenital diaphragmatic hernia | bochdalek, morgagni, pleuroperitoneal, cdh, pulmonary hypoplasia, neonatal intubation
+PED-cerebral-palsy | Cerebral palsy | cp, spastic diplegia, hemiplegia, pvl
+PED-childhood-absence-epilepsy | Childhood absence epilepsy | petit mal, absence seizure, 3-hz spike wave, ethosuximide
+PED-congenital-hypothyroidism | Congenital hypothyroidism | cretinism, thyroid dysgenesis, hypothyroidism, t4
+PED-congenital-syphilis | Congenital syphilis | snuffles, hutchinson triad, hutchinson
+PED-congenital-torch | Congenital TORCH infections | torch, cmv, toxo, rubella, neonatal hsv
+PED-constitutional-growth-delay | Constitutional growth delay | cgd, familial short stature, delayed puberty, bone age
+PED-corrected-age | Corrected age (preterm infant) | corrected age, adjusted age, preterm, prematurity
+PED-cows-milk | Cow's milk in infancy | cow's milk, whole milk, solute load, iron deficiency
+PED-croup | Croup (laryngotracheobronchitis) | croup, steeple sign, parainfluenza, tracheitis, barking cough
+PED-cxr-signs-chd | Congenital heart disease: CXR signs | cxr signs, boot shaped heart, snowman sign, cyanotic chd
+PED-dandy-walker | Dandy-Walker malformation | dwm, vermis agenesis, posterior fossa, dandy-walker
+PED-developmental-milestones | Developmental milestones | milestones, gross motor, fine motor, developmental age, dq
+PED-digeorge | DiGeorge syndrome (22q11.2) | digeorge, 22q11, catch-22, velocardiofacial, 22q11.2, third pouch
+PED-diphtheria | Diphtheria | corynebacterium, bull neck, antitoxin, dtap, diphtheria antitoxin, erythromycin
+PED-drta | Distal renal tubular acidosis (RTA) | drta, type 1 rta, nephrocalcinosis, rta
+PED-duodenal-atresia | Duodenal atresia | double bubble, bilious vomiting, duodenal obstruction, down syndrome, kimura, duodenoduodenostomy
+PED-ebstein | Ebstein anomaly | ebstein, lithium, box shaped heart, tricuspid
+PED-edwards | Edwards syndrome (trisomy 18) | t18, edwards, rocker bottom feet, trisomy 18
+PED-erythema-infectiosum | Erythema infectiosum (fifth disease) | fifth disease, parvovirus, slapped cheek, aplastic crisis
+PED-failure-to-thrive | Failure to thrive (FTT) | ftt, faltering growth, non-organic, weight faltering
+PED-febrile-seizures | Febrile seizures | simple febrile, complex febrile, fever seizures, gtcs
+PED-foreign-body-aspiration | Foreign body aspiration | fb aspiration, rigid bronchoscopy, peanut, choking
+PED-gastroschisis | Gastroschisis | omphalocele, abdominal wall defect, bowel eviscerate, exomphalos, paediatric surgery
+PED-growth-milestones | Growth milestones (infant) | growth, weight gain, birth weight, doubling weight, haz
+PED-haemolytic-disease-newborn | Haemolytic disease of newborn | hdn, abo incompatibility, rh disease, coombs
+PED-heart-failure-infants | Heart failure in infants | chf, cardiac failure, vsd failure, feeding sweating
+PED-hfmd | Hand, foot and mouth disease | hfmd, coxsackievirus, oral ulcers, vesicles
+PED-hie | Hypoxic-ischaemic encephalopathy (HIE) | hie, therapeutic hypothermia, cooling, sarnat, bradycardia
+PED-hirschsprung | Hirschsprung disease | aganglionosis, rectoanal reflex, congenital megacolon, meconium, aganglionic megacolon, rectal biopsy
+PED-hlhs | Hypoplastic left heart syndrome (HLHS) | hlhs, pge1, ductus dependent, left heart hypoplasia
+PED-hsp | Henoch-Schonlein purpura (HSP) | hsp, iga vasculitis, henoch, purpura
+PED-hyperoxia-test | Hyperoxia test (cyanotic newborn) | hyperoxia test, cyanotic newborn, pao2, cyanotic chd
+PED-innocent-murmur | Innocent (Still) murmur | still murmur, flow murmur, innocent murmur, vibratory murmur
+PED-ivh | Intraventricular haemorrhage (IVH) | ivh, papile grade, germinal matrix, grade iii ivh
+PED-kawasaki | Kawasaki disease | kawasaki, ivig, kd, coronary aneurysm
+PED-long-qt | Long QT syndrome | lqts, qtc, beta blocker, syncope, acquired lqts, herg
+PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar) | 4-2-1 rule, holliday segar, maintenance fluid, iv fluids
+PED-mas | Meconium aspiration syndrome (MAS) | mas, meconium aspiration, pphn, pea soup
+PED-mis-c | MIS-C (multisystem inflammatory) | mis-c, pims-ts, covid shock
+PED-mumps | Mumps | parotitis, aseptic meningitis, parotid
+PED-nec | Necrotising enterocolitis (NEC) | nec, pneumatosis, bell stage, pneumoperitoneum, neonatal bowel
+PED-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS) | nas, finnegan, methadone, opioid withdrawal
+PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia | hypoglycemia, dextrose, neonatal glucose, gir
+PED-neonatal-hypothermia | Neonatal hypothermia (KMC) | kmc, kangaroo care, cold stress, thermal care
+PED-neonatal-jaundice | Neonatal jaundice | bilirubin, phototherapy, lumirubin, physiologic jaundice, hyperbilirubinemia
+PED-neonatal-polycythaemia | Neonatal polycythaemia | polycythemia, hematocrit, partial exchange, plethora
+PED-neonatal-resuscitation | Neonatal resuscitation (NRP) | nrp, golden minute, ppv, room air, 3:1 ratio
+PED-neonatal-seizures | Neonatal seizures | neonatal seizure, phenobarbital, anticonvulsant, hie seizures
+PED-neonatal-sepsis | Neonatal sepsis and meningitis | neonatal sepsis, eos, group b strep, cefotaxime, neonatal meningitis
+PED-nephrotic-syndrome | Nephrotic syndrome in children | mcd, minimal change, steroid resistant, nephrotic
+PED-new-ballard-score | New Ballard score (gestational age) | new ballard, ballard score, gestational age
+PED-nf1 | Neurofibromatosis type 1 (NF1) | nf1, cafe-au-lait, lisch nodules, von recklinghausen
+PED-nocturnal-enuresis | Nocturnal enuresis | bedwetting, enuresis, enuresis alarm, imipramine
+PED-non-accidental-trauma | Non-accidental trauma (child abuse) | child abuse, nat, corner fracture, rib fractures
+PED-noonan | Noonan syndrome | ptpn11, noonan, pulmonary valve stenosis
+PED-nutritional-rickets | Nutritional rickets (vitamin D) | rickets, rachitic rosary, vitamin d, genu varum, craniotabes
+PED-oesophageal-atresia | Oesophageal atresia with TEF | tef, tracheoesophageal fistula, gross type c, oa
+PED-paediatric-headache | Paediatric headache (red flags) | migraine, red flags, raised icp, morning vomiting
+PED-paediatric-hypertension | Paediatric hypertension (AAP) | htn, 95th percentile, bp percentile, stage 1 hypertension
+PED-patau | Patau syndrome (trisomy 13) | t13, patau, holoprosencephaly, trisomy 13
+PED-pda | Patent ductus arteriosus (PDA) | pda, indomethacin, ibuprofen, ductal patency
+PED-persistent-diarrhoea | Persistent diarrhoea | persistent diarrhea, chronic diarrhoea, lactose, zinc
+PED-pertussis | Pertussis (whooping cough) | whooping cough, bordetella, azithromycin, lymphocytosis
+PED-pneumonia-imnci | Pneumonia in children (IMNCI) | pneumonia, imnci, fast breathing, respiratory rate
+PED-precocious-puberty | Precocious puberty | early puberty, precocity, tanner stage, bone age
+PED-primary-teeth | Primary teeth eruption | teething, deciduous teeth, dentition, eruption
+PED-primitive-reflexes | Primitive reflexes | moro, palmar grasp, parachute, startle reflex
+PED-psgn | Post-streptococcal GN (PSGN) | psgn, low c3, cola urine, impetigo
+PED-puberty-onset | Puberty onset (Tanner staging) | tanner, thelarche, pubarche, kisspeptin, adrenarche
+PED-pulmonary-sequestration | Pulmonary sequestration | sequestration, systemic arterial supply, cpam, lung sequestration
+PED-puv | Posterior urethral valves (PUV) | puv, keyhole sign, urethral valves, oligohydramnios, vcug, bladder decompression
+PED-pyloric-stenosis | Pyloric stenosis | hps, projectile vomiting, olive mass, hypertrophic pyloric, ramstedt, pyloric stenosis
+PED-rds | Respiratory distress syndrome (RDS) | rds, hyaline membrane, surfactant, surfactant deficiency
+PED-reye | Reye syndrome | reye, aspirin, varicella
+PED-rheumatic-fever | Acute rheumatic fever (ARF) | arf, jones criteria, sydenham chorea, asot, rheumatic fever, aschoff bodies
+PED-roseola | Roseola infantum (HHV-6) | roseola, exanthem subitum, hhv-6, sixth disease
+PED-rsv-bronchiolitis | Bronchiolitis (RSV) | bronchiolitis, rsv, nirsevimab, palivizumab
+PED-sam | Severe acute malnutrition (SAM) | sam, muac, f-75, kwashiorkor, whz
+PED-scarlet-fever | Scarlet fever | scarlatina, pastia lines, strawberry tongue, spea
+PED-scurvy | Scurvy (vitamin C deficiency) | scurvy, vitamin c, frankel line, wimberger ring
+PED-silverman-anderson-score | Silverman-Anderson score | silverman, silverman score, downe score
+PED-sma | Spinal muscular atrophy (SMA) | sma, smn1, werdnig-hoffmann, floppy infant
+PED-sspe | Subacute sclerosing panencephalitis | sspe, measles encephalitis, dawson disease
+PED-staph-pneumonia | Staphylococcal pneumonia | staph aureus, pneumatocele, pyopneumothorax, mrsa
+PED-svt | Supraventricular tachycardia (SVT) | svt, psvt, adenosine, narrow complex
+PED-tapvr | Total anomalous pulmonary return (TAPVR) | tapvr, snowman sign, supracardiac, pulmonary veins
+PED-tga | Transposition of great arteries (TGA) | dtga, egg on a string, alprostadil, prostaglandin
+PED-tof | Tetralogy of Fallot | tof, tet spell, hypercyanotic spell, rvot obstruction, boot-shaped heart, coeur en sabot
+PED-tricuspid-atresia | Tricuspid atresia | tricuspid, left axis, cyanotic chd, ecg axis
+PED-truncus-arteriosus | Persistent truncus arteriosus | truncus, pta, single arterial trunk, truncus arteriosus
+PED-ttn | Transient tachypnoea of newborn (TTN) | ttn, transient tachypnea, wet lung, tachypnea
+PED-turner | Turner syndrome (45,X) | 45,x, monosomy x, gh therapy, turner
+PED-umbilical-granuloma | Umbilical granuloma | umbilical polyp, patent urachus, silver nitrate, granuloma
+PED-umbilical-hernia | Umbilical hernia | umbilical hernia, observation, urachus
+PED-varicella | Varicella (chickenpox) | chickenpox, varicella, vzig, vzv, smallpox
+PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia) | xerophthalmia, bitot spots, night blindness, vitamin a
+PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding | vkdb, phytonadione, haemorrhagic disease, vitamin k
+PED-vsd | Ventricular septal defect (VSD) | vsd, holosystolic murmur, pulmonary resistance, pvr
+PED-vur | Vesicoureteric reflux (VUR) | vur, vcug, vesicoureteral reflux, reflux
+PED-west-syndrome | West syndrome (infantile spasms) | infantile spasms, hypsarrhythmia, salaam spasms, vigabatrin, tuberous sclerosis, west syndrome
+PED-williams | Williams syndrome | 7q11.23, williams-beuren, elfin facies, svas
+PED-wilms | Wilms tumour (nephroblastoma) | wilms, nephroblastoma, aniridia, flank mass
+PED-xlh | X-linked hypophosphatemic rickets (XLH) | xlh, phex, fgf-23, hypophosphatemia

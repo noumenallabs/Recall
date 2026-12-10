@@ -1,0 +1,200 @@
+{"id": "W01-PY-001", "subject": "Physiology", "concept": "PHY-renal-clearance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-002", "subject": "Physiology", "concept": "PHY-proximal-tubule", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-003", "subject": "Physiology", "concept": "PHY-renal-autoregulation", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-004", "subject": "Physiology", "concept": "PHY-glomerular-filtration", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-005", "subject": "Physiology", "concept": "PHY-countercurrent", "isNew": false, "kind": "recall", "yield": "low", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-006", "subject": "Physiology", "concept": "PHY-vasopressin", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-007", "subject": "Physiology", "concept": "PHY-alveolar-ventilation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-008", "subject": "Physiology", "concept": "PHY-gas-diffusion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-009", "subject": "Physiology", "concept": "PHY-pulmonary-surfactant", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-010", "subject": "Physiology", "concept": "PHY-pulmonary-circulation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-011", "subject": "Physiology", "concept": "PHY-vq-mismatch-shunt", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-012", "subject": "Physiology", "concept": "PHY-alveolar-gas-equation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-013", "subject": "Physiology", "concept": "PHY-spindle-gto", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-014", "subject": "Physiology", "concept": "PHY-retinal-phototransduction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-015", "subject": "Physiology", "concept": "PHY-vestibular", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-016", "subject": "Physiology", "concept": "PHY-cochlea", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-017", "subject": "Physiology", "concept": "PHY-nerve-conduction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-018", "subject": "Physiology", "concept": "PHY-synapse", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-019", "subject": "Physiology", "concept": "Insulin action and signalling", "isNew": true, "aliases": ["insulin signalling", "glut4", "pi3k-akt", "insulin action", "pde3b"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-020", "subject": "Physiology", "concept": "PHY-insulin-secretion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-021", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-022", "subject": "Physiology", "concept": "GnRH pulsatility and desensitisation", "isNew": true, "aliases": ["gnrh", "gnrh pulsatility", "gnrh receptor", "gonadotropin releasing", "gnrh desensitisation"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-023", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-024", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-025", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-026", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-027", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-028", "subject": "Physiology", "concept": "PHY-tonicity-osmolality", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-029", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-030", "subject": "Physiology", "concept": "PHY-tonicity-osmolality", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-031", "subject": "Physiology", "concept": "PHY-small-bowel-motility", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-032", "subject": "Physiology", "concept": "PHY-gastric-motility", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-033", "subject": "Physiology", "concept": "PHY-pancreatic-duodenal", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-034", "subject": "Physiology", "concept": "PHY-bile-fat-digestion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-035", "subject": "Physiology", "concept": "PHY-bile-fat-digestion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-036", "subject": "Physiology", "concept": "PHY-intestinal-absorption", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-037", "subject": "Physiology", "concept": "PHY-small-bowel-motility", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-038", "subject": "Physiology", "concept": "PHY-gastric-acid", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-039", "subject": "Physiology", "concept": "PHY-swallowing-saliva", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-040", "subject": "Physiology", "concept": "PHY-enteric-reflexes", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-041", "subject": "Physiology", "concept": "PHY-menstrual-cycle", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-042", "subject": "Physiology", "concept": "PHY-spermatogenesis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-043", "subject": "Physiology", "concept": "PHY-ovarian-steroids", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-044", "subject": "Physiology", "concept": "PHY-glycoprotein-hormones", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-045", "subject": "Physiology", "concept": "Milk ejection (let-down reflex)", "isNew": true, "aliases": ["let-down reflex", "milk letdown", "oxytocin milk", "milk ejection", "lactation reflex"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-046", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-047", "subject": "Physiology", "concept": "PHY-nerve-action-potential", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-048", "subject": "Physiology", "concept": "PHY-synapse", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-049", "subject": "Physiology", "concept": "PHY-synapse", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-050", "subject": "Physiology", "concept": "PHY-skeletal-muscle-contraction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-051", "subject": "Physiology", "concept": "PHY-skeletal-muscle-contraction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-052", "subject": "Physiology", "concept": "PHY-skeletal-muscle-contraction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-053", "subject": "Physiology", "concept": "PHY-motor-units", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-054", "subject": "Physiology", "concept": "PHY-skeletal-muscle-contraction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-055", "subject": "Physiology", "concept": "PHY-smooth-muscle", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-056", "subject": "Physiology", "concept": "PHY-somatosensory", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-057", "subject": "Physiology", "concept": "PHY-auditory-pathway", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-058", "subject": "Physiology", "concept": "PHY-taste-smell", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-059", "subject": "Physiology", "concept": "PHY-vestibular", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-060", "subject": "Physiology", "concept": "Retinal ganglion cell receptive fields", "isNew": true, "aliases": ["centre surround", "on-centre cell", "midget pathway", "receptive field", "ganglion cell"], "kind": "recall", "yield": "medium", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-061", "subject": "Physiology", "concept": "PHY-renal-clearance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-062", "subject": "Physiology", "concept": "PHY-thick-ascending-limb", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-063", "subject": "Physiology", "concept": "PHY-countercurrent", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-064", "subject": "Physiology", "concept": "PHY-potassium-homeostasis", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-065", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-066", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-067", "subject": "Physiology", "concept": "PHY-countercurrent", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-068", "subject": "Physiology", "concept": "PHY-renal-clearance", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-069", "subject": "Physiology", "concept": "PHY-respiratory-control", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-070", "subject": "Physiology", "concept": "PHY-respiratory-control", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-071", "subject": "Physiology", "concept": "PHY-co2-transport", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-072", "subject": "Physiology", "concept": "PHY-co2-transport", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-073", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-074", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-075", "subject": "Physiology", "concept": "PHY-respiratory-control", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-076", "subject": "Physiology", "concept": "PHY-raas", "isNew": false, "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-077", "subject": "Physiology", "concept": "PHY-thyroid-hormones", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-078", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-079", "subject": "Physiology", "concept": "PHY-glucagon", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-080", "subject": "Physiology", "concept": "PHY-hypothalamus-pituitary", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-081", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-082", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-083", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-084", "subject": "Physiology", "concept": "PHY-accommodation-reflex", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-086", "subject": "Physiology", "concept": "PHY-cochlea", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-087", "subject": "Physiology", "concept": "PHY-cochlea", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-088", "subject": "Physiology", "concept": "PHY-spinal-reflexes", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-089", "subject": "Physiology", "concept": "PHY-pain", "isNew": false, "kind": "recall", "yield": "high", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-090", "subject": "Physiology", "concept": "PHY-basal-ganglia", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-091", "subject": "Physiology", "concept": "Platelet adhesion and aggregation", "isNew": true, "aliases": ["gpib", "von willebrand", "vwf", "gpiib-iiia", "platelet plug"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-092", "subject": "Physiology", "concept": "Platelet adhesion and aggregation", "isNew": true, "aliases": ["gpib", "von willebrand", "vwf", "gpiib-iiia", "platelet plug"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-093", "subject": "Physiology", "concept": "PHY-haematopoiesis", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-094", "subject": "Physiology", "concept": "Prostacyclin (PGI2)", "isNew": true, "aliases": ["pgi2", "prostacyclin", "ip receptor", "antiplatelet", "endothelium camp"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-095", "subject": "Physiology", "concept": "Protein C and thrombomodulin", "isNew": true, "aliases": ["protein c", "thrombomodulin", "activated protein c", "apc", "tm thrombin"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-096", "subject": "Physiology", "concept": "Fibrinolysis (plasmin)", "isNew": true, "aliases": ["plasmin", "fibrinolysis", "tpa", "plasminogen", "fibrin breakdown"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-097", "subject": "Physiology", "concept": "Clot retraction", "isNew": true, "aliases": ["clot retraction", "clot contraction", "thrombosthenin", "platelet myosin", "retraction"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-098", "subject": "Physiology", "concept": "Factor XIII (transglutaminase)", "isNew": true, "aliases": ["factor xiii", "fxiii", "transglutaminase", "fibrin crosslinking", "crosslinking"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-099", "subject": "Physiology", "concept": "PHY-haematopoiesis", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-100", "subject": "Physiology", "concept": "PHY-haematopoiesis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-101", "subject": "Physiology", "concept": "Vitamin B12 absorption", "isNew": true, "aliases": ["vitamin b12", "cobalamin", "intrinsic factor", "haptocorrin", "b12 absorption"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-102", "subject": "Physiology", "concept": "PHY-intestinal-absorption", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-103", "subject": "Physiology", "concept": "PHY-intestinal-absorption", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-104", "subject": "Physiology", "concept": "PHY-intestinal-absorption", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-105", "subject": "Physiology", "concept": "PHY-gastric-motility", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-106", "subject": "Physiology", "concept": "PHY-gastric-acid", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-107", "subject": "Physiology", "concept": "Short-chain fatty acids (SCFA)", "isNew": true, "aliases": ["butyrate", "scfa", "colonic fermentation", "short chain fatty acids", "colonocyte fuel"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-108", "subject": "Physiology", "concept": "PHY-pancreatic-duodenal", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-109", "subject": "Physiology", "concept": "Intestinal secretion and CFTR", "isNew": true, "aliases": ["cftr", "cftr channel", "crypt secretion", "chloride secretion", "intestinal chloride"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-110", "subject": "Physiology", "concept": "Sucrase-isomaltase (SI)", "isNew": true, "aliases": ["isomaltase", "sucrase", "sucrase isomaltase", "alpha-dextrinase", "starch digestion"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-111", "subject": "Physiology", "concept": "PHY-insulin-secretion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-112", "subject": "Physiology", "concept": "PHY-insulin-secretion", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-113", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-114", "subject": "Physiology", "concept": "PHY-thyroid-hormones", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-115", "subject": "Physiology", "concept": "PHY-raas", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-116", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-117", "subject": "Physiology", "concept": "PHY-calcium-phosphate", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-118", "subject": "Physiology", "concept": "PHY-gastric-acid", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-119", "subject": "Physiology", "concept": "PHY-gastric-acid", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-120", "subject": "Physiology", "concept": "PHY-ovarian-steroids", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-121", "subject": "Physiology", "concept": "PHY-spermatogenesis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-122", "subject": "Physiology", "concept": "Estriol (feto-placental unit)", "isNew": true, "aliases": ["estriol", "e3", "fetoplacental unit", "16-alpha hydroxylase", "dhea-s"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-123", "subject": "Physiology", "concept": "PHY-oxygen-hb-dissociation", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-124", "subject": "Physiology", "concept": "Respiratory changes in pregnancy", "isNew": true, "aliases": ["pregnancy ventilation", "pregnant lung", "pregnancy respiration", "respiratory pregnancy", "pregnancy tidal volume"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-125", "subject": "Physiology", "concept": "Neonatal lung liquid clearance", "isNew": true, "aliases": ["lung liquid clearance", "alveolar fluid clearance", "enac", "fetal lung fluid", "neonatal lung"], "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-126", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-127", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-128", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "recall", "yield": "high", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-129", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-130", "subject": "Physiology", "concept": "PHY-thermoregulation", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-131", "subject": "Physiology", "concept": "PHY-autonomic-nervous-system", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-132", "subject": "Physiology", "concept": "PHY-skeletal-muscle-contraction", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-133", "subject": "Physiology", "concept": "PHY-exercise-physiology", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-134", "subject": "Physiology", "concept": "Myoglobin (muscle oxygen store)", "isNew": true, "aliases": ["myoglobin", "mb", "muscle oxygen", "oxygen store", "heme protein"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-135", "subject": "Physiology", "concept": "Contraction-induced glucose uptake", "isNew": true, "aliases": ["exercise glucose uptake", "contraction glut4", "ampk", "muscle glucose uptake", "exercise glut4"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-136", "subject": "Physiology", "concept": "PHY-motor-units", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-137", "subject": "Physiology", "concept": "PHY-motor-units", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-138", "subject": "Physiology", "concept": "PHY-motor-units", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-139", "subject": "Physiology", "concept": "PHY-oxygen-hb-dissociation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-140", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-141", "subject": "Physiology", "concept": "PHY-gas-diffusion", "isNew": false, "kind": "recall", "yield": "medium", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-142", "subject": "Physiology", "concept": "PHY-pulmonary-surfactant", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-143", "subject": "Physiology", "concept": "PHY-vq-mismatch-shunt", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-144", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-145", "subject": "Physiology", "concept": "PHY-spirometry", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-146", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-147", "subject": "Physiology", "concept": "PHY-alveolar-ventilation", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-148", "subject": "Physiology", "concept": "PHY-respiratory-control", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-149", "subject": "Physiology", "concept": "PHY-oxygen-content", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-150", "subject": "Physiology", "concept": "PHY-vq-mismatch-shunt", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-151", "subject": "Physiology", "concept": "PHY-gas-diffusion", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-152", "subject": "Physiology", "concept": "PHY-lung-volumes-compliance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-153", "subject": "Physiology", "concept": "PHY-blood-pressure-resistance", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-154", "subject": "Physiology", "concept": "PHY-blood-pressure-resistance", "isNew": false, "kind": "recall", "yield": "low", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-155", "subject": "Physiology", "concept": "Mucociliary clearance", "isNew": true, "aliases": ["mucociliary", "cilia", "airway mucus", "ciliary beating", "kartagener"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-156", "subject": "Physiology", "concept": "Retinal ganglion cell receptive fields", "isNew": true, "aliases": ["centre surround", "on-centre cell", "midget pathway", "receptive field", "ganglion cell"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-157", "subject": "Physiology", "concept": "PHY-retinal-phototransduction", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-158", "subject": "Physiology", "concept": "PHY-spindle-gto", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-159", "subject": "Physiology", "concept": "PHY-spinal-reflexes", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-160", "subject": "Physiology", "concept": "PHY-spinal-reflexes", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-161", "subject": "Physiology", "concept": "PHY-vestibular", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-162", "subject": "Physiology", "concept": "PHY-auditory-pathway", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-163", "subject": "Physiology", "concept": "PHY-somatosensory", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-164", "subject": "Physiology", "concept": "PHY-pain", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-165", "subject": "Physiology", "concept": "PHY-circadian-melatonin", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-166", "subject": "Physiology", "concept": "PHY-sleep", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-167", "subject": "Physiology", "concept": "PHY-hippocampus-ltp", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-168", "subject": "Physiology", "concept": "Cerebellar output (deep nuclei)", "isNew": true, "aliases": ["deep cerebellar nuclei", "purkinje cells", "cerebellar nuclei", "dentate nucleus", "cerebellar output"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-169", "subject": "Physiology", "concept": "Central pattern generators (CPG)", "isNew": true, "aliases": ["cpg", "central pattern generator", "locomotor rhythm", "spinal rhythm", "rhythm generation"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-170", "subject": "Physiology", "concept": "PHY-synapse", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-171", "subject": "Physiology", "concept": "PHY-glomerular-filtration", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-172", "subject": "Physiology", "concept": "PHY-glomerular-filtration", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-173", "subject": "Physiology", "concept": "PHY-starling-forces", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-175", "subject": "Physiology", "concept": "PHY-proximal-tubule", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-177", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-179", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-180", "subject": "Physiology", "concept": "PHY-thick-ascending-limb", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-181", "subject": "Physiology", "concept": "Distal tubule NaCl cotransport (NCC)", "isNew": true, "aliases": ["ncc", "thiazide", "slc12a3", "distal tubule", "na-cl cotransporter"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-182", "subject": "Physiology", "concept": "PHY-proximal-tubule", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-183", "subject": "Physiology", "concept": "PHY-countercurrent", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-184", "subject": "Physiology", "concept": "PHY-proximal-tubule", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-185", "subject": "Physiology", "concept": "PHY-glomerular-filtration", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-186", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-187", "subject": "Physiology", "concept": "PHY-cortisol-androgens", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-189", "subject": "Physiology", "concept": "PHY-raas", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-191", "subject": "Physiology", "concept": "PHY-thyroid-hormones", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-192", "subject": "Physiology", "concept": "PHY-thyroid-hormones", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-193", "subject": "Physiology", "concept": "PHY-signalling", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-194", "subject": "Physiology", "concept": "PHY-hypothalamus-pituitary", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-195", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-196", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-197", "subject": "Physiology", "concept": "PHY-growth-hormone", "isNew": false, "kind": "recall", "yield": "low", "flags": [], "note": ""}
+{"id": "W01-PY-198", "subject": "Physiology", "concept": "Insulin action and signalling", "isNew": true, "aliases": ["insulin signalling", "glut4", "pi3k-akt", "insulin action", "pde3b"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-199", "subject": "Physiology", "concept": "PHY-insulin-secretion", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-200", "subject": "Physiology", "concept": "PHY-appetite-hormones", "isNew": false, "kind": "recall", "yield": "high", "flags": ["weak_distractor"], "note": ""}
+{"id": "W01-PY-201", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-202", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-203", "subject": "Physiology", "concept": "PHY-acid-base-disorders", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-204", "subject": "Physiology", "concept": "PHY-renal-acid-base", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PY-205", "subject": "Physiology", "concept": "PHY-membrane-potential", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PY-206", "subject": "Physiology", "concept": "PHY-body-fluid-compartments", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}

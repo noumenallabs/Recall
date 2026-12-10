@@ -1,0 +1,6405 @@
+{
+"subject": "Pathology",
+"code": "PAT",
+"proposed": [
+{
+"concept": "Placental pathology",
+"count": 15,
+"aliases": [
+"acute atherosis",
+"spiral artery",
+"uteroplacental",
+"fvm",
+"avascular villi",
+"placental thrombus"
+],
+"sampleTopics": [
+"Decidual acute atherosis: maternal vessels at the placental bed",
+"Segmental fetal vascular malperfusion: downstream pattern",
+"Acute placental inflammation: identifying the fetal response"
+]
+},
+{
+"concept": "Cutaneous adnexal tumours",
+"count": 12,
+"aliases": [
+"pilomatricoma",
+"shadow cells",
+"ghost cells",
+"trichilemmoma",
+"outer root sheath",
+"cowden"
+],
+"sampleTopics": [
+"Pilomatricoma: matrix-cell differentiation",
+"Trichilemmoma: outer-root-sheath differentiation",
+"Pilar cyst: keratinization without a granular layer"
+]
+},
+{
+"concept": "Benign breast lesions",
+"count": 12,
+"aliases": [
+"lobulocentric",
+"breast nodule",
+"sclerosing adenosis",
+"breast adenosis",
+"radial scar",
+"fibroelastotic nidus"
+],
+"sampleTopics": [
+"Sclerosing adenosis: reading the enlarged lobule",
+"Radial scar: central lesion and radiating structures",
+"Pseudoangiomatous stromal hyperplasia: nonvascular clefts"
+]
+},
+{
+"concept": "Rare CNS tumours",
+"count": 12,
+"aliases": [
+"choroid plexus",
+"at/rt",
+"rhabdoid cell",
+"smarcb1",
+"ventricle tumour",
+"papillary cns"
+],
+"sampleTopics": [
+"AT/RT: recognition of a rhabdoid cell among mixed tumor populations",
+"Choroid plexus tumors: evidence for overt histologic malignancy",
+"Pineal parenchymal tumors: maturity of cell arrangement"
+]
+},
+{
+"concept": "Colitis patterns",
+"count": 9,
+"aliases": [
+"microscopic colitis",
+"ischaemic colitis",
+"withered crypts",
+"colonic ischaemia",
+"collagenous colitis",
+"subepithelial collagen"
+],
+"sampleTopics": [
+"Ischemic colitis: mucosal architecture",
+"Collagenous colitis: subepithelial matrix band",
+"Diversion colitis: lymphoid reaction"
+]
+},
+{
+"concept": "Inflammatory dermatoses",
+"count": 8,
+"aliases": [
+"lichen simplex",
+"lichenification",
+"spongiotic dermatitis",
+"discoid lupus",
+"dle",
+"interface dermatitis"
+],
+"sampleTopics": [
+"Lichen simplex chronicus: dermal response to repetitive friction",
+"Discoid lupus: depth and appendage involvement",
+"Urticaria: edema without destructive vessel-wall injury"
+]
+},
+{
+"concept": "Pancreatic neuroendocrine tumours",
+"count": 8,
+"aliases": [
+"pnet",
+"insulinoma",
+"beta cell tumour",
+"daxx atrx",
+"alt telomere",
+"pnet grade 3"
+],
+"sampleTopics": [
+"Insulinoma: functional secretory phenotype",
+"Pancreatic neuroendocrine tumor: telomere phenotype associated with DAXX or ATRX alteration",
+"High-grade pancreatic neuroendocrine neoplasia: differentiation and proliferation are separate"
+]
+},
+{
+"concept": "Pancreatic cystic neoplasms",
+"count": 8,
+"aliases": [
+"pancreatic cyst",
+"pancreatic duct",
+"mcn",
+"ovarian stroma",
+"mucinous cyst",
+"ipmn"
+],
+"sampleTopics": [
+"Pancreatic mucinous cystic neoplasm: ovarian-type stroma",
+"Intraductal papillary mucinous neoplasm: ductal relationship",
+"Solid pseudopapillary neoplasm: mechanism of pseudopapillae"
+]
+},
+{
+"concept": "Salivary gland tumours",
+"count": 6,
+"aliases": [
+"pleomorphic adenoma",
+"mixed tumour",
+"parotid tumour",
+"mucoepidermoid",
+"salivary carcinoma",
+"parotid cancer"
+],
+"sampleTopics": [
+"Pleomorphic adenoma: mixed salivary tissue architecture",
+"Salivary mucoepidermoid carcinoma: characteristic cell mixture",
+"Adenoid cystic carcinoma: contents of cribriform pseudolumina"
+]
+},
+{
+"concept": "Follicular and hair disorders",
+"count": 6,
+"aliases": [
+"scarring alopecia",
+"hidradenitis",
+"follicular occlusion",
+"acne inversa",
+"alopecia areata",
+"swarm of bees"
+],
+"sampleTopics": [
+"Hidradenitis suppurativa: primary follicular injury",
+"Active alopecia areata: selective lymphocytic inflammation",
+"Androgenetic alopecia: terminal-to-vellus conversion"
+]
+},
+{
+"concept": "Bladder non-neoplastic lesions",
+"count": 6,
+"aliases": [
+"cystitis cystica",
+"von brunn nests",
+"bladder cyst",
+"nephrogenic adenoma",
+"bladder lesion",
+"renal tubular"
+],
+"sampleTopics": [
+"Cystitis cystica: cystic change in urothelial nests",
+"Nephrogenic adenoma: tracing renal tubular origin",
+"Hunner-type cystitis: inflammation beyond the visible lesion"
+]
+},
+{
+"concept": "Peripheral neuropathy pathology",
+"count": 6,
+"aliases": [
+"onion bulbs",
+"cmt",
+"schwann cell",
+"hnpp",
+"tomacula",
+"pmp22"
+],
+"sampleTopics": [
+"Demyelinating Charcot–Marie–Tooth disease: onion bulb composition",
+"Hereditary pressure palsy neuropathy: focal tomacula",
+"Giant axonal neuropathy: material within the enlarged axon"
+]
+},
+{
+"concept": "Gestational trophoblastic disease",
+"count": 5,
+"aliases": [
+"gtd",
+"intermediate trophoblast",
+"choriocarcinoma",
+"molar pregnancy",
+"pstt",
+"trophoblastic tumour"
+],
+"sampleTopics": [
+"Gestational choriocarcinoma: trophoblastic composition",
+"Placental site trophoblastic tumor: implantation-site cell identity",
+"Gestational trophoblastic disease: hCG-mediated thyroid stimulation"
+]
+},
+{
+"concept": "Uterine mesenchymal tumours",
+"count": 5,
+"aliases": [
+"ess",
+"endometrial stromal",
+"uterine sarcoma",
+"adenomatoid tumour",
+"mesothelial uterine",
+"calretinin"
+],
+"sampleTopics": [
+"Low-grade endometrial stromal sarcoma: stromal differentiation",
+"Uterine adenomatoid tumor: cell of origin",
+"Uterine lipoleiomyoma: mature adipocytes integrated into smooth muscle"
+]
+},
+{
+"concept": "Appendiceal tumours",
+"count": 5,
+"aliases": [
+"appendiceal mucinous",
+"pseudomyxoma peritonei",
+"mucinous neoplasm",
+"pmp",
+"goblet cell carcinoma",
+"appendix tumour"
+],
+"sampleTopics": [
+"Pseudomyxoma peritonei: extracellular mucin distribution",
+"Appendiceal goblet cell adenocarcinoma: low-grade configuration",
+"Low-grade appendiceal mucinous neoplasm: remodeling beneath bland mucinous cells"
+]
+},
+{
+"concept": "Odontogenic tumours and cysts",
+"count": 5,
+"aliases": [
+"ameloblastoma",
+"stellate reticulum",
+"jaw tumour",
+"odontoma",
+"compound odontoma",
+"complex odontoma"
+],
+"sampleTopics": [
+"Ameloblastoma: peripheral and central pattern",
+"Odontoma: organization of dental tissues",
+"Odontogenic keratocyst: lining architecture"
+]
+},
+{
+"concept": "Rare pulmonary tumours",
+"count": 5,
+"aliases": [
+"lung nodule",
+"sclerosing pneumocytoma",
+"sclerosing hemangioma",
+"ttf-1",
+"imt",
+"alk rearrangement"
+],
+"sampleTopics": [
+"Sclerosing pneumocytoma: lineage of round and surface cells",
+"Pulmonary inflammatory myofibroblastic tumor: clonal population",
+"Pulmonary hyalinizing granuloma: collagen-centered architecture"
+]
+},
+{
+"concept": "Cholestatic liver injury",
+"count": 5,
+"aliases": [
+"bland cholestasis",
+"canalicular bile",
+"drug cholestasis",
+"ductopenia",
+"vanishing bile duct",
+"portal tract"
+],
+"sampleTopics": [
+"Bland cholestasis: bile retention with little inflammation",
+"Ductopenia: recognizing a missing portal component",
+"Biliary atresia: tissue pattern of obstructed bile drainage"
+]
+},
+{
+"concept": "Congenital and metabolic myopathies",
+"count": 5,
+"aliases": [
+"nemaline myopathy",
+"z-disc rods",
+"alpha-actinin",
+"central core",
+"mitochondria lack",
+"ryr1"
+],
+"sampleTopics": [
+"Nemaline myopathy: rod origin within the sarcomere",
+"Central core disease: enzyme-poor interior of a fiber",
+"Centronuclear myopathy: location in mature fibers"
+]
+},
+{
+"concept": "Neuromuscular pathology",
+"count": 4,
+"aliases": [
+"neurogenic atrophy",
+"angular fibres",
+"denervation",
+"fibre-type grouping",
+"reinnervation",
+"motor unit"
+],
+"sampleTopics": [
+"Neurogenic muscle atrophy: groups of angular fibers",
+"Skeletal muscle reinnervation: fiber-type grouping",
+"Myasthenia gravis: motor end-plate architecture"
+]
+},
+{
+"concept": "Cervical and vaginal pathology",
+"count": 4,
+"aliases": [
+"gastric-type cervical",
+"hpv-independent",
+"pyloric mucin",
+"mesonephric",
+"gata3 cervix",
+"eosinophilic tubules"
+],
+"sampleTopics": [
+"Gastric-type endocervical adenocarcinoma: phenotype is not organ of origin",
+"Mesonephric adenocarcinoma of the cervix: tubules and lineage evidence",
+"Vaginal adenosis: presence of benign glandular epithelium"
+]
+},
+{
+"concept": "Neurodegenerative pathology",
+"count": 4,
+"aliases": [
+"drpla",
+"dentatorubral",
+"pallidoluysian",
+"purkinje torpedo",
+"axonal swelling",
+"cerebellum"
+],
+"sampleTopics": [
+"Dentatorubral-pallidoluysian atrophy: distribution of network degeneration",
+"Purkinje-cell torpedo: which neuronal process is enlarged",
+"Pantothenate kinase-associated neurodegeneration: paired pallidal evidence"
+]
+},
+{
+"concept": "Vulvovaginal mesenchymal tumours",
+"count": 4,
+"aliases": [
+"deep angiomyxoma",
+"pelvic myxoid",
+"infiltrative",
+"angiomyofibroblastoma",
+"vulvar tumour",
+"perivascular cells"
+],
+"sampleTopics": [
+"Deep angiomyxoma: a bland but infiltrative pelvic myxoid lesion",
+"Vulvovaginal angiomyofibroblastoma: where the cells are densest",
+"Vulvar cellular angiofibroma: vessel wall character in a uniform spindle nodule"
+]
+},
+{
+"concept": "Endometrial carcinoma",
+"count": 3,
+"aliases": [
+"endometrial cancer",
+"p53 null",
+"uterine carcinoma",
+"carcinosarcoma",
+"mmmt",
+"heterologous"
+],
+"sampleTopics": [
+"Endometrial carcinoma: interpretation of null p53 staining",
+"Uterine carcinosarcoma: heterologous malignant differentiation",
+"Serous endometrial intraepithelial carcinoma: limits of uterine invasion as a surrogate"
+]
+},
+{
+"concept": "Gastric mucosal pathology",
+"count": 3,
+"aliases": [
+"zollinger-ellison",
+"gastrinoma",
+"parietal hyperplasia",
+"menetrier disease",
+"foveolar hyperplasia",
+"hypertrophic gastropathy"
+],
+"sampleTopics": [
+"Zollinger–Ellison response: parietal-cell mass",
+"Ménétrier disease: foveolar expansion",
+"Fundic gland polyp: cystic oxyntic glands"
+]
+},
+{
+"concept": "Head and neck tumours",
+"count": 3,
+"aliases": [
+"nasopharyngeal cancer",
+"npc",
+"lymphoepithelioma",
+"inverted papilloma",
+"sinonasal papilloma",
+"schneiderian"
+],
+"sampleTopics": [
+"Nonkeratinizing nasopharyngeal carcinoma: epithelial cells in a lymphoid background",
+"Sinonasal inverted papilloma: orientation of epithelial growth",
+"Laryngeal squamous papilloma: frond components"
+]
+},
+{
+"concept": "Salivary gland non-neoplastic",
+"count": 3,
+"aliases": [
+"oral mucocele",
+"mucous extravasation",
+"lip cyst",
+"sialometaplasia",
+"palatal ulcer",
+"salivary mimic"
+],
+"sampleTopics": [
+"Oral mucocele: mucous extravasation",
+"Necrotizing sialometaplasia: preserved lobular framework",
+"Chronic obstructive sialadenitis: acinar and ductal remodeling"
+]
+},
+{
+"concept": "Melanocytic naevi",
+"count": 3,
+"aliases": [
+"blue naevus",
+"dermal melanocytes",
+"melanophage",
+"spitz naevus",
+"kamino bodies",
+"spitzoid"
+],
+"sampleTopics": [
+"Common blue nevus: melanocytes restricted to the dermis",
+"Spitz nevus: an accessory junctional clue",
+"Dysplastic melanocytic nevus: junctional and stromal changes"
+]
+},
+{
+"concept": "Testicular non-neoplastic lesions",
+"count": 3,
+"aliases": [
+"maturation arrest",
+"spermatogenesis",
+"male infertility",
+"spermatocele",
+"epididymal cyst",
+"scrotal cyst"
+],
+"sampleTopics": [
+"Testicular maturation arrest: locating the earliest missing compartment",
+"Spermatocele: distinguishing a duct lumen from a serous space",
+"Testicular adrenal rest lesions: localization and endocrine context"
+]
+},
+{
+"concept": "Neonatal and airway pathology",
+"count": 3,
+"aliases": [
+"pie",
+"interstitial emphysema",
+"air dissection",
+"constrictive",
+"bronchiolitis obliterans",
+"airway fibrosis"
+],
+"sampleTopics": [
+"Pulmonary interstitial emphysema: escaped air outside airspaces",
+"Constrictive bronchiolitis: mural scarring",
+"Tracheobronchopathia osteochondroplastica: structural nodules follow cartilage-bearing walls"
+]
+},
+{
+"concept": "Biliary tract tumours",
+"count": 3,
+"aliases": [
+"cholangiocarcinoma",
+"large-duct type",
+"bile duct cancer",
+"bilin",
+"biliary dysplasia",
+"bile duct"
+],
+"sampleTopics": [
+"Intrahepatic cholangiocarcinoma: large-duct versus small-duct patterns",
+"Biliary intraepithelial neoplasia: microscopic dysplasia versus a gross intraductal mass",
+"Intraductal tubulopapillary neoplasm of bile duct: tightly packed tubules with little mucin"
+]
+},
+{
+"concept": "Biliary tract anomalies",
+"count": 3,
+"aliases": [
+"von meyenburg",
+"bile duct hamartoma",
+"microhamartoma",
+"caroli disease",
+"central dot sign",
+"ectatic bile ducts"
+],
+"sampleTopics": [
+"Bile duct microhamartomas: bland small duct structures in fibrous stroma",
+"Caroli disease: portal structures within expanded intrahepatic ducts",
+"Traumatic biliary neuroma: a duct-obstructing lesion made of nerves"
+]
+},
+{
+"concept": "Cutaneous mucinoses",
+"count": 3,
+"aliases": [
+"scleredema",
+"dermal mucin",
+"collagen bundles",
+"scleromyxoedema",
+"dermal fibroblasts",
+"waxy papules"
+],
+"sampleTopics": [
+"Scleredema: mucin separating enlarged collagen bundles",
+"Scleromyxedema: three tissue changes instead of mucin alone",
+"Nephrogenic systemic fibrosis: deep dermal and septal participation"
+]
+},
+{
+"concept": "Pulmonary vascular pathology",
+"count": 3,
+"aliases": [
+"pulmonary capillaritis",
+"alveolar haemorrhage",
+"septal vasculitis",
+"pch",
+"pvod",
+"pulmonary hypertension"
+],
+"sampleTopics": [
+"Pulmonary capillaritis: direct injury to septal microvessels",
+"Capillary versus venous pulmonary vascular lesions: dominant compartment",
+"Pulmonary arterial plexiform lesion: complex endothelial channels"
+]
+},
+{
+"concept": "IgG4-related disease",
+"count": 2,
+"aliases": [
+"igg4-rd",
+"storiform fibrosis",
+"igg4-related",
+"igg4 disease",
+"igg4 lymphadenopathy"
+],
+"sampleTopics": [
+"IgG4-related tubulointerstitial nephritis: stromal reaction",
+"IgG4-related lymphadenopathy: limits of transplanting extranodal patterns"
+]
+},
+{
+"concept": "Oesophageal motility and tears",
+"count": 2,
+"aliases": [
+"achalasia",
+"myenteric plexus",
+"les relaxation",
+"mallory-weiss",
+"boerhaave",
+"oesophageal rupture"
+],
+"sampleTopics": [
+"Achalasia: loss of inhibitory myenteric signaling",
+"Esophageal tears: depth distinguishes two patterns"
+]
+},
+{
+"concept": "Fallopian tube pathology",
+"count": 2,
+"aliases": [
+"hydrosalpinx",
+"tubal distension",
+"salpingitis",
+"sin",
+"tubal diverticula",
+"isthmic nodule"
+],
+"sampleTopics": [
+"Chronic hydrosalpinx: effects of luminal expansion",
+"Salpingitis isthmica nodosa: epithelial diverticula in muscle"
+]
+},
+{
+"concept": "Male genital tract mimics",
+"count": 2,
+"aliases": [
+"seminal vesicle",
+"benign atypia",
+"prostate mimic",
+"cord lipoma",
+"preperitoneal fat",
+"inguinal canal"
+],
+"sampleTopics": [
+"Seminal vesicle epithelium: benign nuclear pleomorphism",
+"Inguinal canal fatty protrusion: anatomical continuity"
+]
+},
+{
+"concept": "Metabolic liver pathology",
+"count": 2,
+"aliases": [
+"glycogenic hepatopathy",
+"mauriac",
+"pas diastase",
+"vitamin a toxicity",
+"stellate cells",
+"ito cells"
+],
+"sampleTopics": [
+"Glycogenic hepatopathy: diastase-sensitive intracellular material",
+"Hypervitaminosis A liver injury: locate the expanded nonparenchymal population"
+]
+},
+{
+"concept": "Acral fibrous lesions",
+"count": 2,
+"aliases": [
+"digital fibrokeratoma",
+"aligned collagen",
+"finger projection",
+"acral fibromyxoma",
+"cd34 nail lesion",
+"myxoid spindle"
+],
+"sampleTopics": [
+"Acquired digital fibrokeratoma: core of aligned dermal collagen",
+"Superficial acral fibromyxoma: myxoid spindle-cell lesion of the nail region"
+]
+},
+{
+"concept": "Efferocytosis",
+"count": 2,
+"aliases": [
+"efferocytosis",
+"mertk",
+"gas6",
+"apoptotic cell clearance"
+],
+"sampleTopics": [
+"Efferocytosis: separate dying-cell recognition from the engulfing cell response",
+"C1q deficiency: recognition of dying cells upstream of later complement effects"
+]
+},
+{
+"concept": "Cerebrovascular pathology",
+"count": 2,
+"aliases": [
+"moyamoya",
+"intimal thickening",
+"carotid stenosis",
+"foix-alajouanine",
+"spinal avf",
+"venous myelopathy"
+],
+"sampleTopics": [
+"Moyamoya vasculopathy: mechanical origin of a narrowed arterial lumen",
+"Venous congestive myelopathy: coupled spinal tissue and vascular changes"
+]
+},
+{
+"concept": "Neonatal neuropathology",
+"count": 2,
+"aliases": [
+"kernicterus",
+"bilirubin brain",
+"globus pallidus",
+"pontosubicular",
+"karyorrhexis",
+"neonatal hypoxia"
+],
+"sampleTopics": [
+"Kernicterus: regional selectivity of bilirubin-associated neuronal injury",
+"Pontosubicular injury: interpreting a neonatal paired gray-matter pattern"
+]
+},
+{
+"concept": "Gastric-type metaplasia (small bowel)",
+"count": 2,
+"aliases": [
+"gastric metaplasia duoden",
+"gastric heterotopia",
+"pyloric gland metaplasia"
+],
+"sampleTopics": [
+"Duodenal gastric-type mucosa: surface metaplasia versus complete gastric tissue",
+"Pyloric gland metaplasia of ileum: identify repair in the wrong location"
+]
+},
+{
+"concept": "Charcot-Leyden crystals (CLC)",
+"count": 1,
+"aliases": [
+"clc",
+"charcot leyden",
+"galectin-10 crystals",
+"eosinophil crystals"
+],
+"sampleTopics": [
+"Eosinophilic airway inflammation"
+]
+},
+{
+"concept": "Complement opsonins and anaphylatoxins",
+"count": 1,
+"aliases": [
+"c3b opsonin",
+"c5a anaphylatoxin",
+"complement opsonisation",
+"c5a chemotaxis"
+],
+"sampleTopics": [
+"Complement effector functions"
+]
+},
+{
+"concept": "Minimal change disease (MCD)",
+"count": 1,
+"aliases": [
+"mcd",
+"minimal change",
+"foot process effacement",
+"nil disease"
+],
+"sampleTopics": [
+"Minimal change disease: podocyte ultrastructure"
+]
+},
+{
+"concept": "Membranous nephropathy (MN)",
+"count": 1,
+"aliases": [
+"mn",
+"membranous",
+"membranous nephropathy",
+"spike and dome"
+],
+"sampleTopics": [
+"Membranous nephropathy: capillary-wall spikes"
+]
+},
+{
+"concept": "Medullary thyroid carcinoma (MTC)",
+"count": 1,
+"aliases": [
+"mtc",
+"calcitonin",
+"c cell tumour",
+"medullary thyroid"
+],
+"sampleTopics": [
+"Medullary thyroid carcinoma: cell lineage"
+]
+},
+{
+"concept": "Crohn disease (CD)",
+"count": 1,
+"aliases": [
+"crohn",
+"crohn's disease",
+"ibd",
+"regional enteritis"
+],
+"sampleTopics": [
+"Inflammatory bowel disease: transmural pattern"
+]
+},
+{
+"concept": "Haemochromatosis (HFE)",
+"count": 1,
+"aliases": [
+"hemochromatosis",
+"hfe",
+"bronze diabetes",
+"iron overload"
+],
+"sampleTopics": [
+"HFE hemochromatosis: initial iron distribution"
+]
+},
+{
+"concept": "Desmoid-type fibromatosis",
+"count": 1,
+"aliases": [
+"desmoid",
+"aggressive fibromatosis",
+"ctnnb1",
+"fibromatosis"
+],
+"sampleTopics": [
+"Desmoid-type fibromatosis: local versus metastatic behavior"
+]
+},
+{
+"concept": "Osteosarcoma",
+"count": 1,
+"aliases": [
+"osteosarcoma",
+"osteogenic sarcoma",
+"osteoid",
+"osteoblastic sarcoma"
+],
+"sampleTopics": [
+"Osteosarcoma: identity of matrix-producing cells"
+]
+},
+{
+"concept": "Pemphigus vulgaris (PV)",
+"count": 1,
+"aliases": [
+"pemphigus",
+"pv",
+"desmoglein 3",
+"acantholysis",
+"nikolsky sign"
+],
+"sampleTopics": [
+"Pemphigus vulgaris: epithelial cohesion"
+]
+},
+{
+"concept": "Psoriasis",
+"count": 1,
+"aliases": [
+"psoriasis",
+"munro microabscess",
+"auspitz sign",
+"psoriatic plaque"
+],
+"sampleTopics": [
+"Psoriasis: compartment of a neutrophil aggregate"
+]
+},
+{
+"concept": "Spongiosis and spongiotic dermatitis",
+"count": 1,
+"aliases": [
+"spongiosis",
+"spongiotic dermatitis",
+"eczema histology",
+"intercellular oedema"
+],
+"sampleTopics": [
+"Spongiotic dermatitis: tissue fluid distribution"
+]
+},
+{
+"concept": "Lichen planus (LP)",
+"count": 1,
+"aliases": [
+"lichen planus",
+"lichenoid",
+"civatte bodies",
+"lp"
+],
+"sampleTopics": [
+"Lichen planus: interface reaction pattern"
+]
+},
+{
+"concept": "Seborrhoeic keratosis (SK)",
+"count": 1,
+"aliases": [
+"sk",
+"seborrheic keratosis",
+"horn cysts",
+"stucco keratosis"
+],
+"sampleTopics": [
+"Seborrheic keratosis: horn cyst architecture"
+]
+},
+{
+"concept": "Nodular fasciitis",
+"count": 1,
+"aliases": [
+"nodular fasciitis",
+"usp6",
+"pseudosarcoma",
+"myofibroblastic nodule"
+],
+"sampleTopics": [
+"Nodular fasciitis: transient clonal proliferation"
+]
+},
+{
+"concept": "Solar elastosis (photoaging)",
+"count": 1,
+"aliases": [
+"actinic elastosis",
+"photoaging",
+"elastosis",
+"solar elastosis"
+],
+"sampleTopics": [
+"Photoaging: solar elastosis"
+]
+},
+{
+"concept": "Acanthosis nigricans",
+"count": 1,
+"aliases": [
+"acanthosis nigricans",
+"velvety skin",
+"dark velvety plaque",
+"papillomatosis"
+],
+"sampleTopics": [
+"Acanthosis nigricans: basis of velvety texture"
+]
+},
+{
+"concept": "Xanthomas (foam cell lesions)",
+"count": 1,
+"aliases": [
+"xanthoma",
+"eruptive xanthoma",
+"foam cells",
+"xanthelasma"
+],
+"sampleTopics": [
+"Eruptive xanthomas: foamy dermal cells"
+]
+},
+{
+"concept": "Gout and pseudogout (crystals)",
+"count": 1,
+"aliases": [
+"gout",
+"pseudogout",
+"msu crystals",
+"cppd"
+],
+"sampleTopics": [
+"Monosodium urate versus calcium pyrophosphate crystals"
+]
+},
+{
+"concept": "Rheumatoid arthritis (RA)",
+"count": 1,
+"aliases": [
+"ra",
+"pannus",
+"rheumatoid arthritis",
+"rheumatoid synovitis"
+],
+"sampleTopics": [
+"Rheumatoid arthritis: pannus"
+]
+},
+{
+"concept": "Osteoarthritis (OA)",
+"count": 1,
+"aliases": [
+"oa",
+"eburnation",
+"osteoarthritis",
+"degenerative arthritis"
+],
+"sampleTopics": [
+"Osteoarthritis: eburnation"
+]
+},
+{
+"concept": "Adrenal myelolipoma",
+"count": 1,
+"aliases": [
+"myelolipoma",
+"adrenal myelolipoma",
+"adrenal fat tumour",
+"adrenal incidentaloma"
+],
+"sampleTopics": [
+"Adrenal myelolipoma: nonadipose component"
+]
+},
+{
+"concept": "Phaeochromocytoma (PCC)",
+"count": 1,
+"aliases": [
+"pheo",
+"pheochromocytoma",
+"zellballen",
+"chromaffin tumour"
+],
+"sampleTopics": [
+"Pheochromocytoma: nesting and sustentacular architecture"
+]
+},
+{
+"concept": "Hydatidiform mole",
+"count": 1,
+"aliases": [
+"hydatidiform mole",
+"complete mole",
+"partial mole",
+"molar pregnancy"
+],
+"sampleTopics": [
+"Hydatidiform mole: parental origin and p57 expression"
+]
+},
+{
+"concept": "Placenta accreta spectrum (PAS)",
+"count": 1,
+"aliases": [
+"placenta accreta",
+"accreta",
+"placenta percreta",
+"placenta increta"
+],
+"sampleTopics": [
+"Placenta accreta spectrum: tissue interface"
+]
+},
+{
+"concept": "Endometriosis and endometrioma",
+"count": 1,
+"aliases": [
+"endometrioma",
+"chocolate cyst",
+"endometriosis",
+"ovarian endometriosis"
+],
+"sampleTopics": [
+"Ovarian endometrioma: endometrial differentiation"
+]
+},
+{
+"concept": "Mature cystic teratoma (dermoid)",
+"count": 1,
+"aliases": [
+"dermoid cyst",
+"mature teratoma",
+"dermoid",
+"ovarian teratoma"
+],
+"sampleTopics": [
+"Mature cystic ovarian teratoma: differentiated tissues"
+]
+},
+{
+"concept": "Leydig cell tumour",
+"count": 1,
+"aliases": [
+"leydig cell tumour",
+"reinke crystals",
+"testicular stromal tumour",
+"interstitial cell tumour"
+],
+"sampleTopics": [
+"Leydig cell tumor: cytoplasmic crystalloids"
+]
+},
+{
+"concept": "Renal angiomyolipoma",
+"count": 1,
+"aliases": [
+"angiomyolipoma",
+"renal angiomyolipoma",
+"renal fat tumour",
+"tuberous sclerosis"
+],
+"sampleTopics": [
+"Classic renal angiomyolipoma: tissue composition"
+]
+},
+{
+"concept": "Eosinophilic oesophagitis (EoE)",
+"count": 1,
+"aliases": [
+"eoe",
+"eosinophilic oesophagitis",
+"eosinophilic esophagitis",
+"oesophageal eosinophilia"
+],
+"sampleTopics": [
+"Eosinophilic esophagitis: epithelial inflammatory architecture"
+]
+},
+{
+"concept": "Sessile serrated lesion (SSL)",
+"count": 1,
+"aliases": [
+"ssl",
+"sessile serrated polyp",
+"sessile serrated adenoma",
+"serrated polyp"
+],
+"sampleTopics": [
+"Colorectal sessile serrated lesion: basal crypt distortion"
+]
+},
+{
+"concept": "Pulmonary alveolar proteinosis",
+"count": 1,
+"aliases": [
+"alveolar proteinosis",
+"gm-csf autoantibody",
+"autoimmune pap",
+"surfactant proteinosis"
+],
+"sampleTopics": [
+"Autoimmune pulmonary alveolar proteinosis"
+]
+},
+{
+"concept": "Malignant mesothelioma",
+"count": 1,
+"aliases": [
+"mesothelioma",
+"bap1",
+"pleural mesothelioma",
+"mpm"
+],
+"sampleTopics": [
+"Pleural mesothelial lesions: BAP1 interpretation"
+]
+},
+{
+"concept": "Reid index (chronic bronchitis)",
+"count": 1,
+"aliases": [
+"reid index",
+"reid ratio",
+"mucous gland layer",
+"bronchial mucus gland"
+],
+"sampleTopics": [
+"Chronic bronchitis: Reid index"
+]
+},
+{
+"concept": "Organizing pneumonia (OP)",
+"count": 1,
+"aliases": [
+"op",
+"cryptogenic op",
+"masson bodies",
+"boop"
+],
+"sampleTopics": [
+"Organizing pneumonia: Masson bodies"
+]
+},
+{
+"concept": "Fibroadenoma (breast)",
+"count": 1,
+"aliases": [
+"fibroadenoma",
+"intracanalicular",
+"breast fibroadenoma",
+"pericanalicular"
+],
+"sampleTopics": [
+"Fibroadenoma: intracanalicular configuration"
+]
+},
+{
+"concept": "Fibrocystic change (breast)",
+"count": 1,
+"aliases": [
+"fibrocystic change",
+"breast cyst",
+"apocrine metaplasia",
+"fibrocystic disease"
+],
+"sampleTopics": [
+"Breast cyst: apocrine metaplasia"
+]
+},
+{
+"concept": "Intraductal papilloma (breast)",
+"count": 1,
+"aliases": [
+"intraductal papilloma",
+"breast papilloma",
+"papilloma",
+"myoepithelial layer"
+],
+"sampleTopics": [
+"Benign breast intraductal papilloma: cell layers"
+]
+},
+{
+"concept": "Gastritis (chronic, active)",
+"count": 1,
+"aliases": [
+"gastritis",
+"chronic gastritis",
+"active gastritis",
+"h pylori gastritis"
+],
+"sampleTopics": [
+"Gastritis: inflammatory activity versus chronicity"
+]
+},
+{
+"concept": "Autoimmune gastritis",
+"count": 1,
+"aliases": [
+"autoimmune gastritis",
+"oxyntic atrophy",
+"parietal cell antibodies",
+"ecl hyperplasia"
+],
+"sampleTopics": [
+"Autoimmune gastritis: corpus-predominant atrophy"
+]
+},
+{
+"concept": "Gastric antral vascular ectasia (GAVE)",
+"count": 1,
+"aliases": [
+"gave",
+"watermelon stomach",
+"antral vascular ectasia",
+"vascular ectasia"
+],
+"sampleTopics": [
+"Gastric antral vascular ectasia: tissue findings"
+]
+},
+{
+"concept": "Acute appendicitis",
+"count": 1,
+"aliases": [
+"appendicitis",
+"acute appendicitis",
+"appendix inflammation",
+"appendicular"
+],
+"sampleTopics": [
+"Acute appendicitis: depth of neutrophilic inflammation"
+]
+},
+{
+"concept": "Pseudomembranous colitis",
+"count": 1,
+"aliases": [
+"pseudomembranous colitis",
+"pmc",
+"pseudomembrane",
+"antibiotic colitis"
+],
+"sampleTopics": [
+"Pseudomembranous pattern of colonic injury"
+]
+},
+{
+"concept": "Meckel diverticulum",
+"count": 1,
+"aliases": [
+"meckel",
+"meckel diverticulum",
+"ectopic gastric mucosa",
+"rule of two"
+],
+"sampleTopics": [
+"Meckel diverticulum: heterotopia and adjacent ulceration"
+]
+},
+{
+"concept": "Nodular regenerative hyperplasia (NRH)",
+"count": 1,
+"aliases": [
+"nrh",
+"nodular regenerative",
+"noncirrhotic portal htn",
+"regenerative nodules"
+],
+"sampleTopics": [
+"Nodular regenerative hyperplasia: an architectural noncirrhotic pattern"
+]
+},
+{
+"concept": "Primary sclerosing cholangitis (PSC)",
+"count": 1,
+"aliases": [
+"psc",
+"sclerosing cholangitis",
+"onion skin fibrosis",
+"periductal fibrosis"
+],
+"sampleTopics": [
+"Primary sclerosing cholangitis: concentric duct fibrosis"
+]
+},
+{
+"concept": "Autoimmune hepatitis (AIH)",
+"count": 1,
+"aliases": [
+"aih",
+"autoimmune hepatitis",
+"interface hepatitis",
+"lupoid hepatitis"
+],
+"sampleTopics": [
+"Autoimmune hepatitis: interface hepatitis"
+]
+},
+{
+"concept": "Focal nodular hyperplasia (FNH)",
+"count": 1,
+"aliases": [
+"fnh",
+"focal nodular hyperplasia",
+"map-like staining",
+"glutamine synthetase"
+],
+"sampleTopics": [
+"Focal nodular hyperplasia: glutamine synthetase pattern"
+]
+},
+{
+"concept": "Cavernous haemangioma",
+"count": 1,
+"aliases": [
+"haemangioma",
+"hemangioma",
+"cavernous hemangioma",
+"hepatic haemangioma"
+],
+"sampleTopics": [
+"Hepatic cavernous hemangioma: classification of a vascular mass"
+]
+},
+{
+"concept": "Pancreatic acinar cell carcinoma",
+"count": 1,
+"aliases": [
+"acinar cell carcinoma",
+"acc",
+"zymogen granules",
+"pancreatic acinar ca"
+],
+"sampleTopics": [
+"Pancreatic acinar cell carcinoma: enzyme differentiation"
+]
+},
+{
+"concept": "Chronic pancreatitis",
+"count": 1,
+"aliases": [
+"chronic pancreatitis",
+"pancreatic fibrosis",
+"pancreatic duct changes",
+"acinar loss"
+],
+"sampleTopics": [
+"Chronic pancreatitis: structural triad"
+]
+},
+{
+"concept": "Serous cystadenoma (pancreas)",
+"count": 1,
+"aliases": [
+"serous cystadenoma",
+"scn",
+"microcystic adenoma",
+"glycogen-rich cyst"
+],
+"sampleTopics": [
+"Pancreatic serous cystadenoma: epithelial phenotype"
+]
+},
+{
+"concept": "FSGS (focal segmental sclerosis)",
+"count": 1,
+"aliases": [
+"fsgs",
+"focal segmental sclerosis",
+"segmental sclerosis",
+"glomerulosclerosis"
+],
+"sampleTopics": [
+"Glomerulosclerosis: focal and segmental distribution"
+]
+},
+{
+"concept": "Dense deposit disease (DDD)",
+"count": 1,
+"aliases": [
+"ddd",
+"dense deposit disease",
+"mpgn type ii",
+"c3 glomerulopathy"
+],
+"sampleTopics": [
+"Dense deposit disease: membrane compartment"
+]
+},
+{
+"concept": "Acute tubular necrosis (ATN)",
+"count": 1,
+"aliases": [
+"atn",
+"acute tubular injury",
+"tubular necrosis",
+"acute kidney injury"
+],
+"sampleTopics": [
+"Acute tubular injury: epithelial changes"
+]
+},
+{
+"concept": "Acute interstitial nephritis (AIN)",
+"count": 1,
+"aliases": [
+"acute interstitial",
+"interstitial nephritis",
+"tubulointerstitial",
+"drug nephritis"
+],
+"sampleTopics": [
+"Acute interstitial nephritis: interstitial compartment"
+]
+},
+{
+"concept": "Light chain cast nephropathy",
+"count": 1,
+"aliases": [
+"cast nephropathy",
+"myeloma kidney",
+"light chain nephropathy",
+"tamm horsfall"
+],
+"sampleTopics": [
+"Light-chain cast nephropathy: formation of obstructive casts"
+]
+},
+{
+"concept": "Vesicoureteral reflux (VUR)",
+"count": 1,
+"aliases": [
+"vur",
+"reflux nephropathy",
+"polar scarring",
+"reflux"
+],
+"sampleTopics": [
+"Reflux nephropathy: polar scarring"
+]
+},
+{
+"concept": "Renal oncocytoma",
+"count": 1,
+"aliases": [
+"oncocytoma",
+"renal oncocytoma",
+"oncocytic tumour",
+"mitochondrial tumour"
+],
+"sampleTopics": [
+"Renal oncocytoma: basis of granular eosinophilia"
+]
+},
+{
+"concept": "Chromophobe renal cell carcinoma",
+"count": 1,
+"aliases": [
+"chromophobe rcc",
+"chromophobe",
+"chromophobe carcinoma",
+"perinuclear halo"
+],
+"sampleTopics": [
+"Chromophobe renal cell carcinoma: nuclear and perinuclear features"
+]
+},
+{
+"concept": "Papillary renal cell carcinoma",
+"count": 1,
+"aliases": [
+"papillary rcc",
+"prcc",
+"papillary renal carcinoma",
+"papillary renal cancer"
+],
+"sampleTopics": [
+"Papillary renal cell carcinoma: foam cells in stromal cores"
+]
+},
+{
+"concept": "Lewy body disease (PD/DLB)",
+"count": 1,
+"aliases": [
+"lewy body",
+"lewy bodies",
+"alpha-synuclein",
+"parkinson disease"
+],
+"sampleTopics": [
+"Lewy pathology: inclusion protein"
+]
+},
+{
+"concept": "Huntington disease (HD)",
+"count": 1,
+"aliases": [
+"hd",
+"huntington disease",
+"huntington chorea",
+"caudate atrophy"
+],
+"sampleTopics": [
+"Huntington disease: striatal topography"
+]
+},
+{
+"concept": "Amyotrophic lateral sclerosis (ALS)",
+"count": 1,
+"aliases": [
+"als",
+"motor neurone disease",
+"motor neuron disease",
+"lou gehrig"
+],
+"sampleTopics": [
+"Amyotrophic lateral sclerosis: upper and lower motor pathology"
+]
+},
+{
+"concept": "Multiple sclerosis (MS)",
+"count": 1,
+"aliases": [
+"ms",
+"multiple sclerosis",
+"demyelinating plaque",
+"active lesion"
+],
+"sampleTopics": [
+"Multiple sclerosis: lesion activity"
+]
+},
+{
+"concept": "Wernicke encephalopathy",
+"count": 1,
+"aliases": [
+"wernicke",
+"wernicke encephalopathy",
+"thiamine deficiency",
+"mammillary bodies"
+],
+"sampleTopics": [
+"Wernicke encephalopathy: characteristic lesion location"
+]
+},
+{
+"concept": "Choroid plexus papilloma",
+"count": 1,
+"aliases": [
+"cpp",
+"choroid plexus tumour",
+"choroid papilloma",
+"ventricular papilloma"
+],
+"sampleTopics": [
+"Choroid plexus papilloma: epithelial covering of fronds"
+]
+},
+{
+"concept": "DNET (dysembryoplastic tumour)",
+"count": 1,
+"aliases": [
+"dnet",
+"dnt",
+"dysembryoplastic",
+"floating neurons"
+],
+"sampleTopics": [
+"Dysembryoplastic neuroepithelial tumor: floating neurons"
+]
+},
+{
+"concept": "Haemangioblastoma (CNS)",
+"count": 1,
+"aliases": [
+"haemangioblastoma",
+"hemangioblastoma",
+"cerebellar haemangio",
+"stromal cells"
+],
+"sampleTopics": [
+"CNS hemangioblastoma: neoplastic stromal cells"
+]
+},
+{
+"concept": "Osteomalacia",
+"count": 1,
+"aliases": [
+"osteomalacia",
+"rickets",
+"osteoid seams",
+"vitamin d bone"
+],
+"sampleTopics": [
+"Osteomalacia versus osteoporosis"
+]
+},
+{
+"concept": "Paget disease of bone",
+"count": 1,
+"aliases": [
+"osteitis deformans",
+"pagetic bone",
+"mosaic bone",
+"pdb"
+],
+"sampleTopics": [
+"Paget disease of bone: irregular cement-line mosaic"
+]
+},
+{
+"concept": "Brown tumour (hyperparathyroidism)",
+"count": 1,
+"aliases": [
+"brown tumour",
+"osteitis fibrosa cystica",
+"hyperparathyroid bone",
+"hyperparathyroidism"
+],
+"sampleTopics": [
+"Hyperparathyroid brown tumor: origin of pigment"
+]
+},
+{
+"concept": "Osteochondroma",
+"count": 1,
+"aliases": [
+"osteochondroma",
+"osteocartilaginous",
+"exostosis",
+"cartilage cap"
+],
+"sampleTopics": [
+"Osteochondroma: relationship to the parent bone"
+]
+},
+{
+"concept": "Enchondroma",
+"count": 1,
+"aliases": [
+"enchondroma",
+"enchondroma phalanx",
+"medullary cartilage",
+"chondroma"
+],
+"sampleTopics": [
+"Enchondroma: medullary cartilage lesion"
+]
+},
+{
+"concept": "Chondroblastoma",
+"count": 1,
+"aliases": [
+"chondroblastoma",
+"codman tumour",
+"chicken-wire calcium",
+"epiphyseal tumour"
+],
+"sampleTopics": [
+"Chondroblastoma: pericellular mineral deposition"
+]
+},
+{
+"concept": "Aneurysmal bone cyst (ABC)",
+"count": 1,
+"aliases": [
+"abc",
+"aneurysmal bone cyst",
+"blood-filled cavities",
+"expansile bone lesion"
+],
+"sampleTopics": [
+"Aneurysmal bone cyst: blood-filled spaces"
+]
+},
+{
+"concept": "Osteoid osteoma",
+"count": 1,
+"aliases": [
+"osteoid osteoma",
+"osteoid nidus",
+"benign bone tumour",
+"nidus"
+],
+"sampleTopics": [
+"Osteoid osteoma: nidus versus surrounding sclerosis"
+]
+},
+{
+"concept": "Ewing sarcoma",
+"count": 1,
+"aliases": [
+"ewing sarcoma",
+"ewing",
+"ews",
+"ewsr1 fli1"
+],
+"sampleTopics": [
+"Ewing sarcoma: fusion partner specificity"
+]
+},
+{
+"concept": "Uterine leiomyoma (fibroid)",
+"count": 1,
+"aliases": [
+"leiomyoma",
+"fibroid",
+"uterine fibroid",
+"myoma"
+],
+"sampleTopics": [
+"Uterine leiomyoma: basis of the whorled cut surface"
+]
+},
+{
+"concept": "Endometrial hyperplasia",
+"count": 1,
+"aliases": [
+"endometrial hyperplasia",
+"unopposed oestrogen",
+"ehp",
+"oestrogen excess"
+],
+"sampleTopics": [
+"Endometrial hyperplasia: sustained proliferative stimulus"
+]
+},
+{
+"concept": "Lupus nephritis (SLE)",
+"count": 1,
+"aliases": [
+"lupus nephritis",
+"sle",
+"wire loop lesion",
+"wire loops"
+],
+"sampleTopics": [
+"Lupus nephritis: wire-loop lesion"
+]
+},
+{
+"concept": "Sjogren syndrome",
+"count": 1,
+"aliases": [
+"sjogren",
+"focal sialadenitis",
+"sicca syndrome",
+"lymphocytic sialadenitis"
+],
+"sampleTopics": [
+"Sjögren syndrome: focal lymphocytic sialadenitis"
+]
+},
+{
+"concept": "IgA vasculitis (HSP)",
+"count": 1,
+"aliases": [
+"iga vasculitis",
+"henoch-schonlein",
+"hsp",
+"henoch schonlein purpura"
+],
+"sampleTopics": [
+"IgA vasculitis: cutaneous vessel-wall pattern"
+]
+},
+{
+"concept": "EGPA (Churg-Strauss syndrome)",
+"count": 1,
+"aliases": [
+"egpa",
+"churg-strauss",
+"churg strauss",
+"eosinophilic gpa"
+],
+"sampleTopics": [
+"Eosinophilic granulomatosis with polyangiitis: vascular-centered eosinophils"
+]
+},
+{
+"concept": "Systemic sclerosis (SSc)",
+"count": 1,
+"aliases": [
+"systemic sclerosis",
+"scleroderma",
+"ssc",
+"crest"
+],
+"sampleTopics": [
+"Systemic sclerosis: dermal matrix remodeling"
+]
+},
+{
+"concept": "Target cells (codocytes)",
+"count": 1,
+"aliases": [
+"target cells",
+"codocytes",
+"leptocytes",
+"thalassaemia target"
+],
+"sampleTopics": [
+"Target cells: excess membrane relative to volume"
+]
+},
+{
+"concept": "Congenital dyserythropoietic anaemia",
+"count": 1,
+"aliases": [
+"cda",
+"cdan",
+"dyserythropoietic anaemia",
+"binucleated erythroblasts"
+],
+"sampleTopics": [
+"Congenital dyserythropoietic anemia type II: late erythroblasts"
+]
+},
+{
+"concept": "Aplastic anaemia",
+"count": 1,
+"aliases": [
+"aplastic anaemia",
+"aplastic anemia",
+"bone marrow failure",
+"pancytopenia"
+],
+"sampleTopics": [
+"Aplastic anemia: marrow composition"
+]
+},
+{
+"concept": "Rouleaux formation",
+"count": 1,
+"aliases": [
+"rouleaux",
+"rouleaux formation",
+"red cell stacking",
+"coin stacking"
+],
+"sampleTopics": [
+"Rouleaux: reversible erythrocyte stacking"
+]
+},
+{
+"concept": "Dermatopathic lymphadenopathy",
+"count": 1,
+"aliases": [
+"dpl",
+"dermatopathic",
+"pigment macrophages",
+"dermatopathic node"
+],
+"sampleTopics": [
+"Dermatopathic lymphadenopathy: compartment and pigment"
+]
+},
+{
+"concept": "Kikuchi-Fujimoto disease",
+"count": 1,
+"aliases": [
+"kikuchi disease",
+"kfd",
+"kikuchi lymphadenitis",
+"necrotizing lymphadenitis"
+],
+"sampleTopics": [
+"Kikuchi–Fujimoto disease: non-suppurative necrotizing pattern"
+]
+},
+{
+"concept": "Rosai-Dorfman disease",
+"count": 1,
+"aliases": [
+"rdd",
+"rosai dorfman",
+"emperipolesis",
+"massive lymphadenopathy"
+],
+"sampleTopics": [
+"Rosai–Dorfman disease: emperipolesis"
+]
+},
+{
+"concept": "Systemic mastocytosis",
+"count": 1,
+"aliases": [
+"mastocytosis",
+"sm",
+"mast cell disease",
+"cd25 mast cells"
+],
+"sampleTopics": [
+"Systemic mastocytosis: aberrant mast-cell phenotype"
+]
+},
+{
+"concept": "DNA repair in cancer",
+"count": 1,
+"aliases": [
+"mgmt",
+"dna repair",
+"o6-methylguanine"
+],
+"sampleTopics": [
+"MGMT loss: direct reversal of a DNA adduct"
+]
+},
+{
+"concept": "MEN syndromes",
+"count": 1,
+"aliases": [
+"men1",
+"menin",
+"men syndrome"
+],
+"sampleTopics": [
+"Multiple endocrine neoplasia type 1: organ constellation"
+]
+},
+{
+"concept": "Endometrial polyp",
+"count": 1,
+"aliases": [
+"uterine polyp",
+"endometrial stroma",
+"thick-walled vessels"
+],
+"sampleTopics": [
+"Endometrial polyp: vascular and stromal architecture"
+]
+},
+{
+"concept": "Vulvar dermatoses",
+"count": 1,
+"aliases": [
+"lichen sclerosus",
+"vulvar dystrophy",
+"dermal sclerosis"
+],
+"sampleTopics": [
+"Vulvar lichen sclerosus: superficial dermal homogenization"
+]
+},
+{
+"concept": "Malabsorption disorders",
+"count": 1,
+"aliases": [
+"lymphangiectasia",
+"dilated lacteals",
+"protein-losing"
+],
+"sampleTopics": [
+"Intestinal lymphangiectasia: dilated lacteals"
+]
+},
+{
+"concept": "Immunobullous dermatoses",
+"count": 1,
+"aliases": [
+"dermatitis herpetiformis",
+"granular iga",
+"subepidermal vesicle"
+],
+"sampleTopics": [
+"Dermatitis herpetiformis: interpreting IgA distribution"
+]
+},
+{
+"concept": "Cutaneous histiocytic lesions",
+"count": 1,
+"aliases": [
+"jxg",
+"touton giant cell",
+"xanthogranuloma"
+],
+"sampleTopics": [
+"Juvenile xanthogranuloma: giant-cell architecture"
+]
+},
+{
+"concept": "Panniculitis",
+"count": 1,
+"aliases": [
+"erythema nodosum",
+"septal panniculitis",
+"miescher granuloma"
+],
+"sampleTopics": [
+"Erythema nodosum: subcutaneous compartment and distinctive histiocytes"
+]
+},
+{
+"concept": "Tubulointerstitial nephropathy",
+"count": 1,
+"aliases": [
+"oxalate nephropathy",
+"calcium oxalate",
+"polarised crystals"
+],
+"sampleTopics": [
+"Oxalate nephropathy: crystal deposits and tubular injury"
+]
+},
+{
+"concept": "Vascular renal injury",
+"count": 1,
+"aliases": [
+"atheroembolic",
+"cholesterol clefts",
+"cholesterol emboli"
+],
+"sampleTopics": [
+"Atheroembolic renal injury: clefts left by arterial crystals"
+]
+},
+{
+"concept": "Acquired cystic kidney disease",
+"count": 1,
+"aliases": [
+"ackd",
+"dialysis cysts",
+"end-stage kidney"
+],
+"sampleTopics": [
+"Acquired cystic transformation of end-stage kidneys"
+]
+},
+{
+"concept": "Glomerular deposition diseases",
+"count": 1,
+"aliases": [
+"lipoprotein",
+"apoe",
+"glomerular thrombi"
+],
+"sampleTopics": [
+"Lipoprotein glomerulopathy: intraluminal deposits"
+]
+},
+{
+"concept": "Congenital lung anomalies",
+"count": 1,
+"aliases": [
+"pulmonary sequestration",
+"aberrant systemic artery",
+"lung malformation"
+],
+"sampleTopics": [
+"Pulmonary sequestration: airway and arterial anatomy"
+]
+},
+{
+"concept": "Inherited hyperbilirubinaemia",
+"count": 1,
+"aliases": [
+"dubin-johnson",
+"rotor syndrome",
+"black liver"
+],
+"sampleTopics": [
+"Dubin–Johnson syndrome: hepatocellular pigment compared with Rotor syndrome"
+]
+},
+{
+"concept": "Vascular liver lesions",
+"count": 1,
+"aliases": [
+"peliosis hepatis",
+"blood lakes",
+"hepatic sinusoids"
+],
+"sampleTopics": [
+"Peliosis hepatis: blood lakes without a fully formed vascular lining"
+]
+},
+{
+"concept": "Congenital muscular dystrophy (LAMA2)",
+"count": 1,
+"aliases": [
+"lama2 dystrophy",
+"merosin deficiency",
+"laminin alpha-2",
+"lama2",
+"cmd"
+],
+"sampleTopics": [
+"LAMA2-related muscular dystrophy: extracellular scaffold"
+]
+},
+{
+"concept": "Dystroglycanopathy (alpha-DG)",
+"count": 1,
+"aliases": [
+"dystroglycanopathy",
+"alpha-dystroglycan",
+"dystroglycan glycosylatio",
+"congenital dystrophy"
+],
+"sampleTopics": [
+"Dystroglycanopathy: ligand binding versus core protein amount"
+]
+},
+{
+"concept": "Crooke hyaline change",
+"count": 1,
+"aliases": [
+"crooke hyaline",
+"crooke change",
+"hyaline change",
+"crooke cells"
+],
+"sampleTopics": [
+"Crooke hyaline change: non-neoplastic corticotroph response"
+]
+},
+{
+"concept": "Sparsely granulated somatotroph tumour",
+"count": 1,
+"aliases": [
+"fibrous bodies",
+"sparsely granulated",
+"sg somatotroph",
+"gh adenoma"
+],
+"sampleTopics": [
+"Sparsely granulated somatotroph tumor: fibrous bodies"
+]
+},
+{
+"concept": "Lymphocytic hypophysitis",
+"count": 1,
+"aliases": [
+"lymphocytic hypophysitis",
+"hypophysitis",
+"lymphocytic adenohypophys",
+"pituitary inflammation"
+],
+"sampleTopics": [
+"Lymphocytic hypophysitis: inflammatory disruption of acini"
+]
+},
+{
+"concept": "Adrenal cortical atrophy",
+"count": 1,
+"aliases": [
+"adrenal atrophy",
+"zona glomerulosa sparing",
+"exogenous steroid atrophy",
+"iatrogenic suppression"
+],
+"sampleTopics": [
+"Adrenal cortical atrophy: dependent versus relatively spared zones"
+]
+},
+{
+"concept": "PPNAD (pigmented nodular adrenal)",
+"count": 1,
+"aliases": [
+"ppnad",
+"carney complex",
+"acth-independent cortisol",
+"pigmented nodular adrenal",
+"pigmented adrenal"
+],
+"sampleTopics": [
+"Primary pigmented nodular adrenocortical disease: distribution of nodules and intervening tissue"
+]
+},
+{
+"concept": "Pheochromocytoma and paraganglioma",
+"count": 1,
+"aliases": [
+"pheochromocytoma",
+"phaeochromocytoma",
+"sdhb",
+"paraganglioma",
+"pheo"
+],
+"sampleTopics": [
+"Pheochromocytoma–paraganglioma: meaning of SDHB loss"
+]
+},
+{
+"concept": "Adrenocortical tumour (SF-1)",
+"count": 1,
+"aliases": [
+"sf-1",
+"adrenal cortical tumour",
+"adrenocortical carcinoma",
+"adrenocortical adenoma"
+],
+"sampleTopics": [
+"Adrenocortical neoplasia: lineage evidence from SF-1"
+]
+},
+{
+"concept": "Secondary hyperparathyroidism",
+"count": 1,
+"aliases": [
+"secondary hyperparathyroi",
+"renal hyperparathyroidism",
+"parathyroid hyperplasia",
+"ckd parathyroid"
+],
+"sampleTopics": [
+"Renal secondary hyperparathyroidism: multiglandular architecture"
+]
+},
+{
+"concept": "Hyperparathyroidism-jaw tumour (HPT-JT)",
+"count": 1,
+"aliases": [
+"hpt-jt",
+"parafibromin",
+"cdc73",
+"parathyroid tumour"
+],
+"sampleTopics": [
+"Parafibromin-deficient parathyroid tumor: linking protein loss to gene function"
+]
+},
+{
+"concept": "Thyroglossal duct cyst",
+"count": 1,
+"aliases": [
+"thyroglossal duct cyst",
+"tgdc",
+"thyroglossal cyst",
+"thyroglossal remnant"
+],
+"sampleTopics": [
+"Thyroglossal duct remnant cyst: identity of tissue in the cyst wall"
+]
+},
+{
+"concept": "Central ossifying fibroma",
+"count": 1,
+"aliases": [
+"ossifying fibroma",
+"cof",
+"jaw fibro-osseous lesion",
+"fibro-osseous jaw"
+],
+"sampleTopics": [
+"Central ossifying fibroma: growth boundary in the jaw"
+]
+},
+{
+"concept": "Adamantinoma of tibia",
+"count": 1,
+"aliases": [
+"adamantinoma",
+"adamantinoma tibia",
+"epithelial bone tumour",
+"cytokeratin islands"
+],
+"sampleTopics": [
+"Adamantinoma of long bone: epithelial islands in bone stroma"
+]
+},
+{
+"concept": "Chondromyxoid fibroma",
+"count": 1,
+"aliases": [
+"cmf",
+"chondromyxoid",
+"metaphyseal cartilage les",
+"myxoid lobular lesion"
+],
+"sampleTopics": [
+"Chondromyxoid fibroma: organization within a lobule"
+]
+},
+{
+"concept": "Osteonecrosis (avascular necrosis)",
+"count": 1,
+"aliases": [
+"avascular necrosis",
+"avn",
+"subchondral collapse",
+"femoral head necrosis"
+],
+"sampleTopics": [
+"Osteonecrosis of the femoral head: mechanism of contour loss"
+]
+},
+{
+"concept": "Fracture healing (callus)",
+"count": 1,
+"aliases": [
+"fracture healing",
+"soft callus",
+"endochondral ossification",
+"hard callus"
+],
+"sampleTopics": [
+"Fracture healing: conversion of cartilaginous soft callus"
+]
+},
+{
+"concept": "Ankylosing spondylitis",
+"count": 1,
+"aliases": [
+"as",
+"ankylosing spondylitis",
+"syndesmophyte",
+"bamboo spine"
+],
+"sampleTopics": [
+"Axial spondyloarthritis: site of a marginal syndesmophyte"
+]
+},
+{
+"concept": "Tenosynovial giant cell tumour",
+"count": 1,
+"aliases": [
+"tgct",
+"pvns",
+"diffuse tenosynovial",
+"synovial giant cell"
+],
+"sampleTopics": [
+"Diffuse tenosynovial giant cell tumor: origin and architecture"
+]
+},
+{
+"concept": "Synovial chondromatosis",
+"count": 1,
+"aliases": [
+"chondromatosis",
+"loose cartilage bodies",
+"joint loose bodies",
+"synovial chondroma"
+],
+"sampleTopics": [
+"Primary synovial chondromatosis: origin of loose cartilage bodies"
+]
+},
+{
+"concept": "Desmoplastic fibroblastoma",
+"count": 1,
+"aliases": [
+"collagenous fibroma",
+"dfb",
+"fosl1",
+"desmoplastic fibroma"
+],
+"sampleTopics": [
+"Desmoplastic fibroblastoma: sparse stellate cells and nuclear FOSL1"
+]
+},
+{
+"concept": "Myositis ossificans",
+"count": 1,
+"aliases": [
+"myositis ossificans",
+"heterotopic ossification",
+"ectopic bone",
+"zonation phenomenon"
+],
+"sampleTopics": [
+"Myositis ossificans: peripheral maturation of ectopic bone"
+]
+},
+{
+"concept": "Alveolar soft part sarcoma",
+"count": 1,
+"aliases": [
+"asps",
+"alveolar soft part",
+"diastase-resistant crysta",
+"soft part sarcoma"
+],
+"sampleTopics": [
+"Alveolar soft part sarcoma: diastase-resistant crystalline material"
+]
+},
+{
+"concept": "Amegakaryocytic thrombocytopenia (CAMT)",
+"count": 1,
+"aliases": [
+"camt",
+"mpl mutation",
+"amegakaryocytic",
+"thrombocytopenia mpl"
+],
+"sampleTopics": [
+"Congenital amegakaryocytic thrombocytopenia: production lineage"
+]
+},
+{
+"concept": "Gray platelet syndrome",
+"count": 1,
+"aliases": [
+"gray platelet",
+"grey platelet",
+"nbeal2",
+"alpha granule deficiency"
+],
+"sampleTopics": [
+"Gray platelet syndrome: membrane-bound granule identity"
+]
+},
+{
+"concept": "Hermansky-Pudlak syndrome",
+"count": 1,
+"aliases": [
+"hps",
+"hermansky pudlak",
+"albinism bleeding",
+"lysosome-related organell"
+],
+"sampleTopics": [
+"Hermansky–Pudlak syndrome: shared organelle biogenesis"
+]
+},
+{
+"concept": "MYH9-related disease",
+"count": 1,
+"aliases": [
+"myh9",
+"may-hegglin",
+"giant platelet disease"
+],
+"sampleTopics": [
+"MYH9-related disease: companion neutrophil finding"
+]
+},
+{
+"concept": "Dysfibrinogenaemia",
+"count": 1,
+"aliases": [
+"dysfibrinogenemia",
+"fibrinogen dysfunction",
+"qualitative fibrinogen",
+"congenital fibrinogen"
+],
+"sampleTopics": [
+"Congenital dysfibrinogenemia: clot-forming activity versus antigen amount"
+]
+},
+{
+"concept": "Disseminated intravascular coagulation",
+"count": 1,
+"aliases": [
+"dic",
+"consumptive coagulopathy",
+"fibrin thrombi",
+"microvascular thrombi"
+],
+"sampleTopics": [
+"Disseminated intravascular coagulation: spatial tissue distribution"
+]
+},
+{
+"concept": "Hereditary xerocytosis (PIEZO1)",
+"count": 1,
+"aliases": [
+"piezo1",
+"xerocytosis",
+"dehydrated stomatocytosis"
+],
+"sampleTopics": [
+"PIEZO1-associated hereditary xerocytosis: water balance"
+]
+},
+{
+"concept": "Traumatic axonal injury (TAI)",
+"count": 1,
+"aliases": [
+"tai",
+"diffuse axonal injury",
+"axonal swellings",
+"app"
+],
+"sampleTopics": [
+"Traumatic axonal injury: protein accumulation in axonal swellings"
+]
+},
+{
+"concept": "Hippocampal sclerosis",
+"count": 1,
+"aliases": [
+"mesial temporal sclerosis",
+"mts",
+"ammon horn sclerosis",
+"hs epilepsy"
+],
+"sampleTopics": [
+"Hippocampal sclerosis with epilepsy: dentate granule cell dispersion"
+]
+},
+{
+"concept": "Central chromatolysis",
+"count": 1,
+"aliases": [
+"chromatolysis",
+"axonal reaction",
+"nissl substance loss",
+"neuronal injury response"
+],
+"sampleTopics": [
+"Central chromatolysis: response in the proximal neuronal cell body"
+]
+},
+{
+"concept": "Periventricular nodular heterotopia",
+"count": 1,
+"aliases": [
+"periventricular heterotop",
+"neuronal heterotopia",
+"nodular heterotopia",
+"heterotopia"
+],
+"sampleTopics": [
+"Periventricular nodular heterotopia: mature cells in the wrong place"
+]
+},
+{
+"concept": "Polymicrogyria",
+"count": 1,
+"aliases": [
+"pmg",
+"microgyria",
+"cortical malformation",
+"fused molecular layer"
+],
+"sampleTopics": [
+"Polymicrogyria: tissue architecture behind the irregular surface"
+]
+},
+{
+"concept": "Syringomyelia (syrinx)",
+"count": 1,
+"aliases": [
+"syrinx",
+"syringomyelia",
+"hydromyelia",
+"spinal cavity"
+],
+"sampleTopics": [
+"Spinal syrinx: parenchymal cavity versus dilated central canal"
+]
+},
+{
+"concept": "Neuromyelitis optica (NMO)",
+"count": 1,
+"aliases": [
+"nmo",
+"aqp4 igg",
+"aqp4 antibody",
+"aqp4 astrocytopathy"
+],
+"sampleTopics": [
+"AQP4-associated neuromyelitis optica: primary cell compartment"
+]
+},
+{
+"concept": "MOG antibody-associated disease",
+"count": 1,
+"aliases": [
+"mogad",
+"mog antibody",
+"mog-igg",
+"perivenous demyelination"
+],
+"sampleTopics": [
+"MOG antibody-associated disease: early lesion topology"
+]
+},
+{
+"concept": "Metachromatic leukodystrophy",
+"count": 1,
+"aliases": [
+"mld",
+"arylsulfatase a",
+"sulfatide",
+"metachromatic"
+],
+"sampleTopics": [
+"Metachromatic leukodystrophy: meaning of a dye color shift"
+]
+},
+{
+"concept": "Krabbe disease (globoid)",
+"count": 1,
+"aliases": [
+"krabbe",
+"globoid cell leukodystrop",
+"galactocerebrosidase",
+"gald"
+],
+"sampleTopics": [
+"Krabbe disease: white matter globoid cells"
+]
+},
+{
+"concept": "Canavan disease",
+"count": 1,
+"aliases": [
+"canavan",
+"aspartoacylase",
+"spongy degeneration"
+],
+"sampleTopics": [
+"Canavan disease: cellular accompaniment of subcortical spongy degeneration"
+]
+},
+{
+"concept": "Marchiafava-Bignami disease",
+"count": 1,
+"aliases": [
+"mbd",
+"marchiafava",
+"callosal demyelination"
+],
+"sampleTopics": [
+"Marchiafava–Bignami disease: commissural lesion localization"
+]
+},
+{
+"concept": "Hepatic encephalopathy",
+"count": 1,
+"aliases": [
+"hepatic encephalopathy",
+"alzheimer type ii",
+"type ii astrocytes",
+"ammonia brain"
+],
+"sampleTopics": [
+"Hepatic encephalopathy: Alzheimer type II astrocytes"
+]
+},
+{
+"concept": "CADASIL",
+"count": 1,
+"aliases": [
+"cadasil",
+"notch3",
+"granular osmiophilic mate",
+"gom"
+],
+"sampleTopics": [
+"CADASIL: granular osmiophilic material and vessel-wall compartment"
+]
+},
+{
+"concept": "IDH-mutant diffuse glioma",
+"count": 1,
+"aliases": [
+"idh-mutant glioma",
+"atrx loss",
+"idh mutant",
+"diffuse astrocytoma"
+],
+"sampleTopics": [
+"IDH-mutant glioma: ATRX alteration as a lineage clue"
+]
+},
+{
+"concept": "Diffuse midline glioma (H3K27M)",
+"count": 1,
+"aliases": [
+"dmg",
+"h3k27m",
+"midline glioma",
+"h3 k27"
+],
+"sampleTopics": [
+"Diffuse midline glioma: H3 K27 alteration and loss of methylation"
+]
+},
+{
+"concept": "CNS embryonal tumour (C19MC)",
+"count": 1,
+"aliases": [
+"c19mc",
+"multilayered rosettes",
+"embryonal rosettes",
+"embryonal tumour"
+],
+"sampleTopics": [
+"Embryonal tumor with multilayered rosettes: layered wall and molecular correlate"
+]
+},
+{
+"concept": "Central neurocytoma",
+"count": 1,
+"aliases": [
+"neurocytoma",
+"central neurocytoma",
+"synaptophysin tumour",
+"intraventricular neuronal"
+],
+"sampleTopics": [
+"Central neurocytoma: evidence of neuronal differentiation"
+]
+},
+{
+"concept": "Ganglioglioma",
+"count": 1,
+"aliases": [
+"ganglioglioma",
+"dysplastic ganglion cells",
+"ganglion cell tumour"
+],
+"sampleTopics": [
+"Ganglioglioma: admixed abnormal neuronal and glial populations"
+]
+},
+{
+"concept": "Pleomorphic xanthoastrocytoma",
+"count": 1,
+"aliases": [
+"pxa",
+"xanthoastrocytoma",
+"foamy giant cells",
+"lipidised astrocytes"
+],
+"sampleTopics": [
+"Pleomorphic xanthoastrocytoma: identity of the lipid-rich cells"
+]
+},
+{
+"concept": "DLGNT (leptomeningeal glioneuronal)",
+"count": 1,
+"aliases": [
+"dlgnt",
+"leptomeningeal glioneuron",
+"leptomeningeal plaque tum"
+],
+"sampleTopics": [
+"Diffuse leptomeningeal glioneuronal tumor: primary tissue distribution"
+]
+},
+{
+"concept": "Subependymal giant cell astrocytoma",
+"count": 1,
+"aliases": [
+"sega",
+"subependymal giant cell",
+"subependymal tumour",
+"sgca"
+],
+"sampleTopics": [
+"Subependymal giant cell astrocytoma: ventricle-adjacent lesion"
+]
+},
+{
+"concept": "Primary CNS lymphoma",
+"count": 1,
+"aliases": [
+"pcnsl",
+"cns lymphoma",
+"angiocentric lymphoma",
+"primary cns b-cell"
+],
+"sampleTopics": [
+"Primary CNS B-cell lymphoma: angiocentric arrangement"
+]
+},
+{
+"concept": "Solitary fibrous tumour",
+"count": 1,
+"aliases": [
+"sft",
+"stat6",
+"meningeal sft",
+"hemangiopericytoma"
+],
+"sampleTopics": [
+"Meningeal solitary fibrous tumor: nuclear STAT6"
+]
+},
+{
+"concept": "Tauopathies (PSP, CBD)",
+"count": 1,
+"aliases": [
+"psp",
+"cbd",
+"tufted astrocytes",
+"4r tauopathy"
+],
+"sampleTopics": [
+"Progressive supranuclear palsy and corticobasal degeneration: astrocytic tau patterns"
+]
+},
+{
+"concept": "Multiple system atrophy",
+"count": 1,
+"aliases": [
+"msa",
+"glial cytoplasmic inclusi",
+"gci",
+"oligodendroglial inclusio"
+],
+"sampleTopics": [
+"Multiple system atrophy: cell type of alpha-synuclein inclusions"
+]
+},
+{
+"concept": "Friedreich ataxia",
+"count": 1,
+"aliases": [
+"friedreich",
+"frataxin",
+"fxn gene"
+],
+"sampleTopics": [
+"Friedreich ataxia: dorsal-root sensory pathology"
+]
+},
+{
+"concept": "Binswanger disease (SIVD)",
+"count": 1,
+"aliases": [
+"binswanger",
+"subcortical leukoencephal",
+"subcortical ischaemic",
+"sivd"
+],
+"sampleTopics": [
+"Subcortical ischemic leukoencephalopathy: topography of sparing"
+]
+},
+{
+"concept": "Posterior reversible encephalopathy",
+"count": 1,
+"aliases": [
+"pres",
+"posterior reversible",
+"vasogenic oedema",
+"reversible encephalopathy"
+],
+"sampleTopics": [
+"Posterior reversible encephalopathy: extracellular edema"
+]
+},
+{
+"concept": "Cervical inlet patch",
+"count": 1,
+"aliases": [
+"inlet patch",
+"heterotopic gastric mucos",
+"oxyntic mucosa",
+"cervical gastric"
+],
+"sampleTopics": [
+"Cervical esophageal inlet patch: heterotopic oxyntic mucosa"
+]
+},
+{
+"concept": "Reactive gastropathy",
+"count": 1,
+"aliases": [
+"reactive gastropathy",
+"chemical gastropathy",
+"bile reflux gastropathy",
+"rg"
+],
+"sampleTopics": [
+"Reactive gastropathy: mucosal remodeling versus inflammation"
+]
+},
+{
+"concept": "Gastric hyperplastic polyp",
+"count": 1,
+"aliases": [
+"hyperplastic polyp",
+"gastric polyp",
+"hyperplastic gastric poly",
+"gastric hyperplastic"
+],
+"sampleTopics": [
+"Gastric hyperplastic polyp: distorted pits in edematous inflamed stroma"
+]
+},
+{
+"concept": "Pyloric gland adenoma",
+"count": 1,
+"aliases": [
+"pga",
+"pyloric adenoma",
+"mucinous gastric adenoma",
+"muc6 adenoma"
+],
+"sampleTopics": [
+"Pyloric gland adenoma: deep gland rather than surface differentiation"
+]
+},
+{
+"concept": "Inflammatory fibroid polyp",
+"count": 1,
+"aliases": [
+"ifp",
+"inflammatory fibroid",
+"eosinophilic polyp",
+"fibroid polyp"
+],
+"sampleTopics": [
+"Inflammatory fibroid polyp: perivascular stromal organization"
+]
+},
+{
+"concept": "Plexiform fibromyxoma",
+"count": 1,
+"aliases": [
+"pfm",
+"gastric fibromyxoma",
+"gastric myxoid tumour"
+],
+"sampleTopics": [
+"Gastric plexiform fibromyxoma: arrangement of myxoid spindle-cell nodules"
+]
+},
+{
+"concept": "Microvillus inclusion disease",
+"count": 1,
+"aliases": [
+"mvid",
+"microvillus inclusion",
+"congenital diarrhoea"
+],
+"sampleTopics": [
+"Microvillus inclusion disease: brush-border material in the wrong compartment"
+]
+},
+{
+"concept": "Congenital tufting enteropathy",
+"count": 1,
+"aliases": [
+"tufting enteropathy",
+"epcam",
+"tufts",
+"congenital enteropathy"
+],
+"sampleTopics": [
+"Congenital tufting enteropathy: organization of the surface epithelium"
+]
+},
+{
+"concept": "Autoimmune enteropathy",
+"count": 1,
+"aliases": [
+"autoimmune enteropathy",
+"crypt apoptosis",
+"goblet cell loss",
+"aie"
+],
+"sampleTopics": [
+"Autoimmune enteropathy: epithelial loss beyond villous blunting"
+]
+},
+{
+"concept": "Pneumatosis cystoides intestinalis",
+"count": 1,
+"aliases": [
+"pci",
+"pneumatosis cystoides",
+"intramural gas",
+"gas cysts"
+],
+"sampleTopics": [
+"Pneumatosis cystoides intestinalis: reaction to intramural gas spaces"
+]
+},
+{
+"concept": "Eosinophilic gastroenteritis",
+"count": 1,
+"aliases": [
+"eosinophilic gastroenteri",
+"eosinophilic enteritis",
+"eg",
+"muscularis eosinophils"
+],
+"sampleTopics": [
+"Eosinophilic gastroenteritis: consequence of muscular involvement"
+]
+},
+{
+"concept": "Small-bowel diaphragm disease",
+"count": 1,
+"aliases": [
+"diaphragm disease",
+"intestinal diaphragm",
+"bowel diaphragm"
+],
+"sampleTopics": [
+"Small-bowel diaphragm disease: localized scar architecture"
+]
+},
+{
+"concept": "Rectal mucosal prolapse",
+"count": 1,
+"aliases": [
+"mucosal prolapse",
+"srus",
+"solitary rectal ulcer",
+"rectal prolapse"
+],
+"sampleTopics": [
+"Rectal mucosal prolapse: remodeled lamina propria"
+]
+},
+{
+"concept": "Colitis cystica profunda",
+"count": 1,
+"aliases": [
+"ccp",
+"colitis cystica",
+"intramural mucinous cysts",
+"displaced glands"
+],
+"sampleTopics": [
+"Colitis cystica profunda: benign displaced glandular mucin"
+]
+},
+{
+"concept": "Diffuse ganglioneuromatosis",
+"count": 1,
+"aliases": [
+"ganglioneuromatosis",
+"men2b",
+"intestinal ganglioneuroma",
+"enteric ganglioneuroma"
+],
+"sampleTopics": [
+"Diffuse intestinal ganglioneuromatosis: expanded enteric neural tissue"
+]
+},
+{
+"concept": "Endosalpingiosis",
+"count": 1,
+"aliases": [
+"endosalpingiosis",
+"peritoneal endosalpingios",
+"ciliated peritoneal gland"
+],
+"sampleTopics": [
+"Peritoneal endosalpingiosis: ectopic glandular lineage"
+]
+},
+{
+"concept": "Desmoplastic small round cell tumour",
+"count": 1,
+"aliases": [
+"dsrct",
+"paranuclear desmin dots",
+"small round cell tumour"
+],
+"sampleTopics": [
+"Desmoplastic small round cell tumor: mixed cellular differentiation"
+]
+},
+{
+"concept": "Progressive transformation of GCs",
+"count": 1,
+"aliases": [
+"ptgc",
+"progressive transformatio",
+"germinal centre",
+"mantle zone expansion"
+],
+"sampleTopics": [
+"Progressive transformation of germinal centers: inward mantle-cell spread"
+]
+},
+{
+"concept": "Hepatosplenic T-cell lymphoma",
+"count": 1,
+"aliases": [
+"hstcl",
+"hepatosplenic",
+"sinusoidal t-cell"
+],
+"sampleTopics": [
+"Hepatosplenic T-cell lymphoma: sinusoidal disease"
+]
+},
+{
+"concept": "Intravascular large B-cell lymphoma",
+"count": 1,
+"aliases": [
+"ivlbcl",
+"intravascular lymphoma",
+"intravascular large b-cel"
+],
+"sampleTopics": [
+"Intravascular large B-cell lymphoma: intraluminal tumor compartment"
+]
+},
+{
+"concept": "Enteropathy-associated T-cell lymphoma",
+"count": 1,
+"aliases": [
+"eatcl",
+"enteropathy t-cell",
+"coeliac lymphoma",
+"monomorphic epitheliotrop"
+],
+"sampleTopics": [
+"Aggressive intestinal T-cell lymphomas: two distinct tissue patterns"
+]
+},
+{
+"concept": "Lymphomatoid papulosis",
+"count": 1,
+"aliases": [
+"lymphomatoid papulosis",
+"lyp",
+"cd30 papules",
+"recurrent papules"
+],
+"sampleTopics": [
+"Lymphomatoid papulosis: a time-course clue in a CD30-positive lesion"
+]
+},
+{
+"concept": "Primary cutaneous DLBCL (leg type)",
+"count": 1,
+"aliases": [
+"leg-type lymphoma",
+"leg type dlbcl",
+"cutaneous b-cell",
+"pcdlbcl"
+],
+"sampleTopics": [
+"Primary cutaneous B-cell lymphoma: leg-type versus follicle-center pattern"
+]
+},
+{
+"concept": "Kimura disease",
+"count": 1,
+"aliases": [
+"kimura",
+"eosinophilic lymphadenopa",
+"tumour-like eosinophilia"
+],
+"sampleTopics": [
+"Kimura disease: eosinophil-rich deep nodal and soft tissue reaction"
+]
+},
+{
+"concept": "Crystal-storing histiocytosis",
+"count": 1,
+"aliases": [
+"crystal storing histiocyt",
+"csh",
+"light chain crystals",
+"histiocytic crystals"
+],
+"sampleTopics": [
+"Crystal-storing histiocytosis: source of intrahistiocytic material"
+]
+},
+{
+"concept": "Panniculitis-like T-cell lymphoma",
+"count": 1,
+"aliases": [
+"sptcl",
+"panniculitis-like",
+"subcutaneous t-cell",
+"cd8 panniculitis"
+],
+"sampleTopics": [
+"Subcutaneous panniculitis-like T-cell lymphoma: adipocyte interaction and lineage"
+]
+},
+{
+"concept": "T-cell/histiocyte-rich LBCL",
+"count": 1,
+"aliases": [
+"thrlbcl",
+"t-cell histiocyte-rich",
+"histiocyte-rich lymphoma"
+],
+"sampleTopics": [
+"T-cell/histiocyte-rich large B-cell lymphoma: uncommon cells are the clone"
+]
+},
+{
+"concept": "ALK-positive histiocytosis",
+"count": 1,
+"aliases": [
+"alk histiocytosis",
+"histiocytic neoplasm",
+"cd163 histiocytes",
+"alk rearrangement"
+],
+"sampleTopics": [
+"ALK-positive histiocytosis: coordinate driver and lineage"
+]
+},
+{
+"concept": "Indolent GI T-cell proliferation",
+"count": 1,
+"aliases": [
+"indolent gi t-cell",
+"gi t-cell proliferation",
+"lamina propria t-cell",
+"indolent t-cell lymphoma"
+],
+"sampleTopics": [
+"Indolent gastrointestinal T-cell proliferation: nondestructive lamina propria pattern"
+]
+},
+{
+"concept": "Congenital pulmonary airway malformation",
+"count": 1,
+"aliases": [
+"cpam",
+"cpam type 1",
+"stocker classification",
+"congenital cystic lung"
+],
+"sampleTopics": [
+"Congenital pulmonary airway malformation: type 1 epithelial profile"
+]
+},
+{
+"concept": "Pleuropulmonary blastoma",
+"count": 1,
+"aliases": [
+"ppb",
+"pleuropulmonary",
+"pulmonary blastoma",
+"type i ppb"
+],
+"sampleTopics": [
+"Type I pleuropulmonary blastoma: primitive stromal growth beneath bland lining"
+]
+},
+{
+"concept": "Bronchogenic cyst",
+"count": 1,
+"aliases": [
+"bronchogenic cyst",
+"bronchogenic",
+"mediastinal cyst",
+"foregut cyst"
+],
+"sampleTopics": [
+"Bronchogenic cyst: wall composition reveals origin"
+]
+},
+{
+"concept": "Congenital lobar overinflation",
+"count": 1,
+"aliases": [
+"clo",
+"lobar overinflation",
+"congenital lobar emphysem",
+"overinflated lobe"
+],
+"sampleTopics": [
+"Congenital lobar overinflation: expanded rather than lysed airspaces"
+]
+},
+{
+"concept": "Alveolar capillary dysplasia (ACD)",
+"count": 1,
+"aliases": [
+"acd",
+"acd/mpv",
+"pulmonary vein misalignme"
+],
+"sampleTopics": [
+"Alveolar capillary dysplasia with misalignment: two vascular relationships"
+]
+},
+{
+"concept": "Pulmonary lymphangiectasia",
+"count": 1,
+"aliases": [
+"lymphangiectasia",
+"congenital lymphangiectas",
+"lymphatic channels lung",
+"cpl"
+],
+"sampleTopics": [
+"Congenital pulmonary lymphangiectasia: distribution of expanded lymphatic channels"
+]
+},
+{
+"concept": "Pulmonary hypoplasia",
+"count": 1,
+"aliases": [
+"lung hypoplasia",
+"hypoplastic lung",
+"pulmonary hypoplasia"
+],
+"sampleTopics": [
+"Pulmonary hypoplasia: loss of peripheral structural complexity"
+]
+},
+{
+"concept": "Enteric duplication cyst",
+"count": 1,
+"aliases": [
+"enteric duplication",
+"duplication cyst",
+"intestinal duplication",
+"gi duplication"
+],
+"sampleTopics": [
+"Enteric duplication cyst: muscular and mucosal relationship to adjacent bowel"
+]
+},
+{
+"concept": "Renal dysplasia",
+"count": 1,
+"aliases": [
+"renal dysplasia",
+"multicystic dysplastic ki",
+"mcdk",
+"primitive ducts"
+],
+"sampleTopics": [
+"Renal dysplasia: primitive ducts and their mesenchymal cuffs"
+]
+},
+{
+"concept": "Nephrogenic rests",
+"count": 1,
+"aliases": [
+"nephrogenic rest",
+"perilobar rest",
+"intralobar rest",
+"nephroblastomatosis"
+],
+"sampleTopics": [
+"Nephrogenic rests: peripheral plaque versus expansile nodule"
+]
+},
+{
+"concept": "Congenital mesoblastic nephroma",
+"count": 1,
+"aliases": [
+"cmn",
+"mesoblastic nephroma",
+"classic cmn",
+"infantile renal tumour"
+],
+"sampleTopics": [
+"Classic congenital mesoblastic nephroma: bland fascicles around native nephrons"
+]
+},
+{
+"concept": "Medullary sponge kidney",
+"count": 1,
+"aliases": [
+"msk",
+"medullary sponge",
+"ductal stone",
+"renal papillary stone"
+],
+"sampleTopics": [
+"Medullary sponge kidney: site of initial ductal mineral retention"
+]
+},
+{
+"concept": "Congenital granular cell epulis",
+"count": 1,
+"aliases": [
+"granular cell epulis",
+"congenital epulis",
+"gingival granular cell"
+],
+"sampleTopics": [
+"Congenital granular cell epulis: morphology shared, phenotype different"
+]
+},
+{
+"concept": "Nasal glial heterotopia",
+"count": 1,
+"aliases": [
+"nasal glioma",
+"glial heterotopia",
+"nasal glial",
+"nasal encephalocele"
+],
+"sampleTopics": [
+"Nasal glial heterotopia: noncommunicating mature glial tissue"
+]
+},
+{
+"concept": "Cervical thymic cyst",
+"count": 1,
+"aliases": [
+"thymic cyst",
+"thymic remnant",
+"branchial cyst",
+"lateral neck cyst"
+],
+"sampleTopics": [
+"Cervical thymic cyst: identity of residual tissue in the wall"
+]
+},
+{
+"concept": "Split cord malformation (Pang)",
+"count": 1,
+"aliases": [
+"scm",
+"diastematomyelia",
+"split cord",
+"pang classification"
+],
+"sampleTopics": [
+"Split cord malformation: combined dural and septal structures"
+]
+},
+{
+"concept": "Congenital cholesteatoma",
+"count": 1,
+"aliases": [
+"congenital cholesteatoma",
+"middle ear cholesteatoma",
+"epidermoid cyst ear",
+"white ear mass"
+],
+"sampleTopics": [
+"Congenital middle-ear cholesteatoma: closed non-neoplastic epithelial cyst"
+]
+},
+{
+"concept": "Chondrocutaneous branchial remnant",
+"count": 1,
+"aliases": [
+"branchial remnant",
+"chondrocutaneous",
+"branchial cleft remnant"
+],
+"sampleTopics": [
+"Cervical chondrocutaneous branchial remnant: a skin-covered ectopic core"
+]
+},
+{
+"concept": "Paraneoplastic pemphigus",
+"count": 1,
+"aliases": [
+"pnp",
+"acantholysis",
+"mucocutaneous pemphigus",
+"pemphigus paraneoplastic"
+],
+"sampleTopics": [
+"Paraneoplastic pemphigus: two concurrent epithelial injury patterns"
+]
+},
+{
+"concept": "Hailey-Hailey disease",
+"count": 1,
+"aliases": [
+"hailey-hailey",
+"benign familial pemphigus",
+"familial pemphigus"
+],
+"sampleTopics": [
+"Hailey–Hailey versus Darier pattern: geography of acantholysis and dyskeratosis"
+]
+},
+{
+"concept": "Subepidermal autoimmune blistering",
+"count": 1,
+"aliases": [
+"eba",
+"bullous lupus",
+"bullous pemphigoid",
+"u-serration"
+],
+"sampleTopics": [
+"Autoimmune subepidermal blistering: u-serration narrows the antibody pattern"
+]
+},
+{
+"concept": "Sweet syndrome",
+"count": 1,
+"aliases": [
+"sweet syndrome",
+"acute febrile",
+"neutrophilic dermatosis",
+"upper dermal neutrophilia"
+],
+"sampleTopics": [
+"Sweet syndrome: typical upper dermal inflammatory pattern"
+]
+},
+{
+"concept": "Pyoderma gangrenosum",
+"count": 1,
+"aliases": [
+"pg",
+"pyoderma gangrenosum",
+"pathergy",
+"sterile neutrophilic ulce"
+],
+"sampleTopics": [
+"Ulcerative pyoderma gangrenosum: linking edge inflammation and injury response"
+]
+},
+{
+"concept": "Granuloma annulare",
+"count": 1,
+"aliases": [
+"ga",
+"mucinous palisading",
+"palisading granuloma",
+"interstitial granuloma"
+],
+"sampleTopics": [
+"Granuloma annulare: mucinous palisading around altered collagen"
+]
+},
+{
+"concept": "Lichen amyloidosis",
+"count": 1,
+"aliases": [
+"la",
+"keratin amyloid",
+"amyloid papules",
+"pruritic papules"
+],
+"sampleTopics": [
+"Lichen amyloidosis: epithelial rather than plasma-cell origin of deposits"
+]
+},
+{
+"concept": "Pancreatic panniculitis",
+"count": 1,
+"aliases": [
+"pancreatic panniculitis",
+"fat necrosis skin",
+"enzymatic fat necrosis",
+"saponification"
+],
+"sampleTopics": [
+"Pancreatic panniculitis: lobular adipocyte ghosts"
+]
+},
+{
+"concept": "Calciphylaxis",
+"count": 1,
+"aliases": [
+"calciphylaxis",
+"calcific arteriolopathy",
+"vascular calcification",
+"ckd calcification"
+],
+"sampleTopics": [
+"Calciphylaxis: vascular mineral and flow obstruction"
+]
+},
+{
+"concept": "Livedoid vasculopathy",
+"count": 1,
+"aliases": [
+"livedoid vasculopathy",
+"lv",
+"atrophie blanche",
+"livedo vasculopathy"
+],
+"sampleTopics": [
+"Livedoid vasculopathy: intraluminal thrombi with limited primary wall inflammation"
+]
+},
+{
+"concept": "PLEVA (acute pityriasis lichenoides)",
+"count": 1,
+"aliases": [
+"pleva",
+"pityriasis lichenoides",
+"varioliformis acuta"
+],
+"sampleTopics": [
+"PLEVA: necroinflammatory papule with hemorrhagic interface injury"
+]
+},
+{
+"concept": "Pityriasis rubra pilaris",
+"count": 1,
+"aliases": [
+"prp",
+"pityriasis rubra",
+"follicular keratosis",
+"orthokeratosis"
+],
+"sampleTopics": [
+"Pityriasis rubra pilaris: orthokeratin distribution and follicular keratin"
+]
+},
+{
+"concept": "Lichen nitidus",
+"count": 1,
+"aliases": [
+"lichen nitidus",
+"shiny papule",
+"tiny papules",
+"lymphohistiocytic"
+],
+"sampleTopics": [
+"Lichen nitidus: an infiltrate bounded by epidermal rete"
+]
+},
+{
+"concept": "Lichen striatus",
+"count": 1,
+"aliases": [
+"lichen striatus",
+"blaschkolinear",
+"linear lichenoid",
+"blaschko linear eruption"
+],
+"sampleTopics": [
+"Lichen striatus: adnexal component of a blaschkolinear eruption"
+]
+},
+{
+"concept": "Cutaneous deposition disorders",
+"count": 1,
+"aliases": [
+"lipoid proteinosis",
+"hyaline deposits",
+"beaded eyelids"
+],
+"sampleTopics": [
+"Lipoid proteinosis: hyaline around vessels and sweat-gland structures"
+]
+},
+{
+"concept": "Cutaneous neuroendocrine tumours",
+"count": 1,
+"aliases": [
+"merkel cell",
+"ck20 dot-like",
+"neuroendocrine skin"
+],
+"sampleTopics": [
+"Merkel cell carcinoma: discriminating neuroendocrine carcinoma origin"
+]
+},
+{
+"concept": "Benign epidermal lesions",
+"count": 1,
+"aliases": [
+"clear cell acanthoma",
+"glycogen keratinocytes",
+"psoriasiform"
+],
+"sampleTopics": [
+"Clear cell acanthoma: glycogen-rich epidermal keratinocytes"
+]
+},
+{
+"concept": "Uterine benign pathology",
+"count": 1,
+"aliases": [
+"adenomyosis",
+"endometrial glands",
+"myometrium"
+],
+"sampleTopics": [
+"Adenomyosis: endometrial-type tissue within uterine muscle"
+]
+},
+{
+"concept": "Gout and gouty tophus",
+"count": 1,
+"aliases": [
+"gout",
+"gouty tophus",
+"tophus",
+"tophaceous gout",
+"msu crystals"
+],
+"sampleTopics": [
+"Gouty tophus: organization around the deposit"
+]
+},
+{
+"concept": "Alkaptonuria and ochronotic arthropathy",
+"count": 1,
+"aliases": [
+"alkaptonuria",
+"ochronosis",
+"ochronotic arthropathy",
+"homogentisic acid"
+],
+"sampleTopics": [
+"Ochronotic arthropathy: pigment in the cartilage matrix"
+]
+},
+{
+"concept": "Charcot neuroarthropathy",
+"count": 1,
+"aliases": [
+"charcot joint",
+"neuropathic arthropathy",
+"charcot foot",
+"neuropathic joint"
+],
+"sampleTopics": [
+"Charcot neuroarthropathy: sensory loss and progressive mechanical damage"
+]
+},
+{
+"concept": "Osteochondritis dissecans (OCD)",
+"count": 1,
+"aliases": [
+"osteochondritis dissecans",
+"ocd knee",
+"osteochondral fragment"
+],
+"sampleTopics": [
+"Osteochondritis dissecans: separation along an osteochondral interface"
+]
+},
+{
+"concept": "Subchondral insufficiency fracture",
+"count": 1,
+"aliases": [
+"insufficiency fracture",
+"subchondral fracture",
+"sifa"
+],
+"sampleTopics": [
+"Subchondral insufficiency fracture: tissue directly along a fracture band"
+]
+},
+{
+"concept": "Haemophilic arthropathy",
+"count": 1,
+"aliases": [
+"hemophilic arthropathy",
+"haemarthrosis",
+"hemarthrosis",
+"haemophilic synovitis"
+],
+"sampleTopics": [
+"Hemophilic arthropathy: chronic synovial response to repeated blood"
+]
+},
+{
+"concept": "Infantile cortical hyperostosis (Caffey)",
+"count": 1,
+"aliases": [
+"caffey disease",
+"caffey",
+"infantile hyperostosis",
+"periosteal hyperostosis"
+],
+"sampleTopics": [
+"Infantile cortical hyperostosis: new bone on the outside of existing cortex"
+]
+},
+{
+"concept": "Gorham-Stout disease",
+"count": 1,
+"aliases": [
+"gorham disease",
+"vanishing bone disease",
+"massive osteolysis",
+"gorham-stout"
+],
+"sampleTopics": [
+"Gorham–Stout disease: localized cortical loss with lymphatic channels"
+]
+},
+{
+"concept": "Skeletal oxalosis",
+"count": 1,
+"aliases": [
+"oxalosis",
+"calcium oxalate bone",
+"oxalate crystals",
+"primary hyperoxaluria"
+],
+"sampleTopics": [
+"Skeletal oxalosis: intraosseous crystal-centered reaction"
+]
+},
+{
+"concept": "Renal osteodystrophy (adynamic)",
+"count": 1,
+"aliases": [
+"adynamic bone",
+"renal osteodystrophy",
+"ckd-mbd",
+"low turnover bone"
+],
+"sampleTopics": [
+"Adynamic renal bone disease: low cellular remodeling"
+]
+},
+{
+"concept": "Dysplasia epiphysealis hemimelica",
+"count": 1,
+"aliases": [
+"trevor disease",
+"dysplasia epiphysealis",
+"hemimelica",
+"epiphyseal overgrowth"
+],
+"sampleTopics": [
+"Dysplasia epiphysealis hemimelica: location of a cartilage-capped overgrowth"
+]
+},
+{
+"concept": "Melorheostosis",
+"count": 1,
+"aliases": [
+"leri disease",
+"candle wax bone",
+"flowing hyperostosis",
+"cortical hyperostosis"
+],
+"sampleTopics": [
+"Melorheostosis: asymmetric cortical hyperostosis along a bone surface"
+]
+},
+{
+"concept": "Hypertrophic osteoarthropathy (HOA)",
+"count": 1,
+"aliases": [
+"hoa",
+"pachydermoperiostosis",
+"digital clubbing",
+"periostosis"
+],
+"sampleTopics": [
+"Hypertrophic osteoarthropathy: appendicular periosteal bone"
+]
+},
+{
+"concept": "Tumoral calcinosis",
+"count": 1,
+"aliases": [
+"calcinosis",
+"tumoral calcification",
+"periarticular calcinosis",
+"calcific mass"
+],
+"sampleTopics": [
+"Tumoral calcinosis: lobulated extra-articular calcium collections"
+]
+},
+{
+"concept": "Gelatinous marrow transformation",
+"count": 1,
+"aliases": [
+"gelatinous transformation",
+"serous atrophy",
+"gelatinous marrow"
+],
+"sampleTopics": [
+"Gelatinous marrow transformation: fat atrophy and extracellular material"
+]
+},
+{
+"concept": "Intraosseous lipoma",
+"count": 1,
+"aliases": [
+"bone lipoma",
+"lipoma of bone",
+"medullary lipoma"
+],
+"sampleTopics": [
+"Intraosseous lipoma: secondary degeneration within fatty tissue"
+]
+},
+{
+"concept": "Intraosseous hibernoma",
+"count": 1,
+"aliases": [
+"hibernoma",
+"brown fat tumour",
+"brown fat tumor",
+"bone hibernoma"
+],
+"sampleTopics": [
+"Intraosseous hibernoma: brown fat as an epithelial mimicker"
+]
+},
+{
+"concept": "TGF-beta activation and fibrosis",
+"count": 1,
+"aliases": [
+"tgf-beta",
+"latent tgf-beta",
+"fibrosis",
+"myofibroblast"
+],
+"sampleTopics": [
+"Persistent fibrosis: matrix-bound TGF-β activation by mechanical tension"
+]
+},
+{
+"concept": "Sprouting angiogenesis",
+"count": 1,
+"aliases": [
+"angiogenesis",
+"tip cell",
+"stalk cell",
+"vegf sprouting"
+],
+"sampleTopics": [
+"Sprouting angiogenesis: division of labor between tip and stalk"
+]
+},
+{
+"concept": "Serosal adhesions",
+"count": 1,
+"aliases": [
+"adhesions",
+"fibrous adhesion",
+"peritoneal adhesions",
+"fibrin organization"
+],
+"sampleTopics": [
+"Serosal fibrin organization: transition to a fibrous adhesion"
+]
+},
+{
+"concept": "Rheumatoid nodule",
+"count": 1,
+"aliases": [
+"rheumatoid nodules",
+"necrobiotic nodule",
+"rheumatoid granuloma",
+"subcutaneous nodule"
+],
+"sampleTopics": [
+"Rheumatoid nodule: fibrinoid core with a cellular palisade"
+]
+},
+{
+"concept": "DAMPs and sterile inflammation",
+"count": 1,
+"aliases": [
+"damps",
+"hmgb1",
+"alarmins",
+"sterile inflammation",
+"damage signals"
+],
+"sampleTopics": [
+"Sterile inflammation: an intracellular chromatin protein released on injury"
+]
+},
+{
+"concept": "Fibrillary glomerulonephritis",
+"count": 1,
+"aliases": [
+"fibrillary gn",
+"fibrillary nephropathy",
+"dnajb9",
+"fibrillary glomerulopathy"
+],
+"sampleTopics": [
+"Fibrillary glomerulonephritis: DNAJB9 in the deposits"
+]
+},
+{
+"concept": "Immunotactoid glomerulopathy",
+"count": 1,
+"aliases": [
+"immunotactoid",
+"immunotactoid gn",
+"microtubular glomerulopat",
+"microtubular deposits"
+],
+"sampleTopics": [
+"Immunotactoid glomerulopathy: ordered architecture of deposited microtubules"
+]
+},
+{
+"concept": "Fibronectin glomerulopathy",
+"count": 1,
+"aliases": [
+"fibronectin nephropathy",
+"fibronectin gn",
+"fn1 glomerulopathy",
+"matrix protein gn"
+],
+"sampleTopics": [
+"Fibronectin glomerulopathy: identifying the bulk deposited matrix protein"
+]
+},
+{
+"concept": "Collagenofibrotic glomerulopathy",
+"count": 1,
+"aliases": [
+"collagenofibrotic gn",
+"collagen iii glomerulopat",
+"collagen glomerulopathy",
+"collagenofibrotic"
+],
+"sampleTopics": [
+"Collagenofibrotic glomerulopathy: fibrils native to the wrong compartment"
+]
+},
+{
+"concept": "Zebra bodies and phospholipidosis",
+"count": 1,
+"aliases": [
+"zebra bodies",
+"phospholipidosis",
+"fabry disease",
+"lamellar inclusions"
+],
+"sampleTopics": [
+"Fabry-pattern renal inclusions: why a zebra body is not uniquely diagnostic"
+]
+},
+{
+"concept": "Collapsing glomerulopathy",
+"count": 1,
+"aliases": [
+"collapsing gn",
+"collapsing fsgs",
+"collapsing variant",
+"collapsing glomerulopathy"
+],
+"sampleTopics": [
+"Collapsing glomerulopathy: two linked cellular and architectural features"
+]
+},
+{
+"concept": "Thin basement membrane nephropathy",
+"count": 1,
+"aliases": [
+"tbmn",
+"thin membrane disease",
+"thin gbm",
+"thin membrane nephropathy"
+],
+"sampleTopics": [
+"Thin-basement-membrane lesion: descriptive architecture is not genotype or prognosis"
+]
+},
+{
+"concept": "Light-chain proximal tubulopathy",
+"count": 1,
+"aliases": [
+"crystalline tubulopathy",
+"light chain fanconi",
+"lc tubulopathy",
+"monoclonal light chain"
+],
+"sampleTopics": [
+"Light-chain proximal tubulopathy: retained intracellular material and transport failure"
+]
+},
+{
+"concept": "Heme pigment nephropathy",
+"count": 1,
+"aliases": [
+"myoglobinuria",
+"pigment nephropathy",
+"myoglobin cast",
+"haemoglobin cast"
+],
+"sampleTopics": [
+"Renal pigment casts: shared color is not heme protein typing"
+]
+},
+{
+"concept": "Bile cast nephropathy",
+"count": 1,
+"aliases": [
+"bile cast",
+"cholemic nephrosis",
+"bilirubin cast",
+"cholestatic kidney"
+],
+"sampleTopics": [
+"Bile cast nephropathy: pigment enters the tubular lumen"
+]
+},
+{
+"concept": "Osmotic nephrosis",
+"count": 1,
+"aliases": [
+"osmotic nephrosis",
+"proximal vacuolation",
+"sucrose nephropathy",
+"ivig nephrosis"
+],
+"sampleTopics": [
+"Osmotic nephrosis pattern: enlarged lysosomal compartment"
+]
+},
+{
+"concept": "Lithium nephropathy",
+"count": 1,
+"aliases": [
+"lithium nephropathy",
+"lithium kidney",
+"lithium microcysts",
+"lithium nephrotoxicity"
+],
+"sampleTopics": [
+"Chronic lithium-associated nephropathy: location of the small cystic spaces"
+]
+},
+{
+"concept": "Lead nephropathy",
+"count": 1,
+"aliases": [
+"lead nephropathy",
+"lead kidney",
+"lead inclusions",
+"plumbism"
+],
+"sampleTopics": [
+"Lead-associated renal injury: inclusions within proximal epithelial nuclei"
+]
+},
+{
+"concept": "Calcineurin inhibitor nephrotoxicity",
+"count": 1,
+"aliases": [
+"cni nephrotoxicity",
+"calcineurin inhibitor",
+"cyclosporine nephrotoxici",
+"tacrolimus kidney"
+],
+"sampleTopics": [
+"Chronic calcineurin inhibitor-associated injury: arteriolar muscular wall and striped scar"
+]
+},
+{
+"concept": "Calcifying epithelial odontogenic tumour",
+"count": 1,
+"aliases": [
+"ceot",
+"pindborg tumour",
+"pindborg",
+"amyloid odontogenic"
+],
+"sampleTopics": [
+"Calcifying epithelial odontogenic tumor: stromal material and patterned mineral"
+]
+},
+{
+"concept": "Adenomatoid odontogenic tumour",
+"count": 1,
+"aliases": [
+"aot",
+"adenoameloblastoma",
+"pericoronal adenomatoid",
+"adenomatoid tumour"
+],
+"sampleTopics": [
+"Adenomatoid odontogenic tumor: epithelial rosettes simulating ducts"
+]
+},
+{
+"concept": "Odontogenic myxoma",
+"count": 1,
+"aliases": [
+"jaw myxoma",
+"myxoma of jaw",
+"myxoid jaw lesion"
+],
+"sampleTopics": [
+"Odontogenic myxoma: tumor built from a loose jaw stromal matrix"
+]
+},
+{
+"concept": "Cementoblastoma",
+"count": 1,
+"aliases": [
+"true cementoma",
+"cementoma",
+"benign cementoblastoma"
+],
+"sampleTopics": [
+"Cementoblastoma: attachment of lesional mineral to a tooth root"
+]
+},
+{
+"concept": "Periapical cemento-osseous dysplasia",
+"count": 1,
+"aliases": [
+"pcod",
+"cemental dysplasia",
+"cemento-osseous dysplasia",
+"periapical dysplasia"
+],
+"sampleTopics": [
+"Periapical cemento-osseous dysplasia: gradual mineral replacement around viable roots"
+]
+},
+{
+"concept": "Ameloblastic carcinoma",
+"count": 1,
+"aliases": [
+"malignant ameloblastoma",
+"ameloblastic ca",
+"ameloblastic cancer"
+],
+"sampleTopics": [
+"Ameloblastic carcinoma: cytologic malignancy superimposed on shared architecture"
+]
+},
+{
+"concept": "Calcifying odontogenic cyst",
+"count": 1,
+"aliases": [
+"gorlin cyst",
+"coc",
+"ghost cell cyst",
+"ghost cells"
+],
+"sampleTopics": [
+"Calcifying odontogenic cyst: ghost cells confined to cyst architecture"
+]
+},
+{
+"concept": "Glandular odontogenic cyst",
+"count": 1,
+"aliases": [
+"goc",
+"sialo-odontogenic cyst",
+"mucous cyst jaw",
+"glandular cyst"
+],
+"sampleTopics": [
+"Glandular odontogenic cyst: mucous cells and microcysts inside a lining"
+]
+},
+{
+"concept": "Nasopalatine duct cyst",
+"count": 1,
+"aliases": [
+"nasopalatine cyst",
+"incisive canal cyst",
+"npdc"
+],
+"sampleTopics": [
+"Nasopalatine duct cyst: midline anatomy and a mixed epithelial lining"
+]
+},
+{
+"concept": "Simple bone cyst (jaw)",
+"count": 1,
+"aliases": [
+"traumatic bone cyst",
+"solitary bone cyst",
+"jaw bone cyst"
+],
+"sampleTopics": [
+"Simple bone cyst of the jaw: a cavity lacking an epithelial lining"
+]
+},
+{
+"concept": "Central giant cell granuloma",
+"count": 1,
+"aliases": [
+"cgcg",
+"central giant cell lesion",
+"giant cell granuloma jaw"
+],
+"sampleTopics": [
+"Central giant cell granuloma of the jaw: spatial pattern in a giant-cell-rich lesion"
+]
+},
+{
+"concept": "Peripheral ossifying fibroma",
+"count": 1,
+"aliases": [
+"pof",
+"gingival ossifying fibrom",
+"ossifying epulis"
+],
+"sampleTopics": [
+"Peripheral ossifying fibroma: gingival stromal lesion with mineral foci"
+]
+},
+{
+"concept": "Pyogenic granuloma (oral)",
+"count": 1,
+"aliases": [
+"pyogenic granuloma",
+"lobular capillary",
+"granuloma pyogenicum"
+],
+"sampleTopics": [
+"Oral pyogenic granuloma: vascular lobules rather than pus or true granulomas"
+]
+},
+{
+"concept": "Verrucous carcinoma (oral)",
+"count": 1,
+"aliases": [
+"verrucous ca",
+"ackerman tumour",
+"verrucous carcinoma",
+"warty carcinoma"
+],
+"sampleTopics": [
+"Oral verrucous carcinoma: relationship to neighboring epithelium at the deep border"
+]
+},
+{
+"concept": "Verruciform xanthoma",
+"count": 1,
+"aliases": [
+"xanthoma oral",
+"verruciform xanthoma",
+"oral xanthoma"
+],
+"sampleTopics": [
+"Oral verruciform xanthoma: foamy cells confined to papillary connective tissue"
+]
+},
+{
+"concept": "Oral focal mucinosis",
+"count": 1,
+"aliases": [
+"focal mucinosis",
+"myxoid nodule oral",
+"oral mucinosis"
+],
+"sampleTopics": [
+"Oral focal mucinosis: mucin within connective tissue rather than a salivary spill"
+]
+},
+{
+"concept": "Oral melanotic macule",
+"count": 1,
+"aliases": [
+"melanotic macule",
+"oral lentigo",
+"oral melanosis"
+],
+"sampleTopics": [
+"Oral melanotic macule: pigment increase without a melanocytic mass"
+]
+},
+{
+"concept": "Traumatic ulcerative granuloma",
+"count": 1,
+"aliases": [
+"tug",
+"eosinophilic ulcer",
+"traumatic ulcer"
+],
+"sampleTopics": [
+"Traumatic ulcerative granuloma: eosinophil-rich inflammation invading the tissue plane, not epithelial tumor"
+]
+},
+{
+"concept": "Sinusoidal obstruction syndrome",
+"count": 1,
+"aliases": [
+"sos",
+"veno-occlusive disease",
+"vod",
+"hepatic veno-occlusion"
+],
+"sampleTopics": [
+"Hepatic sinusoidal obstruction: early barrier injury and terminal outflow remodeling"
+]
+},
+{
+"concept": "Obliterative portal venopathy",
+"count": 1,
+"aliases": [
+"opv",
+"portal venopathy",
+"porto-sinusoidal vascular"
+],
+"sampleTopics": [
+"Obliterative portal venopathy: portal inflow vessel missing from the tract"
+]
+},
+{
+"concept": "Congenital hepatic fibrosis",
+"count": 1,
+"aliases": [
+"chf",
+"ductal plate malformation",
+"fibropolycystic liver"
+],
+"sampleTopics": [
+"Congenital hepatic fibrosis: immature bile duct profiles in a portal scar pattern"
+]
+},
+{
+"concept": "Ciliated hepatic foregut cyst",
+"count": 1,
+"aliases": [
+"foregut cyst",
+"hepatic foregut cyst",
+"ciliated liver cyst"
+],
+"sampleTopics": [
+"Ciliated hepatic foregut cyst: respiratory-type lining within a layered liver cyst wall"
+]
+},
+{
+"concept": "Epithelioid angiomyolipoma",
+"count": 1,
+"aliases": [
+"pecoma",
+"pebc",
+"hmb45 tumour"
+],
+"sampleTopics": [
+"Hepatic epithelioid angiomyolipoma: nonadipocytic clues in a low-fat lesion"
+]
+},
+{
+"concept": "Small and large cell change",
+"count": 1,
+"aliases": [
+"small cell change",
+"large cell change",
+"dysplastic nodule"
+],
+"sampleTopics": [
+"Small cell change in hepatic nodules: ratio and crowding matter"
+]
+},
+{
+"concept": "Combined hepatocellular-cholangiocarcino",
+"count": 1,
+"aliases": [
+"chcc-cca",
+"mixed hcc-cca",
+"combined hcc",
+"liver mixed tumour"
+],
+"sampleTopics": [
+"Combined hepatocellular–cholangiocarcinoma: evidence of both differentiated components"
+]
+},
+{
+"concept": "Bile duct adenoma",
+"count": 1,
+"aliases": [
+"bile duct adenoma",
+"biliary adenoma",
+"ductal adenoma",
+"von meyenburg"
+],
+"sampleTopics": [
+"Intrahepatic bile duct adenoma: circumscribed small ducts in a surface nodule"
+]
+},
+{
+"concept": "Intraductal papillary neoplasm (IPNB)",
+"count": 1,
+"aliases": [
+"ipnb",
+"ipmn bile duct",
+"intraductal papillary",
+"bile duct papillary"
+],
+"sampleTopics": [
+"Intraductal papillary neoplasm of bile duct: growth on an intra-ductal scaffold"
+]
+},
+{
+"concept": "Biliary adenofibroma",
+"count": 1,
+"aliases": [
+"biliary adenofibroma",
+"bile duct adenofibroma",
+"adenofibroma liver"
+],
+"sampleTopics": [
+"Biliary adenofibroma: distributed tubulocystic glands in abundant fibrous stroma"
+]
+},
+{
+"concept": "Gallbladder adenomyomatosis",
+"count": 1,
+"aliases": [
+"adenomyomatosis",
+"rokitansky-aschoff",
+"gb adenomyomatosis",
+"rokitansky sinuses"
+],
+"sampleTopics": [
+"Gallbladder adenomyomatosis: epithelial continuity in a muscular wall"
+]
+},
+{
+"concept": "Pancreatic heterotopia (gallbladder)",
+"count": 1,
+"aliases": [
+"pancreatic heterotopia",
+"ectopic pancreas",
+"heterotopic pancreas",
+"gallbladder heterotopia"
+],
+"sampleTopics": [
+"Gallbladder pancreatic heterotopia: organized exocrine units away from pancreas"
+]
+},
+{
+"concept": "Xanthogranulomatous cholecystitis",
+"count": 1,
+"aliases": [
+"xgc",
+"xanthogranulomatous",
+"gallbladder xanthogranulo",
+"xanthogranuloma gb"
+],
+"sampleTopics": [
+"Xanthogranulomatous cholecystitis: leaked bile triggers the wall reaction"
+]
+},
+{
+"concept": "Acute megakaryoblastic leukaemia",
+"count": 1,
+"aliases": [
+"amkl",
+"megakaryoblastic leukaemi",
+"aml m7",
+"acute megakaryoblastic"
+],
+"sampleTopics": [
+"Acute megakaryoblastic leukemia: true blast lineage versus adherent platelets"
+]
+},
+{
+"concept": "Acute erythroid leukaemia",
+"count": 1,
+"aliases": [
+"ael",
+"erythroid leukaemia",
+"aml m6",
+"pure erythroid leukaemia"
+],
+"sampleTopics": [
+"Acute erythroid leukemia: maturation-dependent expression"
+]
+},
+{
+"concept": "Blastic plasmacytoid DC neoplasm",
+"count": 1,
+"aliases": [
+"bpdcn",
+"blastic pdc",
+"cd123 neoplasm",
+"tcf4"
+],
+"sampleTopics": [
+"Blastic plasmacytoid dendritic cell neoplasm: two corroborating lineage markers"
+]
+},
+{
+"concept": "Chronic neutrophilic leukaemia",
+"count": 1,
+"aliases": [
+"cnl",
+"csf3r",
+"chronic neutrophilic",
+"csf3r mutation"
+],
+"sampleTopics": [
+"Chronic neutrophilic leukemia: independent morphologic and clonal clues"
+]
+},
+{
+"concept": "Hypereosinophilic syndrome (FIP1L1)",
+"count": 1,
+"aliases": [
+"hes",
+"fip1l1-pdgfra",
+"hypereosinophilic",
+"pdgfra fusion"
+],
+"sampleTopics": [
+"FIP1L1–PDGFRA-associated eosinophilic neoplasm: signaling persists without ordinary ligand dependence"
+]
+},
+{
+"concept": "Inv(16) AML (CBFB::MYH11)",
+"count": 1,
+"aliases": [
+"inv(16)",
+"cbfb-myh11",
+"cbfb::myh11",
+"aml inv16"
+],
+"sampleTopics": [
+"CBFB::MYH11 acute myeloid leukemia: abnormal eosinophil precursors"
+]
+},
+{
+"concept": "Therapy-related myeloid neoplasia",
+"count": 1,
+"aliases": [
+"t-mn",
+"therapy-related aml",
+"t-aml",
+"secondary aml"
+],
+"sampleTopics": [
+"Myeloid neoplasia after cytotoxic exposure: two classic chromosome patterns"
+]
+},
+{
+"concept": "Copper deficiency and cytopenias",
+"count": 1,
+"aliases": [
+"copper deficiency",
+"copper vacuoles",
+"cu deficiency",
+"cytoplasmic vacuoles"
+],
+"sampleTopics": [
+"Copper deficiency in marrow: vacuolation of two precursor lineages"
+]
+},
+{
+"concept": "Pappenheimer bodies",
+"count": 1,
+"aliases": [
+"pappenheimer",
+"siderotic granules",
+"iron inclusions",
+"siderotic inclusions"
+],
+"sampleTopics": [
+"Pappenheimer bodies: iron-associated inclusions in mature erythrocytes"
+]
+},
+{
+"concept": "Basophilic stippling",
+"count": 1,
+"aliases": [
+"coarse stippling",
+"lead anaemia",
+"pyrimidine 5 nucleotidase"
+],
+"sampleTopics": [
+"Coarse basophilic stippling: impaired disposal of erythrocyte pyrimidine products"
+]
+},
+{
+"concept": "Toxic granulation",
+"count": 1,
+"aliases": [
+"toxic granulation",
+"toxic granules",
+"reactive granulation",
+"neutrophil granules"
+],
+"sampleTopics": [
+"Reactive neutrophil toxic granulation: mature-cell change, not a blast inclusion"
+]
+},
+{
+"concept": "WHIM syndrome (myelokathexis)",
+"count": 1,
+"aliases": [
+"whim syndrome",
+"myelokathexis",
+"cxcr4 mutation",
+"cxcr4 neutropenia"
+],
+"sampleTopics": [
+"WHIM syndrome: retention rather than failure of neutrophil development"
+]
+},
+{
+"concept": "X-linked lymphoproliferative disease",
+"count": 1,
+"aliases": [
+"xlp",
+"xlp1",
+"sap deficiency",
+"duncan disease"
+],
+"sampleTopics": [
+"SAP-deficient X-linked lymphoproliferative disease: natural-killer costimulatory signaling"
+]
+},
+{
+"concept": "DOCK8 deficiency",
+"count": 1,
+"aliases": [
+"dock8",
+"dock8 deficiency",
+"ar hyper-ige",
+"hyper-ige dock8"
+],
+"sampleTopics": [
+"DOCK8 deficiency: survival of immune cells crossing confined tissue"
+]
+},
+{
+"concept": "STAT3 hyper-IgE syndrome",
+"count": 1,
+"aliases": [
+"stat3 hies",
+"hies",
+"job syndrome",
+"ad hyper-ige"
+],
+"sampleTopics": [
+"STAT3-related hyper-IgE syndrome: reduced helper T-cell differentiation subset"
+]
+},
+{
+"concept": "IL-10 receptor deficiency",
+"count": 1,
+"aliases": [
+"il10r",
+"il-10 receptor",
+"veo-ibd"
+],
+"sampleTopics": [
+"IL-10 receptor-associated enterocolitis: loss of a restraint on mucosal inflammation"
+]
+},
+{
+"concept": "Autoimmune lymphoproliferative syndrome",
+"count": 1,
+"aliases": [
+"alps",
+"fas mutation",
+"dn t cells",
+"double-negative t cells"
+],
+"sampleTopics": [
+"FAS-associated autoimmune lymphoproliferative syndrome: failed deletion and double-negative T cells"
+]
+},
+{
+"concept": "Cryoglobulinaemia",
+"count": 1,
+"aliases": [
+"cryoglobulinaemia",
+"mixed cryoglobulinaemia",
+"cryoglobulins",
+"type ii cryo"
+],
+"sampleTopics": [
+"Type II mixed cryoglobulinemia: immunoglobulin partners in renal deposits"
+]
+},
+{
+"concept": "Pancreatic endocrine pathology",
+"count": 1,
+"aliases": [
+"hyperinsulinism",
+"nesidioblastosis",
+"beta cell"
+],
+"sampleTopics": [
+"Congenital hyperinsulinism: focal versus diffuse histologic change"
+]
+},
+{
+"concept": "CNS inflammatory pathology",
+"count": 1,
+"aliases": [
+"nmda encephalitis",
+"humoral cns",
+"plasma cells"
+],
+"sampleTopics": [
+"Anti-NMDA receptor encephalitis: separating humoral evidence from complement deposits"
+]
+},
+{
+"concept": "Toxic neuropathology",
+"count": 1,
+"aliases": [
+"methanol",
+"putamen necrosis",
+"optic nerve"
+],
+"sampleTopics": [
+"Methanol-associated tissue injury: putamen and optic pathway"
+]
+},
+{
+"concept": "Low-grade adenosquamous carcinoma",
+"count": 1,
+"aliases": [
+"adenosquamous breast",
+"lg adenosquamous",
+"adenosquamous ca"
+],
+"sampleTopics": [
+"Low-grade adenosquamous carcinoma: two infiltrative epithelial forms"
+]
+},
+{
+"concept": "Mammary acinic cell carcinoma",
+"count": 1,
+"aliases": [
+"acinic cell breast",
+"acinic cell ca",
+"acinic breast"
+],
+"sampleTopics": [
+"Mammary acinic cell carcinoma: secretory granule identity"
+]
+},
+{
+"concept": "Tall-cell carcinoma (breast)",
+"count": 1,
+"aliases": [
+"tall cell breast",
+"tall cell ca",
+"reversed polarity"
+],
+"sampleTopics": [
+"Tall-cell carcinoma of breast: reversed nuclear position and molecular discrimination"
+]
+},
+{
+"concept": "Encapsulated papillary carcinoma (EPC)",
+"count": 1,
+"aliases": [
+"epc breast",
+"encapsulated papillary",
+"intracystic papillary"
+],
+"sampleTopics": [
+"Encapsulated papillary carcinoma: interpreting a negative peripheral myoepithelial rim"
+]
+},
+{
+"concept": "Solid papillary carcinoma (breast)",
+"count": 1,
+"aliases": [
+"solid papillary ca",
+"spc breast",
+"solid papillary breast"
+],
+"sampleTopics": [
+"Solid papillary carcinoma: a solid silhouette can contain a papillary framework"
+]
+},
+{
+"concept": "Apocrine carcinoma (breast)",
+"count": 1,
+"aliases": [
+"apocrine breast",
+"apocrine ca",
+"androgen receptor breast"
+],
+"sampleTopics": [
+"Mammary apocrine carcinoma: distinct receptor context"
+]
+},
+{
+"concept": "Tubular carcinoma (breast)",
+"count": 1,
+"aliases": [
+"tubular breast",
+"tubular ca",
+"tubular breast ca"
+],
+"sampleTopics": [
+"Tubular carcinoma: distorted but open gland lumina"
+]
+},
+{
+"concept": "Neuroendocrine carcinoma (breast)",
+"count": 1,
+"aliases": [
+"breast neuroendocrine",
+"mammary neuroendocrine",
+"neuroendocrine ca breast"
+],
+"sampleTopics": [
+"Neuroendocrine carcinoma in the breast: evidence of mammary origin"
+]
+},
+{
+"concept": "Lobular neoplasia (LCIS)",
+"count": 1,
+"aliases": [
+"lcis",
+"lobular neoplasia",
+"pagetoid lobular"
+],
+"sampleTopics": [
+"Lobular neoplasia: pagetoid extension beneath preserved duct lining"
+]
+},
+{
+"concept": "Collagenous spherulosis",
+"count": 1,
+"aliases": [
+"spherulosis",
+"breast spherules",
+"matrix globules"
+],
+"sampleTopics": [
+"Collagenous spherulosis: grossly invisible benign matrix globules"
+]
+},
+{
+"concept": "Mucocele-like lesion (breast)",
+"count": 1,
+"aliases": [
+"mucocele-like lesion",
+"breast mucocele",
+"mucinous cyst breast"
+],
+"sampleTopics": [
+"Mucocele-like lesion of breast: luminal source and stromal destination"
+]
+},
+{
+"concept": "Juvenile papillomatosis (breast)",
+"count": 1,
+"aliases": [
+"jpm",
+"florid papillomatosis",
+"juvenile papilloma"
+],
+"sampleTopics": [
+"Juvenile papillomatosis: multiple changes creating a cystic mass"
+]
+},
+{
+"concept": "Mammary hamartoma",
+"count": 1,
+"aliases": [
+"breast hamartoma",
+"hamartoma breast",
+"fibroadenolipoma"
+],
+"sampleTopics": [
+"Breast hamartoma: organization matters when constituents look normal"
+]
+},
+{
+"concept": "Fibromatosis-like metaplastic carcinoma",
+"count": 1,
+"aliases": [
+"fibromatosis-like mc",
+"spindle metaplastic",
+"desmoid mimic breast"
+],
+"sampleTopics": [
+"Fibromatosis-like metaplastic carcinoma: epithelial lineage in a spindle population"
+]
+},
+{
+"concept": "Breast implant-associated ALCL",
+"count": 1,
+"aliases": [
+"biaalcl",
+"breast implant alcl",
+"implant alcl",
+"seroma lymphoma"
+],
+"sampleTopics": [
+"Implant-associated anaplastic large-cell lymphoma: location of early lesional cells"
+]
+},
+{
+"concept": "Germ cell neoplasia in situ (GCNIS)",
+"count": 1,
+"aliases": [
+"gcnis",
+"cis testis",
+"intratubular germ cell"
+],
+"sampleTopics": [
+"Testicular germ cell neoplasia in situ: growth within the seminiferous niche"
+]
+},
+{
+"concept": "Embryonal carcinoma (testis)",
+"count": 1,
+"aliases": [
+"testicular ec",
+"testis ec",
+"ec testis",
+"sox2 testis"
+],
+"sampleTopics": [
+"Testicular embryonal carcinoma versus seminoma: discriminate shared pluripotency markers"
+]
+},
+{
+"concept": "Prepubertal-type teratoma",
+"count": 1,
+"aliases": [
+"prepubertal teratoma",
+"pure teratoma",
+"teratoma testis"
+],
+"sampleTopics": [
+"Testicular teratoma: prepubertal type can occur after puberty"
+]
+},
+{
+"concept": "Regressed germ cell tumour (testis)",
+"count": 1,
+"aliases": [
+"regressed gct",
+"burnt-out tumour",
+"testicular scar"
+],
+"sampleTopics": [
+"Regressed testicular germ-cell tumor: remnants within a scar"
+]
+},
+{
+"concept": "Testicular epidermoid cyst",
+"count": 1,
+"aliases": [
+"epidermoid cyst testis",
+"simple epidermoid",
+"testis keratin cyst"
+],
+"sampleTopics": [
+"Simple testicular epidermoid cyst: a restricted keratinizing wall"
+]
+},
+{
+"concept": "Large-cell calcifying Sertoli tumour",
+"count": 1,
+"aliases": [
+"lccst",
+"calcifying sertoli",
+"large cell sertoli"
+],
+"sampleTopics": [
+"Large-cell calcifying Sertoli tumor: mineral belongs within a particular stromal tumor"
+]
+},
+{
+"concept": "Juvenile granulosa cell tumour",
+"count": 1,
+"aliases": [
+"jgct",
+"juvenile granulosa",
+"neonatal testis tumour"
+],
+"sampleTopics": [
+"Juvenile granulosa cell tumor of testis: interpreting early-life follicular architecture"
+]
+},
+{
+"concept": "Papillary cystadenoma of epididymis",
+"count": 1,
+"aliases": [
+"epididymal cystadenoma",
+"epididymal papillary",
+"epididymis tumour"
+],
+"sampleTopics": [
+"Epididymal papillary cystadenoma: site matters more than shared PAX8"
+]
+},
+{
+"concept": "Paratesticular fibrous pseudotumour",
+"count": 1,
+"aliases": [
+"fibrous pseudotumour",
+"tunical pseudotumour",
+"scrotal pseudotumour"
+],
+"sampleTopics": [
+"Paratesticular fibrous pseudotumor: anatomy of an external pseudomass"
+]
+},
+{
+"concept": "Mesothelioma of tunica vaginalis",
+"count": 1,
+"aliases": [
+"tunica vaginalis mesothel",
+"tv mesothelioma",
+"paratesticular mesothelio"
+],
+"sampleTopics": [
+"Mesothelioma of tunica vaginalis: primary lining and local invasion"
+]
+},
+{
+"concept": "Ductal adenocarcinoma of prostate",
+"count": 1,
+"aliases": [
+"ductal prostate ca",
+"prostatic ductal ca",
+"ductal prostate"
+],
+"sampleTopics": [
+"Ductal prostate adenocarcinoma: what true papillae add"
+]
+},
+{
+"concept": "Basal cell carcinoma of prostate",
+"count": 1,
+"aliases": [
+"prostate basal cell ca",
+"prostatic bcc",
+"basal cell prostate"
+],
+"sampleTopics": [
+"Basal cell carcinoma of prostate: basal markers can label a malignancy"
+]
+},
+{
+"concept": "Proliferative inflammatory atrophy (PIA)",
+"count": 1,
+"aliases": [
+"pia prostate",
+"prostate pia",
+"inflammatory atrophy"
+],
+"sampleTopics": [
+"Proliferative inflammatory atrophy of prostate: reactive renewal despite small acini"
+]
+},
+{
+"concept": "Differentiated penile IN (dPIN)",
+"count": 1,
+"aliases": [
+"dpin",
+"differentiated pin",
+"penile pin"
+],
+"sampleTopics": [
+"Differentiated penile intraepithelial neoplasia: abnormal basal cells under mature surface"
+]
+},
+{
+"concept": "Vasitis nodosa",
+"count": 1,
+"aliases": [
+"vasitis",
+"vas deferens nodule",
+"nodular vasitis"
+],
+"sampleTopics": [
+"Vasitis nodosa: an exception to treating ductules in nerves as proof of carcinoma"
+]
+},
+{
+"concept": "Carcinoma cuniculatum",
+"count": 1,
+"aliases": [
+"cuniculatum",
+"burrowing penile carcinom",
+"penile ca cuniculatum"
+],
+"sampleTopics": [
+"Carcinoma cuniculatum: trace the deep epithelial channels"
+]
+},
+{
+"concept": "Plasma cell balanitis",
+"count": 1,
+"aliases": [
+"zoon balanitis",
+"pc balanitis",
+"penile zoon plaque"
+],
+"sampleTopics": [
+"Plasma cell balanitis: identify a benign inflammatory surface pattern"
+]
+},
+{
+"concept": "Peyronie disease",
+"count": 1,
+"aliases": [
+"peyronie",
+"penile plaque",
+"tunica albuginea fibrosis"
+],
+"sampleTopics": [
+"Peyronie plaque: localize the mechanically restrictive fibrosis"
+]
+},
+{
+"concept": "Clear cell papillary RCC",
+"count": 1,
+"aliases": [
+"ccprcc",
+"clear cell papillary",
+"ccp renal"
+],
+"sampleTopics": [
+"Clear cell papillary renal cell tumor: interpret the unlabelled luminal edge"
+]
+},
+{
+"concept": "Mucinous tubular and spindle cell RCC",
+"count": 1,
+"aliases": [
+"mtscc",
+"mucinous tubular spindle",
+"mtsc renal"
+],
+"sampleTopics": [
+"Mucinous tubular and spindle cell renal carcinoma: interpret spindle-to-epithelial continuity"
+]
+},
+{
+"concept": "Eosinophilic solid and cystic RCC",
+"count": 1,
+"aliases": [
+"escc rcc",
+"eosinophilic solid cystic",
+"escc"
+],
+"sampleTopics": [
+"Eosinophilic solid and cystic RCC: paired supporting phenotype"
+]
+},
+{
+"concept": "Fumarate hydratase-deficient RCC",
+"count": 1,
+"aliases": [
+"fh-deficient rcc",
+"fh deficient",
+"fh-rcc"
+],
+"sampleTopics": [
+"Fumarate hydratase-deficient RCC: visible nucleolar clues have limits"
+]
+},
+{
+"concept": "SDH-deficient RCC",
+"count": 1,
+"aliases": [
+"sdh-deficient rcc",
+"sdh rcc",
+"succinate dehydrogenase r"
+],
+"sampleTopics": [
+"Succinate dehydrogenase-deficient renal cell carcinoma: cytoplasmic content"
+]
+},
+{
+"concept": "TFE3-rearranged RCC",
+"count": 1,
+"aliases": [
+"tfe3 rcc",
+"tfe3 translocation",
+"tfe3 renal"
+],
+"sampleTopics": [
+"Suspected TFE3-rearranged RCC: why protein staining cannot prove rearrangement"
+]
+},
+{
+"concept": "TFEB-rearranged RCC",
+"count": 1,
+"aliases": [
+"tfeb rcc",
+"tfeb translocation",
+"tfeb renal"
+],
+"sampleTopics": [
+"TFEB-rearranged RCC: map the two populations around matrix"
+]
+},
+{
+"concept": "Renomedullary interstitial cell tumour",
+"count": 1,
+"aliases": [
+"rmict",
+"renomedullary tumour",
+"medullary interstitial tu"
+],
+"sampleTopics": [
+"Renomedullary interstitial cell tumor: identify the neoplastic compartment"
+]
+},
+{
+"concept": "Metanephric adenoma",
+"count": 1,
+"aliases": [
+"metanephric tumour",
+"renal metanephric",
+"wt1 renal"
+],
+"sampleTopics": [
+"Metanephric adenoma: integrated small-acinar differential"
+]
+},
+{
+"concept": "Metanephric stromal tumour",
+"count": 1,
+"aliases": [
+"mst kidney",
+"metanephric stroma",
+"renal stromal tumour"
+],
+"sampleTopics": [
+"Metanephric stromal tumor: native structures embedded in neoplastic stroma"
+]
+},
+{
+"concept": "Tubulocystic RCC",
+"count": 1,
+"aliases": [
+"tubulocystic ca",
+"tubulocystic renal",
+"tcrcc"
+],
+"sampleTopics": [
+"Tubulocystic renal carcinoma: raised nuclei line the tumor spaces"
+]
+},
+{
+"concept": "Acquired cystic disease-associated RCC",
+"count": 1,
+"aliases": [
+"acdrcc",
+"acquired cystic rcc",
+"cystic disease rcc"
+],
+"sampleTopics": [
+"Acquired cystic disease-associated RCC: positive tumor evidence in a cystic background"
+]
+},
+{
+"concept": "Low-grade oncocytic tumour",
+"count": 1,
+"aliases": [
+"lot kidney",
+"low-grade oncocytic",
+"oncocytic tumour renal"
+],
+"sampleTopics": [
+"Low-grade oncocytic renal tumor: use the combination rather than either stain alone"
+]
+},
+{
+"concept": "Eosinophilic vacuolated tumour",
+"count": 1,
+"aliases": [
+"evt kidney",
+"vacuolated renal tumour",
+"eosinophilic vacuolated"
+],
+"sampleTopics": [
+"Eosinophilic vacuolated renal tumor: identify the dominant cytoplasmic change"
+]
+},
+{
+"concept": "ALK-rearranged RCC",
+"count": 1,
+"aliases": [
+"alk rcc",
+"alk translocation renal",
+"alk renal"
+],
+"sampleTopics": [
+"ALK-rearranged renal cell carcinoma: architecture is not a single obligate pattern"
+]
+},
+{
+"concept": "Thyroid-like follicular RCC",
+"count": 1,
+"aliases": [
+"tfrcc",
+"thyroid-like renal",
+"thyroid-like follicular"
+],
+"sampleTopics": [
+"Thyroid-like follicular renal carcinoma: separate architecture from thyroid lineage"
+]
+},
+{
+"concept": "Anastomosing haemangioma (renal)",
+"count": 1,
+"aliases": [
+"renal haemangioma",
+"renal angioma",
+"anastomosing hemangioma"
+],
+"sampleTopics": [
+"Renal anastomosing hemangioma: branching spaces without malignant cytology"
+]
+},
+{
+"concept": "Adult mixed epithelial-stromal tumour",
+"count": 1,
+"aliases": [
+"amest",
+"cystic nephroma",
+"mixed epithelial stromal"
+],
+"sampleTopics": [
+"Adult cystic nephroma and renal mixed epithelial–stromal tumor: classify the septa"
+]
+},
+{
+"concept": "Gastric xanthoma",
+"count": 1,
+"aliases": [
+"xanthoma stomach",
+"stomach xanthoma",
+"xanthoma gastric"
+],
+"sampleTopics": [
+"Gastric xanthoma: cell lineage of a signet-like mimic"
+]
+},
+{
+"concept": "Russell body gastritis",
+"count": 1,
+"aliases": [
+"russell body",
+"mott cell gastritis",
+"russell bodies stomach"
+],
+"sampleTopics": [
+"Russell body gastritis: protein trapped within plasma cells"
+]
+},
+{
+"concept": "Iron pill gastric injury",
+"count": 1,
+"aliases": [
+"iron tablet injury",
+"iron pill gastritis",
+"iron gastropathy"
+],
+"sampleTopics": [
+"Iron pill-associated mucosal injury: locate deposits and determine the injury"
+]
+},
+{
+"concept": "Chronic peptic ulcer",
+"count": 1,
+"aliases": [
+"peptic ulcer",
+"gastric ulcer",
+"chronic gastric ulcer"
+],
+"sampleTopics": [
+"Chronic peptic ulcer: distinguish an ulcer base from a superficial erosion"
+]
+},
+{
+"concept": "Fundic gland-type gastric carcinoma",
+"count": 1,
+"aliases": [
+"fgc gastric",
+"fundic gland carcinoma",
+"chief cell gastric"
+],
+"sampleTopics": [
+"Fundic gland-type gastric adenocarcinoma: differentiation behind bland glands"
+]
+},
+{
+"concept": "Tropical sprue",
+"count": 1,
+"aliases": [
+"sprue",
+"tropical enteropathy",
+"tropical malabsorption"
+],
+"sampleTopics": [
+"Tropical sprue and celiac-type injury: limitations of shared villous changes"
+]
+},
+{
+"concept": "Granular cell tumour",
+"count": 1,
+"aliases": [
+"granular cell myoblastoma",
+"granular cell schwannoma",
+"oesophageal granular cell"
+],
+"sampleTopics": [
+"Esophageal granular cell tumor: superficial pseudocarcinomatous response"
+]
+},
+{
+"concept": "Sloughing oesophagitis",
+"count": 1,
+"aliases": [
+"sloughing esophagitis",
+"oesophagitis sloughing",
+"mucosal sloughing"
+],
+"sampleTopics": [
+"Sloughing esophagitis: superficial detachment with a preserved base"
+]
+},
+{
+"concept": "Oesophageal epidermoid metaplasia",
+"count": 1,
+"aliases": [
+"epidermoid metaplasia",
+"oesophageal epidermoid",
+"epidermoid oesophagus"
+],
+"sampleTopics": [
+"Esophageal epidermoid metaplasia: assembly of an epidermis-like surface"
+]
+},
+{
+"concept": "Lymphocytic oesophagitis",
+"count": 1,
+"aliases": [
+"lymphocytic esophagitis",
+"intraepithelial lymphocyt"
+],
+"sampleTopics": [
+"Lymphocytic esophagitis: peripapillary emphasis without major granulocytosis"
+]
+},
+{
+"concept": "Intramural pseudodiverticulosis",
+"count": 1,
+"aliases": [
+"oesophageal pseudodiverti",
+"pseudodiverticulosis oeso",
+"ipd oesophagus"
+],
+"sampleTopics": [
+"Esophageal intramural pseudodiverticulosis: which lumen actually expands"
+]
+},
+{
+"concept": "Acinic cell carcinoma (salivary)",
+"count": 1,
+"aliases": [
+"salivary acinic",
+"acinic cell parotid",
+"acinar cell carcinoma"
+],
+"sampleTopics": [
+"Salivary acinic cell carcinoma: nuclear lineage clue in an acinar mimic"
+]
+},
+{
+"concept": "Hyalinising clear cell carcinoma",
+"count": 1,
+"aliases": [
+"hccc salivary",
+"hyalinising clear cell",
+"clear cell salivary"
+],
+"sampleTopics": [
+"Salivary hyalinizing clear cell carcinoma: contextualize clear squamoid cells"
+]
+},
+{
+"concept": "Canalicular adenoma",
+"count": 1,
+"aliases": [
+"canalicular salivary",
+"upper lip adenoma",
+"beaded ribbons salivary"
+],
+"sampleTopics": [
+"Canalicular adenoma: classify the beaded epithelial ribbons"
+]
+},
+{
+"concept": "Nodular oncocytic hyperplasia",
+"count": 1,
+"aliases": [
+"salivary oncocytosis",
+"oncocytic hyperplasia",
+"parotid oncocytic nodules"
+],
+"sampleTopics": [
+"Salivary nodular oncocytic hyperplasia: whole-gland distribution"
+]
+},
+{
+"concept": "Sclerosing polycystic adenoma",
+"count": 1,
+"aliases": [
+"sclerosing polycystic",
+"polycystic adenoma",
+"spa salivary"
+],
+"sampleTopics": [
+"Sclerosing polycystic adenoma: characteristic acinar detail in a polycystic lesion"
+]
+},
+{
+"concept": "Salivary intraductal carcinoma",
+"count": 1,
+"aliases": [
+"salivary idc",
+"intraductal carcinoma sal",
+"ret salivary"
+],
+"sampleTopics": [
+"Salivary intraductal carcinoma: a rim need not be a separate normal clone"
+]
+},
+{
+"concept": "Salivary carcinosarcoma",
+"count": 1,
+"aliases": [
+"carcinosarcoma parotid",
+"sarcomatoid salivary",
+"malignant salivary sarcom"
+],
+"sampleTopics": [
+"Salivary carcinosarcoma: independently malignant tissue lineages"
+]
+},
+{
+"concept": "Polymorphous adenocarcinoma",
+"count": 1,
+"aliases": [
+"pac salivary",
+"polymorphous low-grade",
+"pla salivary"
+],
+"sampleTopics": [
+"Cribriform subtype of salivary polymorphous adenocarcinoma: nuclear and molecular clues"
+]
+},
+{
+"concept": "NUT carcinoma",
+"count": 1,
+"aliases": [
+"nut midline",
+"nmc",
+"nut carcinoma sinonasal"
+],
+"sampleTopics": [
+"Sinonasal NUT carcinoma: contextualize abrupt keratinization"
+]
+},
+{
+"concept": "Olfactory neuroblastoma",
+"count": 1,
+"aliases": [
+"esthesioneuroblastoma",
+"esthesio-neuroblastoma",
+"sustentacular cells"
+],
+"sampleTopics": [
+"Olfactory neuroblastoma: sustentacular signal at the nest rim"
+]
+},
+{
+"concept": "Sinonasal teratocarcinosarcoma",
+"count": 1,
+"aliases": [
+"teratocarcinosarcoma nasa",
+"teratocarcinosarcoma sino",
+"tcs nasal"
+],
+"sampleTopics": [
+"Sinonasal teratocarcinosarcoma: discriminate multilayered differentiation"
+]
+},
+{
+"concept": "Sinonasal glomangiopericytoma",
+"count": 1,
+"aliases": [
+"glomangiopericytoma",
+"sinonasal gp",
+"perivascular myoid tumour"
+],
+"sampleTopics": [
+"Sinonasal glomangiopericytoma: combine perivascular myoid cells and vascular architecture"
+]
+},
+{
+"concept": "Biphenotypic sinonasal sarcoma",
+"count": 1,
+"aliases": [
+"bsns",
+"biphenotypic sarcoma",
+"sinonasal sarcoma"
+],
+"sampleTopics": [
+"Biphenotypic sinonasal sarcoma: neural and myogenic evidence within spindle cells"
+]
+},
+{
+"concept": "Adenomatoid hamartoma (respiratory)",
+"count": 1,
+"aliases": [
+"reah",
+"respiratory adenomatoid",
+"ciliated adenomatoid hama"
+],
+"sampleTopics": [
+"Respiratory epithelial adenomatoid hamartoma: origin of nasal glands"
+]
+},
+{
+"concept": "Nasal chondromesenchymal hamartoma",
+"count": 1,
+"aliases": [
+"ncmh",
+"chondromesenchymal hamart",
+"nasal hamartoma"
+],
+"sampleTopics": [
+"Nasal chondromesenchymal hamartoma: cartilage plus non-neoplastic-appearing stroma"
+]
+},
+{
+"concept": "Sinonasal intestinal-type adenocarcinoma",
+"count": 1,
+"aliases": [
+"sinonasal iac",
+"intestinal type nasal",
+"nasal intestinal adenocar"
+],
+"sampleTopics": [
+"Sinonasal intestinal-type adenocarcinoma: phenotype does not prove gastrointestinal origin"
+]
+},
+{
+"concept": "Organising haematoma (sinonasal)",
+"count": 1,
+"aliases": [
+"sinonasal haematoma",
+"haematoma nasal",
+"pseudotumour sinus"
+],
+"sampleTopics": [
+"Sinonasal organizing hematoma: interpret reactive growth inside a pseudomass"
+]
+},
+{
+"concept": "Laryngeal contact ulcer",
+"count": 1,
+"aliases": [
+"contact ulcer",
+"vocal process ulcer",
+"laryngeal contact"
+],
+"sampleTopics": [
+"Laryngeal contact ulcer: locate the repetitive impact site"
+]
+},
+{
+"concept": "Non-invasive follicular neoplasm (NIFTP)",
+"count": 1,
+"aliases": [
+"niftp",
+"noninvasive follicular",
+"follicular papillary-like"
+],
+"sampleTopics": [
+"NIFTP: nuclear phenotype is different from destructive growth"
+]
+},
+{
+"concept": "Hyalinising trabecular tumour",
+"count": 1,
+"aliases": [
+"htt thyroid",
+"hyalinising trabecular",
+"trabecular thyroid tumour"
+],
+"sampleTopics": [
+"Hyalinizing trabecular thyroid tumor: subcellular MIB-1 pattern"
+]
+},
+{
+"concept": "Cribriform-morular thyroid carcinoma",
+"count": 1,
+"aliases": [
+"cmtc",
+"cribriform morular",
+"morular thyroid ca"
+],
+"sampleTopics": [
+"Cribriform-morular thyroid carcinoma: integrated tumor subtype evidence"
+]
+},
+{
+"concept": "Ultimobranchial body remnant",
+"count": 1,
+"aliases": [
+"solid cell nests",
+"ultimobranchial remnant",
+"thyroid solid cell nests"
+],
+"sampleTopics": [
+"Thyroid solid cell nests: benign basal-like embryonic remnants"
+]
+},
+{
+"concept": "Intrathyroid thymic carcinoma",
+"count": 1,
+"aliases": [
+"thymic carcinoma thyroid",
+"intrathyroid thymic",
+"cd5 thyroid"
+],
+"sampleTopics": [
+"Intrathyroid thymic carcinoma: attribute a squamoid tumor to the right lineage"
+]
+},
+{
+"concept": "Spindle epithelial thymus-like tumour",
+"count": 1,
+"aliases": [
+"settle tumour",
+"settle thyroid",
+"spindle epithelial thyroi"
+],
+"sampleTopics": [
+"SETTLE tumor: a specialized spindle-to-gland thyroid-region architecture"
+]
+},
+{
+"concept": "Sclerosing mucoepidermoid carcinoma (thy",
+"count": 1,
+"aliases": [
+"smece",
+"thyroid mucoepidermoid",
+"mucoepidermoid thyroid"
+],
+"sampleTopics": [
+"Sclerosing mucoepidermoid carcinoma with eosinophilia: distinctive thyroid environment"
+]
+},
+{
+"concept": "Dyshormonogenetic goitre",
+"count": 1,
+"aliases": [
+"dyshormonogenetic",
+"congenital goitre atypia",
+"nuclear atypia goitre"
+],
+"sampleTopics": [
+"Dyshormonogenetic goiter: bizarre nuclei in a background process"
+]
+},
+{
+"concept": "Black thyroid (pigmentation)",
+"count": 1,
+"aliases": [
+"minocycline thyroid",
+"pigmented thyroid",
+"thyroid pigmentation"
+],
+"sampleTopics": [
+"Black thyroid: diffuse pigmentation without proof of tumor"
+]
+},
+{
+"concept": "Water-clear cell parathyroid adenoma",
+"count": 1,
+"aliases": [
+"water-clear parathyroid",
+"parathyroid clear cell",
+"wcc parathyroid"
+],
+"sampleTopics": [
+"Water-clear cell parathyroid adenoma: clear cytoplasm is not an origin marker"
+]
+},
+{
+"concept": "Parathyroid lipoadenoma",
+"count": 1,
+"aliases": [
+"lipoadenoma parathyroid",
+"parathyroid lipoma",
+"fatty parathyroid"
+],
+"sampleTopics": [
+"Parathyroid lipoadenoma: interpret native fat within an enlarged lesion"
+]
+},
+{
+"concept": "Atypical parathyroid tumour",
+"count": 1,
+"aliases": [
+"apt parathyroid",
+"parathyroid atypia",
+"uncertain parathyroid tum"
+],
+"sampleTopics": [
+"Atypical parathyroid tumor: suspicious architecture is not unequivocal malignant behavior"
+]
+},
+{
+"concept": "Oncocytic adrenocortical tumour",
+"count": 1,
+"aliases": [
+"oncocytic adrenal",
+"adrenal oncocytoma",
+"adrenal cortical oncocyti"
+],
+"sampleTopics": [
+"Oncocytic adrenocortical neoplasia: qualitative features carrying major weight"
+]
+},
+{
+"concept": "Adrenal cytomegaly (neonatal)",
+"count": 1,
+"aliases": [
+"adrenal cytomegaly",
+"fetal adrenal cortex",
+"neonatal adrenal"
+],
+"sampleTopics": [
+"Neonatal adrenal cytomegaly: oversized fetal-zone cells without a tumor mass"
+]
+},
+{
+"concept": "Adrenal endothelial cyst",
+"count": 1,
+"aliases": [
+"adrenal pseudocyst",
+"adrenal cyst",
+"endothelial adrenal cyst"
+],
+"sampleTopics": [
+"Adrenal endothelial cyst versus pseudocyst: interpret the lining"
+]
+},
+{
+"concept": "Silent corticotroph pituitary tumour",
+"count": 1,
+"aliases": [
+"silent corticotroph",
+"sct pituitary",
+"tpit adenoma"
+],
+"sampleTopics": [
+"Silent corticotroph pituitary tumor: lineage and endocrine function are separate"
+]
+},
+{
+"concept": "Pituitary blastoma",
+"count": 1,
+"aliases": [
+"sellar blastoma",
+"infant pituitary tumour",
+"dicer1 pituitary"
+],
+"sampleTopics": [
+"Pituitary blastoma: two characteristic immature compartments"
+]
+},
+{
+"concept": "Haematogones",
+"count": 1,
+"aliases": [
+"regenerating b precursors",
+"marrow recovery b",
+"haematogone"
+],
+"sampleTopics": [
+"Hematogones: organized precursor B-cell maturation"
+]
+},
+{
+"concept": "Early T-cell precursor ALL",
+"count": 1,
+"aliases": [
+"etp-all",
+"etp all",
+"early t-cell precursor"
+],
+"sampleTopics": [
+"Early T-cell precursor ALL: very early differentiation in a confirmed T-lineage tumor"
+]
+},
+{
+"concept": "T/myeloid mixed phenotype leukaemia",
+"count": 1,
+"aliases": [
+"t/my mpal",
+"mpal t/myeloid",
+"mixed phenotype t-myeloid"
+],
+"sampleTopics": [
+"T/myeloid mixed phenotype acute leukemia: which results define lineages"
+]
+},
+{
+"concept": "T-cell prolymphocytic leukaemia",
+"count": 1,
+"aliases": [
+"t-pll",
+"tpll",
+"pll t-cell"
+],
+"sampleTopics": [
+"T-cell prolymphocytic leukemia: T-cell phenotype plus supportive TCL1 evidence"
+]
+},
+{
+"concept": "Histiocytic sarcoma",
+"count": 1,
+"aliases": [
+"histiocytic tumour",
+"cd163 sarcoma",
+"malignant histiocytosis"
+],
+"sampleTopics": [
+"Histiocytic sarcoma: establish which large cells carry macrophage markers"
+]
+},
+{
+"concept": "Follicular dendritic cell sarcoma",
+"count": 1,
+"aliases": [
+"fdc sarcoma",
+"fdcs",
+"cd21 sarcoma"
+],
+"sampleTopics": [
+"Follicular dendritic cell sarcoma: neoplastic network-derived cells rather than follicular B cells"
+]
+},
+{
+"concept": "Indeterminate DC histiocytosis",
+"count": 1,
+"aliases": [
+"idch",
+"indeterminate dc",
+"cd1a histiocytosis"
+],
+"sampleTopics": [
+"Indeterminate dendritic cell histiocytosis: CD1a positivity without langerin"
+]
+},
+{
+"concept": "Erdheim-Chester disease",
+"count": 1,
+"aliases": [
+"erdheim chester",
+"ecd",
+"ecd histiocytosis"
+],
+"sampleTopics": [
+"Erdheim–Chester disease: link skeletal distribution with histiocytic tissue"
+]
+},
+{
+"concept": "Splenic littoral cell angioma",
+"count": 1,
+"aliases": [
+"lca spleen",
+"littoral cell angioma",
+"splenic angioma"
+],
+"sampleTopics": [
+"Splenic littoral cell angioma: dual phenotype within a sinus-like lining"
+]
+},
+{
+"concept": "NK-cell LGL leukaemia",
+"count": 1,
+"aliases": [
+"nk-lgl",
+"nk lgl leukaemia",
+"nk large granular"
+],
+"sampleTopics": [
+"NK large granular lymphocytic leukemia: distinguish cytotoxic NK from T-cell lineage"
+]
+},
+{
+"concept": "Fibrin-associated large B-cell lymphoma",
+"count": 1,
+"aliases": [
+"fal-lbcl",
+"fibrin associated lymphom",
+"fibrin-associated lbcl"
+],
+"sampleTopics": [
+"Fibrin-associated large B-cell lymphoma: local microscopic clusters rather than mass"
+]
+},
+{
+"concept": "Plasmablastic lymphoma",
+"count": 1,
+"aliases": [
+"pbl",
+"plasmablastic neoplasm",
+"hiv plasmablastic"
+],
+"sampleTopics": [
+"Plasmablastic lymphoma versus plasmablastic plasma-cell neoplasm: shared phenotype"
+]
+},
+{
+"concept": "Pseudo-Gaucher cells",
+"count": 1,
+"aliases": [
+"pseudo gaucher",
+"gaucher-like cells",
+"cml histiocytes"
+],
+"sampleTopics": [
+"Pseudo-Gaucher cells: substrate burden versus inherited storage disease"
+]
+},
+{
+"concept": "Primary plasma cell leukaemia",
+"count": 1,
+"aliases": [
+"ppcl",
+"plasma cell leukaemia",
+"primary pcl"
+],
+"sampleTopics": [
+"Primary plasma cell leukemia: defining tumor burden is in the peripheral blood"
+]
+},
+{
+"concept": "Splenic B-cell lymphoma/leukaemia",
+"count": 1,
+"aliases": [
+"sbcl",
+"splenic lymphoma",
+"splenic b-cell lymphoma"
+],
+"sampleTopics": [
+"Splenic B-cell lymphoma/leukemia with prominent nucleoli: distinguish from classic hairy cell leukemia"
+]
+},
+{
+"concept": "GATA2 deficiency",
+"count": 1,
+"aliases": [
+"gata2",
+"mono-mac deficiency",
+"emberger syndrome"
+],
+"sampleTopics": [
+"GATA2-associated marrow failure: recognize a selective cellular signature"
+]
+},
+{
+"concept": "CIC-rearranged sarcoma",
+"count": 1,
+"aliases": [
+"cic sarcoma",
+"cic-dux4",
+"ewing-like sarcoma"
+],
+"sampleTopics": [
+"CIC-rearranged sarcoma: qualitative clues in an Ewing-like lesion"
+]
+},
+{
+"concept": "BCOR::CCNB3 sarcoma",
+"count": 1,
+"aliases": [
+"bcor-ccnb3",
+"bcor ccnb3 sarcoma",
+"bcor sarcoma"
+],
+"sampleTopics": [
+"BCOR::CCNB3 sarcoma: spindle cells are compatible with the molecular class"
+]
+},
+{
+"concept": "NTRK-rearranged spindle cell neoplasm",
+"count": 1,
+"aliases": [
+"ntrk spindle cell",
+"ntrk sarcoma",
+"ntrk fusion spindle"
+],
+"sampleTopics": [
+"NTRK-rearranged spindle-cell neoplasm: interpret a dual phenotype in context"
+]
+},
+{
+"concept": "Inflammatory bowel disease",
+"count": 1,
+"aliases": [
+"backwash ileitis",
+"ulcerative colitis",
+"terminal ileum"
+],
+"sampleTopics": [
+"Ulcerative colitis-associated terminal ileitis: how the inflamed segment connects"
+]
+}
+],
+"existing": [
+"PAT-aire-foxp3 | AIRE and FOXP3 disorders",
+"PAT-aml | AML and APL",
+"PAT-ards | ARDS and pulmonary oedema",
+"PAT-acquired-haemophilia | Acquired haemophilia A",
+"PAT-acute-inflammation | Acute inflammation and mediators",
+"PAT-all | Acute lymphoblastic leukaemia (ALL)",
+"PAT-addison | Addison disease",
+"PAT-amyloidosis | Amyloidosis",
+"PAT-acd | Anaemia of chronic disease",
+"PAT-aortic | Aortic aneurysm and dissection",
+"PAT-apoptosis | Apoptosis",
+"PAT-asbestos | Asbestos-related disease",
+"PAT-hypertensive | Atherosclerosis and arteriolosclerosis",
+"PAT-atrophy | Atrophy",
+"PAT-aiha | Autoimmune haemolytic anaemia",
+"PAT-autophagy | Autophagy and ER stress",
+"PAT-neoplasia | Benign vs malignant neoplasia",
+"PAT-berry-aneurysm | Berry aneurysm (saccular)",
+"PAT-blood-components | Blood components and blood groups",
+"PAT-fanconi | Bone marrow failure syndromes",
+"PAT-osteopetrosis | Bone metabolic disorders",
+"PAT-intracranial-haem | Brain injury (haemorrhage, hypoxia)",
+"PAT-breast-subtypes | Breast cancer molecular subtypes",
+"PAT-paget-nipple | Breast lesions (ADH, Paget, phyllodes)",
+"PAT-bronchiectasis | Bronchiectasis",
+"PAT-burkitt | Burkitt lymphoma",
+"PAT-cll | CLL and hairy cell leukaemia",
+"PAT-calcification | Calcification (dystrophic, metastatic)",
+"PAT-cancer-metabolism | Cancer metabolism (Warburg, IDH)",
+"PAT-carcinoid | Carcinoid tumour and syndrome",
+"PAT-myxoma | Cardiac myxoma",
+"PAT-cardiomyopathy | Cardiomyopathy and myocarditis",
+"PAT-castleman | Castleman disease",
+"PAT-cell-injury | Cell injury (reversible vs irreversible)",
+"PAT-senescence | Cellular senescence and telomeres",
+"PAT-cpm | Central pontine myelinolysis",
+"PAT-chemical-carcinogenesis | Chemical and UV carcinogenesis",
+"PAT-chiari | Chiari malformation",
+"PAT-chondrosarcoma | Chondrosarcoma and chordoma",
+"PAT-chronic-inflammation | Chronic inflammation and granuloma",
+"PAT-cml | Chronic myeloid leukaemia (CML)",
+"PAT-passive-congestion | Chronic passive congestion",
+"PAT-cirrhosis | Cirrhosis and chronic liver disease",
+"PAT-coag-tests | Coagulation cascade and tests",
+"PAT-haemophilia | Coagulation factor disorders",
+"PAT-liver-coagulopathy | Coagulopathy in liver disease",
+"PAT-coeliac | Coeliac disease and Whipple disease",
+"PAT-crc | Colorectal carcinoma (CRC)",
+"PAT-polyposis | Colorectal polyposis syndromes",
+"PAT-complement | Complement deficiency and HAE",
+"PAT-congenital-heart | Congenital heart disease",
+"PAT-melanoma | Cutaneous melanoma",
+"PAT-alzheimer | Dementias (Alzheimer, Pick)",
+"PAT-muscle | Dermatomyositis and DMD",
+"PAT-diabetes | Diabetes mellitus",
+"PAT-ecthyma | Ecthyma gangrenosum",
+"PAT-embolism | Embolism (air, fat, amniotic)",
+"PAT-endocarditis | Endocarditis (infective, NBTE)",
+"PAT-ependymoma | Ependymoma",
+"PAT-alcoholic-liver | Fatty liver and alcoholic liver disease",
+"PAT-fibrous-dysplasia | Fibrous dysplasia (McCune-Albright)",
+"PAT-follicular-lymphoma | Follicular lymphoma and DLBCL",
+"PAT-ftc | Follicular thyroid carcinoma",
+"PAT-g6pd-pk | G6PD and pyruvate kinase deficiency",
+"PAT-congenital-gi | GI anomalies and diverticula",
+"PAT-gallstones | Gallstones (cholelithiasis)",
+"PAT-gastric | Gastric tumours (adenocarcinoma, GIST)",
+"PAT-gct | Giant cell tumour of bone",
+"PAT-platelet-glycoprotein | Glanzmann and Bernard-Soulier",
+"PAT-glioblastoma | Glioblastoma (GBM)",
+"PAT-gn | Glomerulonephritis (types)",
+"PAT-gpa | Granulomatosis with polyangiitis (GPA)",
+"PAT-gbs | Guillain-Barre syndrome (GBS)",
+"PAT-hamartoma | Hamartoma and PTEN syndrome",
+"PAT-hcc | Hepatocellular carcinoma (HCC)",
+"PAT-hereditary-kidney | Hereditary kidney disease",
+"PAT-hereditary-spherocytosis | Hereditary spherocytosis",
+"PAT-histiocytic | Histiocytic and mast cell disorders",
+"PAT-hodgkin | Hodgkin lymphoma",
+"PAT-hypersensitivity | Hypersensitivity (Gell and Coombs)",
+"PAT-adaptation | Hypertrophy, hyperplasia, metaplasia",
+"PAT-hyposplenism | Hyposplenism and Howell-Jolly bodies",
+"PAT-infarction | Infarction and gangrene",
+"PAT-ibc | Inflammatory breast cancer",
+"PAT-ild | Interstitial lung disease",
+"PAT-ilc | Invasive lobular carcinoma (ILC)",
+"PAT-large-vasculitis | Large vessel vasculitis (GCA, Takayasu)",
+"PAT-lobar-pneumonia | Lobar pneumonia",
+"PAT-lung-carcinoma | Lung carcinoma (types)",
+"PAT-lymphoma-translocations | Lymphoma translocations",
+"PAT-mantle | Mantle cell lymphoma",
+"PAT-marginal-zone | Marginal zone lymphoma (MALT, splenic)",
+"PAT-medium-vasculitis | Medium vessel vasculitis (PAN, Kawasaki)",
+"PAT-medulloblastoma | Medulloblastoma",
+"PAT-megaloblastic | Megaloblastic anaemia (B12)",
+"PAT-meningioma | Meningioma",
+"PAT-metastasis | Metastasis (routes and sites)",
+"PAT-microcytic | Microcytic anaemia (IDA, sideroblastic)",
+"PAT-mgus | Monoclonal gammopathy (MGUS)",
+"PAT-myeloma | Multiple myeloma",
+"PAT-mds | Myelodysplastic syndrome (MDS)",
+"PAT-myelofibrosis | Myeloproliferative neoplasms",
+"PAT-mi | Myocardial infarction (MI)",
+"PAT-necrosis | Necrosis (types and patterns)",
+"PAT-neuroblastoma | Neuroblastoma",
+"PAT-neurocutaneous | Neurocutaneous syndromes",
+"PAT-bcc | Non-melanoma skin cancers",
+"PAT-copd | Obstructive lung disease (COPD, asthma)",
+"PAT-oedema | Oedema (transudate vs exudate)",
+"PAT-oesophageal | Oesophageal carcinoma and Barrett",
+"PAT-oligodendroglioma | Oligodendroglioma",
+"PAT-oncogenic-viruses | Oncogenic viruses (HPV, EBV)",
+"PAT-osteomyelitis | Osteomyelitis",
+"PAT-ovarian | Ovarian tumours",
+"PAT-pdac | Pancreatic adenocarcinoma",
+"PAT-pancreatitis | Pancreatitis (acute, autoimmune)",
+"PAT-ptc | Papillary thyroid carcinoma (PTC)",
+"PAT-paraneoplastic | Paraneoplastic syndromes",
+"PAT-pnh | Paroxysmal nocturnal haemoglobinuria",
+"PAT-pericarditis | Pericarditis and Dressler syndrome",
+"PAT-cgd | Phagocytic disorders (LAD, CGD)",
+"PAT-pigments | Pigments (hemosiderin, melanin)",
+"PAT-pilocytic | Pilocytic astrocytoma",
+"PAT-pituitary | Pituitary disorders",
+"PAT-pneumoconiosis | Pneumoconioses",
+"PAT-antibody-deficiency | Primary antibody deficiencies",
+"PAT-hyperaldosteronism | Primary hyperaldosteronism",
+"PAT-prostate-ca | Prostate: BPH and adenocarcinoma",
+"PAT-chronic-pyelo | Pyelonephritis and renal stones",
+"PAT-regulated-cell-death | Pyroptosis, necroptosis, ferroptosis",
+"PAT-rcc | Renal tumours (RCC, Wilms)",
+"PAT-rhabdomyosarcoma | Rhabdomyosarcoma",
+"PAT-rheumatic | Rheumatic heart disease",
+"PAT-scid | SCID and DiGeorge syndrome",
+"PAT-schwannoma | Schwannoma",
+"PAT-shock | Shock and septic shock",
+"PAT-sickle | Sickle cell disease and Hb variants",
+"PAT-soft-tissue | Soft tissue sarcomas",
+"PAT-t-nk-lymphoma | T-cell and NK/T-cell lymphomas",
+"PAT-trali | TRALI (transfusion lung injury)",
+"PAT-germ-cell | Testicular tumours",
+"PAT-thalassaemia | Thalassaemia",
+"PAT-tao | Thromboangiitis obliterans (Buerger)",
+"PAT-itp | Thrombocytopenia (ITP, HIT)",
+"PAT-thrombophilia | Thrombophilia and anticoagulants",
+"PAT-thrombosis | Thrombosis and pulmonary embolism",
+"PAT-tma | Thrombotic microangiopathy (TTP, HUS)",
+"PAT-thymoma | Thymoma",
+"PAT-thyroid-carcinoma-types | Thyroid carcinoma (types)",
+"PAT-thyroiditis | Thyroiditis and Graves disease",
+"PAT-transfusion-reactions | Transfusion reactions",
+"PAT-transplant | Transplant rejection",
+"PAT-tumour-markers | Tumour markers, IHC and PD-L1",
+"PAT-tumour-suppressors | Tumour suppressor genes (TP53, Rb)",
+"PAT-typhoid | Typhoid ileal perforation",
+"PAT-urothelial | Urothelial carcinoma (bladder)",
+"PAT-vascular-tumours | Vascular tumours (angiosarcoma, Kaposi)",
+"PAT-wallerian | Wallerian degeneration",
+"PAT-warthin | Warthin tumour",
+"PAT-was | Wiskott-Aldrich and hyper-IgE",
+"PAT-wound-healing | Wound healing and keloid",
+"PAT-vwd | von Willebrand disease (vWD)"
+]
+}

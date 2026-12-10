@@ -25,6 +25,9 @@ const CONCEPTS_PATH = path.join(NORMALISED_DIR, 'concepts.json');
 const QUESTIONS_PATH = path.join(NORMALISED_DIR, 'questions.jsonl');
 
 const PACKET_SIZE = 250;
+// Questions carrying one of these flags stay out of the review gate until the flag is cleared
+// (ChatGPT's own holds, and repeats of a question already in the bank).
+const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate']);
 const UPSERT_CHUNK = 1000;
 
 const ITEM_ID_RE = /^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/;
@@ -167,6 +170,11 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
   const questionsByConcept = new Map();
   for (const q of questions) {
     if (!selectedIds.has(q.conceptId)) continue;
+    const held = (q.flags ?? []).find((f) => HOLD_FLAGS.has(f));
+    if (held) {
+      skipped.push({id: q.id ?? '(missing)', reason: `question: held (${held})`});
+      continue;
+    }
     const problem = validQuestion(q);
     if (problem) {
       skipped.push({id: q.id ?? '(missing)', reason: `question: ${problem}`});
@@ -188,7 +196,7 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
   const packets = [];
   const noteEntries = new Map();
   for (const c of orderedConcepts) {
-    if (c.card === undefined || c.card === null || typeof c.card.core !== 'string' || typeof c.card.trap !== 'string') {
+    if (c.card === undefined || c.card === null || typeof c.card.core !== 'string' || !c.card.core.trim() || typeof c.card.trap !== 'string') {
       skipped.push({id: c.conceptId, reason: 'concept: card missing core or trap; note skipped'});
       continue;
     }

@@ -1,0 +1,6913 @@
+{
+"subject": "Biochemistry",
+"code": "BIO",
+"proposed": [
+{
+"concept": "Vesicular protein trafficking",
+"count": 11,
+"aliases": [
+"copii",
+"sec24d",
+"er export",
+"copi",
+"kkxx",
+"er retrieval"
+],
+"sampleTopics": [
+"SEC24D-dependent export of procollagen from the ER",
+"Dilysine retrieval signals on cytoplasmic membrane-protein tails",
+"ATP-dependent uncoating of already budded clathrin vesicles"
+]
+},
+{
+"concept": "Glycosaminoglycan synthesis",
+"count": 6,
+"aliases": [
+"gag synthesis",
+"proteoglycan synthesis",
+"heparan sulfate",
+"chondroitin sulfate",
+"linkage tetrasaccharide"
+],
+"sampleTopics": [
+"Shared proteoglycan linkage tetrasaccharide",
+"Dermatan sulfate uronic-acid stereochemistry",
+"CHST3-dependent chondroitin 6-O-sulfation"
+]
+},
+{
+"concept": "Prostaglandin synthesis (COX, PGH2)",
+"count": 6,
+"aliases": [
+"cox",
+"prostaglandin h2",
+"pgh synthase",
+"cyclooxygenase",
+"prostaglandin e2"
+],
+"sampleTopics": [
+"Two catalytic activities of prostaglandin H synthase",
+"Prostaglandin H₂ as a shared precursor for divergent tissue outputs",
+"Spontaneous hydrolysis of released prostacyclin"
+]
+},
+{
+"concept": "Phospholipid synthesis",
+"count": 5,
+"aliases": [
+"kennedy pathway",
+"cdp-choline",
+"phosphatidylcholine",
+"phosphatidylserine",
+"phosphatidylethanolamine",
+"decarboxylation"
+],
+"sampleTopics": [
+"Activation of phosphocholine in the Kennedy pathway",
+"Mitochondrial phosphatidylserine decarboxylation",
+"Molecular composition of dipalmitoyl phosphatidylcholine"
+]
+},
+{
+"concept": "HbA1c (glycated haemoglobin)",
+"count": 4,
+"aliases": [
+"hba1c",
+"a1c",
+"glycated hb",
+"glycohaemoglobin",
+"glycated hemoglobin",
+"boronate affinity"
+],
+"sampleTopics": [
+"Method-specific hemoglobin variant interference in HbA1c",
+"Stable early hemoglobin glycation chemistry",
+"Boronate affinity recognizes a chemical property shared by glycated sites"
+]
+},
+{
+"concept": "Gibbs free energy and coupling",
+"count": 4,
+"aliases": [
+"delta g",
+"free energy",
+"atp coupling",
+"equilibrium"
+],
+"sampleTopics": [
+"Free-energy coupling arithmetic",
+"Effect of a catalyst on equilibrium",
+"Mass action and direction of biochemical flux"
+]
+},
+{
+"concept": "Oncometabolites",
+"count": 4,
+"aliases": [
+"2-hg",
+"idh mutation",
+"oncometabolite",
+"fumarate"
+],
+"sampleTopics": [
+"Neomorphic IDH activity and oncometabolites",
+"Succinate-mediated pseudohypoxia",
+"Fumarate-driven cysteine succination"
+]
+},
+{
+"concept": "Xenobiotic and detox pathways",
+"count": 4,
+"aliases": [
+"glyoxalase",
+"methylglyoxal",
+"d-lactate",
+"gst",
+"glutathione transferase",
+"phase ii conjugation"
+],
+"sampleTopics": [
+"Glutathione recycling in the glyoxalase pathway",
+"Glutathione conjugation of an endogenous lipid aldehyde",
+"Human arylamine N-acetylation"
+]
+},
+{
+"concept": "Protein glycosylation and GPI",
+"count": 4,
+"aliases": [
+"gpi anchor",
+"gpi transamidase",
+"piga",
+"dolichol phosphate",
+"n-linked glycosylation",
+"dolichol"
+],
+"sampleTopics": [
+"C-terminal replacement during GPI anchoring",
+"Dolichol phosphorylation before lipid-linked glycan assembly",
+"Organelle delivery of activated fucose"
+]
+},
+{
+"concept": "Eicosanoids and resolvins",
+"count": 4,
+"aliases": [
+"lipoxins",
+"15-hete",
+"transcellular synthesis",
+"resolvins",
+"epa",
+"dha"
+],
+"sampleTopics": [
+"A diffusible intermediate in transcellular lipoxin formation",
+"Separate carbon precursors for E- and D-series resolvins",
+"Enzyme acetylation can redirect, not simply abolish, oxygenation"
+]
+},
+{
+"concept": "Primary hyperoxaluria",
+"count": 3,
+"aliases": [
+"hyperoxaluria",
+"agxt",
+"oxalate stones",
+"grhpr",
+"hyperoxaluria type 2",
+"l-glycerate"
+],
+"sampleTopics": [
+"Hepatic glyoxylate detoxification",
+"Primary hyperoxaluria type 2 and L-glycerate",
+"HOGA1 splits a five-carbon precursor into three- and two-carbon products"
+]
+},
+{
+"concept": "Chromatography principles",
+"count": 3,
+"aliases": [
+"chromatography",
+"reversed-phase",
+"ion exchange",
+"affinity chromatography"
+],
+"sampleTopics": [
+"Reversed-phase chromatography retention",
+"Protein ion-exchange retention",
+"Ligand-specific affinity purification"
+]
+},
+{
+"concept": "Acetylcholine synthesis and hydrolysis",
+"count": 3,
+"aliases": [
+"acetylcholine",
+"acetylcholinesterase",
+"choline acetyltransferase",
+"vesicular transporter"
+],
+"sampleTopics": [
+"Termination of acetylcholine signaling by hydrolysis",
+"Cytosolic acetylcholine synthesis",
+"Vesicular acetylcholine transporter energetics"
+]
+},
+{
+"concept": "Sphingolipid metabolism",
+"count": 3,
+"aliases": [
+"sphingosine",
+"sphingosine kinase",
+"s1p",
+"ceramide",
+"s1p lyase",
+"sphingosine 1-phosphate"
+],
+"sampleTopics": [
+"Generation of sphingosine 1-phosphate",
+"Irreversible sphingosine 1-phosphate breakdown",
+"Commitment to a sphingoid backbone by de novo condensation"
+]
+},
+{
+"concept": "ABO blood group antigens",
+"count": 3,
+"aliases": [
+"abo",
+"a antigen",
+"b antigen",
+"blood group"
+],
+"sampleTopics": [
+"Terminal glycan identities of A and B antigens",
+"H antigen and ABO precursor dependence",
+"Secretor glycans versus red-cell ABO expression"
+]
+},
+{
+"concept": "Antigen presentation (MHC)",
+"count": 3,
+"aliases": [
+"mhc class i",
+"beta 2 microglobulin",
+"b2m",
+"mhc class ii",
+"hla-dm",
+"clip"
+],
+"sampleTopics": [
+"Noncovalent structural assembly of MHC class I",
+"MHC class II placeholder exchange",
+"Presentation of endogenous lipids rather than peptides"
+]
+},
+{
+"concept": "Antioxidant enzymes",
+"count": 3,
+"aliases": [
+"sod1",
+"ccs",
+"copper chaperone",
+"sod2",
+"mn-sod",
+"superoxide dismutase"
+],
+"sampleTopics": [
+"Copper transfer into cytosolic Cu/Zn superoxide dismutase",
+"Mitochondrial matrix superoxide dismutase metal choice",
+"Regeneration of oxidized peroxiredoxin"
+]
+},
+{
+"concept": "Triacylglycerol synthesis",
+"count": 3,
+"aliases": [
+"dgat",
+"tag synthesis",
+"diacylglycerol",
+"mgat",
+"monoacylglycerol",
+"enterocyte tag"
+],
+"sampleTopics": [
+"Third acyl transfer in triacylglycerol synthesis",
+"Direct reuse of a digestive monoacylglycerol backbone",
+"Generating diacylglycerol from phosphatidate"
+]
+},
+{
+"concept": "Mitochondrial fusion and fission",
+"count": 3,
+"aliases": [
+"drp1",
+"opa1",
+"mitofusin",
+"mitochondrial dynamics",
+"mitochondrial fission"
+],
+"sampleTopics": [
+"Dynamin-related GTPase and completion of outer-membrane fission",
+"Separating outer and inner membrane fusion in mitochondria",
+"Stress-induced proteolysis of long OPA1 isoforms"
+]
+},
+{
+"concept": "Bilirubin measurement (interference)",
+"count": 3,
+"aliases": [
+"bilirubin interference",
+"icteric specimen",
+"diazo bilirubin",
+"bilirubin effect",
+"icterus"
+],
+"sampleTopics": [
+"Bilirubin effects on a peroxidase-derived color reporter",
+"Room light and the bilirubin concentration reported from serum",
+"Why a total diazo bilirubin reaction uses an accelerator"
+]
+},
+{
+"concept": "Leukotriene synthesis (5-LO, LTA4)",
+"count": 3,
+"aliases": [
+"leukotriene",
+"ltb4",
+"ltc4",
+"5-lipoxygenase",
+"flap"
+],
+"sampleTopics": [
+"FLAP support of 5-lipoxygenase activity at membranes",
+"Two distinct chemical fates of the leukotriene A₄ epoxide",
+"Ordered extracellular peptide trimming of a cysteinyl leukotriene"
+]
+},
+{
+"concept": "Endocannabinoid metabolism",
+"count": 3,
+"aliases": [
+"endocannabinoid",
+"2-ag",
+"anandamide",
+"faah",
+"magl",
+"dag lipase"
+],
+"sampleTopics": [
+"Anandamide hydrolysis distinguishes an amide from a glycerol ester",
+"MAGL connects endocannabinoid breakdown to an arachidonate pool",
+"sn-1 cleavage generates 2-arachidonoylglycerol from diacylglycerol"
+]
+},
+{
+"concept": "Histidine metabolism",
+"count": 3,
+"aliases": [
+"carnosine",
+"histidase",
+"urocanate",
+"histidinemia",
+"beta-alanine",
+"muscle dipeptide"
+],
+"sampleTopics": [
+"Histidine ammonia-lyase versus amino-group transfer",
+"Carnosine synthase uses β-alanine rather than α-alanine",
+"Serum carnosinase clears a dipeptide without changing muscle synthesis"
+]
+},
+{
+"concept": "Proline metabolism",
+"count": 3,
+"aliases": [
+"proline dehydrogenase",
+"ubiquinone",
+"proline oxidation",
+"hyperprolinemia",
+"p5c dehydrogenase",
+"proline catabolism"
+],
+"sampleTopics": [
+"Proline oxidation can feed a respiratory carrier downstream of complex I",
+"Type II hyperprolinemia affects oxidation beyond pyrroline-5-carboxylate",
+"P5C synthase links formation of proline and ornithine from glutamate"
+]
+},
+{
+"concept": "Cancer genomics and LOH",
+"count": 3,
+"aliases": [
+"vaf",
+"copy-neutral loh",
+"snp array",
+"uniparental disomy",
+"variant allele fraction",
+"tumor purity"
+],
+"sampleTopics": [
+"Copy-neutral loss of heterozygosity on SNP-array data",
+"Bulk variant fraction depends on tumor purity even at fixed clonality",
+"At low allele fraction, no observed read does not establish absence"
+]
+},
+{
+"concept": "N-acetylaspartate (NAA) metabolism",
+"count": 3,
+"aliases": [
+"naa",
+"naag",
+"canavan disease",
+"aspartoacylase",
+"nat8l"
+],
+"sampleTopics": [
+"N-acetylaspartate synthesis uses an acetyl donor distinct from aspartate",
+"Aspartoacylase releases an acetyl-derived small acid in NAA catabolism",
+"NAAG cleavage releases glutamate while preserving N-acetylaspartate"
+]
+},
+{
+"concept": "Hexosamine pathway (GFAT, UDP-GlcNAc)",
+"count": 3,
+"aliases": [
+"hexosamine pathway",
+"gfat",
+"glucosamine 6-phosphate",
+"udp-glcnac",
+"o-glcnac"
+],
+"sampleTopics": [
+"Hexosamine entry transfers glutamine nitrogen to a glycolytic sugar",
+"PGM3 supplies the correct phosphate position for UDP-GlcNAc synthesis",
+"GlcNAc salvage can bypass the requirement for new hexosamine nitrogen"
+]
+},
+{
+"concept": "Sickle cell disease (HbS)",
+"count": 2,
+"aliases": [
+"hbs",
+"sickle cell",
+"sickle hemoglobin",
+"hemoglobin s",
+"sickle cell anaemia",
+"sickle solubility"
+],
+"sampleTopics": [
+"Sickle hemoglobin polymer chemistry",
+"Sickle solubility test and low variant fraction"
+]
+},
+{
+"concept": "Osmolal gap",
+"count": 2,
+"aliases": [
+"osmolar gap",
+"osmolality gap",
+"calculated osmolality",
+"serum osmolality",
+"osmol gap",
+"osmolal gap"
+],
+"sampleTopics": [
+"Osmolal gap calculation",
+"Urinary osmolal gap as an illustrative ammonium estimate"
+]
+},
+{
+"concept": "Mitochondrial protein import",
+"count": 2,
+"aliases": [
+"presequence",
+"mitochondrial import",
+"tim23",
+"membrane potential",
+"tom complex",
+"hsp60"
+],
+"sampleTopics": [
+"Mitochondrial matrix import energetics",
+"ATP-driven folding in the mitochondrial matrix"
+]
+},
+{
+"concept": "Alpha-1 antitrypsin deficiency",
+"count": 2,
+"aliases": [
+"alpha-1 antitrypsin",
+"serpina1",
+"aat",
+"z allele",
+"pi zz",
+"a1at"
+],
+"sampleTopics": [
+"SERPINA1 folding and organ-specific effects",
+"Acute-phase effects on α1-antitrypsin concentration"
+]
+},
+{
+"concept": "Unfolded protein response (UPR)",
+"count": 2,
+"aliases": [
+"upr",
+"ire1",
+"xbp1",
+"perk",
+"atf6"
+],
+"sampleTopics": [
+"IRE1 signaling and XBP1 RNA processing",
+"PERK and stress-dependent translation attenuation"
+]
+},
+{
+"concept": "NADH shuttles (MAS and G3P)",
+"count": 2,
+"aliases": [
+"malate-aspartate shuttle",
+"malate aspartate",
+"glycerophosphate shuttle",
+"g3p shuttle",
+"nadh shuttle"
+],
+"sampleTopics": [
+"Malate–aspartate shuttle redox transport",
+"Glycerol phosphate shuttle and ubiquinone entry"
+]
+},
+{
+"concept": "Fructosamine (glycated serum protein)",
+"count": 2,
+"aliases": [
+"fructosamine",
+"glycated albumin",
+"serum glycation",
+"glycated protein"
+],
+"sampleTopics": [
+"Serum protein glycation and analytical interpretation",
+"Glycated albumin fraction and protein residence time"
+]
+},
+{
+"concept": "Alkaline phosphatase (ALP) sources",
+"count": 2,
+"aliases": [
+"alp",
+"alkaline phosphatase",
+"ggt",
+"alp isoenzymes",
+"placental alp",
+"heat stable alp"
+],
+"sampleTopics": [
+"ALP and GGT as paired tissue-origin markers",
+"ALP isoenzyme heat stability"
+]
+},
+{
+"concept": "Serum protein electrophoresis (SPEP)",
+"count": 2,
+"aliases": [
+"spep",
+"electrophoresis",
+"fibrinogen band",
+"m protein"
+],
+"sampleTopics": [
+"Specimen fibrinogen and pseudo-monoclonal electrophoretic bands",
+"Serum protein electrophoresis in heavy protein loss"
+]
+},
+{
+"concept": "Blood urea nitrogen (BUN)",
+"count": 2,
+"aliases": [
+"bun",
+"urea",
+"prerenal azotaemia",
+"bun creatinine ratio",
+"blood urea",
+"urea nitrogen"
+],
+"sampleTopics": [
+"Urea reabsorption and kidney perfusion",
+"Mass of urea versus mass of its nitrogen"
+]
+},
+{
+"concept": "Limits of blank, detection, quantitation",
+"count": 2,
+"aliases": [
+"lob",
+"lod",
+"loq",
+"detection limit"
+],
+"sampleTopics": [
+"Detection versus reliable quantitation",
+"Blank response and threshold selection"
+]
+},
+{
+"concept": "Method comparison and bias",
+"count": 2,
+"aliases": [
+"method comparison",
+"mean bias",
+"bland altman",
+"correlation"
+],
+"sampleTopics": [
+"Mean bias in a paired method comparison",
+"Correlation versus agreement across assays"
+]
+},
+{
+"concept": "GABA synthesis and shunt",
+"count": 2,
+"aliases": [
+"gaba",
+"glutamate decarboxylase",
+"gaba shunt",
+"gad"
+],
+"sampleTopics": [
+"Glutamate decarboxylation to an inhibitory transmitter",
+"GABA shunt re-entry into the citric acid cycle"
+]
+},
+{
+"concept": "NAD+ metabolism",
+"count": 2,
+"aliases": [
+"nad+",
+"nicotinamide",
+"nmn",
+"parp"
+],
+"sampleTopics": [
+"Nicotinamide salvage to NAD⁺",
+"NAD⁺ consumption during poly(ADP-ribosyl)ation"
+]
+},
+{
+"concept": "Tyrosinaemia (types I and II)",
+"count": 2,
+"aliases": [
+"tyrosinaemia",
+"fah",
+"succinylacetone",
+"tat deficiency"
+],
+"sampleTopics": [
+"Succinylacetone-linked secondary heme disturbance",
+"Tyrosine utilization upstream of the homogentisate route"
+]
+},
+{
+"concept": "Glucagon-like peptide-1 (GLP-1)",
+"count": 2,
+"aliases": [
+"glp-1",
+"proglucagon",
+"dpp-4",
+"incretin"
+],
+"sampleTopics": [
+"N-terminal loss from circulating GLP-1",
+"Tissue-specific conversion of proglucagon"
+]
+},
+{
+"concept": "Manganese metabolism",
+"count": 2,
+"aliases": [
+"slc39a8",
+"manganese transport",
+"glycosylation",
+"slc39a14",
+"slc30a10",
+"manganese excretion"
+],
+"sampleTopics": [
+"Metal-dependent terminal glycan assembly",
+"Directional manganese transport before biliary excretion"
+]
+},
+{
+"concept": "mRNA decay (decapping, CCR4-NOT)",
+"count": 2,
+"aliases": [
+"mrna decay",
+"decapping",
+"dcp2",
+"deadenylation",
+"ccr4-not"
+],
+"sampleTopics": [
+"Cap removal licenses 5′-end mRNA degradation",
+"Deadenylation of a mature mRNA without change in transcription"
+]
+},
+{
+"concept": "Peptide mass spectrometry (y ions)",
+"count": 2,
+"aliases": [
+"ms/ms",
+"y ions",
+"mass spec",
+"peptide mapping",
+"ptm localisation"
+],
+"sampleTopics": [
+"Localizing a peptide modification with carboxyl-terminal fragments",
+"Near-isobaric phosphate and sulfate modifications"
+]
+},
+{
+"concept": "Aggrecan (cartilage proteoglycan)",
+"count": 2,
+"aliases": [
+"aggrecan",
+"cartilage proteoglycan",
+"hyaluronan binding",
+"aggrecan fragment",
+"proteoglycan"
+],
+"sampleTopics": [
+"Aggrecan aggregation: retaining the anchor while losing the brush",
+"Neoepitope specificity in a cartilage turnover assay"
+]
+},
+{
+"concept": "Basement membrane (laminin, nidogen)",
+"count": 2,
+"aliases": [
+"laminin",
+"nidogen",
+"basement membrane",
+"type iv collagen",
+"bm proteins"
+],
+"sampleTopics": [
+"Nidogen-mediated basement membrane connections",
+"Ternary nodes in laminin network assembly"
+]
+},
+{
+"concept": "Mitochondrial calcium uniporter (MCU)",
+"count": 2,
+"aliases": [
+"mcu",
+"uniporter",
+"mitochondrial calcium",
+"calcium uptake",
+"mcu complex"
+],
+"sampleTopics": [
+"Mitochondrial calcium uptake through an inner-membrane pore",
+"MICU1 and calcium-threshold control of the mitochondrial uniporter"
+]
+},
+{
+"concept": "Glucose meter interference",
+"count": 2,
+"aliases": [
+"glucose strip",
+"glucose meter",
+"glucose interference",
+"gdh-pqq",
+"mediator"
+],
+"sampleTopics": [
+"Oxygen competition in a mediator-based glucose electrode",
+"Cross-substrate signal in a maltose-sensitive glucose dehydrogenase meter"
+]
+},
+{
+"concept": "NT-proBNP and BNP assays",
+"count": 2,
+"aliases": [
+"nt-probnp",
+"bnp",
+"probnp",
+"natriuretic peptide",
+"bnp assay"
+],
+"sampleTopics": [
+"NT-proBNP O-glycans mask selected antibody epitopes",
+"BNP immunoreactivity when the parent precursor cross-reacts"
+]
+},
+{
+"concept": "Serum tryptase (TPSAB1)",
+"count": 2,
+"aliases": [
+"tryptase",
+"tpsab1",
+"alpha-tryptase",
+"hereditary alpha-tryptase",
+"mast cell tryptase"
+],
+"sampleTopics": [
+"TPSAB1 copy number and persistently high basal tryptase",
+"Mature tryptase versus the secreted precursor pool"
+]
+},
+{
+"concept": "ER protein targeting",
+"count": 2,
+"aliases": [
+"trc40",
+"tail-anchored protein",
+"er insertion",
+"membrane topology",
+"type i membrane",
+"protease protection"
+],
+"sampleTopics": [
+"Posttranslational insertion of a tail-anchored membrane protein",
+"Type I membrane topology from a protected fragment"
+]
+},
+{
+"concept": "Creatine synthesis",
+"count": 2,
+"aliases": [
+"agat",
+"guanidinoacetate",
+"creatine biosynthesis",
+"slc6a8",
+"creatine transporter",
+"cerebral creatine"
+],
+"sampleTopics": [
+"Guanidinoacetate synthesis is an amidino transfer reaction",
+"Creatine transporter deficiency despite creatine availability"
+]
+},
+{
+"concept": "Tetrahydrobiopterin (BH4) synthesis",
+"count": 2,
+"aliases": [
+"bh4",
+"gtp cyclohydrolase",
+"gch1",
+"de novo bh4",
+"biopterin"
+],
+"sampleTopics": [
+"GTP cyclohydrolase I initiates de novo tetrahydrobiopterin synthesis",
+"Dihydropteridine reductase restores BH₄ after a hydroxylase cycle"
+]
+},
+{
+"concept": "Dopamine metabolism (MAO, COMT)",
+"count": 2,
+"aliases": [
+"dopamine catabolism",
+"dopal",
+"dopac",
+"comt",
+"aldehyde dehydrogenase"
+],
+"sampleTopics": [
+"Dopamine-derived aldehyde oxidation to DOPAC",
+"O-methylation of a dopamine acid preserves its carboxyl group"
+]
+},
+{
+"concept": "Mannose metabolism (MPI, PMM2)",
+"count": 2,
+"aliases": [
+"mpi",
+"pmm2",
+"mannose 6-phosphate",
+"cdg",
+"glycosylation precursor"
+],
+"sampleTopics": [
+"Mannose phosphate isomerase draws a glycosylation precursor from glycolysis",
+"PMM2 relocates a phosphate to prepare a GDP-mannose precursor"
+]
+},
+{
+"concept": "Sialic acid synthesis (GNE)",
+"count": 2,
+"aliases": [
+"sialuria",
+"gne",
+"cmp-sialic acid",
+"sialic acid",
+"udp-glcnac epimerase"
+],
+"sampleTopics": [
+"Sialuria reflects loss of feedback inhibition by CMP-sialic acid",
+"Nuclear CMP-sialic acid activation precedes Golgi sialylation"
+]
+},
+{
+"concept": "Glycosphingolipid synthesis",
+"count": 2,
+"aliases": [
+"glucosylceramide",
+"ugcg",
+"gm3 synthase",
+"ganglioside",
+"ceramide glucosylation"
+],
+"sampleTopics": [
+"Glucosylceramide formation is glycosylation of ceramide, not acyl transfer",
+"GM3 synthase turns a neutral glycosphingolipid into a ganglioside"
+]
+},
+{
+"concept": "Urine dipstick (blood, protein)",
+"count": 2,
+"aliases": [
+"urine dipstick",
+"dipstick",
+"haemoglobinuria",
+"myoglobinuria",
+"reagent strip"
+],
+"sampleTopics": [
+"Urine blood reagent registers heme-dependent reporter activity",
+"Routine urine protein-pad response depends on the protein species"
+]
+},
+{
+"concept": "Cystatin C",
+"count": 2,
+"aliases": [
+"cystatin c",
+"cysc",
+"gfr marker",
+"egfr",
+"glucocorticoid effect"
+],
+"sampleTopics": [
+"Serum cystatin C may change independently of measured filtration",
+"Urinary cystatin C can reflect failed proximal processing"
+]
+},
+{
+"concept": "Fatty acid synthase (FAS)",
+"count": 2,
+"aliases": [
+"fas",
+"fatty acid synthase",
+"nadph",
+"palmitate",
+"acyl carrier protein"
+],
+"sampleTopics": [
+"Two reduction reactions complete each fatty acid synthase elongation cycle",
+"Fatty acid synthase thioesterase terminates a chain by release from ACP"
+]
+},
+{
+"concept": "ACE and ACE2 (angiotensin peptides)",
+"count": 2,
+"aliases": [
+"ace",
+"ace2",
+"angiotensin-(1-7)",
+"angiotensin i to ii",
+"ang 1-7"
+],
+"sampleTopics": [
+"ACE and ACE2 remove different numbers of amino acids from angiotensin peptides",
+"ACE can also degrade bradykinin independently of angiotensinogen processing"
+]
+},
+{
+"concept": "Nonsense-mediated decay (NMD)",
+"count": 1,
+"aliases": [
+"nmd",
+"premature stop codon",
+"exon junction complex",
+"ptc"
+],
+"sampleTopics": [
+"Nonsense-mediated mRNA decay"
+]
+},
+{
+"concept": "Hook effect (prozone)",
+"count": 1,
+"aliases": [
+"hook effect",
+"prozone",
+"high-dose hook",
+"sandwich immunoassay"
+],
+"sampleTopics": [
+"Sandwich immunoassay interference"
+]
+},
+{
+"concept": "Pseudohyponatraemia (lipaemia)",
+"count": 1,
+"aliases": [
+"pseudohyponatremia",
+"lipemia",
+"indirect ise",
+"factitious hyponatraemia"
+],
+"sampleTopics": [
+"Electrolyte measurement in lipemic samples"
+]
+},
+{
+"concept": "HbA1c and red cell lifespan",
+"count": 1,
+"aliases": [
+"hba1c",
+"glycated haemoglobin",
+"a1c",
+"haemolytic anaemia"
+],
+"sampleTopics": [
+"Biological limitations of HbA1c"
+]
+},
+{
+"concept": "Glutaric aciduria type I",
+"count": 1,
+"aliases": [
+"gaa-1",
+"gcdh",
+"glutaryl-coa dehydrogenas",
+"c5dc",
+"macrocephaly"
+],
+"sampleTopics": [
+"Lysine and tryptophan catabolism"
+]
+},
+{
+"concept": "Wilson disease (ATP7B)",
+"count": 1,
+"aliases": [
+"wilson disease",
+"atp7b",
+"hepatolenticular",
+"ceruloplasmin",
+"copper excretion"
+],
+"sampleTopics": [
+"Hepatic copper trafficking"
+]
+},
+{
+"concept": "Henderson-Hasselbalch equation",
+"count": 1,
+"aliases": [
+"henderson hasselbalch",
+"hh equation",
+"pka",
+"buffer equation"
+],
+"sampleTopics": [
+"Buffer equilibria"
+]
+},
+{
+"concept": "Isoelectric focusing",
+"count": 1,
+"aliases": [
+"isoelectric focusing",
+"ief",
+"isoelectric point",
+"pi"
+],
+"sampleTopics": [
+"Protein charge and isoelectric focusing"
+]
+},
+{
+"concept": "Disulfide bonds",
+"count": 1,
+"aliases": [
+"disulfide bond",
+"disulphide",
+"interchain disulfide",
+"reducing sds-page"
+],
+"sampleTopics": [
+"Protein subunit linkages"
+]
+},
+{
+"concept": "Size-exclusion chromatography",
+"count": 1,
+"aliases": [
+"sec",
+"gel filtration",
+"molecular sieve",
+"gel permeation"
+],
+"sampleTopics": [
+"Hydrodynamic size separation"
+]
+},
+{
+"concept": "Beer-Lambert law",
+"count": 1,
+"aliases": [
+"beer-lambert",
+"absorbance",
+"molar absorptivity",
+"spectrophotometry"
+],
+"sampleTopics": [
+"Spectrophotometric quantitation"
+]
+},
+{
+"concept": "ATP citrate lyase (ACLY)",
+"count": 1,
+"aliases": [
+"acly",
+"atp citrate lyase",
+"citrate lyase",
+"cytosolic acetyl-coa",
+"citrate export"
+],
+"sampleTopics": [
+"Citrate export and cytosolic acetyl-CoA"
+]
+},
+{
+"concept": "Omega oxidation of fatty acids",
+"count": 1,
+"aliases": [
+"omega oxidation",
+"omega-oxidation",
+"dicarboxylic aciduria",
+"microsomal oxidation",
+"cyp4a"
+],
+"sampleTopics": [
+"Microsomal omega oxidation"
+]
+},
+{
+"concept": "Glucogenic vs ketogenic amino acids",
+"count": 1,
+"aliases": [
+"ketogenic amino acid",
+"glucogenic amino acid",
+"glucogenic vs ketogenic",
+"ketogenic",
+"glucogenic"
+],
+"sampleTopics": [
+"Glucogenic versus ketogenic amino acids"
+]
+},
+{
+"concept": "PCSK9 and LDL receptor (LDLR)",
+"count": 1,
+"aliases": [
+"pcsk9",
+"ldl receptor",
+"ldlr",
+"ldl receptor recycling",
+"hypercholesterolemia"
+],
+"sampleTopics": [
+"Hepatic LDL receptor recycling"
+]
+},
+{
+"concept": "Ribonucleotide reductase (RNR)",
+"count": 1,
+"aliases": [
+"rnr",
+"ribonucleotide reductase",
+"dntp synthesis",
+"deoxyribonucleotide",
+"hydroxyurea"
+],
+"sampleTopics": [
+"Deoxyribonucleotide pool formation"
+]
+},
+{
+"concept": "Thymidylate synthase (TS)",
+"count": 1,
+"aliases": [
+"thymidylate synthase",
+"dump to dtmp",
+"dtmp synthesis",
+"5-fu target",
+"methylene thf"
+],
+"sampleTopics": [
+"Folate chemistry in de novo thymidylate synthesis"
+]
+},
+{
+"concept": "Methaemoglobin (MetHb)",
+"count": 1,
+"aliases": [
+"methemoglobin",
+"methb",
+"cytochrome b5",
+"b5 reductase",
+"ferric heme"
+],
+"sampleTopics": [
+"Hemoglobin redox maintenance"
+]
+},
+{
+"concept": "Haptoglobin",
+"count": 1,
+"aliases": [
+"haptoglobin",
+"free hemoglobin",
+"intravascular hemolysis",
+"hp protein",
+"hemoglobin binding"
+],
+"sampleTopics": [
+"Haptoglobin consumption in intravascular hemolysis"
+]
+},
+{
+"concept": "Biotin assay interference",
+"count": 1,
+"aliases": [
+"biotin interference",
+"streptavidin biotin",
+"biotin immunoassay",
+"false tsh",
+"false free t4"
+],
+"sampleTopics": [
+"Biotin interference across assay formats"
+]
+},
+{
+"concept": "Heterophile antibody interference",
+"count": 1,
+"aliases": [
+"heterophile antibody",
+"hama",
+"false high hormone",
+"heterophile ab",
+"immunoassay artefact"
+],
+"sampleTopics": [
+"Heterophile antibody signal generation"
+]
+},
+{
+"concept": "Pseudohyperkalaemia (haemolysis)",
+"count": 1,
+"aliases": [
+"pseudohyperkalemia",
+"haemolysed sample",
+"hemolyzed potassium",
+"false high potassium",
+"spurious potassium"
+],
+"sampleTopics": [
+"Specimen hemolysis and potassium"
+]
+},
+{
+"concept": "Preanalytical glucose loss",
+"count": 1,
+"aliases": [
+"glucose glycolysis",
+"delayed glucose",
+"fluoride tube",
+"sample glycolysis",
+"low glucose sample"
+],
+"sampleTopics": [
+"Preanalytical plasma glucose loss"
+]
+},
+{
+"concept": "Macroenzyme (macro-AST)",
+"count": 1,
+"aliases": [
+"macroenzyme",
+"macro-ast",
+"igg complex",
+"enzyme immunoglobulin",
+"persistent ast"
+],
+"sampleTopics": [
+"Macroenzyme retention"
+]
+},
+{
+"concept": "Monoclonal vs polyclonal gammopathy",
+"count": 1,
+"aliases": [
+"mgus",
+"monoclonal gammopathy",
+"m-spike",
+"paraprotein",
+"polyclonal gammopathy"
+],
+"sampleTopics": [
+"Serum protein electrophoresis patterns"
+]
+},
+{
+"concept": "Serum free light chains",
+"count": 1,
+"aliases": [
+"free light chains",
+"sflc",
+"kappa lambda ratio",
+"kappa-lambda",
+"bence jones"
+],
+"sampleTopics": [
+"Renal dependence of serum free light-chain concentrations"
+]
+},
+{
+"concept": "Creatinine assay interference (Jaffe)",
+"count": 1,
+"aliases": [
+"jaffe reaction",
+"jaffe method",
+"alkaline picrate",
+"creatinine interference",
+"ketone creatinine"
+],
+"sampleTopics": [
+"Ketones and creatinine assay specificity"
+]
+},
+{
+"concept": "Anion gap and albumin correction",
+"count": 1,
+"aliases": [
+"anion gap",
+"ag",
+"albumin corrected gap",
+"gap acidosis",
+"unmeasured anions"
+],
+"sampleTopics": [
+"Anion gap and albumin correction"
+]
+},
+{
+"concept": "Normal anion gap acidosis (NAGMA)",
+"count": 1,
+"aliases": [
+"nagma",
+"hyperchloremic acidosis",
+"non-gap acidosis",
+"diarrhoeal acidosis",
+"chloride rise"
+],
+"sampleTopics": [
+"Bicarbonate loss and chloride balance"
+]
+},
+{
+"concept": "Creatinine clearance and GFR",
+"count": 1,
+"aliases": [
+"creatinine clearance",
+"ccr",
+"gfr estimation",
+"inulin clearance",
+"tubular secretion"
+],
+"sampleTopics": [
+"Creatinine clearance and tubular secretion"
+]
+},
+{
+"concept": "Albumin-to-creatinine ratio (ACR)",
+"count": 1,
+"aliases": [
+"uacr",
+"acr",
+"microalbuminuria",
+"albuminuria",
+"urine albumin"
+],
+"sampleTopics": [
+"Urinary albumin-to-creatinine ratio"
+]
+},
+{
+"concept": "Nucleotide excision repair (NER)",
+"count": 1,
+"aliases": [
+"nucleotide excision",
+"uv dimer repair",
+"pyrimidine dimer",
+"bulky dna lesion",
+"cpd repair"
+],
+"sampleTopics": [
+"Repair of bulky helix-distorting lesions"
+]
+},
+{
+"concept": "N-linked glycosylation",
+"count": 1,
+"aliases": [
+"n-linked glycosylation",
+"n-glycosylation",
+"asparagine glycosylation",
+"dolichol",
+"o-linked glycosylation"
+],
+"sampleTopics": [
+"N-linked versus O-linked glycosylation"
+]
+},
+{
+"concept": "Intrinsic apoptosis (apoptosome)",
+"count": 1,
+"aliases": [
+"apoptosome",
+"apaf-1",
+"caspase-9",
+"cytochrome c apoptosis",
+"intrinsic apoptosis"
+],
+"sampleTopics": [
+"Intrinsic apoptosis and apoptosome formation"
+]
+},
+{
+"concept": "GPCR desensitization (arrestin)",
+"count": 1,
+"aliases": [
+"beta-arrestin",
+"arrestin",
+"gpcr desensitization",
+"beta2 desensitization",
+"receptor desensitization"
+],
+"sampleTopics": [
+"GPCR desensitization during sustained stimulation"
+]
+},
+{
+"concept": "Nuclear receptors (steroid hormones)",
+"count": 1,
+"aliases": [
+"nuclear receptor",
+"steroid receptor",
+"hormone response element",
+"intracellular receptor",
+"hre"
+],
+"sampleTopics": [
+"Steroid receptor transcriptional signaling"
+]
+},
+{
+"concept": "KDEL retrieval signal",
+"count": 1,
+"aliases": [
+"kdel",
+"kdel receptor",
+"er retention signal",
+"golgi retrieval",
+"er retrieval"
+],
+"sampleTopics": [
+"Endoplasmic reticulum retrieval signal"
+]
+},
+{
+"concept": "Signal recognition particle (SRP)",
+"count": 1,
+"aliases": [
+"srp",
+"signal peptide",
+"cotranslational targeting",
+"er targeting",
+"signal sequence"
+],
+"sampleTopics": [
+"Cotranslational protein targeting"
+]
+},
+{
+"concept": "Ras activation and Sos (GEF)",
+"count": 1,
+"aliases": [
+"ras",
+"sos",
+"gtp exchange",
+"gef",
+"ras gtpase"
+],
+"sampleTopics": [
+"Ras nucleotide-switch activation"
+]
+},
+{
+"concept": "JAK-STAT signalling",
+"count": 1,
+"aliases": [
+"jak",
+"jak kinase",
+"stat",
+"jak-stat",
+"cytokine receptor"
+],
+"sampleTopics": [
+"Cytokine receptor signaling without intrinsic kinase"
+]
+},
+{
+"concept": "Pyruvate kinase regulation",
+"count": 1,
+"aliases": [
+"pyruvate kinase",
+"pk-l",
+"pk regulation",
+"glucagon pyruvate kinase",
+"liver pyruvate kinase"
+],
+"sampleTopics": [
+"Hepatic pyruvate kinase regulation in fasting"
+]
+},
+{
+"concept": "IP3 and DAG second messengers",
+"count": 1,
+"aliases": [
+"ip3",
+"diacylglycerol",
+"dag",
+"phospholipase c",
+"plc"
+],
+"sampleTopics": [
+"Phospholipase C second-messenger partitioning"
+]
+},
+{
+"concept": "Nitric oxide and cGMP",
+"count": 1,
+"aliases": [
+"nitric oxide",
+"cgmp",
+"guanylyl cyclase",
+"sgc",
+"no signalling"
+],
+"sampleTopics": [
+"Nitric oxide reception in smooth muscle"
+]
+},
+{
+"concept": "TGF-beta and Smad signalling",
+"count": 1,
+"aliases": [
+"tgf-beta",
+"tgf-b",
+"smad",
+"smad2",
+"smad4"
+],
+"sampleTopics": [
+"Canonical TGF-β signal relay"
+]
+},
+{
+"concept": "HIF-alpha and VHL degradation",
+"count": 1,
+"aliases": [
+"hif",
+"hif-1 alpha",
+"vhl",
+"oxygen sensing",
+"hypoxia-inducible factor"
+],
+"sampleTopics": [
+"Oxygen sensing by HIF hydroxylation"
+]
+},
+{
+"concept": "SGLT2 and renal glucose transport",
+"count": 1,
+"aliases": [
+"sglt2",
+"sglt",
+"sodium glucose",
+"na-k atpase",
+"renal glucose"
+],
+"sampleTopics": [
+"Energy coupling in renal glucose reabsorption"
+]
+},
+{
+"concept": "Thyroid hormone synthesis (T4)",
+"count": 1,
+"aliases": [
+"t4 synthesis",
+"thyroglobulin",
+"thyroid peroxidase",
+"tpo",
+"iodotyrosine"
+],
+"sampleTopics": [
+"Iodotyrosine coupling in thyroglobulin"
+]
+},
+{
+"concept": "5-alpha reductase and DHT",
+"count": 1,
+"aliases": [
+"5-alpha reductase",
+"dht",
+"dihydrotestosterone",
+"srd5a2",
+"5ar"
+],
+"sampleTopics": [
+"Testosterone reduction and androgen potency"
+]
+},
+{
+"concept": "Aromatase (CYP19A1)",
+"count": 1,
+"aliases": [
+"aromatase",
+"cyp19a1",
+"cyp19",
+"estrogen synthesis",
+"placental aromatase"
+],
+"sampleTopics": [
+"Placental aromatase and maternal androgen exposure"
+]
+},
+{
+"concept": "Metanephrines (pheochromocytoma)",
+"count": 1,
+"aliases": [
+"metanephrine",
+"normetanephrine",
+"pheochromocytoma",
+"comt",
+"plasma metanephrines"
+],
+"sampleTopics": [
+"Intratumoral catecholamine metabolism"
+]
+},
+{
+"concept": "Pseudohypoparathyroidism (PHP)",
+"count": 1,
+"aliases": [
+"php",
+"gnas",
+"albright",
+"pth resistance",
+"gs alpha"
+],
+"sampleTopics": [
+"Renal PTH resistance and cAMP"
+]
+},
+{
+"concept": "FGF23 and phosphate regulation",
+"count": 1,
+"aliases": [
+"fgf23",
+"fgf-23",
+"phosphate wasting",
+"napi-iia",
+"1-alpha hydroxylase"
+],
+"sampleTopics": [
+"FGF23 coordination of phosphate and vitamin D"
+]
+},
+{
+"concept": "Phosphatidylserine externalisation",
+"count": 1,
+"aliases": [
+"phosphatidylserine",
+"ps exposure",
+"scramblase",
+"flippase",
+"apoptosis membrane"
+],
+"sampleTopics": [
+"Apoptotic phosphatidylserine externalization"
+]
+},
+{
+"concept": "Phosphatidylcholine synthesis",
+"count": 1,
+"aliases": [
+"phosphatidylcholine",
+"pc synthesis",
+"cdp-choline",
+"pemt",
+"pe methylation"
+],
+"sampleTopics": [
+"Phosphatidylcholine formation by methylation"
+]
+},
+{
+"concept": "Phospholipase A2 and eicosanoids",
+"count": 1,
+"aliases": [
+"pla2",
+"phospholipase a2",
+"arachidonic acid",
+"sn-2 acyl",
+"eicosanoid release"
+],
+"sampleTopics": [
+"Mobilization of arachidonic acid from phospholipids"
+]
+},
+{
+"concept": "Eicosanoids: COX vs 5-lipoxygenase",
+"count": 1,
+"aliases": [
+"5-lox",
+"5-lipoxygenase",
+"leukotrienes",
+"cyclooxygenase",
+"cox pathway"
+],
+"sampleTopics": [
+"Cyclooxygenase versus leukotriene synthesis"
+]
+},
+{
+"concept": "Cerebrotendinous xanthomatosis (CTX)",
+"count": 1,
+"aliases": [
+"ctx",
+"cyp27a1",
+"cerebrotendinous",
+"cholestanol",
+"sterol 27-hydroxylase"
+],
+"sampleTopics": [
+"Bile acid synthesis and cholestanol accumulation"
+]
+},
+{
+"concept": "Amyloid fibril structure",
+"count": 1,
+"aliases": [
+"amyloid",
+"cross-beta",
+"beta sheet fibril",
+"congo red",
+"amyloidosis"
+],
+"sampleTopics": [
+"Amyloid fibril structural organization"
+]
+},
+{
+"concept": "AA amyloidosis (SAA)",
+"count": 1,
+"aliases": [
+"aa amyloidosis",
+"serum amyloid a",
+"saa",
+"reactive amyloidosis",
+"secondary amyloidosis"
+],
+"sampleTopics": [
+"AA versus AL amyloid precursor identity"
+]
+},
+{
+"concept": "Transthyretin amyloidosis (ATTR)",
+"count": 1,
+"aliases": [
+"ttr",
+"transthyretin",
+"attr",
+"prealbumin",
+"tetramer dissociation"
+],
+"sampleTopics": [
+"Transthyretin tetramer stability and amyloidogenesis"
+]
+},
+{
+"concept": "Alport syndrome",
+"count": 1,
+"aliases": [
+"alport",
+"col4a5",
+"type iv collagen",
+"gbm collagen",
+"hereditary nephritis"
+],
+"sampleTopics": [
+"Basement membrane collagen networks"
+]
+},
+{
+"concept": "Hyaluronan (glycosaminoglycan)",
+"count": 1,
+"aliases": [
+"hyaluronan",
+"hyaluronic acid",
+"has synthase",
+"glycosaminoglycan",
+"synovial fluid"
+],
+"sampleTopics": [
+"Hyaluronan synthesis and physical function"
+]
+},
+{
+"concept": "ER-associated degradation (ERAD)",
+"count": 1,
+"aliases": [
+"erad",
+"retrotranslocation",
+"misfolded protein",
+"er quality control",
+"er stress"
+],
+"sampleTopics": [
+"ER-associated degradation topology"
+]
+},
+{
+"concept": "Protein denaturation",
+"count": 1,
+"aliases": [
+"denaturation",
+"protein folding",
+"native fold",
+"primary structure",
+"noncovalent bonds"
+],
+"sampleTopics": [
+"Protein denaturation without hydrolysis"
+]
+},
+{
+"concept": "Lactate and NAD+ regeneration",
+"count": 1,
+"aliases": [
+"lactate dehydrogenase",
+"ldh",
+"nad+ regeneration",
+"lactate",
+"cytosolic redox"
+],
+"sampleTopics": [
+"Regeneration of glycolytic NAD⁺ by lactate formation"
+]
+},
+{
+"concept": "Andersen disease (GSD IV)",
+"count": 1,
+"aliases": [
+"andersen disease",
+"gsd iv",
+"gsd 4",
+"glycogen branching enzyme",
+"polyglucosan"
+],
+"sampleTopics": [
+"Glycogen architecture after branching enzyme loss"
+]
+},
+{
+"concept": "Glutamine synthetase and ammonia",
+"count": 1,
+"aliases": [
+"glutamine synthetase",
+"glutamine",
+"ammonia detox",
+"astrocyte ammonia",
+"glutamate amidation"
+],
+"sampleTopics": [
+"Astrocytic ammonia fixation"
+]
+},
+{
+"concept": "Magnesium–ATP complex",
+"count": 1,
+"aliases": [
+"mg-atp",
+"mg atp",
+"kinase",
+"phosphoryl transfer"
+],
+"sampleTopics": [
+"Magnesium–ATP complex in kinase catalysis"
+]
+},
+{
+"concept": "Carbonic anhydrase (zinc enzyme)",
+"count": 1,
+"aliases": [
+"carbonic anhydrase",
+"ca ii",
+"ca2",
+"zinc enzyme",
+"bicarbonate"
+],
+"sampleTopics": [
+"Catalytic zinc in carbonic anhydrase"
+]
+},
+{
+"concept": "Metallothionein (zinc-copper)",
+"count": 1,
+"aliases": [
+"metallothionein",
+"mt",
+"zinc copper",
+"copper deficiency"
+],
+"sampleTopics": [
+"Zinc–copper competition through enterocyte metallothionein"
+]
+},
+{
+"concept": "Thyroid iodide transport (NIS)",
+"count": 1,
+"aliases": [
+"nis",
+"sodium iodide symporter",
+"iodide transport",
+"pendrin"
+],
+"sampleTopics": [
+"Thyroid iodide import and compartmental transport"
+]
+},
+{
+"concept": "Ionized calcium and pH",
+"count": 1,
+"aliases": [
+"ionized calcium",
+"ica",
+"alkalosis calcium",
+"albumin calcium"
+],
+"sampleTopics": [
+"Acute alkalemia alters free calcium"
+]
+},
+{
+"concept": "Refeeding hypophosphataemia",
+"count": 1,
+"aliases": [
+"refeeding",
+"refeeding syndrome",
+"hypophosphatemia",
+"low phosphate"
+],
+"sampleTopics": [
+"Phosphate redistribution during refeeding"
+]
+},
+{
+"concept": "Hemoglobin A2 (HbA2)",
+"count": 1,
+"aliases": [
+"hba2",
+"alpha2delta2",
+"delta chain",
+"beta thalassaemia trait"
+],
+"sampleTopics": [
+"Hemoglobin A₂ and beta-globin synthesis"
+]
+},
+{
+"concept": "Hemoglobin variants and electrophoresis",
+"count": 1,
+"aliases": [
+"hb electrophoresis",
+"hbs co-migration",
+"hb variant",
+"hemoglobin variant"
+],
+"sampleTopics": [
+"Co-migration during hemoglobin electrophoresis"
+]
+},
+{
+"concept": "Plasma ammonia measurement",
+"count": 1,
+"aliases": [
+"ammonia",
+"nh3",
+"ammonia specimen",
+"preanalytical ammonia"
+],
+"sampleTopics": [
+"Preanalytical bias in plasma ammonia"
+]
+},
+{
+"concept": "Lactate assay interference",
+"count": 1,
+"aliases": [
+"lactate",
+"glycolate",
+"lactate assay",
+"lactic acid"
+],
+"sampleTopics": [
+"Lactate gap from analytical cross-reactivity"
+]
+},
+{
+"concept": "Amylase isoenzymes",
+"count": 1,
+"aliases": [
+"amylase",
+"salivary amylase",
+"pancreatic amylase",
+"p-type amylase"
+],
+"sampleTopics": [
+"Amylase isoenzymes and tissue of origin"
+]
+},
+{
+"concept": "C-reactive protein (CRP)",
+"count": 1,
+"aliases": [
+"crp",
+"phosphorylcholine",
+"pentraxin",
+"acute phase protein"
+],
+"sampleTopics": [
+"Ligand recognition by C-reactive protein"
+]
+},
+{
+"concept": "Ceruloplasmin (copper transport)",
+"count": 1,
+"aliases": [
+"ceruloplasmin",
+"apoceruloplasmin",
+"copper oxidase",
+"wilson disease"
+],
+"sampleTopics": [
+"Ceruloplasmin mass versus oxidase activity"
+]
+},
+{
+"concept": "Serum creatinine and eGFR",
+"count": 1,
+"aliases": [
+"creatinine",
+"egfr",
+"cystatin c",
+"gfr estimate"
+],
+"sampleTopics": [
+"Muscle mass and kidney filtration biomarkers"
+]
+},
+{
+"concept": "EDTA contamination of samples",
+"count": 1,
+"aliases": [
+"edta",
+"k-edta",
+"potassium",
+"sample contamination"
+],
+"sampleTopics": [
+"K-EDTA carryover in a clinical chemistry specimen"
+]
+},
+{
+"concept": "Cooperative binding (Hill coefficient)",
+"count": 1,
+"aliases": [
+"hill coefficient",
+"cooperativity",
+"sigmoidal binding",
+"allosteric"
+],
+"sampleTopics": [
+"Cooperative ligand binding and Hill slope"
+]
+},
+{
+"concept": "Chymotrypsin (serine protease)",
+"count": 1,
+"aliases": [
+"chymotrypsin",
+"serine protease",
+"acyl enzyme",
+"catalytic triad"
+],
+"sampleTopics": [
+"Transient covalent catalysis in a serine protease"
+]
+},
+{
+"concept": "Kinetic isotope effect",
+"count": 1,
+"aliases": [
+"kie",
+"deuterium",
+"isotope effect",
+"rate-limiting step"
+],
+"sampleTopics": [
+"Kinetic isotope effect interpretation"
+]
+},
+{
+"concept": "Pepsinogen and gastric digestion",
+"count": 1,
+"aliases": [
+"pepsinogen",
+"pepsin",
+"hydrochloric acid",
+"gastric ph"
+],
+"sampleTopics": [
+"Acid-triggered activation of pepsinogen"
+]
+},
+{
+"concept": "Pancreatic lipase and colipase",
+"count": 1,
+"aliases": [
+"colipase",
+"pancreatic lipase",
+"lipase",
+"triglyceride digestion"
+],
+"sampleTopics": [
+"Colipase support of pancreatic lipase"
+]
+},
+{
+"concept": "Mixed micelles and fat absorption",
+"count": 1,
+"aliases": [
+"micelles",
+"bile salts",
+"fat absorption",
+"monoacylglycerol"
+],
+"sampleTopics": [
+"Mixed micelles after lipid hydrolysis"
+]
+},
+{
+"concept": "Starch digestion (alpha-amylase)",
+"count": 1,
+"aliases": [
+"alpha-amylase",
+"limit dextrin",
+"amylopectin",
+"starch digestion"
+],
+"sampleTopics": [
+"Endoamylase linkage specificity"
+]
+},
+{
+"concept": "Isotope dilution mass spectrometry",
+"count": 1,
+"aliases": [
+"isotope dilution",
+"internal standard",
+"ion suppression",
+"lc-ms/ms"
+],
+"sampleTopics": [
+"Isotope-dilution correction for ion suppression"
+]
+},
+{
+"concept": "Standard addition method",
+"count": 1,
+"aliases": [
+"standard addition",
+"matrix effect",
+"spike recovery",
+"calibration"
+],
+"sampleTopics": [
+"Quantitation by standard addition"
+]
+},
+{
+"concept": "Mass spectrometry identity confirmation",
+"count": 1,
+"aliases": [
+"ms/ms",
+"qualifier ion",
+"identity confirmation",
+"ion ratio"
+],
+"sampleTopics": [
+"Tandem mass-spectrometric identity checks"
+]
+},
+{
+"concept": "Co-immunoprecipitation",
+"count": 1,
+"aliases": [
+"co-ip",
+"co-immunoprecipitation",
+"protein interaction",
+"immunoprecipitation"
+],
+"sampleTopics": [
+"Interpreting protein co-immunoprecipitation"
+]
+},
+{
+"concept": "Enzyme activity units (U, katal)",
+"count": 1,
+"aliases": [
+"enzyme units",
+"katal",
+"nkat",
+"u/l"
+],
+"sampleTopics": [
+"Catalytic activity unit conversion"
+]
+},
+{
+"concept": "Calibrators and quality control",
+"count": 1,
+"aliases": [
+"calibrator",
+"quality control",
+"qc material",
+"westgard"
+],
+"sampleTopics": [
+"Calibration materials versus independent controls"
+]
+},
+{
+"concept": "Coefficient of variation (CV)",
+"count": 1,
+"aliases": [
+"cv",
+"imprecision",
+"standard deviation",
+"replicates"
+],
+"sampleTopics": [
+"Imprecision as a coefficient of variation"
+]
+},
+{
+"concept": "Stray light in spectrophotometry",
+"count": 1,
+"aliases": [
+"stray light",
+"spectrophotometer",
+"absorbance",
+"linearity"
+],
+"sampleTopics": [
+"Stray-light ceiling in an absorbance assay"
+]
+},
+{
+"concept": "Diagnostic sensitivity and specificity",
+"count": 1,
+"aliases": [
+"sensitivity",
+"specificity",
+"diagnostic accuracy",
+"ppv"
+],
+"sampleTopics": [
+"Analytical detection capability versus diagnostic sensitivity"
+]
+},
+{
+"concept": "Reference intervals",
+"count": 1,
+"aliases": [
+"reference interval",
+"reference range",
+"normal range",
+"reference limits"
+],
+"sampleTopics": [
+"Laboratory reference intervals"
+]
+},
+{
+"concept": "Reference change value (RCV)",
+"count": 1,
+"aliases": [
+"rcv",
+"reference change",
+"serial change",
+"delta check"
+],
+"sampleTopics": [
+"Reference change value and serial patient measurements"
+]
+},
+{
+"concept": "External quality assessment (EQA)",
+"count": 1,
+"aliases": [
+"eqa",
+"proficiency testing",
+"external quality",
+"pt"
+],
+"sampleTopics": [
+"External quality assessment versus in-run control"
+]
+},
+{
+"concept": "Histamine (histidine decarboxylase)",
+"count": 1,
+"aliases": [
+"histamine",
+"histidine decarboxylase",
+"hdc",
+"mast cell"
+],
+"sampleTopics": [
+"Histamine synthesis from amino acids"
+]
+},
+{
+"concept": "Glutamate transport and clearance",
+"count": 1,
+"aliases": [
+"eaat",
+"glutamate uptake",
+"glutamate transporter",
+"astrocyte"
+],
+"sampleTopics": [
+"Astrocytic glutamate clearance"
+]
+},
+{
+"concept": "Nitric oxide synthase (NOS)",
+"count": 1,
+"aliases": [
+"nos",
+"enos",
+"nitric oxide",
+"l-arginine"
+],
+"sampleTopics": [
+"Nitric oxide synthesis and citrulline formation"
+]
+},
+{
+"concept": "Peptide C-terminal amidation",
+"count": 1,
+"aliases": [
+"pam",
+"amidation",
+"peptide amidation",
+"glycine extension"
+],
+"sampleTopics": [
+"C-terminal amidation of secretory peptides"
+]
+},
+{
+"concept": "Proopiomelanocortin (POMC)",
+"count": 1,
+"aliases": [
+"pomc",
+"acth",
+"beta-lipotropin",
+"corticotroph"
+],
+"sampleTopics": [
+"POMC processing in the anterior pituitary"
+]
+},
+{
+"concept": "Nonketotic hyperglycinaemia",
+"count": 1,
+"aliases": [
+"nkh",
+"glycine cleavage",
+"glycine encephalopathy",
+"hyperglycinaemia"
+],
+"sampleTopics": [
+"Glycine cleavage and nonketotic hyperglycinemia"
+]
+},
+{
+"concept": "Glutamine anaplerosis",
+"count": 1,
+"aliases": [
+"glutamine",
+"glutaminase",
+"anaplerosis",
+"glutamate"
+],
+"sampleTopics": [
+"Glutamine anaplerosis"
+]
+},
+{
+"concept": "One-carbon metabolism (SHMT)",
+"count": 1,
+"aliases": [
+"shmt",
+"serine",
+"one carbon",
+"methylene thf"
+],
+"sampleTopics": [
+"Serine-derived one-carbon units"
+]
+},
+{
+"concept": "Dihydrofolate reductase (DHFR)",
+"count": 1,
+"aliases": [
+"dhfr",
+"methotrexate",
+"folate antagonist",
+"dihydrofolate"
+],
+"sampleTopics": [
+"Dihydrofolate reductase and reduced folate recycling"
+]
+},
+{
+"concept": "Alpha-fetoprotein (AFP)",
+"count": 1,
+"aliases": [
+"afp",
+"alpha-fetoprotein",
+"tumour marker",
+"half-life"
+],
+"sampleTopics": [
+"Tumor-marker half-life arithmetic"
+]
+},
+{
+"concept": "Polyamine synthesis (ODC)",
+"count": 1,
+"aliases": [
+"odc",
+"putrescine",
+"polyamines",
+"ornithine decarboxylase"
+],
+"sampleTopics": [
+"Polyamine synthesis from ornithine"
+]
+},
+{
+"concept": "Glyceroneogenesis",
+"count": 1,
+"aliases": [
+"glyceroneogenesis",
+"glycerol kinase",
+"glycerol 3-phosphate",
+"adipose glycerol"
+],
+"sampleTopics": [
+"Adipocyte glycerol recycling versus glyceroneogenesis"
+]
+},
+{
+"concept": "Malic enzyme (NADPH)",
+"count": 1,
+"aliases": [
+"malic enzyme",
+"malate",
+"nadph",
+"lipogenesis"
+],
+"sampleTopics": [
+"Cytosolic malic enzyme and lipogenic NADPH"
+]
+},
+{
+"concept": "Purine nucleoside phosphorylase (PNP)",
+"count": 1,
+"aliases": [
+"pnp",
+"t-cell deficiency",
+"dgtp",
+"deoxyguanosine"
+],
+"sampleTopics": [
+"Purine nucleoside phosphorylase deficiency"
+]
+},
+{
+"concept": "Coulometric titration",
+"count": 1,
+"aliases": [
+"coulometry",
+"chloride titrator",
+"coulometric",
+"silver generation"
+],
+"sampleTopics": [
+"Current–time tradeoff in coulometric chloride measurement"
+]
+},
+{
+"concept": "Double-strand break repair",
+"count": 1,
+"aliases": [
+"dsb repair",
+"nhej",
+"homologous recombination",
+"sister chromatid"
+],
+"sampleTopics": [
+"Template availability for accurate double-strand-break repair"
+]
+},
+{
+"concept": "BRCA and PARP inhibition",
+"count": 1,
+"aliases": [
+"brca1",
+"brca2",
+"synthetic lethality",
+"parp inhibitor"
+],
+"sampleTopics": [
+"Synthetic lethality in homologous-recombination-deficient cells"
+]
+},
+{
+"concept": "Fanconi anaemia pathway",
+"count": 1,
+"aliases": [
+"fanconi",
+"fanconi anaemia",
+"interstrand crosslink",
+"icl repair"
+],
+"sampleTopics": [
+"Fanconi pathway and interstrand crosslink repair"
+]
+},
+{
+"concept": "Myotonic dystrophy type 1 (DM1)",
+"count": 1,
+"aliases": [
+"dm1",
+"dmpk",
+"ctg repeat",
+"mbnl"
+],
+"sampleTopics": [
+"Repeat RNA toxicity in myotonic dystrophy type 1"
+]
+},
+{
+"concept": "CREB (cAMP response element)",
+"count": 1,
+"aliases": [
+"creb",
+"camp response element",
+"pka",
+"camp"
+],
+"sampleTopics": [
+"cAMP-dependent transcriptional response"
+]
+},
+{
+"concept": "Protein salting out",
+"count": 1,
+"aliases": [
+"salting out",
+"ammonium sulphate",
+"protein solubility",
+"precipitation"
+],
+"sampleTopics": [
+"Reversible protein salting-out"
+]
+},
+{
+"concept": "Dialysis (solute diffusion)",
+"count": 1,
+"aliases": [
+"dialysis",
+"membrane diffusion",
+"molecular weight cut off",
+"donnan"
+],
+"sampleTopics": [
+"Dialysis separates small solutes from retained proteins"
+]
+},
+{
+"concept": "Epimers and stereoisomers",
+"count": 1,
+"aliases": [
+"epimer",
+"stereoisomer",
+"glucose epimer",
+"enantiomer"
+],
+"sampleTopics": [
+"Monosaccharide epimer relationship"
+]
+},
+{
+"concept": "Mutarotation and anomers",
+"count": 1,
+"aliases": [
+"mutarotation",
+"anomers",
+"alpha-glucose",
+"optical rotation"
+],
+"sampleTopics": [
+"Mutarotation through ring opening"
+]
+},
+{
+"concept": "Reducing and nonreducing sugars",
+"count": 1,
+"aliases": [
+"reducing sugar",
+"sucrose",
+"lactose",
+"glycosidic bond"
+],
+"sampleTopics": [
+"Reducing ends of disaccharides"
+]
+},
+{
+"concept": "O-GlcNAc modification",
+"count": 1,
+"aliases": [
+"o-glcnac",
+"glcnac",
+"nucleocytoplasmic",
+"oga"
+],
+"sampleTopics": [
+"Nucleocytoplasmic O-GlcNAc modification"
+]
+},
+{
+"concept": "Congenital disorders of glycosylation",
+"count": 1,
+"aliases": [
+"cdg",
+"type i cdg",
+"transferrin glycoform",
+"pmm2"
+],
+"sampleTopics": [
+"Transferrin glycoforms in type I glycosylation defects"
+]
+},
+{
+"concept": "Capillary electrophoresis",
+"count": 1,
+"aliases": [
+"capillary electrophoresis",
+"electroosmotic flow",
+"electrophoretic mobility",
+"cathode"
+],
+"sampleTopics": [
+"Anion drift in capillary zone electrophoresis"
+]
+},
+{
+"concept": "Electron transfer flavoprotein (ETF)",
+"count": 1,
+"aliases": [
+"etf",
+"etfdh",
+"madd",
+"glutaric aciduria type ii"
+],
+"sampleTopics": [
+"Electron transfer flavoprotein and multiple acyl-CoA dehydrogenation blocks"
+]
+},
+{
+"concept": "ETHE1 deficiency",
+"count": 1,
+"aliases": [
+"ethe1",
+"ethylmalonic encephalopat",
+"sulfide toxicity",
+"sulphide"
+],
+"sampleTopics": [
+"Sulfide disposal and respiratory inhibition in ETHE1 disease"
+]
+},
+{
+"concept": "Catalase and hydrogen peroxide",
+"count": 1,
+"aliases": [
+"catalase",
+"h2o2",
+"hydrogen peroxide",
+"glutathione peroxidase"
+],
+"sampleTopics": [
+"Catalase chemistry compared with peroxidase chemistry"
+]
+},
+{
+"concept": "Peroxisomal beta-oxidation",
+"count": 1,
+"aliases": [
+"peroxisome",
+"d-bifunctional protein",
+"hsd17b4",
+"vlcfa"
+],
+"sampleTopics": [
+"D-bifunctional protein catalysis in peroxisomes"
+]
+},
+{
+"concept": "HMG-CoA lyase deficiency",
+"count": 1,
+"aliases": [
+"hmg-coa lyase",
+"hmgcl",
+"3-hydroxy-3-methylglutari",
+"ketogenesis"
+],
+"sampleTopics": [
+"HMG-CoA lyase at the convergence of ketogenesis and leucine breakdown"
+]
+},
+{
+"concept": "Mitochondrial thiolase deficiency",
+"count": 1,
+"aliases": [
+"thiolase",
+"2-methyl-3-hydroxybutyrat",
+"tiglylglycine",
+"ketolysis"
+],
+"sampleTopics": [
+"Mitochondrial acetoacetyl-CoA thiolase deficiency"
+]
+},
+{
+"concept": "Mevalonate kinase deficiency",
+"count": 1,
+"aliases": [
+"mevalonate kinase",
+"mvk",
+"hids",
+"mevalonic aciduria"
+],
+"sampleTopics": [
+"Mevalonate phosphorylation in isoprenoid synthesis"
+]
+},
+{
+"concept": "Smith-Lemli-Opitz syndrome",
+"count": 1,
+"aliases": [
+"slos",
+"dhcr7",
+"7-dehydrocholesterol",
+"sls"
+],
+"sampleTopics": [
+"Terminal sterol reduction in Smith–Lemli–Opitz syndrome"
+]
+},
+{
+"concept": "Creatine synthesis and deficiency",
+"count": 1,
+"aliases": [
+"creatine",
+"gamt",
+"guanidinoacetate",
+"gaa"
+],
+"sampleTopics": [
+"Guanidinoacetate methylation in creatine synthesis"
+]
+},
+{
+"concept": "3-Methylcrotonyl-CoA carboxylase",
+"count": 1,
+"aliases": [
+"3-mcc",
+"mcc deficiency",
+"3-methylcrotonylglycine",
+"leucine"
+],
+"sampleTopics": [
+"Leucine-specific carboxylation"
+]
+},
+{
+"concept": "3-Methylglutaconic aciduria",
+"count": 1,
+"aliases": [
+"3-mgca",
+"auh",
+"3-methylglutaconate",
+"leucine"
+],
+"sampleTopics": [
+"Leucine hydratase and organic acid profiles"
+]
+},
+{
+"concept": "Serine biosynthesis (PHGDH)",
+"count": 1,
+"aliases": [
+"phgdh",
+"serine synthesis",
+"3-pgdh",
+"phosphoserine"
+],
+"sampleTopics": [
+"Serine synthesis and alternate substrate rescue"
+]
+},
+{
+"concept": "Aspartylglucosaminuria",
+"count": 1,
+"aliases": [
+"aga",
+"aspartylglucosaminidase",
+"glycoasparagine",
+"aspartylglucosamine"
+],
+"sampleTopics": [
+"Lysosomal glycoprotein catabolism"
+]
+},
+{
+"concept": "Glutaric aciduria",
+"count": 1,
+"aliases": [
+"glutaric aciduria",
+"glutarate",
+"gcdh",
+"ga1"
+],
+"sampleTopics": [
+"Free glutarate versus glutaryl-CoA"
+]
+},
+{
+"concept": "Lysinuric protein intolerance (LPI)",
+"count": 1,
+"aliases": [
+"lpi",
+"lysinuric",
+"cationic amino acid",
+"slc7a7"
+],
+"sampleTopics": [
+"Dibasic amino acid loss with limited systemic availability"
+]
+},
+{
+"concept": "MNGIE syndrome",
+"count": 1,
+"aliases": [
+"mngie",
+"thymidine phosphorylase",
+"tp deficiency",
+"mitochondrial neurogastro"
+],
+"sampleTopics": [
+"Pyrimidine nucleoside clearance and mitochondrial pools"
+]
+},
+{
+"concept": "Mitochondrial nucleoside salvage",
+"count": 1,
+"aliases": [
+"deoxyguanosine kinase",
+"dgk",
+"tk2",
+"mtdna depletion"
+],
+"sampleTopics": [
+"Intramitochondrial purine versus pyrimidine salvage"
+]
+},
+{
+"concept": "PTH immunoassay (fragment specificity)",
+"count": 1,
+"aliases": [
+"pth assay",
+"intact pth",
+"pth fragments",
+"pth(1-84)"
+],
+"sampleTopics": [
+"Fragment selectivity of PTH immunoassays"
+]
+},
+{
+"concept": "Thyroglobulin antibody interference",
+"count": 1,
+"aliases": [
+"tg antibodies",
+"anti-tg",
+"thyroglobulin",
+"tg assay"
+],
+"sampleTopics": [
+"Endogenous antibodies in thyroglobulin measurement"
+]
+},
+{
+"concept": "Free thyroxine (free T4) measurement",
+"count": 1,
+"aliases": [
+"free t4",
+"ft4",
+"equilibrium dialysis",
+"thyroxine binding"
+],
+"sampleTopics": [
+"Separating free thyroid hormone from binding proteins"
+]
+},
+{
+"concept": "Urinary tubular protein markers",
+"count": 1,
+"aliases": [
+"beta-2 microglobulin",
+"rbp",
+"tubular proteinuria",
+"urine protein"
+],
+"sampleTopics": [
+"Acid instability of a tubular urine marker"
+]
+},
+{
+"concept": "Total CO2 (bicarbonate) measurement",
+"count": 1,
+"aliases": [
+"total co2",
+"bicarbonate",
+"tco2",
+"uncapped serum"
+],
+"sampleTopics": [
+"Total carbon dioxide preanalytical loss"
+]
+},
+{
+"concept": "Lipoprotein X (LpX)",
+"count": 1,
+"aliases": [
+"lipoprotein x",
+"lpx",
+"cholestasis",
+"apob discordance"
+],
+"sampleTopics": [
+"Cholestatic cholesterol particles and ApoB discordance"
+]
+},
+{
+"concept": "Phosphatidylethanol (PEth)",
+"count": 1,
+"aliases": [
+"peth",
+"alcohol marker",
+"phospholipase d",
+"ethanol marker"
+],
+"sampleTopics": [
+"Phospholipid formation in the presence of ethanol"
+]
+},
+{
+"concept": "Urine specific gravity",
+"count": 1,
+"aliases": [
+"urine sg",
+"refractometer",
+"reagent strip",
+"osmolality"
+],
+"sampleTopics": [
+"Urine specific gravity methods and nonelectrolytes"
+]
+},
+{
+"concept": "Phosphate measurement interference",
+"count": 1,
+"aliases": [
+"phosphate assay",
+"paraproteinaemia",
+"monoclonal protein",
+"optical interference"
+],
+"sampleTopics": [
+"Optical phosphate interference in paraproteinemia"
+]
+},
+{
+"concept": "Faecal elastase-1 test",
+"count": 1,
+"aliases": [
+"elastase-1",
+"stool elastase",
+"faecal elastase",
+"pancreatic elastase"
+],
+"sampleTopics": [
+"Stool water content and pancreatic enzyme concentration"
+]
+},
+{
+"concept": "P1NP (procollagen I propeptide)",
+"count": 1,
+"aliases": [
+"p1np",
+"procollagen i propeptide",
+"bone formation marker",
+"trimer versus monomer"
+],
+"sampleTopics": [
+"Total versus intact P1NP in impaired clearance"
+]
+},
+{
+"concept": "CSF IgG index",
+"count": 1,
+"aliases": [
+"igg index",
+"csf igg index",
+"oligoclonal bands",
+"intrathecal igg synthesis"
+],
+"sampleTopics": [
+"CSF IgG index normalized to albumin"
+]
+},
+{
+"concept": "Fractional excretion (FE) indices",
+"count": 1,
+"aliases": [
+"fractional excretion",
+"fe index",
+"fepo4",
+"fractional phosphate"
+],
+"sampleTopics": [
+"Fractional urinary phosphate excretion"
+]
+},
+{
+"concept": "Blood lead level",
+"count": 1,
+"aliases": [
+"blood lead",
+"whole blood lead",
+"lead poisoning",
+"lead toxicity"
+],
+"sampleTopics": [
+"Blood lead distribution and specimen selection"
+]
+},
+{
+"concept": "Familial hypercholesterolaemia (FH)",
+"count": 1,
+"aliases": [
+"fh",
+"ldlr defect",
+"ldl receptor",
+"ldlr mutation"
+],
+"sampleTopics": [
+"LDL receptor binding versus internalization"
+]
+},
+{
+"concept": "Oxysterols (24S-hydroxycholesterol)",
+"count": 1,
+"aliases": [
+"24s-ohc",
+"oxysterol",
+"cyp46a1",
+"brain cholesterol export"
+],
+"sampleTopics": [
+"Brain cholesterol turnover and circulating oxysterols"
+]
+},
+{
+"concept": "Chaperone-mediated autophagy (CMA)",
+"count": 1,
+"aliases": [
+"cma",
+"lamp2a",
+"kferq motif",
+"hsc70 chaperone"
+],
+"sampleTopics": [
+"Direct lysosomal import of selected soluble proteins"
+]
+},
+{
+"concept": "p62/SQSTM1 selective autophagy",
+"count": 1,
+"aliases": [
+"p62",
+"sqstm1",
+"selective autophagy",
+"ubiquitin adaptor"
+],
+"sampleTopics": [
+"Selective autophagic handling of ubiquitinated aggregates"
+]
+},
+{
+"concept": "Ferritinophagy (NCOA4)",
+"count": 1,
+"aliases": [
+"ncoa4",
+"ferritinophagy",
+"iron release",
+"ferritin degradation"
+],
+"sampleTopics": [
+"Ferritinophagy and mobilization of stored iron"
+]
+},
+{
+"concept": "Autophagic flux (LC3-II)",
+"count": 1,
+"aliases": [
+"autophagic flux",
+"lc3-ii",
+"lc3 turnover",
+"bafilomycin assay"
+],
+"sampleTopics": [
+"Autophagosome pool size versus autophagic flux"
+]
+},
+{
+"concept": "PINK1-Parkin mitophagy",
+"count": 1,
+"aliases": [
+"pink1",
+"parkin",
+"mitophagy",
+"depolarised mitochondria"
+],
+"sampleTopics": [
+"Mitochondrial potential and Parkin recruitment"
+]
+},
+{
+"concept": "TFEB (lysosomal biogenesis)",
+"count": 1,
+"aliases": [
+"tfeb",
+"clear network",
+"lysosome biogenesis",
+"mitf family"
+],
+"sampleTopics": [
+"Nutrient regulation of TFEB localization"
+]
+},
+{
+"concept": "mTORC1 lysosomal recruitment",
+"count": 1,
+"aliases": [
+"mtorc1",
+"rag gtpase",
+"rheb",
+"amino acid sensing"
+],
+"sampleTopics": [
+"Amino acid signal and mTORC1 localization"
+]
+},
+{
+"concept": "Asialoglycoprotein receptor (ASGPR)",
+"count": 1,
+"aliases": [
+"asgpr",
+"asialoglycoprotein",
+"desialylation",
+"terminal galactose"
+],
+"sampleTopics": [
+"Recognition of exposed glycan termini"
+]
+},
+{
+"concept": "ESCRT (endosomal sorting)",
+"count": 1,
+"aliases": [
+"escrt",
+"multivesicular body",
+"mvb sorting",
+"intraluminal vesicles"
+],
+"sampleTopics": [
+"Endosomal sorting of membrane receptors into intraluminal vesicles"
+]
+},
+{
+"concept": "Lysosomal acidification (V-ATPase)",
+"count": 1,
+"aliases": [
+"v-atpase",
+"v-type atpase",
+"lysosomal ph",
+"proton pump"
+],
+"sampleTopics": [
+"ATP-dependent lysosomal acidification"
+]
+},
+{
+"concept": "Stearoyl-CoA desaturase (SCD1)",
+"count": 1,
+"aliases": [
+"scd1",
+"delta-9 desaturase",
+"stearoyl-coa",
+"oleic acid synthesis"
+],
+"sampleTopics": [
+"Δ9 desaturation and fatty acyl product identity"
+]
+},
+{
+"concept": "Sjogren-Larsson syndrome (SLS)",
+"count": 1,
+"aliases": [
+"sls",
+"aldh3a2",
+"ichthyosis and spasticity",
+"fatty aldehyde"
+],
+"sampleTopics": [
+"Fatty aldehyde oxidation during fatty alcohol turnover"
+]
+},
+{
+"concept": "Protein prenylation (farnesylation)",
+"count": 1,
+"aliases": [
+"farnesylation",
+"caax motif",
+"farnesyltransferase",
+"prenylation"
+],
+"sampleTopics": [
+"Covalent farnesyl attachment to a human protein"
+]
+},
+{
+"concept": "Circular dichroism (CD) spectroscopy",
+"count": 1,
+"aliases": [
+"cd spectroscopy",
+"far-uv cd",
+"alpha helix",
+"protein secondary structu"
+],
+"sampleTopics": [
+"Circular dichroism and α-helical secondary structure"
+]
+},
+{
+"concept": "Protein thermal stability (Tm)",
+"count": 1,
+"aliases": [
+"tm",
+"melting temperature",
+"dsc",
+"thermal unfolding"
+],
+"sampleTopics": [
+"Thermal unfolding versus steady-temperature catalytic activity"
+]
+},
+{
+"concept": "FRET (fluorescence energy transfer)",
+"count": 1,
+"aliases": [
+"fret",
+"fluorescence energy trans",
+"donor acceptor",
+"proximity assay"
+],
+"sampleTopics": [
+"Fluorescence energy transfer as a proximity measurement"
+]
+},
+{
+"concept": "tRNA processing (RNase P, Z)",
+"count": 1,
+"aliases": [
+"rnase p",
+"rnase z",
+"pre-trna",
+"trna processing"
+],
+"sampleTopics": [
+"Human pre-tRNA 5′-end processing"
+]
+},
+{
+"concept": "Ribosomal RNA synthesis (47S)",
+"count": 1,
+"aliases": [
+"47s pre-rrna",
+"rrna transcription",
+"5s rrna",
+"pol iii"
+],
+"sampleTopics": [
+"Shared versus separate human ribosomal RNA primary transcripts"
+]
+},
+{
+"concept": "snoRNA-guided rRNA modification",
+"count": 1,
+"aliases": [
+"snorna",
+"box c/d",
+"box h/aca",
+"pseudouridylation"
+],
+"sampleTopics": [
+"snoRNA-guided ribosomal RNA modifications"
+]
+},
+{
+"concept": "Mitochondrial tRNA modification",
+"count": 1,
+"aliases": [
+"mt-trna",
+"taurine modification",
+"wobble uridine",
+"mto1"
+],
+"sampleTopics": [
+"Mitochondrial tRNA wobble-base modification"
+]
+},
+{
+"concept": "RNA exosome (3' to 5' decay)",
+"count": 1,
+"aliases": [
+"rna exosome",
+"3' to 5' decay",
+"exonuclease",
+"mrna decay"
+],
+"sampleTopics": [
+"Human RNA exosome and 3′-end degradation"
+]
+},
+{
+"concept": "Protein disulfide isomerase (PDI)",
+"count": 1,
+"aliases": [
+"pdi",
+"disulfide isomerase",
+"oxidative folding",
+"ero1"
+],
+"sampleTopics": [
+"Disulfide bond number versus cysteine pairing"
+]
+},
+{
+"concept": "Iron-sulfur cluster biogenesis",
+"count": 1,
+"aliases": [
+"fe-s cluster",
+"iscu",
+"frataxin",
+"aconitase"
+],
+"sampleTopics": [
+"Iron–sulfur scaffold deficiency in muscle"
+]
+},
+{
+"concept": "Centromere identity (CENP-A)",
+"count": 1,
+"aliases": [
+"cenp-a",
+"neocentromere",
+"kinetochore assembly",
+"centromere"
+],
+"sampleTopics": [
+"Centromere identity in human chromatin"
+]
+},
+{
+"concept": "Integrated stress response (ATF4)",
+"count": 1,
+"aliases": [
+"isr",
+"atf4",
+"eif2 phosphorylation",
+"upstream orf"
+],
+"sampleTopics": [
+"Selective translation during the integrated stress response"
+]
+},
+{
+"concept": "GM1 gangliosidosis (GLB1)",
+"count": 1,
+"aliases": [
+"gm1 gangliosidosis",
+"glb1",
+"morquio b",
+"beta-galactosidase"
+],
+"sampleTopics": [
+"One lysosomal glycosidase and two natural substrate families"
+]
+},
+{
+"concept": "Galactosialidosis (PPCA)",
+"count": 1,
+"aliases": [
+"galactosialidosis",
+"ppca",
+"protective protein",
+"neu1 deficiency"
+],
+"sampleTopics": [
+"Lysosomal enzyme protection within a multiprotein complex"
+]
+},
+{
+"concept": "Multiple sulfatase deficiency (MSD)",
+"count": 1,
+"aliases": [
+"msd",
+"sumf1",
+"formylglycine",
+"fge enzyme"
+],
+"sampleTopics": [
+"Formylglycine-dependent activation of human sulfatases"
+]
+},
+{
+"concept": "Free sialic acid storage disease",
+"count": 1,
+"aliases": [
+"salla disease",
+"sialin",
+"slc17a5",
+"free sialic acid"
+],
+"sampleTopics": [
+"Accumulation of free sialic acid in different compartments"
+]
+},
+{
+"concept": "Neuronal ceroid lipofuscinosis (NCL)",
+"count": 1,
+"aliases": [
+"ncl",
+"cln2",
+"batten disease",
+"tripeptidyl peptidase"
+],
+"sampleTopics": [
+"Lysosomal N-terminal tripeptide release"
+]
+},
+{
+"concept": "APRT deficiency (2,8-DHA stones)",
+"count": 1,
+"aliases": [
+"aprt",
+"2,8-dihydroxyadenine",
+"dha stones",
+"adenine stones"
+],
+"sampleTopics": [
+"Alternate adenine disposal and crystal formation"
+]
+},
+{
+"concept": "Glutathione synthesis (GSH)",
+"count": 1,
+"aliases": [
+"gsh",
+"glutathione synthetase",
+"5-oxoprolinuria",
+"gamma-glutamyl cycle"
+],
+"sampleTopics": [
+"Glutathione feedback and 5-oxoproline in synthetase deficiency"
+]
+},
+{
+"concept": "Taurine synthesis",
+"count": 1,
+"aliases": [
+"taurine",
+"hypotaurine",
+"cysteine sulfinate",
+"taurine biosynthesis"
+],
+"sampleTopics": [
+"Taurine precursors and sulfur oxidation"
+]
+},
+{
+"concept": "Sulfation and PAPS",
+"count": 1,
+"aliases": [
+"paps",
+"sulfotransferase",
+"dhea sulfate",
+"sulfate donor"
+],
+"sampleTopics": [
+"Activated sulfate as a cosubstrate for steroid sulfation"
+]
+},
+{
+"concept": "Phosphoglucomutase 1 (PGM1)",
+"count": 1,
+"aliases": [
+"pgm1",
+"glucose 1-phosphate",
+"glucose 6-phosphate",
+"glycosylation defect"
+],
+"sampleTopics": [
+"Glucose phosphate interconversion connecting glycogen and glycosylation"
+]
+},
+{
+"concept": "Mitochondrial pyruvate carrier (MPC)",
+"count": 1,
+"aliases": [
+"mpc",
+"pyruvate carrier",
+"mpc1",
+"mpc2"
+],
+"sampleTopics": [
+"Mitochondrial pyruvate entry versus mitochondrial catalytic capacity"
+]
+},
+{
+"concept": "D/L-2-hydroxyglutaric aciduria",
+"count": 1,
+"aliases": [
+"d/l-2hga",
+"slc25a1",
+"2-hydroxyglutarate",
+"citrate carrier"
+],
+"sampleTopics": [
+"Mitochondrial citrate export in combined D/L-2-hydroxyglutaric aciduria"
+]
+},
+{
+"concept": "X-linked ichthyosis (STS)",
+"count": 1,
+"aliases": [
+"xli",
+"steroid sulfatase",
+"sts deficiency",
+"cholesterol sulfate"
+],
+"sampleTopics": [
+"Cholesterol sulfate turnover in epidermis"
+]
+},
+{
+"concept": "MCT8 deficiency (Allan-Herndon-Dudley)",
+"count": 1,
+"aliases": [
+"mct8",
+"slc16a2",
+"ahds",
+"allan-herndon"
+],
+"sampleTopics": [
+"Thyroid hormone transport versus serum availability"
+]
+},
+{
+"concept": "Iodotyrosine deiodinase (IYD)",
+"count": 1,
+"aliases": [
+"iyd",
+"dehal1",
+"iodide salvage",
+"mit dit"
+],
+"sampleTopics": [
+"Iodide salvage from uncoupled iodotyrosines"
+]
+},
+{
+"concept": "Thyroid hormone synthesis (TPO)",
+"count": 1,
+"aliases": [
+"tpo",
+"duox2",
+"organification",
+"iodide trapping"
+],
+"sampleTopics": [
+"Thyroid oxidation chemistry and the peroxide supply"
+]
+},
+{
+"concept": "Deiodinases (DIO1-3)",
+"count": 1,
+"aliases": [
+"dio1",
+"dio2",
+"dio3",
+"reverse t3"
+],
+"sampleTopics": [
+"Accelerated thyroid hormone inactivation in a vascular lesion"
+]
+},
+{
+"concept": "hCG (human chorionic gonadotropin)",
+"count": 1,
+"aliases": [
+"hcg",
+"beta-hcg",
+"glycoprotein hormone",
+"lh cross-reaction"
+],
+"sampleTopics": [
+"Glycoprotein hormone subunit specificity"
+]
+},
+{
+"concept": "Calcium-sensing receptor (CaSR)",
+"count": 1,
+"aliases": [
+"casr",
+"gain-of-function casr",
+"adh1",
+"extracellular calcium"
+],
+"sampleTopics": [
+"Parathyroid calcium-sensing set point"
+]
+},
+{
+"concept": "Insulin receptor (tyrosine kinase)",
+"count": 1,
+"aliases": [
+"insulin receptor",
+"ir kinase",
+"autophosphorylation",
+"receptor tyrosine kinase"
+],
+"sampleTopics": [
+"Intrinsic kinase chemistry of the insulin receptor"
+]
+},
+{
+"concept": "Hexose-6-phosphate dehydrogenase (H6PD)",
+"count": 1,
+"aliases": [
+"h6pd",
+"11b-hsd1",
+"cortisone reduction",
+"er nadph"
+],
+"sampleTopics": [
+"Local NADPH generation for cortisone reduction"
+]
+},
+{
+"concept": "Neurosteroids (allopregnanolone)",
+"count": 1,
+"aliases": [
+"allopregnanolone",
+"gaba-a modulator",
+"neurosteroid",
+"gaba-a receptor"
+],
+"sampleTopics": [
+"Rapid neurosteroid modulation versus steroid-regulated transcription"
+]
+},
+{
+"concept": "Variegate porphyria (VP)",
+"count": 1,
+"aliases": [
+"vp",
+"ppox",
+"626 nm peak",
+"plasma porphyrin fluoresc"
+],
+"sampleTopics": [
+"Plasma porphyrin fluorescence as an orthogonal biochemical signature"
+]
+},
+{
+"concept": "Erythrocyte protoporphyrin (FEP/ZPP)",
+"count": 1,
+"aliases": [
+"fep",
+"zpp",
+"zinc protoporphyrin",
+"free erythrocyte porphyri"
+],
+"sampleTopics": [
+"Fractionated erythrocyte protoporphyrin in photosensitivity"
+]
+},
+{
+"concept": "Transferrin receptor recycling",
+"count": 1,
+"aliases": [
+"transferrin receptor",
+"tfr1",
+"apotransferrin",
+"iron uptake"
+],
+"sampleTopics": [
+"pH-dependent iron unloading and transferrin recycling"
+]
+},
+{
+"concept": "Heme scavenging (hemopexin)",
+"count": 1,
+"aliases": [
+"hemopexin",
+"free heme",
+"heme transport",
+"haptoglobin"
+],
+"sampleTopics": [
+"Plasma binding of free heme after hemoglobin release"
+]
+},
+{
+"concept": "Nitrite to nitric oxide reduction",
+"count": 1,
+"aliases": [
+"nitrite reduction",
+"deoxyhemoglobin",
+"nitric oxide",
+"no generation"
+],
+"sampleTopics": [
+"Endogenous nitrite reduction by deoxyhemoglobin"
+]
+},
+{
+"concept": "Hemoglobin oxygen affinity (P50)",
+"count": 1,
+"aliases": [
+"p50",
+"high-affinity hb",
+"oxygen affinity",
+"erythrocytosis"
+],
+"sampleTopics": [
+"Low P50 in high-affinity hemoglobin"
+]
+},
+{
+"concept": "Holocytochrome c synthase (HCCS)",
+"count": 1,
+"aliases": [
+"hccs",
+"cytochrome c",
+"heme lyase",
+"c-type cytochrome"
+],
+"sampleTopics": [
+"Covalent attachment of heme to cytochrome c"
+]
+},
+{
+"concept": "Methaemoglobinaemia (CYB5R3)",
+"count": 1,
+"aliases": [
+"cyb5r3",
+"cytochrome b5 reductase",
+"methemoglobinemia",
+"hereditary methaemoglobin"
+],
+"sampleTopics": [
+"Tissue scope of NADH–cytochrome b5 reductase isoforms"
+]
+},
+{
+"concept": "Carbonic anhydrase II deficiency",
+"count": 1,
+"aliases": [
+"car2",
+"ca ii",
+"carbonic anhydrase",
+"osteopetrosis rta"
+],
+"sampleTopics": [
+"Carbonic anhydrase II across bone and kidney"
+]
+},
+{
+"concept": "Respiratory burst (DHR assay)",
+"count": 1,
+"aliases": [
+"dhr assay",
+"respiratory burst",
+"nadph oxidase",
+"myeloperoxidase"
+],
+"sampleTopics": [
+"Composite redox-assay signal versus direct superoxide generation"
+]
+},
+{
+"concept": "Methionine sulfoxide reductase",
+"count": 1,
+"aliases": [
+"msra",
+"methionine sulfoxide",
+"s epimer",
+"oxidative repair"
+],
+"sampleTopics": [
+"Stereoselective repair of methionine oxidation"
+]
+},
+{
+"concept": "Duffy antigen (ACKR1)",
+"count": 1,
+"aliases": [
+"ackr1",
+"duffy antigen",
+"fy antigen",
+"chemokine sink"
+],
+"sampleTopics": [
+"Erythrocyte chemokine binding without canonical signaling"
+]
+},
+{
+"concept": "Antibody avidity versus affinity",
+"count": 1,
+"aliases": [
+"avidity",
+"affinity",
+"multivalent binding",
+"igg avidity"
+],
+"sampleTopics": [
+"Antibody site affinity versus multivalent avidity"
+]
+},
+{
+"concept": "Secretory IgA (pIgR)",
+"count": 1,
+"aliases": [
+"siga",
+"pigr",
+"secretory component",
+"j chain"
+],
+"sampleTopics": [
+"Source of the secretory component of IgA"
+]
+},
+{
+"concept": "FcRn (IgG recycling)",
+"count": 1,
+"aliases": [
+"fcrn",
+"igg half-life",
+"neonatal fc receptor",
+"igg recycling"
+],
+"sampleTopics": [
+"Endosomal rescue of serum IgG"
+]
+},
+{
+"concept": "IgG Fc glycosylation",
+"count": 1,
+"aliases": [
+"fc glycan",
+"fcgamma receptor",
+"igg glycoform",
+"afucosylated"
+],
+"sampleTopics": [
+"Separating IgG antigen recognition from Fc receptor engagement"
+]
+},
+{
+"concept": "Activation-induced cytidine deaminase (A",
+"count": 1,
+"aliases": [
+"aid",
+"aicda",
+"class switching",
+"somatic hypermutation"
+],
+"sampleTopics": [
+"Shared initiation of two antibody gene diversification processes"
+]
+},
+{
+"concept": "Terminal deoxynucleotidyl transferase (T",
+"count": 1,
+"aliases": [
+"tdt",
+"dntt",
+"n-nucleotides",
+"junctional diversity"
+],
+"sampleTopics": [
+"N-nucleotide addition in natural immune receptor junctions"
+]
+},
+{
+"concept": "V(D)J recombination (RAG)",
+"count": 1,
+"aliases": [
+"rag1",
+"rag2",
+"v(d)j",
+"recombination signal"
+],
+"sampleTopics": [
+"Initiation of endogenous antigen receptor recombination"
+]
+},
+{
+"concept": "IgM and IgD co-expression",
+"count": 1,
+"aliases": [
+"igm",
+"igd",
+"alternative splicing",
+"isotype switch"
+],
+"sampleTopics": [
+"Coexpression of IgM and IgD before class switching"
+]
+},
+{
+"concept": "TCR signalling (ZAP-70)",
+"count": 1,
+"aliases": [
+"zap-70",
+"itam",
+"cd3 zeta",
+"tcr signalling"
+],
+"sampleTopics": [
+"Phosphotyrosine docking in the T-cell receptor complex"
+]
+},
+{
+"concept": "NFAT and calcineurin signalling",
+"count": 1,
+"aliases": [
+"nfat",
+"calcineurin",
+"cyclosporine",
+"tacrolimus"
+],
+"sampleTopics": [
+"Calcium-dependent transcription factor dephosphorylation"
+]
+},
+{
+"concept": "Complement pathways (CH50/AH50)",
+"count": 1,
+"aliases": [
+"ch50",
+"ah50",
+"classical pathway",
+"alternative pathway"
+],
+"sampleTopics": [
+"Paired functional complement assays"
+]
+},
+{
+"concept": "C3 convertases (C4b2a, C3bBb)",
+"count": 1,
+"aliases": [
+"c3 convertase",
+"c4b2a",
+"c3bbb",
+"c3 cleavage"
+],
+"sampleTopics": [
+"Complement initiation complexes that cleave the same substrate"
+]
+},
+{
+"concept": "C3b opsonins (iC3b, CR3)",
+"count": 1,
+"aliases": [
+"ic3b",
+"cr3",
+"cd11b",
+"opsonin"
+],
+"sampleTopics": [
+"C3b cleavage preserves one recognition function"
+]
+},
+{
+"concept": "MHC class I antigen presentation",
+"count": 1,
+"aliases": [
+"tap",
+"mhc class i",
+"hla class i",
+"peptide loading"
+],
+"sampleTopics": [
+"ER delivery of endogenous class I peptides"
+]
+},
+{
+"concept": "Complement system",
+"count": 1,
+"aliases": [
+"c3b",
+"thioester bond",
+"complement activation"
+],
+"sampleTopics": [
+"Covalent tethering of activated complement"
+]
+},
+{
+"concept": "Cytokine receptor signaling",
+"count": 1,
+"aliases": [
+"il-6",
+"gp130",
+"trans-signaling"
+],
+"sampleTopics": [
+"A soluble receptor can extend cytokine responsiveness"
+]
+},
+{
+"concept": "Apoptosis pathways",
+"count": 1,
+"aliases": [
+"granzyme b",
+"bid cleavage",
+"mitochondrial apoptosis"
+],
+"sampleTopics": [
+"Direct proteolytic link to the mitochondrial apoptosis arm"
+]
+},
+{
+"concept": "Nrf2-Keap1 oxidative stress",
+"count": 1,
+"aliases": [
+"nrf2",
+"keap1",
+"antioxidant response"
+],
+"sampleTopics": [
+"Stress-dependent stabilization of a transcriptional regulator"
+]
+},
+{
+"concept": "Nitrogen balance",
+"count": 1,
+"aliases": [
+"nitrogen balance",
+"protein nitrogen",
+"6.25 factor"
+],
+"sampleTopics": [
+"Nitrogen balance from total intake and measured losses"
+]
+},
+{
+"concept": "Protein quality assessment",
+"count": 1,
+"aliases": [
+"diaas",
+"limiting amino acid",
+"protein score"
+],
+"sampleTopics": [
+"Limiting digestible indispensable amino acid"
+]
+},
+{
+"concept": "Cytochrome P450 monooxygenase",
+"count": 1,
+"aliases": [
+"cyp450",
+"monooxygenase",
+"mixed function oxidase"
+],
+"sampleTopics": [
+"Oxygen fate in a human monooxygenase reaction"
+]
+},
+{
+"concept": "Lactose synthesis",
+"count": 1,
+"aliases": [
+"alpha-lactalbumin",
+"lactose synthase",
+"galactosyltransferase"
+],
+"sampleTopics": [
+"Substrate redirection by mammary alpha-lactalbumin"
+]
+},
+{
+"concept": "NAD kinase (NADP+ synthesis)",
+"count": 1,
+"aliases": [
+"nad kinase",
+"nadp+ synthesis",
+"nadk",
+"nicotinamide cofactor",
+"nad+ phosphorylation"
+],
+"sampleTopics": [
+"NAD kinase changes phosphate content without performing a redox step"
+]
+},
+{
+"concept": "Folate polyglutamylation (FPGS)",
+"count": 1,
+"aliases": [
+"fpgs",
+"folylpolyglutamate synthe",
+"folate polyglutamate",
+"folate trapping",
+"polyglutamyl folate"
+],
+"sampleTopics": [
+"Intracellular trapping of folate cofactors"
+]
+},
+{
+"concept": "System xc- (cystine-glutamate exchange)",
+"count": 1,
+"aliases": [
+"system xc-",
+"xct",
+"cystine glutamate antipor",
+"slc7a11",
+"cystine import"
+],
+"sampleTopics": [
+"Cystine import linked to cytosolic glutathione supply"
+]
+},
+{
+"concept": "Ethanol metabolism (ADH, ALDH)",
+"count": 1,
+"aliases": [
+"alcohol metabolism",
+"aldh2",
+"alcohol dehydrogenase",
+"acetaldehyde",
+"ethanol oxidation"
+],
+"sampleTopics": [
+"Aldehyde dehydrogenation with nicotinamide reduction"
+]
+},
+{
+"concept": "Hyperglycaemic hyponatraemia",
+"count": 1,
+"aliases": [
+"pseudohyponatraemia",
+"glucose hyponatraemia",
+"hyponatraemia (glucose)",
+"osmotic dilution",
+"sodium dilution"
+],
+"sampleTopics": [
+"Osmotic sodium dilution during hyperglycemia"
+]
+},
+{
+"concept": "Creatinine as a GFR marker",
+"count": 1,
+"aliases": [
+"serum creatinine",
+"creatinine clearance",
+"egfr",
+"gfr marker",
+"creatinine steady state"
+],
+"sampleTopics": [
+"Creatinine concentration during abrupt filtration change"
+]
+},
+{
+"concept": "Timed urine collection (24-h)",
+"count": 1,
+"aliases": [
+"24-hour urine",
+"timed urine",
+"24h urine",
+"urine collection",
+"urinary excretion"
+],
+"sampleTopics": [
+"Incomplete timed urine and apparent analyte excretion"
+]
+},
+{
+"concept": "D-lactate (D-lactic acidosis)",
+"count": 1,
+"aliases": [
+"d-lactate",
+"d-lactic acidosis",
+"d-lactic",
+"lactate isomer",
+"stereoisomer lactate"
+],
+"sampleTopics": [
+"Stereoselectivity of conventional lactate measurement"
+]
+},
+{
+"concept": "Enzymatic creatinine assay",
+"count": 1,
+"aliases": [
+"creatinine assay",
+"sarcosine oxidase",
+"enzymatic creatinine",
+"jaffe method",
+"creatinine method"
+],
+"sampleTopics": [
+"Enzymatic creatinine measurement through a downstream reporter"
+]
+},
+{
+"concept": "Prostate-specific antigen (PSA)",
+"count": 1,
+"aliases": [
+"psa",
+"free psa",
+"free-to-total psa",
+"prostate antigen",
+"psa ratio"
+],
+"sampleTopics": [
+"Free PSA percentage without interpreting a screening threshold"
+]
+},
+{
+"concept": "CA 19-9 tumour marker",
+"count": 1,
+"aliases": [
+"ca 19-9",
+"ca19-9",
+"sialyl lewis a",
+"sialyl-lea",
+"tumour marker"
+],
+"sampleTopics": [
+"Glycan biosynthesis limitation of a serum tumor marker"
+]
+},
+{
+"concept": "Macroprolactinaemia",
+"count": 1,
+"aliases": [
+"macroprolactin",
+"macroprolactinemia",
+"big prolactin",
+"prolactin complex",
+"high prolactin"
+],
+"sampleTopics": [
+"Prolactin immunoreactivity in high-mass complexes"
+]
+},
+{
+"concept": "IGF-I (binding protein interference)",
+"count": 1,
+"aliases": [
+"igf-1",
+"igf-i",
+"igfbp",
+"igf binding protein",
+"somatomedin c"
+],
+"sampleTopics": [
+"Recovery of total IGF-I after dissociation of binding proteins"
+]
+},
+{
+"concept": "Anion gap",
+"count": 1,
+"aliases": [
+"anion gap",
+"ag",
+"high anion gap",
+"metabolic acidosis",
+"chloride interference"
+],
+"sampleTopics": [
+"Chloride assay cross-reactivity and calculated anion gap"
+]
+},
+{
+"concept": "Copeptin (vasopressin surrogate)",
+"count": 1,
+"aliases": [
+"copeptin",
+"pro-avp",
+"pro-vasopressin",
+"vasopressin marker",
+"avp surrogate"
+],
+"sampleTopics": [
+"Copeptin as a stable fragment of preprovasopressin"
+]
+},
+{
+"concept": "Proinsulin immunoassay",
+"count": 1,
+"aliases": [
+"proinsulin",
+"intact proinsulin",
+"c-peptide",
+"insulin assay",
+"insulin immunoassay"
+],
+"sampleTopics": [
+"Intact proinsulin identifiable through a cleavage-junction epitope"
+]
+},
+{
+"concept": "Soluble transferrin receptor (sTfR)",
+"count": 1,
+"aliases": [
+"stfr",
+"soluble transferrin recep",
+"transferrin receptor",
+"iron status marker",
+"erythroid marker"
+],
+"sampleTopics": [
+"Soluble transferrin receptor and erythroid production"
+]
+},
+{
+"concept": "Spinal muscular atrophy (SMN)",
+"count": 1,
+"aliases": [
+"sma",
+"smn1",
+"smn2",
+"werdnig-hoffmann",
+"exon 7 splicing"
+],
+"sampleTopics": [
+"Productive splicing from a backup SMN gene"
+]
+},
+{
+"concept": "Facioscapulohumeral dystrophy (DUX4)",
+"count": 1,
+"aliases": [
+"fshd",
+"dux4",
+"d4z4 repeat",
+"facioscapulohumeral",
+"dux4 derepression"
+],
+"sampleTopics": [
+"Chromatin derepression coupled to transcript stabilization"
+]
+},
+{
+"concept": "Rett syndrome (MeCP2)",
+"count": 1,
+"aliases": [
+"rett",
+"mecp2",
+"rett syndrome",
+"methyl-cpg binding",
+"mecp2 mutation"
+],
+"sampleTopics": [
+"DNA methyl-mark recognition in a human neurodevelopmental disorder"
+]
+},
+{
+"concept": "5-methylcytosine oxidation (TET)",
+"count": 1,
+"aliases": [
+"tet enzymes",
+"5-hmc",
+"5hmc",
+"tet1",
+"dna demethylation"
+],
+"sampleTopics": [
+"Initial oxidation of methylated cytosine"
+]
+},
+{
+"concept": "RNA editing (ADAR, A-to-I)",
+"count": 1,
+"aliases": [
+"adar",
+"a-to-i editing",
+"inosine",
+"rna editing",
+"adenosine deaminase rna"
+],
+"sampleTopics": [
+"Adenosine-to-inosine editing in a natural neuronal transcript"
+]
+},
+{
+"concept": "N6-methyladenosine (m6A) in mRNA",
+"count": 1,
+"aliases": [
+"m6a",
+"mettl3",
+"mettl14",
+"rna methylation",
+"mettl3/14"
+],
+"sampleTopics": [
+"Internal mRNA adenosine methylation versus 5′ cap modification"
+]
+},
+{
+"concept": "DNA double-strand break response",
+"count": 1,
+"aliases": [
+"gamma-h2ax",
+"mdc1",
+"dsb repair",
+"dna damage response",
+"h2ax phosphorylation"
+],
+"sampleTopics": [
+"Recruitment to phosphorylated H2AX at DNA damage"
+]
+},
+{
+"concept": "Protein folding helpers (PPIase)",
+"count": 1,
+"aliases": [
+"ppiase",
+"cyclophilin",
+"fkbp",
+"peptidyl-prolyl isomerase",
+"prolyl isomerase"
+],
+"sampleTopics": [
+"Peptidyl-proline isomerization as a folding constraint"
+]
+},
+{
+"concept": "Nucleic acid quantification (A260)",
+"count": 1,
+"aliases": [
+"a260",
+"a260/a280",
+"uv absorbance",
+"dna quantification",
+"nucleic acid purity"
+],
+"sampleTopics": [
+"Overlapping absorbance in a crude nucleic acid sample"
+]
+},
+{
+"concept": "Ligand binding (Kd and occupancy)",
+"count": 1,
+"aliases": [
+"kd",
+"dissociation constant",
+"fractional occupancy",
+"binding curve",
+"ligand affinity"
+],
+"sampleTopics": [
+"Single-site fractional binding from a dissociation constant"
+]
+},
+{
+"concept": "Peptide bond hydrolysis (proteases)",
+"count": 1,
+"aliases": [
+"proteolysis",
+"peptidase",
+"peptide hydrolysis",
+"18o water",
+"protease mechanism"
+],
+"sampleTopics": [
+"Water oxygen after hydrolytic peptide-bond cleavage"
+]
+},
+{
+"concept": "Acetyl-CoA thioester bond",
+"count": 1,
+"aliases": [
+"thioester",
+"acetyl-coa",
+"high-energy thioester",
+"acyl transfer",
+"activated acyl"
+],
+"sampleTopics": [
+"Thioester acyl-transfer tendency"
+]
+},
+{
+"concept": "Cis and trans fatty acids",
+"count": 1,
+"aliases": [
+"trans fat",
+"cis double bond",
+"trans fatty acid",
+"unsaturated fatty acid",
+"hydrogenated fat"
+],
+"sampleTopics": [
+"Cis versus trans isomer geometry in fatty acid packing"
+]
+},
+{
+"concept": "Plasmalogens (vinyl ether lipids)",
+"count": 1,
+"aliases": [
+"plasmalogen",
+"vinyl ether",
+"ethanolamine plasmalogen",
+"ether lipid",
+"plasmenyl lipid"
+],
+"sampleTopics": [
+"Vinyl ether as a defining plasmalogen linkage"
+]
+},
+{
+"concept": "Albumin Cys34 (mixed disulfide)",
+"count": 1,
+"aliases": [
+"albumin cys34",
+"cysteinylation",
+"mixed disulfide",
+"cys34",
+"albumin thiol"
+],
+"sampleTopics": [
+"Reversible redox modification at albumin's unpaired cysteine"
+]
+},
+{
+"concept": "Macular corneal dystrophy",
+"count": 1,
+"aliases": [
+"mcd",
+"chst6",
+"corneal dystrophy",
+"keratan sulfate",
+"corneal keratan"
+],
+"sampleTopics": [
+"Macular corneal dystrophy: qualitative keratan sulfation defect"
+]
+},
+{
+"concept": "Fibronectin (RGD, integrin)",
+"count": 1,
+"aliases": [
+"fibronectin",
+"rgd motif",
+"integrin alpha5beta1",
+"phsrn",
+"cell adhesion"
+],
+"sampleTopics": [
+"Fibronectin and integrin α5β1: adhesion synergy"
+]
+},
+{
+"concept": "Osteopontin (mineral nucleation)",
+"count": 1,
+"aliases": [
+"osteopontin",
+"opn",
+"spp1",
+"hydroxyapatite",
+"phosphoserine"
+],
+"sampleTopics": [
+"Osteopontin phosphorylation and mineral nucleation"
+]
+},
+{
+"concept": "IF1 (ATP synthase inhibitor)",
+"count": 1,
+"aliases": [
+"if1",
+"atpif1",
+"atp synthase inhibitor",
+"atpase inhibitor",
+"f1 inhibitor"
+],
+"sampleTopics": [
+"Direction-selective IF1 action in a mammalian ATP synthase assay"
+]
+},
+{
+"concept": "Coenzyme Q (ubiquinone) synthesis",
+"count": 1,
+"aliases": [
+"coq2",
+"ubiquinone",
+"coenzyme q10",
+"coq deficiency",
+"polyprenyl transfer"
+],
+"sampleTopics": [
+"COQ2 and assembly of the ubiquinone hydrophobic substituent"
+]
+},
+{
+"concept": "TMEM70 (ATP synthase assembly)",
+"count": 1,
+"aliases": [
+"tmem70",
+"atp synthase assembly",
+"complex v deficiency",
+"nuclear complex v",
+"atp synthase defect"
+],
+"sampleTopics": [
+"TMEM70-associated ATP synthase assembly"
+]
+},
+{
+"concept": "MICOS (cristae junctions)",
+"count": 1,
+"aliases": [
+"micos",
+"mic60",
+"mitofilin",
+"cristae junction",
+"cristae organizing system"
+],
+"sampleTopics": [
+"MICOS and the crista–boundary membrane junction"
+]
+},
+{
+"concept": "TFAM (mtDNA packaging)",
+"count": 1,
+"aliases": [
+"tfam",
+"mtdna packaging",
+"lon protease",
+"mitochondrial nucleoid",
+"tfam binding"
+],
+"sampleTopics": [
+"DNA occupancy and turnover of mitochondrial TFAM"
+]
+},
+{
+"concept": "Mitochondrial translation initiation",
+"count": 1,
+"aliases": [
+"mtfmt",
+"formylmethionyl-trna",
+"mitochondrial translation",
+"initiator trna",
+"f-met"
+],
+"sampleTopics": [
+"Folate-derived formylation before mitochondrial translation initiation"
+]
+},
+{
+"concept": "Commutability (reference materials)",
+"count": 1,
+"aliases": [
+"commutability",
+"reference material",
+"bias",
+"method comparison",
+"matrix effect"
+],
+"sampleTopics": [
+"Reference material commutability by difference in bias"
+]
+},
+{
+"concept": "Sample carryover (analyser)",
+"count": 1,
+"aliases": [
+"carryover",
+"carry-over",
+"analyser carryover",
+"carry over",
+"cross-contamination"
+],
+"sampleTopics": [
+"Separating sample carryover from a constant low-end assay bias"
+]
+},
+{
+"concept": "Serum albumin (dye binding)",
+"count": 1,
+"aliases": [
+"albumin",
+"bcg",
+"bromocresol green",
+"dye binding",
+"albumin assay"
+],
+"sampleTopics": [
+"Serum albumin dye binding and acute-phase globulins"
+]
+},
+{
+"concept": "CK-MB (creatine kinase isoenzymes)",
+"count": 1,
+"aliases": [
+"ck-mb",
+"creatine kinase",
+"ck-bb",
+"cardiac marker",
+"ck isoenzyme"
+],
+"sampleTopics": [
+"CK-MB immunoinhibition and the two active B subunits of CK-BB"
+]
+},
+{
+"concept": "Cardiac troponin (hs-cTn)",
+"count": 1,
+"aliases": [
+"troponin",
+"troponin t",
+"troponin i",
+"tnnt2",
+"hs-tnt"
+],
+"sampleTopics": [
+"A noncardiac molecular source of circulating cardiac troponin T"
+]
+},
+{
+"concept": "Cortisol and cortisone (assays)",
+"count": 1,
+"aliases": [
+"cortisol",
+"cortisone",
+"hydrocortisone",
+"lc-ms/ms cortisol",
+"saliva cortisol"
+],
+"sampleTopics": [
+"Cortisol versus cortisone after contamination of a saliva collection"
+]
+},
+{
+"concept": "Corticosteroid-binding globulin (CBG)",
+"count": 1,
+"aliases": [
+"cbg",
+"serpina6",
+"transcortin",
+"cortisol binding globulin",
+"total cortisol"
+],
+"sampleTopics": [
+"Reduced corticosteroid-binding globulin capacity and total cortisol"
+]
+},
+{
+"concept": "Enzymatic ethanol assay",
+"count": 1,
+"aliases": [
+"ethanol assay",
+"alcohol dehydrogenase",
+"adh assay",
+"blood alcohol",
+"ethanol"
+],
+"sampleTopics": [
+"Shared NADH reporter and a spurious enzymatic ethanol result"
+]
+},
+{
+"concept": "Carbohydrate-deficient transferrin",
+"count": 1,
+"aliases": [
+"cdt",
+"disialotransferrin",
+"transferrin isoforms",
+"alcohol marker",
+"trisialotransferrin"
+],
+"sampleTopics": [
+"Inadequate chromatographic resolution in carbohydrate-deficient transferrin"
+]
+},
+{
+"concept": "Alpha-1 acid glycoprotein (AAG)",
+"count": 1,
+"aliases": [
+"aag",
+"orosomucoid",
+"acute phase protein",
+"lidocaine binding",
+"drug binding"
+],
+"sampleTopics": [
+"Acute-phase α1-acid glycoprotein and the free fraction of a basic ligand"
+]
+},
+{
+"concept": "Lipase assay (activity vs mass)",
+"count": 1,
+"aliases": [
+"lipase",
+"lipase activity",
+"immunoreactive lipase",
+"pancreatitis marker",
+"lipase mass"
+],
+"sampleTopics": [
+"Chromogenic lipase activity and rate of product formation"
+]
+},
+{
+"concept": "Epoxyeicosatrienoic acid (EET)",
+"count": 1,
+"aliases": [
+"eet",
+"seh",
+"epoxide hydrolase",
+"cyp epoxygenase",
+"14,15-eet"
+],
+"sampleTopics": [
+"Epoxide hydration in arachidonate mediator turnover"
+]
+},
+{
+"concept": "Isoprostanes (F2-isoprostanes)",
+"count": 1,
+"aliases": [
+"isoprostane",
+"f2-isoprostanes",
+"lipid peroxidation",
+"oxidative stress",
+"8-isoprostane"
+],
+"sampleTopics": [
+"Isoprostanes can form before membrane arachidonate is released"
+]
+},
+{
+"concept": "Bioactive lysophospholipids",
+"count": 1,
+"aliases": [
+"autotaxin",
+"lpa",
+"lysophosphatidic acid"
+],
+"sampleTopics": [
+"Autotaxin converts lysophosphatidylcholine into a signaling phospholipid"
+]
+},
+{
+"concept": "ER protein folding",
+"count": 1,
+"aliases": [
+"calnexin cycle",
+"uggt",
+"er quality control"
+],
+"sampleTopics": [
+"Re-entry into the calnexin cycle after incomplete folding"
+]
+},
+{
+"concept": "ER membrane dynamics",
+"count": 1,
+"aliases": [
+"atlastin",
+"er fusion",
+"er tubules"
+],
+"sampleTopics": [
+"Atlastin-dependent joining of ER tubules"
+]
+},
+{
+"concept": "Nuclear transport",
+"count": 1,
+"aliases": [
+"ran-gtp",
+"importin",
+"nuclear import"
+],
+"sampleTopics": [
+"Nuclear Ran-GTP and asymmetric import cargo release"
+]
+},
+{
+"concept": "Lipid droplet structure",
+"count": 1,
+"aliases": [
+"lipid droplet",
+"phospholipid monolayer",
+"triacylglycerol"
+],
+"sampleTopics": [
+"Neutral-lipid droplets have a phospholipid monolayer"
+]
+},
+{
+"concept": "One-carbon metabolism",
+"count": 1,
+"aliases": [
+"sarcosine dehydrogenase",
+"5,10-methylene thf",
+"folate pool"
+],
+"sampleTopics": [
+"Oxidative demethylation of sarcosine can capture one carbon in folate"
+]
+},
+{
+"concept": "Amino acid synthesis",
+"count": 1,
+"aliases": [
+"asparagine synthetase",
+"glutamine amide",
+"asparagine"
+],
+"sampleTopics": [
+"Asparagine synthetase uses the glutamine side-chain nitrogen"
+]
+},
+{
+"concept": "Lysine catabolism",
+"count": 1,
+"aliases": [
+"saccharopine",
+"aass",
+"hyperlysinemia"
+],
+"sampleTopics": [
+"Saccharopine formation versus subsequent cleavage in lysine catabolism"
+]
+},
+{
+"concept": "Amino acid oxidation",
+"count": 1,
+"aliases": [
+"d-amino acid oxidase",
+"d-serine",
+"hydroxypyruvate"
+],
+"sampleTopics": [
+"D-amino acid oxidase clears D-serine by oxidative deamination"
+]
+},
+{
+"concept": "Tryptophan-kynurenine pathway",
+"count": 1,
+"aliases": [
+"kynurenine",
+"kmo",
+"tryptophan catabolism"
+],
+"sampleTopics": [
+"Kynurenine oxygenation at a branch point"
+]
+},
+{
+"concept": "Haplotype phasing (cis vs trans)",
+"count": 1,
+"aliases": [
+"phasing",
+"cis or trans",
+"haplotype",
+"long read phasing"
+],
+"sampleTopics": [
+"Direct read phasing of two heterozygous sites"
+]
+},
+{
+"concept": "Terminal restriction fragment (TRF)",
+"count": 1,
+"aliases": [
+"trf",
+"terminal restriction",
+"telomere length",
+"trf analysis",
+"telomeric southern"
+],
+"sampleTopics": [
+"A terminal restriction fragment includes more than telomeric repeats"
+]
+},
+{
+"concept": "5-hydroxymethylcytosine (5hmC)",
+"count": 1,
+"aliases": [
+"5hmc",
+"hmc",
+"oxidative bisulfite",
+"ox-bs",
+"5mc vs 5hmc"
+],
+"sampleTopics": [
+"Oxidative bisulfite readout resolves two cytosine modifications"
+]
+},
+{
+"concept": "RNA degradation and poly(A) selection",
+"count": 1,
+"aliases": [
+"poly(a) selection",
+"rna degradation",
+"rna-seq 3 bias",
+"poly a",
+"rna integrity"
+],
+"sampleTopics": [
+"Degraded RNA skews 5′-to-3′ coverage after poly(A) selection"
+]
+},
+{
+"concept": "No-RT control (gDNA contamination)",
+"count": 1,
+"aliases": [
+"no-rt control",
+"rt-minus control",
+"gdna contamination",
+"dnase treatment"
+],
+"sampleTopics": [
+"A no-reverse-transcription result detects non-cDNA signal"
+]
+},
+{
+"concept": "Break-apart FISH",
+"count": 1,
+"aliases": [
+"break-apart fish",
+"fish break-apart",
+"split signal",
+"flanking probes"
+],
+"sampleTopics": [
+"Break-apart FISH detects separation without identifying the fusion partner"
+]
+},
+{
+"concept": "Balanced translocation",
+"count": 1,
+"aliases": [
+"balanced translocation",
+"reciprocal translocation",
+"array cgh",
+"cnv array"
+],
+"sampleTopics": [
+"Copy-number microarray does not exclude a balanced chromosome rearrangement"
+]
+},
+{
+"concept": "RNA-seq normalisation",
+"count": 1,
+"aliases": [
+"rna-seq",
+"tpm",
+"cpm",
+"library normalisation",
+"relative abundance"
+],
+"sampleTopics": [
+"Relative transcript abundance can hide global per-cell RNA increases"
+]
+},
+{
+"concept": "ATAC-seq (chromatin accessibility)",
+"count": 1,
+"aliases": [
+"atac-seq",
+"atac",
+"open chromatin",
+"chromatin accessibility"
+],
+"sampleTopics": [
+"Open-chromatin signals report accessibility, not guaranteed transcription"
+]
+},
+{
+"concept": "Chromatin immunoprecipitation (ChIP)",
+"count": 1,
+"aliases": [
+"chip",
+"chip-seq",
+"chromatin immunoprecipita",
+"tethered binding"
+],
+"sampleTopics": [
+"Chromatin immunoprecipitation can capture an indirectly associated transcription factor"
+]
+},
+{
+"concept": "Single-cell doublets",
+"count": 1,
+"aliases": [
+"doublet",
+"cell doublet",
+"droplet scrna-seq",
+"multiplet",
+"donor mixing"
+],
+"sampleTopics": [
+"A shared cell barcode may represent a doublet rather than one hybrid cell"
+]
+},
+{
+"concept": "Histamine catabolism",
+"count": 1,
+"aliases": [
+"histamine metabolism",
+"hnmt",
+"imidazoleacetic acid",
+"dao",
+"histaminase"
+],
+"sampleTopics": [
+"Histamine N-methyltransferase transfers a methyl group without oxidizing histamine"
+]
+},
+{
+"concept": "Acetylcholine and choline uptake",
+"count": 1,
+"aliases": [
+"choline uptake",
+"hacu",
+"cholinergic terminal",
+"choline acetyltransferase",
+"cholinergic synapse"
+],
+"sampleTopics": [
+"Choline uptake differs from acetylcholine packaging into synaptic vesicles"
+]
+},
+{
+"concept": "Acetylcholinesterase (AChE) anchoring",
+"count": 1,
+"aliases": [
+"ache",
+"colq",
+"collagen q",
+"asymmetric ache",
+"endplate ache"
+],
+"sampleTopics": [
+"Collagen Q localizes acetylcholinesterase without catalytic activity"
+]
+},
+{
+"concept": "Dibucaine number (pseudocholinesterase)",
+"count": 1,
+"aliases": [
+"dibucaine number",
+"dibucaine test",
+"pseudocholinesterase",
+"butyrylcholinesterase",
+"suxamethonium apnoea"
+],
+"sampleTopics": [
+"Dibucaine number reports inhibitor susceptibility, not enzyme abundance"
+]
+},
+{
+"concept": "Melatonin hepatic metabolism",
+"count": 1,
+"aliases": [
+"melatonin metabolism",
+"melatonin sulfate",
+"6-hydroxymelatonin",
+"melatonin hydroxylation",
+"6-sulfatoxymelatonin"
+],
+"sampleTopics": [
+"Hepatic melatonin hydroxylation precedes sulfate conjugation"
+]
+},
+{
+"concept": "GAT1 (GABA transporter)",
+"count": 1,
+"aliases": [
+"gat1",
+"gat-1",
+"gaba transporter",
+"gaba uptake",
+"gaba reuptake"
+],
+"sampleTopics": [
+"GAT1 uses ion gradients to clear extracellular GABA"
+]
+},
+{
+"concept": "Monocarboxylate transporter (MCT)",
+"count": 1,
+"aliases": [
+"mct1",
+"lactate transporter",
+"lactate proton symport",
+"lactate-h+ cotransport",
+"mct family"
+],
+"sampleTopics": [
+"Proton-coupled lactate transport depends on two gradients"
+]
+},
+{
+"concept": "CD73 (ecto-5-nucleotidase)",
+"count": 1,
+"aliases": [
+"cd73",
+"nt5e",
+"amp to adenosine",
+"ecto-nucleotidase",
+"extracellular amp"
+],
+"sampleTopics": [
+"CD73 hydrolyzes extracellular AMP to make adenosine"
+]
+},
+{
+"concept": "AMP deaminase (AMPD1)",
+"count": 1,
+"aliases": [
+"ampd1",
+"myoadenylate deaminase",
+"amp deaminase",
+"imp formation",
+"muscle amp"
+],
+"sampleTopics": [
+"AMP deamination contributes IMP and ammonia in contracting muscle"
+]
+},
+{
+"concept": "Adenylate kinase (myokinase)",
+"count": 1,
+"aliases": [
+"myokinase",
+"ak1",
+"adenylate kinase",
+"2 adp to atp",
+"adp to atp"
+],
+"sampleTopics": [
+"Adenylate kinase generates one high- and one low-phosphate adenylate"
+]
+},
+{
+"concept": "A-kinase anchoring proteins (AKAP)",
+"count": 1,
+"aliases": [
+"akap",
+"akap79",
+"pka anchoring",
+"pka localisation",
+"anchoring protein"
+],
+"sampleTopics": [
+"AKAP scaffolds give protein kinase A spatial specificity"
+]
+},
+{
+"concept": "Adenylosuccinate lyase (ADSL)",
+"count": 1,
+"aliases": [
+"adsl",
+"adenylosuccinase",
+"saicar lyase",
+"sai lyase",
+"adenylosuccinate lyase"
+],
+"sampleTopics": [
+"Adenylosuccinate lyase participates in two fumarate-releasing reactions"
+]
+},
+{
+"concept": "GPIHBP1 (LPL shuttle)",
+"count": 1,
+"aliases": [
+"gpihbp1",
+"lpl transport",
+"endothelial lpl",
+"luminal lpl",
+"lipase shuttle"
+],
+"sampleTopics": [
+"GPIHBP1 positions active lipoprotein lipase in the capillary lumen"
+]
+},
+{
+"concept": "LMF1 (lipase maturation factor)",
+"count": 1,
+"aliases": [
+"lmf1",
+"lipase maturation",
+"lpl maturation",
+"lipase maturation factor"
+],
+"sampleTopics": [
+"LMF1 supports maturation of more than one plasma lipase"
+]
+},
+{
+"concept": "ANGPTL3",
+"count": 1,
+"aliases": [
+"angptl3",
+"angiopoietin-like 3",
+"lpl inhibitor",
+"endothelial lpl block",
+"angptl-3"
+],
+"sampleTopics": [
+"ANGPTL3 can suppress both triglyceride and HDL remodeling lipases"
+]
+},
+{
+"concept": "SR-BI (scavenger receptor B1)",
+"count": 1,
+"aliases": [
+"sr-bi",
+"scarb1",
+"selective hdl uptake",
+"hdl ester uptake",
+"sr bi"
+],
+"sampleTopics": [
+"SR-BI can remove HDL core lipid without proportional uptake of its protein scaffold"
+]
+},
+{
+"concept": "ABCG1 (cholesterol efflux)",
+"count": 1,
+"aliases": [
+"abcg1",
+"abcg1 efflux",
+"lipidated hdl efflux",
+"hdl efflux",
+"abc transporter g1"
+],
+"sampleTopics": [
+"ABCG1 preferentially supports cholesterol efflux to lipidated acceptors"
+]
+},
+{
+"concept": "Endothelial lipase (EL)",
+"count": 1,
+"aliases": [
+"endothelial lipase",
+"lipg",
+"hdl phospholipase",
+"el lipase",
+"hdl phospholipid"
+],
+"sampleTopics": [
+"Endothelial lipase preferentially acts on lipoprotein surface phospholipid"
+]
+},
+{
+"concept": "Hepatic lipase (HL)",
+"count": 1,
+"aliases": [
+"hepatic lipase",
+"lipc",
+"hl",
+"hdl triglyceride lipase",
+"hepatic tg lipase"
+],
+"sampleTopics": [
+"Hepatic lipase alters triglyceride content of HDL after lipid exchange"
+]
+},
+{
+"concept": "PLTP (phospholipid transfer protein)",
+"count": 1,
+"aliases": [
+"pltp",
+"phospholipid transfer",
+"pl transfer protein",
+"hdl phospholipid transfer",
+"pl transfer"
+],
+"sampleTopics": [
+"PLTP transfers polar phospholipid rather than exchanging neutral core lipid"
+]
+},
+{
+"concept": "Perilipin-1 (lipid droplet)",
+"count": 1,
+"aliases": [
+"perilipin",
+"plin1",
+"abhd5",
+"cgi-58",
+"abhd5 coactivator"
+],
+"sampleTopics": [
+"Perilipin control of lipolysis through coactivator sequestration"
+]
+},
+{
+"concept": "Paraoxonase 1 (PON1)",
+"count": 1,
+"aliases": [
+"pon1",
+"paraoxonase",
+"hdl lactonase",
+"lactonase",
+"paraoxonase-1"
+],
+"sampleTopics": [
+"HDL-associated PON1 can catalyze lactone ring opening"
+]
+},
+{
+"concept": "Sphingosine-1-phosphate (S1P)",
+"count": 1,
+"aliases": [
+"s1p",
+"sphingosine 1 phosphate",
+"apom",
+"hdl s1p",
+"sphingosine phosphate"
+],
+"sampleTopics": [
+"ApoM determines the HDL-associated fraction of sphingosine-1-phosphate"
+]
+},
+{
+"concept": "ATP8B1 (phospholipid flippase)",
+"count": 1,
+"aliases": [
+"atp8b1",
+"pfic1",
+"phospholipid flippase",
+"canalicular flippase",
+"pfic type 1"
+],
+"sampleTopics": [
+"ATP8B1 helps maintain canalicular phospholipid asymmetry"
+]
+},
+{
+"concept": "Bile salt conjugates (taurine, glycine)",
+"count": 1,
+"aliases": [
+"taurocholate",
+"glycocholate",
+"bile salt pka",
+"taurine conjugate",
+"glycine conjugate"
+],
+"sampleTopics": [
+"Conjugation and the pH-dependent ionization of bile acids"
+]
+},
+{
+"concept": "Direct reversal repair (ALKBH)",
+"count": 1,
+"aliases": [
+"alkbh",
+"alkbh2",
+"alkbh3",
+"oxidative demethylation",
+"1-methyladenine"
+],
+"sampleTopics": [
+"Oxidative direct reversal of 1-methyladenine by a human dioxygenase"
+]
+},
+{
+"concept": "DNA ligase (nick sealing)",
+"count": 1,
+"aliases": [
+"dna ligase",
+"ligase iii",
+"nick sealing",
+"ligase adenylation",
+"ligase i"
+],
+"sampleTopics": [
+"Nick ligation proceeds through a 5′-adenylated DNA intermediate"
+]
+},
+{
+"concept": "XRCC1 (single-strand break repair)",
+"count": 1,
+"aliases": [
+"xrcc1",
+"single-strand break repai",
+"ssbr",
+"pol beta",
+"ligase iii"
+],
+"sampleTopics": [
+"XRCC1 organizes repair without being the polymerizing or sealing enzyme"
+]
+},
+{
+"concept": "MUTYH and 8-oxoguanine repair",
+"count": 1,
+"aliases": [
+"mutyh",
+"8-oxog",
+"mutyh-associated",
+"myh glycosylase",
+"oxidative dna damage"
+],
+"sampleTopics": [
+"MUTYH removes the unmodified partner of an oxidized base"
+]
+},
+{
+"concept": "MTH1 (NUDT1) nucleotide pool",
+"count": 1,
+"aliases": [
+"mth1",
+"nudt1",
+"8-oxo-dgtp",
+"oxidised dntp",
+"nucleotide pool"
+],
+"sampleTopics": [
+"NUDT1 sanitizes the oxidized precursor pool before polymerization"
+]
+},
+{
+"concept": "RNase H2 (ribonucleotide excision)",
+"count": 1,
+"aliases": [
+"rnase h2",
+"rnaseh2",
+"ribonucleotide excision",
+"aicardi-goutieres",
+"embedded ribonucleotide"
+],
+"sampleTopics": [
+"RNase H2 initiates repair of isolated ribonucleotides embedded in DNA"
+]
+},
+{
+"concept": "DNA topoisomerase II",
+"count": 1,
+"aliases": [
+"topoisomerase ii",
+"topo ii",
+"etoposide",
+"decatenation",
+"dna gyrase"
+],
+"sampleTopics": [
+"Type II topoisomerase decatenation requires duplex passage"
+]
+},
+{
+"concept": "TDP1 (topoisomerase I repair)",
+"count": 1,
+"aliases": [
+"tdp1",
+"topoisomerase i",
+"top1 adduct",
+"3' tyrosyl",
+"sca23"
+],
+"sampleTopics": [
+"TDP1 resolves a protein remnant on a DNA 3′ terminus"
+]
+},
+{
+"concept": "Origin licensing (MCM loading)",
+"count": 1,
+"aliases": [
+"mcm loading",
+"origin licensing",
+"pre-rc",
+"g1 licensing",
+"mcm complex"
+],
+"sampleTopics": [
+"Loading an origin helicase licenses future initiation but does not start replication"
+]
+},
+{
+"concept": "ATR-ATRIP checkpoint signalling",
+"count": 1,
+"aliases": [
+"atr",
+"atrip",
+"rpa-ssdna",
+"replication stress",
+"atr kinase"
+],
+"sampleTopics": [
+"ATRIP recognizes RPA-coated single-stranded DNA at replication stress"
+]
+},
+{
+"concept": "G-quadruplex DNA",
+"count": 1,
+"aliases": [
+"g-quadruplex",
+"g4 dna",
+"fancj",
+"quadruplex",
+"brip1"
+],
+"sampleTopics": [
+"Human FANCJ can unwind structured guanine-rich DNA"
+]
+},
+{
+"concept": "FACT complex (histone chaperone)",
+"count": 1,
+"aliases": [
+"fact complex",
+"histone chaperone",
+"pol ii elongation",
+"nucleosome barrier",
+"chromatin transcription"
+],
+"sampleTopics": [
+"FACT supports RNA polymerase passage through nucleosomes"
+]
+},
+{
+"concept": "PNKP (DNA end processing)",
+"count": 1,
+"aliases": [
+"pnkp",
+"polynucleotide kinase",
+"3' phosphatase",
+"end processing",
+"ligatable ends"
+],
+"sampleTopics": [
+"PNKP converts nonligatable DNA termini into a ligatable pair"
+]
+},
+{
+"concept": "End resection (MRN-CtIP)",
+"count": 1,
+"aliases": [
+"mrn complex",
+"ctip",
+"end resection",
+"mre11",
+"homologous recombination"
+],
+"sampleTopics": [
+"MRN–CtIP initiation of end resection at a DNA break"
+]
+},
+{
+"concept": "Heme-regulated inhibitor (HRI)",
+"count": 1,
+"aliases": [
+"hri",
+"eif2 alpha kinase",
+"heme regulated",
+"globin translation",
+"eif2a"
+],
+"sampleTopics": [
+"Erythroid HRI coordinates globin synthesis with heme supply"
+]
+},
+{
+"concept": "Alpha-haemoglobin stabilising protein",
+"count": 1,
+"aliases": [
+"ahsp",
+"alpha globin chaperone",
+"alpha chain chaperone",
+"alpha-hb",
+"alpha haemoglobin"
+],
+"sampleTopics": [
+"A globin chaperone transiently binds excess unpaired α-hemoglobin"
+]
+},
+{
+"concept": "Glycolysis net ATP yield",
+"count": 1,
+"aliases": [
+"glycolysis atp",
+"net atp",
+"triose phosphate isomeras",
+"tpi deficiency",
+"payoff phase"
+],
+"sampleTopics": [
+"ATP accounting in glycolysis when only one triose continues"
+]
+},
+{
+"concept": "Pyrimidine 5' nucleotidase deficiency",
+"count": 1,
+"aliases": [
+"nt5c3",
+"pyrimidine nucleotidase",
+"basophilic stippling",
+"p5n-1",
+"haemolytic anaemia"
+],
+"sampleTopics": [
+"Erythrocyte pyrimidine 5′-nucleotidase clears RNA-derived monophosphates"
+]
+},
+{
+"concept": "Ferritin (iron storage)",
+"count": 1,
+"aliases": [
+"ferritin",
+"ferroxidase",
+"h-ferritin",
+"ferritin heavy chain",
+"iron storage"
+],
+"sampleTopics": [
+"Ferritin heavy chains oxidize incoming iron before storage"
+]
+},
+{
+"concept": "Heme transport and recycling",
+"count": 1,
+"aliases": [
+"hrg1",
+"heme transport",
+"heme oxygenase",
+"phagolysosome",
+"heme iron recycling"
+],
+"sampleTopics": [
+"HRG1 delivers phagolysosomal heme to the cytosolic iron-recycling route"
+]
+},
+{
+"concept": "Perls stain (iron)",
+"count": 1,
+"aliases": [
+"perls stain",
+"prussian blue",
+"iron stain",
+"hemosiderin",
+"ferric iron"
+],
+"sampleTopics": [
+"Perls chemistry indicates accessible ferric nonheme iron"
+]
+},
+{
+"concept": "Transferrin iron uptake (STEAP3)",
+"count": 1,
+"aliases": [
+"steap3",
+"transferrin iron",
+"endosomal iron",
+"ferric reductase",
+"dmt1"
+],
+"sampleTopics": [
+"STEAP3 reduces endosomal ferric iron for erythroid transport"
+]
+},
+{
+"concept": "ABCB7 (mitochondrial Fe-S export)",
+"count": 1,
+"aliases": [
+"abcb7",
+"xlsa",
+"fe-s export",
+"mitochondrial iron",
+"sideroblastic anaemia"
+],
+"sampleTopics": [
+"ABCB7 links mitochondrial function with cytosolic iron–sulfur protein maturation"
+]
+},
+{
+"concept": "Congenital dyserythropoietic anaemia (CD",
+"count": 1,
+"aliases": [
+"cda ii",
+"hempas",
+"cda type ii",
+"band 3",
+"sec23b"
+],
+"sampleTopics": [
+"Membrane glycoform changes in congenital dyserythropoietic anemia type II"
+]
+},
+{
+"concept": "Adenosine deaminase (ADA) excess",
+"count": 1,
+"aliases": [
+"ada excess",
+"ada overactivity",
+"adenosine deaminase",
+"adenine nucleotide pool",
+"red cell ada"
+],
+"sampleTopics": [
+"Erythrocyte ADA overactivity can drain a purine salvage substrate"
+]
+},
+{
+"concept": "Nitric oxide and oxyhaemoglobin",
+"count": 1,
+"aliases": [
+"no scavenging",
+"oxyhemoglobin",
+"nitrate",
+"nitric oxide",
+"nitrite"
+],
+"sampleTopics": [
+"Oxyhemoglobin consumes nitric oxide and forms nitrate"
+]
+},
+{
+"concept": "HbS polymerisation (sickling)",
+"count": 1,
+"aliases": [
+"hbs",
+"sickle cell",
+"sickling",
+"sickle polymerisation",
+"delay time"
+],
+"sampleTopics": [
+"Sickle polymerization delay can outlast a brief deoxygenated interval"
+]
+},
+{
+"concept": "Oxygen saturation (SO2)",
+"count": 1,
+"aliases": [
+"functional saturation",
+"fractional saturation",
+"co-oximetry",
+"sao2",
+"carboxyhemoglobin"
+],
+"sampleTopics": [
+"Functional and fractional oxygen saturation use different denominators"
+]
+},
+{
+"concept": "Methemalbumin",
+"count": 1,
+"aliases": [
+"methemalbumin",
+"heme albumin",
+"ferric heme",
+"haemoglobinuria",
+"hemolysis marker"
+],
+"sampleTopics": [
+"Methemalbumin identifies heme carried by albumin rather than assembled globin"
+]
+},
+{
+"concept": "GDP-fucose synthesis",
+"count": 1,
+"aliases": [
+"gdp-fucose",
+"fucose salvage",
+"fucosylation",
+"fuk",
+"lad ii"
+],
+"sampleTopics": [
+"Two routes supply the common GDP-fucose pool"
+]
+},
+{
+"concept": "UDP-glucuronate synthesis",
+"count": 1,
+"aliases": [
+"udp-glucuronate",
+"ugdh",
+"glucuronic acid",
+"nad redox",
+"glucuronidation"
+],
+"sampleTopics": [
+"UDP-glucose dehydrogenase oxidizes a terminal alcohol to a carboxylate"
+]
+},
+{
+"concept": "Triglyceride assay (free glycerol)",
+"count": 1,
+"aliases": [
+"triglyceride assay",
+"free glycerol",
+"glycerol blank",
+"triglycerides",
+"glycerol release"
+],
+"sampleTopics": [
+"Free glycerol can inflate a triglyceride assay based on released glycerol"
+]
+},
+{
+"concept": "Protein glycation (fructosamine)",
+"count": 1,
+"aliases": [
+"fructosamine",
+"fn3k",
+"amadori",
+"glycated protein",
+"advanced glycation"
+],
+"sampleTopics": [
+"Fructosamine-3-kinase can destabilize selected glycated amino groups"
+]
+},
+{
+"concept": "O-glycosylation (core 1, Cosmc)",
+"count": 1,
+"aliases": [
+"cosmc",
+"core 1",
+"c1galt1",
+"tn antigen",
+"mucin-type glycan"
+],
+"sampleTopics": [
+"Cosmc supports elongation of the mucin-type O-glycan after its first GalNAc"
+]
+},
+{
+"concept": "N-glycan fucosylation (FUT8)",
+"count": 1,
+"aliases": [
+"fut8",
+"core fucose",
+"fucosyltransferase",
+"lewis antigen",
+"bombay"
+],
+"sampleTopics": [
+"Core fucosylation and terminal fucosylation target different glycan positions"
+]
+},
+{
+"concept": "Oligoclonal bands (CSF IgG)",
+"count": 1,
+"aliases": [
+"oligoclonal bands",
+"csf igg",
+"intrathecal igg",
+"igg index",
+"multiple sclerosis"
+],
+"sampleTopics": [
+"CSF-restricted oligoclonal IgG bands support local production"
+]
+},
+{
+"concept": "Uromodulin (Tamm-Horsfall protein)",
+"count": 1,
+"aliases": [
+"uromodulin",
+"tamm-horsfall",
+"hepsin",
+"nkcc2",
+"thp"
+],
+"sampleTopics": [
+"Hepsin cleavage allows urinary uromodulin polymers to form"
+]
+},
+{
+"concept": "Faecal calprotectin (S100A8/A9)",
+"count": 1,
+"aliases": [
+"calprotectin",
+"faecal calprotectin",
+"s100a8",
+"ibd",
+"neutrophil marker"
+],
+"sampleTopics": [
+"Fecal calprotectin measures neutrophil-derived material, not a unique diagnosis"
+]
+},
+{
+"concept": "Tissue-nonspecific alkaline phosphatase",
+"count": 1,
+"aliases": [
+"tnap",
+"alkaline phosphatase",
+"hypophosphatasia",
+"pyrophosphate",
+"alp"
+],
+"sampleTopics": [
+"Tissue-nonspecific alkaline phosphatase removes extracellular pyrophosphate"
+]
+},
+{
+"concept": "Faecal occult blood (globin/heme)",
+"count": 1,
+"aliases": [
+"faecal occult blood",
+"fobt",
+"fit test",
+"guaiac",
+"occult blood"
+],
+"sampleTopics": [
+"Fecal globin immunoreactivity and heme chemistry have different digestive stability"
+]
+},
+{
+"concept": "Fat absorption and steatorrhoea",
+"count": 1,
+"aliases": [
+"steatorrhoea",
+"fat malabsorption",
+"coefficient of fat absorp",
+"faecal fat",
+"fat absorption"
+],
+"sampleTopics": [
+"Coefficient of fat absorption is a balance ratio, not stool fat mass"
+]
+},
+{
+"concept": "Protein-losing enteropathy (faecal AAT)",
+"count": 1,
+"aliases": [
+"faecal aat",
+"alpha-1 antitrypsin",
+"protein losing enteropath",
+"intestinal clearance",
+"faecal alpha-1"
+],
+"sampleTopics": [
+"Fecal α1-antitrypsin clearance normalizes excretion to serum concentration"
+]
+},
+{
+"concept": "1,5-anhydroglucitol (1,5-AG)",
+"count": 1,
+"aliases": [
+"1,5-ag",
+"anhydroglucitol",
+"glycaemic marker",
+"glucosuria",
+"glycemic control"
+],
+"sampleTopics": [
+"Glucosuria can lower serum 1,5-anhydroglucitol by changing renal recovery"
+]
+},
+{
+"concept": "Calcium oxalate stones and citrate",
+"count": 1,
+"aliases": [
+"calcium oxalate",
+"citrate",
+"kidney stones",
+"ion activity",
+"nephrolithiasis"
+],
+"sampleTopics": [
+"Citrate complexation can lower calcium activity at unchanged total calcium"
+]
+},
+{
+"concept": "Ceruloplasmin and copper",
+"count": 1,
+"aliases": [
+"ceruloplasmin",
+"wilson disease",
+"non-ceruloplasmin copper",
+"exchangeable copper",
+"atp7b"
+],
+"sampleTopics": [
+"Exchangeable copper and calculated non-ceruloplasmin copper are operationally different"
+]
+},
+{
+"concept": "Beta-2 transferrin (CSF leak)",
+"count": 1,
+"aliases": [
+"beta-2 transferrin",
+"b2 transferrin",
+"csf leak",
+"otorrhoea",
+"rhinorrhoea"
+],
+"sampleTopics": [
+"β2-transferrin detection identifies a transferrin glycoform rather than all transferrin"
+]
+},
+{
+"concept": "Cold agglutinins (spurious MCV)",
+"count": 1,
+"aliases": [
+"cold agglutinin",
+"mcv artefact",
+"autoagglutination",
+"red cell clumping",
+"mcv"
+],
+"sampleTopics": [
+"Cold red-cell agglutination can spuriously alter an automated cell-size result"
+]
+},
+{
+"concept": "Biuret reaction (total protein)",
+"count": 1,
+"aliases": [
+"biuret",
+"total protein",
+"peptide bond",
+"copper complex",
+"protein assay"
+],
+"sampleTopics": [
+"Biuret total protein responds to peptide-bond complexes"
+]
+},
+{
+"concept": "NADH shuttles (malate-aspartate, G3P)",
+"count": 1,
+"aliases": [
+"malate-aspartate shuttle",
+"glycerol phosphate shuttl",
+"g3p shuttle",
+"cytosolic nadh",
+"2.5 atp"
+],
+"sampleTopics": [
+"The ATP difference between shuttles comes from two glycolytic NADH equivalents"
+]
+},
+{
+"concept": "Creatine and phosphocreatine",
+"count": 1,
+"aliases": [
+"creatine kinase",
+"phosphocreatine",
+"creatine cycling",
+"futile cycle",
+"thermogenesis"
+],
+"sampleTopics": [
+"Creatine substrate cycling can dissipate ATP without net phosphocreatine accumulation"
+]
+},
+{
+"concept": "SERCA and sarcolipin",
+"count": 1,
+"aliases": [
+"serca",
+"sarcolipin",
+"phospholamban",
+"calcium pump",
+"atp hydrolysis"
+],
+"sampleTopics": [
+"Sarcolipin decreases SERCA calcium transport per ATP hydrolyzed"
+]
+},
+{
+"concept": "P/O ratio (ATP per oxygen)",
+"count": 1,
+"aliases": [
+"p/o ratio",
+"atp per o2",
+"oxidative phosphorylation",
+"palmitate oxidation",
+"fuel efficiency"
+],
+"sampleTopics": [
+"Oxygen efficiency compares ATP yield against oxygen cost, not ATP per substrate molecule"
+]
+},
+{
+"concept": "Peroxisomal beta-oxidation (ACOX1)",
+"count": 1,
+"aliases": [
+"acyl-coa oxidase",
+"acox1",
+"peroxisome",
+"h2o2",
+"vlcfa"
+],
+"sampleTopics": [
+"Peroxisomal acyl-CoA oxidase passes electrons directly to oxygen"
+]
+},
+{
+"concept": "AMP-activated protein kinase (AMPK)",
+"count": 1,
+"aliases": [
+"ampk",
+"amp kinase",
+"lkb1",
+"thr172",
+"energy sensor"
+],
+"sampleTopics": [
+"AMP can preserve activating phosphorylation of AMPK"
+]
+},
+{
+"concept": "Monocarboxylate transporters (MCT)",
+"count": 1,
+"aliases": [
+"mct1",
+"mct",
+"lactate transport",
+"proton-lactate",
+"lactate shuttle"
+],
+"sampleTopics": [
+"β-cell monocarboxylate transport is normally restricted to limit an alternative insulin trigger"
+]
+},
+{
+"concept": "Adenylate energy charge",
+"count": 1,
+"aliases": [
+"energy charge",
+"adenylate charge",
+"atp:adp ratio",
+"adenylate pool",
+"amp"
+],
+"sampleTopics": [
+"Adenylate energy charge weighs ATP and ADP differently"
+]
+},
+{
+"concept": "GCN2 (amino-acid sensing)",
+"count": 1,
+"aliases": [
+"gcn2",
+"eif2 alpha kinase",
+"uncharged trna",
+"amino acid starvation",
+"integrated stress"
+],
+"sampleTopics": [
+"Amino acid limitation activates GCN2 when charging falls"
+]
+},
+{
+"concept": "Acetate metabolism (ACSS2)",
+"count": 1,
+"aliases": [
+"acss2",
+"acetate",
+"acetyl-coa synthetase",
+"lipogenesis",
+"hypoxia"
+],
+"sampleTopics": [
+"Acetate recycling can supply cytosolic acetyl-CoA when citrate-derived input falls"
+]
+},
+{
+"concept": "MTF1 (zinc-responsive transcription)",
+"count": 1,
+"aliases": [
+"mtf1",
+"metallothionein",
+"znt1",
+"zinc efflux",
+"zinc induction"
+],
+"sampleTopics": [
+"MTF1 coordinates two separate cellular defenses against high zinc"
+]
+},
+{
+"concept": "Lipoic acid synthesis (LIAS)",
+"count": 1,
+"aliases": [
+"lipoic acid",
+"lipoate",
+"lias",
+"lipoylation",
+"lipoyl transfer"
+],
+"sampleTopics": [
+"LIAS-dependent lipoylation serves both glycine cleavage and pyruvate oxidation"
+]
+},
+{
+"concept": "Cysteine desulfurase (NFS1)",
+"count": 1,
+"aliases": [
+"nfs1",
+"fe-s cluster",
+"iron-sulfur cluster",
+"iscu",
+"persulfide sulfur"
+],
+"sampleTopics": [
+"NFS1 provides sulfur for mitochondrial iron–sulfur cluster assembly"
+]
+},
+{
+"concept": "Sulfite oxidase",
+"count": 1,
+"aliases": [
+"sulfite oxidase",
+"sulfite toxicity",
+"cytochrome b5 domain",
+"moco enzyme",
+"sulphite oxidase"
+],
+"sampleTopics": [
+"Human sulfite oxidase passes electrons from molybdenum through a heme relay"
+]
+},
+{
+"concept": "Vitamin D2 vs D3 (ergocalciferol)",
+"count": 1,
+"aliases": [
+"vitamin d2",
+"vitamin d3",
+"ergocalciferol",
+"cholecalciferol",
+"d2 vs d3"
+],
+"sampleTopics": [
+"Vitamin D₂'s additional methyl group and double bond give a net one-carbon mass increase"
+]
+},
+{
+"concept": "ATOX1 (copper chaperone)",
+"count": 1,
+"aliases": [
+"atox1",
+"copper chaperone",
+"atp7b handoff",
+"cu(i) transfer",
+"copper handoff"
+],
+"sampleTopics": [
+"ATOX1 delivers copper to a membrane ATPase without replacing transmembrane pumping"
+]
+},
+{
+"concept": "Alcohol dehydrogenase (ADH1)",
+"count": 1,
+"aliases": [
+"alcohol dehydrogenase",
+"adh1",
+"class i adh",
+"ethanol oxidation",
+"zinc in adh"
+],
+"sampleTopics": [
+"A catalytic zinc site and NAD⁺ serve different roles in alcohol dehydrogenase"
+]
+},
+{
+"concept": "Aldosterone synthase (CYP11B2)",
+"count": 1,
+"aliases": [
+"cyp11b2",
+"aldosterone synthase",
+"18-oxidase",
+"18-hydroxycorticosterone",
+"c18 oxidation"
+],
+"sampleTopics": [
+"Aldosterone synthase finishes a C18 oxidation"
+]
+},
+{
+"concept": "Adiponectin (oligomer assembly)",
+"count": 1,
+"aliases": [
+"adiponectin",
+"acrp30",
+"hmw adiponectin",
+"adipokine oligomers",
+"adiponectin oligomer"
+],
+"sampleTopics": [
+"Adiponectin lysine modifications can change oligomer distribution"
+]
+},
+{
+"concept": "FGF21 (beta-Klotho co-receptor)",
+"count": 1,
+"aliases": [
+"fgf21",
+"beta-klotho",
+"klotho",
+"fgf21 receptor",
+"fgfr1c"
+],
+"sampleTopics": [
+"FGF21 domains contribute differently to capture and receptor activation"
+]
+},
+{
+"concept": "Cortisol 6-beta hydroxylase (CYP3A4)",
+"count": 1,
+"aliases": [
+"cyp3a4 cortisol",
+"6-beta hydroxycortisol",
+"cortisol hydroxylation",
+"hepatic cyp3a",
+"cortisol 6 hydroxylase"
+],
+"sampleTopics": [
+"Cortisol 6β-hydroxylation is distinct from cortisol–cortisone interconversion"
+]
+},
+{
+"concept": "PTH-related peptide (PTHrP)",
+"count": 1,
+"aliases": [
+"pthrp",
+"pth-related peptide",
+"pth1r",
+"pthrp assay",
+"hypercalcaemia of maligna"
+],
+"sampleTopics": [
+"PTH-related peptide can signal through PTH1R without containing the full PTH sequence"
+]
+},
+{
+"concept": "Calcitonin gene (CALCA)",
+"count": 1,
+"aliases": [
+"calca",
+"calcitonin gene",
+"cgrp gene",
+"alternative polyadenylati",
+"cgrp"
+],
+"sampleTopics": [
+"Proximal versus distal polyadenylation restricts which CALCA terminal region enters mature RNA"
+]
+},
+{
+"concept": "Atrial natriuretic peptide (ANP)",
+"count": 1,
+"aliases": [
+"anp",
+"proanp",
+"corin",
+"natriuretic peptide",
+"nppa"
+],
+"sampleTopics": [
+"Corin activates proANP by cleavage rather than raising transcription"
+]
+},
+{
+"concept": "FGF23 (intact vs C-terminal)",
+"count": 1,
+"aliases": [
+"fgf23",
+"fgf-23",
+"c-terminal fgf23",
+"intact fgf23",
+"fgf23 assay"
+],
+"sampleTopics": [
+"An FGF23 fragment assay and an intact assay report different molecular pools"
+]
+},
+{
+"concept": "Alpha-MSH (melanocortins)",
+"count": 1,
+"aliases": [
+"alpha-msh",
+"msh",
+"melanocortin",
+"acth 1-13",
+"pomc products"
+],
+"sampleTopics": [
+"An ACTH segment can be further processed to a distinct melanocortin"
+]
+},
+{
+"concept": "Coupled enzyme assays (reporter)",
+"count": 1,
+"aliases": [
+"coupled assay",
+"reporter enzyme",
+"coupling enzyme",
+"coupled reaction",
+"rate limiting reporter"
+],
+"sampleTopics": [
+"A coupling reaction can limit the reporter independently of the primary enzyme"
+]
+},
+{
+"concept": "Enzyme pH-activity (bell curve)",
+"count": 1,
+"aliases": [
+"ph optimum",
+"bell-shaped ph",
+"enzyme ionisation",
+"ph activity curve",
+"active site pka"
+],
+"sampleTopics": [
+"A bell-shaped activity profile can arise from two required ionization states"
+]
+},
+{
+"concept": "Density gradient centrifugation",
+"count": 1,
+"aliases": [
+"isopycnic",
+"density gradient",
+"buoyant density",
+"cscl gradient",
+"isopycnic banding"
+],
+"sampleTopics": [
+"Buoyant-density equilibrium does not sort solely by particle mass"
+]
+},
+{
+"concept": "Light scattering (SEC-MALS)",
+"count": 1,
+"aliases": [
+"sec-mals",
+"mals",
+"molar mass",
+"size exclusion",
+"light scattering"
+],
+"sampleTopics": [
+"Light scattering can separate molar mass from size-exclusion elution behavior"
+]
+},
+{
+"concept": "A280 protein absorbance",
+"count": 1,
+"aliases": [
+"a280",
+"extinction coefficient",
+"tryptophan absorbance",
+"uv absorbance",
+"tyrosine absorbance"
+],
+"sampleTopics": [
+"Different aromatic residue content changes the intrinsic ultraviolet protein response"
+]
+},
+{
+"concept": "Bradford protein assay",
+"count": 1,
+"aliases": [
+"bradford",
+"coomassie assay",
+"bradford reagent",
+"dye binding assay",
+"protein quantification"
+],
+"sampleTopics": [
+"Bradford protein estimates can depend on using a composition-matched standard"
+]
+},
+{
+"concept": "BCA protein assay",
+"count": 1,
+"aliases": [
+"bca",
+"bicinchoninic acid",
+"bca assay",
+"copper reduction assay",
+"cu+ protein assay"
+],
+"sampleTopics": [
+"Reducing solutes can mimic protein signal in a copper-based assay"
+]
+},
+{
+"concept": "Fluorescence quenching (inner filter)",
+"count": 1,
+"aliases": [
+"inner filter effect",
+"fluorescence quenching",
+"emission absorption",
+"quencher",
+"fluorimetry"
+],
+"sampleTopics": [
+"Absorption of emitted photons can lower fluorescence without reducing fluorophore amount"
+]
+},
+{
+"concept": "Isotope-labelled quantitative proteomics",
+"count": 1,
+"aliases": [
+"silac",
+"heavy light peptide",
+"isotope labelling",
+"quantitative proteomics",
+"stable isotope label"
+],
+"sampleTopics": [
+"Protein isotope labeling compares matched peptide peak areas within one mixture"
+]
+},
+{
+"concept": "FRAP (mobile fraction)",
+"count": 1,
+"aliases": [
+"frap",
+"fluorescence recovery",
+"mobile fraction",
+"photobleaching"
+],
+"sampleTopics": [
+"Fluorescence recovery amplitude and timing report different mobility properties"
+]
+},
+{
+"concept": "Ouchterlony double diffusion",
+"count": 1,
+"aliases": [
+"ouchterlony",
+"double diffusion",
+"gel precipitation",
+"precipitin line",
+"spur formation"
+],
+"sampleTopics": [
+"Antigenic determinants in a gel double-diffusion pattern"
+]
+},
+{
+"concept": "Nephelometry and turbidimetry",
+"count": 1,
+"aliases": [
+"nephelometry",
+"turbidimetry",
+"immunoturbidimetry",
+"light scatter assay",
+"nephelometer"
+],
+"sampleTopics": [
+"Scattered and transmitted light in particle-based protein assays"
+]
+}
+],
+"existing": [
+"BIO-rbc-glycolysis | 2,3-BPG and RBC glycolysis",
+"BIO-abetalipoproteinaemia | Abetalipoproteinaemia",
+"BIO-acetyl-coa-carboxylase | Acetyl-CoA carboxylase (ACC)",
+"BIO-aip | Acute intermittent porphyria",
+"BIO-ada-deficiency | Adenosine deaminase (ADA) deficiency",
+"BIO-alcohol-hypoglycaemia | Alcohol-induced hypoglycaemia",
+"BIO-alkaptonuria | Alkaptonuria",
+"BIO-amino-acid-derivatives | Amino acid derivatives",
+"BIO-amino-acid-properties | Amino acid properties",
+"BIO-ataxia-telangiectasia | Ataxia-telangiectasia",
+"BIO-bacterial-conjugation | Bacterial conjugation",
+"BIO-bacterial-transduction | Bacterial transduction",
+"BIO-bacterial-transformation | Bacterial transformation",
+"BIO-base-excision-repair | Base excision repair (BER)",
+"BIO-beta-oxidation | Beta-oxidation and MCAD deficiency",
+"BIO-bile-acids | Bile acid synthesis",
+"BIO-bilirubin | Bilirubin metabolism",
+"BIO-biotin | Biotin (vitamin B7)",
+"BIO-birt-hogg-dube | Birt-Hogg-Dubé syndrome",
+"BIO-blotting | Blotting techniques",
+"BIO-crispr | CRISPR-Cas9",
+"BIO-cardiolipin | Cardiolipin",
+"BIO-carnitine-cpt | Carnitine shuttle and CPT deficiency",
+"BIO-charcot-marie-tooth | Charcot-Marie-Tooth disease (CMT)",
+"BIO-chargaff | Chargaff rules",
+"BIO-cholesterol-biosynthesis | Cholesterol biosynthesis",
+"BIO-collagen-elastin | Collagen and elastin synthesis",
+"BIO-cori-disease | Cori disease (GSD III)",
+"BIO-cystic-fibrosis | Cystic fibrosis (CFTR)",
+"BIO-cystinosis | Cystinosis",
+"BIO-cystinuria | Cystinuria",
+"BIO-dna-replication | DNA replication enzymes",
+"BIO-de-novo-purine | De novo purine synthesis",
+"BIO-duchenne | Duchenne muscular dystrophy",
+"BIO-ehlers-danlos | Ehlers-Danlos syndrome",
+"BIO-electron-transport-chain | Electron transport chain",
+"BIO-enzyme-kinetics | Enzyme kinetics (Km, Vmax, inhibition)",
+"BIO-epigenetics | Epigenetics and chromatin",
+"BIO-essential-fatty-acids | Essential fatty acids",
+"BIO-fabry | Fabry disease",
+"BIO-farber | Farber disease",
+"BIO-fetal-hemoglobin | Fetal hemoglobin (HbF)",
+"BIO-folate-deficiency | Folate deficiency",
+"BIO-fragile-x | Fragile X syndrome",
+"BIO-g6pd | G6PD deficiency and HMP shunt",
+"BIO-glut-transporters | GLUT transporters",
+"BIO-galactosaemia | Galactosaemia (classic, GALT)",
+"BIO-gaucher | Gaucher disease",
+"BIO-glucokinase | Glucokinase and hexokinase",
+"BIO-gluconeogenesis | Gluconeogenesis",
+"BIO-glycogen-metabolism | Glycogen synthesis and breakdown",
+"BIO-glycolysis-regulation | Glycolysis regulation (PFK-1)",
+"BIO-gunther | Gunther disease (CEP)",
+"BIO-hdl-metabolism | HDL metabolism (Tangier, LCAT)",
+"BIO-hardy-weinberg | Hardy-Weinberg equilibrium",
+"BIO-hartnup | Hartnup disease",
+"BIO-heme-biosynthesis | Heme biosynthesis",
+"BIO-hepcidin | Hepcidin and iron regulation",
+"BIO-hereditary-fructose-intolerance | Hereditary fructose intolerance (HFI)",
+"BIO-homocystinuria | Homocystinuria",
+"BIO-hormone-sensitive-lipase | Hormone-sensitive lipase",
+"BIO-huntington | Huntington disease",
+"BIO-hyperlipoproteinaemia | Hyperlipoproteinaemia (types I, III)",
+"BIO-i-cell | I-cell disease (mucolipidosis II)",
+"BIO-isovaleric-acidemia | Isovaleric acidemia",
+"BIO-ketone-bodies | Ketone bodies",
+"BIO-krabbe | Krabbe disease",
+"BIO-lac-operon | Lac operon",
+"BIO-lesch-nyhan | Lesch-Nyhan syndrome",
+"BIO-lipoproteins | Lipoproteins and apolipoproteins",
+"BIO-lynch-syndrome | Lynch syndrome (HNPCC)",
+"BIO-msud | Maple syrup urine disease (MSUD)",
+"BIO-marfan | Marfan syndrome (fibrillin-1)",
+"BIO-mcardle | McArdle disease (GSD V)",
+"BIO-menkes | Menkes disease (ATP7A)",
+"BIO-metachromatic-leukodystrophy | Metachromatic leukodystrophy",
+"BIO-methionine-cycle | Methionine cycle and homocysteine",
+"BIO-methylmalonic-acidemia | Methylmalonic acidemia",
+"BIO-microrna | MicroRNA (miRNA)",
+"BIO-mitochondrial-inheritance | Mitochondrial inheritance and MERRF",
+"BIO-molecular-diagnostics | Molecular diagnostics (PCR, RFLP)",
+"BIO-molybdenum-cofactor | Molybdenum cofactor deficiency",
+"BIO-mucopolysaccharidoses | Mucopolysaccharidoses (MPS)",
+"BIO-nf2 | Neurofibromatosis type 2 (NF2)",
+"BIO-niacin | Niacin (vitamin B3) deficiency",
+"BIO-niemann-pick | Niemann-Pick disease",
+"BIO-oculocutaneous-albinism | Oculocutaneous albinism",
+"BIO-osteogenesis-imperfecta | Osteogenesis imperfecta (OI)",
+"BIO-pcr | PCR (polymerase chain reaction)",
+"BIO-vitamin-b5 | Pantothenic acid (vitamin B5)",
+"BIO-pku | Phenylketonuria (PKU)",
+"BIO-pleiotropy | Pleiotropy",
+"BIO-polyol-pathway | Polyol pathway (sorbitol)",
+"BIO-pompe | Pompe disease (GSD II)",
+"BIO-pct | Porphyria cutanea tarda",
+"BIO-prader-willi | Prader-Willi syndrome",
+"BIO-pyrimidine | Pyrimidine synthesis and catabolism",
+"BIO-pyruvate-carboxylase | Pyruvate carboxylase and anaplerosis",
+"BIO-pdc | Pyruvate dehydrogenase complex (PDC)",
+"BIO-real-time-pcr | Real-time PCR (Ct value)",
+"BIO-refsum | Refsum disease",
+"BIO-retinoblastoma | Retinoblastoma (RB) protein",
+"BIO-selenium | Selenium (trace element)",
+"BIO-short-chain-fatty-acids | Short-chain fatty acids",
+"BIO-sirtuins | Sirtuins (SIRT1)",
+"BIO-sitosterolaemia | Sitosterolaemia",
+"BIO-steroidogenesis | Steroidogenesis and CAH",
+"BIO-tca-cycle | TCA cycle",
+"BIO-tay-sachs | Tay-Sachs disease (GM2)",
+"BIO-telomerase | Telomerase",
+"BIO-thiamine | Thiamine and Wernicke encephalopathy",
+"BIO-transamination | Transamination and deamination",
+"BIO-transcription | Transcription and splicing",
+"BIO-translation | Translation (protein synthesis)",
+"BIO-transposons | Transposons",
+"BIO-ubiquitin-proteasome | Ubiquitin-proteasome system",
+"BIO-urea-cycle | Urea cycle and hyperammonemia",
+"BIO-uric-acid | Uric acid metabolism",
+"BIO-vitamin-a | Vitamin A and xerophthalmia",
+"BIO-vitamin-b12 | Vitamin B12 (cobalamin) deficiency",
+"BIO-vitamin-b2 | Vitamin B2 (riboflavin)",
+"BIO-vitamin-b6 | Vitamin B6 (PLP)",
+"BIO-vitamin-c | Vitamin C (ascorbic acid) and scurvy",
+"BIO-vitamin-d | Vitamin D activation (calcitriol)",
+"BIO-vitamin-e | Vitamin E (tocopherol)",
+"BIO-vitamin-k | Vitamin K",
+"BIO-von-gierke | Von Gierke disease (GSD I)",
+"BIO-warburg-effect | Warburg effect (aerobic glycolysis)",
+"BIO-wolman | Wolman disease (LAL deficiency)",
+"BIO-x-inactivation | X-chromosome inactivation (Barr body)",
+"BIO-x-ald | X-linked adrenoleukodystrophy",
+"BIO-x-linked-inheritance | X-linked inheritance",
+"BIO-xeroderma-pigmentosum | Xeroderma pigmentosum",
+"BIO-zellweger | Zellweger syndrome (peroxisomal)",
+"BIO-zinc-deficiency | Zinc deficiency (acrodermatitis)",
+"BIO-p53-li-fraumeni | p53 and Li-Fraumeni syndrome"
+]
+}

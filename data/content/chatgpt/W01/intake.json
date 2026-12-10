@@ -1,0 +1,38 @@
+{
+ "batch": "W01",
+ "files": 14,
+ "checksumFailures": [],
+ "questions": 7000,
+ "converted": 7000,
+ "problems": [],
+ "byFormat": {
+  "multi_statement": 1625,
+  "single_best": 5375
+ },
+ "bySubject": {
+  "Anatomy": 1000,
+  "Biochemistry": 1000,
+  "Community Medicine": 1000,
+  "Ophthalmology": 1000,
+  "Pathology": 1000,
+  "Pediatrics": 1000,
+  "Physiology": 1000
+ },
+ "flags": {
+  "absolute_word_cue": 2579,
+  "long_stem": 1966,
+  "converted_select_two": 1625,
+  "chatgpt_clinical_gate": 633,
+  "longest_option_cue": 545,
+  "artificial_frame": 348,
+  "chatgpt_revise": 106,
+  "held_clinical": 104,
+  "held_editorial": 72,
+  "synthetic_table": 46,
+  "image_ref": 25,
+  "negative_stem": 8,
+  "aota": 2
+ },
+ "duplicates": 0,
+ "duplicateSample": []
+}

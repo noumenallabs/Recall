@@ -1,0 +1,182 @@
+# Pathology: 181 concepts already in Recall (id | title | questions)
+PAT-acquired-haemophilia | Acquired haemophilia A | 3
+PAT-acute-inflammation | Acute inflammation and mediators | 16
+PAT-all | Acute lymphoblastic leukaemia (ALL) | 10
+PAT-addison | Addison disease | 11
+PAT-aire-foxp3 | AIRE and FOXP3 disorders | 3
+PAT-aml | AML and APL | 19
+PAT-amyloidosis | Amyloidosis | 15
+PAT-acd | Anaemia of chronic disease | 5
+PAT-aortic | Aortic aneurysm and dissection | 2
+PAT-apoptosis | Apoptosis | 12
+PAT-ards | ARDS and pulmonary oedema | 4
+PAT-arthritis-joint-pathology | Arthritis and synovial pathology | 12
+PAT-asbestos | Asbestos-related disease | 12
+PAT-hypertensive | Atherosclerosis and arteriolosclerosis | 4
+PAT-atrophy | Atrophy | 3
+PAT-autoimmune-ctd | Autoimmune connective tissue diseases | 2
+PAT-aiha | Autoimmune haemolytic anaemia | 8
+PAT-autophagy | Autophagy and ER stress | 2
+PAT-neoplasia | Benign vs malignant neoplasia | 5
+PAT-berry-aneurysm | Berry aneurysm (saccular) | 1
+PAT-blood-components | Blood components and blood groups | 3
+PAT-fanconi | Bone marrow failure syndromes | 11
+PAT-osteopetrosis | Bone metabolic disorders | 18
+PAT-bone-tumours | Bone tumours and tumour-like lesions | 12
+PAT-intracranial-haem | Brain injury (haemorrhage, hypoxia) | 17
+PAT-breast-subtypes | Breast cancer molecular subtypes | 18
+PAT-paget-nipple | Breast lesions (ADH, Paget, phyllodes) | 28
+PAT-bronchiectasis | Bronchiectasis | 6
+PAT-burkitt | Burkitt lymphoma | 4
+PAT-calcification | Calcification (dystrophic, metastatic) | 9
+PAT-cancer-metabolism | Cancer metabolism (Warburg, IDH) | 2
+PAT-carcinoid | Carcinoid tumour and syndrome | 4
+PAT-myxoma | Cardiac myxoma | 1
+PAT-cardiomyopathy | Cardiomyopathy and myocarditis | 3
+PAT-castleman | Castleman disease | 3
+PAT-cell-injury | Cell injury (reversible vs irreversible) | 11
+PAT-senescence | Cellular senescence and telomeres | 4
+PAT-cpm | Central pontine myelinolysis | 2
+PAT-chemical-carcinogenesis | Chemical and UV carcinogenesis | 2
+PAT-chiari | Chiari malformation | 1
+PAT-hepatobiliary-pathology | Cholestatic and biliary liver pathology | 25
+PAT-chondrosarcoma | Chondrosarcoma and chordoma | 5
+PAT-chronic-inflammation | Chronic inflammation and granuloma | 8
+PAT-cml | Chronic myeloid leukaemia (CML) | 10
+PAT-passive-congestion | Chronic passive congestion | 6
+PAT-cirrhosis | Cirrhosis and chronic liver disease | 14
+PAT-cll | CLL and hairy cell leukaemia | 6
+PAT-coag-tests | Coagulation cascade and tests | 7
+PAT-haemophilia | Coagulation factor disorders | 4
+PAT-liver-coagulopathy | Coagulopathy in liver disease | 3
+PAT-coeliac | Coeliac disease and Whipple disease | 10
+PAT-crc | Colorectal carcinoma (CRC) | 8
+PAT-polyposis | Colorectal polyposis syndromes | 12
+PAT-complement | Complement deficiency and HAE | 9
+PAT-congenital-heart | Congenital heart disease | 2
+PAT-cutaneous-adnexal-deposits | Cutaneous adnexal and deposition lesions | 21
+PAT-melanoma | Cutaneous melanoma | 5
+PAT-alzheimer | Dementias (Alzheimer, Pick) | 15
+PAT-demyelinating-toxic-cns | Demyelinating, toxic and congenital CNS | 17
+PAT-muscle | Dermatomyositis and DMD | 17
+PAT-diabetes | Diabetes mellitus | 6
+PAT-ecthyma | Ecthyma gangrenosum | 1
+PAT-embolism | Embolism (air, fat, amniotic) | 7
+PAT-endocarditis | Endocarditis (infective, NBTE) | 2
+PAT-ependymoma | Ependymoma | 6
+PAT-alcoholic-liver | Fatty liver and alcoholic liver disease | 8
+PAT-fibrous-dysplasia | Fibrous dysplasia (McCune-Albright) | 4
+PAT-follicular-lymphoma | Follicular lymphoma and DLBCL | 13
+PAT-ftc | Follicular thyroid carcinoma | 8
+PAT-g6pd-pk | G6PD and pyruvate kinase deficiency | 6
+PAT-gallstones | Gallstones (cholelithiasis) | 4
+PAT-gastric | Gastric tumours (adenocarcinoma, GIST) | 24
+PAT-congenital-gi | GI anomalies and diverticula | 9
+PAT-gct | Giant cell tumour of bone | 2
+PAT-platelet-glycoprotein | Glanzmann and Bernard-Soulier | 9
+PAT-glioblastoma | Glioblastoma (GBM) | 4
+PAT-cns-tumours-glioneuronal | Glioneuronal and rare CNS tumours | 23
+PAT-gn | Glomerulonephritis (types) | 23
+PAT-gpa | Granulomatosis with polyangiitis (GPA) | 1
+PAT-gbs | Guillain-Barre syndrome (GBS) | 2
+PAT-hamartoma | Hamartoma and PTEN syndrome | 7
+PAT-head-neck-sinonasal | Head, neck and sinonasal pathology | 18
+PAT-hcc | Hepatocellular carcinoma (HCC) | 23
+PAT-hereditary-kidney | Hereditary kidney disease | 5
+PAT-hereditary-spherocytosis | Hereditary spherocytosis | 7
+PAT-histiocytic | Histiocytic and mast cell disorders | 15
+PAT-hodgkin | Hodgkin lymphoma | 6
+PAT-hypersensitivity | Hypersensitivity (Gell and Coombs) | 7
+PAT-adaptation | Hypertrophy, hyperplasia, metaplasia | 7
+PAT-hyposplenism | Hyposplenism and Howell-Jolly bodies | 4
+PAT-ibd-colitis-appendix | IBD, colitis and appendiceal pathology | 26
+PAT-infarction | Infarction and gangrene | 4
+PAT-inflammatory-dermatoses | Inflammatory and blistering dermatoses | 33
+PAT-ibc | Inflammatory breast cancer | 3
+PAT-ild | Interstitial lung disease | 19
+PAT-ilc | Invasive lobular carcinoma (ILC) | 7
+PAT-large-vasculitis | Large vessel vasculitis (GCA, Takayasu) | 4
+PAT-lobar-pneumonia | Lobar pneumonia | 2
+PAT-lung-carcinoma | Lung carcinoma (types) | 18
+PAT-lymphoma-translocations | Lymphoma translocations | 2
+PAT-mantle | Mantle cell lymphoma | 4
+PAT-marginal-zone | Marginal zone lymphoma (MALT, splenic) | 4
+PAT-medium-vasculitis | Medium vessel vasculitis (PAN, Kawasaki) | 5
+PAT-medulloblastoma | Medulloblastoma | 5
+PAT-megaloblastic | Megaloblastic anaemia (B12) | 5
+PAT-meningioma | Meningioma | 3
+PAT-metastasis | Metastasis (routes and sites) | 5
+PAT-microcytic | Microcytic anaemia (IDA, sideroblastic) | 7
+PAT-mgus | Monoclonal gammopathy (MGUS) | 5
+PAT-myeloma | Multiple myeloma | 22
+PAT-mds | Myelodysplastic syndrome (MDS) | 7
+PAT-myelofibrosis | Myeloproliferative neoplasms | 12
+PAT-mi | Myocardial infarction (MI) | 4
+PAT-necrosis | Necrosis (types and patterns) | 8
+PAT-neuroblastoma | Neuroblastoma | 2
+PAT-neurocutaneous | Neurocutaneous syndromes | 6
+PAT-bcc | Non-melanoma skin cancers | 10
+PAT-copd | Obstructive lung disease (COPD, asthma) | 8
+PAT-odontogenic-oral-pathology | Odontogenic and oral mucosal pathology | 24
+PAT-oedema | Oedema (transudate vs exudate) | 3
+PAT-oesophageal | Oesophageal carcinoma and Barrett | 13
+PAT-oligodendroglioma | Oligodendroglioma | 2
+PAT-oncogenic-viruses | Oncogenic viruses (HPV, EBV) | 3
+PAT-osteomyelitis | Osteomyelitis | 2
+PAT-ovarian | Ovarian tumours | 25
+PAT-paediatric-pulmonary-vascular | Paediatric lung and pulmonary vascular | 14
+PAT-pdac | Pancreatic adenocarcinoma | 5
+PAT-pancreatic-neoplasms | Pancreatic cystic and endocrine tumours | 18
+PAT-pancreatitis | Pancreatitis (acute, autoimmune) | 8
+PAT-ptc | Papillary thyroid carcinoma (PTC) | 7
+PAT-paraneoplastic | Paraneoplastic syndromes | 11
+PAT-parathyroid-pathology | Parathyroid pathology | 4
+PAT-pnh | Paroxysmal nocturnal haemoglobinuria | 6
+PAT-pericarditis | Pericarditis and Dressler syndrome | 2
+PAT-cgd | Phagocytic disorders (LAD, CGD) | 13
+PAT-pigments | Pigments (hemosiderin, melanin) | 2
+PAT-pilocytic | Pilocytic astrocytoma | 4
+PAT-pituitary | Pituitary disorders | 12
+PAT-placental-gtd | Placental pathology and GTD | 22
+PAT-pneumoconiosis | Pneumoconioses | 8
+PAT-antibody-deficiency | Primary antibody deficiencies | 6
+PAT-hyperaldosteronism | Primary hyperaldosteronism | 1
+PAT-prostate-ca | Prostate: BPH and adenocarcinoma | 8
+PAT-chronic-pyelo | Pyelonephritis and renal stones | 9
+PAT-regulated-cell-death | Pyroptosis, necroptosis, ferroptosis | 7
+PAT-reactive-lymphadenopathy | Reactive lymphadenopathy and spleen | 6
+PAT-rcc | Renal tumours (RCC, Wilms) | 38
+PAT-rhabdomyosarcoma | Rhabdomyosarcoma | 4
+PAT-rheumatic | Rheumatic heart disease | 3
+PAT-schwannoma | Schwannoma | 4
+PAT-scid | SCID and DiGeorge syndrome | 6
+PAT-shock | Shock and septic shock | 3
+PAT-sickle | Sickle cell disease and Hb variants | 8
+PAT-soft-tissue | Soft tissue sarcomas | 35
+PAT-t-nk-lymphoma | T-cell and NK/T-cell lymphomas | 16
+PAT-germ-cell | Testicular tumours | 18
+PAT-male-genital-uropathology | Testicular, penile and bladder lesions | 19
+PAT-thalassaemia | Thalassaemia | 7
+PAT-tao | Thromboangiitis obliterans (Buerger) | 1
+PAT-itp | Thrombocytopenia (ITP, HIT) | 6
+PAT-thrombophilia | Thrombophilia and anticoagulants | 10
+PAT-thrombosis | Thrombosis and pulmonary embolism | 4
+PAT-tma | Thrombotic microangiopathy (TTP, HUS) | 8
+PAT-thymoma | Thymoma | 1
+PAT-thyroid-carcinoma-types | Thyroid carcinoma (types) | 14
+PAT-thyroiditis | Thyroiditis and Graves disease | 9
+PAT-trali | TRALI (transfusion lung injury) | 1
+PAT-transfusion-reactions | Transfusion reactions | 13
+PAT-transplant | Transplant rejection | 17
+PAT-tubulointerstitial-renal | Tubulointerstitial and vascular renal | 10
+PAT-tumour-markers | Tumour markers, IHC and PD-L1 | 5
+PAT-tumour-suppressors | Tumour suppressor genes (TP53, Rb) | 8
+PAT-typhoid | Typhoid ileal perforation | 1
+PAT-urothelial | Urothelial carcinoma (bladder) | 4
+PAT-female-genital-pathology | Uterine, cervical and vulvar pathology | 24
+PAT-vascular-tumours | Vascular tumours (angiosarcoma, Kaposi) | 10
+PAT-vwd | von Willebrand disease (vWD) | 6
+PAT-wallerian | Wallerian degeneration | 9
+PAT-warthin | Warthin tumour | 19
+PAT-was | Wiskott-Aldrich and hyper-IgE | 10
+PAT-wound-healing | Wound healing and keloid | 21
