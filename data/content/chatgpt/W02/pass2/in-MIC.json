@@ -1,0 +1,453 @@
+{
+"subject": "Microbiology",
+"code": "MIC",
+"proposed": [
+{
+"concept": "Clinical serology and immunoassays",
+"count": 223,
+"aliases": [
+"serology",
+"immunoassay",
+"elisa",
+"flow cytometry",
+"clinical serology"
+],
+"sampleTopics": [
+"Duffy-null counts and observed group infection risk",
+"Early platelet recovery and late platelet loss",
+"Blood-group specificity and selective solute transport on one red-cell protein"
+]
+},
+{
+"concept": "Autoimmunity and transplant immunology",
+"count": 153,
+"aliases": [
+"autoimmunity",
+"transplant immunology",
+"autoantibodies",
+"gvhd",
+"autoimmunity and"
+],
+"sampleTopics": [
+"The IL-31 neuroimmune itch axis",
+"Different autoantigen specificity in a shared renal pattern",
+"Persistent anti-HMGCR autoimmunity after an exposure ends"
+]
+},
+{
+"concept": "B-cell immunology and humoral immunity",
+"count": 146,
+"aliases": [
+"b cell",
+"germinal centre",
+"humoral immunity",
+"immunoglobulin",
+"cell immunology"
+],
+"sampleTopics": [
+"Unswitched B-cell diversification",
+"Antibody-dependent NK-cell cytotoxicity",
+"B-cell coreceptor defect"
+]
+},
+{
+"concept": "T-cell immunology and regulation",
+"count": 126,
+"aliases": [
+"t cell",
+"treg",
+"ctla-4",
+"t cell tolerance",
+"cell immunology"
+],
+"sampleTopics": [
+"CTLA-4 and cell-extrinsic suppression",
+"LRBA and CTLA-4 turnover",
+"Regulatory T-cell enrichment in blood"
+]
+},
+{
+"concept": "Innate immunity and NK cells",
+"count": 108,
+"aliases": [
+"nk cell",
+"innate immunity",
+"complement",
+"inflammasome",
+"innate"
+],
+"sampleTopics": [
+"Human NK-cell education",
+"NK-cell recognition of cellular stress",
+"STING-associated interferon signaling"
+]
+},
+{
+"concept": "Cytokines, autoinflammation and PID",
+"count": 85,
+"aliases": [
+"autoinflammation",
+"cytokine",
+"immunodeficiency",
+"interferon",
+"cytokines"
+],
+"sampleTopics": [
+"IL-1 receptor antagonist deficiency",
+"IL-36 receptor selectivity",
+"A20 signaling termination"
+]
+},
+{
+"concept": "MHC and antigen presentation",
+"count": 32,
+"aliases": [
+"mhc",
+"hla",
+"antigen presentation",
+"cross-presentation",
+"mhc and"
+],
+"sampleTopics": [
+"HLA restriction in coeliac immunity",
+"Class II peptide flanks",
+"Nonclassical antigen restriction"
+]
+},
+{
+"concept": "General microbiology and diagnostics",
+"count": 31,
+"aliases": [
+"microbiology diagnostics",
+"antimicrobial resistance",
+"infection control",
+"sterilisation",
+"general microbiology"
+],
+"sampleTopics": [
+"Limits of an isolated anti-DFS70 result",
+"Effects of changing clinical detection on surveillance trends",
+"A missing internal control is not a valid negative"
+]
+},
+{
+"concept": "Hypersensitivity and allergic immunology",
+"count": 14,
+"aliases": [
+"hypersensitivity",
+"allergy",
+"ige",
+"anaphylaxis",
+"hypersensitivity and"
+],
+"sampleTopics": [
+"Basophil response versus sensitization",
+"Airborne peach pollen versus fruit component sensitization",
+"A failed histamine control confounds negative skin responses"
+]
+},
+{
+"concept": "Complement system and disorders",
+"count": 10,
+"aliases": [
+"complement",
+"c1 inhibitor",
+"factor h",
+"membrane attack",
+"complement system"
+],
+"sampleTopics": [
+"Spontaneous C3 hydrolysis and initial fluid-phase activity",
+"Factor H recognizes host-surface cues",
+"C5 cleavage branches into two distinct outputs"
+]
+},
+{
+"concept": "Microbiome and metagenomics",
+"count": 8,
+"aliases": [
+"microbiome",
+"microbiota",
+"metagenomics",
+"dysbiosis",
+"microbiome and"
+],
+"sampleTopics": [
+"A skin commensal name does not decide clinical significance",
+"Relative microbiota abundance and absolute total",
+"Within-sample diversity versus between-sample dissimilarity"
+]
+},
+{
+"concept": "Medical parasitology",
+"count": 4,
+"aliases": [
+"parasitology",
+"protozoa",
+"helminth",
+"malaria",
+"medical parasitology"
+],
+"sampleTopics": [
+"Direct parasitic evidence versus compatible signs",
+"Intermittent detectability of a stool parasite marker",
+"Large ciliated intestinal protozoan"
+]
+},
+{
+"concept": "Medical mycology",
+"count": 3,
+"aliases": [
+"mycology",
+"candida",
+"aspergillus",
+"dimorphic fungi",
+"medical mycology"
+],
+"sampleTopics": [
+"Human T follicular regulatory ancestry",
+"Fungal versus bacterial skin biogeography",
+"Candidate intercellular communication versus demonstrated signaling in human IBD"
+]
+},
+{
+"concept": "Gram-positive bacteriology",
+"count": 2,
+"aliases": [
+"gram positive",
+"staphylococcus",
+"streptococcus",
+"clostridium",
+"gram"
+],
+"sampleTopics": [
+"More than one vaginal community profile can occur without symptoms",
+"Coral-red fluorescence supports an erythrasma clue"
+]
+},
+{
+"concept": "Gram-negative bacteriology",
+"count": 1,
+"aliases": [
+"gram negative",
+"enterobacterales",
+"pseudomonas",
+"neisseria",
+"gram"
+],
+"sampleTopics": [
+"An inflammatory mesenchymal state in human ulcerative colitis"
+]
+}
+],
+"existing": [
+"MIC-acinetobacter | Acinetobacter baumannii",
+"MIC-actinomyces-nocardia | Actinomyces and Nocardia",
+"MIC-adenovirus | Adenovirus",
+"MIC-aeromonas | Aeromonas hydrophila",
+"MIC-alcohol-antisepsis | Alcohol antisepsis",
+"MIC-anaerobic-culture | Anaerobic culture",
+"MIC-angiostrongylus | Angiostrongylus cantonensis",
+"MIC-ast | Antibiotic susceptibility testing (AST)",
+"MIC-antibody-deficiency | Antibody (B-cell) deficiencies",
+"MIC-arcanobacterium | Arcanobacterium haemolyticum",
+"MIC-ascaris | Ascaris lumbricoides",
+"MIC-aspergillus | Aspergillus (aspergillosis)",
+"MIC-bk-polyomavirus | BK polyomavirus",
+"MIC-bartonella | Bacillary angiomatosis",
+"MIC-anthrax | Bacillus anthracis (anthrax)",
+"MIC-bacillus-cereus | Bacillus cereus",
+"MIC-flagella | Bacterial flagella",
+"MIC-growth-curve | Bacterial growth curve",
+"MIC-bacteroides-fragilis | Bacteroides fragilis",
+"MIC-biosafety | Biosafety levels (BSL)",
+"MIC-blastomycosis | Blastomycosis",
+"MIC-blood-culture-contamination | Blood culture contamination",
+"MIC-bordetella | Bordetella pertussis",
+"MIC-botulism | Botulism",
+"MIC-brucella | Brucella (brucellosis)",
+"MIC-burkholderia-cepacia | Burkholderia cepacia complex",
+"MIC-cbnaat | CBNAAT (GeneXpert MTB/RIF)",
+"MIC-campylobacter | Campylobacter jejuni",
+"MIC-candida | Candida species",
+"MIC-capnocytophaga | Capnocytophaga canimorsus",
+"MIC-cre | Carbapenem-resistant Enterobacterales",
+"MIC-central-t-tolerance | Central T-cell tolerance",
+"MIC-chediak-higashi | Chediak-Higashi syndrome",
+"MIC-chikungunya | Chikungunya",
+"MIC-chlamydia | Chlamydia trachomatis",
+"MIC-cholera | Cholera (Vibrio cholerae)",
+"MIC-chromoblastomycosis | Chromoblastomycosis",
+"MIC-cgd | Chronic granulomatous disease",
+"MIC-cmc | Chronic mucocutaneous candidiasis",
+"MIC-citrobacter | Citrobacter koseri",
+"MIC-clonorchis | Clonorchis sinensis",
+"MIC-cdifficile | Clostridioides difficile",
+"MIC-clostridium-perfringens | Clostridium perfringens",
+"MIC-coagulase-negative-staph | Coagulase-negative staphylococci",
+"MIC-coccidioidomycosis | Coccidioidomycosis",
+"MIC-complement-activation | Complement activation pathways",
+"MIC-complement-deficiency | Complement deficiencies",
+"MIC-coombs | Coombs test",
+"MIC-diphtheria | Corynebacterium diphtheriae",
+"MIC-cchf | Crimean-Congo haemorrhagic fever",
+"MIC-cronobacter | Cronobacter sakazakii",
+"MIC-cryptococcus | Cryptococcus neoformans",
+"MIC-cutibacterium | Cutibacterium acnes (C. acnes)",
+"MIC-cmv | Cytomegalovirus (CMV)",
+"MIC-dna-virus-classes | DNA virus structure and classes",
+"MIC-dengue | Dengue",
+"MIC-dermatophytosis | Dermatophytosis (tinea)",
+"MIC-dimorphic | Dimorphic fungi",
+"MIC-diphyllobothrium | Diphyllobothrium latum",
+"MIC-disinfectant-testing | Disinfectant efficacy testing",
+"MIC-dracunculus | Dracunculus medinensis",
+"MIC-dry-heat | Dry heat sterilisation (hot air oven)",
+"MIC-elisa | ELISA (sandwich assay)",
+"MIC-esbl-ampc | ESBL and AmpC beta-lactamases",
+"MIC-eskape | ESKAPE pathogens",
+"MIC-ebola | Ebola virus",
+"MIC-ehrlichiosis | Ehrlichiosis (E. chaffeensis)",
+"MIC-endospore | Endospore",
+"MIC-endotoxin | Endotoxin (LPS)",
+"MIC-entamoeba | Entamoeba histolytica (amoebiasis)",
+"MIC-enterobius | Enterobius vermicularis",
+"MIC-enterococcus-vre | Enterococci and vancomycin resistance",
+"MIC-epidemic-typhus | Epidemic typhus (R. prowazekii)",
+"MIC-ebv | Epstein-Barr virus (EBV)",
+"MIC-erysipeloid | Erysipeloid (E. rhusiopathiae)",
+"MIC-escherichia-coli | Escherichia coli (IMViC)",
+"MIC-escherichia-pathotypes | Escherichia coli pathotypes",
+"MIC-eto | Ethylene oxide sterilisation",
+"MIC-fasciola | Fasciola hepatica",
+"MIC-free-living-amoebae | Free-living amoebae",
+"MIC-fungal-lab | Fungal laboratory diagnosis",
+"MIC-fusarium | Fusarium",
+"MIC-genital-mycoplasmas | Genital mycoplasmas",
+"MIC-giardia | Giardia duodenalis",
+"MIC-gram-stain | Gram stain",
+"MIC-hacek | HACEK organisms",
+"MIC-hiv-infection | HIV infection",
+"MIC-htlv1 | HTLV-1 infection",
+"MIC-haemophilus | Haemophilus influenzae",
+"MIC-hantavirus | Hantavirus",
+"MIC-hepatitis-a | Hepatitis A virus (HAV)",
+"MIC-hepatitis-b | Hepatitis B virus (HBV)",
+"MIC-hepatitis-c | Hepatitis C virus (HCV)",
+"MIC-hepatitis-d | Hepatitis D virus (HDV)",
+"MIC-hepatitis-e | Hepatitis E virus (HEV)",
+"MIC-herpes-b | Herpes B virus (macaque)",
+"MIC-hookworm | Hookworm infection",
+"MIC-hhv6 | Human herpesvirus 6 (HHV-6)",
+"MIC-hpv | Human papillomavirus (HPV)",
+"MIC-h2o2-plasma | Hydrogen peroxide gas plasma",
+"MIC-hyper-ige | Hyper-IgE (Job) syndrome",
+"MIC-transplant-rejection | Hyperacute transplant rejection",
+"MIC-hypochlorite | Hypochlorite disinfection",
+"MIC-immunoglobulin-isotypes | Immunoglobulin isotypes",
+"MIC-influenza | Influenza virus",
+"MIC-katg | Isoniazid resistance (katG)",
+"MIC-jc-polyomavirus | JC polyomavirus (PML)",
+"MIC-kaposi-hhv8 | Kaposi sarcoma (HHV-8)",
+"MIC-klebsiella | Klebsiella pneumoniae",
+"MIC-kyasanur | Kyasanur forest disease",
+"MIC-legionella | Legionella (Legionnaires' disease)",
+"MIC-lad | Leukocyte adhesion deficiency",
+"MIC-lpa | Line probe assay (LPA)",
+"MIC-maldi-tof | MALDI-TOF mass spectrometry",
+"MIC-mhc | MHC class I and II",
+"MIC-macconkey | MacConkey agar",
+"MIC-measles | Measles (rubeola)",
+"MIC-melioidosis | Melioidosis (B. pseudomallei)",
+"MIC-membrane-filtration | Membrane filtration",
+"MIC-mrsa | Methicillin resistance (MRSA)",
+"MIC-moraxella | Moraxella catarrhalis",
+"MIC-mpox | Mpox (monkeypox)",
+"MIC-mumps | Mumps virus",
+"MIC-mycetoma | Mycetoma",
+"MIC-mycobacterium-leprae | Mycobacterium leprae (leprosy)",
+"MIC-mtb | Mycobacterium tuberculosis",
+"MIC-mycoplasma-pneumoniae | Mycoplasma pneumoniae",
+"MIC-nk-cells | Natural killer (NK) cells",
+"MIC-gonorrhoea | Neisseria gonorrhoeae",
+"MIC-neisseria-meningitidis | Neisseria meningitidis",
+"MIC-nipah | Nipah virus",
+"MIC-noncholera-vibrio | Non-cholera Vibrio species",
+"MIC-nonpolio-enterovirus | Non-polio enteroviruses",
+"MIC-ntm | Non-tuberculous mycobacteria (NTM)",
+"MIC-salmonella | Non-typhoidal Salmonella",
+"MIC-norovirus | Norovirus",
+"MIC-opsonisation | Opsonisation",
+"MIC-oxidase | Oxidase test",
+"MIC-paracoccidioidomycosis | Paracoccidioidomycosis",
+"MIC-parainfluenza | Parainfluenza virus",
+"MIC-parvovirus-b19 | Parvovirus B19",
+"MIC-pasteurisation | Pasteurisation",
+"MIC-plague | Plague (Yersinia pestis)",
+"MIC-falciparum | Plasmodium falciparum",
+"MIC-knowlesi | Plasmodium knowlesi",
+"MIC-vivax | Plasmodium vivax",
+"MIC-pneumocystis | Pneumocystis jirovecii",
+"MIC-poxvirus-molluscum | Poxviruses (molluscum)",
+"MIC-prion-decontamination | Prion decontamination",
+"MIC-procalcitonin | Procalcitonin",
+"MIC-proteus | Proteus mirabilis",
+"MIC-pseudomonas | Pseudomonas aeruginosa",
+"MIC-psittacosis | Psittacosis (C. psittaci)",
+"MIC-q-fever | Q fever (Coxiella burnetii)",
+"MIC-qac | Quaternary ammonium compounds",
+"MIC-quorum-sensing | Quorum sensing",
+"MIC-rna-virus-classes | RNA virus classification",
+"MIC-rabies | Rabies virus",
+"MIC-rat-bite-fever | Rat-bite fever",
+"MIC-relapsing-fever | Relapsing fever",
+"MIC-rhinosporidiosis | Rhinosporidiosis",
+"MIC-rhinovirus | Rhinovirus",
+"MIC-rmsf | Rocky Mountain spotted fever",
+"MIC-rotavirus | Rotavirus",
+"MIC-rubella | Rubella virus",
+"MIC-sars-cov-2 | SARS-CoV-2 (COVID-19)",
+"MIC-schistosoma | Schistosoma haematobium",
+"MIC-serratia | Serratia marcescens",
+"MIC-scid | Severe combined immunodeficiency (SCID)",
+"MIC-shigella | Shigella (bacillary dysentery)",
+"MIC-spaulding | Spaulding classification",
+"MIC-transport-media | Specimen transport media",
+"MIC-staph-toxins | Staphylococcal toxins",
+"MIC-staph-aureus | Staphylococcus aureus",
+"MIC-autoclave | Steam sterilisation (autoclave)",
+"MIC-stenotrophomonas | Stenotrophomonas maltophilia",
+"MIC-strep-agalactiae | Streptococcus agalactiae (group B)",
+"MIC-strep-pneumoniae | Streptococcus pneumoniae",
+"MIC-strep-pyogenes | Streptococcus pyogenes (group A)",
+"MIC-strongyloides | Strongyloidiasis",
+"MIC-syphilis | Syphilis (Treponema pallidum)",
+"MIC-syphilis-serology | Syphilis serology (VDRL, RPR)",
+"MIC-tb-smear-culture | TB smear and culture methods",
+"MIC-taenia-solium | Taenia solium (neurocysticercosis)",
+"MIC-talaromyces | Talaromyces marneffei",
+"MIC-tinea-nigra | Tinea nigra",
+"MIC-toll-like-receptors | Toll-like receptors",
+"MIC-toxocariasis | Toxocariasis",
+"MIC-toxoplasmosis | Toxoplasmosis",
+"MIC-trichinella | Trichinella spiralis",
+"MIC-trichomonas | Trichomonas vaginalis",
+"MIC-trichuris | Trichuris trichiura",
+"MIC-truenat | Truenat MTB",
+"MIC-tularaemia | Tularaemia (F. tularensis)",
+"MIC-tyndallisation | Tyndallisation",
+"MIC-type1-hypersensitivity | Type I hypersensitivity",
+"MIC-type3-hypersensitivity | Type III hypersensitivity",
+"MIC-type4-hypersensitivity | Type IV hypersensitivity",
+"MIC-typhoid | Typhoid fever (S. Typhi)",
+"MIC-viridans | Viridans streptococci",
+"MIC-weil-felix | Weil-Felix reaction",
+"MIC-west-nile | West Nile virus",
+"MIC-whipple | Whipple disease",
+"MIC-white-piedra | White piedra",
+"MIC-wiskott-aldrich | Wiskott-Aldrich syndrome",
+"MIC-yellow-fever | Yellow fever",
+"MIC-yersinia-enterocolitica | Yersinia enterocolitica",
+"MIC-zika | Zika virus"
+]
+}

@@ -1,0 +1,173 @@
+{
+  "concepts": [
+    {
+      "conceptId": "SUR-gi-colorectal-and-hernia-surgery",
+      "title": "GI, colorectal and hernia surgery",
+      "aliases": [
+        "colorectal surgery",
+        "bariatric surgery",
+        "stoma",
+        "hernia",
+        "gi colorectal"
+      ],
+      "mergedFrom": [
+        "GI, colorectal and hernia surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-perioperative-safety-and-eras",
+      "title": "Perioperative safety and ERAS",
+      "aliases": [
+        "perioperative safety",
+        "eras",
+        "surgical nutrition",
+        "preoperative risk",
+        "perioperative"
+      ],
+      "mergedFrom": [
+        "Perioperative safety and ERAS"
+      ]
+    },
+    {
+      "conceptId": "SUR-urology-and-paediatric-surgery",
+      "title": "Urology and paediatric surgery",
+      "aliases": [
+        "urology",
+        "paediatric surgery",
+        "wilms tumour",
+        "surgical oncology",
+        "urology and"
+      ],
+      "mergedFrom": [
+        "Urology and paediatric surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-surgical-outcomes-and-grading",
+      "title": "Surgical outcomes and grading",
+      "aliases": [
+        "clavien-dindo",
+        "failure to rescue",
+        "ssi",
+        "surgical outcomes",
+        "surgical"
+      ],
+      "mergedFrom": [
+        "Surgical outcomes and grading"
+      ]
+    },
+    {
+      "conceptId": "SUR-hepatobiliary-and-pancreatic-surgery",
+      "title": "Hepatobiliary and pancreatic surgery",
+      "aliases": [
+        "hepatobiliary",
+        "pancreatic surgery",
+        "hepatic resection",
+        "splenic injury",
+        "hepatobiliary and"
+      ],
+      "mergedFrom": [
+        "Hepatobiliary and pancreatic surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-vascular-surgery",
+      "title": "Vascular surgery",
+      "aliases": [
+        "vascular surgery",
+        "abi",
+        "peripheral arterial",
+        "aneurysm",
+        "vascular"
+      ],
+      "mergedFrom": [
+        "Vascular surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-burns-wounds-and-reconstructive-surgery",
+      "title": "Burns, wounds and reconstructive surgery",
+      "aliases": [
+        "burns",
+        "skin graft",
+        "flap",
+        "necrotising fasciitis",
+        "burns wounds"
+      ],
+      "mergedFrom": [
+        "Burns, wounds and reconstructive surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-breast-surgery-and-oncology",
+      "title": "Breast surgery and oncology",
+      "aliases": [
+        "breast surgery",
+        "breast cancer",
+        "bi-rads",
+        "sentinel node",
+        "breast"
+      ],
+      "mergedFrom": [
+        "Breast surgery and oncology"
+      ]
+    },
+    {
+      "conceptId": "SUR-endocrine-surgery",
+      "title": "Endocrine surgery",
+      "aliases": [
+        "thyroid surgery",
+        "parathyroid surgery",
+        "adrenal surgery",
+        "endocrine surgery",
+        "endocrine"
+      ],
+      "mergedFrom": [
+        "Endocrine surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-trauma-thoracic-and-neurosurgery",
+      "title": "Trauma, thoracic and neurosurgery",
+      "aliases": [
+        "trauma",
+        "atls",
+        "chest trauma",
+        "head injury",
+        "trauma thoracic"
+      ],
+      "mergedFrom": [
+        "Trauma, thoracic and neurosurgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-transfusion-medicine-in-surgery",
+      "title": "Transfusion medicine in surgery",
+      "aliases": [
+        "blood transfusion",
+        "trali",
+        "taco",
+        "massive transfusion",
+        "transfusion medicine"
+      ],
+      "mergedFrom": [
+        "Transfusion medicine in surgery"
+      ]
+    },
+    {
+      "conceptId": "SUR-transplant-surgery",
+      "title": "Transplant surgery",
+      "aliases": [
+        "transplant surgery",
+        "delayed graft function",
+        "organ preservation",
+        "transplant"
+      ],
+      "mergedFrom": [
+        "Transplant surgery"
+      ]
+    }
+  ],
+  "toExisting": [],
+  "wrongSubject": []
+}

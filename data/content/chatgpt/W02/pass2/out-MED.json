@@ -1,0 +1,174 @@
+{
+  "concepts": [
+    {
+      "conceptId": "MED-geriatrics-and-general-medicine",
+      "title": "Geriatrics and general medicine",
+      "aliases": [
+        "geriatrics",
+        "frailty",
+        "polypharmacy",
+        "palliative care",
+        "geriatrics and"
+      ],
+      "mergedFrom": [
+        "Geriatrics and general medicine"
+      ]
+    },
+    {
+      "conceptId": "MED-clinical-reasoning-and-diagnostic-tests",
+      "title": "Clinical reasoning and diagnostic tests",
+      "aliases": [
+        "clinical reasoning",
+        "diagnostic test",
+        "biomarker",
+        "likelihood ratio",
+        "clinical"
+      ],
+      "mergedFrom": [
+        "Clinical reasoning and diagnostic tests"
+      ]
+    },
+    {
+      "conceptId": "MED-neurology-clinical-syndromes",
+      "title": "Neurology clinical syndromes",
+      "aliases": [
+        "neurology",
+        "stroke",
+        "seizure",
+        "neuropathy",
+        "neurology clinical"
+      ],
+      "mergedFrom": [
+        "Neurology clinical syndromes"
+      ]
+    },
+    {
+      "conceptId": "MED-cardiology-clinical-diagnostics",
+      "title": "Cardiology clinical diagnostics",
+      "aliases": [
+        "cardiology",
+        "heart failure",
+        "arrhythmia",
+        "valvular disease",
+        "cardiology clinical"
+      ],
+      "mergedFrom": [
+        "Cardiology clinical diagnostics"
+      ]
+    },
+    {
+      "conceptId": "MED-pulmonology-and-critical-care",
+      "title": "Pulmonology and critical care",
+      "aliases": [
+        "pulmonology",
+        "pneumonia",
+        "pleural effusion",
+        "spirometry",
+        "pulmonology and"
+      ],
+      "mergedFrom": [
+        "Pulmonology and critical care"
+      ]
+    },
+    {
+      "conceptId": "MED-gastroenterology-and-hepatology",
+      "title": "Gastroenterology and hepatology",
+      "aliases": [
+        "gastroenterology",
+        "hepatology",
+        "cirrhosis",
+        "ibd",
+        "gastroenterology and"
+      ],
+      "mergedFrom": [
+        "Gastroenterology and hepatology"
+      ]
+    },
+    {
+      "conceptId": "MED-nephrology-and-electrolytes",
+      "title": "Nephrology and electrolytes",
+      "aliases": [
+        "nephrology",
+        "electrolytes",
+        "hyponatraemia",
+        "glomerulonephritis",
+        "nephrology and"
+      ],
+      "mergedFrom": [
+        "Nephrology and electrolytes"
+      ]
+    },
+    {
+      "conceptId": "MED-rheumatology-and-autoimmune-disease",
+      "title": "Rheumatology and autoimmune disease",
+      "aliases": [
+        "rheumatology",
+        "vasculitis",
+        "crystal arthritis",
+        "autoimmune",
+        "rheumatology and"
+      ],
+      "mergedFrom": [
+        "Rheumatology and autoimmune disease"
+      ]
+    },
+    {
+      "conceptId": "MED-haematology-clinical-diagnostics",
+      "title": "Haematology clinical diagnostics",
+      "aliases": [
+        "haematology",
+        "anaemia",
+        "thrombocytopenia",
+        "myeloma",
+        "haematology clinical"
+      ],
+      "mergedFrom": [
+        "Haematology clinical diagnostics"
+      ]
+    },
+    {
+      "conceptId": "MED-endocrinology-and-metabolism",
+      "title": "Endocrinology and metabolism",
+      "aliases": [
+        "endocrinology",
+        "thyroid",
+        "adrenal",
+        "diabetes",
+        "endocrinology and"
+      ],
+      "mergedFrom": [
+        "Endocrinology and metabolism"
+      ]
+    },
+    {
+      "conceptId": "MED-medical-oncology-and-paraneoplastic",
+      "title": "Medical oncology and paraneoplastic",
+      "aliases": [
+        "medical oncology",
+        "ctdna",
+        "immunotherapy",
+        "microsatellite",
+        "medical"
+      ],
+      "mergedFrom": [
+        "Medical oncology and paraneoplastic"
+      ]
+    },
+    {
+      "conceptId": "MED-infectious-diseases-in-medicine",
+      "title": "Infectious diseases in medicine",
+      "aliases": [
+        "infectious disease",
+        "sepsis",
+        "hiv",
+        "tropical infection",
+        "infectious diseases"
+      ],
+      "mergedFrom": [
+        "Infectious diseases in medicine"
+      ]
+    }
+  ],
+  "toExisting": [],
+  "wrongSubject": []
+}

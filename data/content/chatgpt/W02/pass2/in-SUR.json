@@ -1,0 +1,335 @@
+{
+"subject": "Surgery",
+"code": "SUR",
+"proposed": [
+{
+"concept": "GI, colorectal and hernia surgery",
+"count": 179,
+"aliases": [
+"colorectal surgery",
+"bariatric surgery",
+"stoma",
+"hernia",
+"gi colorectal"
+],
+"sampleTopics": [
+"Ventral abdominal wall: rectus diastasis",
+"Abdominal wall hernia: segment of bowel at risk",
+"Diverticular fistula: paired colorectal and urinary clues"
+]
+},
+{
+"concept": "Perioperative safety and ERAS",
+"count": 175,
+"aliases": [
+"perioperative safety",
+"eras",
+"surgical nutrition",
+"preoperative risk",
+"perioperative"
+],
+"sampleTopics": [
+"Perioperative safety: recovery handover",
+"Perioperative risk assessment",
+"Enhanced recovery pathway design"
+]
+},
+{
+"concept": "Urology and paediatric surgery",
+"count": 109,
+"aliases": [
+"urology",
+"paediatric surgery",
+"wilms tumour",
+"surgical oncology",
+"urology and"
+],
+"sampleTopics": [
+"Urinary retention: documented chronicity",
+"Lower urinary tract symptoms: phase during the bladder cycle",
+"Cystic renal mass: septal enhancement and Bosniak category"
+]
+},
+{
+"concept": "Surgical outcomes and grading",
+"count": 92,
+"aliases": [
+"clavien-dindo",
+"failure to rescue",
+"ssi",
+"surgical outcomes",
+"surgical"
+],
+"sampleTopics": [
+"Surgical quality: failure to rescue",
+"Surgical quality: cumulative morbidity",
+"Surgical quality: Clavien–Dindo subgrades"
+]
+},
+{
+"concept": "Hepatobiliary and pancreatic surgery",
+"count": 87,
+"aliases": [
+"hepatobiliary",
+"pancreatic surgery",
+"hepatic resection",
+"splenic injury",
+"hepatobiliary and"
+],
+"sampleTopics": [
+"Hepatic resection: postoperative liver failure endpoint",
+"Pancreatic surgery: biochemical leak",
+"Pancreatic surgery: postoperative hemorrhage descriptors"
+]
+},
+{
+"concept": "Vascular surgery",
+"count": 83,
+"aliases": [
+"vascular surgery",
+"abi",
+"peripheral arterial",
+"aneurysm",
+"vascular"
+],
+"sampleTopics": [
+"Vascular surgery: noncompressible ankle arteries",
+"Lymphatic surgery: subclinical lymphedema staging",
+"Peripheral arterial surgery: chronic limb-threatening presentation"
+]
+},
+{
+"concept": "Burns, wounds and reconstructive surgery",
+"count": 43,
+"aliases": [
+"burns",
+"skin graft",
+"flap",
+"necrotising fasciitis",
+"burns wounds"
+],
+"sampleTopics": [
+"Burn surgery: depth interpretation",
+"Burns: change in initially threatened neighboring tissue",
+"Burn surgery: original versus revised prognosis scores"
+]
+},
+{
+"concept": "Breast surgery and oncology",
+"count": 34,
+"aliases": [
+"breast surgery",
+"breast cancer",
+"bi-rads",
+"sentinel node",
+"breast"
+],
+"sampleTopics": [
+"Breast surgery: imaging–histology discordance",
+"Breast surgery: characteristics of a postoperative collection",
+"Breast surgery: multiple separate microinvasive foci"
+]
+},
+{
+"concept": "Endocrine surgery",
+"count": 33,
+"aliases": [
+"thyroid surgery",
+"parathyroid surgery",
+"adrenal surgery",
+"endocrine surgery",
+"endocrine"
+],
+"sampleTopics": [
+"Thyroid surgery: concerning early postoperative neck change",
+"Parathyroid surgery: hungry bone laboratory pattern",
+"Adrenal surgery: imaging phenotype and hormone status"
+]
+},
+{
+"concept": "Trauma, thoracic and neurosurgery",
+"count": 33,
+"aliases": [
+"trauma",
+"atls",
+"chest trauma",
+"head injury",
+"trauma thoracic"
+],
+"sampleTopics": [
+"GIST surgery: operative evidence of tumour rupture",
+"Thoracic surgery: unexpected postpneumonectomy space change",
+"Pleural surgery: nonexpandable lung and residual pleural air"
+]
+},
+{
+"concept": "Transfusion medicine in surgery",
+"count": 6,
+"aliases": [
+"blood transfusion",
+"trali",
+"taco",
+"massive transfusion",
+"transfusion medicine"
+],
+"sampleTopics": [
+"Blood transfusion: pulmonary edema mechanism",
+"Blood transfusion: Type II TRALI adjudication",
+"Blood transfusion: near-miss reporting category"
+]
+},
+{
+"concept": "Transplant surgery",
+"count": 6,
+"aliases": [
+"transplant surgery",
+"delayed graft function",
+"organ preservation",
+"transplant"
+],
+"sampleTopics": [
+"HCC transplant tumor burden criteria",
+"Living donor and recipient size assessment",
+"Endograft inflow failure mechanisms"
+]
+}
+],
+"existing": [
+"SUR-abdominal-aortic-aneurysm | Abdominal aortic aneurysm (AAA)",
+"SUR-abdominal-compartment-syndrome | Abdominal compartment syndrome",
+"SUR-achalasia | Achalasia",
+"SUR-appendicitis | Acute appendicitis",
+"SUR-acute-cholangitis | Acute cholangitis",
+"SUR-acute-cholecystitis | Acute cholecystitis",
+"SUR-acute-limb-ischaemia | Acute limb ischaemia (ALI)",
+"SUR-adrenal-incidentaloma | Adrenal tumours (pheo, incidentaloma)",
+"SUR-airway-cricothyroidotomy | Airway management and cricothyroidotomy",
+"SUR-anal-cancer | Anal cancer",
+"SUR-anal-fissure | Anal fissure",
+"SUR-anal-fistula | Anal fistula and perianal abscess",
+"SUR-anaplastic-thyroid-carcinoma | Anaplastic thyroid carcinoma",
+"SUR-animal-bite | Animal bite and tetanus prophylaxis",
+"SUR-anorectal-malformation | Anorectal malformation (ARM)",
+"SUR-arteriovenous-fistula | Arteriovenous fistula (AVF)",
+"SUR-bariatric-surgery | Bariatric surgery and complications",
+"SUR-basilar-skull-fracture | Basilar skull fracture",
+"SUR-breast-cyst | Benign breast disease",
+"SUR-bile-duct-injury | Bile duct injury",
+"SUR-biliary-atresia | Biliary atresia",
+"SUR-gallbladder-carcinoma | Biliary tract cancer (GB, hilar)",
+"SUR-bladder-cancer | Bladder cancer",
+"SUR-blunt-abdominal-trauma | Blunt abdominal trauma (FAST)",
+"SUR-blunt-bowel-injury | Blunt bowel injury",
+"SUR-branchial-cleft-cyst | Branchial cleft cyst",
+"SUR-breast-cancer-pregnancy | Breast cancer in pregnancy",
+"SUR-breast-cancer-subtypes | Breast cancer subtypes and therapy",
+"SUR-breast-workup | Breast cancer work-up and staging",
+"SUR-axillary-management | Breast surgery: BCT and axilla",
+"SUR-burn-parkland | Burns: resuscitation and wound care",
+"SUR-carcinoid-tumours | Carcinoid tumours and syndrome",
+"SUR-carotid-body-tumour | Carotid body tumour",
+"SUR-carotid-stenosis | Carotid stenosis",
+"SUR-central-venous-catheter | Central venous catheterisation",
+"SUR-child-pugh-meld | Child-Pugh and MELD-Na scores",
+"SUR-choledochal-cyst | Choledochal cyst",
+"SUR-chronic-pancreatitis | Chronic pancreatitis",
+"SUR-cleft-lip-palate | Cleft lip and palate",
+"SUR-colonic-volvulus | Colonic volvulus (sigmoid, caecal)",
+"SUR-colorectal-cancer | Colorectal cancer (colon and rectal)",
+"SUR-cabg | Coronary artery bypass (CABG)",
+"SUR-critical-view-of-safety | Critical view of safety (Calot)",
+"SUR-crush-syndrome | Crush syndrome (rhabdomyolysis)",
+"SUR-cystic-hygroma | Cystic hygroma",
+"SUR-desmoid-tumour | Desmoid tumour",
+"SUR-diverticulitis | Diverticulitis",
+"SUR-eras | ERAS and enteral nutrition",
+"SUR-enterocutaneous-fistula | Enterocutaneous fistula",
+"SUR-escharotomy | Escharotomy and inhalation injury",
+"SUR-extradural-haematoma | Extradural vs subdural haematoma",
+"SUR-extremity-vascular-trauma | Extremity vascular trauma",
+"SUR-femoral-hernia | Femoral hernia",
+"SUR-frostbite | Frostbite",
+"SUR-gastric-cancer | Gastric cancer and GIST",
+"SUR-gastric-outlet-obstruction | Gastric outlet obstruction",
+"SUR-gi-bleeding | Gastrointestinal bleeding",
+"SUR-haemorrhagic-shock | Haemorrhagic shock and resuscitation",
+"SUR-haemorrhoids | Haemorrhoids (piles)",
+"SUR-hepatic-adenoma | Hepatic adenoma",
+"SUR-hereditary-crc | Hereditary colorectal cancer",
+"SUR-hiatal-hernia-gerd | Hiatal hernia and GERD",
+"SUR-hydatid-cyst | Hydatid cyst",
+"SUR-hyperchloraemic-acidosis | Hyperchloraemic acidosis",
+"SUR-hypospadias | Hypospadias",
+"SUR-iliopsoas-abscess | Iliopsoas abscess",
+"SUR-incisional-hernia | Incisional hernia",
+"SUR-inguinal-hernia | Inguinal hernia",
+"SUR-intussusception | Intussusception",
+"SUR-liver-resection | Liver resection (Couinaud, FLR)",
+"SUR-lobular-carcinoma-in-situ | Lobular carcinoma in situ (LCIS)",
+"SUR-lymphoedema | Lymphoedema (Stewart-Treves)",
+"SUR-male-breast-cancer | Male breast cancer",
+"SUR-malrotation | Malrotation with volvulus",
+"SUR-meckel-diverticulum | Meckel diverticulum",
+"SUR-meconium-ileus | Meconium ileus",
+"SUR-medullary-thyroid-carcinoma | Medullary thyroid carcinoma (MEN2)",
+"SUR-acute-mesenteric-ischaemia | Mesenteric ischaemia (acute, colitis)",
+"SUR-mucinous-cystic-neoplasm | Mucinous cystic neoplasm",
+"SUR-necrotising-fasciitis | Necrotising soft tissue infection",
+"SUR-nipple-discharge-paget | Nipple discharge and Paget disease",
+"SUR-obturator-hernia | Obturator hernia",
+"SUR-oesophageal-atresia-tef | Oesophageal atresia and TEF",
+"SUR-oesophageal-cancer | Oesophageal cancer",
+"SUR-oesophageal-perforation | Oesophageal perforation (Boerhaave)",
+"SUR-ogilvie-syndrome | Ogilvie syndrome",
+"SUR-oral-cavity-cancer | Oral cavity cancer and neck dissection",
+"SUR-pancreatic-head-cancer | Pancreatic head cancer (Whipple)",
+"SUR-pancreatic-neuroendocrine-tumours | Pancreatic neuroendocrine tumours",
+"SUR-pancreatic-pseudocyst | Pancreatic pseudocyst and necrosis",
+"SUR-parotid-tumours | Parotid and salivary gland tumours",
+"SUR-penetrating-neck-trauma | Penetrating neck trauma",
+"SUR-penile-emergencies | Penile emergencies (priapism, fracture)",
+"SUR-peptic-ulcer-disease | Peptic ulcer (perforation, bleed)",
+"SUR-peripheral-arterial-disease | Peripheral arterial disease",
+"SUR-phyllodes-tumour | Phyllodes tumour",
+"SUR-pilonidal-sinus | Pilonidal sinus",
+"SUR-pneumothorax | Pneumothorax (tension, open)",
+"SUR-portal-hypertension | Portal hypertension (varices, TIPS)",
+"SUR-post-thyroidectomy-hypocalcaemia | Post-thyroidectomy complications",
+"SUR-pressure-injury | Pressure injury and diabetic foot",
+"SUR-primary-hyperparathyroidism | Primary hyperparathyroidism",
+"SUR-bph | Prostate disease (BPH, cancer)",
+"SUR-radiation-enteritis | Radiation enteritis",
+"SUR-raised-icp | Raised ICP and traumatic brain injury",
+"SUR-ranula | Ranula",
+"SUR-rectal-prolapse | Rectal prolapse",
+"SUR-rectus-sheath-haematoma | Rectus sheath haematoma",
+"SUR-retrosternal-goitre | Retrosternal goitre",
+"SUR-richter-hernia | Richter hernia",
+"SUR-sacrococcygeal-teratoma | Sacrococcygeal teratoma (SCT)",
+"SUR-short-bowel-syndrome | Short bowel syndrome",
+"SUR-sialolithiasis | Sialolithiasis",
+"SUR-small-bowel-obstruction | Small bowel obstruction (SBO)",
+"SUR-spigelian-hernia | Spigelian hernia",
+"SUR-spinal-shock | Spinal cord injury (shock, NEXUS)",
+"SUR-splenectomy | Splenectomy (OPSI, ITP)",
+"SUR-splenic-artery-aneurysm | Splenic artery aneurysm",
+"SUR-subclavian-steal | Subclavian steal syndrome",
+"SUR-surgical-site-infection | Surgical site infection (SSI)",
+"SUR-testicular-germ-cell-tumour | Testicular germ cell tumour",
+"SUR-testicular-torsion | Testicular torsion",
+"SUR-flail-chest | Thoracic trauma (non-pneumothorax)",
+"SUR-thyroglossal-duct-cyst | Thyroglossal duct cyst",
+"SUR-trauma-in-pregnancy | Trauma in pregnancy",
+"SUR-undescended-testis | Undescended testis",
+"SUR-ureteric-injury | Ureteric injury",
+"SUR-ureterocele | Ureterocele",
+"SUR-urethral-injury | Urethral and bladder trauma",
+"SUR-overactive-bladder | Urinary incontinence and retention",
+"SUR-urolithiasis | Urolithiasis (stones, obstruction)",
+"SUR-varicocele | Varicocele",
+"SUR-varicose-veins | Varicose veins and venous leg ulcer",
+"SUR-vesicoureteral-reflux | Vesicoureteral reflux (VUR)",
+"SUR-skin-grafts | Wound closure and reconstruction",
+"SUR-wound-dehiscence | Wound dehiscence and evisceration"
+]
+}

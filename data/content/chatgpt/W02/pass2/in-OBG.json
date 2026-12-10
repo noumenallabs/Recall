@@ -1,0 +1,306 @@
+{
+"subject": "Obstetrics & Gynaecology",
+"code": "OBG",
+"proposed": [
+{
+"concept": "Benign uterine and pelvic disorders",
+"count": 247,
+"aliases": [
+"endometriosis",
+"leiomyoma",
+"aub",
+"pelvic prolapse",
+"benign uterine"
+],
+"sampleTopics": [
+"Recurrent loss: scope of a named definition",
+"First-stage documentation: WHO versus ACOG",
+"Cervical readiness: original Bishop components"
+]
+},
+{
+"concept": "Fetal surveillance and antenatal imaging",
+"count": 212,
+"aliases": [
+"fetal doppler",
+"antenatal dating",
+"ctg",
+"fetal growth",
+"fetal surveillance"
+],
+"sampleTopics": [
+"Antenatal dating: late biometry",
+"Antenatal monitoring in India: external size measurement",
+"Antenatal Doppler: maternal and fetal compartments"
+]
+},
+{
+"concept": "Labour, delivery and puerperium",
+"count": 70,
+"aliases": [
+"labour management",
+"induction",
+"preterm labour",
+"caesarean",
+"labour delivery"
+],
+"sampleTopics": [
+"Pregnancy liver laboratory interpretation: placental enzyme fraction",
+"Renal laboratory interpretation in pregnancy",
+"Stages of labor: boundary events"
+]
+},
+{
+"concept": "Gynaecologic oncology and imaging",
+"count": 66,
+"aliases": [
+"o-rads",
+"figo staging",
+"endometrial cancer",
+"ovarian cancer",
+"gynaecologic oncology"
+],
+"sampleTopics": [
+"FIGO System 1: interval regularity and intermenstrual bleeding",
+"FIGO System 2: simultaneous contributors",
+"HPV vaccination: prevention versus treatment"
+]
+},
+{
+"concept": "Reproductive endocrinology and PCOS",
+"count": 45,
+"aliases": [
+"pcos",
+"amenorrhoea",
+"menopause",
+"reproductive"
+],
+"sampleTopics": [
+"Adult PMOS: diagnostic domains",
+"Adult PMOS: counting one morphology domain",
+"PMOS androgen assessment: analytical method"
+]
+},
+{
+"concept": "Medical disorders in pregnancy",
+"count": 36,
+"aliases": [
+"carpreg",
+"gdm",
+"obstetric aps",
+"medical disorders",
+"medical"
+],
+"sampleTopics": [
+"Intrahepatic cholestasis: outcome marker",
+"Menopausal vasomotor symptoms: duration distribution",
+"Indian nonfasting GDM protocol: exact boundary"
+]
+},
+{
+"concept": "Early pregnancy complications and GTD",
+"count": 29,
+"aliases": [
+"early pregnancy loss",
+"ectopic",
+"hyperemesis",
+"gtn",
+"early pregnancy"
+],
+"sampleTopics": [
+"Early pregnancy ultrasound: unknown location",
+"Pregnancy of unknown location: serum hCG limit",
+"Early pregnancy location: heterotopic gestation"
+]
+},
+{
+"concept": "Infertility and assisted reproduction",
+"count": 29,
+"aliases": [
+"infertility",
+"ivf",
+"semen analysis",
+"tubal factor",
+"infertility and"
+],
+"sampleTopics": [
+"Infertility evaluation: age-specific timing",
+"Infertility assessment: separate partner domains",
+"Tubal imaging: apparent proximal obstruction"
+]
+},
+{
+"concept": "Contraception and family planning",
+"count": 28,
+"aliases": [
+"contraception",
+"iud",
+"oral contraceptives",
+"who mec",
+"contraception and"
+],
+"sampleTopics": [
+"Contraceptive effectiveness: use context",
+"WHO contraceptive eligibility categories",
+"Combined hormonal contraceptive eligibility: smoking intensity"
+]
+},
+{
+"concept": "Placental disorders and haemorrhage",
+"count": 22,
+"aliases": [
+"placenta accreta",
+"vasa praevia",
+"pph",
+"placenta praevia",
+"placental disorders"
+],
+"sampleTopics": [
+"Obstetric coagulopathy: pregnancy-specific score domains",
+"Placental edge serial measurements",
+"Vasa previa: maternal versus fetal waveform"
+]
+},
+{
+"concept": "Multiple pregnancy and complications",
+"count": 18,
+"aliases": [
+"twin pregnancy",
+"ttts",
+"chorionicity",
+"multiple gestation",
+"multiple pregnancy"
+],
+"sampleTopics": [
+"Multiple gestation: size discordance arithmetic",
+"Twin ultrasound: amnionicity evidence",
+"Twin–twin transfusion: fluid pattern"
+]
+},
+{
+"concept": "Gynaecological infections and anomalies",
+"count": 8,
+"aliases": [
+"pid",
+"vaginitis",
+"mullerian anomaly",
+"sti",
+"gynaecological infections"
+],
+"sampleTopics": [
+"Müllerian agenesis: associated systems",
+"Trichomoniasis: negative wet microscopy is not an exclusion",
+"Uterine sarcoma evidence: rapid-growth cohort denominators"
+]
+},
+{
+"concept": "Hypertensive disorders of pregnancy",
+"count": 6,
+"aliases": [
+"pre-eclampsia",
+"eclampsia",
+"hellp",
+"gestational hypertension",
+"hypertensive disorders"
+],
+"sampleTopics": [
+"HELLP with new right shoulder pain: consider hepatic complication",
+"Preeclampsia headache feature: exclude a better established cause",
+"NICE PLGF-based testing: match the named population and window"
+]
+}
+],
+"existing": [
+"OBG-abnormal-uterine-bleeding | Abnormal uterine bleeding (AUB)",
+"OBG-aflp | Acute fatty liver of pregnancy (AFLP)",
+"OBG-adenomyosis | Adenomyosis",
+"OBG-amniotic-fluid | Amniotic fluid disorders",
+"OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE)",
+"OBG-anaemia-in-pregnancy | Anaemia in pregnancy",
+"OBG-cais | Androgen insensitivity (CAIS)",
+"OBG-antenatal-corticosteroids | Antenatal corticosteroids",
+"OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH)",
+"OBG-asherman | Asherman syndrome",
+"OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS)",
+"OBG-cardiac-disease-in-pregnancy | Cardiac disease in pregnancy",
+"OBG-cervical-cancer | Cervical cancer",
+"OBG-cervical-screening-cin | Cervical screening & CIN",
+"OBG-cholestasis-of-pregnancy | Cholestasis of pregnancy (ICP)",
+"OBG-combined-oral-contraceptives | Combined oral contraceptives (COC)",
+"OBG-torch-infections | Congenital infections (TORCH)",
+"OBG-gestational-diabetes | Diabetes in pregnancy (GDM)",
+"OBG-pregnancy-dating | Diagnosis & dating of pregnancy",
+"OBG-down-syndrome | Down syndrome (trisomy 21)",
+"OBG-ectopic-pregnancy | Ectopic pregnancy",
+"OBG-emergency-contraception | Emergency contraception",
+"OBG-endometrial-cancer | Endometrial cancer",
+"OBG-endometriosis | Endometriosis",
+"OBG-epithelial-ovarian-cancer | Epithelial ovarian cancer",
+"OBG-fgr | Fetal growth restriction (FGR)",
+"OBG-fetal-monitoring | Fetal monitoring (CTG, NST, BPP)",
+"OBG-granulosa-cell-tumour | Granulosa cell tumour",
+"OBG-gbs | Group B streptococcus (GBS)",
+"OBG-hellp-syndrome | HELLP syndrome",
+"OBG-hiv-in-pregnancy | HIV in pregnancy",
+"OBG-hormones-of-pregnancy | Hormones of pregnancy",
+"OBG-hydatidiform-mole | Hydatidiform mole",
+"OBG-hyperemesis-gravidarum | Hyperemesis gravidarum (NVP)",
+"OBG-hypertension-in-pregnancy | Hypertension in pregnancy",
+"OBG-induction-of-labour | Induction of labour",
+"OBG-infertility-work-up | Infertility work-up",
+"OBG-lactation | Lactation physiology",
+"OBG-lichen-sclerosus | Lichen sclerosus & vulvar cancer",
+"OBG-larc | Long-acting contraception (LARC)",
+"OBG-magnesium-sulfate | Magnesium sulfate (MgSO4)",
+"OBG-malpresentation | Malpresentation (breech, face)",
+"OBG-maternal-pku | Maternal phenylketonuria",
+"OBG-mechanism-of-labour | Mechanism of labour",
+"OBG-meigs-syndrome | Meigs syndrome",
+"OBG-menopause | Menopause & hormone therapy",
+"OBG-miscarriage | Miscarriage & septic abortion",
+"OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate)",
+"OBG-neural-tube-defects | Neural tube defects (NTD)",
+"OBG-operative-vaginal-delivery | Operative vaginal delivery",
+"OBG-ovarian-cysts | Ovarian cysts & adnexal mass",
+"OBG-ovarian-germ-cell-tumours | Ovarian germ cell tumours",
+"OBG-pprom | PPROM",
+"OBG-partograph-labour-arrest | Partograph & arrest of labour",
+"OBG-pelvic-inflammatory-disease | Pelvic inflammatory disease (PID)",
+"OBG-pelvic-organ-prolapse | Pelvic organ prolapse (POP)",
+"OBG-perimortem-cesarean | Perimortem caesarean delivery",
+"OBG-physiological-changes | Physiological changes in pregnancy",
+"OBG-placenta-accreta | Placenta accreta spectrum (PAS)",
+"OBG-placenta-praevia | Placenta praevia",
+"OBG-placental-abruption | Placental abruption",
+"OBG-pcos | Polycystic ovary syndrome (PCOS)",
+"OBG-postmenopausal-bleeding | Postmenopausal bleeding",
+"OBG-postpartum-haemorrhage | Postpartum haemorrhage (PPH)",
+"OBG-pre-eclampsia | Pre-eclampsia (PE)",
+"OBG-preterm-labour | Preterm labour",
+"OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann)",
+"OBG-primary-dysmenorrhoea | Primary dysmenorrhoea",
+"OBG-puerperal-sepsis | Puerperal sepsis & mastitis",
+"OBG-puerperium | Puerperium: lochia & blues",
+"OBG-rh-alloimmunisation | Rh alloimmunisation (anti-D)",
+"OBG-sle-in-pregnancy | SLE in pregnancy",
+"OBG-shoulder-dystocia | Shoulder dystocia",
+"OBG-sterilisation | Sterilisation (male & female)",
+"OBG-tolac-uterine-rupture | TOLAC & uterine rupture",
+"OBG-third-stage-of-labour | Third stage of labour",
+"OBG-thyroid-in-pregnancy | Thyroid disease in pregnancy",
+"OBG-gtn | Trophoblastic neoplasia (GTN)",
+"OBG-tubal-factor-infertility | Tubal factor infertility",
+"OBG-twin-chorionicity | Twin chorionicity",
+"OBG-ttts | Twin-twin transfusion syndrome (TTTS)",
+"OBG-uti-in-pregnancy | UTI in pregnancy",
+"OBG-cord-prolapse | Umbilical cord prolapse",
+"OBG-urinary-incontinence | Urinary incontinence",
+"OBG-urinary-tract-injury | Urinary tract injury (VVF, ureter)",
+"OBG-uterine-fibroids | Uterine fibroids (leiomyoma)",
+"OBG-uterotonic-drugs | Uterotonic drugs",
+"OBG-vte-in-pregnancy | VTE in pregnancy",
+"OBG-vaginitis | Vaginitis (BV, VVC, trichomonas)",
+"OBG-vasa-praevia | Vasa praevia",
+"OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma)"
+]
+}

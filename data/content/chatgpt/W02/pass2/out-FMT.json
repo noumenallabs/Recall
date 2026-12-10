@@ -1,0 +1,294 @@
+{
+  "concepts": [
+    {
+      "conceptId": "FMT-medicolegal-documentation-and-evidence",
+      "title": "Medicolegal documentation and evidence",
+      "aliases": [
+        "medicolegal evidence",
+        "expert testimony",
+        "forensic report"
+      ],
+      "mergedFrom": [
+        "Medicolegal documentation and evidence",
+        "A response linked to the preceding sampl",
+        "Employer assertion is not the named inde",
+        "A false place-of-origin claim can be mis"
+      ]
+    },
+    {
+      "conceptId": "FMT-indian-criminal-and-medical-statutes",
+      "title": "Indian criminal and medical statutes",
+      "aliases": [
+        "medical statutes",
+        "bns",
+        "bnss",
+        "criminal law"
+      ],
+      "mergedFrom": [
+        "Indian criminal and medical statutes"
+      ]
+    },
+    {
+      "conceptId": "FMT-hospital-governance-and-patient-rights",
+      "title": "Hospital governance and patient rights",
+      "aliases": [
+        "hospital governance",
+        "patient rights",
+        "clinical establishments"
+      ],
+      "mergedFrom": [
+        "Hospital governance and patient rights"
+      ]
+    },
+    {
+      "conceptId": "FMT-biomedical-research-ethics-and-trials",
+      "title": "Biomedical research ethics and trials",
+      "aliases": [
+        "research ethics",
+        "icmr guidelines",
+        "clinical trial",
+        "iec"
+      ],
+      "mergedFrom": [
+        "Biomedical research ethics and trials",
+        "Related analyses from the same data sour",
+        "An enrollment window does not give obser",
+        "The multilingual form can retain one cor",
+        "A planned review of external material do",
+        "One disease must not be turned into seve",
+        "An unchanged estimation target matters w",
+        "A pooled survey standard error may omit",
+        "Donor subgroup counts require denominato"
+      ]
+    },
+    {
+      "conceptId": "FMT-medical-ethics-and-professional-duties",
+      "title": "Medical ethics and professional duties",
+      "aliases": [
+        "medical ethics",
+        "duty of care",
+        "autonomy",
+        "euthanasia"
+      ],
+      "mergedFrom": [
+        "Medical ethics and professional duties",
+        "Emergency assistance takes account of co",
+        "A difference of preference alone does no",
+        "A chaperone’s role requires ability to c",
+        "A support person and a trained impartial",
+        "Rescheduling for a suitable chaperone is",
+        "NICE antenatal screening choices",
+        "Infant-food packages",
+        "WHO 2016 cross-promotion",
+        "Supported interview"
+      ]
+    },
+    {
+      "conceptId": "FMT-disability-law-rpwd-act",
+      "title": "Disability law (RPwD Act)",
+      "aliases": [
+        "rpwd act",
+        "disability law",
+        "inclusive education"
+      ],
+      "mergedFrom": [
+        "Disability law (RPwD Act)",
+        "Short Set recommended threshold uses any",
+        "A functioning flag does not itself measu",
+        "Poverty qualification is not contingent",
+        "Homelessness alone is not a reason to re",
+        "A protected household link is not limite",
+        "Incompatibility with one role does not a",
+        "A workplace education effort should invo",
+        "Refusal to address a documented undue ha",
+        "Disciplinary response during pregnancy o"
+      ]
+    },
+    {
+      "conceptId": "FMT-forensic-quality-control-and-probability",
+      "title": "Forensic quality control and probability",
+      "aliases": [
+        "likelihood ratio",
+        "forensic qc",
+        "bayesian",
+        "confirmatory test"
+      ],
+      "mergedFrom": [
+        "Forensic quality control and probability",
+        "An uninformative proposed method can be",
+        "Multi-site timestamps need a common time",
+        "A defined manifest and an unknown expose",
+        "An improbable onset relationship with an",
+        "A screening record is not a confirmed ve",
+        "Document a plausible reason for a differ",
+        "Total calcium does not replace ionized c",
+        "Independent specialty review can help re"
+      ]
+    },
+    {
+      "conceptId": "FMT-forensic-personal-identification",
+      "title": "Forensic personal identification",
+      "aliases": [
+        "identification",
+        "corpus delicti",
+        "superimposition"
+      ],
+      "mergedFrom": [
+        "Forensic personal identification"
+      ]
+    },
+    {
+      "conceptId": "FMT-medical-certificates-and-records",
+      "title": "Medical certificates and records",
+      "aliases": [
+        "medical certificate",
+        "clinical record",
+        "documentation"
+      ],
+      "mergedFrom": [
+        "Medical certificates and records",
+        "A missing terminal label does not make i",
+        "A materially different examination is no",
+        "Timeliness is relative to the clinical o"
+      ]
+    },
+    {
+      "conceptId": "FMT-death-certification-and-registration",
+      "title": "Death certification and registration",
+      "aliases": [
+        "mccd",
+        "death certificate",
+        "cause of death",
+        "civil registration"
+      ],
+      "mergedFrom": [
+        "Death certification and registration"
+      ]
+    },
+    {
+      "conceptId": "FMT-patient-safety-and-clinical-governance",
+      "title": "Patient safety and clinical governance",
+      "aliases": [
+        "patient safety",
+        "clinical governance",
+        "root cause",
+        "sentinel event"
+      ],
+      "mergedFrom": [
+        "Patient safety and clinical governance",
+        "Documented nonimmune acute hemolysis is",
+        "A surveillance fever criterion depends o",
+        "Product-related and quality-defect-relat",
+        "Regulator case identifiers let records b",
+        "Receiving an authority’s case is not a r",
+        "Time and location describe an incident w",
+        "Reducing alert overload takes more than",
+        "System learning from several related saf"
+      ]
+    },
+    {
+      "conceptId": "FMT-custodial-deaths-and-torture",
+      "title": "Custodial deaths and torture",
+      "aliases": [
+        "custodial death",
+        "istanbul protocol",
+        "torture"
+      ],
+      "mergedFrom": [
+        "Custodial deaths and torture"
+      ]
+    },
+    {
+      "conceptId": "FMT-drug-safety-and-forensic-pharmacology",
+      "title": "Drug safety and forensic pharmacology",
+      "aliases": [
+        "pharmacovigilance",
+        "drug safety",
+        "schedule h",
+        "ndps"
+      ],
+      "mergedFrom": [
+        "Drug safety and forensic pharmacology"
+      ]
+    },
+    {
+      "conceptId": "FMT-telemedicine-practice-guidelines",
+      "title": "Telemedicine practice guidelines",
+      "aliases": [
+        "telemedicine",
+        "teleconsultation",
+        "e-prescription"
+      ],
+      "mergedFrom": [
+        "Telemedicine practice guidelines"
+      ]
+    },
+    {
+      "conceptId": "FMT-good-samaritan-and-accident-law",
+      "title": "Good Samaritan and accident law",
+      "aliases": [
+        "good samaritan",
+        "motor vehicle act",
+        "cashless scheme"
+      ],
+      "mergedFrom": [
+        "Good Samaritan and accident law"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "A demonstrated spinal reflex is not trea",
+      "conceptId": "FMT-brainstem-death"
+    },
+    {
+      "concept": "An examination element that cannot be me",
+      "conceptId": "FMT-brainstem-death"
+    },
+    {
+      "concept": "One biological maturity stage can contai",
+      "conceptId": "FMT-dental-age-estimation"
+    },
+    {
+      "concept": "Check the reference age distribution bef",
+      "conceptId": "FMT-dental-age-estimation"
+    },
+    {
+      "concept": "GMC information withholding",
+      "conceptId": "FMT-medical-confidentiality"
+    },
+    {
+      "concept": "GMC information",
+      "conceptId": "FMT-medical-confidentiality"
+    },
+    {
+      "concept": "A private social channel does not suspen",
+      "conceptId": "FMT-medical-confidentiality"
+    },
+    {
+      "concept": "A breach notice has two audiences under",
+      "conceptId": "FMT-medical-confidentiality"
+    },
+    {
+      "concept": "Using data in a decision affecting someo",
+      "conceptId": "FMT-medical-confidentiality"
+    },
+    {
+      "concept": "Name the human authors and disclose AI a",
+      "conceptId": "FMT-professional-misconduct"
+    },
+    {
+      "concept": "Even honest error can require retraction",
+      "conceptId": "FMT-professional-misconduct"
+    },
+    {
+      "concept": "Retraction status should remain visible",
+      "conceptId": "FMT-professional-misconduct"
+    },
+    {
+      "concept": "An online-first journal article already",
+      "conceptId": "FMT-professional-misconduct"
+    }
+  ],
+  "wrongSubject": []
+}

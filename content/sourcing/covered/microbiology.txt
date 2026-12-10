@@ -1,4 +1,4 @@
-# Microbiology: 208 concepts already in Recall (id | title | questions)
+# Microbiology: 223 concepts already in Recall (id | title | questions)
 MIC-acinetobacter | Acinetobacter baumannii | 1
 MIC-actinomyces-nocardia | Actinomyces and Nocardia | 3
 MIC-adenovirus | Adenovirus | 1
@@ -9,8 +9,10 @@ MIC-angiostrongylus | Angiostrongylus cantonensis | 1
 MIC-ast | Antibiotic susceptibility testing (AST) | 2
 MIC-antibody-deficiency | Antibody (B-cell) deficiencies | 4
 MIC-arcanobacterium | Arcanobacterium haemolyticum | 1
-MIC-ascaris | Ascaris lumbricoides | 1
+MIC-ascaris | Ascaris lumbricoides | 2
 MIC-aspergillus | Aspergillus (aspergillosis) | 3
+MIC-autoimmunity-and-transplant-immunology | Autoimmunity and transplant immunology | 153
+MIC-b-cell-immunology-and-humoral-immunity | B-cell immunology and humoral immunity | 146
 MIC-bartonella | Bacillary angiomatosis | 1
 MIC-anthrax | Bacillus anthracis (anthrax) | 5
 MIC-bacillus-cereus | Bacillus cereus | 1
@@ -26,32 +28,35 @@ MIC-botulism | Botulism | 5
 MIC-brucella | Brucella (brucellosis) | 2
 MIC-burkholderia-cepacia | Burkholderia cepacia complex | 2
 MIC-campylobacter | Campylobacter jejuni | 2
-MIC-candida | Candida species | 5
+MIC-candida | Candida species | 6
 MIC-capnocytophaga | Capnocytophaga canimorsus | 1
 MIC-cre | Carbapenem-resistant Enterobacterales | 3
 MIC-cbnaat | CBNAAT (GeneXpert MTB/RIF) | 4
-MIC-central-t-tolerance | Central T-cell tolerance | 1
+MIC-central-t-tolerance | Central T-cell tolerance | 4
 MIC-chediak-higashi | Chediak-Higashi syndrome | 1
 MIC-chikungunya | Chikungunya | 2
 MIC-chlamydia | Chlamydia trachomatis | 4
 MIC-cholera | Cholera (Vibrio cholerae) | 7
 MIC-chromoblastomycosis | Chromoblastomycosis | 1
 MIC-cgd | Chronic granulomatous disease | 1
-MIC-cmc | Chronic mucocutaneous candidiasis | 1
+MIC-cmc | Chronic mucocutaneous candidiasis | 3
 MIC-citrobacter | Citrobacter koseri | 1
-MIC-clonorchis | Clonorchis sinensis | 1
+MIC-clinical-serology-and-immunoassays | Clinical serology and immunoassays | 223
+MIC-clonorchis | Clonorchis sinensis | 2
 MIC-cdifficile | Clostridioides difficile | 2
 MIC-clostridium-perfringens | Clostridium perfringens | 3
 MIC-coagulase-negative-staph | Coagulase-negative staphylococci | 3
 MIC-coccidioidomycosis | Coccidioidomycosis | 1
-MIC-complement-activation | Complement activation pathways | 2
+MIC-complement-activation | Complement activation pathways | 3
 MIC-complement-deficiency | Complement deficiencies | 2
+MIC-complement-system-and-disorders | Complement system and disorders | 10
 MIC-coombs | Coombs test | 1
 MIC-diphtheria | Corynebacterium diphtheriae | 6
 MIC-cchf | Crimean-Congo haemorrhagic fever | 1
 MIC-cronobacter | Cronobacter sakazakii | 1
 MIC-cryptococcus | Cryptococcus neoformans | 4
 MIC-cutibacterium | Cutibacterium acnes (C. acnes) | 1
+MIC-cytokines-autoinflammation-and-pid | Cytokines, autoinflammation and PID | 85
 MIC-cmv | Cytomegalovirus (CMV) | 4
 MIC-dengue | Dengue | 4
 MIC-dermatophytosis | Dermatophytosis (tinea) | 1
@@ -67,7 +72,7 @@ MIC-elisa | ELISA (sandwich assay) | 1
 MIC-endospore | Endospore | 2
 MIC-endotoxin | Endotoxin (LPS) | 2
 MIC-entamoeba | Entamoeba histolytica (amoebiasis) | 2
-MIC-enterobius | Enterobius vermicularis | 1
+MIC-enterobius | Enterobius vermicularis | 2
 MIC-enterococcus-vre | Enterococci and vancomycin resistance | 5
 MIC-epidemic-typhus | Epidemic typhus (R. prowazekii) | 1
 MIC-ebv | Epstein-Barr virus (EBV) | 6
@@ -81,9 +86,12 @@ MIC-fasciola | Fasciola hepatica | 1
 MIC-free-living-amoebae | Free-living amoebae | 2
 MIC-fungal-lab | Fungal laboratory diagnosis | 3
 MIC-fusarium | Fusarium | 1
+MIC-general-microbiology-and-diagnostics | General microbiology and diagnostics | 31
 MIC-genital-mycoplasmas | Genital mycoplasmas | 2
-MIC-giardia | Giardia duodenalis | 1
+MIC-giardia | Giardia duodenalis | 2
 MIC-gram-stain | Gram stain | 1
+MIC-gram-negative-bacteriology | Gram-negative bacteriology | 1
+MIC-gram-positive-bacteriology | Gram-positive bacteriology | 2
 MIC-hacek | HACEK organisms | 3
 MIC-haemophilus | Haemophilus influenzae | 2
 MIC-hantavirus | Hantavirus | 1
@@ -99,26 +107,32 @@ MIC-htlv1 | HTLV-1 infection | 1
 MIC-hhv6 | Human herpesvirus 6 (HHV-6) | 1
 MIC-hpv | Human papillomavirus (HPV) | 6
 MIC-h2o2-plasma | Hydrogen peroxide gas plasma | 1
-MIC-hyper-ige | Hyper-IgE (Job) syndrome | 1
-MIC-transplant-rejection | Hyperacute transplant rejection | 1
+MIC-hyper-ige | Hyper-IgE (Job) syndrome | 2
+MIC-transplant-rejection | Hyperacute transplant rejection | 3
+MIC-hypersensitivity-and-allergic-immunology | Hypersensitivity and allergic immunology | 14
 MIC-hypochlorite | Hypochlorite disinfection | 1
-MIC-immunoglobulin-isotypes | Immunoglobulin isotypes | 4
+MIC-immunoglobulin-isotypes | Immunoglobulin isotypes | 21
 MIC-influenza | Influenza virus | 3
+MIC-innate-immunity-and-nk-cells | Innate immunity and NK cells | 108
 MIC-katg | Isoniazid resistance (katG) | 1
 MIC-jc-polyomavirus | JC polyomavirus (PML) | 2
 MIC-kaposi-hhv8 | Kaposi sarcoma (HHV-8) | 1
 MIC-klebsiella | Klebsiella pneumoniae | 2
 MIC-kyasanur | Kyasanur forest disease | 1
 MIC-legionella | Legionella (Legionnaires' disease) | 5
-MIC-lad | Leukocyte adhesion deficiency | 1
+MIC-lad | Leukocyte adhesion deficiency | 3
 MIC-lpa | Line probe assay (LPA) | 1
 MIC-macconkey | MacConkey agar | 1
 MIC-maldi-tof | MALDI-TOF mass spectrometry | 1
 MIC-measles | Measles (rubeola) | 4
+MIC-medical-mycology | Medical mycology | 3
+MIC-medical-parasitology | Medical parasitology | 4
 MIC-melioidosis | Melioidosis (B. pseudomallei) | 1
 MIC-membrane-filtration | Membrane filtration | 1
 MIC-mrsa | Methicillin resistance (MRSA) | 4
-MIC-mhc | MHC class I and II | 4
+MIC-mhc-and-antigen-presentation | MHC and antigen presentation | 32
+MIC-mhc | MHC class I and II | 15
+MIC-microbiome-and-metagenomics | Microbiome and metagenomics | 8
 MIC-moraxella | Moraxella catarrhalis | 1
 MIC-mpox | Mpox (monkeypox) | 1
 MIC-mumps | Mumps virus | 1
@@ -126,7 +140,7 @@ MIC-mycetoma | Mycetoma | 1
 MIC-mycobacterium-leprae | Mycobacterium leprae (leprosy) | 3
 MIC-mtb | Mycobacterium tuberculosis | 3
 MIC-mycoplasma-pneumoniae | Mycoplasma pneumoniae | 2
-MIC-nk-cells | Natural killer (NK) cells | 2
+MIC-nk-cells | Natural killer (NK) cells | 6
 MIC-gonorrhoea | Neisseria gonorrhoeae | 2
 MIC-neisseria-meningitidis | Neisseria meningitidis | 3
 MIC-nipah | Nipah virus | 1
@@ -136,7 +150,7 @@ MIC-ntm | Non-tuberculous mycobacteria (NTM) | 6
 MIC-salmonella | Non-typhoidal Salmonella | 3
 MIC-norovirus | Norovirus | 1
 MIC-opsonisation | Opsonisation | 1
-MIC-oxidase | Oxidase test | 1
+MIC-oxidase | Oxidase test | 2
 MIC-paracoccidioidomycosis | Paracoccidioidomycosis | 1
 MIC-parainfluenza | Parainfluenza virus | 1
 MIC-parvovirus-b19 | Parvovirus B19 | 8
@@ -144,7 +158,7 @@ MIC-pasteurisation | Pasteurisation | 2
 MIC-plague | Plague (Yersinia pestis) | 1
 MIC-falciparum | Plasmodium falciparum | 1
 MIC-knowlesi | Plasmodium knowlesi | 1
-MIC-vivax | Plasmodium vivax | 2
+MIC-vivax | Plasmodium vivax | 3
 MIC-pneumocystis | Pneumocystis jirovecii | 1
 MIC-poxvirus-molluscum | Poxviruses (molluscum) | 1
 MIC-prion-decontamination | Prion decontamination | 1
@@ -181,7 +195,8 @@ MIC-strep-pyogenes | Streptococcus pyogenes (group A) | 2
 MIC-strongyloides | Strongyloidiasis | 3
 MIC-syphilis | Syphilis (Treponema pallidum) | 12
 MIC-syphilis-serology | Syphilis serology (VDRL, RPR) | 7
-MIC-taenia-solium | Taenia solium (neurocysticercosis) | 3
+MIC-t-cell-immunology-and-regulation | T-cell immunology and regulation | 126
+MIC-taenia-solium | Taenia solium (neurocysticercosis) | 4
 MIC-talaromyces | Talaromyces marneffei | 2
 MIC-tb-smear-culture | TB smear and culture methods | 5
 MIC-tinea-nigra | Tinea nigra | 1
@@ -190,7 +205,7 @@ MIC-toxocariasis | Toxocariasis | 1
 MIC-toxoplasmosis | Toxoplasmosis | 1
 MIC-trichinella | Trichinella spiralis | 1
 MIC-trichomonas | Trichomonas vaginalis | 1
-MIC-trichuris | Trichuris trichiura | 1
+MIC-trichuris | Trichuris trichiura | 2
 MIC-truenat | Truenat MTB | 1
 MIC-tularaemia | Tularaemia (F. tularensis) | 1
 MIC-tyndallisation | Tyndallisation | 1
@@ -203,7 +218,7 @@ MIC-weil-felix | Weil-Felix reaction | 1
 MIC-west-nile | West Nile virus | 1
 MIC-whipple | Whipple disease | 4
 MIC-white-piedra | White piedra | 1
-MIC-wiskott-aldrich | Wiskott-Aldrich syndrome | 1
+MIC-wiskott-aldrich | Wiskott-Aldrich syndrome | 3
 MIC-yellow-fever | Yellow fever | 1
 MIC-yersinia-enterocolitica | Yersinia enterocolitica | 1
 MIC-zika | Zika virus | 2
