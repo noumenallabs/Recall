@@ -1,0 +1,200 @@
+{"id": "W01-PA-001", "subject": "Pathology", "concept": "PAT-cgd", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-002", "subject": "Pathology", "concept": "Charcot-Leyden crystals (CLC)", "isNew": true, "aliases": ["clc", "charcot leyden", "galectin-10 crystals", "eosinophil crystals"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-003", "subject": "Pathology", "concept": "Complement opsonins and anaphylatoxins", "isNew": true, "aliases": ["c3b opsonin", "c5a anaphylatoxin", "complement opsonisation", "c5a chemotaxis"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-004", "subject": "Pathology", "concept": "PAT-gn", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-005", "subject": "Pathology", "concept": "PAT-gn", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-006", "subject": "Pathology", "concept": "Minimal change disease (MCD)", "isNew": true, "aliases": ["mcd", "minimal change", "foot process effacement", "nil disease"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-007", "subject": "Pathology", "concept": "Membranous nephropathy (MN)", "isNew": true, "aliases": ["mn", "membranous", "membranous nephropathy", "spike and dome"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-008", "subject": "Pathology", "concept": "PAT-ptc", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-009", "subject": "Pathology", "concept": "Medullary thyroid carcinoma (MTC)", "isNew": true, "aliases": ["mtc", "calcitonin", "c cell tumour", "medullary thyroid"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-010", "subject": "Pathology", "concept": "PAT-lung-carcinoma", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-011", "subject": "Pathology", "concept": "PAT-ild", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-012", "subject": "Pathology", "concept": "PAT-oesophageal", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-013", "subject": "Pathology", "concept": "Crohn disease (CD)", "isNew": true, "aliases": ["crohn", "crohn's disease", "ibd", "regional enteritis"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-014", "subject": "Pathology", "concept": "PAT-coeliac", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-015", "subject": "Pathology", "concept": "PAT-cirrhosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-016", "subject": "Pathology", "concept": "Haemochromatosis (HFE)", "isNew": true, "aliases": ["hemochromatosis", "hfe", "bronze diabetes", "iron overload"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-017", "subject": "Pathology", "concept": "PAT-calcification", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-018", "subject": "Pathology", "concept": "PAT-neuroblastoma", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-019", "subject": "Pathology", "concept": "PAT-glioblastoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-020", "subject": "Pathology", "concept": "PAT-gastric", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-021", "subject": "Pathology", "concept": "Desmoid-type fibromatosis", "isNew": true, "aliases": ["desmoid", "aggressive fibromatosis", "ctnnb1", "fibromatosis"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-022", "subject": "Pathology", "concept": "PAT-gct", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-023", "subject": "Pathology", "concept": "Osteosarcoma", "isNew": true, "aliases": ["osteosarcoma", "osteogenic sarcoma", "osteoid", "osteoblastic sarcoma"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-024", "subject": "Pathology", "concept": "PAT-germ-cell", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-025", "subject": "Pathology", "concept": "PAT-calcification", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-026", "subject": "Pathology", "concept": "PAT-adaptation", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-027", "subject": "Pathology", "concept": "PAT-wound-healing", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-028", "subject": "Pathology", "concept": "PAT-wound-healing", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-029", "subject": "Pathology", "concept": "PAT-wound-healing", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-030", "subject": "Pathology", "concept": "Pemphigus vulgaris (PV)", "isNew": true, "aliases": ["pemphigus", "pv", "desmoglein 3", "acantholysis", "nikolsky sign"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-031", "subject": "Pathology", "concept": "Psoriasis", "isNew": true, "aliases": ["psoriasis", "munro microabscess", "auspitz sign", "psoriatic plaque"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-032", "subject": "Pathology", "concept": "Spongiosis and spongiotic dermatitis", "isNew": true, "aliases": ["spongiosis", "spongiotic dermatitis", "eczema histology", "intercellular oedema"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-033", "subject": "Pathology", "concept": "Lichen planus (LP)", "isNew": true, "aliases": ["lichen planus", "lichenoid", "civatte bodies", "lp"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-034", "subject": "Pathology", "concept": "Seborrhoeic keratosis (SK)", "isNew": true, "aliases": ["sk", "seborrheic keratosis", "horn cysts", "stucco keratosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-035", "subject": "Pathology", "concept": "PAT-soft-tissue", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-036", "subject": "Pathology", "concept": "Nodular fasciitis", "isNew": true, "aliases": ["nodular fasciitis", "usp6", "pseudosarcoma", "myofibroblastic nodule"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-037", "subject": "Pathology", "concept": "Solar elastosis (photoaging)", "isNew": true, "aliases": ["actinic elastosis", "photoaging", "elastosis", "solar elastosis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-038", "subject": "Pathology", "concept": "Acanthosis nigricans", "isNew": true, "aliases": ["acanthosis nigricans", "velvety skin", "dark velvety plaque", "papillomatosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-039", "subject": "Pathology", "concept": "Xanthomas (foam cell lesions)", "isNew": true, "aliases": ["xanthoma", "eruptive xanthoma", "foam cells", "xanthelasma"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-040", "subject": "Pathology", "concept": "Gout and pseudogout (crystals)", "isNew": true, "aliases": ["gout", "pseudogout", "msu crystals", "cppd"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-041", "subject": "Pathology", "concept": "Rheumatoid arthritis (RA)", "isNew": true, "aliases": ["ra", "pannus", "rheumatoid arthritis", "rheumatoid synovitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-042", "subject": "Pathology", "concept": "Osteoarthritis (OA)", "isNew": true, "aliases": ["oa", "eburnation", "osteoarthritis", "degenerative arthritis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-043", "subject": "Pathology", "concept": "PAT-pituitary", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-044", "subject": "Pathology", "concept": "Adrenal myelolipoma", "isNew": true, "aliases": ["myelolipoma", "adrenal myelolipoma", "adrenal fat tumour", "adrenal incidentaloma"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-045", "subject": "Pathology", "concept": "Phaeochromocytoma (PCC)", "isNew": true, "aliases": ["pheo", "pheochromocytoma", "zellballen", "chromaffin tumour"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-046", "subject": "Pathology", "concept": "Hydatidiform mole", "isNew": true, "aliases": ["hydatidiform mole", "complete mole", "partial mole", "molar pregnancy"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-047", "subject": "Pathology", "concept": "Placenta accreta spectrum (PAS)", "isNew": true, "aliases": ["placenta accreta", "accreta", "placenta percreta", "placenta increta"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-048", "subject": "Pathology", "concept": "Endometriosis and endometrioma", "isNew": true, "aliases": ["endometrioma", "chocolate cyst", "endometriosis", "ovarian endometriosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-049", "subject": "Pathology", "concept": "Mature cystic teratoma (dermoid)", "isNew": true, "aliases": ["dermoid cyst", "mature teratoma", "dermoid", "ovarian teratoma"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-050", "subject": "Pathology", "concept": "PAT-prostate-ca", "isNew": false, "kind": "recall", "yield": "high", "flags": ["weak_distractor"], "note": "Option 4 uses 'proves' and 'every' as a giveaway."}
+{"id": "W01-PA-051", "subject": "Pathology", "concept": "PAT-prostate-ca", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-052", "subject": "Pathology", "concept": "PAT-germ-cell", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-053", "subject": "Pathology", "concept": "Leydig cell tumour", "isNew": true, "aliases": ["leydig cell tumour", "reinke crystals", "testicular stromal tumour", "interstitial cell tumour"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-054", "subject": "Pathology", "concept": "PAT-rcc", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-055", "subject": "Pathology", "concept": "PAT-rcc", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-056", "subject": "Pathology", "concept": "Renal angiomyolipoma", "isNew": true, "aliases": ["angiomyolipoma", "renal angiomyolipoma", "renal fat tumour", "tuberous sclerosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-057", "subject": "Pathology", "concept": "PAT-chronic-pyelo", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-058", "subject": "Pathology", "concept": "Eosinophilic oesophagitis (EoE)", "isNew": true, "aliases": ["eoe", "eosinophilic oesophagitis", "eosinophilic esophagitis", "oesophageal eosinophilia"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-059", "subject": "Pathology", "concept": "PAT-gastric", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-060", "subject": "Pathology", "concept": "Sessile serrated lesion (SSL)", "isNew": true, "aliases": ["ssl", "sessile serrated polyp", "sessile serrated adenoma", "serrated polyp"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-061", "subject": "Pathology", "concept": "PAT-copd", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-062", "subject": "Pathology", "concept": "PAT-bronchiectasis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-063", "subject": "Pathology", "concept": "Pulmonary alveolar proteinosis", "isNew": true, "aliases": ["alveolar proteinosis", "gm-csf autoantibody", "autoimmune pap", "surfactant proteinosis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-064", "subject": "Pathology", "concept": "PAT-lung-carcinoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-065", "subject": "Pathology", "concept": "PAT-lung-carcinoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-066", "subject": "Pathology", "concept": "Malignant mesothelioma", "isNew": true, "aliases": ["mesothelioma", "bap1", "pleural mesothelioma", "mpm"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-067", "subject": "Pathology", "concept": "PAT-ards", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-068", "subject": "Pathology", "concept": "PAT-ild", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-069", "subject": "Pathology", "concept": "PAT-pneumoconiosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-070", "subject": "Pathology", "concept": "PAT-histiocytic", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-071", "subject": "Pathology", "concept": "Reid index (chronic bronchitis)", "isNew": true, "aliases": ["reid index", "reid ratio", "mucous gland layer", "bronchial mucus gland"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-072", "subject": "Pathology", "concept": "Organizing pneumonia (OP)", "isNew": true, "aliases": ["op", "cryptogenic op", "masson bodies", "boop"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-073", "subject": "Pathology", "concept": "PAT-ilc", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-074", "subject": "Pathology", "concept": "Fibroadenoma (breast)", "isNew": true, "aliases": ["fibroadenoma", "intracanalicular", "breast fibroadenoma", "pericanalicular"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-075", "subject": "Pathology", "concept": "PAT-paget-nipple", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-076", "subject": "Pathology", "concept": "Fibrocystic change (breast)", "isNew": true, "aliases": ["fibrocystic change", "breast cyst", "apocrine metaplasia", "fibrocystic disease"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-077", "subject": "Pathology", "concept": "Intraductal papilloma (breast)", "isNew": true, "aliases": ["intraductal papilloma", "breast papilloma", "papilloma", "myoepithelial layer"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-078", "subject": "Pathology", "concept": "PAT-paget-nipple", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-079", "subject": "Pathology", "concept": "Gastritis (chronic, active)", "isNew": true, "aliases": ["gastritis", "chronic gastritis", "active gastritis", "h pylori gastritis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-080", "subject": "Pathology", "concept": "Autoimmune gastritis", "isNew": true, "aliases": ["autoimmune gastritis", "oxyntic atrophy", "parietal cell antibodies", "ecl hyperplasia"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-081", "subject": "Pathology", "concept": "Gastric antral vascular ectasia (GAVE)", "isNew": true, "aliases": ["gave", "watermelon stomach", "antral vascular ectasia", "vascular ectasia"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-082", "subject": "Pathology", "concept": "PAT-congenital-gi", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-083", "subject": "Pathology", "concept": "Acute appendicitis", "isNew": true, "aliases": ["appendicitis", "acute appendicitis", "appendix inflammation", "appendicular"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-084", "subject": "Pathology", "concept": "Pseudomembranous colitis", "isNew": true, "aliases": ["pseudomembranous colitis", "pmc", "pseudomembrane", "antibiotic colitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-085", "subject": "Pathology", "concept": "Meckel diverticulum", "isNew": true, "aliases": ["meckel", "meckel diverticulum", "ectopic gastric mucosa", "rule of two"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-086", "subject": "Pathology", "concept": "Nodular regenerative hyperplasia (NRH)", "isNew": true, "aliases": ["nrh", "nodular regenerative", "noncirrhotic portal htn", "regenerative nodules"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-087", "subject": "Pathology", "concept": "PAT-alcoholic-liver", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-088", "subject": "Pathology", "concept": "Primary sclerosing cholangitis (PSC)", "isNew": true, "aliases": ["psc", "sclerosing cholangitis", "onion skin fibrosis", "periductal fibrosis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-089", "subject": "Pathology", "concept": "Autoimmune hepatitis (AIH)", "isNew": true, "aliases": ["aih", "autoimmune hepatitis", "interface hepatitis", "lupoid hepatitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-090", "subject": "Pathology", "concept": "Focal nodular hyperplasia (FNH)", "isNew": true, "aliases": ["fnh", "focal nodular hyperplasia", "map-like staining", "glutamine synthetase"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-091", "subject": "Pathology", "concept": "PAT-hcc", "isNew": false, "kind": "trap", "yield": "high", "flags": ["weak_distractor"], "note": "Option 1 uses 'prove' as a giveaway."}
+{"id": "W01-PA-092", "subject": "Pathology", "concept": "Cavernous haemangioma", "isNew": true, "aliases": ["haemangioma", "hemangioma", "cavernous hemangioma", "hepatic haemangioma"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-093", "subject": "Pathology", "concept": "PAT-pdac", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-094", "subject": "Pathology", "concept": "Pancreatic acinar cell carcinoma", "isNew": true, "aliases": ["acinar cell carcinoma", "acc", "zymogen granules", "pancreatic acinar ca"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-095", "subject": "Pathology", "concept": "Chronic pancreatitis", "isNew": true, "aliases": ["chronic pancreatitis", "pancreatic fibrosis", "pancreatic duct changes", "acinar loss"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-096", "subject": "Pathology", "concept": "Serous cystadenoma (pancreas)", "isNew": true, "aliases": ["serous cystadenoma", "scn", "microcystic adenoma", "glycogen-rich cyst"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-097", "subject": "Pathology", "concept": "FSGS (focal segmental sclerosis)", "isNew": true, "aliases": ["fsgs", "focal segmental sclerosis", "segmental sclerosis", "glomerulosclerosis"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-098", "subject": "Pathology", "concept": "PAT-diabetes", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-099", "subject": "Pathology", "concept": "PAT-hereditary-kidney", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-100", "subject": "Pathology", "concept": "PAT-gn", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-101", "subject": "Pathology", "concept": "Dense deposit disease (DDD)", "isNew": true, "aliases": ["ddd", "dense deposit disease", "mpgn type ii", "c3 glomerulopathy"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-102", "subject": "Pathology", "concept": "PAT-chronic-pyelo", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-103", "subject": "Pathology", "concept": "Acute tubular necrosis (ATN)", "isNew": true, "aliases": ["atn", "acute tubular injury", "tubular necrosis", "acute kidney injury"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-104", "subject": "Pathology", "concept": "Acute interstitial nephritis (AIN)", "isNew": true, "aliases": ["acute interstitial", "interstitial nephritis", "tubulointerstitial", "drug nephritis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-105", "subject": "Pathology", "concept": "Light chain cast nephropathy", "isNew": true, "aliases": ["cast nephropathy", "myeloma kidney", "light chain nephropathy", "tamm horsfall"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-106", "subject": "Pathology", "concept": "PAT-hereditary-kidney", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-107", "subject": "Pathology", "concept": "Vesicoureteral reflux (VUR)", "isNew": true, "aliases": ["vur", "reflux nephropathy", "polar scarring", "reflux"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-108", "subject": "Pathology", "concept": "PAT-tma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-109", "subject": "Pathology", "concept": "Renal oncocytoma", "isNew": true, "aliases": ["oncocytoma", "renal oncocytoma", "oncocytic tumour", "mitochondrial tumour"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-110", "subject": "Pathology", "concept": "Chromophobe renal cell carcinoma", "isNew": true, "aliases": ["chromophobe rcc", "chromophobe", "chromophobe carcinoma", "perinuclear halo"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-111", "subject": "Pathology", "concept": "Papillary renal cell carcinoma", "isNew": true, "aliases": ["papillary rcc", "prcc", "papillary renal carcinoma", "papillary renal cancer"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-112", "subject": "Pathology", "concept": "IgG4-related disease", "isNew": true, "aliases": ["igg4-related", "igg4 disease", "igg4-rd", "storiform fibrosis"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-113", "subject": "Pathology", "concept": "PAT-thyroiditis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-114", "subject": "Pathology", "concept": "PAT-thyroiditis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-115", "subject": "Pathology", "concept": "PAT-alzheimer", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-116", "subject": "Pathology", "concept": "Lewy body disease (PD/DLB)", "isNew": true, "aliases": ["lewy body", "lewy bodies", "alpha-synuclein", "parkinson disease"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-117", "subject": "Pathology", "concept": "PAT-alzheimer", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-118", "subject": "Pathology", "concept": "Huntington disease (HD)", "isNew": true, "aliases": ["hd", "huntington disease", "huntington chorea", "caudate atrophy"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-119", "subject": "Pathology", "concept": "Amyotrophic lateral sclerosis (ALS)", "isNew": true, "aliases": ["als", "motor neurone disease", "motor neuron disease", "lou gehrig"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-120", "subject": "Pathology", "concept": "Multiple sclerosis (MS)", "isNew": true, "aliases": ["ms", "multiple sclerosis", "demyelinating plaque", "active lesion"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-121", "subject": "Pathology", "concept": "PAT-cpm", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-122", "subject": "Pathology", "concept": "PAT-wallerian", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-123", "subject": "Pathology", "concept": "Wernicke encephalopathy", "isNew": true, "aliases": ["wernicke", "wernicke encephalopathy", "thiamine deficiency", "mammillary bodies"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-124", "subject": "Pathology", "concept": "PAT-meningioma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-125", "subject": "Pathology", "concept": "PAT-schwannoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-126", "subject": "Pathology", "concept": "PAT-oligodendroglioma", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-127", "subject": "Pathology", "concept": "PAT-pilocytic", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-128", "subject": "Pathology", "concept": "PAT-ependymoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-129", "subject": "Pathology", "concept": "Choroid plexus papilloma", "isNew": true, "aliases": ["cpp", "choroid plexus tumour", "choroid papilloma", "ventricular papilloma"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-130", "subject": "Pathology", "concept": "DNET (dysembryoplastic tumour)", "isNew": true, "aliases": ["dnet", "dnt", "dysembryoplastic", "floating neurons"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-131", "subject": "Pathology", "concept": "PAT-medulloblastoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-132", "subject": "Pathology", "concept": "Haemangioblastoma (CNS)", "isNew": true, "aliases": ["haemangioblastoma", "hemangioblastoma", "cerebellar haemangio", "stromal cells"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-133", "subject": "Pathology", "concept": "Osteomalacia", "isNew": true, "aliases": ["osteomalacia", "rickets", "osteoid seams", "vitamin d bone"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-134", "subject": "Pathology", "concept": "Paget disease of bone", "isNew": true, "aliases": ["osteitis deformans", "pagetic bone", "mosaic bone", "pdb"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-135", "subject": "Pathology", "concept": "Brown tumour (hyperparathyroidism)", "isNew": true, "aliases": ["brown tumour", "osteitis fibrosa cystica", "hyperparathyroid bone", "hyperparathyroidism"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-136", "subject": "Pathology", "concept": "PAT-osteopetrosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-137", "subject": "Pathology", "concept": "Osteochondroma", "isNew": true, "aliases": ["osteochondroma", "osteocartilaginous", "exostosis", "cartilage cap"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-138", "subject": "Pathology", "concept": "Enchondroma", "isNew": true, "aliases": ["enchondroma", "enchondroma phalanx", "medullary cartilage", "chondroma"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-139", "subject": "Pathology", "concept": "Chondroblastoma", "isNew": true, "aliases": ["chondroblastoma", "codman tumour", "chicken-wire calcium", "epiphyseal tumour"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-140", "subject": "Pathology", "concept": "Aneurysmal bone cyst (ABC)", "isNew": true, "aliases": ["abc", "aneurysmal bone cyst", "blood-filled cavities", "expansile bone lesion"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-141", "subject": "Pathology", "concept": "Osteoid osteoma", "isNew": true, "aliases": ["osteoid osteoma", "osteoid nidus", "benign bone tumour", "nidus"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-142", "subject": "Pathology", "concept": "Ewing sarcoma", "isNew": true, "aliases": ["ewing sarcoma", "ewing", "ews", "ewsr1 fli1"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-143", "subject": "Pathology", "concept": "PAT-chondrosarcoma", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-144", "subject": "Pathology", "concept": "PAT-chondrosarcoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-145", "subject": "Pathology", "concept": "PAT-soft-tissue", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-146", "subject": "Pathology", "concept": "PAT-soft-tissue", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-147", "subject": "Pathology", "concept": "PAT-rhabdomyosarcoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-148", "subject": "Pathology", "concept": "Uterine leiomyoma (fibroid)", "isNew": true, "aliases": ["leiomyoma", "fibroid", "uterine fibroid", "myoma"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-149", "subject": "Pathology", "concept": "Endometrial hyperplasia", "isNew": true, "aliases": ["endometrial hyperplasia", "unopposed oestrogen", "ehp", "oestrogen excess"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-150", "subject": "Pathology", "concept": "PAT-oncogenic-viruses", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-151", "subject": "Pathology", "concept": "PAT-complement", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-152", "subject": "Pathology", "concept": "PAT-complement", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-153", "subject": "Pathology", "concept": "PAT-scid", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-154", "subject": "Pathology", "concept": "PAT-antibody-deficiency", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-155", "subject": "Pathology", "concept": "PAT-antibody-deficiency", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-156", "subject": "Pathology", "concept": "PAT-cgd", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-157", "subject": "Pathology", "concept": "PAT-scid", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-158", "subject": "Pathology", "concept": "PAT-antibody-deficiency", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-159", "subject": "Pathology", "concept": "PAT-was", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-160", "subject": "Pathology", "concept": "PAT-cgd", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-161", "subject": "Pathology", "concept": "Lupus nephritis (SLE)", "isNew": true, "aliases": ["lupus nephritis", "sle", "wire loop lesion", "wire loops"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-162", "subject": "Pathology", "concept": "Sjogren syndrome", "isNew": true, "aliases": ["sjogren", "focal sialadenitis", "sicca syndrome", "lymphocytic sialadenitis"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-163", "subject": "Pathology", "concept": "IgA vasculitis (HSP)", "isNew": true, "aliases": ["iga vasculitis", "henoch-schonlein", "hsp", "henoch schonlein purpura"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-164", "subject": "Pathology", "concept": "EGPA (Churg-Strauss syndrome)", "isNew": true, "aliases": ["egpa", "churg-strauss", "churg strauss", "eosinophilic gpa"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-165", "subject": "Pathology", "concept": "PAT-large-vasculitis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-166", "subject": "Pathology", "concept": "PAT-medium-vasculitis", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-167", "subject": "Pathology", "concept": "PAT-large-vasculitis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-168", "subject": "Pathology", "concept": "Systemic sclerosis (SSc)", "isNew": true, "aliases": ["systemic sclerosis", "scleroderma", "ssc", "crest"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-169", "subject": "Pathology", "concept": "PAT-hereditary-spherocytosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-170", "subject": "Pathology", "concept": "PAT-hereditary-spherocytosis", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-171", "subject": "Pathology", "concept": "PAT-g6pd-pk", "isNew": false, "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-172", "subject": "Pathology", "concept": "Target cells (codocytes)", "isNew": true, "aliases": ["target cells", "codocytes", "leptocytes", "thalassaemia target"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-173", "subject": "Pathology", "concept": "PAT-tma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-174", "subject": "Pathology", "concept": "PAT-thalassaemia", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-175", "subject": "Pathology", "concept": "PAT-megaloblastic", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-176", "subject": "Pathology", "concept": "Congenital dyserythropoietic anaemia", "isNew": true, "aliases": ["cda", "cdan", "dyserythropoietic anaemia", "binucleated erythroblasts"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-177", "subject": "Pathology", "concept": "PAT-microcytic", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-178", "subject": "Pathology", "concept": "PAT-mds", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-179", "subject": "Pathology", "concept": "Aplastic anaemia", "isNew": true, "aliases": ["aplastic anaemia", "aplastic anemia", "bone marrow failure", "pancytopenia"], "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-180", "subject": "Pathology", "concept": "PAT-pnh", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-181", "subject": "Pathology", "concept": "PAT-cml", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-182", "subject": "Pathology", "concept": "PAT-cll", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-183", "subject": "Pathology", "concept": "PAT-aml", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-184", "subject": "Pathology", "concept": "PAT-aml", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-185", "subject": "Pathology", "concept": "PAT-cll", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-186", "subject": "Pathology", "concept": "PAT-burkitt", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-187", "subject": "Pathology", "concept": "PAT-follicular-lymphoma", "isNew": false, "kind": "trap", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-188", "subject": "Pathology", "concept": "PAT-mantle", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-189", "subject": "Pathology", "concept": "PAT-follicular-lymphoma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-190", "subject": "Pathology", "concept": "PAT-marginal-zone", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-191", "subject": "Pathology", "concept": "PAT-mgus", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-192", "subject": "Pathology", "concept": "PAT-myeloma", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-193", "subject": "Pathology", "concept": "Rouleaux formation", "isNew": true, "aliases": ["rouleaux", "rouleaux formation", "red cell stacking", "coin stacking"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-194", "subject": "Pathology", "concept": "Dermatopathic lymphadenopathy", "isNew": true, "aliases": ["dpl", "dermatopathic", "pigment macrophages", "dermatopathic node"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-195", "subject": "Pathology", "concept": "Kikuchi-Fujimoto disease", "isNew": true, "aliases": ["kikuchi disease", "kfd", "kikuchi lymphadenitis", "necrotizing lymphadenitis"], "kind": "trap", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-196", "subject": "Pathology", "concept": "Rosai-Dorfman disease", "isNew": true, "aliases": ["rdd", "rosai dorfman", "emperipolesis", "massive lymphadenopathy"], "kind": "recall", "yield": "medium", "flags": [], "note": ""}
+{"id": "W01-PA-197", "subject": "Pathology", "concept": "Systemic mastocytosis", "isNew": true, "aliases": ["mastocytosis", "sm", "mast cell disease", "cd25 mast cells"], "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-198", "subject": "Pathology", "concept": "PAT-myelofibrosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-199", "subject": "Pathology", "concept": "PAT-myelofibrosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}
+{"id": "W01-PA-200", "subject": "Pathology", "concept": "PAT-myelofibrosis", "isNew": false, "kind": "recall", "yield": "high", "flags": [], "note": ""}

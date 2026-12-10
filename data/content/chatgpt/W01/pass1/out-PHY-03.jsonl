@@ -1,0 +1,200 @@
+{"id":"W01-PY-408","subject":"Physiology","concept":"PHY-vasopressin","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-409","subject":"Physiology","concept":"PHY-cortisol-androgens","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-410","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-411","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-412","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-413","subject":"Physiology","concept":"PHY-glucagon","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-414","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-415","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-416","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-417","subject":"Physiology","concept":"Sclerostin and bone loading","isNew":true,"aliases":["sclerostin","sost","wnt brake","bone loading"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-418","subject":"Physiology","concept":"Klotho (FGF23 co-receptor)","isNew":true,"aliases":["klotho","alpha-klotho","fgf23 co-receptor","fgf23 resistance"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-419","subject":"Physiology","concept":"PHY-circadian-melatonin","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-420","subject":"Physiology","concept":"PHY-circadian-melatonin","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-421","subject":"Physiology","concept":"PHY-sleep","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-422","subject":"Physiology","concept":"PHY-cortisol-androgens","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-423","subject":"Physiology","concept":"PHY-growth-hormone","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-424","subject":"Physiology","concept":"Capnography (ETCO2)","isNew":true,"aliases":["etco2","capnography","capnogram","end-tidal co2","rebreathing"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-425","subject":"Physiology","concept":"Capnography (ETCO2)","isNew":true,"aliases":["etco2","capnography","capnogram","end-tidal co2","rebreathing"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-426","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-427","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-428","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-429","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-430","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-431","subject":"Physiology","concept":"PHY-vq-mismatch-shunt","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-432","subject":"Physiology","concept":"PHY-alveolar-gas-equation","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-433","subject":"Physiology","concept":"PHY-gas-diffusion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-434","subject":"Physiology","concept":"PHY-vq-mismatch-shunt","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-435","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-436","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-437","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-438","subject":"Physiology","concept":"PHY-respiratory-control","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-439","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-441","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-442","subject":"Physiology","concept":"PHY-cortical-areas","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-443","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-444","subject":"Physiology","concept":"PHY-pain","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-445","subject":"Physiology","concept":"PHY-pain","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-446","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-447","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-448","subject":"Physiology","concept":"PIEZO2 (mechanotransduction)","isNew":true,"aliases":["piezo2","piezo channel","mechanotransduction","proprioception loss"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-449","subject":"Physiology","concept":"PHY-spindle-gto","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-450","subject":"Physiology","concept":"PHY-spindle-gto","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-451","subject":"Physiology","concept":"PHY-vestibular","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-452","subject":"Physiology","concept":"PHY-spinal-reflexes","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-453","subject":"Physiology","concept":"PHY-vestibular","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-454","subject":"Physiology","concept":"PHY-renal-autoregulation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-455","subject":"Physiology","concept":"PHY-glomerular-filtration","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-457","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-458","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-459","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-460","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-461","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-462","subject":"Physiology","concept":"PHY-renal-acid-base","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-463","subject":"Physiology","concept":"PHY-tonicity-osmolality","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-PY-464","subject":"Physiology","concept":"PHY-proximal-tubule","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-465","subject":"Physiology","concept":"PHY-micturition","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-466","subject":"Physiology","concept":"PHY-micturition","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-467","subject":"Physiology","concept":"PHY-micturition","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-468","subject":"Physiology","concept":"PHY-micturition","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-469","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-470","subject":"Physiology","concept":"PHY-signalling","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-471","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-472","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-473","subject":"Physiology","concept":"Fibrinolysis and D-dimer","isNew":true,"aliases":["fibrinolysis","d-dimer","tafi","plasmin","fibrin degradation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-474","subject":"Physiology","concept":"Coagulation cascade","isNew":true,"aliases":["coagulation cascade","factor xii","aptt","contact pathway","intrinsic pathway"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-475","subject":"Physiology","concept":"Fibrinolysis and D-dimer","isNew":true,"aliases":["fibrinolysis","d-dimer","tafi","plasmin","fibrin degradation"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-476","subject":"Physiology","concept":"Fibrin polymerisation","isNew":true,"aliases":["fibrin polymerisation","fibrinopeptide a","fibrin knobs","thrombin fibrin"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-477","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-478","subject":"Physiology","concept":"PHY-membrane-transport","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-479","subject":"Physiology","concept":"PHY-oxygen-hb-dissociation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-480","subject":"Physiology","concept":"PHY-oxygen-content","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-482","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-483","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-484","subject":"Physiology","concept":"PHY-haematopoiesis","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-485","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-486","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-487","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-488","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-489","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-490","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-491","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-492","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-493","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-494","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-495","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-496","subject":"Physiology","concept":"PHY-motor-units","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-497","subject":"Physiology","concept":"PHY-skeletal-muscle-contraction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-498","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-499","subject":"Physiology","concept":"PHY-thermoregulation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-500","subject":"Physiology","concept":"Cerebellar cortex circuitry","isNew":true,"aliases":["cerebellum","purkinje cell","climbing fibre","granule cell","cerebellar cortex"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-501","subject":"Physiology","concept":"Cerebellar long-term depression","isNew":true,"aliases":["cerebellar ltd","ltd","parallel fibre","marr-albus","purkinje ltd"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-502","subject":"Physiology","concept":"Cerebellar cortex circuitry","isNew":true,"aliases":["cerebellum","purkinje cell","climbing fibre","granule cell","cerebellar cortex"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-503","subject":"Physiology","concept":"PHY-cortical-areas","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-504","subject":"Physiology","concept":"Amygdala and fear conditioning","isNew":true,"aliases":["amygdala","fear conditioning","conditioned fear","skin conductance","emotional memory"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-505","subject":"Physiology","concept":"Grid cells and spatial coding","isNew":true,"aliases":["grid cell","place cell","entorhinal cortex","head direction","spatial memory"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-506","subject":"Physiology","concept":"PHY-auditory-pathway","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-507","subject":"Physiology","concept":"P3 (P300) event-related potential","isNew":true,"aliases":["p3","p300","p3b","oddball","late positive potential"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-508","subject":"Physiology","concept":"Cerebellum and eyeblink conditioning","isNew":true,"aliases":["eyeblink conditioning","interpositus","cerebellar learning","classical conditioning","blink reflex"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-509","subject":"Physiology","concept":"Acoustic startle reflex","isNew":true,"aliases":["startle reflex","acoustic startle","startle habituation","habituation","startle"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-510","subject":"Physiology","concept":"Prepulse inhibition (PPI)","isNew":true,"aliases":["prepulse inhibition","ppi","sensorimotor gating","prepulse","startle gating"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-511","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-512","subject":"Physiology","concept":"PHY-hippocampus-ltp","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-513","subject":"Physiology","concept":"PHY-hippocampus-ltp","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-514","subject":"Physiology","concept":"PHY-synapse","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-515","subject":"Physiology","concept":"PHY-sleep","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-516","subject":"Physiology","concept":"PHY-cochlea","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-517","subject":"Physiology","concept":"PHY-cochlea","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-518","subject":"Physiology","concept":"PHY-cochlea","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-519","subject":"Physiology","concept":"PHY-cochlea","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-520","subject":"Physiology","concept":"PHY-auditory-pathway","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-521","subject":"Physiology","concept":"PHY-auditory-pathway","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-522","subject":"Physiology","concept":"PHY-auditory-pathway","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-523","subject":"Physiology","concept":"PHY-auditory-pathway","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-524","subject":"Physiology","concept":"PHY-vestibular","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-525","subject":"Physiology","concept":"PHY-vestibular","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-526","subject":"Physiology","concept":"PHY-vestibular","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-527","subject":"Physiology","concept":"PHY-taste-smell","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-528","subject":"Physiology","concept":"PHY-taste-smell","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-529","subject":"Physiology","concept":"PHY-taste-smell","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-530","subject":"Physiology","concept":"PHY-taste-smell","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-531","subject":"Physiology","concept":"PHY-taste-smell","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-532","subject":"Physiology","concept":"PHY-cell-junctions","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-533","subject":"Physiology","concept":"Epidermal barrier and cornification","isNew":true,"aliases":["epidermal barrier","stratum corneum","lamellar bodies","ceramide","desquamation"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-534","subject":"Physiology","concept":"Epidermal barrier and cornification","isNew":true,"aliases":["epidermal barrier","stratum corneum","lamellar bodies","ceramide","desquamation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-535","subject":"Physiology","concept":"Epidermal barrier and cornification","isNew":true,"aliases":["epidermal barrier","stratum corneum","lamellar bodies","ceramide","desquamation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-536","subject":"Physiology","concept":"Epidermal barrier and cornification","isNew":true,"aliases":["epidermal barrier","stratum corneum","lamellar bodies","ceramide","desquamation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-537","subject":"Physiology","concept":"Melanin and UV photoprotection","isNew":true,"aliases":["melanin","melanocyte","uv protection","pigment cap","melanosome"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-538","subject":"Physiology","concept":"Melanin and UV photoprotection","isNew":true,"aliases":["melanin","melanocyte","uv protection","pigment cap","melanosome"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-539","subject":"Physiology","concept":"Hair follicle cycle","isNew":true,"aliases":["hair cycle","anagen","telogen","catagen","hair growth"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-540","subject":"Physiology","concept":"PHY-thermoregulation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-541","subject":"Physiology","concept":"PHY-thermoregulation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-542","subject":"Physiology","concept":"PHY-thermoregulation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-543","subject":"Physiology","concept":"Eccrine sweat secretion","isNew":true,"aliases":["eccrine sweat","sweat gland","sweat sodium","sweating","sweat electrolytes"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-544","subject":"Physiology","concept":"Endochondral bone growth","isNew":true,"aliases":["growth plate","chondrocyte hypertrophy","endochondral ossification","physis","bone elongation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-545","subject":"Physiology","concept":"Sclerostin and bone loading","isNew":true,"aliases":["sclerostin","sost","wnt brake","bone loading"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-546","subject":"Physiology","concept":"Articular cartilage mechanics","isNew":true,"aliases":["articular cartilage","cartilage","interstitial pressure","cartilage compression","fluid pressurisation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-547","subject":"Physiology","concept":"Bone formation rate (MAR)","isNew":true,"aliases":["mineral apposition rate","mar","double labelling","bone formation rate","osteoblast"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-549","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-550","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-551","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-552","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-553","subject":"Physiology","concept":"PHY-alveolar-ventilation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-554","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-555","subject":"Physiology","concept":"PHY-exercise-physiology","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-556","subject":"Physiology","concept":"PHY-gas-diffusion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-557","subject":"Physiology","concept":"PHY-vq-mismatch-shunt","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-558","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-559","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-560","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-561","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-562","subject":"Physiology","concept":"PHY-lung-volumes-compliance","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-563","subject":"Physiology","concept":"PHY-spirometry","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-564","subject":"Physiology","concept":"Mucociliary clearance","isNew":true,"aliases":["mucociliary clearance","periciliary layer","cilia","airway mucus","ciliary beat"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-565","subject":"Physiology","concept":"PHY-cortisol-androgens","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-566","subject":"Physiology","concept":"PHY-cortisol-androgens","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-567","subject":"Physiology","concept":"PHY-raas","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-568","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-570","subject":"Physiology","concept":"Endochondral bone growth","isNew":true,"aliases":["growth plate","chondrocyte hypertrophy","endochondral ossification","physis","bone elongation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-572","subject":"Physiology","concept":"PHY-calcium-phosphate","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-573","subject":"Physiology","concept":"PHY-thyroid-hormones","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-574","subject":"Physiology","concept":"PHY-thyroid-hormones","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-575","subject":"Physiology","concept":"PHY-thyroid-hormones","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-576","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-577","subject":"Physiology","concept":"PHY-glucagon","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-578","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-579","subject":"Physiology","concept":"PHY-insulin-secretion","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-580","subject":"Physiology","concept":"PHY-appetite-hormones","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-581","subject":"Physiology","concept":"PHY-appetite-hormones","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-582","subject":"Physiology","concept":"PHY-thyroid-hormones","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-583","subject":"Physiology","concept":"PHY-menstrual-cycle","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-584","subject":"Physiology","concept":"PHY-menstrual-cycle","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-585","subject":"Physiology","concept":"PHY-oogenesis-fertilisation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-586","subject":"Physiology","concept":"PHY-menstrual-cycle","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-587","subject":"Physiology","concept":"PHY-menstrual-cycle","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-588","subject":"Physiology","concept":"PHY-spermatogenesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-589","subject":"Physiology","concept":"PHY-male-hpg-axis","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-590","subject":"Physiology","concept":"PHY-spermatogenesis","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-591","subject":"Physiology","concept":"PHY-spermatogenesis","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-592","subject":"Physiology","concept":"PHY-erection-ejaculation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-593","subject":"Physiology","concept":"PHY-erection-ejaculation","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-594","subject":"Physiology","concept":"PHY-erection-ejaculation","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-595","subject":"Physiology","concept":"Placental IgG transfer (FcRn)","isNew":true,"aliases":["fcrn","placental igg","neonatal fc receptor","igg transfer","maternal antibodies"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-597","subject":"Physiology","concept":"Lactation and milk secretion","isNew":true,"aliases":["lactation","milk secretion","milk fat globules","prolactin","let-down"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-598","subject":"Physiology","concept":"Fetal lung liquid and growth","isNew":true,"aliases":["fetal lung liquid","lung liquid","fetal lung fluid","chloride secretion","lung growth"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-599","subject":"Physiology","concept":"Fetal lung liquid and growth","isNew":true,"aliases":["fetal lung liquid","lung liquid","fetal lung fluid","chloride secretion","lung growth"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-600","subject":"Physiology","concept":"PHY-body-fluid-compartments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-601","subject":"Physiology","concept":"PHY-nerve-conduction","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-603","subject":"Physiology","concept":"PHY-membrane-potential","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-604","subject":"Physiology","concept":"PHY-synapse","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-605","subject":"Physiology","concept":"PHY-synapse","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-606","subject":"Physiology","concept":"PHY-synapse","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-607","subject":"Physiology","concept":"PHY-blood-brain-barrier-csf","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-608","subject":"Physiology","concept":"Glia-neuron metabolic coupling","isNew":true,"aliases":["glial lactate","mct1","oligodendrocyte","astrocyte","glutamate-glutamine cycle"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-609","subject":"Physiology","concept":"Glia-neuron metabolic coupling","isNew":true,"aliases":["glial lactate","mct1","oligodendrocyte","astrocyte","glutamate-glutamine cycle"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-610","subject":"Physiology","concept":"PHY-blood-brain-barrier-csf","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-611","subject":"Physiology","concept":"PHY-blood-brain-barrier-csf","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PY-612","subject":"Physiology","concept":"PHY-blood-brain-barrier-csf","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-613","subject":"Physiology","concept":"BOLD fMRI signal","isNew":true,"aliases":["bold","fmri","bold contrast","deoxyhaemoglobin","neurovascular coupling"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-614","subject":"Physiology","concept":"PHY-somatosensory","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PY-615","subject":"Physiology","concept":"PHY-cortical-areas","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}

@@ -1,0 +1,160 @@
+{"id":"W01-AN-001","subject":"Anatomy","concept":"Anterior interosseous nerve","isNew":true,"aliases":["ain","aion","kiloh nevin"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-002","subject":"Anatomy","concept":"Serratus anterior","isNew":true,"aliases":["serratus","serratus ant","scapular protraction","boxer muscle"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-003","subject":"Anatomy","concept":"ANA-rotator-cuff","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-004","subject":"Anatomy","concept":"Dorsal wrist extensor compartments","isNew":true,"aliases":["extensor compartments","first dorsal compartment","de quervain","apl and epb"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-005","subject":"Anatomy","concept":"Annular ligament of radius","isNew":true,"aliases":["annular ligament","annular lig","radial head ligament","prox radioulnar"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-006","subject":"Anatomy","concept":"ANA-thumb-snuffbox-and-cmc-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-007","subject":"Anatomy","concept":"ANA-trendelenburg-sign","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-008","subject":"Anatomy","concept":"Adductor hiatus","isNew":true,"aliases":["adductor hiatus","adductor opening","hiatus of adductor magnus","femoral to popliteal"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-009","subject":"Anatomy","concept":"Anterior cruciate ligament (ACL)","isNew":true,"aliases":["acl","anterior cruciate","lachman test","acl tear"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-010","subject":"Anatomy","concept":"Spring (calcaneonavicular) ligament","isNew":true,"aliases":["spring ligament","calcaneonavicular","plantar calcaneonavicular","talar head"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-011","subject":"Anatomy","concept":"Deep fibular nerve","isNew":true,"aliases":["deep peroneal","deep fibular","anterior tibial nerve","first web space"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-012","subject":"Anatomy","concept":"Adductor magnus","isNew":true,"aliases":["adductor magnus","adductor portion","hamstring portion","ischial part"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-013","subject":"Anatomy","concept":"Phrenic nerve","isNew":true,"aliases":["phrenic","phrenic palsy","c3 c4 c5","diaphragm nerve"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-014","subject":"Anatomy","concept":"ANA-pleura-and-intercostal-space","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-015","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-016","subject":"Anatomy","concept":"ANA-bronchopulmonary-segments","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-017","subject":"Anatomy","concept":"ANA-lesser-sac-omental-bursa","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-019","subject":"Anatomy","concept":"Jejunum vs ileum blood supply","isNew":true,"aliases":["jejunal arteries","ileal arteries","arterial arcades","vasa recta"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-020","subject":"Anatomy","concept":"ANA-midgut-rotation-and-derivatives","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-021","subject":"Anatomy","concept":"ANA-lesser-sac-omental-bursa","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-022","subject":"Anatomy","concept":"Chorda tympani","isNew":true,"aliases":["chorda tympani","ct nerve","taste nerve","tympani branch"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-023","subject":"Anatomy","concept":"ANA-external-laryngeal-nerve","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-024","subject":"Anatomy","concept":"Optic canal","isNew":true,"aliases":["optic canal","optic foramen","optic nerve","ophthalmic artery"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-025","subject":"Anatomy","concept":"ANA-cavernous-sinus","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-026","subject":"Anatomy","concept":"ANA-salivary-glands","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-027","subject":"Anatomy","concept":"ANA-spinal-cord-termination-and-supply","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-028","subject":"Anatomy","concept":"Optic chiasm","isNew":true,"aliases":["optic chiasm","chiasm","bitemporal hemianopia","nasal retinal fibres"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-029","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-030","subject":"Anatomy","concept":"ANA-csf-pathways","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-031","subject":"Anatomy","concept":"ANA-axillary-artery-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-032","subject":"Anatomy","concept":"ANA-ulnar-nerve-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-033","subject":"Anatomy","concept":"ANA-palm-arches-and-fascial-spaces","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-034","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-035","subject":"Anatomy","concept":"ANA-great-saphenous-vein","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-036","subject":"Anatomy","concept":"Tarsal tunnel","isNew":true,"aliases":["tarsal tunnel","tom dick and harry","posterior tibial nerve","flexor hallucis longus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-037","subject":"Anatomy","concept":"ANA-pharyngeal-arches-and-pouches","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-038","subject":"Anatomy","concept":"Thyroglossal duct","isNew":true,"aliases":["thyroglossal duct","thyroglossal cyst","foramen caecum","thyroid descent"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-039","subject":"Anatomy","concept":"ANA-respiratory-bronchiole-histology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-040","subject":"Anatomy","concept":"Hepatic lobule and portal triad","isNew":true,"aliases":["hepatic lobule","portal triad","central vein","sinusoids"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-041","subject":"Anatomy","concept":"ANA-ureter-in-pelvic-surgery","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-042","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-043","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-044","subject":"Anatomy","concept":"ANA-syringomyelia","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-045","subject":"Anatomy","concept":"ANA-cranial-parasympathetic-ganglia","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-046","subject":"Anatomy","concept":"ANA-small-intestine-histology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-047","subject":"Anatomy","concept":"Eccrine sweat gland","isNew":true,"aliases":["eccrine gland","sweat gland","eccrine duct","secretory coil"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-048","subject":"Anatomy","concept":"Juxtaglomerular apparatus","isNew":true,"aliases":["juxtaglomerular","macula densa","jga","granular cells"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-049","subject":"Anatomy","concept":"ANA-transitional-epithelium","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-050","subject":"Anatomy","concept":"ANA-pharyngeal-arches-and-pouches","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-051","subject":"Anatomy","concept":"Pancreas: dorsal and ventral buds","isNew":true,"aliases":["pancreas embryology","ventral bud","uncinate process","pancreatic buds"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-052","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-053","subject":"Anatomy","concept":"ANA-neural-tube-and-neural-crest","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-054","subject":"Anatomy","concept":"Spleen: white pulp","isNew":true,"aliases":["white pulp","periarteriolar sheath","splenic follicle","pals"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-055","subject":"Anatomy","concept":"ANA-radial-nerve-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-056","subject":"Anatomy","concept":"ANA-cubital-fossa","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-057","subject":"Anatomy","concept":"Femoral head blood supply","isNew":true,"aliases":["femoral head supply","medial circumflex","retinacular arteries","avascular necrosis"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-058","subject":"Anatomy","concept":"Fibularis longus tendon","isNew":true,"aliases":["fibularis longus","peroneus longus","cuboid groove","plantar base metatarsal"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-059","subject":"Anatomy","concept":"ANA-mediastinum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-060","subject":"Anatomy","concept":"Duodenum (parts and course)","isNew":true,"aliases":["duodenum","third part duodenum","duodenal parts","c loop"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-061","subject":"Anatomy","concept":"Mandibular nerve (V3)","isNew":true,"aliases":["v3","mandibular nerve","cn v3","trigeminal v3"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-062","subject":"Anatomy","concept":"Buccinator muscle","isNew":true,"aliases":["buccinator","buccal branch","long buccal nerve","cheek muscle"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-063","subject":"Anatomy","concept":"Lumbar spinal nerve roots","isNew":true,"aliases":["lumbar roots","l4 root","l5 root","lateral recess"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-064","subject":"Anatomy","concept":"Transverse ligament of atlas","isNew":true,"aliases":["transverse ligament","atlantal ligament","atlas dens","c1 ligament"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-065","subject":"Anatomy","concept":"Internal capsule","isNew":true,"aliases":["internal capsule","genu","posterior limb","corticospinal tract"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-066","subject":"Anatomy","concept":"Nucleus ambiguus","isNew":true,"aliases":["nucleus ambiguus","ambiguus","branchial motor","stylopharyngeus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-067","subject":"Anatomy","concept":"ANA-meninges-and-skull-base","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-068","subject":"Anatomy","concept":"Sphenoid sinus","isNew":true,"aliases":["sphenoid sinus","sphenoethmoidal recess","sphenoid ostium","sinus drainage"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-069","subject":"Anatomy","concept":"ANA-portal-vein","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-070","subject":"Anatomy","concept":"Ampulla of Vater","isNew":true,"aliases":["ampulla of vater","major papilla","hepatopancreatic ampulla","sphincter of oddi"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-071","subject":"Anatomy","concept":"Vagal trunks (anterior, posterior)","isNew":true,"aliases":["anterior vagal trunk","posterior vagal trunk","gastric vagi","vagus nerve"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-072","subject":"Anatomy","concept":"Vertebral artery","isNew":true,"aliases":["vertebral a","vertebral arteries","posterior arch atlas"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-073","subject":"Anatomy","concept":"Lateral ankle ligaments","isNew":true,"aliases":["atfl","anterior talofibular","lateral ligament ankle","ankle sprain"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-074","subject":"Anatomy","concept":"ANA-diaphragm-openings-and-thoracic-duct","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-075","subject":"Anatomy","concept":"Oesophageal-gastric junction histology","isNew":true,"aliases":["gej histology","squamocolumnar junction","z line","oesophageal epithelium"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-076","subject":"Anatomy","concept":"Pulmonary artery and bronchus relation","isNew":true,"aliases":["pulmonary artery","right pulmonary artery","left pulmonary artery","hilum"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-077","subject":"Anatomy","concept":"ANA-pleura-and-intercostal-space","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-078","subject":"Anatomy","concept":"Internal thoracic artery","isNew":true,"aliases":["internal thoracic","ita","internal mammary","mammary artery"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-079","subject":"Anatomy","concept":"External urethral sphincter","isNew":true,"aliases":["external urethral sphincter","eus","rhabdosphincter","voluntary continence"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-080","subject":"Anatomy","concept":"Uterine version and flexion","isNew":true,"aliases":["anteflexion","anteversion","retroversion","uterine position"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-081","subject":"Anatomy","concept":"ANA-rectus-sheath","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-082","subject":"Anatomy","concept":"Ligamentum teres hepatis","isNew":true,"aliases":["ligamentum teres","round ligament liver","umbilical vein remnant","falciform ligament"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-083","subject":"Anatomy","concept":"Ascending and descending colon","isNew":true,"aliases":["ascending colon","descending colon","retroperitoneal colon","mesocolon"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-084","subject":"Anatomy","concept":"Coracoclavicular ligament","isNew":true,"aliases":["conoid ligament","trapezoid ligament","coracoclavicular","ac joint"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-085","subject":"Anatomy","concept":"ANA-hand-intrinsic-muscles","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-086","subject":"Anatomy","concept":"Gluteus maximus","isNew":true,"aliases":["gluteus maximus","gluteal maximus","inferior gluteal nerve","glute max"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-087","subject":"Anatomy","concept":"Patella and extensor mechanism","isNew":true,"aliases":["patella","patellar tendon","patellar lever arm","quadriceps mechanism"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-088","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-089","subject":"Anatomy","concept":"ANA-cartilage-types","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-090","subject":"Anatomy","concept":"ANA-papez-circuit","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-091","subject":"Anatomy","concept":"ANA-median-nerve-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-092","subject":"Anatomy","concept":"ANA-brachial-plexus-branches","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-093","subject":"Anatomy","concept":"ANA-brachial-plexus-branches","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-094","subject":"Anatomy","concept":"ANA-layers-of-the-sole","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":"Option 4 uses 'necessarily', an absolute giveaway cue."}
+{"id":"W01-AN-095","subject":"Anatomy","concept":"Pouch of Douglas (rectouterine)","isNew":true,"aliases":["pouch of douglas","rectouterine pouch","douglas pouch","uterine peritoneum"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-096","subject":"Anatomy","concept":"ANA-pelvic-floor-and-perineum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-097","subject":"Anatomy","concept":"Testicular and scrotal lymphatics","isNew":true,"aliases":["testicular lymph","scrotal lymph","para-aortic nodes","testicular drainage"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-098","subject":"Anatomy","concept":"ANA-prostate-zones-mcneal","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-099","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-100","subject":"Anatomy","concept":"ANA-axillary-lymph-node-levels","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-101","subject":"Anatomy","concept":"Typical rib articulations","isNew":true,"aliases":["costovertebral joint","rib head","costotransverse joint","rib tubercle"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-102","subject":"Anatomy","concept":"Corticospinal tract","isNew":true,"aliases":["pyramidal tract","pyramidal decussation","lateral cst","corticospinal"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-103","subject":"Anatomy","concept":"Auditory pathway","isNew":true,"aliases":["auditory pathway","inferior colliculus","lateral lemniscus","medial geniculate"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-104","subject":"Anatomy","concept":"ANA-spinal-cord-termination-and-supply","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-105","subject":"Anatomy","concept":"Hypothalamo-hypophyseal tract","isNew":true,"aliases":["supraoptic nucleus","paraventricular nucleus","posterior pituitary","vasopressin"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-106","subject":"Anatomy","concept":"ANA-carotid-sheath","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-107","subject":"Anatomy","concept":"ANA-cavernous-sinus","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-108","subject":"Anatomy","concept":"Facial artery","isNew":true,"aliases":["facial a","external carotid branch","angular artery"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-109","subject":"Anatomy","concept":"Pterygopalatine fossa","isNew":true,"aliases":["pterygopalatine fossa","sphenopalatine foramen","sphenopalatine artery","pterygopalatine"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-110","subject":"Anatomy","concept":"ANA-hypoglossal-nerve-palsy","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-111","subject":"Anatomy","concept":"ANA-hypoglossal-nerve-palsy","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-112","subject":"Anatomy","concept":"ANA-posterior-cricoarytenoid","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-113","subject":"Anatomy","concept":"ANA-tympanic-membrane-and-middle-ear","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-114","subject":"Anatomy","concept":"Secondary palate (development)","isNew":true,"aliases":["palatal shelves","hard palate","soft palate","palate embryology"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-115","subject":"Anatomy","concept":"ANA-midgut-rotation-and-derivatives","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-116","subject":"Anatomy","concept":"ANA-notochord-remnant","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-117","subject":"Anatomy","concept":"ANA-respiratory-bronchiole-histology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-118","subject":"Anatomy","concept":"ANA-small-intestine-histology","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-119","subject":"Anatomy","concept":"Epiphyseal growth plate","isNew":true,"aliases":["growth plate","epiphyseal plate","physis","hypertrophic zone"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-120","subject":"Anatomy","concept":"ANA-peripheral-nerve-layers","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-121","subject":"Anatomy","concept":"Scaphoid blood supply","isNew":true,"aliases":["scaphoid","proximal pole","scaphoid necrosis","scaphoid fracture"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-122","subject":"Anatomy","concept":"Brachialis","isNew":true,"aliases":["brachialis muscle","elbow flexor","brachialis insertion","ulnar insertion"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-123","subject":"Anatomy","concept":"Posterior interosseous nerve","isNew":true,"aliases":["pin","pin palsy","posterior interosseous","radial nerve deep branch"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-124","subject":"Anatomy","concept":"Supreme intercostal artery","isNew":true,"aliases":["supreme intercostal","costocervical trunk","first intercostal artery","posterior intercostal"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-125","subject":"Anatomy","concept":"Bronchial arteries","isNew":true,"aliases":["bronchial a","bronchial circulation","nutrient vessels","bronchial vessels"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-126","subject":"Anatomy","concept":"Ductus deferens","isNew":true,"aliases":["vas deferens","vas","spermatic cord","vasectomy"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-127","subject":"Anatomy","concept":"Cardinal ligament","isNew":true,"aliases":["cardinal ligament","mackenrodt ligament","transverse cervical ligament","lateral cervical ligament"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-128","subject":"Anatomy","concept":"Suspensory ligament of ovary","isNew":true,"aliases":["suspensory ligament","infundibulopelvic ligament","ovarian pedicle","ovarian vein"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-129","subject":"Anatomy","concept":"Mullerian ducts and uterus","isNew":true,"aliases":["mullerian ducts","uterine septum","bicornuate uterus","mullerian anomaly"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-130","subject":"Anatomy","concept":"Placental villi and intervillous space","isNew":true,"aliases":["placental villi","intervillous space","chorionic villi","maternal blood"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-131","subject":"Anatomy","concept":"ANA-thymus","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-132","subject":"Anatomy","concept":"Intramembranous ossification","isNew":true,"aliases":["intramembranous","membranous ossification","parietal bone","skull vault"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-133","subject":"Anatomy","concept":"Tibialis anterior and posterior","isNew":true,"aliases":["tibialis anterior","tibialis posterior","tibialis ant","tibialis post"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-134","subject":"Anatomy","concept":"Genicular arterial network","isNew":true,"aliases":["genicular arteries","genicular anastomosis","knee arteries","popliteal artery"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-135","subject":"Anatomy","concept":"Facet joint orientation","isNew":true,"aliases":["facet joints","zygapophyseal","facet orientation","lumbar facets"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-136","subject":"Anatomy","concept":"Volar plate of PIP joint","isNew":true,"aliases":["volar plate","pip joint","finger hyperextension","pip hyperextension"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-137","subject":"Anatomy","concept":"Coracoid process muscles","isNew":true,"aliases":["coracobrachialis","short head biceps","coracoid tip","biceps short head"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-138","subject":"Anatomy","concept":"Flexor digitorum profundus","isNew":true,"aliases":["fdp","profundus tendon","deep flexor","flexor profundus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-139","subject":"Anatomy","concept":"ANA-femoral-triangle","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-140","subject":"Anatomy","concept":"ANA-adductor-canal-and-obturator-nerve","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-141","subject":"Anatomy","concept":"ANA-dorsalis-pedis-artery","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-142","subject":"Anatomy","concept":"ANA-midgut-rotation-and-derivatives","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-143","subject":"Anatomy","concept":"ANA-retroperitoneal-organs","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-144","subject":"Anatomy","concept":"ANA-couinaud-segments","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-145","subject":"Anatomy","concept":"ANA-thalamus-and-optic-radiation","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-146","subject":"Anatomy","concept":"Stria terminalis","isNew":true,"aliases":["stria terminalis","terminal stria","amygdalofugal tract","amygdala tract"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-147","subject":"Anatomy","concept":"Gastric fundic glands","isNew":true,"aliases":["fundic glands","chief cells","parietal cells","gastric glands"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-148","subject":"Anatomy","concept":"Gallbladder wall histology","isNew":true,"aliases":["gallbladder histology","gallbladder wall","muscularis mucosae","rokitansky aschoff"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-149","subject":"Anatomy","concept":"Cloaca and urorectal septum","isNew":true,"aliases":["urorectal septum","urogenital sinus","anorectal canal","cloacal membrane"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-150","subject":"Anatomy","concept":"ANA-cranial-parasympathetic-ganglia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-151","subject":"Anatomy","concept":"ANA-mediastinum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-152","subject":"Anatomy","concept":"ANA-pleura-and-intercostal-space","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-153","subject":"Anatomy","concept":"ANA-mediastinum","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-154","subject":"Anatomy","concept":"ANA-recurrent-laryngeal-nerve","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-155","subject":"Anatomy","concept":"Adrenal cortex zones","isNew":true,"aliases":["zona fasciculata","zona glomerulosa","zona reticularis","adrenal zones"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-156","subject":"Anatomy","concept":"Efferent ductules vs epididymis","isNew":true,"aliases":["efferent ductule","epididymis","ductus epididymis","stereocilia"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-157","subject":"Anatomy","concept":"Pancreatic ductal system","isNew":true,"aliases":["intercalated duct","centroacinar cells","striated duct","interlobular duct"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-158","subject":"Anatomy","concept":"Renal tubule histology","isNew":true,"aliases":["proximal tubule","distal tubule","brush border","convoluted tubule"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-159","subject":"Anatomy","concept":"Nasolacrimal duct","isNew":true,"aliases":["lacrimal duct","nasolacrimal","nld","nasolacrimal duct"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-160","subject":"Anatomy","concept":"ANA-tympanic-membrane-and-middle-ear","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-161","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
