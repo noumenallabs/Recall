@@ -3,7 +3,7 @@ import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 B, n = sys.argv[1], sys.argv[2]; P = os.path.join(bd(B), 'pass1')
-I = jl(os.path.join(P, f'in-{n}.jsonl')); ids = [x['id'] for x in I]
+I = jl(os.path.join(P, f'in-{n}.jsonl') if os.path.exists(os.path.join(P, f'in-{n}.jsonl')) else os.path.join(P, f'{n}.jsonl')); ids = [x['id'] for x in I]
 known = {}
 for f in os.listdir(P):
     if f.startswith('concepts-'):

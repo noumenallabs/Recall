@@ -98,3 +98,23 @@
 {"id":"W01-PA-698","subject":"Pathology","concept":"PAT-aml","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
 {"id":"W01-PA-699","subject":"Pathology","concept":"Inv(16) AML (CBFB::MYH11)","isNew":true,"aliases":["inv(16)","cbfb-myh11","cbfb::myh11","aml inv16"],"kind":"trap","yield":"low","flags":[],"note":""}
 {"id":"W01-PA-700","subject":"Pathology","concept":"Therapy-related myeloid neoplasia","isNew":true,"aliases":["t-mn","therapy-related aml","t-aml","secondary aml"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-701","subject":"Pathology","concept":"PAT-sickle","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-702","subject":"Pathology","concept":"PAT-thalassaemia","isNew":false,"kind":"recall","yield":"high","flags":["weak_distractor"],"note":"Option 1 uses 'always' and is a giveaway"}
+{"id":"W01-PA-703","subject":"Pathology","concept":"Copper deficiency and cytopenias","isNew":true,"aliases":["copper deficiency","copper vacuoles","cu deficiency","cytoplasmic vacuoles"],"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":"Option 4 uses 'always' and is a giveaway"}
+{"id":"W01-PA-704","subject":"Pathology","concept":"Pappenheimer bodies","isNew":true,"aliases":["pappenheimer","siderotic granules","iron inclusions","siderotic inclusions"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-705","subject":"Pathology","concept":"Basophilic stippling","isNew":true,"aliases":["coarse stippling","lead anaemia","pyrimidine 5 nucleotidase"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-706","subject":"Pathology","concept":"PAT-cirrhosis","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":"Option 3 uses 'necessarily' and is a giveaway"}
+{"id":"W01-PA-707","subject":"Pathology","concept":"PAT-sickle","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-708","subject":"Pathology","concept":"Toxic granulation","isNew":true,"aliases":["toxic granulation","toxic granules","reactive granulation","neutrophil granules"],"kind":"trap","yield":"low","flags":["weak_distractor"],"note":"Option 2 uses 'necessarily' and is a giveaway"}
+{"id":"W01-PA-709","subject":"Pathology","concept":"PAT-cgd","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-710","subject":"Pathology","concept":"WHIM syndrome (myelokathexis)","isNew":true,"aliases":["whim syndrome","myelokathexis","cxcr4 mutation","cxcr4 neutropenia"],"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-711","subject":"Pathology","concept":"X-linked lymphoproliferative disease","isNew":true,"aliases":["xlp","xlp1","sap deficiency","duncan disease"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-712","subject":"Pathology","concept":"DOCK8 deficiency","isNew":true,"aliases":["dock8","dock8 deficiency","ar hyper-ige","hyper-ige dock8"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-713","subject":"Pathology","concept":"STAT3 hyper-IgE syndrome","isNew":true,"aliases":["stat3 hies","hies","job syndrome","ad hyper-ige"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-714","subject":"Pathology","concept":"PAT-aire-foxp3","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-715","subject":"Pathology","concept":"IL-10 receptor deficiency","isNew":true,"aliases":["il10r","il-10 receptor","veo-ibd"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-716","subject":"Pathology","concept":"Autoimmune lymphoproliferative syndrome","isNew":true,"aliases":["alps","fas mutation","dn t cells","double-negative t cells"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-PA-717","subject":"Pathology","concept":"PAT-scid","isNew":false,"kind":"trap","yield":"medium","flags":["weak_distractor"],"note":"Options 1 and 4 use 'proves' and are giveaways"}
+{"id":"W01-PA-718","subject":"Pathology","concept":"PAT-complement","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-719","subject":"Pathology","concept":"Efferocytosis","isNew":true,"aliases":["efferocytosis","mertk","gas6","apoptotic cell clearance"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-PA-720","subject":"Pathology","concept":"Cryoglobulinaemia","isNew":true,"aliases":["cryoglobulinaemia","mixed cryoglobulinaemia","cryoglobulins","type ii cryo"],"kind":"recall","yield":"low","flags":[],"note":""}

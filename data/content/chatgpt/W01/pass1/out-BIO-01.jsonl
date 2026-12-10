@@ -1,0 +1,50 @@
+{"id":"W01-BI-001","subject":"Biochemistry","concept":"BIO-beta-oxidation","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-002","subject":"Biochemistry","concept":"BIO-hereditary-fructose-intolerance","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-003","subject":"Biochemistry","concept":"BIO-urea-cycle","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-004","subject":"Biochemistry","concept":"BIO-vitamin-b12","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-005","subject":"Biochemistry","concept":"BIO-von-gierke","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-006","subject":"Biochemistry","concept":"BIO-g6pd","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-007","subject":"Biochemistry","concept":"BIO-pdc","isNew":false,"kind":"trap","yield":"medium","flags":["key_doubtful"],"note":"Ratio 15 is near the usual lactate:pyruvate range; PDH defect is inferred, not shown by the ratio alone."}
+{"id":"W01-BI-008","subject":"Biochemistry","concept":"BIO-biotin","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-009","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-010","subject":"Biochemistry","concept":"BIO-mcardle","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-011","subject":"Biochemistry","concept":"BIO-carnitine-cpt","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-012","subject":"Biochemistry","concept":"BIO-ketone-bodies","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-013","subject":"Biochemistry","concept":"BIO-enzyme-kinetics","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-014","subject":"Biochemistry","concept":"BIO-electron-transport-chain","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-015","subject":"Biochemistry","concept":"BIO-vitamin-c","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-016","subject":"Biochemistry","concept":"BIO-i-cell","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-017","subject":"Biochemistry","concept":"BIO-ubiquitin-proteasome","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-018","subject":"Biochemistry","concept":"BIO-lipoproteins","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-019","subject":"Biochemistry","concept":"BIO-thiamine","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-020","subject":"Biochemistry","concept":"BIO-aip","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-021","subject":"Biochemistry","concept":"BIO-alcohol-hypoglycaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-022","subject":"Biochemistry","concept":"BIO-g6pd","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-023","subject":"Biochemistry","concept":"BIO-gluconeogenesis","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-024","subject":"Biochemistry","concept":"BIO-transamination","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-025","subject":"Biochemistry","concept":"BIO-lesch-nyhan","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-026","subject":"Biochemistry","concept":"Nonsense-mediated decay (NMD)","isNew":true,"aliases":["nmd","premature stop codon","exon junction complex","ptc"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-027","subject":"Biochemistry","concept":"Hook effect (prozone)","isNew":true,"aliases":["hook effect","prozone","high-dose hook","sandwich immunoassay"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-028","subject":"Biochemistry","concept":"Pseudohyponatraemia (lipaemia)","isNew":true,"aliases":["pseudohyponatremia","lipemia","indirect ise","factitious hyponatraemia"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-029","subject":"Biochemistry","concept":"HbA1c and red cell lifespan","isNew":true,"aliases":["hba1c","glycated haemoglobin","a1c","haemolytic anaemia"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-030","subject":"Biochemistry","concept":"BIO-bilirubin","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-031","subject":"Biochemistry","concept":"BIO-galactosaemia","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-032","subject":"Biochemistry","concept":"BIO-msud","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-033","subject":"Biochemistry","concept":"BIO-pku","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-034","subject":"Biochemistry","concept":"BIO-homocystinuria","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-035","subject":"Biochemistry","concept":"BIO-alkaptonuria","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-036","subject":"Biochemistry","concept":"BIO-cystinuria","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-037","subject":"Biochemistry","concept":"BIO-methylmalonic-acidemia","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-038","subject":"Biochemistry","concept":"Glutaric aciduria type I","isNew":true,"aliases":["gaa-1","gcdh","glutaryl-coa dehydrogenase","c5dc","macrocephaly"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-039","subject":"Biochemistry","concept":"BIO-pompe","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-040","subject":"Biochemistry","concept":"BIO-fabry","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-041","subject":"Biochemistry","concept":"BIO-niemann-pick","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-042","subject":"Biochemistry","concept":"BIO-zellweger","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-043","subject":"Biochemistry","concept":"Wilson disease (ATP7B)","isNew":true,"aliases":["wilson disease","atp7b","hepatolenticular","ceruloplasmin","copper excretion"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-044","subject":"Biochemistry","concept":"BIO-menkes","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-045","subject":"Biochemistry","concept":"BIO-bilirubin","isNew":false,"kind":"trap","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-046","subject":"Biochemistry","concept":"Henderson-Hasselbalch equation","isNew":true,"aliases":["henderson hasselbalch","hh equation","pka","buffer equation"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-BI-047","subject":"Biochemistry","concept":"Isoelectric focusing","isNew":true,"aliases":["isoelectric focusing","ief","isoelectric point","pi"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-048","subject":"Biochemistry","concept":"Disulfide bonds","isNew":true,"aliases":["disulfide bond","disulphide","interchain disulfide","reducing sds-page"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-BI-049","subject":"Biochemistry","concept":"Size-exclusion chromatography","isNew":true,"aliases":["sec","gel filtration","molecular sieve","gel permeation"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-BI-050","subject":"Biochemistry","concept":"Beer-Lambert law","isNew":true,"aliases":["beer-lambert","absorbance","molar absorptivity","spectrophotometry"],"kind":"recall","yield":"medium","flags":[],"note":""}

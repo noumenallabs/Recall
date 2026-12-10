@@ -118,3 +118,43 @@
 {"id":"W01-AN-923","subject":"Anatomy","concept":"ANA-brain-vesicles","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
 {"id":"W01-AN-924","subject":"Anatomy","concept":"ANA-brain-vesicles","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
 {"id":"W01-AN-925","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-926","subject":"Anatomy","concept":"ANA-neural-tube-and-neural-crest","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-927","subject":"Anatomy","concept":"ANA-neural-tube-and-neural-crest","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-928","subject":"Anatomy","concept":"Vertebral resegmentation","isNew":true,"aliases":["resegmentation","sclerotome","sclerotomes","vertebral development"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-929","subject":"Anatomy","concept":"Myotomes (epaxial and hypaxial)","isNew":true,"aliases":["hypaxial","epaxial","myotome","hypaxial muscles"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-930","subject":"Anatomy","concept":"Lung development","isNew":true,"aliases":["pseudoglandular","canalicular stage","saccular stage","respiratory bronchioles"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-931","subject":"Anatomy","concept":"Lung development","isNew":true,"aliases":["pseudoglandular","canalicular stage","saccular stage","respiratory bronchioles"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-932","subject":"Anatomy","concept":"Laryngeal development","isNew":true,"aliases":["laryngeal lumen","recanalization","larynx development"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-933","subject":"Anatomy","concept":"Sternal bars","isNew":true,"aliases":["sternum development","sternal ossification","costal processes"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-934","subject":"Anatomy","concept":"Palate development","isNew":true,"aliases":["palatal shelves","palatal shelf","cleft palate","palatine shelves"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-935","subject":"Anatomy","concept":"Facial prominences","isNew":true,"aliases":["mandibular prominence","nasal prominence","face development","lower lip"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-936","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-937","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-938","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-939","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-940","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-941","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-942","subject":"Anatomy","concept":"ANA-hip-joint-ligaments","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-943","subject":"Anatomy","concept":"Triradiate cartilage","isNew":true,"aliases":["triradiate","y cartilage","acetabular cartilage"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-944","subject":"Anatomy","concept":"Obturator externus","isNew":true,"aliases":["obturator externus","short rotators","trochanteric fossa"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-945","subject":"Anatomy","concept":"Gluteus medius and minimus","isNew":true,"aliases":["gluteus medius","gluteus minimus","gluteal abductors","trochanteric facets"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-946","subject":"Anatomy","concept":"Hip bursae","isNew":true,"aliases":["iliopsoas bursa","trochanteric bursa","ischiogluteal bursa"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-947","subject":"Anatomy","concept":"Hip bursae","isNew":true,"aliases":["iliopsoas bursa","trochanteric bursa","ischiogluteal bursa"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-948","subject":"Anatomy","concept":"Gluteus maximus","isNew":true,"aliases":["gluteus maximus","gluteal muscle","iliotibial tract"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-950","subject":"Anatomy","concept":"Posterior femoral cutaneous nerve","isNew":true,"aliases":["pfcn","infragluteal nerve","posterior thigh nerve"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-951","subject":"Anatomy","concept":"Rectus femoris","isNew":true,"aliases":["direct head","reflected head","quadriceps","rf muscle"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-952","subject":"Anatomy","concept":"Femoral nerve","isNew":true,"aliases":["femoral n","iliopsoas nerve","l2 to l4 nerve"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-953","subject":"Anatomy","concept":"Calf perforating veins","isNew":true,"aliases":["perforators","paratibial perforator","cockett perforator","posterior arch vein"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-954","subject":"Anatomy","concept":"ANA-knee-joint","isNew":false,"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-955","subject":"Anatomy","concept":"Femoral version","isNew":true,"aliases":["femoral anteversion","version angle","neck axis"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-956","subject":"Anatomy","concept":"Flexor tendons of the fingers","isNew":true,"aliases":["flexor digitorum","superficialis","chiasma tendinum","profundus"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-957","subject":"Anatomy","concept":"Flexor tendons of the fingers","isNew":true,"aliases":["flexor digitorum","superficialis","chiasma tendinum","profundus"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-958","subject":"Anatomy","concept":"Flexor tendon sheaths","isNew":true,"aliases":["radial bursa","ulnar bursa","synovial sheath","flexor sheath"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-959","subject":"Anatomy","concept":"ANA-palm-arches-and-fascial-spaces","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-960","subject":"Anatomy","concept":"Finger collateral ligaments","isNew":true,"aliases":["proper collateral","accessory collateral","pip collateral"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-961","subject":"Anatomy","concept":"Extensor mechanism of the finger","isNew":true,"aliases":["extensor expansion","lateral bands","central slip","terminal extensor"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-962","subject":"Anatomy","concept":"Extensor mechanism of the finger","isNew":true,"aliases":["extensor expansion","lateral bands","central slip","terminal extensor"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-963","subject":"Anatomy","concept":"Extensor mechanism of the finger","isNew":true,"aliases":["extensor expansion","lateral bands","central slip","terminal extensor"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-964","subject":"Anatomy","concept":"Digital nerves (hand)","isNew":true,"aliases":["proper palmar digital","palmar digital nerve","pdn"],"kind":"recall","yield":"low","flags":[],"note":""}
+{"id":"W01-AN-965","subject":"Anatomy","concept":"Flexor pollicis longus","isNew":true,"aliases":["fpl","thumb flexor","thumb ip flexion","pinch"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-966","subject":"Anatomy","concept":"ANA-hand-intrinsic-muscles","isNew":false,"kind":"recall","yield":"medium","flags":[],"note":""}

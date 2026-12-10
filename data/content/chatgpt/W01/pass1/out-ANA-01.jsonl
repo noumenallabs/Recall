@@ -158,3 +158,23 @@
 {"id":"W01-AN-159","subject":"Anatomy","concept":"Nasolacrimal duct","isNew":true,"aliases":["lacrimal duct","nasolacrimal","nld","nasolacrimal duct"],"kind":"recall","yield":"medium","flags":[],"note":""}
 {"id":"W01-AN-160","subject":"Anatomy","concept":"ANA-tympanic-membrane-and-middle-ear","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
 {"id":"W01-AN-161","subject":"Anatomy","concept":"ANA-urogenital-embryology","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-162","subject":"Anatomy","concept":"Mucous connective tissue","isNew":true,"aliases":["wharton jelly","umbilical cord matrix","mucoid tissue","gelatinous tissue"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-163","subject":"Anatomy","concept":"Ligamentum flavum","isNew":true,"aliases":["yellow ligament","interlaminar ligament","lamina ligament","ligamenta flava"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-164","subject":"Anatomy","concept":"Spinal nerve rami","isNew":true,"aliases":["dorsal primary ramus","ventral primary ramus","dorsal ramus","spinal nerve"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-165","subject":"Anatomy","concept":"ANA-spinal-cord-termination-and-supply","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-166","subject":"Anatomy","concept":"ANA-thumb-snuffbox-and-cmc-joint","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-167","subject":"Anatomy","concept":"Triceps brachii","isNew":true,"aliases":["triceps","long head triceps","triceps long head","elbow extensor"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-168","subject":"Anatomy","concept":"ANA-hand-intrinsic-muscles","isNew":false,"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-169","subject":"Anatomy","concept":"Suprascapular notch","isNew":true,"aliases":["suprascapular notch","suprascapular nerve","superior transverse scapular ligament","stsl"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-170","subject":"Anatomy","concept":"ANA-meralgia-paresthetica","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-171","subject":"Anatomy","concept":"Calcaneal (Achilles) tendon","isNew":true,"aliases":["achilles tendon","calcaneal tendon","gastrocnemius","soleus"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-172","subject":"Anatomy","concept":"Talocrural (ankle) joint","isNew":true,"aliases":["ankle joint","talar trochlea","talocrural","dorsiflexion stability"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-173","subject":"Anatomy","concept":"Meniscofemoral ligaments","isNew":true,"aliases":["ligament of humphrey","ligament of wrisberg","meniscofemoral","lateral meniscus"],"kind":"trap","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-174","subject":"Anatomy","concept":"Anterior commissure","isNew":true,"aliases":["anterior commissure","temporal commissure","ant commissure","commissure"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-175","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-176","subject":"Anatomy","concept":"Habenular commissure","isNew":true,"aliases":["habenular commissure","habenula","pineal recess","commissure of habenula"],"kind":"recall","yield":"medium","flags":[],"note":""}
+{"id":"W01-AN-177","subject":"Anatomy","concept":"ANA-cerebellum","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-178","subject":"Anatomy","concept":"Basilar artery","isNew":true,"aliases":["basilar a","vertebrobasilar","basilar groove","pontomedullary junction"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-179","subject":"Anatomy","concept":"Cortical sensory map (homunculus)","isNew":true,"aliases":["homunculus","sensory cortex","paracentral lobule","postcentral gyrus"],"kind":"trap","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-180","subject":"Anatomy","concept":"Broca's area","isNew":true,"aliases":["broca","broca area","pars triangularis","pars opercularis"],"kind":"recall","yield":"high","flags":[],"note":""}
+{"id":"W01-AN-181","subject":"Anatomy","concept":"ANA-spinal-accessory-nerve-injury","isNew":false,"kind":"recall","yield":"high","flags":[],"note":""}
