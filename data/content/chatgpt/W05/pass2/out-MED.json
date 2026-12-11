@@ -1,0 +1,969 @@
+{
+  "subject": "Medicine",
+  "concepts": [
+    {
+      "conceptId": "MED-hap-vap-aspiration",
+      "title": "HAP, VAP and aspiration pneumonia",
+      "aliases": [
+        "hap",
+        "vap",
+        "aspiration pneumonia"
+      ],
+      "mergedFrom": [
+        "HAP, VAP & Aspiration Pneumonia"
+      ]
+    },
+    {
+      "conceptId": "MED-pneumothorax",
+      "title": "Pneumothorax (spontaneous and tension)",
+      "aliases": [
+        "pneumothorax",
+        "tension pneumothorax",
+        "pleural air"
+      ],
+      "mergedFrom": [
+        "Pneumothorax Spontaneous & Tension"
+      ]
+    },
+    {
+      "conceptId": "MED-high-anion-gap-acidosis",
+      "title": "High anion gap metabolic acidosis",
+      "aliases": [
+        "hagma",
+        "lactic acidosis",
+        "ketoacidosis"
+      ],
+      "mergedFrom": [
+        "High Anion Gap Metabolic Acidosis"
+      ]
+    },
+    {
+      "conceptId": "MED-respiratory-acid-base",
+      "title": "Respiratory acidosis and alkalosis",
+      "aliases": [
+        "respiratory acidosis",
+        "respiratory alkalosis",
+        "a-a gradient"
+      ],
+      "mergedFrom": [
+        "Respiratory Acidosis & Alkalosis ABG"
+      ]
+    },
+    {
+      "conceptId": "MED-nephrolithiasis",
+      "title": "Nephrolithiasis (renal stones)",
+      "aliases": [
+        "nephrolithiasis",
+        "calcium oxalate",
+        "struvite",
+        "cystinuria"
+      ],
+      "mergedFrom": [
+        "Calcium & Uric Acid Nephrolithiasis",
+        "Struvite & Cystine Stones Management"
+      ]
+    },
+    {
+      "conceptId": "MED-hepatitis-c",
+      "title": "Hepatitis C (HCV)",
+      "aliases": [
+        "hepatitis c",
+        "daa",
+        "svr12"
+      ],
+      "mergedFrom": [
+        "Hepatitis C Screening, DAAs & Cure"
+      ]
+    },
+    {
+      "conceptId": "MED-hyperosmolar-hyperglycaemic",
+      "title": "Hyperosmolar hyperglycaemic state (HHS)",
+      "aliases": [
+        "hhs",
+        "hyperosmolar coma",
+        "corrected sodium"
+      ],
+      "mergedFrom": [
+        "Hyperosmolar Hyperglycemic State"
+      ]
+    },
+    {
+      "conceptId": "MED-type-2-diabetes",
+      "title": "Type 2 diabetes mellitus (T2DM)",
+      "aliases": [
+        "t2dm",
+        "sglt2 inhibitors",
+        "glp-1 agonists"
+      ],
+      "mergedFrom": [
+        "Type 2 Diabetes Pharmacotherapy"
+      ]
+    },
+    {
+      "conceptId": "MED-primary-hyperparathyroidism",
+      "title": "Primary hyperparathyroidism (PHPT)",
+      "aliases": [
+        "hyperparathyroidism",
+        "phpt",
+        "parathyroid adenoma"
+      ],
+      "mergedFrom": [
+        "Primary Hyperparathyroidism Care"
+      ]
+    },
+    {
+      "conceptId": "MED-alzheimer-disease",
+      "title": "Alzheimer disease",
+      "aliases": [
+        "alzheimer disease",
+        "donepezil",
+        "memantine"
+      ],
+      "mergedFrom": [
+        "Alzheimer Disease Clinical Care"
+      ]
+    },
+    {
+      "conceptId": "MED-snakebite-envenomation",
+      "title": "Snakebite envenomation",
+      "aliases": [
+        "snakebite",
+        "wbct20",
+        "polyvalent asv",
+        "viper"
+      ],
+      "mergedFrom": [
+        "Snakebite Envenomation Care"
+      ]
+    },
+    {
+      "conceptId": "MED-organophosphate-poisoning",
+      "title": "Organophosphate poisoning",
+      "aliases": [
+        "organophosphate",
+        "atropinization",
+        "pralidoxime"
+      ],
+      "mergedFrom": [
+        "Organophosphate Poisoning"
+      ]
+    },
+    {
+      "conceptId": "MED-paracetamol-overdose",
+      "title": "Paracetamol (acetaminophen) overdose",
+      "aliases": [
+        "acetaminophen",
+        "paracetamol",
+        "rumack-matthew",
+        "nac"
+      ],
+      "mergedFrom": [
+        "Acetaminophen Overdose Care"
+      ]
+    },
+    {
+      "conceptId": "MED-toxic-alcohol-poisoning",
+      "title": "Toxic alcohol poisoning (methanol, EG)",
+      "aliases": [
+        "methanol poisoning",
+        "ethylene glycol",
+        "fomepizole"
+      ],
+      "mergedFrom": [
+        "Toxic Alcohols Methanol & EG"
+      ]
+    },
+    {
+      "conceptId": "MED-salicylate-toxicity",
+      "title": "Salicylate toxicity",
+      "aliases": [
+        "salicylate toxicity",
+        "aspirin overdose",
+        "salicylism"
+      ],
+      "mergedFrom": [
+        "Salicylate Toxicity Care"
+      ]
+    },
+    {
+      "conceptId": "MED-tca-overdose",
+      "title": "Tricyclic antidepressant (TCA) toxicity",
+      "aliases": [
+        "tca overdose",
+        "amitriptyline",
+        "qrs prolongation"
+      ],
+      "mergedFrom": [
+        "Tricyclic Antidepressant Toxicity"
+      ]
+    },
+    {
+      "conceptId": "MED-co-cyanide-poisoning",
+      "title": "Carbon monoxide and cyanide poisoning",
+      "aliases": [
+        "carbon monoxide",
+        "cyanide poisoning",
+        "hydroxocobalamin"
+      ],
+      "mergedFrom": [
+        "Carbon Monoxide & Cyanide"
+      ]
+    },
+    {
+      "conceptId": "MED-opioid-sedative-stimulant-tox",
+      "title": "Opioid, sedative and stimulant toxicity",
+      "aliases": [
+        "opioid overdose",
+        "naloxone",
+        "flumazenil",
+        "cocaine"
+      ],
+      "mergedFrom": [
+        "Opioid Sedative & Stimulant Tox"
+      ]
+    },
+    {
+      "conceptId": "MED-beta-blocker-ccb-overdose",
+      "title": "Beta-blocker and CCB overdose",
+      "aliases": [
+        "beta-blocker overdose",
+        "ccb overdose",
+        "glucagon"
+      ],
+      "mergedFrom": [
+        "Beta-Blocker and CCB Overdose"
+      ]
+    },
+    {
+      "conceptId": "MED-heavy-metal-iron-toxicity",
+      "title": "Heavy metal and iron toxicity",
+      "aliases": [
+        "iron poisoning",
+        "deferoxamine",
+        "lead toxicity"
+      ],
+      "mergedFrom": [
+        "Heavy Metals & Iron Toxicity"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "STEMI ECG Localization & Reperfusion",
+      "conceptId": "MED-stemi"
+    },
+    {
+      "concept": "STEMI Mechanical & Arrhythmic Sequelae",
+      "conceptId": "MED-post-mi-mechanical"
+    },
+    {
+      "concept": "NSTEMI Risk Stratification & Therapy",
+      "conceptId": "MED-nstemi"
+    },
+    {
+      "concept": "ACS Antiplatelet & Anticoagulant Rx",
+      "conceptId": "MED-dapt"
+    },
+    {
+      "concept": "Right Ventricular & Posterior Wall MI",
+      "conceptId": "MED-stemi"
+    },
+    {
+      "concept": "HFrEF Guideline-Directed Therapy",
+      "conceptId": "MED-hfref"
+    },
+    {
+      "concept": "HFpEF Diagnosis & Evidence-Based Rx",
+      "conceptId": "MED-heart-failure"
+    },
+    {
+      "concept": "Acute Decompensated HF & Shock",
+      "conceptId": "MED-cardiogenic-shock"
+    },
+    {
+      "concept": "Device Therapy & ICD in Heart Failure",
+      "conceptId": "MED-primary-prevention-icd"
+    },
+    {
+      "concept": "Aortic Stenosis Severity & TAVR",
+      "conceptId": "MED-aortic-stenosis"
+    },
+    {
+      "concept": "Aortic Regurgitation Signs & Surgery",
+      "conceptId": "MED-aortic-regurgitation"
+    },
+    {
+      "concept": "Mitral Stenosis Hemodynamics & BMV",
+      "conceptId": "MED-mitral-stenosis"
+    },
+    {
+      "concept": "Mitral Regurgitation Acute vs Chronic",
+      "conceptId": "MED-mitral-regurgitation"
+    },
+    {
+      "concept": "Prosthetic Valve Anticoagulation",
+      "conceptId": "MED-prosthetic-valves"
+    },
+    {
+      "concept": "Infective Endocarditis Duke Criteria",
+      "conceptId": "MED-infective-endocarditis"
+    },
+    {
+      "concept": "Endocarditis Antimicrobial & Surgical Rx",
+      "conceptId": "MED-infective-endocarditis"
+    },
+    {
+      "concept": "IE Prophylaxis & Culture-Negative IE",
+      "conceptId": "MED-ie-prophylaxis"
+    },
+    {
+      "concept": "Acute Pericarditis ECG & Therapy",
+      "conceptId": "MED-acute-pericarditis"
+    },
+    {
+      "concept": "Cardiac Tamponade & Pericardiocentesis",
+      "conceptId": "MED-cardiac-tamponade"
+    },
+    {
+      "concept": "Constrictive Pericarditis Diagnosis",
+      "conceptId": "MED-constrictive-pericarditis"
+    },
+    {
+      "concept": "Atrial Fibrillation Rate & Rhythm Rx",
+      "conceptId": "MED-atrial-fibrillation"
+    },
+    {
+      "concept": "AF Anticoagulation & CHA2DS2-VASc",
+      "conceptId": "MED-af-anticoagulation"
+    },
+    {
+      "concept": "SVT Mechanisms & Acute Termination",
+      "conceptId": "MED-avnrt"
+    },
+    {
+      "concept": "Wolff-Parkinson-White & Preexcitation",
+      "conceptId": "MED-wpw"
+    },
+    {
+      "concept": "Ventricular Tachycardia & Storm Rx",
+      "conceptId": "MED-ventricular-tachycardia"
+    },
+    {
+      "concept": "Long QT Syndrome & Torsades de Pointes",
+      "conceptId": "MED-long-qt"
+    },
+    {
+      "concept": "Brugada Syndrome ECG & Risk Stratify",
+      "conceptId": "MED-brugada"
+    },
+    {
+      "concept": "Atrioventricular Blocks & Pacing",
+      "conceptId": "MED-av-block"
+    },
+    {
+      "concept": "Hypertensive Emergency Targets & Drugs",
+      "conceptId": "MED-hypertensive-emergency"
+    },
+    {
+      "concept": "Secondary & Resistant Hypertension",
+      "conceptId": "MED-hypertension"
+    },
+    {
+      "concept": "Hypertrophic Cardiomyopathy & SCD Risk",
+      "conceptId": "MED-hcm"
+    },
+    {
+      "concept": "Dilated & Takotsubo Cardiomyopathy",
+      "conceptId": "MED-takotsubo"
+    },
+    {
+      "concept": "Restrictive Cardiomyopathy Etiologies",
+      "conceptId": "MED-cardiac-amyloidosis"
+    },
+    {
+      "concept": "Asthma Stepwise Controller Therapy",
+      "conceptId": "MED-asthma"
+    },
+    {
+      "concept": "Acute Severe Asthma & Status Asthmaticus",
+      "conceptId": "MED-acute-severe-asthma"
+    },
+    {
+      "concept": "COPD GOLD Classification & Maintenance",
+      "conceptId": "MED-copd"
+    },
+    {
+      "concept": "COPD Acute Exacerbation & NIV",
+      "conceptId": "MED-acute-copd-exacerbation"
+    },
+    {
+      "concept": "CAP Severity Scores & Empiric Therapy",
+      "conceptId": "MED-community-acquired-pneumonia"
+    },
+    {
+      "concept": "Atypical & Severe CAP Pathogens",
+      "conceptId": "MED-community-acquired-pneumonia"
+    },
+    {
+      "concept": "Pleural Effusion & Light's Criteria",
+      "conceptId": "MED-pleural-effusion"
+    },
+    {
+      "concept": "Parapneumonic Effusion & Empyema",
+      "conceptId": "MED-empyema"
+    },
+    {
+      "concept": "Pulmonary Embolism Wells & PERC",
+      "conceptId": "MED-pulmonary-embolism"
+    },
+    {
+      "concept": "Pulmonary Embolism Anticoagulation",
+      "conceptId": "MED-pulmonary-embolism"
+    },
+    {
+      "concept": "ARDS Berlin Criteria & Pathophysiology",
+      "conceptId": "MED-ards"
+    },
+    {
+      "concept": "ARDS Lung-Protective Ventilation",
+      "conceptId": "MED-mechanical-ventilation"
+    },
+    {
+      "concept": "Idiopathic Pulmonary Fibrosis & UIP",
+      "conceptId": "MED-ipf"
+    },
+    {
+      "concept": "Occupational & Drug-Induced ILD",
+      "conceptId": "MED-restrictive-lung-disease"
+    },
+    {
+      "concept": "Sarcoidosis Staging & Extrapulmonary",
+      "conceptId": "MED-sarcoidosis"
+    },
+    {
+      "concept": "Pulmonary Hypertension WHO Groups",
+      "conceptId": "MED-pah"
+    },
+    {
+      "concept": "Group 1 PAH Vasoreactivity & Drugs",
+      "conceptId": "MED-pah"
+    },
+    {
+      "concept": "Sepsis-3 SOFA & Initial Resuscitation",
+      "conceptId": "MED-sepsis"
+    },
+    {
+      "concept": "Septic Shock Vasopressors & Steroids",
+      "conceptId": "MED-septic-shock"
+    },
+    {
+      "concept": "Normal Anion Gap Metabolic Acidosis",
+      "conceptId": "MED-normal-anion-gap-acidosis"
+    },
+    {
+      "concept": "Delta-Delta Ratio & Mixed Acid-Base",
+      "conceptId": "MED-mixed-acid-base-disorders"
+    },
+    {
+      "concept": "Metabolic Alkalosis Chloride Response",
+      "conceptId": "MED-metabolic-alkalosis"
+    },
+    {
+      "concept": "TRALI vs TACO & Shock Differentiation",
+      "conceptId": "MED-shock-classification"
+    },
+    {
+      "concept": "AKI KDIGO Staging & Prerenal Indices",
+      "conceptId": "MED-acute-kidney-injury"
+    },
+    {
+      "concept": "Acute Tubular Necrosis & Rhabdomyolysis",
+      "conceptId": "MED-acute-tubular-necrosis"
+    },
+    {
+      "concept": "Acute Interstitial Nephritis & Dialysis",
+      "conceptId": "MED-acute-interstitial-nephritis"
+    },
+    {
+      "concept": "CKD Staging, Progression & SGLT2i",
+      "conceptId": "MED-chronic-kidney-disease"
+    },
+    {
+      "concept": "CKD Anemia & Mineral Bone Disorder",
+      "conceptId": "MED-ckd-mineral-bone-disorder"
+    },
+    {
+      "concept": "Nephrotic Syndrome Clinical Workup",
+      "conceptId": "MED-nephrotic-syndrome"
+    },
+    {
+      "concept": "Membranous Nephropathy & Diabetic DKD",
+      "conceptId": "MED-membranous-nephropathy"
+    },
+    {
+      "concept": "Nephritic Syndrome & Post-Strep GN",
+      "conceptId": "MED-post-infectious-gn"
+    },
+    {
+      "concept": "Rapidly Progressive GN & Complement",
+      "conceptId": "MED-rapidly-progressive-gn"
+    },
+    {
+      "concept": "Renal Tubular Acidosis Types 1, 2 & 4",
+      "conceptId": "MED-renal-tubular-acidosis"
+    },
+    {
+      "concept": "Hyponatremia Workup & SIADH Criteria",
+      "conceptId": "MED-hyponatraemia"
+    },
+    {
+      "concept": "Hyponatremia Correction & ODS Limits",
+      "conceptId": "MED-osmotic-demyelination-syndrome"
+    },
+    {
+      "concept": "Hypernatremia Free Water Deficit & DI",
+      "conceptId": "MED-hypernatraemia"
+    },
+    {
+      "concept": "Hyperkalemia ECG Progression & Causes",
+      "conceptId": "MED-hyperkalaemia"
+    },
+    {
+      "concept": "Hyperkalemia Emergency Stabilization",
+      "conceptId": "MED-hyperkalaemia"
+    },
+    {
+      "concept": "Hypokalemia ECG, Causes & Repletion",
+      "conceptId": "MED-hypokalaemia"
+    },
+    {
+      "concept": "Hepatorenal Syndrome Diagnosis & Rx",
+      "conceptId": "MED-hepatorenal-syndrome"
+    },
+    {
+      "concept": "Contrast Nephropathy & Myeloma Kidney",
+      "conceptId": "MED-contrast-associated-aki"
+    },
+    {
+      "concept": "Upper GI Bleed Resuscitation & Forrest",
+      "conceptId": "MED-upper-gi-bleeding"
+    },
+    {
+      "concept": "Lower GI Bleed & Mesenteric Ischemia",
+      "conceptId": "MED-ischaemic-colitis"
+    },
+    {
+      "concept": "Peptic Ulcer Disease & H. pylori Rx",
+      "conceptId": "MED-h-pylori"
+    },
+    {
+      "concept": "Zollinger-Ellison & GI Malabsorption",
+      "conceptId": "MED-zollinger-ellison"
+    },
+    {
+      "concept": "Celiac Disease Serology & Histology",
+      "conceptId": "MED-coeliac-disease"
+    },
+    {
+      "concept": "Ulcerative Colitis Flare & Biologics",
+      "conceptId": "MED-ulcerative-colitis"
+    },
+    {
+      "concept": "Crohn Disease Phenotypes & Therapy",
+      "conceptId": "MED-crohn-disease"
+    },
+    {
+      "concept": "Acute Pancreatitis Atlanta & Fluids",
+      "conceptId": "MED-acute-pancreatitis"
+    },
+    {
+      "concept": "Pancreatitis Complications & Chronic",
+      "conceptId": "MED-acute-pancreatitis"
+    },
+    {
+      "concept": "Hepatitis B Serology Interpretation",
+      "conceptId": "MED-acute-hepatitis-b"
+    },
+    {
+      "concept": "Chronic HBV Antiviral Therapy & HDV",
+      "conceptId": "MED-acute-hepatitis-b"
+    },
+    {
+      "concept": "Ascites SAAG & Refractory Ascites",
+      "conceptId": "MED-ascites-saag"
+    },
+    {
+      "concept": "Spontaneous Bacterial Peritonitis",
+      "conceptId": "MED-spontaneous-bacterial-peritonitis-2"
+    },
+    {
+      "concept": "Variceal Bleeding & Portal Hypertension",
+      "conceptId": "MED-variceal-bleeding"
+    },
+    {
+      "concept": "Hepatic Encephalopathy & Lactulose",
+      "conceptId": "MED-hepatic-encephalopathy"
+    },
+    {
+      "concept": "Acute Liver Failure & King's College",
+      "conceptId": "MED-acute-liver-failure"
+    },
+    {
+      "concept": "Wilson Disease Kayser-Fleischer & Rx",
+      "conceptId": "MED-wilson-disease"
+    },
+    {
+      "concept": "Autoimmune Hepatitis & Cholestatic LD",
+      "conceptId": "MED-autoimmune-hepatitis"
+    },
+    {
+      "concept": "Alcoholic Hepatitis & Maddrey Score",
+      "conceptId": "MED-alcoholic-hepatitis"
+    },
+    {
+      "concept": "Diabetic Ketoacidosis Management",
+      "conceptId": "MED-dka"
+    },
+    {
+      "concept": "Type 1 Diabetes and Hypoglycemia",
+      "conceptId": "MED-type-1-diabetes"
+    },
+    {
+      "concept": "Prolactinoma Evaluation and Care",
+      "conceptId": "MED-prolactinoma"
+    },
+    {
+      "concept": "Acromegaly Diagnosis and Therapy",
+      "conceptId": "MED-acromegaly"
+    },
+    {
+      "concept": "Diabetes Insipidus Evaluation",
+      "conceptId": "MED-diabetes-insipidus"
+    },
+    {
+      "concept": "SIADH and Pituitary Apoplexy",
+      "conceptId": "MED-siadh"
+    },
+    {
+      "concept": "Graves Disease and Orbitopathy",
+      "conceptId": "MED-graves-disease"
+    },
+    {
+      "concept": "Thyroid Storm and Myxedema Coma",
+      "conceptId": "MED-thyroid-storm"
+    },
+    {
+      "concept": "Cushing Syndrome Diagnostic Steps",
+      "conceptId": "MED-cushing-syndrome"
+    },
+    {
+      "concept": "ACTH-Dependent Cushing Workup",
+      "conceptId": "MED-cushing-syndrome"
+    },
+    {
+      "concept": "Primary Adrenal Insufficiency",
+      "conceptId": "MED-adrenal-insufficiency"
+    },
+    {
+      "concept": "Acute Adrenal Crisis Management",
+      "conceptId": "MED-adrenal-insufficiency"
+    },
+    {
+      "concept": "Primary Aldosteronism Workup",
+      "conceptId": "MED-primary-aldosteronism"
+    },
+    {
+      "concept": "Pheochromocytoma Perioperative Care",
+      "conceptId": "MED-pheochromocytoma"
+    },
+    {
+      "concept": "Hypercalcemia of Malignancy",
+      "conceptId": "MED-hypercalcaemia"
+    },
+    {
+      "concept": "Hypocalcemia and Vitamin D States",
+      "conceptId": "MED-hypocalcaemia"
+    },
+    {
+      "concept": "Osteoporosis and Metabolic Bone",
+      "conceptId": "MED-osteoporosis"
+    },
+    {
+      "concept": "Acute Ischemic Stroke Thrombolysis",
+      "conceptId": "MED-acute-ischaemic-stroke"
+    },
+    {
+      "concept": "Mechanical Thrombectomy and LVO",
+      "conceptId": "MED-acute-ischaemic-stroke"
+    },
+    {
+      "concept": "Anterior Circulation Stroke Signs",
+      "conceptId": "MED-aca-stroke"
+    },
+    {
+      "concept": "Posterior Circulation Stroke Signs",
+      "conceptId": "MED-wallenberg-syndrome"
+    },
+    {
+      "concept": "Intracerebral Hemorrhage Care",
+      "conceptId": "MED-intracerebral-haemorrhage"
+    },
+    {
+      "concept": "Subarachnoid Hemorrhage Care",
+      "conceptId": "MED-subarachnoid-haemorrhage"
+    },
+    {
+      "concept": "Epilepsy Classification and Drugs",
+      "conceptId": "MED-juvenile-myoclonic-epilepsy"
+    },
+    {
+      "concept": "Status Epilepticus Emergency Care",
+      "conceptId": "MED-status-epilepticus"
+    },
+    {
+      "concept": "Acute Bacterial Meningitis Care",
+      "conceptId": "MED-bacterial-meningitis"
+    },
+    {
+      "concept": "Viral Encephalitis and CNS Abscess",
+      "conceptId": "MED-brain-abscess"
+    },
+    {
+      "concept": "Migraine Acute and Prophylaxis",
+      "conceptId": "MED-acute-migraine"
+    },
+    {
+      "concept": "Cluster Headache and TACs",
+      "conceptId": "MED-cluster-headache"
+    },
+    {
+      "concept": "Trigeminal Neuralgia and Bell Palsy",
+      "conceptId": "MED-trigeminal-neuralgia"
+    },
+    {
+      "concept": "Idiopathic Intracranial HTN",
+      "conceptId": "MED-idiopathic-intracranial-hypertension"
+    },
+    {
+      "concept": "Raised ICP and Herniation Syndromes",
+      "conceptId": "MED-raised-intracranial-pressure"
+    },
+    {
+      "concept": "Dizziness Vertigo and Nystagmus",
+      "conceptId": "MED-benign-positional-vertigo"
+    },
+    {
+      "concept": "Cranial Nerve Localization Pearls",
+      "conceptId": "MED-internuclear-ophthalmoplegia"
+    },
+    {
+      "concept": "Coma Encephalopathy and Delirium",
+      "conceptId": "MED-wernicke-encephalopathy"
+    },
+    {
+      "concept": "CNS Opportunistic Infections",
+      "conceptId": "MED-cerebral-toxoplasmosis"
+    },
+    {
+      "concept": "Transient Global Amnesia & Sleep",
+      "conceptId": "MED-transient-global-amnesia"
+    },
+    {
+      "concept": "Parkinson Disease Clinical Care",
+      "conceptId": "MED-parkinson"
+    },
+    {
+      "concept": "Atypical Parkinsonism Syndromes",
+      "conceptId": "MED-progressive-supranuclear-palsy"
+    },
+    {
+      "concept": "Tremor Dystonia and Chorea",
+      "conceptId": "MED-essential-tremor"
+    },
+    {
+      "concept": "Multiple Sclerosis Diagnosis",
+      "conceptId": "MED-multiple-sclerosis"
+    },
+    {
+      "concept": "NMOSD and MOGAD Demyelination",
+      "conceptId": "MED-nmosd"
+    },
+    {
+      "concept": "Guillain-Barre Syndrome Care",
+      "conceptId": "MED-guillain-barre-syndrome"
+    },
+    {
+      "concept": "CIDP and Peripheral Neuropathies",
+      "conceptId": "MED-cidp"
+    },
+    {
+      "concept": "Myasthenia Gravis Diagnosis",
+      "conceptId": "MED-myasthenia-gravis"
+    },
+    {
+      "concept": "Myasthenic Crisis and LEMS",
+      "conceptId": "MED-lambert-eaton"
+    },
+    {
+      "concept": "Amyotrophic Lateral Sclerosis",
+      "conceptId": "MED-amyotrophic-lateral-sclerosis"
+    },
+    {
+      "concept": "Lewy Body and Frontotemporal",
+      "conceptId": "MED-dementia-with-lewy-bodies"
+    },
+    {
+      "concept": "Normal Pressure Hydrocephalus",
+      "conceptId": "MED-normal-pressure-hydrocephalus"
+    },
+    {
+      "concept": "Rapidly Progressive Dementia",
+      "conceptId": "MED-creutzfeldt-jakob-disease"
+    },
+    {
+      "concept": "Spinal Cord Compression & Cauda",
+      "conceptId": "MED-malignant-spinal-cord-compression"
+    },
+    {
+      "concept": "Classic Spinal Cord Syndromes",
+      "conceptId": "MED-brown-sequard"
+    },
+    {
+      "concept": "Inflammatory Myopathies & Dystrophy",
+      "conceptId": "MED-dermatomyositis"
+    },
+    {
+      "concept": "Cerebellar Ataxias and Friedreich",
+      "conceptId": "MED-friedreich-ataxia"
+    },
+    {
+      "concept": "Autonomic Neuropathy and Syncope",
+      "conceptId": "MED-carotid-sinus-hypersensitivity"
+    },
+    {
+      "concept": "Neurocutaneous & Neuromuscular Labs",
+      "conceptId": "MED-sturge-weber-syndrome"
+    },
+    {
+      "concept": "Rheumatoid Arthritis Management",
+      "conceptId": "MED-rheumatoid-arthritis"
+    },
+    {
+      "concept": "Systemic Lupus Erythematosus",
+      "conceptId": "MED-sle"
+    },
+    {
+      "concept": "Antiphospholipid Syndrome Care",
+      "conceptId": "MED-antiphospholipid"
+    },
+    {
+      "concept": "Sjogren and Systemic Sclerosis",
+      "conceptId": "MED-systemic-sclerosis"
+    },
+    {
+      "concept": "Axial Spondyloarthritis & PsA",
+      "conceptId": "MED-ankylosing-spondylitis"
+    },
+    {
+      "concept": "Gout and Pseudogout Crystals",
+      "conceptId": "MED-gout"
+    },
+    {
+      "concept": "Large-Vessel Vasculitides",
+      "conceptId": "MED-giant-cell-arteritis"
+    },
+    {
+      "concept": "Medium-Vessel Vasculitides",
+      "conceptId": "MED-polyarteritis-nodosa"
+    },
+    {
+      "concept": "ANCA-Associated Vasculitides",
+      "conceptId": "MED-anca-vasculitis"
+    },
+    {
+      "concept": "Small-Vessel Immune Complex Vasculitis",
+      "conceptId": "MED-iga-vasculitis"
+    },
+    {
+      "concept": "Microcytic and Megaloblastic Anemia",
+      "conceptId": "MED-iron-deficiency-anaemia"
+    },
+    {
+      "concept": "Hemolytic Anemias and PNH",
+      "conceptId": "MED-cold-agglutinin"
+    },
+    {
+      "concept": "Sickle Cell Disease Emergencies",
+      "conceptId": "MED-sickle-cell-disease"
+    },
+    {
+      "concept": "Immune Thrombocytopenia (ITP)",
+      "conceptId": "MED-itp"
+    },
+    {
+      "concept": "Heparin-Induced Thrombocytopenia",
+      "conceptId": "MED-hit"
+    },
+    {
+      "concept": "TTP and Thrombotic Microangiopathy",
+      "conceptId": "MED-ttp"
+    },
+    {
+      "concept": "DIC and Coagulation Disorders",
+      "conceptId": "MED-dic"
+    },
+    {
+      "concept": "Multiple Myeloma and Leukemias",
+      "conceptId": "MED-aml"
+    },
+    {
+      "concept": "Tumor Lysis Syndrome Emergency",
+      "conceptId": "MED-tumour-lysis-syndrome-2"
+    },
+    {
+      "concept": "Febrile Neutropenia and SVCS",
+      "conceptId": "MED-febrile-neutropenia"
+    },
+    {
+      "concept": "Severe and Uncomplicated Malaria",
+      "conceptId": "MED-falciparum-malaria"
+    },
+    {
+      "concept": "Dengue and Chikungunya Care",
+      "conceptId": "MED-dengue-fever"
+    },
+    {
+      "concept": "Scrub Typhus and Leptospirosis",
+      "conceptId": "MED-scrub-typhus"
+    },
+    {
+      "concept": "Enteric Fever (Typhoid) Care",
+      "conceptId": "MED-enteric-fever"
+    },
+    {
+      "concept": "Pulmonary TB and NTEP Regimens",
+      "conceptId": "MED-drug-sensitive-tb"
+    },
+    {
+      "concept": "Extrapulmonary TB and MDR-TB",
+      "conceptId": "MED-extrapulmonary-tb"
+    },
+    {
+      "concept": "HIV Opportunistic Infections",
+      "conceptId": "MED-hiv-opportunistic-infections"
+    },
+    {
+      "concept": "HIV Antiretroviral Therapy & IRIS",
+      "conceptId": "MED-hiv-art"
+    },
+    {
+      "concept": "Hospital Infections & Antimicrobials",
+      "conceptId": "MED-clostridioides-difficile"
+    },
+    {
+      "concept": "Fungal & Zoonotic Emergencies",
+      "conceptId": "MED-mucormycosis-2"
+    }
+  ],
+  "wrongSubject": []
+}
