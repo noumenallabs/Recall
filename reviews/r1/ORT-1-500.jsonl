@@ -1,0 +1,500 @@
+{"id": "W03-OR-0977", "answer": 1, "well_formed": true, "issues": "The option identifies the synchondrosis but does not explain mechanical stress there.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0978", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0979", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0980", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0281", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0282", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0283", "answer": 2, "well_formed": true, "issues": "The wording reverses the relationship: the spur sign indicates the fracture pattern.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0284", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0809", "answer": 3, "well_formed": true, "issues": "The Arc sign supports intratendinous pathology; it does not confirm it alone.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0810", "answer": 2, "well_formed": false, "issues": "Alfredson is one effective loading protocol, not the sole first-line standard or a prerequisite to surgery.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0811", "answer": 2, "well_formed": true, "issues": "A negative calf squeeze does not invariably exclude rupture when other findings are concerning.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0812", "answer": 1, "well_formed": true, "issues": "The adverse effect is established, but the proposed cellular mechanism is stated too definitively.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0153", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0154", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0155", "answer": 2, "well_formed": true, "issues": "The drug class is correct; avoid presenting a proposed cellular mechanism as conclusively established.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0156", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A082", "answer": 0, "well_formed": true, "issues": "Separate the mechanically elicited squeeze response from the Achilles stretch reflex.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H393", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0501", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0502", "skip": "High-risk infant emergency framing."}
+{"id": "W03-OR-0503", "answer": 3, "well_formed": true, "issues": "Bamboo spine is characteristic of advanced ankylosing spondylitis but not independently pathognomonic.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0504", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H434", "answer": 1, "well_formed": true, "issues": "The infant and adult complications differ; the assertion of normal bone density is too broad.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5I500", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0149", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0150", "answer": 1, "well_formed": true, "issues": "Segond fractures are strongly associated with ACL injury, not pathognomonic.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0151", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0152", "answer": 3, "well_formed": true, "issues": "The MCL attaches to the medial tibia deep to the pes; it does not insert into the pes anserinus.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A054", "answer": 0, "well_formed": true, "issues": "The vignette identifies the ligament but cannot localize the actual tear to its femoral attachment.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H473", "answer": 0, "well_formed": true, "issues": "The Lachman answer is reasonable, but a Segond fracture is not pathognomonic of an ACL tear.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0113", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0114", "answer": 1, "well_formed": true, "issues": "Rockwood IV is the correct classification; treatment should not be stated as uniformly mandatory.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0115", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0116", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "CS10-Q1", "skip": "High-risk emergency treatment."}
+{"id": "OS15-Q1", "skip": "High-risk emergency treatment."}
+{"id": "W03-OR-0177", "skip": "High-risk emergency bedside assessment."}
+{"id": "W03-OR-0178", "skip": "High-risk emergency threshold and treatment."}
+{"id": "W03-OR-0179", "skip": "High-risk emergency treatment."}
+{"id": "W03-OR-0180", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H351", "skip": "High-risk emergency treatment."}
+{"id": "W5H386", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "SS10-Q1", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "SS10-Q3", "answer": 1, "well_formed": false, "issues": "Replace uniquely associated with classically associated.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H422", "answer": 3, "well_formed": true, "issues": "Metaphyseal predominance is age dependent; almost exclusively overstates it.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H423", "answer": 0, "well_formed": true, "issues": "MRI is the best choice listed, but the claimed accuracy and exact detection interval are overstated.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H430", "skip": "New high-risk pediatric antimicrobial guidance in explanation."}
+{"id": "W03-OR-0689", "answer": 2, "well_formed": true, "issues": "The histology supports adamantinoma; frequency estimates for all tibial involvement should not be applied to one precise subsite.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0690", "answer": 2, "well_formed": true, "issues": "The frequency refers broadly to tibial involvement; avoid assigning it to an exact subregion.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0691", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0692", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0201", "answer": 2, "well_formed": false, "issues": "The explanation correctly diagnoses adhesive capsulitis; primary is imprecise if diabetes-associated disease is classified as secondary.", "key_correct": false, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0202", "answer": 1, "well_formed": true, "issues": "Improvement after anesthetic is not specific for impingement; it mainly indicates a pain-limited component.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0203", "answer": 2, "well_formed": true, "issues": "Diabetes is linked to adhesive capsulitis, but primary and uniquely most severe are misleading descriptions.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0204", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H478", "answer": 1, "well_formed": true, "issues": "The stem asks for diagnosis, but only the intended option adds treatment.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0205", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0206", "answer": 3, "well_formed": true, "issues": "TLSO bracing reduces the risk of progression; it does not invariably prevent progression to surgery.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0207", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0208", "answer": 0, "well_formed": true, "issues": "Specify the US Risser scheme; the French staging differs.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H471", "answer": 1, "well_formed": true, "issues": "The approximate ranges can orient referral, but the explanations describe surgery and outcomes too categorically.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0437", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0438", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0439", "answer": 3, "well_formed": false, "issues": "Rigid arthritic deformity often needs fusion; neither the option nor rationale should require triple fusion in every such case.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0440", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A073", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0285", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0286", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0287", "answer": 2, "well_formed": true, "issues": "Urine HGA by GC-MS is valid; an obligatory 24-hour collection is overstated.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0288", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0209", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0210", "answer": 1, "well_formed": false, "issues": "The class is correct, but syndesmotic disruption and automatic surgery are overgeneralized.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0211", "skip": "Variable exact stress threshold; surgery is not established by this measurement alone."}
+{"id": "W03-OR-0212", "skip": "High-risk emergency treatment."}
+{"id": "W5H389", "answer": 0, "well_formed": false, "issues": "The category is correct, but the option and rationale incorrectly make instability and fixation universal.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H390", "answer": 3, "well_formed": true, "issues": "The findings warrant proximal fibular assessment; they do not by themselves prove the fracture.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0025", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0026", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0027", "skip": "High-risk occult spinal trauma; imaging sequence requires clinical context."}
+{"id": "W03-OR-0028", "answer": 3, "well_formed": true, "issues": "TNF inhibition is a valid option; other targeted classes can be appropriate depending on comorbidities.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0485", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0486", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0487", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0488", "answer": 0, "well_formed": true, "issues": "Palmar sensory symptoms may occur in pronator syndrome; reliably implies more consistency than warranted.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0185", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0186", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0187", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0188", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A033", "answer": 0, "well_formed": false, "issues": "The labroligamentous complex is involved, but the stated imaging directly demonstrates labral avulsion rather than a separately confirmed isolated ligament tear.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H357", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H479", "answer": 3, "well_formed": true, "issues": "Lesion descriptions are right; the rationale adds overgeneralized recurrence and operative thresholds.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0505", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0506", "answer": 0, "well_formed": true, "issues": "Stopping the implicated drug and contralateral imaging are appropriate; severe delay in healing from continued therapy is too categorical.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0507", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0508", "answer": 3, "well_formed": true, "issues": "Suppressed remodeling is a leading proposed contributor, not a proven uniform mechanism.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H392", "answer": 3, "well_formed": true, "issues": "The fracture pattern is correct; causal and management statements need qualification.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0145", "answer": 0, "well_formed": true, "issues": "The double-line sign is characteristic, not independently pathognomonic.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0146", "answer": 1, "well_formed": true, "issues": "The distractor treats arthroplasty after any collapse and steroid-related progression as universal.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0147", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0148", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G331", "answer": 2, "well_formed": true, "issues": "Arthrocentesis helps evaluate infection but does not by itself always rule it out.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5H398", "answer": 1, "well_formed": true, "issues": "MRI is best, but the universal accuracy and bilateral claims are too broad; pre-collapse radiographic changes can occur.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H487", "answer": 1, "well_formed": true, "issues": "Transient osteoporosis is likely, but the projected interval and complete recovery are not guaranteed.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0213", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0214", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0215", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0216", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A088", "answer": 2, "well_formed": true, "issues": "A Baker cyst distends the gastrocnemius-semimembranosus bursa; herniation is imprecise.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G330", "answer": 1, "well_formed": true, "issues": "The cyst diagnosis fits; a negative duplex is context-dependent, and necrotizing infection need not show crepitus or sepsis.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0649", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0650", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0651", "answer": 2, "well_formed": true, "issues": "A bone-block procedure is appropriate here; continued dislocation with nonoperative care is not inevitable.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0652", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0265", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0266", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0267", "skip": "Exact operative cutoff and mandatory wording are not reliable without context."}
+{"id": "W03-OR-0268", "answer": 1, "well_formed": false, "issues": "Key feature is carpus following the rim fragment; the intended option describes ligament integrity instead.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0217", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0218", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0219", "answer": 2, "well_formed": true, "issues": "Fixation addresses instability; precise reduction lowers but does not eliminate arthritis risk.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0220", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H378", "answer": 1, "well_formed": true, "issues": "The eponym is correct; not every Bennett fracture mandates fixation, and not every thumb UCL injury is a Stener lesion.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0221", "answer": 0, "well_formed": true, "issues": "Correct test, but near-perfect diagnostic accuracy is not generalizable.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0222", "answer": 3, "well_formed": true, "issues": "Supination typically loses more strength than flexion, but the percentage varies.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0223", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0224", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A035", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H395", "answer": 3, "well_formed": true, "issues": "Early repair is appropriate for many active patients; exact timing, functional loss, and treatment are not uniform.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0957", "answer": 1, "well_formed": false, "issues": "Type III is correct, but the reported bilaterality rate varies and one-half is not a stable estimate.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0958", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0959", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0960", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0225", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0226", "answer": 0, "well_formed": true, "issues": "A high Drennan angle predicts progression risk, but untreated progression and response to bracing are not certain.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0227", "answer": 1, "well_formed": true, "issues": "The bony bridge identifies advanced disease; choice of operation requires specialist staging and planning.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0228", "answer": 1, "well_formed": true, "issues": "Valgus osteotomy is reasonable; the precise recovery proportion is not a universal result.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H461", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0229", "answer": 0, "well_formed": true, "issues": "Use fallen fragment sign and avoid absolute specificity.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0230", "answer": 3, "well_formed": true, "issues": "Simple bone cysts can also be mildly expansile and can show fluid levels after hemorrhage.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0231", "answer": 3, "well_formed": true, "issues": "Biopsy excludes a close mimic; the imaging is not necessarily identical, and fluid levels alone do not distinguish cyst types.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0232", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H409", "answer": 2, "well_formed": true, "issues": "The diagnosis is correct, but the keyed option and rationale overstate specificity of the fallen fragment sign.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H446", "answer": 0, "well_formed": true, "issues": "The imaging favors ABC but cannot establish a USP6 driver. An enchondroma can show fluid levels if there is secondary cystic change.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5H447", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0509", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0510", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0511", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0512", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H436", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0393", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0394", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0395", "answer": 3, "well_formed": true, "issues": "Flexion separation increases deformity risk; a fixed contracture is not guaranteed.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0396", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0273", "answer": 3, "well_formed": true, "issues": "An ulnar gutter splint is reasonable; selected uncomplicated fractures can be managed with buddy taping.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0274", "answer": 0, "well_formed": true, "issues": "Malrotation warrants correction, not necessarily surgery when stable closed reduction is possible.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0275", "skip": "New high-risk wound treatment guidance in explanation."}
+{"id": "W03-OR-0276", "answer": 2, "well_formed": true, "issues": "The safe position helps limit stiffness; extending the MCP does not invariably cause irreversible contracture.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0233", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0234", "answer": 2, "well_formed": true, "issues": "Biceps recovery is prognostic; absent recovery in a single interval does not automatically dictate exploration.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0235", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0236", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H372", "skip": "Specific injury-targeting detail omitted."}
+{"id": "W5I274", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0377", "answer": 0, "well_formed": true, "issues": "A Segond fracture is not pathognomonic for ACL rupture.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0378", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0379", "answer": 0, "well_formed": true, "issues": "Repair preserves hoop stress and can reduce osteoarthritis risk; neither option nor rationale should promise prevention.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0380", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H475", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0237", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0238", "skip": "High-risk spinal trauma; the exact radiographic threshold is not definitive."}
+{"id": "W03-OR-0239", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0240", "answer": 0, "well_formed": true, "issues": "Space around the cord is protective; the rule of thirds describes the atlas and fracture displacement differs by pattern.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5G303", "skip": "High-risk perioperative cervical instability; safe imaging sequence depends on neurological findings."}
+{"id": "W5H468", "skip": "High-risk emergency spinal assessment; the radiographic threshold does not independently confirm ligament rupture."}
+{"id": "W5H469", "answer": 1, "well_formed": true, "issues": "Type II has the greatest nonunion risk, but the rationale overgeneralizes management thresholds and halo use.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0241", "answer": 1, "well_formed": true, "issues": "Screening depends on the mechanism and evaluation; every calcaneal fracture is too broad.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0242", "answer": 2, "well_formed": true, "issues": "The normal reference range is right; a low angle supports but does not by itself establish posterior facet collapse.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0243", "skip": "High-risk emergency treatment."}
+{"id": "W03-OR-0244", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H375", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0901", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0902", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0903", "answer": 1, "well_formed": true, "issues": "Barbotage removes calcific material; the explanation overstates certainty of improvement.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0904", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0709", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0710", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0711", "answer": 3, "well_formed": true, "issues": "Untreated displacement raises stiffness and arthritis risk, but permanent block and rapid arthritis are not inevitable.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0712", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0053", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0054", "answer": 1, "well_formed": false, "issues": "The described maneuver is Durkan; superiority in both sensitivity and specificity is not established across studies.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0055", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0056", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H371", "answer": 1, "well_formed": true, "issues": "Palmar sensory sparing is explained correctly; sensory-before-motor involvement is typical, not universal.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0081", "skip": "High-risk neurological emergency diagnostic action."}
+{"id": "W03-OR-0082", "answer": 1, "well_formed": true, "issues": "Cauda equina has lower motor neuron findings, but conus findings may be mixed rather than purely hyperreflexic.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0083", "skip": "High-risk emergency decompression timing."}
+{"id": "W03-OR-0084", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H464", "skip": "High-risk emergency workup and decompression timing."}
+{"id": "W5H465", "answer": 1, "well_formed": true, "issues": "These are classic patterns; cauda equina can present with early sphincter symptoms and overlap clinically.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0981", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0982", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0983", "answer": 1, "well_formed": true, "issues": "A persistent varus shows a hindfoot contribution; it does not mandate arthrodesis or necessarily prove complete rigidity.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0984", "answer": 1, "well_formed": true, "issues": "Dwyer is a lateral closing-wedge osteotomy, not synonymous with a lateralizing slide.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0753", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0754", "answer": 1, "well_formed": true, "issues": "The association is important, but the frequency varies by cohort and injury definition.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0755", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0756", "skip": "High-risk spinal injury management depends on stability and specialist assessment."}
+{"id": "W03-OR-0249", "answer": 3, "well_formed": true, "issues": "The midfoot answer is correct, but the rationale groups transverse tarsal involvement into the wrong Brodsky category.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0250", "answer": 0, "well_formed": false, "issues": "Elevation may reduce Charcot erythema but cannot reliably distinguish or exclude infection.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0251", "answer": 1, "well_formed": true, "issues": "Non-removable offloading is appropriate; exact weight-bearing limits and endpoint depend on the case.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0252", "answer": 2, "well_formed": true, "issues": "The rationale gives the six Ds; the option substitutes an incomplete and imprecise list.", "key_correct": false, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G141", "answer": 0, "well_formed": true, "issues": "Offloading is central, but clinical context governs weight-bearing and intact skin does not independently rule out infection.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H442", "answer": 3, "well_formed": true, "issues": "Distinguish active disease from established collapse; neither pulse findings nor neuropathy reliably exclude infection.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0717", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0718", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0719", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0720", "answer": 0, "well_formed": true, "issues": "Fixation is reasonable in the given case; a universal 2 mm rule and guaranteed arthritis prevention are too strong.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0253", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0254", "answer": 0, "well_formed": false, "issues": "The proximal humerus is a classic common site, but rankings vary; ask which site is typical.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0255", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0256", "answer": 3, "well_formed": true, "issues": "Owl-eye morphology alone is not diagnostic of Hodgkin lymphoma.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5H438", "answer": 2, "well_formed": true, "issues": "Chicken-wire calcification is a histological descriptor, not a dependable plain-film sign.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0261", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0262", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0263", "answer": 3, "well_formed": true, "issues": "Means vary with technique and population; pelvic width alone is not an established explanation.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0264", "answer": 3, "well_formed": false, "issues": "Isolated VMO work is not the cornerstone; use individualized hip and knee strengthening without claiming selective tracking correction.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0257", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0258", "answer": 1, "well_formed": true, "issues": "Relative treatment resistance is correct; incomplete resection raises but does not guarantee metastatic progression.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0259", "answer": 3, "well_formed": true, "issues": "Deep scalloping supports the diagnosis, but imaging findings are not independently definitive.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0260", "answer": 3, "well_formed": true, "issues": "The dedifferentiated diagnosis and biphasic pattern are correct, but the unexplained grade IV label is nonstandard.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H405", "answer": 1, "well_formed": true, "issues": "Conventional disease is relatively resistant; mandatory R0 surgery and the narrow statement on radiotherapy overstate the case.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0513", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0514", "answer": 2, "well_formed": true, "issues": "Characteristic morphology should be interpreted with the immunophenotype and site.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0515", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0516", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H411", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0965", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0966", "skip": "New safety-critical acute compartment pressure threshold in explanation."}
+{"id": "W03-OR-0967", "answer": 3, "well_formed": true, "issues": "Fasciotomy is a valid option, but durable resolution is not guaranteed and normal resting pulses do not exclude entrapment.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0968", "skip": "Specific injury-targeting detail omitted."}
+{"id": "W03-OR-0517", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0518", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0519", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0520", "answer": 3, "well_formed": true, "issues": "Avascular necrotic bone and biofilm hinder eradication; absolute drug impermeability and uniformly mandatory excision are too strong.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H424", "answer": 2, "well_formed": true, "issues": "The terms are right; absolute claims about sterilization and mandatory treatment overreach the anatomy question.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H425", "answer": 2, "well_formed": true, "issues": "The penumbra sign supports Brodie abscess but does not establish it independently of other findings.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0301", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0302", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0303", "skip": "High-risk emergency treatment."}
+{"id": "W03-OR-0304", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A047", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H385", "skip": "Mixed relative and urgent indications; exact operative threshold requires context."}
+{"id": "W03-OR-0749", "answer": 0, "well_formed": true, "issues": "Flexion teardrop injury is a compression/shear injury; pure avulsion describes the extension variant.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0750", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0751", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0752", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0873", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0874", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0875", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0876", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "CS11-Q1", "answer": 0, "well_formed": true, "issues": "CAVE is the mnemonic, but adduction and hindfoot varus are corrected together rather than in strict separate steps.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0077", "answer": 0, "well_formed": true, "issues": "CAVE is the mnemonic; adduction and hindfoot varus improve together during abduction.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0078", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0079", "answer": 2, "well_formed": true, "issues": "Poor brace adherence is a strong risk factor; the stated relapse proportion and implied certainty need support.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0080", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H453", "answer": 2, "well_formed": true, "issues": "Adduction and varus improve together; do not frame the steps or intervention outcomes as universally fixed.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0041", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0042", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0043", "answer": 2, "well_formed": true, "issues": "Shortening is one risk marker; the stated ranking and exact comminution threshold are not universal.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0044", "answer": 3, "well_formed": false, "issues": "Neutral positioning with molding is not offered; mild flexion does not itself guarantee avoidance of median nerve compression.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5H352", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H353", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0473", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0474", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0475", "answer": 3, "well_formed": true, "issues": "Plantarflexed immobilization increases contracture risk but does not invariably make it irreversible.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0476", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G099", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H373", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0861", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0862", "answer": 3, "well_formed": true, "issues": "Anterolateral bowing predicts pseudarthrosis; posteromedial bowing often remodels but can leave important limb-length discrepancy.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0863", "answer": 0, "well_formed": false, "issues": "The surgical principles are plausible but not proven to maximize union over contemporary alternatives.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0864", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0521", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0522", "answer": 3, "well_formed": true, "issues": "Early supervised therapy is appropriate; success and timing vary by age and severity.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0523", "answer": 1, "well_formed": true, "issues": "Hip examination is appropriate; need for routine ultrasound depends on risk factors and local guidance.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0524", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H462", "answer": 1, "well_formed": true, "issues": "Exam and supervised therapy are appropriate; fixed success estimates and a single proven cause overstate the evidence.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0617", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0618", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0619", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0620", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0477", "answer": 0, "well_formed": true, "issues": "Septic arthritis can lack fever or systemic toxicity.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0478", "answer": 1, "well_formed": true, "issues": "Type II requires an identifiable nerve injury, not necessarily a major one; vitamin C benefit is also stated too definitively.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0479", "answer": 2, "well_formed": true, "issues": "A positive trial supports the intended answer, but overall efficacy and proposed antioxidant mechanism need qualification.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0480", "answer": 2, "well_formed": true, "issues": "Amputation is not routine but cannot be described as categorically contraindicated in all circumstances.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5H383", "answer": 0, "well_formed": true, "issues": "Early graded rehabilitation is appropriate, not aggressive treatment; the added regimen and prophylactic benefit overstate the evidence.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0245", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0246", "answer": 1, "well_formed": false, "issues": "The keyed option is incomplete and does not name which columns; the rationale describes relevant long tracts.", "key_correct": false, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0247", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0248", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H488", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0389", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0390", "answer": 2, "well_formed": true, "issues": "Dorsal sensory loss favors a lesion proximal to Guyon canal; it does not uniquely localize to the elbow.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0391", "answer": 0, "well_formed": true, "issues": "Avoid sustained deep elbow flexion; the night splint need not hold the elbow fully extended.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0392", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0913", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0914", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0915", "answer": 2, "well_formed": true, "issues": "The option identifies the three deformity planes but does not answer why function can remain relatively preserved.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0916", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "SS12-Q2", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0141", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0142", "answer": 1, "well_formed": true, "issues": "Abandoning unsuccessful harness treatment is reasonable; injury is a risk, and the next reduction pathway is individualized.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0143", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0144", "answer": 3, "well_formed": true, "issues": "The intended structures are the pulvinar and transverse acetabular ligament; several blocks can coexist.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H451", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H452", "skip": "Specific injury-targeting detail omitted."}
+{"id": "W03-OR-0333", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0334", "answer": 3, "well_formed": false, "issues": "The stem describes Eichhoff and the answer names Finkelstein; the rationale conflates distinct maneuvers.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0335", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0336", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A021", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H382", "answer": 0, "well_formed": true, "issues": "The tendons are correct, but the described thumb-in-fist sign is Eichhoff rather than true Finkelstein.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0961", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0962", "answer": 0, "well_formed": true, "issues": "Three slices is a classic sign, not independent confirmation when age and imaging technique vary.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0963", "answer": 1, "well_formed": true, "issues": "Total meniscectomy increases future osteoarthritis risk, but rapid osteoarthritis is not inevitable.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0964", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0133", "answer": 0, "well_formed": true, "issues": "Use the full name diffuse idiopathic skeletal hyperostosis.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0134", "answer": 1, "well_formed": true, "issues": "Classic criteria distinguish the disorders, but joint changes can overlap; the distractor overstates HLA associations.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0135", "answer": 2, "well_formed": true, "issues": "Right-sided predominance is correct; the effect of aortic pulsations is a proposed explanation, not a proven absolute.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0136", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0845", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0846", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0847", "answer": 2, "well_formed": true, "issues": "The vessel is correct; the soleal arch is distal to the knee, and the assessment protocol is context-dependent.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0848", "answer": 1, "well_formed": true, "issues": "Fixation facilitates alignment and early mobilization; it does not invariably prevent complications or establish a causal mortality reduction.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0337", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0338", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0339", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0340", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A042", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H397", "answer": 2, "well_formed": true, "issues": "The functional tabletop finding is not equivalent to the angle thresholds; intervention is individualized.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0881", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0882", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0883", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0884", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0681", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0682", "answer": 3, "well_formed": true, "issues": "Staged care is traditional, but early curettage with stabilization is an alternative in selected cases.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0683", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0684", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0705", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0706", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0707", "answer": 3, "well_formed": true, "issues": "The traditional threshold suggests interosseous membrane injury under the test protocol; it is not universally confirmatory.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0708", "answer": 1, "well_formed": true, "issues": "For an irreparable head fracture, replacement and DRUJ stabilization are typical; assess the interosseous membrane and TFCC.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "SP11-Q1", "answer": 0, "well_formed": true, "issues": "The fusion is correct; the pelvis has no diaphysis.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0169", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0170", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0171", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0172", "answer": 3, "well_formed": true, "issues": "Osteomyelitis is the key mimic, but always biopsying and culturing both is unclear and categorical.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5C460", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H403", "answer": 2, "well_formed": true, "issues": "The defining fusion is correct; the pelvis has no diaphysis, and Ewing sarcoma is not the only radiosensitive malignancy.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5J438", "answer": 2, "well_formed": true, "issues": "The radiographic patterns are classic rather than specific; periosteal appearances can overlap.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0929", "answer": 1, "well_formed": true, "issues": "Zone VIII covers dorsal distal forearm musculotendinous structures rather than phalangeal or metacarpal shaft.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0930", "skip": "New safety-critical antimicrobial and procedural guidance in explanation."}
+{"id": "W03-OR-0931", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0932", "answer": 0, "well_formed": true, "issues": "Continuous splinting is correct; a brief incidental flexion does not guarantee persistent extensor lag.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0085", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0086", "skip": "High-risk respiratory emergency treatment."}
+{"id": "W03-OR-0087", "skip": "New exact timing claim for trauma fixation requires clinical verification."}
+{"id": "W03-OR-0088", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5F310", "skip": "High-risk respiratory emergency treatment."}
+{"id": "W5H045", "skip": "High-risk respiratory emergency treatment and sequencing."}
+{"id": "W03-OR-0741", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0742", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0743", "skip": "Specific injury-targeting detail omitted."}
+{"id": "W03-OR-0744", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0953", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0954", "answer": 0, "well_formed": true, "issues": "The option names the associated neck fracture but does not directly explain the added displacement risk during reduction.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0955", "skip": "High-risk emergency treatment and exact timing."}
+{"id": "W03-OR-0956", "answer": 2, "well_formed": true, "issues": "Both named techniques can expose the fragment; only Smith-Petersen is an anterior approach.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "CS10-Q3", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "SS11-Q2", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0193", "answer": 0, "well_formed": true, "issues": "Cemented hemiarthroplasty is plausible; bipolar articulation is not uniquely required.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0194", "answer": 1, "well_formed": true, "issues": "Head-preserving reduction and fixation is appropriate; vascular recovery and inevitable necrosis are overstated in distractors.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0195", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0196", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A058", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H359", "answer": 2, "well_formed": true, "issues": "Hemiarthroplasty fits this case, but THA and fixation decisions are not determined by fixed age or activity categories alone.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0157", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0158", "skip": "High-risk polytrauma stabilization decision."}
+{"id": "W03-OR-0159", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0160", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H391", "skip": "Exact trauma fixation timing requires clinical verification."}
+{"id": "W5H491", "answer": 2, "well_formed": true, "issues": "The age bands are useful heuristics, but weight, fracture stability, and skeletal maturity change treatment options.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0101", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0102", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0103", "answer": 2, "well_formed": true, "issues": "The crossover sign is suggestive and affected by pelvic positioning; it is not definitive by itself.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0104", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0989", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0990", "answer": 3, "well_formed": true, "issues": "Tissue trauma can trigger flares and should be avoided when possible; it does not invariably provoke severe progression.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0991", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0992", "skip": "Acute pediatric drug regimen and timing require specialist verification."}
+{"id": "W03-OR-0105", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0106", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0107", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0108", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0413", "answer": 2, "well_formed": true, "issues": "The watershed mechanism is classic; the numerical nonunion rate varies with fracture and management.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0414", "answer": 2, "well_formed": true, "issues": "Zone 1 usually heals with supportive treatment; Zone 2/3 do not automatically require fixation.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0415", "answer": 2, "well_formed": true, "issues": "Fixation is reasonable for an elite athlete; unrestricted activity does not invariably lead to displacement and nonunion.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0416", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A084", "answer": 2, "well_formed": true, "issues": "This tendon inserts there and is a classic contributor; imaging cannot establish it as the sole cause.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H377", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0737", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0738", "answer": 2, "well_formed": true, "issues": "The important point is that extension can offset deep and superficial wounds and hide joint injury.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0739", "skip": "High-risk possible joint inoculation requiring urgent procedure and antibiotic selection."}
+{"id": "W03-OR-0740", "skip": "New high-risk acute wound antimicrobial selection in explanation."}
+{"id": "W03-OR-0349", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0350", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0351", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0352", "answer": 1, "well_formed": true, "issues": "Volar subluxation supports fixation consideration, but size thresholds and need for pinning are not universal.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A041", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H380", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0733", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0734", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0735", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0736", "answer": 3, "well_formed": false, "issues": "The term is lumbrical plus, but FDP over-shortening is classically associated with quadriga, not a sufficient explanation of this finding.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0841", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0842", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0843", "answer": 0, "well_formed": true, "issues": "Femur first is the classic sequence for this stable pattern; competing injuries can change priorities.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0844", "answer": 1, "well_formed": true, "issues": "The ligament assessment is correct; the final distractor rationale repeats the key rather than explaining why hip arthrography is irrelevant.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0525", "answer": 0, "well_formed": true, "issues": "Primary healing is correct; excessive strain raises nonunion risk without guaranteeing the outcome.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0526", "answer": 2, "well_formed": true, "issues": "The expected historical range is correct; the distractor presents the upper heuristic as an absolute healing limit.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0527", "answer": 3, "well_formed": true, "issues": "Bridging callus is expected; absent callus is not exclusive to compression plating, and callus does not independently rule out infection.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0528", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H365", "answer": 1, "well_formed": true, "issues": "Direct healing can occur across small stable gaps; intimate contact and zero strain are not universal requirements.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0625", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0626", "answer": 3, "well_formed": true, "issues": "The second head is the commonest site; the proposed anatomical explanation is not universal.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0627", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0628", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0001", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0002", "answer": 1, "well_formed": true, "issues": "Adult displaced shaft fixation is right; the case does not demonstrate the DRUJ disruption needed to call it a Galeazzi injury.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0003", "answer": 2, "well_formed": true, "issues": "This is the historical distance cutoff; risk does not replace direct joint stability assessment.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0004", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0137", "answer": 0, "well_formed": true, "issues": "The scapholunate region is classic; distinguish the proportion of all wrist ganglia that are dorsal from the origin distribution.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0138", "answer": 1, "well_formed": true, "issues": "A ganglion lacks a synovial lining as well as an epithelial lining.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0139", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0140", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0997", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0998", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0999", "answer": 3, "well_formed": true, "issues": "CSF1 overexpression is characteristic; the named fusion is one mechanism and is not universal.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-1000", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0065", "answer": 0, "well_formed": true, "issues": "Name the characteristic H3F3A G34 alteration rather than implying all H3F3A mutations are specific.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0066", "answer": 1, "well_formed": true, "issues": "The thermal effect on residual cells is proposed, not guaranteed or the sole reason to choose cement.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0067", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0068", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H404", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5J439", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0745", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0746", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0747", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0748", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0885", "answer": 2, "well_formed": true, "issues": "Gram stain cannot identify S. aureus by species or exclude coexisting crystal disease.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0886", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0887", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0888", "answer": 2, "well_formed": true, "issues": "The learning point is coexistence; clarify that awaiting culture results should not imply delaying indicated treatment.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0761", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0762", "answer": 0, "well_formed": true, "issues": "Septic bursitis may lack overt fever or systemic illness.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0763", "answer": 2, "well_formed": true, "issues": "Progressive loading and education are reasonable, but the resolution rate and stretching claim overreach.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0764", "answer": 3, "well_formed": true, "issues": "The maneuver is correct; its sensitivity and specificity are not uniformly high across settings.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0489", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0490", "answer": 3, "well_formed": true, "issues": "Specify the hook of the hamate as the lateral bony landmark.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0491", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0492", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0817", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0818", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0819", "answer": 2, "well_formed": true, "issues": "Rewrite failed no prior therapy as has not tried treatment.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0820", "answer": 2, "well_formed": true, "issues": "Avulsion and fracture are plausible complications; the need for repair is not determined by a universally fixed cutoff.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0805", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0806", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0807", "answer": 0, "well_formed": true, "issues": "Arthrodesis is correct; positioning angles need a reference plane and must be individualized.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0808", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0429", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0430", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0431", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0432", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5H485", "answer": 3, "well_formed": true, "issues": "The listed thresholds mark abnormal alignment, not complete severity grading.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0893", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0894", "skip": "High-risk acute pediatric bleeding treatment."}
+{"id": "W03-OR-0895", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0896", "skip": "New safety-critical acute bleeding treatment guidance in explanation."}
+{"id": "W03-OR-0993", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0994", "answer": 2, "well_formed": true, "issues": "Concerning findings warrant specialist evaluation; a thick cap does not establish malignancy or automatically determine resection.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0995", "answer": 2, "well_formed": true, "issues": "Corticomedullary continuity is classic; parosteal osteosarcoma may have medullary involvement.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0996", "answer": 0, "well_formed": true, "issues": "Early assessment matters; intervention does not always prevent deformity progression.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0857", "answer": 2, "well_formed": true, "issues": "Bone scan can detect early activity; venous ultrasonography does not invariably exclude thrombosis.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-OR-0858", "skip": "New exact drug and radiation regimen requires specialist verification."}
+{"id": "W03-OR-0859", "skip": "New precise neurogenic surgical timing claims cannot be verified from this packet."}
+{"id": "W03-OR-0860", "answer": 3, "well_formed": true, "issues": "Class IV is correct; the class II and III comparison mishandles exactly one centimeter.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-OR-0653", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0654", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0655", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-OR-0656", "answer": 0, "well_formed": true, "issues": "Off-track is the imaging classification; actual dynamic engagement is not directly demonstrated.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
