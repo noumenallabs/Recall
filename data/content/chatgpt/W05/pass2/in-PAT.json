@@ -1,0 +1,3089 @@
+{
+"subject": "Pathology",
+"code": "PAT",
+"proposed": [
+{
+"concept": "Hypertrophy and Hyperplasia",
+"count": 5,
+"aliases": [
+"hypertrophy",
+"hyperplasia",
+"cellular adaptation"
+],
+"sampleTopics": [
+"Hypertrophy and Hyperplasia",
+"Hypertrophy and Hyperplasia",
+"Hypertrophy and Hyperplasia"
+]
+},
+{
+"concept": "Atrophy and Ubiquitin Proteasome",
+"count": 5,
+"aliases": [
+"atrophy",
+"ubiquitin proteasome",
+"brown atrophy"
+],
+"sampleTopics": [
+"Atrophy and Ubiquitin Proteasome",
+"Atrophy and Ubiquitin Proteasome",
+"Atrophy and Ubiquitin Proteasome"
+]
+},
+{
+"concept": "Metaplasia and Dysplasia",
+"count": 5,
+"aliases": [
+"metaplasia",
+"dysplasia",
+"barrett esophagus"
+],
+"sampleTopics": [
+"Metaplasia and Dysplasia",
+"Metaplasia and Dysplasia",
+"Metaplasia and Dysplasia"
+]
+},
+{
+"concept": "Reversible vs Irreversible Cell Injury",
+"count": 5,
+"aliases": [
+"reversible injury",
+"irreversible injury",
+"myelin figures"
+],
+"sampleTopics": [
+"Reversible vs Irreversible Cell Injury",
+"Reversible vs Irreversible Cell Injury",
+"Reversible vs Irreversible Cell Injury"
+]
+},
+{
+"concept": "Coagulative and Liquefactive Necrosis",
+"count": 5,
+"aliases": [
+"coagulative necrosis",
+"liquefactive necrosis",
+"ischemic infarct"
+],
+"sampleTopics": [
+"Coagulative and Liquefactive Necrosis",
+"Coagulative and Liquefactive Necrosis",
+"Coagulative and Liquefactive Necrosis"
+]
+},
+{
+"concept": "Caseous and Fat Necrosis",
+"count": 5,
+"aliases": [
+"caseous necrosis",
+"fat necrosis",
+"saponification"
+],
+"sampleTopics": [
+"Caseous and Fat Necrosis",
+"Caseous and Fat Necrosis",
+"Caseous and Fat Necrosis"
+]
+},
+{
+"concept": "Fibrinoid and Gangrenous Necrosis",
+"count": 5,
+"aliases": [
+"fibrinoid necrosis",
+"gangrenous necrosis",
+"wet gangrene"
+],
+"sampleTopics": [
+"Fibrinoid and Gangrenous Necrosis",
+"Fibrinoid and Gangrenous Necrosis",
+"Fibrinoid and Gangrenous Necrosis"
+]
+},
+{
+"concept": "Intrinsic Mitochondrial Apoptosis",
+"count": 5,
+"aliases": [
+"intrinsic apoptosis",
+"bcl-2 family",
+"cytochrome c"
+],
+"sampleTopics": [
+"Intrinsic Mitochondrial Apoptosis",
+"Intrinsic Mitochondrial Apoptosis",
+"Intrinsic Mitochondrial Apoptosis"
+]
+},
+{
+"concept": "Extrinsic Death Receptor Apoptosis",
+"count": 5,
+"aliases": [
+"extrinsic apoptosis",
+"fas ligand",
+"caspase-8"
+],
+"sampleTopics": [
+"Extrinsic Death Receptor Apoptosis",
+"Extrinsic Death Receptor Apoptosis",
+"Extrinsic Death Receptor Apoptosis"
+]
+},
+{
+"concept": "Necroptosis and Pyroptosis",
+"count": 5,
+"aliases": [
+"necroptosis",
+"pyroptosis",
+"inflammasome"
+],
+"sampleTopics": [
+"Necroptosis and Pyroptosis",
+"Necroptosis and Pyroptosis",
+"Necroptosis and Pyroptosis"
+]
+},
+{
+"concept": "Ferroptosis and Autophagy",
+"count": 5,
+"aliases": [
+"ferroptosis",
+"autophagy",
+"gpx4"
+],
+"sampleTopics": [
+"Ferroptosis and Autophagy",
+"Ferroptosis and Autophagy",
+"Ferroptosis and Autophagy"
+]
+},
+{
+"concept": "Oxidative Stress and Free Radicals",
+"count": 5,
+"aliases": [
+"free radicals",
+"oxidative stress",
+"fenton reaction"
+],
+"sampleTopics": [
+"Oxidative Stress and Free Radicals",
+"Oxidative Stress and Free Radicals",
+"Oxidative Stress and Free Radicals"
+]
+},
+{
+"concept": "Ischaemia Reperfusion Injury",
+"count": 5,
+"aliases": [
+"ischemia reperfusion",
+"no-reflow phenomenon",
+"xanthine oxidase"
+],
+"sampleTopics": [
+"Ischaemia Reperfusion Injury",
+"Ischaemia Reperfusion Injury",
+"Ischaemia Reperfusion Injury"
+]
+},
+{
+"concept": "Hepatic Steatosis and Fatty Change",
+"count": 5,
+"aliases": [
+"hepatic steatosis",
+"fatty change",
+"oil red o"
+],
+"sampleTopics": [
+"Hepatic Steatosis and Fatty Change",
+"Hepatic Steatosis and Fatty Change",
+"Hepatic Steatosis and Fatty Change"
+]
+},
+{
+"concept": "Intracellular Protein Accumulations",
+"count": 5,
+"aliases": [
+"mallory-denk bodies",
+"russell bodies",
+"hyaline droplets"
+],
+"sampleTopics": [
+"Intracellular Protein Accumulations",
+"Intracellular Protein Accumulations",
+"Intracellular Protein Accumulations"
+]
+},
+{
+"concept": "Endogenous Pigments and Lipofuscin",
+"count": 5,
+"aliases": [
+"lipofuscin",
+"endogenous pigments",
+"melanin"
+],
+"sampleTopics": [
+"Endogenous Pigments and Lipofuscin",
+"Endogenous Pigments and Lipofuscin",
+"Endogenous Pigments and Lipofuscin"
+]
+},
+{
+"concept": "Haemosiderin and Prussian Blue",
+"count": 5,
+"aliases": [
+"hemosiderin",
+"prussian blue",
+"hemochromatosis"
+],
+"sampleTopics": [
+"Haemosiderin and Prussian Blue",
+"Haemosiderin and Prussian Blue",
+"Haemosiderin and Prussian Blue"
+]
+},
+{
+"concept": "Dystrophic Calcification Pathology",
+"count": 5,
+"aliases": [
+"dystrophic calcification",
+"psammoma bodies",
+"von kossa"
+],
+"sampleTopics": [
+"Dystrophic Calcification Pathology",
+"Dystrophic Calcification Pathology",
+"Dystrophic Calcification Pathology"
+]
+},
+{
+"concept": "Metastatic Calcification Pathology",
+"count": 5,
+"aliases": [
+"metastatic calcification",
+"hypercalcemia",
+"calciphylaxis"
+],
+"sampleTopics": [
+"Metastatic Calcification Pathology",
+"Metastatic Calcification Pathology",
+"Metastatic Calcification Pathology"
+]
+},
+{
+"concept": "Cellular Ageing and Telomeres",
+"count": 5,
+"aliases": [
+"cellular aging",
+"telomeres",
+"telomerase"
+],
+"sampleTopics": [
+"Cellular Ageing and Telomeres",
+"Cellular Ageing and Telomeres",
+"Cellular Ageing and Telomeres"
+]
+},
+{
+"concept": "Acute Inflammation Vascular Changes",
+"count": 5,
+"aliases": [
+"acute inflammation",
+"vascular permeability",
+"lewis triple response"
+],
+"sampleTopics": [
+"Acute Inflammation Vascular Changes",
+"Acute Inflammation Vascular Changes",
+"Acute Inflammation Vascular Changes"
+]
+},
+{
+"concept": "Leukocyte Adhesion and Diapedesis",
+"count": 5,
+"aliases": [
+"leukocyte rolling",
+"selectins integrins",
+"diapedesis"
+],
+"sampleTopics": [
+"Leukocyte Adhesion and Diapedesis",
+"Leukocyte Adhesion and Diapedesis",
+"Leukocyte Adhesion and Diapedesis"
+]
+},
+{
+"concept": "Leukocyte Adhesion Deficiencies",
+"count": 5,
+"aliases": [
+"lad type 1",
+"lad type 2",
+"chediak-higashi"
+],
+"sampleTopics": [
+"Leukocyte Adhesion Deficiencies",
+"Leukocyte Adhesion Deficiencies",
+"Leukocyte Adhesion Deficiencies"
+]
+},
+{
+"concept": "Phagocytosis and Respiratory Burst",
+"count": 5,
+"aliases": [
+"phagocytosis",
+"respiratory burst",
+"cgd respiratory burst"
+],
+"sampleTopics": [
+"Phagocytosis and Respiratory Burst",
+"Phagocytosis and Respiratory Burst",
+"Phagocytosis and Respiratory Burst"
+]
+},
+{
+"concept": "Histamine Serotonin and Kinins",
+"count": 5,
+"aliases": [
+"histamine",
+"bradykinin",
+"vasoactive amines"
+],
+"sampleTopics": [
+"Histamine Serotonin and Kinins",
+"Histamine Serotonin and Kinins",
+"Histamine Serotonin and Kinins"
+]
+},
+{
+"concept": "Arachidonic Acid and Eicosanoids",
+"count": 5,
+"aliases": [
+"arachidonic acid",
+"prostaglandins",
+"leukotrienes"
+],
+"sampleTopics": [
+"Arachidonic Acid and Eicosanoids",
+"Arachidonic Acid and Eicosanoids",
+"Arachidonic Acid and Eicosanoids"
+]
+},
+{
+"concept": "Complement System Pathways",
+"count": 5,
+"aliases": [
+"complement system",
+"c3b opsonin",
+"membrane attack complex"
+],
+"sampleTopics": [
+"Complement System Pathways",
+"Complement System Pathways",
+"Complement System Pathways"
+]
+},
+{
+"concept": "Cytokines and Acute Phase Proteins",
+"count": 5,
+"aliases": [
+"il-1 tnf il-6",
+"acute phase reactants",
+"hepcidin crp"
+],
+"sampleTopics": [
+"Cytokines and Acute Phase Proteins",
+"Cytokines and Acute Phase Proteins",
+"Cytokines and Acute Phase Proteins"
+]
+},
+{
+"concept": "Chronic Inflammation and Macrophages",
+"count": 5,
+"aliases": [
+"chronic inflammation",
+"m1 m2 macrophages",
+"plasma cells"
+],
+"sampleTopics": [
+"Chronic Inflammation and Macrophages",
+"Chronic Inflammation and Macrophages",
+"Chronic Inflammation and Macrophages"
+]
+},
+{
+"concept": "Granulomatous Inflammation Patterns",
+"count": 5,
+"aliases": [
+"granuloma pathology",
+"epithelioid histiocytes",
+"langhans giant cells"
+],
+"sampleTopics": [
+"Granulomatous Inflammation Patterns",
+"Granulomatous Inflammation Patterns",
+"Granulomatous Inflammation Patterns"
+]
+},
+{
+"concept": "Tissue Regeneration and Labile Cells",
+"count": 5,
+"aliases": [
+"labile stable permanent",
+"cell cycle",
+"tissue regeneration"
+],
+"sampleTopics": [
+"Tissue Regeneration and Labile Cells",
+"Tissue Regeneration and Labile Cells",
+"Tissue Regeneration and Labile Cells"
+]
+},
+{
+"concept": "Granulation Tissue and Angiogenesis",
+"count": 5,
+"aliases": [
+"granulation tissue",
+"angiogenesis",
+"vegf"
+],
+"sampleTopics": [
+"Granulation Tissue and Angiogenesis",
+"Granulation Tissue and Angiogenesis",
+"Granulation Tissue and Angiogenesis"
+]
+},
+{
+"concept": "Primary vs Secondary Wound Healing",
+"count": 5,
+"aliases": [
+"primary intention",
+"secondary intention",
+"myofibroblasts"
+],
+"sampleTopics": [
+"Primary vs Secondary Wound Healing",
+"Primary vs Secondary Wound Healing",
+"Primary vs Secondary Wound Healing"
+]
+},
+{
+"concept": "Growth Factors TGF-Beta and Keloids",
+"count": 5,
+"aliases": [
+"tgf-beta",
+"keloid scar",
+"hypertrophic scar"
+],
+"sampleTopics": [
+"Growth Factors TGF-Beta and Keloids",
+"Growth Factors TGF-Beta and Keloids",
+"Growth Factors TGF-Beta and Keloids"
+]
+},
+{
+"concept": "Edema Pathophysiology and Transudate",
+"count": 5,
+"aliases": [
+"edema",
+"transudate exudate",
+"starling forces"
+],
+"sampleTopics": [
+"Edema Pathophysiology and Transudate",
+"Edema Pathophysiology and Transudate",
+"Edema Pathophysiology and Transudate"
+]
+},
+{
+"concept": "Hyperaemia and Passive Congestion",
+"count": 5,
+"aliases": [
+"hyperemia",
+"nutmeg liver",
+"passive congestion"
+],
+"sampleTopics": [
+"Hyperaemia and Passive Congestion",
+"Hyperaemia and Passive Congestion",
+"Hyperaemia and Passive Congestion"
+]
+},
+{
+"concept": "Virchow Triad and Thrombosis",
+"count": 5,
+"aliases": [
+"virchow triad",
+"lines of zahn",
+"thrombosis"
+],
+"sampleTopics": [
+"Virchow Triad and Thrombosis",
+"Virchow Triad and Thrombosis",
+"Virchow Triad and Thrombosis"
+]
+},
+{
+"concept": "Venous vs Arterial Thromboembolism",
+"count": 5,
+"aliases": [
+"pulmonary embolism",
+"saddle embolus",
+"paradoxical embolism"
+],
+"sampleTopics": [
+"Venous vs Arterial Thromboembolism",
+"Venous vs Arterial Thromboembolism",
+"Venous vs Arterial Thromboembolism"
+]
+},
+{
+"concept": "Fat Air and Amniotic Embolism",
+"count": 5,
+"aliases": [
+"fat embolism syndrome",
+"air embolism",
+"amniotic fluid embolism"
+],
+"sampleTopics": [
+"Fat Air and Amniotic Embolism",
+"Fat Air and Amniotic Embolism",
+"Fat Air and Amniotic Embolism"
+]
+},
+{
+"concept": "Infarction Types and Shock Stages",
+"count": 5,
+"aliases": [
+"red vs white infarct",
+"septic shock",
+"stages of shock"
+],
+"sampleTopics": [
+"Infarction Types and Shock Stages",
+"Infarction Types and Shock Stages",
+"Infarction Types and Shock Stages"
+]
+},
+{
+"concept": "Type I Immediate Hypersensitivity",
+"count": 5,
+"aliases": [
+"type 1 hypersensitivity",
+"anaphylaxis",
+"ige mast cells"
+],
+"sampleTopics": [
+"Type I Immediate Hypersensitivity",
+"Type I Immediate Hypersensitivity",
+"Type I Immediate Hypersensitivity"
+]
+},
+{
+"concept": "Type II Antibody Mediated Injury",
+"count": 5,
+"aliases": [
+"type 2 hypersensitivity",
+"goodpasture syndrome",
+"myasthenia gravis"
+],
+"sampleTopics": [
+"Type II Antibody Mediated Injury",
+"Type II Antibody Mediated Injury",
+"Type II Antibody Mediated Injury"
+]
+},
+{
+"concept": "Type III Immune Complex Disease",
+"count": 5,
+"aliases": [
+"type 3 hypersensitivity",
+"arthus reaction",
+"serum sickness"
+],
+"sampleTopics": [
+"Type III Immune Complex Disease",
+"Type III Immune Complex Disease",
+"Type III Immune Complex Disease"
+]
+},
+{
+"concept": "Type IV T-Cell Hypersensitivity",
+"count": 5,
+"aliases": [
+"type 4 hypersensitivity",
+"delayed hypersensitivity",
+"contact dermatitis"
+],
+"sampleTopics": [
+"Type IV T-Cell Hypersensitivity",
+"Type IV T-Cell Hypersensitivity",
+"Type IV T-Cell Hypersensitivity"
+]
+},
+{
+"concept": "Systemic Lupus Erythematosus Pathology",
+"count": 5,
+"aliases": [
+"systemic lupus",
+"anti-dsdna anti-sm",
+"libman-sacks"
+],
+"sampleTopics": [
+"Systemic Lupus Erythematosus Pathology",
+"Systemic Lupus Erythematosus Pathology",
+"Systemic Lupus Erythematosus Pathology"
+]
+},
+{
+"concept": "Lupus Nephritis and Drug-Induced SLE",
+"count": 5,
+"aliases": [
+"lupus nephritis",
+"wire-loop lesions",
+"drug-induced lupus"
+],
+"sampleTopics": [
+"Lupus Nephritis and Drug-Induced SLE",
+"Lupus Nephritis and Drug-Induced SLE",
+"Lupus Nephritis and Drug-Induced SLE"
+]
+},
+{
+"concept": "Rheumatoid Arthritis Joint Pathology",
+"count": 5,
+"aliases": [
+"rheumatoid arthritis",
+"pannus formation",
+"anti-ccp"
+],
+"sampleTopics": [
+"Rheumatoid Arthritis Joint Pathology",
+"Rheumatoid Arthritis Joint Pathology",
+"Rheumatoid Arthritis Joint Pathology"
+]
+},
+{
+"concept": "Sjogren Syndrome and Scleroderma",
+"count": 5,
+"aliases": [
+"sjogren syndrome",
+"systemic sclerosis",
+"crest syndrome"
+],
+"sampleTopics": [
+"Sjogren Syndrome and Scleroderma",
+"Sjogren Syndrome and Scleroderma",
+"Sjogren Syndrome and Scleroderma"
+]
+},
+{
+"concept": "ANCA Associated Vasculitis Pathology",
+"count": 5,
+"aliases": [
+"anca vasculitis",
+"gpa wegener",
+"microscopic polyangiitis"
+],
+"sampleTopics": [
+"ANCA Associated Vasculitis Pathology",
+"ANCA Associated Vasculitis Pathology",
+"ANCA Associated Vasculitis Pathology"
+]
+},
+{
+"concept": "Transplant Rejection Histology",
+"count": 5,
+"aliases": [
+"transplant rejection",
+"hyperacute rejection",
+"c4d staining"
+],
+"sampleTopics": [
+"Transplant Rejection Histology",
+"Transplant Rejection Histology",
+"Transplant Rejection Histology"
+]
+},
+{
+"concept": "Graft Versus Host Disease Pathology",
+"count": 5,
+"aliases": [
+"gvhd",
+"bone marrow transplant",
+"donor t cells"
+],
+"sampleTopics": [
+"Graft Versus Host Disease Pathology",
+"Graft Versus Host Disease Pathology",
+"Graft Versus Host Disease Pathology"
+]
+},
+{
+"concept": "Amyloidosis Classification AL AA ATTR",
+"count": 5,
+"aliases": [
+"amyloidosis",
+"al amyloid",
+"aa attr amyloid"
+],
+"sampleTopics": [
+"Amyloidosis Classification AL AA ATTR",
+"Amyloidosis Classification AL AA ATTR",
+"Amyloidosis Classification AL AA ATTR"
+]
+},
+{
+"concept": "Amyloidosis Stains and Organ Pathology",
+"count": 5,
+"aliases": [
+"congo red",
+"apple-green birefringence",
+"sago spleen"
+],
+"sampleTopics": [
+"Amyloidosis Stains and Organ Pathology",
+"Amyloidosis Stains and Organ Pathology",
+"Amyloidosis Stains and Organ Pathology"
+]
+},
+{
+"concept": "Primary Immunodeficiency Pathology",
+"count": 5,
+"aliases": [
+"bruton agammaglobulinemia",
+"digeorge syndrome",
+"scid"
+],
+"sampleTopics": [
+"Primary Immunodeficiency Pathology",
+"Primary Immunodeficiency Pathology",
+"Primary Immunodeficiency Pathology"
+]
+},
+{
+"concept": "Autosomal Dominant vs Recessive Traits",
+"count": 5,
+"aliases": [
+"autosomal dominant",
+"autosomal recessive",
+"marfan syndrome"
+],
+"sampleTopics": [
+"Autosomal Dominant vs Recessive Traits",
+"Autosomal Dominant vs Recessive Traits",
+"Autosomal Dominant vs Recessive Traits"
+]
+},
+{
+"concept": "X-Linked and Mitochondrial Inheritance",
+"count": 5,
+"aliases": [
+"x-linked inheritance",
+"mitochondrial inheritance",
+"lyonization"
+],
+"sampleTopics": [
+"X-Linked and Mitochondrial Inheritance",
+"X-Linked and Mitochondrial Inheritance",
+"X-Linked and Mitochondrial Inheritance"
+]
+},
+{
+"concept": "Trinucleotide Repeat Disorders",
+"count": 5,
+"aliases": [
+"trinucleotide repeat",
+"fragile x",
+"huntington disease"
+],
+"sampleTopics": [
+"Trinucleotide Repeat Disorders",
+"Trinucleotide Repeat Disorders",
+"Trinucleotide Repeat Disorders"
+]
+},
+{
+"concept": "Genomic Imprinting Prader-Willi Angelman",
+"count": 5,
+"aliases": [
+"genomic imprinting",
+"prader-willi",
+"angelman syndrome"
+],
+"sampleTopics": [
+"Genomic Imprinting Prader-Willi Angelman",
+"Genomic Imprinting Prader-Willi Angelman",
+"Genomic Imprinting Prader-Willi Angelman"
+]
+},
+{
+"concept": "Autosomal Trisomies and Cytogenetics",
+"count": 5,
+"aliases": [
+"down syndrome",
+"robertsonian fusion",
+"edwards patau"
+],
+"sampleTopics": [
+"Autosomal Trisomies and Cytogenetics",
+"Autosomal Trisomies and Cytogenetics",
+"Autosomal Trisomies and Cytogenetics"
+]
+},
+{
+"concept": "Sex Chromosome Aneuploidies",
+"count": 5,
+"aliases": [
+"klinefelter syndrome",
+"turner syndrome",
+"barr body"
+],
+"sampleTopics": [
+"Sex Chromosome Aneuploidies",
+"Sex Chromosome Aneuploidies",
+"Sex Chromosome Aneuploidies"
+]
+},
+{
+"concept": "Benign vs Malignant Neoplasms",
+"count": 5,
+"aliases": [
+"anaplasia",
+"hamartoma choristoma",
+"benign vs malignant"
+],
+"sampleTopics": [
+"Benign vs Malignant Neoplasms",
+"Benign vs Malignant Neoplasms",
+"Benign vs Malignant Neoplasms"
+]
+},
+{
+"concept": "Hallmarks of Cancer and Warburg Effect",
+"count": 5,
+"aliases": [
+"hallmarks of cancer",
+"warburg effect",
+"angiogenic switch"
+],
+"sampleTopics": [
+"Hallmarks of Cancer and Warburg Effect",
+"Hallmarks of Cancer and Warburg Effect",
+"Hallmarks of Cancer and Warburg Effect"
+]
+},
+{
+"concept": "Proto-Oncogenes RAS MYC and Kinases",
+"count": 5,
+"aliases": [
+"proto-oncogenes",
+"ras myc abl",
+"driver mutations"
+],
+"sampleTopics": [
+"Proto-Oncogenes RAS MYC and Kinases",
+"Proto-Oncogenes RAS MYC and Kinases",
+"Proto-Oncogenes RAS MYC and Kinases"
+]
+},
+{
+"concept": "Retinoblastoma Gene and Two-Hit Model",
+"count": 5,
+"aliases": [
+"rb gene",
+"knudson two-hit",
+"retinoblastoma"
+],
+"sampleTopics": [
+"Retinoblastoma Gene and Two-Hit Model",
+"Retinoblastoma Gene and Two-Hit Model",
+"Retinoblastoma Gene and Two-Hit Model"
+]
+},
+{
+"concept": "TP53 Guardian of the Genome",
+"count": 5,
+"aliases": [
+"tp53",
+"li-fraumeni syndrome",
+"mdm2 p21"
+],
+"sampleTopics": [
+"TP53 Guardian of the Genome",
+"TP53 Guardian of the Genome",
+"TP53 Guardian of the Genome"
+]
+},
+{
+"concept": "APC Beta-Catenin and Familial Polyposis",
+"count": 5,
+"aliases": [
+"apc gene",
+"beta-catenin wnt",
+"fap gardner turcot"
+],
+"sampleTopics": [
+"APC Beta-Catenin and Familial Polyposis",
+"APC Beta-Catenin and Familial Polyposis",
+"APC Beta-Catenin and Familial Polyposis"
+]
+},
+{
+"concept": "BRCA1 BRCA2 and DNA Repair Syndromes",
+"count": 5,
+"aliases": [
+"brca1 brca2",
+"dna repair syndromes",
+"xeroderma pigmentosum"
+],
+"sampleTopics": [
+"BRCA1 BRCA2 and DNA Repair Syndromes",
+"BRCA1 BRCA2 and DNA Repair Syndromes",
+"BRCA1 BRCA2 and DNA Repair Syndromes"
+]
+},
+{
+"concept": "Invasion Cascade and Metastasis Pathways",
+"count": 5,
+"aliases": [
+"invasion cascade",
+"e-cadherin emt",
+"metastasis routes"
+],
+"sampleTopics": [
+"Invasion Cascade and Metastasis Pathways",
+"Invasion Cascade and Metastasis Pathways",
+"Invasion Cascade and Metastasis Pathways"
+]
+},
+{
+"concept": "Chemical Carcinogenesis and Ames Test",
+"count": 5,
+"aliases": [
+"chemical carcinogenesis",
+"ames test",
+"aflatoxin asbestos"
+],
+"sampleTopics": [
+"Chemical Carcinogenesis and Ames Test",
+"Chemical Carcinogenesis and Ames Test",
+"Chemical Carcinogenesis and Ames Test"
+]
+},
+{
+"concept": "Radiation Carcinogenesis Mechanisms",
+"count": 5,
+"aliases": [
+"radiation carcinogenesis",
+"uv pyrimidine dimers",
+"ionizing radiation"
+],
+"sampleTopics": [
+"Radiation Carcinogenesis Mechanisms",
+"Radiation Carcinogenesis Mechanisms",
+"Radiation Carcinogenesis Mechanisms"
+]
+},
+{
+"concept": "Oncogenic DNA Viruses HPV and EBV",
+"count": 5,
+"aliases": [
+"hpv e6 e7",
+"ebv lmp1",
+"dna tumor viruses"
+],
+"sampleTopics": [
+"Oncogenic DNA Viruses HPV and EBV",
+"Oncogenic DNA Viruses HPV and EBV",
+"Oncogenic DNA Viruses HPV and EBV"
+]
+},
+{
+"concept": "Oncogenic Hepatitis and Retroviruses",
+"count": 5,
+"aliases": [
+"hbv hcv oncogenesis",
+"htlv-1 tax",
+"hhv-8 kaposi"
+],
+"sampleTopics": [
+"Oncogenic Hepatitis and Retroviruses",
+"Oncogenic Hepatitis and Retroviruses",
+"Oncogenic Hepatitis and Retroviruses"
+]
+},
+{
+"concept": "Tumor Immunity and Checkpoint Blockade",
+"count": 5,
+"aliases": [
+"tumor immunity",
+"pd-1 pd-l1 ctla-4",
+"immune evasion"
+],
+"sampleTopics": [
+"Tumor Immunity and Checkpoint Blockade",
+"Tumor Immunity and Checkpoint Blockade",
+"Tumor Immunity and Checkpoint Blockade"
+]
+},
+{
+"concept": "Endocrine Paraneoplastic Syndromes",
+"count": 5,
+"aliases": [
+"paraneoplastic syndromes",
+"pthrp hypercalcemia",
+"siadh cushing"
+],
+"sampleTopics": [
+"Endocrine Paraneoplastic Syndromes",
+"Endocrine Paraneoplastic Syndromes",
+"Endocrine Paraneoplastic Syndromes"
+]
+},
+{
+"concept": "Neurologic and Cutaneous Paraneoplasia",
+"count": 5,
+"aliases": [
+"lambert-eaton",
+"acanthosis nigricans",
+"trousseau sign"
+],
+"sampleTopics": [
+"Neurologic and Cutaneous Paraneoplasia",
+"Neurologic and Cutaneous Paraneoplasia",
+"Neurologic and Cutaneous Paraneoplasia"
+]
+},
+{
+"concept": "Tumor Grading Staging and TNM",
+"count": 5,
+"aliases": [
+"tumor grading",
+"tnm staging",
+"prognostic value"
+],
+"sampleTopics": [
+"Tumor Grading Staging and TNM",
+"Tumor Grading Staging and TNM",
+"Tumor Grading Staging and TNM"
+]
+},
+{
+"concept": "Serum Tumor Markers Clinical Use",
+"count": 5,
+"aliases": [
+"tumor markers",
+"afp cea ca-125",
+"psa calcitonin"
+],
+"sampleTopics": [
+"Serum Tumor Markers Clinical Use",
+"Serum Tumor Markers Clinical Use",
+"Serum Tumor Markers Clinical Use"
+]
+},
+{
+"concept": "Immunohistochemistry Panels in Tumors",
+"count": 5,
+"aliases": [
+"immunohistochemistry",
+"cytokeratin vimentin",
+"s100 desmin cd45"
+],
+"sampleTopics": [
+"Immunohistochemistry Panels in Tumors",
+"Immunohistochemistry Panels in Tumors",
+"Immunohistochemistry Panels in Tumors"
+]
+},
+{
+"concept": "Molecular Pathology and FISH PCR",
+"count": 5,
+"aliases": [
+"fish molecular pathology",
+"pcr ngs oncology",
+"targeted biomarkers"
+],
+"sampleTopics": [
+"Molecular Pathology and FISH PCR",
+"Molecular Pathology and FISH PCR",
+"Molecular Pathology and FISH PCR"
+]
+},
+{
+"concept": "Liquid Biopsy ctDNA and Exosomes",
+"count": 5,
+"aliases": [
+"liquid biopsy",
+"ctdna circulating dna",
+"circulating tumor cells"
+],
+"sampleTopics": [
+"Liquid Biopsy ctDNA and Exosomes",
+"Liquid Biopsy ctDNA and Exosomes",
+"Liquid Biopsy ctDNA and Exosomes"
+]
+},
+{
+"concept": "Iron Deficiency Anemia Pathology",
+"count": 5,
+"aliases": [
+"iron deficiency anemia",
+"mentzer index",
+"plummer-vinson"
+],
+"sampleTopics": [
+"Iron Deficiency Anemia Pathology",
+"Iron Deficiency Anemia Pathology",
+"Iron Deficiency Anemia Pathology"
+]
+},
+{
+"concept": "Alpha and Beta Thalassemias",
+"count": 5,
+"aliases": [
+"alpha thalassemia",
+"beta thalassemia",
+"hb barts hbh"
+],
+"sampleTopics": [
+"Alpha and Beta Thalassemias",
+"Alpha and Beta Thalassemias",
+"Alpha and Beta Thalassemias"
+]
+},
+{
+"concept": "Sideroblastic Anemia and Lead",
+"count": 5,
+"aliases": [
+"sideroblastic anemia",
+"ring sideroblasts",
+"lead poisoning"
+],
+"sampleTopics": [
+"Sideroblastic Anemia and Lead",
+"Sideroblastic Anemia and Lead",
+"Sideroblastic Anemia and Lead"
+]
+},
+{
+"concept": "Megaloblastic Anemia B12 Folate",
+"count": 5,
+"aliases": [
+"megaloblastic anemia",
+"hypersegmented pmns",
+"vitamin b12 folate"
+],
+"sampleTopics": [
+"Megaloblastic Anemia B12 Folate",
+"Megaloblastic Anemia B12 Folate",
+"Megaloblastic Anemia B12 Folate"
+]
+},
+{
+"concept": "Hereditary Spherocytosis Pathology",
+"count": 5,
+"aliases": [
+"hereditary spherocytosis",
+"ankyrin spectrin",
+"osmotic fragility"
+],
+"sampleTopics": [
+"Hereditary Spherocytosis Pathology",
+"Hereditary Spherocytosis Pathology",
+"Hereditary Spherocytosis Pathology"
+]
+},
+{
+"concept": "G6PD and Pyruvate Kinase Deficiency",
+"count": 5,
+"aliases": [
+"g6pd deficiency",
+"heinz bodies bite cells",
+"pyruvate kinase"
+],
+"sampleTopics": [
+"G6PD and Pyruvate Kinase Deficiency",
+"G6PD and Pyruvate Kinase Deficiency",
+"G6PD and Pyruvate Kinase Deficiency"
+]
+},
+{
+"concept": "Sickle Cell Disease Pathology",
+"count": 5,
+"aliases": [
+"sickle cell disease",
+"hbs polymerization",
+"autosplenectomy"
+],
+"sampleTopics": [
+"Sickle Cell Disease Pathology",
+"Sickle Cell Disease Pathology",
+"Sickle Cell Disease Pathology"
+]
+},
+{
+"concept": "Paroxysmal Nocturnal Hemoglobinuria",
+"count": 5,
+"aliases": [
+"pnh",
+"piga cd55 cd59",
+"budd-chiari pnh"
+],
+"sampleTopics": [
+"Paroxysmal Nocturnal Hemoglobinuria",
+"Paroxysmal Nocturnal Hemoglobinuria",
+"Paroxysmal Nocturnal Hemoglobinuria"
+]
+},
+{
+"concept": "Warm and Cold Autoimmune Hemolysis",
+"count": 5,
+"aliases": [
+"warm aiha",
+"cold agglutinin disease",
+"coombs test"
+],
+"sampleTopics": [
+"Warm and Cold Autoimmune Hemolysis",
+"Warm and Cold Autoimmune Hemolysis",
+"Warm and Cold Autoimmune Hemolysis"
+]
+},
+{
+"concept": "Intravascular vs Extravascular Lysis",
+"count": 5,
+"aliases": [
+"intravascular hemolysis",
+"extravascular hemolysis",
+"haptoglobin hemosiderin"
+],
+"sampleTopics": [
+"Intravascular vs Extravascular Lysis",
+"Intravascular vs Extravascular Lysis",
+"Intravascular vs Extravascular Lysis"
+]
+},
+{
+"concept": "Aplastic Anemia Marrow Pathology",
+"count": 5,
+"aliases": [
+"aplastic anemia",
+"pancytopenia",
+"hypocellular marrow"
+],
+"sampleTopics": [
+"Aplastic Anemia Marrow Pathology",
+"Aplastic Anemia Marrow Pathology",
+"Aplastic Anemia Marrow Pathology"
+]
+},
+{
+"concept": "Myelodysplastic Syndromes Pathology",
+"count": 5,
+"aliases": [
+"myelodysplastic syndrome",
+"pelger-huet",
+"5q deletion mds"
+],
+"sampleTopics": [
+"Myelodysplastic Syndromes Pathology",
+"Myelodysplastic Syndromes Pathology",
+"Myelodysplastic Syndromes Pathology"
+]
+},
+{
+"concept": "Primary Hemostasis and Platelet Defects",
+"count": 5,
+"aliases": [
+"bernard-soulier",
+"glanzmann thrombasthenia",
+"platelet adhesion"
+],
+"sampleTopics": [
+"Primary Hemostasis and Platelet Defects",
+"Primary Hemostasis and Platelet Defects",
+"Primary Hemostasis and Platelet Defects"
+]
+},
+{
+"concept": "Von Willebrand Disease Subtypes",
+"count": 5,
+"aliases": [
+"von willebrand disease",
+"ristocetin cofactor",
+"vwd subtypes"
+],
+"sampleTopics": [
+"Von Willebrand Disease Subtypes",
+"Von Willebrand Disease Subtypes",
+"Von Willebrand Disease Subtypes"
+]
+},
+{
+"concept": "Immune Thrombocytopenia Pathology",
+"count": 5,
+"aliases": [
+"immune thrombocytopenia",
+"itp megakaryocytes",
+"anti-gpiib iiia"
+],
+"sampleTopics": [
+"Immune Thrombocytopenia Pathology",
+"Immune Thrombocytopenia Pathology",
+"Immune Thrombocytopenia Pathology"
+]
+},
+{
+"concept": "Hemophilia A and B Coagulation",
+"count": 5,
+"aliases": [
+"hemophilia a",
+"hemophilia b",
+"factor viii ix"
+],
+"sampleTopics": [
+"Hemophilia A and B Coagulation",
+"Hemophilia A and B Coagulation",
+"Hemophilia A and B Coagulation"
+]
+},
+{
+"concept": "Disseminated Intravascular Coagulation",
+"count": 5,
+"aliases": [
+"dic",
+"consumptive coagulopathy",
+"d-dimer schistocytes"
+],
+"sampleTopics": [
+"Disseminated Intravascular Coagulation",
+"Disseminated Intravascular Coagulation",
+"Disseminated Intravascular Coagulation"
+]
+},
+{
+"concept": "Thrombotic Thrombocytopenic Purpura",
+"count": 5,
+"aliases": [
+"ttp",
+"adamts13",
+"maha hemolysis"
+],
+"sampleTopics": [
+"Thrombotic Thrombocytopenic Purpura",
+"Thrombotic Thrombocytopenic Purpura",
+"Thrombotic Thrombocytopenic Purpura"
+]
+},
+{
+"concept": "Hemolytic Uremic Syndrome Pathology",
+"count": 5,
+"aliases": [
+"hus",
+"shiga toxin",
+"atypical hus complement"
+],
+"sampleTopics": [
+"Hemolytic Uremic Syndrome Pathology",
+"Hemolytic Uremic Syndrome Pathology",
+"Hemolytic Uremic Syndrome Pathology"
+]
+},
+{
+"concept": "Mixing Studies and Vitamin K Deficit",
+"count": 5,
+"aliases": [
+"mixing study",
+"vitamin k deficiency",
+"coagulation cascade"
+],
+"sampleTopics": [
+"Mixing Studies and Vitamin K Deficit",
+"Mixing Studies and Vitamin K Deficit",
+"Mixing Studies and Vitamin K Deficit"
+]
+},
+{
+"concept": "Acute Lymphoblastic Leukemia",
+"count": 5,
+"aliases": [
+"b-all",
+"t-all",
+"tdt positive",
+"calla cd10"
+],
+"sampleTopics": [
+"Acute Lymphoblastic Leukemia",
+"Acute Lymphoblastic Leukemia",
+"Acute Lymphoblastic Leukemia"
+]
+},
+{
+"concept": "Acute Myeloid Leukemia",
+"count": 5,
+"aliases": [
+"aml",
+"auer rods",
+"myeloperoxidase",
+"cbf leukemia"
+],
+"sampleTopics": [
+"Acute Myeloid Leukemia",
+"Acute Myeloid Leukemia",
+"Acute Myeloid Leukemia"
+]
+},
+{
+"concept": "Acute Promyelocytic Leukemia",
+"count": 5,
+"aliases": [
+"apml",
+"pml-rara",
+"faggot cells",
+"atra therapy"
+],
+"sampleTopics": [
+"Acute Promyelocytic Leukemia",
+"Acute Promyelocytic Leukemia",
+"Acute Promyelocytic Leukemia"
+]
+},
+{
+"concept": "Chronic Myeloid Leukemia",
+"count": 5,
+"aliases": [
+"cml",
+"philadelphia chromosome",
+"bcr-abl1",
+"lap score"
+],
+"sampleTopics": [
+"Chronic Myeloid Leukemia",
+"Chronic Myeloid Leukemia",
+"Chronic Myeloid Leukemia"
+]
+},
+{
+"concept": "Polycythemia Vera",
+"count": 5,
+"aliases": [
+"jak2 v617f",
+"panmyelosis",
+"aquagenic pruritus",
+"low epo"
+],
+"sampleTopics": [
+"Polycythemia Vera",
+"Polycythemia Vera",
+"Polycythemia Vera"
+]
+},
+{
+"concept": "ET & Primary Myelofibrosis",
+"count": 5,
+"aliases": [
+"essential thrombocythemia",
+"myelofibrosis",
+"dacrocytes",
+"dry tap"
+],
+"sampleTopics": [
+"ET & Primary Myelofibrosis",
+"ET & Primary Myelofibrosis",
+"ET & Primary Myelofibrosis"
+]
+},
+{
+"concept": "Chronic Lymphocytic Leukemia",
+"count": 5,
+"aliases": [
+"cll",
+"smudge cells",
+"richter transformation",
+"cd5 cd23"
+],
+"sampleTopics": [
+"Chronic Lymphocytic Leukemia",
+"Chronic Lymphocytic Leukemia",
+"Chronic Lymphocytic Leukemia"
+]
+},
+{
+"concept": "Hairy Cell Leukemia",
+"count": 5,
+"aliases": [
+"braf v600e",
+"trap positive",
+"fried egg marrow",
+"systemic mastocytosis"
+],
+"sampleTopics": [
+"Hairy Cell Leukemia",
+"Hairy Cell Leukemia",
+"Hairy Cell Leukemia"
+]
+},
+{
+"concept": "Classical Hodgkin Lymphoma",
+"count": 5,
+"aliases": [
+"reed-sternberg",
+"nodular sclerosis",
+"lacunar cells",
+"cd15 cd30"
+],
+"sampleTopics": [
+"Classical Hodgkin Lymphoma",
+"Classical Hodgkin Lymphoma",
+"Classical Hodgkin Lymphoma"
+]
+},
+{
+"concept": "Nodular Lymphocyte-Predominant HL",
+"count": 5,
+"aliases": [
+"nlphl",
+"popcorn cells",
+"lp cells",
+"cd20 positive"
+],
+"sampleTopics": [
+"Nodular Lymphocyte-Predominant HL",
+"Nodular Lymphocyte-Predominant HL",
+"Nodular Lymphocyte-Predominant HL"
+]
+},
+{
+"concept": "Diffuse Large B-Cell Lymphoma",
+"count": 5,
+"aliases": [
+"dlbcl",
+"double-hit lymphoma",
+"bcl6 rearrangement",
+"gcb subtype"
+],
+"sampleTopics": [
+"Diffuse Large B-Cell Lymphoma",
+"Diffuse Large B-Cell Lymphoma",
+"Diffuse Large B-Cell Lymphoma"
+]
+},
+{
+"concept": "Follicular Lymphoma",
+"count": 5,
+"aliases": [
+"t(14;18)",
+"bcl2 overexpression",
+"centrocytes",
+"reactive hyperplasia"
+],
+"sampleTopics": [
+"Follicular Lymphoma",
+"Follicular Lymphoma",
+"Follicular Lymphoma"
+]
+},
+{
+"concept": "Burkitt Lymphoma",
+"count": 5,
+"aliases": [
+"t(8;14)",
+"myc oncogene",
+"starry-sky pattern",
+"ebv endemic"
+],
+"sampleTopics": [
+"Burkitt Lymphoma",
+"Burkitt Lymphoma",
+"Burkitt Lymphoma"
+]
+},
+{
+"concept": "Mantle Cell & MALT Lymphoma",
+"count": 5,
+"aliases": [
+"t(11;14)",
+"cyclin d1",
+"maltoma",
+"h pylori lymphoma"
+],
+"sampleTopics": [
+"Mantle Cell & MALT Lymphoma",
+"Mantle Cell & MALT Lymphoma",
+"Mantle Cell & MALT Lymphoma"
+]
+},
+{
+"concept": "T-Cell & Cutaneous Lymphomas",
+"count": 5,
+"aliases": [
+"mycosis fungoides",
+"pautrier microabscess",
+"sezary syndrome",
+"alcl alk"
+],
+"sampleTopics": [
+"T-Cell & Cutaneous Lymphomas",
+"T-Cell & Cutaneous Lymphomas",
+"T-Cell & Cutaneous Lymphomas"
+]
+},
+{
+"concept": "Multiple Myeloma Pathology",
+"count": 5,
+"aliases": [
+"mott cells",
+"russell bodies",
+"bence jones",
+"cast nephropathy"
+],
+"sampleTopics": [
+"Multiple Myeloma Pathology",
+"Multiple Myeloma Pathology",
+"Multiple Myeloma Pathology"
+]
+},
+{
+"concept": "MGUS & Plasmacytoma",
+"count": 5,
+"aliases": [
+"mgus",
+"smoldering myeloma",
+"solitary plasmacytoma",
+"poems syndrome"
+],
+"sampleTopics": [
+"MGUS & Plasmacytoma",
+"MGUS & Plasmacytoma",
+"MGUS & Plasmacytoma"
+]
+},
+{
+"concept": "Waldenstrom Macroglobulinemia",
+"count": 5,
+"aliases": [
+"myd88 l265p",
+"igm paraprotein",
+"hyperviscosity",
+"dutcher bodies"
+],
+"sampleTopics": [
+"Waldenstrom Macroglobulinemia",
+"Waldenstrom Macroglobulinemia",
+"Waldenstrom Macroglobulinemia"
+]
+},
+{
+"concept": "Hemolytic Transfusion Reactions",
+"count": 5,
+"aliases": [
+"abo incompatibility",
+"delayed hemolysis",
+"fnhtr",
+"iga anaphylaxis"
+],
+"sampleTopics": [
+"Hemolytic Transfusion Reactions",
+"Hemolytic Transfusion Reactions",
+"Hemolytic Transfusion Reactions"
+]
+},
+{
+"concept": "TRALI, TACO & Massive Transfusion",
+"count": 5,
+"aliases": [
+"trali",
+"taco",
+"ta-gvhd",
+"citrate toxicity"
+],
+"sampleTopics": [
+"TRALI, TACO & Massive Transfusion",
+"TRALI, TACO & Massive Transfusion",
+"TRALI, TACO & Massive Transfusion"
+]
+},
+{
+"concept": "Atherosclerosis Pathogenesis",
+"count": 5,
+"aliases": [
+"atheroma",
+"foam cells",
+"vulnerable plaque",
+"fatty streak"
+],
+"sampleTopics": [
+"Atherosclerosis Pathogenesis",
+"Atherosclerosis Pathogenesis",
+"Atherosclerosis Pathogenesis"
+]
+},
+{
+"concept": "Aortic Aneurysms & Dissection",
+"count": 5,
+"aliases": [
+"aortic dissection",
+"cystic medial necrosis",
+"aaa",
+"stanford type a"
+],
+"sampleTopics": [
+"Aortic Aneurysms & Dissection",
+"Aortic Aneurysms & Dissection",
+"Aortic Aneurysms & Dissection"
+]
+},
+{
+"concept": "Large & Medium Vessel Vasculitis",
+"count": 5,
+"aliases": [
+"giant cell arteritis",
+"takayasu arteritis",
+"polyarteritis nodosa",
+"kawasaki disease"
+],
+"sampleTopics": [
+"Large & Medium Vessel Vasculitis",
+"Large & Medium Vessel Vasculitis",
+"Large & Medium Vessel Vasculitis"
+]
+},
+{
+"concept": "Myocardial Infarction Timeline",
+"count": 5,
+"aliases": [
+"coagulative necrosis",
+"contraction bands",
+"ttc stain",
+"mi histopathology"
+],
+"sampleTopics": [
+"Myocardial Infarction Timeline",
+"Myocardial Infarction Timeline",
+"Myocardial Infarction Timeline"
+]
+},
+{
+"concept": "Post-MI Mechanical Complications",
+"count": 5,
+"aliases": [
+"free wall rupture",
+"papillary muscle rupture",
+"dressler syndrome",
+"ventricular aneurysm"
+],
+"sampleTopics": [
+"Post-MI Mechanical Complications",
+"Post-MI Mechanical Complications",
+"Post-MI Mechanical Complications"
+]
+},
+{
+"concept": "Rheumatic Heart Disease",
+"count": 5,
+"aliases": [
+"aschoff bodies",
+"anitschkow cells",
+"maccallum plaque",
+"mitral stenosis"
+],
+"sampleTopics": [
+"Rheumatic Heart Disease",
+"Rheumatic Heart Disease",
+"Rheumatic Heart Disease"
+]
+},
+{
+"concept": "Infective & Nonbacterial Endocarditis",
+"count": 5,
+"aliases": [
+"infective endocarditis",
+"nbte",
+"libman-sacks",
+"janeway lesions"
+],
+"sampleTopics": [
+"Infective & Nonbacterial Endocarditis",
+"Infective & Nonbacterial Endocarditis",
+"Infective & Nonbacterial Endocarditis"
+]
+},
+{
+"concept": "Dilated & Hypertrophic Cardiomyopathy",
+"count": 5,
+"aliases": [
+"dcm",
+"hcm",
+"myofiber disarray",
+"myh7 mutation"
+],
+"sampleTopics": [
+"Dilated & Hypertrophic Cardiomyopathy",
+"Dilated & Hypertrophic Cardiomyopathy",
+"Dilated & Hypertrophic Cardiomyopathy"
+]
+},
+{
+"concept": "Restrictive CM & Myocarditis",
+"count": 5,
+"aliases": [
+"restrictive cm",
+"viral myocarditis",
+"giant cell myocarditis",
+"loeffler endocarditis"
+],
+"sampleTopics": [
+"Restrictive CM & Myocarditis",
+"Restrictive CM & Myocarditis",
+"Restrictive CM & Myocarditis"
+]
+},
+{
+"concept": "Cardiac Tumors & Pericarditis",
+"count": 5,
+"aliases": [
+"atrial myxoma",
+"cardiac rhabdomyoma",
+"fibrinous pericarditis",
+"constrictive pericarditis"
+],
+"sampleTopics": [
+"Cardiac Tumors & Pericarditis",
+"Cardiac Tumors & Pericarditis",
+"Cardiac Tumors & Pericarditis"
+]
+},
+{
+"concept": "Emphysema & Alpha-1 Antitrypsin",
+"count": 5,
+"aliases": [
+"centriacinar emphysema",
+"panacinar emphysema",
+"alpha-1 antitrypsin",
+"pizz globules"
+],
+"sampleTopics": [
+"Emphysema & Alpha-1 Antitrypsin",
+"Emphysema & Alpha-1 Antitrypsin",
+"Emphysema & Alpha-1 Antitrypsin"
+]
+},
+{
+"concept": "Chronic Bronchitis & Bronchiectasis",
+"count": 5,
+"aliases": [
+"reid index",
+"bronchiectasis",
+"kartagener syndrome",
+"mucous gland hyperplasia"
+],
+"sampleTopics": [
+"Chronic Bronchitis & Bronchiectasis",
+"Chronic Bronchitis & Bronchiectasis",
+"Chronic Bronchitis & Bronchiectasis"
+]
+},
+{
+"concept": "Bronchial Asthma Pathology",
+"count": 5,
+"aliases": [
+"curschmann spirals",
+"charcot-leyden",
+"creola bodies",
+"airway remodeling"
+],
+"sampleTopics": [
+"Bronchial Asthma Pathology",
+"Bronchial Asthma Pathology",
+"Bronchial Asthma Pathology"
+]
+},
+{
+"concept": "Idiopathic Pulmonary Fibrosis & ILD",
+"count": 5,
+"aliases": [
+"uip pattern",
+"honeycomb lung",
+"fibroblastic foci",
+"farmer lung"
+],
+"sampleTopics": [
+"Idiopathic Pulmonary Fibrosis & ILD",
+"Idiopathic Pulmonary Fibrosis & ILD",
+"Idiopathic Pulmonary Fibrosis & ILD"
+]
+},
+{
+"concept": "Coal & Silica Pneumoconioses",
+"count": 5,
+"aliases": [
+"silicosis",
+"eggshell calcification",
+"caplan syndrome",
+"coal worker lung"
+],
+"sampleTopics": [
+"Coal & Silica Pneumoconioses",
+"Coal & Silica Pneumoconioses",
+"Coal & Silica Pneumoconioses"
+]
+},
+{
+"concept": "Asbestosis & Malignant Mesothelioma",
+"count": 5,
+"aliases": [
+"ferruginous bodies",
+"pleural plaques",
+"mesothelioma",
+"calretinin wt1"
+],
+"sampleTopics": [
+"Asbestosis & Malignant Mesothelioma",
+"Asbestosis & Malignant Mesothelioma",
+"Asbestosis & Malignant Mesothelioma"
+]
+},
+{
+"concept": "Pulmonary Sarcoidosis Pathology",
+"count": 5,
+"aliases": [
+"sarcoidosis",
+"schaumann bodies",
+"asteroid bodies",
+"noncaseating granuloma"
+],
+"sampleTopics": [
+"Pulmonary Sarcoidosis Pathology",
+"Pulmonary Sarcoidosis Pathology",
+"Pulmonary Sarcoidosis Pathology"
+]
+},
+{
+"concept": "Lung Adenocarcinoma & Squamous CA",
+"count": 5,
+"aliases": [
+"lung adenocarcinoma",
+"ttf-1 napsin a",
+"squamous lung ca",
+"egfr alk kras"
+],
+"sampleTopics": [
+"Lung Adenocarcinoma & Squamous CA",
+"Lung Adenocarcinoma & Squamous CA",
+"Lung Adenocarcinoma & Squamous CA"
+]
+},
+{
+"concept": "Small Cell & Neuroendocrine Lung CA",
+"count": 5,
+"aliases": [
+"small cell lung cancer",
+"azzopardi effect",
+"kulchitsky cells",
+"bronchial carcinoid"
+],
+"sampleTopics": [
+"Small Cell & Neuroendocrine Lung CA",
+"Small Cell & Neuroendocrine Lung CA",
+"Small Cell & Neuroendocrine Lung CA"
+]
+},
+{
+"concept": "Acute Respiratory Distress Syndrome",
+"count": 5,
+"aliases": [
+"ards",
+"diffuse alveolar damage",
+"hyaline membranes",
+"type ii pneumocyte"
+],
+"sampleTopics": [
+"Acute Respiratory Distress Syndrome",
+"Acute Respiratory Distress Syndrome",
+"Acute Respiratory Distress Syndrome"
+]
+},
+{
+"concept": "Barrett Esophagus & Esophageal CA",
+"count": 5,
+"aliases": [
+"barrett esophagus",
+"intestinal metaplasia",
+"goblet cells",
+"esophageal carcinoma"
+],
+"sampleTopics": [
+"Barrett Esophagus & Esophageal CA",
+"Barrett Esophagus & Esophageal CA",
+"Barrett Esophagus & Esophageal CA"
+]
+},
+{
+"concept": "Gastritis, Gastric CA & GIST",
+"count": 5,
+"aliases": [
+"h pylori gastritis",
+"signet-ring carcinoma",
+"linitis plastica",
+"gist kit dog1"
+],
+"sampleTopics": [
+"Gastritis, Gastric CA & GIST",
+"Gastritis, Gastric CA & GIST",
+"Gastritis, Gastric CA & GIST"
+]
+},
+{
+"concept": "Celiac Disease & Malabsorption",
+"count": 5,
+"aliases": [
+"celiac sprue",
+"anti-ttg",
+"villous atrophy",
+"whipple disease"
+],
+"sampleTopics": [
+"Celiac Disease & Malabsorption",
+"Celiac Disease & Malabsorption",
+"Celiac Disease & Malabsorption"
+]
+},
+{
+"concept": "Crohn Disease vs Ulcerative Colitis",
+"count": 5,
+"aliases": [
+"crohn disease",
+"ulcerative colitis",
+"crypt abscesses",
+"creeping fat"
+],
+"sampleTopics": [
+"Crohn Disease vs Ulcerative Colitis",
+"Crohn Disease vs Ulcerative Colitis",
+"Crohn Disease vs Ulcerative Colitis"
+]
+},
+{
+"concept": "Colorectal Polyps & Polyposis",
+"count": 5,
+"aliases": [
+"tubular adenoma",
+"fap apc",
+"peutz-jeghers",
+"sessile serrated"
+],
+"sampleTopics": [
+"Colorectal Polyps & Polyposis",
+"Colorectal Polyps & Polyposis",
+"Colorectal Polyps & Polyposis"
+]
+},
+{
+"concept": "Colorectal Carcinoma Pathways",
+"count": 5,
+"aliases": [
+"adenoma-carcinoma",
+"lynch syndrome msi",
+"kras tp53",
+"braf serrated"
+],
+"sampleTopics": [
+"Colorectal Carcinoma Pathways",
+"Colorectal Carcinoma Pathways",
+"Colorectal Carcinoma Pathways"
+]
+},
+{
+"concept": "Viral Hepatitis & Cirrhosis",
+"count": 5,
+"aliases": [
+"ground-glass hepatocytes",
+"councilman bodies",
+"ito stellate cells",
+"cirrhosis"
+],
+"sampleTopics": [
+"Viral Hepatitis & Cirrhosis",
+"Viral Hepatitis & Cirrhosis",
+"Viral Hepatitis & Cirrhosis"
+]
+},
+{
+"concept": "Alcoholic & Metabolic Liver Disease",
+"count": 5,
+"aliases": [
+"mallory-denk bodies",
+"masld mash",
+"zone 3 fibrosis",
+"ballooning degeneration"
+],
+"sampleTopics": [
+"Alcoholic & Metabolic Liver Disease",
+"Alcoholic & Metabolic Liver Disease",
+"Alcoholic & Metabolic Liver Disease"
+]
+},
+{
+"concept": "Wilson, Hemochromatosis & PBC/PSC",
+"count": 5,
+"aliases": [
+"wilson disease atp7b",
+"hemochromatosis hfe",
+"pbc ama",
+"psc onion-skin"
+],
+"sampleTopics": [
+"Wilson, Hemochromatosis & PBC/PSC",
+"Wilson, Hemochromatosis & PBC/PSC",
+"Wilson, Hemochromatosis & PBC/PSC"
+]
+},
+{
+"concept": "Hepatocellular CA & Liver Tumors",
+"count": 5,
+"aliases": [
+"hcc afp",
+"fibrolamellar hcc",
+"hepatic adenoma",
+"focal nodular hyperplasia"
+],
+"sampleTopics": [
+"Hepatocellular CA & Liver Tumors",
+"Hepatocellular CA & Liver Tumors",
+"Hepatocellular CA & Liver Tumors"
+]
+},
+{
+"concept": "Acute & Chronic Pancreatitis",
+"count": 5,
+"aliases": [
+"acute pancreatitis",
+"fat saponification",
+"pancreatic pseudocyst",
+"chronic pancreatitis"
+],
+"sampleTopics": [
+"Acute & Chronic Pancreatitis",
+"Acute & Chronic Pancreatitis",
+"Acute & Chronic Pancreatitis"
+]
+},
+{
+"concept": "Pancreatic Ductal Adenocarcinoma",
+"count": 5,
+"aliases": [
+"pancreatic cancer",
+"panin kras",
+"courvoisier sign",
+"trousseau syndrome"
+],
+"sampleTopics": [
+"Pancreatic Ductal Adenocarcinoma",
+"Pancreatic Ductal Adenocarcinoma",
+"Pancreatic Ductal Adenocarcinoma"
+]
+},
+{
+"concept": "Minimal Change Disease & FSGS",
+"count": 5,
+"aliases": [
+"minimal change disease",
+"fsgs",
+"podocyte effacement",
+"collapsing glomerulopathy"
+],
+"sampleTopics": [
+"Minimal Change Disease & FSGS",
+"Minimal Change Disease & FSGS",
+"Minimal Change Disease & FSGS"
+]
+},
+{
+"concept": "Membranous & Diabetic Nephropathy",
+"count": 5,
+"aliases": [
+"membranous nephropathy",
+"pla2r antibody",
+"kimmelstiel-wilson",
+"spike and dome"
+],
+"sampleTopics": [
+"Membranous & Diabetic Nephropathy",
+"Membranous & Diabetic Nephropathy",
+"Membranous & Diabetic Nephropathy"
+]
+},
+{
+"concept": "PSGN & IgA Nephropathy",
+"count": 5,
+"aliases": [
+"psgn humps",
+"iga nephropathy",
+"berger disease",
+"subepithelial humps"
+],
+"sampleTopics": [
+"PSGN & IgA Nephropathy",
+"PSGN & IgA Nephropathy",
+"PSGN & IgA Nephropathy"
+]
+},
+{
+"concept": "Rapidly Progressive GN (RPGN)",
+"count": 5,
+"aliases": [
+"crescentic gn",
+"goodpasture syndrome",
+"pauci-immune anca",
+"linear igg"
+],
+"sampleTopics": [
+"Rapidly Progressive GN (RPGN)",
+"Rapidly Progressive GN (RPGN)",
+"Rapidly Progressive GN (RPGN)"
+]
+},
+{
+"concept": "MPGN & Alport Syndrome",
+"count": 5,
+"aliases": [
+"mpgn tram-track",
+"dense deposit disease",
+"alport syndrome",
+"col4a5 basket-weave"
+],
+"sampleTopics": [
+"MPGN & Alport Syndrome",
+"MPGN & Alport Syndrome",
+"MPGN & Alport Syndrome"
+]
+},
+{
+"concept": "Renal Cell Carcinoma Subtypes",
+"count": 5,
+"aliases": [
+"clear cell rcc",
+"vhl 3p deletion",
+"papillary rcc",
+"chromophobe oncocytoma"
+],
+"sampleTopics": [
+"Renal Cell Carcinoma Subtypes",
+"Renal Cell Carcinoma Subtypes",
+"Renal Cell Carcinoma Subtypes"
+]
+},
+{
+"concept": "Wilms Tumor & Pediatric Renal Mass",
+"count": 5,
+"aliases": [
+"wilms tumor",
+"nephroblastoma",
+"wagr syndrome",
+"angiomyolipoma"
+],
+"sampleTopics": [
+"Wilms Tumor & Pediatric Renal Mass",
+"Wilms Tumor & Pediatric Renal Mass",
+"Wilms Tumor & Pediatric Renal Mass"
+]
+},
+{
+"concept": "Urothelial CA & Bladder Pathology",
+"count": 5,
+"aliases": [
+"urothelial carcinoma",
+"bladder cancer",
+"schistosoma bladder",
+"malakoplakia"
+],
+"sampleTopics": [
+"Urothelial CA & Bladder Pathology",
+"Urothelial CA & Bladder Pathology",
+"Urothelial CA & Bladder Pathology"
+]
+},
+{
+"concept": "BPH & Prostatic Adenocarcinoma",
+"count": 5,
+"aliases": [
+"bph transition zone",
+"prostate cancer",
+"gleason score",
+"amacr p63"
+],
+"sampleTopics": [
+"BPH & Prostatic Adenocarcinoma",
+"BPH & Prostatic Adenocarcinoma",
+"BPH & Prostatic Adenocarcinoma"
+]
+},
+{
+"concept": "Testicular Germ Cell Tumors",
+"count": 5,
+"aliases": [
+"seminoma",
+"yolk sac schiller-duval",
+"choriocarcinoma",
+"isochromosome 12p"
+],
+"sampleTopics": [
+"Testicular Germ Cell Tumors",
+"Testicular Germ Cell Tumors",
+"Testicular Germ Cell Tumors"
+]
+},
+{
+"concept": "Testicular Stromal & Scrotal",
+"count": 5,
+"aliases": [
+"leydig cell reinke",
+"sertoli cell tumor",
+"cryptorchidism",
+"spermatocytic tumor"
+],
+"sampleTopics": [
+"Testicular Stromal & Scrotal",
+"Testicular Stromal & Scrotal",
+"Testicular Stromal & Scrotal"
+]
+},
+{
+"concept": "Cervical CIN & Carcinoma",
+"count": 5,
+"aliases": [
+"hpv 16 18",
+"koilocytes",
+"cervical cin",
+"p16 immunohistochemistry"
+],
+"sampleTopics": [
+"Cervical CIN & Carcinoma",
+"Cervical CIN & Carcinoma",
+"Cervical CIN & Carcinoma"
+]
+},
+{
+"concept": "Endometrial CA & Uterine Tumors",
+"count": 5,
+"aliases": [
+"endometrial carcinoma",
+"pten tp53",
+"leiomyoma",
+"leiomyosarcoma"
+],
+"sampleTopics": [
+"Endometrial CA & Uterine Tumors",
+"Endometrial CA & Uterine Tumors",
+"Endometrial CA & Uterine Tumors"
+]
+},
+{
+"concept": "Epithelial Ovarian Tumors",
+"count": 5,
+"aliases": [
+"high-grade serous",
+"brca stic",
+"mucinous ovarian",
+"brenner walthard"
+],
+"sampleTopics": [
+"Epithelial Ovarian Tumors",
+"Epithelial Ovarian Tumors",
+"Epithelial Ovarian Tumors"
+]
+},
+{
+"concept": "Ovarian Germ & Stromal Tumors",
+"count": 5,
+"aliases": [
+"mature teratoma",
+"dysgerminoma",
+"granulosa call-exner",
+"meigs syndrome"
+],
+"sampleTopics": [
+"Ovarian Germ & Stromal Tumors",
+"Ovarian Germ & Stromal Tumors",
+"Ovarian Germ & Stromal Tumors"
+]
+},
+{
+"concept": "Gestational Trophoblastic Disease",
+"count": 5,
+"aliases": [
+"complete mole",
+"partial mole",
+"p57kip2 stain",
+"gestational chorioca"
+],
+"sampleTopics": [
+"Gestational Trophoblastic Disease",
+"Gestational Trophoblastic Disease",
+"Gestational Trophoblastic Disease"
+]
+},
+{
+"concept": "Benign Breast & Phyllodes",
+"count": 5,
+"aliases": [
+"fibroadenoma",
+"phyllodes tumor",
+"intraductal papilloma",
+"fibrocystic change"
+],
+"sampleTopics": [
+"Benign Breast & Phyllodes",
+"Benign Breast & Phyllodes",
+"Benign Breast & Phyllodes"
+]
+},
+{
+"concept": "DCIS, LCIS & Invasive Breast CA",
+"count": 5,
+"aliases": [
+"dcis comedo",
+"lcis e-cadherin",
+"paget disease nipple",
+"inflammatory breast ca"
+],
+"sampleTopics": [
+"DCIS, LCIS & Invasive Breast CA",
+"DCIS, LCIS & Invasive Breast CA",
+"DCIS, LCIS & Invasive Breast CA"
+]
+},
+{
+"concept": "Breast Cancer Molecular Subtypes",
+"count": 5,
+"aliases": [
+"luminal a breast",
+"her2 erbb2",
+"triple-negative breast",
+"brca1 brca2"
+],
+"sampleTopics": [
+"Breast Cancer Molecular Subtypes",
+"Breast Cancer Molecular Subtypes",
+"Breast Cancer Molecular Subtypes"
+]
+},
+{
+"concept": "Pituitary Adenomas & Craniopharyngioma",
+"count": 5,
+"aliases": [
+"prolactinoma",
+"crooke hyaline change",
+"craniopharyngioma",
+"rathke pouch"
+],
+"sampleTopics": [
+"Pituitary Adenomas & Craniopharyngioma",
+"Pituitary Adenomas & Craniopharyngioma",
+"Pituitary Adenomas & Craniopharyngioma"
+]
+},
+{
+"concept": "Thyroiditis: Hashimoto & De Quervain",
+"count": 5,
+"aliases": [
+"hashimoto hurthle",
+"de quervain thyroiditis",
+"riedel thyroiditis",
+"anti-tpo"
+],
+"sampleTopics": [
+"Thyroiditis: Hashimoto & De Quervain",
+"Thyroiditis: Hashimoto & De Quervain",
+"Thyroiditis: Hashimoto & De Quervain"
+]
+},
+{
+"concept": "Graves Disease & Nodular Goiter",
+"count": 5,
+"aliases": [
+"graves disease tsi",
+"scalloped colloid",
+"multinodular goiter",
+"pretibial myxedema"
+],
+"sampleTopics": [
+"Graves Disease & Nodular Goiter",
+"Graves Disease & Nodular Goiter",
+"Graves Disease & Nodular Goiter"
+]
+},
+{
+"concept": "Papillary & Follicular Thyroid CA",
+"count": 5,
+"aliases": [
+"orphan annie nuclei",
+"papillary thyroid ca",
+"follicular thyroid ca",
+"capsular invasion"
+],
+"sampleTopics": [
+"Papillary & Follicular Thyroid CA",
+"Papillary & Follicular Thyroid CA",
+"Papillary & Follicular Thyroid CA"
+]
+},
+{
+"concept": "Medullary & Anaplastic Thyroid CA",
+"count": 5,
+"aliases": [
+"medullary thyroid ca",
+"calcitonin amyloid",
+"ret proto-oncogene",
+"anaplastic thyroid"
+],
+"sampleTopics": [
+"Medullary & Anaplastic Thyroid CA",
+"Medullary & Anaplastic Thyroid CA",
+"Medullary & Anaplastic Thyroid CA"
+]
+},
+{
+"concept": "Parathyroid & Calcium Pathology",
+"count": 5,
+"aliases": [
+"parathyroid adenoma",
+"brown tumor",
+"osteitis fibrosa cystica",
+"secondary hyperpth"
+],
+"sampleTopics": [
+"Parathyroid & Calcium Pathology",
+"Parathyroid & Calcium Pathology",
+"Parathyroid & Calcium Pathology"
+]
+},
+{
+"concept": "Adrenal Cortex & Cushing/Addison",
+"count": 5,
+"aliases": [
+"cushing syndrome",
+"conn syndrome",
+"waterhouse-friderichsen",
+"addison disease"
+],
+"sampleTopics": [
+"Adrenal Cortex & Cushing/Addison",
+"Adrenal Cortex & Cushing/Addison",
+"Adrenal Cortex & Cushing/Addison"
+]
+},
+{
+"concept": "Pheochromocytoma & Neuroblastoma",
+"count": 5,
+"aliases": [
+"pheochromocytoma",
+"zellballen nests",
+"neuroblastoma n-myc",
+"homer wright rosettes"
+],
+"sampleTopics": [
+"Pheochromocytoma & Neuroblastoma",
+"Pheochromocytoma & Neuroblastoma",
+"Pheochromocytoma & Neuroblastoma"
+]
+},
+{
+"concept": "Multiple Endocrine Neoplasia (MEN)",
+"count": 5,
+"aliases": [
+"men1 menin",
+"men2a sipple",
+"men2b mucosal neuromas",
+"carney complex"
+],
+"sampleTopics": [
+"Multiple Endocrine Neoplasia (MEN)",
+"Multiple Endocrine Neoplasia (MEN)",
+"Multiple Endocrine Neoplasia (MEN)"
+]
+},
+{
+"concept": "Glioblastoma & IDH-Mutant Gliomas",
+"count": 5,
+"aliases": [
+"glioblastoma",
+"pseudopalisading necrosis",
+"idh1 mutation",
+"mgmt methylation"
+],
+"sampleTopics": [
+"Glioblastoma & IDH-Mutant Gliomas",
+"Glioblastoma & IDH-Mutant Gliomas",
+"Glioblastoma & IDH-Mutant Gliomas"
+]
+},
+{
+"concept": "Oligodendroglioma & Pilocytic",
+"count": 5,
+"aliases": [
+"oligodendroglioma 1p19q",
+"pilocytic astrocytoma",
+"rosenthal fibers",
+"ependymoma"
+],
+"sampleTopics": [
+"Oligodendroglioma & Pilocytic",
+"Oligodendroglioma & Pilocytic",
+"Oligodendroglioma & Pilocytic"
+]
+},
+{
+"concept": "Meningioma, Schwannoma & Medullo",
+"count": 5,
+"aliases": [
+"meningioma psammoma",
+"schwannoma verocay",
+"medulloblastoma",
+"nf2 merlin"
+],
+"sampleTopics": [
+"Meningioma, Schwannoma & Medullo",
+"Meningioma, Schwannoma & Medullo",
+"Meningioma, Schwannoma & Medullo"
+]
+},
+{
+"concept": "Alzheimer & Frontotemporal Dementia",
+"count": 5,
+"aliases": [
+"alzheimer plaques",
+"neurofibrillary tangles",
+"amyloid angiopathy",
+"pick bodies"
+],
+"sampleTopics": [
+"Alzheimer & Frontotemporal Dementia",
+"Alzheimer & Frontotemporal Dementia",
+"Alzheimer & Frontotemporal Dementia"
+]
+},
+{
+"concept": "Parkinson, Huntington & ALS",
+"count": 5,
+"aliases": [
+"lewy bodies synuclein",
+"huntington cag",
+"als tdp-43",
+"substantia nigra"
+],
+"sampleTopics": [
+"Parkinson, Huntington & ALS",
+"Parkinson, Huntington & ALS",
+"Parkinson, Huntington & ALS"
+]
+},
+{
+"concept": "Prion Diseases & Demyelinating CNS",
+"count": 5,
+"aliases": [
+"creutzfeldt-jakob",
+"spongiform encephalopathy",
+"multiple sclerosis",
+"pml jc virus"
+],
+"sampleTopics": [
+"Prion Diseases & Demyelinating CNS",
+"Prion Diseases & Demyelinating CNS",
+"Prion Diseases & Demyelinating CNS"
+]
+},
+{
+"concept": "Osteosarcoma & Chondrosarcoma",
+"count": 5,
+"aliases": [
+"osteosarcoma",
+"codman triangle",
+"chondrosarcoma",
+"osteoid osteoma"
+],
+"sampleTopics": [
+"Osteosarcoma & Chondrosarcoma",
+"Osteosarcoma & Chondrosarcoma",
+"Osteosarcoma & Chondrosarcoma"
+]
+},
+{
+"concept": "Ewing Sarcoma & Giant Cell Tumor",
+"count": 5,
+"aliases": [
+"ewing sarcoma t(11;22)",
+"cd99 onion-skin",
+"giant cell tumor bone",
+"h3f3a rankl"
+],
+"sampleTopics": [
+"Ewing Sarcoma & Giant Cell Tumor",
+"Ewing Sarcoma & Giant Cell Tumor",
+"Ewing Sarcoma & Giant Cell Tumor"
+]
+},
+{
+"concept": "Paget Disease & Metabolic Bone",
+"count": 5,
+"aliases": [
+"paget mosaic bone",
+"osteomalacia rickets",
+"fibrous dysplasia",
+"gnas chinese letters"
+],
+"sampleTopics": [
+"Paget Disease & Metabolic Bone",
+"Paget Disease & Metabolic Bone",
+"Paget Disease & Metabolic Bone"
+]
+},
+{
+"concept": "Soft Tissue Sarcomas",
+"count": 5,
+"aliases": [
+"liposarcoma mdm2",
+"rhabdomyosarcoma",
+"synovial sarcoma",
+"sarcoma botryoides"
+],
+"sampleTopics": [
+"Soft Tissue Sarcomas",
+"Soft Tissue Sarcomas",
+"Soft Tissue Sarcomas"
+]
+},
+{
+"concept": "Cutaneous Melanoma Pathology",
+"count": 5,
+"aliases": [
+"melanoma breslow",
+"braf v600e melanoma",
+"s100 hmb-45",
+"acral lentiginous"
+],
+"sampleTopics": [
+"Cutaneous Melanoma Pathology",
+"Cutaneous Melanoma Pathology",
+"Cutaneous Melanoma Pathology"
+]
+},
+{
+"concept": "Basal & Squamous Cell Carcinoma",
+"count": 5,
+"aliases": [
+"basal cell carcinoma",
+"ptch1 palisading",
+"squamous skin ca",
+"marjolin ulcer"
+],
+"sampleTopics": [
+"Basal & Squamous Cell Carcinoma",
+"Basal & Squamous Cell Carcinoma",
+"Basal & Squamous Cell Carcinoma"
+]
+},
+{
+"concept": "Seborrheic Keratosis & Benign Skin",
+"count": 5,
+"aliases": [
+"seborrheic keratosis",
+"leser-trelat sign",
+"acanthosis nigricans",
+"horn pseudocysts"
+],
+"sampleTopics": [
+"Seborrheic Keratosis & Benign Skin",
+"Seborrheic Keratosis & Benign Skin",
+"Seborrheic Keratosis & Benign Skin"
+]
+},
+{
+"concept": "Pemphigus vs Bullous Pemphigoid",
+"count": 5,
+"aliases": [
+"pemphigus vulgaris",
+"desmoglein 3",
+"bullous pemphigoid",
+"bp180 hemidesmosome"
+],
+"sampleTopics": [
+"Pemphigus vs Bullous Pemphigoid",
+"Pemphigus vs Bullous Pemphigoid",
+"Pemphigus vs Bullous Pemphigoid"
+]
+},
+{
+"concept": "Dermatitis Herpetiformis & EM/SJS",
+"count": 5,
+"aliases": [
+"dermatitis herpetiformis",
+"granular iga tips",
+"erythema multiforme",
+"sjs ten"
+],
+"sampleTopics": [
+"Dermatitis Herpetiformis & EM/SJS",
+"Dermatitis Herpetiformis & EM/SJS",
+"Dermatitis Herpetiformis & EM/SJS"
+]
+},
+{
+"concept": "Psoriasis & Lichen Planus",
+"count": 5,
+"aliases": [
+"psoriasis munro",
+"parakeratosis auspitz",
+"lichen planus",
+"civatte bodies"
+],
+"sampleTopics": [
+"Psoriasis & Lichen Planus",
+"Psoriasis & Lichen Planus",
+"Psoriasis & Lichen Planus"
+]
+},
+{
+"concept": "Osteoarthritis, Gout & Pseudogout",
+"count": 5,
+"aliases": [
+"osteoarthritis eburnation",
+"gout urate needles",
+"pseudogout cppd",
+"positively birefringent"
+],
+"sampleTopics": [
+"Osteoarthritis, Gout & Pseudogout",
+"Osteoarthritis, Gout & Pseudogout",
+"Osteoarthritis, Gout & Pseudogout"
+]
+},
+{
+"concept": "Neuromuscular & Myopathy Pathology",
+"count": 5,
+"aliases": [
+"duchenne dystrophin",
+"dermatomyositis",
+"polymyositis cd8",
+"guillain-barre"
+],
+"sampleTopics": [
+"Neuromuscular & Myopathy Pathology",
+"Neuromuscular & Myopathy Pathology",
+"Neuromuscular & Myopathy Pathology"
+]
+},
+{
+"concept": "Intracranial Hemorrhage Pathology",
+"count": 5,
+"aliases": [
+"epidural hematoma",
+"subdural hematoma",
+"berry aneurysm sah",
+"charcot-bouchard"
+],
+"sampleTopics": [
+"Intracranial Hemorrhage Pathology",
+"Intracranial Hemorrhage Pathology",
+"Intracranial Hemorrhage Pathology"
+]
+},
+{
+"concept": "CNS Infections & Vascular Lesions",
+"count": 5,
+"aliases": [
+"rabies negri bodies",
+"hsv temporal lobe",
+"csf meningitis",
+"cerebral avm"
+],
+"sampleTopics": [
+"CNS Infections & Vascular Lesions",
+"CNS Infections & Vascular Lesions",
+"CNS Infections & Vascular Lesions"
+]
+}
+],
+"existing": [
+"PAT-aire-foxp3 | AIRE and FOXP3 disorders",
+"PAT-aml | AML and APL",
+"PAT-ards | ARDS and pulmonary oedema",
+"PAT-acquired-haemophilia | Acquired haemophilia A",
+"PAT-acute-inflammation | Acute inflammation and mediators",
+"PAT-all | Acute lymphoblastic leukaemia (ALL)",
+"PAT-addison | Addison disease",
+"PAT-amyloidosis | Amyloidosis",
+"PAT-acd | Anaemia of chronic disease",
+"PAT-aortic | Aortic aneurysm and dissection",
+"PAT-apoptosis | Apoptosis",
+"PAT-arthritis-joint-pathology | Arthritis and synovial pathology",
+"PAT-asbestos | Asbestos-related disease",
+"PAT-hypertensive | Atherosclerosis and arteriolosclerosis",
+"PAT-atrophy | Atrophy",
+"PAT-autoimmune-ctd | Autoimmune connective tissue diseases",
+"PAT-aiha | Autoimmune haemolytic anaemia",
+"PAT-autophagy | Autophagy and ER stress",
+"PAT-neoplasia | Benign vs malignant neoplasia",
+"PAT-berry-aneurysm | Berry aneurysm (saccular)",
+"PAT-blood-components | Blood components and blood groups",
+"PAT-fanconi | Bone marrow failure syndromes",
+"PAT-osteopetrosis | Bone metabolic disorders",
+"PAT-bone-tumours | Bone tumours and tumour-like lesions",
+"PAT-intracranial-haem | Brain injury (haemorrhage, hypoxia)",
+"PAT-breast-subtypes | Breast cancer molecular subtypes",
+"PAT-paget-nipple | Breast lesions (ADH, Paget, phyllodes)",
+"PAT-bronchiectasis | Bronchiectasis",
+"PAT-burkitt | Burkitt lymphoma",
+"PAT-cll | CLL and hairy cell leukaemia",
+"PAT-calcification | Calcification (dystrophic, metastatic)",
+"PAT-cancer-metabolism | Cancer metabolism (Warburg, IDH)",
+"PAT-carcinoid | Carcinoid tumour and syndrome",
+"PAT-myxoma | Cardiac myxoma",
+"PAT-cardiomyopathy | Cardiomyopathy and myocarditis",
+"PAT-castleman | Castleman disease",
+"PAT-cell-injury | Cell injury (reversible vs irreversible)",
+"PAT-senescence | Cellular senescence and telomeres",
+"PAT-cpm | Central pontine myelinolysis",
+"PAT-chemical-carcinogenesis | Chemical and UV carcinogenesis",
+"PAT-chiari | Chiari malformation",
+"PAT-hepatobiliary-pathology | Cholestatic and biliary liver pathology",
+"PAT-chondrosarcoma | Chondrosarcoma and chordoma",
+"PAT-chronic-inflammation | Chronic inflammation and granuloma",
+"PAT-cml | Chronic myeloid leukaemia (CML)",
+"PAT-passive-congestion | Chronic passive congestion",
+"PAT-cirrhosis | Cirrhosis and chronic liver disease",
+"PAT-coag-tests | Coagulation cascade and tests",
+"PAT-haemophilia | Coagulation factor disorders",
+"PAT-liver-coagulopathy | Coagulopathy in liver disease",
+"PAT-coeliac | Coeliac disease and Whipple disease",
+"PAT-crc | Colorectal carcinoma (CRC)",
+"PAT-polyposis | Colorectal polyposis syndromes",
+"PAT-complement | Complement deficiency and HAE",
+"PAT-congenital-heart | Congenital heart disease",
+"PAT-cutaneous-adnexal-deposits | Cutaneous adnexal and deposition lesions",
+"PAT-melanoma | Cutaneous melanoma",
+"PAT-alzheimer | Dementias (Alzheimer, Pick)",
+"PAT-demyelinating-toxic-cns | Demyelinating, toxic and congenital CNS",
+"PAT-muscle | Dermatomyositis and DMD",
+"PAT-diabetes | Diabetes mellitus",
+"PAT-ecthyma | Ecthyma gangrenosum",
+"PAT-embolism | Embolism (air, fat, amniotic)",
+"PAT-endocarditis | Endocarditis (infective, NBTE)",
+"PAT-ependymoma | Ependymoma",
+"PAT-alcoholic-liver | Fatty liver and alcoholic liver disease",
+"PAT-fibrous-dysplasia | Fibrous dysplasia (McCune-Albright)",
+"PAT-follicular-lymphoma | Follicular lymphoma and DLBCL",
+"PAT-ftc | Follicular thyroid carcinoma",
+"PAT-g6pd-pk | G6PD and pyruvate kinase deficiency",
+"PAT-congenital-gi | GI anomalies and diverticula",
+"PAT-gallstones | Gallstones (cholelithiasis)",
+"PAT-gastric | Gastric tumours (adenocarcinoma, GIST)",
+"PAT-gct | Giant cell tumour of bone",
+"PAT-platelet-glycoprotein | Glanzmann and Bernard-Soulier",
+"PAT-glioblastoma | Glioblastoma (GBM)",
+"PAT-cns-tumours-glioneuronal | Glioneuronal and rare CNS tumours",
+"PAT-gn | Glomerulonephritis (types)",
+"PAT-gpa | Granulomatosis with polyangiitis (GPA)",
+"PAT-gbs | Guillain-Barre syndrome (GBS)",
+"PAT-hamartoma | Hamartoma and PTEN syndrome",
+"PAT-head-neck-sinonasal | Head, neck and sinonasal pathology",
+"PAT-hcc | Hepatocellular carcinoma (HCC)",
+"PAT-hereditary-kidney | Hereditary kidney disease",
+"PAT-hereditary-spherocytosis | Hereditary spherocytosis",
+"PAT-histiocytic | Histiocytic and mast cell disorders",
+"PAT-hodgkin | Hodgkin lymphoma",
+"PAT-hypersensitivity | Hypersensitivity (Gell and Coombs)",
+"PAT-adaptation | Hypertrophy, hyperplasia, metaplasia",
+"PAT-hyposplenism | Hyposplenism and Howell-Jolly bodies",
+"PAT-ibd-colitis-appendix | IBD, colitis and appendiceal pathology",
+"PAT-infarction | Infarction and gangrene",
+"PAT-inflammatory-dermatoses | Inflammatory and blistering dermatoses",
+"PAT-ibc | Inflammatory breast cancer",
+"PAT-ild | Interstitial lung disease",
+"PAT-ilc | Invasive lobular carcinoma (ILC)",
+"PAT-large-vasculitis | Large vessel vasculitis (GCA, Takayasu)",
+"PAT-lobar-pneumonia | Lobar pneumonia",
+"PAT-lung-carcinoma | Lung carcinoma (types)",
+"PAT-lymphoma-translocations | Lymphoma translocations",
+"PAT-mantle | Mantle cell lymphoma",
+"PAT-marginal-zone | Marginal zone lymphoma (MALT, splenic)",
+"PAT-medium-vasculitis | Medium vessel vasculitis (PAN, Kawasaki)",
+"PAT-medulloblastoma | Medulloblastoma",
+"PAT-megaloblastic | Megaloblastic anaemia (B12)",
+"PAT-meningioma | Meningioma",
+"PAT-metastasis | Metastasis (routes and sites)",
+"PAT-microcytic | Microcytic anaemia (IDA, sideroblastic)",
+"PAT-mgus | Monoclonal gammopathy (MGUS)",
+"PAT-myeloma | Multiple myeloma",
+"PAT-mds | Myelodysplastic syndrome (MDS)",
+"PAT-myelofibrosis | Myeloproliferative neoplasms",
+"PAT-mi | Myocardial infarction (MI)",
+"PAT-necrosis | Necrosis (types and patterns)",
+"PAT-neuroblastoma | Neuroblastoma",
+"PAT-neurocutaneous | Neurocutaneous syndromes",
+"PAT-bcc | Non-melanoma skin cancers",
+"PAT-copd | Obstructive lung disease (COPD, asthma)",
+"PAT-odontogenic-oral-pathology | Odontogenic and oral mucosal pathology",
+"PAT-oedema | Oedema (transudate vs exudate)",
+"PAT-oesophageal | Oesophageal carcinoma and Barrett",
+"PAT-oligodendroglioma | Oligodendroglioma",
+"PAT-oncogenic-viruses | Oncogenic viruses (HPV, EBV)",
+"PAT-osteomyelitis | Osteomyelitis",
+"PAT-ovarian | Ovarian tumours",
+"PAT-paediatric-pulmonary-vascular | Paediatric lung and pulmonary vascular",
+"PAT-pdac | Pancreatic adenocarcinoma",
+"PAT-pancreatic-neoplasms | Pancreatic cystic and endocrine tumours",
+"PAT-pancreatitis | Pancreatitis (acute, autoimmune)",
+"PAT-ptc | Papillary thyroid carcinoma (PTC)",
+"PAT-paraneoplastic | Paraneoplastic syndromes",
+"PAT-parathyroid-pathology | Parathyroid pathology",
+"PAT-pnh | Paroxysmal nocturnal haemoglobinuria",
+"PAT-pericarditis | Pericarditis and Dressler syndrome",
+"PAT-cgd | Phagocytic disorders (LAD, CGD)",
+"PAT-pigments | Pigments (hemosiderin, melanin)",
+"PAT-pilocytic | Pilocytic astrocytoma",
+"PAT-pituitary | Pituitary disorders",
+"PAT-placental-gtd | Placental pathology and GTD",
+"PAT-pneumoconiosis | Pneumoconioses",
+"PAT-antibody-deficiency | Primary antibody deficiencies",
+"PAT-hyperaldosteronism | Primary hyperaldosteronism",
+"PAT-prostate-ca | Prostate: BPH and adenocarcinoma",
+"PAT-chronic-pyelo | Pyelonephritis and renal stones",
+"PAT-regulated-cell-death | Pyroptosis, necroptosis, ferroptosis",
+"PAT-reactive-lymphadenopathy | Reactive lymphadenopathy and spleen",
+"PAT-rcc | Renal tumours (RCC, Wilms)",
+"PAT-rhabdomyosarcoma | Rhabdomyosarcoma",
+"PAT-rheumatic | Rheumatic heart disease",
+"PAT-scid | SCID and DiGeorge syndrome",
+"PAT-schwannoma | Schwannoma",
+"PAT-shock | Shock and septic shock",
+"PAT-sickle | Sickle cell disease and Hb variants",
+"PAT-soft-tissue | Soft tissue sarcomas",
+"PAT-t-nk-lymphoma | T-cell and NK/T-cell lymphomas",
+"PAT-trali | TRALI (transfusion lung injury)",
+"PAT-germ-cell | Testicular tumours",
+"PAT-male-genital-uropathology | Testicular, penile and bladder lesions",
+"PAT-thalassaemia | Thalassaemia",
+"PAT-tao | Thromboangiitis obliterans (Buerger)",
+"PAT-itp | Thrombocytopenia (ITP, HIT)",
+"PAT-thrombophilia | Thrombophilia and anticoagulants",
+"PAT-thrombosis | Thrombosis and pulmonary embolism",
+"PAT-tma | Thrombotic microangiopathy (TTP, HUS)",
+"PAT-thymoma | Thymoma",
+"PAT-thyroid-carcinoma-types | Thyroid carcinoma (types)",
+"PAT-thyroiditis | Thyroiditis and Graves disease",
+"PAT-transfusion-reactions | Transfusion reactions",
+"PAT-transplant | Transplant rejection",
+"PAT-tubulointerstitial-renal | Tubulointerstitial and vascular renal",
+"PAT-tumour-markers | Tumour markers, IHC and PD-L1",
+"PAT-tumour-suppressors | Tumour suppressor genes (TP53, Rb)",
+"PAT-typhoid | Typhoid ileal perforation",
+"PAT-urothelial | Urothelial carcinoma (bladder)",
+"PAT-female-genital-pathology | Uterine, cervical and vulvar pathology",
+"PAT-vascular-tumours | Vascular tumours (angiosarcoma, Kaposi)",
+"PAT-wallerian | Wallerian degeneration",
+"PAT-warthin | Warthin tumour",
+"PAT-was | Wiskott-Aldrich and hyper-IgE",
+"PAT-wound-healing | Wound healing and keloid",
+"PAT-vwd | von Willebrand disease (vWD)"
+]
+}

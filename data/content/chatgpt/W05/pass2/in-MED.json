@@ -1,0 +1,3330 @@
+{
+"subject": "Medicine",
+"code": "MED",
+"proposed": [
+{
+"concept": "STEMI ECG Localization & Reperfusion",
+"count": 5,
+"aliases": [
+"stemi",
+"primary pci",
+"thrombolysis"
+],
+"sampleTopics": [
+"STEMI ECG Localization & Reperfusion",
+"STEMI ECG Localization & Reperfusion",
+"STEMI ECG Localization & Reperfusion"
+]
+},
+{
+"concept": "STEMI Mechanical & Arrhythmic Sequelae",
+"count": 5,
+"aliases": [
+"stemi complications",
+"free wall rupture",
+"vsd"
+],
+"sampleTopics": [
+"STEMI Mechanical & Arrhythmic Sequelae",
+"STEMI Mechanical & Arrhythmic Sequelae",
+"STEMI Mechanical & Arrhythmic Sequelae"
+]
+},
+{
+"concept": "NSTEMI Risk Stratification & Therapy",
+"count": 5,
+"aliases": [
+"nstemi",
+"acs",
+"timi score"
+],
+"sampleTopics": [
+"NSTEMI Risk Stratification & Therapy",
+"NSTEMI Risk Stratification & Therapy",
+"NSTEMI Risk Stratification & Therapy"
+]
+},
+{
+"concept": "ACS Antiplatelet & Anticoagulant Rx",
+"count": 5,
+"aliases": [
+"dapt",
+"p2y12 inhibitor",
+"acs anticoagulation"
+],
+"sampleTopics": [
+"ACS Antiplatelet & Anticoagulant Rx",
+"ACS Antiplatelet & Anticoagulant Rx",
+"ACS Antiplatelet & Anticoagulant Rx"
+]
+},
+{
+"concept": "Right Ventricular & Posterior Wall MI",
+"count": 5,
+"aliases": [
+"rv mi",
+"posterior mi",
+"inferior stemi"
+],
+"sampleTopics": [
+"Right Ventricular & Posterior Wall MI",
+"Right Ventricular & Posterior Wall MI",
+"Right Ventricular & Posterior Wall MI"
+]
+},
+{
+"concept": "HFrEF Guideline-Directed Therapy",
+"count": 5,
+"aliases": [
+"hfref",
+"gdmt",
+"arni"
+],
+"sampleTopics": [
+"HFrEF Guideline-Directed Therapy",
+"HFrEF Guideline-Directed Therapy",
+"HFrEF Guideline-Directed Therapy"
+]
+},
+{
+"concept": "HFpEF Diagnosis & Evidence-Based Rx",
+"count": 5,
+"aliases": [
+"hfpef",
+"diastolic hf",
+"sglt2i"
+],
+"sampleTopics": [
+"HFpEF Diagnosis & Evidence-Based Rx",
+"HFpEF Diagnosis & Evidence-Based Rx",
+"HFpEF Diagnosis & Evidence-Based Rx"
+]
+},
+{
+"concept": "Acute Decompensated HF & Shock",
+"count": 5,
+"aliases": [
+"adhf",
+"cardiogenic shock",
+"pulmonary edema"
+],
+"sampleTopics": [
+"Acute Decompensated HF & Shock",
+"Acute Decompensated HF & Shock",
+"Acute Decompensated HF & Shock"
+]
+},
+{
+"concept": "Device Therapy & ICD in Heart Failure",
+"count": 5,
+"aliases": [
+"crt",
+"icd",
+"advanced hf"
+],
+"sampleTopics": [
+"Device Therapy & ICD in Heart Failure",
+"Device Therapy & ICD in Heart Failure",
+"Device Therapy & ICD in Heart Failure"
+]
+},
+{
+"concept": "Aortic Stenosis Severity & TAVR",
+"count": 5,
+"aliases": [
+"aortic stenosis",
+"tavr",
+"savr"
+],
+"sampleTopics": [
+"Aortic Stenosis Severity & TAVR",
+"Aortic Stenosis Severity & TAVR",
+"Aortic Stenosis Severity & TAVR"
+]
+},
+{
+"concept": "Aortic Regurgitation Signs & Surgery",
+"count": 5,
+"aliases": [
+"aortic regurgitation",
+"austin flint",
+"wide pulse pressure"
+],
+"sampleTopics": [
+"Aortic Regurgitation Signs & Surgery",
+"Aortic Regurgitation Signs & Surgery",
+"Aortic Regurgitation Signs & Surgery"
+]
+},
+{
+"concept": "Mitral Stenosis Hemodynamics & BMV",
+"count": 5,
+"aliases": [
+"mitral stenosis",
+"bmv",
+"rheumatic heart disease"
+],
+"sampleTopics": [
+"Mitral Stenosis Hemodynamics & BMV",
+"Mitral Stenosis Hemodynamics & BMV",
+"Mitral Stenosis Hemodynamics & BMV"
+]
+},
+{
+"concept": "Mitral Regurgitation Acute vs Chronic",
+"count": 5,
+"aliases": [
+"mitral regurgitation",
+"mvp",
+"holosystolic murmur"
+],
+"sampleTopics": [
+"Mitral Regurgitation Acute vs Chronic",
+"Mitral Regurgitation Acute vs Chronic",
+"Mitral Regurgitation Acute vs Chronic"
+]
+},
+{
+"concept": "Prosthetic Valve Anticoagulation",
+"count": 5,
+"aliases": [
+"prosthetic valve",
+"mechanical valve",
+"warfarin"
+],
+"sampleTopics": [
+"Prosthetic Valve Anticoagulation",
+"Prosthetic Valve Anticoagulation",
+"Prosthetic Valve Anticoagulation"
+]
+},
+{
+"concept": "Infective Endocarditis Duke Criteria",
+"count": 5,
+"aliases": [
+"infective endocarditis",
+"duke criteria",
+"vegetations"
+],
+"sampleTopics": [
+"Infective Endocarditis Duke Criteria",
+"Infective Endocarditis Duke Criteria",
+"Infective Endocarditis Duke Criteria"
+]
+},
+{
+"concept": "Endocarditis Antimicrobial & Surgical Rx",
+"count": 5,
+"aliases": [
+"endocarditis antibiotics",
+"pve",
+"ie surgery"
+],
+"sampleTopics": [
+"Endocarditis Antimicrobial & Surgical Rx",
+"Endocarditis Antimicrobial & Surgical Rx",
+"Endocarditis Antimicrobial & Surgical Rx"
+]
+},
+{
+"concept": "IE Prophylaxis & Culture-Negative IE",
+"count": 5,
+"aliases": [
+"ie prophylaxis",
+"hacek",
+"marantic endocarditis"
+],
+"sampleTopics": [
+"IE Prophylaxis & Culture-Negative IE",
+"IE Prophylaxis & Culture-Negative IE",
+"IE Prophylaxis & Culture-Negative IE"
+]
+},
+{
+"concept": "Acute Pericarditis ECG & Therapy",
+"count": 5,
+"aliases": [
+"acute pericarditis",
+"colchicine",
+"pr depression"
+],
+"sampleTopics": [
+"Acute Pericarditis ECG & Therapy",
+"Acute Pericarditis ECG & Therapy",
+"Acute Pericarditis ECG & Therapy"
+]
+},
+{
+"concept": "Cardiac Tamponade & Pericardiocentesis",
+"count": 5,
+"aliases": [
+"cardiac tamponade",
+"pulsus paradoxus",
+"beck triad"
+],
+"sampleTopics": [
+"Cardiac Tamponade & Pericardiocentesis",
+"Cardiac Tamponade & Pericardiocentesis",
+"Cardiac Tamponade & Pericardiocentesis"
+]
+},
+{
+"concept": "Constrictive Pericarditis Diagnosis",
+"count": 5,
+"aliases": [
+"constrictive pericarditis",
+"kussmaul sign",
+"pericardial knock"
+],
+"sampleTopics": [
+"Constrictive Pericarditis Diagnosis",
+"Constrictive Pericarditis Diagnosis",
+"Constrictive Pericarditis Diagnosis"
+]
+},
+{
+"concept": "Atrial Fibrillation Rate & Rhythm Rx",
+"count": 5,
+"aliases": [
+"atrial fibrillation",
+"afib",
+"cardioversion"
+],
+"sampleTopics": [
+"Atrial Fibrillation Rate & Rhythm Rx",
+"Atrial Fibrillation Rate & Rhythm Rx",
+"Atrial Fibrillation Rate & Rhythm Rx"
+]
+},
+{
+"concept": "AF Anticoagulation & CHA2DS2-VASc",
+"count": 5,
+"aliases": [
+"cha2ds2-vasc",
+"doac",
+"af stroke"
+],
+"sampleTopics": [
+"AF Anticoagulation & CHA2DS2-VASc",
+"AF Anticoagulation & CHA2DS2-VASc",
+"AF Anticoagulation & CHA2DS2-VASc"
+]
+},
+{
+"concept": "SVT Mechanisms & Acute Termination",
+"count": 5,
+"aliases": [
+"svt",
+"avnrt",
+"adenosine"
+],
+"sampleTopics": [
+"SVT Mechanisms & Acute Termination",
+"SVT Mechanisms & Acute Termination",
+"SVT Mechanisms & Acute Termination"
+]
+},
+{
+"concept": "Wolff-Parkinson-White & Preexcitation",
+"count": 5,
+"aliases": [
+"wpw",
+"delta wave",
+"avrt"
+],
+"sampleTopics": [
+"Wolff-Parkinson-White & Preexcitation",
+"Wolff-Parkinson-White & Preexcitation",
+"Wolff-Parkinson-White & Preexcitation"
+]
+},
+{
+"concept": "Ventricular Tachycardia & Storm Rx",
+"count": 5,
+"aliases": [
+"ventricular tachycardia",
+"vt",
+"amiodarone"
+],
+"sampleTopics": [
+"Ventricular Tachycardia & Storm Rx",
+"Ventricular Tachycardia & Storm Rx",
+"Ventricular Tachycardia & Storm Rx"
+]
+},
+{
+"concept": "Long QT Syndrome & Torsades de Pointes",
+"count": 5,
+"aliases": [
+"long qt",
+"torsades",
+"magnesium sulfate"
+],
+"sampleTopics": [
+"Long QT Syndrome & Torsades de Pointes",
+"Long QT Syndrome & Torsades de Pointes",
+"Long QT Syndrome & Torsades de Pointes"
+]
+},
+{
+"concept": "Brugada Syndrome ECG & Risk Stratify",
+"count": 5,
+"aliases": [
+"brugada syndrome",
+"scn5a",
+"coved st"
+],
+"sampleTopics": [
+"Brugada Syndrome ECG & Risk Stratify",
+"Brugada Syndrome ECG & Risk Stratify",
+"Brugada Syndrome ECG & Risk Stratify"
+]
+},
+{
+"concept": "Atrioventricular Blocks & Pacing",
+"count": 5,
+"aliases": [
+"av block",
+"mobitz",
+"complete heart block"
+],
+"sampleTopics": [
+"Atrioventricular Blocks & Pacing",
+"Atrioventricular Blocks & Pacing",
+"Atrioventricular Blocks & Pacing"
+]
+},
+{
+"concept": "Hypertensive Emergency Targets & Drugs",
+"count": 5,
+"aliases": [
+"hypertensive crisis",
+"labetalol",
+"nicardipine"
+],
+"sampleTopics": [
+"Hypertensive Emergency Targets & Drugs",
+"Hypertensive Emergency Targets & Drugs",
+"Hypertensive Emergency Targets & Drugs"
+]
+},
+{
+"concept": "Secondary & Resistant Hypertension",
+"count": 5,
+"aliases": [
+"secondary htn",
+"renal artery stenosis",
+"aldosteronism"
+],
+"sampleTopics": [
+"Secondary & Resistant Hypertension",
+"Secondary & Resistant Hypertension",
+"Secondary & Resistant Hypertension"
+]
+},
+{
+"concept": "Hypertrophic Cardiomyopathy & SCD Risk",
+"count": 5,
+"aliases": [
+"hcm",
+"hocm",
+"septal hypertrophy"
+],
+"sampleTopics": [
+"Hypertrophic Cardiomyopathy & SCD Risk",
+"Hypertrophic Cardiomyopathy & SCD Risk",
+"Hypertrophic Cardiomyopathy & SCD Risk"
+]
+},
+{
+"concept": "Dilated & Takotsubo Cardiomyopathy",
+"count": 5,
+"aliases": [
+"dcm",
+"takotsubo",
+"stress cardiomyopathy"
+],
+"sampleTopics": [
+"Dilated & Takotsubo Cardiomyopathy",
+"Dilated & Takotsubo Cardiomyopathy",
+"Dilated & Takotsubo Cardiomyopathy"
+]
+},
+{
+"concept": "Restrictive Cardiomyopathy Etiologies",
+"count": 5,
+"aliases": [
+"rcm",
+"cardiac amyloidosis",
+"hemochromatosis"
+],
+"sampleTopics": [
+"Restrictive Cardiomyopathy Etiologies",
+"Restrictive Cardiomyopathy Etiologies",
+"Restrictive Cardiomyopathy Etiologies"
+]
+},
+{
+"concept": "Asthma Stepwise Controller Therapy",
+"count": 5,
+"aliases": [
+"asthma",
+"ics-formoterol",
+"mart"
+],
+"sampleTopics": [
+"Asthma Stepwise Controller Therapy",
+"Asthma Stepwise Controller Therapy",
+"Asthma Stepwise Controller Therapy"
+]
+},
+{
+"concept": "Acute Severe Asthma & Status Asthmaticus",
+"count": 5,
+"aliases": [
+"status asthmaticus",
+"acute asthma",
+"magnesium"
+],
+"sampleTopics": [
+"Acute Severe Asthma & Status Asthmaticus",
+"Acute Severe Asthma & Status Asthmaticus",
+"Acute Severe Asthma & Status Asthmaticus"
+]
+},
+{
+"concept": "COPD GOLD Classification & Maintenance",
+"count": 5,
+"aliases": [
+"copd",
+"gold",
+"lama-laba"
+],
+"sampleTopics": [
+"COPD GOLD Classification & Maintenance",
+"COPD GOLD Classification & Maintenance",
+"COPD GOLD Classification & Maintenance"
+]
+},
+{
+"concept": "COPD Acute Exacerbation & NIV",
+"count": 5,
+"aliases": [
+"copd exacerbation",
+"niv",
+"bipap"
+],
+"sampleTopics": [
+"COPD Acute Exacerbation & NIV",
+"COPD Acute Exacerbation & NIV",
+"COPD Acute Exacerbation & NIV"
+]
+},
+{
+"concept": "CAP Severity Scores & Empiric Therapy",
+"count": 5,
+"aliases": [
+"cap",
+"curb-65",
+"pneumonia"
+],
+"sampleTopics": [
+"CAP Severity Scores & Empiric Therapy",
+"CAP Severity Scores & Empiric Therapy",
+"CAP Severity Scores & Empiric Therapy"
+]
+},
+{
+"concept": "Atypical & Severe CAP Pathogens",
+"count": 5,
+"aliases": [
+"legionella",
+"mycoplasma",
+"severe cap"
+],
+"sampleTopics": [
+"Atypical & Severe CAP Pathogens",
+"Atypical & Severe CAP Pathogens",
+"Atypical & Severe CAP Pathogens"
+]
+},
+{
+"concept": "HAP, VAP & Aspiration Pneumonia",
+"count": 5,
+"aliases": [
+"hap",
+"vap",
+"aspiration pneumonia"
+],
+"sampleTopics": [
+"HAP, VAP & Aspiration Pneumonia",
+"HAP, VAP & Aspiration Pneumonia",
+"HAP, VAP & Aspiration Pneumonia"
+]
+},
+{
+"concept": "Pleural Effusion & Light's Criteria",
+"count": 5,
+"aliases": [
+"pleural effusion",
+"light criteria",
+"transudate"
+],
+"sampleTopics": [
+"Pleural Effusion & Light's Criteria",
+"Pleural Effusion & Light's Criteria",
+"Pleural Effusion & Light's Criteria"
+]
+},
+{
+"concept": "Parapneumonic Effusion & Empyema",
+"count": 5,
+"aliases": [
+"empyema",
+"parapneumonic",
+"chest tube"
+],
+"sampleTopics": [
+"Parapneumonic Effusion & Empyema",
+"Parapneumonic Effusion & Empyema",
+"Parapneumonic Effusion & Empyema"
+]
+},
+{
+"concept": "Pneumothorax Spontaneous & Tension",
+"count": 5,
+"aliases": [
+"pneumothorax",
+"tension pneumothorax",
+"pleural air"
+],
+"sampleTopics": [
+"Pneumothorax Spontaneous & Tension",
+"Pneumothorax Spontaneous & Tension",
+"Pneumothorax Spontaneous & Tension"
+]
+},
+{
+"concept": "Pulmonary Embolism Wells & PERC",
+"count": 5,
+"aliases": [
+"pulmonary embolism",
+"wells score",
+"perc rule"
+],
+"sampleTopics": [
+"Pulmonary Embolism Wells & PERC",
+"Pulmonary Embolism Wells & PERC",
+"Pulmonary Embolism Wells & PERC"
+]
+},
+{
+"concept": "Pulmonary Embolism Anticoagulation",
+"count": 5,
+"aliases": [
+"pe treatment",
+"massive pe",
+"thrombolysis"
+],
+"sampleTopics": [
+"Pulmonary Embolism Anticoagulation",
+"Pulmonary Embolism Anticoagulation",
+"Pulmonary Embolism Anticoagulation"
+]
+},
+{
+"concept": "ARDS Berlin Criteria & Pathophysiology",
+"count": 5,
+"aliases": [
+"ards",
+"berlin criteria",
+"diffuse alveolar"
+],
+"sampleTopics": [
+"ARDS Berlin Criteria & Pathophysiology",
+"ARDS Berlin Criteria & Pathophysiology",
+"ARDS Berlin Criteria & Pathophysiology"
+]
+},
+{
+"concept": "ARDS Lung-Protective Ventilation",
+"count": 5,
+"aliases": [
+"ardsnet",
+"low tidal volume",
+"prone positioning"
+],
+"sampleTopics": [
+"ARDS Lung-Protective Ventilation",
+"ARDS Lung-Protective Ventilation",
+"ARDS Lung-Protective Ventilation"
+]
+},
+{
+"concept": "Idiopathic Pulmonary Fibrosis & UIP",
+"count": 5,
+"aliases": [
+"ipf",
+"uip",
+"antifibrotics"
+],
+"sampleTopics": [
+"Idiopathic Pulmonary Fibrosis & UIP",
+"Idiopathic Pulmonary Fibrosis & UIP",
+"Idiopathic Pulmonary Fibrosis & UIP"
+]
+},
+{
+"concept": "Occupational & Drug-Induced ILD",
+"count": 5,
+"aliases": [
+"ild",
+"silicosis",
+"amiodarone lung"
+],
+"sampleTopics": [
+"Occupational & Drug-Induced ILD",
+"Occupational & Drug-Induced ILD",
+"Occupational & Drug-Induced ILD"
+]
+},
+{
+"concept": "Sarcoidosis Staging & Extrapulmonary",
+"count": 5,
+"aliases": [
+"sarcoidosis",
+"lofgren syndrome",
+"noncaseating"
+],
+"sampleTopics": [
+"Sarcoidosis Staging & Extrapulmonary",
+"Sarcoidosis Staging & Extrapulmonary",
+"Sarcoidosis Staging & Extrapulmonary"
+]
+},
+{
+"concept": "Pulmonary Hypertension WHO Groups",
+"count": 5,
+"aliases": [
+"pulmonary hypertension",
+"who groups",
+"mpap"
+],
+"sampleTopics": [
+"Pulmonary Hypertension WHO Groups",
+"Pulmonary Hypertension WHO Groups",
+"Pulmonary Hypertension WHO Groups"
+]
+},
+{
+"concept": "Group 1 PAH Vasoreactivity & Drugs",
+"count": 5,
+"aliases": [
+"pah",
+"epoprostenol",
+"bosentan"
+],
+"sampleTopics": [
+"Group 1 PAH Vasoreactivity & Drugs",
+"Group 1 PAH Vasoreactivity & Drugs",
+"Group 1 PAH Vasoreactivity & Drugs"
+]
+},
+{
+"concept": "Sepsis-3 SOFA & Initial Resuscitation",
+"count": 5,
+"aliases": [
+"sepsis",
+"sofa score",
+"surviving sepsis"
+],
+"sampleTopics": [
+"Sepsis-3 SOFA & Initial Resuscitation",
+"Sepsis-3 SOFA & Initial Resuscitation",
+"Sepsis-3 SOFA & Initial Resuscitation"
+]
+},
+{
+"concept": "Septic Shock Vasopressors & Steroids",
+"count": 5,
+"aliases": [
+"septic shock",
+"norepinephrine",
+"vasopressin"
+],
+"sampleTopics": [
+"Septic Shock Vasopressors & Steroids",
+"Septic Shock Vasopressors & Steroids",
+"Septic Shock Vasopressors & Steroids"
+]
+},
+{
+"concept": "High Anion Gap Metabolic Acidosis",
+"count": 5,
+"aliases": [
+"hagma",
+"anion gap",
+"lactic acidosis"
+],
+"sampleTopics": [
+"High Anion Gap Metabolic Acidosis",
+"High Anion Gap Metabolic Acidosis",
+"High Anion Gap Metabolic Acidosis"
+]
+},
+{
+"concept": "Normal Anion Gap Metabolic Acidosis",
+"count": 5,
+"aliases": [
+"nagma",
+"hyperchloremic",
+"urine anion gap"
+],
+"sampleTopics": [
+"Normal Anion Gap Metabolic Acidosis",
+"Normal Anion Gap Metabolic Acidosis",
+"Normal Anion Gap Metabolic Acidosis"
+]
+},
+{
+"concept": "Delta-Delta Ratio & Mixed Acid-Base",
+"count": 5,
+"aliases": [
+"delta ratio",
+"mixed acid base",
+"winters formula"
+],
+"sampleTopics": [
+"Delta-Delta Ratio & Mixed Acid-Base",
+"Delta-Delta Ratio & Mixed Acid-Base",
+"Delta-Delta Ratio & Mixed Acid-Base"
+]
+},
+{
+"concept": "Metabolic Alkalosis Chloride Response",
+"count": 5,
+"aliases": [
+"metabolic alkalosis",
+"urine chloride",
+"contraction"
+],
+"sampleTopics": [
+"Metabolic Alkalosis Chloride Response",
+"Metabolic Alkalosis Chloride Response",
+"Metabolic Alkalosis Chloride Response"
+]
+},
+{
+"concept": "Respiratory Acidosis & Alkalosis ABG",
+"count": 5,
+"aliases": [
+"respiratory acidosis",
+"respiratory alkalosis",
+"a-a gradient"
+],
+"sampleTopics": [
+"Respiratory Acidosis & Alkalosis ABG",
+"Respiratory Acidosis & Alkalosis ABG",
+"Respiratory Acidosis & Alkalosis ABG"
+]
+},
+{
+"concept": "TRALI vs TACO & Shock Differentiation",
+"count": 5,
+"aliases": [
+"trali",
+"taco",
+"shock hemodynamics"
+],
+"sampleTopics": [
+"TRALI vs TACO & Shock Differentiation",
+"TRALI vs TACO & Shock Differentiation",
+"TRALI vs TACO & Shock Differentiation"
+]
+},
+{
+"concept": "AKI KDIGO Staging & Prerenal Indices",
+"count": 5,
+"aliases": [
+"aki",
+"kdigo",
+"fena"
+],
+"sampleTopics": [
+"AKI KDIGO Staging & Prerenal Indices",
+"AKI KDIGO Staging & Prerenal Indices",
+"AKI KDIGO Staging & Prerenal Indices"
+]
+},
+{
+"concept": "Acute Tubular Necrosis & Rhabdomyolysis",
+"count": 5,
+"aliases": [
+"atn",
+"rhabdomyolysis",
+"muddy brown casts"
+],
+"sampleTopics": [
+"Acute Tubular Necrosis & Rhabdomyolysis",
+"Acute Tubular Necrosis & Rhabdomyolysis",
+"Acute Tubular Necrosis & Rhabdomyolysis"
+]
+},
+{
+"concept": "Acute Interstitial Nephritis & Dialysis",
+"count": 5,
+"aliases": [
+"ain",
+"aeiuo",
+"urgent dialysis"
+],
+"sampleTopics": [
+"Acute Interstitial Nephritis & Dialysis",
+"Acute Interstitial Nephritis & Dialysis",
+"Acute Interstitial Nephritis & Dialysis"
+]
+},
+{
+"concept": "CKD Staging, Progression & SGLT2i",
+"count": 5,
+"aliases": [
+"ckd",
+"egfr",
+"albuminuria"
+],
+"sampleTopics": [
+"CKD Staging, Progression & SGLT2i",
+"CKD Staging, Progression & SGLT2i",
+"CKD Staging, Progression & SGLT2i"
+]
+},
+{
+"concept": "CKD Anemia & Mineral Bone Disorder",
+"count": 5,
+"aliases": [
+"ckd-mbd",
+"renal anemia",
+"secondary hpt"
+],
+"sampleTopics": [
+"CKD Anemia & Mineral Bone Disorder",
+"CKD Anemia & Mineral Bone Disorder",
+"CKD Anemia & Mineral Bone Disorder"
+]
+},
+{
+"concept": "Nephrotic Syndrome Clinical Workup",
+"count": 5,
+"aliases": [
+"nephrotic syndrome",
+"mcd",
+"fsgs"
+],
+"sampleTopics": [
+"Nephrotic Syndrome Clinical Workup",
+"Nephrotic Syndrome Clinical Workup",
+"Nephrotic Syndrome Clinical Workup"
+]
+},
+{
+"concept": "Membranous Nephropathy & Diabetic DKD",
+"count": 5,
+"aliases": [
+"membranous",
+"pla2r",
+"diabetic kidney"
+],
+"sampleTopics": [
+"Membranous Nephropathy & Diabetic DKD",
+"Membranous Nephropathy & Diabetic DKD",
+"Membranous Nephropathy & Diabetic DKD"
+]
+},
+{
+"concept": "Nephritic Syndrome & Post-Strep GN",
+"count": 5,
+"aliases": [
+"glomerulonephritis",
+"psgn",
+"iga nephropathy"
+],
+"sampleTopics": [
+"Nephritic Syndrome & Post-Strep GN",
+"Nephritic Syndrome & Post-Strep GN",
+"Nephritic Syndrome & Post-Strep GN"
+]
+},
+{
+"concept": "Rapidly Progressive GN & Complement",
+"count": 5,
+"aliases": [
+"rpgn",
+"goodpasture",
+"low complement"
+],
+"sampleTopics": [
+"Rapidly Progressive GN & Complement",
+"Rapidly Progressive GN & Complement",
+"Rapidly Progressive GN & Complement"
+]
+},
+{
+"concept": "Renal Tubular Acidosis Types 1, 2 & 4",
+"count": 5,
+"aliases": [
+"rta",
+"distal rta",
+"proximal rta"
+],
+"sampleTopics": [
+"Renal Tubular Acidosis Types 1, 2 & 4",
+"Renal Tubular Acidosis Types 1, 2 & 4",
+"Renal Tubular Acidosis Types 1, 2 & 4"
+]
+},
+{
+"concept": "Hyponatremia Workup & SIADH Criteria",
+"count": 5,
+"aliases": [
+"hyponatremia",
+"siadh",
+"serum osmolality"
+],
+"sampleTopics": [
+"Hyponatremia Workup & SIADH Criteria",
+"Hyponatremia Workup & SIADH Criteria",
+"Hyponatremia Workup & SIADH Criteria"
+]
+},
+{
+"concept": "Hyponatremia Correction & ODS Limits",
+"count": 5,
+"aliases": [
+"ods",
+"hypertonic saline",
+"sodium correction"
+],
+"sampleTopics": [
+"Hyponatremia Correction & ODS Limits",
+"Hyponatremia Correction & ODS Limits",
+"Hyponatremia Correction & ODS Limits"
+]
+},
+{
+"concept": "Hypernatremia Free Water Deficit & DI",
+"count": 5,
+"aliases": [
+"hypernatremia",
+"water deficit",
+"diabetes insipidus"
+],
+"sampleTopics": [
+"Hypernatremia Free Water Deficit & DI",
+"Hypernatremia Free Water Deficit & DI",
+"Hypernatremia Free Water Deficit & DI"
+]
+},
+{
+"concept": "Hyperkalemia ECG Progression & Causes",
+"count": 5,
+"aliases": [
+"hyperkalemia",
+"peaked t waves",
+"pseudohyperkalemia"
+],
+"sampleTopics": [
+"Hyperkalemia ECG Progression & Causes",
+"Hyperkalemia ECG Progression & Causes",
+"Hyperkalemia ECG Progression & Causes"
+]
+},
+{
+"concept": "Hyperkalemia Emergency Stabilization",
+"count": 5,
+"aliases": [
+"calcium gluconate",
+"insulin dextrose",
+"potassium binder"
+],
+"sampleTopics": [
+"Hyperkalemia Emergency Stabilization",
+"Hyperkalemia Emergency Stabilization",
+"Hyperkalemia Emergency Stabilization"
+]
+},
+{
+"concept": "Hypokalemia ECG, Causes & Repletion",
+"count": 5,
+"aliases": [
+"hypokalemia",
+"u waves",
+"hypomagnesemia"
+],
+"sampleTopics": [
+"Hypokalemia ECG, Causes & Repletion",
+"Hypokalemia ECG, Causes & Repletion",
+"Hypokalemia ECG, Causes & Repletion"
+]
+},
+{
+"concept": "Calcium & Uric Acid Nephrolithiasis",
+"count": 5,
+"aliases": [
+"nephrolithiasis",
+"calcium oxalate",
+"uric acid stone"
+],
+"sampleTopics": [
+"Calcium & Uric Acid Nephrolithiasis",
+"Calcium & Uric Acid Nephrolithiasis",
+"Calcium & Uric Acid Nephrolithiasis"
+]
+},
+{
+"concept": "Struvite & Cystine Stones Management",
+"count": 5,
+"aliases": [
+"struvite",
+"staghorn",
+"cystinuria"
+],
+"sampleTopics": [
+"Struvite & Cystine Stones Management",
+"Struvite & Cystine Stones Management",
+"Struvite & Cystine Stones Management"
+]
+},
+{
+"concept": "Hepatorenal Syndrome Diagnosis & Rx",
+"count": 5,
+"aliases": [
+"hepatorenal syndrome",
+"terlipressin",
+"albumin"
+],
+"sampleTopics": [
+"Hepatorenal Syndrome Diagnosis & Rx",
+"Hepatorenal Syndrome Diagnosis & Rx",
+"Hepatorenal Syndrome Diagnosis & Rx"
+]
+},
+{
+"concept": "Contrast Nephropathy & Myeloma Kidney",
+"count": 5,
+"aliases": [
+"contrast aki",
+"myeloma kidney",
+"cast nephropathy"
+],
+"sampleTopics": [
+"Contrast Nephropathy & Myeloma Kidney",
+"Contrast Nephropathy & Myeloma Kidney",
+"Contrast Nephropathy & Myeloma Kidney"
+]
+},
+{
+"concept": "Upper GI Bleed Resuscitation & Forrest",
+"count": 5,
+"aliases": [
+"ugib",
+"forrest class",
+"upper gi bleed"
+],
+"sampleTopics": [
+"Upper GI Bleed Resuscitation & Forrest",
+"Upper GI Bleed Resuscitation & Forrest",
+"Upper GI Bleed Resuscitation & Forrest"
+]
+},
+{
+"concept": "Lower GI Bleed & Mesenteric Ischemia",
+"count": 5,
+"aliases": [
+"lgib",
+"diverticular bleed",
+"mesenteric ischemia"
+],
+"sampleTopics": [
+"Lower GI Bleed & Mesenteric Ischemia",
+"Lower GI Bleed & Mesenteric Ischemia",
+"Lower GI Bleed & Mesenteric Ischemia"
+]
+},
+{
+"concept": "Peptic Ulcer Disease & H. pylori Rx",
+"count": 5,
+"aliases": [
+"pud",
+"h pylori",
+"quadruple therapy"
+],
+"sampleTopics": [
+"Peptic Ulcer Disease & H. pylori Rx",
+"Peptic Ulcer Disease & H. pylori Rx",
+"Peptic Ulcer Disease & H. pylori Rx"
+]
+},
+{
+"concept": "Zollinger-Ellison & GI Malabsorption",
+"count": 5,
+"aliases": [
+"zes",
+"gastrinoma",
+"whipple disease"
+],
+"sampleTopics": [
+"Zollinger-Ellison & GI Malabsorption",
+"Zollinger-Ellison & GI Malabsorption",
+"Zollinger-Ellison & GI Malabsorption"
+]
+},
+{
+"concept": "Celiac Disease Serology & Histology",
+"count": 5,
+"aliases": [
+"celiac disease",
+"anti-ttg",
+"dermatitis herpetiformis"
+],
+"sampleTopics": [
+"Celiac Disease Serology & Histology",
+"Celiac Disease Serology & Histology",
+"Celiac Disease Serology & Histology"
+]
+},
+{
+"concept": "Ulcerative Colitis Flare & Biologics",
+"count": 5,
+"aliases": [
+"ulcerative colitis",
+"toxic megacolon",
+"5-asa"
+],
+"sampleTopics": [
+"Ulcerative Colitis Flare & Biologics",
+"Ulcerative Colitis Flare & Biologics",
+"Ulcerative Colitis Flare & Biologics"
+]
+},
+{
+"concept": "Crohn Disease Phenotypes & Therapy",
+"count": 5,
+"aliases": [
+"crohn disease",
+"fistula",
+"anti-tnf"
+],
+"sampleTopics": [
+"Crohn Disease Phenotypes & Therapy",
+"Crohn Disease Phenotypes & Therapy",
+"Crohn Disease Phenotypes & Therapy"
+]
+},
+{
+"concept": "Acute Pancreatitis Atlanta & Fluids",
+"count": 5,
+"aliases": [
+"acute pancreatitis",
+"revised atlanta",
+"waterfall trial"
+],
+"sampleTopics": [
+"Acute Pancreatitis Atlanta & Fluids",
+"Acute Pancreatitis Atlanta & Fluids",
+"Acute Pancreatitis Atlanta & Fluids"
+]
+},
+{
+"concept": "Pancreatitis Complications & Chronic",
+"count": 5,
+"aliases": [
+"chronic pancreatitis",
+"walled-off necrosis",
+"steatorrhea"
+],
+"sampleTopics": [
+"Pancreatitis Complications & Chronic",
+"Pancreatitis Complications & Chronic",
+"Pancreatitis Complications & Chronic"
+]
+},
+{
+"concept": "Hepatitis B Serology Interpretation",
+"count": 5,
+"aliases": [
+"hepatitis b",
+"hbsag",
+"window period"
+],
+"sampleTopics": [
+"Hepatitis B Serology Interpretation",
+"Hepatitis B Serology Interpretation",
+"Hepatitis B Serology Interpretation"
+]
+},
+{
+"concept": "Chronic HBV Antiviral Therapy & HDV",
+"count": 5,
+"aliases": [
+"hbv treatment",
+"tenofovir",
+"hepatitis d"
+],
+"sampleTopics": [
+"Chronic HBV Antiviral Therapy & HDV",
+"Chronic HBV Antiviral Therapy & HDV",
+"Chronic HBV Antiviral Therapy & HDV"
+]
+},
+{
+"concept": "Hepatitis C Screening, DAAs & Cure",
+"count": 5,
+"aliases": [
+"hepatitis c",
+"daa",
+"svr12"
+],
+"sampleTopics": [
+"Hepatitis C Screening, DAAs & Cure",
+"Hepatitis C Screening, DAAs & Cure",
+"Hepatitis C Screening, DAAs & Cure"
+]
+},
+{
+"concept": "Ascites SAAG & Refractory Ascites",
+"count": 5,
+"aliases": [
+"ascites",
+"saag",
+"paracentesis"
+],
+"sampleTopics": [
+"Ascites SAAG & Refractory Ascites",
+"Ascites SAAG & Refractory Ascites",
+"Ascites SAAG & Refractory Ascites"
+]
+},
+{
+"concept": "Spontaneous Bacterial Peritonitis",
+"count": 5,
+"aliases": [
+"sbp",
+"ascitic pmn",
+"ceftriaxone"
+],
+"sampleTopics": [
+"Spontaneous Bacterial Peritonitis",
+"Spontaneous Bacterial Peritonitis",
+"Spontaneous Bacterial Peritonitis"
+]
+},
+{
+"concept": "Variceal Bleeding & Portal Hypertension",
+"count": 5,
+"aliases": [
+"esophageal varices",
+"octreotide",
+"carvedilol"
+],
+"sampleTopics": [
+"Variceal Bleeding & Portal Hypertension",
+"Variceal Bleeding & Portal Hypertension",
+"Variceal Bleeding & Portal Hypertension"
+]
+},
+{
+"concept": "Hepatic Encephalopathy & Lactulose",
+"count": 5,
+"aliases": [
+"hepatic encephalopathy",
+"lactulose",
+"rifaximin"
+],
+"sampleTopics": [
+"Hepatic Encephalopathy & Lactulose",
+"Hepatic Encephalopathy & Lactulose",
+"Hepatic Encephalopathy & Lactulose"
+]
+},
+{
+"concept": "Acute Liver Failure & King's College",
+"count": 5,
+"aliases": [
+"acute liver failure",
+"nac",
+"kings college"
+],
+"sampleTopics": [
+"Acute Liver Failure & King's College",
+"Acute Liver Failure & King's College",
+"Acute Liver Failure & King's College"
+]
+},
+{
+"concept": "Wilson Disease Kayser-Fleischer & Rx",
+"count": 5,
+"aliases": [
+"wilson disease",
+"ceruloplasmin",
+"trientine"
+],
+"sampleTopics": [
+"Wilson Disease Kayser-Fleischer & Rx",
+"Wilson Disease Kayser-Fleischer & Rx",
+"Wilson Disease Kayser-Fleischer & Rx"
+]
+},
+{
+"concept": "Autoimmune Hepatitis & Cholestatic LD",
+"count": 5,
+"aliases": [
+"autoimmune hepatitis",
+"pbc",
+"psc"
+],
+"sampleTopics": [
+"Autoimmune Hepatitis & Cholestatic LD",
+"Autoimmune Hepatitis & Cholestatic LD",
+"Autoimmune Hepatitis & Cholestatic LD"
+]
+},
+{
+"concept": "Alcoholic Hepatitis & Maddrey Score",
+"count": 5,
+"aliases": [
+"alcoholic hepatitis",
+"maddrey df",
+"prednisolone"
+],
+"sampleTopics": [
+"Alcoholic Hepatitis & Maddrey Score",
+"Alcoholic Hepatitis & Maddrey Score",
+"Alcoholic Hepatitis & Maddrey Score"
+]
+},
+{
+"concept": "Diabetic Ketoacidosis Management",
+"count": 5,
+"aliases": [
+"dka",
+"euglycemic dka",
+"anion gap acidosis"
+],
+"sampleTopics": [
+"Diabetic Ketoacidosis Management",
+"Diabetic Ketoacidosis Management",
+"Diabetic Ketoacidosis Management"
+]
+},
+{
+"concept": "Hyperosmolar Hyperglycemic State",
+"count": 5,
+"aliases": [
+"hhs",
+"hyperosmolar coma",
+"corrected sodium"
+],
+"sampleTopics": [
+"Hyperosmolar Hyperglycemic State",
+"Hyperosmolar Hyperglycemic State",
+"Hyperosmolar Hyperglycemic State"
+]
+},
+{
+"concept": "Type 2 Diabetes Pharmacotherapy",
+"count": 5,
+"aliases": [
+"t2dm",
+"sglt2 inhibitors",
+"glp-1 agonists"
+],
+"sampleTopics": [
+"Type 2 Diabetes Pharmacotherapy",
+"Type 2 Diabetes Pharmacotherapy",
+"Type 2 Diabetes Pharmacotherapy"
+]
+},
+{
+"concept": "Type 1 Diabetes and Hypoglycemia",
+"count": 5,
+"aliases": [
+"t1dm",
+"insulinoma",
+"whipple triad"
+],
+"sampleTopics": [
+"Type 1 Diabetes and Hypoglycemia",
+"Type 1 Diabetes and Hypoglycemia",
+"Type 1 Diabetes and Hypoglycemia"
+]
+},
+{
+"concept": "Prolactinoma Evaluation and Care",
+"count": 5,
+"aliases": [
+"prolactinoma",
+"cabergoline",
+"hook effect"
+],
+"sampleTopics": [
+"Prolactinoma Evaluation and Care",
+"Prolactinoma Evaluation and Care",
+"Prolactinoma Evaluation and Care"
+]
+},
+{
+"concept": "Acromegaly Diagnosis and Therapy",
+"count": 5,
+"aliases": [
+"acromegaly",
+"igf-1",
+"octreotide"
+],
+"sampleTopics": [
+"Acromegaly Diagnosis and Therapy",
+"Acromegaly Diagnosis and Therapy",
+"Acromegaly Diagnosis and Therapy"
+]
+},
+{
+"concept": "Diabetes Insipidus Evaluation",
+"count": 5,
+"aliases": [
+"diabetes insipidus",
+"avp deficiency",
+"desmopressin"
+],
+"sampleTopics": [
+"Diabetes Insipidus Evaluation",
+"Diabetes Insipidus Evaluation",
+"Diabetes Insipidus Evaluation"
+]
+},
+{
+"concept": "SIADH and Pituitary Apoplexy",
+"count": 5,
+"aliases": [
+"siadh",
+"pituitary apoplexy",
+"sheehan syndrome"
+],
+"sampleTopics": [
+"SIADH and Pituitary Apoplexy",
+"SIADH and Pituitary Apoplexy",
+"SIADH and Pituitary Apoplexy"
+]
+},
+{
+"concept": "Graves Disease and Orbitopathy",
+"count": 5,
+"aliases": [
+"graves disease",
+"methimazole",
+"agranulocytosis"
+],
+"sampleTopics": [
+"Graves Disease and Orbitopathy",
+"Graves Disease and Orbitopathy",
+"Graves Disease and Orbitopathy"
+]
+},
+{
+"concept": "Thyroid Storm and Myxedema Coma",
+"count": 5,
+"aliases": [
+"thyroid storm",
+"myxedema coma",
+"burch-wartofsky"
+],
+"sampleTopics": [
+"Thyroid Storm and Myxedema Coma",
+"Thyroid Storm and Myxedema Coma",
+"Thyroid Storm and Myxedema Coma"
+]
+},
+{
+"concept": "Cushing Syndrome Diagnostic Steps",
+"count": 5,
+"aliases": [
+"cushing syndrome",
+"dexamethasone test",
+"hypercortisolism"
+],
+"sampleTopics": [
+"Cushing Syndrome Diagnostic Steps",
+"Cushing Syndrome Diagnostic Steps",
+"Cushing Syndrome Diagnostic Steps"
+]
+},
+{
+"concept": "ACTH-Dependent Cushing Workup",
+"count": 5,
+"aliases": [
+"cushing disease",
+"ectopic acth",
+"ipss"
+],
+"sampleTopics": [
+"ACTH-Dependent Cushing Workup",
+"ACTH-Dependent Cushing Workup",
+"ACTH-Dependent Cushing Workup"
+]
+},
+{
+"concept": "Primary Adrenal Insufficiency",
+"count": 5,
+"aliases": [
+"addison disease",
+"cosyntropin test",
+"fludrocortisone"
+],
+"sampleTopics": [
+"Primary Adrenal Insufficiency",
+"Primary Adrenal Insufficiency",
+"Primary Adrenal Insufficiency"
+]
+},
+{
+"concept": "Acute Adrenal Crisis Management",
+"count": 5,
+"aliases": [
+"adrenal crisis",
+"hydrocortisone iv",
+"sick day rules"
+],
+"sampleTopics": [
+"Acute Adrenal Crisis Management",
+"Acute Adrenal Crisis Management",
+"Acute Adrenal Crisis Management"
+]
+},
+{
+"concept": "Primary Aldosteronism Workup",
+"count": 5,
+"aliases": [
+"primary aldosteronism",
+"conn syndrome",
+"arr screening"
+],
+"sampleTopics": [
+"Primary Aldosteronism Workup",
+"Primary Aldosteronism Workup",
+"Primary Aldosteronism Workup"
+]
+},
+{
+"concept": "Pheochromocytoma Perioperative Care",
+"count": 5,
+"aliases": [
+"pheochromocytoma",
+"phenoxybenzamine",
+"metanephrines"
+],
+"sampleTopics": [
+"Pheochromocytoma Perioperative Care",
+"Pheochromocytoma Perioperative Care",
+"Pheochromocytoma Perioperative Care"
+]
+},
+{
+"concept": "Primary Hyperparathyroidism Care",
+"count": 5,
+"aliases": [
+"hyperparathyroidism",
+"phpt",
+"fhh"
+],
+"sampleTopics": [
+"Primary Hyperparathyroidism Care",
+"Primary Hyperparathyroidism Care",
+"Primary Hyperparathyroidism Care"
+]
+},
+{
+"concept": "Hypercalcemia of Malignancy",
+"count": 5,
+"aliases": [
+"malignant hypercalcemia",
+"pthrp",
+"zoledronic acid"
+],
+"sampleTopics": [
+"Hypercalcemia of Malignancy",
+"Hypercalcemia of Malignancy",
+"Hypercalcemia of Malignancy"
+]
+},
+{
+"concept": "Hypocalcemia and Vitamin D States",
+"count": 5,
+"aliases": [
+"hypocalcemia",
+"trousseau sign",
+"pseudohypoparathyroidism"
+],
+"sampleTopics": [
+"Hypocalcemia and Vitamin D States",
+"Hypocalcemia and Vitamin D States",
+"Hypocalcemia and Vitamin D States"
+]
+},
+{
+"concept": "Osteoporosis and Metabolic Bone",
+"count": 5,
+"aliases": [
+"osteoporosis",
+"bisphosphonates",
+"paget disease"
+],
+"sampleTopics": [
+"Osteoporosis and Metabolic Bone",
+"Osteoporosis and Metabolic Bone",
+"Osteoporosis and Metabolic Bone"
+]
+},
+{
+"concept": "Acute Ischemic Stroke Thrombolysis",
+"count": 5,
+"aliases": [
+"ischemic stroke",
+"alteplase",
+"tenecteplase"
+],
+"sampleTopics": [
+"Acute Ischemic Stroke Thrombolysis",
+"Acute Ischemic Stroke Thrombolysis",
+"Acute Ischemic Stroke Thrombolysis"
+]
+},
+{
+"concept": "Mechanical Thrombectomy and LVO",
+"count": 5,
+"aliases": [
+"thrombectomy",
+"large vessel occlusion",
+"secondary stroke"
+],
+"sampleTopics": [
+"Mechanical Thrombectomy and LVO",
+"Mechanical Thrombectomy and LVO",
+"Mechanical Thrombectomy and LVO"
+]
+},
+{
+"concept": "Anterior Circulation Stroke Signs",
+"count": 5,
+"aliases": [
+"mca stroke",
+"aca stroke",
+"lacunar infarct"
+],
+"sampleTopics": [
+"Anterior Circulation Stroke Signs",
+"Anterior Circulation Stroke Signs",
+"Anterior Circulation Stroke Signs"
+]
+},
+{
+"concept": "Posterior Circulation Stroke Signs",
+"count": 5,
+"aliases": [
+"wallenberg syndrome",
+"locked-in syndrome",
+"brainstem stroke"
+],
+"sampleTopics": [
+"Posterior Circulation Stroke Signs",
+"Posterior Circulation Stroke Signs",
+"Posterior Circulation Stroke Signs"
+]
+},
+{
+"concept": "Intracerebral Hemorrhage Care",
+"count": 5,
+"aliases": [
+"intracerebral hemorrhage",
+"amyloid angiopathy",
+"ich bp target"
+],
+"sampleTopics": [
+"Intracerebral Hemorrhage Care",
+"Intracerebral Hemorrhage Care",
+"Intracerebral Hemorrhage Care"
+]
+},
+{
+"concept": "Subarachnoid Hemorrhage Care",
+"count": 5,
+"aliases": [
+"subarachnoid hemorrhage",
+"nimodipine",
+"xanthochromia"
+],
+"sampleTopics": [
+"Subarachnoid Hemorrhage Care",
+"Subarachnoid Hemorrhage Care",
+"Subarachnoid Hemorrhage Care"
+]
+},
+{
+"concept": "Epilepsy Classification and Drugs",
+"count": 5,
+"aliases": [
+"epilepsy",
+"absence seizure",
+"jme"
+],
+"sampleTopics": [
+"Epilepsy Classification and Drugs",
+"Epilepsy Classification and Drugs",
+"Epilepsy Classification and Drugs"
+]
+},
+{
+"concept": "Status Epilepticus Emergency Care",
+"count": 5,
+"aliases": [
+"status epilepticus",
+"lorazepam",
+"refractory se"
+],
+"sampleTopics": [
+"Status Epilepticus Emergency Care",
+"Status Epilepticus Emergency Care",
+"Status Epilepticus Emergency Care"
+]
+},
+{
+"concept": "Acute Bacterial Meningitis Care",
+"count": 5,
+"aliases": [
+"bacterial meningitis",
+"listeria",
+"dexamethasone"
+],
+"sampleTopics": [
+"Acute Bacterial Meningitis Care",
+"Acute Bacterial Meningitis Care",
+"Acute Bacterial Meningitis Care"
+]
+},
+{
+"concept": "Viral Encephalitis and CNS Abscess",
+"count": 5,
+"aliases": [
+"hsv encephalitis",
+"brain abscess",
+"nmda encephalitis"
+],
+"sampleTopics": [
+"Viral Encephalitis and CNS Abscess",
+"Viral Encephalitis and CNS Abscess",
+"Viral Encephalitis and CNS Abscess"
+]
+},
+{
+"concept": "Migraine Acute and Prophylaxis",
+"count": 5,
+"aliases": [
+"migraine",
+"sumatriptan",
+"cgrp antagonists"
+],
+"sampleTopics": [
+"Migraine Acute and Prophylaxis",
+"Migraine Acute and Prophylaxis",
+"Migraine Acute and Prophylaxis"
+]
+},
+{
+"concept": "Cluster Headache and TACs",
+"count": 5,
+"aliases": [
+"cluster headache",
+"indomethacin",
+"paroxysmal hemicrania"
+],
+"sampleTopics": [
+"Cluster Headache and TACs",
+"Cluster Headache and TACs",
+"Cluster Headache and TACs"
+]
+},
+{
+"concept": "Trigeminal Neuralgia and Bell Palsy",
+"count": 5,
+"aliases": [
+"trigeminal neuralgia",
+"bell palsy",
+"ramsay hunt"
+],
+"sampleTopics": [
+"Trigeminal Neuralgia and Bell Palsy",
+"Trigeminal Neuralgia and Bell Palsy",
+"Trigeminal Neuralgia and Bell Palsy"
+]
+},
+{
+"concept": "Idiopathic Intracranial HTN",
+"count": 5,
+"aliases": [
+"pseudotumor cerebri",
+"acetazolamide",
+"cvst"
+],
+"sampleTopics": [
+"Idiopathic Intracranial HTN",
+"Idiopathic Intracranial HTN",
+"Idiopathic Intracranial HTN"
+]
+},
+{
+"concept": "Raised ICP and Herniation Syndromes",
+"count": 5,
+"aliases": [
+"raised icp",
+"uncal herniation",
+"cushing triad"
+],
+"sampleTopics": [
+"Raised ICP and Herniation Syndromes",
+"Raised ICP and Herniation Syndromes",
+"Raised ICP and Herniation Syndromes"
+]
+},
+{
+"concept": "Dizziness Vertigo and Nystagmus",
+"count": 5,
+"aliases": [
+"bppv",
+"hints exam",
+"meniere disease"
+],
+"sampleTopics": [
+"Dizziness Vertigo and Nystagmus",
+"Dizziness Vertigo and Nystagmus",
+"Dizziness Vertigo and Nystagmus"
+]
+},
+{
+"concept": "Cranial Nerve Localization Pearls",
+"count": 5,
+"aliases": [
+"ino mlf",
+"horner syndrome",
+"cavernous sinus"
+],
+"sampleTopics": [
+"Cranial Nerve Localization Pearls",
+"Cranial Nerve Localization Pearls",
+"Cranial Nerve Localization Pearls"
+]
+},
+{
+"concept": "Coma Encephalopathy and Delirium",
+"count": 5,
+"aliases": [
+"wernicke encephalopathy",
+"nms",
+"serotonin syndrome"
+],
+"sampleTopics": [
+"Coma Encephalopathy and Delirium",
+"Coma Encephalopathy and Delirium",
+"Coma Encephalopathy and Delirium"
+]
+},
+{
+"concept": "CNS Opportunistic Infections",
+"count": 5,
+"aliases": [
+"toxoplasmosis",
+"cryptococcal meningitis",
+"neurocysticercosis"
+],
+"sampleTopics": [
+"CNS Opportunistic Infections",
+"CNS Opportunistic Infections",
+"CNS Opportunistic Infections"
+]
+},
+{
+"concept": "Transient Global Amnesia & Sleep",
+"count": 5,
+"aliases": [
+"narcolepsy",
+"rbd",
+"restless legs"
+],
+"sampleTopics": [
+"Transient Global Amnesia & Sleep",
+"Transient Global Amnesia & Sleep",
+"Transient Global Amnesia & Sleep"
+]
+},
+{
+"concept": "Parkinson Disease Clinical Care",
+"count": 5,
+"aliases": [
+"parkinson disease",
+"levodopa",
+"deep brain stim"
+],
+"sampleTopics": [
+"Parkinson Disease Clinical Care",
+"Parkinson Disease Clinical Care",
+"Parkinson Disease Clinical Care"
+]
+},
+{
+"concept": "Atypical Parkinsonism Syndromes",
+"count": 5,
+"aliases": [
+"psp",
+"multiple system atrophy",
+"atypical parkinson"
+],
+"sampleTopics": [
+"Atypical Parkinsonism Syndromes",
+"Atypical Parkinsonism Syndromes",
+"Atypical Parkinsonism Syndromes"
+]
+},
+{
+"concept": "Tremor Dystonia and Chorea",
+"count": 5,
+"aliases": [
+"essential tremor",
+"huntington disease",
+"hemiballismus"
+],
+"sampleTopics": [
+"Tremor Dystonia and Chorea",
+"Tremor Dystonia and Chorea",
+"Tremor Dystonia and Chorea"
+]
+},
+{
+"concept": "Multiple Sclerosis Diagnosis",
+"count": 5,
+"aliases": [
+"multiple sclerosis",
+"mcdonald criteria",
+"optic neuritis"
+],
+"sampleTopics": [
+"Multiple Sclerosis Diagnosis",
+"Multiple Sclerosis Diagnosis",
+"Multiple Sclerosis Diagnosis"
+]
+},
+{
+"concept": "NMOSD and MOGAD Demyelination",
+"count": 5,
+"aliases": [
+"nmosd",
+"devic disease",
+"aqp4 antibody"
+],
+"sampleTopics": [
+"NMOSD and MOGAD Demyelination",
+"NMOSD and MOGAD Demyelination",
+"NMOSD and MOGAD Demyelination"
+]
+},
+{
+"concept": "Guillain-Barre Syndrome Care",
+"count": 5,
+"aliases": [
+"guillain-barre",
+"ivig",
+"miller fisher"
+],
+"sampleTopics": [
+"Guillain-Barre Syndrome Care",
+"Guillain-Barre Syndrome Care",
+"Guillain-Barre Syndrome Care"
+]
+},
+{
+"concept": "CIDP and Peripheral Neuropathies",
+"count": 5,
+"aliases": [
+"cidp",
+"diabetic neuropathy",
+"mononeuritis multiplex"
+],
+"sampleTopics": [
+"CIDP and Peripheral Neuropathies",
+"CIDP and Peripheral Neuropathies",
+"CIDP and Peripheral Neuropathies"
+]
+},
+{
+"concept": "Myasthenia Gravis Diagnosis",
+"count": 5,
+"aliases": [
+"myasthenia gravis",
+"anti-achr",
+"thymoma"
+],
+"sampleTopics": [
+"Myasthenia Gravis Diagnosis",
+"Myasthenia Gravis Diagnosis",
+"Myasthenia Gravis Diagnosis"
+]
+},
+{
+"concept": "Myasthenic Crisis and LEMS",
+"count": 5,
+"aliases": [
+"myasthenic crisis",
+"lambert-eaton",
+"botulism"
+],
+"sampleTopics": [
+"Myasthenic Crisis and LEMS",
+"Myasthenic Crisis and LEMS",
+"Myasthenic Crisis and LEMS"
+]
+},
+{
+"concept": "Amyotrophic Lateral Sclerosis",
+"count": 5,
+"aliases": [
+"als",
+"motor neuron disease",
+"riluzole"
+],
+"sampleTopics": [
+"Amyotrophic Lateral Sclerosis",
+"Amyotrophic Lateral Sclerosis",
+"Amyotrophic Lateral Sclerosis"
+]
+},
+{
+"concept": "Alzheimer Disease Clinical Care",
+"count": 5,
+"aliases": [
+"alzheimer disease",
+"donepezil",
+"memantine"
+],
+"sampleTopics": [
+"Alzheimer Disease Clinical Care",
+"Alzheimer Disease Clinical Care",
+"Alzheimer Disease Clinical Care"
+]
+},
+{
+"concept": "Lewy Body and Frontotemporal",
+"count": 5,
+"aliases": [
+"lewy body dementia",
+"frontotemporal dementia",
+"vascular dementia"
+],
+"sampleTopics": [
+"Lewy Body and Frontotemporal",
+"Lewy Body and Frontotemporal",
+"Lewy Body and Frontotemporal"
+]
+},
+{
+"concept": "Normal Pressure Hydrocephalus",
+"count": 5,
+"aliases": [
+"nph",
+"magnetic gait",
+"vp shunt"
+],
+"sampleTopics": [
+"Normal Pressure Hydrocephalus",
+"Normal Pressure Hydrocephalus",
+"Normal Pressure Hydrocephalus"
+]
+},
+{
+"concept": "Rapidly Progressive Dementia",
+"count": 5,
+"aliases": [
+"cjd prion",
+"rt-quic",
+"autoimmune dementia"
+],
+"sampleTopics": [
+"Rapidly Progressive Dementia",
+"Rapidly Progressive Dementia",
+"Rapidly Progressive Dementia"
+]
+},
+{
+"concept": "Spinal Cord Compression & Cauda",
+"count": 5,
+"aliases": [
+"cauda equina",
+"cord compression",
+"epidural abscess"
+],
+"sampleTopics": [
+"Spinal Cord Compression & Cauda",
+"Spinal Cord Compression & Cauda",
+"Spinal Cord Compression & Cauda"
+]
+},
+{
+"concept": "Classic Spinal Cord Syndromes",
+"count": 5,
+"aliases": [
+"brown-sequard",
+"syringomyelia",
+"anterior cord"
+],
+"sampleTopics": [
+"Classic Spinal Cord Syndromes",
+"Classic Spinal Cord Syndromes",
+"Classic Spinal Cord Syndromes"
+]
+},
+{
+"concept": "Inflammatory Myopathies & Dystrophy",
+"count": 5,
+"aliases": [
+"dermatomyositis",
+"inclusion body myositis",
+"myotonic dystrophy"
+],
+"sampleTopics": [
+"Inflammatory Myopathies & Dystrophy",
+"Inflammatory Myopathies & Dystrophy",
+"Inflammatory Myopathies & Dystrophy"
+]
+},
+{
+"concept": "Cerebellar Ataxias and Friedreich",
+"count": 5,
+"aliases": [
+"friedreich ataxia",
+"ataxia telangiectasia",
+"cerebellar ataxia"
+],
+"sampleTopics": [
+"Cerebellar Ataxias and Friedreich",
+"Cerebellar Ataxias and Friedreich",
+"Cerebellar Ataxias and Friedreich"
+]
+},
+{
+"concept": "Autonomic Neuropathy and Syncope",
+"count": 5,
+"aliases": [
+"orthostatic hypotension",
+"vasovagal syncope",
+"carotid sinus"
+],
+"sampleTopics": [
+"Autonomic Neuropathy and Syncope",
+"Autonomic Neuropathy and Syncope",
+"Autonomic Neuropathy and Syncope"
+]
+},
+{
+"concept": "Neurocutaneous & Neuromuscular Labs",
+"count": 5,
+"aliases": [
+"neurofibromatosis",
+"tuberous sclerosis",
+"sturge-weber"
+],
+"sampleTopics": [
+"Neurocutaneous & Neuromuscular Labs",
+"Neurocutaneous & Neuromuscular Labs",
+"Neurocutaneous & Neuromuscular Labs"
+]
+},
+{
+"concept": "Rheumatoid Arthritis Management",
+"count": 5,
+"aliases": [
+"rheumatoid arthritis",
+"methotrexate",
+"anti-ccp"
+],
+"sampleTopics": [
+"Rheumatoid Arthritis Management",
+"Rheumatoid Arthritis Management",
+"Rheumatoid Arthritis Management"
+]
+},
+{
+"concept": "Systemic Lupus Erythematosus",
+"count": 5,
+"aliases": [
+"sle lupus",
+"hydroxychloroquine",
+"lupus nephritis"
+],
+"sampleTopics": [
+"Systemic Lupus Erythematosus",
+"Systemic Lupus Erythematosus",
+"Systemic Lupus Erythematosus"
+]
+},
+{
+"concept": "Antiphospholipid Syndrome Care",
+"count": 5,
+"aliases": [
+"antiphospholipid",
+"lupus anticoagulant",
+"caps"
+],
+"sampleTopics": [
+"Antiphospholipid Syndrome Care",
+"Antiphospholipid Syndrome Care",
+"Antiphospholipid Syndrome Care"
+]
+},
+{
+"concept": "Sjogren and Systemic Sclerosis",
+"count": 5,
+"aliases": [
+"sjogren syndrome",
+"systemic sclerosis",
+"scleroderma renal"
+],
+"sampleTopics": [
+"Sjogren and Systemic Sclerosis",
+"Sjogren and Systemic Sclerosis",
+"Sjogren and Systemic Sclerosis"
+]
+},
+{
+"concept": "Axial Spondyloarthritis & PsA",
+"count": 5,
+"aliases": [
+"ankylosing spondylitis",
+"psoriatic arthritis",
+"reactive arthritis"
+],
+"sampleTopics": [
+"Axial Spondyloarthritis & PsA",
+"Axial Spondyloarthritis & PsA",
+"Axial Spondyloarthritis & PsA"
+]
+},
+{
+"concept": "Gout and Pseudogout Crystals",
+"count": 5,
+"aliases": [
+"gout",
+"pseudogout cppd",
+"allopurinol"
+],
+"sampleTopics": [
+"Gout and Pseudogout Crystals",
+"Gout and Pseudogout Crystals",
+"Gout and Pseudogout Crystals"
+]
+},
+{
+"concept": "Large-Vessel Vasculitides",
+"count": 5,
+"aliases": [
+"giant cell arteritis",
+"polymyalgia rheumatica",
+"takayasu arteritis"
+],
+"sampleTopics": [
+"Large-Vessel Vasculitides",
+"Large-Vessel Vasculitides",
+"Large-Vessel Vasculitides"
+]
+},
+{
+"concept": "Medium-Vessel Vasculitides",
+"count": 5,
+"aliases": [
+"polyarteritis nodosa",
+"kawasaki disease",
+"behcet disease"
+],
+"sampleTopics": [
+"Medium-Vessel Vasculitides",
+"Medium-Vessel Vasculitides",
+"Medium-Vessel Vasculitides"
+]
+},
+{
+"concept": "ANCA-Associated Vasculitides",
+"count": 5,
+"aliases": [
+"gpa wegener",
+"egpa churg-strauss",
+"anca vasculitis"
+],
+"sampleTopics": [
+"ANCA-Associated Vasculitides",
+"ANCA-Associated Vasculitides",
+"ANCA-Associated Vasculitides"
+]
+},
+{
+"concept": "Small-Vessel Immune Complex Vasculitis",
+"count": 5,
+"aliases": [
+"iga vasculitis",
+"cryoglobulinemia",
+"polychondritis"
+],
+"sampleTopics": [
+"Small-Vessel Immune Complex Vasculitis",
+"Small-Vessel Immune Complex Vasculitis",
+"Small-Vessel Immune Complex Vasculitis"
+]
+},
+{
+"concept": "Microcytic and Megaloblastic Anemia",
+"count": 5,
+"aliases": [
+"iron deficiency",
+"thalassemia trait",
+"megaloblastic anemia"
+],
+"sampleTopics": [
+"Microcytic and Megaloblastic Anemia",
+"Microcytic and Megaloblastic Anemia",
+"Microcytic and Megaloblastic Anemia"
+]
+},
+{
+"concept": "Hemolytic Anemias and PNH",
+"count": 5,
+"aliases": [
+"hemolytic anemia",
+"g6pd deficiency",
+"pnh eculizumab"
+],
+"sampleTopics": [
+"Hemolytic Anemias and PNH",
+"Hemolytic Anemias and PNH",
+"Hemolytic Anemias and PNH"
+]
+},
+{
+"concept": "Sickle Cell Disease Emergencies",
+"count": 5,
+"aliases": [
+"sickle cell",
+"acute chest syndrome",
+"hydroxyurea"
+],
+"sampleTopics": [
+"Sickle Cell Disease Emergencies",
+"Sickle Cell Disease Emergencies",
+"Sickle Cell Disease Emergencies"
+]
+},
+{
+"concept": "Immune Thrombocytopenia (ITP)",
+"count": 5,
+"aliases": [
+"itp",
+"thrombocytopenia",
+"eltrombopag"
+],
+"sampleTopics": [
+"Immune Thrombocytopenia (ITP)",
+"Immune Thrombocytopenia (ITP)",
+"Immune Thrombocytopenia (ITP)"
+]
+},
+{
+"concept": "Heparin-Induced Thrombocytopenia",
+"count": 5,
+"aliases": [
+"hit",
+"4t score",
+"argatroban"
+],
+"sampleTopics": [
+"Heparin-Induced Thrombocytopenia",
+"Heparin-Induced Thrombocytopenia",
+"Heparin-Induced Thrombocytopenia"
+]
+},
+{
+"concept": "TTP and Thrombotic Microangiopathy",
+"count": 5,
+"aliases": [
+"ttp",
+"adamts13",
+"plasma exchange"
+],
+"sampleTopics": [
+"TTP and Thrombotic Microangiopathy",
+"TTP and Thrombotic Microangiopathy",
+"TTP and Thrombotic Microangiopathy"
+]
+},
+{
+"concept": "DIC and Coagulation Disorders",
+"count": 5,
+"aliases": [
+"dic",
+"hemophilia a",
+"von willebrand"
+],
+"sampleTopics": [
+"DIC and Coagulation Disorders",
+"DIC and Coagulation Disorders",
+"DIC and Coagulation Disorders"
+]
+},
+{
+"concept": "Multiple Myeloma and Leukemias",
+"count": 5,
+"aliases": [
+"multiple myeloma",
+"apl atra",
+"cml imatinib"
+],
+"sampleTopics": [
+"Multiple Myeloma and Leukemias",
+"Multiple Myeloma and Leukemias",
+"Multiple Myeloma and Leukemias"
+]
+},
+{
+"concept": "Tumor Lysis Syndrome Emergency",
+"count": 5,
+"aliases": [
+"tumor lysis syndrome",
+"rasburicase",
+"cairo-bishop"
+],
+"sampleTopics": [
+"Tumor Lysis Syndrome Emergency",
+"Tumor Lysis Syndrome Emergency",
+"Tumor Lysis Syndrome Emergency"
+]
+},
+{
+"concept": "Febrile Neutropenia and SVCS",
+"count": 5,
+"aliases": [
+"febrile neutropenia",
+"svc syndrome",
+"hyperviscosity"
+],
+"sampleTopics": [
+"Febrile Neutropenia and SVCS",
+"Febrile Neutropenia and SVCS",
+"Febrile Neutropenia and SVCS"
+]
+},
+{
+"concept": "Severe and Uncomplicated Malaria",
+"count": 5,
+"aliases": [
+"severe malaria",
+"iv artesunate",
+"primaquine"
+],
+"sampleTopics": [
+"Severe and Uncomplicated Malaria",
+"Severe and Uncomplicated Malaria",
+"Severe and Uncomplicated Malaria"
+]
+},
+{
+"concept": "Dengue and Chikungunya Care",
+"count": 5,
+"aliases": [
+"dengue fever",
+"dengue shock",
+"chikungunya"
+],
+"sampleTopics": [
+"Dengue and Chikungunya Care",
+"Dengue and Chikungunya Care",
+"Dengue and Chikungunya Care"
+]
+},
+{
+"concept": "Scrub Typhus and Leptospirosis",
+"count": 5,
+"aliases": [
+"scrub typhus",
+"leptospirosis",
+"weil disease"
+],
+"sampleTopics": [
+"Scrub Typhus and Leptospirosis",
+"Scrub Typhus and Leptospirosis",
+"Scrub Typhus and Leptospirosis"
+]
+},
+{
+"concept": "Enteric Fever (Typhoid) Care",
+"count": 5,
+"aliases": [
+"typhoid fever",
+"salmonella typhi",
+"enteric fever"
+],
+"sampleTopics": [
+"Enteric Fever (Typhoid) Care",
+"Enteric Fever (Typhoid) Care",
+"Enteric Fever (Typhoid) Care"
+]
+},
+{
+"concept": "Pulmonary TB and NTEP Regimens",
+"count": 5,
+"aliases": [
+"tuberculosis",
+"ntep regimen",
+"cbnaat rifampicin"
+],
+"sampleTopics": [
+"Pulmonary TB and NTEP Regimens",
+"Pulmonary TB and NTEP Regimens",
+"Pulmonary TB and NTEP Regimens"
+]
+},
+{
+"concept": "Extrapulmonary TB and MDR-TB",
+"count": 5,
+"aliases": [
+"extrapulmonary tb",
+"bpal regimen",
+"tb pericarditis"
+],
+"sampleTopics": [
+"Extrapulmonary TB and MDR-TB",
+"Extrapulmonary TB and MDR-TB",
+"Extrapulmonary TB and MDR-TB"
+]
+},
+{
+"concept": "HIV Opportunistic Infections",
+"count": 5,
+"aliases": [
+"pneumocystis pcp",
+"hiv oi prophylaxis",
+"cmv retinitis"
+],
+"sampleTopics": [
+"HIV Opportunistic Infections",
+"HIV Opportunistic Infections",
+"HIV Opportunistic Infections"
+]
+},
+{
+"concept": "HIV Antiretroviral Therapy & IRIS",
+"count": 5,
+"aliases": [
+"hiv art",
+"dolutegravir",
+"iris timing"
+],
+"sampleTopics": [
+"HIV Antiretroviral Therapy & IRIS",
+"HIV Antiretroviral Therapy & IRIS",
+"HIV Antiretroviral Therapy & IRIS"
+]
+},
+{
+"concept": "Hospital Infections & Antimicrobials",
+"count": 5,
+"aliases": [
+"mrsa bacteremia",
+"c difficile",
+"brucellosis"
+],
+"sampleTopics": [
+"Hospital Infections & Antimicrobials",
+"Hospital Infections & Antimicrobials",
+"Hospital Infections & Antimicrobials"
+]
+},
+{
+"concept": "Fungal & Zoonotic Emergencies",
+"count": 5,
+"aliases": [
+"mucormycosis",
+"rabies pep",
+"tetanus"
+],
+"sampleTopics": [
+"Fungal & Zoonotic Emergencies",
+"Fungal & Zoonotic Emergencies",
+"Fungal & Zoonotic Emergencies"
+]
+},
+{
+"concept": "Snakebite Envenomation Care",
+"count": 5,
+"aliases": [
+"snakebite",
+"wbct20",
+"polyvalent asv",
+"viper envenomation"
+],
+"sampleTopics": [
+"Snakebite Envenomation Care",
+"Snakebite Envenomation Care",
+"Snakebite Envenomation Care"
+]
+},
+{
+"concept": "Organophosphate Poisoning",
+"count": 5,
+"aliases": [
+"organophosphate",
+"atropinization",
+"pralidoxime",
+"intermediate syndrome"
+],
+"sampleTopics": [
+"Organophosphate Poisoning",
+"Organophosphate Poisoning",
+"Organophosphate Poisoning"
+]
+},
+{
+"concept": "Acetaminophen Overdose Care",
+"count": 5,
+"aliases": [
+"acetaminophen",
+"paracetamol",
+"rumack-matthew",
+"n-acetylcysteine"
+],
+"sampleTopics": [
+"Acetaminophen Overdose Care",
+"Acetaminophen Overdose Care",
+"Acetaminophen Overdose Care"
+]
+},
+{
+"concept": "Toxic Alcohols Methanol & EG",
+"count": 5,
+"aliases": [
+"methanol poisoning",
+"ethylene glycol",
+"fomepizole",
+"osmolar gap"
+],
+"sampleTopics": [
+"Toxic Alcohols Methanol & EG",
+"Toxic Alcohols Methanol & EG",
+"Toxic Alcohols Methanol & EG"
+]
+},
+{
+"concept": "Salicylate Toxicity Care",
+"count": 5,
+"aliases": [
+"salicylate toxicity",
+"aspirin overdose",
+"urinary alkalinization",
+"salicylism"
+],
+"sampleTopics": [
+"Salicylate Toxicity Care",
+"Salicylate Toxicity Care",
+"Salicylate Toxicity Care"
+]
+},
+{
+"concept": "Tricyclic Antidepressant Toxicity",
+"count": 5,
+"aliases": [
+"tca overdose",
+"amitriptyline",
+"qrs prolongation",
+"sodium bicarbonate"
+],
+"sampleTopics": [
+"Tricyclic Antidepressant Toxicity",
+"Tricyclic Antidepressant Toxicity",
+"Tricyclic Antidepressant Toxicity"
+]
+},
+{
+"concept": "Carbon Monoxide & Cyanide",
+"count": 5,
+"aliases": [
+"carbon monoxide",
+"cyanide poisoning",
+"hydroxocobalamin",
+"methemoglobinemia"
+],
+"sampleTopics": [
+"Carbon Monoxide & Cyanide",
+"Carbon Monoxide & Cyanide",
+"Carbon Monoxide & Cyanide"
+]
+},
+{
+"concept": "Opioid Sedative & Stimulant Tox",
+"count": 5,
+"aliases": [
+"opioid overdose",
+"naloxone",
+"flumazenil",
+"cocaine toxicity"
+],
+"sampleTopics": [
+"Opioid Sedative & Stimulant Tox",
+"Opioid Sedative & Stimulant Tox",
+"Opioid Sedative & Stimulant Tox"
+]
+},
+{
+"concept": "Beta-Blocker and CCB Overdose",
+"count": 5,
+"aliases": [
+"beta-blocker overdose",
+"ccb overdose",
+"glucagon",
+"high-dose insulin"
+],
+"sampleTopics": [
+"Beta-Blocker and CCB Overdose",
+"Beta-Blocker and CCB Overdose",
+"Beta-Blocker and CCB Overdose"
+]
+},
+{
+"concept": "Heavy Metals & Iron Toxicity",
+"count": 5,
+"aliases": [
+"iron poisoning",
+"deferoxamine",
+"lead toxicity",
+"heavy metals"
+],
+"sampleTopics": [
+"Heavy Metals & Iron Toxicity",
+"Heavy Metals & Iron Toxicity",
+"Heavy Metals & Iron Toxicity"
+]
+}
+],
+"existing": [
+"MED-5-oxoproline-acidosis | 5-oxoproline acidosis",
+"MED-aa-amyloidosis | AA (secondary) amyloidosis",
+"MED-af-anticoagulation | AF anticoagulation",
+"MED-al-amyloidosis | AL amyloidosis",
+"MED-anca-vasculitis | ANCA-associated vasculitis",
+"MED-aps-1 | APS-1 (autoimmune polyglandular)",
+"MED-ards | ARDS",
+"MED-avnrt | AVNRT (AV nodal re-entry)",
+"MED-accelerated-idioventricular | Accelerated idioventricular rhythm",
+"MED-achalasia | Achalasia cardia",
+"MED-acromegaly | Acromegaly",
+"MED-acute-copd-exacerbation | Acute COPD exacerbation",
+"MED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis",
+"MED-acute-eosinophilic-pneumonia | Acute eosinophilic pneumonia",
+"MED-acute-interstitial-nephritis | Acute interstitial nephritis (AIN)",
+"MED-acute-ischaemic-stroke | Acute ischaemic stroke (AIS)",
+"MED-acute-kidney-injury | Acute kidney injury (AKI)",
+"MED-acute-liver-failure | Acute liver failure (ALF)",
+"MED-acute-migraine | Acute migraine treatment",
+"MED-aml | Acute myeloid leukaemia (AML)",
+"MED-acute-pancreatitis | Acute pancreatitis",
+"MED-acute-pericarditis | Acute pericarditis",
+"MED-acute-promyelocytic-leukaemia | Acute promyelocytic leukaemia (APL)",
+"MED-acute-severe-asthma | Acute severe asthma",
+"MED-acute-tubular-necrosis | Acute tubular necrosis (ATN)",
+"MED-adrenal-incidentaloma | Adrenal incidentaloma",
+"MED-adrenal-insufficiency | Adrenal insufficiency (Addison)",
+"MED-atll | Adult T-cell leukaemia/lymphoma (ATLL)",
+"MED-adult-onset-still-disease | Adult-onset Still disease (AOSD)",
+"MED-advanced-heart-failure | Advanced heart failure therapies",
+"MED-alcoholic-cardiomyopathy | Alcoholic cardiomyopathy",
+"MED-alcoholic-hepatitis | Alcoholic hepatitis",
+"MED-alexia-without-agraphia | Alexia without agraphia",
+"MED-abpa | Allergic bronchopulmonary aspergillosis",
+"MED-alpha-1-antitrypsin | Alpha-1 antitrypsin deficiency",
+"MED-alport-syndrome | Alport syndrome",
+"MED-amoebic-liver-abscess | Amoebic liver abscess",
+"MED-amyotrophic-lateral-sclerosis | Amyotrophic lateral sclerosis (ALS)",
+"MED-anaphylaxis | Anaphylaxis",
+"MED-anion-gap | Anion gap",
+"MED-ankylosing-spondylitis | Ankylosing spondylitis (AS)",
+"MED-aca-stroke | Anterior cerebral artery (ACA) stroke",
+"MED-anti-nmda-receptor-encephalitis | Anti-NMDA receptor encephalitis",
+"MED-anticoagulant-reversal | Anticoagulant reversal",
+"MED-antiphospholipid | Antiphospholipid syndrome (APS)",
+"MED-antisynthetase | Antisynthetase syndrome",
+"MED-antithrombin-deficiency | Antithrombin deficiency",
+"MED-aortic-dissection | Aortic dissection",
+"MED-aortic-regurgitation | Aortic regurgitation (AR)",
+"MED-aortic-stenosis | Aortic stenosis (AS)",
+"MED-aphasia | Aphasia",
+"MED-aplastic-anaemia | Aplastic anaemia",
+"MED-apparent-mineralocorticoid-excess | Apparent mineralocorticoid excess (AME)",
+"MED-aromatase-deficiency | Aromatase deficiency",
+"MED-arvc | Arrhythmogenic RV cardiomyopathy (ARVC)",
+"MED-ascites-saag | Ascites (SAAG)",
+"MED-aspergilloma | Aspergilloma",
+"MED-aspirin-exacerbated-respiratory | Aspirin-exacerbated respiratory disease",
+"MED-asplenia | Asplenia",
+"MED-asthma | Asthma",
+"MED-asthma-copd-overlap | Asthma-COPD overlap (ACO)",
+"MED-atheroembolic-renal | Atheroembolic renal disease",
+"MED-atrial-fibrillation | Atrial fibrillation",
+"MED-atrial-flutter | Atrial flutter (typical)",
+"MED-atrial-myxoma | Atrial myxoma",
+"MED-av-block | Atrioventricular (AV) block",
+"MED-auto-peep | Auto-PEEP (dynamic hyperinflation)",
+"MED-autoimmune-hepatitis | Autoimmune hepatitis (AIH)",
+"MED-autoimmune-pancreatitis | Autoimmune pancreatitis (AIP)",
+"MED-autosomal-dominant-pkd | Autosomal dominant PKD (ADPKD)",
+"MED-bacterial-meningitis | Bacterial meningitis",
+"MED-bacterial-overgrowth | Bacterial overgrowth (SIBO)",
+"MED-barrett-oesophagus | Barrett oesophagus",
+"MED-behcet | Behçet disease",
+"MED-bell-palsy | Bell palsy",
+"MED-benign-positional-vertigo | Benign positional vertigo (BPPV)",
+"MED-bernard-soulier | Bernard-Soulier syndrome",
+"MED-berylliosis | Berylliosis",
+"MED-beta-thalassaemia | Beta-thalassaemia (major and trait)",
+"MED-bicuspid-aortic-valve | Bicuspid aortic valve",
+"MED-bile-acid-diarrhoea | Bile acid diarrhoea",
+"MED-biotin-interference | Biotin interference (thyroid tests)",
+"MED-transfusion-threshold | Blood transfusion threshold",
+"MED-bortezomib | Bortezomib",
+"MED-brain-abscess | Brain abscess",
+"MED-brain-death | Brain death",
+"MED-brown-sequard | Brown-Séquard syndrome",
+"MED-brucellosis | Brucellosis",
+"MED-brugada | Brugada syndrome",
+"MED-budd-chiari | Budd-Chiari syndrome",
+"MED-buerger-disease | Buerger disease (TAO)",
+"MED-cha2ds2-vasc | CHA2DS2-VASc score",
+"MED-cidp | CIDP (chronic inflammatory neuropathy)",
+"MED-ckd-mineral-bone-disorder | CKD-mineral bone disorder",
+"MED-cmv-infection | CMV infection (transplant)",
+"MED-cppd | Calcium pyrophosphate deposition (CPPD)",
+"MED-candidaemia | Candidaemia",
+"MED-carcinoid-syndrome | Carcinoid syndrome",
+"MED-cardiac-amyloidosis | Cardiac amyloidosis (ATTR)",
+"MED-cardiac-biomarkers | Cardiac biomarkers (troponin)",
+"MED-cardiac-rehabilitation | Cardiac rehabilitation",
+"MED-cardiac-tamponade | Cardiac tamponade",
+"MED-cardiogenic-shock | Cardiogenic shock",
+"MED-cardiology-clinical-diagnostics | Cardiology clinical diagnostics",
+"MED-cardiorenal | Cardiorenal syndrome",
+"MED-carotid-artery-dissection | Carotid artery dissection",
+"MED-carotid-sinus-hypersensitivity | Carotid sinus hypersensitivity",
+"MED-catecholaminergic-polymorphic-vt | Catecholaminergic polymorphic VT",
+"MED-catheter-bloodstream-infection | Catheter-related bloodstream infection",
+"MED-central-sleep-apnoea | Central sleep apnoea (CSA)",
+"MED-central-vs-peripheral-vertigo | Central vs peripheral vertigo",
+"MED-cerebral-toxoplasmosis | Cerebral toxoplasmosis",
+"MED-cerebral-venous-sinus-thrombosis | Cerebral venous sinus thrombosis",
+"MED-chagas-disease | Chagas disease",
+"MED-acute-hepatitis-b | Chronic hepatitis B (HBV)",
+"MED-chronic-kidney-disease | Chronic kidney disease (CKD)",
+"MED-lung-allograft-dysfunction | Chronic lung allograft dysfunction",
+"MED-cll | Chronic lymphocytic leukaemia (CLL)",
+"MED-cmml | Chronic myelomonocytic leukaemia (CMML)",
+"MED-copd | Chronic obstructive pulmonary disease",
+"MED-cteph | Chronic thromboembolic PH (CTEPH)",
+"MED-chylothorax | Chylothorax",
+"MED-cirrhotic-ascites | Cirrhotic ascites",
+"MED-clinical-reasoning-and-diagnostic-tests | Clinical reasoning and diagnostic tests",
+"MED-clostridioides-difficile | Clostridioides difficile infection (CDI)",
+"MED-cluster-headache | Cluster headache",
+"MED-coarctation | Coarctation of the aorta",
+"MED-coeliac-disease | Coeliac disease",
+"MED-cold-agglutinin | Cold agglutinin disease",
+"MED-community-acquired-pneumonia | Community-acquired pneumonia (CAP)",
+"MED-complement-deficiency | Complement deficiency (C1q)",
+"MED-complete-heart-block | Complete heart block (CHB)",
+"MED-congenital-adrenal-hyperplasia | Congenital adrenal hyperplasia (CAH)",
+"MED-constrictive-pericarditis | Constrictive pericarditis",
+"MED-contrast-associated-aki | Contrast-associated AKI (CA-AKI)",
+"MED-conus-medullaris-syndrome | Conus medullaris syndrome",
+"MED-coronary-microvascular | Coronary microvascular dysfunction",
+"MED-coronary-stent-complications | Coronary stent complications",
+"MED-craniopharyngioma | Craniopharyngioma",
+"MED-creutzfeldt-jakob-disease | Creutzfeldt-Jakob disease (CJD)",
+"MED-crohn-disease | Crohn disease",
+"MED-cryptococcal-meningitis | Cryptococcal meningitis",
+"MED-cryptogenic-organising-pneumonia | Cryptogenic organising pneumonia",
+"MED-cryptosporidiosis | Cryptosporidiosis",
+"MED-cushing-syndrome | Cushing syndrome",
+"MED-cytokine-release-syndrome | Cytokine release syndrome (CRS)",
+"MED-d-lactic-acidosis | D-lactic acidosis",
+"MED-dish | DISH (Forestier disease)",
+"MED-dementia-with-lewy-bodies | Dementia with Lewy bodies",
+"MED-dengue-fever | Dengue fever",
+"MED-denosumab | Denosumab",
+"MED-dermatomyositis | Dermatomyositis",
+"MED-desquamative-interstitial-pneumonia | Desquamative interstitial pneumonia",
+"MED-diabetes-insipidus | Diabetes insipidus",
+"MED-dka | Diabetic ketoacidosis (DKA)",
+"MED-diabetic-kidney-disease | Diabetic kidney disease (DKD)",
+"MED-diabetic-neuropathy | Diabetic neuropathy",
+"MED-dialysis | Dialysis (haemodialysis)",
+"MED-diamond-blackfan | Diamond-Blackfan anaemia",
+"MED-dieulafoy-lesion | Dieulafoy lesion",
+"MED-diffuse-alveolar-haemorrhage | Diffuse alveolar haemorrhage",
+"MED-dlbcl | Diffuse large B-cell lymphoma (DLBCL)",
+"MED-dgi | Disseminated gonococcal infection (DGI)",
+"MED-dic | Disseminated intravascular coagulation",
+"MED-diuretic-resistance | Diuretic resistance",
+"MED-dressler | Dressler syndrome",
+"MED-drug-resistant-tb | Drug-resistant TB (MDR/RR-TB)",
+"MED-drug-sensitive-tb | Drug-sensitive TB (NTEP)",
+"MED-dapt | Dual antiplatelet therapy (DAPT)",
+"MED-dubin-johnson | Dubin-Johnson syndrome",
+"MED-ecmo | ECMO (membrane oxygenation)",
+"MED-early-repolarization | Early repolarization pattern",
+"MED-eisenmenger | Eisenmenger syndrome",
+"MED-electrical-storm | Electrical storm (VT storm)",
+"MED-emphysema | Emphysema",
+"MED-empyema | Empyema (parapneumonic effusion)",
+"MED-endocrinology-and-metabolism | Endocrinology and metabolism",
+"MED-emf | Endomyocardial fibrosis (EMF)",
+"MED-enteral-nutrition-in-icu | Enteral nutrition in ICU",
+"MED-enteric-fever | Enteric fever (typhoid)",
+"MED-enteric-hyperoxaluria | Enteric hyperoxaluria",
+"MED-eosinophilia-hes | Eosinophilia and HES",
+"MED-eosinophilic-fasciitis | Eosinophilic fasciitis",
+"MED-egpa | Eosinophilic granulomatosis (EGPA)",
+"MED-eosinophilic-oesophagitis | Eosinophilic oesophagitis (EoE)",
+"MED-epilepsy-pregnancy | Epilepsy in pregnancy",
+"MED-essential-thrombocythaemia | Essential thrombocythaemia (ET)",
+"MED-essential-tremor | Essential tremor",
+"MED-euthyroid-sick-syndrome | Euthyroid sick syndrome",
+"MED-evans-syndrome | Evans syndrome",
+"MED-extrapulmonary-tb | Extrapulmonary tuberculosis",
+"MED-factitious-thyrotoxicosis | Factitious thyrotoxicosis",
+"MED-factor-v-leiden | Factor V Leiden",
+"MED-factor-xiii-deficiency | Factor XIII deficiency",
+"MED-faecal-calprotectin | Faecal calprotectin",
+"MED-falciparum-malaria | Falciparum malaria",
+"MED-familial-mediterranean-fever | Familial Mediterranean fever (FMF)",
+"MED-familial-hypocalciuric-hypercalcaemia | Familial hypocalciuric hypercalcaemia",
+"MED-fascicular-vt | Fascicular VT (Belhassen)",
+"MED-febrile-neutropenia | Febrile neutropenia",
+"MED-felty-syndrome | Felty syndrome",
+"MED-fibromyalgia | Fibromyalgia",
+"MED-fluid-responsiveness | Fluid responsiveness",
+"MED-focal-segmental-glomerulosclerosis | Focal segmental glomerulosclerosis",
+"MED-follicular-lymphoma | Follicular lymphoma",
+"MED-fractional-excretion-of-urea | Fractional excretion of urea",
+"MED-friedreich-ataxia | Friedreich ataxia",
+"MED-gastroenterology-and-hepatology | Gastroenterology and hepatology",
+"MED-gastroparesis | Gastroparesis",
+"MED-geriatrics-and-general-medicine | Geriatrics and general medicine",
+"MED-gerstmann-syndrome | Gerstmann syndrome",
+"MED-giant-cell-arteritis | Giant cell arteritis (GCA)",
+"MED-gilbert-syndrome | Gilbert syndrome",
+"MED-gitelman-syndrome | Gitelman syndrome",
+"MED-glomerular-haematuria | Glomerular haematuria",
+"MED-goodpasture | Goodpasture syndrome",
+"MED-gout | Gout",
+"MED-graft-versus-host-disease | Graft-versus-host disease (GVHD)",
+"MED-graves-disease | Graves disease",
+"MED-graves-orbitopathy | Graves orbitopathy (TED)",
+"MED-guillain-barre-syndrome | Guillain-Barré syndrome (GBS)",
+"MED-hiv-art | HIV antiretroviral therapy (ART)",
+"MED-hiv-opportunistic-infections | HIV opportunistic infections",
+"MED-haematology-clinical-diagnostics | Haematology clinical diagnostics",
+"MED-haemochromatosis | Haemochromatosis",
+"MED-hus | Haemolytic uraemic syndrome (HUS)",
+"MED-hlh | Haemophagocytic syndrome (HLH)",
+"MED-haemophilia-a | Haemophilia A",
+"MED-hairy-cell | Hairy cell leukaemia",
+"MED-hba1c | HbA1c (glycated haemoglobin)",
+"MED-heart-failure | Heart failure (HFrEF and HFpEF)",
+"MED-hfref | Heart failure with reduced EF (HFrEF)",
+"MED-heart-sounds | Heart sounds (S3 and S4)",
+"MED-heat-stroke | Heat stroke",
+"MED-h-pylori | Helicobacter pylori (H. pylori)",
+"MED-hemiballismus | Hemiballismus",
+"MED-hit | Heparin-induced thrombocytopenia (HIT)",
+"MED-hepatic-encephalopathy | Hepatic encephalopathy",
+"MED-hbv-reactivation | Hepatitis B reactivation",
+"MED-hepatitis-d | Hepatitis D (HDV)",
+"MED-hepatitis-e | Hepatitis E (HEV)",
+"MED-hepatopulmonary | Hepatopulmonary syndrome",
+"MED-hepatorenal-syndrome | Hepatorenal syndrome (HRS)",
+"MED-hereditary-angioedema | Hereditary angioedema (HAE)",
+"MED-herpes-simplex-virus | Herpes simplex virus (HSV)",
+"MED-hape | High-altitude pulmonary oedema (HAPE)",
+"MED-histoplasmosis | Histoplasmosis",
+"MED-hypercalcaemia | Hypercalcaemia of malignancy",
+"MED-hyperkalaemia | Hyperkalaemia",
+"MED-hypernatraemia | Hypernatraemia",
+"MED-hyperprolactinaemia | Hyperprolactinaemia",
+"MED-hypersensitivity-pneumonitis | Hypersensitivity pneumonitis (HP)",
+"MED-hypertension | Hypertension (ACC/AHA)",
+"MED-hypertensive-emergency | Hypertensive emergency",
+"MED-hcm | Hypertrophic cardiomyopathy (HCM)",
+"MED-hypocalcaemia | Hypocalcaemia",
+"MED-hypoglycaemia | Hypoglycaemia",
+"MED-hypokalaemia | Hypokalaemia",
+"MED-hypomagnesaemia | Hypomagnesaemia",
+"MED-hyponatraemia | Hyponatraemia",
+"MED-hypopituitarism | Hypopituitarism",
+"MED-hypothermia-osborn | Hypothermia (Osborn waves)",
+"MED-hypothyroidism | Hypothyroidism",
+"MED-icu-delirium | ICU delirium",
+"MED-icu-glycaemic-control | ICU glycaemic control",
+"MED-icu-acquired-weakness | ICU-acquired weakness",
+"MED-ie-prophylaxis | IE antibiotic prophylaxis",
+"MED-idiopathic-intracranial-hypertension | Idiopathic intracranial hypertension",
+"MED-ipf | Idiopathic pulmonary fibrosis (IPF)",
+"MED-iga-nephropathy | IgA nephropathy",
+"MED-iga-vasculitis | IgA vasculitis (HSP)",
+"MED-igg4-related-disease | IgG4-related disease",
+"MED-ici-myocarditis | Immune checkpoint inhibitor myocarditis",
+"MED-immune-checkpoint-toxicity | Immune checkpoint inhibitor toxicity",
+"MED-itp | Immune thrombocytopenia (ITP)",
+"MED-inappropriate-sinus-tachycardia | Inappropriate sinus tachycardia",
+"MED-inclusion-body-myositis | Inclusion body myositis (IBM)",
+"MED-infectious-diseases-in-medicine | Infectious diseases in medicine",
+"MED-infectious-mononucleosis | Infectious mononucleosis",
+"MED-infective-endocarditis | Infective endocarditis (IE)",
+"MED-ibd | Inflammatory bowel disease (IBD)",
+"MED-intensive-bp-control | Intensive BP control (SPRINT)",
+"MED-internal-capsule-lacunar-infarct | Internal capsule lacunar infarct",
+"MED-internuclear-ophthalmoplegia | Internuclear ophthalmoplegia (INO)",
+"MED-intracerebral-haemorrhage | Intracerebral haemorrhage (ICH)",
+"MED-invasive-aspergillosis | Invasive aspergillosis",
+"MED-iron-deficiency-anaemia | Iron-deficiency anaemia (IDA)",
+"MED-ischaemic-colitis | Ischaemic colitis",
+"MED-ischaemic-hepatitis | Ischaemic hepatitis",
+"MED-jod-basedow-phenomenon | Jod-Basedow phenomenon",
+"MED-juvenile-myoclonic-epilepsy | Juvenile myoclonic epilepsy",
+"MED-kallmann-syndrome | Kallmann syndrome",
+"MED-kidney-biopsy | Kidney biopsy",
+"MED-killip | Killip classification",
+"MED-klinefelter-syndrome | Klinefelter syndrome",
+"MED-lambert-eaton | Lambert-Eaton myasthenic syndrome",
+"MED-lassa-fever | Lassa fever",
+"MED-latent-tb | Latent TB infection",
+"MED-lbbb | Left bundle branch block",
+"MED-left-main-cad | Left main coronary artery disease",
+"MED-leptospirosis | Leptospirosis",
+"MED-liddle-syndrome | Liddle syndrome",
+"MED-listeria | Listeria monocytogenes",
+"MED-liver-abscess | Liver abscess",
+"MED-locked-in-syndrome | Locked-in syndrome",
+"MED-long-qt | Long QT syndrome and torsades",
+"MED-lmwh | Low-molecular-weight heparin",
+"MED-lupus-nephritis | Lupus nephritis",
+"MED-lyme-disease | Lyme disease",
+"MED-lymphangioleiomyomatosis | Lymphangioleiomyomatosis (LAM)",
+"MED-mac-infection | MAC infection (AIDS)",
+"MED-gastric-malt-lymphoma | MALT lymphoma (gastric, parotid)",
+"MED-masld | MASLD (NAFLD)",
+"MED-melas-syndrome | MELAS syndrome",
+"MED-meld-score | MELD score (liver allocation)",
+"MED-men1-syndrome | MEN1 syndrome",
+"MED-minoca | MINOCA (non-obstructive MI)",
+"MED-mody | MODY (monogenic diabetes)",
+"MED-malignant-pleural-effusion | Malignant pleural effusion",
+"MED-mesothelioma | Malignant pleural mesothelioma",
+"MED-malignant-spinal-cord-compression | Malignant spinal cord compression",
+"MED-mechanical-ventilation | Mechanical ventilation",
+"MED-mals | Median arcuate ligament syndrome",
+"MED-medical-oncology-and-paraneoplastic | Medical oncology and paraneoplastic",
+"MED-membranoproliferative-gn | Membranoproliferative GN (MPGN)",
+"MED-membranous-nephropathy | Membranous nephropathy",
+"MED-mesial-temporal-lobe-epilepsy | Mesial temporal lobe epilepsy",
+"MED-metabolic-alkalosis | Metabolic alkalosis",
+"MED-microscopic-colitis | Microscopic colitis",
+"MED-milk-alkali-syndrome | Milk-alkali syndrome",
+"MED-minimal-change-disease | Minimal change disease",
+"MED-mitral-regurgitation | Mitral regurgitation (MR)",
+"MED-mitral-stenosis | Mitral stenosis (MS)",
+"MED-mitral-valve-prolapse | Mitral valve prolapse (MVP)",
+"MED-mixed-acid-base-disorders | Mixed acid-base disorders",
+"MED-mctd | Mixed connective tissue disease (MCTD)",
+"MED-mixed-cryoglobulinaemia | Mixed cryoglobulinaemia",
+"MED-motor-neuron-lesions | Motor neuron lesions (UMN vs LMN)",
+"MED-mucormycosis-2 | Mucormycosis",
+"MED-multicentric-castleman-disease | Multicentric Castleman disease",
+"MED-mat | Multifocal atrial tachycardia (MAT)",
+"MED-multiple-endocrine-neoplasia | Multiple endocrine neoplasia (MEN)",
+"MED-multiple-sclerosis | Multiple sclerosis (MS)",
+"MED-multiple-system-atrophy | Multiple system atrophy (MSA)",
+"MED-myasthenia-gravis | Myasthenia gravis (MG)",
+"MED-myocarditis | Myocarditis",
+"MED-myotonic-dystrophy | Myotonic dystrophy (DM1)",
+"MED-myxedema-coma | Myxedema coma",
+"MED-menetrier-disease | Ménétrier disease",
+"MED-nstemi | NSTEMI (non-ST elevation MI)",
+"MED-narcolepsy | Narcolepsy",
+"MED-nephrology-and-electrolytes | Nephrology and electrolytes",
+"MED-nephrotic-syndrome | Nephrotic syndrome",
+"MED-neurocysticercosis | Neurocysticercosis",
+"MED-neurogenic-shock | Neurogenic shock",
+"MED-neurology-clinical-syndromes | Neurology clinical syndromes",
+"MED-nmosd | Neuromyelitis optica (NMOSD)",
+"MED-neurosyphilis | Neurosyphilis",
+"MED-nocardia | Nocardia infection",
+"MED-nsclc | Non-small cell lung cancer (NSCLC)",
+"MED-normal-anion-gap-acidosis | Normal anion gap acidosis",
+"MED-normal-pressure-hydrocephalus | Normal pressure hydrocephalus (NPH)",
+"MED-nutcracker-syndrome | Nutcracker syndrome",
+"MED-obesity-hypoventilation | Obesity hypoventilation syndrome",
+"MED-osa | Obstructive sleep apnoea (OSA)",
+"MED-occupational-asthma | Occupational asthma",
+"MED-ortner-syndrome | Ortner syndrome",
+"MED-osmotic-demyelination-syndrome | Osmotic demyelination syndrome",
+"MED-osmotic-vs-secretory-diarrhoea | Osmotic vs secretory diarrhoea",
+"MED-osteoarthritis | Osteoarthritis (OA)",
+"MED-osteomalacia | Osteomalacia",
+"MED-osteoporosis | Osteoporosis",
+"MED-oxygen-therapy | Oxygen therapy",
+"MED-pml | PML (JC virus infection)",
+"MED-poems-syndrome | POEMS syndrome",
+"MED-pacemaker-codes | Pacemaker codes (NBG)",
+"MED-pacemaker-mediated-tachycardia | Pacemaker-mediated tachycardia",
+"MED-paget-disease-of-bone | Paget disease of bone",
+"MED-parinaud-syndrome | Parinaud syndrome",
+"MED-parkinson | Parkinson disease (PD)",
+"MED-paroxysmal-hemicrania | Paroxysmal hemicrania",
+"MED-parvovirus-b19 | Parvovirus B19 arthropathy",
+"MED-perioperative-beta-blockers | Perioperative beta-blockers",
+"MED-peripartum-cardiomyopathy | Peripartum cardiomyopathy (PPCM)",
+"MED-pheochromocytoma | Pheochromocytoma",
+"MED-pleural-effusion | Pleural effusion (Light criteria)",
+"MED-pneumocystis-pneumonia | Pneumocystis pneumonia (PJP)",
+"MED-polyarteritis-nodosa | Polyarteritis nodosa",
+"MED-polycythaemia-vera | Polycythaemia vera (PV)",
+"MED-polymyalgia-rheumatica | Polymyalgia rheumatica (PMR)",
+"MED-post-mi-drugs | Post-MI drug therapy",
+"MED-post-mi-mechanical | Post-MI mechanical complications",
+"MED-post-cardiac-arrest | Post-cardiac arrest care",
+"MED-post-infectious-gn | Post-infectious glomerulonephritis",
+"MED-post-obstructive-diuresis | Post-obstructive diuresis",
+"MED-pres | Posterior reversible encephalopathy",
+"MED-primary-cns-vasculitis | Primary CNS vasculitis (PACNS)",
+"MED-primary-aldosteronism | Primary aldosteronism",
+"MED-primary-biliary-cholangitis | Primary biliary cholangitis (PBC)",
+"MED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia (PCD)",
+"MED-primary-myelofibrosis | Primary myelofibrosis",
+"MED-primary-prevention-icd | Primary prevention ICD",
+"MED-psc | Primary sclerosing cholangitis (PSC)",
+"MED-primary-thyroid-lymphoma | Primary thyroid lymphoma",
+"MED-progressive-supranuclear-palsy | Progressive supranuclear palsy (PSP)",
+"MED-prolactinoma | Prolactinoma",
+"MED-prosthetic-valves | Prosthetic heart valves",
+"MED-pseudohypoparathyroidism | Pseudohypoparathyroidism",
+"MED-pseudothrombocytopenia | Pseudothrombocytopenia",
+"MED-psoriatic-arthritis | Psoriatic arthritis",
+"MED-plch | Pulmonary Langerhans cell histiocytosis",
+"MED-pap | Pulmonary alveolar proteinosis (PAP)",
+"MED-pah | Pulmonary arterial hypertension (PAH)",
+"MED-pavm | Pulmonary arteriovenous malformation",
+"MED-pulmonary-embolism | Pulmonary embolism (PE)",
+"MED-pulmonology-and-critical-care | Pulmonology and critical care",
+"MED-pure-red-cell-aplasia | Pure red cell aplasia (PRCA)",
+"MED-rabies-post-exposure-prophylaxis | Rabies post-exposure prophylaxis",
+"MED-radiation-pneumonitis | Radiation pneumonitis",
+"MED-raised-intracranial-pressure | Raised intracranial pressure",
+"MED-rapidly-progressive-gn | Rapidly progressive GN (RPGN)",
+"MED-raynaud-phenomenon | Raynaud phenomenon",
+"MED-re-expansion-oedema | Re-expansion pulmonary oedema",
+"MED-reactive-arthritis | Reactive arthritis",
+"MED-refeeding-syndrome | Refeeding syndrome",
+"MED-relapsing-polychondritis | Relapsing polychondritis",
+"MED-renal-artery-stenosis | Renal artery stenosis (RAS)",
+"MED-renal-tubular-acidosis | Renal tubular acidosis (RTA)",
+"MED-restless-legs-syndrome | Restless legs syndrome (RLS)",
+"MED-restrictive-lung-disease | Restrictive lung disease",
+"MED-rheumatoid-arthritis | Rheumatoid arthritis (RA)",
+"MED-rheumatology-and-autoimmune-disease | Rheumatology and autoimmune disease",
+"MED-sapho-syndrome | SAPHO syndrome",
+"MED-spikes-protocol | SPIKES protocol",
+"MED-stemi | STEMI (ST-elevation MI)",
+"MED-sarcoidosis | Sarcoidosis",
+"MED-scrub-typhus | Scrub typhus",
+"MED-sepsis | Sepsis",
+"MED-septic-shock | Septic shock",
+"MED-sgarbossa | Sgarbossa criteria (LBBB)",
+"MED-shigellosis | Shigellosis (bacillary dysentery)",
+"MED-shock-classification | Shock classification",
+"MED-sick-sinus-syndrome | Sick sinus syndrome",
+"MED-sickle-cell-disease | Sickle cell disease",
+"MED-sideroblastic-anaemia | Sideroblastic anaemia",
+"MED-silent-ischaemia | Silent myocardial ischaemia",
+"MED-sinus-arrhythmia | Sinus arrhythmia",
+"MED-sinusoidal-obstruction | Sinusoidal obstruction syndrome (SOS)",
+"MED-sjogren-syndrome | Sjogren syndrome",
+"MED-spirometry-flow-volume | Spirometry and flow-volume loops",
+"MED-spontaneous-bacterial-peritonitis-2 | Spontaneous bacterial peritonitis (SBP)",
+"MED-scad | Spontaneous coronary artery dissection",
+"MED-spontaneous-intracranial-hypotension | Spontaneous intracranial hypotension",
+"MED-spur-cell-anaemia | Spur cell anaemia",
+"MED-statin-therapy-in-acs | Statin therapy in ACS",
+"MED-status-epilepticus | Status epilepticus",
+"MED-steatorrhoea | Steatorrhoea (malabsorption)",
+"MED-stress-testing-in-lbbb | Stress testing in LBBB",
+"MED-stress-ulcer-prophylaxis | Stress ulcer prophylaxis",
+"MED-sturge-weber-syndrome | Sturge-Weber syndrome",
+"MED-subacute-combined-degeneration | Subacute combined degeneration",
+"MED-subarachnoid-haemorrhage | Subarachnoid haemorrhage",
+"MED-superior-vena-cava-syndrome | Superior vena cava (SVC) syndrome",
+"MED-swyer-james | Swyer-James-MacLeod syndrome",
+"MED-siadh | Syndrome of inappropriate ADH (SIADH)",
+"MED-synovial-fluid-analysis | Synovial fluid analysis",
+"MED-sle | Systemic lupus erythematosus (SLE)",
+"MED-systemic-mastocytosis | Systemic mastocytosis",
+"MED-systemic-sclerosis | Systemic sclerosis (SSc)",
+"MED-sezary-syndrome | Sézary syndrome (CTCL)",
+"MED-tsh-secreting-adenoma | TSH-secreting pituitary adenoma",
+"MED-tachycardia-cardiomyopathy | Tachycardia-induced cardiomyopathy",
+"MED-takayasu | Takayasu arteritis",
+"MED-takotsubo | Takotsubo cardiomyopathy",
+"MED-third-nerve-palsy | Third nerve palsy (CN III)",
+"MED-ttp | Thrombotic thrombocytopenic purpura",
+"MED-thyroid-nodule | Thyroid nodule",
+"MED-thyroid-storm | Thyroid storm",
+"MED-thyroiditis | Thyroiditis (subacute, postpartum)",
+"MED-thyrotoxicosis | Thyrotoxicosis (hyperthyroidism)",
+"MED-transient-global-amnesia | Transient global amnesia",
+"MED-trapped-lung | Trapped lung",
+"MED-tricuspid-regurgitation | Tricuspid regurgitation (TR)",
+"MED-trifascicular-block | Trifascicular block",
+"MED-trigeminal-neuralgia | Trigeminal neuralgia",
+"MED-tropical-sprue | Tropical sprue",
+"MED-tuberculous-meningitis | Tuberculous meningitis",
+"MED-tumour-lysis-syndrome-2 | Tumour lysis syndrome (TLS)",
+"MED-tumour-induced-osteomalacia | Tumour-induced osteomalacia",
+"MED-type-1-diabetes | Type 1 diabetes (T1DM)",
+"MED-type-2-mi | Type 2 myocardial infarction",
+"MED-ulcerative-colitis | Ulcerative colitis (UC)",
+"MED-uncal-herniation | Uncal herniation",
+"MED-upper-gi-bleeding | Upper GI bleeding",
+"MED-uraemic-bleeding | Uraemic bleeding",
+"MED-vipoma | VIPoma (WDHA syndrome)",
+"MED-variceal-bleeding | Variceal bleeding",
+"MED-vasospastic-angina | Vasospastic angina (Prinzmetal)",
+"MED-venous-thromboembolism | Venous thromboembolism (VTE)",
+"MED-ventricular-tachycardia | Ventricular tachycardia (VT)",
+"MED-vivax-malaria | Vivax malaria (P. vivax)",
+"MED-vocal-cord-dysfunction | Vocal cord dysfunction (VCD)",
+"MED-wpw | WPW syndrome",
+"MED-waldenstrom | Waldenström macroglobulinaemia",
+"MED-wallenberg-syndrome | Wallenberg syndrome (lateral medullary)",
+"MED-weber-syndrome | Weber syndrome (midbrain)",
+"MED-wellens | Wellens syndrome",
+"MED-wenckebach | Wenckebach (Mobitz I)",
+"MED-wernicke-encephalopathy | Wernicke encephalopathy",
+"MED-wilson-disease | Wilson disease",
+"MED-yellow-nail | Yellow nail syndrome",
+"MED-zollinger-ellison | Zollinger-Ellison syndrome"
+]
+}

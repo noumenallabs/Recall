@@ -1,0 +1,29 @@
+{
+ "batch": "W05",
+ "files": 10,
+ "checksumFailures": [],
+ "questions": 7000,
+ "converted": 7000,
+ "problems": [],
+ "byFormat": {
+  "clinical-vignette": 3893,
+  "single_best": 3086,
+  "multi_statement": 21
+ },
+ "bySubject": {
+  "Medicine": 1000,
+  "Microbiology": 1000,
+  "Obstetrics & Gynaecology": 1000,
+  "Pathology": 1000,
+  "Pediatrics": 1000,
+  "Pharmacology": 1000,
+  "Physiology": 1000
+ },
+ "flags": {
+  "long_stem": 754,
+  "absolute_word_cue": 369,
+  "negative_stem": 17
+ },
+ "duplicates": 0,
+ "duplicateSample": []
+}

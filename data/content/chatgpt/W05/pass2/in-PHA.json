@@ -1,0 +1,3081 @@
+{
+"subject": "Pharmacology",
+"code": "PHA",
+"proposed": [
+{
+"concept": "Drug Absorption & pH Partition",
+"count": 5,
+"aliases": [
+"absorption",
+"pka ionization",
+"ion trapping"
+],
+"sampleTopics": [
+"Drug Absorption & pH Partition",
+"Drug Absorption & pH Partition",
+"Drug Absorption & pH Partition"
+]
+},
+{
+"concept": "Oral Bioavailability & First-Pass",
+"count": 5,
+"aliases": [
+"bioavailability",
+"first-pass metabolism",
+"auc fraction"
+],
+"sampleTopics": [
+"Oral Bioavailability & First-Pass",
+"Oral Bioavailability & First-Pass",
+"Oral Bioavailability & First-Pass"
+]
+},
+{
+"concept": "Volume of Distribution Kinetics",
+"count": 5,
+"aliases": [
+"vd",
+"apparent volume",
+"tissue binding"
+],
+"sampleTopics": [
+"Volume of Distribution Kinetics",
+"Volume of Distribution Kinetics",
+"Volume of Distribution Kinetics"
+]
+},
+{
+"concept": "Plasma Protein Binding Dynamics",
+"count": 5,
+"aliases": [
+"protein binding",
+"albumin",
+"free fraction"
+],
+"sampleTopics": [
+"Plasma Protein Binding Dynamics",
+"Plasma Protein Binding Dynamics",
+"Plasma Protein Binding Dynamics"
+]
+},
+{
+"concept": "First-Order vs Zero-Order Kinetics",
+"count": 5,
+"aliases": [
+"zero-order",
+"michaelis-menten",
+"saturation kinetics"
+],
+"sampleTopics": [
+"First-Order vs Zero-Order Kinetics",
+"First-Order vs Zero-Order Kinetics",
+"First-Order vs Zero-Order Kinetics"
+]
+},
+{
+"concept": "Elimination Half-Life & Steady State",
+"count": 5,
+"aliases": [
+"half-life",
+"steady state",
+"t1/2"
+],
+"sampleTopics": [
+"Elimination Half-Life & Steady State",
+"Elimination Half-Life & Steady State",
+"Elimination Half-Life & Steady State"
+]
+},
+{
+"concept": "Loading & Maintenance Dosing",
+"count": 5,
+"aliases": [
+"loading dose",
+"maintenance dose",
+"clearance dosing"
+],
+"sampleTopics": [
+"Loading & Maintenance Dosing",
+"Loading & Maintenance Dosing",
+"Loading & Maintenance Dosing"
+]
+},
+{
+"concept": "Cytochrome P450 Inducers & Inhibitors",
+"count": 5,
+"aliases": [
+"cyp450",
+"enzyme induction",
+"enzyme inhibition"
+],
+"sampleTopics": [
+"Cytochrome P450 Inducers & Inhibitors",
+"Cytochrome P450 Inducers & Inhibitors",
+"Cytochrome P450 Inducers & Inhibitors"
+]
+},
+{
+"concept": "Phase I & Phase II Biotransformation",
+"count": 5,
+"aliases": [
+"phase ii conjugation",
+"glucuronidation",
+"acetylation"
+],
+"sampleTopics": [
+"Phase I & Phase II Biotransformation",
+"Phase I & Phase II Biotransformation",
+"Phase I & Phase II Biotransformation"
+]
+},
+{
+"concept": "Renal & Hepatic Drug Clearance",
+"count": 5,
+"aliases": [
+"clearance",
+"extraction ratio",
+"renal excretion"
+],
+"sampleTopics": [
+"Renal & Hepatic Drug Clearance",
+"Renal & Hepatic Drug Clearance",
+"Renal & Hepatic Drug Clearance"
+]
+},
+{
+"concept": "Potency vs Efficacy on DRC",
+"count": 5,
+"aliases": [
+"potency",
+"efficacy",
+"ec50 emax"
+],
+"sampleTopics": [
+"Potency vs Efficacy on DRC",
+"Potency vs Efficacy on DRC",
+"Potency vs Efficacy on DRC"
+]
+},
+{
+"concept": "Competitive vs Noncompetitive Block",
+"count": 5,
+"aliases": [
+"competitive antagonism",
+"noncompetitive",
+"schild shift"
+],
+"sampleTopics": [
+"Competitive vs Noncompetitive Block",
+"Competitive vs Noncompetitive Block",
+"Competitive vs Noncompetitive Block"
+]
+},
+{
+"concept": "Partial Agonists & Inverse Agonists",
+"count": 5,
+"aliases": [
+"partial agonist",
+"inverse agonist",
+"intrinsic activity"
+],
+"sampleTopics": [
+"Partial Agonists & Inverse Agonists",
+"Partial Agonists & Inverse Agonists",
+"Partial Agonists & Inverse Agonists"
+]
+},
+{
+"concept": "Spare Receptors & Desensitization",
+"count": 5,
+"aliases": [
+"spare receptors",
+"tachyphylaxis",
+"downregulation"
+],
+"sampleTopics": [
+"Spare Receptors & Desensitization",
+"Spare Receptors & Desensitization",
+"Spare Receptors & Desensitization"
+]
+},
+{
+"concept": "Therapeutic Index & Safety Margin",
+"count": 5,
+"aliases": [
+"therapeutic index",
+"td50 ed50",
+"narrow ti"
+],
+"sampleTopics": [
+"Therapeutic Index & Safety Margin",
+"Therapeutic Index & Safety Margin",
+"Therapeutic Index & Safety Margin"
+]
+},
+{
+"concept": "G-Protein Coupled Receptor Signaling",
+"count": 5,
+"aliases": [
+"gpcr",
+"gs gi gq",
+"second messengers"
+],
+"sampleTopics": [
+"G-Protein Coupled Receptor Signaling",
+"G-Protein Coupled Receptor Signaling",
+"G-Protein Coupled Receptor Signaling"
+]
+},
+{
+"concept": "Clinical Trial Phases I to IV",
+"count": 5,
+"aliases": [
+"clinical trials",
+"phase i-iv",
+"post-marketing"
+],
+"sampleTopics": [
+"Clinical Trial Phases I to IV",
+"Clinical Trial Phases I to IV",
+"Clinical Trial Phases I to IV"
+]
+},
+{
+"concept": "Pharmacovigilance & ADR Types",
+"count": 5,
+"aliases": [
+"pharmacovigilance",
+"adr types",
+"naranjo scale"
+],
+"sampleTopics": [
+"Pharmacovigilance & ADR Types",
+"Pharmacovigilance & ADR Types",
+"Pharmacovigilance & ADR Types"
+]
+},
+{
+"concept": "Pharmacogenetics & Polymorphisms",
+"count": 5,
+"aliases": [
+"pharmacogenetics",
+"nat2 acetylator",
+"cyp2d6 cyp2c19"
+],
+"sampleTopics": [
+"Pharmacogenetics & Polymorphisms",
+"Pharmacogenetics & Polymorphisms",
+"Pharmacogenetics & Polymorphisms"
+]
+},
+{
+"concept": "Teratogenicity & Pregnancy Drugs",
+"count": 5,
+"aliases": [
+"teratogens",
+"pregnancy drugs",
+"fetal toxicity"
+],
+"sampleTopics": [
+"Teratogenicity & Pregnancy Drugs",
+"Teratogenicity & Pregnancy Drugs",
+"Teratogenicity & Pregnancy Drugs"
+]
+},
+{
+"concept": "Direct Muscarinic Agonists",
+"count": 5,
+"aliases": [
+"muscarinic agonists",
+"bethanechol",
+"pilocarpine"
+],
+"sampleTopics": [
+"Direct Muscarinic Agonists",
+"Direct Muscarinic Agonists",
+"Direct Muscarinic Agonists"
+]
+},
+{
+"concept": "Reversible Anticholinesterases",
+"count": 5,
+"aliases": [
+"neostigmine",
+"physostigmine",
+"myasthenia gravis"
+],
+"sampleTopics": [
+"Reversible Anticholinesterases",
+"Reversible Anticholinesterases",
+"Reversible Anticholinesterases"
+]
+},
+{
+"concept": "Organophosphate Poisoning & Oximes",
+"count": 5,
+"aliases": [
+"organophosphates",
+"pralidoxime",
+"cholinergic crisis"
+],
+"sampleTopics": [
+"Organophosphate Poisoning & Oximes",
+"Organophosphate Poisoning & Oximes",
+"Organophosphate Poisoning & Oximes"
+]
+},
+{
+"concept": "Atropine & Antimuscarinic Drugs",
+"count": 5,
+"aliases": [
+"atropine",
+"antimuscarinics",
+"anticholinergics"
+],
+"sampleTopics": [
+"Atropine & Antimuscarinic Drugs",
+"Atropine & Antimuscarinic Drugs",
+"Atropine & Antimuscarinic Drugs"
+]
+},
+{
+"concept": "Depolarizing NMJ Blockers",
+"count": 5,
+"aliases": [
+"succinylcholine",
+"phase i block",
+"malignant hyperthermia"
+],
+"sampleTopics": [
+"Depolarizing NMJ Blockers",
+"Depolarizing NMJ Blockers",
+"Depolarizing NMJ Blockers"
+]
+},
+{
+"concept": "Nondepolarizing NMJ Blockers",
+"count": 5,
+"aliases": [
+"rocuronium",
+"cisatracurium",
+"hofmann elimination"
+],
+"sampleTopics": [
+"Nondepolarizing NMJ Blockers",
+"Nondepolarizing NMJ Blockers",
+"Nondepolarizing NMJ Blockers"
+]
+},
+{
+"concept": "NMJ Block Reversal & Sugammadex",
+"count": 5,
+"aliases": [
+"sugammadex",
+"neostigmine reversal",
+"train-of-four"
+],
+"sampleTopics": [
+"NMJ Block Reversal & Sugammadex",
+"NMJ Block Reversal & Sugammadex",
+"NMJ Block Reversal & Sugammadex"
+]
+},
+{
+"concept": "Epinephrine & Norepinephrine",
+"count": 5,
+"aliases": [
+"epinephrine",
+"norepinephrine",
+"dale vasomotor"
+],
+"sampleTopics": [
+"Epinephrine & Norepinephrine",
+"Epinephrine & Norepinephrine",
+"Epinephrine & Norepinephrine"
+]
+},
+{
+"concept": "Dopamine & Dobutamine Inotropes",
+"count": 5,
+"aliases": [
+"dopamine",
+"dobutamine",
+"inotropes"
+],
+"sampleTopics": [
+"Dopamine & Dobutamine Inotropes",
+"Dopamine & Dobutamine Inotropes",
+"Dopamine & Dobutamine Inotropes"
+]
+},
+{
+"concept": "Indirect & Mixed Sympathomimetics",
+"count": 5,
+"aliases": [
+"ephedrine",
+"tyramine",
+"amphetamines"
+],
+"sampleTopics": [
+"Indirect & Mixed Sympathomimetics",
+"Indirect & Mixed Sympathomimetics",
+"Indirect & Mixed Sympathomimetics"
+]
+},
+{
+"concept": "Selective Alpha-1 Adrenoceptor Drugs",
+"count": 5,
+"aliases": [
+"phenylephrine",
+"prazosin",
+"tamsulosin"
+],
+"sampleTopics": [
+"Selective Alpha-1 Adrenoceptor Drugs",
+"Selective Alpha-1 Adrenoceptor Drugs",
+"Selective Alpha-1 Adrenoceptor Drugs"
+]
+},
+{
+"concept": "Central Alpha-2 Agonists",
+"count": 5,
+"aliases": [
+"clonidine",
+"methyldopa",
+"dexmedetomidine"
+],
+"sampleTopics": [
+"Central Alpha-2 Agonists",
+"Central Alpha-2 Agonists",
+"Central Alpha-2 Agonists"
+]
+},
+{
+"concept": "Nonselective Alpha Blockers",
+"count": 5,
+"aliases": [
+"phenoxybenzamine",
+"phentolamine",
+"pheochromocytoma"
+],
+"sampleTopics": [
+"Nonselective Alpha Blockers",
+"Nonselective Alpha Blockers",
+"Nonselective Alpha Blockers"
+]
+},
+{
+"concept": "Cardioselective Beta-1 Blockers",
+"count": 5,
+"aliases": [
+"metoprolol",
+"esmolol",
+"nebivolol"
+],
+"sampleTopics": [
+"Cardioselective Beta-1 Blockers",
+"Cardioselective Beta-1 Blockers",
+"Cardioselective Beta-1 Blockers"
+]
+},
+{
+"concept": "Nonselective & Mixed Beta Blockers",
+"count": 5,
+"aliases": [
+"propranolol",
+"carvedilol",
+"labetalol"
+],
+"sampleTopics": [
+"Nonselective & Mixed Beta Blockers",
+"Nonselective & Mixed Beta Blockers",
+"Nonselective & Mixed Beta Blockers"
+]
+},
+{
+"concept": "Beta-Blocker Toxicity & Reversal",
+"count": 5,
+"aliases": [
+"beta-blocker overdose",
+"glucagon antidote",
+"bradycardia"
+],
+"sampleTopics": [
+"Beta-Blocker Toxicity & Reversal",
+"Beta-Blocker Toxicity & Reversal",
+"Beta-Blocker Toxicity & Reversal"
+]
+},
+{
+"concept": "Prostaglandin Analogs in Glaucoma",
+"count": 5,
+"aliases": [
+"latanoprost",
+"uveoscleral outflow",
+"glaucoma"
+],
+"sampleTopics": [
+"Prostaglandin Analogs in Glaucoma",
+"Prostaglandin Analogs in Glaucoma",
+"Prostaglandin Analogs in Glaucoma"
+]
+},
+{
+"concept": "Aqueous Humor Suppressants",
+"count": 5,
+"aliases": [
+"timolol",
+"brimonidine",
+"acetazolamide"
+],
+"sampleTopics": [
+"Aqueous Humor Suppressants",
+"Aqueous Humor Suppressants",
+"Aqueous Humor Suppressants"
+]
+},
+{
+"concept": "Acute Angle-Closure Glaucoma Rx",
+"count": 5,
+"aliases": [
+"angle-closure",
+"pilocarpine",
+"mannitol"
+],
+"sampleTopics": [
+"Acute Angle-Closure Glaucoma Rx",
+"Acute Angle-Closure Glaucoma Rx",
+"Acute Angle-Closure Glaucoma Rx"
+]
+},
+{
+"concept": "Autonomic Ocular & Bladder Drugs",
+"count": 5,
+"aliases": [
+"mirabegron",
+"oxybutynin",
+"mydriatics"
+],
+"sampleTopics": [
+"Autonomic Ocular & Bladder Drugs",
+"Autonomic Ocular & Bladder Drugs",
+"Autonomic Ocular & Bladder Drugs"
+]
+},
+{
+"concept": "Loop Diuretics & Ototoxicity",
+"count": 5,
+"aliases": [
+"furosemide",
+"nkcc2",
+"loop diuretics"
+],
+"sampleTopics": [
+"Loop Diuretics & Ototoxicity",
+"Loop Diuretics & Ototoxicity",
+"Loop Diuretics & Ototoxicity"
+]
+},
+{
+"concept": "Thiazides & Calcium Handling",
+"count": 5,
+"aliases": [
+"thiazides",
+"ncc cotransporter",
+"hypercalcemia"
+],
+"sampleTopics": [
+"Thiazides & Calcium Handling",
+"Thiazides & Calcium Handling",
+"Thiazides & Calcium Handling"
+]
+},
+{
+"concept": "Potassium-Sparing Diuretics",
+"count": 5,
+"aliases": [
+"spironolactone",
+"eplerenone",
+"amiloride"
+],
+"sampleTopics": [
+"Potassium-Sparing Diuretics",
+"Potassium-Sparing Diuretics",
+"Potassium-Sparing Diuretics"
+]
+},
+{
+"concept": "Carbonic Anhydrase & Osmotics",
+"count": 5,
+"aliases": [
+"acetazolamide",
+"mannitol",
+"altitude sickness"
+],
+"sampleTopics": [
+"Carbonic Anhydrase & Osmotics",
+"Carbonic Anhydrase & Osmotics",
+"Carbonic Anhydrase & Osmotics"
+]
+},
+{
+"concept": "ACE Inhibitors & Bradykinin",
+"count": 5,
+"aliases": [
+"ace inhibitors",
+"angioedema",
+"renal stenosis"
+],
+"sampleTopics": [
+"ACE Inhibitors & Bradykinin",
+"ACE Inhibitors & Bradykinin",
+"ACE Inhibitors & Bradykinin"
+]
+},
+{
+"concept": "ARBs & ARNI (Sacubitril-Valsartan)",
+"count": 5,
+"aliases": [
+"arbs",
+"sacubitril",
+"neprilysin"
+],
+"sampleTopics": [
+"ARBs & ARNI (Sacubitril-Valsartan)",
+"ARBs & ARNI (Sacubitril-Valsartan)",
+"ARBs & ARNI (Sacubitril-Valsartan)"
+]
+},
+{
+"concept": "Dihydropyridine Calcium Blockers",
+"count": 5,
+"aliases": [
+"amlodipine",
+"nifedipine",
+"nicardipine"
+],
+"sampleTopics": [
+"Dihydropyridine Calcium Blockers",
+"Dihydropyridine Calcium Blockers",
+"Dihydropyridine Calcium Blockers"
+]
+},
+{
+"concept": "Nondihydropyridine CCB Agents",
+"count": 5,
+"aliases": [
+"verapamil",
+"diltiazem",
+"av node block"
+],
+"sampleTopics": [
+"Nondihydropyridine CCB Agents",
+"Nondihydropyridine CCB Agents",
+"Nondihydropyridine CCB Agents"
+]
+},
+{
+"concept": "Hypertensive Emergency Drugs",
+"count": 5,
+"aliases": [
+"nitroprusside",
+"labetalol",
+"clevidipine"
+],
+"sampleTopics": [
+"Hypertensive Emergency Drugs",
+"Hypertensive Emergency Drugs",
+"Hypertensive Emergency Drugs"
+]
+},
+{
+"concept": "Direct Vasodilators & Minoxidil",
+"count": 5,
+"aliases": [
+"hydralazine",
+"minoxidil",
+"diazoxide"
+],
+"sampleTopics": [
+"Direct Vasodilators & Minoxidil",
+"Direct Vasodilators & Minoxidil",
+"Direct Vasodilators & Minoxidil"
+]
+},
+{
+"concept": "Organic Nitrates & Antianginals",
+"count": 5,
+"aliases": [
+"nitroglycerin",
+"ranolazine",
+"ivabradine"
+],
+"sampleTopics": [
+"Organic Nitrates & Antianginals",
+"Organic Nitrates & Antianginals",
+"Organic Nitrates & Antianginals"
+]
+},
+{
+"concept": "Heart Failure GDMT & Inotropes",
+"count": 5,
+"aliases": [
+"hfref gdmt",
+"digoxin",
+"milrinone"
+],
+"sampleTopics": [
+"Heart Failure GDMT & Inotropes",
+"Heart Failure GDMT & Inotropes",
+"Heart Failure GDMT & Inotropes"
+]
+},
+{
+"concept": "Class IA & IB Antiarrhythmics",
+"count": 5,
+"aliases": [
+"quinidine",
+"procainamide",
+"lidocaine"
+],
+"sampleTopics": [
+"Class IA & IB Antiarrhythmics",
+"Class IA & IB Antiarrhythmics",
+"Class IA & IB Antiarrhythmics"
+]
+},
+{
+"concept": "Class IC Antiarrhythmics",
+"count": 5,
+"aliases": [
+"flecainide",
+"propafenone",
+"cast trial"
+],
+"sampleTopics": [
+"Class IC Antiarrhythmics",
+"Class IC Antiarrhythmics",
+"Class IC Antiarrhythmics"
+]
+},
+{
+"concept": "Class III Amiodarone & Dronedarone",
+"count": 5,
+"aliases": [
+"amiodarone",
+"dronedarone",
+"qt prolongation"
+],
+"sampleTopics": [
+"Class III Amiodarone & Dronedarone",
+"Class III Amiodarone & Dronedarone",
+"Class III Amiodarone & Dronedarone"
+]
+},
+{
+"concept": "Adenosine & Nodal Antiarrhythmics",
+"count": 5,
+"aliases": [
+"adenosine",
+"psvt",
+"magnesium torsades"
+],
+"sampleTopics": [
+"Adenosine & Nodal Antiarrhythmics",
+"Adenosine & Nodal Antiarrhythmics",
+"Adenosine & Nodal Antiarrhythmics"
+]
+},
+{
+"concept": "Statins & Myopathy Interactions",
+"count": 5,
+"aliases": [
+"statins",
+"hmg-coa",
+"rhabdomyolysis"
+],
+"sampleTopics": [
+"Statins & Myopathy Interactions",
+"Statins & Myopathy Interactions",
+"Statins & Myopathy Interactions"
+]
+},
+{
+"concept": "PCSK9 Inhibitors & Inclisiran",
+"count": 5,
+"aliases": [
+"pcsk9",
+"evolocumab",
+"inclisiran"
+],
+"sampleTopics": [
+"PCSK9 Inhibitors & Inclisiran",
+"PCSK9 Inhibitors & Inclisiran",
+"PCSK9 Inhibitors & Inclisiran"
+]
+},
+{
+"concept": "Ezetimibe, Bempedoic & Resins",
+"count": 5,
+"aliases": [
+"ezetimibe",
+"bempedoic acid",
+"cholestyramine"
+],
+"sampleTopics": [
+"Ezetimibe, Bempedoic & Resins",
+"Ezetimibe, Bempedoic & Resins",
+"Ezetimibe, Bempedoic & Resins"
+]
+},
+{
+"concept": "Fibrates, Niacin & Triglycerides",
+"count": 5,
+"aliases": [
+"fenofibrate",
+"gemfibrozil",
+"niacin flushing"
+],
+"sampleTopics": [
+"Fibrates, Niacin & Triglycerides",
+"Fibrates, Niacin & Triglycerides",
+"Fibrates, Niacin & Triglycerides"
+]
+},
+{
+"concept": "Unfractionated Heparin & HIT",
+"count": 5,
+"aliases": [
+"heparin",
+"antithrombin iii",
+"hit"
+],
+"sampleTopics": [
+"Unfractionated Heparin & HIT",
+"Unfractionated Heparin & HIT",
+"Unfractionated Heparin & HIT"
+]
+},
+{
+"concept": "LMWH & Fondaparinux Kinetics",
+"count": 5,
+"aliases": [
+"enoxaparin",
+"fondaparinux",
+"anti-xa"
+],
+"sampleTopics": [
+"LMWH & Fondaparinux Kinetics",
+"LMWH & Fondaparinux Kinetics",
+"LMWH & Fondaparinux Kinetics"
+]
+},
+{
+"concept": "Warfarin & Vitamin K Reversal",
+"count": 5,
+"aliases": [
+"warfarin",
+"vkorc1",
+"inr reversal"
+],
+"sampleTopics": [
+"Warfarin & Vitamin K Reversal",
+"Warfarin & Vitamin K Reversal",
+"Warfarin & Vitamin K Reversal"
+]
+},
+{
+"concept": "Direct Oral Anticoagulants",
+"count": 5,
+"aliases": [
+"dabigatran",
+"apixaban",
+"rivaroxaban"
+],
+"sampleTopics": [
+"Direct Oral Anticoagulants",
+"Direct Oral Anticoagulants",
+"Direct Oral Anticoagulants"
+]
+},
+{
+"concept": "DOAC Reversal & Parenteral DTIs",
+"count": 5,
+"aliases": [
+"idarucizumab",
+"argatroban",
+"4f-pcc"
+],
+"sampleTopics": [
+"DOAC Reversal & Parenteral DTIs",
+"DOAC Reversal & Parenteral DTIs",
+"DOAC Reversal & Parenteral DTIs"
+]
+},
+{
+"concept": "Aspirin & P2Y12 Antiplatelets",
+"count": 5,
+"aliases": [
+"aspirin",
+"clopidogrel",
+"ticagrelor"
+],
+"sampleTopics": [
+"Aspirin & P2Y12 Antiplatelets",
+"Aspirin & P2Y12 Antiplatelets",
+"Aspirin & P2Y12 Antiplatelets"
+]
+},
+{
+"concept": "GP IIb/IIIa & PDE Antiplatelets",
+"count": 5,
+"aliases": [
+"abciximab",
+"tirofiban",
+"cilostazol"
+],
+"sampleTopics": [
+"GP IIb/IIIa & PDE Antiplatelets",
+"GP IIb/IIIa & PDE Antiplatelets",
+"GP IIb/IIIa & PDE Antiplatelets"
+]
+},
+{
+"concept": "Thrombolytics & Fibrinolysis",
+"count": 5,
+"aliases": [
+"alteplase",
+"tenecteplase",
+"streptokinase"
+],
+"sampleTopics": [
+"Thrombolytics & Fibrinolysis",
+"Thrombolytics & Fibrinolysis",
+"Thrombolytics & Fibrinolysis"
+]
+},
+{
+"concept": "Antifibrinolytics & Hemostatics",
+"count": 5,
+"aliases": [
+"tranexamic acid",
+"aminocaproic",
+"desmopressin"
+],
+"sampleTopics": [
+"Antifibrinolytics & Hemostatics",
+"Antifibrinolytics & Hemostatics",
+"Antifibrinolytics & Hemostatics"
+]
+},
+{
+"concept": "Hematopoietic Growth Factors",
+"count": 5,
+"aliases": [
+"erythropoietin",
+"filgrastim",
+"eltrombopag"
+],
+"sampleTopics": [
+"Hematopoietic Growth Factors",
+"Hematopoietic Growth Factors",
+"Hematopoietic Growth Factors"
+]
+},
+{
+"concept": "First & Second Gen H1 Blockers",
+"count": 5,
+"aliases": [
+"diphenhydramine",
+"cetirizine",
+"fexofenadine"
+],
+"sampleTopics": [
+"First & Second Gen H1 Blockers",
+"First & Second Gen H1 Blockers",
+"First & Second Gen H1 Blockers"
+]
+},
+{
+"concept": "Serotonin Receptors & Syndrome",
+"count": 5,
+"aliases": [
+"serotonin",
+"cyproheptadine",
+"5-ht receptors"
+],
+"sampleTopics": [
+"Serotonin Receptors & Syndrome",
+"Serotonin Receptors & Syndrome",
+"Serotonin Receptors & Syndrome"
+]
+},
+{
+"concept": "Acute Migraine Triptans & Gepants",
+"count": 5,
+"aliases": [
+"sumatriptan",
+"rimegepant",
+"lasmiditan"
+],
+"sampleTopics": [
+"Acute Migraine Triptans & Gepants",
+"Acute Migraine Triptans & Gepants",
+"Acute Migraine Triptans & Gepants"
+]
+},
+{
+"concept": "Migraine Prophylaxis & CGRP mAbs",
+"count": 5,
+"aliases": [
+"erenumab",
+"topiramate",
+"propranolol"
+],
+"sampleTopics": [
+"Migraine Prophylaxis & CGRP mAbs",
+"Migraine Prophylaxis & CGRP mAbs",
+"Migraine Prophylaxis & CGRP mAbs"
+]
+},
+{
+"concept": "Prostaglandin Analogs in Clinic",
+"count": 5,
+"aliases": [
+"misoprostol",
+"alprostadil",
+"epoprostenol"
+],
+"sampleTopics": [
+"Prostaglandin Analogs in Clinic",
+"Prostaglandin Analogs in Clinic",
+"Prostaglandin Analogs in Clinic"
+]
+},
+{
+"concept": "Nonselective NSAIDs & Toxicity",
+"count": 5,
+"aliases": [
+"ibuprofen",
+"indomethacin",
+"naproxen"
+],
+"sampleTopics": [
+"Nonselective NSAIDs & Toxicity",
+"Nonselective NSAIDs & Toxicity",
+"Nonselective NSAIDs & Toxicity"
+]
+},
+{
+"concept": "Selective COX-2 & Acetaminophen",
+"count": 5,
+"aliases": [
+"celecoxib",
+"acetaminophen",
+"napqi"
+],
+"sampleTopics": [
+"Selective COX-2 & Acetaminophen",
+"Selective COX-2 & Acetaminophen",
+"Selective COX-2 & Acetaminophen"
+]
+},
+{
+"concept": "Acute Gout & Colchicine Therapy",
+"count": 5,
+"aliases": [
+"colchicine",
+"gout flare",
+"anakinra"
+],
+"sampleTopics": [
+"Acute Gout & Colchicine Therapy",
+"Acute Gout & Colchicine Therapy",
+"Acute Gout & Colchicine Therapy"
+]
+},
+{
+"concept": "Chronic Urate-Lowering Therapy",
+"count": 5,
+"aliases": [
+"allopurinol",
+"febuxostat",
+"pegloticase"
+],
+"sampleTopics": [
+"Chronic Urate-Lowering Therapy",
+"Chronic Urate-Lowering Therapy",
+"Chronic Urate-Lowering Therapy"
+]
+},
+{
+"concept": "Rheumatoid DMARDs & Biologics",
+"count": 5,
+"aliases": [
+"methotrexate",
+"adalimumab",
+"tofacitinib"
+],
+"sampleTopics": [
+"Rheumatoid DMARDs & Biologics",
+"Rheumatoid DMARDs & Biologics",
+"Rheumatoid DMARDs & Biologics"
+]
+},
+{
+"concept": "Inhalational Anesthetics & MAC",
+"count": 5,
+"aliases": [
+"sevoflurane",
+"desflurane",
+"mac potency"
+],
+"sampleTopics": [
+"Inhalational Anesthetics & MAC",
+"Inhalational Anesthetics & MAC",
+"Inhalational Anesthetics & MAC"
+]
+},
+{
+"concept": "Intravenous Anesthetics",
+"count": 5,
+"aliases": [
+"propofol",
+"ketamine",
+"etomidate"
+],
+"sampleTopics": [
+"Intravenous Anesthetics",
+"Intravenous Anesthetics",
+"Intravenous Anesthetics"
+]
+},
+{
+"concept": "Local Anesthetics & LAST Toxicity",
+"count": 5,
+"aliases": [
+"lidocaine",
+"bupivacaine",
+"lipid emulsion"
+],
+"sampleTopics": [
+"Local Anesthetics & LAST Toxicity",
+"Local Anesthetics & LAST Toxicity",
+"Local Anesthetics & LAST Toxicity"
+]
+},
+{
+"concept": "Benzodiazepines & GABA-A Sites",
+"count": 5,
+"aliases": [
+"lorazepam",
+"midazolam",
+"gaba-a"
+],
+"sampleTopics": [
+"Benzodiazepines & GABA-A Sites",
+"Benzodiazepines & GABA-A Sites",
+"Benzodiazepines & GABA-A Sites"
+]
+},
+{
+"concept": "Flumazenil & Z-Drug Hypnotics",
+"count": 5,
+"aliases": [
+"flumazenil",
+"zolpidem",
+"suvorexant"
+],
+"sampleTopics": [
+"Flumazenil & Z-Drug Hypnotics",
+"Flumazenil & Z-Drug Hypnotics",
+"Flumazenil & Z-Drug Hypnotics"
+]
+},
+{
+"concept": "Barbiturates & CNS Depressants",
+"count": 5,
+"aliases": [
+"phenobarbital",
+"thiopental",
+"porphyria"
+],
+"sampleTopics": [
+"Barbiturates & CNS Depressants",
+"Barbiturates & CNS Depressants",
+"Barbiturates & CNS Depressants"
+]
+},
+{
+"concept": "Phenytoin & Carbamazepine AEDs",
+"count": 5,
+"aliases": [
+"phenytoin",
+"carbamazepine",
+"fosphenytoin"
+],
+"sampleTopics": [
+"Phenytoin & Carbamazepine AEDs",
+"Phenytoin & Carbamazepine AEDs",
+"Phenytoin & Carbamazepine AEDs"
+]
+},
+{
+"concept": "Valproate & Broad-Spectrum AEDs",
+"count": 5,
+"aliases": [
+"valproate",
+"lamotrigine",
+"levetiracetam"
+],
+"sampleTopics": [
+"Valproate & Broad-Spectrum AEDs",
+"Valproate & Broad-Spectrum AEDs",
+"Valproate & Broad-Spectrum AEDs"
+]
+},
+{
+"concept": "Absence & Specialized AEDs",
+"count": 5,
+"aliases": [
+"ethosuximide",
+"vigabatrin",
+"lacosamide"
+],
+"sampleTopics": [
+"Absence & Specialized AEDs",
+"Absence & Specialized AEDs",
+"Absence & Specialized AEDs"
+]
+},
+{
+"concept": "Status Epilepticus & Eclampsia",
+"count": 5,
+"aliases": [
+"status epilepticus",
+"magnesium sulfate",
+"lorazepam iv"
+],
+"sampleTopics": [
+"Status Epilepticus & Eclampsia",
+"Status Epilepticus & Eclampsia",
+"Status Epilepticus & Eclampsia"
+]
+},
+{
+"concept": "Levodopa & Carbidopa Kinetics",
+"count": 5,
+"aliases": [
+"levodopa",
+"carbidopa",
+"wearing-off"
+],
+"sampleTopics": [
+"Levodopa & Carbidopa Kinetics",
+"Levodopa & Carbidopa Kinetics",
+"Levodopa & Carbidopa Kinetics"
+]
+},
+{
+"concept": "Dopamine Agonists in Parkinson",
+"count": 5,
+"aliases": [
+"pramipexole",
+"ropinirole",
+"apomorphine"
+],
+"sampleTopics": [
+"Dopamine Agonists in Parkinson",
+"Dopamine Agonists in Parkinson",
+"Dopamine Agonists in Parkinson"
+]
+},
+{
+"concept": "MAO-B & COMT Inhibitors",
+"count": 5,
+"aliases": [
+"selegiline",
+"rasagiline",
+"entacapone"
+],
+"sampleTopics": [
+"MAO-B & COMT Inhibitors",
+"MAO-B & COMT Inhibitors",
+"MAO-B & COMT Inhibitors"
+]
+},
+{
+"concept": "Amantadine & Central M-Blockers",
+"count": 5,
+"aliases": [
+"amantadine",
+"trihexyphenidyl",
+"benztropine"
+],
+"sampleTopics": [
+"Amantadine & Central M-Blockers",
+"Amantadine & Central M-Blockers",
+"Amantadine & Central M-Blockers"
+]
+},
+{
+"concept": "Strong Opioid Agonists",
+"count": 5,
+"aliases": [
+"morphine",
+"fentanyl",
+"methadone"
+],
+"sampleTopics": [
+"Strong Opioid Agonists",
+"Strong Opioid Agonists",
+"Strong Opioid Agonists"
+]
+},
+{
+"concept": "Atypical Opioids & Tramadol",
+"count": 5,
+"aliases": [
+"tramadol",
+"meperidine",
+"tapentadol"
+],
+"sampleTopics": [
+"Atypical Opioids & Tramadol",
+"Atypical Opioids & Tramadol",
+"Atypical Opioids & Tramadol"
+]
+},
+{
+"concept": "Mixed Agonist-Antagonist Opioids",
+"count": 5,
+"aliases": [
+"buprenorphine",
+"pentazocine",
+"nalbuphine"
+],
+"sampleTopics": [
+"Mixed Agonist-Antagonist Opioids",
+"Mixed Agonist-Antagonist Opioids",
+"Mixed Agonist-Antagonist Opioids"
+]
+},
+{
+"concept": "Opioid Antagonists & Overdose",
+"count": 5,
+"aliases": [
+"naloxone",
+"naltrexone",
+"methylnaltrexone"
+],
+"sampleTopics": [
+"Opioid Antagonists & Overdose",
+"Opioid Antagonists & Overdose",
+"Opioid Antagonists & Overdose"
+]
+},
+{
+"concept": "Opioid Use Disorder Maintenance",
+"count": 5,
+"aliases": [
+"methadone oud",
+"suboxone",
+"opioid withdrawal"
+],
+"sampleTopics": [
+"Opioid Use Disorder Maintenance",
+"Opioid Use Disorder Maintenance",
+"Opioid Use Disorder Maintenance"
+]
+},
+{
+"concept": "Skeletal Muscle Relaxants",
+"count": 5,
+"aliases": [
+"baclofen",
+"tizanidine",
+"dantrolene"
+],
+"sampleTopics": [
+"Skeletal Muscle Relaxants",
+"Skeletal Muscle Relaxants",
+"Skeletal Muscle Relaxants"
+]
+},
+{
+"concept": "Typical Antipsychotics & EPS",
+"count": 5,
+"aliases": [
+"haloperidol",
+"chlorpromazine",
+"eps dystonia"
+],
+"sampleTopics": [
+"Typical Antipsychotics & EPS",
+"Typical Antipsychotics & EPS",
+"Typical Antipsychotics & EPS"
+]
+},
+{
+"concept": "Atypical Antipsychotics & Clozapine",
+"count": 5,
+"aliases": [
+"clozapine",
+"olanzapine",
+"aripiprazole"
+],
+"sampleTopics": [
+"Atypical Antipsychotics & Clozapine",
+"Atypical Antipsychotics & Clozapine",
+"Atypical Antipsychotics & Clozapine"
+]
+},
+{
+"concept": "Neuroleptic Malignant Syndrome",
+"count": 5,
+"aliases": [
+"nms",
+"bromocriptine",
+"lead-pipe rigidity"
+],
+"sampleTopics": [
+"Neuroleptic Malignant Syndrome",
+"Neuroleptic Malignant Syndrome",
+"Neuroleptic Malignant Syndrome"
+]
+},
+{
+"concept": "SSRIs & Discontinuation Syndrome",
+"count": 5,
+"aliases": [
+"fluoxetine",
+"sertraline",
+"paroxetine"
+],
+"sampleTopics": [
+"SSRIs & Discontinuation Syndrome",
+"SSRIs & Discontinuation Syndrome",
+"SSRIs & Discontinuation Syndrome"
+]
+},
+{
+"concept": "SNRIs & Atypical Antidepressants",
+"count": 5,
+"aliases": [
+"venlafaxine",
+"bupropion",
+"mirtazapine"
+],
+"sampleTopics": [
+"SNRIs & Atypical Antidepressants",
+"SNRIs & Atypical Antidepressants",
+"SNRIs & Atypical Antidepressants"
+]
+},
+{
+"concept": "Tricyclic Antidepressants & Overdose",
+"count": 5,
+"aliases": [
+"amitriptyline",
+"tca overdose",
+"qrs bicarbonate"
+],
+"sampleTopics": [
+"Tricyclic Antidepressants & Overdose",
+"Tricyclic Antidepressants & Overdose",
+"Tricyclic Antidepressants & Overdose"
+]
+},
+{
+"concept": "MAO Inhibitors & Interactions",
+"count": 5,
+"aliases": [
+"phenelzine",
+"tranylcypromine",
+"maoi washout"
+],
+"sampleTopics": [
+"MAO Inhibitors & Interactions",
+"MAO Inhibitors & Interactions",
+"MAO Inhibitors & Interactions"
+]
+},
+{
+"concept": "Lithium Pharmacology & Toxicity",
+"count": 5,
+"aliases": [
+"lithium",
+"nephrogenic di",
+"lithium toxicity"
+],
+"sampleTopics": [
+"Lithium Pharmacology & Toxicity",
+"Lithium Pharmacology & Toxicity",
+"Lithium Pharmacology & Toxicity"
+]
+},
+{
+"concept": "Bipolar Mood Stabilizers",
+"count": 5,
+"aliases": [
+"lamotrigine bipolar",
+"valproate mania",
+"quetiapine"
+],
+"sampleTopics": [
+"Bipolar Mood Stabilizers",
+"Bipolar Mood Stabilizers",
+"Bipolar Mood Stabilizers"
+]
+},
+{
+"concept": "ADHD Stimulants & Non-Stimulants",
+"count": 5,
+"aliases": [
+"methylphenidate",
+"atomoxetine",
+"guanfacine"
+],
+"sampleTopics": [
+"ADHD Stimulants & Non-Stimulants",
+"ADHD Stimulants & Non-Stimulants",
+"ADHD Stimulants & Non-Stimulants"
+]
+},
+{
+"concept": "Asthma Beta-2 Agonists & MART",
+"count": 5,
+"aliases": [
+"salbutamol",
+"formoterol",
+"gina mart"
+],
+"sampleTopics": [
+"Asthma Beta-2 Agonists & MART",
+"Asthma Beta-2 Agonists & MART",
+"Asthma Beta-2 Agonists & MART"
+]
+},
+{
+"concept": "Inhaled Steroids & Antimuscarinics",
+"count": 5,
+"aliases": [
+"budesonide",
+"tiotropium",
+"ipratropium"
+],
+"sampleTopics": [
+"Inhaled Steroids & Antimuscarinics",
+"Inhaled Steroids & Antimuscarinics",
+"Inhaled Steroids & Antimuscarinics"
+]
+},
+{
+"concept": "Leukotriene & Methylxanthine Drugs",
+"count": 5,
+"aliases": [
+"montelukast",
+"theophylline",
+"roflumilast"
+],
+"sampleTopics": [
+"Leukotriene & Methylxanthine Drugs",
+"Leukotriene & Methylxanthine Drugs",
+"Leukotriene & Methylxanthine Drugs"
+]
+},
+{
+"concept": "Severe Asthma Biologics",
+"count": 5,
+"aliases": [
+"omalizumab",
+"dupilumab",
+"mepolizumab"
+],
+"sampleTopics": [
+"Severe Asthma Biologics",
+"Severe Asthma Biologics",
+"Severe Asthma Biologics"
+]
+},
+{
+"concept": "Proton Pump Inhibitors & PCABs",
+"count": 5,
+"aliases": [
+"omeprazole",
+"vonoprazan",
+"ppi adverse"
+],
+"sampleTopics": [
+"Proton Pump Inhibitors & PCABs",
+"Proton Pump Inhibitors & PCABs",
+"Proton Pump Inhibitors & PCABs"
+]
+},
+{
+"concept": "H2 Blockers, Sucralfate & Antacids",
+"count": 5,
+"aliases": [
+"famotidine",
+"sucralfate",
+"bismuth"
+],
+"sampleTopics": [
+"H2 Blockers, Sucralfate & Antacids",
+"H2 Blockers, Sucralfate & Antacids",
+"H2 Blockers, Sucralfate & Antacids"
+]
+},
+{
+"concept": "Helicobacter pylori Eradication",
+"count": 5,
+"aliases": [
+"h pylori",
+"quadruple therapy",
+"clarithromycin"
+],
+"sampleTopics": [
+"Helicobacter pylori Eradication",
+"Helicobacter pylori Eradication",
+"Helicobacter pylori Eradication"
+]
+},
+{
+"concept": "Antiemetic 5-HT3 & NK1 Blockers",
+"count": 5,
+"aliases": [
+"ondansetron",
+"aprepitant",
+"cinv"
+],
+"sampleTopics": [
+"Antiemetic 5-HT3 & NK1 Blockers",
+"Antiemetic 5-HT3 & NK1 Blockers",
+"Antiemetic 5-HT3 & NK1 Blockers"
+]
+},
+{
+"concept": "Prokinetics & Laxative Classes",
+"count": 5,
+"aliases": [
+"metoclopramide",
+"lactulose",
+"lubiprostone"
+],
+"sampleTopics": [
+"Prokinetics & Laxative Classes",
+"Prokinetics & Laxative Classes",
+"Prokinetics & Laxative Classes"
+]
+},
+{
+"concept": "Inflammatory Bowel Disease Drugs",
+"count": 5,
+"aliases": [
+"mesalamine",
+"vedolizumab",
+"ustekinumab"
+],
+"sampleTopics": [
+"Inflammatory Bowel Disease Drugs",
+"Inflammatory Bowel Disease Drugs",
+"Inflammatory Bowel Disease Drugs"
+]
+},
+{
+"concept": "Insulin Preparations and Kinetics",
+"count": 5,
+"aliases": [
+"insulin analogs",
+"rapid acting insulin",
+"basal insulin",
+"nph insulin"
+],
+"sampleTopics": [
+"Insulin Preparations and Kinetics",
+"Insulin Preparations and Kinetics",
+"Insulin Preparations and Kinetics"
+]
+},
+{
+"concept": "Metformin Mechanism and Lactic Acidosis",
+"count": 5,
+"aliases": [
+"metformin",
+"biguanides",
+"ampk activation",
+"lactic acidosis"
+],
+"sampleTopics": [
+"Metformin Mechanism and Lactic Acidosis",
+"Metformin Mechanism and Lactic Acidosis",
+"Metformin Mechanism and Lactic Acidosis"
+]
+},
+{
+"concept": "Sulfonylureas and Meglitinides",
+"count": 5,
+"aliases": [
+"sulfonylureas",
+"meglitinides",
+"glimepiride",
+"repaglinide"
+],
+"sampleTopics": [
+"Sulfonylureas and Meglitinides",
+"Sulfonylureas and Meglitinides",
+"Sulfonylureas and Meglitinides"
+]
+},
+{
+"concept": "SGLT2 Inhibitors and Cardiorenal Benefit",
+"count": 5,
+"aliases": [
+"sglt2 inhibitors",
+"empagliflozin",
+"dapagliflozin",
+"euglycemic dka"
+],
+"sampleTopics": [
+"SGLT2 Inhibitors and Cardiorenal Benefit",
+"SGLT2 Inhibitors and Cardiorenal Benefit",
+"SGLT2 Inhibitors and Cardiorenal Benefit"
+]
+},
+{
+"concept": "GLP-1 Receptor Agonists and Tirzepatide",
+"count": 5,
+"aliases": [
+"glp-1 agonists",
+"semaglutide",
+"liraglutide",
+"tirzepatide"
+],
+"sampleTopics": [
+"GLP-1 Receptor Agonists and Tirzepatide",
+"GLP-1 Receptor Agonists and Tirzepatide",
+"GLP-1 Receptor Agonists and Tirzepatide"
+]
+},
+{
+"concept": "DPP-4 Inhibitors, TZDs, and Acarbose",
+"count": 5,
+"aliases": [
+"dpp-4 inhibitors",
+"pioglitazone",
+"acarbose",
+"thiazolidinediones"
+],
+"sampleTopics": [
+"DPP-4 Inhibitors, TZDs, and Acarbose",
+"DPP-4 Inhibitors, TZDs, and Acarbose",
+"DPP-4 Inhibitors, TZDs, and Acarbose"
+]
+},
+{
+"concept": "Thyroid Hormone Replacement Therapy",
+"count": 5,
+"aliases": [
+"levothyroxine",
+"hypothyroidism",
+"myxedema coma",
+"liothyronine"
+],
+"sampleTopics": [
+"Thyroid Hormone Replacement Therapy",
+"Thyroid Hormone Replacement Therapy",
+"Thyroid Hormone Replacement Therapy"
+]
+},
+{
+"concept": "Thionamides and Thyroid Storm Therapy",
+"count": 5,
+"aliases": [
+"methimazole",
+"propylthiouracil",
+"thyroid storm",
+"thionamides"
+],
+"sampleTopics": [
+"Thionamides and Thyroid Storm Therapy",
+"Thionamides and Thyroid Storm Therapy",
+"Thionamides and Thyroid Storm Therapy"
+]
+},
+{
+"concept": "Glucocorticoid Mechanisms and Potency",
+"count": 5,
+"aliases": [
+"glucocorticoids",
+"dexamethasone",
+"fludrocortisone",
+"prednisolone"
+],
+"sampleTopics": [
+"Glucocorticoid Mechanisms and Potency",
+"Glucocorticoid Mechanisms and Potency",
+"Glucocorticoid Mechanisms and Potency"
+]
+},
+{
+"concept": "Corticosteroid Adverse Effects",
+"count": 5,
+"aliases": [
+"steroid side effects",
+"steroid osteoporosis",
+"adrenal suppression",
+"steroid myopathy"
+],
+"sampleTopics": [
+"Corticosteroid Adverse Effects",
+"Corticosteroid Adverse Effects",
+"Corticosteroid Adverse Effects"
+]
+},
+{
+"concept": "Bisphosphonates and Osteoporosis",
+"count": 5,
+"aliases": [
+"bisphosphonates",
+"alendronate",
+"zoledronic acid",
+"mronj"
+],
+"sampleTopics": [
+"Bisphosphonates and Osteoporosis",
+"Bisphosphonates and Osteoporosis",
+"Bisphosphonates and Osteoporosis"
+]
+},
+{
+"concept": "Denosumab, Teriparatide, and Romosozumab",
+"count": 5,
+"aliases": [
+"denosumab",
+"teriparatide",
+"romosozumab",
+"anabolic bone drugs"
+],
+"sampleTopics": [
+"Denosumab, Teriparatide, and Romosozumab",
+"Denosumab, Teriparatide, and Romosozumab",
+"Denosumab, Teriparatide, and Romosozumab"
+]
+},
+{
+"concept": "Selective Estrogen Receptor Modulators",
+"count": 5,
+"aliases": [
+"serms",
+"tamoxifen",
+"raloxifene",
+"clomiphene"
+],
+"sampleTopics": [
+"Selective Estrogen Receptor Modulators",
+"Selective Estrogen Receptor Modulators",
+"Selective Estrogen Receptor Modulators"
+]
+},
+{
+"concept": "Aromatase Inhibitors in Breast Cancer",
+"count": 5,
+"aliases": [
+"aromatase inhibitors",
+"anastrozole",
+"letrozole",
+"exemestane"
+],
+"sampleTopics": [
+"Aromatase Inhibitors in Breast Cancer",
+"Aromatase Inhibitors in Breast Cancer",
+"Aromatase Inhibitors in Breast Cancer"
+]
+},
+{
+"concept": "Combined Oral Contraceptives",
+"count": 5,
+"aliases": [
+"combined ocps",
+"ocp contraindications",
+"ethinyl estradiol",
+"ocp interactions"
+],
+"sampleTopics": [
+"Combined Oral Contraceptives",
+"Combined Oral Contraceptives",
+"Combined Oral Contraceptives"
+]
+},
+{
+"concept": "Progestins and Emergency Contraception",
+"count": 5,
+"aliases": [
+"progestin only pill",
+"emergency contraception",
+"ulipristal",
+"mifepristone"
+],
+"sampleTopics": [
+"Progestins and Emergency Contraception",
+"Progestins and Emergency Contraception",
+"Progestins and Emergency Contraception"
+]
+},
+{
+"concept": "Oxytocin and Uterotonic Pharmacology",
+"count": 5,
+"aliases": [
+"oxytocin",
+"uterotonics",
+"methylergonovine",
+"carboprost"
+],
+"sampleTopics": [
+"Oxytocin and Uterotonic Pharmacology",
+"Oxytocin and Uterotonic Pharmacology",
+"Oxytocin and Uterotonic Pharmacology"
+]
+},
+{
+"concept": "Tocolytic Agents in Preterm Labor",
+"count": 5,
+"aliases": [
+"tocolytics",
+"nifedipine",
+"indomethacin",
+"magnesium sulfate"
+],
+"sampleTopics": [
+"Tocolytic Agents in Preterm Labor",
+"Tocolytic Agents in Preterm Labor",
+"Tocolytic Agents in Preterm Labor"
+]
+},
+{
+"concept": "Androgens, Antiandrogens, and 5-ARI",
+"count": 5,
+"aliases": [
+"finasteride",
+"dutasteride",
+"flutamide",
+"gnrh agonists"
+],
+"sampleTopics": [
+"Androgens, Antiandrogens, and 5-ARI",
+"Androgens, Antiandrogens, and 5-ARI",
+"Androgens, Antiandrogens, and 5-ARI"
+]
+},
+{
+"concept": "Pituitary, Somatostatin, and ADH Drugs",
+"count": 5,
+"aliases": [
+"octreotide",
+"cabergoline",
+"desmopressin",
+"tolvaptan"
+],
+"sampleTopics": [
+"Pituitary, Somatostatin, and ADH Drugs",
+"Pituitary, Somatostatin, and ADH Drugs",
+"Pituitary, Somatostatin, and ADH Drugs"
+]
+},
+{
+"concept": "Penicillin Pharmacology and Spectrum",
+"count": 5,
+"aliases": [
+"penicillin g",
+"benzathine penicillin",
+"probenecid",
+"pbp transpeptidase"
+],
+"sampleTopics": [
+"Penicillin Pharmacology and Spectrum",
+"Penicillin Pharmacology and Spectrum",
+"Penicillin Pharmacology and Spectrum"
+]
+},
+{
+"concept": "Beta-Lactamase Inhibitors and Combos",
+"count": 5,
+"aliases": [
+"beta-lactamase inhibitors",
+"piperacillin tazobactam",
+"ceftazidime avibactam",
+"clavulanate"
+],
+"sampleTopics": [
+"Beta-Lactamase Inhibitors and Combos",
+"Beta-Lactamase Inhibitors and Combos",
+"Beta-Lactamase Inhibitors and Combos"
+]
+},
+{
+"concept": "Cephalosporin Generations and Spectrum",
+"count": 5,
+"aliases": [
+"cephalosporins",
+"ceftriaxone",
+"cefepime",
+"ceftaroline",
+"cefiderocol"
+],
+"sampleTopics": [
+"Cephalosporin Generations and Spectrum",
+"Cephalosporin Generations and Spectrum",
+"Cephalosporin Generations and Spectrum"
+]
+},
+{
+"concept": "Carbapenems and Monobactams",
+"count": 5,
+"aliases": [
+"carbapenems",
+"imipenem cilastatin",
+"meropenem",
+"aztreonam"
+],
+"sampleTopics": [
+"Carbapenems and Monobactams",
+"Carbapenems and Monobactams",
+"Carbapenems and Monobactams"
+]
+},
+{
+"concept": "Vancomycin Pharmacology and Toxicity",
+"count": 5,
+"aliases": [
+"vancomycin",
+"glycopeptides",
+"red man syndrome",
+"vre resistance"
+],
+"sampleTopics": [
+"Vancomycin Pharmacology and Toxicity",
+"Vancomycin Pharmacology and Toxicity",
+"Vancomycin Pharmacology and Toxicity"
+]
+},
+{
+"concept": "Daptomycin and Lipoglycopeptides",
+"count": 5,
+"aliases": [
+"daptomycin",
+"lipopeptide",
+"surfactant inactivation",
+"cpk myopathy"
+],
+"sampleTopics": [
+"Daptomycin and Lipoglycopeptides",
+"Daptomycin and Lipoglycopeptides",
+"Daptomycin and Lipoglycopeptides"
+]
+},
+{
+"concept": "Linezolid and Oxazolidinones",
+"count": 5,
+"aliases": [
+"linezolid",
+"oxazolidinones",
+"serotonin syndrome",
+"myelosuppression"
+],
+"sampleTopics": [
+"Linezolid and Oxazolidinones",
+"Linezolid and Oxazolidinones",
+"Linezolid and Oxazolidinones"
+]
+},
+{
+"concept": "Aminoglycoside Kinetics and Toxicity",
+"count": 5,
+"aliases": [
+"aminoglycosides",
+"gentamicin",
+"amikacin",
+"ototoxicity"
+],
+"sampleTopics": [
+"Aminoglycoside Kinetics and Toxicity",
+"Aminoglycoside Kinetics and Toxicity",
+"Aminoglycoside Kinetics and Toxicity"
+]
+},
+{
+"concept": "Tetracyclines and Tigecycline",
+"count": 5,
+"aliases": [
+"doxycycline",
+"tetracyclines",
+"tigecycline",
+"minocycline"
+],
+"sampleTopics": [
+"Tetracyclines and Tigecycline",
+"Tetracyclines and Tigecycline",
+"Tetracyclines and Tigecycline"
+]
+},
+{
+"concept": "Macrolides and Ketolides",
+"count": 5,
+"aliases": [
+"macrolides",
+"azithromycin",
+"erythromycin",
+"clarithromycin"
+],
+"sampleTopics": [
+"Macrolides and Ketolides",
+"Macrolides and Ketolides",
+"Macrolides and Ketolides"
+]
+},
+{
+"concept": "Clindamycin and Anaerobic Coverage",
+"count": 5,
+"aliases": [
+"clindamycin",
+"lincosamides",
+"d-test resistance",
+"antitoxin therapy"
+],
+"sampleTopics": [
+"Clindamycin and Anaerobic Coverage",
+"Clindamycin and Anaerobic Coverage",
+"Clindamycin and Anaerobic Coverage"
+]
+},
+{
+"concept": "Fluoroquinolone Mechanisms and Spectrum",
+"count": 5,
+"aliases": [
+"fluoroquinolones",
+"ciprofloxacin",
+"levofloxacin",
+"moxifloxacin"
+],
+"sampleTopics": [
+"Fluoroquinolone Mechanisms and Spectrum",
+"Fluoroquinolone Mechanisms and Spectrum",
+"Fluoroquinolone Mechanisms and Spectrum"
+]
+},
+{
+"concept": "Fluoroquinolone Adverse Effects",
+"count": 5,
+"aliases": [
+"tendon rupture",
+"aortic aneurysm",
+"fluoroquinolone toxicity",
+"qtc prolongation"
+],
+"sampleTopics": [
+"Fluoroquinolone Adverse Effects",
+"Fluoroquinolone Adverse Effects",
+"Fluoroquinolone Adverse Effects"
+]
+},
+{
+"concept": "Trimethoprim-Sulfamethoxazole Therapy",
+"count": 5,
+"aliases": [
+"tmp-smx",
+"cotrimoxazole",
+"sulfonamides",
+"folate antagonists"
+],
+"sampleTopics": [
+"Trimethoprim-Sulfamethoxazole Therapy",
+"Trimethoprim-Sulfamethoxazole Therapy",
+"Trimethoprim-Sulfamethoxazole Therapy"
+]
+},
+{
+"concept": "Metronidazole and Nitroimidazoles",
+"count": 5,
+"aliases": [
+"metronidazole",
+"tinidazole",
+"anaerobic infections",
+"disulfiram reaction"
+],
+"sampleTopics": [
+"Metronidazole and Nitroimidazoles",
+"Metronidazole and Nitroimidazoles",
+"Metronidazole and Nitroimidazoles"
+]
+},
+{
+"concept": "Nitrofurantoin and Fosfomycin",
+"count": 5,
+"aliases": [
+"nitrofurantoin",
+"fosfomycin",
+"uncomplicated cystitis",
+"pulmonary fibrosis"
+],
+"sampleTopics": [
+"Nitrofurantoin and Fosfomycin",
+"Nitrofurantoin and Fosfomycin",
+"Nitrofurantoin and Fosfomycin"
+]
+},
+{
+"concept": "Polymyxins and Chloramphenicol",
+"count": 5,
+"aliases": [
+"colistin",
+"polymyxin b",
+"chloramphenicol",
+"gray baby syndrome"
+],
+"sampleTopics": [
+"Polymyxins and Chloramphenicol",
+"Polymyxins and Chloramphenicol",
+"Polymyxins and Chloramphenicol"
+]
+},
+{
+"concept": "Antimicrobial PK/PD Principles",
+"count": 5,
+"aliases": [
+"antimicrobial pk pd",
+"time dependent killing",
+"concentration dependent",
+"extended infusion"
+],
+"sampleTopics": [
+"Antimicrobial PK/PD Principles",
+"Antimicrobial PK/PD Principles",
+"Antimicrobial PK/PD Principles"
+]
+},
+{
+"concept": "Antibiotic Resistance Mechanisms",
+"count": 5,
+"aliases": [
+"antibiotic resistance",
+"mrsa meca",
+"esbl ampc",
+"carbapenemases"
+],
+"sampleTopics": [
+"Antibiotic Resistance Mechanisms",
+"Antibiotic Resistance Mechanisms",
+"Antibiotic Resistance Mechanisms"
+]
+},
+{
+"concept": "Antimicrobial Stewardship and Allergy",
+"count": 5,
+"aliases": [
+"antibiotic allergy",
+"surgical prophylaxis",
+"stewardship",
+"beta-lactam allergy"
+],
+"sampleTopics": [
+"Antimicrobial Stewardship and Allergy",
+"Antimicrobial Stewardship and Allergy",
+"Antimicrobial Stewardship and Allergy"
+]
+},
+{
+"concept": "First-Line Antitubercular Drugs",
+"count": 5,
+"aliases": [
+"isoniazid",
+"rifampin",
+"ethambutol",
+"pyrazinamide"
+],
+"sampleTopics": [
+"First-Line Antitubercular Drugs",
+"First-Line Antitubercular Drugs",
+"First-Line Antitubercular Drugs"
+]
+},
+{
+"concept": "Drug-Resistant TB and BPaLM Regimen",
+"count": 5,
+"aliases": [
+"mdr tb",
+"bedaquiline",
+"bpalm regimen",
+"pretomanid"
+],
+"sampleTopics": [
+"Drug-Resistant TB and BPaLM Regimen",
+"Drug-Resistant TB and BPaLM Regimen",
+"Drug-Resistant TB and BPaLM Regimen"
+]
+},
+{
+"concept": "Antileprosy Multidrug Therapy (MDT)",
+"count": 5,
+"aliases": [
+"leprosy mdt",
+"dapsone",
+"clofazimine",
+"leprosy reactions"
+],
+"sampleTopics": [
+"Antileprosy Multidrug Therapy (MDT)",
+"Antileprosy Multidrug Therapy (MDT)",
+"Antileprosy Multidrug Therapy (MDT)"
+]
+},
+{
+"concept": "Amphotericin B and Flucytosine",
+"count": 5,
+"aliases": [
+"amphotericin b",
+"flucytosine",
+"liposomal amphotericin",
+"polyene antifungals"
+],
+"sampleTopics": [
+"Amphotericin B and Flucytosine",
+"Amphotericin B and Flucytosine",
+"Amphotericin B and Flucytosine"
+]
+},
+{
+"concept": "Azole Antifungals and Interactions",
+"count": 5,
+"aliases": [
+"azoles",
+"fluconazole",
+"voriconazole",
+"posaconazole"
+],
+"sampleTopics": [
+"Azole Antifungals and Interactions",
+"Azole Antifungals and Interactions",
+"Azole Antifungals and Interactions"
+]
+},
+{
+"concept": "Echinocandins and Allylamines",
+"count": 5,
+"aliases": [
+"echinocandins",
+"caspofungin",
+"terbinafine",
+"griseofulvin"
+],
+"sampleTopics": [
+"Echinocandins and Allylamines",
+"Echinocandins and Allylamines",
+"Echinocandins and Allylamines"
+]
+},
+{
+"concept": "Anti-Herpesvirus and CMV Antivirals",
+"count": 5,
+"aliases": [
+"acyclovir",
+"ganciclovir",
+"foscarnet",
+"herpes antivirals"
+],
+"sampleTopics": [
+"Anti-Herpesvirus and CMV Antivirals",
+"Anti-Herpesvirus and CMV Antivirals",
+"Anti-Herpesvirus and CMV Antivirals"
+]
+},
+{
+"concept": "Influenza and Respiratory Antivirals",
+"count": 5,
+"aliases": [
+"oseltamivir",
+"baloxavir",
+"nirmatrelvir ritonavir",
+"ribavirin"
+],
+"sampleTopics": [
+"Influenza and Respiratory Antivirals",
+"Influenza and Respiratory Antivirals",
+"Influenza and Respiratory Antivirals"
+]
+},
+{
+"concept": "Hepatitis B and C Direct Antivirals",
+"count": 5,
+"aliases": [
+"hepatitis b drugs",
+"hepatitis c daa",
+"sofosbuvir",
+"entecavir tenofovir"
+],
+"sampleTopics": [
+"Hepatitis B and C Direct Antivirals",
+"Hepatitis B and C Direct Antivirals",
+"Hepatitis B and C Direct Antivirals"
+]
+},
+{
+"concept": "HIV NRTIs and NNRTIs",
+"count": 5,
+"aliases": [
+"hiv nrti",
+"tenofovir",
+"abacavir",
+"efavirenz"
+],
+"sampleTopics": [
+"HIV NRTIs and NNRTIs",
+"HIV NRTIs and NNRTIs",
+"HIV NRTIs and NNRTIs"
+]
+},
+{
+"concept": "HIV Integrase, Protease, and Entry Drugs",
+"count": 5,
+"aliases": [
+"dolutegravir",
+"bictegravir",
+"protease inhibitors",
+"maraviroc"
+],
+"sampleTopics": [
+"HIV Integrase, Protease, and Entry Drugs",
+"HIV Integrase, Protease, and Entry Drugs",
+"HIV Integrase, Protease, and Entry Drugs"
+]
+},
+{
+"concept": "HIV ART Regimens, PrEP, and PEP",
+"count": 5,
+"aliases": [
+"hiv art regimens",
+"hiv prep",
+"hiv pep",
+"iris timing"
+],
+"sampleTopics": [
+"HIV ART Regimens, PrEP, and PEP",
+"HIV ART Regimens, PrEP, and PEP",
+"HIV ART Regimens, PrEP, and PEP"
+]
+},
+{
+"concept": "Chloroquine and Artemisinin Therapies",
+"count": 5,
+"aliases": [
+"chloroquine",
+"artesunate",
+"artemisinin act",
+"severe malaria"
+],
+"sampleTopics": [
+"Chloroquine and Artemisinin Therapies",
+"Chloroquine and Artemisinin Therapies",
+"Chloroquine and Artemisinin Therapies"
+]
+},
+{
+"concept": "Primaquine, Tafenoquine, and Prophylaxis",
+"count": 5,
+"aliases": [
+"primaquine",
+"tafenoquine",
+"hypnozoites",
+"malaria prophylaxis"
+],
+"sampleTopics": [
+"Primaquine, Tafenoquine, and Prophylaxis",
+"Primaquine, Tafenoquine, and Prophylaxis",
+"Primaquine, Tafenoquine, and Prophylaxis"
+]
+},
+{
+"concept": "Antiamoebic and Antigiardial Agents",
+"count": 5,
+"aliases": [
+"antiamoebic drugs",
+"paromomycin",
+"nitazoxanide",
+"giardiasis therapy"
+],
+"sampleTopics": [
+"Antiamoebic and Antigiardial Agents",
+"Antiamoebic and Antigiardial Agents",
+"Antiamoebic and Antigiardial Agents"
+]
+},
+{
+"concept": "Antileishmanial and Trypanocidal Drugs",
+"count": 5,
+"aliases": [
+"leishmaniasis drugs",
+"miltefosine",
+"benznidazole",
+"trypanosomiasis"
+],
+"sampleTopics": [
+"Antileishmanial and Trypanocidal Drugs",
+"Antileishmanial and Trypanocidal Drugs",
+"Antileishmanial and Trypanocidal Drugs"
+]
+},
+{
+"concept": "Benzimidazoles and Nematode Therapy",
+"count": 5,
+"aliases": [
+"albendazole",
+"mebendazole",
+"pyrantel pamoate",
+"neurocysticercosis"
+],
+"sampleTopics": [
+"Benzimidazoles and Nematode Therapy",
+"Benzimidazoles and Nematode Therapy",
+"Benzimidazoles and Nematode Therapy"
+]
+},
+{
+"concept": "Ivermectin, DEC, and Praziquantel",
+"count": 5,
+"aliases": [
+"ivermectin",
+"praziquantel",
+"diethylcarbamazine",
+"strongyloides"
+],
+"sampleTopics": [
+"Ivermectin, DEC, and Praziquantel",
+"Ivermectin, DEC, and Praziquantel",
+"Ivermectin, DEC, and Praziquantel"
+]
+},
+{
+"concept": "Antimalarial and Parasitic Resistance",
+"count": 5,
+"aliases": [
+"chloroquine resistance",
+"artemisinin resistance",
+"pfcrt",
+"kelch13"
+],
+"sampleTopics": [
+"Antimalarial and Parasitic Resistance",
+"Antimalarial and Parasitic Resistance",
+"Antimalarial and Parasitic Resistance"
+]
+},
+{
+"concept": "Antimicrobial Pregnancy Safety Summary",
+"count": 5,
+"aliases": [
+"pregnancy antibiotics",
+"teratogenic drugs",
+"safe pregnancy drugs",
+"fetal drug toxicity"
+],
+"sampleTopics": [
+"Antimicrobial Pregnancy Safety Summary",
+"Antimicrobial Pregnancy Safety Summary",
+"Antimicrobial Pregnancy Safety Summary"
+]
+},
+{
+"concept": "Alkylating Agents & Mesna Rescue",
+"count": 5,
+"aliases": [
+"cyclophosphamide",
+"mesna acrolein",
+"alkylating agents"
+],
+"sampleTopics": [
+"Alkylating Agents & Mesna Rescue",
+"Alkylating Agents & Mesna Rescue",
+"Alkylating Agents & Mesna Rescue"
+]
+},
+{
+"concept": "Platinum Compounds Pharmacology",
+"count": 5,
+"aliases": [
+"cisplatin toxicity",
+"carboplatin calvert",
+"oxaliplatin neuropathy"
+],
+"sampleTopics": [
+"Platinum Compounds Pharmacology",
+"Platinum Compounds Pharmacology",
+"Platinum Compounds Pharmacology"
+]
+},
+{
+"concept": "Methotrexate & Leucovorin Rescue",
+"count": 5,
+"aliases": [
+"methotrexate",
+"leucovorin rescue",
+"glucarpidase mtx"
+],
+"sampleTopics": [
+"Methotrexate & Leucovorin Rescue",
+"Methotrexate & Leucovorin Rescue",
+"Methotrexate & Leucovorin Rescue"
+]
+},
+{
+"concept": "Pyrimidine & Purine Antimetabolites",
+"count": 5,
+"aliases": [
+"5-fluorouracil dpd",
+"6-mercaptopurine tpmt",
+"azathioprine allopurinol"
+],
+"sampleTopics": [
+"Pyrimidine & Purine Antimetabolites",
+"Pyrimidine & Purine Antimetabolites",
+"Pyrimidine & Purine Antimetabolites"
+]
+},
+{
+"concept": "Vinca Alkaloids & Taxanes",
+"count": 5,
+"aliases": [
+"vincristine neuropathy",
+"paclitaxel taxanes",
+"microtubule poisons"
+],
+"sampleTopics": [
+"Vinca Alkaloids & Taxanes",
+"Vinca Alkaloids & Taxanes",
+"Vinca Alkaloids & Taxanes"
+]
+},
+{
+"concept": "Topoisomerase & Anthracyclines",
+"count": 5,
+"aliases": [
+"doxorubicin dexrazoxane",
+"topoisomerase inhibitors",
+"irinotecan ugt1a1"
+],
+"sampleTopics": [
+"Topoisomerase & Anthracyclines",
+"Topoisomerase & Anthracyclines",
+"Topoisomerase & Anthracyclines"
+]
+},
+{
+"concept": "Targeted Tyrosine Kinase Inhibitors",
+"count": 5,
+"aliases": [
+"imatinib bcr-abl",
+"osimertinib egfr",
+"braf mek inhibitors"
+],
+"sampleTopics": [
+"Targeted Tyrosine Kinase Inhibitors",
+"Targeted Tyrosine Kinase Inhibitors",
+"Targeted Tyrosine Kinase Inhibitors"
+]
+},
+{
+"concept": "Monoclonal Antibodies & Checkpoint",
+"count": 5,
+"aliases": [
+"checkpoint inhibitors",
+"rituximab trastuzumab",
+"car-t crs tocilizumab"
+],
+"sampleTopics": [
+"Monoclonal Antibodies & Checkpoint",
+"Monoclonal Antibodies & Checkpoint",
+"Monoclonal Antibodies & Checkpoint"
+]
+},
+{
+"concept": "Endocrine Cancer Therapy",
+"count": 5,
+"aliases": [
+"tamoxifen serm",
+"aromatase inhibitors",
+"enzalutamide prostate"
+],
+"sampleTopics": [
+"Endocrine Cancer Therapy",
+"Endocrine Cancer Therapy",
+"Endocrine Cancer Therapy"
+]
+},
+{
+"concept": "Calcineurin Inhibitors Pharmacology",
+"count": 5,
+"aliases": [
+"cyclosporine",
+"tacrolimus fk506",
+"calcineurin inhibitors"
+],
+"sampleTopics": [
+"Calcineurin Inhibitors Pharmacology",
+"Calcineurin Inhibitors Pharmacology",
+"Calcineurin Inhibitors Pharmacology"
+]
+},
+{
+"concept": "mTOR & Antiproliferative Drugs",
+"count": 5,
+"aliases": [
+"sirolimus mtor",
+"mycophenolate impdh",
+"transplant immunosuppress"
+],
+"sampleTopics": [
+"mTOR & Antiproliferative Drugs",
+"mTOR & Antiproliferative Drugs",
+"mTOR & Antiproliferative Drugs"
+]
+},
+{
+"concept": "Heavy Metal Chelators",
+"count": 5,
+"aliases": [
+"dimercaprol bal",
+"succimer dmsa",
+"deferoxamine iron"
+],
+"sampleTopics": [
+"Heavy Metal Chelators",
+"Heavy Metal Chelators",
+"Heavy Metal Chelators"
+]
+},
+{
+"concept": "Paracetamol & N-Acetylcysteine",
+"count": 5,
+"aliases": [
+"acetaminophen toxicity",
+"n-acetylcysteine nac",
+"rumack-matthew"
+],
+"sampleTopics": [
+"Paracetamol & N-Acetylcysteine",
+"Paracetamol & N-Acetylcysteine",
+"Paracetamol & N-Acetylcysteine"
+]
+},
+{
+"concept": "Toxic Alcohols & Fomepizole",
+"count": 5,
+"aliases": [
+"methanol toxicity",
+"ethylene glycol",
+"fomepizole adh"
+],
+"sampleTopics": [
+"Toxic Alcohols & Fomepizole",
+"Toxic Alcohols & Fomepizole",
+"Toxic Alcohols & Fomepizole"
+]
+},
+{
+"concept": "Cyanide & MetHb Antidotes",
+"count": 5,
+"aliases": [
+"cyanide hydroxocobalamin",
+"methemoglobinemia",
+"methylene blue g6pd"
+],
+"sampleTopics": [
+"Cyanide & MetHb Antidotes",
+"Cyanide & MetHb Antidotes",
+"Cyanide & MetHb Antidotes"
+]
+},
+{
+"concept": "Digoxin Toxicity & Fab Antidote",
+"count": 5,
+"aliases": [
+"digoxin toxicity",
+"digoxin immune fab",
+"bidirectional vt"
+],
+"sampleTopics": [
+"Digoxin Toxicity & Fab Antidote",
+"Digoxin Toxicity & Fab Antidote",
+"Digoxin Toxicity & Fab Antidote"
+]
+},
+{
+"concept": "LAST & Lipid Emulsion Rescue",
+"count": 5,
+"aliases": [
+"last local anesthetic",
+"intralipid rescue",
+"bupivacaine cardiotox"
+],
+"sampleTopics": [
+"LAST & Lipid Emulsion Rescue",
+"LAST & Lipid Emulsion Rescue",
+"LAST & Lipid Emulsion Rescue"
+]
+},
+{
+"concept": "Salicylate & TCA Overdose",
+"count": 5,
+"aliases": [
+"salicylate toxicity",
+"tca overdose bicarb",
+"qrs prolongation tca"
+],
+"sampleTopics": [
+"Salicylate & TCA Overdose",
+"Salicylate & TCA Overdose",
+"Salicylate & TCA Overdose"
+]
+},
+{
+"concept": "Beta-Blocker & CCB Overdose",
+"count": 5,
+"aliases": [
+"beta blocker overdose",
+"ccb toxicity hiet",
+"glucagon hiet"
+],
+"sampleTopics": [
+"Beta-Blocker & CCB Overdose",
+"Beta-Blocker & CCB Overdose",
+"Beta-Blocker & CCB Overdose"
+]
+},
+{
+"concept": "Carbon Monoxide & Snakebite",
+"count": 5,
+"aliases": [
+"carbon monoxide hbo",
+"snakebite antivenom",
+"neostigmine cobra"
+],
+"sampleTopics": [
+"Carbon Monoxide & Snakebite",
+"Carbon Monoxide & Snakebite",
+"Carbon Monoxide & Snakebite"
+]
+}
+],
+"existing": [
+"PHA-ace-inhibitors | ACE inhibitors",
+"PHA-acromegaly-drugs | Acromegaly drugs",
+"PHA-acyclovir | Acyclovir",
+"PHA-adenosine | Adenosine",
+"PHA-adr-types | Adverse drug reactions (types A-D)",
+"PHA-alkylating-agents | Alkylating agents",
+"PHA-alpha1-blockers | Alpha-1 blockers",
+"PHA-alpha2-agonists | Alpha-2 adrenergic agonists",
+"PHA-aminoglycosides | Aminoglycosides",
+"PHA-amiodarone | Amiodarone",
+"PHA-amphotericin-b | Amphotericin B",
+"PHA-sex-steroids | Androgens, estrogens and 5-ARIs",
+"PHA-arb | Angiotensin receptor blockers",
+"PHA-antacids | Antacids",
+"PHA-anthelmintics | Anthelminthic drugs",
+"PHA-anti-cd20-cd19 | Anti-CD20 and CD19 antibodies",
+"PHA-anti-vegf-egfr | Anti-VEGF and anti-EGFR antibodies",
+"PHA-anti-tubercular | Anti-tubercular drugs",
+"PHA-antiarrhythmics | Antiarrhythmic drugs",
+"PHA-antibiotic-pkpd | Antibiotic PK/PD and killing",
+"PHA-antidiarrhoeal | Antidiarrhoeal drugs",
+"PHA-antiemetics | Antiemetic drugs",
+"PHA-antimalarials | Antimalarial drugs",
+"PHA-antimicrobial-pharmacology | Antimicrobial pharmacology",
+"PHA-antimuscarinics | Antimuscarinic agents",
+"PHA-antiprotozoal | Antiprotozoal drugs",
+"PHA-antithyroid | Antithyroid drugs",
+"PHA-antitussives | Antitussives",
+"PHA-aromatase-inhibitors | Aromatase inhibitors",
+"PHA-aspirin | Aspirin (ASA)",
+"PHA-asthma-atopy-biologics | Asthma and atopy biologics",
+"PHA-atypical-antipsychotics | Atypical antipsychotics",
+"PHA-autonomic-and-neuromuscular-pharmacology | Autonomic and neuromuscular pharmacology",
+"PHA-azole-antifungals | Azole antifungals",
+"PHA-benzodiazepines | Benzodiazepines",
+"PHA-beta-adrenergic-agonists | Beta-adrenergic agonists",
+"PHA-beta-blockers | Beta-blockers",
+"PHA-beta-lactams | Beta-lactam antibiotics",
+"PHA-bioavailability | Bioavailability and bioequivalence",
+"PHA-botulinum-toxin | Botulinum toxin",
+"PHA-bupropion | Bupropion",
+"PHA-cns-pharmacology-and-psychopharmacology | CNS pharmacology and psychopharmacology",
+"PHA-cyp450-interactions | CYP450 drug interactions",
+"PHA-calcineurin-inhibitors | Calcineurin inhibitors",
+"PHA-calcium-channel-blockers | Calcium channel blockers",
+"PHA-carbamazepine | Carbamazepine",
+"PHA-carbapenems | Carbapenems",
+"PHA-carbonic-anhydrase-inhibitors | Carbonic anhydrase inhibitors",
+"PHA-cardiovascular-and-haem-pharmacology | Cardiovascular and haem pharmacology",
+"PHA-cephalosporins | Cephalosporins",
+"PHA-chemo-rescue | Chemotherapy rescue agents",
+"PHA-chloramphenicol | Chloramphenicol",
+"PHA-cinacalcet | Cinacalcet",
+"PHA-clindamycin | Clindamycin",
+"PHA-clozapine | Clozapine",
+"PHA-colchicine | Colchicine",
+"PHA-eculizumab-complement | Complement inhibitors",
+"PHA-constipation-drugs | Constipation drugs",
+"PHA-conventional-dmards | Conventional DMARDs",
+"PHA-corticosteroids | Corticosteroids",
+"PHA-cotrimoxazole | Cotrimoxazole (TMP-SMX)",
+"PHA-cytarabine | Cytarabine",
+"PHA-cytotoxic-antibiotics | Cytotoxic antibiotics",
+"PHA-doacs | DOACs (direct oral anticoagulants)",
+"PHA-dapsone | Dapsone",
+"PHA-daptomycin | Daptomycin",
+"PHA-dermatophyte-antifungals | Dermatophyte antifungals",
+"PHA-diazoxide | Diazoxide",
+"PHA-digoxin | Digoxin",
+"PHA-direct-vasodilators | Direct arterial vasodilators",
+"PHA-donepezil | Donepezil",
+"PHA-dopamine-agonists | Dopamine agonists",
+"PHA-drug-antagonism | Drug antagonism",
+"PHA-drug-development | Drug development and trials",
+"PHA-dili | Drug-induced liver injury (DILI)",
+"PHA-drug-induced-lupus | Drug-induced lupus",
+"PHA-drug-nephrotoxicity | Drug-induced nephrotoxicity",
+"PHA-drug-response-curves-and-selectivity | Drug-response curves and selectivity",
+"PHA-echinocandins | Echinocandins",
+"PHA-emicizumab | Emicizumab",
+"PHA-endocrine-pharmacology | Endocrine pharmacology",
+"PHA-enzyme-inhibitors-and-ion-channels | Enzyme inhibitors and ion channels",
+"PHA-ethosuximide | Ethosuximide",
+"PHA-ezetimibe-bempedoic | Ezetimibe and bempedoic acid",
+"PHA-ferric-carboxymaltose | Ferric carboxymaltose (FCM)",
+"PHA-fibrates | Fibrates (PPAR-alpha)",
+"PHA-fidaxomicin | Fidaxomicin",
+"PHA-fingolimod | Fingolimod",
+"PHA-flucytosine | Flucytosine (5-FC)",
+"PHA-fluoroquinolones | Fluoroquinolones",
+"PHA-fluorouracil | Fluorouracil (5-FU)",
+"PHA-g-csf | G-CSF (filgrastim)",
+"PHA-glp1 | GLP-1 receptor agonists",
+"PHA-gpiib-iiia | GPIIb/IIIa inhibitors",
+"PHA-ganciclovir-foscarnet | Ganciclovir and foscarnet",
+"PHA-mucosal-protection | Gastric mucosal protection",
+"PHA-gnrh-analogues | GnRH analogues",
+"PHA-h1-antihistamines | H1 antihistamines",
+"PHA-h2-blockers | H2 receptor blockers",
+"PHA-half-life-steady-state | Half-life and steady state",
+"PHA-heparins | Heparins and fondaparinux",
+"PHA-hepatitis-c-drugs | Hepatitis C drugs",
+"PHA-hormonal-contraceptives | Hormonal contraceptives",
+"PHA-hydroxyurea | Hydroxyurea",
+"PHA-ibd-drugs | IBD drugs",
+"PHA-checkpoint-inhibitors | Immune checkpoint inhibitors",
+"PHA-immunopharmacology-and-oncology-drugs | Immunopharmacology and oncology drugs",
+"PHA-inborn-error-drugs | Inborn errors of metabolism drugs",
+"PHA-indirect-sympathomimetics | Indirect sympathomimetics",
+"PHA-influenza-antivirals | Influenza antivirals",
+"PHA-inhalational-anaesthetics | Inhalational anaesthetics",
+"PHA-inhaled-corticosteroids | Inhaled corticosteroids",
+"PHA-insulin-analogues | Insulin analogues",
+"PHA-ion-trapping | Ion trapping",
+"PHA-jak-inhibitors | JAK inhibitors",
+"PHA-jarisch-herxheimer | Jarisch-Herxheimer reaction",
+"PHA-asparaginase | L-asparaginase",
+"PHA-levodopa | Levodopa and COMT inhibitors",
+"PHA-levothyroxine | Levothyroxine",
+"PHA-linezolid | Linezolid",
+"PHA-lithium | Lithium",
+"PHA-liver-disease-drugs | Liver disease drugs",
+"PHA-loading-maintenance-dose | Loading vs maintenance dose",
+"PHA-local-anaesthetics | Local anaesthetics",
+"PHA-loop-diuretics | Loop diuretics",
+"PHA-maoi | MAO inhibitors",
+"PHA-macrolides | Macrolides",
+"PHA-mannitol | Mannitol",
+"PHA-metformin | Metformin",
+"PHA-methaemoglobinaemia | Methaemoglobinaemia",
+"PHA-methotrexate | Methotrexate and antifolates",
+"PHA-metyrosine | Metyrosine",
+"PHA-mifepristone | Mifepristone",
+"PHA-migraine-drugs | Migraine drugs",
+"PHA-montelukast | Montelukast",
+"PHA-morphine | Morphine",
+"PHA-mupirocin | Mupirocin",
+"PHA-muscarinic-agonists | Muscarinic agonists",
+"PHA-mycophenolate | Mycophenolate",
+"PHA-nmda-antagonists | NMDA receptor antagonists",
+"PHA-nrtis | NRTIs (tenofovir, abacavir)",
+"PHA-nsaids | NSAIDs",
+"PHA-nmbas | Neuromuscular blockers",
+"PHA-newer-antiepileptics | Newer antiepileptic drugs",
+"PHA-niacin | Niacin (nicotinic acid)",
+"PHA-nitrates | Nitrates (organic)",
+"PHA-antidepressants | Non-TCA antidepressants",
+"PHA-non-tnf-biologics | Non-TNF biologics",
+"PHA-opioid-analgesics | Opioid analgesics",
+"PHA-opioid-antagonists | Opioid antagonists",
+"PHA-oral-hypoglycaemics | Oral hypoglycaemic agents",
+"PHA-osteoporosis-drugs | Osteoporosis drugs",
+"PHA-other-antiretrovirals | Other antiretroviral classes",
+"PHA-p-glycoprotein | P-glycoprotein (P-gp) efflux",
+"PHA-p2y12 | P2Y12 inhibitors",
+"PHA-parp-inhibitors | PARP inhibitors",
+"PHA-pcsk9 | PCSK9 inhibitors",
+"PHA-paracetamol | Paracetamol (acetaminophen)",
+"PHA-pharmacokinetics-and-drug-metabolism | Pharmacokinetics and drug metabolism",
+"PHA-pharmacovigilance-and-clinical-trials | Pharmacovigilance and clinical trials",
+"PHA-pde-inhibitors | Phosphodiesterase inhibitors",
+"PHA-platinum-agents | Platinum agents",
+"PHA-polymyxins | Polymyxins (colistin)",
+"PHA-potassium-sparing-diuretics | Potassium-sparing diuretics",
+"PHA-potency-efficacy | Potency, efficacy, therapeutic index",
+"PHA-propofol-infusion-syndrome | Propofol infusion syndrome",
+"PHA-prostaglandin-glaucoma | Prostaglandin analogues (glaucoma)",
+"PHA-ppi | Proton pump inhibitors",
+"PHA-pulmonary-hypertension | Pulmonary hypertension drugs",
+"PHA-ranolazine-ivabradine | Ranolazine and ivabradine",
+"PHA-receptor-pharmacology-and-signalling | Receptor pharmacology and signalling",
+"PHA-receptor-signalling | Receptor signalling pathways",
+"PHA-respiratory-gi-and-antidote-drugs | Respiratory, GI and antidote drugs",
+"PHA-ritonavir-boosting | Ritonavir and CYP3A4 boosting",
+"PHA-serms | SERMs (tamoxifen, clomiphene)",
+"PHA-sglt2 | SGLT2 inhibitors",
+"PHA-serotonin-receptors | Serotonin (5-HT) receptor drugs",
+"PHA-serotonin-syndrome | Serotonin syndrome",
+"PHA-sirolimus | Sirolimus",
+"PHA-statin-associated-myopathy | Statin-associated myopathy",
+"PHA-statins | Statins (HMG-CoA reductase)",
+"PHA-steroidogenesis-inhibitors | Steroidogenesis inhibitors",
+"PHA-stevens-johnson | Stevens-Johnson syndrome (SJS/TEN)",
+"PHA-tnf-inhibitors | TNF-alpha inhibitors",
+"PHA-teratogenic-drugs | Teratogenic drugs",
+"PHA-tetracyclines | Tetracyclines",
+"PHA-thiazide-diuretics | Thiazide diuretics",
+"PHA-thiopurines | Thiopurines (azathioprine, 6-MP)",
+"PHA-thrombolytics | Thrombolytics (tPA)",
+"PHA-tirzepatide | Tirzepatide",
+"PHA-tocolytics | Tocolytic drugs",
+"PHA-topoisomerase-inhibitors | Topoisomerase inhibitors",
+"PHA-tranexamic-acid | Tranexamic acid",
+"PHA-transplant-biologics | Transplant biologics",
+"PHA-trastuzumab | Trastuzumab (HER2 therapy)",
+"PHA-typical-antipsychotics | Typical antipsychotics",
+"PHA-tyrosine-kinase-inhibitors | Tyrosine kinase inhibitors",
+"PHA-uricosurics | Uricosuric agents",
+"PHA-urinary-antibiotics | Urinary antibiotics",
+"PHA-valproate | Valproate",
+"PHA-vancomycin | Vancomycin",
+"PHA-vasopressin-drugs | Vasopressin analogues and antagonists",
+"PHA-vasopressors-inotropes | Vasopressors and inotropes",
+"PHA-vedolizumab | Vedolizumab",
+"PHA-venetoclax | Venetoclax",
+"PHA-microtubule-agents | Vinca alkaloids and taxanes",
+"PHA-volume-of-distribution | Volume of distribution",
+"PHA-warfarin | Warfarin",
+"PHA-xanthine-oxidase-inhibitors | Xanthine oxidase inhibitors",
+"PHA-yohimbine-ganglion-blockers | Yohimbine and ganglion blockers",
+"PHA-z-drugs-dora | Z-drugs and orexin antagonists",
+"PHA-zero-order-kinetics | Zero-order (saturable) kinetics"
+]
+}
