@@ -136,6 +136,7 @@ const summary = (decision, note) => `model: external-1\nfinal review: ${decision
 
 async function asLead(pool, admin, fn) {
   const c = await pool.connect();
+  c.on('error', () => {}); // a dropped connection fails the query in hand, not the process
   try {
     await c.query('begin');
     await c.query('set local role recall_lead');

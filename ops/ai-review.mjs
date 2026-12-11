@@ -318,6 +318,7 @@ async function asReviewer(conn, reviewer, fn) {
 async function withConnection(db, fn) {
  if (db instanceof pg.Pool) {
   const c = await db.connect();
+  c.on('error', () => {}); // a dropped connection fails the query in hand, not the process
   try {
    return await fn(c);
   } finally {
