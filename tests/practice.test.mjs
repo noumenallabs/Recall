@@ -39,11 +39,16 @@ test('daily practice, diagnostic, recheck and progress', async t => {
  };
  const agent = await newId('agent_service'), rev1 = await newId('reviewer'), rev2 = await newId('reviewer');
  const lead = await newId('lead_reviewer'), s1 = await newId('student'), s2 = await newId('student');
- const answer = (who, item, chosen, confidence, mode) => call(who, 'traps.answer($1::uuid, $2, $3, $4)', [item, chosen, confidence, mode]);
+ const versionByItem = new Map();
+ const grade = (who, item, version, choices, confidence, mode, key = null) =>
+  call(who, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid)', [item, version, choices, confidence, mode, key]);
+ const answer = (who, item, chosen, confidence, mode) => grade(who, item, versionByItem.get(item), [chosen], confidence, mode);
 
  await as(agent, 'recall_agent', 'select traps.upsert_concepts($1::jsonb)', [JSON.stringify(CONCEPTS)]);
  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['practice-fixture', JSON.stringify(ENTRIES)]);
- const versions = (await db.query('select version_id from gate.draft_packet_entries')).rows.map(r => r.version_id);
+ const entries = (await db.query('select item_id,version_id from gate.draft_packet_entries')).rows;
+ for (const {item_id, version_id} of entries) versionByItem.set(item_id, version_id);
+ const versions = entries.map(r => r.version_id);
  for (const v of versions) {
   for (const r of [rev1, rev2]) await as(r, 'recall_web', 'select study_api.submit_review($1, $2, $3, array[true,true,true], 14)', [v, 'approve', 'Fixture rationale']);
   await as(lead, 'recall_lead', 'select study_api.attest_rights($1, $2)', [v, 'Fixture rights evidence']);
@@ -66,11 +71,13 @@ test('daily practice, diagnostic, recheck and progress', async t => {
  await t.test('the baseline covers every subject first and hides the keys', async () => {
   baseline = await call(s1, 'traps.start_diagnostic($1)', ['baseline']);
   assert.equal(baseline.total, 20);
+  assert.equal(baseline.answeredBefore, 0);
+  assert.ok(baseline.items.every(i => i.versionId === versionByItem.get(i.itemId) && i.selectionKind === 'single'));
   assert.equal(baseline.items.length, 20);
   assert.deepEqual(new Set(baseline.items.slice(0, 3).map(i => i.subject)), new Set(Object.values(SUBJECTS)));
   assert.equal(new Set(baseline.items.map(i => i.itemId)).size, 20);
   const text = JSON.stringify(baseline);
-  assert.ok(!text.includes('answerIndex') && !text.includes('rationale') && !text.includes('Rationale'));
+  assert.ok(!text.includes('answerIndices') && !text.includes('answerIndex') && !text.includes('rationale') && !text.includes('Rationale'));
   assert.equal(baseline.items[0].reviewBasis, 'clinician');
   // Resuming returns the same questions.
   assert.deepEqual((await call(s1, 'traps.start_diagnostic($1)', ['baseline'])).items, baseline.items);
@@ -91,14 +98,17 @@ test('daily practice, diagnostic, recheck and progress', async t => {
    assert.equal(r.answerIndex, 2);
    if (i === 0) {
     // A resent answer (dropped connection, second tap) returns the saved grading and writes nothing.
-    const again = await answer(s1, item.itemId, 0, 'guess', 'diagnostic');
-    assert.equal(again.correct, true);
-    assert.equal(again.answerIndex, 2);
+    const again = await answer(s1, item.itemId, 2, 'sure', 'diagnostic');
+    assert.deepEqual(again, r);
+    await assert.rejects(answer(s1, item.itemId, 0, 'guess', 'diagnostic'), /answer already saved/);
+    const resumed = await call(s1, 'traps.start_diagnostic($1)', ['baseline']);
+    assert.equal(resumed.answeredBefore, 1);
+    assert.equal(resumed.items.length, 19);
    }
   }
   // The diagnostic is now closed; a resent last answer still gets its saved result.
   const last = baseline.items.at(-1);
-  assert.equal((await answer(s1, last.itemId, 2, 'sure', 'diagnostic')).correct, baseline.items.length % 2 === 1);
+  assert.equal((await answer(s1, last.itemId, 0, 'unsure', 'diagnostic')).correct, false);
   const saved = (await db.query("select count(*)::int as n from traps.attempts where student_id = $1 and mode = 'diagnostic'", [s1])).rows[0].n;
   assert.equal(saved, baseline.items.length);
   await assert.rejects(call(s1, 'traps.start_diagnostic($1)', ['baseline']), WRONG_STATE);
@@ -145,6 +155,46 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   d = await call(s1, 'traps.daily()');
   assert.equal(d.doneToday, 1);
   assert.ok(!d.items.some(i => i.itemId === dueItems[0]));
+ });
+
+ await t.test('daily fast path matches the original picker at 0, partial and 20+ eligible due', async () => {
+  const previous = await readFile('postgres/migrations/202612110200_published_cache.sql', 'utf8');
+  const reference = previous.slice(previous.indexOf('create or replace function traps.daily()'), previous.lastIndexOf('commit;'));
+  await db.exec(reference.replace('traps.daily()', 'traps.daily_reference()'));
+  await db.exec('revoke execute on function traps.daily_reference() from public; grant execute on function traps.daily_reference() to recall_web');
+  const who = await newId('student');
+  const ids = (await db.query("select item_id from traps.published where kind = 'question' order by item_id")).rows.map(row => row.item_id);
+  const compare = async (due, fresh, doneToday) => {
+   const optimized = await call(who, 'traps.daily()');
+   const original = await call(who, 'traps.daily_reference()');
+   assert.deepEqual(optimized, original);
+   assert.deepEqual([optimized.due, optimized.fresh, optimized.doneToday], [due, fresh, doneToday]);
+   assert.ok(optimized.items.every(i => i.versionId === versionByItem.get(i.itemId)));
+   assert.ok(!JSON.stringify(optimized).includes('answerIndex'));
+   return optimized;
+  };
+  const schedule = ids => db.query(`insert into traps.item_schedule
+    (student_id,item_id,concept_id,interval_days,due_on,last_at)
+    select $1,p.item_id,p.concept_id,1,traps.today()-(get_byte(uuid_send(p.item_id),0)%3),clock_timestamp()-interval '2 days'
+    from traps.published p where p.item_id = any($2::uuid[])`, [who, ids]);
+  await compare(0,20,0);
+  await schedule(ids.slice(0,3));
+  await compare(3,17,0);
+  await schedule(ids.slice(3,26));
+  // A practice answer at the first instant of the India day excludes that item;
+  // the previous day's last instant does not, even if the older question is due.
+  await answer(who, ids[0], 2, 'sure', 'practice');
+  await answer(who, ids[1], 2, 'sure', 'practice');
+  await db.query(`update traps.attempts set created_at=(traps.today()::timestamp at time zone 'Asia/Kolkata')
+    - case when item_id=$2 then interval '1 microsecond' else interval '0 seconds' end
+    where student_id=$1`,[who,ids[1]]);
+  await db.query('update traps.item_schedule set due_on=traps.today()-5 where student_id=$1 and item_id=any($2::uuid[])',[who,ids.slice(0,2)]);
+  const full = await compare(20,0,0);
+  assert.ok(!full.items.some(i=>i.itemId===ids[0]));
+  assert.equal(full.items[0].itemId,ids[1]);
+  for (const item of full.items) await answer(who,item.itemId,2,'sure','daily');
+  const rest = await compare(5,1,20);
+  assert.ok(rest.items.every(i=>!full.items.some(prev=>prev.itemId===i.itemId)), 'next set has no repeated items or 20-per-day cap');
  });
 
  await t.test('open traps come first among new questions', async () => {
@@ -216,8 +266,18 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.ok(p.recheckOpensOn);
   const re = await call(s1, 'traps.start_diagnostic($1)', ['recheck']);
   assert.deepEqual(new Set(re.items.map(i => i.itemId)), new Set(baseline.items.map(i => i.itemId)));
-  for (const item of re.items) await answer(s1, item.itemId, 2, 'sure', 'recheck');
+  const [first, ...rest] = re.items;
+  await answer(s1, first.itemId, 2, 'sure', 'recheck');
+  assert.equal((await call(s1, 'traps.diagnostic_summary($1)', ['recheck'])).result.answered, 1);
+  const resumed = await call(s1, 'traps.start_diagnostic($1)', ['recheck']);
+  assert.equal(resumed.answeredBefore, 1);
+  assert.deepEqual(resumed.items, rest);
+  for (const item of resumed.items) await answer(s1, item.itemId, 2, 'sure', 'recheck');
+  const summary = await call(s1, 'traps.diagnostic_summary($1)', ['recheck']);
+  assert.equal(summary.result.answered, 20);
+  assert.deepEqual(summary.comparison, {matched:20, baselineCorrect:10, recheckCorrect:20, excluded:0});
   p = await call(s1, 'traps.progress()');
+  assert.deepEqual(p.comparison, summary.comparison);
   assert.equal(p.recheck.correct, 20);
   assert.equal(p.baseline.correct, 10);
   assert.ok(p.retention.answered >= 20);
@@ -227,16 +287,17 @@ test('daily practice, diagnostic, recheck and progress', async t => {
  await t.test('a request key makes every write safe to send again', async () => {
   const s3 = await newId('student');
   const items = (await db.query('select item_id from traps.published_items() where kind = $1 order by item_id limit 2', ['question'])).rows.map(r => r.item_id);
-  const keyed = (key, item, chosen) => call(s3, 'traps.answer($1::uuid, $2, $3, $4, $5::uuid)', [item, chosen, 'sure', 'hunt', key]);
+  const keyed = (key, item, chosen) => grade(s3,item,versionByItem.get(item),[chosen],'sure','hunt',key);
   const count = async (table) => (await db.query(`select count(*)::int as n from traps.${table} where student_id = $1`, [s3])).rows[0].n;
   const k1 = crypto.randomUUID();
-  assert.equal((await keyed(k1, items[0], 2)).correct, true);
-  // The resend returns the saved grading, even if the second copy carries another choice.
-  assert.equal((await keyed(k1, items[0], 0)).correct, true);
+  const receipt = await keyed(k1, items[0], 2);
+  assert.equal(receipt.correct, true);
+  assert.deepEqual(await keyed(k1, items[0], 2), receipt, 'same request returns its original due date and result');
+  await assert.rejects(keyed(k1, items[0], 0), INVALID, 'changed choices are not the same request');
   assert.equal(await count('attempts'), 1);
   // A key belongs to one question.
   await assert.rejects(keyed(k1, items[1], 2), INVALID);
-  // Without a key, hunt answers are saved each time (the old signature still works).
+  // A new answer in hunt is saved independently.
   await answer(s3, items[1], 2, null, 'hunt');
   assert.equal(await count('attempts'), 2);
 
@@ -255,7 +316,7 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal((await db.query('select times_logged from traps.student_concepts where student_id = $1', [s3])).rows[0].times_logged, 2);
   // Keys are per student: another student's identical key is a separate write.
   const s4 = await newId('student');
-  await call(s4, 'traps.answer($1::uuid, $2, $3, $4, $5::uuid)', [items[0], 2, 'sure', 'hunt', k1]);
+  await grade(s4,items[0],versionByItem.get(items[0]),[2],'sure','hunt',k1);
   assert.equal((await db.query('select count(*)::int as n from traps.attempts where request_key = $1', [k1])).rows[0].n, 2);
   // The lock helper is not callable from the web role.
   await assert.rejects(call(s3, 'traps.lock_student($1::uuid)', [s3]), DENIED);
@@ -342,4 +403,64 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal(p.baseline, null);
   assert.equal(p.streak, 0);
  });
+
+ await t.test('saved versions govern grading, the paper, and exact Day-30 pairs through a release change', async () => {
+  const who = await newId('student');
+  const set = await call(who, 'traps.start_diagnostic($1)', ['baseline']);
+  const [replacement, legacy, removal] = set.items;
+  for (const item of set.items) await answer(who,item.itemId,2,'sure','diagnostic');
+  const dailyUser = await newId('student');
+  const saveKey = crypto.randomUUID();
+  const original = await grade(dailyUser,replacement.itemId,replacement.versionId,[2],'sure','daily',saveKey);
+  assert.equal(original.versionId,replacement.versionId);
+  assert.deepEqual(original.answerIndices,[2]);
+  assert.equal(typeof original.dueOn,'string');
+
+  // This row simulates a pre-migration attempt: the score is known; the served version is not.
+  await db.query(`update traps.attempts set version_id=null,choice_indices=null,result_cleared=null,result_due_on=null
+    where student_id=$1 and item_id=$2 and mode='diagnostic'`,[who,legacy.itemId]);
+  await db.query("update traps.diagnostics set started_at=started_at-interval '31 days',finished_at=finished_at-interval '31 days' where student_id=$1",[who]);
+  await db.query("update traps.attempts set created_at=created_at-interval '31 days' where student_id=$1",[who]);
+
+  // A lead publishes a reviewed revision of a fictional item; the learner's old tab is not regraded.
+  const active = (await db.query('select release_id from gate.active_release')).rows[0].release_id;
+  const nextVersion = (await db.query(`insert into gate.versions(item_id,body)
+   select item_id,jsonb_set(body,'{answerIndex}','0'::jsonb) from gate.versions where id=$1 returning id`,[replacement.versionId])).rows[0].id;
+  await db.query('update gate.items set current_version_id=$2 where id=$1',[replacement.itemId,nextVersion]);
+  for (const r of [rev1,rev2]) {
+   await as(r,'recall_web','select study_api.submit_review($1,$2,$3,array[true,true,true],14)',[nextVersion,'approve','Fictional revision review']);
+  }
+  await as(lead,'recall_lead','select study_api.attest_rights($1,$2)',[nextVersion,'Fictional revision rights evidence']);
+  const available = (await db.query('select version_id from traps.published')).rows.map(r=>r.version_id);
+  await as(lead,'recall_lead','select study_api.release($1::uuid[])',[[...available,nextVersion]]);
+  await assert.rejects(grade(dailyUser,replacement.itemId,replacement.versionId,[2],'sure','daily',saveKey),/question version changed/);
+  const attempts = (await db.query('select version_id,correct from traps.attempts where student_id=$1',[dailyUser])).rows;
+  assert.deepEqual(attempts,[{version_id:replacement.versionId,correct:true}]);
+  const paper = (await call(dailyUser,'traps.home()')).paper[0];
+  assert.equal(paper.key,null);
+  assert.deepEqual(paper.answerIndices,[]);
+  assert.equal(paper.options,0);
+
+  const check = await call(who,'traps.start_diagnostic($1)',['recheck']);
+  assert.equal(check.items.length,18);
+  assert.ok(!check.items.some(i=>i.itemId===replacement.itemId||i.itemId===legacy.itemId));
+  assert.ok(check.items.some(i=>i.itemId===removal.itemId));
+  await db.query('update gate.items set quarantined_at=clock_timestamp() where id=$1',[removal.itemId]);
+  await assert.rejects(grade(who,removal.itemId,removal.versionId,[2],'sure','recheck'),/item not available/);
+  const remaining = (await call(who,'traps.start_diagnostic($1)',['recheck'])).items;
+  assert.equal(remaining.length,17);
+  for (const item of remaining) await answer(who,item.itemId,2,'sure','recheck');
+  const result = await call(who,'traps.diagnostic_summary($1)',['recheck']);
+  assert.ok(result.result.finishedAt);
+  assert.equal(result.result.answered,17);
+  assert.deepEqual(result.comparison,{matched:17,baselineCorrect:17,recheckCorrect:17,excluded:3});
+  const other = await newId('student');
+  assert.deepEqual(await call(other,'traps.diagnostic_summary($1)',['recheck']),{result:null,comparison:null});
+  await assert.rejects(call(who,'traps.answer($1::uuid,2,$2,$3)',[replacement.itemId,'sure','daily']),/question version required/);
+
+  await db.query('update gate.items set current_version_id=$2 where id=$1',[replacement.itemId,replacement.versionId]);
+  await db.query('update gate.items set quarantined_at=null where id=$1',[removal.itemId]);
+  await db.query('update gate.active_release set release_id=$1',[active]);
+ });
+
 });

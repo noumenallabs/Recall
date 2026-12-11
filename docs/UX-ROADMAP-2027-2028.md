@@ -2,7 +2,7 @@
 
 11 December 2026. The living, commentable version is the [Recall UX roadmap doc](https://claude.ai/artifact/H3pAdxGcGANuMfsbJwsmgo); this file is a snapshot. Competitor detail is in [COMPETITOR-TEARDOWN.md](COMPETITOR-TEARDOWN.md).
 
-> **Status:** the PR that added this file also fixed audit items A1 (right and wrong colours), A4 (confidence row hidden under the Check bar), A6 (sticky bar covering content) and part of A9 (the verdict now names the answer letters for screen readers).
+> **Status:** the PR that added this file also fixed audit items A1 (right and wrong colours), A4 (confidence row hidden under the Check bar), A6 (sticky bar covering content) and part of A9 (the verdict now names the answer letters for screen readers). PR 15 (grading, learner UX and performance) separately adds a "Review & sources" panel and the next review date on every revealed question (part of A18), keeps keyboard focus on the question stem between questions, and sends new guests straight to their first baseline question.
 
 ## Summary
 

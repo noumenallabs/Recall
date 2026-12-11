@@ -94,7 +94,7 @@ Take the job each feature does, not its form, and run it through Recall's memory
 | DAMS | AI timestamps and golden points in videos | Every explanation ends with one **golden line** worth remembering, used as the card's recall prompt |
 | DAMS | Five test levels | **Ladder**: mini set → subject test → section mock → full mock, unlocked by retention, not by purchase |
 | Cerebellum | Attempt questions while a video plays | **Pause-and-answer**: a question pops at the moment a concept is taught in any 90-second clip |
-| Cerebellum | Search across everything | Global search with synonyms ("WPW", "MS murmur"), the index already exists in `public/concept-index.json` |
+| Cerebellum | Search across everything | Global search with synonyms ("WPW", "MS murmur"), the concept catalog already ships in the app |
 | AMBOSS | Linked library from every question | One tap from any question to its concept card and the trust record |
 | AMBOSS | Anki add-on | **Export to Anki** and import from Anki, so power users bring their decks |
 | Oncourse | Smart Notes (photo or PDF → cards) | **GT autopsy**: photo of a result screen → a queue of the concepts you missed |

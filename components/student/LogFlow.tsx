@@ -1,5 +1,6 @@
 'use client';
 
+import conceptCatalog from '../../lib/concept-catalog-current.json';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent} from 'react';
 import {useRouter} from 'next/navigation';
@@ -37,7 +38,7 @@ const EMPTY_FORM: Form = {platform: '', name: '', takenOn: '', nextOn: '', answe
 // The concept index is fetched once per page load and shared by every visit to this screen.
 let indexRequest: Promise<ConceptEntry[]> | null = null;
 function loadIndex(): Promise<ConceptEntry[]> {
-  indexRequest ??= fetch('/concept-index.json')
+  indexRequest ??= fetch(conceptCatalog.href)
     .then((res) => {
       if (!res.ok) throw new Error('concept index');
       return res.json() as Promise<{concepts: ConceptEntry[]}>;
@@ -94,7 +95,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0);
+  const [released, setReleased] = useState<{term:string; matches:ConceptEntry[]; failed:boolean} | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
   const [showNotListed, setShowNotListed] = useState(false);
@@ -110,13 +112,22 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     optionalCount(form.answered) !== undefined &&
     optionalCount(form.flagged) !== undefined;
 
-  const results = useMemo(
-    () => (index && query.trim().length >= 2 ? searchConcepts(index, query, RESULT_LIMIT) : []),
-    [index, query],
-  );
-  const noMatch = query.trim().length >= 2 && (indexFailed || (index !== null && results.length === 0));
+  const term = query.trim();
+  const lookupReleased = !preview && step === 'traps' && term.length >= 2 && term.length <= 80;
+  const searchingReleased = lookupReleased && released?.term !== term;
+  const results = useMemo(() => {
+    if (term.length < 2) return [];
+    const listed = index ? searchConcepts(index, term, RESULT_LIMIT) : [];
+    const current = lookupReleased && released?.term === term ? released.matches : [];
+    // A released label can fill a gap in the public taxonomy. Prefer results for
+    // currently available questions and keep public-only labels for log-only use.
+    const ids = new Set(current.map(c => c.id));
+    return [...current, ...listed.filter(c => !ids.has(c.id))].slice(0, RESULT_LIMIT);
+  }, [index, lookupReleased, released, term]);
+  const noMatch = term.length >= 2 && !searchingReleased &&
+    (indexFailed || index !== null || (lookupReleased && released?.term === term)) && results.length === 0;
   const listOpen = results.length > 0;
-  const activeIndex = listOpen ? Math.min(active, results.length - 1) : -1;
+  const activeIndex = listOpen ? Math.max(0, results.findIndex(c => c.id === activeId)) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
@@ -149,6 +160,28 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       .then(setIndex)
       .catch(() => setIndexFailed(true));
   }, [step, index, indexFailed, preview]);
+
+  // Supplement the locally cached labels with names from the active, already
+  // released catalog. Do not include typed search text in URL/query logs or
+  // fetch from staging/the public bank when in a local design fixture.
+  useEffect(() => {
+    if (!lookupReleased) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch('/api/released-concept-labels', {
+          method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store',
+          body:JSON.stringify({q:term}), signal:controller.signal,
+        });
+        if (!response.ok) throw Error('Released concept lookup');
+        const {concepts} = await response.json() as {concepts:ConceptEntry[]};
+        if (!controller.signal.aborted) setReleased({term,matches:concepts,failed:false});
+      } catch {
+        if (!controller.signal.aborted) setReleased({term,matches:[],failed:true});
+      }
+    }, 280);
+    return () => {window.clearTimeout(timer); controller.abort();};
+  }, [lookupReleased, term]);
 
   // Save the draft after every change, but only once there is something to keep.
   useEffect(() => {
@@ -216,7 +249,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     setEntries((list) => [...list, entry]);
     setNotice(null);
     setQuery('');
-    setActive(0);
+    setActiveId(null);
     setQuestionNo('');
     setKeyDisputed(false);
     setShowNotListed(false);
@@ -231,10 +264,10 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     if (!listOpen) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setActive((i) => (i + 1) % results.length);
+      setActiveId(results[(activeIndex + 1) % results.length].id);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActive((i) => (i - 1 + results.length) % results.length);
+      setActiveId(results[(activeIndex - 1 + results.length) % results.length].id);
     } else if (event.key === 'Enter') {
       event.preventDefault();
       addConcept(results[activeIndex] ?? results[0]);
@@ -382,10 +415,14 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            setActive(0);
+            setActiveId(null);
           }}
           onKeyDown={onSearchKeyDown}
-          hint={indexFailed ? 'The concept list did not load. Refresh to search it.' : undefined}
+          hint={indexFailed
+            ? 'The public list did not load. You can still look for released concepts or log by subject.'
+            : lookupReleased && released?.term === term && released.failed
+              ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+              : 'A listed name does not guarantee practice content.'}
         />
 
         <p className="ui-small student-muted student-count" role="status">

@@ -1,3 +1,4 @@
+import {authoredAnswer} from './exam-format.mjs';
 export type ReviewEntry={id:string;versionId:string;type:string;tier:string;title:string;flag:string;text:string;blocks?:{label:string;text:string}[];options?:{label:string;text:string}[];anchors:{label:string;url:string;locator?:string}[]};
 function safeAnchor(value:unknown){
  if(!value||typeof value!=='object')return null;
@@ -12,7 +13,11 @@ export function decodeQueue(input:unknown):ReviewEntry[]{
   if(!row||typeof row.item_id!=='string'||typeof row.version_id!=='string'||!['question','note'].includes(row.kind)||!['A','B','C'].includes(row.tier))throw Error('Unexpected review entry');
   const body=row.body as Record<string,unknown>|null;
   const anchors=(Array.isArray(body?.anchors)?body.anchors:[]).slice(0,30).flatMap((v:unknown)=>{const a=safeAnchor(v);return a?[a]:[];});
-  const fields=[['Stem',body?.stem??body?.prompt],['Concept note',body?.note??body?.summary],['Answer',body?.answer??body?.correctOption],['Rationale',body?.rationale??body?.explanation]] as const;
+  const key=row.kind==='question'?authoredAnswer(body):null;
+  const format=key&&body?.formatVersion===1?'Versioned '+(key.selectionKind==='multiple'?'multiple selection':'single selection')+' · clinician review required':null;
+  const keyedChoices=key?.answerIndices.map(i=>i<26?String.fromCharCode(65+i):'Option '+(i+1)).join(', ');
+  const fields=[['Stem',body?.stem??body?.prompt],['Concept note',body?.note??body?.summary],
+   ['Question format',format],['Answer key',keyedChoices??body?.answer??body?.correctOption],['Rationale',body?.rationale??body?.explanation]] as const;
   const blocks=fields.flatMap(([label,value])=>typeof value==='string'&&value.trim()?[{label,text:value}]:[]);
   const options=Array.isArray(body?.options)?body.options.slice(0,12).flatMap((value:unknown,index:number)=>{
     const label=String.fromCharCode(65+index);

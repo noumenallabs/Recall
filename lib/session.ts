@@ -7,6 +7,7 @@ import { createTransport } from 'nodemailer';
 import { createHmac } from 'node:crypto';
 import { headers } from 'next/headers';
 import { cache } from 'react';
+import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent } from './session-policy';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -56,8 +57,9 @@ function build(){
  const auth=betterAuth({
   database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
   advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
-  // Guests keep their progress in a long-lived session (refreshed daily); invited sign-ins stay at 8 hours.
-  session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:8*60*60,disableSessionRefresh:true,cookieCache:{enabled:false}},
+  // Anonymous visitors can return through a renewable session. verifiedUser enforces the
+  // shorter absolute application lifetime for every non-guest in either deployment mode.
+  session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:INVITED_SESSION_MAX_AGE_SECONDS,disableSessionRefresh:true,cookieCache:{enabled:false}},
   plugins:[...(otp?[otp]:[]),...(cfg.guest?[anonymous({emailDomainName:'guest.recall.invalid'})]:[]),nextCookies()]
  });
  return {cfg,authDb,reviewDb,auth};
@@ -69,7 +71,7 @@ const provider=()=>runtime??=build();
 export const verifiedUser=cache(async function verifiedUser(){
  const result=await provider().auth.api.getSession({headers:await headers()});
  const guest=provider().cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
- if(!result||(!result.user.emailVerified&&!guest))return null;
+ if(!result||(!guest&&(!result.user.emailVerified||!invitedSessionIsCurrent(result.session.createdAt))))return null;
  const active=await provider().authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
  return active.rowCount?result.user:null;
 });
@@ -83,14 +85,14 @@ async function beginAs(c:import('pg').PoolClient,id:string){
  await c.query(`begin; select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`);
 }
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
-export async function startGuest(){
+export async function startGuest(): Promise<'guest' | 'member' | false>{
  const p=provider();
  if(!p.cfg.guest)return false;
  // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
  // Start stopped after sign-in (or a second tap) would otherwise fail every time. Joining is
  // idempotent. A signed-in account simply goes on to Today.
  const existing=await verifiedUser();
- if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return true;
+ if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return 'member';
  const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
  if(!id)return false;
  const c=await p.reviewDb.connect();
@@ -100,7 +102,7 @@ export async function startGuest(){
   await c.query('commit');
  }catch(error){await c.query('rollback').catch(()=>{});throw error;}
  finally{c.release();}
- return true;
+ return 'guest';
 }
 export async function otpRequest(email:string){
  const p=provider();
@@ -131,21 +133,42 @@ async function budget(email:string,kind:string,limit:number){
 export function errorCode(error:unknown){
  return typeof error==='object'&&error&&'code' in error&&typeof error.code==='string'?error.code:undefined;
 }
-export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>){
- const user=await verifiedUser();
- if(!user)return null;
- const c=await provider().reviewDb.connect();
+export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
+
+export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, claims=0, db=0, commit=0, ok=false;
+ let c: import('pg').PoolClient | undefined;
  let broken=false;
  try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  c=await provider().reviewDb.connect();
+  if(log) { pool=performance.now()-mark; mark=performance.now(); }
   // Identity comes from a live server-side session, not a browser field or JWT claim.
   await beginAs(c,user.id);
+  if(log) { claims=performance.now()-mark; mark=performance.now(); }
   const result=await query(c);
+  if(log) { db=performance.now()-mark; mark=performance.now(); }
   await c.query('commit');
+  if(log) commit=performance.now()-mark;
+  ok=true;
   return result;
  }catch(error){
-  try{await c.query('rollback');}catch{broken=true;}
+  if(c)try{await c.query('rollback');}catch{broken=true;}
   throw error;
- }finally{c.release(broken);}
+ }finally{
+  c?.release(broken);
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,authMs:ms(auth),poolMs:ms(pool),
+    claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit),totalMs:ms(performance.now()-start)}));
+  }
+ }
 }
 export async function entries(tier:string|null,unit:string|null,anchor:string|null,back:boolean){
  return asVerified(async c=>{

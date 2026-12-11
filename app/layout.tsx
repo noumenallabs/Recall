@@ -18,17 +18,17 @@ const uiFace = localFont({
  display: 'swap',
 });
 const handFace = localFont({
- src: [
-  {path: '../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2', weight: '600'},
-  {path: '../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2', weight: '700'},
- ],
+ // One pen face shared by the signed-in UI. The guest landing uses a local fallback.
+ src: '../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2',
+ weight: '700',
+ preload: false,
  variable: '--font-hand-face',
  display: 'swap',
 });
 
 export const metadata:Metadata={
  title:'Recall · NEET-PG practice',
- description:'NEET-PG practice that marks every answer and shows what you are about to forget.',
+ description:'NEET-PG practice that marks each answer and helps schedule what to study next.',
  manifest:'/manifest.json',
  icons:{icon:'/icon.svg',apple:'/icon.svg'},
 };

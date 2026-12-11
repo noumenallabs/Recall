@@ -6,8 +6,8 @@ This runbook covers a private pilot on a PostgreSQL 17 host you control, after t
 
 | Variable | Used by | Login |
 |---|---|---|
-| `OWNER_DATABASE_URL` | migrations, login roles | database owner, with `CREATEROLE` |
-| `STAGING_OWNER_DATABASE_URL` | `ops/staging-owner.mjs`, `ops/invite-batch.mjs` | database owner |
+| `OWNER_DATABASE_URL` | manual login-role provisioning | database owner, with `CREATEROLE` |
+| `STAGING_OWNER_DATABASE_URL` | `ops/apply-migrations.mjs`, `ops/staging-owner.mjs`, `ops/invite-batch.mjs` | database owner, with `CREATEROLE` for bootstrap |
 | `AGENT_DATABASE_URL` | `ops/import-traps-bank.mjs` | `recall_agent_login` |
 | `DATABASE_AUTH_URL` | the app (sign-in) | `recall_auth_login` |
 | `DATABASE_REVIEW_URL` | the app (desk and students) | `recall_web_login` |
@@ -16,24 +16,27 @@ Remote URLs must use `sslmode=verify-full`. The app also needs `BETTER_AUTH_URL`
 
 ## 1. Bootstrap roles and run migrations
 
-On a fresh database, as the owner:
+Use a direct or session-pooled owner connection to the **approved private stage**. Keep the owner URL in the environment and verify the database identity before any write. A migration check does not change the database:
 
 ```sh
-psql "$OWNER_DATABASE_URL" -v ON_ERROR_STOP=1 -f postgres/bootstrap-roles.sql
-for f in postgres/migrations/*.sql; do
-  psql "$OWNER_DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f" || break
-done
+node --env-file-if-exists=.env.local ops/apply-migrations.mjs --check
+# Only after owner approval, a verified backup and a successful isolated rehearsal:
+node --env-file-if-exists=.env.local ops/apply-migrations.mjs --apply --confirm-private-staging
+node --env-file-if-exists=.env.local ops/apply-migrations.mjs --check
+node --env-file-if-exists=.env.local ops/staging-owner.mjs inspect
 ```
 
-Migrations run in filename order. For a database that already has the older schema, follow [STAGING.md](STAGING.md) step 2 instead.
+The apply command takes a database-scoped advisory transaction lock. The pending SQL and its SHA-256 receipts commit together, or the batch rolls back. SQL files each have one outer `BEGIN;`/`COMMIT;`; the runner owns that boundary. Append new timestamped files; never rewrite a recorded migration or insert one behind an applied file. On a fresh database all application counts are zero.
 
-Check the result:
+The old runner tracked filenames only. After comparing the recorded prefix with the exact historical checkout and backup, explicitly attest it (this updates history, not the application schema):
 
 ```sh
-STAGING_OWNER_DATABASE_URL="$OWNER_DATABASE_URL" node ops/staging-owner.mjs inspect
+node ops/apply-migrations.mjs --attest-legacy --confirm-private-staging
 ```
 
-On a fresh database, every count is zero.
+A manually migrated database with no ledger is blocked rather than guessed at. Only if operator records and a schema comparison prove the exact installed prefix, record that prefix with `--adopt-through <last-applied-file.sql> --confirm-private-staging`. Both modes record `checksum_source=attested`; new migrations record `applied`. Do not use attestation to acknowledge a checksum mismatch, fix a history gap, or claim unknown historical bytes were independently verified. Do not mix manual `psql` migration execution with the ledger-managed workflow. Restore or rehearse on an isolated copy if records are incomplete.
+
+See [Release rehearsal and performance gates](RELEASE-REHEARSAL.md) for backup, rollback, provenance and scale verification steps.
 
 ## 2. Create login roles
 

@@ -1,37 +1,37 @@
 # Recall: NEET PG and INI-CET revision
 
-Recall is a daily practice app for NEET PG and INI-CET. Mock-test traps are one of its features.
+Recall is a daily revision app for NEET-PG and INI-CET. It supports logging mistakes from mock tests, but does not simulate an official timed exam.
 
-**Status: pilot build, not deployed.** No content has been reviewed or released yet, so nothing is studyable. No students have been invited. See [PROJECT_STATE.md](PROJECT_STATE.md).
+**Status: pilot software.** A [public landing and guest pilot](https://recall-neetpg.vercel.app/) exist separately from this source checkout. This repository does not attest which commit is running or which learners or items are active. Reviewed, rights-attested content must be explicitly released before it is available for study. See [the audit follow-through](docs/AUDIT-IMPLEMENTATION.md) and [the deployment rehearsal](docs/RELEASE-REHEARSAL.md).
 
 ## What Recall does
 
-- **Baseline check.** A new student starts with 20 questions, one per subject first, so the first look covers the syllabus.
-- **Daily practice.** Each day the student gets up to 20 released questions. Questions due for review come first, then new ones: questions on the student's open mock-test traps, then one subject at a time, weakest subject first. Every answer is marked Sure, Unsure or Guess. Spaced repetition (`traps.reschedule`, a small SM-2) brings a wrong or guessed question back the next day and stretches the gap for ones answered correctly, most for sure answers.
-- **Day-30 recheck.** Thirty days after the baseline, the same questions are asked again, so the student sees what they kept rather than what they just saw.
-- **Progress.** Streak, accuracy by subject (weakest first), retention (answers to questions first seen at least 7 days earlier), and baseline against recheck.
+- **Baseline check.** New learners start with up to 20 released questions. The baseline prioritizes breadth across eligible subjects and can be resumed after a checked answer.
+- **Daily practice.** Learners work through sets of up to 20 released questions. Reviews due come first, then unseen questions, prioritizing open mock-test traps and weaker subjects. Every answer is marked Sure, Unsure or Guess. Spaced repetition (`traps.reschedule`, a small SM-2) brings a wrong or guessed question back the next day and stretches the gap for ones answered correctly, most for sure answers.
+- **Day-30 recheck.** Thirty days after the baseline, recheck uses the same eligible versions. It compares matched answers across all sittings, not rank, exam readiness, or transfer to unseen questions.
+- **Progress.** Streak, accuracy by subject (weakest first), repeat-item recall (same-version answers at least seven days apart), and baseline against recheck.
 - **Mock tests (traps).** After a Grand Test, a student logs the questions they got wrong without flagging them: their traps. Each trap maps to a concept. The receipt shows traps by subject and the calibration rate (how often unflagged answers were wrong). Trap concepts move to the front of daily practice, and their concept cards can be studied directly. A concept clears after two sure-and-correct answers on different items, at least seven days apart. A trap marked "key looks wrong" stays out of the queue.
 - **Subject practice.** Five questions from a chosen subject, any time.
 
 ## Architecture
 
-- **Web app:** Next.js 16 (App Router, TypeScript) in `app/`, `components/` and `lib/`. The role router in `app/page.tsx` sends signed-out visitors to sign-in, students to Today, and reviewers and leads to the review desk.
-- **Sign-in:** Better Auth with email one-time codes only. Sign-up is disabled, so only invited addresses can receive a code. Codes are six digits, hashed, valid for five minutes and allow three attempts. Mail goes through SMTP.
+- **Web app:** Next.js 16 (App Router, TypeScript) in `app/`, `components/` and `lib/`. The public entry in `app/page.tsx` keeps review and email sign-in code on separate routes. Students see Today; reviewers and leads use `/review`.
+- **Sign-in:** Better Auth provides invited accounts with email one-time codes over SMTP. In deployments with guest mode enabled, Start creates an anonymous server profile; access to its progress depends on that browser session. Guest mode is not an email or cross-device recovery account.
 - **Database:** PostgreSQL 17 or later. The app uses two separate logins: one for sign-in (`recall_auth_runtime`) and one for the web role (`recall_web`). Neither can read the base tables directly. Hosted PostgreSQL is optional. No vendor SDK or data API is needed.
-- **Review gate:** the rules are enforced in the database, not in app code. Versions are immutable and hashed, reviews are insert-only, and status is derived from the reviews of the current version. Only a verified lead can release, as a separate step. Details are in [docs/04_ARCHITECTURE.md](docs/04_ARCHITECTURE.md).
+- **Review gate:** the rules are enforced in the database, not in app code. Versions are immutable and hashed, reviews are insert-only, and status is derived from the reviews of the current version. A verified lead can release only after exact-version review, rights and disposition checks, as a separate step. Details are in [docs/04_ARCHITECTURE.md](docs/04_ARCHITECTURE.md).
 - **Student schema:** `postgres/migrations/202612080100_traps.sql` creates the student tables and the `traps.*` functions; `202612100300_daily_practice.sql` adds daily practice, the baseline and recheck, and progress. Students call these functions through `recall_web`, and every call takes its identity from the server session.
-- **Invite-only access:** owners create invitations with `ops/staging-owner.mjs` and `ops/invite-batch.mjs`. No public sign-up exists.
+- **Invited access:** owners create email invitations with `ops/staging-owner.mjs` and `ops/invite-batch.mjs`. Anonymous guest access does not grant review rights.
 
 ## The hard rule
 
-Students see only items that passed review (two clinicians, or at least two independent AI reviews that each matched the answer key; how many distinct model families are required is set in `gate.ai_policy`), were attested for rights, and were released by a lead or admin. Each study card says which route approved it. The database checks all three on every read. Students never receive answer keys before they answer: the server grades each answer in `traps.answer`. The app never trusts a client-supplied identity or key.
+Students see only items that passed review (two clinicians, or at least two independent AI reviews that each matched the answer key; how many distinct model families are required is set in `gate.ai_policy`), were attested for rights, and were released by a lead or admin. Each study card says which route approved it. The database checks all three on every read. Students do not receive keys before they answer. `traps.answer` grades the exact served version for single- or native multiple-selection questions and refuses a stale or withdrawn version. Pick-a-pair imports remain single-choice revision. The app never trusts a client-supplied identity or key.
 
 ## Content pipeline
 
-1. **Normalised bank.** `data/content/normalized/` holds 2,297 concepts and 6,067 questions. All of them are marked AI-normalised and not study-ready. See its [README](data/content/normalized/README.md).
+1. **Normalised bank.** `data/content/normalized/` holds draft source material, not a count of released or clinically validated questions. See its [README](data/content/normalized/README.md).
 2. **Import.** `ops/import-traps-bank.mjs` sends one packet per concept to `study_api.import_draft_packet` as the agent role. Re-running is safe.
 3. **Review.** Imported items are reviewed by AI models (`npm run ai:review`, see the runbook) or by clinicians on the review desk. AI route: two model families (three for tier A), each answering blind and matching the key. Clinician route: two subject reviewers, plus a lead for tier A. Any rejection blocks approval until the item is revised.
-4. **Lead rights and release.** A verified lead records a rights attestation for each approved version, then releases the set. The app has no release button. See [docs/OPERATOR-RUNBOOK.md](docs/OPERATOR-RUNBOOK.md).
+4. **Lead rights and release.** A verified lead records a rights attestation and resolves any release hold for the exact approved version before releasing a set. The app has no release button. See [docs/OPERATOR-RUNBOOK.md](docs/OPERATOR-RUNBOOK.md).
 5. **Students.** Only released, approved, attested items reach students. A concept is studyable only when it has a note and at least one question.
 
 ## Local commands
@@ -53,6 +53,7 @@ npm run test:e2e:staging  # native PostgreSQL 17 and loopback SMTP; needs PG_BIN
 npm run test:e2e:lab      # the fictional learner lab
 npm run test:e2e:draft    # cardiovascular draft packet, native PostgreSQL
 npm run test:e2e:traps    # mock-test traps browser flow, native PostgreSQL
+npm run test:e2e:guest    # direct guest baseline, native PostgreSQL and Chromium
 ```
 
 Never enable `LOCAL_FIXTURE_PREVIEW=1` on a shared or hosted deployment. It shows synthetic items.
@@ -65,4 +66,6 @@ Never enable `LOCAL_FIXTURE_PREVIEW=1` on a shared or hosted deployment. It show
 - [docs/OPERATOR-RUNBOOK.md](docs/OPERATOR-RUNBOOK.md): running a pilot, step by step.
 - [docs/04_ARCHITECTURE.md](docs/04_ARCHITECTURE.md): schema, roles and RPCs.
 - [docs/STAGING.md](docs/STAGING.md): private staging checklist.
+- [docs/EXAM-FORMATS.md](docs/EXAM-FORMATS.md): source-backed item formats and reference exam profiles.
+- [docs/RELEASE-CATALOG.md](docs/RELEASE-CATALOG.md): draft exceptions and public-label catalog policy.
 - [PROJECT_STATE.md](PROJECT_STATE.md): what is built, what is not, and next steps.

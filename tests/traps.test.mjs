@@ -68,7 +68,7 @@ test('traps schema, RPCs and grants', async t => {
  const s2 = await newId('student');
  const itemIds = {}, versionIds = {}, recordByItem = {};
  const answer = (who, key, chosen, confidence, mode = 'practice') =>
-  call(who, 'traps.answer($1::uuid, $2, $3, $4)', [itemIds[key], chosen, confidence, mode]);
+  call(who, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,null::uuid)', [itemIds[key],versionIds[key],[chosen],confidence,mode]);
  const age = (who, key, days) => db.query(
   "update traps.attempts set created_at = created_at - ($3::int * interval '1 day') where student_id = $1 and item_id = $2",
   [who, itemIds[key], days]);
@@ -111,7 +111,7 @@ test('traps schema, RPCs and grants', async t => {
    ['traps.receipt($1::uuid)', [NIL]],
    ['traps.overview()', []],
    ['traps.next_card()', []],
-   ['traps.answer($1::uuid, 0, $2, $3)', [NIL, 'sure', 'practice']],
+   ['traps.answer($1::uuid,$1::uuid,array[0],$2,$3,null::uuid)', [NIL, 'sure', 'practice']],
    ['traps.hunt($1, 3)', ['Medicine']],
    ['traps.weakest_subject()', []],
    ['traps.set_prefs($1, false, null)', ['neetpg']],
@@ -223,7 +223,7 @@ test('traps schema, RPCs and grants', async t => {
  await t.test('answer rejects unpublished items, out-of-range choices and bad modes', async () => {
   const s3 = await newId('student');
   await logOne(s3, 'MED-wenckebach');
-  await assert.rejects(call(s3, 'traps.answer($1::uuid, 0, $2, $3)', [NIL, 'sure', 'practice']), WRONG_STATE);
+  await assert.rejects(call(s3, 'traps.answer($1::uuid,$1::uuid,array[0],$2,$3,null::uuid)', [NIL, 'sure', 'practice']), WRONG_STATE);
   await assert.rejects(answer(s3, 'W5F001', 4, 'sure'), INVALID);
   await assert.rejects(answer(s3, 'W5F001', -1, 'sure'), INVALID);
   await assert.rejects(answer(s3, 'W5F001', 0, 'sure', 'bogus'), INVALID);
