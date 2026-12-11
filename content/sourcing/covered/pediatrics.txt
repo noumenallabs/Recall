@@ -1,15 +1,16 @@
-# Pediatrics: 325 concepts already in Recall (id | title | questions)
+# Pediatrics: 337 concepts already in Recall (id | title | questions)
 PED-acetaminophen-toxicity-in-children | Acetaminophen toxicity in children | 4
 PED-achondroplasia | Achondroplasia | 4
-PED-acute-bacterial-meningitis | Acute bacterial meningitis | 4
-PED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis | 4
-PED-acute-epiglottitis | Acute epiglottitis | 4
-PED-acute-lymphoblastic-leukaemia | Acute lymphoblastic leukaemia | 4
-PED-acute-myeloid-leukaemia-in-children | Acute myeloid leukaemia in children | 4
+PED-acute-bacterial-meningitis | Acute bacterial meningitis | 9
+PED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis | 9
+PED-acute-epiglottitis | Acute epiglottitis | 9
+PED-acute-flaccid-paralysis | Acute flaccid paralysis (polio vs ATM) | 5
+PED-acute-lymphoblastic-leukaemia | Acute lymphoblastic leukaemia | 14
+PED-acute-myeloid-leukaemia-in-children | Acute myeloid leukaemia in children | 9
 PED-acute-otitis-media-in-children | Acute otitis media in children | 4
-PED-rheumatic-fever | Acute rheumatic fever (ARF) | 8
-PED-awd | Acute watery diarrhoea (AWD) | 8
-PED-adhd-in-children | ADHD in children | 4
+PED-rheumatic-fever | Acute rheumatic fever (ARF) | 18
+PED-awd | Acute watery diarrhoea (AWD) | 23
+PED-adhd-in-children | ADHD in children | 9
 PED-adolescent-gynaecology-eating | Adolescent gynaecology and eating | 11
 PED-alagille-syndrome | Alagille syndrome | 4
 PED-alpha-1-antitrypsin-deficiency | Alpha-1 antitrypsin deficiency | 4
@@ -20,113 +21,117 @@ PED-annular-pancreas-in-children | Annular pancreas in children | 4
 PED-anomalous-coronary-artery | Anomalous coronary artery (ALCAPA) | 4
 PED-aortic-valve-stenosis-in-children | Aortic valve stenosis in children | 4
 PED-apgar-score | Apgar score | 7
-PED-apnoea-prematurity | Apnoea of prematurity (AOP) | 8
+PED-apnoea-prematurity | Apnoea of prematurity (AOP) | 13
 PED-arpkd | ARPKD (autosomal recessive PKD) | 5
-PED-asthma | Asthma in children | 11
+PED-asthma | Asthma in children | 21
 PED-ataxia-telangiectasia | Ataxia-telangiectasia | 4
 PED-atopic-dermatitis-in-children | Atopic dermatitis in children | 4
-PED-asd | Atrial septal defect (ASD) | 8
-PED-autism-spectrum-disorder | Autism spectrum disorder | 4
-PED-bartter | Bartter syndrome | 6
+PED-asd | Atrial septal defect (ASD) | 13
+PED-autism-spectrum-disorder | Autism spectrum disorder | 9
+PED-bartter | Bartter syndrome | 11
 PED-beckwith-wiedemann-syndrome | Beckwith-Wiedemann syndrome | 4
 PED-bell-palsy-in-children | Bell palsy in children | 4
-PED-bre | Benign rolandic epilepsy (BRE) | 6
-PED-beta-thalassaemia-major | Beta-thalassaemia major | 4
-PED-biliary-atresia | Biliary atresia | 4
+PED-bre | Benign rolandic epilepsy (BRE) | 11
+PED-beta-thalassaemia-major | Beta-thalassaemia major | 14
+PED-biliary-atresia | Biliary atresia | 9
 PED-birth-scalp-injuries | Birth injuries of the scalp | 8
-PED-brachial-plexus-birth-injury | Brachial plexus birth injury | 4
-PED-breastfeeding-contraindications | Breastfeeding contraindications | 16
-PED-breath-holding-spells | Breath-holding spells | 6
-PED-rsv-bronchiolitis | Bronchiolitis (RSV) | 8
-PED-bpd | Bronchopulmonary dysplasia (BPD) | 7
-PED-bruton-agammaglobulinaemia | Bruton agammaglobulinaemia | 4
+PED-brachial-plexus-birth-injury | Brachial plexus birth injury | 9
+PED-breastfeeding-contraindications | Breastfeeding contraindications | 21
+PED-breath-holding-spells | Breath-holding spells | 11
+PED-rsv-bronchiolitis | Bronchiolitis (RSV) | 13
+PED-bpd | Bronchopulmonary dysplasia (BPD) | 12
+PED-bruton-agammaglobulinaemia | Bruton agammaglobulinaemia | 9
 PED-burkitt-lymphoma-in-children | Burkitt lymphoma in children | 4
 PED-button-battery | Button battery ingestion | 5
-PED-cardiomyopathy-myocarditis | Cardiomyopathy and myocarditis | 7
+PED-cardiomyopathy-myocarditis | Cardiomyopathy and myocarditis | 12
 PED-cat-scratch-disease | Cat scratch disease (Bartonella) | 4
 PED-caustic-ingestion-in-children | Caustic ingestion in children | 4
-PED-central-diabetes-insipidus | Central diabetes insipidus | 4
-PED-cerebral-palsy | Cerebral palsy | 15
+PED-central-diabetes-insipidus | Central diabetes insipidus | 9
+PED-cerebral-palsy | Cerebral palsy | 20
 PED-charcot-marie-tooth-disease | Charcot-Marie-Tooth disease | 4
 PED-chediak-higashi-syndrome | Chediak-Higashi syndrome | 4
 PED-chiari-malformation-in-children | Chiari malformation in children | 4
-PED-childhood-absence-epilepsy | Childhood absence epilepsy | 8
+PED-childhood-absence-epilepsy | Childhood absence epilepsy | 13
 PED-choledochal-cyst | Choledochal cyst | 4
-PED-chronic-granulomatous-disease | Chronic granulomatous disease | 4
-PED-classic-galactosaemia | Classic galactosaemia | 4
-PED-coarctation-of-aorta | Coarctation of aorta | 4
-PED-coeliac-disease-in-children | Coeliac disease in children | 4
+PED-chronic-granulomatous-disease | Chronic granulomatous disease | 9
+PED-classic-galactosaemia | Classic galactosaemia | 9
+PED-coarctation-of-aorta | Coarctation of aorta | 9
+PED-coeliac-disease-in-children | Coeliac disease in children | 9
 PED-common-variable-immunodeficiency | Common variable immunodeficiency | 4
-PED-congenital-adrenal-hyperplasia | Congenital adrenal hyperplasia | 4
-PED-cns-malformations-craniosynostosis | Congenital CNS and cranial anomalies | 15
+PED-congenital-adrenal-hyperplasia | Congenital adrenal hyperplasia | 14
+PED-cns-malformations-craniosynostosis | Congenital CNS and cranial anomalies | 20
 PED-congenital-complete-heart-block | Congenital complete heart block | 4
 PED-congenital-cytomegalovirus | Congenital cytomegalovirus | 4
-PED-cdh | Congenital diaphragmatic hernia | 6
+PED-cdh | Congenital diaphragmatic hernia | 11
 PED-chd-structural | Congenital heart disease and Fontan | 23
-PED-cxr-signs-chd | Congenital heart disease: CXR signs | 5
+PED-cxr-signs-chd | Congenital heart disease: CXR signs | 10
 PED-congenital-hyperinsulinism | Congenital hyperinsulinism | 4
-PED-congenital-hypothyroidism | Congenital hypothyroidism | 8
+PED-congenital-hypothyroidism | Congenital hypothyroidism | 13
 PED-congenital-lobar-overinflation | Congenital lobar overinflation | 4
 PED-congenital-muscular-torticollis | Congenital muscular torticollis | 4
+PED-congenital-neonatal-pneumonia | Congenital neonatal pneumonia | 5
 PED-congenital-pulmonary-airway-malformation | Congenital pulmonary airway malformation | 4
-PED-congenital-rubella-syndrome | Congenital rubella syndrome | 4
+PED-congenital-rubella-syndrome | Congenital rubella syndrome | 9
 PED-congenital-syphilis | Congenital syphilis | 7
 PED-congenital-talipes-equinovarus | Congenital talipes equinovarus | 4
-PED-congenital-torch | Congenital TORCH infections | 10
+PED-congenital-torch | Congenital TORCH infections | 15
 PED-congenital-toxoplasmosis | Congenital toxoplasmosis | 4
 PED-constitutional-growth-delay | Constitutional growth delay | 7
 PED-corrected-age | Corrected age (preterm infant) | 8
 PED-cows-milk | Cow's milk in infancy | 6
 PED-craniopharyngioma | Craniopharyngioma | 4
 PED-crigler-najjar-syndrome | Crigler-Najjar syndrome | 4
-PED-croup | Croup (laryngotracheobronchitis) | 8
-PED-cystic-fibrosis-in-children | Cystic fibrosis in children | 4
+PED-croup | Croup (laryngotracheobronchitis) | 13
+PED-cystic-fibrosis-in-children | Cystic fibrosis in children | 14
 PED-dandy-walker | Dandy-Walker malformation | 6
+PED-delayed-cord-clamping | Delayed cord clamping | 5
 PED-dengue-fever-in-children | Dengue fever in children | 4
 PED-developmental-dysplasia-of-hip | Developmental dysplasia of hip | 4
-PED-developmental-milestones | Developmental milestones | 28
-PED-diamond-blackfan-anaemia | Diamond-Blackfan anaemia | 4
-PED-digeorge | DiGeorge syndrome (22q11.2) | 6
-PED-diphtheria | Diphtheria | 8
-PED-drta | Distal renal tubular acidosis (RTA) | 5
-PED-down-syndrome | Down syndrome (trisomy 21) | 4
+PED-developmental-milestones | Developmental milestones | 33
+PED-diamond-blackfan-anaemia | Diamond-Blackfan anaemia | 9
+PED-digeorge | DiGeorge syndrome (22q11.2) | 11
+PED-diphtheria | Diphtheria | 13
+PED-drta | Distal renal tubular acidosis (RTA) | 10
+PED-down-syndrome | Down syndrome (trisomy 21) | 9
 PED-dravet-syndrome | Dravet syndrome | 4
-PED-duchenne-muscular-dystrophy | Duchenne muscular dystrophy | 4
+PED-duchenne-muscular-dystrophy | Duchenne muscular dystrophy | 9
 PED-duodenal-atresia | Duodenal atresia | 8
-PED-ebstein | Ebstein anomaly | 6
+PED-ebstein | Ebstein anomaly | 11
 PED-edwards | Edwards syndrome (trisomy 18) | 5
-PED-enteric-fever-in-children | Enteric fever in children | 4
-PED-eosinophilic-oesophagitis | Eosinophilic oesophagitis | 4
+PED-enteric-fever-in-children | Enteric fever in children | 9
+PED-eosinophilic-oesophagitis | Eosinophilic oesophagitis | 9
 PED-erythema-infectiosum | Erythema infectiosum (fifth disease) | 8
 PED-erythema-multiforme-and-sjs | Erythema multiforme and SJS | 4
 PED-ewing-sarcoma-in-children | Ewing sarcoma in children | 4
 PED-failure-to-thrive | Failure to thrive (FTT) | 7
 PED-familial-mediterranean-fever | Familial Mediterranean fever | 4
 PED-fanconi-anaemia | Fanconi anaemia | 4
-PED-febrile-seizures | Febrile seizures | 5
-PED-foreign-body-aspiration | Foreign body aspiration | 6
+PED-febrile-seizures | Febrile seizures | 10
+PED-fetal-circulation-transition | Fetal circulation and ductal transition | 5
+PED-foreign-body-aspiration | Foreign body aspiration | 11
 PED-fragile-x-syndrome | Fragile X syndrome | 4
 PED-friedreich-ataxia | Friedreich ataxia | 4
-PED-g6pd-deficiency-in-children | G6PD deficiency in children | 4
+PED-g6pd-deficiency-in-children | G6PD deficiency in children | 9
 PED-gastroschisis | Gastroschisis | 7
 PED-gaucher-disease-in-children | Gaucher disease in children | 4
 PED-genetic-dysmorphology | Genetic and dysmorphology syndromes | 22
 PED-gitelman-syndrome | Gitelman syndrome | 4
-PED-glycogen-storage-disease-type-i | Glycogen storage disease type I | 4
-PED-growth-hormone-deficiency | Growth hormone deficiency | 4
-PED-growth-milestones | Growth milestones (infant) | 33
-PED-guillain-barre-syndrome | Guillain-Barre syndrome | 4
+PED-glycogen-storage-disease-type-i | Glycogen storage disease type I | 9
+PED-growth-hormone-deficiency | Growth hormone deficiency | 9
+PED-growth-milestones | Growth milestones (infant) | 43
+PED-guillain-barre-syndrome | Guillain-Barre syndrome | 9
 PED-haemolytic-disease-newborn | Haemolytic disease of newborn | 8
-PED-haemolytic-uraemic-syndrome | Haemolytic uraemic syndrome | 4
-PED-haemophilia-a-in-children | Haemophilia A in children | 4
+PED-haemolytic-uraemic-syndrome | Haemolytic uraemic syndrome | 14
+PED-haemophilia-a-in-children | Haemophilia A in children | 9
 PED-hfmd | Hand, foot and mouth disease | 6
-PED-heart-failure-infants | Heart failure in infants | 6
+PED-heart-failure-infants | Heart failure in infants | 11
 PED-hemophagocytic-lymphohistiocytosis | Hemophagocytic lymphohistiocytosis | 4
-PED-hsp | Henoch-Schonlein purpura (HSP) | 5
+PED-hsp | Henoch-Schonlein purpura (HSP) | 10
 PED-hepatoblastoma-in-children | Hepatoblastoma in children | 4
-PED-hereditary-spherocytosis | Hereditary spherocytosis | 4
+PED-hereditary-spherocytosis | Hereditary spherocytosis | 9
 PED-hirschsprung | Hirschsprung disease | 8
 PED-hodgkin-lymphoma-in-children | Hodgkin lymphoma in children | 4
+PED-viral-encephalitis | HSV, JE and viral encephalitis | 5
 PED-hunter-syndrome | Hunter syndrome (MPS type II) | 4
 PED-hurler-syndrome | Hurler syndrome (MPS type I) | 4
 PED-hydrocarbon-aspiration-in-children | Hydrocarbon aspiration in children | 4
@@ -134,28 +139,29 @@ PED-hyper-ige-syndrome | Hyper-IgE (Job) syndrome | 4
 PED-hyperoxia-test | Hyperoxia test (cyanotic newborn) | 5
 PED-hlhs | Hypoplastic left heart syndrome (HLHS) | 6
 PED-hypospadias-in-children | Hypospadias in children | 4
-PED-hie | Hypoxic-ischaemic encephalopathy (HIE) | 5
-PED-iga-nephropathy-in-children | IgA nephropathy in children | 4
-PED-immune-thrombocytopenia | Immune thrombocytopenia (ITP) | 4
+PED-hie | Hypoxic-ischaemic encephalopathy (HIE) | 10
+PED-iga-nephropathy-in-children | IgA nephropathy in children | 9
+PED-immune-thrombocytopenia | Immune thrombocytopenia (ITP) | 9
 PED-imnci-sick-child-triage | IMNCI sick child triage | 4
 PED-inborn-errors-metabolism | Inborn errors of metabolism | 30
-PED-indian-nis-immunisation-schedule | Indian NIS immunisation schedule | 4
+PED-indian-nis-immunisation-schedule | Indian NIS immunisation schedule | 29
 PED-infantile-botulism | Infantile botulism | 4
 PED-infantile-haemangioma | Infantile haemangioma | 4
 PED-infectious-mononucleosis | Infectious mononucleosis (EBV) | 4
-PED-infective-endocarditis-in-children | Infective endocarditis in children | 4
-PED-innocent-murmur | Innocent (Still) murmur | 7
-PED-ivh | Intraventricular haemorrhage (IVH) | 6
-PED-intussusception-in-children | Intussusception in children | 4
-PED-iron-deficiency-anaemia-in-children | Iron deficiency anaemia in children | 4
-PED-iron-poisoning-in-children | Iron poisoning in children | 4
+PED-infective-endocarditis-in-children | Infective endocarditis in children | 9
+PED-innocent-murmur | Innocent (Still) murmur | 12
+PED-ivh | Intraventricular haemorrhage (IVH) | 11
+PED-intussusception-in-children | Intussusception in children | 9
+PED-iron-deficiency-anaemia-in-children | Iron deficiency anaemia in children | 9
+PED-iron-poisoning-in-children | Iron poisoning in children | 9
+PED-je-rabies-vaccines | JE vaccine and paediatric rabies PEP | 5
 PED-juvenile-dermatomyositis | Juvenile dermatomyositis | 4
-PED-juvenile-idiopathic-arthritis | Juvenile idiopathic arthritis | 4
+PED-juvenile-idiopathic-arthritis | Juvenile idiopathic arthritis | 9
 PED-juvenile-myoclonic-epilepsy | Juvenile myoclonic epilepsy | 4
 PED-juvenile-polyposis-syndrome | Juvenile polyposis syndrome | 4
-PED-kawasaki | Kawasaki disease | 11
-PED-klinefelter-syndrome | Klinefelter syndrome (47,XXY) | 4
-PED-langerhans-cell-histiocytosis | Langerhans cell histiocytosis | 4
+PED-kawasaki | Kawasaki disease | 16
+PED-klinefelter-syndrome | Klinefelter syndrome (47,XXY) | 9
+PED-langerhans-cell-histiocytosis | Langerhans cell histiocytosis | 9
 PED-laryngomalacia | Laryngomalacia | 4
 PED-lead-poisoning-in-children | Lead poisoning in children | 4
 PED-legg-calve-perthes-disease | Legg-Calve-Perthes disease | 4
@@ -163,115 +169,120 @@ PED-lennox-gastaut-syndrome | Lennox-Gastaut syndrome | 4
 PED-lesch-nyhan-syndrome | Lesch-Nyhan syndrome | 4
 PED-leukocyte-adhesion-deficiency | Leukocyte adhesion deficiency | 4
 PED-long-qt | Long QT syndrome | 7
-PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar) | 8
-PED-malrotation-and-midgut-volvulus | Malrotation and midgut volvulus | 4
-PED-maple-syrup-urine-disease | Maple syrup urine disease | 4
+PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar) | 13
+PED-malrotation-and-midgut-volvulus | Malrotation and midgut volvulus | 9
+PED-maple-syrup-urine-disease | Maple syrup urine disease | 9
 PED-marfan-syndrome-in-children | Marfan syndrome in children | 4
-PED-measles | Measles (rubeola) | 4
-PED-meckel-diverticulum | Meckel diverticulum | 4
-PED-mas | Meconium aspiration syndrome (MAS) | 5
-PED-medulloblastoma | Medulloblastoma | 4
+PED-measles | Measles (rubeola) | 9
+PED-meckel-diverticulum | Meckel diverticulum | 9
+PED-mas | Meconium aspiration syndrome (MAS) | 10
+PED-medulloblastoma | Medulloblastoma | 9
 PED-megaloblastic-anaemia-in-children | Megaloblastic anaemia in children | 4
 PED-methemoglobinemia-in-children | Methemoglobinemia in children | 4
-PED-micronutrient-deficiencies | Micronutrient and vitamin deficiencies | 13
-PED-mis-c | MIS-C (multisystem inflammatory) | 6
+PED-micronutrient-deficiencies | Micronutrient and vitamin deficiencies | 23
+PED-mis-c | MIS-C (multisystem inflammatory) | 11
 PED-multicystic-dysplastic-kidney | Multicystic dysplastic kidney | 4
-PED-mumps | Mumps | 6
+PED-mumps | Mumps | 11
 PED-myasthenia-gravis-in-children | Myasthenia gravis in children | 4
-PED-nec | Necrotising enterocolitis (NEC) | 5
+PED-nec | Necrotising enterocolitis (NEC) | 10
 PED-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS) | 5
-PED-neonatal-alloimmune-thrombocytopenia | Neonatal alloimmune thrombocytopenia | 4
+PED-neonatal-alloimmune-thrombocytopenia | Neonatal alloimmune thrombocytopenia | 9
 PED-neonatal-conjunctivitis | Neonatal conjunctivitis | 4
+PED-preterm-nutrition | Neonatal feeding and preterm nutrition | 5
 PED-neonatal-herpes-simplex | Neonatal herpes simplex | 4
-PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia | 5
-PED-neonatal-hypothermia | Neonatal hypothermia (KMC) | 5
-PED-neonatal-jaundice | Neonatal jaundice | 11
+PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia | 10
+PED-neonatal-hypothermia | Neonatal hypothermia (KMC) | 15
+PED-neonatal-jaundice | Neonatal jaundice | 21
 PED-neonatal-mastitis | Neonatal mastitis | 4
 PED-neonatal-omphalitis | Neonatal omphalitis | 4
-PED-neonatal-polycythaemia | Neonatal polycythaemia | 6
-PED-neonatal-resuscitation | Neonatal resuscitation (NRP) | 22
-PED-neonatal-seizures | Neonatal seizures | 5
-PED-neonatal-sepsis | Neonatal sepsis and meningitis | 10
-PED-neonatal-tetanus | Neonatal tetanus | 4
+PED-neonatal-air-leaks | Neonatal pneumothorax and air leaks | 5
+PED-neonatal-polycythaemia | Neonatal polycythaemia | 11
+PED-neonatal-resuscitation | Neonatal resuscitation (NRP) | 37
+PED-neonatal-seizures | Neonatal seizures | 10
+PED-neonatal-sepsis | Neonatal sepsis and meningitis | 25
+PED-neonatal-tetanus | Neonatal tetanus | 9
 PED-nephrogenic-diabetes-insipidus | Nephrogenic diabetes insipidus | 4
-PED-nephrotic-syndrome | Nephrotic syndrome in children | 9
-PED-neural-tube-defects | Neural tube defects (myelomeningocele) | 4
-PED-neuroblastoma | Neuroblastoma | 4
+PED-nephrotic-syndrome | Nephrotic syndrome in children | 29
+PED-neural-tube-defects | Neural tube defects (myelomeningocele) | 9
+PED-neuroblastoma | Neuroblastoma | 9
 PED-neurodevelopmental-behaviour | Neurodevelopmental and behaviour | 22
-PED-nf1 | Neurofibromatosis type 1 (NF1) | 7
+PED-nf1 | Neurofibromatosis type 1 (NF1) | 12
 PED-new-ballard-score | New Ballard score (gestational age) | 6
 PED-newborn-benign-skin | Newborn findings and dermatology | 30
+PED-newborn-screening-cchd | Newborn screening and CCHD oximetry | 5
 PED-niemann-pick-disease | Niemann-Pick disease | 4
 PED-nocturnal-enuresis | Nocturnal enuresis | 7
 PED-non-accidental-trauma | Non-accidental trauma (child abuse) | 5
-PED-noonan | Noonan syndrome | 7
-PED-nutritional-rickets | Nutritional rickets (vitamin D) | 12
-PED-oesophageal-atresia | Oesophageal atresia with TEF | 6
-PED-omphalocele | Omphalocele | 4
+PED-noonan | Noonan syndrome | 12
+PED-nutritional-rickets | Nutritional rickets (vitamin D) | 17
+PED-oesophageal-atresia | Oesophageal atresia with TEF | 11
+PED-omphalocele | Omphalocele | 9
 PED-organophosphate-poisoning | Organophosphate poisoning | 4
-PED-ornithine-transcarbamylase-deficiency | Ornithine transcarbamylase deficiency | 4
+PED-ornithine-transcarbamylase-deficiency | Ornithine transcarbamylase deficiency | 9
 PED-osteogenesis-imperfecta | Osteogenesis imperfecta | 4
 PED-osteosarcoma-in-children | Osteosarcoma in children | 4
 PED-paediatric-achalasia-cardia | Paediatric achalasia cardia | 4
 PED-airway-pulmonary-disorders | Paediatric airway and chronic lung | 28
-PED-allergy-atopy-anaphylaxis | Paediatric allergy and anaphylaxis | 22
+PED-allergy-atopy-anaphylaxis | Paediatric allergy and anaphylaxis | 27
 PED-haemoglobinopathies-anaemia | Paediatric anaemias and sickle cell | 33
 PED-bleeding-platelet-disorders | Paediatric bleeding and platelets | 21
 PED-paediatric-brain-abscess | Paediatric brain abscess | 4
 PED-paediatric-chylothorax | Paediatric chylothorax | 4
 PED-paediatric-crohn-disease | Paediatric Crohn disease | 4
-PED-diabetes-dka | Paediatric diabetes and DKA | 17
-PED-endocrinology-dsd | Paediatric endocrinology and DSD | 25
-PED-epilepsy-neurology | Paediatric epilepsy and neuroimmunology | 18
+PED-diabetes-dka | Paediatric diabetes and DKA | 32
+PED-endocrinology-dsd | Paediatric endocrinology and DSD | 30
+PED-epilepsy-neurology | Paediatric epilepsy and neuroimmunology | 23
 PED-paediatric-functional-constipation | Paediatric functional constipation | 4
 PED-gi-surgical-functional | Paediatric GI and surgical disorders | 32
 PED-paediatric-headache | Paediatric headache (red flags) | 13
-PED-hepatobiliary-disorders | Paediatric hepatobiliary disorders | 13
+PED-hepatobiliary-disorders | Paediatric hepatobiliary disorders | 18
 PED-paediatric-hypertension | Paediatric hypertension (AAP) | 5
 PED-infectious-diseases | Paediatric infectious diseases | 26
 PED-paediatric-migraine-headache | Paediatric migraine headache | 4
-PED-nephrology-aki-urology | Paediatric nephrology and urology | 33
+PED-nephrology-aki-urology | Paediatric nephrology and urology | 48
 PED-neuromuscular-disorders | Paediatric neuromuscular disorders | 18
 PED-paediatric-obstructive-sleep-apnoea | Paediatric obstructive sleep apnoea | 4
-PED-paediatric-oncology | Paediatric oncology and leukaemias | 31
+PED-paediatric-oncology | Paediatric oncology and leukaemias | 41
 PED-orthopaedics-skeletal | Paediatric orthopaedics and dysplasias | 55
 PED-paediatric-osteomyelitis | Paediatric osteomyelitis | 4
+PED-pericarditis-tamponade | Paediatric pericarditis and tamponade | 5
 PED-rheumatology-autoinflammatory | Paediatric rheumatology and fevers | 24
 PED-paediatric-septic-arthritis | Paediatric septic arthritis | 4
-PED-critical-care-trauma | Paediatric shock, sepsis and trauma | 7
+PED-critical-care-trauma | Paediatric shock, sepsis and trauma | 17
 PED-sleep-disorders | Paediatric sleep disorders | 15
 PED-paediatric-systemic-lupus | Paediatric systemic lupus | 4
-PED-paediatric-tuberculosis | Paediatric tuberculosis | 4
+PED-paediatric-tuberculosis | Paediatric tuberculosis | 14
 PED-paediatric-urolithiasis | Paediatric urolithiasis | 4
 PED-patau | Patau syndrome (trisomy 13) | 7
-PED-pda | Patent ductus arteriosus (PDA) | 7
+PED-pda | Patent ductus arteriosus (PDA) | 12
 PED-patent-urachus-and-urachal-cyst | Patent urachus and urachal cyst | 4
-PED-perinatal-hiv-infection | Perinatal HIV infection | 4
+PED-perinatal-hiv-infection | Perinatal HIV infection | 9
 PED-periorbital-and-orbital-cellulitis | Periorbital and orbital cellulitis | 4
-PED-persistent-diarrhoea | Persistent diarrhoea | 5
-PED-persistent-pulmonary-hypertension | Persistent pulmonary hypertension | 4
+PED-persistent-diarrhoea | Persistent diarrhoea | 10
+PED-persistent-pulmonary-hypertension | Persistent pulmonary hypertension | 9
 PED-truncus-arteriosus | Persistent truncus arteriosus | 6
-PED-pertussis | Pertussis (whooping cough) | 7
+PED-pertussis | Pertussis (whooping cough) | 12
 PED-peutz-jeghers-syndrome | Peutz-Jeghers syndrome | 4
-PED-phenylketonuria | Phenylketonuria (PKU) | 4
-PED-pneumonia-imnci | Pneumonia in children (IMNCI) | 5
+PED-phenylketonuria | Phenylketonuria (PKU) | 9
+PED-pneumonia-imnci | Pneumonia in children (IMNCI) | 10
 PED-pompe-disease | Pompe disease (GSD type II) | 4
-PED-psgn | Post-streptococcal GN (PSGN) | 8
-PED-puv | Posterior urethral valves (PUV) | 8
-PED-prader-willi-syndrome | Prader-Willi syndrome | 4
-PED-precocious-puberty | Precocious puberty | 7
-PED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia | 4
+PED-psgn | Post-streptococcal GN (PSGN) | 13
+PED-puv | Posterior urethral valves (PUV) | 13
+PED-prader-willi-syndrome | Prader-Willi syndrome | 9
+PED-precocious-puberty | Precocious puberty | 12
+PED-preterm-oxygen-targets | Preterm oxygen saturation targets | 5
+PED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia | 9
 PED-immunodeficiency-hlh | Primary immunodeficiency and HLH | 9
 PED-primary-teeth | Primary teeth eruption | 23
 PED-primitive-reflexes | Primitive reflexes | 8
-PED-proximal-renal-tubular-acidosis | Proximal renal tubular acidosis | 4
+PED-proximal-renal-tubular-acidosis | Proximal renal tubular acidosis | 9
 PED-puberty-onset | Puberty onset (Tanner staging) | 11
 PED-pulmonary-sequestration | Pulmonary sequestration | 8
 PED-pulmonary-valve-stenosis | Pulmonary valve stenosis | 4
-PED-pyloric-stenosis | Pyloric stenosis | 5
-PED-rds | Respiratory distress syndrome (RDS) | 6
-PED-retinoblastoma | Retinoblastoma | 4
-PED-retinopathy-of-prematurity | Retinopathy of prematurity | 4
+PED-pyloric-stenosis | Pyloric stenosis | 10
+PED-rds | Respiratory distress syndrome (RDS) | 11
+PED-retinoblastoma | Retinoblastoma | 9
+PED-retinopathy-of-prematurity | Retinopathy of prematurity | 9
 PED-retropharyngeal-abscess | Retropharyngeal abscess | 4
 PED-rett-syndrome | Rett syndrome | 4
 PED-reye | Reye syndrome | 8
@@ -282,44 +293,45 @@ PED-scabies-and-pediculosis-in-children | Scabies and pediculosis in children | 
 PED-scarlet-fever | Scarlet fever | 7
 PED-scurvy | Scurvy (vitamin C deficiency) | 5
 PED-selective-iga-deficiency | Selective IgA deficiency | 4
-PED-sam | Severe acute malnutrition (SAM) | 13
-PED-severe-combined-immunodeficiency | Severe combined immunodeficiency | 4
-PED-severe-malaria-in-children | Severe malaria in children | 4
-PED-sickle-cell-disease-in-children | Sickle cell disease in children | 4
-PED-silverman-anderson-score | Silverman-Anderson score | 6
+PED-sam | Severe acute malnutrition (SAM) | 28
+PED-severe-combined-immunodeficiency | Severe combined immunodeficiency | 9
+PED-severe-malaria-in-children | Severe malaria in children | 9
+PED-sickle-cell-disease-in-children | Sickle cell disease in children | 14
+PED-silverman-anderson-score | Silverman-Anderson score | 11
 PED-slipped-capital-femoral-epiphysis | Slipped capital femoral epiphysis | 4
 PED-speech-language-hearing | Speech, language and hearing disorders | 21
-PED-sma | Spinal muscular atrophy (SMA) | 5
+PED-sma | Spinal muscular atrophy (SMA) | 10
 PED-staph-pneumonia | Staphylococcal pneumonia | 5
-PED-sturge-weber-syndrome | Sturge-Weber syndrome | 4
+PED-sturge-weber-syndrome | Sturge-Weber syndrome | 9
 PED-sspe | Subacute sclerosing panencephalitis | 6
 PED-subglottic-haemangioma | Subglottic haemangioma | 4
-PED-svt | Supraventricular tachycardia (SVT) | 12
-PED-tay-sachs-disease | Tay-Sachs disease | 4
+PED-svt | Supraventricular tachycardia (SVT) | 17
+PED-tay-sachs-disease | Tay-Sachs disease | 9
 PED-testicular-torsion-in-children | Testicular torsion in children | 4
-PED-tof | Tetralogy of Fallot | 8
-PED-tapvr | Total anomalous pulmonary return (TAPVR) | 8
+PED-tof | Tetralogy of Fallot | 13
+PED-tapvr | Total anomalous pulmonary return (TAPVR) | 13
 PED-transient-synovitis-of-hip | Transient synovitis of hip | 4
-PED-ttn | Transient tachypnoea of newborn (TTN) | 6
-PED-tga | Transposition of great arteries (TGA) | 8
+PED-ttn | Transient tachypnoea of newborn (TTN) | 11
+PED-tga | Transposition of great arteries (TGA) | 13
 PED-tricuspid-atresia | Tricuspid atresia | 6
-PED-tuberous-sclerosis-complex | Tuberous sclerosis complex | 4
-PED-turner | Turner syndrome (45,X) | 8
+PED-tuberous-sclerosis-complex | Tuberous sclerosis complex | 9
+PED-turner | Turner syndrome (45,X) | 13
 PED-umbilical-granuloma | Umbilical granuloma | 6
 PED-umbilical-hernia | Umbilical hernia | 5
+PED-umbilical-catheterisation | Umbilical venous catheterisation | 5
 PED-undescended-testis | Undescended testis (cryptorchidism) | 4
 PED-ureteropelvic-junction-obstruction | Ureteropelvic junction obstruction | 4
-PED-varicella | Varicella (chickenpox) | 8
+PED-varicella | Varicella (chickenpox) | 13
 PED-vascular-ring | Vascular ring (double aortic arch) | 4
-PED-vsd | Ventricular septal defect (VSD) | 5
-PED-vur | Vesicoureteric reflux (VUR) | 10
-PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia) | 6
-PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding | 5
-PED-von-willebrand-disease | Von Willebrand disease | 4
-PED-west-syndrome | West syndrome (infantile spasms) | 6
+PED-vsd | Ventricular septal defect (VSD) | 10
+PED-vur | Vesicoureteric reflux (VUR) | 15
+PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia) | 11
+PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding | 10
+PED-von-willebrand-disease | Von Willebrand disease | 9
+PED-west-syndrome | West syndrome (infantile spasms) | 11
 PED-williams | Williams syndrome | 8
-PED-wilms | Wilms tumour (nephroblastoma) | 8
-PED-wilson-disease-in-children | Wilson disease in children | 4
+PED-wilms | Wilms tumour (nephroblastoma) | 13
+PED-wilson-disease-in-children | Wilson disease in children | 9
 PED-wiskott-aldrich-syndrome | Wiskott-Aldrich syndrome | 4
 PED-wolff-parkinson-white-syndrome | Wolff-Parkinson-White syndrome | 4
 PED-x-linked-hyper-igm-syndrome | X-linked hyper-IgM syndrome | 4
