@@ -1,0 +1,500 @@
+{"id":"W02-FE-372","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-479","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-500","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-631","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The stem refers to a named guideline without identifying it."}
+{"id":"W02-FE-677","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-681","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-694","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-898","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-936","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J463","skip":"Safety-sensitive forensic comparison."}
+{"id":"W02-FE-703","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-705","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-708","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-710","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-715","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-716","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J491","skip":"Safety-sensitive comparison in the explanations."}
+{"id":"W5J492","skip":"Safety-sensitive weapon mechanics in the explanations."}
+{"id":"W03-FM-0225","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The stem asks for a triad, but the best option provides two findings. The explanation presents a rigid temperature criterion and does not supply a triad."}
+{"id":"W03-FM-0226","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor rationale overstates exclusion criteria and another gives an unsupported frequency."}
+{"id":"W03-FM-0227","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The medication safety statements are too categorical for emergency care."}
+{"id":"W03-FM-0228","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The mummification distractor explanation treats a variable timeline as fixed."}
+{"id":"W02-FE-050","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-065","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-1003","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-114","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-116","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-149","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-150","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-196","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-275","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-276","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-288","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-292","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named Council charter is not identified in the stem."}
+{"id":"W02-FE-296","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named charter is not identified in the stem."}
+{"id":"W02-FE-301","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named Council charter is not identified in the stem."}
+{"id":"W02-FE-302","skip":"Cannot independently verify the specific charter wording from the packet."}
+{"id":"W02-FE-305","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-308","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The last explanation should say prior legality is unchanged, not imply an opposite retrospective effect."}
+{"id":"W02-FE-312","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-315","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-337","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-338","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-341","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-347","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-384","skip":"Cannot independently verify the specific order from the packet."}
+{"id":"W02-FE-387","skip":"Cannot independently verify the specific order from the packet."}
+{"id":"W02-FE-388","skip":"Cannot independently verify the specific order from the packet."}
+{"id":"W02-FE-393","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-403","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named central Act is not identified in the stem."}
+{"id":"W02-FE-427","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the subsection is not identified."}
+{"id":"W02-FE-444","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-464","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-504","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited subsection is not identified."}
+{"id":"W02-FE-523","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named Act is not identified in the stem."}
+{"id":"W02-FE-526","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the subsection is not identified."}
+{"id":"W02-FE-546","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited sections is not identified."}
+{"id":"W02-FE-547","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The Act is not identified in this standalone item."}
+{"id":"W02-FE-556","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the subsection is not identified."}
+{"id":"W02-FE-558","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited section is not identified."}
+{"id":"W02-FE-581","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guide is not identified in the stem."}
+{"id":"W02-FE-592","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-603","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-616","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named code is not identified in the stem."}
+{"id":"W02-FE-629","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-630","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-636","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-645","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guideline is not identified in the stem."}
+{"id":"W02-FE-656","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-664","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-675","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited section is not identified."}
+{"id":"W02-FE-690","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The stated UN rule is not identified in the stem."}
+{"id":"W02-FE-691","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-692","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named rule is not identified in the stem."}
+{"id":"W02-FE-702","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-756","skip":"Cannot independently verify the specific 2026 rule from the packet."}
+{"id":"W02-FE-776","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-777","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-790","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-793","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited subsection is not identified."}
+{"id":"W02-FE-795","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-798","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-839","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-851","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited subsection is not identified."}
+{"id":"W02-FE-854","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-859","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-863","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-875","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-899","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-908","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-949","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified."}
+{"id":"W02-FE-950","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or required percentage is not identified in the stem."}
+{"id":"W02-FE-954","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited section is not identified."}
+{"id":"W02-FE-983","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The regulation's full title is not identified."}
+{"id":"W02-FE-984","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The regulation's full title is not identified."}
+{"id":"W02-FE-987","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The regulation's full title is not identified."}
+{"id":"W02-FE-990","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The regulation's full title is not identified."}
+{"id":"W02-FE-991","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The regulation's full title is not identified."}
+{"id":"W03-FM-0445","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Only one option is a gastrointestinal intervention; it bundles two interventions. Imaging and respiratory-support explanations need clinical qualifiers."}
+{"id":"W03-FM-0446","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"One distractor is malformed and the keyed phrase should specify surface tension. A distractor rationale understates aspiration and lung-injury risk across oily products."}
+{"id":"W03-FM-0447","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The options do not explicitly address both treatments named in the question. A distractor rationale misattributes myocardial sensitization to the rescue drug."}
+{"id":"W03-FM-0448","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0453","skip":"Safety-sensitive toxic exposure detection detail."}
+{"id":"W03-FM-0454","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0455","skip":"Safety-sensitive forensic toxicology detail."}
+{"id":"W03-FM-0456","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The option should distinguish trained confined-space rescue and appropriate equipment from equipment alone. Blind index transcription error; the stored option and explanations are sound."}
+{"id":"W03-FM-0193","skip":"Safety-sensitive forensic assessment."}
+{"id":"W03-FM-0194","skip":"Safety-sensitive forensic assessment."}
+{"id":"W03-FM-0195","skip":"Safety-sensitive forensic assessment."}
+{"id":"W03-FM-0196","skip":"Safety-sensitive forensic assessment."}
+{"id":"W5J490","skip":"Safety-sensitive forensic assessment."}
+{"id":"W03-FM-0885","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0886","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0887","skip":"Safety-sensitive toxin delivery detail."}
+{"id":"W03-FM-0888","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor rationale should not imply routine steroid adjunct use."}
+{"id":"W03-FM-0221","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0222","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The keyed explanation presents a proposed mechanism as settled."}
+{"id":"W03-FM-0223","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0224","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor's categorical exposure exclusion is unsupported."}
+{"id":"W03-FM-0409","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The stem gives no governing statute and the best choice is a clinical distinction rather than a standalone legal determination. A distractor makes a categorical legal claim."}
+{"id":"W03-FM-0410","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The term is partner-specific and is not inherently limited to a spouse. The keyed explanation restricts the term to a spouse rather than a particular partner."}
+{"id":"W03-FM-0411","skip":"Cannot independently verify the specific medicolegal wording."}
+{"id":"W03-FM-0412","skip":"Cannot independently verify the broad family-law claim."}
+{"id":"W02-FE-015","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-048","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The Act containing the cited section is not identified in the stem."}
+{"id":"W02-FE-056","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-057","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-058","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-063","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-064","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-066","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-078","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-083","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-091","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-098","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-1006","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-1008","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Define CPCR or name the statute for a standalone question."}
+{"id":"W02-FE-1012","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-1014","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Define CPCR or name the statute for a standalone question."}
+{"id":"W02-FE-1015","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-1018","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-105","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-107","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-108","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-109","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-118","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-124","skip":"Cannot independently verify the source or scope of the cited clause."}
+{"id":"W02-FE-146","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The applicable HIV and AIDS Act is not clearly identified."}
+{"id":"W02-FE-147","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-148","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-156","skip":"Cannot independently verify the specific 2026 judgment from the packet."}
+{"id":"W02-FE-166","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-179","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The applicable statute and proviso are not identified."}
+{"id":"W02-FE-190","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-192","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-224","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-248","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-251","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-260","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-297","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The Council charter is not identified by title."}
+{"id":"W02-FE-298","skip":"Cannot independently verify the proper authority under the unidentified charter."}
+{"id":"W02-FE-303","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-304","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-306","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-313","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-314","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-322","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-327","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-330","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-351","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-354","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-368","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-377","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-378","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-394","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-395","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guidance is not identified in the stem."}
+{"id":"W02-FE-404","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-420","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-421","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-422","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-423","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-424","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-425","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-426","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-461","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guidance is not identified in the stem."}
+{"id":"W02-FE-491","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guidance is not identified in the stem."}
+{"id":"W02-FE-524","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-527","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-530","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-533","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-536","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-539","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-548","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-553","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-555","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-557","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The statute is unnamed, and the option adds a separate records claim to a question about notification. The explanation does not substantiate the added record requirement."}
+{"id":"W02-FE-562","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-584","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-587","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guidance is not identified in the stem."}
+{"id":"W02-FE-611","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The named guidance is not identified in the stem."}
+{"id":"W02-FE-624","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-634","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-638","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-643","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-655","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-666","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-669","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-674","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-697","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-700","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-706","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-707","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-711","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-712","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-713","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-714","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-717","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-719","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-740","skip":"Cannot independently verify the specific 2026 decision from the packet."}
+{"id":"W02-FE-742","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-743","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-746","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-747","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-748","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-749","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or guidance source containing the cited clause is not identified."}
+{"id":"W02-FE-750","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-752","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-753","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-757","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-758","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-759","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-770","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-780","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-781","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-783","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-786","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-788","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-792","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-794","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-796","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-797","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-811","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-832","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-835","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-836","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-842","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-843","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-848","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-850","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-852","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute containing the cited provision is not identified in the stem."}
+{"id":"W02-FE-855","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-856","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-864","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-867","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-869","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-870","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-874","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-878","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-879","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-906","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-909","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-910","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-946","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or full regulation title containing the cited provision is not identified."}
+{"id":"W02-FE-964","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-967","skip":"Cannot independently verify the specified 2026 guidance from the packet."}
+{"id":"W02-FE-979","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-980","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or full regulation title containing the cited provision is not identified."}
+{"id":"W02-FE-981","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-986","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or full regulation title containing the cited provision is not identified."}
+{"id":"W02-FE-988","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or full regulation title containing the cited provision is not identified."}
+{"id":"W02-FE-993","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-998","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-002","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-016","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-106","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The statute or full regulation title containing the cited provision is not identified."}
+{"id":"W02-FE-202","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-390","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-398","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-400","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-402","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-678","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J467","skip":"Cannot independently verify the combined procedural legal claims."}
+{"id":"W03-FM-0833","skip":"Safety-sensitive forensic toxicology detail."}
+{"id":"W03-FM-0834","skip":"Safety-sensitive forensic toxicology detail."}
+{"id":"W03-FM-0835","skip":"Safety-sensitive forensic toxicology detail."}
+{"id":"W03-FM-0836","skip":"Safety-sensitive forensic toxicology detail."}
+{"id":"W03-FM-0157","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0158","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"One explanation treats the color as confirmatory rather than suggestive."}
+{"id":"W03-FM-0159","skip":"Safety-sensitive harmful dose threshold."}
+{"id":"W03-FM-0160","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D484","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J484","skip":"Safety-sensitive harmful dose detail in the explanations."}
+{"id":"W03-FM-0277","skip":"Emergency dosing detail not independently verified."}
+{"id":"W03-FM-0278","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0279","skip":"Emergency dosing detail not independently verified."}
+{"id":"W03-FM-0280","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D352","skip":"Emergency dosing detail in the explanation is not independently verified."}
+{"id":"W03-FM-0841","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0842","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0843","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor overstates obligatory changes in laboratory values."}
+{"id":"W03-FM-0844","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0325","skip":"Safety-sensitive toxin source and mechanism in the explanations."}
+{"id":"W03-FM-0326","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The best option is truncated and should spell out the affected metabolic pathways."}
+{"id":"W03-FM-0327","skip":"Safety-sensitive toxin preparation or delivery detail."}
+{"id":"W03-FM-0328","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5A319","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0889","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The keyed explanation overstates the certainty and permanence of the first-aid effect."}
+{"id":"W03-FM-0890","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The wording overstates proven venom denaturation at safe first-aid temperatures. The keyed explanation overstates detoxification and generalizes across dissimilar stings."}
+{"id":"W03-FM-0891","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0892","skip":"Safety-sensitive weapon-injury assessment in the explanations."}
+{"id":"W03-FM-0777","skip":"Safety-sensitive injury mechanism."}
+{"id":"W03-FM-0778","skip":"Safety-sensitive forensic assessment."}
+{"id":"W03-FM-0779","skip":"Safety-sensitive forensic comparison."}
+{"id":"W03-FM-0780","skip":"Safety-sensitive forensic procedure."}
+{"id":"W03-FM-0969","skip":"Safety-sensitive detection detail."}
+{"id":"W03-FM-0970","skip":"Safety-sensitive detection detail."}
+{"id":"W03-FM-0971","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0972","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The best option should name the drug class without the vague and potentially unsafe high-dose qualifier. The key overstates safety and a distractor misdescribes receptor antagonism."}
+{"id":"W03-FM-0069","skip":"Safety-sensitive forensic injury comparison."}
+{"id":"W03-FM-0070","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0071","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0072","skip":"Safety-sensitive injury comparison."}
+{"id":"W5J459","skip":"Safety-sensitive weapon-to-injury attribution."}
+{"id":"W03-FM-0329","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"One distractor is truncated."}
+{"id":"W03-FM-0330","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"One distractor is truncated. A distractor overgeneralizes the differential based on sensory preservation."}
+{"id":"W03-FM-0331","skip":"Safety-sensitive toxin handling detail."}
+{"id":"W03-FM-0332","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Preserved sensation favors the diagnosis but is not an absolute diagnostic distinction. The explanation presents sensory sparing as universal."}
+{"id":"W5J160","skip":"Safety-sensitive toxin handling detail."}
+{"id":"BC08-Q3","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5A359","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor describes associations as direct enzyme inhibitors."}
+{"id":"W5C234","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor generalizes morphology across unrelated enzyme defects."}
+{"id":"W5D482","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The lower level is not simply mild; treatment should follow confirmed results and specialist assessment. The explanation gives an absolute protocol without clinical qualifiers."}
+{"id":"W5G443","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5I344","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Separate the initial exposure-control step from conditional specialist-directed treatment. The explanations present treatment thresholds as absolute."}
+{"id":"W5J169","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The claim of greatest early sensitivity is unqualified; the listed markers have important limitations. The explanation does not establish that these markers are most sensitive early in exposure."}
+{"id":"W5J478","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The vignette does not itself provide findings of encephalopathy. The explanation substitutes absolute thresholds and sequencing for contextual specialist assessment."}
+{"id":"W03-FM-0181","skip":"Safety-sensitive weapon-injury assessment in the explanations."}
+{"id":"W03-FM-0182","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The distractor explanations overstate permanence and restrict a heterogeneous syndrome to one subtype."}
+{"id":"W03-FM-0183","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Some frequency estimates lack scope and are unnecessarily precise."}
+{"id":"W03-FM-0184","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The reported frequency is unqualified and is not needed to identify the injury. The keyed explanation gives an unsupported frequency and conflates the local blast wave with ordinary thunder."}
+{"id":"W5J466","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The best choice calls the findings burns and overstates diagnostic exclusivity. The keyed explanation treats a proposed mechanism and diagnostic specificity as settled."}
+{"id":"W03-FM-0493","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Clarify that delayed brain equilibration explains the lower relative CNS burden early in acute exposure. The keyed explanation overstates chronic tissue accumulation as saturation."}
+{"id":"W03-FM-0494","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor overgeneralizes an effect across diuretics and clinical contexts."}
+{"id":"W03-FM-0495","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0496","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The rationale conflates decreased filtration with increased proximal reabsorption."}
+{"id":"W03-FM-0057","skip":"Safety-sensitive forensic inference."}
+{"id":"W03-FM-0058","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0059","skip":"Safety-sensitive forensic comparison."}
+{"id":"W03-FM-0060","skip":"Safety-sensitive forensic timing detail."}
+{"id":"W5J451","skip":"Safety-sensitive forensic timing and toxicology detail."}
+{"id":"W03-FM-0653","skip":"Emergency dosing detail in the explanations is not independently verified."}
+{"id":"W03-FM-0654","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Specify the comparison conditions for the highest-risk claim; two distractors are not in the asked class. The rationale states an unqualified cardiotoxicity ranking."}
+{"id":"W03-FM-0655","skip":"Emergency dosing detail not independently verified."}
+{"id":"W03-FM-0656","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The best option should say numbness, not numb. A distractor oversimplifies the alternative toxidrome."}
+{"id":"W03-FM-0877","skip":"Safety-sensitive toxin liberation detail."}
+{"id":"W03-FM-0878","skip":"Safety-sensitive toxic exposure mechanism."}
+{"id":"W03-FM-0879","skip":"Safety-sensitive toxicology detection detail."}
+{"id":"W03-FM-0880","skip":"Safety-sensitive toxin handling detail."}
+{"id":"W03-FM-0801","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0802","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0803","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The explanation overstates that the sign is invariably earliest and most sensitive."}
+{"id":"W03-FM-0804","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Specify what is seronegative in the distractor rationale."}
+{"id":"W03-FM-0853","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Specify increased T1 signal and avoid calling it pathognomonic. The key overstates the absence of other signal changes and a distractor conflates edema with infarction."}
+{"id":"W03-FM-0854","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0855","skip":"Safety-sensitive preparation and contamination detail."}
+{"id":"W03-FM-0856","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0697","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Cold allodynia is suggestive rather than uniquely diagnostic."}
+{"id":"W03-FM-0698","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"One distractor is truncated."}
+{"id":"W03-FM-0699","skip":"The presentation overlaps with an emergency differential; management is insufficiently specified."}
+{"id":"W03-FM-0700","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Heat stability alone does not explain freezing; distinguish existing toxin from bacterial growth during storage. The distractor explanations also omit this distinction."}
+{"id":"W03-FM-0681","skip":"Safety-sensitive forensic fabrication detail."}
+{"id":"W03-FM-0682","skip":"Safety-sensitive toxin composition detail in a misuse context."}
+{"id":"W03-FM-0683","skip":"Safety-sensitive forensic detection detail."}
+{"id":"W03-FM-0684","skip":"Safety-sensitive harmful misuse detail."}
+{"id":"W03-FM-0533","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0534","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0535","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor states an unconditional legal requirement instead of explaining the evidentiary distinction."}
+{"id":"W03-FM-0536","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Specify the conditions under which serial-number evidence is independently sufficient; primary status is not universal."}
+{"id":"W03-FM-0785","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The listed findings may support the diagnosis but are not independently confirmatory. The keyed explanation repeats the incorrect claim of diagnostic confirmation."}
+{"id":"W03-FM-0786","skip":"Safety-sensitive injury context."}
+{"id":"W03-FM-0787","skip":"Safety-sensitive injury mechanism."}
+{"id":"W03-FM-0788","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor conflates developmental origin with congenital presentation."}
+{"id":"W03-FM-0089","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0090","skip":"Safety-sensitive evasion detail."}
+{"id":"W03-FM-0091","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Correct the case name and include knowing the nature of the act, not only right versus wrong."}
+{"id":"W03-FM-0092","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J471","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use the conventional M'Naghten spelling. The intoxication discussion makes an overly categorical legal claim."}
+{"id":"W03-FM-0213","skip":"Safety-sensitive attack mechanism in the explanations."}
+{"id":"W03-FM-0214","skip":"Safety-sensitive injury mechanisms in the explanations."}
+{"id":"W03-FM-0215","skip":"Safety-sensitive forensic injury assessment."}
+{"id":"W03-FM-0216","skip":"Safety-sensitive attack method."}
+{"id":"W02-FE-074","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-094","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited regulation, section, or guidance is not identified."}
+{"id":"W02-FE-1017","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-103","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-158","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited regulation, section, or guidance is not identified."}
+{"id":"W02-FE-159","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited regulation, section, or guidance is not identified."}
+{"id":"W02-FE-646","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited regulation, section, or guidance is not identified."}
+{"id":"W02-FE-651","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited regulation, section, or guidance is not identified."}
+{"id":"W02-FE-654","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-663","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-680","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-013","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-014","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-029","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-030","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-031","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-032","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-042","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-047","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-068","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-088","skip":"Cannot independently verify the specific 2026 advisory from the packet."}
+{"id":"W02-FE-1011","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-145","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-169","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-239","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-293","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-309","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-310","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-441","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-445","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-447","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-465","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-470","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-506","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-594","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-595","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-596","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-602","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-618","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-626","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-649","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-653","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-657","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-693","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-695","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-701","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-724","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-766","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-772","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-773","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-803","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-834","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-901","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-904","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J497","skip":"The permissibility and process for disclosure depend on an unspecified jurisdiction."}
+{"id":"W02-FE-060","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-122","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-123","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-125","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-126","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-142","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-160","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-161","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-162","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-184","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-191","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-294","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-299","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-300","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-316","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-331","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-360","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-450","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-452","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-454","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-455","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-456","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-458","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-462","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-563","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-591","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-593","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-597","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-599","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-600","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-621","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-647","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-658","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-660","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-661","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-662","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-672","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-686","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-687","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-771","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-774","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-778","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-840","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-841","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-845","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-847","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The source of the cited provision or guidance is not identified in the stem."}
+{"id":"W02-FE-858","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-997","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The best option should say the supporter does not answer on the interviewee's behalf."}
+{"id":"W03-FM-0593","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The liability distractor omits conditions, and the regulatory attribution needs a precise source."}
+{"id":"W03-FM-0594","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use neutral language and distinguish a professional finding from a criminal conviction. The keyed explanation conflates permanent and fixed-term removal rather than identifying the maximum."}
+{"id":"W03-FM-0595","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The historical mnemonic and source are not defined. The keyed explanation presents a historical mnemonic as a general current misconduct rule."}
+{"id":"W03-FM-0596","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor explanation describes a different institution from the option text."}
+{"id":"W02-FE-079","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-082","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
