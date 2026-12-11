@@ -81,6 +81,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
 
   const [step, setStep] = useState<Step>('details');
   const [gtId, setGtId] = useState<string | null>(null);
+  const [otherPlatform, setOtherPlatform] = useState(false);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [startedAt, setStartedAt] = useState<number>(() => Date.now());
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -332,7 +333,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const moreLabel = moreSummary ? `Question no. and key flag: ${moreSummary}` : 'Question no. and key flag';
 
   const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
-  const showCustomPlatform = form.platform === 'Other' || (form.platform !== '' && !isPresetPlatform);
+  const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
 
   if (step === 'details') {
     return (
@@ -342,7 +343,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
           <p className="ui-label" style={{marginBottom: 8}}>Platform</p>
           <div className="platform-chips" role="group" aria-label="Test platform">
             {PLATFORMS.map((p) => {
-              const active = p === 'Other' ? showCustomPlatform : form.platform === p;
+              const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
               return (
                 <button
                   key={p}
@@ -350,6 +351,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
                   className="platform-chip"
                   aria-pressed={active}
                   onClick={() => {
+                    setOtherPlatform(p === 'Other');
                     setField('platform', p === 'Other' ? '' : p);
                     if (!form.name.trim() && p !== 'Other') {
                       setField('name', `${p} GT`);

@@ -23,8 +23,8 @@ export default async function SettingsPage() {
         <section className="student-section" aria-labelledby="about-heading">
           <h2 id="about-heading" className="ui-heading">About</h2>
           <p className="ui-small student-muted">
-            Each card and question is labelled with how it was checked. ‘AI-reviewed’ means at least two independent AI
-            reviews each answered it on their own and agreed with the answer key; doctors have not signed it off. ‘Clinician-reviewed’
+            Each card and question is labelled with how it was checked. ‘AI-reviewed’ means an AI review checked
+            the question, its answer key and every explanation; doctors have not signed it off. ‘Clinician-reviewed’
             means doctors checked and signed it off. If you think a key is wrong, mark ‘Key looks wrong’ when logging and that trap stays out of your
             queue.
           </p>

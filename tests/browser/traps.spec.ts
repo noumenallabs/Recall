@@ -39,11 +39,13 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
 
  // Log a GT with one trap found by typing a few letters.
  await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByLabel('Platform').fill('Fixture platform');
- await page.getByLabel('GT name').fill('Fixture GT 1');
+ await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByLabel('Platform name').fill('Fixture platform');
+ await page.getByLabel('Test name').fill('Fixture GT 1');
+ await page.getByText('Date & score details', {exact: false}).click();
  await page.getByLabel('Questions answered (optional)').fill('100');
  await page.getByLabel('Flagged for review (optional)').fill('20');
- await page.getByRole('button',{name:'Start logging traps'}).click();
+ await page.getByRole('button',{name:'Start logging misses'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -66,9 +68,8 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const html=await page.content();
  expect(html).not.toContain('answerIndex');
  expect(html).not.toContain('Fixture rationale');
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
  await expect(page.getByText('Fixture rationale: B is keyed.').first()).toBeVisible();
  await axe(page);
 

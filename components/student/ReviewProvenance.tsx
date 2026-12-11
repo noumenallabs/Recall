@@ -5,7 +5,7 @@ import {ShieldCheck, Info} from 'lucide-react';
 const LABEL = {
   ai: {
     short: 'AI-reviewed · inspect',
-    detail: 'Checked by at least two independent AI reviews that answered blind and agreed with the key. Not yet signed off by a clinician.',
+    detail: 'Checked by an AI review of the question, its key and every explanation. Not signed off by a clinician.',
   },
   clinician: {
     short: 'Clinician-reviewed',

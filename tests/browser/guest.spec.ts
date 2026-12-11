@@ -21,9 +21,10 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
 
  await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByLabel('Platform').fill('Fixture platform');
- await page.getByLabel('GT name').fill('Guest GT 1');
- await page.getByRole('button',{name:'Start logging traps'}).click();
+ await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByLabel('Platform name').fill('Fixture platform');
+ await page.getByLabel('Test name').fill('Guest GT 1');
+ await page.getByRole('button',{name:'Start logging misses'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -76,10 +77,9 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await expect(page.locator('.student-progress').getByText(`Question ${i+1} of 3`, {exact:false})).toBeVisible();
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
-  else await page.getByRole('button',{name:new RegExp(`Fixture option ${option}`)}).click();
+  else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
   await page.getByRole('radio',{name:i===1?'Sure':'Unsure',exact:true}).click();
-  if(i===1)await page.keyboard.press('Enter');
-  else await page.getByRole('button',{name:'Check'}).click();
+  // Picking a confidence checks a single-choice answer at once.
   await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Not this one.');
   if(i===0){
    expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
@@ -129,9 +129,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
  await expect(page.locator('.student-progress').getByText('Question 1 of 1', {exact:false})).toBeVisible();
  expect(await page.content()).not.toContain('answerIndex');
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await page.getByRole('button',{name:'See result'}).click();
  await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
@@ -153,9 +152,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  // Exit goes back to the subject, not Home.
  await expect(page.getByRole('link',{name:'Exit'})).toHaveAttribute('href','/bank/Medicine');
  // After Check, the verdict is brought into view and takes focus.
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
  await expect(page.locator('.student-reveal__verdict')).toBeFocused();
  await expect(page.locator('.student-reveal__verdict')).toBeInViewport();
  // The Questions page shows the last 14 days.
@@ -281,6 +279,5 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
  await page.getByRole('button',{name:'Check',exact:true}).click();
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
- await expect(page.getByText('A is correct.')).toBeVisible();
- await expect(page.getByText('C is correct.')).toBeVisible();
+ await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });

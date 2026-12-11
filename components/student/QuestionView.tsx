@@ -223,7 +223,7 @@ export function QuestionView({
             <dl>
               <div>
                 <dt>Review</dt>
-                <dd>{reviewBasis === 'ai' ? 'Independent AI reviews agreed with the key. Clinicians did not sign off.' :
+                <dd>{reviewBasis === 'ai' ? 'An AI review checked the key and explanations. Clinicians did not sign off.' :
                   reviewBasis === 'clinician' ? 'Checked and signed off by clinicians.' :
                   'Review details are not shown for this item.'}</dd>
               </div>
