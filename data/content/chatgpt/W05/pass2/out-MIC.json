@@ -1,0 +1,446 @@
+{
+  "subject": "Microbiology",
+  "concepts": [
+    {
+      "conceptId": "MIC-histoplasmosis",
+      "title": "Histoplasmosis (H. capsulatum)",
+      "aliases": [
+        "histoplasma",
+        "histoplasmosis",
+        "darling disease"
+      ],
+      "mergedFrom": [
+        "Histoplasmosis (H. capsulatum)"
+      ]
+    },
+    {
+      "conceptId": "MIC-mucormycosis",
+      "title": "Mucormycosis (Mucorales)",
+      "aliases": [
+        "mucormycosis",
+        "zygomycosis",
+        "rhizopus",
+        "mucor"
+      ],
+      "mergedFrom": [
+        "Mucormycosis (Mucorales)"
+      ]
+    },
+    {
+      "conceptId": "MIC-sporotrichosis",
+      "title": "Sporotrichosis (S. schenckii)",
+      "aliases": [
+        "sporotrichosis",
+        "sporothrix",
+        "rose gardener disease"
+      ],
+      "mergedFrom": [
+        "Sporotrichosis (S. schenckii)"
+      ]
+    },
+    {
+      "conceptId": "MIC-leishmaniasis",
+      "title": "Leishmaniasis (kala-azar)",
+      "aliases": [
+        "leishmaniasis",
+        "kala-azar",
+        "leishmania donovani"
+      ],
+      "mergedFrom": [
+        "Leishmaniasis (Kala-azar)"
+      ]
+    },
+    {
+      "conceptId": "MIC-echinococcosis",
+      "title": "Echinococcosis (hydatid cyst)",
+      "aliases": [
+        "echinococcus",
+        "hydatid cyst",
+        "echinococcosis"
+      ],
+      "mergedFrom": [
+        "Echinococcosis (Hydatid cyst)"
+      ]
+    },
+    {
+      "conceptId": "MIC-lymphatic-filariasis",
+      "title": "Lymphatic filariasis (W. bancrofti)",
+      "aliases": [
+        "filariasis",
+        "wuchereria bancrofti",
+        "elephantiasis"
+      ],
+      "mergedFrom": [
+        "Lymphatic filariasis (W. bancrofti)"
+      ]
+    },
+    {
+      "conceptId": "MIC-scrub-typhus",
+      "title": "Scrub typhus (O. tsutsugamushi)",
+      "aliases": [
+        "scrub typhus",
+        "orientia tsutsugamushi",
+        "chigger typhus"
+      ],
+      "mergedFrom": [
+        "Scrub typhus (O. tsutsugamushi)"
+      ]
+    },
+    {
+      "conceptId": "MIC-leptospirosis",
+      "title": "Leptospirosis (Weil disease)",
+      "aliases": [
+        "leptospirosis",
+        "leptospira",
+        "weil disease"
+      ],
+      "mergedFrom": [
+        "Leptospirosis (Weil disease)"
+      ]
+    },
+    {
+      "conceptId": "MIC-listeria-monocytogenes",
+      "title": "Listeria monocytogenes",
+      "aliases": [
+        "listeria",
+        "listeriosis",
+        "tumbling motility"
+      ],
+      "mergedFrom": [
+        "Listeria monocytogenes"
+      ]
+    },
+    {
+      "conceptId": "MIC-helicobacter-pylori",
+      "title": "Helicobacter pylori",
+      "aliases": [
+        "h pylori",
+        "helicobacter",
+        "urease breath test"
+      ],
+      "mergedFrom": [
+        "Helicobacter pylori"
+      ]
+    },
+    {
+      "conceptId": "MIC-herpes-simplex-virus",
+      "title": "Herpes simplex virus (HSV)",
+      "aliases": [
+        "hsv",
+        "herpes simplex",
+        "tzanck smear",
+        "cowdry a"
+      ],
+      "mergedFrom": [
+        "Herpes simplex virus (HSV)"
+      ]
+    },
+    {
+      "conceptId": "MIC-varicella-zoster-virus",
+      "title": "Varicella-zoster virus (VZV)",
+      "aliases": [
+        "vzv",
+        "chickenpox",
+        "herpes zoster",
+        "shingles"
+      ],
+      "mergedFrom": [
+        "Varicella-zoster virus (VZV)"
+      ]
+    },
+    {
+      "conceptId": "MIC-poliovirus",
+      "title": "Poliovirus (poliomyelitis)",
+      "aliases": [
+        "polio",
+        "poliovirus",
+        "poliomyelitis",
+        "sabin salk"
+      ],
+      "mergedFrom": [
+        "Poliovirus (Poliomyelitis)"
+      ]
+    },
+    {
+      "conceptId": "MIC-respiratory-syncytial-virus",
+      "title": "Respiratory syncytial virus (RSV)",
+      "aliases": [
+        "rsv",
+        "bronchiolitis",
+        "palivizumab",
+        "syncytia"
+      ],
+      "mergedFrom": [
+        "Respiratory syncytial virus (RSV)"
+      ]
+    },
+    {
+      "conceptId": "MIC-clostridium-tetani",
+      "title": "Clostridium tetani (tetanus)",
+      "aliases": [
+        "tetanus",
+        "clostridium tetani",
+        "tetanospasmin"
+      ],
+      "mergedFrom": [
+        "Clostridium tetani (Tetanus)"
+      ]
+    },
+    {
+      "conceptId": "MIC-chancroid",
+      "title": "Chancroid (Haemophilus ducreyi)",
+      "aliases": [
+        "chancroid",
+        "haemophilus ducreyi",
+        "school of fish"
+      ],
+      "mergedFrom": [
+        "Chancroid (Haemophilus ducreyi)"
+      ]
+    },
+    {
+      "conceptId": "MIC-lyme-disease",
+      "title": "Lyme disease (B. burgdorferi)",
+      "aliases": [
+        "lyme disease",
+        "borrelia burgdorferi",
+        "erythema migrans"
+      ],
+      "mergedFrom": [
+        "Lyme disease (B. burgdorferi)"
+      ]
+    },
+    {
+      "conceptId": "MIC-cryptosporidium-parvum",
+      "title": "Cryptosporidium parvum",
+      "aliases": [
+        "cryptosporidium",
+        "cryptosporidiosis",
+        "modified acid fast"
+      ],
+      "mergedFrom": [
+        "Cryptosporidium parvum"
+      ]
+    },
+    {
+      "conceptId": "MIC-trypanosoma-cruzi",
+      "title": "Trypanosoma cruzi (Chagas)",
+      "aliases": [
+        "chagas disease",
+        "trypanosoma cruzi",
+        "romana sign"
+      ],
+      "mergedFrom": [
+        "Trypanosoma cruzi (Chagas)"
+      ]
+    },
+    {
+      "conceptId": "MIC-japanese-encephalitis-virus",
+      "title": "Japanese encephalitis virus (JEV)",
+      "aliases": [
+        "japanese encephalitis",
+        "jev",
+        "culex"
+      ],
+      "mergedFrom": [
+        "Japanese encephalitis virus (JEV)"
+      ]
+    },
+    {
+      "conceptId": "MIC-pityriasis-versicolor",
+      "title": "Pityriasis versicolor (Malassezia)",
+      "aliases": [
+        "pityriasis versicolor",
+        "tinea versicolor",
+        "malassezia furfur"
+      ],
+      "mergedFrom": [
+        "Pityriasis versicolor (Malassezia)"
+      ]
+    },
+    {
+      "conceptId": "MIC-babesia-microti",
+      "title": "Babesia microti (babesiosis)",
+      "aliases": [
+        "babesia microti",
+        "babesiosis",
+        "maltese cross"
+      ],
+      "mergedFrom": [
+        "Babesia microti (Babesiosis)"
+      ]
+    },
+    {
+      "conceptId": "MIC-paragonimus-westermani",
+      "title": "Paragonimus westermani (lung fluke)",
+      "aliases": [
+        "paragonimus westermani",
+        "lung fluke",
+        "paragonimiasis"
+      ],
+      "mergedFrom": [
+        "Paragonimus westermani (Lung fluke)"
+      ]
+    },
+    {
+      "conceptId": "MIC-hymenolepis-nana",
+      "title": "Hymenolepis nana (dwarf tapeworm)",
+      "aliases": [
+        "hymenolepis nana",
+        "dwarf tapeworm",
+        "hymenolepiasis"
+      ],
+      "mergedFrom": [
+        "Hymenolepis nana (Dwarf tapeworm)"
+      ]
+    },
+    {
+      "conceptId": "MIC-gardnerella-vaginalis",
+      "title": "Gardnerella vaginalis (BV)",
+      "aliases": [
+        "bacterial vaginosis",
+        "clue cells",
+        "amsel criteria",
+        "nugent score"
+      ],
+      "mergedFrom": [
+        "Gardnerella vaginalis (BV)"
+      ]
+    },
+    {
+      "conceptId": "MIC-donovanosis",
+      "title": "Donovanosis (K. granulomatis)",
+      "aliases": [
+        "granuloma inguinale",
+        "klebsiella granulomatis",
+        "donovan bodies",
+        "pseudobubo"
+      ],
+      "mergedFrom": [
+        "Donovanosis (K. granulomatis)"
+      ]
+    },
+    {
+      "conceptId": "MIC-streptococcus-gallolyticus",
+      "title": "Streptococcus gallolyticus",
+      "aliases": [
+        "streptococcus bovis",
+        "colon cancer endocarditis",
+        "group d streptococcus"
+      ],
+      "mergedFrom": [
+        "Streptococcus gallolyticus"
+      ]
+    },
+    {
+      "conceptId": "MIC-african-trypanosomiasis",
+      "title": "African trypanosomiasis",
+      "aliases": [
+        "sleeping sickness",
+        "tsetse fly",
+        "trypanosoma brucei",
+        "winterbottom sign"
+      ],
+      "mergedFrom": [
+        "African trypanosomiasis"
+      ]
+    },
+    {
+      "conceptId": "MIC-onchocerca-volvulus",
+      "title": "Onchocerca volvulus",
+      "aliases": [
+        "river blindness",
+        "simulium blackfly",
+        "skin snip",
+        "ivermectin"
+      ],
+      "mergedFrom": [
+        "Onchocerca volvulus"
+      ]
+    },
+    {
+      "conceptId": "MIC-loa-loa",
+      "title": "Loa loa (African eye worm)",
+      "aliases": [
+        "loiasis",
+        "calabar swelling",
+        "chrysops deerfly",
+        "diurnal periodicity"
+      ],
+      "mergedFrom": [
+        "Loa loa (African eye worm)"
+      ]
+    },
+    {
+      "conceptId": "MIC-cyclospora-and-cystoisospora",
+      "title": "Cyclospora and Cystoisospora",
+      "aliases": [
+        "cyclospora cayetanensis",
+        "cystoisospora belli",
+        "acid fast oocyst",
+        "tmp smx"
+      ],
+      "mergedFrom": [
+        "Cyclospora and Cystoisospora"
+      ]
+    },
+    {
+      "conceptId": "MIC-bacterial-conjugation-plasmids",
+      "title": "Bacterial conjugation and plasmids",
+      "aliases": [
+        "f plasmid",
+        "hfr strain",
+        "r plasmid",
+        "sex pilus"
+      ],
+      "mergedFrom": [
+        "Bacterial conjugation & plasmids"
+      ]
+    },
+    {
+      "conceptId": "MIC-bacteriophages-transduction",
+      "title": "Bacteriophages and transduction",
+      "aliases": [
+        "lysogenic conversion",
+        "generalised transduction",
+        "specialised transduction",
+        "phage"
+      ],
+      "mergedFrom": [
+        "Bacteriophages & transduction"
+      ]
+    },
+    {
+      "conceptId": "MIC-digeorge-syndrome",
+      "title": "DiGeorge syndrome (22q11.2)",
+      "aliases": [
+        "22q11.2 deletion",
+        "thymic aplasia",
+        "catch 22",
+        "digeorge"
+      ],
+      "mergedFrom": [
+        "DiGeorge syndrome (22q11.2)"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Yersinia enterocolitica",
+      "conceptId": "MIC-yersinia-enterocolitica"
+    },
+    {
+      "concept": "Yellow fever virus",
+      "conceptId": "MIC-yellow-fever"
+    },
+    {
+      "concept": "Zika virus",
+      "conceptId": "MIC-zika"
+    },
+    {
+      "concept": "Wiskott-Aldrich syndrome",
+      "conceptId": "MIC-wiskott-aldrich"
+    }
+  ],
+  "wrongSubject": []
+}
