@@ -1,0 +1,500 @@
+{"id":"W5F448","answer":3,"well_formed":true,"issues":"Negative ketones and a normal osmolar gap are not definitive exclusions of the listed alternatives.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G345","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-174","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-424","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-566","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E422","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F215","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I440","answer":0,"well_formed":true,"issues":"Routine combination therapy is overstated; the rationale also relies on an older IgE cutoff.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"NE01-Q1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"NE01-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0611","answer":2,"well_formed":false,"issues":"One distractor is visibly truncated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0612","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0613","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0614","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0615","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A210","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G004","answer":3,"well_formed":true,"issues":"Pure motor weakness would not include a concurrent visual-field deficit.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F032","skip":"High-stakes acute cardiac management."}
+{"id":"GH09-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG02-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G201","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J436","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"EN01-Q2","answer":0,"well_formed":true,"issues":"Glucose suppression is the best listed test; not invariably needed with unequivocally elevated IGF-1; An unqualified GH suppression threshold is assay-dependent and is not a universal diagnostic rule","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"EN01-Q3","answer":1,"well_formed":true,"issues":"An OGTT is not invariably necessary when the characteristic phenotype and IGF-1 are unequivocal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-IM-066","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-488","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-489","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0526","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0527","answer":2,"well_formed":false,"issues":"Best listed dynamic test, but premise overstates requirement before imaging with unequivocal IGF-1 elevation; Cosyntropin testing is not limited to primary adrenal insufficiency.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0528","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0529","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0530","skip":"Current screening recommendation requires verification."}
+{"id":"W5G158","answer":3,"well_formed":true,"issues":"Best listed sequence; dynamic testing is not invariably required; Assay-specific GH suppression and need for confirmatory testing are oversimplified.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G181","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G200","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0181","skip":"High-stakes acute respiratory management."}
+{"id":"W05-ME-0182","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0183","skip":"Acute medication regimen requires verification."}
+{"id":"W05-ME-0184","skip":"Acute prescribing recommendation."}
+{"id":"W05-ME-0185","skip":"High-stakes emergency airway management."}
+{"id":"W5F205","skip":"Precise emergency oxygen target."}
+{"id":"W5F206","skip":"High-stakes acute respiratory management."}
+{"id":"W5F207","skip":"Acute medication regimen requires verification."}
+{"id":"W5F244","skip":"Acute prescribing recommendation."}
+{"id":"W02-IM-283","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G087","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-420","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F265","answer":3,"well_formed":true,"issues":"Rapid steroid response is typical; cure is overstated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG06-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP09-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-084","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0446","answer":1,"well_formed":true,"issues":"IgM can also occur in chronic HBV flares; its absence is not a definition of chronicity.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0447","answer":2,"well_formed":true,"issues":"Protective anti-HBs uses a quantitative threshold; the qualitative pattern is best listed; Transient antigen detection can occur shortly after vaccination; one distractor overstates the rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0448","answer":3,"well_formed":true,"issues":"Precore changes may abolish HBeAg; basal core-promoter changes commonly reduce rather than uniformly abolish expression.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0449","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0450","answer":1,"well_formed":true,"issues":"Percentages are approximate and vary by cohort.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0451","skip":"Medication selection depends on cirrhosis stage and guideline."}
+{"id":"W05-ME-0452","answer":3,"well_formed":false,"issues":"HBsAg is required for productive assembly and spread, not for intracellular RNA replication; HBsAg dependence is for assembly and productive infection, and severe progression is not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0453","skip":"Precise pregnancy preventive treatment timing."}
+{"id":"W05-ME-0454","skip":"Precise current surveillance guidance."}
+{"id":"W05-ME-0455","answer":2,"well_formed":false,"issues":"HEV is the best diagnosis; the fixed mortality generalization is overstated; Risk is elevated but the precise maternal fatality figure is not universally applicable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C378","answer":3,"well_formed":true,"issues":"Ground-glass morphology alone is not pathognomonic; orcein also has interpretive limitations.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D372","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E333","skip":"Medication selection depends on cirrhosis stage and guideline."}
+{"id":"W5E345","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G252","answer":1,"well_formed":true,"issues":"High-barrier alternatives are correctly recognized; lifelong treatment is not established by the stem alone.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G291","skip":"Precise pregnancy preventive treatment timing."}
+{"id":"W05-ME-0311","answer":2,"well_formed":true,"issues":"Steroids may be considered in selected cases; delayed recovery is not an automatic indication.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0312","skip":"Keyed rationale adds a precise emergency dialysis threshold."}
+{"id":"W05-ME-0313","skip":"High-stakes acute dialysis intervention."}
+{"id":"W05-ME-0314","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0315","answer":2,"well_formed":true,"issues":"Clinical and urine clues support suspicion but do not provide definitive confirmation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F405","answer":3,"well_formed":true,"issues":"The keyed rationale states a rigid timing rule for corticosteroids that the evidence does not establish.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"CS16-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"NE03-Q1","skip":"Precise emergency stroke treatment threshold."}
+{"id":"NE03-Q3","skip":"Precise emergency stroke treatment threshold."}
+{"id":"W05-ME-0601","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0602","skip":"Precise emergency stroke treatment threshold."}
+{"id":"W05-ME-0603","skip":"Precise emergency blood pressure guidance."}
+{"id":"W05-ME-0604","skip":"Emergency thrombolysis eligibility thresholds."}
+{"id":"W05-ME-0605","skip":"Emergency thrombolysis eligibility guidance."}
+{"id":"W05-ME-0606","skip":"High-stakes emergency stroke intervention."}
+{"id":"W05-ME-0607","skip":"Precise acute antiplatelet regimen."}
+{"id":"W05-ME-0608","skip":"Precise post-TIA intervention timing."}
+{"id":"W05-ME-0609","skip":"High-stakes emergency neurosurgical intervention."}
+{"id":"W05-ME-0610","skip":"High-stakes emergency hemorrhage management."}
+{"id":"W5G001","skip":"Precise emergency stroke treatment threshold."}
+{"id":"W5G003","skip":"High-stakes emergency stroke intervention."}
+{"id":"W5G007","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G031","skip":"Precise acute antiplatelet regimen."}
+{"id":"W5J430","answer":2,"well_formed":true,"issues":"A DWI-FLAIR mismatch is an imperfect time surrogate, and CT is not the universal first modality.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"RE08-Q1","answer":3,"well_formed":true,"issues":"Urinary indices support but do not establish the etiology in heart failure; FEurea is supportive, not confirmatory; the distractor explanations also overstate fixed index thresholds.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"RE08-Q3","answer":1,"well_formed":true,"issues":"Obstruction does not invariably show bilateral hydronephrosis, especially early or with a solitary kidney.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-299","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-729","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0301","answer":0,"well_formed":false,"issues":"FEurea is only supportive and not reliably diagnostic in all diuretic-treated patients; FEurea is not uniformly unaffected by diuretics or definitively diagnostic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0302","answer":1,"well_formed":false,"issues":"Option gives a lower AKI threshold but omits the stage 1 upper bound and urine-output criterion; General AKI criteria do not provide the complete stage 1 limits.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0303","answer":2,"well_formed":true,"issues":"The pattern supports volume depletion but does not independently confirm etiology.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0304","skip":"Acute anuria workup requires verification."}
+{"id":"W05-ME-0305","answer":0,"well_formed":false,"issues":"The prompt asks for two disorders, but the intended option lists three.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F401","answer":2,"well_formed":true,"issues":"Minimum qualifying change is not a complete stage range; a larger rise may be stage 2 or 3.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F402","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I492","skip":"High-stakes pediatric resuscitation."}
+{"id":"W05-ME-0481","skip":"Emergency poisoning and liver failure treatment."}
+{"id":"W05-ME-0482","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0483","skip":"Precise emergency transplant criteria."}
+{"id":"W05-ME-0484","skip":"High-stakes acute transfusion guidance."}
+{"id":"W05-ME-0485","skip":"High-stakes emergency intracranial pressure treatment."}
+{"id":"W5G287","answer":0,"well_formed":true,"issues":"Clinical definition also depends on time course.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-532","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0651","answer":2,"well_formed":true,"issues":"Nonvasoconstriction does not alone establish comprehensive cardiovascular safety for every alternative.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0652","answer":3,"well_formed":true,"issues":"Pregnancy status and reproductive safety matter in clinical prescribing; Valproate avoidance is presented too categorically without distinction between migraine prevention and other indications.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0653","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0654","skip":"Precise acute medication regimen."}
+{"id":"W05-ME-0655","answer":2,"well_formed":true,"issues":"Absence of added stroke risk is not literally zero background stroke risk.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G021","answer":0,"well_formed":true,"issues":"Alternative agents lacking vasoconstriction still require individual safety assessment.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"GH15-Q1","answer":1,"well_formed":true,"issues":"The trial demonstrated less fluid overload, not prevention of systemic inflammation as claimed.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"MG05-Q1","answer":3,"well_formed":true,"issues":"One distractor overstates a uniform urgent biliary intervention timing for persistent obstruction.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"MG05-Q2","skip":"High-stakes acute infected necrosis treatment."}
+{"id":"MG05-Q3","answer":1,"well_formed":true,"issues":"Recurrence figures vary; the stated percentage is not universal for this population.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-145","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0436","skip":"Precise acute fluid regimen."}
+{"id":"W05-ME-0437","answer":0,"well_formed":true,"issues":"Local complications can yield moderately severe disease even without organ failure.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0438","answer":1,"well_formed":true,"issues":"The urgent timing rule is overstated for obstruction without cholangitis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0439","skip":"Precise emergency biliary intervention timing."}
+{"id":"W05-ME-0440","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0441","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0442","skip":"High-stakes invasive management with active infection."}
+{"id":"W05-ME-0443","answer":2,"well_formed":false,"issues":"Values between 100 and 200 are usually indeterminate; the option overstates confirmation; A low result in the indeterminate range does not by itself confirm insufficiency.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0444","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0445","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G215","skip":"Precise acute fluid regimen."}
+{"id":"W5G216","skip":"Precise emergency biliary intervention timing."}
+{"id":"W5G217","skip":"High-stakes acute infected necrosis treatment."}
+{"id":"W5G218","skip":"High-stakes acute metabolic treatment."}
+{"id":"W5G248","skip":"Exact procedural prophylactic dosing."}
+{"id":"W5H271","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H272","skip":"Keyed rationale adds a precise acute fluid regimen."}
+{"id":"W5H273","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H274","answer":2,"well_formed":true,"issues":"Cholecystectomy is not an absolute indication in patients who cannot undergo surgery.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5H286","answer":2,"well_formed":false,"issues":"Question asks for a single laboratory parameter; the option lists several criteria including age.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RE15-Q1","skip":"High-stakes urgent dialysis intervention."}
+{"id":"W05-ME-0086","answer":1,"well_formed":true,"issues":"Anticoagulation is not uniformly avoided if another compelling indication exists.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0087","skip":"High-stakes urgent dialysis intervention."}
+{"id":"W05-ME-0088","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0089","skip":"Precise admission risk thresholds."}
+{"id":"W05-ME-0090","skip":"Keyed rationale adds precise return-to-exercise guidance."}
+{"id":"W5F162","answer":1,"well_formed":true,"issues":"Anticoagulation risk is context-dependent and not a blanket rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F167","skip":"High-stakes urgent dialysis intervention."}
+{"id":"W5F191","answer":1,"well_formed":false,"issues":"Rilonacept fits the FDA approval wording; anakinra is not approved for this indication; The combined option includes off-label anakinra; the explanation does not distinguish approval from evidence.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"SP02-Q1","skip":"High-stakes immediate hematologic treatment."}
+{"id":"W5D416","skip":"High-stakes acute adverse-effect treatment."}
+{"id":"W5G451","skip":"High-stakes immediate hematologic treatment."}
+{"id":"W5G452","skip":"Precise emergency medication regimen."}
+{"id":"W02-IM-479","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-902","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0171","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0172","skip":"Precise emergency asthma medication regimen."}
+{"id":"W05-ME-0173","skip":"High-stakes emergency ventilator management."}
+{"id":"W05-ME-0174","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0175","answer":2,"well_formed":true,"issues":"Tolerated oral treatment is the relevant comparison.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F212","skip":"Keyed rationale adds precise emergency airway guidance."}
+{"id":"W5F213","skip":"Precise emergency asthma medication regimen."}
+{"id":"RE08-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0306","answer":1,"well_formed":true,"issues":"These findings strongly support acute tubular injury; the fractional-excretion profile is not pathognomonic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0307","skip":"High-stakes acute trauma and electrolyte management."}
+{"id":"W05-ME-0308","answer":3,"well_formed":false,"issues":"The listed segments are classic ischemic targets; aminoglycoside injury predominantly affects proximal tubules; No option correctly answers the combined toxic and ischemic localization; the stated me","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0309","answer":0,"well_formed":true,"issues":"Hydration and slow infusion reduce, but do not eliminate, risk; renal dose adjustment also matters.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0310","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B234","answer":1,"well_formed":true,"issues":"The cortex statement is overbroad and mislocates the discussed collecting-duct distractor.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C092","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F404","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F406","skip":"Precise acute fluid resuscitation guidance."}
+{"id":"W5G174","answer":3,"well_formed":false,"issues":"The cortisol screen is best listed; mandatory in all overstates recommendations and exceptions; A blanket requirement ignores frailty exceptions and misstates the low-attenuation boundary.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"EN10-Q1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"EN10-Q2","skip":"High-stakes emergency endocrine treatment."}
+{"id":"EN10-Q3","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-890","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0561","answer":0,"well_formed":true,"issues":"The stimulated cortisol cutoff is assay-dependent; the stated threshold is not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0562","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0563","skip":"Keyed rationale adds precise hormone replacement dosing."}
+{"id":"W05-ME-0564","answer":3,"well_formed":true,"issues":"Hypoparathyroidism is the endocrinopathy; candidiasis is a separate feature; Graves disease is not restricted to APS-2; the useful discriminator here is the characteristic APS-1 pattern.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0565","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0566","skip":"Precise emergency endocrine regimen."}
+{"id":"W05-ME-0567","skip":"Emergency steroid choice and assay dependence."}
+{"id":"W05-ME-0568","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0569","skip":"Precise sick-day medication guidance."}
+{"id":"W05-ME-0570","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B336","answer":2,"well_formed":true,"issues":"ACTH itself can activate melanocortin receptors.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F463","skip":"Precise emergency endocrine regimen."}
+{"id":"W5G154","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G184","skip":"Precise emergency endocrine regimen."}
+{"id":"W5G195","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G196","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-218","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G319","answer":2,"well_formed":true,"issues":"Marked ferritin elevation supports the diagnosis but is nonspecific; the precise range is not defining; Ferritin and its glycosylated fraction are not Yamaguchi classification criteria.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-IM-621","skip":"Unverified recent evidence synthesis."}
+{"id":"W02-IM-802","skip":"Unverified recent good-practice statement."}
+{"id":"W5F148","skip":"Precise transplant eligibility threshold."}
+{"id":"W5F149","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"CV45-INI1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0106","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0107","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0108","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0109","skip":"Exact anticoagulant dosing."}
+{"id":"W05-ME-0110","skip":"Emergency anticoagulant reversal regimen."}
+{"id":"W5F003","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F038","answer":1,"well_formed":true,"issues":"Comparative superiority of appendage occlusion over antiplatelet monotherapy is asserted too broadly.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F088","skip":"Current high-risk post-PCI antithrombotic regimen."}
+{"id":"W5G469","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F188","answer":0,"well_formed":true,"issues":"Complete abstinence is preferred, but continued intake does not categorically prevent any recovery.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0496","skip":"Exact high-risk corticosteroid regimen."}
+{"id":"W05-ME-0497","skip":"Precise response-guided corticosteroid management."}
+{"id":"W05-ME-0498","answer":1,"well_formed":true,"issues":"Vitamin deficiency reduces measured enzyme activity rather than selectively destroying or necessarily suppressing synthesis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0499","answer":2,"well_formed":true,"issues":"Weight loss improves the likelihood of histologic response but does not guarantee reversal or fibrosis regression.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0500","skip":"High-stakes acute management with active infection and bleeding."}
+{"id":"W5G266","skip":"Exact high-risk corticosteroid regimen."}
+{"id":"W5G298","answer":3,"well_formed":true,"issues":"Crigler-Najjar type II retains some UGT1A1 activity.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G010","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-577","skip":"Exact primary trial results unverified."}
+{"id":"W5F208","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G273","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RE10-Q2","answer":0,"well_formed":true,"issues":"Thin basement membranes can overlap with the collagen-IV spectrum; benign is not universal.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5A470","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F362","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I490","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0751","answer":2,"well_formed":true,"issues":"The breadth of approval and guideline-supported disease stages differs among individual agents.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0752","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0753","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0754","answer":1,"well_formed":true,"issues":"The quoted risk multipliers vary materially with age, ancestry and comparator.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0755","answer":2,"well_formed":true,"issues":"Both are common initial tests, but mandatory in every workup is overstated; The rationale again presents common baseline tests and imaging as universally mandatory.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-IM-475","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0886","answer":1,"well_formed":false,"issues":"One distractor is visibly truncated; CRAB must also be attributable to the plasma-cell disorder; The SLiM summary omits minimum involved free-light-chain level and MRI lesion size; CRAB requires attr","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0887","skip":"High-stakes emergency hematologic treatment."}
+{"id":"W05-ME-0888","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0889","answer":0,"well_formed":true,"issues":"The explanation implies a single short pentostatin course and overstates durable complete response.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0890","answer":1,"well_formed":true,"issues":"Treatment is for active disease meeting criteria, not any progression; regimen selection varies.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G474","skip":"Current specialist AML regimen requires verification."}
+{"id":"W5G477","skip":"High-stakes emergency leukostasis treatment."}
+{"id":"MI12-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D390","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E452","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G294","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0746","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0747","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0748","skip":"Keyed rationale adds precise ventilation criteria and trial effect size."}
+{"id":"W05-ME-0749","answer":0,"well_formed":true,"issues":"Conduction block with antibodies favors the mimic but is not a universal exclusion rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0750","answer":1,"well_formed":false,"issues":"Bunina bodies fit the morphology; the bundled TDP-43 wording is broader and not pathognomonic; Typical ALS inclusions should not be bundled as one pathognomonic, eosinophilic finding.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C426","answer":1,"well_formed":true,"issues":"Relative frequency varies by ancestry.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G065","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MR17-Q1","skip":"High-stakes refractory anaphylaxis management."}
+{"id":"MR17-Q2","answer":0,"well_formed":false,"issues":"Tryptase supports mast cell activation; a single measurement does not confirm or exclude anaphylaxis; The explanation gives appropriate sampling context but does not address the lack of standalone co","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PH07-Q3","skip":"Precise emergency medication and route."}
+{"id":"W02-IM-995","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-996","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-997","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-999","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D064","skip":"Emergency anaphylaxis medication and route."}
+{"id":"W5E052","skip":"Emergency anaphylaxis medication and route."}
+{"id":"W5F462","skip":"Precise emergency medication regimen."}
+{"id":"W5I395","skip":"Precise pediatric emergency medication regimen."}
+{"id":"MR10-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0841","skip":"High-risk acute induction regimen."}
+{"id":"W05-ME-0842","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0843","answer":2,"well_formed":true,"issues":"Destructive upper-airway disease favors GPA; its absence is not absolute for MPA.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0844","skip":"High-stakes emergency pulmonary renal syndrome treatment."}
+{"id":"W05-ME-0845","answer":0,"well_formed":false,"issues":"Mepolizumab targets IL-5; the bundled alternative benralizumab targets IL-5 receptor alpha; Both agents can treat EGPA, but the rationale incorrectly groups a receptor-directed agent as ligand-target","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F359","answer":2,"well_formed":true,"issues":"The pauci-immune component describes IF; crescents are assessed on light microscopy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F360","skip":"Specialist induction regimen requires current verification."}
+{"id":"W5G365","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G366","skip":"High-stakes urgent induction regimen."}
+{"id":"W5G376","answer":1,"well_formed":true,"issues":"Destructive sinusitis is characteristic of GPA but not required.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G398","skip":"Exact high-risk maintenance regimen."}
+{"id":"W5F431","answer":1,"well_formed":true,"issues":"The calculation identifies a corrected gap but does not establish lactate as the unmeasured anion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"MR07-Q1","answer":0,"well_formed":true,"issues":"Direct escalation is overstated without assessing adequate NSAID trials, activity and objective findings.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"MR07-Q2","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-753","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0821","answer":0,"well_formed":true,"issues":"Rest may worsen symptoms, but the claimed acceleration of ankylosis is unsupported.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0822","answer":1,"well_formed":false,"issues":"One distractor is visibly truncated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0823","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0824","answer":3,"well_formed":true,"issues":"HLA-B27 is an association; preceding infection is the trigger.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0825","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E075","answer":2,"well_formed":true,"issues":"The quoted HLA-B27 prevalence varies materially with ancestry.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G307","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G308","answer":3,"well_formed":true,"issues":"Long-term glucocorticoids are discouraged, not necessarily categorically contraindicated.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G309","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G335","skip":"High-stakes acute spinal injury workup."}
+{"id":"W5G340","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G349","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H443","skip":"Keyed rationale adds high-stakes spinal trauma handling."}
+{"id":"W5J440","answer":3,"well_formed":true,"issues":"Bamboo spine is from bridging syndesmophytes; dagger sign is separate; Picture-frame and ivory vertebra describe distinct radiographic appearances.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5E349","answer":0,"well_formed":true,"issues":"The incidence figure is not specific to the stated antibody subtype; negative PCR alone does not exclude relapse.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G074","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG15-Q1","skip":"High-stakes emergency anticoagulant reversal."}
+{"id":"NE03-Q2","skip":"High-stakes emergency anticoagulant reversal."}
+{"id":"W5D189","skip":"High-stakes emergency anticoagulant reversal."}
+{"id":"W5G042","skip":"High-stakes emergency anticoagulant reversal."}
+{"id":"W5G416","skip":"High-stakes emergency anticoagulant reversal."}
+{"id":"MR03-Q1","answer":3,"well_formed":true,"issues":"Warfarin is best listed; intensity after arterial thrombosis is individualized.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MR03-Q2","answer":0,"well_formed":false,"issues":"A noncorrecting mixing study suggests an inhibitor but does not alone confirm lupus anticoagulant; A noncorrecting mixing study can indicate an inhibitor, not confirm its specificity.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"OB20-Q1","answer":2,"well_formed":true,"issues":"The DOAC statement is too broad when generalized to every APS subgroup.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-214","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-215","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0811","answer":2,"well_formed":true,"issues":"Suggestive of lupus anticoagulant; a mixing study alone does not confirm specificity; The antibodies interact with phospholipid-binding proteins; mixing alone does not establish specificity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0812","answer":3,"well_formed":true,"issues":"Warfarin is best listed; INR intensity is individualized after arterial thrombosis; The keyed explanation presents one fixed INR target for arterial APS; trial populations are also conflated.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0813","skip":"Keyed rationale adds precise pregnancy and postpartum medication guidance."}
+{"id":"W05-ME-0814","skip":"High-stakes emergency autoimmune treatment."}
+{"id":"W05-ME-0815","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G354","answer":3,"well_formed":true,"issues":"Warfarin is best listed; INR intensity is individualized after arterial thrombosis; The keyed explanation presents one fixed INR target for arterial APS.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G355","skip":"Keyed rationale adds precise pregnancy and postpartum medication guidance."}
+{"id":"W5G375","skip":"High-stakes emergency autoimmune treatment."}
+{"id":"W5G393","answer":2,"well_formed":true,"issues":"The mixing pattern is suggestive; phospholipid dependence needs confirmation; Phospholipid-dependent testing requires an appropriate confirmatory procedure; the mechanism is oversimplified.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I132","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-211","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F288","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G361","answer":2,"well_formed":true,"issues":"Autoantibodies are associated with these phenotypes; saying each directly causes the full syndrome overstates causality.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-916","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G439","answer":2,"well_formed":true,"issues":"Antithrombin dependence is correct; management is not uniformly limited to the two listed choices.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"CV50-INI1","skip":"High-stakes emergency aortic medication sequence."}
+{"id":"W02-IM-060","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F100","skip":"High-stakes emergency aortic workup."}
+{"id":"W5F175","skip":"Precise emergency aortic medication targets."}
+{"id":"W5H350","skip":"Precise emergency aortic medication targets."}
+{"id":"W5J427","skip":"High-stakes emergency aortic intervention."}
+{"id":"W02-IM-250","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0051","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0052","skip":"High-stakes emergency cardiogenic shock management."}
+{"id":"W05-ME-0053","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0054","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0055","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F115","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F116","skip":"High-stakes emergency cardiogenic shock management."}
+{"id":"W02-IM-061","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-506","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0046","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0047","answer":2,"well_formed":true,"issues":"The mild and critical distractor ranges are simplified, not formal universal severity categories.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0048","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0049","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0050","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F110","answer":3,"well_formed":true,"issues":"This describes high-gradient severe AS; severe disease also occurs with lower gradients; The keyed rationale presents conjunctive criteria as universal and misses low-gradient severe disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F111","answer":3,"well_formed":true,"issues":"Valve replacement often reduces bleeding but does not invariably resolve it.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F112","answer":1,"well_formed":true,"issues":"Observation or early intervention in asymptomatic severe disease is not determined by ejection fraction alone.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F113","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F114","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G227","answer":2,"well_formed":true,"issues":"Valve replacement often improves bleeding but does not invariably resolve it.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"NE01-Q2","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-634","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A228","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G040","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G417","answer":0,"well_formed":true,"issues":"Matched-sibling transplant fits this case; the rule for all other patients overlooks individualized donor and treatment pathways.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F196","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-497","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-897","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-898","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G176","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MR14-Q2","skip":"Precise intensive-care ventilator settings."}
+{"id":"RS09-Q1","skip":"Precise intensive-care ventilator settings."}
+{"id":"RS09-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RS09-Q3","skip":"Precise intensive-care ventilator settings."}
+{"id":"W02-IM-179","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-970","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-971","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-972","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-973","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-984","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0226","answer":1,"well_formed":true,"issues":"Normal ejection fraction does not by itself exclude cardiac edema; the listed hemodynamics argue against it.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0227","answer":2,"well_formed":true,"issues":"Chronic delayed infiltrates are not necessarily interstitial fibrosis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0228","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0229","answer":0,"well_formed":true,"issues":"The ranking is cohort-dependent and the explanation separates pneumonia from the pulmonary-sepsis category used in the option.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0230","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F344","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F345","skip":"Precise intensive-care ventilation target."}
+{"id":"W5F346","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F457","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F458","skip":"Precise intensive-care ventilator settings."}
+{"id":"W5F459","skip":"Precise intensive-care proning protocol."}
+{"id":"W5F494","answer":2,"well_formed":true,"issues":"Routine paralysis is not supported by the cited trial; selected indications extend beyond dyssynchrony; The explanation overstates trial evidence for weakness and uses an absolute claim about a diffe","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F495","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B380","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F155","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"GH13-Q2","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG07-Q2","answer":2,"well_formed":true,"issues":"A low gradient favors a non-portal cause but does not categorically exclude portal hypertension.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-IM-098","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-153","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-171","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-585","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-921","skip":"Unverified recent consensus endpoint definition."}
+{"id":"W05-ME-0461","answer":0,"well_formed":false,"issues":"This pattern supports cirrhotic portal hypertension but does not establish cirrhosis by itself; The profile favors a cirrhotic cause but cannot confirm it; diagnostic accuracy is overstated.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0462","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0463","skip":"Exact diuretic dosing."}
+{"id":"W05-ME-0464","skip":"Precise intravenous replacement dosing."}
+{"id":"W05-ME-0465","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G255","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E423","skip":"Keyed rationale adds high-stakes severe hemoptysis intervention."}
+{"id":"W5D113","answer":3,"well_formed":true,"issues":"Loss of COX-derived protection and dysregulated leukotriene production are more precise than simple shunting; Simple substrate shunting alone is an incomplete account of leukotriene dysregulation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F214","answer":3,"well_formed":true,"issues":"Loss of COX-derived protection and dysregulated leukotriene production are more precise than simple shunting.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-305","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E098","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RS03-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RS03-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RS03-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-045","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-163","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0166","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0167","answer":2,"well_formed":true,"issues":"Adrenal suppression can also occur with high-dose inhaled corticosteroid exposure.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0168","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0169","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0170","answer":1,"well_formed":true,"issues":"The threshold is framework-dependent; this is the classic GINA-style FEV1 response.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F209","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F210","answer":1,"well_formed":true,"issues":"A positive bronchodilator response supports asthma but is not diagnostic by itself.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F211","answer":0,"well_formed":false,"issues":"A negative challenge lowers the likelihood; absolute exclusion is overstated; The keyed rationale is appropriately less absolute than the option; numeric sensitivity varies by population.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F216","answer":3,"well_formed":true,"issues":"Benralizumab targets the IL-5 receptor, not the IL-5 ligand; Omalizumab eligibility uses sensitization and an applicable dosing-range IgE, not necessarily elevated IgE.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F218","skip":"Precise pre-exercise medication timing."}
+{"id":"W5F240","answer":3,"well_formed":true,"issues":"An empiric treatment trial is not equivalent to objective confirmation; Airway hyperresponsiveness or clinical response may support the diagnosis but neither is uniquely diagnostic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F245","skip":"Acute asthma action guidance."}
+{"id":"W5F249","answer":0,"well_formed":true,"issues":"FeNO supports type 2 inflammation but is not perfectly specific; FeNO predicts steroid responsiveness probabilistically and is not specific proof of eosinophilic disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F239","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F383","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G473","answer":2,"well_formed":true,"issues":"Flower-cell morphology is characteristic but is not independently pathognomonic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-IM-253","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-254","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-766","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0101","skip":"High-stakes emergency unstable arrhythmia treatment."}
+{"id":"W05-ME-0102","skip":"Precise cardioversion anticoagulation protocol."}
+{"id":"W05-ME-0103","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0104","answer":3,"well_formed":true,"issues":"The strict trial strategy included an exercise target; RACE II was not confined to asymptomatic preserved-EF patients.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0105","answer":0,"well_formed":true,"issues":"Standard pulmonary-vein isolation is commonly performed from the antral side.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F001","skip":"High-stakes emergency unstable arrhythmia treatment."}
+{"id":"W5F020","skip":"Precise cardioversion anticoagulation timing."}
+{"id":"W5F034","answer":2,"well_formed":true,"issues":"Guidance distinguishes continuation from routine new initiation; the blanket Class I claim is overbroad.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F035","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F042","answer":0,"well_formed":true,"issues":"The trial comparison is correct, but the rationale overlimits possible indications for stricter control.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-102","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F006","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-292","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F046","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-552","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F327","skip":"High-stakes emergency ventilator troubleshooting."}
+{"id":"W05-ME-0491","skip":"Current specialist induction guidance requires verification."}
+{"id":"W05-ME-0492","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0493","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0494","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0495","answer":2,"well_formed":true,"issues":"Brushings can help evaluate the stricture, but negative cytology does not by itself exclude malignancy; Sampling evaluates the concerning stricture but cannot independently rule out malignancy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G262","answer":3,"well_formed":true,"issues":"These are characteristic markers, not invariably present.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-594","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G219","skip":"Keyed rationale adds precise specialist medication dosing."}
+{"id":"RE10-Q1","answer":1,"well_formed":true,"issues":"Mayo class alone does not establish treatment eligibility, especially borderline class 1C.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"RE10-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-820","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F441","answer":3,"well_formed":true,"issues":"Monitoring is not a uniform monthly schedule across treatment phases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F442","answer":1,"well_formed":true,"issues":"Family history supports screening here; symptoms warrant diagnostic evaluation rather than screening.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0136","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0137","answer":0,"well_formed":true,"issues":"Cath or pacemaker management assumes no reversible cause; the best listed diagnosis is Mobitz II.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0138","answer":1,"well_formed":true,"issues":"Typical athletic Wenckebach is usually nodal; asymptomatic Mobitz I is not universally supra-Hisian.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0139","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0140","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F010","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F048","answer":3,"well_formed":true,"issues":"Atropine response favors nodal block but does not prove precise anatomic location.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F049","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0111","skip":"Precise acute antiarrhythmic regimen."}
+{"id":"W05-ME-0112","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0113","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0114","skip":"High-stakes acute arrhythmia management."}
+{"id":"W05-ME-0115","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F005","skip":"Precise acute antiarrhythmic regimen."}
+{"id":"NE07-Q1","skip":"High-stakes acute meningitis regimen."}
+{"id":"W02-IM-315","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-492","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0641","skip":"High-stakes acute meningitis regimen."}
+{"id":"W05-ME-0642","skip":"Precise emergency adjunct timing."}
+{"id":"W05-ME-0643","skip":"High-stakes emergency meningitis workup and treatment."}
+{"id":"W05-ME-0644","answer":3,"well_formed":true,"issues":"The CSF pattern supports bacterial meningitis but is not a categorical or standalone definition.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0645","skip":"Precise exposure prophylaxis and resistance-dependent choice."}
+{"id":"W5E488","skip":"High-stakes acute meningitis regimen."}
+{"id":"W5G067","skip":"High-stakes acute meningitis regimen."}
+{"id":"W5G100","skip":"Precise emergency adjunct timing."}
+{"id":"W5I373","skip":"High-stakes pediatric meningitis regimen."}
+{"id":"W5I374","skip":"Precise pediatric emergency adjunct timing."}
+{"id":"W5G214","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-IM-159","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G202","skip":"Precise current surveillance interval."}
+{"id":"W5G369","answer":2,"well_formed":false,"issues":"Pulmonary artery aneurysms are characteristic but not unique to Behcet disease; The signature association is not unique, and the keyed rationale adds overbroad vascular treatment claims.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G396","answer":1,"well_formed":true,"issues":"Colchicine is the intended initial choice; apremilast is labeled here as a refractory option; Apremilast approval covers oral ulcers associated with Behcet disease; the indication is not worded as re","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G036","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0676","answer":3,"well_formed":true,"issues":"Steroids are not a routine universally supported treatment for vestibular neuritis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-ME-0677","answer":0,"well_formed":true,"issues":"A central pattern warrants evaluation for stroke; the examination does not independently prove infarction; A central HINTS pattern raises stroke concern; it does not prove infarction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0678","answer":1,"well_formed":true,"issues":"Maintenance measures may be offered; the diagnostic hallmark is the symptom and audiometry pattern; Diuretics or betahistine are optional maintenance choices, not universal requirements.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0679","answer":2,"well_formed":false,"issues":"The intended imaging target is visibly truncated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0680","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G037","answer":0,"well_formed":true,"issues":"Vestibular-neuritis corticosteroid benefit is not uniformly established.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G420","answer":3,"well_formed":true,"issues":"Some von Willebrand disease subtypes can cause thrombocytopenia; the classic contrast is useful but not uniform.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5F259","answer":1,"well_formed":true,"issues":"The test supports beryllium sensitization; coexisting compatible pathology establishes chronic disease; An abnormal test can establish sensitization; clinical and pathologic context distinguishes chr","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-ME-0991","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-ME-0992","skip":"High-stakes emergency poisoning treatment."}
+{"id":"W05-ME-0993","skip":"Precise emergency poisoning treatment."}
+{"id":"W05-ME-0994","skip":"High-stakes emergency poisoning treatment."}
+{"id":"W05-ME-0995","answer":0,"well_formed":true,"issues":"Metoprolol is not accurately characterized as poorly dialyzable.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-IM-268","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A436","answer":3,"well_formed":false,"issues":"Disrupting the splice donor causes aberrant splicing; a specific retention and decay outcome is not guaranteed without variant evidence; Disrupted splicing does not guarantee the specified intron-ret","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G401","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
