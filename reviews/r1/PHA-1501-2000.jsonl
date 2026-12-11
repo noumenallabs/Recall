@@ -1,0 +1,500 @@
+{"id": "W05-PH-0251", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0252", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0253", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0254", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0255", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed rationale makes cardiovascular collapse categorical"}
+{"id": "W5D161", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D162", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5F081", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Presents proposed tolerance pathways as a settled causal mechanism"}
+{"id": "SS18-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-336", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-338", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0121", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0122", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0123", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor overgeneralizes neostigmine reversal of phase II block"}
+{"id": "W05-PH-0124", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0125", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0126", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overstates organ independence as complete"}
+{"id": "W05-PH-0127", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0128", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0129", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0130", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Conflates an electrolyte change with an acid-base change"}
+{"id": "W05-PH-0131", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Emergency scenario overstates reversal as sufficient in failed oxygenation"}
+{"id": "W05-PH-0132", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0133", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0134", "skip": "uncertain exact clinical parameter"}
+{"id": "W05-PH-0135", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B068", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D096", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "NE12-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-020", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-140", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-475", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-939", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-940", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D292", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Presents the proposed downstream antidepressant mechanism as established; Downstream cascade is proposed, not established as the mediating pathway"}
+{"id": "W5D299", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-014", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-156", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D134", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D136", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D137", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D138", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor makes an unqualified comparison of PML risks"}
+{"id": "W5G381", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0161", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Describes the catecholamine crisis as inevitably lethal rather than a risk"}
+{"id": "W05-PH-0162", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0163", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0164", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0165", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Option describes blocking enzyme synthesis rather than blocking enzyme activity; Rationale correctly describes catalytic inhibition, unlike the literal key text"}
+{"id": "W02-PH-459", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0846", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0847", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0848", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor generalizes triphosphorylation to nucleotide as well as nucleoside analogs"}
+{"id": "W05-PH-0849", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0850", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Zidovudine is phosphorylated by thymidine kinase, and macrocytosis is not necessarily megaloblastic"}
+{"id": "W5D358", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Allele predicts risk of hypersensitivity, not specifically a fatal outcome"}
+{"id": "W5D359", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "PH10-Q2", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Overgeneralizes comparative cardiovascular risk across COX-2 inhibitors and doses; Endothelial prostacyclin generation is not exclusively COX-2 dependent"}
+{"id": "W02-PH-145", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0376", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0377", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0378", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0379", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0380", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Advises ibuprofen without qualification in a varicella vignette"}
+{"id": "W5B204", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D114", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overgeneralizes celecoxib versus naproxen cardiovascular risk"}
+{"id": "W5D115", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D116", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D144", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D145", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Implies sulfonamide antibiotic cross-reactivity without distinguishing labeling and immunologic evidence"}
+{"id": "W5D146", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Renal-sparing premise is not established as a clinical advantage; Treats a proposed renal-sparing effect as established"}
+{"id": "W5D147", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Agranulocytosis is not inherently irreversible"}
+{"id": "W5I024", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0196", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0197", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Contraindication versus not recommended depends on jurisdiction"}
+{"id": "W05-PH-0198", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "M3 selectivity alone does not establish lower cognitive risk for both drugs; No valid pair with the claimed demonstrated cognitive advantage"}
+{"id": "W05-PH-0199", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0200", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "PH02-Q1", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "PH12-Q1", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Adds an unconditional requirement for a specific class of laxative"}
+{"id": "W02-PH-260", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-366", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-370", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-925", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0471", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Stem asks for one metabolite but symptoms and answer use two; Adds an unqualified opioid substitution recommendation in advanced kidney disease"}
+{"id": "W05-PH-0472", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0473", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0474", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0475", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0476", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0477", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Conflates the established serotonergic interaction with the less-specific seizure mechanism"}
+{"id": "W05-PH-0478", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0479", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Presents specific kappa-2 antishivering mechanism as settled; Specific receptor mediation of antishivering is not established"}
+{"id": "W05-PH-0480", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Conflates mechanisms limiting central exposure for both drugs; Keyed explanation does not substantiate the shared mechanism stated in the question"}
+{"id": "W05-PH-0481", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Ceiling phrasing risks implying serious respiratory depression cannot occur"}
+{"id": "W05-PH-0482", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0483", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed explanation omits the asked mu-receptor activity"}
+{"id": "W05-PH-0484", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor implies a generally beneficial role for morphine in LV failure"}
+{"id": "W05-PH-0485", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0491", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Overstates low sublingual bioavailability as inactivity and injection deterrence as absolute; Low bioavailability is not inactivity; deterrence is not a guaranteed pharmacological outcome"}
+{"id": "W05-PH-0492", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "QT prolongation and torsades are not unique to methadone; ECG monitoring claim is universal rather than risk and protocol dependent"}
+{"id": "W05-PH-0493", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Overstates proven clinical benefit of NMDA antagonism in neuropathic cancer pain and tolerance; Mechanistic activity does not establish the claimed clinical analgesic benefit"}
+{"id": "W05-PH-0494", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0495", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Conventional induction described as universal and threshold is not generalizable; An option rationale incorrectly treats timing as strictly pharmacodynamic"}
+{"id": "W5D273", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Scheduled laxatives are presented as unconditional"}
+{"id": "W5D275", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Overstates proven neuropathic benefit and simplifies inhibitor-related methadone risk"}
+{"id": "W5D276", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D277", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "PH12-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-367", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-369", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-878", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0486", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Recurrence of fatal apnea is a risk, not an inevitable result"}
+{"id": "W05-PH-0487", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Combines methylnaltrexone with naloxegol although naloxegol is not quaternary; Incorrectly includes a nonquaternary agent and implies a guaranteed absence of CNS effects"}
+{"id": "W05-PH-0488", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Two distractors are effectively identical; Second distractor's explanation does not correspond to its actual text"}
+{"id": "W05-PH-0489", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hepatic contraindication wording depends on formulation and labeling; Presents a uniform abstinence interval regardless of preceding opioid"}
+{"id": "W05-PH-0490", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D279", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Fixed abstinence interval is not generalizable across all opioids; Treats the mechanism of clinical alcohol benefit as fully established"}
+{"id": "W02-PH-068", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0611", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0612", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0613", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0614", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0615", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0626", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0627", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Overgeneralizes symptomatic-HF contraindication and treats ENaC mechanism as established; Fluid retention is established; the specific ENaC mechanism is not settled"}
+{"id": "W05-PH-0628", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Requires framing bladder cancer as a possible risk, not established causation"}
+{"id": "W05-PH-0629", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Honey is not equivalent to a measured dose of glucose"}
+{"id": "W05-PH-0630", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D453", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "States a debated complex-I mechanism as the single settled mechanism; Overspecifies mechanism and attributes mixed shock-associated lactic acidosis solely to drug accumulation"}
+{"id": "W5D454", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Presents a proposed intestinal absorption mechanism as definitive"}
+{"id": "W5D455", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D458", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overgeneralizes symptomatic-HF contraindication and treats ENaC mechanism as settled"}
+{"id": "W5D459", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0111", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Heart rate is not sufficient on its own but may still contribute to assessment"}
+{"id": "W05-PH-0112", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0113", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Aging kinetics vary by compound; stated treatment window is not generalizable"}
+{"id": "W05-PH-0114", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overgeneralizes pralidoxime contraindication to all carbamates"}
+{"id": "W05-PH-0115", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "EN07-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-075", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-290", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-692", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-694", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0651", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0652", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0653", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor uses obsolete boxed-warning framing for teriparatide"}
+{"id": "W05-PH-0654", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0655", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Distinguish zoledronate contraindication from alendronate not recommended language; Rationale incorrectly generalizes contraindication language and uses an imprecise alendronate cutoff"}
+{"id": "W05-PH-0656", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Eight months after last six-monthly dose cannot represent two missed doses"}
+{"id": "W05-PH-0657", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0658", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Avoid-use warning is not identical to a formal contraindication; Distractor rationales conflate avoidance precautions with formal contraindications"}
+{"id": "W05-PH-0659", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0660", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D473", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Rare toxicities do not require a fixed five-year threshold"}
+{"id": "W5D474", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D475", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Blanket CKD premise omits major severe hypocalcemia warning for denosumab in advanced CKD; Unsafe reassurance: advanced CKD has substantial severe hypocalcemia risk"}
+{"id": "W05-PH-0851", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Not a uniform INSTI class effect; Grouped transporter attribution and rule-out claim are too categorical"}
+{"id": "W05-PH-0852", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0853", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0854", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0855", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0856", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0857", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One rationale implies a proven abrupt loss of efficacy after the initiation cutoff"}
+{"id": "W05-PH-0858", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Delayed initiation reduces risk; it does not guarantee prevention of fatal CNS IRIS; Overstates causation and treats all early ART excess mortality as solely attributable to IRIS"}
+{"id": "W05-PH-0859", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0860", "skip": "no valid choice"}
+{"id": "W5D360", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Food alters the calcium/iron interaction and the stem omits fed status; Option locates chelation at the active site, while the actual interaction is gastrointestinal"}
+{"id": "W5D361", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor generalizes triphosphorylation to nucleotide as well as nucleoside analogs"}
+{"id": "W5D363", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D364", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5E376", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Portrays a variable HIV coreceptor tropism trajectory as universal"}
+{"id": "W02-PH-373", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D037", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-006", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-007", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-666", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0326", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0327", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0328", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0329", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Adenosine explanation is proposed, not established as the sole mechanism; States a proposed mechanism as causal and labels dyspnea benign without qualification"}
+{"id": "W05-PH-0330", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Presents the labeling restriction and post-hoc signal as settled causation; Post hoc subgroup signal is not a randomized comparison of aspirin doses; boxed-warning framing is outdated"}
+{"id": "W5D013", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D193", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D194", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "States an unconfirmed dyspnea mechanism as established"}
+{"id": "W5F064", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor implies COPD is a contraindication to ticagrelor"}
+{"id": "W5F065", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Adenosine explanation is proposed, not established as the sole mechanism; States an adenosine explanation as established and presumes an ECG finding not supplied"}
+{"id": "W02-PH-374", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-922", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0381", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Answer gives the proposed thrombotic mechanism but not the asked GI comparison; Key and rationale omit the GI mechanism and overstate isoform exclusivity"}
+{"id": "W05-PH-0382", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0383", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "States the peroxide hypothesis as the settled mechanism; Key and explanations present the peroxide hypothesis as definitive"}
+{"id": "W05-PH-0384", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Structure and label warning do not establish immunologic cross-reactivity"}
+{"id": "W05-PH-0385", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overstates a universal quantitative threshold change from chronic alcohol use"}
+{"id": "W05-PH-0961", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0962", "skip": "uncertain exact clinical parameter"}
+{"id": "W05-PH-0963", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0964", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Isoniazid interaction varies with timing and dose, and the premise minimizes repeated supratherapeutic exposure; Isoniazid can have timing-dependent effects, not uniformly amplify bioactivation"}
+{"id": "W05-PH-0965", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5C027", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D223", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-186", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5A421", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D426", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "BC12-Q2", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-342", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0286", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0287", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Every-six-month dosing applies to maintenance, not initiation"}
+{"id": "W05-PH-0288", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0289", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Lipids are affected downstream, not the drugs' direct molecular targets"}
+{"id": "W05-PH-0290", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5A327", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D182", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D183", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Only-in-the-liver activation wording is too absolute"}
+{"id": "W02-PH-225", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-354", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D169", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D196", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Distinguish PDE3 class-based warning from directly proven cilostazol mortality"}
+{"id": "W5D219", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "No serum level is supplied, and no single cutoff or receptor explains all toxicity"}
+{"id": "W5D220", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-030", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-046", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-051", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-081", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-082", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-083", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-084", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-085", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-087", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-089", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-093", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-097", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-098", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-107", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-111", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-113", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-120", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-124", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-128", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-135", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-138", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-171", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-172", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-179", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One rationale calls the measured active species parent, although the administered species is cefuroxime axetil"}
+{"id": "W02-PH-190", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-215", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-218", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-223", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-226", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-231", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-252", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-258", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-265", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-269", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-280", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-301", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-302", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-304", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-305", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-306", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-309", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-311", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-312", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-313", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-318", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-319", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-320", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-339", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-343", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-361", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-364", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-393", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-395", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-402", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-410", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-418", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-420", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-440", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-453", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-455", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-456", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-457", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Calls administered remdesivir the pharmacologically active species despite intracellular activation"}
+{"id": "W02-PH-465", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-466", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-476", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-477", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-493", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-497", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-505", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-507", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-513", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-524", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-581", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-590", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-594", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-595", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-602", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-611", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Select exactly two can be misread as choosing two displayed answer options"}
+{"id": "W02-PH-613", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-617", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-618", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-620", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-621", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed explanation does not explain impaired peptide clearance or resulting angioedema risk"}
+{"id": "W02-PH-624", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-633", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-645", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-649", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-661", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-667", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-669", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-671", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-672", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-673", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-675", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-676", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-678", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-683", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-700", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-715", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-729", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-734", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-738", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-744", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-745", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-766", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-773", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-776", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-782", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-787", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-788", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-789", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-793", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-796", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-800", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-809", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-814", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-821", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-827", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-830", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-833", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-837", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-848", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-871", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-872", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-873", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-876", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-879", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-885", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-887", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-900", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-913", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-937", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-946", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-968", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-969", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-983", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Both products are oral; administered versus metabolically formed is the relevant distinction"}
+{"id": "W02-PH-997", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0016", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0017", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "It is the unbound concentration that determines toxicity, not the fraction alone"}
+{"id": "W05-PH-0018", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One rationale conflates higher clearance calculated on total concentration with unbound clearance"}
+{"id": "W05-PH-0019", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0020", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed explanation gives the fraction change but omits the requested distribution change"}
+{"id": "W05-PH-0041", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Phase II glucuronidation is relatively preserved, not invariably unaffected in advanced cirrhosis"}
+{"id": "W05-PH-0042", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0043", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0044", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0045", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Microsomal localization does not itself explain enzyme inducibility"}
+{"id": "W05-PH-0046", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0047", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Uses an atypical neurosyphilis regimen; standard probenecid combination uses IM procaine penicillin"}
+{"id": "W05-PH-0048", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0049", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0050", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0091", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Ultrarapid metabolism increases risk rather than making overdose inevitable"}
+{"id": "W05-PH-0092", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Loss of function impairs active metabolite formation without proving total absence"}
+{"id": "W05-PH-0093", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0094", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0095", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-241", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-242", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-255", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-650", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-698", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-704", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-711", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-718", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-409", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0906", "skip": "no valid choice"}
+{"id": "W05-PH-0907", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A distractor confuses pharyngolaryngeal dysesthesia with true laryngospasm"}
+{"id": "W05-PH-0908", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Best option is truncated and does not clearly state a mechanism; Explanation treats proposed molecular mechanism as definitive"}
+{"id": "W05-PH-0909", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A distractor overstates inadequate metoclopramide monotherapy as complete lack of benefit"}
+{"id": "W05-PH-0910", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Best option ends in an incomplete phrase"}
+{"id": "W5D413", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Presents mannitol as universally required in the scenario without qualification"}
+{"id": "W5D414", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Presents the proposed oxalate/channel mechanism as established"}
+{"id": "W5F445", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5G491", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Urine-output and electrolyte targets are protocol dependent; rationale treats one protocol as universal"}
+{"id": "W05-PH-0781", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0782", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0783", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The idiosyncratic aplastic anemia can be fatal, but is not uniformly fatal; Presents a serum cutoff too rigidly and aplastic anemia as invariably fatal"}
+{"id": "W05-PH-0784", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Overstates a direct mitochondrial electron-transport block rather than impaired mitochondrial protein synthesis"}
+{"id": "W05-PH-0785", "skip": "not assessed"}
+{"id": "W5D339", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "EN02-Q2", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-073", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-115", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0211", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overstates lower antiandrogenic risk as eliminating symptoms"}
+{"id": "W05-PH-0212", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0213", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0214", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0215", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A distractor treats a potential fetal antiandrogenic effect as established human teratogenicity"}
+{"id": "W5D208", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D209", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D212", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Comparative hyperkalemia risk depends on population, dose, and other treatment"}
+{"id": "PH02-Q3", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-315", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0051", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The stated loop doses are commonly compared for equivalence, not as universal maximal natriuretic doses"}
+{"id": "W05-PH-0052", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Dose axis calls for ED50 terminology unless actual concentration is measured"}
+{"id": "W05-PH-0053", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One rationale treats protein binding as irrelevant to apparent potency"}
+{"id": "W05-PH-0054", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A steep assay concentration response does not automatically establish the clinical dose response; Conflates assay concentration with patient dose and assumes an extreme response change"}
+{"id": "W05-PH-0055", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0071", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0072", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0073", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Routine concentration monitoring is not uniformly indicated for every listed drug and context; No group supports the claimed blanket routine monitoring requirement"}
+{"id": "W05-PH-0074", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Numeric ranges are context dependent and do not define an absolute toxicity boundary"}
+{"id": "W05-PH-0075", "skip": "no valid choice for both examples"}
+{"id": "W5D016", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D017", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A distractor calls an amount in mg a concentration"}
+{"id": "W5D018", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "A ratio alone does not determine whether serum monitoring is required; Correct arithmetic is paired with an unsupported universal monitoring requirement"}
+{"id": "W5D040", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D050", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "A seizure-protection curve cannot also establish LD50 without mortality data"}
+{"id": "W02-PH-201", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-203", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0571", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Timing varies across formulations and is relative to a meal, not universally the first meal"}
+{"id": "W05-PH-0572", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0573", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "TRPM6/7 involvement is proposed, not a fully established sole mechanism; Rationale presents a proposed uptake pathway as the definitive mechanism"}
+{"id": "W05-PH-0574", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed rationale omits pneumonia, which is part of the keyed constellation"}
+{"id": "W05-PH-0575", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Overstates the expected frequency, severity, and duration of rebound"}
+{"id": "W5B038", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D224", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D225", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Groups calcium deficiency and fracture risk as though directly interchangeable; Treats uncertain associations with calcium uptake, fractures, and pneumonia as settled causation"}
+{"id": "W5D226", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5G241", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "TRPM6-mediated uptake mechanism is proposed; A named transporter change is insufficiently established to be the literal clinical mechanism"}
+{"id": "W02-PH-327", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-328", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5F468", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Risk-associated dose and time are not diagnostic thresholds; treatment escalation is context dependent"}
+{"id": "W05-PH-0371", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0372", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0373", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One distractor rationale gives unqualified safety and bronchodilator claims for misoprostol"}
+{"id": "W05-PH-0374", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Epoprostenol is synthetic prostacyclin itself, and inhibition of platelet aggregation is more precise than blocking clots"}
+{"id": "W05-PH-0375", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "GRIPHON showed an effect on the composite, not a separately established mortality reduction"}
+{"id": "PS07-Q2", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-040", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-521", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0181", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Distractor attributes meshwork opening to miosis instead of ciliary muscle contraction"}
+{"id": "W05-PH-0182", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0183", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-PH-0184", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Keyed explanation omits the episcleral venous pressure mechanism asked in the stem"}
+{"id": "W05-PH-0185", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J253", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-003", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-109", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D200", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Pregnancy testing applies to patients of reproductive potential, and requirements are jurisdiction-specific; Pregnancy testing is conditional and a distractor also universalizes weekly clozapine m..."}
+{"id": "W5F317", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-001", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-004", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Select exactly two can be misread as choosing two displayed answer options"}
+{"id": "W02-PH-357", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D163", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D164", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The visual symptom reflects retinal Ih inhibition rather than SA-nodal If inhibition"}
+{"id": "W5F080", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-015", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-045", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-055", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-090", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-092", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-096", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-099", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-101", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-104", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-108", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-116", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-123", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-131", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Select exactly two can be misread as choosing two displayed answer options"}
+{"id": "W02-PH-134", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-136", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-152", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-154", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-158", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-160", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-173", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-181", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-196", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-200", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-204", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-222", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-235", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-237", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-240", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-243", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-244", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-245", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-246", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-PH-248", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
