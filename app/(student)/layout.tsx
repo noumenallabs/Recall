@@ -15,7 +15,7 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
   if (role !== 'student') redirect('/');
   return (
     <>
-      <AppBar as="p" title="Recall" right={<TopNav />} />
+      <AppBar as="p" title="Recall" right={<TopNav />} className="student-bar" />
       {children}
       <BottomNav />
     </>

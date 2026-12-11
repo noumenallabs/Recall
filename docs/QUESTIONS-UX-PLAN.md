@@ -2,6 +2,19 @@
 
 Checked on 11 Dec 2026 on a local copy of the app with real data. Pathology (2,607 questions, 198 concepts) and Pediatrics (3,209 questions, 337 concepts) were imported and released through the review gate. Phone (360 px), tablet (768 px) and desktop (1280 px).
 
+## Status (12 Dec 2026)
+
+Done in the first PR: all of Phase 1, most of Phase 2 (search and filters by concept title, a progress bar and state on every concept row), the compact question title from Phase 3, and four charts:
+
+- **Your last 14 days** (Questions home): answers per day, right and wrong stacked, with answered and share right for the last 7 days. It needs `traps.activity`, migration `202612120100_activity.sql`; until that is applied, the chart stays hidden.
+- **Subject coverage bars**: right, wrong last time and not answered, per subject, per concept and at the top of each subject.
+- **Concept map**: one square per concept, grouped by done, in progress, weak and not started. The key doubles as the list filter.
+- **Answer strip** at the end of a set: a circle for right and a cross for wrong, solid when sure and hollow when guessed, with traps listed by name.
+
+The colours are the app's blue and red pen, checked for colour-blind separation in light and dark mode. Every chart also has the numbers in text or a table.
+
+Still open: search by aliases, a cross-subject concept search, the Phase 3 summary links, and Phase 4.
+
 ## What is broken or weak
 
 ### Broken

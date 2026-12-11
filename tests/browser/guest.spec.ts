@@ -123,11 +123,39 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('Correct.').first()).toBeVisible();
  await page.getByRole('button',{name:'See result'}).click();
  await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
- await page.getByRole('link',{name:'Next 20 questions'}).click();
- await expect(page.getByRole('heading',{name:'No questions here.'})).toBeVisible();
- await page.getByRole('link',{name:'Back'}).click();
- await page.getByRole('link',{name:'Mix of everything'}).click();
+ // The set cleared the last mistake: no dead-end "Next 20", but a way on.
+ await expect(page.getByText('That clears the mistakes in Medicine.')).toBeVisible();
+ await expect(page.getByRole('link',{name:/^Next \d+ question/})).toHaveCount(0);
+ await expect(page.getByRole('listitem').filter({hasText:'Question 1: right, and sure'})).toHaveCount(1);
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ await page.getByRole('link',{name:'Back to Medicine'}).click();
+ // Concepts: the map's key filters the list, and search narrows it.
+ await page.getByRole('button',{name:/^Done/}).click();
+ await expect(page.locator('.concept-row')).toHaveCount(1);
+ await page.getByRole('button',{name:/^All/}).click();
+ await page.getByLabel('Find a concept').fill('nothing like this');
+ await expect(page.getByText('No concepts match.',{exact:false})).toBeVisible();
+ await page.getByLabel('Find a concept').fill('');
+ await page.getByRole('link',{name:'Random from all 3'}).click();
  await expect(page.getByText('Question 1 of 3')).toBeVisible();
+ // Exit goes back to the subject, not Home.
+ await expect(page.getByRole('link',{name:'Exit'})).toHaveAttribute('href','/bank/Medicine');
+ // After Check, the verdict is brought into view and takes focus.
+ await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check'}).click();
+ await expect(page.locator('.student-reveal__verdict')).toBeFocused();
+ await expect(page.locator('.student-reveal__verdict')).toBeInViewport();
+ // The Questions page shows the last 14 days.
+ await page.goto('/bank');
+ await expect(page.getByRole('heading',{name:'Your last 14 days'})).toBeVisible();
+ expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ // Desktop: the top bar stays one row with all five tabs.
+ await page.setViewportSize({width:1280,height:800});
+ for(const path of ['/bank','/settings','/traps']){
+  await page.goto(path);
+  expect((await page.locator('header').first().boundingBox())!.height).toBeLessThan(80);
+ }
 });
 
 test('guests are students only; invited accounts cannot use the guest path',async({browser})=>{

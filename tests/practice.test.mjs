@@ -289,6 +289,7 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   for (const who of [agent, rev1, lead, null]) {
    await assert.rejects(call(who, 'traps.bank_subjects()'), DENIED);
    await assert.rejects(call(who, 'traps.bank_set($1, null, $2)', ['Medicine', 'all']), DENIED);
+   await assert.rejects(call(who, 'traps.activity($1)', [14]), DENIED);
   }
   await assert.rejects(call(s3, 'traps.bank_set($1, null, $2)', ['Medicine', 'other']), INVALID);
   await assert.rejects(call(s3, 'traps.bank_set(null, null, $1)', ['all']), INVALID);
@@ -317,6 +318,17 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.ok(byConcept.length >= 1 && byConcept.every(i => i.conceptId === set[0].conceptId));
   const med = (await call(s3, 'traps.bank_subjects()')).find(s => s.subject === 'Medicine');
   assert.deepEqual([med.answered, med.correct, med.wrong], [2, 1, 1]);
+
+  // Activity: answers per day for the last N days, today last; students only.
+  const days = await call(s3, 'traps.activity($1)', [14]);
+  assert.equal(days.length, 14);
+  assert.ok(days.slice(0, 13).every(d => d.answered === 0));
+  // Every answer counts, retries included.
+  const today = (await db.query('select count(*)::int as n, count(*) filter (where correct)::int as c from traps.attempts where student_id = $1', [s3])).rows[0];
+  assert.deepEqual([days[13].answered, days[13].correct], [today.n, today.c]);
+  assert.ok(today.n >= 2);
+  await assert.rejects(call(s3, 'traps.activity($1)', [0]), INVALID);
+  await assert.rejects(call(s3, 'traps.activity($1)', [61]), INVALID);
  });
 
  await t.test('export includes the schedule and diagnostics; delete removes them', async () => {

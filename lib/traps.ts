@@ -69,6 +69,12 @@ export type BankFilter='unseen'|'wrong'|'all';
 export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() as r');
 export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
 export const bankSet=(subject:string|null,concept:string|null,filter:BankFilter)=>rpc<QuizItem[]>('select traps.bank_set($1,$2,$3) as r',[subject,concept,filter]);
+export type ActivityDay={day:string;answered:number;correct:number};
+// Answers per day, last `days` days (India time). Null if the database does not have traps.activity yet.
+export async function activity(days=14):Promise<ActivityDay[]|null>{
+ try{return await rpc<ActivityDay[]>('select traps.activity($1) as r',[days]);}
+ catch(e){if(errorCode(e)==='42883')return null;throw e;}
+}
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
 // requestKey: made once per student action and reused on retries; the database saves each key once.
