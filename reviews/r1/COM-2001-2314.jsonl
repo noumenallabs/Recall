@@ -1,0 +1,314 @@
+{"id": "W01-CM-454", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-455", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-456", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-457", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-458", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-459", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-677", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-678", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-679", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-680", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-681", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-735", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0801", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Kato-Katz is the conventional field method; gold standard is overly absolute at low intensity."}
+{"id": "W04-CM-0802", "skip": "Exact guideline threshold convention not independently confirmed offline."}
+{"id": "W04-CM-0803", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0804", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0557", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Daily cover reduces pests but alone cannot control leachate."}
+{"id": "W04-CM-0558", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0559", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Anaerobic composting does not reliably sustain the stated temperature; the best option also conflates cause and effect. Composting types do not share a universal >60\u00b0C threshold."}
+{"id": "W04-CM-0560", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A covered pit alone does not establish hygienic maturation. Maturation time and hygienic outcome are conditional."}
+{"id": "W04-CM-0381", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Computing Pearson r does not require bivariate normality."}
+{"id": "W04-CM-0382", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0383", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A strictly decreasing relationship gives rho = -1."}
+{"id": "W04-CM-0384", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Ranks reduce sensitivity to magnitude, not to changes in rank; robustness varies. Ranking reduces magnitude leverage but does not eliminate outlier influence."}
+{"id": "W5J065", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Pearson r and R-squared do not require normally distributed raw variables."}
+{"id": "W04-CM-0441", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0442", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Date the microscopy-only protocol; do not present spot-plus-morning as the universal current NTEP algorithm. Historical smear workflow should not be described as the universal current diagnostic algo"}
+{"id": "W04-CM-0443", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The sensitivity increment is approximate and setting dependent."}
+{"id": "W04-CM-0444", "skip": "Safety scope."}
+{"id": "CM06-Q2", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-028", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0385", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Haemoglobin concentration is usually measured in whole blood, not serum; arithmetic is unaffected."}
+{"id": "W04-CM-0386", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Sample SD is undefined at n=1 and may be zero for constant data."}
+{"id": "W04-CM-0387", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The octupling distractor compares sqrt(8) with 4 rather than 2."}
+{"id": "W04-CM-0388", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The normal CI multiplier is approximate; Student t is appropriate in some settings."}
+{"id": "W5J054", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-013", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-014", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-045", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-331", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J030", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J031", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0389", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Power is for a specified alternative effect size and test design."}
+{"id": "W04-CM-0390", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0391", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Variance and standard deviation are distinct quantities; description conflates them."}
+{"id": "W04-CM-0392", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A p-value and sample size do not establish or quantify a false negative without a specified true effect."}
+{"id": "W5J057", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Power is defined at a specified alternative effect size, not for all true effects."}
+{"id": "W5J058", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The one-sided power advantage applies for a prespecified alternative in the tested direction."}
+{"id": "W01-CM-025", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-026", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-031", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-035", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-867", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-868", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-869", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-870", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-871", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-872", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-873", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-875", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-876", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-877", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-878", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J072", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Stratification does not automatically increase precision; it depends on the strata and allocation."}
+{"id": "W04-CM-0861", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The mnemonic stresses emergency action; it does not determine individual treatment eligibility. The mnemonic says time to call; treatment timing and eligibility vary by acute stroke pathway."}
+{"id": "W04-CM-0862", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Population-attributable fractions vary across populations and stroke subtypes. The stated effect size/ranking should not be generalized across settings and stroke subtypes."}
+{"id": "W04-CM-0863", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Urgent brain imaging is essential; noncontrast CT is the standard rapid choice, not the only possible imaging modality. Urgent imaging is essential; the rationale is too categorical about outcomes an"}
+{"id": "W04-CM-0864", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Salt reduction is the clear choice; fastest or most cost-effective is not universal. The stated number of strokes averted is not justified without a baseline and model."}
+{"id": "W04-CM-0765", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "AUDIT is a screening tool, not a universal gold standard; Apgar is not for initial resuscitation decisions."}
+{"id": "W04-CM-0766", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Treatment reduces injecting risk; it does not universally eliminate it."}
+{"id": "W04-CM-0767", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0768", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "CAGE is a screen and cannot establish a lifetime diagnosis."}
+{"id": "W01-CM-900", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-901", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0393", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "This subtraction assumes comparable life-table years; Sullivan estimation requires age-specific prevalence and person-years. A valid subtraction requires expected disabled years from the same life ta"}
+{"id": "W04-CM-0394", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0395", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Disability-free life expectancy and health-adjusted life expectancy are related, not interchangeable."}
+{"id": "W04-CM-0396", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J033", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The subtraction is valid only for disability time derived on a comparable life-table basis."}
+{"id": "W04-CM-0777", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The alternative thresholds cannot uniformly be called pre-MDG mortality rates."}
+{"id": "W04-CM-0778", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0779", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0780", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0473", "skip": "Exact current programme kit and treatment details not independently confirmed offline."}
+{"id": "W04-CM-0474", "skip": "Exact current programme kit and treatment details not independently confirmed offline."}
+{"id": "W04-CM-0475", "skip": "Exact current programme kit and treatment details not independently confirmed offline."}
+{"id": "W04-CM-0476", "skip": "Exact current programme kit and treatment details not independently confirmed offline."}
+{"id": "W01-CM-081", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-083", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-561", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-562", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-563", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-564", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-572", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0437", "skip": "Cannot verify the age-specific programme regimen from the unstated guideline version."}
+{"id": "W04-CM-0438", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Exclude active TB using the appropriate evaluation; symptom screening alone does not suffice in every eligible group. Screening alone cannot exclude active disease in all groups; some explanations ov"}
+{"id": "W04-CM-0439", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0440", "answer": 1, "well_formed": true, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "A positive TST is not universally required; treatment timing still depends on eligibility and exclusion of active disease. Immediate treatment without eligibility and active-disease assessment is too"}
+{"id": "MC04-Q2", "skip": "Safety hold for toxin comparison."}
+{"id": "W5E123", "skip": "Safety hold for toxin mechanism."}
+{"id": "W5E142", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The vaccine-alone explanation misstates the timing and eligibility conditions."}
+{"id": "W5G093", "skip": "Safety hold for toxin mechanism."}
+{"id": "W5H082", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The contaminated-wound booster threshold is generally at least five years, not strictly more."}
+{"id": "W5I013", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Specify the country or guideline for maternal Tdap timing. Guideline context matters; the first-trimester alternative overgeneralizes antibody kinetics."}
+{"id": "W5I298", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Maternal schedule depends on prior vaccination; the paired measures reduce risk, not automatically eliminate it."}
+{"id": "W5I381", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The rationale lists DTaP for a 10-year-old; age-appropriate vaccine choice matters."}
+{"id": "W04-CM-0873", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "HPLC is best here; HbA2 thresholds and diagnostic interpretation can vary. A single HbA2 threshold does not universally confirm carrier state; interpretation is context dependent."}
+{"id": "W04-CM-0874", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Twenty-five percent applies to inheriting two variants; transfusion dependence is not guaranteed for all genotypes. Biallelic inheritance probability is 25%, but severe phenotype and transfusion depe"}
+{"id": "W04-CM-0875", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0876", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "TST detects delayed hypersensitivity, not protective TB immunity."}
+{"id": "W04-CM-0605", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Parboiling retains more thiamine; it does not prevent all losses during milling."}
+{"id": "W04-CM-0606", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Higher energy needs can raise the recommendation; strict proportionality is guideline-dependent."}
+{"id": "W04-CM-0607", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The absolute sequencing claim is unsafe; do not imply urgent glucose should be withheld for thiamine. Give thiamine promptly when indicated; do not infer urgent glucose must be delayed."}
+{"id": "W04-CM-0608", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "ETKAC is a traditional functional assay; a universal gold-standard claim is too broad. ETKAC is a functional marker, but a universal confirmatory threshold is not established."}
+{"id": "W01-CM-484", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-485", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-486", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-487", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-488", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-927", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-928", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-929", "skip": "Exact statutory section attribution not independently confirmed offline."}
+{"id": "W01-CM-930", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-931", "skip": "Exact statutory sponsorship provision not independently confirmed offline."}
+{"id": "W01-CM-932", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-933", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-934", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-935", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-936", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-937", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-938", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "CM09-Q1", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Replacement TFR is approximate and population-dependent; NRR equals one by definition. The 2.1 estimate is not universal, and the asserted NRR-to-TFR inequality is too categorical."}
+{"id": "PS04-Q2", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "2.1 is a conventional approximation, and neither stage cutoffs nor growth after a fertility decline are universal."}
+{"id": "W01-CM-040", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-859", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J079", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0813", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The trichiasis target refers to cases unknown to the health system; the option omits this qualifier. The adult threshold applies to cases unknown to the health system; the stated metrics are incomple"}
+{"id": "W04-CM-0814", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0815", "skip": "Safety scope."}
+{"id": "W04-CM-0816", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Grade is identified correctly; urgency and choice of operation vary. The grade is correct; rapid progression and one mandatory procedure are not universal."}
+{"id": "W04-CM-0397", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Airborne precautions are correct; universal ACH and particle-size claims overstate facility-dependent requirements."}
+{"id": "W04-CM-0398", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Soap and water is preferred in certain CDI contexts; most guidelines do not mandate it after every contact. The hand-hygiene requirement differs by local guideline and outbreak/soiling context; the b"}
+{"id": "W04-CM-0399", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Effective treatment and droplet precautions are correct, but fixed particle size/distance is an oversimplification."}
+{"id": "W04-CM-0400", "skip": "Safety scope."}
+{"id": "W5E487", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Airborne is shared, but disseminated varicella also requires contact precautions; the combined option is incomplete. Airborne precautions alone omit contact precautions for disseminated varicella."}
+{"id": "CM20-Q1", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "START first distinguishes ambulatory patients. The stem does not state ability to walk. Ambulation is unstated; the rationale assumes inability to walk and oversimplifies apnoea triage."}
+{"id": "W01-CM-427", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-428", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-429", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-430", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-431", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-433", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-434", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-435", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-437", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-438", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-662", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-663", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-664", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-665", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-666", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-667", "skip": "Exact current statutory provision not independently confirmed offline."}
+{"id": "W01-CM-668", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-669", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-689", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J186", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Triage algorithm, ambulation and command-following are not specified, which may change the tag. The stem omits ambulation and command following; an open fracture alone does not set a tag."}
+{"id": "CM12-Q1", "skip": "Current programme-specific regimen not independently confirmed offline."}
+{"id": "RS05-Q3", "skip": "Eligibility and current programme-specific regimen not independently confirmed offline."}
+{"id": "W01-CM-975", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-976", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-977", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-978", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-979", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-980", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-981", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-982", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-983", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-984", "skip": "Exact contemporary ministry source attribution not independently confirmed offline."}
+{"id": "W01-CM-985", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5C337", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The rationale conflates distinct apical lesion terms; the primary complex itself is correctly named."}
+{"id": "W5C419", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "CSF patterns are tendencies; subarachnoid haemorrhage does not invariably produce uniformly bloody CSF."}
+{"id": "W5J105", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Notified patients may be eligible, but actual receipt cannot be assumed for every patient. Eligibility and reimbursement are not the same as unconditional receipt for every notified patient."}
+{"id": "CM07-Q2", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0165", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0166", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "No significant benefit is not evidence of no benefit; specify a false-negative test decision. A confidence level is not the probability of correctly retaining a true null hypothesis."}
+{"id": "W04-CM-0167", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Perfect power is not logically impossible in all finite-sample settings."}
+{"id": "W04-CM-0168", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J056", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0457", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Age eligibility of oral typhoid products depends on the formulation and jurisdiction."}
+{"id": "W04-CM-0458", "skip": "Safety scope."}
+{"id": "W04-CM-0459", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Serial culture and anti-Vi serology differ in specificity; the combined answer conflates them. Repeated culture and serologic testing are not equally specific; the combined option overstates identifi"}
+{"id": "W04-CM-0460", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-141", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-142", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-143", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-551", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J060", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The equal-variance assumption for a pooled Student t test is not stated; specify Welch or justify pooling. Pooled Student t requires an equal-variance assumption; ANOVA can also be defined for two gr"}
+{"id": "W04-CM-0713", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0714", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The aggregate can mask inequalities, but not all comparisons are worse than rural averages."}
+{"id": "W04-CM-0715", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0716", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Magnitude varies by city and conditions; the specific 3\u20135\u00b0C premise is not universal. Urban heat can impair nighttime cooling; the effect is not uniformly complete."}
+{"id": "CM10-Q3", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Storage requirements vary by product/stage; not every UIP vaccine is uniformly kept at the quoted range."}
+{"id": "OS08-Q1", "skip": "Safety scope."}
+{"id": "W5I355", "skip": "Safety scope."}
+{"id": "W5J120", "skip": "Safety scope."}
+{"id": "W5J121", "skip": "Safety scope."}
+{"id": "W5J123", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Passing one check does not independently establish that every other vial-use criterion is met."}
+{"id": "W5J146", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Conditioning lowers risk; unconditioned packs do not invariably freeze every adjacent vial."}
+{"id": "W04-CM-0981", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0982", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Real-world effectiveness can also be measured in pragmatic trials, not exclusively observational designs."}
+{"id": "W04-CM-0983", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Participants are enrolled for symptoms and classified by test results, not enrolled only by result."}
+{"id": "W04-CM-0984", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0977", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0978", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0979", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0980", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The strongest strategy depends on the population and endpoint; the stem overstates comparative evidence. The evidence does not establish universal superiority for one communication approach."}
+{"id": "CM10-Q2", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0013", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A passing heat indicator does not guarantee potency or satisfy all vial-use criteria."}
+{"id": "W04-CM-0014", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Shake testing applies only to appropriate vaccines and does not directly detect every freezing episode."}
+{"id": "W04-CM-0015", "skip": "Exact current policy depends on formulation and eligibility; not independently confirmed offline."}
+{"id": "W04-CM-0016", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I357", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The indicator only addresses heat exposure, not all criteria for safe use."}
+{"id": "W5J122", "skip": "Safety scope."}
+{"id": "W04-CM-0413", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Early pneumonia is not always community-acquired; the presentation and prior exposures matter."}
+{"id": "W04-CM-0414", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0415", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0416", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Timing alone cannot determine pathogen prevalence or required empiric coverage; local resistance and patient risk matter. Timing alone does not establish these pathogens or need for that empiric cove"}
+{"id": "W5E484", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "No option pairs prevention with individualized empiric coverage; local susceptibility and patient risk matter. Coverage must be guided by risks and local susceptibility; the bundle claim also overgen"}
+{"id": "W5F333", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Avoiding routine circuit changes is recommended; they do not invariably increase pneumonia incidence."}
+{"id": "W04-CM-0485", "skip": "Safety scope."}
+{"id": "W04-CM-0486", "skip": "Safety scope."}
+{"id": "W04-CM-0487", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0488", "skip": "Safety scope."}
+{"id": "MC19-Q1", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "MI12-Q1", "skip": "Exact current programme dosing and applicability not independently confirmed offline."}
+{"id": "W5D391", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The claim of only one effective oral drug is too broad without population and regimen context. Only effective oral drug is too broad without limiting disease form, setting and treatment context."}
+{"id": "W5E457", "skip": "Safety scope."}
+{"id": "W5E458", "skip": "Safety scope."}
+{"id": "W5I386", "skip": "Exact current programme dosing and applicability not independently confirmed offline."}
+{"id": "W5J112", "skip": "Exact current programme dose not independently confirmed offline."}
+{"id": "W5J183", "skip": "Safety scope."}
+{"id": "W04-CM-0117", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Give the actual timing of the second programme dose and specify the liquid concentration."}
+{"id": "W04-CM-0118", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0119", "skip": "High-stakes paediatric treatment schedule not independently confirmed offline."}
+{"id": "W04-CM-0120", "skip": "Exact WHO criterion, age range and inequality not independently confirmed offline."}
+{"id": "W5I400", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J140", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Specify the actual second-dose timing rather than implying exactly six months after the first. The distractor explanation does not establish a universal duration of hepatic stores."}
+{"id": "W04-CM-0613", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Amla is best among the options, but content varies and a universal richest-fruit claim is not supported. The claimed concentration and ranking depend on cultivar, preparation and data source."}
+{"id": "W04-CM-0614", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0615", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0616", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0601", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0602", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0603", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0604", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "An intake range does not establish that every person with limited sun requires supplements."}
+{"id": "W04-CM-0549", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The apparatus arithmetic does not itself guarantee disinfection; the claimed breakpoint failure is not established."}
+{"id": "W04-CM-0550", "skip": "Exact context-specific drinking-water guidance not independently confirmed offline."}
+{"id": "W04-CM-0551", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The relative disinfecting strength is not a constant across organisms and conditions."}
+{"id": "W04-CM-0552", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The alternative combines two test methods that do not automatically handle interferences identically. OTA and routine DPD do not automatically neutralize interference alike."}
+{"id": "W04-CM-0965", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Magnesium may precipitate as hydroxide on heating; the explanation oversimplifies both salts."}
+{"id": "W04-CM-0966", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0967", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Zero hardness alone does not determine corrosivity; pH, alkalinity and other factors matter. Corrosivity cannot be concluded from hardness alone; pH, alkalinity and system conditions matter."}
+{"id": "W04-CM-0968", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hardness category thresholds vary by classification; name the framework. The classification is one convention, not a universal standard."}
+{"id": "W04-CM-0969", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A positive indicator does not uniquely prove recent contamination or a specific contamination source."}
+{"id": "W04-CM-0970", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Persistent spores can suggest older/intermittent contamination but do not uniquely date it. Persistent spores suggest possible earlier or intermittent pollution, not a specific time."}
+{"id": "W04-CM-0971", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0972", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "E. coli persistence relative to every target pathogen is not uniform across environmental conditions."}
+{"id": "W01-CM-589", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-590", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-591", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0417", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The three-term relation is specifically for direct solar load."}
+{"id": "W04-CM-0418", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0419", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0420", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "There is no single mandated work/rest or ORS schedule across all authorities and situations."}
+{"id": "W5J180", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-179", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-180", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W01-CM-181", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0421", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0422", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A single weight-for-age value is not a measurement of growth velocity."}
+{"id": "W04-CM-0423", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Faltering merits assessment, but the differential includes measurement error and intercurrent illness."}
+{"id": "W04-CM-0424", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Low height-for-age is a marker of cumulative growth restriction, not proof of a specific nutritional or infectious cause. Stunting does not identify a specific nutritional cause, and wasting need not"}
+{"id": "W5J093", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The legacy NCHS cohort is not correctly characterized as a European and North American cohort."}
+{"id": "W04-CM-0425", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Headquarters is correct; the regional membership count should be dated or checked."}
+{"id": "W04-CM-0426", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0427", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0428", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J199", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0809", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0810", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The claimed cure rate depends on setting, follow-up and resistance; it is not guaranteed in mass treatment. Population treatment outcomes vary; noninferiority does not imply exact equivalence or guar"}
+{"id": "W04-CM-0811", "skip": "Exact certification criteria and age range not independently confirmed offline."}
+{"id": "W04-CM-0812", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Nontreponemal assays detect reagin antibodies; their reactivity is not all direct treponemal cross-reactivity."}
+{"id": "W04-CM-0041", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Certificate rules should not be conflated with an exact antibody-development timeline in every recipient."}
+{"id": "W04-CM-0042", "skip": "Exact current Indian quarantine provision not independently confirmed offline."}
+{"id": "W04-CM-0043", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0044", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Incidental thymectomy without immune dysfunction is not automatically the same as a relevant thymic disorder."}
+{"id": "W5J131", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Lifelong certificate validity does not guarantee lifelong immune protection for every person."}
+{"id": "W04-CM-0429", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0430", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0431", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Extreme z-scores can distinguish severity but are model-dependent and not guaranteed accurate far in the tails."}
+{"id": "W04-CM-0432", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J099", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The percentile approximation assumes a normal or normalized reference; a z-score alone does not guarantee it."}
+{"id": "W04-CM-0817", "skip": "Safety scope."}
+{"id": "W04-CM-0818", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Hydrophobia and aerophobia are characteristic, not logically exclusive to rabies."}
+{"id": "W04-CM-0819", "skip": "Safety scope."}
+{"id": "W04-CM-0820", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Molecular/confirmatory testing depends on timing, and neutralization is not always definitive after prior exposure."}
+{"id": "W04-CM-0621", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-CM-0622", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Other minerals do not uniformly inhibit zinc absorption; effects depend on dose and food matrix."}
+{"id": "W04-CM-0623", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Phytate reduction can involve leaching and microbial enzymes, not only activation of endogenous phytase."}
+{"id": "W04-CM-0624", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The benefit is a reduction in duration or subsequent risk, not guaranteed prevention for a fixed interval. Lower subsequent risk is not guaranteed prevention; exact benefit magnitude varies."}
+{"id": "W04-CM-0493", "skip": "Safety scope."}
+{"id": "W04-CM-0494", "skip": "Safety scope."}
+{"id": "W04-CM-0495", "skip": "Safety scope."}
+{"id": "W04-CM-0496", "skip": "Safety scope."}
