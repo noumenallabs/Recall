@@ -1,0 +1,58 @@
+{"id": "W03-PS-0511", "answer": 0, "well_formed": true, "issues": "rTMS has fewer memory effects than ECT; saying it causes no memory impairment is too absolute.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0512", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0993", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0994", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0995", "answer": 1, "well_formed": true, "issues": "Effects on plasticity and recovery are presented as uniform, without qualification for the evidence or clinical context.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0996", "skip": "Unclear comparison and evidence hierarchy; offline judgment uncertain."}
+{"id": "W03-PS-0421", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0422", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0423", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0424", "skip": "No option explains how dosing changes receptor effects; the prescribing premise is unsupported."}
+{"id": "W03-PS-0897", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0898", "answer": 3, "well_formed": true, "issues": "'Never' is too absolute; the rationale should explain why this patient is not a candidate for DBS.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0899", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0900", "answer": 3, "well_formed": true, "issues": "The 67% figure is an estimated cumulative remission rate, not the raw observed fraction of all enrolled patients.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0181", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0182", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0183", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0184", "answer": 3, "well_formed": true, "issues": "The trial investigated adult symptom improvement; the proposed nucleus accumbens mechanism is not established clinically.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0065", "answer": 0, "well_formed": true, "issues": "The amiodarone distractor should not generalize a single mechanism to every class III drug.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0066", "answer": 1, "well_formed": false, "issues": "QRS prolongation predicts both, but threshold differs for seizures versus ventricular dysrhythmias.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0067", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0068", "answer": 3, "well_formed": true, "issues": "The GABA-A distractor overgeneralizes a proposed overdose mechanism across TCAs.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0401", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0402", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0403", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0404", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0165", "answer": 0, "well_formed": true, "issues": "Fluctuating attention is characteristic, but hourly fluctuation alone does not define delirium.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0166", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0167", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0168", "answer": 3, "well_formed": false, "issues": "Risk factor management can reduce further vascular injury, but cannot guarantee halting decline. Risk-factor and secondary stroke management can reduce recurrence, not ensure further cognitive deteri", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0945", "answer": 3, "well_formed": true, "issues": "MMA and homocysteine support the diagnosis in context; elevations are not individually specific or independently confirmatory.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0946", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0947", "skip": "Exact oxidation-state detail in the rationale needs verification."}
+{"id": "W03-PS-0948", "skip": "Precise neurologic B12 loading regimen needs guideline verification."}
+{"id": "W03-PS-0533", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0534", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0535", "answer": 1, "well_formed": true, "issues": "Taking with food is correct; the rationale overstates an established reduction in nausea and diarrhea.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0536", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0053", "skip": "The framing suggests delaying urgent glucose; none of the options addresses safe concurrent treatment."}
+{"id": "W03-PS-0054", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0055", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0056", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0829", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0830", "answer": 0, "well_formed": true, "issues": "Broca aphasia often preserves basic comprehension but can impair understanding of complex syntax.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0831", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0832", "answer": 0, "well_formed": true, "issues": "Rapid recovery is not exclusive to TIA; resolution time alone cannot distinguish infarction.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0773", "answer": 1, "well_formed": false, "issues": "Stem asks for a confirmatory laboratory triad; the option contains only two supportive laboratory findings. The key gives two laboratory findings, not a triad; these support but do not alone confirm ", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0774", "answer": 3, "well_formed": true, "issues": "Caution with dopamine blockade is appropriate, but the claim of sometimes irreversible drug-induced EPS is overbroad.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0775", "answer": 1, "well_formed": false, "issues": "Trientine chelates copper; zinc is not a chelator and should not be bundled in the answer. Trientine chelates copper; zinc reduces intestinal copper absorption and should not be combined as another c", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0776", "answer": 2, "well_formed": true, "issues": "Specify preservation of the lateral substantia nigra pars reticulata, not the entire substantia nigra.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0537", "answer": 1, "well_formed": false, "issues": "Alpha-1 preference is strongest for zolpidem/zaleplon; not all Z-drugs have the same subtype selectivity. Subunit preference varies; eszopiclone is less alpha-1 selective than zolpidem, so the class-", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0538", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0539", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0540", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0529", "answer": 2, "well_formed": true, "issues": "Avoid grapefruit, but distinguish that warning from formal contraindications for potent CYP3A4 inhibitors.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W03-PS-0530", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W03-PS-0531", "answer": 3, "well_formed": true, "issues": "Lurasidone generally has less weight gain than alternatives; weight neutrality is not guaranteed.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W03-PS-0532", "answer": 2, "well_formed": true, "issues": "High 5-HT7 affinity is correct; the absolute highest-affinity rank across atypicals is unsupported.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
