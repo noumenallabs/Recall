@@ -1,0 +1,500 @@
+{"id":"W01-PY-084","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0501","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The exact anterior-surface power differs from the net power of the whole cornea."}
+{"id":"W05-PY-0502","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Small corneal topography changes can occur; accommodation is driven chiefly by the lens."}
+{"id":"W05-PY-0503","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0504","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0505","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0521","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0522","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0523","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The classic localization is a proposed explanation, not an established lesion in all cases."}
+{"id":"W05-PY-0524","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0525","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A dilute-drop response supports, but does not uniquely establish, postganglionic denervation. Dilute pilocarpine supersensitivity is not specific for postganglionic disease."}
+{"id":"W5B422","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Lens flattening for distance primarily follows relaxation of parasympathetic ciliary contraction."}
+{"id":"RE03-Q3","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Typical delta-ratio ranges are heuristics, not categorical diagnoses."}
+{"id":"W01-PY-025","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-026","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-140","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-201","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-202","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-203","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-371","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-718","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-719","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-720","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-721","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-722","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-723","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-732","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A smaller pH fall means a smaller rise, not a smaller fall, in free hydrogen-ion activity."}
+{"id":"W01-PY-737","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0771","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The equation establishes expected compensation for the paired values, but does not resolve the inconsistent pH or prove a pure disorder."}
+{"id":"W05-PY-0772","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Complete the diagnosis in the keyed option. The low PCO2 relative to expected compensation, not normal pH alone, identifies the added respiratory process."}
+{"id":"W05-PY-0773","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Compensation suggests chronicity, not an exact duration; the option is truncated. Normal-range pH does not exclude a coexisting metabolic alkalosis in hypercapnia."}
+{"id":"W05-PY-0774","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"A distractor is truncated, and the speed of correction is not universal."}
+{"id":"W05-PY-0775","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"An ABG establishes the second respiratory process, not a particular cause such as fatigue. The measured respiratory component does not establish muscle fatigue specifically."}
+{"id":"W05-PY-0776","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Several options are truncated. Use the lab's reference interval to classify the corrected gap."}
+{"id":"W05-PY-0777","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A distractor is truncated; the ratio supports but does not uniquely establish the added process. The heuristic suggests an added process; it cannot prove etiology or exclude differing baselines."}
+{"id":"W05-PY-0778","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Several options are truncated; the keyed option bundles gastrointestinal and varied renal mechanisms. Not all renal tubular acidosis is bicarbonate wasting; a toxic-alcohol osmolar gap can disappear."}
+{"id":"W05-PY-0779","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The urine gap is a surrogate supporting, rather than proving, the cause in context. A negative urine anion gap is an indirect estimate that supports, rather than confirms, the cause."}
+{"id":"W05-PY-0780","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The keyed option is truncated; osmolar-gap thresholds are not diagnostic in isolation. Initial alcohol dehydrogenation is followed by further metabolism; it does not directly form the final acids."}
+{"id":"W5B223","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The stated pH does not agree with the paired gas values. The measured PCO2 matches the formula, but the pH inconsistency precludes labeling the data a pure disorder."}
+{"id":"W5B224","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B225","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The numerical correction follows from the stated reference; lab-specific gap thresholds vary."}
+{"id":"W5B226","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A negative urine anion gap suggests substantial ammonium excretion but is not proof."}
+{"id":"W5B227","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Chronic hypercapnia usually retains a pH change, but complete normalization is not categorically impossible."}
+{"id":"W5B228","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B244","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Not all diarrheal chemistry follows one pattern; the specified bicarbonate-rich losses explain the usual contrast."}
+{"id":"W5B245","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Proximal hydrogen secretion reclaims bicarbonate; distal secretion and hypokalemia help explain urine acidification. Avoid saying reabsorption is complete."}
+{"id":"W01-PY-713","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0741","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The keyed option is incomplete; the fixed shift and hormone sequence are oversimplified. The early fluid shift is real, but a stereotyped hormone and diuresis sequence is not established."}
+{"id":"W05-PY-0742","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0743","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the keyed option."}
+{"id":"W05-PY-0744","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Skeletal unloading drives remodeling through cellular mechanosensing; a specifically piezoelectric mechanism is not established here."}
+{"id":"W05-PY-0745","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B482","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Headward redistribution contributes, but a fixed volume and obligatory fluid excretion from this pathway are overstated."}
+{"id":"W5B483","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Specify a classical sequence rather than a reliable warning before loss of consciousness. No fixed visual warning window or universal sequence precedes acceleration-induced loss of consciousness."}
+{"id":"W05-PY-0746","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0747","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0748","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Age-related change in filtration varies; neither an individual slope nor nephrosclerosis can be presumed."}
+{"id":"W05-PY-0749","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Distinguish output at a given workload from maximal cardiac output. Maintained ejection fraction and greater preload reliance are not uniform across healthy individuals or workloads."}
+{"id":"W05-PY-0750","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The option combines different endocrine axes, and the decline is not clinically universal."}
+{"id":"W5B500","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Do not promise preserved resting output or hematocrit, or use a rough maximal-rate formula as an individual prediction."}
+{"id":"W01-PY-012","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-432","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-704","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0836","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The requested gradient follows; the value alone does not prove pure hypoventilation. The calculation is correct but a near-normal gradient does not prove that hypoventilation is the only process."}
+{"id":"W05-PY-0837","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Normal physiological shunt does not necessarily produce a severely widened gradient."}
+{"id":"W05-PY-0838","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"A nonrebreather mask does not assure an exact 100% inspired oxygen fraction. The response is consistent with shunt physiology; use controlled inspired oxygen if asserting exact delivery."}
+{"id":"W05-PY-0839","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0840","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the keyed option with capillary oxygen equilibration. Transit times are illustrative, not fixed across individuals or workloads."}
+{"id":"W5B161","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A fixed upper limit for the normal gradient ignores age and test conditions."}
+{"id":"W5F323","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Calculated gradient supports predominant hypoventilation but does not establish etiologic exclusivity."}
+{"id":"PY06-Q2","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Substituting arterial PCO2 is the Enghoff modification of the original equation."}
+{"id":"W01-PY-007","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-124","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-147","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-218","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-424","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-425","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-553","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0156","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0157","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The calculated Enghoff fraction reflects overall gas exchange inefficiency, not solely unperfused alveoli."}
+{"id":"W05-PY-0158","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0159","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0160","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The method includes a balanced portion of the nitrogen transition phase, not just the initial nitrogen-free volume."}
+{"id":"W5B159","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B160","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Use the Enghoff modification when arterial PCO2 replaces mean alveolar PCO2."}
+{"id":"W01-PY-200","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-229","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-580","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-581","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-755","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-756","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0361","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Adipose mass is a major determinant, not a fixed proportionality under all conditions."}
+{"id":"W05-PY-0362","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0363","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The hormone pattern is typical but cannot establish a specific hypothalamic signaling defect in this patient."}
+{"id":"W05-PY-0364","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0365","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0766","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0767","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Common obesity may show reduced leptin responsiveness; a single causal molecular pathway is not established."}
+{"id":"W05-PY-0768","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Specify fundic endocrine X/A-like cells, not acid-secreting parietal cells."}
+{"id":"W05-PY-0769","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Classic lesion model; tumor-associated obesity is not uniquely localizing to one nucleus."}
+{"id":"W05-PY-0770","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Resistin associations in human obesity are variable and not a universal converse to adiponectin change."}
+{"id":"W5B289","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The keyed rationale explains the hypothalamic action; adding the fundic source would address both parts."}
+{"id":"W5B339","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"State the typical association rather than exact proportionality of leptin and fat mass."}
+{"id":"W05-PY-0526","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0527","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Extracellular-matrix remodeling is the key sustained outflow mechanism."}
+{"id":"W05-PY-0528","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The capillary-pressure distractor is truncated. Pressure alone does not diagnose glaucoma, and statistical reference values are not diagnostic thresholds."}
+{"id":"W05-PY-0529","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0530","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0106","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0107","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Aortic valve closure and arterial wave dynamics produce the notch; attributing it to recoil against the closing valve is imprecise."}
+{"id":"W05-PY-0108","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Stroke volume divided by compliance is a simplified approximation that omits wave reflection."}
+{"id":"W05-PY-0109","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"This is a simplified pairing; compliance and heart rate also influence these pressures."}
+{"id":"W05-PY-0110","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Korotkoff sound generation is not described fully by a binary laminar versus turbulent distinction. The first and third explanations overattribute Korotkoff sounds to turbulence alone."}
+{"id":"W5A221","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The aortic wall exchanges nutrients and gases with its vasa vasorum; bulk systemic exchange is not the aorta's primary function."}
+{"id":"W5B105","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B120","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B143","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Aortic regurgitation can eliminate both truly isovolumetric phases; the distractor fails on its normal end-diastolic volume claim."}
+{"id":"W01-PY-057","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-162","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-281","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-283","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-284","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-285","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-287","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-300","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-506","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-520","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-521","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-522","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-523","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-924","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-927","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-928","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-932","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-980","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-981","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-982","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-983","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-984","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-985","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-987","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-990","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0531","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0532","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0533","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0534","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0535","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Reflex latency varies, and the supporting distractor explanations overstate injury sequencing and universal muscle synergy."}
+{"id":"W05-PY-0546","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0547","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0548","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Assume measured loss is not profound enough for an unmasked false-negative Rinne."}
+{"id":"W05-PY-0549","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0550","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B426","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B430","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Above the cochlear nuclei, bilateral projections help preserve hearing, but no categorical list of exclusive causes or outcomes is warranted."}
+{"id":"PY03-Q2","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-131","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-321","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-830","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-832","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-835","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-837","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0051","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0052","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0053","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0054","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the keyed option by naming chromaffin cells. The secretion ratio is approximate and is not an invariant fraction directly converted by one enzyme."}
+{"id":"W05-PY-0055","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0991","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0992","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Absent rate compensation supports a neurogenic cause but is not diagnostic without excluding confounders."}
+{"id":"W05-PY-0993","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The anatomical levels matter because extensive splanchnic vasoconstriction lies below a high lesion and escapes descending restraint."}
+{"id":"W05-PY-0994","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The active metabolite directly stimulates the receptor; the parent drug is a prodrug."}
+{"id":"W05-PY-0995","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B461","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The postganglionic nerve releases the transmitter; the target gland receives it. The established human eccrine pathway fits; do not generalize it to human skeletal muscle vascular beds."}
+{"id":"W5B464","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The directions reflect usual resting autonomic tone; the absolute heart rate depends on the person."}
+{"id":"W5B494","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-090","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-327","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-328","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-619","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-620","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0411","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0412","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0413","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Caudate and other motor-circuit lesions can also produce acute unilateral hyperkinesia."}
+{"id":"W05-PY-0414","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Renshaw inhibition is not the cause; the statement of definite cellular sparing is not established here."}
+{"id":"W05-PY-0415","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0961","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Basal ganglia also influence movement via brainstem outputs, not only thalamocortical relays."}
+{"id":"W05-PY-0962","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0963","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Substantia nigra neuron loss and striatal dopamine loss are distinct measurements with no fixed common onset threshold."}
+{"id":"W05-PY-0964","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Deep stimulation modulates a network; it cannot be reduced to simple silencing, and GPi is not excitatory."}
+{"id":"W05-PY-0965","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The symptoms may precede motor signs, but their order, timing and pathology vary. The signs are useful associations, but a single stereotyped pathological sequence is not universal."}
+{"id":"W05-PY-0966","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0967","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Classical localization; other motor network lesions can cause this syndrome. Caudate and other motor-circuit lesions can also produce acute unilateral hyperkinesia."}
+{"id":"W05-PY-0968","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0969","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Specify reduced monoamine vesicular loading rather than physical vesicle loss; one distractor is truncated."}
+{"id":"W05-PY-0970","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Late akinetic-rigid progression is not synonymous with the classic juvenile Westphal variant."}
+{"id":"W5A214","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The standard circuit emphasizes cortical input to striatum and STN but should not categorically deny cortical projections to GPe."}
+{"id":"W5B409","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The thalamocortical route is not the exclusive means by which basal ganglia influence movement."}
+{"id":"W01-PY-034","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-035","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-232","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-233","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-234","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-386","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-626","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-844","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-846","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-847","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-848","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-956","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0281","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Distinguish high overall recovery from the regional active transporter; passive absorption also contributes."}
+{"id":"W05-PY-0282","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The extent of resection that overwhelms synthesis varies."}
+{"id":"W05-PY-0283","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0284","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Spell out the incomplete distractors and full acid names in the best option."}
+{"id":"W05-PY-0285","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Net electrolyte and water removal explains concentration; bicarbonate handling also reflects acid secretion."}
+{"id":"W05-PY-0911","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0912","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"High overall bile salt recovery should not be attributed entirely to terminal ileal active uptake."}
+{"id":"W05-PY-0913","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The keyed option is truncated; distinguish calcium bilirubinate from the circulating bilirubin precursor. Conjugated bilirubin is hydrolyzed before calcium associates with unconjugated bilirubin."}
+{"id":"W05-PY-0914","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Fasting sphincter tone limits flow into the duodenum but does not mean the sphincter remains completely closed throughout."}
+{"id":"W05-PY-0915","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pregnancy-associated hypomotility and estrogen-related cholesterol secretion should not be conflated with estrogen-only therapy."}
+{"id":"W5B269","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Terminal ileal loss removes the main active uptake mechanism without proving a fixed fraction lost. The bile salt pool can decline without abolishing all intestinal recovery."}
+{"id":"W5B270","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Avoid implying a tenfold concentration or identical measured osmolality in every sample."}
+{"id":"W5B274","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Enterocyte triacylglycerol routing is typical rather than an absolute chain-length boundary."}
+{"id":"W05-PY-0576","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0577","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Cortical suppression fits, but literal shrinkage of ocular dominance columns cannot be inferred from this vignette."}
+{"id":"W05-PY-0578","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0579","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0580","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The relative position tolerance applies within the receptive field."}
+{"id":"W01-PY-252","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-607","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-608","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-609","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-610","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-611","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-612","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0451","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Include the third ventricular choroid plexus and complete the truncated distractor. Arachnoid villi are a classical outflow route; their predominance relative to other routes should not be asserted."}
+{"id":"W05-PY-0452","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The rationale identifies altered epithelial secretion, not direct inhibition of an individual transporter."}
+{"id":"W05-PY-0453","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0454","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the first two distractors."}
+{"id":"W05-PY-0455","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"One distractor is truncated; villous scarring is the classical model, not the sole route."}
+{"id":"W05-PY-0456","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0457","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0458","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0459","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Human beta cells rely chiefly on other glucose transporters; the GLUT2 generalization fits the classic rodent model."}
+{"id":"W05-PY-0460","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Osmotic extraction depends on relative local exclusion; partial barrier dysfunction does not preclude benefit and does not invariably cause rebound."}
+{"id":"W5B435","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B436","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"CSF clearance uses several routes in addition to arachnoid granulations."}
+{"id":"W01-PY-316","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-317","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-318","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0626","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0627","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Group O recipients may also have clinically important IgG anti-A; the complement mechanism remains appropriate."}
+{"id":"W05-PY-0628","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Clearance is a standard explanation; the exact immunomodulatory mechanism is not exhausted by clearance alone."}
+{"id":"W05-PY-0629","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Distinguish the H carbohydrate antigen from the fucosyltransferase synthesizing it. Incompatible group O cells can cause severe or fatal hemolysis, but a fatal reaction is not certain."}
+{"id":"W05-PY-0630","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"AB plasma is universal with respect to ABO; plasma can still contain other clinically important antibodies."}
+{"id":"W05-PY-0691","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0692","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0693","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the oxygen-unloading terms in the first and third options. The time to regenerate 2,3-BPG varies and should not be used to infer a single clinical outcome."}
+{"id":"W05-PY-0694","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"One distractor is truncated; distinguish potassium accumulation in storage fluid from recipient hyperkalemia."}
+{"id":"W05-PY-0695","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"PY05-Q1","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-153","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-154","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-680","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-681","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-682","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-711","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0101","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0102","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the Reynolds-number terms in the two truncated choices."}
+{"id":"W05-PY-0103","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0104","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0105","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Use steep nonlinear rise rather than asserting a universal exponential relationship. This applies with comparable flow conditions and geometry; whole blood is not universally Poiseuille-like."}
+{"id":"W05-PY-0686","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The relationship is nonlinear and depends on shear and vessel size; an exact exponential law is not implied. No fixed hematocrit threshold or universal exponential dependence is established."}
+{"id":"W05-PY-0687","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The apparent viscosity decline applies over a diameter range, not down to arbitrarily small vessels."}
+{"id":"W05-PY-0688","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The given hematocrit is not a universal oxygen-delivery threshold. The net oxygen-delivery effect depends on how much flow falls relative to the gain in oxygen content."}
+{"id":"W05-PY-0689","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0690","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B114","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B115","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B116","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The relation explains flow disturbance, but a fixed pipe-transition Reynolds number does not apply to every cardiac flow."}
+{"id":"W5B117","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The direction assumes other parallel beds and their conductances are unchanged."}
+{"id":"W5B118","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-029","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-1011","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-1012","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-1013","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-1014","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-206","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-600","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-730","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-731","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0041","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0042","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0043","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Sweat is hypotonic, not pure water; state the net free-water deficit as an approximation. Diarrheal losses are not uniformly isotonic; classify the stated idealized water-loss process separately."}
+{"id":"W05-PY-0044","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0045","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B005","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Interpret this as the standard isotonic closed-compartment model."}
+{"id":"W5B006","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B007","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B009","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The isotope volume, concentration and excretion data do not bear on the requested tracer pair."}
+{"id":"W5B010","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B011","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-417","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-544","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-545","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-546","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-547","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-570","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-797","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0941","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0942","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Intermittent PTH produces net formation; it can also increase resorption after an initial anabolic window."}
+{"id":"W05-PY-0943","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Prefer suppresses bone resorption over implies that all resorption ceases."}
+{"id":"W05-PY-0944","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0945","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Distinguish early increased resorption from sustained suppression of bone formation."}
+{"id":"W05-PY-0996","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The first and second choices are truncated."}
+{"id":"W05-PY-0997","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A right-sided lesion shifts the midbrain toward the left, pressing the opposite peduncle into the tentorial edge."}
+{"id":"W05-PY-0998","skip":"Exact high-stakes clinical protocol requires specialist verification."}
+{"id":"W05-PY-0999","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-1000","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0956","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The lateral medullary syndrome also commonly results from vertebral artery disease."}
+{"id":"W05-PY-0957","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0958","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0959","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0960","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"This classic localization pattern has exceptions, including trochlear crossing and the spinal origin of accessory fibers."}
+{"id":"W01-PY-024","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-078","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-116","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-117","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-373","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-404","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The direction supports active placental transport; a passive gradient assessment ideally considers electrochemical potential."}
+{"id":"W01-PY-414","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-415","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-416","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-418","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-568","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-572","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-653","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-751","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-752","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-873","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0326","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Alkalemia leads to greater proton dissociation from albumin, freeing negatively charged binding sites."}
+{"id":"W05-PY-0327","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0328","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The distractor treats primary hyperparathyroidism as necessarily caused by an adenoma; reduced renal activation and phosphate retention fit the question."}
+{"id":"W05-PY-0329","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Severe deficiency impairs secretion and increases target resistance; it does not block resistance."}
+{"id":"W05-PY-0330","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Say intermittent exposure favors formation over resorption, rather than comparing cell survival to a ligand. Intermittent therapy can also increase later resorption, despite net formation."}
+{"id":"W05-PY-0331","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The keyed sequence does not explicitly identify its regulated renal step as requested."}
+{"id":"W05-PY-0332","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The listed mechanism addresses calcium but not phosphate uptake. The rationale correctly adds the phosphate carrier missing from the choice."}
+{"id":"W05-PY-0333","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0334","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"C-cell identity and osteoclast effect are right, but the asserted mammalian neural-crest lineage is outdated."}
+{"id":"W05-PY-0335","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A distractor is truncated. Calcidiol is the usual marker but is not unregulated or a direct measurement of total body stores."}
+{"id":"W05-PY-0896","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0897","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Multiple signaling routes participate; avoid implying that one pathway alone mediates both cotransporter responses."}
+{"id":"W05-PY-0898","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Ask for the classical type; the phenotype can arise from more than one genetic defect. This describes the common CaSR-related type."}
+{"id":"W05-PY-0899","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The calcitonin distractor is truncated."}
+{"id":"W05-PY-0900","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Rapid binding explains the acute symptoms without assuming PTH secretion is necessarily unaffected."}
+{"id":"W5B036","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B237","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Very low passive permeability should not be generalized to all thin descending segments and solutes."}
+{"id":"W5B238","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B278","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B324","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The gut effect is indirect via increased renal calcitriol production."}
+{"id":"W5B325","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B329","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B331","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The rationale addresses the physiological points without relying on the lineage claim in the option."}
+{"id":"W5B332","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B349","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CV05-INI1","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The stem already provides the matching pairs in order."}
+{"id":"W05-PY-0086","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0087","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0088","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0089","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0090","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B102","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B132","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0081","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"HCN carries a mixed cation current with net inward flow, not a sodium-only current. HCN permits both sodium and potassium to move; the resulting current is net inward at pacemaker voltages."}
+{"id":"W05-PY-0082","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0083","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0084","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0085","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The AV node conducts slowly; rapid conduction applies to the downstream His-Purkinje system."}
+{"id":"W5B101","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The funny current is not sodium-only; sodium and potassium conductance together produce its net inward current."}
+{"id":"W5B103","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B130","skip":"No option is necessarily true without simultaneous lead projections."}
+{"id":"CV18-INI1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0091","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0092","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The rapid early filling association is right; S3 is not established as a turbulent-flow sound."}
+{"id":"W05-PY-0093","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0094","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0095","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B104","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B106","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B107","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The option also includes right atrial relaxation, a contributor to the x descent."}
+{"id":"W5B110","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B111","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CV16-INI1","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Parallel shift assumes resistance to venous return is unchanged."}
+{"id":"W01-PY-699","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-712","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0121","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Systemic filling pressure is the systemic zero-flow equilibrium, distinct from simply equilibrating every vascular compartment."}
+{"id":"W05-PY-0122","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0123","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Negative right atrial pressure relative to atmosphere does not itself mean the intrathoracic reference pressure changed."}
+{"id":"W05-PY-0124","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The combined curve change assumes the classic acute shunt model, before longer-term adaptation."}
+{"id":"W05-PY-0125","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0811","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0812","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The sizable step-up localizes the inflow level; it does not uniquely identify defect anatomy."}
+{"id":"W05-PY-0813","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Complete the keyed description of the shunt reversal. Progressive pulmonary vascular disease and right-to-left or bidirectional shunting are defining; do not require a hard PVR-greater-than-SVR rule."}
+{"id":"W05-PY-0814","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Pulmonary arterial blood is ordinarily the representative sample; absolute complete mixing is an approximation."}
+{"id":"W05-PY-0815","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The last answer choice is truncated; increased output can compensate but does not assure normal oxygen delivery."}
+{"id":"W5B113","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Parallel translation assumes unchanged resistance to venous return."}
+{"id":"W5B119","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B144","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Acute changes fit the classic sign, but the new output need not be normal."}
+{"id":"W5B147","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The magnitude of pressure change depends on posture, valve competence, and activity."}
+{"id":"CV10-INI1","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"PY03-Q1","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"PY03-Q3","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0111","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0112","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0113","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0114","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0115","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Baroreceptor resetting matters, but the time course is not fixed and baroreflexes can contribute to longer-term regulation."}
+{"id":"W05-PY-0486","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the dorsal motor nucleus distractor."}
+{"id":"W05-PY-0487","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0488","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"An irregular respiratory pattern is the third element; this stem gives two pressure findings instead."}
+{"id":"W05-PY-0489","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0490","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the dorsal motor nucleus distractor."}
+{"id":"W05-PY-0801","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0802","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0803","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The vagal mechanism is plausible; termination is not confined to one phase or guaranteed."}
+{"id":"W05-PY-0804","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The R-R ratio is correct, but a single normal cutoff ignores age and test conditions."}
+{"id":"W05-PY-0805","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B122","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B123","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B127","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B128","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B129","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Phase II includes an early pressure fall and later sympathetic recovery. Late phase II pressure can recover or rise; loss of the overshoot is not specific to neuropathy."}
+{"id":"W01-PY-322","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-831","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0341","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0342","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0343","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Match the specimen to the test; this option is plasma only, and initial metanephrines are COMT products. The rationale correctly identifies catecholamine O-methylation, not MAO, as the direct step."}
+{"id":"W05-PY-0344","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The key does not fully state changes in all requested variables; responses are dose-dependent. The classical response depends on dose and intact baroreflexes."}
+{"id":"W05-PY-0345","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Hepatic glycogenolysis can also involve alpha-adrenergic signaling."}
+{"id":"W05-PY-0946","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0947","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0948","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Sensitivity depends on test, collection conditions and population."}
+{"id":"W05-PY-0949","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0950","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The correct option is truncated, and perioperative fluid decisions are individualized. Orthostasis is multifactorial and volume management is individualized."}
+{"id":"W5B316","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B466","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The arterial depressor effect is unmasked; other adrenergic actions remain possible."}
+{"id":"W01-PY-253","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-407","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-532","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-642","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-786","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-796","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B016","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B017","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0476","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0477","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0478","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the depolarization-dependent relief of magnesium block; the glycine site can also use D-serine."}
+{"id":"W05-PY-0479","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"GABA-A is an anion channel; mature neurons can show shunting without net chloride influx or hyperpolarization."}
+{"id":"W05-PY-0480","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-168","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-500","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-501","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-502","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-508","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-618","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-918","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-925","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-933","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0416","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Unipolar brush cells are also excitatory; granule neurons are not the sole excitatory cortical neurons."}
+{"id":"W05-PY-0417","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0418","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0419","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Some Purkinje axons project outside the cerebellum to vestibular nuclei."}
+{"id":"W05-PY-0420","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Complete the dentate-to-lateral-hemisphere pair in the keyed option."}
+{"id":"W01-PY-165","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-419","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-420","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-767","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-769","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-770","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-771","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0356","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The rationale restores the spinal relay; adding the final sympathetic projection and light-phase effect would make it complete."}
+{"id":"W05-PY-0357","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Serotonin is the relevant neurotransmitter precursor but is not the final immediate substrate."}
+{"id":"W05-PY-0358","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Intrinsic period is approximately 24 hours; 24.2 hours is not a fixed value across mammals or people."}
+{"id":"W05-PY-0359","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0360","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The receptors both participate in circadian regulation; the simplified division of effects is not exclusive."}
+{"id":"W05-PY-0796","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The keyed and final distractor phrases are truncated. Intrinsic periods vary; the stated value is an approximate population example."}
+{"id":"W05-PY-0797","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Melanopsin can mediate entrainment without rods and cones, although their input normally contributes."}
+{"id":"W05-PY-0798","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0799","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0800","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The nadir follows biological phase and sleep schedule rather than a universal clock time."}
+{"id":"W5B050","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B333","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Light activates retinal input to the SCN, which inhibits downstream pineal sympathetic drive; the rationale also omits the precursor pathway."}
+{"id":"W01-PY-071","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-072","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-PY-685","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0181","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Bicarbonate is the largest pool; the conventional exchange fractions do not describe total mixed-venous carbon dioxide."}
+{"id":"W05-PY-0182","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0183","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0184","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W05-PY-0185","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B174","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The explanation establishes the dominant form, not the claimed percentages of total mixed-venous carbon dioxide."}
+{"id":"W5B175","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}

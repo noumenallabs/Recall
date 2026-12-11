@@ -1,0 +1,112 @@
+{"id": "W02-PH-424", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-425", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-433", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-896", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0436", "answer": 3, "well_formed": false, "issues": "The key should distinguish neural tube defects from neurodevelopmental harm; the absolute comparison is poorly specified. Avoid describing valproate as universally most effective or alternative thera", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0437", "answer": 0, "well_formed": true, "issues": "Valproate inhibits lamotrigine metabolism, but titration depends on indication and regimen; universal 'halved titration' is imprecise.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0438", "answer": 1, "well_formed": true, "issues": "A shared target is right, but the two drugs do not share one universally predominant adverse effect.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0439", "answer": 2, "well_formed": true, "issues": "Carnitine can help, but the pathway and clearance are not guaranteed; do not imply all hyperammonemia is corrected.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0440", "answer": 3, "well_formed": true, "issues": "The rationale conflates elevated hepatotoxicity risk in infants with contraindications specific to suspected mitochondrial disease.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D257", "answer": 0, "well_formed": false, "issues": "Preferred alternatives are not risk-free and must be individualized; avoid the unqualified phrase pregnancy-safe. Teratogenic mechanisms are multifactorial; alternatives carry risks and switching is ", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5I137", "answer": 3, "well_formed": true, "issues": "Polytherapy is not categorically avoidable; risk depends on the regimen.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W02-PH-130", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-162", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-337", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-899", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0721", "skip": "Withheld for biology safety review."}
+{"id": "W05-PH-0722", "answer": 1, "well_formed": false, "issues": "Histamine-mediated reaction fits, but stop the symptomatic infusion and reassess before considering a slower restart. Fixed restart-duration rule is not universal; anaphylaxis may lack wheeze or hypo", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0723", "answer": 2, "well_formed": true, "issues": "Systemic oral absorption can increase with severe colitis or renal dysfunction.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0724", "answer": 3, "well_formed": true, "issues": "Qualify observed creatinine-defined AKI associations rather than asserting uniform causal nephrotoxicity.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0725", "skip": "Precise current treatment-monitoring threshold needs guideline verification."}
+{"id": "W5D313", "answer": 3, "well_formed": false, "issues": "The best mechanism is present, but immediate infusion interruption and reassessment should precede a slower restart. Pause and reassess for anaphylaxis before restart; fixed duration and routine anti", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D314", "answer": 0, "well_formed": true, "issues": "Absorption is usually poor, not invariably absent, especially with severe intestinal inflammation.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D348", "skip": "Comparative critical-care safety claim requires evidence verification."}
+{"id": "W02-PH-074", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-114", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-577", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0696", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0697", "answer": 0, "well_formed": true, "issues": "Octreotide is a first-line vasoactive adjunct in some settings, not sufficient first-line treatment by itself.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0698", "answer": 2, "well_formed": true, "issues": "Tolvaptan does not necessarily worsen complete central DI, where endogenous vasopressin signaling is already low.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0699", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0700", "answer": 3, "well_formed": false, "issues": "Pegvisomant prevents GH receptor activation; blocking receptor dimerization is an oversimplified mechanism. The rationale correctly describes blockade of signaling; the literal answer incorrectly ide", "key_correct": false, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D211", "answer": 3, "well_formed": true, "issues": "Overcorrection increases ODS risk; absolute thresholds and risk vary by guideline and patient.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D479", "answer": 2, "well_formed": true, "issues": "Distinguish endothelial vWF release from the rise in circulating factor VIII; do not attribute both uncritically to the same storage granules.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "PH07-Q1", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "PH07-Q2", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-060", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-270", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-479", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-868", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-985", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0136", "answer": 3, "well_formed": false, "issues": "Phentolamine is a nonselective alpha-adrenergic antagonist, not a selective alpha-1 blocker.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0137", "answer": 0, "well_formed": false, "issues": "Norepinephrine is first-line, but heart-rate response in septic shock is variable. The septic shock heart-rate response is context dependent, and phenylephrine is not a routine second-line pressor.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0138", "skip": "Exact emergency dosing needs guideline verification."}
+{"id": "W05-PH-0139", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0140", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0141", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0142", "answer": 1, "well_formed": false, "issues": "Classic receptor effects overlap; fixed infusion-rate brackets do not guarantee a receptor-specific response. Present dose effects as overlapping tendencies, not definitive dose thresholds.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0143", "answer": 2, "well_formed": true, "issues": "D1-mediated renal vasodilation/natriuresis does not guarantee maintained renal perfusion during treatment.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0144", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0145", "skip": "No option separates stress-test reversal from management of adverse effects during inotropic support."}
+{"id": "W5D062", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D065", "answer": 0, "well_formed": true, "issues": "Alpha effects tend to predominate at high doses but there is no universal sharp dose cutoff.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D066", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D093", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D095", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-214", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-398", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D243", "answer": 3, "well_formed": false, "issues": "Need a relative-risk comparison, not categorical avoidance of PML risk. Gut-selective targeting can reduce PML risk relative to natalizumab; it does not establish zero risk.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W02-PH-193", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D445", "answer": 1, "well_formed": true, "issues": "BCL-2 antagonism releases proapoptotic signals; avoid the broad BAX/BAK displacement claim and presenting tumor lysis as inevitable.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0011", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0012", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0013", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0014", "answer": 1, "well_formed": false, "issues": "Third-spacing increases Vd; the specific loading dose also depends on individualized clinical factors. Gentamicin poorly partitions into fat; 'cannot' overstates limited distribution.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0015", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D003", "answer": 3, "well_formed": true, "issues": "Distractor A gives an arbitrary multiplication by three without a corresponding quantity or unit.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5D032", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D033", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-227", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-563", "answer": 1, "well_formed": true, "issues": "Warfarin impairs vitamin K-dependent gamma-carboxylation of newly made proteins, not protein synthesis itself.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W02-PH-735", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-966", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0311", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0312", "answer": 3, "well_formed": true, "issues": "PCC provides rapid, not literally instantaneous, INR correction.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0313", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0314", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0315", "answer": 2, "well_formed": false, "issues": "Separate evidence in mechanical valves from rheumatic mitral stenosis with AF; the trial claims do not apply equally to both. RE-ALIGN and INVICTUS studied different groups and agents; excess valve t", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5C232", "answer": 3, "well_formed": true, "issues": "Afibrinogenemia can also predispose to thrombosis; it is not the mechanism described in this vignette.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5D188", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G434", "answer": 1, "well_formed": true, "issues": "Factor X does not share prothrombin's 60\u201372-hour half-life; the relative early protein C decline is the point.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "PH11-Q1", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-681", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-682", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0391", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0392", "answer": 3, "well_formed": false, "issues": "'Safe in moderate CKD' is not a dosing instruction; separate renal dosing from cardiovascular risk. Distinguish the CKD dosing range from blanket safety or a hard lower limit on use.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0393", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0394", "answer": 2, "well_formed": true, "issues": "Clinical suitability is context dependent; do not characterize every listed factor as an absolute contraindication.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0395", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A477", "answer": 2, "well_formed": true, "issues": "Oxypurinol tightly binds reduced xanthine oxidase; 'suicide inhibitor' should be explained rather than implying permanent inhibition.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D122", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D123", "answer": 1, "well_formed": true, "issues": "Xanthine oxidase is one route of thiopurine inactivation, not a universal requisite for all 6-MP inactivation.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D124", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G332", "answer": 3, "well_formed": true, "issues": "The allele association is right; treatment choice after a positive test must consider alternatives and cardiovascular risk.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D098", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D099", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "PH13-Q3", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-877", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W02-PH-924", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0421", "answer": 0, "well_formed": true, "issues": "Separate withdrawal/proconvulsant seizure risk from the pre-existing direct cardiac sodium-channel effect of the TCA.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W05-PH-0422", "answer": 1, "well_formed": false, "issues": "Z-drugs differ in subunit preference; pharmacologic antagonism does not establish clinical safety of reversal in all overdoses. Z-drug subtype selectivity is not uniform, and antagonism by flumazenil", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0423", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0424", "answer": 3, "well_formed": false, "issues": "The drug pairing is clear; distinguish lack of GABA-A activity from a blanket claim of no dependence.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0425", "answer": 0, "well_formed": true, "issues": "Complex sleep behaviors may have amnesia, but complete amnesia is not required by the warning.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D254", "answer": 1, "well_formed": true, "issues": "Zolpidem shows alpha-1 preference; avoid generalizing it to all Z-drugs or implying routine flumazenil use is safe.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5D255", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "PH01-Q2", "answer": 0, "well_formed": false, "issues": "Phenytoin shows saturable nonlinear kinetics; strict zero-order kinetics are a limiting approximation. Near therapeutic phenytoin levels, kinetics may be nonlinear rather than strictly zero-order. Fi", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W05-PH-0021", "answer": 0, "well_formed": false, "issues": "Saturable metabolism explains the rise; exact reaction order at these concentrations is not established by the stem. Saturable Michaelis\u2013Menten metabolism is right; the supplied option asserts strict", "key_correct": false, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0022", "answer": 1, "well_formed": false, "issues": "Zero-order half-life depends on starting concentration; 'rising' is ambiguous without specifying that comparison.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0023", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0024", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W05-PH-0025", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5D007", "answer": 3, "well_formed": false, "issues": "Capacity-limited metabolism explains the disproportionate rise; pure zero-order elimination need not apply throughout this range. At therapeutic concentrations phenytoin metabolism becomes nonlinear;", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
