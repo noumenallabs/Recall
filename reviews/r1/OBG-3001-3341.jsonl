@@ -1,0 +1,341 @@
+{"id":"W5I096","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0449","answer":1,"well_formed":true,"issues":"The switch should be framed as a consideration, not mandatory for every patient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0450","skip":"Exact dosing guidance needs source verification."}
+{"id":"W04-OG-0451","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0452","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0266","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0267","answer":3,"well_formed":false,"issues":"Attribution to specific guidelines and an exact switch week needs checking. Organogenesis does not end specifically after week 16; switching should not be presented as mandatory.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0268","answer":1,"well_formed":true,"issues":"Normal maternal TSH does not independently diagnose fetal overtreatment.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0269","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0270","answer":2,"well_formed":false,"issues":"Exact repeat-testing window is guideline-dependent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"EN03-Q2","skip":"Exact dosing guidance needs source verification."}
+{"id":"W02-OG-360","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-394","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0261","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0262","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0263","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0264","answer":1,"well_formed":false,"issues":"The fetal thyroid onset and changing maternal contribution are simplified.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0265","skip":"Exact dosing guidance needs source verification."}
+{"id":"W5I111","answer":1,"well_formed":true,"issues":"The rationale should not imply switching antithyroid drugs is mandatory in every case.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I112","skip":"Exact dosing guidance needs source verification."}
+{"id":"OB07-Q1","answer":1,"well_formed":true,"issues":"The quoted rupture rate is not a universal estimate, and selection of a mechanical method is individualized.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"OB08-Q3","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0137","answer":3,"well_formed":true,"issues":"Fetal heart-rate changes are common and can be early, but the pattern is not invariably earliest.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0138","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0139","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0140","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0461","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0462","answer":0,"well_formed":false,"issues":"An exact rupture-risk range depends on the scar and population; the qualitative comparis\u2026 The same rate and eligibility statement cannot be assigned to every type of prior uterine injury or surgery.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0463","answer":3,"well_formed":true,"issues":"The numerical success estimate and exact reduction in rupture risk are not uniform.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0464","answer":1,"well_formed":false,"issues":"The keyed option should say that epidural does not mask fetal heart rate changes from rupture. Fetal bradycardia can be early but is not invariably the earliest sign.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0465","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0466","answer":2,"well_formed":true,"issues":"The prevalence estimate and earliest-sign claim should be qualified.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0467","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0468","answer":1,"well_formed":true,"issues":"Extrusion is possible but not required, and adjacent-organ involvement is not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0469","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0470","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I042","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I043","answer":3,"well_formed":false,"issues":"Bradycardia is a common presenting sign, not reliably the earliest in every case.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0025","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0026","answer":2,"well_formed":true,"issues":"MCA velocity screens for fetal anemia; hydrops is demonstrated by ultrasound findings.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0027","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0028","answer":2,"well_formed":true,"issues":"The high percentage refers to reported early-pregnancy CRS risk, not uniformly severe multi-organ disease through 12 weeks.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0296","answer":3,"well_formed":false,"issues":"Avidity cutoffs and dating are assay-dependent; low avidity supports but does not prove recent \u2026 Avidity thresholds are inconsistent within the item and cannot precisely date infection in all cases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0297","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0298","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0299","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0300","answer":3,"well_formed":true,"issues":"The classic rubella triad includes sensorineural hearing loss, not salt-and-pepper retinopathy in its place.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5I122","skip":"Exact clinical guidance needs source verification."}
+{"id":"W5I141","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0233","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0234","answer":3,"well_formed":false,"issues":"Appropriateness depends on fetal size, operator expertise and immediate operative backup. This need not be the sole indication, and external cephalic version is a separate maneuver.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0235","answer":3,"well_formed":false,"issues":"Multiparity is a risk factor, but the asserted universal rank is unsupported by the stem.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0236","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0537","skip":"Exact dosing guidance needs source verification."}
+{"id":"W04-OG-0538","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0539","answer":3,"well_formed":false,"issues":"Rapid loss of motility is the mechanism; the exact minute and sensitivity estimates vary. Exact time to loss of motility and NAAT sensitivity are not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0540","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0821","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0822","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0823","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0824","answer":0,"well_formed":false,"issues":"Symptom relief is supported; a reduction in preterm birth should not be presented as a pr\u2026 The only plausible option claims an unproven preterm-birth benefit; the rationale does not substantiate it.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0825","answer":2,"well_formed":false,"issues":"Historical 2021 CDC position is recognizable, but the option overstates it and should not override product-specific counseling.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"OB10-Q1","answer":3,"well_formed":true,"issues":"Laser can improve outcomes but does not guarantee survival of both twins.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-OG-015","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-479","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-481","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-482","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0417","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0418","answer":3,"well_formed":true,"issues":"Fetoscopic laser is not synonymous with the Solomon technique.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0419","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0420","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0326","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0327","answer":1,"well_formed":false,"issues":"Fetoscopic laser is the answer; the Solomon technique should not be implied to be mandatory. The standard supports fetoscopic laser, not a universally mandated adjunctive technique.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0328","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0329","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0330","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I124","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0141","answer":2,"well_formed":true,"issues":"The sensitivity and exact scheduling window are not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0142","answer":1,"well_formed":false,"issues":"Salpingectomy is supported; specify outcome evidence rather than asserting a uniform live-birth benefit. The explanation presents a specific doubling of live birth as established for all patients.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0143","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0144","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0656","answer":1,"well_formed":false,"issues":"The twofold live-birth claim is population-dependent and not established for this patient. The claimed fixed effects on miscarriage and live birth are not established for this patient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0657","answer":2,"well_formed":false,"issues":"There is no universal exact day window; the oil-contrast outcome applies to the studied population. The quoted H2Oil rates refer to ongoing pregnancy, not live birth.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0658","answer":0,"well_formed":false,"issues":"Transient spasm is a valid explanation, but the exact proportion is not universal. A proportion of proximal occlusions is not a proportion of all HSG examinations.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0659","answer":1,"well_formed":true,"issues":"HSG is less invasive than laparoscopy, not noninvasive.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0660","skip":"Exact dosing guidance needs source verification."}
+{"id":"W5I167","answer":0,"well_formed":true,"issues":"A higher luteal progesterone cutoff is not needed to establish recent ovulation or confirm luteal adequacy.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5I211","answer":3,"well_formed":false,"issues":"Fallopian tubes are most commonly involved; first in time is not established for every case. Frequency of tubal involvement is not proof of first involvement in those cases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0821","answer":2,"well_formed":false,"issues":"WHO and CDC are not interchangeable here; CDC assesses pyrazinamide individually in pregnancy. The keyed regimen is presented as identical across WHO and CDC guidance, which it is not.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0822","answer":0,"well_formed":false,"issues":"Neonatal vitamin K is standard prophylaxis, not unique to maternal TB therapy. Routine newborn vitamin K should not be represented as a separate indication created by rifampicin.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0823","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0824","answer":3,"well_formed":false,"issues":"The full criteria also require proven infant TB; first-week lesions alone are not proof.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0517","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0518","answer":3,"well_formed":false,"issues":"Prompt risk-reducing gonadectomy is the concept; this is not generally emergency surgery. Timing should be prompt, not emergent; mosaic gonadal dysgenesis decisions are individualized.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0519","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0520","answer":3,"well_formed":true,"issues":"An exact event rate should not be inferred for this high-risk subgroup.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"OB10-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"OB10-Q3","answer":1,"well_formed":false,"issues":"This is the conventional timing model, not a directly established deterministic rule. The day ranges are a teaching model, not directly validated deterministic timing.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-OG-013","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-487","skip":"Exact clinical guidance needs source verification."}
+{"id":"W02-OG-488","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-489","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-490","skip":"Exact clinical guidance needs source verification."}
+{"id":"W02-OG-492","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I123","answer":1,"well_formed":true,"issues":"The lambda sign is characteristic, but a universal 2-mm membrane thickness threshold is not necessary or sufficient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I144","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0885","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0886","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0887","skip":"Procedural management details need specialist verification."}
+{"id":"W04-OG-0888","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0371","answer":1,"well_formed":false,"issues":"Planned vaginal birth is an option, not a requirement or proven universally superior to planned cesarean. An absence of a significant outcome difference is not evidence of identical outcomes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0372","answer":3,"well_formed":false,"issues":"The claim of highest success depends on resources, expertise and case selection. The percentages are cohort-specific rather than an expected rate for every service.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0373","answer":0,"well_formed":false,"issues":"The presentation pairing is correct; universally is too strong.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0374","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0375","answer":3,"well_formed":true,"issues":"A functioning catheter can facilitate these procedures, but does not guarantee immediate surgical anesthesia or avoidance of general anesthesia.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0921","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0922","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0923","answer":1,"well_formed":false,"issues":"Letrozole avoids clomiphene's direct receptor blockade; efficacy and pre\u2026 Less direct endometrial receptor blockade is plausible; lower multiple birth versus clomiphene is not uniformly established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0924","answer":2,"well_formed":false,"issues":"The trial supports immediate IVF as a strategy in the studied \u2026 Specify which outcome and phase of the trial are compared; cumulative live birth should not be claimed superior without qualification.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0666","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0667","answer":3,"well_formed":false,"issues":"Outcomes decline with low counts, but no exact universal threshold mandates IVF or ICSI. The threshold and claimed cost-effectiveness of IVF or ICSI are not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0668","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0669","skip":"Exact cycle-cancellation thresholds need source verification."}
+{"id":"W05-OG-0670","answer":2,"well_formed":false,"issues":"Poor reproducibility and limited utility are supported; zero predictive value is too absolute.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-246","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0149","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0150","answer":3,"well_formed":false,"issues":"Mirabegron avoids antimuscarinic burden; universal superiority in efficacy or safety is not established.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0151","answer":2,"well_formed":false,"issues":"A standard option, not a universal gold standard; sling route and mesh use depend on context. The rationale treats retropubic and transobturator mesh slings as universal equivalents.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0152","answer":2,"well_formed":true,"issues":"The findings support overflow, but diabetes and residual volume alone do not establish a neurogenic cause.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0736","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0737","answer":0,"well_formed":false,"issues":"This best fits the options; safety still depends on other factors, including blood pressure.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0738","answer":1,"well_formed":true,"issues":"Urgency urinary incontinence can exist without demonstrable detrusor overactivity on urodynamics.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0739","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0740","answer":3,"well_formed":true,"issues":"Diabetic neuropathy is plausible, not proven by the residual alone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I204","answer":0,"well_formed":true,"issues":"Weight loss is conditional on excess weight; the choice of sling is not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I205","answer":1,"well_formed":true,"issues":"Urgency incontinence is a symptom diagnosis and is not invariably caused by demonstrable detrusor overactivity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0153","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0154","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0155","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0156","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0971","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0972","answer":3,"well_formed":false,"issues":"This is a recognized site when ligating ovarian vessels; the frequency rank is unsupported.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0973","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0974","answer":2,"well_formed":false,"issues":"Distal reimplantation is appropriate; a psoas hitch is used only if needed for a tension-free repair.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0975","answer":3,"well_formed":false,"issues":"Visible jets support patency at that moment but do not exclude partial or delayed injury.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I206","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I248","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0965","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0966","answer":0,"well_formed":false,"issues":"Low pressure supports intrinsic sphincter deficiency but is not diagnostic by one universal cutoff. Low pressures support the mechanism; fixed thresholds and choice of sling are not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0967","answer":3,"well_formed":false,"issues":"VALUE compared office evaluation alone with added urodynamics, not with urodynamics in isolation. Describe the comparator as office evaluation plus urodynamics.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0968","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"OB16-Q1","answer":1,"well_formed":false,"issues":"Appropriate if degeneration is established and other acute causes of pain and fever are excluded. A universal prohibition on antepartum myomectomy is incorrect.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"OB16-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-096","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-561","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0716","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0717","answer":0,"well_formed":false,"issues":"This is the historical concern, not a universal contemporary contraindication.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0718","answer":1,"well_formed":true,"issues":"Short-term treatment can improve hemoglobin and shrink fibroids, but neither full correction nor a fixed reduction is assured.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0719","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0720","skip":"Exact clinical guidance needs source verification."}
+{"id":"W5C480","answer":1,"well_formed":false,"issues":"All three strongly support conventional leiomyosarcoma, but all three are not required by th\u2026 State the two-of-three rule for conventional tumors; MED12 alterations can also occur in leiomyosarcoma.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I136","skip":"Newly disclosed pregnancy medication guidance needs specialist verification."}
+{"id":"W5I179","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0589","answer":3,"well_formed":false,"issues":"Date is approximate, and histologic dating does not definitively establish ovulation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0590","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0591","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0592","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0333","answer":1,"well_formed":false,"issues":"Suspicion is appropriate, but growth does not distinguish sarcoma from leiomyoma reliably.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0334","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0335","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0336","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0697","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0698","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0699","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0700","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0416","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0417","skip":"Newly disclosed emergency-related dose thresholds need source verification."}
+{"id":"W05-OG-0418","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0419","answer":3,"well_formed":false,"issues":"The half-life is plausible, but uterine-response equilibration is approximate and not a universal titration int\u2026 The pharmacodynamic estimate should not be taught as a universal safe titration rule.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0420","answer":1,"well_formed":false,"issues":"The issue is augmenting obstructed labor, not multiparity alone. Obstruction increases risk regardless of parity; the claimed nulliparous pattern is unsupported.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0157","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0158","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0159","answer":0,"well_formed":false,"issues":"Structural similarity explains ADH-like action only implicitly; state water retention and dilutional hyponatremia.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0160","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0506","answer":0,"well_formed":true,"issues":"The recognized hypertensive contraindication is clear; avoid extrapolating to all cardiac disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0507","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0508","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0509","skip":"Newly disclosed emergency-related administration and dosing need specialist verification."}
+{"id":"W05-OG-0510","skip":"Exact dosing guidance needs source verification."}
+{"id":"W5I072","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I073","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-514","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0161","answer":3,"well_formed":true,"issues":"The quoted incidence is historical and not universal; the finding supports a reduction in risk, not guaranteed prevention.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0162","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0163","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0164","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I117","answer":3,"well_formed":false,"issues":"Reduced pyelonephritis risk is best established; preterm-birth benefit is less certain. A risk association is not equivalent to proven prevention; give the evidence certainty for each outcome.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I118","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0329","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0330","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0331","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0332","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0961","answer":1,"well_formed":false,"issues":"Classification convention does not by itself prove biological recurrence in an individual.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0962","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0963","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0964","answer":2,"well_formed":false,"issues":"The diagnosis is clear; chemotherapy and local-control plans a\u2026 Chemotherapy plus local control is appropriate, but local control may use radiation and/or limited surgery based on response and risk.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0965","answer":1,"well_formed":false,"issues":"Definitive radiation with brachytherapy is central; concurrent chemotherapy depends on the treatm\u2026 Concurrent cisplatin is individualized; external-beam and brachytherapy are the radiation backbone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0777","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0778","answer":0,"well_formed":false,"issues":"Temporary removal and reassessment are reasonable; estrogen use and pause length are individualized. Not all erosions need the same duration of interruption or local estrogen.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0779","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0780","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0731","answer":2,"well_formed":false,"issues":"Sacrocolpopexy is a durable reconstructive option; lowest recurrence without qualification is too broad. Colpocleisis is not restricted to a particular age or frailty status.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-OG-0732","answer":3,"well_formed":false,"issues":"Counseling about irreversible loss of vaginal intercourse a\u2026 Severe heart failure requires individualized anesthesia and perioperative risk assessment; current sexual activity alone is insufficient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0733","answer":0,"well_formed":false,"issues":"Local estrogen is not proven to prevent every listed complication; follow-up matters. No fixed follow-up interval or estrogen regimen is proven to prevent every erosion.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-OG-0734","answer":1,"well_formed":false,"issues":"Manchester-Fothergill is the named operation; generic hysteropexy is not synonymous and \u2026 Only Manchester-Fothergill matches the named steps; generic hysteropexy is not an equivalent correct option.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0735","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0749","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0750","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0751","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0752","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0966","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0967","answer":3,"well_formed":false,"issues":"Higher reported rates depend on operative technique and cohort; a universal ranking is not establis\u2026 Effect size and mechanisms vary by cohorts and surgical techniques; causality is not established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0968","answer":0,"well_formed":false,"issues":"Counsel on and offer salpingectomy rather than implying it is mandatory; ovarian conservation is i\u2026 Counseling and individual choice are essential; the age threshold is not a universal causal claim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0969","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0970","skip":"Exact clinical guidance needs source verification."}
+{"id":"OB20-Q2","answer":0,"well_formed":false,"issues":"Normal pH is typical rather than unique across all infectious or mixed conditions.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-284","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-449","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-450","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-452","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E235","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I207","answer":3,"well_formed":true,"issues":"Clarify that partner management can differ in recurrent bacterial vaginosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I208","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"OB03-Q2","answer":1,"well_formed":false,"issues":"Profound bradycardia and a sinusoidal tracing are not synonymous; describe them separately.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0165","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0166","answer":0,"well_formed":true,"issues":"Doppler is the key test; a 2-cm distance is not a universal diagnostic or safety threshold.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0167","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0168","answer":0,"well_formed":false,"issues":"A classic distinction; this test should not be presented as necessary or dependable for urgent decisions.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0316","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0317","answer":0,"well_formed":false,"issues":"Type II includes connecting vessels between placental lobes, including succenturiate lobes.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0318","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0319","answer":3,"well_formed":false,"issues":"The test result indicates alkali resistance, not an actual color change.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0320","answer":1,"well_formed":false,"issues":"The risk factors are sound; avoid assigning the same numerical risk to each group.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I068","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I069","answer":0,"well_formed":false,"issues":"Alkali-resistant hemoglobin supports fetal blood but does not make the bedside resu\u2026 Alkali-resistant hemoglobin supports fetal blood but is not by itself proof of its origin or the bleeding source.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0877","answer":0,"well_formed":false,"issues":"The cord inserts into membranes; the exposed traversing vessels lack Wharton's jelly.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0878","answer":3,"well_formed":true,"issues":"Do not teach a 2-cm boundary as universal or safely excluding nearby exposed fetal vessels.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0879","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0880","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0376","answer":1,"well_formed":true,"issues":"The placental finding strongly suggests a retained lobe but does not prove it.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0377","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0378","answer":0,"well_formed":false,"issues":"Morphology is characteristic; outcome associations differ by ascertainment and \u2026 Outcome associations are stronger in some pathology-based cohorts and should not be stated as uniform causal effects.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0379","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0380","answer":1,"well_formed":false,"issues":"Third-trimester growth assessment is standard; repeated serial scans are not universal. A third-trimester growth assessment is the concept, not a uniform schedule of serial scans.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0549","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0550","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0551","answer":2,"well_formed":false,"issues":"Continuous drainage is an option in selected cases, but duration is individualized. Repair timing depends on tissue and clinical circumstances, not a fixed deadline and delay for every lesion.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OG-0552","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0741","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0742","answer":1,"well_formed":false,"issues":"Key option is truncated and should name prolonged obstructed labor. The percentage estimates are setting- and cohort-dependent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0743","answer":2,"well_formed":false,"issues":"Continuous drainage is an option in selected cases, but duration is individualized.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0744","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0745","answer":0,"well_formed":true,"issues":"An unaddressed tear increases incontinence risk but does not make it inevitable.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OG-0297","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0298","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0299","answer":1,"well_formed":false,"issues":"The counseling should specify appropriate infant immunoprophylaxis and ordinary obstetric indications.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0300","answer":1,"well_formed":true,"issues":"Do not imply that all HIV coinfection is an absolute breastfeeding contraindication; counseling varies by local guidance.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0286","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0287","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0288","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0289","answer":2,"well_formed":false,"issues":"Approximate historic ranges vary; the high chronicity refers to infants who become infected.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0290","skip":"Newly disclosed procedural risk thresholds need specialist verification."}
+{"id":"W02-OG-711","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0169","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0170","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0171","answer":1,"well_formed":false,"issues":"Left iliac compression contributes, but the exact percentage is cohort-dependent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0172","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0556","answer":1,"well_formed":false,"issues":"Early postpartum is highest risk; precise relative-risk ranges and peak timing vary. The explanation should give an early-postpartum peak without unsupported exact subgroup timing or risk multiples.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0557","answer":2,"well_formed":false,"issues":"Left iliac compression contributes, but the exact percentage is cohort-dependent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0558","answer":0,"well_formed":false,"issues":"Warfarin is the oral answer and LMWH is injectable; advice on individual DOACs varies by authority. Warfarin and heparin are compatible, but blanket advice on all DOACs requires a named guideline.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0559","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0560","skip":"Exact clinical guidance needs source verification."}
+{"id":"W5B392","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I134","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-434","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-OG-435","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0217","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0218","answer":2,"well_formed":false,"issues":"Tissue assessment is important, but excisional biopsy is not mandatory in every case and adenocarcinoma is not the only concern.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0219","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0220","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0596","skip":"Emergency management needs specialist verification."}
+{"id":"W05-OG-0597","answer":0,"well_formed":true,"issues":"Several pelvic vascular sources are possible; management is not dictated by anatomy alone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0598","skip":"Newly disclosed postoperative timing rules need specialist verification."}
+{"id":"W05-OG-0599","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0600","skip":"Newly disclosed emergency escalation thresholds need specialist verification."}
+{"id":"W5I086","skip":"Emergency management needs specialist verification."}
+{"id":"W5I237","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0325","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0326","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0327","answer":1,"well_formed":true,"issues":"Bilateral drainage is sound for a midline tumor; thresholds for near-midline lesions depend on the guideline.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0328","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0956","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0957","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0958","answer":1,"well_formed":true,"issues":"The indication for this midline tumor is clear; lateralization thresholds differ by guideline.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0959","answer":0,"well_formed":false,"issues":"Groin node status is sound; the stated gross margin is historical and should not be taught as a universal target. The historical fixed-margin target is not a universal contemporary requirement.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0960","answer":3,"well_formed":false,"issues":"Answer is truncated; organ preservation is the rationale, not assured for every patient. Chemoradiation may avoid exenteration but cannot be assumed to preserve function or avoid surgery.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0321","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0322","answer":2,"well_formed":false,"issues":"Imiquimod is an accepted option, but application schedules vary.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0323","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0324","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0871","answer":0,"well_formed":false,"issues":"dVIN is HPV-independent with elevated progression risk; not all cases have a TP53 mutation. HPV independence and higher progression risk are sound, but TP53 mutation is not required or universal.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0872","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0873","answer":1,"well_formed":true,"issues":"Clobetasol is not a treatment for HSIL; the claim that it promotes progression is unsupported.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-OG-0874","answer":2,"well_formed":false,"issues":"The vault predominance is sound; the exact percentage varies across cohorts. Upper-vaginal predominance is supported, not a universal percentage.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0875","answer":3,"well_formed":false,"issues":"Excision can sample occult invasion and address buried dysplasia\u2026 Buried dysplasia can be missed by surface ablation; invasion rates depend on selection and cannot be inferred for every cuff lesion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0949","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0950","answer":3,"well_formed":false,"issues":"The duration is correct, but pain can be intermittent rather than continuous.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0951","answer":2,"well_formed":true,"issues":"Evidence for compounded topical alternatives is limited; treatment components are individualized rather than mandatory.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0952","answer":2,"well_formed":false,"issues":"A selected-case option; success estimates depend on case selection and follow-up.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0541","answer":0,"well_formed":false,"issues":"State nonpregnant and uncomplicated before listing an oral azole as equivalent. The oral regimen should be explicitly limited to uncomplicated disease in a nonpregnant adult.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0542","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0543","skip":"Exact dosing guidance needs source verification."}
+{"id":"W04-OG-0544","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0816","answer":3,"well_formed":false,"issues":"The answer option is truncated and should specify topical azole.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0817","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0818","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0819","skip":"Exact dosing guidance needs source verification."}
+{"id":"W05-OG-0820","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0485","skip":"Newly disclosed emergency diagnostic thresholds need source verification."}
+{"id":"W04-OG-0486","skip":"Newly disclosed emergency dosing guidance needs specialist verification."}
+{"id":"W04-OG-0487","skip":"Emergency management needs specialist verification."}
+{"id":"W04-OG-0488","answer":0,"well_formed":true,"issues":"The composite reduction does not establish a statistically significant reduction in surgical morbidity by itself.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-OG-0501","skip":"Exact clinical guidance needs source verification."}
+{"id":"W05-OG-0502","answer":2,"well_formed":false,"issues":"The roughly 60% reduction was in the composite endpoint, not necessarily each component.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-OG-0503","answer":1,"well_formed":false,"issues":"ACOG also includes blood loss with signs or symptoms of hypovolemia; specify the\u2026 Describe the WHO comparator as historical and separate definitions from thresholds for starting emergency treatment.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-OG-0504","skip":"Newly disclosed obstetric dosing and route guidance need specialist verification."}
+{"id":"W05-OG-0505","answer":2,"well_formed":true,"issues":"Give approximate setting-specific frequencies and allow for overlapping causes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OG-0625","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0626","skip":"Exact clinical guidance needs source verification."}
+{"id":"W04-OG-0627","answer":3,"well_formed":false,"issues":"Use precise wording for intracranial calcifications; the manifestations form a spectrum.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OG-0628","answer":1,"well_formed":false,"issues":"The contrast is sound; clarify newly acquired near delivery rather than any first recognized episode.","key_correct":true,"rationale_correct":true,"explanations_correct":true}

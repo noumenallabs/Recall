@@ -1,0 +1,500 @@
+{"id":"W04-OP-0418","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0419","answer":2,"well_formed":true,"issues":"Deep deposits favor full graft in selected cases; DALK does not necessarily fail.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0420","answer":0,"well_formed":false,"issues":"Comparative prognosis and recurrence statements are overly absolute.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0109","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0110","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0111","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0112","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0257","answer":3,"well_formed":true,"issues":"A normal B-scan cannot establish literal exclusion of every posterior cause.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0258","skip":"Acute ophthalmic treatment requires specialist verification."}
+{"id":"W04-OP-0259","answer":0,"well_formed":false,"issues":"Correct option truncates the procedure name.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0260","answer":1,"well_formed":true,"issues":"Prior vitrectomy does not absolutely prevent recurrence or aqueous misdirection.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0981","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0982","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0983","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0984","answer":3,"well_formed":false,"issues":"The requirement to screen at every visit is unsupported as phrased.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0605","answer":2,"well_formed":true,"issues":"Simple megalocornea is not defined by unusually thick corneas.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0606","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0607","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0608","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0789","answer":0,"well_formed":true,"issues":"Alcohol dehydrogenase catalyzes the first step, not the conversion of formaldehyde to formate.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0790","skip":"Emergency toxicology management requires specialist verification."}
+{"id":"W04-OP-0791","answer":1,"well_formed":true,"issues":"Folinic acid supports the folate-dependent pathway; the precise cofactor assignment is misleading.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0792","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0217","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0218","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0219","skip":"Preferred infectious keratitis management requires specialist verification."}
+{"id":"W04-OP-0220","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0205","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0206","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0207","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0208","answer":2,"well_formed":false,"issues":"Reported associations do not by themselves establish universal screening. The distractor promotes a fixed expanded workup without qualifying when it is appropriate.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0549","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0550","answer":3,"well_formed":false,"issues":"Mandatory urgency is overstated outside a defined clinical protocol.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0551","answer":0,"well_formed":false,"issues":"Detachments can have more than one mechanism. The rate covers retinal detachment overall, not exclusively this mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0552","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0537","answer":3,"well_formed":true,"issues":"Foveal granularity is characteristic but not independently pathognomonic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0538","answer":1,"well_formed":false,"issues":"Wreath-like hyperfluorescence is characteristic, not necessarily pathognomonic.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0539","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0540","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0037","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0038","skip":"Pediatric emergency antidote selection requires specialist verification."}
+{"id":"W04-OP-0039","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0040","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D059","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0993","answer":1,"well_formed":true,"issues":"The constellation strongly suggests DM1 but is not sufficient to define it.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0994","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0995","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0996","answer":1,"well_formed":false,"issues":"Wording of the retinal finding is incomplete.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-406","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0041","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0042","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0043","skip":"Acute glaucoma intervention requires specialist verification."}
+{"id":"W04-OP-0044","skip":"Urgent glaucoma surgery selection requires specialist verification."}
+{"id":"W5J261","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0633","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0634","answer":1,"well_formed":false,"issues":"The stem asks for a single condition but the option combines two.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0635","answer":2,"well_formed":true,"issues":"The NSAID rationale overstates inevitable toxicity and sensory effects.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0636","skip":"Impending corneal perforation management requires specialist verification."}
+{"id":"W04-OP-0121","answer":0,"well_formed":true,"issues":"Features support NAION rather than establishing it without exclusion of mimics.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0122","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0123","answer":2,"well_formed":false,"issues":"The study evaluated decompression, not the steroids also raised in the stem.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0124","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0241","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0242","answer":3,"well_formed":false,"issues":"The trial targeted a 30 percent reduction, not an established universal threshold. CNTGS used a 30 percent target; it did not establish an at-least-30 threshold.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0243","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0244","answer":0,"well_formed":true,"issues":"Nocturnal hypotension is a concern, but the rationale presents causation as established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0785","answer":1,"well_formed":true,"issues":"Repletion can help, but reversibility is not assured.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0786","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0787","answer":1,"well_formed":true,"issues":"Bilaterally sluggish pupils are not necessary to explain the absent RAPD.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0788","answer":1,"well_formed":false,"issues":"Amiodarone-associated optic neuropathy is not established as the same mechanism as the other listed drugs. The rationale groups distinct toxic and suspected mechanisms together.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-OP-036","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-037","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-050","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-066","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-099","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-109","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-186","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-210","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-214","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-215","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-216","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-301","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-307","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-308","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-309","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-394","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-395","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-396","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-397","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-520","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-521","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-522","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-523","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-524","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-525","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-526","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-530","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-532","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-533","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-534","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-894","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-985","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-987","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-988","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-989","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-990","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-991","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-992","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-993","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-994","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-995","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-996","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-997","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-998","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-999","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0661","answer":3,"well_formed":true,"issues":"Excess chiasmal crossing is not unique to albinism.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0662","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0663","answer":1,"well_formed":true,"issues":"Carrier mosaicism is characteristic but not invariably visible.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0664","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0229","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0230","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0231","answer":2,"well_formed":true,"issues":"Postoperative fibrosis is a risk, not inevitable rapid blindness.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0232","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0709","skip":"Procedure selection requires specialist verification."}
+{"id":"W04-OP-0710","skip":"Acute orbital infection treatment requires specialist verification."}
+{"id":"W04-OP-0711","skip":"Universal pre-treatment imaging requirement needs specialist verification."}
+{"id":"W04-OP-0712","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0321","answer":2,"well_formed":false,"issues":"Exact stenosis percentage cannot be deduced from the clinical description. Severe disease can occur below the quoted stenosis threshold.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0322","skip":"No complete correct option: the plausible mechanism is paired with a misleading postoperative IOP direction."}
+{"id":"W04-OP-0323","answer":2,"well_formed":false,"issues":"Correct option is truncated before naming delayed filling. Angiographic timing depends on the specific marker and protocol.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0324","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0897","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0898","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0899","answer":2,"well_formed":false,"issues":"Retinopathy can signal active systemic disease but does not establish active CNS lupus. The distractor asserts automatic treatment escalation without clinical qualification.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0900","answer":3,"well_formed":true,"issues":"Typical solitary CHRPE should not be conflated with FAP-associated lesions.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-OP-034","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-035","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-071","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1000","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1001","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1002","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1004","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1005","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1006","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1007","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1008","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1009","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1010","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1011","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1012","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-1013","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-148","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-149","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-150","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-151","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-159","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-164","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-227","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-249","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-273","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-383","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-384","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-505","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-506","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-507","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-508","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-510","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-511","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-512","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-513","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-514","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-515","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-516","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-517","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-518","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-519","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-741","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-742","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-743","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-744","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-772","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-917","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-918","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0137","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0138","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0139","answer":2,"well_formed":false,"issues":"Thymic imaging is indicated; an exclusive requirement for contrast CT is overstated. The rationale treats chest CT as uniquely mandatory when other thymic imaging may be appropriate.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0140","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0713","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0714","skip":"Current WHO treatment and dosing interval require authoritative verification."}
+{"id":"W04-OP-0715","skip":"Exact anti-infective treatment course introduced in rationale requires specialist verification."}
+{"id":"W04-OP-0716","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0285","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0286","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0287","answer":1,"well_formed":false,"issues":"Noncaseating granulomas support the diagnosis but are not entirely specific. The histologic pattern supports sarcoidosis but is not specific or sufficient in isolation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0288","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0493","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0494","answer":0,"well_formed":false,"issues":"HPV association varies and the strongest ranking is underspecified.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0495","skip":"Exact operative parameters introduced in rationale require specialist verification."}
+{"id":"W04-OP-0496","skip":"Exact medication concentrations introduced in rationale require specialist verification."}
+{"id":"W04-OP-0701","skip":"Exact treatment course for acute ocular infection requires specialist verification."}
+{"id":"W04-OP-0702","answer":0,"well_formed":true,"issues":"A negative ERG with schisis is characteristic but not necessarily uniquely diagnostic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0703","answer":0,"well_formed":true,"issues":"Treponemal assays often remain reactive, but lifelong positivity is not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0704","skip":"Acute post-infusion reaction management requires specialist verification."}
+{"id":"W04-OP-0269","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0270","skip":"Sight-threatening infection management requires specialist verification."}
+{"id":"W04-OP-0271","skip":"Sight-threatening infection management in pregnancy requires specialist verification."}
+{"id":"W04-OP-0272","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-077","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-086","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-195","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-204","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-429","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-610","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-618","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0281","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0282","skip":"Clinical management of worsening ocular infection requires specialist verification."}
+{"id":"W04-OP-0283","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0284","answer":1,"well_formed":false,"issues":"A positive sensitization test alone does not establish active ocular tuberculosis. The rationale treats dissemination as inevitable and assumes active TB is already established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-OP-169","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-170","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-247","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-338","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-339","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-355","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-356","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-357","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-358","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-359","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-360","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-361","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-362","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-363","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-364","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-366","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-367","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-368","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-788","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-791","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-792","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-796","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-799","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-801","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-804","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-815","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-832","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-833","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-944","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-946","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0141","answer":0,"well_formed":false,"issues":"Correct option ends mid-phrase.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0142","answer":0,"well_formed":false,"issues":"Correct option is truncated; pupil sparing is not absolute.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0143","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0144","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"CS03-Q3","skip":"Neonatal emergency treatment requires specialist verification."}
+{"id":"W04-OP-0045","skip":"Neonatal emergency treatment requires specialist verification."}
+{"id":"W04-OP-0046","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0047","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0048","skip":"Neonatal emergency treatment requires specialist verification."}
+{"id":"W5E191","skip":"Neonatal emergency treatment requires specialist verification."}
+{"id":"W5I281","skip":"Neonatal emergency treatment requires specialist verification."}
+{"id":"W04-OP-0117","answer":3,"well_formed":false,"issues":"Combines two modalities despite requesting a single reference method for buried drusen.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0118","answer":2,"well_formed":false,"issues":"Correct option is truncated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0119","answer":2,"well_formed":true,"issues":"Marginal vessel obscuration supports edema but need not be present in early papilledema.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0120","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0553","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0554","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0555","answer":1,"well_formed":true,"issues":"Surgical fluid resolution is not guaranteed, and adjunctive procedures vary.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0556","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0557","answer":2,"well_formed":true,"issues":"Optic pathway gliomas are not invariably pilocytic, although that is the typical case here.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0558","answer":0,"well_formed":false,"issues":"Characteristic pilocytic morphology is not individually definitive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0559","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0560","skip":"Current pediatric oncology first-line treatment requires specialist verification."}
+{"id":"W04-OP-0781","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0782","answer":0,"well_formed":false,"issues":"Correct option is telegraphic and should specify midline malformations and pituitary dysfunction. The WAGR acronym also includes developmental or intellectual impairment.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0783","answer":3,"well_formed":false,"issues":"The clearer descriptor is the approximate normal disc margin at the scleral canal.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0784","answer":3,"well_formed":false,"issues":"Relative strength of the listed associations is not established in the stem. The rationale overstates specificity of maternal age and combines associations of varying strength.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0561","answer":1,"well_formed":true,"issues":"IIH may cause optic nerve sheath distension; normal sheaths are not characteristic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0562","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0563","answer":1,"well_formed":false,"issues":"Surgical risk of optic nerve ischemia is high, but total blindness is not inevitable. Radiotherapy can preserve vision; the comparison overstates inevitable surgical blindness.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0564","answer":1,"well_formed":true,"issues":"FAP-associated retinal pigment lesions should not be equated with typical solitary CHRPE.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"CS02-Q2","skip":"Acute optic neuritis steroid regimen requires specialist verification."}
+{"id":"W01-OP-093","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-607","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-724","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J264","skip":"Exact steroid regimen and its current use require specialist verification."}
+{"id":"W01-OP-105","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-132","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-133","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-209","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-228","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-253","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-410","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-411","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-427","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-428","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-471","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-600","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-601","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-602","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-603","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-604","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-606","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-609","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-723","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-725","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-902","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0869","answer":1,"well_formed":true,"issues":"Spectral-domain OCT reconstructs depth from spectral interference rather than directly timing optical echoes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0870","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0871","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0872","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-048","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-165","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-174","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-234","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-324","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-369","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-405","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-464","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-491","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-625","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-626","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-627","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-628","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-629","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-630","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-633","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-634","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-636","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-639","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-910","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-911","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-912","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-913","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-914","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-915","answer":1,"well_formed":true,"issues":"Preganglionic fibers synapse in the ganglion; the described outgoing fibers are postganglionic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-OP-919","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-920","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-922","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-923","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-924","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-076","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0053","answer":1,"well_formed":false,"issues":"These findings strongly support orbital involvement but are not individually definitive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0054","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0055","skip":"Life-threatening infection treatment requires specialist verification."}
+{"id":"W04-OP-0056","answer":2,"well_formed":true,"issues":"The venous route is correct, but describing ophthalmic veins as uniformly valveless is inaccurate.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5J287","answer":2,"well_formed":false,"issues":"These findings strongly support orbital involvement but are not individually definitive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0581","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0582","answer":2,"well_formed":true,"issues":"Untreated residual cyst lining, rather than spillage itself, drives recurrence.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0583","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0584","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0741","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0742","answer":3,"well_formed":true,"issues":"Severe surgical complications are risks, not inevitable outcomes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0743","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0744","answer":1,"well_formed":false,"issues":"The flare can also involve intralesional hemorrhage and is not mechanistically unique. Infection-related lymphoid swelling and hemorrhage are possible, not a proven unique pathway.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0721","skip":"Life-threatening infection treatment requires specialist verification."}
+{"id":"W04-OP-0722","answer":0,"well_formed":false,"issues":"The answer names agents from two different drug classes, although the stem asks for one class. Isavuconazole approval is not restricted to salvage or step-down treatment.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0723","skip":"Sensitive biological mechanism omitted."}
+{"id":"W04-OP-0724","answer":1,"well_formed":false,"issues":"Absent enhancement is a supportive sign rather than proof of necrosis or an independent surgical indication.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0745","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0746","skip":"Additional provocative testing guidance requires specialist verification."}
+{"id":"W04-OP-0747","answer":3,"well_formed":true,"issues":"Horner syndrome causes ptosis and apparent enophthalmos, not pseudoptosis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0748","answer":0,"well_formed":true,"issues":"The listed procedural indications are not an exhaustive universal rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-OP-044","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-595","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-596","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-597","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-598","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-599","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J265","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0357","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0358","answer":0,"well_formed":false,"issues":"The finding is characteristic but not exclusive to one cause. Downbeat nystagmus has causes beyond cervicomedullary lesions.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0359","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0360","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0289","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0290","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0291","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0292","skip":"Current first-line intervention requires specialist verification; options are incomplete."}
+{"id":"W04-OP-0505","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0506","skip":"Acute vision-threatening retinal treatment requires specialist verification."}
+{"id":"W04-OP-0507","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0508","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0401","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0402","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0403","skip":"Acute corneal intervention requires specialist verification."}
+{"id":"W04-OP-0404","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0521","answer":2,"well_formed":true,"issues":"Supplemental oxygen is not a necessary condition for ROP.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0522","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0523","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0524","skip":"Infant glaucoma surgery selection requires specialist verification."}
+{"id":"W04-OP-0365","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0366","answer":0,"well_formed":false,"issues":"The option gives anatomy but omits the requested prognosis.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0367","answer":3,"well_formed":false,"issues":"Correct option is too abbreviated to specify short stature, cleft lip or palate, and developmental delay.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0368","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0157","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0158","answer":1,"well_formed":false,"issues":"The option ends before specifying alpha-1A receptor blockade. Alpha-1A antagonism is associated with IFIS; fixed iris dilator atrophy is not established in every case.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0159","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0160","skip":"Immediate intraoperative intervention requires specialist verification."}
+{"id":"W04-OP-0249","answer":2,"well_formed":true,"issues":"Phacoantigenic inflammation and mechanical lens-particle glaucoma are distinct.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0250","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0251","skip":"Definitive intervention after an acute glaucoma attack requires specialist verification."}
+{"id":"W04-OP-0252","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0245","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0246","skip":"Acute glaucoma surgical timing and treatment require specialist verification."}
+{"id":"W04-OP-0247","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0248","answer":1,"well_formed":false,"issues":"Staining mainly improves visibility; capsule pressurization management reduces tear risk.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0221","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0222","answer":2,"well_formed":true,"issues":"The dendritic appearance is characteristic, not independently pathognomonic in every setting.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0223","skip":"Specific pediatric ocular and systemic treatment requires specialist verification."}
+{"id":"W04-OP-0224","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0237","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0238","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0239","answer":1,"well_formed":false,"issues":"The named patterns should not be treated as exact synonyms without specifying location. The explanation conflates zonular insertion with the separate hyaloideocapsular ligament.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0240","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0065","answer":3,"well_formed":true,"issues":"OSSN includes noninvasive dysplasia and invasive carcinoma; invasion is not required.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0066","answer":0,"well_formed":false,"issues":"Topical steroid use is conditional rather than necessary in every mild case. The rationale presents adjunct steroid or NSAID therapy as routine.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0067","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0068","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0593","answer":0,"well_formed":false,"issues":"The option gives the optical mechanism but not the requested implication of refractive blur. Improvement supports refractive blur; it does not conclusively establish the cause.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0594","answer":3,"well_formed":false,"issues":"Worsening with pinhole is nonspecific and does not single out one pathology. Reduced retinal illumination can worsen performance but is not a consistent finding across these conditions.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0595","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0596","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0461","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0462","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0463","answer":0,"well_formed":false,"issues":"Iridoplasty is an option but is not necessarily definitive for every patient.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0464","skip":"Blind selection entry error; fresh independent review required."}
+{"id":"CS01-Q2","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-024","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-060","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-081","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-134","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-208","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-218","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-400","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-401","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-402","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-403","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-404","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-407","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-409","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-608","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-617","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-753","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-986","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D081","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D082","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J252","answer":1,"well_formed":false,"issues":"No single earliest field defect applies to every glaucomatous eye. The proposed progression, particularly relegating nasal step to later disease, is not generalizable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0501","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0502","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0503","answer":3,"well_formed":false,"issues":"EVEREST II studied ranibizumab specifically, not arbitrary anti-VEGF rescue for treatment-resistant eyes. The trial comparison is overstated beyond the specific regimen and population.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0504","answer":2,"well_formed":false,"issues":"Thick choroid and fewer drusen are trends, not diagnostic distinctions across all patients. The rationale treats overlapping choroidal and demographic patterns too categorically.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0261","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0262","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0263","skip":"Acute glaucoma therapy requires specialist verification."}
+{"id":"W04-OP-0264","answer":3,"well_formed":false,"issues":"IOP pattern is supportive, not an absolute discriminator.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0429","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0430","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0431","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0432","answer":3,"well_formed":false,"issues":"Optic pitting should specify pitting of the intraocular lens optic.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0433","skip":"Exact operative parameters introduced in rationale require specialist verification."}
+{"id":"W04-OP-0434","answer":2,"well_formed":true,"issues":"Dense opacity can prevent definitive visualization of an intact capsule.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0435","answer":2,"well_formed":false,"issues":"Safest is context-dependent, although avoiding aggressive polishing is the intended principle. The claim that vacuum polishing is the most common cause is not supported.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0436","answer":3,"well_formed":false,"issues":"Central visual-axis obstruction is more direct than the vague nodal-point explanation. Central opacity and light scatter explain symptoms without establishing a nodal-point mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0617","answer":1,"well_formed":true,"issues":"ICE syndrome is usually unilateral, not invariably.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0618","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0619","answer":0,"well_formed":false,"issues":"The percentage depends on the cohort and follow-up.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0620","answer":1,"well_formed":false,"issues":"Alport syndrome fits the systemic findings; the corneal association is not a defining feature. The rationale overstates the strength of the corneal dystrophy association.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0329","answer":1,"well_formed":false,"issues":"It demonstrates detachment at the optic disc, not proof of complete separation everywhere.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0330","answer":2,"well_formed":false,"issues":"The numeric predictive value is cohort-dependent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0331","skip":"Exact surveillance and urgent counseling require specialist verification."}
+{"id":"W04-OP-0332","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0833","answer":3,"well_formed":true,"issues":"Age-related stiffening of the lens is central; equating presbyopia primarily with nuclear sclerosis is misleading.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0834","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0835","answer":3,"well_formed":true,"issues":"A more-minus correction increases accommodative demand; the impossibility claim is too broad.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-OP-0836","answer":2,"well_formed":false,"issues":"Accommodation reserve is a prescribing heuristic, not a fixed individual rule. One-third to one-half is a rule of thumb and does not guarantee symptoms are prevented.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0577","skip":"Acute pediatric infection management requires specialist verification."}
+{"id":"W04-OP-0578","answer":1,"well_formed":false,"issues":"Option uses shorthand that does not clearly name orbital cellulitis and orbital abscess.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0579","skip":"Emergency pediatric surgical indications require specialist verification."}
+{"id":"W04-OP-0580","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0529","answer":1,"well_formed":true,"issues":"A classic triad can describe the phenotype without requiring active neovascularization for every diagnosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0530","skip":"Current first-line intervention for active vision-threatening neovascularization requires specialist verification."}
+{"id":"W04-OP-0531","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0532","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0749","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0750","answer":0,"well_formed":false,"issues":"The ratio is supportive and depends on assay and sampling; it is not definitive. A single ratio threshold does not perfectly separate lymphoma from inflammatory uveitis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0751","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0752","answer":3,"well_formed":false,"issues":"The fatality claim is overstated and CSF collection depends on safety and specialist assessment. CNS involvement rates vary and CSF sampling needs individualized safety assessment.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0453","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0454","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0455","answer":0,"well_formed":false,"issues":"Risk is conditional; the wording treats adverse events as inevitable. The rationale states several conditional associations as certain worsening.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0456","answer":1,"well_formed":true,"issues":"Receptor desensitization is a proposed mechanism rather than a proven sole explanation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0233","answer":3,"well_formed":true,"issues":"LOXL1 association does not establish that individual common alleles directly cause deposits.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0234","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0235","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0236","answer":2,"well_formed":false,"issues":"Infrared heat is a classic association but many contemporary cases are age-related or idiopathic. The rationale omits non-thermal age-related or idiopathic true exfoliation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0061","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0062","answer":1,"well_formed":false,"issues":"The lowest recurrence claim is stronger than the comparisons provided. Recurrence depends on technique and population; a universal less-than-five-percent figure is not justified.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-OP-0063","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-OP-0064","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-011","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-058","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-OP-126","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
