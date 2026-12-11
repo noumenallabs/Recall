@@ -4,11 +4,13 @@ Same output format as prompt 5 (`recall-bank/2`), so batches go through the same
 
 ## Plan for the next three batches
 
-| Batch | Subjects and counts | Why |
-|---|---|---|
-| W03 | Orthopaedics, Dermatology, Psychiatry, Anaesthesia, Radiology: 1000 each | Not yet covered: 13–196 usable questions each |
-| W04 | Forensic Medicine 1000, ENT 1000, Ophthalmology 1000, Pediatrics 1000, Community Medicine 1000 | Thinnest of the covered subjects. Forensic Medicine must use the current criminal laws (BNS, BNSS and BSA 2023, in force since 1 July 2024), not IPC, CrPC or the Evidence Act |
-| W05 | Medicine 1000, Surgery 1000, Obstetrics & Gynaecology 1000, Pharmacology 1000, Pathology 1000 | Highest exam weight |
+| Batch | Subjects, 1000 questions each (7000 per batch) |
+|---|---|
+| W03 | Orthopaedics, Dermatology, Psychiatry, Anaesthesia, Radiology, Forensic Medicine, ENT |
+| W04 | Ophthalmology, Pediatrics, Community Medicine, Anatomy, Obstetrics & Gynaecology, Biochemistry, Surgery |
+| W05 | Microbiology, Physiology, Pharmacology, Pathology, Medicine, Obstetrics & Gynaecology, Pediatrics |
+
+Order: thinnest subjects first. W05's prompt is rebuilt after W04 is in, so its covered lists include W04.
 
 Ready-to-paste prompts, one per batch with the covered lists filled in: `batches/W03.md`, `batches/W04.md`, `batches/W05.md`. Paste one into a single conversation; fill in only the date.
 
