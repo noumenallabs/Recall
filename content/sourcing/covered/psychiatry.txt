@@ -1,35 +1,252 @@
-# Psychiatry: 34 concepts already in Recall (id | title | questions)
-PSY-adhd | ADHD (attention-deficit hyperactivity) | 2
-PSY-alcohol-use-disorder | Alcohol use disorder (AUD) | 3
-PSY-alcohol-withdrawal | Alcohol withdrawal (delirium tremens) | 3
-PSY-autism-spectrum-disorder | Autism spectrum disorder (ASD) | 3
-PSY-beck-cognitive-triad | Beck's cognitive triad | 1
-PSY-bipolar-disorder | Bipolar disorder | 2
-PSY-borderline-personality-disorder | Borderline personality disorder | 1
-PSY-cannabis | Cannabis | 1
-PSY-capgras-syndrome | Capgras syndrome | 1
-PSY-catatonia | Catatonia | 1
-PSY-cognitive-screening | Cognitive screening (MMSE, MoCA) | 1
-PSY-conduct-disorder | Conduct disorder | 1
-PSY-defence-mechanisms | Defence mechanisms | 1
-PSY-delirium | Delirium | 2
-PSY-dissociative-amnesia | Dissociative amnesia (fugue) | 1
-PSY-eating-disorders | Eating disorders (anorexia, bulimia) | 2
-PSY-ect | Electroconvulsive therapy (ECT) | 1
+# Psychiatry: 251 concepts already in Recall (id | title | questions)
+PSY-22q11-2-deletion | 22q11.2 deletion (DiGeorge) | 4
+PSY-acceptance-commitment-therapy | Acceptance & commitment therapy | 4
+PSY-acute-intermittent-porphyria | Acute intermittent porphyria | 4
+PSY-acute-stress-disorder | Acute stress disorder | 4
+PSY-adhd | ADHD (attention-deficit hyperactivity) | 6
+PSY-adjustment-disorder | Adjustment disorder | 4
+PSY-agomelatine-and-reboxetine | Agomelatine and reboxetine | 4
+PSY-agoraphobia | Agoraphobia | 4
+PSY-alcohol-use-disorder | Alcohol use disorder (AUD) | 7
+PSY-alcohol-withdrawal | Alcohol withdrawal (delirium tremens) | 7
+PSY-alice-in-wonderland-syndrome | Alice in Wonderland syndrome | 4
+PSY-alzheimer-disease | Alzheimer disease | 4
+PSY-amisulpride-and-sulpiride | Amisulpride and sulpiride | 4
+PSY-amphetamine-and-stimulant-use | Amphetamine and stimulant use | 4
+PSY-anti-nmda-receptor-encephalitis | Anti-NMDA receptor encephalitis | 4
+PSY-anticholinergic-toxicity | Anticholinergic toxicity | 4
+PSY-antipsychotic-hyperprolactinemia | Antipsychotic hyperprolactinemia | 4
+PSY-antipsychotic-metabolic-syndrome | Antipsychotic metabolic syndrome | 4
+PSY-antisocial-personality-disorder | Antisocial personality disorder (ASPD) | 4
+PSY-anton-babinski-syndrome | Anton-Babinski syndrome | 4
+PSY-arfid | ARFID (avoidant food intake) | 4
+PSY-aripiprazole-and-partial-agonists | Aripiprazole and partial agonists | 4
+PSY-asenapine-and-iloperidone | Asenapine and iloperidone | 4
+PSY-atypical-depression | Atypical depression | 4
+PSY-autism-spectrum-disorder | Autism spectrum disorder (ASD) | 7
+PSY-avoidant-personality-disorder | Avoidant personality disorder (AvPD) | 4
+PSY-beck-cognitive-triad | Beck's cognitive triad | 5
+PSY-benzodiazepine-withdrawal | Benzodiazepine withdrawal | 4
+PSY-binge-eating-disorder | Binge-eating disorder | 4
+PSY-biofeedback-relaxation-therapy | Biofeedback & relaxation therapy | 4
+PSY-bipolar-depression-management | Bipolar depression management | 4
+PSY-bipolar-disorder | Bipolar disorder | 6
+PSY-body-dysmorphic-disorder | Body dysmorphic disorder (BDD) | 4
+PSY-borderline-personality-disorder | Borderline personality disorder | 5
+PSY-bowlby-ainsworth-attachment | Bowlby & Ainsworth attachment | 4
+PSY-brief-psychotic-disorder | Brief psychotic disorder | 4
+PSY-buprenorphine-and-methadone | Buprenorphine and methadone | 4
+PSY-bupropion-pharmacology | Bupropion pharmacology | 4
+PSY-buspirone-pharmacology | Buspirone pharmacology | 4
+PSY-caffeine-intoxication-withdrawal | Caffeine intoxication & withdrawal | 4
+PSY-cannabis | Cannabis | 5
+PSY-capgras-syndrome | Capgras syndrome | 5
+PSY-carbamazepine-in-psychiatry | Carbamazepine in psychiatry | 4
+PSY-cariprazine-and-brexpiprazole | Cariprazine and brexpiprazole | 4
+PSY-catatonia | Catatonia | 5
+PSY-charles-bonnet-syndrome | Charles Bonnet syndrome | 4
+PSY-childhood-onset-schizophrenia | Childhood-onset schizophrenia | 4
+PSY-chlorpromazine-and-low-potency-fgas | Chlorpromazine and low-potency FGAs | 4
+PSY-cholinesterase-inhibitors | Cholinesterase inhibitors | 4
+PSY-chronic-traumatic-encephalopathy | Chronic traumatic encephalopathy | 4
+PSY-circadian-rhythm-sleep-disorders | Circadian rhythm sleep disorders | 4
+PSY-classical-and-operant-conditioning | Classical and operant conditioning | 4
+PSY-clozapine | Clozapine | 4
+PSY-cocaine-intoxication-and-toxicity | Cocaine intoxication and toxicity | 4
+PSY-cognitive-behavioral-therapy | Cognitive behavioral therapy (CBT) | 4
+PSY-cognitive-screening | Cognitive screening (MMSE, MoCA) | 5
+PSY-communication-disorders | Communication disorders (stuttering) | 4
+PSY-conduct-disorder | Conduct disorder | 5
+PSY-consultation-liaison-psychiatry | Consultation-liaison psychiatry | 4
+PSY-conversion-disorder | Conversion disorder (FND) | 4
+PSY-cotard-delusion | Cotard delusion | 4
+PSY-creutzfeldt-jakob-disease | Creutzfeldt-Jakob disease (CJD) | 4
+PSY-cushing-syndrome-neuropsychiatry | Cushing syndrome neuropsychiatry | 4
+PSY-cyclothymic-disorder | Cyclothymic disorder | 4
+PSY-deep-brain-stimulation-vns | Deep brain stimulation & VNS | 4
+PSY-defence-mechanisms | Defence mechanisms | 5
+PSY-delirium | Delirium | 6
+PSY-delusional-disorder | Delusional disorder | 4
+PSY-dependent-personality-disorder | Dependent personality disorder (DPD) | 4
+PSY-depersonalization-derealization | Depersonalization-derealization | 4
+PSY-dhat-syndrome | Dhat syndrome | 4
+PSY-dialectical-behavior-therapy | Dialectical behavior therapy (DBT) | 4
+PSY-disinhibited-social-engagement | Disinhibited social engagement | 4
+PSY-disruptive-mood-dysregulation | Disruptive mood dysregulation | 4
+PSY-dissociative-amnesia | Dissociative amnesia (fugue) | 5
+PSY-dissociative-identity-disorder | Dissociative identity disorder (DID) | 4
+PSY-disulfiram-and-aversive-therapy | Disulfiram and aversive therapy | 4
+PSY-down-syndrome-neuropsychiatry | Down syndrome neuropsychiatry | 4
+PSY-eating-disorders | Eating disorders (anorexia, bulimia) | 6
+PSY-ekbom-syndrome | Ekbom syndrome (parasitosis) | 4
+PSY-ect | Electroconvulsive therapy (ECT) | 5
+PSY-emergency-psychiatric-agitation | Emergency psychiatric agitation | 4
+PSY-encopresis | Encopresis | 4
+PSY-enuresis | Enuresis (nocturnal) | 4
+PSY-epilepsy-and-interictal-psychosis | Epilepsy and interictal psychosis | 4
+PSY-erikson-psychosocial-stages | Erikson psychosocial stages | 4
+PSY-erotomania | Erotomania (De Clerambault) | 4
+PSY-excoriation-disorder | Excoriation (skin-picking) disorder | 4
+PSY-exposure-response-prevention | Exposure & response prevention | 4
 PSY-extrapyramidal-side-effects | Extrapyramidal side effects (EPS) | 7
-PSY-factitious-disorder | Factitious disorder | 2
-PSY-illusion | Illusion (perceptual disturbance) | 1
-PSY-major-depressive-disorder | Major depressive disorder (MDD) | 2
-PSY-mirtazapine | Mirtazapine | 1
-PSY-nms | Neuroleptic malignant syndrome (NMS) | 3
-PSY-ocd | Obsessive-compulsive disorder (OCD) | 2
-PSY-panic-disorder | Panic disorder | 1
-PSY-pimavanserin | Pimavanserin | 1
-PSY-ptsd | Post-traumatic stress disorder (PTSD) | 2
-PSY-postpartum-psychosis | Postpartum psychosis | 1
-PSY-premature-ejaculation | Premature ejaculation | 1
-PSY-schizophrenia | Schizophrenia | 3
-PSY-sleep-terrors | Sleep terrors (pavor nocturnus) | 1
-PSY-systematic-desensitisation | Systematic desensitisation | 1
-PSY-tangentiality | Tangentiality | 1
-PSY-tourette-syndrome | Tourette syndrome | 1
+PSY-factitious-disorder | Factitious disorder | 6
+PSY-family-group-therapy-concepts | Family & group therapy concepts | 4
+PSY-flumazenil-and-naloxone | Flumazenil and naloxone | 4
+PSY-folie-a-deux | Folie a deux (shared psychosis) | 4
+PSY-forensic-psychiatry-capacity | Forensic psychiatry & capacity | 4
+PSY-formal-thought-disorders | Formal thought disorders | 4
+PSY-fragile-x-syndrome-psychiatry | Fragile X syndrome psychiatry | 4
+PSY-fregoli-delusion | Fregoli delusion | 4
+PSY-frontotemporal-dementia | Frontotemporal dementia (FTD) | 4
+PSY-gabapentin-and-pregabalin | Gabapentin and pregabalin | 4
+PSY-gambling-disorder | Gambling disorder | 4
+PSY-ganser-syndrome | Ganser syndrome | 4
+PSY-gender-dysphoria | Gender dysphoria | 4
+PSY-generalized-anxiety-disorder | Generalized anxiety disorder (GAD) | 4
+PSY-geriatric-psychopharmacology | Geriatric psychopharmacology | 4
+PSY-gerstmann-syndrome | Gerstmann syndrome | 4
+PSY-ghb-intoxication-and-withdrawal | GHB intoxication and withdrawal | 4
+PSY-hallucinations-and-subtypes | Hallucinations and subtypes | 4
+PSY-hallucinogen-intoxication | Hallucinogen intoxication (LSD) | 4
+PSY-haloperidol-and-high-potency-fgas | Haloperidol and high-potency FGAs | 4
+PSY-hepatic-encephalopathy | Hepatic encephalopathy | 4
+PSY-histrionic-personality-disorder | Histrionic personality disorder (HPD) | 4
+PSY-hiv-associated-neurocognitive | HIV-associated neurocognitive | 4
+PSY-hoarding-disorder | Hoarding disorder | 4
+PSY-huntington-disease-psychiatry | Huntington disease psychiatry | 4
+PSY-hydroxyzine-and-beta-blockers | Hydroxyzine and beta-blockers | 4
+PSY-illness-anxiety-disorder | Illness anxiety disorder | 4
+PSY-illusion | Illusion (perceptual disturbance) | 5
+PSY-inhalant-use-disorder | Inhalant use disorder | 4
+PSY-insanity-defense | Insanity defense (McNaughten) | 4
+PSY-insomnia-disorder | Insomnia disorder | 4
+PSY-intellectual-developmental-disorder | Intellectual developmental disorder | 4
+PSY-intermittent-explosive-disorder | Intermittent explosive disorder | 4
+PSY-interpersonal-psychotherapy | Interpersonal psychotherapy (IPT) | 4
+PSY-ketamine-and-esketamine-therapy | Ketamine and esketamine therapy | 4
+PSY-kleine-levin-syndrome | Kleine-Levin syndrome | 4
+PSY-kluver-bucy-syndrome | Kluver-Bucy syndrome | 4
+PSY-kohlberg-moral-development | Kohlberg moral development | 4
+PSY-koro-and-culture-bound-syndromes | Koro and culture-bound syndromes | 4
+PSY-kratom-and-emerging-opioids | Kratom and emerging opioids | 4
+PSY-lamotrigine-in-psychiatry | Lamotrigine in psychiatry | 4
+PSY-lesch-nyhan-syndrome | Lesch-Nyhan syndrome | 4
+PSY-lewy-body-dementia | Lewy body dementia (DLB) | 4
+PSY-lithium-therapy-and-toxicity | Lithium therapy and toxicity | 4
+PSY-lithium-induced-diabetes-insipidus | Lithium-induced diabetes insipidus | 4
+PSY-lumateperone-and-xanomeline | Lumateperone and xanomeline | 4
+PSY-major-depressive-disorder | Major depressive disorder (MDD) | 6
+PSY-malingering-vs-factitious | Malingering vs factitious | 4
+PSY-mao-inhibitors | MAO inhibitors (MAOIs) | 4
+PSY-mdma-toxicity | MDMA (ecstasy) toxicity | 4
+PSY-melancholic-depression | Melancholic depression | 4
+PSY-memantine-pharmacology | Memantine pharmacology | 4
+PSY-mental-healthcare-act-2017 | Mental Healthcare Act 2017 (India) | 4
+PSY-mental-status-examination | Mental status examination (MSE) | 4
+PSY-mirtazapine | Mirtazapine | 5
+PSY-motivational-interviewing | Motivational interviewing (MI) | 4
+PSY-naltrexone-and-acamprosate | Naltrexone and acamprosate | 4
+PSY-narcissistic-personality-disorder | Narcissistic personality disorder (NPD) | 4
+PSY-narcolepsy | Narcolepsy | 4
+PSY-nms | Neuroleptic malignant syndrome (NMS) | 7
+PSY-neuropsychological-testing | Neuropsychological testing | 4
+PSY-neurosyphilis | Neurosyphilis (general paresis) | 4
+PSY-nicotine-dependence-and-cessation | Nicotine dependence and cessation | 4
+PSY-nightmare-disorder | Nightmare disorder | 4
+PSY-non-stimulant-adhd-drugs | Non-stimulant ADHD drugs | 4
+PSY-normal-pressure-hydrocephalus | Normal pressure hydrocephalus | 4
+PSY-ocd | Obsessive-compulsive disorder (OCD) | 6
+PSY-obsessive-compulsive-personality | Obsessive-compulsive personality (OCPD) | 4
+PSY-obstructive-sleep-apnea | Obstructive sleep apnea (OSA) | 4
+PSY-olanzapine-pharmacology | Olanzapine pharmacology | 4
+PSY-opioid-use-disorder | Opioid use disorder (OUD) | 4
+PSY-oppositional-defiant-disorder | Oppositional defiant disorder (ODD) | 4
+PSY-orexin-antagonists | Orexin antagonists (suvorexant) | 4
+PSY-othello-syndrome | Othello syndrome (morbid jealousy) | 4
+PSY-oxcarbazepine-and-topiramate | Oxcarbazepine and topiramate | 4
+PSY-panic-disorder | Panic disorder | 5
+PSY-paranoid-personality-disorder | Paranoid personality disorder (PPD) | 4
+PSY-paraphilic-disorders | Paraphilic disorders | 4
+PSY-parkinson-disease-neuropsychiatry | Parkinson disease neuropsychiatry | 4
+PSY-pediatric-bipolar-disorder | Pediatric bipolar disorder | 4
+PSY-pediatric-depression-black-box | Pediatric depression & black box | 4
+PSY-pediatric-ocd-and-pandas | Pediatric OCD and PANDAS | 4
+PSY-pellagra | Pellagra (niacin deficiency) | 4
+PSY-perinatal-psychopharmacology | Perinatal psychopharmacology | 4
+PSY-persistent-depressive-disorder | Persistent depressive disorder (PDD) | 4
+PSY-phencyclidine-toxicity | Phencyclidine (PCP) toxicity | 4
+PSY-piaget-cognitive-development | Piaget cognitive development | 4
+PSY-pica-and-rumination-disorder | Pica and rumination disorder | 4
+PSY-pimavanserin | Pimavanserin | 5
+PSY-pimozide-and-fluphenazine | Pimozide and fluphenazine | 4
+PSY-post-stroke-depression | Post-stroke depression | 4
+PSY-ptsd | Post-traumatic stress disorder (PTSD) | 6
+PSY-postpartum-blues-vs-depression | Postpartum blues vs depression | 4
+PSY-postpartum-psychosis | Postpartum psychosis | 5
+PSY-prader-willi-angelman-syndromes | Prader-Willi & Angelman syndromes | 4
+PSY-prazosin-in-ptsd-nightmares | Prazosin in PTSD nightmares | 4
+PSY-premature-ejaculation | Premature ejaculation | 5
+PSY-premenstrual-dysphoric-disorder | Premenstrual dysphoric disorder | 4
+PSY-prolonged-grief-disorder | Prolonged grief disorder | 4
+PSY-pseudodementia-vs-dementia | Pseudodementia vs dementia | 4
+PSY-psychiatric-rating-scales | Psychiatric rating scales | 4
+PSY-psychoanalytic-concepts | Psychoanalytic concepts | 4
+PSY-psychological-testing | Psychological testing (projective) | 4
+PSY-pyromania-and-kleptomania | Pyromania and kleptomania | 4
+PSY-quetiapine-pharmacology | Quetiapine pharmacology | 4
+PSY-ramelteon-and-melatonin | Ramelteon and melatonin | 4
+PSY-rapid-cycling-bipolar-disorder | Rapid cycling bipolar disorder | 4
+PSY-reactive-attachment-disorder | Reactive attachment disorder | 4
+PSY-rem-sleep-behavior-disorder | REM sleep behavior disorder (RBD) | 4
+PSY-restless-legs-syndrome | Restless legs syndrome (RLS) | 4
+PSY-rett-syndrome-neuropsychiatry | Rett syndrome neuropsychiatry | 4
+PSY-risperidone-and-paliperidone | Risperidone and paliperidone | 4
+PSY-schizoaffective-disorder | Schizoaffective disorder | 4
+PSY-schizoid-personality-disorder | Schizoid personality disorder | 4
+PSY-schizophrenia | Schizophrenia | 7
+PSY-schizophreniform-disorder | Schizophreniform disorder | 4
+PSY-schizotypal-personality-disorder | Schizotypal personality disorder | 4
+PSY-schneider-first-rank-symptoms | Schneider first-rank symptoms | 4
+PSY-seasonal-affective-disorder | Seasonal affective disorder | 4
+PSY-selective-mutism | Selective mutism | 4
+PSY-separation-anxiety-disorder | Separation anxiety disorder | 4
+PSY-serotonin-syndrome | Serotonin syndrome | 4
+PSY-sexual-dysfunction-disorders | Sexual dysfunction disorders | 4
+PSY-sleep-architecture-eeg-waves | Sleep architecture & EEG waves | 4
+PSY-sleep-terrors | Sleep terrors (pavor nocturnus) | 5
+PSY-sleepwalking | Sleepwalking (somnambulism) | 4
+PSY-snris | SNRIs (venlafaxine, duloxetine) | 4
+PSY-social-anxiety-disorder | Social anxiety disorder (SAD) | 4
+PSY-somatic-symptom-disorder | Somatic symptom disorder | 4
+PSY-specific-learning-disorder | Specific learning disorder | 4
+PSY-specific-phobia | Specific phobia | 4
+PSY-ssris-and-discontinuation | SSRIs and discontinuation | 4
+PSY-stereotypic-movement-disorder | Stereotypic movement disorder | 4
+PSY-steroid-induced-psychosis | Steroid-induced psychosis | 4
+PSY-stimulants | Stimulants (methylphenidate) | 4
+PSY-substance-use-in-pregnancy | Substance use in pregnancy | 4
+PSY-suicide-risk-assessment | Suicide risk assessment | 4
+PSY-synthetic-cannabinoids | Synthetic cannabinoids (K2/Spice) | 4
+PSY-synthetic-cathinones | Synthetic cathinones (bath salts) | 4
+PSY-systematic-desensitisation | Systematic desensitisation | 5
+PSY-tangentiality | Tangentiality | 5
+PSY-tardive-dyskinesia-management | Tardive dyskinesia management | 4
+PSY-thought-content-perception-signs | Thought content & perception signs | 4
+PSY-thyroid-disorders-in-psychiatry | Thyroid disorders in psychiatry | 4
+PSY-tobacco-cyp1a2-interactions | Tobacco & CYP1A2 interactions | 4
+PSY-tourette-syndrome | Tourette syndrome | 5
+PSY-transcranial-magnetic-stimulation | Transcranial magnetic stimulation | 4
+PSY-traumatic-brain-injury | Traumatic brain injury (TBI) | 4
+PSY-trazodone-pharmacology | Trazodone pharmacology | 4
+PSY-treatment-resistant-depression | Treatment-resistant depression | 4
+PSY-trichotillomania | Trichotillomania | 4
+PSY-tricyclic-antidepressants | Tricyclic antidepressants (TCAs) | 4
+PSY-valproate-in-psychiatry | Valproate in psychiatry | 4
+PSY-vascular-dementia | Vascular dementia | 4
+PSY-vitamin-b12-neuropsychiatry | Vitamin B12 neuropsychiatry | 4
+PSY-vortioxetine-and-vilazodone | Vortioxetine and vilazodone | 4
+PSY-wernicke-vs-broca-aphasia | Wernicke vs Broca aphasia | 4
+PSY-wernicke-korsakoff-syndrome | Wernicke-Korsakoff syndrome | 4
+PSY-wilson-disease-psychiatry | Wilson disease psychiatry | 4
+PSY-z-drugs | Z-drugs (zolpidem, zaleplon) | 4
+PSY-ziprasidone-and-lurasidone | Ziprasidone and lurasidone | 4

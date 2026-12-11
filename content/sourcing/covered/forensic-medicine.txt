@@ -1,87 +1,278 @@
-# Forensic Medicine: 86 concepts already in Recall (id | title | questions)
+# Forensic Medicine: 277 concepts already in Recall (id | title | questions)
+FMT-abrasion-and-incised-wounds | Abrasion and incised wounds | 4
 FMT-abrin-poisoning | Abrin (Abrus precatorius) poisoning | 194
-FMT-activated-charcoal | Activated charcoal | 2
-FMT-adipocere | Adipocere (saponification) | 1
+FMT-aconite-poisoning | Aconite (meetha zahar) poisoning | 4
+FMT-activated-charcoal | Activated charcoal | 6
+FMT-acute-zinc-oxide-metal-fume-fever | Acute zinc oxide metal fume fever | 4
+FMT-adipocere | Adipocere (saponification) | 5
 FMT-consent-age-treatment | Age of consent for treatment | 21
-FMT-aluminium-phosphide-poisoning | Aluminium phosphide poisoning | 2
-FMT-amanita-poisoning | Amanita (alpha-amanitin) poisoning | 2
-FMT-anticholinergic-poisoning | Anticholinergic poisoning (datura) | 3
-FMT-arsenic-poisoning | Arsenic poisoning | 2
-FMT-benzodiazepine-overdose | Benzodiazepine overdose (flumazenil) | 3
-FMT-beta-blocker-poisoning | Beta-blocker poisoning | 3
+FMT-alcohol-intoxication-and-breathalyser | Alcohol intoxication and breathalyser | 4
+FMT-alcoholic-fasting-hypoglycaemia | Alcoholic fasting hypoglycaemia | 4
+FMT-algor-mortis | Algor mortis (postmortem cooling) | 4
+FMT-alkali-corrosive-poisoning | Alkali corrosive poisoning | 4
+FMT-aluminium-phosphide-poisoning | Aluminium phosphide poisoning | 6
+FMT-amanita-poisoning | Amanita (alpha-amanitin) poisoning | 6
+FMT-ammonia-and-sulphur-dioxide-toxicity | Ammonia and sulphur dioxide toxicity | 4
+FMT-amphetamine-and-mdma-toxicity | Amphetamine and MDMA toxicity | 4
+FMT-anaesthetic-and-surgical-deaths | Anaesthetic and surgical deaths | 4
+FMT-anticholinergic-poisoning | Anticholinergic poisoning (datura) | 7
+FMT-antihistamine-and-diphenhydramine | Antihistamine and diphenhydramine | 4
+FMT-antipsychotic-toxicity-and-nms | Antipsychotic toxicity and NMS | 4
+FMT-arsenic-poisoning | Arsenic poisoning | 6
+FMT-art-and-surrogacy-regulation-acts-2021 | ART and Surrogacy Regulation Acts 2021 | 4
+FMT-artefacts-at-forensic-autopsy | Artefacts at forensic autopsy | 4
+FMT-autoerotic-asphyxia | Autoerotic asphyxia (forensic death) | 4
+FMT-ballistics-and-firearm-mechanics | Ballistics and firearm mechanics | 4
+FMT-bansdola-and-traumatic-neck-holds | Bansdola and traumatic neck holds | 4
+FMT-barbiturate-overdose-and-coma | Barbiturate overdose and coma | 4
+FMT-barium-carbonate-poisoning | Barium carbonate poisoning | 4
+FMT-barotrauma-and-decompression-sickness | Barotrauma and decompression sickness | 4
+FMT-battered-baby-syndrome | Battered baby syndrome (Caffey) | 4
+FMT-benzene-and-industrial-solvents | Benzene and industrial solvents | 4
+FMT-benzodiazepine-overdose | Benzodiazepine overdose (flumazenil) | 7
+FMT-beryllium-and-cobalt-toxicology | Beryllium and cobalt toxicology | 4
+FMT-beta-blocker-poisoning | Beta-blocker poisoning | 7
+FMT-biological-warfare-toxins-anthrax-t2 | Biological warfare toxins: anthrax & T2 | 4
 FMT-biomedical-research-ethics-and-trials | Biomedical research ethics and trials | 49
+FMT-biomedical-waste-management-rules | Biomedical Waste Management Rules | 4
+FMT-blast-and-explosion-injuries | Blast and explosion injuries | 4
+FMT-bloodstain-pattern-analysis | Bloodstain pattern analysis | 4
+FMT-bns-2023-consent-exceptions | BNS 2023 consent exceptions | 4
+FMT-bns-2023-criminal-responsibility | BNS 2023 criminal responsibility | 4
+FMT-bns-2023-dowry-and-miscarriage | BNS 2023 dowry and miscarriage | 4
+FMT-bns-2023-homicide-and-murder | BNS 2023 homicide and murder | 4
+FMT-bns-2023-hurt-and-grievous-hurt | BNS 2023 hurt and grievous hurt | 4
+FMT-bns-2023-kidnapping-and-trafficking | BNS 2023 kidnapping and trafficking | 4
+FMT-bns-2023-medical-negligence | BNS 2023 medical negligence | 4
+FMT-bns-2023-perjury-and-certificates | BNS 2023 perjury and certificates | 4
+FMT-bns-2023-poisoning-and-food | BNS 2023 poisoning and food | 4
+FMT-bns-2023-rash-driving-and-acid-attack | BNS 2023 rash driving and acid attack | 4
+FMT-bns-2023-sexual-assault-and-stalking | BNS 2023 sexual assault and stalking | 4
+FMT-bns-2023-suicide-and-abetment | BNS 2023 suicide and abetment | 4
+FMT-bns-2023-wrongful-restraint-assault | BNS 2023 wrongful restraint & assault | 4
+FMT-bnss-2023-arrest-and-medical-exam | BNSS 2023 arrest and medical exam | 4
+FMT-bnss-2023-courts-and-sentencing-powers | BNSS 2023 courts and sentencing powers | 4
+FMT-bnss-2023-inquest-and-autopsy | BNSS 2023 inquest and autopsy | 4
+FMT-bnss-2023-pregnancy-and-capital-sentence | BNSS 2023 pregnancy and capital sentence | 4
+FMT-bnss-2023-summons-and-reports | BNSS 2023 summons and reports | 4
+FMT-body-packing-and-body-stuffing | Body packing and body stuffing | 4
+FMT-boron-and-boric-acid-toxicity | Boron and boric acid toxicity | 4
+FMT-botulism-neurotoxin | Botulism neurotoxin (forensic) | 4
 FMT-brainstem-death | Brainstem death (THOA) | 8
-FMT-thermal-burns | Burns: antemortem vs postmortem | 1
-FMT-calcium-channel-blocker-overdose | Calcium channel blocker overdose | 1
+FMT-bromide-and-iodine-toxicity | Bromide (bromism) and iodine toxicity | 4
+FMT-bsa-2023-court-testimony-rules | BSA 2023 court testimony rules | 4
+FMT-bsa-2023-electronic-and-dna-evidence | BSA 2023 electronic and DNA evidence | 4
+FMT-bsa-2023-expert-evidence | BSA 2023 expert evidence | 4
+FMT-bsa-2023-privileged-communication | BSA 2023 privileged communication | 4
+FMT-thermal-burns | Burns: antemortem vs postmortem | 5
+FMT-cadmium-and-itai-itai-toxicity | Cadmium and itai-itai toxicity | 4
+FMT-calcium-channel-blocker-overdose | Calcium channel blocker overdose | 5
+FMT-calotropis-and-croton-toxicity | Calotropis and croton toxicity | 4
+FMT-camphor-and-naphthalene-toxicity | Camphor and naphthalene toxicity | 4
+FMT-cannabis-and-hallucinogen-toxicity | Cannabis and hallucinogen toxicity | 4
+FMT-cantharides-poisoning | Cantharides (Spanish fly) poisoning | 4
+FMT-carbamate-insecticide-poisoning | Carbamate insecticide poisoning | 4
+FMT-carbamazepine-and-phenytoin-toxicity | Carbamazepine and phenytoin toxicity | 4
 FMT-carbon-monoxide-poisoning | Carbon monoxide poisoning (CO) | 7
-FMT-carbon-tetrachloride-toxicity | Carbon tetrachloride toxicity | 1
-FMT-cocaine-toxicity | Cocaine toxicity | 3
-FMT-contusion-dating | Contusion (bruise) dating | 1
-FMT-corrosive-acid-poisoning | Corrosive acid poisoning | 1
+FMT-carbon-tetrachloride-toxicity | Carbon tetrachloride toxicity | 5
+FMT-cerbera-odollam | Cerbera odollam (suicide tree) | 4
+FMT-cheiloscopy-poroscopy-rugoscopy | Cheiloscopy, poroscopy & rugoscopy | 4
+FMT-chlorine-and-phosgene-gas-toxicity | Chlorine and phosgene gas toxicity | 4
+FMT-chloroquine-and-quinine-poisoning | Chloroquine and quinine poisoning | 4
+FMT-choking-cafe-coronary-gagging | Choking, cafe coronary & gagging | 4
+FMT-chromium-and-nickel-toxicology | Chromium and nickel toxicology | 4
+FMT-clonidine-and-alpha-2-agonist-toxicity | Clonidine and alpha-2 agonist toxicity | 4
+FMT-cocaine-toxicity | Cocaine toxicity | 7
+FMT-colchicine-and-podophyllin-toxicity | Colchicine and podophyllin toxicity | 4
+FMT-consent-in-surgery-and-clinical-trials | Consent in surgery and clinical trials | 4
+FMT-consumer-protection-act-2019 | Consumer Protection Act 2019 (medical) | 4
+FMT-contusion-dating | Contusion (bruise) dating | 5
+FMT-copper-sulphate-poisoning | Copper sulphate poisoning | 4
+FMT-corrosive-acid-poisoning | Corrosive acid poisoning | 5
+FMT-criminal-abortion-and-infanticide | Criminal abortion and infanticide | 4
+FMT-curare-and-succinylcholine-forensic | Curare and succinylcholine forensic | 4
 FMT-custodial-deaths-and-torture | Custodial deaths and torture | 7
+FMT-custodial-trauma-falanga-electric | Custodial trauma: falanga & electric | 4
 FMT-cyanide-poisoning | Cyanide poisoning | 5
-FMT-dactylography | Dactylography (fingerprints) | 1
+FMT-dactylography | Dactylography (fingerprints) | 5
+FMT-dapsone-and-sulfonamide-toxicology | Dapsone and sulfonamide toxicology | 4
 FMT-death-certification-and-registration | Death certification and registration | 7
+FMT-defence-and-fabricated-wounds | Defence and fabricated wounds | 4
 FMT-dental-age-estimation | Dental age estimation (Gustafson) | 11
-FMT-dialysable-toxins | Dialysable toxins (I STUMBLE) | 1
-FMT-digoxin-toxicity | Digoxin toxicity | 2
-FMT-dimercaprol-bal | Dimercaprol (BAL) | 1
-FMT-dinitrophenol-poisoning | Dinitrophenol poisoning | 1
+FMT-dialysable-toxins | Dialysable toxins (I STUMBLE) | 5
+FMT-digitalis-purpurea-squill-plants | Digitalis purpurea & squill plants | 4
+FMT-digoxin-toxicity | Digoxin toxicity | 6
+FMT-dimercaprol-bal | Dimercaprol (BAL) | 5
+FMT-dinitrophenol-poisoning | Dinitrophenol poisoning | 5
 FMT-disability-law-rpwd-act | Disability law (RPwD Act) | 34
-FMT-drowning | Drowning (antemortem) | 1
-FMT-drug-safety-and-forensic-pharmacology | Drug safety and forensic pharmacology | 3
-FMT-dying-declaration | Dying declaration | 2
-FMT-epidemic-dropsy | Epidemic dropsy (argemone oil) | 1
-FMT-fetal-age-haase | Fetal age estimation (Haase) | 3
-FMT-firearm-wounds | Firearm wounds: range of fire | 2
-FMT-fluoroacetate-poisoning | Fluoroacetate poisoning | 1
+FMT-drowning | Drowning (antemortem) | 5
+FMT-drug-safety-and-forensic-pharmacology | Drug safety and forensic pharmacology | 7
+FMT-dying-declaration | Dying declaration | 6
+FMT-elder-abuse-and-forensic-geriatrics | Elder abuse and forensic geriatrics | 4
+FMT-electrical-injuries | Electrical injuries (forensic) | 4
+FMT-epidemic-dropsy | Epidemic dropsy (argemone oil) | 5
+FMT-ergot-and-ergotamine-toxicity | Ergot and ergotamine toxicity | 4
+FMT-exhumation-and-skeletal-autopsy | Exhumation and skeletal autopsy | 4
+FMT-fetal-age-haase | Fetal age estimation (Haase) | 7
+FMT-firearm-wounds | Firearm wounds: range of fire | 6
+FMT-fluoride-and-hydrofluoric-acid | Fluoride and hydrofluoric acid | 4
+FMT-fluoroacetate-poisoning | Fluoroacetate poisoning | 5
+FMT-food-poisoning-staph-and-b-cereus | Food poisoning: staph and B. cereus | 4
+FMT-forensic-age-estimation | Forensic age estimation (ossification) | 4
+FMT-forensic-anthropology | Forensic anthropology (race & skull) | 4
+FMT-forensic-autopsy-incisions-methods | Forensic autopsy incisions & methods | 4
+FMT-forensic-aviation-railway-deaths | Forensic aviation & railway deaths | 4
+FMT-forensic-botany-pollen-diatoms | Forensic botany, pollen & diatoms | 4
+FMT-forensic-dna-profiling | Forensic DNA profiling (STR) | 4
+FMT-forensic-document-handwriting-exam | Forensic document & handwriting exam | 4
+FMT-forensic-embalming-and-preservation | Forensic embalming and preservation | 4
+FMT-forensic-entomology-and-pmi | Forensic entomology and PMI | 4
+FMT-forensic-entomotoxicology-soil | Forensic entomotoxicology & soil | 4
+FMT-forensic-genetics-y-str-paternity | Forensic genetics: Y-STR & paternity | 4
+FMT-forensic-histopathology-wound-dating | Forensic histopathology: wound dating | 4
+FMT-forensic-microbiology-autopsy-sepsis | Forensic microbiology & autopsy sepsis | 4
+FMT-forensic-odontology-and-bites | Forensic odontology and bites | 4
+FMT-forensic-odontology-age-sex | Forensic odontology: age & sex | 4
+FMT-forensic-osteology-pelvis-femur | Forensic osteology: pelvis & femur | 4
 FMT-forensic-personal-identification | Forensic personal identification | 13
+FMT-forensic-pregnancy-and-delivery | Forensic pregnancy and delivery | 4
+FMT-forensic-psychiatry | Forensic psychiatry (civil law) | 8
+FMT-forensic-psychology-narco-polygraph | Forensic psychology: narco & polygraph | 4
 FMT-forensic-quality-control-and-probability | Forensic quality control and probability | 26
-FMT-good-samaritan-and-accident-law | Good Samaritan and accident law | 2
+FMT-forensic-radiology-virtopsy | Forensic radiology & virtopsy | 4
+FMT-forensic-radiology-and-gunshot-x-ray | Forensic radiology and gunshot X-ray | 4
+FMT-forensic-seminal-stain-testing | Forensic seminal stain testing | 4
+FMT-forensic-serology-bloodstain-tests | Forensic serology: bloodstain tests | 4
+FMT-forensic-taphonomy-and-skeletonizing | Forensic taphonomy and skeletonizing | 4
+FMT-forensic-trace-glass-paint-soil | Forensic trace: glass, paint & soil | 4
+FMT-forensic-voice-gait-biometrics | Forensic voice & gait biometrics | 4
+FMT-forensic-wound-ballistics-shotgun | Forensic wound ballistics: shotgun | 4
+FMT-gabapentin-and-baclofen-overdose | Gabapentin and baclofen overdose | 4
+FMT-garrotting-and-mugging-strangulation | Garrotting and mugging strangulation | 4
+FMT-ghb-and-ketamine-date-rape-toxicology | GHB and ketamine date-rape toxicology | 4
+FMT-glyphosate-and-chlorophenoxy-herbicides | Glyphosate and chlorophenoxy herbicides | 4
+FMT-good-samaritan-and-accident-law | Good Samaritan and accident law | 6
+FMT-hair-and-bloodstain-forensics | Hair and bloodstain forensics | 4
 FMT-hanging | Hanging and ligature strangulation | 14
 FMT-head-injury | Head injury: skull and brain | 8
+FMT-heat-stroke-and-hyperthermia | Heat stroke and hyperthermia | 4
 FMT-hospital-governance-and-patient-rights | Hospital governance and patient rights | 76
-FMT-hydrostatic-test-lungs | Hydrostatic test (lungs) | 1
+FMT-hydrocarbon-aspiration-toxicity | Hydrocarbon aspiration toxicity | 4
+FMT-hydrogen-sulphide | Hydrogen sulphide (sewer gas) | 4
+FMT-hydrostatic-test-lungs | Hydrostatic test (lungs) | 5
+FMT-hymenoptera-envenoming | Hymenoptera (bee and wasp) envenoming | 4
+FMT-hypothermia-and-cold-death | Hypothermia and cold death | 4
+FMT-impotence-sterility-and-nullity | Impotence, sterility, and nullity | 4
 FMT-indian-criminal-and-medical-statutes | Indian criminal and medical statutes | 149
 FMT-inquest | Inquest (Indian criminal procedure) | 10
-FMT-iron-poisoning | Iron poisoning | 2
-FMT-isoniazid-toxicity | Isoniazid toxicity | 1
-FMT-jamaican-vomiting-sickness | Jamaican vomiting sickness | 1
-FMT-lacerated-wounds | Lacerated wounds | 1
-FMT-lathyrism | Lathyrism (kesari dal) | 1
+FMT-insulin-overdose | Insulin overdose (forensic homicide) | 4
+FMT-iron-poisoning | Iron poisoning | 6
+FMT-isoniazid-toxicity | Isoniazid toxicity | 5
+FMT-isopropyl-alcohol-toxicity | Isopropyl alcohol (rubbing) toxicity | 4
+FMT-jamaican-vomiting-sickness | Jamaican vomiting sickness | 5
+FMT-jellyfish-and-venomous-marine-stings | Jellyfish and venomous marine stings | 4
+FMT-judicial-hanging-vs-suicidal-autopsy | Judicial hanging vs suicidal autopsy | 4
+FMT-khat-cathinones-synthetic-cannabis | Khat, cathinones & synthetic cannabis | 4
+FMT-lacerated-wounds | Lacerated wounds | 5
+FMT-lathyrism | Lathyrism (kesari dal) | 5
 FMT-lead-poisoning | Lead poisoning (plumbism) | 8
-FMT-lightning-injury | Lightning injury | 1
-FMT-livor-mortis | Livor mortis (postmortem lividity) | 1
-FMT-mcnaughton-rule | McNaughton rule (insanity) | 1
+FMT-lightning-injury | Lightning injury | 5
+FMT-lithium-toxicity | Lithium toxicity (forensic) | 4
+FMT-livor-mortis | Livor mortis (postmortem lividity) | 5
+FMT-local-anaesthetic-systemic-toxicity | Local anaesthetic systemic toxicity | 4
+FMT-magnesium-phosphide-rodenticide-toxicity | Magnesium phosphide rodenticide toxicity | 4
+FMT-malignant-hyperthermia-toxicology | Malignant hyperthermia toxicology | 4
+FMT-manganese-and-manganism-toxicology | Manganese and manganism toxicology | 4
+FMT-marine-toxins-ciguatera-scombroid | Marine toxins: ciguatera & scombroid | 4
+FMT-marking-nut-toxicity | Marking nut (Semecarpus) toxicity | 4
+FMT-mass-disaster-victim-identification | Mass disaster victim identification | 4
+FMT-maternal-mortality-forensic-autopsy | Maternal mortality forensic autopsy | 4
+FMT-mcnaughton-rule | McNaughton rule (insanity) | 5
+FMT-mechanical-asphyxia | Mechanical asphyxia (suffocation) | 4
 FMT-medical-certificates-and-records | Medical certificates and records | 11
 FMT-medical-confidentiality | Medical confidentiality | 44
 FMT-medical-ethics-and-professional-duties | Medical ethics and professional duties | 48
+FMT-medical-jurisprudence-nmc-ethics | Medical jurisprudence: NMC & ethics | 4
 FMT-mtp-act | Medical termination of pregnancy (MTP) | 21
 FMT-medicolegal-documentation-and-evidence | Medicolegal documentation and evidence | 165
 FMT-mental-healthcare-act-2017 | Mental Healthcare Act 2017 | 13
-FMT-mercury-poisoning | Mercury poisoning | 2
-FMT-opioid-overdose-naloxone | Opioid overdose and naloxone | 2
+FMT-mercury-poisoning | Mercury poisoning | 6
+FMT-metformin-lactic-acidosis | Metformin lactic acidosis (MALA) | 4
+FMT-methemoglobinemia-toxicology | Methemoglobinemia toxicology | 4
+FMT-methotrexate-and-vincristine-overdose | Methotrexate and vincristine overdose | 4
+FMT-monoamine-oxidase-inhibitor-toxicity | Monoamine oxidase inhibitor toxicity | 4
+FMT-mummification | Mummification (postmortem) | 4
+FMT-munchausen-syndrome-by-proxy | Munchausen syndrome by proxy (MSBP) | 4
+FMT-mycotoxins-aflatoxin-and-ochratoxin | Mycotoxins: aflatoxin and ochratoxin | 4
+FMT-ndps-act-1985-forensic-classification | NDPS Act 1985 forensic classification | 4
+FMT-negative-and-obscure-autopsies | Negative and obscure autopsies | 4
+FMT-nerve-agent-toxicology | Nerve agent (sarin/VX) toxicology | 4
+FMT-nicotine-and-tobacco-poisoning | Nicotine and tobacco poisoning | 4
+FMT-nutmeg-kava-herbal-hepatotoxins | Nutmeg, kava & herbal hepatotoxins | 4
+FMT-nux-vomica-and-brucine-toxicity | Nux vomica and brucine toxicity | 4
+FMT-opioid-overdose-naloxone | Opioid overdose and naloxone | 6
+FMT-organochlorine-toxicity | Organochlorine (DDT/lindane) toxicity | 4
 FMT-organophosphate-poisoning | Organophosphate poisoning | 9
+FMT-oxalic-acid-poisoning | Oxalic acid poisoning | 4
 FMT-paracetamol-poisoning | Paracetamol (acetaminophen) poisoning | 7
-FMT-paraquat-poisoning | Paraquat poisoning | 1
+FMT-paraquat-poisoning | Paraquat poisoning | 5
 FMT-patient-safety-and-clinical-governance | Patient safety and clinical governance | 15
-FMT-phenol-poisoning | Phenol (carbolic acid) poisoning | 1
+FMT-pcpndt-act-1994-sex-selection-law | PCPNDT Act 1994 sex selection law | 4
+FMT-phenol-poisoning | Phenol (carbolic acid) poisoning | 5
+FMT-phenolphthalein-and-laxative-abuse | Phenolphthalein and laxative abuse | 4
+FMT-phosphorus-poisoning | Phosphorus poisoning | 4
+FMT-plumbago-and-capsicum-irritants | Plumbago and Capsicum irritants | 4
 FMT-pocso-act | POCSO Act (child sexual abuse) | 47
-FMT-poisoning-antidotes-general | Poisoning antidotes (general) | 1
+FMT-poisoning-antidotes-general | Poisoning antidotes (general) | 5
+FMT-positional-and-burking-asphyxia | Positional and burking asphyxia | 4
+FMT-postmortem-chemistry-csf-pericardial | Postmortem chemistry: CSF & pericardial | 4
+FMT-postmortem-drug-redistribution | Postmortem drug redistribution (PMR) | 4
 FMT-professional-misconduct | Professional misconduct | 14
-FMT-putrefaction | Putrefaction (postmortem) | 3
-FMT-res-ipsa-loquitur | Res ipsa loquitur | 2
-FMT-rigor-mortis | Rigor mortis and cadaveric spasm | 1
-FMT-salicylate-poisoning | Salicylate poisoning | 4
-FMT-scorpion-sting | Scorpion sting | 1
-FMT-snakebite-envenoming | Snakebite envenoming | 3
-FMT-strychnine-poisoning | Strychnine poisoning | 2
-FMT-sulfonylurea-toxicity | Sulfonylurea toxicity | 1
-FMT-telemedicine-practice-guidelines | Telemedicine practice guidelines | 2
-FMT-tetrodotoxin | Tetrodotoxin (TTX) | 1
-FMT-thallium-poisoning | Thallium poisoning | 1
-FMT-time-since-death | Time since death (PMI) | 2
+FMT-putrefaction | Putrefaction (postmortem) | 7
+FMT-pyrethroid-insecticide-toxicity | Pyrethroid insecticide toxicity | 4
+FMT-radiation-and-microwave-injuries | Radiation and microwave injuries | 4
+FMT-regional-injuries | Regional injuries (neck and spine) | 12
+FMT-res-ipsa-loquitur | Res ipsa loquitur | 6
+FMT-ricinus-communis-toxicity | Ricinus communis (castor) toxicity | 4
+FMT-rigor-mortis | Rigor mortis and cadaveric spasm | 5
+FMT-salicylate-poisoning | Salicylate poisoning | 8
+FMT-scalds-and-chemical-splash-burns | Scalds and chemical splash burns | 4
+FMT-scorpion-sting | Scorpion sting | 5
+FMT-selenium-and-selenosis-toxicity | Selenium and selenosis toxicity | 4
+FMT-serotonin-syndrome-toxicology | Serotonin syndrome toxicology | 4
+FMT-sexual-offences-under-bns-2023 | Sexual offences under BNS 2023 | 4
+FMT-sexual-perversions | Sexual perversions (paraphilias) | 4
+FMT-silver-and-gold-toxicology | Silver (argyria) and gold toxicology | 4
+FMT-skeletal-sex-and-stature | Skeletal sex and stature | 4
+FMT-snakebite-envenoming | Snakebite envenoming | 7
+FMT-spider-envenoming-widow-and-recluse | Spider envenoming: widow and recluse | 4
+FMT-stab-and-chop-wounds | Stab and chop wounds | 4
+FMT-starvation-and-neglect-deaths | Starvation and neglect deaths | 4
+FMT-strychnine-poisoning | Strychnine poisoning | 6
+FMT-sudden-death-in-epilepsy-sports | Sudden death in epilepsy & sports | 4
+FMT-sudden-infant-death-syndrome | Sudden infant death syndrome (SIDS) | 4
+FMT-sudden-natural-death | Sudden natural death (cardiac/CNS) | 4
+FMT-sulfonylurea-toxicity | Sulfonylurea toxicity | 5
+FMT-tandem-ricochet-dum-dum-bullets | Tandem, ricochet & dum-dum bullets | 4
+FMT-tattoos-scars-and-occupational-marks | Tattoos, scars, and occupational marks | 4
+FMT-tear-gas-and-riot-control-agents | Tear gas and riot control agents | 4
+FMT-telemedicine-practice-guidelines | Telemedicine practice guidelines | 6
+FMT-tetrodotoxin | Tetrodotoxin (TTX) | 5
+FMT-thallium-poisoning | Thallium poisoning | 5
+FMT-theophylline-and-caffeine-toxicity | Theophylline and caffeine toxicity | 4
+FMT-throttling-and-manual-strangulation | Throttling and manual strangulation | 4
+FMT-time-since-death | Time since death (PMI) | 6
+FMT-toluene-and-inhalant-glue-sniffing | Toluene and inhalant glue sniffing | 4
 FMT-toxic-alcohols | Toxic alcohols (methanol, EG) | 5
-FMT-toxicology-sample-preservation | Toxicology sample preservation | 2
-FMT-tca-overdose | Tricyclic antidepressant (TCA) overdose | 4
-FMT-yellow-oleander-poisoning | Yellow oleander poisoning | 1
+FMT-toxicology-sample-preservation | Toxicology sample preservation | 6
+FMT-traffic-and-pedestrian-injuries | Traffic and pedestrian injuries | 4
+FMT-traumatic-asphyxia | Traumatic asphyxia (Perthes syndrome) | 4
+FMT-tca-overdose | Tricyclic antidepressant (TCA) overdose | 8
+FMT-valproic-acid-overdose-toxicology | Valproic acid overdose toxicology | 4
+FMT-virtual-autopsy | Virtual autopsy (virtopsy) | 4
+FMT-vitreous-humour-biochemistry | Vitreous humour biochemistry | 4
+FMT-warfare-blistering-agents | Warfare blistering agents (mustard) | 4
+FMT-warfarin-and-superwarfarin-toxicity | Warfarin and superwarfarin toxicity | 4
+FMT-water-hemlock-poison-hemlock | Water hemlock (Cicuta) & poison hemlock | 4
+FMT-yellow-oleander-poisoning | Yellow oleander poisoning | 5
+FMT-zinc-phosphide-rodenticide-toxicity | Zinc phosphide rodenticide toxicity | 4

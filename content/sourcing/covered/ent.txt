@@ -1,61 +1,295 @@
-# ENT: 60 concepts already in Recall (id | title | questions)
+# ENT: 294 concepts already in Recall (id | title | questions)
+ENT-aberrant-internal-carotid-artery | Aberrant internal carotid artery | 4
+ENT-achalasia-cardia | Achalasia cardia (ENT view) | 4
+ENT-acinic-cell-carcinoma | Acinic cell carcinoma | 4
 ENT-acoustic-neuroma | Acoustic neuroma | 8
-ENT-acute-epiglottitis | Acute epiglottitis | 2
+ENT-acute-bacterial-rhinosinusitis | Acute bacterial rhinosinusitis | 4
+ENT-acute-bacterial-tracheitis | Acute bacterial tracheitis | 4
+ENT-acute-epiglottitis | Acute epiglottitis | 6
+ENT-acute-invasive-fungal-sinusitis | Acute invasive fungal sinusitis | 4
+ENT-acute-mastoiditis | Acute mastoiditis | 4
 ENT-acute-otitis-media | Acute otitis media (AOM) | 8
+ENT-acute-suppurative-parotitis | Acute suppurative parotitis | 4
+ENT-adenoid-cystic-carcinoma | Adenoid cystic carcinoma | 4
+ENT-adenoids-and-adenoidectomy | Adenoids and adenoidectomy | 4
+ENT-allergic-fungal-rhinosinusitis | Allergic fungal rhinosinusitis (AFRS) | 4
+ENT-allergic-rhinitis | Allergic rhinitis (ARIA) | 4
+ENT-allergic-vs-non-allergic-rhinitis-test | Allergic vs non-allergic rhinitis test | 4
+ENT-alport-syndrome | Alport syndrome (ENT) | 4
+ENT-ameloblastoma | Ameloblastoma (ENT maxillofacial) | 4
 ENT-antrochoanal-polyp | Antrochoanal polyp | 7
 ENT-atrophic-rhinitis | Atrophic rhinitis (ozaena) | 6
 ENT-audiology-and-audiometry | Audiology and audiometry | 124
+ENT-auditory-brainstem-implant | Auditory brainstem implant (ABI) | 4
+ENT-auditory-neuropathy | Auditory neuropathy (ANSD) | 4
+ENT-auricular-haematoma | Auricular haematoma (cauliflower ear) | 4
+ENT-auricular-perichondritis | Auricular perichondritis | 4
+ENT-autoimmune-inner-ear-disease | Autoimmune inner ear disease (AIED) | 4
+ENT-bezold-and-citelli-mastoid-abscesses | Bezold and Citelli mastoid abscesses | 4
+ENT-bilateral-vestibulopathy | Bilateral vestibulopathy | 4
+ENT-blowout-fracture-of-orbit | Blowout fracture of orbit | 4
+ENT-boerhaave-oesophageal-perforation | Boerhaave oesophageal perforation | 4
+ENT-bone-anchored-hearing-aid | Bone-anchored hearing aid (BAHA) | 4
 ENT-bppv | BPPV (benign positional vertigo) | 6
+ENT-branchial-cleft-cyst | Branchial cleft cyst | 4
+ENT-branchial-pouch-anomalies | Branchial pouch anomalies (3rd/4th) | 4
+ENT-branchio-oto-renal-syndrome | Branchio-oto-renal (BOR) syndrome | 4
+ENT-bullous-myringitis | Bullous myringitis | 4
+ENT-caldwell-luc-antrostomy | Caldwell-Luc antrostomy | 4
+ENT-caloric-vestibular-testing | Caloric vestibular testing | 4
+ENT-carcinoma-ex-pleomorphic-adenoma | Carcinoma ex pleomorphic adenoma | 4
+ENT-carotid-body-tumour | Carotid body tumour | 4
+ENT-castleman-disease | Castleman disease (cervical ENT) | 4
+ENT-cavernous-sinus-thrombosis | Cavernous sinus thrombosis (sinogenic) | 4
+ENT-cerebellopontine-angle-epidermoid | Cerebellopontine angle epidermoid | 4
+ENT-cervical-tuberculous-lymphadenitis | Cervical tuberculous lymphadenitis | 4
+ENT-charge-syndrome | CHARGE syndrome (ENT) | 4
+ENT-choanal-atresia | Choanal atresia | 4
 ENT-cholesteatoma | Cholesteatoma | 8
+ENT-cholesterol-granuloma | Cholesterol granuloma (petrous) | 4
+ENT-chondrodermatitis-nodularis-helicis | Chondrodermatitis nodularis helicis | 4
+ENT-chondroradionecrosis-of-larynx | Chondroradionecrosis of larynx | 4
+ENT-chronic-rhinosinusitis | Chronic rhinosinusitis (CRS) | 4
 ENT-chronic-suppurative-otitis-media | Chronic suppurative otitis media | 11
+ENT-cochlear-nerve-aplasia | Cochlear nerve aplasia | 4
+ENT-cogan-syndrome | Cogan syndrome (ENT) | 4
+ENT-concha-bullosa-and-haller-cells | Concha bullosa and Haller cells | 4
+ENT-congenital-cholesteatoma | Congenital cholesteatoma | 4
 ENT-congenital-neck-swellings | Congenital neck swellings | 15
+ENT-contact-granuloma-of-larynx | Contact granuloma of larynx | 4
+ENT-cricoarytenoid-joint-arthritis | Cricoarytenoid joint arthritis (RA) | 4
+ENT-cricopharyngeal-spasm-and-bar | Cricopharyngeal spasm and bar | 4
+ENT-cricothyroidotomy | Cricothyroidotomy (emergency) | 4
+ENT-croup | Croup (laryngotracheobronchitis) | 4
+ENT-csf-leak-repair | CSF leak repair (Hadad-Bassagasteguy) | 4
 ENT-csf-rhinorrhea | CSF rhinorrhea | 10
+ENT-cystic-hygroma | Cystic hygroma (lymphangioma) | 4
+ENT-dacryocystorhinostomy | Dacryocystorhinostomy (endoscopic) | 4
+ENT-deep-neck-space-anatomy | Deep neck space anatomy | 4
+ENT-deviated-nasal-septum | Deviated nasal septum (DNS) | 4
 ENT-dysphagia-and-swallowing-disorders | Dysphagia and swallowing disorders | 33
-ENT-eagle-syndrome | Eagle syndrome | 2
+ENT-eagle-syndrome | Eagle syndrome | 6
+ENT-electrocochleography | Electrocochleography (ECoG) | 4
+ENT-empty-nose-syndrome | Empty nose syndrome | 4
+ENT-endolymphatic-sac-tumour | Endolymphatic sac tumour (VHL) | 4
+ENT-enlarged-vestibular-aqueduct | Enlarged vestibular aqueduct (EVA) | 4
+ENT-eosinophilic-oesophagitis | Eosinophilic oesophagitis (ENT) | 4
 ENT-epistaxis | Epistaxis | 11
+ENT-esthesioneuroblastoma | Esthesioneuroblastoma | 4
+ENT-ethmoidal-nasal-polyps | Ethmoidal nasal polyps | 4
 ENT-eustachian-tube-and-middle-ear | Eustachian tube and middle ear | 82
+ENT-exostosis-and-osteoma-of-eac | Exostosis and osteoma of EAC | 4
+ENT-external-branch-of-sln | External branch of SLN (Cernea) | 4
 ENT-external-ear-and-pinna-disorders | External ear and pinna disorders | 5
 ENT-facial-nerve-palsy | Facial nerve palsy (Bell palsy) | 25
-ENT-frey-syndrome | Frey syndrome | 3
+ENT-facial-nerve-schwannoma | Facial nerve schwannoma | 4
+ENT-faucial-diphtheria | Faucial diphtheria (ENT) | 4
+ENT-fibrous-dysplasia-of-skull-base | Fibrous dysplasia of skull base | 4
+ENT-first-bite-syndrome | First-bite syndrome | 4
+ENT-foreign-body-bronchus | Foreign body bronchus | 4
+ENT-foreign-body-oesophagus | Foreign body oesophagus | 4
+ENT-frey-syndrome | Frey syndrome | 7
+ENT-frontal-sinus-fracture | Frontal sinus fracture | 4
+ENT-functional-endoscopic-sinus-surgery | Functional endoscopic sinus surgery | 4
+ENT-glomus-jugulare-tumour | Glomus jugulare tumour | 4
 ENT-glomus-tympanicum | Glomus tympanicum (paraganglioma) | 5
+ENT-glossopharyngeal-neuralgia | Glossopharyngeal neuralgia | 4
+ENT-goldenhar-syndrome | Goldenhar syndrome (OAVS) | 4
+ENT-granulomatosis-with-polyangiitis-ent | Granulomatosis with polyangiitis ENT | 4
 ENT-gustation-and-taste-disorders | Gustation and taste disorders | 17
 ENT-head-and-neck-vascular-and-space-lesions | Head and neck vascular and space lesions | 17
 ENT-hearing-aids-and-cochlear-implants | Hearing aids and cochlear implants | 25
+ENT-hemifacial-spasm | Hemifacial spasm (neurovascular) | 4
+ENT-hereditary-haemorrhagic-telangiectasia | Hereditary haemorrhagic telangiectasia | 4
+ENT-high-riding-jugular-bulb | High-riding jugular bulb | 4
+ENT-hypopharyngeal-carcinoma | Hypopharyngeal carcinoma | 4
 ENT-inverted-papilloma | Inverted papilloma | 5
+ENT-jervell-and-lange-nielsen-syndrome | Jervell and Lange-Nielsen syndrome | 4
 ENT-juvenile-nasopharyngeal-angiofibroma | Juvenile nasopharyngeal angiofibroma | 10
+ENT-juvenile-ossifying-fibroma | Juvenile ossifying fibroma (sinonasal) | 4
+ENT-juvenile-recurrent-parotitis | Juvenile recurrent parotitis | 4
+ENT-kartagener-and-young-syndromes | Kartagener and Young syndromes | 4
+ENT-keratosis-obturans | Keratosis obturans | 4
+ENT-kikuchi-fujimoto-disease | Kikuchi-Fujimoto disease (ENT) | 4
+ENT-labyrinthitis | Labyrinthitis | 4
+ENT-laryngeal-amyloidosis | Laryngeal amyloidosis | 4
 ENT-laryngeal-and-voice-disorders | Laryngeal and voice disorders | 160
 ENT-laryngeal-carcinoma | Laryngeal carcinoma | 20
+ENT-laryngeal-chondrosarcoma | Laryngeal chondrosarcoma | 4
+ENT-laryngeal-cleft | Laryngeal cleft (congenital) | 4
+ENT-laryngeal-foreign-body-and-heimlich | Laryngeal foreign body and Heimlich | 4
+ENT-laryngeal-framework-thyroplasty | Laryngeal framework thyroplasty | 4
+ENT-laryngeal-myasthenia-gravis | Laryngeal myasthenia gravis | 4
 ENT-laryngeal-nerve-injury | Laryngeal nerve injury (RLN, SLN) | 12
-ENT-laryngeal-papillomatosis | Laryngeal papillomatosis (RRP) | 2
-ENT-laryngomalacia | Laryngomalacia | 2
-ENT-lemierre-syndrome | Lemierre syndrome | 4
-ENT-ludwig-angina | Ludwig angina | 4
+ENT-laryngeal-papillomatosis | Laryngeal papillomatosis (RRP) | 6
+ENT-laryngeal-trauma-and-fracture | Laryngeal trauma and fracture | 4
+ENT-laryngeal-tuberculosis | Laryngeal tuberculosis | 4
+ENT-laryngeal-web | Laryngeal web (congenital) | 4
+ENT-laryngocele | Laryngocele | 4
+ENT-laryngomalacia | Laryngomalacia | 6
+ENT-laryngopharyngeal-reflux | Laryngopharyngeal reflux (LPR) | 4
+ENT-laryngotracheal-stenosis | Laryngotracheal stenosis (Myer-Cotton) | 4
+ENT-lateral-sinus-thrombophlebitis | Lateral sinus thrombophlebitis | 4
+ENT-le-fort-midfacial-fractures | Le Fort midfacial fractures | 4
+ENT-lemierre-syndrome | Lemierre syndrome | 8
+ENT-lingual-thyroid | Lingual thyroid (ectopic) | 4
+ENT-lingual-tonsil-hypertrophy | Lingual tonsil hypertrophy | 4
+ENT-ludwig-angina | Ludwig angina | 8
+ENT-mal-de-debarquement-syndrome | Mal de debarquement syndrome | 4
+ENT-malignant-external-auditory-canal-scc | Malignant external auditory canal SCC | 4
+ENT-mandibular-fractures | Mandibular fractures | 4
+ENT-masticator-and-buccal-space-infection | Masticator and buccal space infection | 4
+ENT-mastoidectomy | Mastoidectomy (CWU vs CWD) | 4
+ENT-maxillary-fungal-ball | Maxillary fungal ball (mycetoma) | 4
+ENT-maxillary-sinus-carcinoma | Maxillary sinus carcinoma | 4
 ENT-meniere-disease | Meniere disease | 10
-ENT-nasal-septal-haematoma | Nasal septal haematoma | 4
+ENT-microtia-and-aural-atresia | Microtia and aural atresia | 4
+ENT-mikulicz-and-kuttner-tumour | Mikulicz and Kuttner tumour (IgG4) | 4
+ENT-minor-salivary-gland-tumours | Minor salivary gland tumours | 4
+ENT-mucocele-and-fordyce-spots | Mucocele and Fordyce spots (oral) | 4
+ENT-mucocele-of-paranasal-sinus | Mucocele of paranasal sinus | 4
+ENT-mucoepidermoid-carcinoma | Mucoepidermoid carcinoma | 4
+ENT-muscle-tension-dysphonia | Muscle tension dysphonia (MTD) | 4
+ENT-myringoplasty-and-graft-materials | Myringoplasty and graft materials | 4
+ENT-nasal-bone-fracture | Nasal bone fracture | 4
+ENT-nasal-dermoid-cyst | Nasal dermoid cyst | 4
+ENT-nasal-foreign-body-in-children | Nasal foreign body in children | 4
+ENT-nasal-glioma-and-encephalocele | Nasal glioma and encephalocele | 4
+ENT-nasal-myiasis | Nasal myiasis (maggots) | 4
+ENT-nasal-septal-haematoma | Nasal septal haematoma | 8
+ENT-nasal-septal-perforation | Nasal septal perforation | 4
+ENT-nasal-valve-collapse | Nasal valve collapse | 4
+ENT-nasal-vestibulitis-and-furuncle | Nasal vestibulitis and furuncle | 4
+ENT-naso-orbito-ethmoid-fracture | Naso-orbito-ethmoid (NOE) fracture | 4
 ENT-nasopharyngeal-carcinoma | Nasopharyngeal carcinoma (NPC) | 19
+ENT-neck-dissection-classification | Neck dissection classification | 4
+ENT-necrotizing-sialometaplasia | Necrotizing sialometaplasia | 4
 ENT-newborn-hearing-screening | Newborn hearing screening | 8
+ENT-noise-induced-hearing-loss | Noise-induced hearing loss (NIHL) | 4
 ENT-obstructive-sleep-apnoea-ent | Obstructive sleep apnoea (ENT) | 20
+ENT-odontogenic-sinusitis | Odontogenic sinusitis | 4
+ENT-oesophageal-caustic-injury | Oesophageal caustic injury | 4
+ENT-oesophageal-stricture | Oesophageal stricture (benign peptic) | 4
 ENT-olfaction-and-smell-disorders | Olfaction and smell disorders | 33
+ENT-oral-candidiasis | Oral candidiasis (thrush and types) | 4
 ENT-oral-cavity-and-head-neck-oncology | Oral cavity and head-neck oncology | 27
+ENT-oral-cavity-squamous-carcinoma | Oral cavity squamous carcinoma | 4
+ENT-oral-leukoplakia-and-erythroplakia | Oral leukoplakia and erythroplakia | 4
+ENT-oral-lichen-planus | Oral lichen planus (ENT) | 4
+ENT-oral-submucous-fibrosis | Oral submucous fibrosis (OSMF) | 4
+ENT-orbital-cellulitis | Orbital cellulitis (Chandler stages) | 4
+ENT-oroantral-fistula | Oroantral fistula | 4
+ENT-oropharyngeal-hpv-carcinoma | Oropharyngeal HPV carcinoma | 4
+ENT-ossiculoplasty | Ossiculoplasty (PORP and TORP) | 4
 ENT-osteomeatal-complex | Osteomeatal complex | 8
+ENT-osteoradionecrosis-of-mandible | Osteoradionecrosis of mandible | 4
+ENT-osteoradionecrosis-of-temporal-bone | Osteoradionecrosis of temporal bone | 4
+ENT-otic-barotrauma | Otic barotrauma | 4
+ENT-otitic-hydrocephalus | Otitic hydrocephalus | 4
 ENT-otitis-externa | Otitis externa (malignant, fungal) | 17
+ENT-otitis-media-with-effusion | Otitis media with effusion (OME) | 4
+ENT-otogenic-brain-abscess | Otogenic brain abscess | 4
+ENT-otogenic-meningitis | Otogenic meningitis | 4
 ENT-otosclerosis | Otosclerosis | 5
+ENT-otosyphilis | Otosyphilis | 4
+ENT-ototoxicity | Ototoxicity (drug-induced) | 4
 ENT-palatine-tonsil | Palatine tonsil | 27
-ENT-peritonsillar-abscess | Peritonsillar abscess (quinsy) | 3
+ENT-parapharyngeal-carotid-pseudoaneurysm | Parapharyngeal carotid pseudoaneurysm | 4
+ENT-parapharyngeal-space-abscess | Parapharyngeal space abscess | 4
+ENT-parapharyngeal-space-tumours | Parapharyngeal space tumours | 4
+ENT-parathyroid-adenoma | Parathyroid adenoma (ENT surgery) | 4
+ENT-parotid-duct-injury | Parotid duct injury (Stensen) | 4
+ENT-patulous-eustachian-tube | Patulous Eustachian tube | 4
+ENT-pemphigus-vulgaris-vs-pemphigoid-ent | Pemphigus vulgaris vs pemphigoid ENT | 4
+ENT-pendred-syndrome | Pendred syndrome (ENT) | 4
+ENT-perilymphatic-fistula | Perilymphatic fistula | 4
+ENT-peritonsillar-abscess | Peritonsillar abscess (quinsy) | 7
+ENT-persistent-postural-dizziness | Persistent postural dizziness (PPPD) | 4
+ENT-persistent-stapedial-artery | Persistent stapedial artery | 4
+ENT-petrous-apicitis | Petrous apicitis (Gradenigo) | 4
+ENT-pharyngocutaneous-fistula | Pharyngocutaneous fistula (laryngectomy) | 4
 ENT-pleomorphic-adenoma | Pleomorphic adenoma | 10
-ENT-plummer-vinson | Plummer-Vinson syndrome | 3
+ENT-plummer-vinson | Plummer-Vinson syndrome | 7
+ENT-post-tonsillectomy-haemorrhage | Post-tonsillectomy haemorrhage | 4
+ENT-posterior-glottic-stenosis | Posterior glottic stenosis | 4
+ENT-pott-puffy-tumour | Pott puffy tumour | 4
+ENT-preauricular-sinus | Preauricular sinus | 4
+ENT-presbycusis | Presbycusis (age hearing loss) | 4
+ENT-presbylaryngis | Presbylaryngis (vocal fold atrophy) | 4
 ENT-primary-ciliary-dyskinesia-ent | Primary ciliary dyskinesia (ENT) | 7
+ENT-puberphonia | Puberphonia (mutational falsetto) | 4
+ENT-ramsay-hunt-syndrome | Ramsay Hunt syndrome | 4
+ENT-ranula | Ranula (floor of mouth) | 4
+ENT-recurrent-laryngeal-nerve-anatomy | Recurrent laryngeal nerve anatomy | 4
+ENT-relapsing-polychondritis | Relapsing polychondritis (ENT) | 4
 ENT-retropharyngeal-abscess | Retropharyngeal abscess | 6
-ENT-rhinoscleroma | Rhinoscleroma | 1
+ENT-rhinitis-medicamentosa | Rhinitis medicamentosa | 4
+ENT-rhinolith | Rhinolith (nasal calculus) | 4
+ENT-rhinoplasty-osteotomy-and-grafts | Rhinoplasty osteotomy and grafts | 4
+ENT-rhinoscleroma | Rhinoscleroma | 5
 ENT-rhinosinusitis-and-nasal-disorders | Rhinosinusitis and nasal disorders | 87
-ENT-rinne-weber-tests | Rinne and Weber tests | 4
+ENT-rhinosporidiosis | Rhinosporidiosis | 4
+ENT-rinne-weber-tests | Rinne and Weber tests | 8
 ENT-salivary-gland-disorders | Salivary gland disorders | 32
-ENT-sudden-sensorineural-hearing-loss | Sudden sensorineural hearing loss | 3
-ENT-tinnitus-and-sound-tolerance | Tinnitus and sound tolerance | 4
+ENT-samter-triad | Samter triad (AERD) | 4
+ENT-sarcoidosis-of-head-and-neck | Sarcoidosis of head and neck | 4
+ENT-schatzki-ring-and-oesophageal-webs | Schatzki ring and oesophageal webs | 4
+ENT-septoplasty-vs-smr | Septoplasty vs SMR (submucous) | 4
+ENT-sialendoscopy | Sialendoscopy (salivary endoscopy) | 4
+ENT-sialosis | Sialosis (sialadenosis) | 4
+ENT-silent-sinus-syndrome | Silent sinus syndrome | 4
+ENT-sinonasal-lymphoma | Sinonasal lymphoma (NK/T-cell) | 4
+ENT-sinonasal-mucosal-melanoma | Sinonasal mucosal melanoma | 4
+ENT-sinonasal-osteoma | Sinonasal osteoma (Gardner) | 4
+ENT-sjogren-syndrome | Sjogren syndrome (salivary ENT) | 4
+ENT-spasmodic-dysphonia | Spasmodic dysphonia | 4
+ENT-sphenoid-sinusitis | Sphenoid sinusitis (isolated) | 4
+ENT-stapedectomy-and-stapedotomy | Stapedectomy and stapedotomy | 4
+ENT-subglottic-carcinoma | Subglottic carcinoma (laryngeal) | 4
+ENT-subglottic-haemangioma | Subglottic haemangioma | 4
+ENT-subglottic-stenosis | Subglottic stenosis | 4
+ENT-sublingual-gland-tumours | Sublingual gland tumours | 4
+ENT-submandibular-sialolithiasis | Submandibular sialolithiasis | 4
+ENT-sudden-sensorineural-hearing-loss | Sudden sensorineural hearing loss | 7
+ENT-superior-canal-dehiscence | Superior canal dehiscence (SSCD) | 4
+ENT-superior-orbital-fissure-syndrome | Superior orbital fissure syndrome | 4
+ENT-supraglottic-vs-glottic-carcinoma | Supraglottic vs glottic carcinoma | 4
+ENT-temporal-bone-fractures | Temporal bone fractures | 4
+ENT-thornwaldt-cyst | Thornwaldt cyst | 4
+ENT-thyroglossal-duct-cyst | Thyroglossal duct cyst | 4
+ENT-thyroidectomy-nerve-and-parathyroid | Thyroidectomy nerve and parathyroid | 4
+ENT-tinnitus-and-sound-tolerance | Tinnitus and sound tolerance | 8
+ENT-torus-palatinus-and-torus-mandibularis | Torus palatinus and torus mandibularis | 4
+ENT-tracheal-stenosis | Tracheal stenosis (post-intubation) | 4
+ENT-tracheo-innominate-artery-fistula | Tracheo-innominate artery fistula | 4
+ENT-tracheoesophageal-fistula | Tracheoesophageal fistula (acquired) | 4
+ENT-tracheomalacia | Tracheomalacia | 4
 ENT-tracheostomy | Tracheostomy | 13
-ENT-tullio-phenomenon | Tullio phenomenon | 2
+ENT-treacher-collins-syndrome | Treacher Collins syndrome | 4
+ENT-tuberculous-otitis-media | Tuberculous otitis media | 4
+ENT-tullio-phenomenon | Tullio phenomenon | 6
+ENT-tympanic-membrane-perforation | Tympanic membrane perforation | 4
 ENT-tympanometry | Tympanometry | 23
+ENT-tympanoplasty | Tympanoplasty (Wullstein types) | 4
+ENT-tympanosclerosis | Tympanosclerosis | 4
+ENT-usher-syndrome | Usher syndrome (ENT) | 4
+ENT-vagal-schwannoma-and-paraganglioma | Vagal schwannoma and paraganglioma | 4
+ENT-vasomotor-rhinitis | Vasomotor rhinitis | 4
+ENT-vemp-vestibular-testing | VEMP vestibular testing | 4
+ENT-verrucous-carcinoma-of-larynx | Verrucous carcinoma of larynx | 4
 ENT-vestibular-disorders-and-testing | Vestibular disorders and testing | 53
-ENT-vincent-angina | Vincent angina (trench mouth) | 1
+ENT-vestibular-migraine | Vestibular migraine | 4
+ENT-vestibular-neuritis | Vestibular neuritis | 4
+ENT-video-head-impulse-test | Video head impulse test (vHIT) | 4
+ENT-vidian-neurectomy-and-posterior-nasal | Vidian neurectomy and posterior nasal | 4
+ENT-vincent-angina | Vincent angina (trench mouth) | 5
+ENT-vocal-cord-polyp-and-reinke-oedema | Vocal cord polyp and Reinke oedema | 4
+ENT-vocal-fold-leukoplakia-and-dysplasia | Vocal fold leukoplakia and dysplasia | 4
+ENT-vocal-fold-paresis-and-paralysis | Vocal fold paresis and paralysis | 4
+ENT-vocal-fold-sulcus-and-cyst | Vocal fold sulcus and cyst | 4
 ENT-vocal-nodules | Vocal nodules (singer's nodes) | 6
+ENT-voice-rehabilitation-post-laryngectomy | Voice rehabilitation post-laryngectomy | 4
+ENT-waardenburg-syndrome | Waardenburg syndrome (ENT) | 4
+ENT-warthin-tumour | Warthin tumour | 4
 ENT-zenker-diverticulum | Zenker diverticulum | 8
+ENT-zygomaticomaxillary-complex-fracture | Zygomaticomaxillary complex fracture | 4

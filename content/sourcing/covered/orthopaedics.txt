@@ -1,115 +1,253 @@
-# Orthopaedics: 114 concepts already in Recall (id | title | questions)
-ORT-achilles-tendon-rupture | Achilles tendon rupture | 2
-ORT-achondroplasia | Achondroplasia | 2
-ORT-acute-compartment-syndrome | Acute compartment syndrome (ACS) | 4
+# Orthopaedics: 252 concepts already in Recall (id | title | questions)
+ORT-accessory-navicular-syndrome | Accessory navicular syndrome | 4
+ORT-acetabular-fracture | Acetabular fracture | 4
+ORT-achilles-tendinopathy | Achilles tendinopathy | 4
+ORT-achilles-tendon-rupture | Achilles tendon rupture | 6
+ORT-achondroplasia | Achondroplasia | 6
+ORT-acromioclavicular-joint-injury | Acromioclavicular joint injury | 4
+ORT-acute-compartment-syndrome | Acute compartment syndrome (ACS) | 8
 ORT-acute-hematogenous-osteomyelitis | Acute hematogenous osteomyelitis | 5
-ORT-adhesive-capsulitis | Adhesive capsulitis (frozen shoulder) | 1
-ORT-adolescent-idiopathic-scoliosis | Adolescent idiopathic scoliosis (AIS) | 1
-ORT-adult-flatfoot | Adult flatfoot (PTT dysfunction) | 1
-ORT-ankle-fracture | Ankle fracture (Weber, Maisonneuve) | 2
-ORT-acl | Anterior cruciate ligament (ACL) | 2
-ORT-anterior-shoulder-dislocation | Anterior shoulder dislocation | 3
-ORT-atypical-femoral-fracture | Atypical femoral fracture | 1
-ORT-avascular-necrosis-femoral-head | Avascular necrosis of femoral head | 3
-ORT-baker-cyst | Baker cyst (popliteal cyst) | 2
-ORT-bennett-fracture | Bennett fracture | 1
-ORT-biceps-tendon-rupture | Biceps tendon rupture | 2
-ORT-blount-disease | Blount disease (tibia vara) | 1
-ORT-bone-cysts | Bone cysts (simple and aneurysmal) | 3
-ORT-bone-tumour-epicentres | Bone tumour epicentres | 1
-ORT-brachial-plexus-palsy | Brachial plexus: Erb's palsy | 2
-ORT-bucket-handle-meniscal-tear | Bucket-handle meniscal tear | 1
-ORT-c1-c2-injuries | C1-C2 injuries and instability | 3
-ORT-calcaneus-fracture | Calcaneus fracture | 1
-ORT-carpal-tunnel | Carpal tunnel syndrome | 1
-ORT-cauda-equina | Cauda equina syndrome | 2
-ORT-csm | Cervical spondylotic myelopathy | 1
-ORT-charcot-neuroarthropathy | Charcot neuroarthropathy | 2
-ORT-chondroblastoma | Chondroblastoma | 1
-ORT-chondrosarcoma | Chondrosarcoma | 1
-ORT-chordoma | Chordoma | 1
-ORT-chronic-osteomyelitis | Chronic osteomyelitis (Brodie abscess) | 2
-ORT-clavicle-fracture | Clavicle fracture | 2
-ORT-clubfoot-ctev | Clubfoot (CTEV) | 2
-ORT-colles-fracture | Colles fracture | 2
-ORT-common-peroneal-palsy | Common peroneal nerve palsy | 2
-ORT-crps | Complex regional pain syndrome (CRPS) | 1
-ORT-congenital-torticollis | Congenital muscular torticollis | 1
-ORT-de-quervain | De Quervain tenosynovitis | 2
-ORT-ddh | Developmental dysplasia of hip (DDH) | 3
-ORT-dupuytren | Dupuytren contracture | 2
-ORT-ewing-sarcoma | Ewing sarcoma | 4
-ORT-fat-embolism-syndrome | Fat embolism syndrome | 2
-ORT-femoral-neck-fracture | Femoral neck fracture | 4
-ORT-femoral-shaft-fracture | Femoral shaft fracture | 2
-ORT-fifth-metatarsal-fracture | Fifth metatarsal base fracture (Jones) | 2
-ORT-finger-tendon-avulsions | Finger tendon avulsions (mallet, jersey) | 2
-ORT-fracture-healing | Fracture healing (primary vs secondary) | 1
-ORT-giant-cell-tumour | Giant cell tumour (GCT) | 2
-ORT-hallux-valgus | Hallux valgus | 1
-ORT-hook-of-hamate | Hook of hamate fracture | 1
-ORT-prepatellar-bursitis | Housemaid's knee (prepatellar) | 1
-ORT-impending-pathologic-fracture | Impending pathologic fracture | 1
-ORT-intertrochanteric-fracture | Intertrochanteric fracture | 1
-ORT-klippel-feil | Klippel-Feil syndrome | 1
-ORT-knee-dislocation | Knee dislocation | 1
-ORT-lateral-ankle-sprain | Lateral ankle sprain | 2
-ORT-lateral-epicondylitis | Lateral epicondylitis | 1
-ORT-lateral-humeral-condyle-fracture | Lateral humeral condyle fracture | 1
-ORT-legg-calve-perthes | Legg-Calve-Perthes disease | 1
-ORT-lisfranc-injury | Lisfranc injury | 1
-ORT-lumbar-disc-herniation | Lumbar disc herniation (L5-S1) | 2
-ORT-lumbar-spinal-stenosis | Lumbar spinal stenosis | 1
-ORT-lunate-dislocation | Lunate dislocation | 2
-ORT-madelung-deformity | Madelung deformity | 1
-ORT-melorheostosis | Melorheostosis | 1
-ORT-monteggia-fracture-dislocation | Monteggia fracture-dislocation | 2
-ORT-morton-neuroma | Morton neuroma | 2
-ORT-myositis-ossificans | Myositis ossificans | 1
-ORT-non-ossifying-fibroma | Non-ossifying fibroma | 1
-ORT-nonunion-bone-grafting | Nonunion and bone grafting | 2
-ORT-nursemaid-elbow | Nursemaid elbow (pulled elbow) | 2
-ORT-olecranon-bursitis | Olecranon bursitis | 1
-ORT-ollier-maffucci | Ollier and Maffucci syndromes | 1
-ORT-open-fracture | Open fracture management | 2
-ORT-osgood-schlatter | Osgood-Schlatter disease | 1
-ORT-osteochondritis-dissecans | Osteochondritis dissecans | 1
-ORT-osteochondroma | Osteochondroma | 1
-ORT-osteoid-osteoma | Osteoid osteoma | 1
-ORT-osteopetrosis | Osteopetrosis | 1
-ORT-osteosarcoma | Osteosarcoma | 4
-ORT-patella-fracture | Patella fracture | 1
-ORT-patellar-dislocation | Patellar dislocation (lateral) | 1
-ORT-pelvic-ring-fracture | Pelvic ring fracture (Young-Burgess) | 1
-ORT-peripheral-nerve-injury | Peripheral nerve injury (Seddon) | 2
-ORT-pvns | Pigmented villonodular synovitis (PVNS) | 1
-ORT-piriformis-syndrome | Piriformis syndrome | 1
-ORT-plantar-fasciitis | Plantar fasciitis | 1
-ORT-pcl | Posterior cruciate ligament (PCL) | 2
-ORT-posterior-hip-dislocation | Posterior hip dislocation | 3
-ORT-posterior-shoulder-dislocation | Posterior shoulder dislocation | 1
-ORT-prosthetic-joint-infection | Prosthetic joint infection | 2
-ORT-pyogenic-flexor-tenosynovitis | Pyogenic flexor tenosynovitis | 1
-ORT-radial-head-fracture | Radial head fracture | 1
-ORT-radial-nerve-palsy | Radial nerve palsy | 2
-ORT-rotator-cuff-tear | Rotator cuff tear | 4
-ORT-salter-harris | Salter-Harris fractures | 1
-ORT-scaphoid-fracture | Scaphoid fracture | 3
-ORT-septic-arthritis | Septic arthritis | 4
-ORT-skeletal-tuberculosis | Skeletal tuberculosis (Pott spine) | 4
-ORT-skiers-thumb | Skier's thumb (UCL injury) | 1
-ORT-scfe | Slipped capital femoral epiphysis (SCFE) | 2
-ORT-soft-tissue-sarcoma | Soft tissue sarcoma (synovial sarcoma) | 2
-ORT-spinal-cord-injury-syndromes | Spinal cord injury syndromes | 2
-ORT-spondylolisthesis | Spondylolysis and spondylolisthesis | 1
+ORT-adamantinoma-of-tibia | Adamantinoma of tibia | 4
+ORT-adhesive-capsulitis | Adhesive capsulitis (frozen shoulder) | 5
+ORT-adolescent-idiopathic-scoliosis | Adolescent idiopathic scoliosis (AIS) | 5
+ORT-adult-flatfoot | Adult flatfoot (PTT dysfunction) | 5
+ORT-alkaptonuria-arthritis | Alkaptonuria (ochronotic) arthritis | 4
+ORT-ankle-fracture | Ankle fracture (Weber, Maisonneuve) | 6
+ORT-ankylosing-spondylitis | Ankylosing spondylitis (AS) | 4
+ORT-acl | Anterior cruciate ligament (ACL) | 6
+ORT-anterior-interosseous-nerve-palsy | Anterior interosseous nerve palsy | 4
+ORT-anterior-shoulder-dislocation | Anterior shoulder dislocation | 7
+ORT-atypical-femoral-fracture | Atypical femoral fracture | 5
+ORT-avascular-necrosis-femoral-head | Avascular necrosis of femoral head | 7
+ORT-baker-cyst | Baker cyst (popliteal cyst) | 6
+ORT-bankart-lesion-of-shoulder | Bankart lesion of shoulder | 4
+ORT-barton-fracture | Barton fracture | 4
+ORT-bennett-fracture | Bennett fracture | 5
+ORT-biceps-tendon-rupture | Biceps tendon rupture | 6
+ORT-bipartite-patella | Bipartite patella | 4
+ORT-blount-disease | Blount disease (tibia vara) | 5
+ORT-bone-cysts | Bone cysts (simple and aneurysmal) | 7
+ORT-bone-tumour-epicentres | Bone tumour epicentres | 5
+ORT-boutonniere-deformity | Boutonniere deformity | 4
+ORT-boxer-fracture | Boxer fracture | 4
+ORT-brachial-plexus-palsy | Brachial plexus: Erb's palsy | 6
+ORT-bucket-handle-meniscal-tear | Bucket-handle meniscal tear | 5
+ORT-c1-c2-injuries | C1-C2 injuries and instability | 7
+ORT-calcaneus-fracture | Calcaneus fracture | 5
+ORT-calcific-tendinitis-of-shoulder | Calcific tendinitis of shoulder | 4
+ORT-capitellum-fracture | Capitellum fracture | 4
+ORT-carpal-tunnel | Carpal tunnel syndrome | 5
+ORT-cauda-equina | Cauda equina syndrome | 6
+ORT-cavovarus-foot-and-coleman-test | Cavovarus foot and Coleman test | 4
+ORT-csm | Cervical spondylotic myelopathy | 5
+ORT-chance-flexion-distraction-fracture | Chance flexion-distraction fracture | 4
+ORT-charcot-neuroarthropathy | Charcot neuroarthropathy | 6
+ORT-chauffeur-fracture | Chauffeur fracture (radial styloid) | 4
+ORT-chondroblastoma | Chondroblastoma | 5
+ORT-chondromalacia-patellae | Chondromalacia patellae | 4
+ORT-chondrosarcoma | Chondrosarcoma | 5
+ORT-chordoma | Chordoma | 5
+ORT-chronic-exertional-compartment | Chronic exertional compartment | 4
+ORT-chronic-osteomyelitis | Chronic osteomyelitis (Brodie abscess) | 6
+ORT-clavicle-fracture | Clavicle fracture | 6
+ORT-clay-shoveler-fracture | Clay-shoveler fracture | 4
+ORT-cleidocranial-dysplasia | Cleidocranial dysplasia | 4
+ORT-clubfoot-ctev | Clubfoot (CTEV) | 6
+ORT-colles-fracture | Colles fracture | 6
+ORT-common-peroneal-palsy | Common peroneal nerve palsy | 6
+ORT-crps | Complex regional pain syndrome (CRPS) | 5
+ORT-congenital-torticollis | Congenital muscular torticollis | 5
+ORT-congenital-pseudarthrosis-of-tibia | Congenital pseudarthrosis of tibia | 4
+ORT-congenital-vertical-talus | Congenital vertical talus | 4
+ORT-cubital-tunnel-syndrome | Cubital tunnel syndrome | 4
+ORT-cubitus-varus | Cubitus varus (gunstock deformity) | 4
+ORT-de-quervain | De Quervain tenosynovitis | 6
+ORT-ddh | Developmental dysplasia of hip (DDH) | 7
+ORT-discoid-lateral-meniscus | Discoid lateral meniscus | 4
+ORT-dish | DISH (Forestier disease) | 4
+ORT-distal-femur-fracture | Distal femur fracture | 4
+ORT-dupuytren | Dupuytren contracture | 6
+ORT-ehlers-danlos-joint-hypermobility | Ehlers-Danlos joint hypermobility | 4
+ORT-enchondroma-of-hand | Enchondroma of hand | 4
+ORT-essex-lopresti-injury | Essex-Lopresti injury | 4
+ORT-ewing-sarcoma | Ewing sarcoma | 8
+ORT-extensor-tendon-zones | Extensor tendon zones (Verdan) | 4
+ORT-fat-embolism-syndrome | Fat embolism syndrome | 6
+ORT-felon-of-fingertip | Felon of fingertip | 4
+ORT-femoral-head-fracture | Femoral head fracture (Pipkin) | 4
+ORT-femoral-neck-fracture | Femoral neck fracture | 8
+ORT-femoral-shaft-fracture | Femoral shaft fracture | 6
+ORT-femoroacetabular-impingement | Femoroacetabular impingement (FAI) | 4
+ORT-fibrodysplasia-ossificans | Fibrodysplasia ossificans (FOP) | 4
+ORT-fibrous-dysplasia-of-bone | Fibrous dysplasia of bone | 4
+ORT-fifth-metatarsal-fracture | Fifth metatarsal base fracture (Jones) | 6
+ORT-fight-bite | Fight bite (clenched-fist injury) | 4
+ORT-finger-tendon-avulsions | Finger tendon avulsions (mallet, jersey) | 6
+ORT-flexor-tendon-zones | Flexor tendon zones (Verdan) | 4
+ORT-floating-knee-injury | Floating knee injury | 4
+ORT-fracture-healing | Fracture healing (primary vs secondary) | 5
+ORT-freiberg-infraction | Freiberg infraction | 4
+ORT-galeazzi-fracture-dislocation | Galeazzi fracture-dislocation | 4
+ORT-ganglion-cyst-of-wrist | Ganglion cyst of wrist | 4
+ORT-giant-cell-tumor-of-tendon-sheath | Giant cell tumor of tendon sheath | 4
+ORT-giant-cell-tumour | Giant cell tumour (GCT) | 6
+ORT-glomus-tumor-of-digit | Glomus tumor of digit | 4
+ORT-gouty-arthropathy | Gouty arthropathy | 4
+ORT-greater-trochanteric-pain-syndrome | Greater trochanteric pain syndrome | 4
+ORT-guyon-canal-syndrome | Guyon canal syndrome | 4
+ORT-haglund-deformity | Haglund deformity | 4
+ORT-hallux-rigidus | Hallux rigidus | 4
+ORT-hallux-valgus | Hallux valgus | 5
+ORT-hemophilic-arthropathy | Hemophilic arthropathy | 4
+ORT-hereditary-multiple-exostoses | Hereditary multiple exostoses | 4
+ORT-heterotopic-ossification | Heterotopic ossification | 4
+ORT-hill-sachs-lesion | Hill-Sachs lesion | 4
+ORT-holstein-lewis-humeral-fracture | Holstein-Lewis humeral fracture | 4
+ORT-hook-of-hamate | Hook of hamate fracture | 5
+ORT-prepatellar-bursitis | Housemaid's knee (prepatellar) | 5
+ORT-humeral-shaft-fracture | Humeral shaft fracture | 4
+ORT-iliotibial-band-syndrome | Iliotibial band syndrome | 4
+ORT-impending-pathologic-fracture | Impending pathologic fracture | 5
+ORT-intersection-syndrome-of-wrist | Intersection syndrome of wrist | 4
+ORT-intertrochanteric-fracture | Intertrochanteric fracture | 5
+ORT-kienbock-disease | Kienbock disease (lunate AVN) | 4
+ORT-klippel-feil | Klippel-Feil syndrome | 5
+ORT-klumpke-palsy | Klumpke palsy (lower brachial plexus) | 4
+ORT-knee-dislocation | Knee dislocation | 5
+ORT-kohler-disease | Kohler disease (navicular AVN) | 4
+ORT-lateral-ankle-sprain | Lateral ankle sprain | 6
+ORT-lateral-epicondylitis | Lateral epicondylitis | 5
+ORT-lateral-humeral-condyle-fracture | Lateral humeral condyle fracture | 5
+ORT-legg-calve-perthes | Legg-Calve-Perthes disease | 5
+ORT-lisfranc-injury | Lisfranc injury | 5
+ORT-little-leaguer-elbow | Little leaguer elbow | 4
+ORT-lumbar-disc-herniation | Lumbar disc herniation (L5-S1) | 6
+ORT-lumbar-spinal-stenosis | Lumbar spinal stenosis | 5
+ORT-lunate-dislocation | Lunate dislocation | 6
+ORT-madelung-deformity | Madelung deformity | 5
+ORT-maisonneuve-fracture | Maisonneuve fracture | 4
+ORT-marfan-skeletal-manifestations | Marfan skeletal manifestations | 4
+ORT-medial-collateral-ligament-tear | Medial collateral ligament tear | 4
+ORT-medial-epicondylitis | Medial epicondylitis (golfer elbow) | 4
+ORT-medial-tibial-stress-syndrome | Medial tibial stress syndrome | 4
+ORT-melorheostosis | Melorheostosis | 5
+ORT-meralgia-paraesthetica | Meralgia paraesthetica | 4
+ORT-monteggia-fracture-dislocation | Monteggia fracture-dislocation | 6
+ORT-morton-neuroma | Morton neuroma | 6
+ORT-multiple-myeloma-bone-disease | Multiple myeloma bone disease | 4
+ORT-myositis-ossificans | Myositis ossificans | 5
+ORT-non-ossifying-fibroma | Non-ossifying fibroma | 5
+ORT-nonunion-bone-grafting | Nonunion and bone grafting | 6
+ORT-nursemaid-elbow | Nursemaid elbow (pulled elbow) | 6
+ORT-olecranon-bursitis | Olecranon bursitis | 5
+ORT-olecranon-fracture | Olecranon fracture | 4
+ORT-ollier-maffucci | Ollier and Maffucci syndromes | 5
+ORT-open-fracture | Open fracture management | 6
+ORT-os-trigonum-syndrome | Os trigonum syndrome | 4
+ORT-osgood-schlatter | Osgood-Schlatter disease | 5
+ORT-ossification-of-pll | Ossification of PLL (OPLL) | 4
+ORT-osteitis-fibrosa-cystica | Osteitis fibrosa cystica (brown tumor) | 4
+ORT-osteoarthritis-of-knee | Osteoarthritis of knee | 4
+ORT-osteoblastoma-of-spine | Osteoblastoma of spine | 4
+ORT-osteochondritis-dissecans | Osteochondritis dissecans | 5
+ORT-osteochondroma | Osteochondroma | 5
+ORT-osteogenesis-imperfecta | Osteogenesis imperfecta (OI) | 4
+ORT-osteoid-osteoma | Osteoid osteoma | 5
+ORT-osteopetrosis | Osteopetrosis | 5
+ORT-osteoporosis-and-fragility-fracture | Osteoporosis and fragility fracture | 4
+ORT-osteosarcoma | Osteosarcoma | 8
+ORT-paget-disease-of-bone | Paget disease of bone | 4
+ORT-panner-disease | Panner disease (capitellum) | 4
+ORT-patella-fracture | Patella fracture | 5
+ORT-patellar-dislocation | Patellar dislocation (lateral) | 5
+ORT-patellar-tendon-rupture | Patellar tendon rupture | 4
+ORT-pectoralis-major-tendon-rupture | Pectoralis major tendon rupture | 4
+ORT-pellegrini-stieda-lesion | Pellegrini-Stieda lesion | 4
+ORT-pelvic-apophyseal-avulsion | Pelvic apophyseal avulsion | 4
+ORT-pelvic-ring-fracture | Pelvic ring fracture (Young-Burgess) | 5
+ORT-perilunate-dislocation | Perilunate dislocation | 4
+ORT-peripheral-nerve-injury | Peripheral nerve injury (Seddon) | 6
+ORT-periprosthetic-femur-fracture | Periprosthetic femur fracture | 4
+ORT-peroneal-tendon-subluxation | Peroneal tendon subluxation | 4
+ORT-pes-anserine-bursitis | Pes anserine bursitis | 4
+ORT-pvns | Pigmented villonodular synovitis (PVNS) | 5
+ORT-piriformis-syndrome | Piriformis syndrome | 5
+ORT-plantar-fasciitis | Plantar fasciitis | 5
+ORT-polydactyly-and-syndactyly | Polydactyly and syndactyly | 4
+ORT-pcl | Posterior cruciate ligament (PCL) | 6
+ORT-posterior-hip-dislocation | Posterior hip dislocation | 7
+ORT-posterior-interosseous-nerve-palsy | Posterior interosseous nerve palsy | 4
+ORT-posterior-shoulder-dislocation | Posterior shoulder dislocation | 5
+ORT-posterolateral-corner-knee-injury | Posterolateral corner knee injury | 4
+ORT-pronator-teres-syndrome | Pronator teres syndrome | 4
+ORT-prosthetic-joint-infection | Prosthetic joint infection | 6
+ORT-proximal-humerus-fracture | Proximal humerus fracture | 4
+ORT-pseudogout | Pseudogout (CPPD arthropathy) | 4
+ORT-pyogenic-flexor-tenosynovitis | Pyogenic flexor tenosynovitis | 5
+ORT-quadriceps-tendon-rupture | Quadriceps tendon rupture | 4
+ORT-radial-clubhand | Radial clubhand (radial deficiency) | 4
+ORT-radial-head-fracture | Radial head fracture | 5
+ORT-radial-nerve-palsy | Radial nerve palsy | 6
+ORT-radial-tunnel-syndrome | Radial tunnel syndrome | 4
+ORT-renal-osteodystrophy | Renal osteodystrophy | 4
+ORT-rheumatoid-atlantoaxial-instability | Rheumatoid atlantoaxial instability | 4
+ORT-rheumatoid-hand-deformities | Rheumatoid hand deformities | 4
+ORT-rickets-and-osteomalacia | Rickets and osteomalacia | 4
+ORT-rolando-fracture | Rolando fracture | 4
+ORT-rotator-cuff-tear | Rotator cuff tear | 8
+ORT-sacral-insufficiency-fracture | Sacral insufficiency fracture | 4
+ORT-salter-harris | Salter-Harris fractures | 5
+ORT-scaphoid-fracture | Scaphoid fracture | 7
+ORT-scapholunate-dissociation | Scapholunate dissociation | 4
+ORT-scapular-fracture | Scapular fracture | 4
+ORT-scapular-winging | Scapular winging (long thoracic) | 4
+ORT-scheuermann-kyphosis | Scheuermann kyphosis | 4
+ORT-scurvy-bone-manifestations | Scurvy bone manifestations | 4
+ORT-segond-fracture | Segond fracture | 4
+ORT-septic-arthritis | Septic arthritis | 8
+ORT-sever-disease | Sever disease (calcaneal apophysitis) | 4
+ORT-sinding-larsen-johansson-syndrome | Sinding-Larsen-Johansson syndrome | 4
+ORT-skeletal-bone-metastases | Skeletal bone metastases | 4
+ORT-skeletal-tuberculosis | Skeletal tuberculosis (Pott spine) | 8
+ORT-skiers-thumb | Skier's thumb (UCL injury) | 5
+ORT-slap-lesion-of-shoulder | SLAP lesion of shoulder | 4
+ORT-scfe | Slipped capital femoral epiphysis (SCFE) | 6
+ORT-smith-fracture | Smith fracture | 4
+ORT-snapping-hip-syndrome | Snapping hip syndrome | 4
+ORT-soft-tissue-sarcoma | Soft tissue sarcoma (synovial sarcoma) | 6
+ORT-spinal-cord-injury-syndromes | Spinal cord injury syndromes | 6
+ORT-spinal-epidural-abscess | Spinal epidural abscess | 4
+ORT-spondylodiscitis | Spondylodiscitis (pyogenic) | 4
+ORT-spondylolisthesis | Spondylolysis and spondylolisthesis | 5
+ORT-sprengel-deformity-of-scapula | Sprengel deformity of scapula | 4
+ORT-sternoclavicular-dislocation | Sternoclavicular dislocation | 4
+ORT-stress-fracture-of-femoral-neck | Stress fracture of femoral neck | 4
+ORT-subacromial-impingement-syndrome | Subacromial impingement syndrome | 4
+ORT-subtrochanteric-femur-fracture | Subtrochanteric femur fracture | 4
 ORT-supracondylar-humerus-fracture | Supracondylar humerus fracture | 6
-ORT-talus-neck-fracture | Talus neck fracture | 1
-ORT-tarsal-tunnel | Tarsal tunnel syndrome | 1
-ORT-thoracolumbar-fracture | Thoracolumbar fracture (Denis) | 1
-ORT-tibial-plateau-fracture | Tibial plateau fracture | 1
-ORT-toddlers-fracture | Toddler's fracture | 1
-ORT-tha-dislocation | Total hip arthroplasty dislocation | 1
-ORT-trendelenburg-gait | Trendelenburg gait | 1
-ORT-trigger-finger | Trigger finger | 1
-ORT-ulnar-nerve-palsy | Ulnar nerve palsy | 2
-ORT-unhappy-triad | Unhappy triad (O'Donoghue) | 2
+ORT-swan-neck-deformity-of-finger | Swan-neck deformity of finger | 4
+ORT-synovial-chondromatosis | Synovial chondromatosis | 4
+ORT-talus-neck-fracture | Talus neck fracture | 5
+ORT-tarsal-coalition | Tarsal coalition | 4
+ORT-tarsal-tunnel | Tarsal tunnel syndrome | 5
+ORT-terrible-triad-of-elbow | Terrible triad of elbow | 4
+ORT-thoracic-outlet-syndrome | Thoracic outlet syndrome | 4
+ORT-thoracolumbar-fracture | Thoracolumbar fracture (Denis) | 5
+ORT-thumb-cmc-osteoarthritis | Thumb CMC osteoarthritis | 4
+ORT-tibial-eminence-fracture | Tibial eminence (spine) fracture | 4
+ORT-tibial-plafond-fracture | Tibial plafond (pilon) fracture | 4
+ORT-tibial-plateau-fracture | Tibial plateau fracture | 5
+ORT-tibial-shaft-fracture | Tibial shaft fracture | 4
+ORT-tillaux-and-triplane-ankle-fracture | Tillaux and triplane ankle fracture | 4
+ORT-toddlers-fracture | Toddler's fracture | 5
+ORT-tha-dislocation | Total hip arthroplasty dislocation | 5
+ORT-transient-synovitis-of-hip | Transient synovitis of hip | 4
+ORT-trendelenburg-gait | Trendelenburg gait | 5
+ORT-trigger-finger | Trigger finger | 5
+ORT-turf-toe | Turf toe (first MTP sprain) | 4
+ORT-ulnar-collateral-ligament-elbow | Ulnar collateral ligament elbow | 4
+ORT-ulnar-impaction-and-tfcc-tear | Ulnar impaction and TFCC tear | 4
+ORT-ulnar-nerve-palsy | Ulnar nerve palsy | 6
+ORT-unhappy-triad | Unhappy triad (O'Donoghue) | 6
+ORT-volkmann-ischaemic-contracture | Volkmann ischaemic contracture (VIC) | 4
+ORT-wartenberg-syndrome | Wartenberg syndrome (radial) | 4

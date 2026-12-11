@@ -1,12 +1,251 @@
-# Radiology: 11 concepts already in Recall (id | title | questions)
-RAD-bergonie-tribondeau-law | Bergonié-Tribondeau law | 1
-RAD-classic-radiological-signs | Classic radiological signs | 1
-RAD-deterministic-stochastic-effects | Deterministic vs stochastic effects | 1
-RAD-epidural-haematoma | Epidural haematoma | 1
-RAD-gadolinium-contrast | Gadolinium-based contrast agents | 2
-RAD-hounsfield-units | Hounsfield units (HU) | 1
-RAD-mri-t1-t2-signal | MRI T1 and T2 signal | 2
-RAD-occupational-dose-limits | Occupational radiation dose limits | 1
-RAD-pneumoperitoneum | Pneumoperitoneum | 1
-RAD-subdural-haematoma | Subdural haematoma | 1
-RAD-ultrasound-probe-frequency | Ultrasound probe frequency | 1
+# Radiology: 250 concepts already in Recall (id | title | questions)
+RAD-abdominal-aortic-aneurysm-imaging | Abdominal aortic aneurysm imaging | 4
+RAD-achilles-tendon-rupture-usg-and-mri | Achilles tendon rupture USG and MRI | 4
+RAD-acute-appendicitis-imaging | Acute appendicitis imaging | 4
+RAD-acute-cholecystitis-and-hida-scan | Acute cholecystitis and HIDA scan | 4
+RAD-acute-diverticulitis-ct-grading | Acute diverticulitis CT grading | 4
+RAD-acute-ischaemic-stroke-imaging | Acute ischaemic stroke imaging | 4
+RAD-acute-pancreatitis-ct-severity | Acute pancreatitis CT severity | 4
+RAD-acute-radiation-syndrome-and-triage | Acute radiation syndrome and triage | 4
+RAD-adenomyosis-and-fibroid-mri | Adenomyosis and fibroid MRI | 4
+RAD-adrenal-mass-ct-and-mri | Adrenal mass CT and MRI | 4
+RAD-allergic-bronchopulmonary-aspergillosis | Allergic bronchopulmonary aspergillosis | 4
+RAD-ankylosing-spondylitis-sacroiliitis-mri | Ankylosing spondylitis sacroiliitis MRI | 4
+RAD-aortic-arch-anomalies-and-vascular-rings | Aortic arch anomalies and vascular rings | 4
+RAD-aortic-dissection-imaging | Aortic dissection imaging | 4
+RAD-arthritis-radiography-patterns | Arthritis radiography patterns | 4
+RAD-avascular-necrosis-mri | Avascular necrosis MRI | 4
+RAD-barium-studies-gi-signs | Barium studies GI signs | 4
+RAD-bergonie-tribondeau-law | Bergonié-Tribondeau law | 5
+RAD-biliary-atresia-ultrasound-and-hida | Biliary atresia ultrasound and HIDA | 4
+RAD-boerhaave-syndrome-oesophageal-rupture | Boerhaave syndrome oesophageal rupture | 4
+RAD-bone-scintigraphy-and-superscan | Bone scintigraphy and superscan | 4
+RAD-bone-tumour-radiography | Bone tumour radiography | 4
+RAD-brachial-plexus-mr-neurography | Brachial plexus MR neurography | 4
+RAD-brachytherapy-and-radiotherapy | Brachytherapy and radiotherapy | 4
+RAD-brain-abscess-dwi-and-mrs-imaging | Brain abscess DWI and MRS imaging | 4
+RAD-brain-herniation-syndromes-ct | Brain herniation syndromes CT | 4
+RAD-brain-tumour-mri-features | Brain tumour MRI features | 4
+RAD-breast-mri-and-implant-rupture | Breast MRI and implant rupture | 4
+RAD-bronchial-artery-embolization-cta | Bronchial artery embolization CTA | 4
+RAD-bronchiectasis-hrct-imaging | Bronchiectasis HRCT imaging | 4
+RAD-budd-chiari-syndrome-hepatic-doppler | Budd-Chiari syndrome hepatic Doppler | 4
+RAD-calcaneal-and-lisfranc-foot-imaging | Calcaneal and Lisfranc foot imaging | 4
+RAD-carbon-monoxide-toxic-brain-mri | Carbon monoxide toxic brain MRI | 4
+RAD-cardiac-ct-and-coronary-calcium | Cardiac CT and coronary calcium | 4
+RAD-cardiac-myxoma-and-tumour-imaging | Cardiac myxoma and tumour imaging | 4
+RAD-carotid-doppler-stenosis-criteria | Carotid Doppler stenosis criteria | 4
+RAD-carotid-cavernous-fistula-and-ted | Carotid-cavernous fistula and TED | 4
+RAD-carpal-tunnel-and-morton-neuroma-usg | Carpal tunnel and Morton neuroma USG | 4
+RAD-cerebellopontine-angle-tumour-mri | Cerebellopontine angle tumour MRI | 4
+RAD-cerebral-amyloid-angiopathy-mri | Cerebral amyloid angiopathy MRI | 4
+RAD-cerebral-cavernous-malformation-mri | Cerebral cavernous malformation MRI | 4
+RAD-cerebral-venous-sinus-thrombosis | Cerebral venous sinus thrombosis | 4
+RAD-cervical-spine-trauma-imaging | Cervical spine trauma imaging | 4
+RAD-charcot-neuropathic-arthropathy-x-ray | Charcot neuropathic arthropathy X-ray | 4
+RAD-chest-x-ray-collapse-and-atelectasis | Chest X-ray collapse and atelectasis | 4
+RAD-chest-x-ray-silhouette-sign | Chest X-ray silhouette sign | 4
+RAD-choledochal-cyst-and-caroli-mrcp | Choledochal cyst and Caroli MRCP | 4
+RAD-chordoma-skull-base-and-sacral-mri | Chordoma skull base and sacral MRI | 4
+RAD-chronic-thromboembolic-ph | Chronic thromboembolic PH (CTEPH) | 4
+RAD-cirrhosis-and-portal-hypertension-usg | Cirrhosis and portal hypertension USG | 4
+RAD-classic-radiological-signs | Classic radiological signs | 5
+RAD-cns-infections-neuroimaging | CNS infections neuroimaging | 4
+RAD-cns-white-matter-and-metabolic-mri | CNS white matter and metabolic MRI | 4
+RAD-congenital-diaphragmatic-hernia | Congenital diaphragmatic hernia | 4
+RAD-congenital-heart-disease-cxr | Congenital heart disease CXR | 4
+RAD-congenital-renal-anomalies-imaging | Congenital renal anomalies imaging | 4
+RAD-constrictive-pericarditis-and-hcm-mri | Constrictive pericarditis and HCM MRI | 4
+RAD-contrast-induced-aki-and-metformin | Contrast-induced AKI and metformin | 4
+RAD-corpus-callosum-agenesis-mri | Corpus callosum agenesis MRI | 4
+RAD-craniopharyngioma-and-rathke-cyst-mri | Craniopharyngioma and Rathke cyst MRI | 4
+RAD-ct-physics-and-artifacts | CT physics and artifacts | 4
+RAD-ct-pulmonary-angiography | CT pulmonary angiography (CTPA) | 4
+RAD-ct-radiation-dose-and-effective-dose | CT radiation dose and effective dose | 4
+RAD-cystic-lung-disease-hrct-patterns | Cystic lung disease HRCT patterns | 4
+RAD-dandy-walker-malformation-imaging | Dandy-Walker malformation imaging | 4
+RAD-deep-neck-space-infections-ct | Deep neck space infections CT | 4
+RAD-deep-vein-thrombosis-compression-usg | Deep vein thrombosis compression USG | 4
+RAD-dementia-and-neurodegeneration-mri | Dementia and neurodegeneration MRI | 4
+RAD-deterministic-stochastic-effects | Deterministic vs stochastic effects | 5
+RAD-dexa-scan-and-osteoporosis | DEXA scan and osteoporosis | 4
+RAD-diffuse-axonal-injury | Diffuse axonal injury (DAI) | 4
+RAD-diffuse-idiopathic-skeletal-hyperostosis | Diffuse idiopathic skeletal hyperostosis | 4
+RAD-doppler-ultrasound-physics | Doppler ultrasound physics | 4
+RAD-dsa-and-interventional-radiology | DSA and interventional radiology | 4
+RAD-ectopic-pregnancy-ultrasound | Ectopic pregnancy ultrasound | 4
+RAD-elastography-and-ceus-ultrasound | Elastography and CEUS ultrasound | 4
+RAD-emphysematous-pyelonephritis-ct | Emphysematous pyelonephritis CT | 4
+RAD-endometriosis-transvaginal-usg-and-mri | Endometriosis transvaginal USG and MRI | 4
+RAD-epidural-haematoma | Epidural haematoma | 5
+RAD-epiploic-appendagitis-acute-abdomen-ct | Epiploic appendagitis acute abdomen CT | 4
+RAD-fast-exam-in-trauma | FAST exam in trauma | 4
+RAD-femoral-and-internal-hernia-ct | Femoral and internal hernia CT | 4
+RAD-femoroacetabular-impingement-hip-mri | Femoroacetabular impingement hip MRI | 4
+RAD-fibrous-dysplasia-and-giant-cell-tumour | Fibrous dysplasia and giant cell tumour | 4
+RAD-first-trimester-pregnancy-failure-usg | First-trimester pregnancy failure USG | 4
+RAD-fluoroscopy-and-mammography-physics | Fluoroscopy and mammography physics | 4
+RAD-focal-nodular-hyperplasia-mri-liver | Focal nodular hyperplasia MRI liver | 4
+RAD-fournier-gangrene-and-scrotal-trauma | Fournier gangrene and scrotal trauma | 4
+RAD-gadolinium-contrast | Gadolinium-based contrast agents | 6
+RAD-gallbladder-adenomyomatosis-and-wall | Gallbladder adenomyomatosis and wall | 4
+RAD-gallstone-ileus-and-bouveret-syndrome | Gallstone ileus and Bouveret syndrome | 4
+RAD-gastric-and-duodenal-ulcer-radiology | Gastric and duodenal ulcer radiology | 4
+RAD-gastric-volvulus-imaging-signs | Gastric volvulus imaging signs | 4
+RAD-gi-neuroendocrine-tumour-ct | GI neuroendocrine tumour CT | 4
+RAD-glomus-jugulare-and-paraganglioma | Glomus jugulare and paraganglioma | 4
+RAD-gout-and-cppd-crystal-arthropathy | Gout and CPPD crystal arthropathy | 4
+RAD-gynaecological-malignancy-staging-mri | Gynaecological malignancy staging MRI | 4
+RAD-head-and-neck-cancer-staging-ct-mri | Head and neck cancer staging CT/MRI | 4
+RAD-hepatic-hydatid-cyst-usg-and-ct | Hepatic hydatid cyst USG and CT | 4
+RAD-herpes-encephalitis-and-cjd-mri | Herpes encephalitis and CJD MRI | 4
+RAD-holoprosencephaly-neuroimaging | Holoprosencephaly neuroimaging | 4
+RAD-hounsfield-units | Hounsfield units (HU) | 5
+RAD-hrct-interstitial-lung-disease | HRCT interstitial lung disease | 4
+RAD-hydrocephalus-and-nph-imaging | Hydrocephalus and NPH imaging | 4
+RAD-hypersensitivity-pneumonitis-and-cop | Hypersensitivity pneumonitis and COP | 4
+RAD-hypertrophic-pyloric-stenosis-usg | Hypertrophic pyloric stenosis USG | 4
+RAD-hysterosalpingography | Hysterosalpingography (HSG) | 4
+RAD-imrt-and-sbrt-radiation-oncology | IMRT and SBRT radiation oncology | 4
+RAD-inflammatory-bowel-disease-imaging | Inflammatory bowel disease imaging | 4
+RAD-intestinal-obstruction-radiography | Intestinal obstruction radiography | 4
+RAD-intracranial-aneurysms-and-avm | Intracranial aneurysms and AVM | 4
+RAD-iodinated-contrast-media-reactions | Iodinated contrast media reactions | 4
+RAD-ipmn-and-mucinous-pancreatic-cysts | IPMN and mucinous pancreatic cysts | 4
+RAD-ischaemic-and-pseudomembranous-colitis | Ischaemic and pseudomembranous colitis | 4
+RAD-juvenile-nasopharyngeal-angiofibroma | Juvenile nasopharyngeal angiofibroma | 4
+RAD-knee-mri-meniscal-and-acl-tears | Knee MRI meniscal and ACL tears | 4
+RAD-legg-calve-perthes-disease-hip-x-ray | Legg-Calve-Perthes disease hip X-ray | 4
+RAD-liver-lesion-multiphase-ct | Liver lesion multiphase CT | 4
+RAD-liver-locoregional-tace-and-tare-ir | Liver locoregional TACE and TARE IR | 4
+RAD-lung-cancer-staging-ct-and-pet | Lung cancer staging CT and PET | 4
+RAD-malignant-pleural-mesothelioma-ct | Malignant pleural mesothelioma CT | 4
+RAD-mammography-and-bi-rads | Mammography and BI-RADS | 4
+RAD-median-arcuate-ligament-syndrome | Median arcuate ligament syndrome | 4
+RAD-medullary-sponge-kidney-and-calcinosis | Medullary sponge kidney and calcinosis | 4
+RAD-mesenteric-ischaemia-ct-angiography | Mesenteric ischaemia CT angiography | 4
+RAD-metabolic-bone-disease-x-ray | Metabolic bone disease X-ray | 4
+RAD-moyamoya-disease-angiography-and-mri | Moyamoya disease angiography and MRI | 4
+RAD-mrcp-and-biliary-tract-imaging | MRCP and biliary tract imaging | 4
+RAD-mri-artifacts-physics | MRI artifacts physics | 4
+RAD-mri-hardware-coils-and-swi-physics | MRI hardware coils and SWI physics | 4
+RAD-mri-safety-and-contraindications | MRI safety and contraindications | 4
+RAD-mri-sequences | MRI sequences (DWI and FLAIR) | 4
+RAD-mri-t1-t2-signal | MRI T1 and T2 signal | 6
+RAD-mullerian-duct-anomalies-pelvic-mri | Mullerian duct anomalies pelvic MRI | 4
+RAD-multiple-myeloma-skeletal-mri-and-pet | Multiple myeloma skeletal MRI and PET | 4
+RAD-multiple-sclerosis-mri-criteria | Multiple sclerosis MRI criteria | 4
+RAD-myositis-ossificans-and-heterotopic-bone | Myositis ossificans and heterotopic bone | 4
+RAD-necrotizing-enterocolitis-radiography | Necrotizing enterocolitis radiography | 4
+RAD-nuclear-medicine | Nuclear medicine (PET and SPECT) | 4
+RAD-nutcracker-and-may-thurner-syndromes | Nutcracker and May-Thurner syndromes | 4
+RAD-obstetric-ultrasound-biometry | Obstetric ultrasound biometry | 4
+RAD-occupational-lung-disease-radiology | Occupational lung disease radiology | 4
+RAD-occupational-dose-limits | Occupational radiation dose limits | 5
+RAD-oesophageal-motility-and-tumour-imaging | Oesophageal motility and tumour imaging | 4
+RAD-orbital-blowout-fracture-and-globe-ct | Orbital blowout fracture and globe CT | 4
+RAD-osteochondritis-dissecans-knee-mri | Osteochondritis dissecans knee MRI | 4
+RAD-osteoid-osteoma-and-osteoblastoma-ct | Osteoid osteoma and osteoblastoma CT | 4
+RAD-osteomyelitis-and-septic-arthritis | Osteomyelitis and septic arthritis | 4
+RAD-osteopetrosis-marble-bone-radiography | Osteopetrosis marble bone radiography | 4
+RAD-ovarian-torsion-and-dermoid-usg | Ovarian torsion and dermoid USG | 4
+RAD-paediatric-abdominal-tumours-imaging | Paediatric abdominal tumours imaging | 4
+RAD-paediatric-bone-fractures-and-nai | Paediatric bone fractures and NAI | 4
+RAD-paediatric-bowel-atresia-and-malrotation | Paediatric bowel atresia and malrotation | 4
+RAD-paediatric-elbow-trauma-radiography | Paediatric elbow trauma radiography | 4
+RAD-paediatric-hip-and-ddh-ultrasound | Paediatric hip and DDH ultrasound | 4
+RAD-paediatric-intussusception-imaging | Paediatric intussusception imaging | 4
+RAD-paediatric-neonatal-chest-x-ray | Paediatric neonatal chest X-ray | 4
+RAD-paediatric-nuclear-medicine-meckel-dmsa | Paediatric nuclear medicine Meckel DMSA | 4
+RAD-paediatric-upper-airway-radiography | Paediatric upper airway radiography | 4
+RAD-paget-disease-of-bone-imaging | Paget disease of bone imaging | 4
+RAD-pancreatic-neoplasms-ct-and-mri | Pancreatic neoplasms CT and MRI | 4
+RAD-paranasal-sinus-ct-anatomy | Paranasal sinus CT anatomy | 4
+RAD-pectus-excavatum-and-poland-syndrome | Pectus excavatum and Poland syndrome | 4
+RAD-pelvic-ring-fracture-classification-ct | Pelvic ring fracture classification CT | 4
+RAD-penile-fracture-and-priapism-doppler | Penile fracture and priapism Doppler | 4
+RAD-percutaneous-nephrostomy-and-biliary-ir | Percutaneous nephrostomy and biliary IR | 4
+RAD-pericardial-effusion-and-tamponade | Pericardial effusion and tamponade | 4
+RAD-peripheral-arterial-disease-imaging | Peripheral arterial disease imaging | 4
+RAD-phakomatoses-neurocutaneous-mri | Phakomatoses neurocutaneous MRI | 4
+RAD-pineal-region-tumours-and-parinaud-mri | Pineal region tumours and Parinaud MRI | 4
+RAD-pituitary-and-sellar-mri | Pituitary and sellar MRI | 4
+RAD-placental-and-obstetric-mri-usg | Placental and obstetric MRI/USG | 4
+RAD-pleural-effusion-and-haemothorax | Pleural effusion and haemothorax | 4
+RAD-pneumocystis-jirovecii-pneumonia-hrct | Pneumocystis jirovecii pneumonia HRCT | 4
+RAD-pneumomediastinum-and-mediastinal-masses | Pneumomediastinum and mediastinal masses | 4
+RAD-pneumoperitoneum | Pneumoperitoneum | 5
+RAD-pneumothorax-and-tension-signs | Pneumothorax and tension signs | 4
+RAD-polycystic-ovary-syndrome-ultrasound | Polycystic ovary syndrome ultrasound | 4
+RAD-posterior-reversible-encephalopathy-mri | Posterior reversible encephalopathy MRI | 4
+RAD-posterior-urethral-valves-and-vcug | Posterior urethral valves and VCUG | 4
+RAD-primary-sclerosing-cholangitis-and-aip | Primary sclerosing cholangitis and AIP | 4
+RAD-prostate-mri-and-pi-rads | Prostate MRI and PI-RADS | 4
+RAD-proton-therapy-and-bragg-peak | Proton therapy and Bragg peak | 4
+RAD-psma-and-dotatate-theranostic-pet | PSMA and DOTATATE theranostic PET | 4
+RAD-pulmonary-alveolar-proteinosis-hrct | Pulmonary alveolar proteinosis HRCT | 4
+RAD-pulmonary-avm-and-hht-imaging | Pulmonary AVM and HHT imaging | 4
+RAD-pulmonary-hamartoma-and-carcinoid-ct | Pulmonary hamartoma and carcinoid CT | 4
+RAD-pulmonary-hypertension-imaging | Pulmonary hypertension imaging | 4
+RAD-pulmonary-infections-and-cavities | Pulmonary infections and cavities | 4
+RAD-pulmonary-oedema-radiography | Pulmonary oedema radiography | 4
+RAD-pulmonary-sequestration-and-scimitar | Pulmonary sequestration and scimitar | 4
+RAD-pulmonary-tuberculosis-imaging | Pulmonary tuberculosis imaging | 4
+RAD-pyogenic-and-amoebic-liver-abscess-ct | Pyogenic and amoebic liver abscess CT | 4
+RAD-radiation-protection-and-alara | Radiation protection and ALARA | 4
+RAD-radiobiology-and-linear-quadratic-model | Radiobiology and linear quadratic model | 4
+RAD-renal-angiomyolipoma-and-embolization | Renal angiomyolipoma and embolization | 4
+RAD-renal-artery-stenosis-doppler-and-cta | Renal artery stenosis Doppler and CTA | 4
+RAD-renal-calculi-and-ct-kub | Renal calculi and CT KUB | 4
+RAD-renal-mass-and-bosniak-cysts | Renal mass and Bosniak cysts | 4
+RAD-renal-papillary-necrosis-imaging | Renal papillary necrosis imaging | 4
+RAD-retinoblastoma-and-orbital-imaging | Retinoblastoma and orbital imaging | 4
+RAD-retroperitoneal-fibrosis-ct-imaging | Retroperitoneal fibrosis CT imaging | 4
+RAD-rickets-and-osteomalacia-radiography | Rickets and osteomalacia radiography | 4
+RAD-rotator-cuff-and-shoulder-mri | Rotator cuff and shoulder MRI | 4
+RAD-salivary-gland-and-neck-usg-ct | Salivary gland and neck USG/CT | 4
+RAD-schizencephaly-and-migration-mri | Schizencephaly and migration MRI | 4
+RAD-scrotal-ultrasound-beyond-torsion | Scrotal ultrasound beyond torsion | 4
+RAD-sickle-cell-disease-skeletal-imaging | Sickle cell disease skeletal imaging | 4
+RAD-sigmoid-and-caecal-volvulus | Sigmoid and caecal volvulus | 4
+RAD-skull-and-facial-fracture-ct | Skull and facial fracture CT | 4
+RAD-solitary-pulmonary-nodule | Solitary pulmonary nodule (SPN) | 4
+RAD-spinal-dural-avf-and-cord-infarct-mri | Spinal dural AVF and cord infarct MRI | 4
+RAD-spinal-dysraphism-and-chiari-mri | Spinal dysraphism and Chiari MRI | 4
+RAD-spinal-tuberculosis-pott-spine-mri | Spinal tuberculosis Pott spine MRI | 4
+RAD-spine-disc-herniation-and-spondylolysis | Spine disc herniation and spondylolysis | 4
+RAD-spine-intradural-and-extradural-tumours | Spine intradural and extradural tumours | 4
+RAD-spleen-and-retroperitoneal-imaging | Spleen and retroperitoneal imaging | 4
+RAD-splenic-and-hepatic-trauma-ct | Splenic and hepatic trauma CT | 4
+RAD-splenic-artery-aneurysm-cta-and-ir | Splenic artery aneurysm CTA and IR | 4
+RAD-spontaneous-intracranial-hypotension | Spontaneous intracranial hypotension | 4
+RAD-stereotactic-radiosurgery-gamma-knife | Stereotactic radiosurgery Gamma Knife | 4
+RAD-subarachnoid-haemorrhage-ct | Subarachnoid haemorrhage CT | 4
+RAD-subclavian-steal-syndrome-doppler | Subclavian steal syndrome Doppler | 4
+RAD-subdural-haematoma | Subdural haematoma | 5
+RAD-superior-mesenteric-artery-syndrome | Superior mesenteric artery syndrome | 4
+RAD-svc-syndrome-and-ivc-thrombosis-ct | SVC syndrome and IVC thrombosis CT | 4
+RAD-takayasu-arteritis-ct-and-mr-angiography | Takayasu arteritis CT and MR angiography | 4
+RAD-temporal-bone-ct-and-cholesteatoma | Temporal bone CT and cholesteatoma | 4
+RAD-testicular-torsion-doppler | Testicular torsion Doppler | 4
+RAD-thoracic-outlet-syndrome-imaging | Thoracic outlet syndrome imaging | 4
+RAD-thoracic-sarcoidosis-staging-imaging | Thoracic sarcoidosis staging imaging | 4
+RAD-thyroglossal-and-branchial-cleft-cysts | Thyroglossal and branchial cleft cysts | 4
+RAD-thyroid-and-parathyroid-nuclear-imaging | Thyroid and parathyroid nuclear imaging | 4
+RAD-thyroid-ultrasound-and-ti-rads | Thyroid ultrasound and TI-RADS | 4
+RAD-tips-shunt-and-doppler-imaging | TIPS shunt and Doppler imaging | 4
+RAD-traumatic-diaphragmatic-rupture-ct | Traumatic diaphragmatic rupture CT | 4
+RAD-traumatic-thoracic-aortic-injury-cta | Traumatic thoracic aortic injury CTA | 4
+RAD-tubo-ovarian-abscess-and-pid-imaging | Tubo-ovarian abscess and PID imaging | 4
+RAD-ultrasound-artifacts-physics | Ultrasound artifacts physics | 4
+RAD-ultrasound-probe-frequency | Ultrasound probe frequency | 5
+RAD-urachal-anomalies-and-carcinoma-ct | Urachal anomalies and carcinoma CT | 4
+RAD-urethral-stricture-and-rgu-fluoroscopy | Urethral stricture and RGU fluoroscopy | 4
+RAD-urinary-tract-trauma-and-bladder-ct | Urinary tract trauma and bladder CT | 4
+RAD-uterine-artery-embolization-imaging | Uterine artery embolization imaging | 4
+RAD-v-q-scan-and-cardiac-nuclear-imaging | V/Q scan and cardiac nuclear imaging | 4
+RAD-vesicoureteral-reflux-and-mcu | Vesicoureteral reflux and MCU | 4
+RAD-wernicke-encephalopathy-mri-findings | Wernicke encephalopathy MRI findings | 4
+RAD-wrist-and-carpal-trauma-radiography | Wrist and carpal trauma radiography | 4
+RAD-x-ray-production-and-tube-physics | X-ray production and tube physics | 4
+RAD-xanthogranulomatous-pyelonephritis-ct | Xanthogranulomatous pyelonephritis CT | 4
