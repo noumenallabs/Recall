@@ -1,0 +1,500 @@
+{"id":"W03-AE-0234","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0235","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Dry high flow irritates mucosa; severe injury and bleeding are possible, not inevitable."}
+{"id":"W03-AE-0236","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0557","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"An absolute 15-minute cutoff for high spinal onset is not reliable."}
+{"id":"W03-AE-0558","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0559","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Asks for surgical and anaesthetic steps but no suitable choice provides a surgical step."}
+{"id":"W03-AE-0560","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0661","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Vasodilators can attenuate HPV; complete abolition is not assured."}
+{"id":"W03-AE-0662","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0663","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Nitroglycerin can inhibit HPV without abolishing it completely."}
+{"id":"W03-AE-0664","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Intrinsic HPV can persist, but graft dysfunction can blunt it."}
+{"id":"W03-AE-0489","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The benzodiazepine mortality and lorazepam ranking claims are stronger than the guideline supports."}
+{"id":"W03-AE-0490","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Inattention plus drowsiness alone does not establish delirium, and subtype frequencies vary."}
+{"id":"W03-AE-0491","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0492","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Benzodiazepines are not categorically prohibited; trial claims mix prevention and treatment."}
+{"id":"W03-AE-0801","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0802","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0803","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A genital branch block can cover cord sensory input but is not a reliable answer to visceral hernia sac traction."}
+{"id":"W03-AE-0804","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D264","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D265","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D266","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J402","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Choice names two agents; desflurane is fastest by blood:gas solubility."}
+{"id":"W5J403","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pneumothorax expansion depends on N2O concentration and exposure; a fixed doubling is not general."}
+{"id":"W03-AE-0109","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0110","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0111","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0112","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0937","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0938","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0939","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Renal accumulation is correct, but the half-life and bolus advice depend on renal function and haemodynamics."}
+{"id":"W03-AE-0940","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0405","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0406","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0407","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0408","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Dermatomal overlap is real; adjacent blocks do not guarantee full analgesia."}
+{"id":"W03-AE-0733","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Only plausible option gives inflation correctly but deflation timing is vague; intended immediately before next systole. Aortic valve timing is correct; mistiming can be dangerous but need not cau..."}
+{"id":"W03-AE-0734","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Helium is favored for low density, not high blood solubility; CO2 is more soluble. Helium is low-density but comparatively poorly soluble; embolic complications can occur."}
+{"id":"W03-AE-0735","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0736","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The subclavian origin is not visible on routine AP film; use aortic-knob/carina landmarks and verify the lower balloon position separately."}
+{"id":"W03-AE-0697","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0698","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0699","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0700","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"PTSD risk warrants structured follow-up; magnitude attributable to dismissal is not established here."}
+{"id":"W03-AE-0317","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Recent perforation plus stricture prohibits routine TEE here; contraindication classifications for all tumours/lacerations vary."}
+{"id":"W03-AE-0318","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0319","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0320","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0833","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Rostral CSF spread to brainstem is key; restriction to pons is too specific."}
+{"id":"W03-AE-0834","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0835","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0836","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Fentanyl adds rapid spinal analgesia, not necessarily faster onset of bupivacaine block; visceral pain is not the main issue in arthroscopy. Lipophilic fentanyl lowers the likelihood of delayed de..."}
+{"id":"W03-AE-0421","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Potential opioid and bowel-recovery benefits are not consistent across studies and protocols. Effects on these recovery outcomes differ by procedure and protocol; avoid implying uniform benefit."}
+{"id":"W03-AE-0422","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0423","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Ideal body weight is appropriate, but common consensus caps infusions at 1.5 mg/kg/h, so 2 should not be presented as generally safe. Common consensus maintenance ceiling is 1.5 mg/kg/h using idea..."}
+{"id":"W03-AE-0424","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0033","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Ropivacaine is not routinely recommended for IVRA despite lower cardiotoxicity than bupivacaine."}
+{"id":"W03-AE-0034","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0035","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Waiting reduces risk; it does not guarantee prevention of systemic toxicity."}
+{"id":"W03-AE-0036","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Arterial occlusion pressure and cuff margins are individualized rather than a universal 50\u2013100 mmHg rule."}
+{"id":"W03-AE-0953","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"iPACK minimizes motor block but foot drop can occur after unintended spread."}
+{"id":"W03-AE-0954","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Motor sparing and complete analgesia are not guaranteed, and VTE prophylaxis is individualized."}
+{"id":"W03-AE-0955","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Blocked common fibular nerve explains foot drop; isolated tibial block does not."}
+{"id":"W03-AE-0956","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0849","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Isoflurane reduces CMRO2, but <=1 MAC alone does not reliably produce burst suppression. Rationale cites 1.5\u20132 MAC while the option claims burst suppression at <=1 MAC."}
+{"id":"W03-AE-0850","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0851","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0852","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"SS17-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D267","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D268","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Bronchodilation is a benefit; pressure support is largely sympathomimetic and is not guaranteed in catecholamine depletion. Protective reflexes can be impaired; hypotension is possible in profound..."}
+{"id":"W5D269","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Adrenal suppression is established, but the mortality statement is too certain."}
+{"id":"W5J404","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J405","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Raised ICP alone is not a general ketamine contraindication; shock may blunt its pressor response."}
+{"id":"W03-AE-0433","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0434","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0435","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0436","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Reduces postoperative pain, opioid use, and hyperalgesia; not shown to reverse established tolerance routinely. An antisialagogue is not routinely required for ketamine."}
+{"id":"W03-AE-0157","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0158","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0159","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0160","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Venous-return effect also depends on volume status and patient position."}
+{"id":"W03-AE-0101","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0102","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0103","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Succinylcholine is correct, but the lowest stated IV dose may not be definitive for profound desaturation with bradycardia."}
+{"id":"W03-AE-0104","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0749","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use a tube tested for the specific laser; designs are not universally metallic."}
+{"id":"W03-AE-0750","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use the lowest oxygen concentration compatible with safe oxygenation; 30% is a target, not an absolute maximum. 30% is a commonly used threshold, not a fixed universal safe ceiling."}
+{"id":"W03-AE-0751","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0752","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Protect eyes with wavelength-appropriate protection; wet pads are not a general alternative to staff goggles."}
+{"id":"W03-AE-0649","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0650","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0651","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Duration varies, and perineural dexamethasone is off label. Precipitation depends on how much bicarbonate is added and on formulation; not every admixture precipitates immediately."}
+{"id":"W03-AE-0652","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"pH affects ionisation and binding kinetics; avoid a blanket claim of pH-independent affinity."}
+{"id":"CS14-Q1","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"PS14-Q2","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D271","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5H084","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J409","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Lipid is the specific rescue; the resuscitation algorithm for LAST modifies standard ACLS."}
+{"id":"W03-AE-0061","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0062","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0063","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0064","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Prefer preservative-free amide after appropriate allergy assessment; allergy to additives can confound the history."}
+{"id":"W03-AE-0409","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"These are target distributions, but obturator coverage is not uniformly reliable."}
+{"id":"W03-AE-0410","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0411","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0412","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0825","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0826","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0827","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0828","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0913","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0914","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0915","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0916","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"MR19-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"PS14-Q1","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"SS18-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B072","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Calcium is not MH therapy, but IV calcium can be indicated for severe hyperkalaemia; do not equate it with harmful calcium-channel blockers."}
+{"id":"W5D088","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Dantrolene is correct, but immediate treatment is rapid IV bolus dosing, not a maintenance infusion. The drug mechanism is correct, but an infusion is not the appropriate immediate rescue wording."}
+{"id":"W5F489","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5H083","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J401","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0261","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Proven benefit is better haemostasis and fewer exsanguination deaths; all-cause mortality benefit is not established. Balanced transfusion improves haemostasis but does not prevent all trauma-indu..."}
+{"id":"W03-AE-0262","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0263","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Normal CVP/BNP and hypotension support TRALI but do not define it; evaluate pulmonary oedema and exclude substantial hydrostatic contribution."}
+{"id":"W03-AE-0264","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0021","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0022","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0023","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0024","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Bronchospasm increases airway resistance rather than decreasing static compliance; either may increase peak pressure. VCV targets set volume, but pressure safety limits and leaks can prevent deliv..."}
+{"id":"W03-AE-0853","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Cherry-red coloration is not reliable in CO poisoning; conventional SpO2 may read falsely high."}
+{"id":"W03-AE-0854","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0855","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0856","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0837","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0838","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Dependence and mixed proconvulsant overdose are key risk settings; not every prior benzodiazepine exposure is a contraindication."}
+{"id":"W03-AE-0839","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0840","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The clinically important renally accumulating moiety is the glucuronide; accumulation of both metabolites is overgeneralized."}
+{"id":"W03-AE-0105","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0106","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0107","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0108","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Severe anaemia can lower MAC and is not simply without effect."}
+{"id":"W03-AE-0429","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"For elective colorectal surgery, mechanical prep plus oral antibiotics can be appropriate; do not generalize avoidance."}
+{"id":"W03-AE-0430","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0431","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0432","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Goal is euvolaemia individualized to blood loss and perfusion; zero balance is not a fixed resuscitation limit."}
+{"id":"W03-AE-0877","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The pattern strongly suggests NPPO but is not independently diagnostic."}
+{"id":"W03-AE-0878","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0879","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0880","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use a properly secured soft bite block; airway adjuncts can stimulate a lightly anaesthetised patient, and arrest is not an inevitable result of weakness."}
+{"id":"W03-AE-0641","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Ceiling effect is decisive at TOF 0; excessive neostigmine may cause paradoxical cholinergic weakness."}
+{"id":"W03-AE-0642","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0643","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0644","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0177","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Layer count is ambiguous unless deeper layers and potential spaces are defined."}
+{"id":"W03-AE-0178","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0179","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"An epinephrine response strongly suggests IV placement; it does not prove it in all patients."}
+{"id":"W03-AE-0180","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D270","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Preganglionic sympathetic outflow travels in small myelinated B fibres, not simply A-delta and C fibres."}
+{"id":"W5J411","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Conus level varies; L3 is more typical of newborns than all infants."}
+{"id":"W5J412","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pencil-point needles reduce PDPH risk, not eliminate it. Pencil-point needles reduce risk; an epidural blood patch is effective but not invariably curative."}
+{"id":"W5J413","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0153","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0154","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0155","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Raised ICP is not a universal reason to exclude ketamine; ventilation and blood pressure matter."}
+{"id":"W03-AE-0156","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Elevating the head often reduces ICP but can lower CPP; monitor perfusion."}
+{"id":"W03-AE-0865","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0866","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0867","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0868","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Paralysis can suppress motor findings temporarily; it does not treat the underlying syndrome. Neuromuscular blockade can transiently reduce observable rigidity; complete resolution and diagnostic ..."}
+{"id":"W03-AE-0029","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0030","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0031","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Occupancy estimate is approximate and not a validated measurement from TOF count."}
+{"id":"W03-AE-0032","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0929","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Nitroprusside has five bound cyanide ligands; not all are necessarily released free, and this clinical pattern is not pathognomonic."}
+{"id":"W03-AE-0930","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Hydroxocobalamin binds cyanide directly; thiosulfate has a different mechanism and is not required in every patient. Hydroxocobalamin is first line; adding thiosulfate is situation-dependent, not ..."}
+{"id":"W03-AE-0931","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Balanced dilation is correct; five free ions per molecule overstates nitroprusside metabolism."}
+{"id":"W03-AE-0932","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0437","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0438","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0439","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0440","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0181","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0182","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"This is the immediate reversal dose, not a substitute for emergency oxygenation or front-of-neck access."}
+{"id":"W03-AE-0183","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0184","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D046","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D087","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J407","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Cisatracurium undergoes predominantly Hofmann elimination; metabolites and some parent drug still depend partly on organ clearance."}
+{"id":"W5J408","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The inclusion complex is noncovalent, not irreversible; neostigmine and edrophonium are not irreversible enzyme inhibitors."}
+{"id":"W03-AE-0237","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0238","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0239","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0240","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Strong evidence supports NIV in acute cardiogenic oedema; formal grading varies by guideline."}
+{"id":"W03-AE-0729","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Urgent surgery should not be delayed for trimester; second trimester is a traditional preference only when timing is flexible. The historical preference for the second trimester does not answer ho..."}
+{"id":"W03-AE-0730","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Clinically significant compression varies by patient and position; do not infer it inevitably occurs at a fixed gestational age."}
+{"id":"W03-AE-0731","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0732","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"PaCO2 and EtCO2 are not interchangeable; capnographic targets depend on the arterial\u2013end-tidal gradient."}
+{"id":"W03-AE-0689","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0690","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Zone III is restricted controlled access, not necessarily confined to a designated control room; exact resuscitation site follows local MRI protocol."}
+{"id":"W03-AE-0691","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"MR-conditional accessories and proper setup reduce, not eliminate, heating risk."}
+{"id":"W03-AE-0692","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"ASA calls for exhaled CO2 monitoring unless precluded or invalidated by the patient, procedure or equipment. ASA explicitly permits exceptions when exhaled CO2 monitoring is precluded or invalidated."}
+{"id":"W03-AE-0125","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0126","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0127","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Direction is right, but a fixed 25\u201330% spinal dose reduction is not an across-the-board requirement."}
+{"id":"W03-AE-0128","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0725","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Historical acid and volume values are experimental risk markers, not required diagnostic thresholds."}
+{"id":"W03-AE-0726","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Sodium citrate raises gastric pH and is less injurious than particulate antacids, but aspiration is not safe. Buffering and avoiding particulate injury does not make aspirating sodium citrate safe."}
+{"id":"W03-AE-0727","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Avoid routine antibiotics, but there is no fixed 48-hour withholding rule when infection is suspected."}
+{"id":"W03-AE-0728","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The historical values increase risk but do not determine injury severity with certainty."}
+{"id":"W03-AE-0137","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0138","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"CPAP is suitable if exposure permits; severe or persistent hypoxaemia may require two-lung ventilation. CPAP can interfere with exposure and vasodilators may attenuate rather than abolish HPV."}
+{"id":"W03-AE-0139","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0140","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Bronchopleural fistula generally calls for isolation to limit air leak/enable ventilation, not because fistula itself is blood or pus contamination."}
+{"id":"W03-AE-0869","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0870","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0871","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Ketamine is the best listed option; evidence does not establish it as universally most effective. Ketamine may reduce OIH; it does not reliably prevent every occurrence."}
+{"id":"W03-AE-0872","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Treatment is individualized; a specific antagonist or regional block is not universally required."}
+{"id":"W03-AE-0185","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0186","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0187","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0188","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pulmonary oedema and arrhythmias are rare possible adverse events; sympathetic surge is proposed, not a universal proven mechanism."}
+{"id":"W5D278","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J425","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Escalate to titratable strong opioid; transdermal fentanyl is not for opioid-naive patients or immediate titration."}
+{"id":"W03-AE-0085","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Fixed performance assumes total gas flow meets the patient\u2019s inspiratory demand."}
+{"id":"W03-AE-0086","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0087","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Do not rely on Venturi jet color alone; it varies by manufacturer."}
+{"id":"W03-AE-0088","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Correct for common Indian coding; color schemes are not universal, so verify the label and pin index. Do not conflate Indian body/shoulder conventions with all ISO cylinder colors."}
+{"id":"W5J417","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Indian pins and answer are correct; color conventions for other gases and countries should not be generalized."}
+{"id":"W5J420","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Venturi is best but not an absolute guarantee; oxygen-induced hypercapnia is not simply loss of hypoxic drive. FiO2 is predictable only when flow meets demand; Venturi maps should follow the devic..."}
+{"id":"W03-AE-0449","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0450","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0451","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0452","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Alarm and valve activation thresholds vary by machine design. The pressure switch, alarm and fail-safe cutoffs vary by machine and need not coincide."}
+{"id":"W03-AE-0657","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0658","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Time to restore 2,3-DPG after transfusion varies; clinical impairment is not universal."}
+{"id":"W03-AE-0659","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"75% here is a mixed venous saturation benchmark, not an arterial pulse oximeter reading."}
+{"id":"W03-AE-0660","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Best option is truncated; Haldane effect is oxygenation reducing haemoglobin CO2/H+ carriage. The rationales describe both effects correctly, but the keyed option is incomplete."}
+{"id":"W03-AE-0241","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"In a healthy spontaneous lung the apex is not always West zone 1; dead-space and ventilation heterogeneity create the gradient."}
+{"id":"W03-AE-0242","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Hyperventilation does not guarantee an unchanged gradient; severe low flow can also cause the marked drop."}
+{"id":"W03-AE-0243","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0244","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0121","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Cricoid is the fixed, least distensible functional bottleneck; imaging often finds a narrower glottic dimension. Modern imaging may show a narrower glottic dimension; cricoid is a fixed functional..."}
+{"id":"W03-AE-0122","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Cole gives 5.5 mm, but original Khine gives 4.5 mm cuffed; 5.0 mm uses a different formula. The rationale labels age/4 + 3.5 as Khine; Khine is age/4 + 3.0."}
+{"id":"W03-AE-0123","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0124","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Cricoid is the complete cartilaginous ring of the larynx, not a tracheal ring."}
+{"id":"W03-AE-0713","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Agitation can precipitate complete obstruction from swollen supraglottic structures, not necessarily true laryngospasm."}
+{"id":"W03-AE-0714","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0715","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Dexamethasone reduces oedema; adrenaline can wear off and symptoms can recur, so observation is still needed."}
+{"id":"W03-AE-0716","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Observe for recurrence as epinephrine wears off, not a proven rebound worse than baseline; duration varies. Symptoms may recur after vasoconstriction wanes; true rebound beyond baseline is not est..."}
+{"id":"W03-AE-0717","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0718","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Dextrose amount/need depends on age, glucose and procedure; glucose monitoring is distinct from supplementation."}
+{"id":"W03-AE-0719","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"ASA uses 4 h breast milk and 2 h clears; European pediatric guidance may use 3 h and 1 h, so shared latest times are incorrect. The rationale incorrectly treats ASA milk/formula times as common to..."}
+{"id":"W03-AE-0720","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0425","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Lockout limits dose stacking; a typical lockout does not ensure peak effect before every subsequent dose. Lockout limits stacking but can end well before opioid peak effect; there is no fully corr..."}
+{"id":"W03-AE-0426","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0427","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0428","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0413","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0414","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0415","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0416","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0609","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"PENG aims to spare motor function; quadriceps weakness can still occur. PENG can still cause quadriceps weakness, particularly with unintended femoral spread."}
+{"id":"W03-AE-0610","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Accessory obturator anatomy varies; coverage of all three branches is not assured."}
+{"id":"W03-AE-0611","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0612","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The LFCN covers variable lateral thigh territory and may not cover the entire incision."}
+{"id":"W03-AE-0129","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Routine steroids do not reliably prevent biphasic reactions and must not delay epinephrine."}
+{"id":"W03-AE-0130","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0131","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0132","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Glucagon is an adjunct to resuscitation; phenylephrine does not universally worsen shock."}
+{"id":"W03-AE-0685","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0686","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Bridging mechanical mitral valves depends on guideline and individual risk; not universally required. Thrombosis risk is high but does not mean bridging is mandatory for all; confirm individual in..."}
+{"id":"W03-AE-0687","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"This is the PAUSE regimen; planned neuraxial techniques have separate, more conservative interruption guidance."}
+{"id":"W03-AE-0688","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Plasma generally requires ABO compatibility, not RBC-style crossmatching."}
+{"id":"W03-AE-0681","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Dilutional coagulopathy is a risk with large volumes, not an inevitable effect of reinfusion."}
+{"id":"W03-AE-0682","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Faecal contamination can be a relative contraindication; avoid aspirating harmful solutions, but do not equate the two. Gross contamination is a relative contraindication in selected life-threaten..."}
+{"id":"W03-AE-0683","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Washing/filtration reduces amniotic contaminants but does not reliably remove fetal RBCs; Rh sensitisation remains possible. Fetal squamous debris can be reduced; fetal red cells are not reliably ..."}
+{"id":"W03-AE-0684","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Autologous cells avoid donor RBC antigens, but obstetric salvage can still expose a patient to fetal RBCs."}
+{"id":"W03-AE-0141","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0142","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"PaCO2 was not supplied; low HCO3 and hyperchloraemia identify the primary pattern without assuming a normal PaCO2."}
+{"id":"W03-AE-0143","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0144","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Same-line compatibility follows local transfusion standards; calcium-related clotting is a concern, not inevitable."}
+{"id":"W03-AE-0269","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best listed range; many perioperative guidelines use 100\u2013180 mg/dL rather than an identical 140\u2013180 target in all settings. NICE-SUGAR involved critically ill patients; the perioperative range and..."}
+{"id":"W03-AE-0270","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0271","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0272","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Tremor is adrenergic, and monitoring frequency is individualized; masked symptoms are the key point."}
+{"id":"W03-AE-0473","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Calcium is first for ECG toxicity; salt/dose depends on protocol and may need reassessment or redosing."}
+{"id":"W03-AE-0474","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0475","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A sine-wave tracing is a preterminal pattern distinct from VF; ECG changes are not uniformly sequential."}
+{"id":"W03-AE-0476","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Beta blockade can blunt beta2-mediated uptake but does not directly inhibit Na/K ATPase as claimed."}
+{"id":"W03-AE-0053","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Evaporative heat loss can occur immediately, even though redistribution dominates early cooling."}
+{"id":"W03-AE-0054","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Forced-air is the best choice here; ambient temperature can have a meaningful effect on radiative loss."}
+{"id":"W03-AE-0055","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0056","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0325","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A magnet often causes asynchronous pacing, but the response depends on model and programming; it is not guaranteed. Magnet effects must be confirmed for the specific programmed device rather than ..."}
+{"id":"W03-AE-0326","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Magnet generally suspends tachy therapies without changing brady pacing; confirm device-specific response. Most ICDs behave as described, but response and restoration after removal are programmabl..."}
+{"id":"W03-AE-0327","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0328","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0461","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Ulnar injury is a classic common positioning neuropathy, but the frequency ranking depends on cohort and ascertainment."}
+{"id":"W03-AE-0462","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0463","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0464","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Avoid >90 degrees especially supine; prone recommendations consider arm and head positioning rather than a universal cutoff. Supine limit is conventionally 90 degrees; risk also reflects neck posi..."}
+{"id":"W03-AE-0477","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A conservative ceiling is 8 mEq/L/24 h, especially at high ODS risk; specified limits differ across guidance. Rate limitation reduces ODS risk but does not eliminate it, especially in susceptible ..."}
+{"id":"W03-AE-0478","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The 4\u20136 mEq/L figure is an initial total treatment goal, not the expected rise from one bolus."}
+{"id":"W03-AE-0479","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0480","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Overcorrection raises ODS risk; it cannot be said to guarantee ODS."}
+{"id":"W03-AE-0465","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Abrupt fall with RV strain suggests acute pulmonary perfusion loss, but does not distinguish thrombotic PE from other orthopedic embolic causes."}
+{"id":"W03-AE-0466","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0467","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0468","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0133","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0134","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"RLN dysfunction is not specific to neck surgery; airway instrumentation can cause it."}
+{"id":"W03-AE-0135","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Meperidine is the classic answer, but not uniquely effective; nalbuphine also has evidence for treating shivering. The nalbuphine explanation ignores evidence of anti-shivering activity, so meperi..."}
+{"id":"W03-AE-0136","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0013","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0014","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0015","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0016","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Lower incidence in older adults is observed; reduced dural elasticity is not an established sole mechanism."}
+{"id":"W03-AE-0025","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0026","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0027","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A different class is preferred; absence of benefit from every same-class rescue is overstated."}
+{"id":"W03-AE-0028","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"PONV differences depend on dosing and setting; avoid presenting neostigmine as uniformly emetogenic."}
+{"id":"W03-AE-0389","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0390","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0391","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0392","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0117","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0118","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Citrate can rapidly raise gastric pH but cannot guarantee it exceeds 2.5; aspiration may still injure the lung."}
+{"id":"W03-AE-0119","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0120","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0253","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0254","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Stair climbing is an approximation, not automatic clearance; evaluate the procedure, risk estimate, symptoms and capacity."}
+{"id":"W03-AE-0255","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0256","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Drug-eluting stent placed for ACS usually calls for delaying elective surgery 12 months if antiplatelet interruption is needed; 6 months is not the best recommendation. For ACS DES, elective surge..."}
+{"id":"W03-AE-0081","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0082","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Intervals reflect conventional ASA guidance; pyloric obstruction still implies aspiration risk after fasting. These are conventional healthy-patient intervals, not adequate aspiration planning for..."}
+{"id":"W03-AE-0083","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0084","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Aspiration risk is increased, but induction approach is individualized; late pregnancy alone is not an automatic universal indication for RSI. Active labour may slow gastric emptying; late pregnan..."}
+{"id":"W5J419","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0257","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Even brief abstinence reduces CO; transient worsening of sputum or complications is not established."}
+{"id":"W03-AE-0258","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0259","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The rationale for the allergy distractor does not address the claim it is attached to."}
+{"id":"W03-AE-0260","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0669","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"PROSEVA used sessions lasting at least 16 consecutive hours, not a 12\u201316 hour minimum. The trial protocol required at least 16 consecutive hours, so the 12\u201316-hour duration does not answer the cit..."}
+{"id":"W03-AE-0670","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0671","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0672","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0857","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0858","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0859","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"These are traditional risk thresholds, not a guarantee; PRIS can occur below them."}
+{"id":"W03-AE-0860","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Stopping propofol is essential; added lipid is not indicated, but the asserted inevitability of worsening or irreversible arrest is unsupported."}
+{"id":"OB19-Q2","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0189","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The nerve passes near the spine and sacrospinous ligament before reaching Alcock canal; these are not the same location."}
+{"id":"W03-AE-0190","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0191","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0192","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Aspiration reduces the chance of intravascular injection, but a negative aspirate does not eliminate it. Needle guard limits puncture and aspiration reduces risk; neither guarantees absence of int..."}
+{"id":"W5A124","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0245","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A true wedge tracing is damped but shows left atrial-cycle a/v waves, not necessarily a flat line."}
+{"id":"W03-AE-0246","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"PAWP estimates left atrial pressure; inference to LVEDP requires no major transmitral gradient or other confounder."}
+{"id":"W03-AE-0247","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0248","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0001","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0002","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0003","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Venous pulsation is an artifact; direction of error is not fixed for all devices/conditions."}
+{"id":"W03-AE-0004","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Indigo carmine is classic for ureteral patency, but methylene blue can also be used and produces the same pulse-ox artifact. Methylene blue explains the optical mechanism, but indigo carmine is a ..."}
+{"id":"W03-AE-0709","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0710","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Common resuscitation targets, but biochemical thresholds vary by protocol. Correcting alkalosis reduces but does not eliminate postoperative apnoea risk."}
+{"id":"W03-AE-0711","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0712","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0417","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Potential visceral relief varies by technique and is not guaranteed. Paravertebral spread and visceral coverage are proposed and variable rather than assured."}
+{"id":"W03-AE-0418","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"T7\u2013L1 is an approximate range; approach and spread can substantially alter coverage. Coverage is variable across QL techniques and can extend beyond commonly described levels."}
+{"id":"W03-AE-0419","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0420","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0009","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0010","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Traditional Sellick description; actual compression involves the postcricoid hypopharynx and should be released if obstructive. C6 and 30 N are the classic Sellick teaching; the compressed structu..."}
+{"id":"W03-AE-0011","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0012","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Transient cortisol suppression is correct; 24\u201348 h is not a reliable duration after every single bolus."}
+{"id":"W03-AE-0605","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0606","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0607","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0608","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0885","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0886","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Thiamine before feeding is key; IV route and dose depend on patient and guideline. Thiamine prophylaxis reduces risk; feeding without it does not inevitably cause Wernicke disease and route/dose a..."}
+{"id":"W03-AE-0887","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"NICE reserves 5 kcal/kg/day for extreme risk; immediate full feeding does not inevitably cause fatal hypophosphataemia."}
+{"id":"W03-AE-0888","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0645","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0646","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Rapid offset is certain; hyperalgesia is plausible, but severe early pain alone cannot confirm it. Rapid offset is established; this presentation alone does not prove OIH versus lack of transition..."}
+{"id":"W03-AE-0647","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0648","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0901","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Ester hydrolysis is correct, but clearance is not strictly organ-independent; severe hepatic dysfunction prolongs exposure. The inactive metabolite can accumulate with renal dysfunction despite sm..."}
+{"id":"W03-AE-0902","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Reversal is often rapid but may be incomplete or brief, especially with other sedatives or subsequent re-sedation."}
+{"id":"W03-AE-0903","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0904","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Precipitation is a compatibility concern, but absolute coadministration restrictions depend on formulation, concentration and labeling. Physical precipitation depends on concentration/formulation ..."}
+{"id":"W03-AE-0625","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0626","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0627","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"For orbital compartment syndrome canthotomy generally needs inferior cantholysis for adequate decompression."}
+{"id":"W03-AE-0628","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0897","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Fluids reduce AKI risk but do not guarantee prevention; urine output and volume goals are individualized to avoid overload."}
+{"id":"W03-AE-0898","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Avoid routine treatment of asymptomatic hypocalcaemia, but calcium may still be needed for hyperkalaemic ECG toxicity."}
+{"id":"W03-AE-0899","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A CK threshold or marked rise supports diagnosis; the electrolyte triad is a possible early pattern, not required."}
+{"id":"W03-AE-0900","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Dipsticks detect haem activity from either myoglobin or free haemoglobin, with variable grade; no specific chromogen or 3+ is guaranteed."}
+{"id":"W03-AE-0961","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0962","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Saddle levels are correct; T10 is not an adequate upper sensory target for caesarean anaesthesia."}
+{"id":"W03-AE-0963","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0964","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Bladder dysfunction may outlast motor recovery; specific recovery order and discharge requirements are not universal."}
+{"id":"W03-AE-0949","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Six is conventional; some broader approaches include a great auricular or incision-specific block."}
+{"id":"W03-AE-0950","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0951","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0952","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Dose limits and epinephrine addition depend on patient risk and agent; a maximum estimate is not a guarantee of safety."}
+{"id":"W03-AE-0213","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0214","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Target the common paraneural sheath, not intrafascicular or intraneural injection."}
+{"id":"W03-AE-0215","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0216","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Transient weakness can be expected while the block is active; persistent or worsening deficit requires evaluation. Regional blockade can mask pain from other pathology; monitor for deficits persis..."}
+{"id":"W03-AE-0481","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0482","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Criteria require both findings despite adequate fluid resuscitation and absence of hypovolaemia. Sepsis-3 uses an acute rise of at least 2 SOFA points, not universally a total score of 2."}
+{"id":"W03-AE-0483","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0484","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0861","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0862","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Tramadol and methadone are not phenylpiperidines; serotonergic risk is real but varies by drug pair."}
+{"id":"W03-AE-0863","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Descending paralysis is classic for botulism; myasthenia causes fatigable weakness, not a characteristic descending pattern."}
+{"id":"W03-AE-0864","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Haloperidol is not strongly anticholinergic; cyproheptadine is an adjunct, with limited outcome evidence."}
+{"id":"W03-AE-0545","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A large PFO creates major paradoxical air embolism risk; classifying all such cases as an absolute contraindication is protocol-dependent. Large PFO is high risk; an absolute positioning ban depen..."}
+{"id":"W03-AE-0546","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Attempt aspiration only if an appropriate catheter is already in place; removal is not assured and should not delay stabilization."}
+{"id":"W03-AE-0547","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Excess flexion can cause injury but does not guarantee quadriplegia."}
+{"id":"W03-AE-0548","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0549","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The listed high-dose regimens impair MEPs; effects of lighter volatile doses or partial NMB depend on signal and depth."}
+{"id":"W03-AE-0550","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"This pattern suggests an anterior motor pathway insult, but signal loss alone does not prove vascular injury."}
+{"id":"W03-AE-0551","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0552","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Etomidate and ketamine can both augment cortical SSEPs; no unique single agent is identified as worded."}
+{"id":"W03-AE-0201","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0202","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Decompression is urgent; delay worsens prognosis but does not invariably cause irreversible paraplegia."}
+{"id":"W03-AE-0203","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Coordinate antiplatelet interruption with cardiology when stent timing or risk is unclear; defer neuraxial if interruption is unsafe."}
+{"id":"W03-AE-0204","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"ASRA recommends INR normal by local laboratory standard for neuraxial placement; 1.4 is not the universal cutoff. Neuraxial insertion requires normalization by the local INR reference range, not t..."}
+{"id":"W03-AE-0613","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0614","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0615","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Bilateral blockade risks airway/respiratory compromise; exceptions exist with controlled ventilation and specialist monitoring."}
+{"id":"W03-AE-0616","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0973","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"LAST can be delayed and epidural spread can occasionally be extensive; the complete pattern favors subdural injection."}
+{"id":"W03-AE-0974","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0975","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Preferential dorsal spread is a proposed anatomic explanation; motor sparing and spread are not invariably fixed."}
+{"id":"W03-AE-0976","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CS14-Q2","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D085","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D086","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D089","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J406","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Duchenne also poses severe anaesthesia-related rhabdomyolysis risk from dystrophin deficiency; do not equate every mechanism."}
+{"id":"W03-AE-0637","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0638","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The established labeling concern is reduced progestogen exposure; specific oestrogen encapsulation is not established here."}
+{"id":"W03-AE-0639","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"A non-aminosteroid avoids residual sugammadex binding; succinylcholine is faster than cisatracurium if otherwise suitable."}
+{"id":"W03-AE-0640","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0817","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0818","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pelvic visceral referral is correct; do not generalize direct superior hypogastric supply to the entire descending colon."}
+{"id":"W03-AE-0819","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0820","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0621","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The tongue base is predominantly glossopharyngeal; internal SLN primarily supplies the supraglottic laryngeal mucosa."}
+{"id":"W03-AE-0622","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Thyroarytenoid function includes shortening, slackening, and adduction; vocalis finely regulates tension."}
+{"id":"W03-AE-0623","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The injection provides topical airway anaesthesia via cough distribution, rather than a direct nerve block."}
+{"id":"W03-AE-0624","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0017","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0018","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0019","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0020","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0957","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"This is a diaphragm-sparing alternative; exact analgesic coverage and phrenic risk depend on approach and volume. Percentage estimates are not reliable measurements of clinical pain relief, and di..."}
+{"id":"W03-AE-0958","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0959","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The rationale should not promise diaphragm preservation at a particular volume; spread depends on technique."}
+{"id":"W03-AE-0960","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Brachialis is mainly musculocutaneous but often has a radial contribution."}
+{"id":"W03-AE-0677","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Fever prevention is supported; guideline temperature targets allow individualized temperature control. Post-arrest target and duration depend on guideline/patient; 72 hours is not a uniform AHA re..."}
+{"id":"W03-AE-0678","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0679","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Osborn J waves are characteristic but not pathognomonic; they also occur in other conditions."}
+{"id":"W03-AE-0680","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0633","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Immediately stop the injection; leaving the cannula in place can help evaluation and management. Stop the injection, leave the line and obtain urgent expert evaluation; no one empirical drug regim..."}
+{"id":"W03-AE-0634","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0635","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Acidic admixture lowers pH and converts thiopental into its insoluble undissociated acid; the listed mechanism is reversed. Acidification precipitates thiopental as the poorly soluble free acid; a..."}
+{"id":"W03-AE-0636","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"These effects explain barbiturate use but are not exclusive to thiopental or barbiturates. Ketamine effects on CBF are context-dependent; barbiturates are not the only cerebral metabolic suppressa..."}
+{"id":"W03-AE-0517","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0518","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"This is a classic target; some current guidance uses HR 60\u201380 and SBP <120 or the lowest that maintains perfusion. Guidelines vary; avoid a rigid HR <60 regardless of perfusion, and account for sh..."}
+{"id":"W03-AE-0519","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0520","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"CSF drainage is used selectively in high-risk repair; perfusion targets and contraindications matter."}
+{"id":"W03-AE-0221","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0222","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Psoas is related to caudal spread, not a universally defined inferior wall of the thoracic paravertebral compartment."}
+{"id":"W03-AE-0223","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0224","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0041","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0042","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0043","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0044","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Relative difference is right; absolute context-sensitive times depend on infusion duration, regimen, and PK model."}
+{"id":"W03-AE-0561","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0562","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The direction can occur, but EtCO2 change and core cooling vary and the entire triad is not guaranteed."}
+{"id":"W03-AE-0563","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Typical maximum is around 2 hours; aim for the shortest possible inflation and individualize to limb risk. Safe duration and reperfusion intervals depend on clinical context; neuropraxia is by def..."}
+{"id":"W03-AE-0564","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0705","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Ideal when anatomy permits; at/near carina other strategies may be needed under bronchoscopic guidance. Anatomy may preclude above-carina placement distal to the fistula. The upper oesophageal pou..."}
+{"id":"W03-AE-0706","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pouch suction reduces aspiration risk; it does not guarantee protection."}
+{"id":"W03-AE-0707","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Release retraction while oxygenating and checking the ETT; this may not immediately restore ventilation if other problems coexist."}
+{"id":"W03-AE-0708","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Associated anomalies are frequent, but VACTERL-associated findings are not equivalent to a confirmed VACTERL diagnosis."}
+{"id":"W03-AE-0921","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"TXA primarily inhibits fibrin binding and fibrin-dependent plasminogen activation; factor VIIa does not directly produce thrombin."}
+{"id":"W03-AE-0922","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"CRASH-2 showed increased bleeding-specific mortality after 3 hours, not a general rise in all-cause mortality."}
+{"id":"W03-AE-0923","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0924","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-AE-0945","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}

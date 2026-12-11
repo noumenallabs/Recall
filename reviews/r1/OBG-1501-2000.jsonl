@@ -1,0 +1,500 @@
+{"id": "W05-OG-0647", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "Ovarian source is likely, but the tumor subtype is not established by this pattern. The exclusion rationale wrongly treats high DHEAS as universal for adrenal carcinoma."}
+{"id": "W05-OG-0648", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The keyed explanation conflates the distinct mechanisms of the listed antiandrogens."}
+{"id": "W05-OG-0649", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0650", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0041", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0042", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0043", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0044", "skip": "Emergency medication guidance requires verification."}
+{"id": "W05-OG-0281", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0282", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0283", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0284", "skip": "Emergency medication guidance requires verification."}
+{"id": "W05-OG-0285", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Percentage depends on whether breastfeeding and specific transmission intervals are counted."}
+{"id": "W5I119", "skip": "Requires current clinical guidance verification."}
+{"id": "W02-OG-023", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-149", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-616", "skip": "Requires current clinical guidance verification."}
+{"id": "W5B365", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B366", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Estriol is historical rather than a routine contemporary fetal surveillance marker. Low unconjugated estriol is nonspecific and is not routine fetal surveillance."}
+{"id": "W5B367", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B398", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "A universal 48-hour doubling rule is misleading."}
+{"id": "W04-OG-0713", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0714", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0715", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0716", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The percentage refers to cancer burden attributable to covered genotypes, not the fraction of all oncogenic HPV types."}
+{"id": "W05-OG-0841", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0842", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0843", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "Reassurance should say inadvertent exposure does not warrant intervention, not guarantee no harm. The option promises no harm, while the keyed rationale correctly states no known teratogenicity."}
+{"id": "W05-OG-0844", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Uncovered cancer burden is not equivalent to a patient's residual risk."}
+{"id": "W05-OG-0845", "skip": "Requires current clinical guidance verification."}
+{"id": "OB05-Q1", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Partial moles can lack identifiable fetal parts."}
+{"id": "OB05-Q2", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The stated 6–12-month surveillance duration is not universal."}
+{"id": "W02-OG-795", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-798", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0156", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0157", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0158", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0159", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0160", "skip": "Specific risk estimate depends on population and needs source verification."}
+{"id": "W5C485", "skip": "Karyotype is clear but the specified malignancy estimate needs verification."}
+{"id": "W5I129", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Partial-mole triploidy is characteristically diandric, not the biparental pattern named in the distractor."}
+{"id": "W5I130", "skip": "Exact post-treatment surveillance guidance requires verification."}
+{"id": "W5I131", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Operative exceptions are oversimplified and the rationales do not consistently account for bleeding."}
+{"id": "W04-OG-0489", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0490", "skip": "Exact operative medication timing requires verification."}
+{"id": "W04-OG-0491", "skip": "Exact follow-up and intrauterine contraception guidance require verification."}
+{"id": "W04-OG-0492", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0151", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "A negative stain alone is not confirmatory, and rare biparental complete moles undermine the blanket genotype claim."}
+{"id": "W05-OG-0152", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "The selected option describes the common mechanism but does not explain why 46,YY is nonviable."}
+{"id": "W05-OG-0153", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0154", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Intact hCG has weak thyrotropic activity. Neither the alpha subunit nor free beta-hCG alone explains it."}
+{"id": "W05-OG-0155", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0045", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0046", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The steroid rationale treats a disputed cleft-risk association as established."}
+{"id": "W04-OG-0047", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0048", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The reasons for endoscopy are not limited to bleeding or suspected refractory ulcers."}
+{"id": "W05-OG-0186", "skip": "Exact dosing and acute treatment require verification."}
+{"id": "W05-OG-0187", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Fetal thyroid injury from radioiodine depends on gestational uptake, although use is contraindicated throughout pregnancy."}
+{"id": "W05-OG-0188", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Historical features are not mandatory diagnostic criteria, especially ketonuria. Neither ketonuria nor a fixed weight-loss percentage is required by contemporary diagnostic criteria."}
+{"id": "W05-OG-0189", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0190", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D247", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Safest is an unsupported absolute, although the option is a recognized first-line combination."}
+{"id": "W5I133", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0193", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The surgery rationale omits other indications and appropriate shared decision-making."}
+{"id": "W04-OG-0194", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0195", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0196", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0641", "skip": "Exact drug dosing needs verification."}
+{"id": "W05-OG-0642", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hook-effect thresholds and dilution are assay-dependent, and cabergoline control is not a guaranteed cure."}
+{"id": "W05-OG-0643", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0644", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Post-precipitation monomeric prolactin should be confirmed normal before reassurance. A normal absolute post-PEG monomeric level should be established before reassurance."}
+{"id": "W05-OG-0645", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Thyroid replacement often improves prolactin but cannot guarantee normalization if other causes coexist."}
+{"id": "W02-OG-037", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-871", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0205", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0206", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Repeat office pressures alone cannot exclude white-coat hypertension."}
+{"id": "W04-OG-0207", "skip": "Acute obstetric treatment requires verification."}
+{"id": "W04-OG-0208", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0206", "skip": "Exact emergency treatment and dosing require verification."}
+{"id": "W05-OG-0207", "skip": "Acute obstetric treatment requires verification."}
+{"id": "W05-OG-0208", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0209", "skip": "Exact emergency infusion safety claims require verification."}
+{"id": "W05-OG-0210", "skip": "Exact emergency dosing requires verification."}
+{"id": "W5F177", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Ranks several alternatives together as a single agent and does not distinguish practice-specific preferences."}
+{"id": "W02-OG-409", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-865", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-866", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-867", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-869", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "An episode can span encounters, so encounter-specific is less precise."}
+{"id": "W02-OG-946", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0226", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0227", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0228", "skip": "Acute postpartum treatment requires verification."}
+{"id": "W05-OG-0229", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "A BP surge alone can prompt evaluation but does not establish superimposed preeclampsia. A pressure rise alone triggers assessment but does not establish superimposed preeclampsia."}
+{"id": "W05-OG-0230", "skip": "Exact postpartum medication switching guidance requires verification."}
+{"id": "W05-OG-0586", "skip": "Added exact postpartum follow-up guidance requires verification."}
+{"id": "W05-OG-0587", "skip": "Acute obstetric treatment requires verification."}
+{"id": "W05-OG-0588", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Lactation compatibility is not unconditional for all infants, particularly preterm infants or those with renal concerns."}
+{"id": "W05-OG-0589", "skip": "Acute postpartum treatment requires verification."}
+{"id": "W05-OG-0590", "skip": "Trial dosing and applicability to an acute presentation require verification."}
+{"id": "W04-OG-0785", "skip": "Added exact post-procedure conception timing requires verification."}
+{"id": "W04-OG-0786", "answer": 2, "well_formed": true, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Uterine-wall incision risks perforation, but perforation is not an inevitable result."}
+{"id": "W04-OG-0787", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Direct visualization helps complete removal but does not ensure it. Neither direct visualization nor the quoted miss rate guarantees complete resection."}
+{"id": "W04-OG-0788", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The option groups two dissimilar methods without establishing equal comparative adhesion risk."}
+{"id": "W04-OG-0585", "skip": "Acute complication treatment requires verification."}
+{"id": "W04-OG-0586", "skip": "Exact operative safety thresholds require verification."}
+{"id": "W04-OG-0587", "skip": "Added exact operative fluid safety threshold requires verification."}
+{"id": "W04-OG-0588", "skip": "Exact operative flow and safety guidance require verification."}
+{"id": "W05-OG-0986", "skip": "Exact operative safety threshold and action require verification."}
+{"id": "W05-OG-0987", "skip": "Exact operative safety thresholds require verification."}
+{"id": "W05-OG-0988", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0989", "skip": "Acute operative complication management requires verification."}
+{"id": "W05-OG-0990", "skip": "Added exact operative fluid safety threshold requires verification."}
+{"id": "W04-OG-0761", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Immature neural tissue determines grade, but stage also matters for prognosis."}
+{"id": "W04-OG-0762", "skip": "Added stage-specific oncology treatment guidance requires verification."}
+{"id": "W04-OG-0763", "skip": "Oncology treatment recommendations need verification."}
+{"id": "W04-OG-0764", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Mature glial implants should not be equated with carcinoma, but their staging and prognosis are not universally unaffected."}
+{"id": "W04-OG-0929", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0930", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "An uncomplicated repair does not guarantee normal uterine anatomy or future fertility."}
+{"id": "W04-OG-0931", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Neonatal withdrawal bleeding is nonovulatory, so that contrast is misleading."}
+{"id": "W04-OG-0932", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "The option identifies the anomaly but does not explain that MRI maps its position and thickness."}
+{"id": "W02-OG-636", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0049", "skip": "Added exact delivery timing in a scarred uterus requires verification."}
+{"id": "W04-OG-0050", "skip": "Comparative safety of induction in a scarred uterus requires verification."}
+{"id": "W04-OG-0051", "skip": "Acute intrapartum management requires verification."}
+{"id": "W04-OG-0052", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I015", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "The listed findings total 4 in the original Bishop score, not 5. No option gives the correct total."}
+{"id": "W5I050", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0717", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0718", "skip": "Exact antimicrobial regimen and dosing require verification."}
+{"id": "W04-OG-0719", "skip": "Exact antimicrobial dosing in pregnancy requires verification."}
+{"id": "W04-OG-0720", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Early retesting can be falsely positive from residual nucleic acid, but not every early result is false positive."}
+{"id": "W05-OG-0896", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0897", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0898", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0899", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0900", "skip": "Exact antimicrobial regimen and dosing require verification."}
+{"id": "W02-OG-131", "skip": "Named current framework needs verification."}
+{"id": "W02-OG-132", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-133", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-134", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-135", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-136", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-138", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-139", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-140", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-141", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-143", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-144", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-146", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-317", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-399", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-537", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-541", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-542", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-546", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-549", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-553", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-554", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-555", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-556", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-607", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-647", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-755", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-759", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-803", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-137", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-145", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-657", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I166", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "WHO lower reference values flag low concentration but do not independently diagnose infertility."}
+{"id": "W5I168", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I199", "skip": "Unspecified guideline and exact treatment sequence require verification."}
+{"id": "W04-OG-0953", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Diagnostic criteria also require exclusion of other identifiable causes, and relief with voiding is common rather than mandatory."}
+{"id": "W04-OG-0954", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Hunner lesions are inflammatory mucosal lesions, not necessarily true ulcers."}
+{"id": "W04-OG-0955", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "These may be options, but modern AUA guidance does not assign fixed treatment tiers or recommend PT indiscriminately."}
+{"id": "W04-OG-0956", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Screening advice is important, but mandatory overstates recommendations across authorities."}
+{"id": "W04-OG-0433", "skip": "Added exact diagnostic cutoff and medication dosing require verification."}
+{"id": "W04-OG-0434", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0435", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Recurrence estimates vary and estrogen counseling should follow laboratory recovery and symptoms."}
+{"id": "W04-OG-0436", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0271", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The numerical estimate is for stillbirth, not a proven frequency of lethal arrhythmia."}
+{"id": "W05-OG-0272", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0273", "skip": "Exact prescribing dose and trial wording require verification."}
+{"id": "W05-OG-0274", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0275", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0457", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0458", "skip": "Acute intrapartum management requires verification."}
+{"id": "W04-OG-0459", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0460", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0421", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The fixed predictive value is unsupported without a defined study population and outcome."}
+{"id": "W05-OG-0422", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "A sinusoidal pattern raises concern for severe anemia but is not diagnostic of its cause. The pattern raises urgent concern but does not itself establish anemia or specify delivery before evaluation."}
+{"id": "W05-OG-0423", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0424", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0425", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0426", "skip": "Acute intrapartum management requires verification."}
+{"id": "W05-OG-0427", "skip": "Acute intrapartum intervention requires verification."}
+{"id": "W05-OG-0428", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0429", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0430", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0693", "skip": "Added exact monitoring intervals and guideline comparison require verification."}
+{"id": "W04-OG-0694", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0695", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Comparing maternal pulse helps identify signal substitution but does not prove a fetal signal if the source remains unclear."}
+{"id": "W04-OG-0696", "skip": "Exact monitoring escalation criteria require verification."}
+{"id": "W04-OG-0269", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The radiographic timing is variable, and Hegar sign does not establish viability."}
+{"id": "W04-OG-0270", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Genetic testing is core, but karyotype is not always highest yield and microarray is often preferred."}
+{"id": "W04-OG-0271", "skip": "Requires current clinical guidance verification."}
+{"id": "W04-OG-0272", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0396", "skip": "Exact induction regimen and safety require verification."}
+{"id": "W05-OG-0397", "skip": "Scarred-uterus induction recommendations require verification."}
+{"id": "W05-OG-0398", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Use the shared evaluation principles without treating the gestational stillbirth definition as universal."}
+{"id": "W05-OG-0399", "skip": "Quantitative risk and timing require verification."}
+{"id": "W05-OG-0400", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The gas and skull signs are correct, but their timing is neither fixed nor reliably ordered."}
+{"id": "W04-OG-0281", "skip": "Added exact gestational procedure timing requires verification."}
+{"id": "W04-OG-0282", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A chorionic sample reflects placental cytogenetics, not invariably the fetal karyotype."}
+{"id": "W04-OG-0283", "skip": "Exact prophylactic dosing requires verification."}
+{"id": "W04-OG-0284", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Doppler supports suspected anemia, but the threshold does not directly measure fetal hemoglobin severity."}
+{"id": "W05-OG-0016", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0017", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Amniocentesis can investigate fetal mosaicism but cannot guarantee exclusion, and cfDNA does not necessarily mirror CVS."}
+{"id": "W05-OG-0018", "skip": "Added exact immunoprophylaxis timing requires verification."}
+{"id": "W05-OG-0019", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0020", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Serial growth surveillance is appropriate, while Doppler use depends on growth and clinical findings. Outcome risk and Doppler use depend on the affected chromosome and evolving growth findings."}
+{"id": "W05-OG-0021", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0022", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0023", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Standard SNP arrays also generally miss balanced rearrangements, so the no-SNP qualifier is misleading."}
+{"id": "W05-OG-0024", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "AFP and acetylcholinesterase support an open defect but do not establish spina bifida specifically or exclude contamination in all cases."}
+{"id": "W05-OG-0025", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Separate image-guided sampling reduces cross-sampling risk but does not guarantee it. Separate mapped punctures reduce rather than eliminate the possibility of repeat sampling."}
+{"id": "W04-OG-0097", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0098", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The distractors overstate specificity of granulosa markers and require all three germ layers for mature teratoma."}
+{"id": "W04-OG-0099", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Pseudo-Meigs is suggested, but resolution after treatment is not documented. Pseudo-Meigs is suspected rather than confirmed without resolution after treating the tumor."}
+{"id": "W04-OG-0100", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "GI workup is the best option, but exact endoscopy and imaging choices are individualized. Exact endoscopic and staging workup is tailored and not mandated solely from the marker profile."}
+{"id": "W04-OG-0933", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Surgical assessment may also be needed for significant obstruction or other complications without a mandatory prior topical course."}
+{"id": "W04-OG-0934", "skip": "Pediatric drug formulation and treatment guidance require verification."}
+{"id": "W04-OG-0935", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0936", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The precise recurrence percentage is not universal. Barrier care reduces recurrence risk but does not ensure prevention."}
+{"id": "W02-OG-050", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-054", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-074", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-101", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-107", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The vignette establishes disproportionate activity, not necessarily a separately subnormal absolute activity value."}
+{"id": "W02-OG-236", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-260", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-264", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-279", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-280", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-289", "skip": "Exact guideline cutoffs in different obstetric populations require verification."}
+{"id": "W02-OG-298", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-302", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-306", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-323", "skip": "Current emergency recognition thresholds require verification."}
+{"id": "W02-OG-324", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-325", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-332", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-333", "skip": "Pre-reveal transcription alignment issue."}
+{"id": "W02-OG-340", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-342", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-343", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-353", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-354", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-355", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-356", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-358", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-359", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-362", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-363", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-379", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-380", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-388", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-389", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-547", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-593", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-596", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-628", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-629", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-638", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The keyed rationale omits the actual direction and nonsignificance of the prespecified composite result."}
+{"id": "W02-OG-639", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-640", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-644", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-653", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-691", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-715", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-812", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-813", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-830", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-835", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-836", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-838", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-873", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-874", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-875", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-877", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-878", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-894", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-897", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-900", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-905", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-954", "skip": "Named current guideline statement requires verification."}
+{"id": "W02-OG-959", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-960", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-961", "skip": "Exact emergency referral timing requires verification."}
+{"id": "W02-OG-962", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-963", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-964", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-972", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-989", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-124", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0571", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Progesterone inhibits lactogenic signaling, not by directly blocking prolactin receptors."}
+{"id": "W05-OG-0572", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "The distractor rationale also treats any supplemental feeding as incompatible rather than allowing near-exclusive breastfeeding."}
+{"id": "W05-OG-0573", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Placental lactogen falls rapidly after delivery, not instantaneously."}
+{"id": "W05-OG-0574", "skip": "Exact lactation suppression dosing requires verification."}
+{"id": "W05-OG-0575", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0576", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Classic galactosemia precludes human milk, but lifelong soy formula is inaccurate. The defect impairs metabolism of galactose released from lactose rather than lactose digestion itself."}
+{"id": "W05-OG-0577", "skip": "Lactation safety of several drug classes requires verification."}
+{"id": "W05-OG-0578", "skip": "Guidelines vary with infection control context and jurisdiction."}
+{"id": "W05-OG-0579", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The mechanism raises risk of infant opioid toxicity, not inevitable arrest. Codeine forms morphine while tramadol has a different active metabolite. Severe toxicity is possible, not inevitable."}
+{"id": "W05-OG-0580", "skip": "Requires current clinical guidance verification."}
+{"id": "W5B372", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B373", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B397", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Mature hindmilk is not devoid of immunoglobulins or protein."}
+{"id": "W5I080", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0469", "skip": "Susceptibility and exact antimicrobial dosing require verification."}
+{"id": "W04-OG-0470", "skip": "Added exact procedural threshold requires verification."}
+{"id": "W04-OG-0471", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Fever with localized inflammation does not independently establish bacterial mastitis."}
+{"id": "W04-OG-0472", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Urgent imaging and appropriate breast tissue sampling are needed, and a negative skin punch alone cannot rule out the diagnosis."}
+{"id": "W05-OG-0551", "skip": "Added exact antimicrobial dosing requires verification."}
+{"id": "W05-OG-0552", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Warmth may offer comfort although it is not a treatment for edema. Management and antibiotics depend on clinical evolution."}
+{"id": "W05-OG-0553", "skip": "Added exact operative selection threshold requires verification."}
+{"id": "W05-OG-0554", "skip": "Added exact timing and workup pathway require verification."}
+{"id": "W05-OG-0555", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Fever cutoffs and the suggested bacterial-versus-inflammatory timing are not diagnostic."}
+{"id": "W04-OG-0741", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The site is a reasonable alternative, not guaranteed to have the fewest adhesions in every patient."}
+{"id": "W04-OG-0742", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Visualization reduces vascular injury risk but cannot guarantee prevention."}
+{"id": "W04-OG-0743", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0744", "skip": "Added exact surgical insufflation pressure guidance requires verification."}
+{"id": "W05-OG-0976", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The distractor incorrectly equates the midpoint with McBurney's point."}
+{"id": "W05-OG-0977", "skip": "Exact operative confirmation thresholds require verification."}
+{"id": "W05-OG-0978", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The ovarian artery originates and initially courses retroperitoneally, not entirely within the peritoneal cavity."}
+{"id": "W05-OG-0979", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0980", "skip": "Acute operative complication treatment requires verification."}
+{"id": "W02-OG-258", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I151", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The exact failure rates and superiority over sterilization depend on the method, denominator, and source."}
+{"id": "W5I155", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I156", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Implant labeling varies by jurisdiction and time, so the unrelated duration claim is too broad."}
+{"id": "W5I157", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J082", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Implant labeling varies by jurisdiction and time, so the unrelated duration claim is too broad."}
+{"id": "W02-OG-427", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-440", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5C488", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Not all HPV-independent vulvar SCC is TP53-mutant, and the risk estimate is cohort-dependent."}
+{"id": "W5I235", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I236", "skip": "Exact medication formulation requires verification."}
+{"id": "W5J349", "skip": "Exact formulation and risk estimate require verification."}
+{"id": "W04-OG-0545", "skip": "Exact medication formulation requires verification."}
+{"id": "W04-OG-0546", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The percentage varies by cohort and treatment, although the associated malignant type is correct."}
+{"id": "W04-OG-0547", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "The answer truncates the third feature rather than naming the bandlike inflammatory infiltrate."}
+{"id": "W04-OG-0548", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Lichen sclerosus can occur outside anogenital skin and very rarely affects oral mucosa."}
+{"id": "W05-OG-0886", "skip": "Exact medication formulation requires verification."}
+{"id": "W05-OG-0887", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Maintenance reduces disease activity and may lower malignancy risk, but it does not guarantee cancer or scar prevention."}
+{"id": "W05-OG-0888", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "The answer truncates the third feature rather than naming the bandlike inflammatory infiltrate."}
+{"id": "W05-OG-0889", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0890", "skip": "Added exact pediatric drug formulation requires verification."}
+{"id": "W05-OG-0891", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0892", "skip": "Specific screening requirements need verification and individualization."}
+{"id": "W05-OG-0893", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Oral lichen sclerosus is rare rather than impossible. Vaginal involvement is the stronger distinction."}
+{"id": "W05-OG-0894", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Microscopic spread is plausible, but the precise recurrence rate varies."}
+{"id": "W05-OG-0895", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A limited biopsy does not invariably exclude melanoma when clinical and pathologic findings are discordant."}
+{"id": "W04-OG-0945", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0946", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "Use deinfibulation rather than equating it with routine obstetric episiotomy, and avoid promising a safe delivery."}
+{"id": "W04-OG-0947", "skip": "Acute pediatric injury management requires verification."}
+{"id": "W04-OG-0948", "skip": "Added acute injury repair instructions require verification."}
+{"id": "OB01-Q1", "skip": "Acute obstetric toxicity management requires verification."}
+{"id": "OS01-Q1", "skip": "Acute obstetric toxicity management requires verification."}
+{"id": "W05-OG-0216", "skip": "Exact emergency antidote dosing requires verification."}
+{"id": "W05-OG-0217", "skip": "Exact toxicity and therapeutic thresholds require verification."}
+{"id": "W05-OG-0218", "skip": "Exact emergency dosing and renal adjustment require verification."}
+{"id": "W05-OG-0219", "skip": "Exact obstetric safety thresholds require verification."}
+{"id": "W05-OG-0220", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Magnesium modulates calcium-dependent physiology rather than acting as the same type of calcium-channel blocker as nifedipine."}
+{"id": "W5F444", "skip": "Acute obstetric toxicity management requires verification."}
+{"id": "W5I022", "skip": "Acute intrapartum medication guidance requires verification."}
+{"id": "W5I056", "skip": "Added exact emergency toxicity thresholds require verification."}
+{"id": "W5I057", "skip": "Exact emergency antidote dosing requires verification."}
+{"id": "W04-OG-0825", "skip": "Additional source material omitted from review."}
+{"id": "W04-OG-0826", "skip": "Emergency management in pregnancy requires verification."}
+{"id": "W04-OG-0827", "skip": "Antimicrobial suppression recommendations in pregnancy require verification."}
+{"id": "W04-OG-0828", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0365", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "These are lower fifth-centile reference limits, not binary normality cutoffs."}
+{"id": "W04-OG-0366", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "These findings also occur with distal ejaculatory duct obstruction, which the options omit."}
+{"id": "W04-OG-0367", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0368", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "ICSI is appropriate for severe male-factor cases, but highest fertilization rate is not universal."}
+{"id": "W05-OG-0661", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "These are lower fifth-centile reference limits, not binary normality cutoffs. The distractor treats exactly five million as below five million."}
+{"id": "W05-OG-0662", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Partner testing is counseling-guided, and absent fructose does not by itself prove absent seminal vesicles."}
+{"id": "W05-OG-0663", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0664", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Exogenous testosterone suppresses spermatogenesis, and the rationale should not imply destruction."}
+{"id": "W05-OG-0665", "skip": "Exact indications and genetic testing thresholds require verification."}
+{"id": "W02-OG-312", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-314", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-322", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I034", "skip": "Acute intrapartum management requires verification."}
+{"id": "W5I035", "skip": "Exact procedure timing varies with guideline and patient factors."}
+{"id": "W5I036", "skip": "Acute intrapartum procedural guidance requires verification."}
+{"id": "W04-OG-0613", "skip": "High-stakes antimicrobial management in pregnancy requires verification."}
+{"id": "W04-OG-0614", "skip": "Acute intrapartum evaluation and management require verification."}
+{"id": "W04-OG-0615", "skip": "Exact antimicrobial dosing in pregnancy requires verification."}
+{"id": "W04-OG-0616", "skip": "Requires current clinical guidance verification."}
+{"id": "W05-OG-0291", "skip": "High-stakes antimicrobial management in pregnancy requires verification."}
+{"id": "W05-OG-0292", "skip": "Acute intrapartum evaluation and management require verification."}
+{"id": "W05-OG-0293", "skip": "Exact antimicrobial dosing and intervals require verification."}
+{"id": "W05-OG-0294", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0295", "skip": "Exact treatment adequacy timing requires verification."}
+{"id": "W04-OG-0809", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The fixed high mortality range does not apply uniformly across current PAH populations."}
+{"id": "W04-OG-0810", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The classic renal fetopathy is principally tied to later exposure, although pregnancy use is avoided."}
+{"id": "W04-OG-0811", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0812", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Antepartum cardiac output and plasma volume have different trajectories, with no universal shared peak."}
+{"id": "W05-OG-0246", "skip": "Acute cardiac symptoms and treatment in pregnancy require verification."}
+{"id": "W05-OG-0247", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": true, "issues": "Class IV applies to pulmonary arterial hypertension or Eisenmenger syndrome, not all pulmonary hypertension."}
+{"id": "W05-OG-0248", "skip": "Intrapartum medication safety requires verification."}
+{"id": "W05-OG-0249", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The early postpartum peak is expected, but an exact time and fixed magnitude are not universal. A rise in central circulating volume is not equivalent to a new peak in total blood volume."}
+{"id": "W05-OG-0250", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The numerical attribution varies across cohorts and should not be generalized without context."}
+{"id": "W04-OG-0221", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0222", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0223", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The historical pelvic shape is recognizable, but its predictive value for labor arrest is limited."}
+{"id": "W04-OG-0224", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0491", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The estimate is approximate and cannot alone establish pelvic adequacy. The estimate is a range, and a static conjugate estimate cannot alone establish adequacy."}
+{"id": "W05-OG-0492", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The classical shape fits, but it does not reliably predict delivery outcome on its own. The historical class is descriptive, not a reliable predictor of cesarean delivery."}
+{"id": "W05-OG-0493", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The textbook sequence is conventional, but movements can overlap."}
+{"id": "W05-OG-0494", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Parity and comparative prognosis claims are not established by the anatomical finding."}
+{"id": "W05-OG-0495", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0053", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0054", "skip": "Exact preconception interval and target require verification."}
+{"id": "W04-OG-0055", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Clarify that the noncarrier is the other parent, not the newborn's partner."}
+{"id": "W04-OG-0056", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5A377", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0849", "skip": "Exact immunization timing requires verification."}
+{"id": "W04-OG-0850", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0851", "skip": "Absolute vaccine safety claims and surveillance figures require verification."}
+{"id": "W04-OG-0852", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Fetal IgM is not always proof of infection without antigen specificity and clinical context."}
+{"id": "W04-OG-0337", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0338", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0339", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0340", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-090", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5B371", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Oxytocin mediates the reflex, but human labor is better explained by functional progesterone withdrawal than a fixed circulating ratio."}
+{"id": "W5I031", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I032", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5I033", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-047", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-238", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-367", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-368", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-374", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-386", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-398", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-400", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-402", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-403", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-405", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-485", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-508", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-624", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-625", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-627", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-630", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-631", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-634", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-697", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-698", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-704", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-705", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-706", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-709", "skip": "Exact pulmonary embolism rule-out thresholds require verification."}
+{"id": "W02-OG-710", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-712", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-717", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-911", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-950", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-951", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-952", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Guidance gives step-down low priority and warns against stopping ICS, rather than a categorical ban on any dose adjustment."}
+{"id": "W02-OG-953", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-955", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-956", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-OG-958", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0373", "skip": "Exact medication dosing requires verification."}
+{"id": "W04-OG-0374", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0375", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "Glucocorticoid receptor antagonism creates risk of adrenal insufficiency, not an inevitable crisis. The mechanism creates a risk of adrenal insufficiency rather than inevitably triggering crisis."}
+{"id": "W04-OG-0376", "skip": "Exact prophylactic antimicrobial dosing requires verification."}
+{"id": "W05-OG-0196", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The rationale should not imply unrestricted access regardless of the other statutory requirements."}
+{"id": "W05-OG-0197", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The fetal-abnormality exception is specific, and the distractors omit the separate emergency exception to preserve life."}
+{"id": "W05-OG-0198", "skip": "Exact dosing and the omitted drug interval require verification."}
+{"id": "W05-OG-0199", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The statutory language allows a sonologist and a variable number of additional notified members."}
+{"id": "W05-OG-0200", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "OB15-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Krukenberg tumors are commonly bilateral and gastric in origin, but neither feature is universal."}
+{"id": "W02-OG-419", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5C483", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The diagnosis is correct, but permanent resolution is an unwarranted guarantee."}
+{"id": "W5F293", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Resolution after resection is typical, but permanent resolution is an unnecessary absolute. Resolution after treatment is characteristic, not a guarantee against any future effusion."}
+{"id": "W5I231", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0737", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W04-OG-0738", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Effusions typically resolve and CA-125 generally falls, but complete normalization is not guaranteed in all cases. Effusions typically resolve, but categorical normalization of CA-125 is not assured."}
+{"id": "W04-OG-0739", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Transdiaphragmatic movement is a proposed mechanism, not definitive in every case. Right-sided transdiaphragmatic flow is a proposed explanation, not demonstrated in every case."}
+{"id": "W04-OG-0740", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Pseudo-Meigs is suggested, but resolution after resection is not documented. The findings suggest pseudo-Meigs, but diagnosis requires documenting resolution after the causative tumor is treated."}
+{"id": "W02-OG-118", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W05-OG-0996", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": true, "explanations_correct": false, "issues": "Progestogen protects the endometrium against unopposed estrogen rather than blocking all cancer. Progestogen reduces endometrial risk from unopposed estrogen. It does not generally block cancer."}
+{"id": "W05-OG-0997", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The first-pass mechanism is supported, but the exact comparative stroke and thrombosis claims overstate observational evidence."}
+{"id": "W05-OG-0998", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The favorable symptom-treatment window does not establish cardiovascular or all-cause mortality benefit for all eligible patients."}

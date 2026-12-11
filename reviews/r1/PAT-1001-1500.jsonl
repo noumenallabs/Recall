@@ -1,0 +1,500 @@
+{"id":"W05-PA-0772","answer":1,"well_formed":false,"issues":"Remove the extraneous prevalence claim from the keyed option.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0773","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0774","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0775","answer":0,"well_formed":false,"issues":"Acanthocytes and RBC casts strongly support glomerular bleeding, but pathognomonic is too absolute. The keyed rationale repeats that absolute.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0776","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0777","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0778","answer":3,"well_formed":true,"issues":"Pauci-immune disease can be ANCA-negative.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0779","answer":0,"well_formed":true,"issues":"The distractor overstates what negative immunofluorescence establishes.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0780","answer":1,"well_formed":false,"issues":"Clinical sinonasal involvement is useful, not an absolute discriminator; overlap can occur.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0781","answer":2,"well_formed":true,"issues":"Nodular sclerosis is not specific to diabetes.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0782","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0783","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0784","answer":1,"well_formed":false,"issues":"Do not assume heterozygous COL4A3/COL4A4 disease is always benign. The keyed rationale repeats the unsupported benign prognosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0785","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C249","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C354","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C355","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C356","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C357","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F373","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0241","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0242","answer":3,"well_formed":false,"issues":"Pauci-immune is characteristic rather than universal. The explanation confuses RPGN categories with hypersensitivity nomenclature.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0243","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0244","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0245","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C309","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0446","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0447","answer":1,"well_formed":false,"issues":"Haptoglobin binds hemoglobin rather than free heme; its sensitivity varies with context.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0448","answer":3,"well_formed":true,"issues":"The keyed wording misstates uptake versus storage; tubular cells take up hemoglobin and store its iron as hemosiderin.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0449","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0450","answer":3,"well_formed":false,"issues":"A higher RPI supports response, but the threshold depends on severity and timing.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"GH04-Q2","answer":1,"well_formed":false,"issues":"Immediate correction suggests deficiency but does not exclude a time-dependent inhibitor. Use intrinsic-pathway coagulation factor, not intrinsic factor.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0476","answer":2,"well_formed":true,"issues":"The von Willebrand rationale overgeneralizes bleeding-time findings.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0477","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0478","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0479","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0480","answer":3,"well_formed":true,"issues":"Clot-solubility testing only reliably detects severe deficiency.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5B453","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C226","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C229","answer":0,"well_formed":false,"issues":"Quantitative FXIII activity is preferred; clot solubility detects only severe deficiency. The keyed rationale omits the preferred assay and overgeneralizes solubility.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-340","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-754","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-760","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-777","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-959","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C152","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C194","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-090","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-091","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-374","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-375","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-376","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-377","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-678","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-679","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-680","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-681","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-682","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-949","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-950","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-960","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0746","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0747","answer":0,"well_formed":true,"issues":"Stage-matched prognosis is not uniformly better.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0748","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0749","answer":2,"well_formed":false,"issues":"The blanket severe bleeding claim is overstated; test the characteristic imaging pattern instead. The rationale asserts a blanket biopsy contraindication.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0750","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C168","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C383","answer":0,"well_formed":false,"issues":"Favorable prognosis is not a defining or uniformly established feature. The rationale repeats a blanket prognosis comparison.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C384","answer":1,"well_formed":true,"issues":"Focal nodular hyperplasia can very rarely bleed or rupture.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5E424","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G267","skip":"Exact current guideline detail not independently verified."}
+{"id":"W5G268","answer":1,"well_formed":true,"issues":"Avoid unsupported near-perfect specificity and specify contrast-phase context.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G297","skip":"Exact high-stakes treatment recommendation not independently verified."}
+{"id":"W5H264","answer":2,"well_formed":false,"issues":"The keyed Milan criterion should also specify absence of extrahepatic disease. Survival estimates are not a guarantee of cure.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H297","answer":2,"well_formed":false,"issues":"This clinical constellation is characteristic, not unique. The rationale also overstates survival compared with other forms.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-265","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-266","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-267","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-420","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-542","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-543","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-545","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-546","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-879","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-880","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-881","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-882","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-883","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-884","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-885","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-886","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-887","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-888","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-088","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-368","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-369","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-371","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-372","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-373","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-378","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-379","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-380","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-383","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-673","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-674","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-676","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-683","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-684","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-685","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-686","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-687","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-688","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-946","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-947","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-948","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-951","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-953","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-958","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0741","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0742","answer":3,"well_formed":true,"issues":"Ferroportin exports enterocyte iron to plasma; it does not take dietary iron up from the lumen.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0743","answer":0,"well_formed":true,"issues":"Biliary involvement is not categorically absent in autoimmune hepatitis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0744","answer":1,"well_formed":false,"issues":"Orcein detects copper-associated protein, not copper directly; stains alone do not confirm Wilson disease.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0745","answer":2,"well_formed":false,"issues":"Exact risk multiplier is context-dependent; persistent cirrhosis is central after iron depletion.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-099","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-106","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-540","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C358","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C362","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP01-Q1","answer":0,"well_formed":false,"issues":"EMA is a leading screening or confirmatory test in context, not a universal single gold standard.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-169","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-170","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-453","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0421","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0422","answer":2,"well_formed":false,"issues":"An elevated MCHC is neither universal in this disease nor exclusive to it.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0423","answer":2,"well_formed":true,"issues":"Reduced EMA binding is supportive rather than uniquely specific.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0424","skip":"Additional sensitive biology detail requires restricted review."}
+{"id":"W05-PA-0425","answer":3,"well_formed":false,"issues":"Splenectomy generally improves anemia, but the response is not universally curative. The explanation overstates resolution in all cases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C209","answer":0,"well_formed":true,"issues":"EMA is a key test, not a universal single gold standard.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C244","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G407","answer":2,"well_formed":true,"issues":"EMA measures dye binding to membrane targets, not direct spectrin or ankyrin loss.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-070","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-196","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-197","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-289","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-523","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-524","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-527","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-913","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-914","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-915","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-916","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-921","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C278","answer":3,"well_formed":false,"issues":"Birbeck granules establish Langerhans differentiation, not neoplasia on their own. The rationale makes isolated lineage findings definitive.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C287","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C288","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP04-Q2","answer":1,"well_formed":false,"issues":"Immunophenotype supports diagnosis together with morphology; CD15 is not uniformly positive. Loss of CD20 and expression of CD15 are not invariable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-513","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0541","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0542","answer":3,"well_formed":false,"issues":"Classical Hodgkin lymphoma can express CD20; immunophenotype must be integrated with morphology. The rationale repeats absolute CD20 loss.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0543","answer":0,"well_formed":false,"issues":"EBV frequency varies by population; nodular lymphocyte-predominant lymphoma is not a classical subtype.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0544","answer":1,"well_formed":false,"issues":"Loss of B-cell gene expression has several mechanisms; crippling mutations explain only a subset. The keyed rationale presents a subset mechanism as universally explanatory.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0545","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0546","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0547","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0548","answer":1,"well_formed":false,"issues":"Rituximab is a CD20-directed option, not uniquely effective across all disease contexts.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0549","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0550","answer":3,"well_formed":false,"issues":"The ratio alone is not a reliable modern prognostic rule; use an established setting and staging factors. It also conflates classical and nodular lymphocyte-predominant entities.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C269","answer":2,"well_formed":true,"issues":"CD15 and CD20 can vary in classical Hodgkin lymphoma.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C270","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C290","answer":3,"well_formed":true,"issues":"The comparison improperly makes CD15 and CD20 invariant in classical Hodgkin lymphoma.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G463","skip":"Additional exact high-stakes treatment detail not independently verified."}
+{"id":"W5C413","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MI15-Q2","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG17-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG17-Q2","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0201","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0202","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0203","answer":3,"well_formed":false,"issues":"Tryptase may support the acute clinical diagnosis; paired baseline interpretation is stronger and a normal test does not exclude it. Low C4 is supportive in angioedema, not diagnostic alone.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0204","answer":0,"well_formed":false,"issues":"Relative potency depends on the experimental system and mediator; test the direction without an exact multiplier. A distractor also asserts a universal potency ranking.","key_correct":false,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0205","answer":0,"well_formed":false,"issues":"Skin prick is not intradermal, and the historical passive transfer test is not a routine diagnostic method. The rationale does not resolve the incompatible test routes.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0206","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0207","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0208","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0209","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0210","answer":1,"well_formed":true,"issues":"Parietal cell destruction involves T cells; not all PAN is immune-complex mediated.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0211","answer":3,"well_formed":true,"issues":"Complement and histology support but do not alone confirm the mechanism.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0212","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0213","answer":3,"well_formed":false,"issues":"The keyed ratio is qualitative, not exact as requested. The rationale incorrectly equates antibody excess with maximal lattice formation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0214","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0215","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0216","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0217","answer":2,"well_formed":false,"issues":"Nickel coordinates with proteins or immune receptors; covalent hapten binding better describes urushiol than nickel.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0218","answer":2,"well_formed":true,"issues":"Anaphylaxis is not always IgE-mediated.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0219","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0220","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C101","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C102","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C103","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C104","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0601","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0602","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0603","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0604","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0605","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C036","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C301","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C302","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C347","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP01-Q3","answer":3,"well_formed":true,"issues":"Howell-Jolly bodies suggest reduced splenic filtration, not necessarily absent splenic function.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5B490","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C235","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H283","answer":0,"well_formed":false,"issues":"Restored splenic function can also reflect splenosis; disappearance is suggestive, not proof. Inclusions do not confirm asplenia; the rationale correctly recognizes splenosis as a possibility.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SP14-Q2","answer":2,"well_formed":true,"issues":"T4d does not by itself establish stage IIIB. A negative skin biopsy does not rule out clinical disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C472","answer":1,"well_formed":false,"issues":"Dermal lymphatic tumor emboli support the clinical diagnosis but are not required or sufficient in isolation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H122","skip":"Exact high-stakes treatment plan not independently verified."}
+{"id":"W01-PA-013","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-083","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-084","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-233","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-234","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-250","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-252","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-253","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-255","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-502","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-503","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-504","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-505","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-506","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-507","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-859","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-866","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-961","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-962","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-963","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-964","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-965","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-966","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-967","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-975","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-977","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0716","answer":3,"well_formed":true,"issues":"The strength of the association depends on ancestry and phenotype.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0717","answer":0,"well_formed":true,"issues":"Rectal sparing and patchiness can occur, especially after therapy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0718","answer":1,"well_formed":false,"issues":"Smoking patterns and serology are associations, not reliable diagnostic discriminators; do not imply smoking is recommended. The rationale repeats the broad comparison.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0719","answer":2,"well_formed":false,"issues":"The proportions of overlap vary across cohorts; the association and elevated cancer risk are the useful points.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0720","answer":3,"well_formed":false,"issues":"Toxic megacolon is a feared complication; the most-common mortality claim is not established as written. The keyed rationale repeats the unsupported mortality ranking.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SG07-Q3","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP14-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-073","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-862","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0846","answer":0,"well_formed":false,"issues":"Myoepithelial stains support in situ disease in sampled ducts but do not exclude unsampled invasion. The rationale overclaims exclusion of invasion with myoepithelial stains.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0847","answer":1,"well_formed":true,"issues":"Separate the shared adhesion defect from invasion/metastases, which do not apply to in-situ disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0848","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0849","answer":3,"well_formed":true,"issues":"Dermal tumor emboli support but are not required for the clinical diagnosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0850","answer":3,"well_formed":false,"issues":"Specify classic LCIS; LCIS can be associated with imaging findings, and variants can calcify.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C163","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C469","answer":2,"well_formed":true,"issues":"These metastatic sites are relatively favored, not unique.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H139","answer":0,"well_formed":false,"issues":"These are relatively favored sites, not unique metastatic sites. The rationale reiterates the nonunique pattern as unique.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-011","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-063","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-068","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-072","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-332","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-338","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-343","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-347","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-348","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-727","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-728","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-729","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-741","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0666","answer":1,"well_formed":true,"issues":"The NSIP distractor overgeneralizes absence of foci or honeycombing.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0667","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0668","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0669","answer":0,"well_formed":true,"issues":"The histology establishes organizing pneumonia; cryptogenic status requires excluding secondary causes.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0670","answer":1,"well_formed":false,"issues":"Restriction requires low TLC; a fixed FEV1/FVC cutoff does not universally distinguish the patterns. The rationale repeats the unsupported fixed ratio cutoff.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C066","answer":3,"well_formed":true,"issues":"Birbeck granules identify lineage, not histiocytosis on their own.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C325","answer":0,"well_formed":false,"issues":"UIP can occur with other diseases and does not alone establish idiopathic pulmonary fibrosis.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C338","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C339","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F287","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F291","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG11-Q2","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0196","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0197","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0198","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0199","answer":1,"well_formed":false,"issues":"Acute tubular injury and diffuse alveolar damage are classic but not pathognomonic for shock.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0200","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C047","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C087","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C088","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-030","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-031","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-032","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-033","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-1002","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-240","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-284","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-285","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-286","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-287","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-288","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-290","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-291","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-292","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-293","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-294","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-547","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-548","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-549","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-550","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-551","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-552","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-554","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-555","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-556","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-557","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-558","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-559","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-560","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-564","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-997","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-998","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-999","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0966","answer":3,"well_formed":true,"issues":"The pemphigoid distractor overstates oral sparing; mucosal involvement is possible.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0967","answer":0,"well_formed":true,"issues":"Oral involvement can occur, and one negative immunofluorescence sample does not independently rule it out.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0968","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0969","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0970","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0971","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0972","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0973","answer":2,"well_formed":true,"issues":"Mucosal involvement is common but a fixed count is not invariably required.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0974","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0975","answer":0,"well_formed":false,"issues":"The inflammation is predominantly septal; limited lobular extension can occur.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0976","answer":1,"well_formed":false,"issues":"These findings favor psoriasis in context; they are not a required or independently diagnostic triad. The comparison also claims a supportive tissue pattern is independently diagnostic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0977","answer":2,"well_formed":false,"issues":"Civatte bodies occur in lichen planus and other interface dermatitides.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0978","answer":3,"well_formed":true,"issues":"Normal platelets are not universal; the sign itself reflects local anatomy.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0979","answer":0,"well_formed":true,"issues":"The comparison overstates the specificity of clinical signs.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0980","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0071","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0072","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0073","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0074","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0075","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-457","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-458","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-459","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-473","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-474","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-491","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-492","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-781","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-783","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-784","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-785","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-786","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-792","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0991","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0992","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0993","answer":2,"well_formed":false,"issues":"Deficient media and elastic lamina describe the lesion; a simple congenital absence is an oversimplification. The rationale repeats the unsupported simple congenital mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0994","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0995","answer":0,"well_formed":false,"issues":"Vasospasm contributes to delayed ischemia but is not its sole mechanism or a synonym for it. The rationale also conflates drug effect on delayed ischemia with prevention of vasospasm.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C416","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C417","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C418","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C448","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG13-Q2","skip":"Exact emergency treatment decision not independently verified."}
+{"id":"W01-PA-447","skip":"Locked transcription alignment needs independent re-review."}
+{"id":"W01-PA-448","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0471","answer":1,"well_formed":false,"issues":"Megakaryocyte findings vary and are not diagnostic; routine marrow biopsy is not implied by this presentation. The rationale reduces a variable finding to a single obligatory mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0472","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0473","answer":0,"well_formed":false,"issues":"Resolution is common in children, not guaranteed; use probabilistic wording.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0474","answer":3,"well_formed":true,"issues":"ITP can involve impaired platelet production; large platelets do not prove marrow hyperplasia.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0475","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C082","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C221","answer":0,"well_formed":true,"issues":"Marrow findings do not confirm peripheral destruction and impaired production may also contribute.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G435","skip":"Exact high-stakes transfusion threshold not independently verified."}
+{"id":"W01-PA-165","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-167","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0611","skip":"Additional exact diagnostic procedure guidance not independently verified."}
+{"id":"W05-PA-0612","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0613","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0614","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0615","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C305","skip":"Additional exact diagnostic procedure guidance not independently verified."}
+{"id":"W5C306","answer":1,"well_formed":false,"issues":"Histology may overlap substantially; age and vascular distribution both matter, and age alone does not distinguish the diseases.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG14-Q2","answer":1,"well_formed":false,"issues":"Factor VIII can be normal or elevated in DIC; it cannot reliably separate DIC from liver failure.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C230","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C231","answer":2,"well_formed":false,"issues":"No valid single-factor discriminator; factor VIII can be normal or elevated in DIC.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"RS06-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C336","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP17-Q1","answer":1,"well_formed":true,"issues":"Mesothelial lineage markers do not by themselves establish malignancy.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PA-010","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-064","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-065","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-341","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-342","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-345","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-731","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-732","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-733","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-734","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-735","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-736","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-742","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0686","answer":2,"well_formed":true,"issues":"TP53/RB1 loss is not universal in small cell lung carcinoma.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0687","answer":1,"well_formed":false,"issues":"This profile supports squamous lineage; p63 is less specific than p40 and not every marker is required. The mesothelial comparison confuses lineage with malignancy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0688","answer":0,"well_formed":false,"issues":"The older bronchioloalveolar category also included lesions beyond modern AIS.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0689","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0690","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0691","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0692","answer":1,"well_formed":false,"issues":"The features support neuroendocrine differentiation; definitive shared histogenesis is overclaimed. The rationale repeats the histogenesis overclaim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0693","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0694","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0695","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C198","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C332","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C333","answer":0,"well_formed":true,"issues":"Panels support lineage; individual stains do not independently confirm site or malignancy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C334","answer":1,"well_formed":true,"issues":"Near-universal alterations are characteristic, not individually defining diagnostic criteria.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"GH07-Q2","answer":2,"well_formed":false,"issues":"The stem already pairs entities with their listed translocations; call them characteristic, not universal. The changes are representative, not universal.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"SP04-Q1","answer":3,"well_formed":false,"issues":"The labels reveal the intended mapping in sequence; not all cases harbor the listed alterations. The gastric MALT-associated change is not required.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PA-305","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-306","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-310","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-311","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-312","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-313","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-314","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-315","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-316","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-317","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-318","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-824","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-825","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-826","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-830","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-831","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-832","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-833","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-834","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0811","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0812","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0813","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0814","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0815","answer":2,"well_formed":false,"issues":"Carney complex is classic; Peutz-Jeghers often has a distinct intratubular Sertoli lesion, and malignancy is possible. The rationale also conflates the two syndrome-associated patterns.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SP04-Q3","answer":2,"well_formed":false,"issues":"This is the typical pattern, but CD23-positive and cyclin D1-negative mantle cell variants can occur. The rationale wrongly implies a uniform and invariably aggressive subtype.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-188","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0566","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0567","answer":2,"well_formed":false,"issues":"These are typical profiles; atypical cases need additional markers or genetic confirmation. The rationale treats the phenotype as invariable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0568","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0569","answer":0,"well_formed":false,"issues":"The alteration predicts reduced likelihood of regression, not certain failure. The rationale overstates the predictive association as determinative.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0570","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C267","answer":0,"well_formed":true,"issues":"The gastric MALT distractor treats reduced antibiotic response as inevitable.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G464","answer":1,"well_formed":true,"issues":"The Burkitt distractor treats a common rearrangement as universally defining.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PA-190","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-517","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C175","answer":0,"well_formed":false,"issues":"Distinguish the responsive vignette from the general predictor; resistance is an association, not absolute. The rationale likewise states absolute resistance.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C289","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-178","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-440","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-696","answer":1,"well_formed":true,"issues":"Keyed rationale omits monoblasts, which also count in the tally.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0456","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0457","answer":3,"well_formed":true,"issues":"This change is not pathognomonic and can occur in non-MDS contexts.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0458","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0459","answer":3,"well_formed":false,"issues":"Prognosis depends on the full genomic and clinical context; modern classifications define an SF3B1-associated entity. The rationale simplifies the applicable prognostic and subtype context.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0460","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C261","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C262","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C291","answer":0,"well_formed":true,"issues":"Crossing the blast boundary does not by itself specify an AML morphologic subtype.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G462","answer":3,"well_formed":false,"issues":"The response rate is cohort- and regimen-dependent; test drug identity without a fixed efficacy claim.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-163","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-164","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-166","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C307","answer":2,"well_formed":true,"issues":"The hepatitis B frequency is historically and geographically variable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C308","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"NE14-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-131","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-478","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C430","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I489","skip":"Exact high-stakes staging sequence not independently verified."}
+{"id":"W01-PA-175","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-470","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0416","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0417","answer":0,"well_formed":false,"issues":"MMA helps distinguish these deficiencies, but is not specific across all disorders and is not a proved sole cause of myelopathy. The keyed rationale repeats the unsupported myelin mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0418","answer":3,"well_formed":false,"issues":"Folate does not correct the neurologic injury; the keyed explanation overstates the evidence for direct MMA causation.","key_correct":false,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0419","answer":2,"well_formed":true,"issues":"The rationale changes the lower cutoff from >5% to \u22655%.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0420","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C215","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C216","answer":3,"well_formed":false,"issues":"MMA is not unique to B12 deficiency across clinical conditions; causation of myelopathy is not established by this marker. The keyed rationale repeats those overstatements.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5C367","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP20-Q2","answer":2,"well_formed":false,"issues":"Breslow thickness is a major primary-tumor factor; prognosis also depends on nodal stage and ulceration. The rationale again treats thickness as universally dominant.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SS09-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-280","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-281","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-282","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0951","answer":0,"well_formed":true,"issues":"Ulcerated lesions are measured from the ulcer base, and prognostic factors are context-dependent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0952","answer":1,"well_formed":false,"issues":"The frequency depends on the cohort, and the drug-combination wording is imprecise. The rationale conflates frequency of any BRAF mutation with the specific allele.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0953","answer":2,"well_formed":false,"issues":"Population distributions vary; KIT alterations occur in a subset. The rationale repeats absolute prevalence wording.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0954","answer":3,"well_formed":false,"issues":"Marker performance varies with subtype; interpret the panel together rather than assigning universal superlatives. Marker sensitivity varies by subtype.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0955","answer":0,"well_formed":true,"issues":"The rationale turns an observed growth pattern into a universal assertion from inception.","key_correct":true,"rationale_correct":false,"explanations_correct":false}

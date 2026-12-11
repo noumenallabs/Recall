@@ -1,0 +1,500 @@
+{"id":"W01-PE-568","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-569","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-570","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-571","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-781","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-782","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-783","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-784","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-785","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-786","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-787","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-788","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-789","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-790","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-792","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0621","skip":"Exact emergency medication dose not independently verified."}
+{"id":"W05-PE-0622","skip":"Exact emergency medication regimen not independently verified."}
+{"id":"W05-PE-0623","answer":0,"well_formed":true,"issues":"Distinguish hepatic toxicity from hyperammonemia risk and avoid making unasked alternative drug recommendations.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0624","answer":2,"well_formed":true,"issues":"The definition is correct; choice of escalation is individualized and not dictated by that definition alone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0625","skip":"Additional exact treatment safety thresholds not independently verified."}
+{"id":"W01-PE-293","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-763","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-892","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0077","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0078","skip":"Additional sensitive biological detail requires restricted review."}
+{"id":"W04-PE-0079","answer":3,"well_formed":false,"issues":"Qualify the guidance for the otherwise healthy child; infectiousness is not universally absent once rash appears.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0080","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I362","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0981","answer":2,"well_formed":true,"issues":"The claim that HSV accounts for the vast majority is population-dependent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0982","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0983","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0984","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0713","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0714","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0715","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0716","skip":"Additional oncology regimen details not independently verified."}
+{"id":"PD03-Q2","answer":1,"well_formed":false,"issues":"Typical sequence rather than obligatory falls below normal in all parameters.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-887","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0237","answer":1,"well_formed":false,"issues":"The growth pattern suggests undernutrition but does not by itself identify feeding factors as the cause. The rationale overstates specificity for caloric intake and a particular etiology.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0238","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0239","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0240","answer":3,"well_formed":false,"issues":"Admission is context-dependent; safeguarding, hydration and clinical stability need separate assessment. The rationale again makes context-dependent admission mandatory.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I347","answer":1,"well_formed":false,"issues":"Remove the fixed prevalence claim unless a defined population is specified. The rationale repeats the unsupported prevalence claim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0645","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0646","answer":2,"well_formed":true,"issues":"Colchicine lowers risk substantially but does not guarantee elimination.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0647","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0648","answer":0,"well_formed":false,"issues":"Serum amyloid A assesses subclinical inflammation; urine protein separately screens for renal involvement.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0485","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0486","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0487","answer":2,"well_formed":true,"issues":"Specific conditioning regimens are individualized, and severe toxicity is not inevitable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0488","answer":3,"well_formed":true,"issues":"Treatment of marrow failure does not eliminate all risk of later hematologic malignancy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PD16-Q1","answer":0,"well_formed":true,"issues":"Avoid an unqualified claim about antipyretics and recurrence within the same illness.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"PD16-Q2","answer":2,"well_formed":false,"issues":"The stem asks for one feature but the keyed option lists two independent features.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-183","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-572","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0601","answer":0,"well_formed":true,"issues":"Do not claim zero predictive value in every context.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0602","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0603","answer":1,"well_formed":false,"issues":"Frame as no reliable prevention across future illnesses; some evidence is limited to recurrence within the same fever episode. The rationale repeats an unqualified recurrence claim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0604","answer":3,"well_formed":false,"issues":"Underimmunization makes lumbar puncture an option, not a universal strong recommendation on its own.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0605","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I461","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0391","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0392","answer":1,"well_formed":false,"issues":"The umbilical vein is a fetal vessel, not itself a shunt. The coronary sinus develops principally from the left horn of the sinus venosus.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0393","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0394","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0395","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-169","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0057","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0058","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0059","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0060","answer":3,"well_formed":false,"issues":"Right-sided predominance is not uniform in younger children, whose bronchial geometry may be more symmetric. Childhood laterality is not fixed by the adult geometry statement.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0411","answer":3,"well_formed":false,"issues":"Distinguish imaging from definitive management; a convincing aspiration history need not wait for further imaging.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0412","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0413","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0414","skip":"Exact time-critical management detail not independently verified."}
+{"id":"W05-PE-0415","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I418","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0429","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0430","answer":2,"well_formed":false,"issues":"Usually more evident around or after puberty, not restricted exclusively to then.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0431","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0432","answer":3,"well_formed":true,"issues":"Paternal premutation carriers can still develop premutation-associated manifestations.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0657","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0658","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0659","answer":0,"well_formed":true,"issues":"The exact frequency depends on age and cohort.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0660","answer":0,"well_formed":true,"issues":"The degree and mechanism of mitochondrial restoration should not be presented as settled.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0477","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0478","skip":"Exact repeat-test interval not independently verified."}
+{"id":"W04-PE-0479","answer":0,"well_formed":true,"issues":"G6PD deficiency is not itself a bilirubin conjugation enzyme defect.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0480","answer":1,"well_formed":true,"issues":"The additional drug list conflates different strengths of evidence and risk.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0726","skip":"Exact repeat-test interval not independently verified."}
+{"id":"W05-PE-0727","skip":"Additional high-stakes treatment substitution not independently verified."}
+{"id":"W05-PE-0728","answer":1,"well_formed":false,"issues":"This pattern supports oxidative hemolysis but is not specific to G6PD deficiency.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0729","skip":"Exact emergency alternative treatment not independently verified."}
+{"id":"W05-PE-0730","answer":1,"well_formed":false,"issues":"Primaquine risk depends on dose and activity; do not imply every medically supervised regimen is categorically equivalent. Risk also varies across the additional exposures listed.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-045","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0141","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0142","answer":1,"well_formed":true,"issues":"The extra gauze instruction should not be presented as universal stabilization protocol.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0143","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0144","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H333","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I296","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0749","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0750","answer":3,"well_formed":false,"issues":"The numeric diagnostic cutoff is not needed and is assay-dependent. Hemophagocytosis is neither necessary nor sufficient for HLH diagnosis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0751","skip":"Additional medication schedule and formulation details not independently verified."}
+{"id":"W04-PE-0752","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-083","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-190","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-191","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-251","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-325","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-326","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-332","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-333","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-334","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-335","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-336","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-707","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-708","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-865","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-867","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-868","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-869","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-870","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-871","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-872","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-874","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-875","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1021","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1022","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1023","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1024","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1025","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1026","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1027","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1030","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-117","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-195","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-196","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-199","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-200","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-201","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-202","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-203","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-204","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-395","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-575","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-628","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-651","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-652","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-653","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-654","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-657","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-658","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-659","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-660","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-744","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-922","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-923","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-924","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0525","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0526","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0527","answer":3,"well_formed":false,"issues":"Magnesium correction is important but replace concurrently as clinically appropriate rather than implying a universal strict sequence.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0528","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0413","answer":0,"well_formed":true,"issues":"The defect blocks final release of free glucose, not each entire upstream pathway.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0414","answer":3,"well_formed":true,"issues":"Short PR with cardiomegaly is suggestive of Pompe disease, not pathognomonic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0415","skip":"Exact pediatric feeding schedule not independently verified."}
+{"id":"W04-PE-0416","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0876","skip":"The age-specific treatment part has no safely adjudicable paired option."}
+{"id":"W05-PE-0877","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0878","answer":0,"well_formed":false,"issues":"Remove the unasked treatment from the subtype option. The expanded treatment claim is out of scope and should not imply an acute rescue indication.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0879","answer":1,"well_formed":false,"issues":"CK elevation reflects muscle involvement and is not universal across GSD III subtypes. Muscle involvement varies, and ketosis is not absolutely absent in GSD I.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0880","answer":2,"well_formed":false,"issues":"Frequency is cohort- and age-dependent; the tumor association is the stronger test. The rationale adds an unqualified population frequency and transformation estimate.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0741","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0742","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0743","skip":"The answer options imply universal exact testing requirements not supported by the vignette."}
+{"id":"W04-PE-0744","answer":3,"well_formed":false,"issues":"Use intracranial hypertension rather than benign; it can threaten vision.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0816","answer":3,"well_formed":false,"issues":"Expected near-normal adult height is not guaranteed. The keyed rationale treats final height as certain.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0817","skip":"Additional exact endocrine diagnostic thresholds not independently verified."}
+{"id":"W05-PE-0818","answer":1,"well_formed":true,"issues":"The biochemical pattern can have other causes of growth hormone insensitivity.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0819","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0820","answer":3,"well_formed":true,"issues":"Do not prescribe a provocative frog-leg position universally, especially with potentially unstable disease.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"PD03-Q3","answer":0,"well_formed":true,"issues":"Timing is approximate; isolated milestone differences do not establish growth faltering.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PE-006","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-007","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-008","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-009","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-010","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-011","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-012","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-027","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-028","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-029","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-030","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-032","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-077","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-078","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-079","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-084","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-131","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-371","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-821","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-822","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-823","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-824","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-825","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-826","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-827","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-992","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-993","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0201","answer":0,"well_formed":true,"issues":"A normal weight-for-length does not exclude a separate MUAC-based classification.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0202","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0203","answer":1,"well_formed":false,"issues":"The fixed 0.7 cm is a conversion convention, not an explanation of the mechanism or exactly each child's difference.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0204","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0205","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0206","answer":3,"well_formed":false,"issues":"The ratio identifies disproportion, not a particular cause.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0207","answer":0,"well_formed":true,"issues":"A single growth measurement or rate does not diagnose hydrocephalus.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0208","answer":2,"well_formed":false,"issues":"These are approximate milestones and depend on how the segments are measured. A delayed crossover is not diagnostic of malnutrition.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0209","answer":2,"well_formed":false,"issues":"Correction through age two is a common convention; the endpoint can differ in very preterm infants or by reference.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0210","answer":0,"well_formed":false,"issues":"MUAC varies with age and body size; the single screening threshold is age-independent only operationally in the specified range. The rationale repeats the overstatement.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I301","answer":3,"well_formed":true,"issues":"A minority of healthy infants remain below birth weight on day 14.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I302","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I335","answer":1,"well_formed":false,"issues":"The child is also underweight by the given weight-for-age score; the best option omits it. The rationale also omits the underweight classification.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I337","answer":3,"well_formed":true,"issues":"A low single estimate cannot establish arrested brain growth.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5I340","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0365","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0366","skip":"Exact pediatric treatment dose not independently verified."}
+{"id":"W04-PE-0367","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0368","answer":1,"well_formed":true,"issues":"Associated antibodies are not required in every case.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0656","skip":"Exact pediatric treatment regimen not independently verified."}
+{"id":"W05-PE-0657","answer":2,"well_formed":false,"issues":"Frequency varies by cohort and assay; the association is characteristic but not a universal threshold. The rationale treats the prevalence as uniformly above the stated threshold.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0658","skip":"Additional exact respiratory intervention thresholds not independently verified."}
+{"id":"W05-PE-0659","answer":3,"well_formed":true,"issues":"Normal CSF glucose is typical, but a low result should prompt consideration of alternatives rather than a blanket rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0660","answer":1,"well_formed":false,"issues":"Axonal subtype recovery can be rapid or prolonged; avoid predicting slower recovery in every case.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-072","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-105","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-145","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-146","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-147","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-148","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-149","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-150","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-151","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-152","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-153","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-154","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-155","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-237","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-355","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-529","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-530","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-531","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-532","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-533","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-534","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-535","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-661","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-662","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-663","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-664","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-665","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-666","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-667","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-668","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-901","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-902","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-903","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-383","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-384","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-839","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0041","answer":2,"well_formed":false,"issues":"Possible in a first pregnancy, not exclusive to one; Rh sensitization can precede a first pregnancy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0042","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0043","skip":"Exact neonatal exchange transfusion component selection not independently verified."}
+{"id":"W04-PE-0044","skip":"High-stakes neonatal treatment benefit and indication not independently verified."}
+{"id":"W5I297","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0189","answer":3,"well_formed":true,"issues":"The general definition should not require a negative antiglobulin test for all HUS etiologies.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0190","skip":"Sensitive biological mechanism requires restricted review."}
+{"id":"W04-PE-0191","answer":2,"well_formed":false,"issues":"Specify complement-mediated disease; recurrent thrombotic microangiopathy needs assessment for mimics.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0192","answer":2,"well_formed":false,"issues":"Dialysis and red cell transfusion are used when indicated, not universally. The platelet transfusion rationale states a risk mechanism too categorically.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0531","skip":"Sensitive biological mechanism requires restricted review."}
+{"id":"W05-PE-0532","skip":"Exact pediatric transfusion decision not independently verified."}
+{"id":"W05-PE-0533","answer":0,"well_formed":false,"issues":"This is a typical contrast, not definitive exclusion of early or coexisting DIC. The rationale treats typical coagulation and antiglobulin profiles as exclusionary.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0534","skip":"Exact pediatric transfusion component choice not independently verified."}
+{"id":"W05-PE-0535","skip":"Additional sensitive biological detail requires restricted review."}
+{"id":"W05-PE-0536","answer":3,"well_formed":false,"issues":"State that complement-mediated disease is established; the presented exclusions do not alone settle all mimics.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0537","skip":"Exact prophylaxis and timing not independently verified."}
+{"id":"W05-PE-0538","answer":3,"well_formed":false,"issues":"Severely reduced activity strongly supports TTP; nonsevere levels do not independently diagnose atypical HUS. The rationale overgeneralizes diagnoses at higher activity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0539","skip":"Exact pediatric immunosuppressive regimen not independently verified."}
+{"id":"W05-PE-0540","answer":2,"well_formed":false,"issues":"Benefit is not established; avoid an absolute prediction for every patient. The rationale again states the response as absolute.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0489","answer":3,"well_formed":false,"issues":"Hemophilia A is best among the choices, but the screening profile alone cannot distinguish it from hemophilia B.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0490","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0491","skip":"Additional exact emergency replacement target not independently verified."}
+{"id":"W04-PE-0492","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0741","answer":2,"well_formed":true,"issues":"A blanket contraindication for all NSAIDs is inaccurate.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0742","skip":"Exact emergency replacement dose not independently verified."}
+{"id":"W05-PE-0743","skip":"Exact acute bleeding treatment choice can depend on concurrent prophylaxis and was not independently verified."}
+{"id":"W05-PE-0744","answer":1,"well_formed":true,"issues":"Hemophilia B does not always entail a complete absence of factor IX.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0745","skip":"Exact acute bleeding doses vary by product and patient and are not independently verified."}
+{"id":"W01-PE-317","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0241","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0242","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0243","answer":0,"well_formed":false,"issues":"The oral and intravenous routes are not interchangeable in acute decompensation; assess stability and setting.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0244","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0366","answer":2,"well_formed":true,"issues":"The specific duration mixes different versions of Ross scoring; specify the instrument.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0367","answer":1,"well_formed":true,"issues":"Exact etiology proportions depend on the population and setting.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0368","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0369","skip":"Exact pediatric emergency blood-pressure reduction target not independently verified."}
+{"id":"W05-PE-0370","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I413","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0721","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0722","answer":3,"well_formed":false,"issues":"Do not generalize a reported sensitivity and specificity to all pediatric populations or use ferritin alone. The rationale presents cohort-specific test performance as universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0723","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0724","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1028","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-1029","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-198","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-481","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-483","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-484","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-485","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-486","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-487","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-488","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-489","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-490","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-492","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0186","answer":3,"well_formed":false,"issues":"Remove the unasked evaluation plan; state only the leading etiology.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0187","answer":0,"well_formed":false,"issues":"Specify the age context and assay; interpretation in the first days of life can differ. The distractor applies an interpretation that can differ in the first days of life.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0188","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0189","skip":"Additional exact prenatal treatment timing not independently verified."}
+{"id":"W05-PE-0190","answer":0,"well_formed":false,"issues":"Low GGT is not unique to the listed disorders, and bile acid synthesis defects often lack prominent pruritus.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0905","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0906","answer":3,"well_formed":false,"issues":"Specify the screening guideline and eligibility; recommendations for genotype-defined groups can differ.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0907","answer":1,"well_formed":false,"issues":"Low AFP can mark higher risk, but it does not establish or reliably predict the histologic subtype. The rationale repeats the histologic prediction without qualification.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0908","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0473","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0474","answer":1,"well_formed":true,"issues":"EMA measures dye binding; it does not quantify all membrane losses directly.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0475","skip":"Additional sensitive biological detail requires restricted review."}
+{"id":"W04-PE-0476","answer":2,"well_formed":true,"issues":"Vaccines reduce but do not eliminate overwhelming infection risk; prophylaxis depends on patient and guideline.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0721","answer":1,"well_formed":false,"issues":"EMA is a preferred test, not a universal gold standard under every laboratory or diagnostic context. Exact performance estimates are assay- and cohort-dependent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0722","answer":3,"well_formed":false,"issues":"Gene frequency varies among populations; avoid asserting a universal ranking.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0723","skip":"Exact elective procedure recommendation is not independently verified."}
+{"id":"W05-PE-0724","answer":2,"well_formed":false,"issues":"Spherocytes are a shared clue; elevated MCHC alone is not a reliable feature of both. Do not present high MCHC as a consistent shared finding.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0725","skip":"Exact pediatric supplement dose not independently verified."}
+{"id":"W01-PE-298","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0089","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0090","answer":3,"well_formed":true,"issues":"The complication is strongly associated, not unique to that virus.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0091","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0092","answer":0,"well_formed":false,"issues":"Diagnostic yield depends on sampling site, timing and assay; the keyed specimen list is not universally highest.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I383","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD06-Q1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD06-Q2","answer":1,"well_formed":true,"issues":"The heart rate is interpreted with perfusion and clinical course, not a rigid numerical rule.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-791","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-833","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0111","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0112","skip":"Exact neonatal emergency treatment protocol not independently verified."}
+{"id":"W05-PE-0113","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0114","answer":1,"well_formed":false,"issues":"Prognostic features and optimal scan timing depend on evolution, cooling and local protocol; use multimodal assessment. The rationale overstates exact timings and a single adverse predictor.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0115","answer":2,"well_formed":false,"issues":"State the trial's composite outcome of death or disability and the increased mortality separately.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I267","skip":"Additional exact neonatal cooling protocol not independently verified."}
+{"id":"PY10-Q3","answer":2,"well_formed":false,"issues":"Absence of this reflex supports suspected aganglionosis; rectal biopsy confirms it. The reflex result needs correlation and biopsy confirmation.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PE-876","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0145","answer":2,"well_formed":true,"issues":"Suction biopsy samples submucosa, not the myenteric plexus.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0146","answer":3,"well_formed":true,"issues":"Avoid a blanket claim of invariant anatomic continuity.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0147","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0148","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H331","answer":2,"well_formed":true,"issues":"Not every biopsy demonstrates both plexuses or every ancillary feature.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I295","answer":2,"well_formed":true,"issues":"A sufficiently deep biopsy with appropriate interpretation matters; nerve hypertrophy is not invariably present.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PE-043","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0121","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0122","skip":"Exact neonatal stabilization target not independently verified."}
+{"id":"W04-PE-0123","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0124","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I443","skip":"Additional exact neonatal stabilization targets not independently verified."}
+{"id":"W04-PE-0705","answer":1,"well_formed":false,"issues":"The typical immunophenotype supports diagnosis with morphology, not all markers are invariant. Classical Hodgkin lymphoma can variably express CD20.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0706","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0707","answer":3,"well_formed":false,"issues":"Choose a safer accessible biopsy site when present; anesthesia planning is individualized to airway and hemodynamic risk.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0708","answer":0,"well_formed":false,"issues":"Screening depends on radiation exposure and age criteria, not simply eight years without another qualifier. Clarify which interval and age criterion both apply.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-1006","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-275","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-587","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-997","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0976","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0977","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0978","answer":2,"well_formed":false,"issues":"Present six months as a guideline-specific minimum, rather than a universal surveillance endpoint.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0979","answer":1,"well_formed":false,"issues":"The question is about symptom benefit; remove the exact dose if not testing a specified protocol. Evidence for reducing surgery is weaker than for relieving pain.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0980","answer":0,"well_formed":false,"issues":"Predominant vascular IgA supports diagnosis in context; immunofluorescence is not independently conclusive. Immunofluorescence shows immune deposits; routine morphology identifies leukocytoclasis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I456","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0849","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0850","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0851","answer":3,"well_formed":false,"issues":"This is characteristic, not a standalone replacement for biochemical or molecular diagnosis. The rationale still overstates standalone specificity.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0852","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0845","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0846","answer":3,"well_formed":false,"issues":"Transplant can preserve function when early but does not guarantee it; donor-derived cells supply enzyme in the CNS.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0847","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0848","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0997","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0998","answer":1,"well_formed":true,"issues":"The additional imaging timing is not a universally reliable rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0999","answer":3,"well_formed":false,"issues":"Early fever is compatible with chemical injury rather than proof of infection; later deterioration needs reassessment.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-1000","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0385","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0386","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0387","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0388","answer":0,"well_formed":false,"issues":"Aspergillus is notably linked to hemorrhage; avoid treating the two organisms as equally established causes of fatal hemoptysis. The rationale also overstates comparative risk.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0245","answer":1,"well_formed":false,"issues":"This result suggests shunt physiology but does not establish a fixed intracardiac origin; PPHN or severe pulmonary disease can overlap. The rationale repeats that unsupported localization.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0246","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0247","answer":3,"well_formed":false,"issues":"In this critically cyanotic presentation, suspicion of a duct-dependent lesion is the key; the oxygen response alone is not specific. Do not use oxygen response alone as the trigger.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0248","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I437","answer":1,"well_formed":false,"issues":"Shunt physiology is suggested; a failed response alone does not prove a fixed cardiac shunt. The stated physiology is not necessarily fixed.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0765","answer":3,"well_formed":true,"issues":"The foreskin can be useful, but not every repair requires it.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0766","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0767","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0768","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0753","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0754","answer":2,"well_formed":false,"issues":"Biopsy supports the diagnosis in context; consider other causes of IgA-dominant deposition. Routine immunofluorescence does not show the molecular glycosylation pattern.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0755","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0756","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0526","answer":0,"well_formed":true,"issues":"Thin basement membrane presentations are not always entirely benign.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0527","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0528","answer":1,"well_formed":false,"issues":"Specify two semiquantitative staining intensity grades above any other immune reactant, not literal molecular fold change. The rationale repeats the wording and omits other immune reactants.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0529","answer":3,"well_formed":false,"issues":"Remove the fixed individual outcome implication and use albumin-to-creatinine ratio if claiming microalbuminuria. The effect size is not a fixed individual prognosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0530","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0329","answer":1,"well_formed":true,"issues":"The pattern suggests ITP but does not establish it by timing after infection.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0330","answer":1,"well_formed":true,"issues":"Follow-up and bleeding risk matter; platelet use is not limited by a blanket rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0331","answer":2,"well_formed":false,"issues":"The particular regimen depends on bleeding severity and local protocol; distinguish severe mucosal bleeding from critical hemorrhage. Critical hemorrhage follows a distinct emergency approach.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0332","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0736","answer":3,"well_formed":true,"issues":"Platelet therapy depends on the full bleeding and procedure context, not an absolute rule.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0737","skip":"Exact acute pediatric treatment dose not independently verified."}
+{"id":"W05-PE-0738","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0739","skip":"Exact high-stakes treatment eligibility and safety criteria not independently verified."}
+{"id":"W05-PE-0740","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-108","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-208","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-211","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-214","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-215","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-216","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-538","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-669","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-670","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0393","answer":0,"well_formed":true,"issues":"Do not imply every danger-sign presentation independently mandates antibiotics regardless of clinical category.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0394","answer":3,"well_formed":false,"issues":"Use 2 months to under 12 months and 12 months to under 5 years to avoid overlapping age bands. The rationale repeats overlapping age boundaries.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0395","skip":"Exact pediatric rehydration regimen not independently verified."}
+{"id":"W04-PE-0396","skip":"Exact pediatric treatment course not independently verified."}
+{"id":"W01-PE-097","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-098","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-099","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-100","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-101","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-102","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-106","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-107","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-553","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-554","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-555","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-556","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-557","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-558","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-559","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-560","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-561","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-562","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-563","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-564","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-730","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-937","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-938","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-939","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-940","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-942","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-945","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-946","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-947","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-948","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0389","skip":"Additional exact neonatal immunization doses not independently verified."}
+{"id":"W04-PE-0390","skip":"Exact current immunization schedule and administration details not independently verified."}
+{"id":"W04-PE-0391","skip":"Additional exact vaccine administration details not independently verified."}
+{"id":"W04-PE-0392","skip":"Exact current immunization schedule and supplement dose not independently verified."}
+{"id":"W05-PE-0271","skip":"Exact vaccine dose and administration site not independently verified."}
+{"id":"W05-PE-0272","skip":"Exact current 6-week immunization schedule not independently verified."}
+{"id":"W05-PE-0273","skip":"Exact current catch-up age limits not independently verified."}
+{"id":"W05-PE-0274","skip":"Exact current immunization schedules not independently verified."}
+{"id":"W05-PE-0275","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0276","answer":1,"well_formed":false,"issues":"The option omits the trivalent IPV serotypes requested by the stem; historical percentage needs a defined period. The rationale's denominator for historical vaccine-derived outbreaks is ambiguous.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0277","answer":3,"well_formed":false,"issues":"The complications are recognized, but the exact risk multiplier should not be generalized to every immune deficiency. The same fixed risk estimate is again overgeneralized.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0278","skip":"Exact vaccine administration details not independently verified."}
+{"id":"W05-PE-0279","answer":2,"well_formed":true,"issues":"Mucosal immunity reduces shedding and transmission rather than blocking both universally.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0280","skip":"No generally valid product-independent formulation option was established."}
+{"id":"W05-PE-0281","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0282","skip":"Exact product-dependent vaccine preparation guidance not independently verified."}
+{"id":"W05-PE-0283","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0284","skip":"Exact vaccine dose by age not independently verified."}
+{"id":"W05-PE-0285","answer":1,"well_formed":true,"issues":"Early protection is not guaranteed and depends on age and setting.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0286","skip":"Exact current guideline vaccine schedules not independently verified."}
+{"id":"W05-PE-0287","answer":0,"well_formed":true,"issues":"The interval is correct for the stated vaccines, not always interchangeable with every live vaccine pair.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0288","skip":"Exact post-treatment immunization deferral not independently verified."}
+{"id":"W05-PE-0289","answer":2,"well_formed":true,"issues":"Avoid treating the cited weight-based and absolute thresholds as universally interchangeable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0290","answer":0,"well_formed":false,"issues":"The second inactivated dose should be described by guideline interval rather than a fixed age for all patients.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0291","answer":3,"well_formed":false,"issues":"Passing this test addresses the suspected freezing only, not every condition required for use. Passing relative sedimentation does not prove that freezing never occurred.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0292","skip":"Exact storage and placement protocol not independently verified."}
+{"id":"W05-PE-0293","answer":3,"well_formed":true,"issues":"The monitor marks an exposure threshold, not direct proof that all potency is lost.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
