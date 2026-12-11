@@ -1,0 +1,2645 @@
+{
+ "subject": "Obstetrics & Gynaecology",
+ "concepts": [
+  {
+   "conceptId": "OBG-bishop-score-and-cervical-ripening",
+   "title": "Bishop score and cervical ripening",
+   "aliases": [
+    "bishop score",
+    "cervical ripening",
+    "modified bishop"
+   ],
+   "mergedFrom": [
+    "Bishop score and cervical ripening"
+   ]
+  },
+  {
+   "conceptId": "OBG-cervical-insufficiency-and-cerclage",
+   "title": "Cervical insufficiency and cerclage",
+   "aliases": [
+    "cervical incompetence",
+    "cervical cerclage",
+    "mcdonald cerclage"
+   ],
+   "mergedFrom": [
+    "Cervical insufficiency and cerclage"
+   ]
+  },
+  {
+   "conceptId": "OBG-acute-uterine-inversion",
+   "title": "Acute uterine inversion",
+   "aliases": [
+    "uterine inversion",
+    "johnson maneuver",
+    "puerperal inversion"
+   ],
+   "mergedFrom": [
+    "Acute uterine inversion"
+   ]
+  },
+  {
+   "conceptId": "OBG-chorioamnionitis",
+   "title": "Chorioamnionitis (intraamniotic)",
+   "aliases": [
+    "chorioamnionitis",
+    "triple i",
+    "intraamniotic infection"
+   ],
+   "mergedFrom": [
+    "Chorioamnionitis (intraamniotic)"
+   ]
+  },
+  {
+   "conceptId": "OBG-sheehan-syndrome",
+   "title": "Sheehan syndrome",
+   "aliases": [
+    "sheehan syndrome",
+    "postpartum pituitary",
+    "pituitary necrosis"
+   ],
+   "mergedFrom": [
+    "Sheehan syndrome"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-torsion",
+   "title": "Ovarian torsion",
+   "aliases": [
+    "ovarian torsion",
+    "adnexal torsion",
+    "whirlpool sign"
+   ],
+   "mergedFrom": [
+    "Ovarian torsion"
+   ]
+  },
+  {
+   "conceptId": "OBG-krukenberg-tumour",
+   "title": "Krukenberg tumour",
+   "aliases": [
+    "krukenberg tumor",
+    "signet ring ovary",
+    "metastatic ovarian"
+   ],
+   "mergedFrom": [
+    "Krukenberg tumour"
+   ]
+  },
+  {
+   "conceptId": "OBG-brenner-tumour-of-ovary",
+   "title": "Brenner tumour of ovary",
+   "aliases": [
+    "brenner tumor",
+    "walthard cell nests",
+    "coffee bean nuclei"
+   ],
+   "mergedFrom": [
+    "Brenner tumour of ovary"
+   ]
+  },
+  {
+   "conceptId": "OBG-sertoli-leydig-cell-tumour",
+   "title": "Sertoli-Leydig cell tumour",
+   "aliases": [
+    "sertoli-leydig tumor",
+    "reinke crystals",
+    "andoblastoma"
+   ],
+   "mergedFrom": [
+    "Sertoli-Leydig cell tumour"
+   ]
+  },
+  {
+   "conceptId": "OBG-gestational-thrombocytopenia",
+   "title": "Gestational thrombocytopenia",
+   "aliases": [
+    "pregnancy platelets",
+    "benign thrombocytopenia",
+    "gestational platelets"
+   ],
+   "mergedFrom": [
+    "Gestational thrombocytopenia"
+   ]
+  },
+  {
+   "conceptId": "OBG-postmenopausal-osteoporosis",
+   "title": "Postmenopausal osteoporosis",
+   "aliases": [
+    "osteoporosis menopause",
+    "dexa t-score",
+    "bisphosphonates"
+   ],
+   "mergedFrom": [
+    "Postmenopausal osteoporosis"
+   ]
+  },
+  {
+   "conceptId": "OBG-post-term-pregnancy",
+   "title": "Post-term pregnancy",
+   "aliases": [
+    "post-term pregnancy",
+    "postdated pregnancy",
+    "postmaturity syndrome"
+   ],
+   "mergedFrom": [
+    "Post-term pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-hyperprolactinaemia-and-amenorrhoea",
+   "title": "Hyperprolactinaemia and amenorrhoea",
+   "aliases": [
+    "hyperprolactinemia",
+    "prolactinoma",
+    "galactorrhea"
+   ],
+   "mergedFrom": [
+    "Hyperprolactinaemia and amenorrhoea"
+   ]
+  },
+  {
+   "conceptId": "OBG-premature-ovarian-insufficiency",
+   "title": "Premature ovarian insufficiency",
+   "aliases": [
+    "poi",
+    "premature ovarian failure",
+    "hypergonadotropic"
+   ],
+   "mergedFrom": [
+    "Premature ovarian insufficiency"
+   ]
+  },
+  {
+   "conceptId": "OBG-maternal-pelvic-anatomy-and-diameters",
+   "title": "Maternal pelvic anatomy and diameters",
+   "aliases": [
+    "pelvic diameters",
+    "conjugate vera",
+    "pelvimetry"
+   ],
+   "mergedFrom": [
+    "Maternal pelvic anatomy and diameters"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-skull-diameters-and-moulding",
+   "title": "Fetal skull diameters and moulding",
+   "aliases": [
+    "fetal skull",
+    "suboccipitobregmatic",
+    "caput succedaneum"
+   ],
+   "mergedFrom": [
+    "Fetal skull diameters and moulding"
+   ]
+  },
+  {
+   "conceptId": "OBG-breech-presentation-and-ecv",
+   "title": "Breech presentation and ECV",
+   "aliases": [
+    "breech delivery",
+    "external cephalic",
+    "lovset maneuver"
+   ],
+   "mergedFrom": [
+    "Breech presentation and ECV"
+   ]
+  },
+  {
+   "conceptId": "OBG-transverse-lie-and-oblique-lie",
+   "title": "Transverse lie and oblique lie",
+   "aliases": [
+    "transverse lie",
+    "neglected transverse",
+    "internal podalic"
+   ],
+   "mergedFrom": [
+    "Transverse lie and oblique lie"
+   ]
+  },
+  {
+   "conceptId": "OBG-face-and-brow-malpresentations",
+   "title": "Face and brow malpresentations",
+   "aliases": [
+    "face presentation",
+    "brow presentation",
+    "mentoanterior"
+   ],
+   "mergedFrom": [
+    "Face and brow malpresentations"
+   ]
+  },
+  {
+   "conceptId": "OBG-occipitoposterior-position-in-labour",
+   "title": "Occipitoposterior position in labour",
+   "aliases": [
+    "occipitoposterior",
+    "deep transverse arrest",
+    "persistent op"
+   ],
+   "mergedFrom": [
+    "Occipitoposterior position in labour"
+   ]
+  },
+  {
+   "conceptId": "OBG-obstructed-labour-and-bandl-ring",
+   "title": "Obstructed labour and Bandl ring",
+   "aliases": [
+    "obstructed labor",
+    "bandl ring",
+    "cephalopelvic"
+   ],
+   "mergedFrom": [
+    "Obstructed labour and Bandl ring"
+   ]
+  },
+  {
+   "conceptId": "OBG-episiotomy-and-perineal-tears",
+   "title": "Episiotomy and perineal tears",
+   "aliases": [
+    "episiotomy",
+    "oasis tears",
+    "fourth degree tear"
+   ],
+   "mergedFrom": [
+    "Episiotomy and perineal tears"
+   ]
+  },
+  {
+   "conceptId": "OBG-caesarean-section-technique-and-risks",
+   "title": "Caesarean section technique and risks",
+   "aliases": [
+    "cesarean section",
+    "pfannenstiel",
+    "joel-cohen"
+   ],
+   "mergedFrom": [
+    "Caesarean section technique and risks"
+   ]
+  },
+  {
+   "conceptId": "OBG-pph-surgical-and-tamponade-therapy",
+   "title": "PPH surgical and tamponade therapy",
+   "aliases": [
+    "bakri balloon",
+    "b-lynch suture",
+    "pph surgery"
+   ],
+   "mergedFrom": [
+    "PPH surgical and tamponade therapy"
+   ]
+  },
+  {
+   "conceptId": "OBG-retained-placenta-and-manual-removal",
+   "title": "Retained placenta and manual removal",
+   "aliases": [
+    "retained placenta",
+    "manual removal",
+    "placenta adherens"
+   ],
+   "mergedFrom": [
+    "Retained placenta and manual removal"
+   ]
+  },
+  {
+   "conceptId": "OBG-secondary-postpartum-haemorrhage",
+   "title": "Secondary postpartum haemorrhage",
+   "aliases": [
+    "secondary pph",
+    "retained products",
+    "subinvolution"
+   ],
+   "mergedFrom": [
+    "Secondary postpartum haemorrhage"
+   ]
+  },
+  {
+   "conceptId": "OBG-intrauterine-fetal-demise",
+   "title": "Intrauterine fetal demise (stillbirth)",
+   "aliases": [
+    "stillbirth",
+    "iufd",
+    "spalding sign"
+   ],
+   "mergedFrom": [
+    "Intrauterine fetal demise (stillbirth)"
+   ]
+  },
+  {
+   "conceptId": "OBG-recurrent-pregnancy-loss-and-aps",
+   "title": "Recurrent pregnancy loss and APS",
+   "aliases": [
+    "recurrent miscarriage",
+    "antiphospholipid",
+    "rpl workup"
+   ],
+   "mergedFrom": [
+    "Recurrent pregnancy loss and APS"
+   ]
+  },
+  {
+   "conceptId": "OBG-first-trimester-aneuploidy-screening",
+   "title": "First-trimester aneuploidy screening",
+   "aliases": [
+    "nuchal translucency",
+    "nipt cell-free dna",
+    "combined screen"
+   ],
+   "mergedFrom": [
+    "First-trimester aneuploidy screening"
+   ]
+  },
+  {
+   "conceptId": "OBG-invasive-prenatal-testing",
+   "title": "Invasive prenatal testing (CVS/amnio)",
+   "aliases": [
+    "amniocentesis",
+    "chorionic villus",
+    "cordocentesis"
+   ],
+   "mergedFrom": [
+    "Invasive prenatal testing (CVS/amnio)"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-doppler-velocimetry-in-fgr",
+   "title": "Fetal Doppler velocimetry in FGR",
+   "aliases": [
+    "umbilical doppler",
+    "ductus venosus",
+    "cerebroplacental"
+   ],
+   "mergedFrom": [
+    "Fetal Doppler velocimetry in FGR"
+   ]
+  },
+  {
+   "conceptId": "OBG-biophysical-profile-and-manning-score",
+   "title": "Biophysical profile and Manning score",
+   "aliases": [
+    "biophysical profile",
+    "manning score",
+    "modified bpp"
+   ],
+   "mergedFrom": [
+    "Biophysical profile and Manning score"
+   ]
+  },
+  {
+   "conceptId": "OBG-peripartum-cardiomyopathy",
+   "title": "Peripartum cardiomyopathy",
+   "aliases": [
+    "peripartum cmp",
+    "ppcm",
+    "pregnancy heart failure"
+   ],
+   "mergedFrom": [
+    "Peripartum cardiomyopathy"
+   ]
+  },
+  {
+   "conceptId": "OBG-viral-hepatitis-b-and-c-in-pregnancy",
+   "title": "Viral hepatitis B and C in pregnancy",
+   "aliases": [
+    "hepatitis b pregnancy",
+    "hbig newborn",
+    "tenofovir pregnancy"
+   ],
+   "mergedFrom": [
+    "Viral hepatitis B and C in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-gtn-figo-scoring-and-chemotherapy",
+   "title": "GTN FIGO scoring and chemotherapy",
+   "aliases": [
+    "gtn",
+    "figo gtn score",
+    "ema-co",
+    "choriocarcinoma"
+   ],
+   "mergedFrom": [
+    "GTN FIGO scoring and chemotherapy"
+   ]
+  },
+  {
+   "conceptId": "OBG-endometrial-hyperplasia-and-ein",
+   "title": "Endometrial hyperplasia and EIN",
+   "aliases": [
+    "endometrial hyperplasia",
+    "ein",
+    "atypical hyperplasia"
+   ],
+   "mergedFrom": [
+    "Endometrial hyperplasia and EIN"
+   ]
+  },
+  {
+   "conceptId": "OBG-endometrial-carcinoma-2023-figo-staging",
+   "title": "Endometrial carcinoma 2023 FIGO staging",
+   "aliases": [
+    "endometrial cancer",
+    "figo 2023",
+    "polemut",
+    "p53abn"
+   ],
+   "mergedFrom": [
+    "Endometrial carcinoma 2023 FIGO staging"
+   ]
+  },
+  {
+   "conceptId": "OBG-cervical-intraepithelial-neoplasia",
+   "title": "Cervical intraepithelial neoplasia (CIN)",
+   "aliases": [
+    "cin",
+    "hsil",
+    "leep",
+    "cervical screening"
+   ],
+   "mergedFrom": [
+    "Cervical intraepithelial neoplasia (CIN)"
+   ]
+  },
+  {
+   "conceptId": "OBG-cervical-cancer-figo-staging-and-care",
+   "title": "Cervical cancer FIGO staging and care",
+   "aliases": [
+    "cervical cancer",
+    "figo cervical",
+    "wertheim",
+    "chemoradiation"
+   ],
+   "mergedFrom": [
+    "Cervical cancer FIGO staging and care"
+   ]
+  },
+  {
+   "conceptId": "OBG-vulvar-intraepithelial-neoplasia",
+   "title": "Vulvar intraepithelial neoplasia (VIN)",
+   "aliases": [
+    "vin",
+    "vulvar hsil",
+    "dvin",
+    "imiquimod"
+   ],
+   "mergedFrom": [
+    "Vulvar intraepithelial neoplasia (VIN)"
+   ]
+  },
+  {
+   "conceptId": "OBG-vulvar-carcinoma-staging-and-groin-nodes",
+   "title": "Vulvar carcinoma staging and groin nodes",
+   "aliases": [
+    "vulvar cancer",
+    "groin nodes",
+    "sentinel node",
+    "figo vulvar"
+   ],
+   "mergedFrom": [
+    "Vulvar carcinoma staging and groin nodes"
+   ]
+  },
+  {
+   "conceptId": "OBG-vaginal-carcinoma-and-des-exposure",
+   "title": "Vaginal carcinoma and DES exposure",
+   "aliases": [
+    "vaginal cancer",
+    "des exposure",
+    "clear cell",
+    "sarcoma botryoides"
+   ],
+   "mergedFrom": [
+    "Vaginal carcinoma and DES exposure"
+   ]
+  },
+  {
+   "conceptId": "OBG-uterine-sarcoma-and-leiomyosarcoma",
+   "title": "Uterine sarcoma and leiomyosarcoma",
+   "aliases": [
+    "leiomyosarcoma",
+    "uterine sarcoma",
+    "morcellation",
+    "stanford criteria"
+   ],
+   "mergedFrom": [
+    "Uterine sarcoma and leiomyosarcoma"
+   ]
+  },
+  {
+   "conceptId": "OBG-mature-cystic-teratoma-and-struma-ovarii",
+   "title": "Mature cystic teratoma and struma ovarii",
+   "aliases": [
+    "dermoid cyst",
+    "teratoma",
+    "struma ovarii",
+    "rokitansky"
+   ],
+   "mergedFrom": [
+    "Mature cystic teratoma and struma ovarii"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-cancer-brca-and-parp-therapy",
+   "title": "Ovarian cancer BRCA and PARP therapy",
+   "aliases": [
+    "ovarian cancer",
+    "brca1",
+    "parp inhibitor",
+    "olaparib"
+   ],
+   "mergedFrom": [
+    "Ovarian cancer BRCA and PARP therapy"
+   ]
+  },
+  {
+   "conceptId": "OBG-fibroids-figo-classification-and-uae",
+   "title": "Fibroids FIGO classification and UAE",
+   "aliases": [
+    "fibroid",
+    "figo leiomyoma",
+    "uae",
+    "myomectomy"
+   ],
+   "mergedFrom": [
+    "Fibroids FIGO classification and UAE"
+   ]
+  },
+  {
+   "conceptId": "OBG-endometrioma-and-deep-endometriosis",
+   "title": "Endometrioma and deep endometriosis",
+   "aliases": [
+    "endometrioma",
+    "deep endometriosis",
+    "chocolate cyst",
+    "dienogest"
+   ],
+   "mergedFrom": [
+    "Endometrioma and deep endometriosis"
+   ]
+  },
+  {
+   "conceptId": "OBG-pelvic-organ-prolapse-pop-q-staging",
+   "title": "Pelvic organ prolapse POP-Q staging",
+   "aliases": [
+    "pop-q",
+    "pelvic prolapse",
+    "procidentia",
+    "sacrocolpopexy"
+   ],
+   "mergedFrom": [
+    "Pelvic organ prolapse POP-Q staging"
+   ]
+  },
+  {
+   "conceptId": "OBG-hirsutism-and-hyperandrogenism-workup",
+   "title": "Hirsutism and hyperandrogenism workup",
+   "aliases": [
+    "hirsutism",
+    "ferriman-gallwey",
+    "virilisation",
+    "hyperandrogenism"
+   ],
+   "mergedFrom": [
+    "Hirsutism and hyperandrogenism workup"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovulation-induction-agents-and-protocols",
+   "title": "Ovulation induction agents and protocols",
+   "aliases": [
+    "ovulation induction",
+    "letrozole",
+    "clomiphene",
+    "ohss"
+   ],
+   "mergedFrom": [
+    "Ovulation induction agents and protocols"
+   ]
+  },
+  {
+   "conceptId": "OBG-male-infertility-and-semen-analysis",
+   "title": "Male infertility and semen analysis",
+   "aliases": [
+    "male infertility",
+    "semen analysis",
+    "who 2021",
+    "azoospermia"
+   ],
+   "mergedFrom": [
+    "Male infertility and semen analysis"
+   ]
+  },
+  {
+   "conceptId": "OBG-pcos-2023-rotterdam-and-metabolic-care",
+   "title": "PCOS 2023 Rotterdam and metabolic care",
+   "aliases": [
+    "pcos",
+    "rotterdam criteria",
+    "amh pcos",
+    "metformin pcos"
+   ],
+   "mergedFrom": [
+    "PCOS 2023 Rotterdam and metabolic care"
+   ]
+  },
+  {
+   "conceptId": "OBG-medical-termination-of-pregnancy",
+   "title": "Medical termination of pregnancy (MTP)",
+   "aliases": [
+    "mtp",
+    "mifepristone",
+    "misoprostol",
+    "medical abortion"
+   ],
+   "mergedFrom": [
+    "Medical termination of pregnancy (MTP)"
+   ]
+  },
+  {
+   "conceptId": "OBG-postpartum-contraception-and-who-mec",
+   "title": "Postpartum contraception and WHO MEC",
+   "aliases": [
+    "postpartum contraception",
+    "who mec",
+    "lam",
+    "ppiud"
+   ],
+   "mergedFrom": [
+    "Postpartum contraception and WHO MEC"
+   ]
+  },
+  {
+   "conceptId": "OBG-ectopic-pregnancy-methotrexate-criteria",
+   "title": "Ectopic pregnancy methotrexate criteria",
+   "aliases": [
+    "ectopic pregnancy",
+    "methotrexate",
+    "salpingectomy",
+    "tubal ectopic"
+   ],
+   "mergedFrom": [
+    "Ectopic pregnancy methotrexate criteria"
+   ]
+  },
+  {
+   "conceptId": "OBG-rh-alloimmunisation-mca-doppler-care",
+   "title": "Rh alloimmunisation MCA Doppler care",
+   "aliases": [
+    "rh alloimmunisation",
+    "mca psv",
+    "anti-d",
+    "kleihauer-betke"
+   ],
+   "mergedFrom": [
+    "Rh alloimmunisation MCA Doppler care"
+   ]
+  },
+  {
+   "conceptId": "OBG-shoulder-dystocia-manoeuvres-and-risks",
+   "title": "Shoulder dystocia manoeuvres and risks",
+   "aliases": [
+    "shoulder dystocia",
+    "mcroberts",
+    "turtle sign",
+    "erb palsy"
+   ],
+   "mergedFrom": [
+    "Shoulder dystocia manoeuvres and risks"
+   ]
+  },
+  {
+   "conceptId": "OBG-pprom-latency-antibiotics-and-timing",
+   "title": "PPROM latency antibiotics and timing",
+   "aliases": [
+    "pprom",
+    "latency antibiotics",
+    "nitrazine",
+    "ferning"
+   ],
+   "mergedFrom": [
+    "PPROM latency antibiotics and timing"
+   ]
+  },
+  {
+   "conceptId": "OBG-gestational-diabetes-screening-and-care",
+   "title": "Gestational diabetes screening and care",
+   "aliases": [
+    "gdm",
+    "gestational diabetes",
+    "dipso",
+    "insulin gdm"
+   ],
+   "mergedFrom": [
+    "Gestational diabetes screening and care"
+   ]
+  },
+  {
+   "conceptId": "OBG-normal-labour-stages-and-partograph",
+   "title": "Normal labour stages and partograph",
+   "aliases": [
+    "normal labour",
+    "partograph",
+    "active phase",
+    "labour arrest"
+   ],
+   "mergedFrom": [
+    "Normal labour stages and partograph"
+   ]
+  },
+  {
+   "conceptId": "OBG-cardinal-movements-of-vertex-labour",
+   "title": "Cardinal movements of vertex labour",
+   "aliases": [
+    "cardinal movements",
+    "internal rotation",
+    "restitution",
+    "engagement"
+   ],
+   "mergedFrom": [
+    "Cardinal movements of vertex labour"
+   ]
+  },
+  {
+   "conceptId": "OBG-multiple-gestation-chorionicity-signs",
+   "title": "Multiple gestation chorionicity signs",
+   "aliases": [
+    "chorionicity",
+    "lambda sign",
+    "t sign",
+    "monoamniotic"
+   ],
+   "mergedFrom": [
+    "Multiple gestation chorionicity signs"
+   ]
+  },
+  {
+   "conceptId": "OBG-preterm-labour-tocolytics-and-mgso4",
+   "title": "Preterm labour tocolytics and MgSO4",
+   "aliases": [
+    "preterm labour",
+    "tocolysis",
+    "nifedipine",
+    "magnesium neuroprotection"
+   ],
+   "mergedFrom": [
+    "Preterm labour tocolytics and MgSO4"
+   ]
+  },
+  {
+   "conceptId": "OBG-short-cervix-and-vaginal-progesterone",
+   "title": "Short cervix and vaginal progesterone",
+   "aliases": [
+    "short cervix",
+    "vaginal progesterone",
+    "cervical length",
+    "preterm prevention"
+   ],
+   "mergedFrom": [
+    "Short cervix and vaginal progesterone"
+   ]
+  },
+  {
+   "conceptId": "OBG-intrahepatic-cholestasis-of-pregnancy",
+   "title": "Intrahepatic cholestasis of pregnancy",
+   "aliases": [
+    "icp",
+    "cholestasis",
+    "bile acids",
+    "ursodeoxycholic acid"
+   ],
+   "mergedFrom": [
+    "Intrahepatic cholestasis of pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-hellp-syndrome-diagnosis-and-care",
+   "title": "HELLP syndrome diagnosis and care",
+   "aliases": [
+    "hellp syndrome",
+    "tennessee criteria",
+    "schistocytes",
+    "subcapsular haematoma"
+   ],
+   "mergedFrom": [
+    "HELLP syndrome diagnosis and care"
+   ]
+  },
+  {
+   "conceptId": "OBG-eclampsia-mgso4-pritchard-and-zuspan",
+   "title": "Eclampsia MgSO4 Pritchard and Zuspan",
+   "aliases": [
+    "eclampsia",
+    "pritchard regimen",
+    "zuspan regimen",
+    "magnesium toxicity"
+   ],
+   "mergedFrom": [
+    "Eclampsia MgSO4 Pritchard and Zuspan"
+   ]
+  },
+  {
+   "conceptId": "OBG-thyroid-disorders-in-pregnancy",
+   "title": "Thyroid disorders in pregnancy",
+   "aliases": [
+    "thyroid in pregnancy",
+    "ptu",
+    "methimazole",
+    "hypothyroidism"
+   ],
+   "mergedFrom": [
+    "Thyroid disorders in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-intrapartum-ctg-and-nichd-categories",
+   "title": "Intrapartum CTG and NICHD categories",
+   "aliases": [
+    "ctg",
+    "nichd category",
+    "late deceleration",
+    "sinusoidal"
+   ],
+   "mergedFrom": [
+    "Intrapartum CTG and NICHD categories"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-growth-restriction-types",
+   "title": "Fetal growth restriction (FGR) types",
+   "aliases": [
+    "fgr",
+    "asymmetric iugr",
+    "symmetric iugr",
+    "ponderal index"
+   ],
+   "mergedFrom": [
+    "Fetal growth restriction (FGR) types"
+   ]
+  },
+  {
+   "conceptId": "OBG-teratogenic-drugs-in-pregnancy",
+   "title": "Teratogenic drugs in pregnancy",
+   "aliases": [
+    "teratogens",
+    "warfarin embryopathy",
+    "isotretinoin",
+    "lithium ebstein"
+   ],
+   "mergedFrom": [
+    "Teratogenic drugs in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-lactational-mastitis-and-breast-abscess",
+   "title": "Lactational mastitis and breast abscess",
+   "aliases": [
+    "mastitis",
+    "breast abscess",
+    "staph aureus",
+    "lactation"
+   ],
+   "mergedFrom": [
+    "Lactational mastitis and breast abscess"
+   ]
+  },
+  {
+   "conceptId": "OBG-placental-abruption-grading-and-dic",
+   "title": "Placental abruption grading and DIC",
+   "aliases": [
+    "placental abruption",
+    "couvelaire uterus",
+    "sher grading",
+    "concealed abruption"
+   ],
+   "mergedFrom": [
+    "Placental abruption grading and DIC"
+   ]
+  },
+  {
+   "conceptId": "OBG-placenta-praevia-types-and-delivery",
+   "title": "Placenta praevia types and delivery",
+   "aliases": [
+    "placenta praevia",
+    "low-lying placenta",
+    "macafee",
+    "caesarean praevia"
+   ],
+   "mergedFrom": [
+    "Placenta praevia types and delivery"
+   ]
+  },
+  {
+   "conceptId": "OBG-preeclampsia-aspirin-and-sflt-1-plgf",
+   "title": "Preeclampsia aspirin and sFlt-1/PlGF",
+   "aliases": [
+    "preeclampsia prevention",
+    "low-dose aspirin",
+    "sflt-1 plgf",
+    "spiral arteries"
+   ],
+   "mergedFrom": [
+    "Preeclampsia aspirin and sFlt-1/PlGF"
+   ]
+  },
+  {
+   "conceptId": "OBG-who-2025-pph-e-motive-bundle-care",
+   "title": "WHO 2025 PPH E-MOTIVE bundle care",
+   "aliases": [
+    "e-motive",
+    "who pph 2025",
+    "calibrated drape",
+    "pph bundle"
+   ],
+   "mergedFrom": [
+    "WHO 2025 PPH E-MOTIVE bundle care"
+   ]
+  },
+  {
+   "conceptId": "OBG-hydatidiform-mole-complete-vs-partial",
+   "title": "Hydatidiform mole complete vs partial",
+   "aliases": [
+    "hydatidiform mole",
+    "complete mole",
+    "partial mole",
+    "snowstorm"
+   ],
+   "mergedFrom": [
+    "Hydatidiform mole complete vs partial"
+   ]
+  },
+  {
+   "conceptId": "OBG-monochorionic-twins-taps-and-trap",
+   "title": "Monochorionic twins TAPS and TRAP",
+   "aliases": [
+    "taps",
+    "trap sequence",
+    "acardiac twin",
+    "selective fgr"
+   ],
+   "mergedFrom": [
+    "Monochorionic twins TAPS and TRAP"
+   ]
+  },
+  {
+   "conceptId": "OBG-pregnancy-cardiovascular-haemodynamics",
+   "title": "Pregnancy cardiovascular haemodynamics",
+   "aliases": [
+    "cardiac output",
+    "supine hypotension",
+    "svr pregnancy",
+    "flow murmur"
+   ],
+   "mergedFrom": [
+    "Pregnancy cardiovascular haemodynamics"
+   ]
+  },
+  {
+   "conceptId": "OBG-menstrual-cycle-hpo-axis-physiology",
+   "title": "Menstrual cycle HPO axis physiology",
+   "aliases": [
+    "menstrual cycle",
+    "lh surge",
+    "two-cell theory",
+    "luteal phase"
+   ],
+   "mergedFrom": [
+    "Menstrual cycle HPO axis physiology"
+   ]
+  },
+  {
+   "conceptId": "OBG-palm-coein-abnormal-uterine-bleeding",
+   "title": "PALM-COEIN abnormal uterine bleeding",
+   "aliases": [
+    "palm-coein",
+    "aub",
+    "endometrial biopsy",
+    "heavy menstrual bleeding"
+   ],
+   "mergedFrom": [
+    "PALM-COEIN abnormal uterine bleeding"
+   ]
+  },
+  {
+   "conceptId": "OBG-acute-heavy-uterine-bleeding-therapy",
+   "title": "Acute heavy uterine bleeding therapy",
+   "aliases": [
+    "acute aub",
+    "iv conjugated oestrogen",
+    "tranexamic acid",
+    "tamponade"
+   ],
+   "mergedFrom": [
+    "Acute heavy uterine bleeding therapy"
+   ]
+  },
+  {
+   "conceptId": "OBG-adenomyosis-imaging-and-medical-care",
+   "title": "Adenomyosis imaging and medical care",
+   "aliases": [
+    "adenomyosis",
+    "junctional zone",
+    "boggy uterus",
+    "lng-ius"
+   ],
+   "mergedFrom": [
+    "Adenomyosis imaging and medical care"
+   ]
+  },
+  {
+   "conceptId": "OBG-turner-syndrome-and-swyer-dysgenesis",
+   "title": "Turner syndrome and Swyer dysgenesis",
+   "aliases": [
+    "turner syndrome",
+    "swyer syndrome",
+    "gonadoblastoma",
+    "streak gonads"
+   ],
+   "mergedFrom": [
+    "Turner syndrome and Swyer dysgenesis"
+   ]
+  },
+  {
+   "conceptId": "OBG-premenstrual-dysphoric-disorder",
+   "title": "Premenstrual dysphoric disorder (PMDD)",
+   "aliases": [
+    "pmdd",
+    "pms",
+    "ssri luteal",
+    "drospirenone"
+   ],
+   "mergedFrom": [
+    "Premenstrual dysphoric disorder (PMDD)"
+   ]
+  },
+  {
+   "conceptId": "OBG-menopause-physiology-and-hrt-regimens",
+   "title": "Menopause physiology and HRT regimens",
+   "aliases": [
+    "menopause",
+    "hrt",
+    "vasomotor symptoms",
+    "timing hypothesis"
+   ],
+   "mergedFrom": [
+    "Menopause physiology and HRT regimens"
+   ]
+  },
+  {
+   "conceptId": "OBG-genitourinary-syndrome-of-menopause",
+   "title": "Genitourinary syndrome of menopause",
+   "aliases": [
+    "gsm",
+    "vaginal atrophy",
+    "local oestrogen",
+    "atrophic vaginitis"
+   ],
+   "mergedFrom": [
+    "Genitourinary syndrome of menopause"
+   ]
+  },
+  {
+   "conceptId": "OBG-bacterial-vaginosis-and-amsel-criteria",
+   "title": "Bacterial vaginosis and Amsel criteria",
+   "aliases": [
+    "bacterial vaginosis",
+    "amsel criteria",
+    "clue cells",
+    "gardnerella"
+   ],
+   "mergedFrom": [
+    "Bacterial vaginosis and Amsel criteria"
+   ]
+  },
+  {
+   "conceptId": "OBG-trichomoniasis-diagnosis-and-partner",
+   "title": "Trichomoniasis diagnosis and partner",
+   "aliases": [
+    "trichomoniasis",
+    "strawberry cervix",
+    "metronidazole",
+    "sti vaginitis"
+   ],
+   "mergedFrom": [
+    "Trichomoniasis diagnosis and partner"
+   ]
+  },
+  {
+   "conceptId": "OBG-vulvovaginal-candidiasis-and-recurrent",
+   "title": "Vulvovaginal candidiasis and recurrent",
+   "aliases": [
+    "candidiasis",
+    "candida albicans",
+    "fluconazole",
+    "recurrent vvc"
+   ],
+   "mergedFrom": [
+    "Vulvovaginal candidiasis and recurrent"
+   ]
+  },
+  {
+   "conceptId": "OBG-lichen-sclerosus-and-vulvar-dermatoses",
+   "title": "Lichen sclerosus and vulvar dermatoses",
+   "aliases": [
+    "lichen sclerosus",
+    "clobetasol",
+    "figure-of-eight",
+    "vulvar scc"
+   ],
+   "mergedFrom": [
+    "Lichen sclerosus and vulvar dermatoses"
+   ]
+  },
+  {
+   "conceptId": "OBG-vesicovaginal-fistula-workup-and-repair",
+   "title": "Vesicovaginal fistula workup and repair",
+   "aliases": [
+    "vesicovaginal fistula",
+    "vvf",
+    "three-swab test",
+    "martius flap"
+   ],
+   "mergedFrom": [
+    "Vesicovaginal fistula workup and repair"
+   ]
+  },
+  {
+   "conceptId": "OBG-combined-oral-contraceptives-who-mec",
+   "title": "Combined oral contraceptives WHO MEC",
+   "aliases": [
+    "coc",
+    "who mec category 4",
+    "migraine aura",
+    "vte coc"
+   ],
+   "mergedFrom": [
+    "Combined oral contraceptives WHO MEC"
+   ]
+  },
+  {
+   "conceptId": "OBG-missed-oral-pills-and-drug-interactions",
+   "title": "Missed oral pills and drug interactions",
+   "aliases": [
+    "missed pills",
+    "enzyme inducers",
+    "rifampicin coc",
+    "backup contraception"
+   ],
+   "mergedFrom": [
+    "Missed oral pills and drug interactions"
+   ]
+  },
+  {
+   "conceptId": "OBG-emergency-contraception-regimens",
+   "title": "Emergency contraception regimens",
+   "aliases": [
+    "emergency contraception",
+    "ulipristal",
+    "levonorgestrel ec",
+    "copper iud ec"
+   ],
+   "mergedFrom": [
+    "Emergency contraception regimens"
+   ]
+  },
+  {
+   "conceptId": "OBG-copper-and-levonorgestrel-iud-care",
+   "title": "Copper and levonorgestrel IUD care",
+   "aliases": [
+    "iud",
+    "copper iud",
+    "missing iud strings",
+    "actinomyces"
+   ],
+   "mergedFrom": [
+    "Copper and levonorgestrel IUD care"
+   ]
+  },
+  {
+   "conceptId": "OBG-subdermal-implant-and-dmpa-injectables",
+   "title": "Subdermal implant and DMPA injectables",
+   "aliases": [
+    "etonogestrel implant",
+    "dmpa",
+    "depo-provera",
+    "larc"
+   ],
+   "mergedFrom": [
+    "Subdermal implant and DMPA injectables"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-dysgerminoma-diagnosis-and-care",
+   "title": "Ovarian dysgerminoma diagnosis and care",
+   "aliases": [
+    "dysgerminoma",
+    "ldh plap",
+    "bep chemo",
+    "germ cell tumour"
+   ],
+   "mergedFrom": [
+    "Ovarian dysgerminoma diagnosis and care"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-yolk-sac-tumour-and-afp-care",
+   "title": "Ovarian yolk sac tumour and AFP care",
+   "aliases": [
+    "yolk sac tumour",
+    "schiller-duval",
+    "afp ovarian",
+    "endodermal sinus"
+   ],
+   "mergedFrom": [
+    "Ovarian yolk sac tumour and AFP care"
+   ]
+  },
+  {
+   "conceptId": "OBG-diagnostic-and-operative-hysteroscopy",
+   "title": "Diagnostic and operative hysteroscopy",
+   "aliases": [
+    "hysteroscopy",
+    "endometrial polyp",
+    "uterine septum",
+    "office hysteroscopy"
+   ],
+   "mergedFrom": [
+    "Diagnostic and operative hysteroscopy"
+   ]
+  },
+  {
+   "conceptId": "OBG-hysteroscopy-distension-media-toxicity",
+   "title": "Hysteroscopy distension media toxicity",
+   "aliases": [
+    "glycine toxicity",
+    "distension media",
+    "hyponatraemia",
+    "bipolar saline"
+   ],
+   "mergedFrom": [
+    "Hysteroscopy distension media toxicity"
+   ]
+  },
+  {
+   "conceptId": "OBG-uterine-physiology-and-endometrial-cycle",
+   "title": "Uterine physiology and endometrial cycle",
+   "aliases": [
+    "endometrial cycle",
+    "secretory phase",
+    "spiral arteries",
+    "subnuclear vacuoles"
+   ],
+   "mergedFrom": [
+    "Uterine physiology and endometrial cycle"
+   ]
+  },
+  {
+   "conceptId": "OBG-mifepristone-pharmacology-and-cautions",
+   "title": "Mifepristone pharmacology and cautions",
+   "aliases": [
+    "mifepristone",
+    "ru-486",
+    "cyp3a4 mifepristone",
+    "progesterone antagonist"
+   ],
+   "mergedFrom": [
+    "Mifepristone pharmacology and cautions"
+   ]
+  },
+  {
+   "conceptId": "OBG-female-infertility-tubal-and-ovarian",
+   "title": "Female infertility tubal and ovarian",
+   "aliases": [
+    "female infertility",
+    "ovarian reserve",
+    "amh afc",
+    "midluteal progesterone"
+   ],
+   "mergedFrom": [
+    "Female infertility tubal and ovarian"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-circulation-and-postnatal-shunts",
+   "title": "Fetal circulation and postnatal shunts",
+   "aliases": [
+    "fetal circulation",
+    "ductus venosus",
+    "foramen ovale",
+    "umbilical vein"
+   ],
+   "mergedFrom": [
+    "Fetal circulation and postnatal shunts"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-haemoglobin-and-oxygen-transfer",
+   "title": "Fetal haemoglobin and oxygen transfer",
+   "aliases": [
+    "fetal haemoglobin",
+    "hbf",
+    "double bohr effect",
+    "oxygen curve"
+   ],
+   "mergedFrom": [
+    "Fetal haemoglobin and oxygen transfer"
+   ]
+  },
+  {
+   "conceptId": "OBG-asthma-management-during-pregnancy",
+   "title": "Asthma management during pregnancy",
+   "aliases": [
+    "asthma in pregnancy",
+    "budesonide",
+    "albuterol",
+    "carboprost asthma"
+   ],
+   "mergedFrom": [
+    "Asthma management during pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-maternal-and-congenital-syphilis-care",
+   "title": "Maternal and congenital syphilis care",
+   "aliases": [
+    "syphilis pregnancy",
+    "benzathine penicillin",
+    "jarisch-herxheimer",
+    "desensitisation"
+   ],
+   "mergedFrom": [
+    "Maternal and congenital syphilis care"
+   ]
+  },
+  {
+   "conceptId": "OBG-congenital-syphilis-clinical-stigmata",
+   "title": "Congenital syphilis clinical stigmata",
+   "aliases": [
+    "congenital syphilis",
+    "snuffles",
+    "hutchinson triad",
+    "wimberger sign"
+   ],
+   "mergedFrom": [
+    "Congenital syphilis clinical stigmata"
+   ]
+  },
+  {
+   "conceptId": "OBG-parvovirus-b19-and-fetal-anaemia",
+   "title": "Parvovirus B19 and fetal anaemia",
+   "aliases": [
+    "parvovirus b19",
+    "fifth disease",
+    "erythroblastopenia",
+    "mca psv hydrops"
+   ],
+   "mergedFrom": [
+    "Parvovirus B19 and fetal anaemia"
+   ]
+  },
+  {
+   "conceptId": "OBG-zika-virus-and-antepartum-hsv-care",
+   "title": "Zika virus and antepartum HSV care",
+   "aliases": [
+    "hsv in pregnancy",
+    "acyclovir 36 weeks",
+    "zika microcephaly",
+    "caesarean hsv"
+   ],
+   "mergedFrom": [
+    "Zika virus and antepartum HSV care"
+   ]
+  },
+  {
+   "conceptId": "OBG-non-immune-hydrops-fetalis-workup",
+   "title": "Non-immune hydrops fetalis workup",
+   "aliases": [
+    "non-immune hydrops",
+    "nihf",
+    "mirror syndrome",
+    "fetal hydrops"
+   ],
+   "mergedFrom": [
+    "Non-immune hydrops fetalis workup"
+   ]
+  },
+  {
+   "conceptId": "OBG-gastroschisis-vs-omphalocele-prenatal",
+   "title": "Gastroschisis vs omphalocele prenatal",
+   "aliases": [
+    "gastroschisis",
+    "omphalocele",
+    "abdominal wall defect",
+    "msafp"
+   ],
+   "mergedFrom": [
+    "Gastroschisis vs omphalocele prenatal"
+   ]
+  },
+  {
+   "conceptId": "OBG-blunt-trauma-in-pregnancy-management",
+   "title": "Blunt trauma in pregnancy management",
+   "aliases": [
+    "trauma in pregnancy",
+    "abruption trauma",
+    "kleihauer-betke",
+    "ctcm monitoring"
+   ],
+   "mergedFrom": [
+    "Blunt trauma in pregnancy management"
+   ]
+  },
+  {
+   "conceptId": "OBG-pregnancy-airway-and-trauma-physiology",
+   "title": "Pregnancy airway and trauma physiology",
+   "aliases": [
+    "pregnancy trauma",
+    "chest tube pregnancy",
+    "difficult airway",
+    "fibrinogen dic"
+   ],
+   "mergedFrom": [
+    "Pregnancy airway and trauma physiology"
+   ]
+  },
+  {
+   "conceptId": "OBG-non-obstetric-surgery-and-anaesthesia",
+   "title": "Non-obstetric surgery and anaesthesia",
+   "aliases": [
+    "non-obstetric surgery",
+    "second trimester surgery",
+    "laparoscopy pregnancy",
+    "appendicitis pregnancy"
+   ],
+   "mergedFrom": [
+    "Non-obstetric surgery and anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "OBG-perinatal-depression-screening-and-care",
+   "title": "Perinatal depression screening and care",
+   "aliases": [
+    "postpartum depression",
+    "epds",
+    "baby blues",
+    "sertraline"
+   ],
+   "mergedFrom": [
+    "Perinatal depression screening and care"
+   ]
+  },
+  {
+   "conceptId": "OBG-postpartum-psychosis-emergency-care",
+   "title": "Postpartum psychosis emergency care",
+   "aliases": [
+    "postpartum psychosis",
+    "bipolar postpartum",
+    "infanticide risk",
+    "psychiatric emergency"
+   ],
+   "mergedFrom": [
+    "Postpartum psychosis emergency care"
+   ]
+  },
+  {
+   "conceptId": "OBG-postpartum-thyroiditis-biphasic-course",
+   "title": "Postpartum thyroiditis biphasic course",
+   "aliases": [
+    "postpartum thyroiditis",
+    "painless thyroiditis",
+    "tpo antibodies",
+    "beta-blocker"
+   ],
+   "mergedFrom": [
+    "Postpartum thyroiditis biphasic course"
+   ]
+  },
+  {
+   "conceptId": "OBG-apgar-score-and-neonatal-resuscitation",
+   "title": "Apgar score and neonatal resuscitation",
+   "aliases": [
+    "apgar score",
+    "nrp resuscitation",
+    "neonatal transition",
+    "positive pressure"
+   ],
+   "mergedFrom": [
+    "Apgar score and neonatal resuscitation"
+   ]
+  },
+  {
+   "conceptId": "OBG-fourth-trimester-postpartum-visit-care",
+   "title": "Fourth trimester postpartum visit care",
+   "aliases": [
+    "fourth trimester",
+    "postpartum visit",
+    "ipv screening",
+    "postpartum hypertension"
+   ],
+   "mergedFrom": [
+    "Fourth trimester postpartum visit care"
+   ]
+  },
+  {
+   "conceptId": "OBG-postpartum-diastasis-recti-and-pelvic",
+   "title": "Postpartum diastasis recti and pelvic",
+   "aliases": [
+    "diastasis recti",
+    "kegel exercises",
+    "postpartum incontinence",
+    "pelvic floor"
+   ],
+   "mergedFrom": [
+    "Postpartum diastasis recti and pelvic"
+   ]
+  },
+  {
+   "conceptId": "OBG-antepartum-radiation-fetal-dose-limits",
+   "title": "Antepartum radiation fetal dose limits",
+   "aliases": [
+    "fetal radiation",
+    "50 mgy threshold",
+    "ct in pregnancy",
+    "gadolinium"
+   ],
+   "mergedFrom": [
+    "Antepartum radiation fetal dose limits"
+   ]
+  },
+  {
+   "conceptId": "OBG-antiepileptic-and-folate-teratogenesis",
+   "title": "Antiepileptic and folate teratogenesis",
+   "aliases": [
+    "epilepsy pregnancy",
+    "valproate",
+    "lamotrigine",
+    "high-dose folate"
+   ],
+   "mergedFrom": [
+    "Antiepileptic and folate teratogenesis"
+   ]
+  },
+  {
+   "conceptId": "OBG-anticoagulants-and-lithium-in-pregnancy",
+   "title": "Anticoagulants and lithium in pregnancy",
+   "aliases": [
+    "warfarin pregnancy",
+    "lmwh pregnancy",
+    "lithium pregnancy",
+    "statins pregnancy"
+   ],
+   "mergedFrom": [
+    "Anticoagulants and lithium in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-antimicrobial-safety-during-pregnancy",
+   "title": "Antimicrobial safety during pregnancy",
+   "aliases": [
+    "antibiotics pregnancy",
+    "streptomycin ototoxicity",
+    "chloramphenicol",
+    "fluconazole"
+   ],
+   "mergedFrom": [
+    "Antimicrobial safety during pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-ductus-arteriosus-and-pge1",
+   "title": "Fetal ductus arteriosus and PGE1",
+   "aliases": [
+    "ductus arteriosus",
+    "prostaglandin e1",
+    "indomethacin pda",
+    "ligamentum arteriosum"
+   ],
+   "mergedFrom": [
+    "Fetal ductus arteriosus and PGE1"
+   ]
+  },
+  {
+   "conceptId": "OBG-intrapartum-intermittent-auscultation",
+   "title": "Intrapartum intermittent auscultation",
+   "aliases": [
+    "intermittent auscultation",
+    "pinard stethoscope",
+    "low-risk labour",
+    "maternal pulse"
+   ],
+   "mergedFrom": [
+    "Intrapartum intermittent auscultation"
+   ]
+  },
+  {
+   "conceptId": "OBG-uterine-tachysystole-and-management",
+   "title": "Uterine tachysystole and management",
+   "aliases": [
+    "tachysystole",
+    "oxytocin stop",
+    "terbutaline",
+    "hyperstimulation"
+   ],
+   "mergedFrom": [
+    "Uterine tachysystole and management"
+   ]
+  },
+  {
+   "conceptId": "OBG-precocious-puberty-central-vs-peripheral",
+   "title": "Precocious puberty central vs peripheral",
+   "aliases": [
+    "precocious puberty",
+    "gnrh agonist",
+    "mccune-albright",
+    "bone age"
+   ],
+   "mergedFrom": [
+    "Precocious puberty central vs peripheral"
+   ]
+  },
+  {
+   "conceptId": "OBG-premature-thelarche-and-adrenarche",
+   "title": "Premature thelarche and adrenarche",
+   "aliases": [
+    "premature thelarche",
+    "premature adrenarche",
+    "isolated breast buds",
+    "benign puberty variant"
+   ],
+   "mergedFrom": [
+    "Premature thelarche and adrenarche"
+   ]
+  },
+  {
+   "conceptId": "OBG-condylomata-acuminata-genital-warts",
+   "title": "Condylomata acuminata genital warts",
+   "aliases": [
+    "condylomata acuminata",
+    "genital warts",
+    "hpv 6 and 11",
+    "imiquimod"
+   ],
+   "mergedFrom": [
+    "Condylomata acuminata genital warts"
+   ]
+  },
+  {
+   "conceptId": "OBG-hpv-vaccination-9-valent-schedules",
+   "title": "HPV vaccination 9-valent schedules",
+   "aliases": [
+    "hpv vaccine",
+    "9-valent hpv",
+    "two-dose schedule",
+    "gardasil 9"
+   ],
+   "mergedFrom": [
+    "HPV vaccination 9-valent schedules"
+   ]
+  },
+  {
+   "conceptId": "OBG-infectious-cervicitis-chlamydia-and-gc",
+   "title": "Infectious cervicitis chlamydia and GC",
+   "aliases": [
+    "mucopurulent cervicitis",
+    "chlamydia cervicitis",
+    "gonococcal cervicitis",
+    "friable cervix"
+   ],
+   "mergedFrom": [
+    "Infectious cervicitis chlamydia and GC"
+   ]
+  },
+  {
+   "conceptId": "OBG-mycoplasma-genitalium-and-sti-cervicitis",
+   "title": "Mycoplasma genitalium and STI cervicitis",
+   "aliases": [
+    "mycoplasma genitalium",
+    "moxifloxacin",
+    "persistent cervicitis",
+    "macrolide resistance"
+   ],
+   "mergedFrom": [
+    "Mycoplasma genitalium and STI cervicitis"
+   ]
+  },
+  {
+   "conceptId": "OBG-chronic-pelvic-pain-myofascial-and-cbt",
+   "title": "Chronic pelvic pain myofascial and CBT",
+   "aliases": [
+    "chronic pelvic pain",
+    "myofascial pelvic pain",
+    "central sensitisation",
+    "trigger point"
+   ],
+   "mergedFrom": [
+    "Chronic pelvic pain myofascial and CBT"
+   ]
+  },
+  {
+   "conceptId": "OBG-pelvic-floor-hypertonicity-dysfunction",
+   "title": "Pelvic floor hypertonicity dysfunction",
+   "aliases": [
+    "high-tone pelvic floor",
+    "levator ani spasm",
+    "biofeedback therapy",
+    "pelvic dyssynergia"
+   ],
+   "mergedFrom": [
+    "Pelvic floor hypertonicity dysfunction"
+   ]
+  },
+  {
+   "conceptId": "OBG-rectovaginal-fistula-low-vs-high-repair",
+   "title": "Rectovaginal fistula low vs high repair",
+   "aliases": [
+    "rectovaginal fistula",
+    "martius flap",
+    "advancement flap",
+    "obstetric rvf"
+   ],
+   "mergedFrom": [
+    "Rectovaginal fistula low vs high repair"
+   ]
+  },
+  {
+   "conceptId": "OBG-meigs-syndrome-and-pseudo-meigs-triad",
+   "title": "Meigs syndrome and pseudo-Meigs triad",
+   "aliases": [
+    "meigs syndrome",
+    "pseudo-meigs",
+    "ovarian fibroma",
+    "pleural effusion"
+   ],
+   "mergedFrom": [
+    "Meigs syndrome and pseudo-Meigs triad"
+   ]
+  },
+  {
+   "conceptId": "OBG-laparoscopic-hysterectomy-trocar-setup",
+   "title": "Laparoscopic hysterectomy trocar setup",
+   "aliases": [
+    "tlh",
+    "veress needle",
+    "palmer point",
+    "inferior epigastric"
+   ],
+   "mergedFrom": [
+    "Laparoscopic hysterectomy trocar setup"
+   ]
+  },
+  {
+   "conceptId": "OBG-robotic-hysterectomy-and-energy-devices",
+   "title": "Robotic hysterectomy and energy devices",
+   "aliases": [
+    "robotic hysterectomy",
+    "bipolar sealing",
+    "thermal spread",
+    "vaginal cuff dehiscence"
+   ],
+   "mergedFrom": [
+    "Robotic hysterectomy and energy devices"
+   ]
+  },
+  {
+   "conceptId": "OBG-vaginal-vs-abdominal-hysterectomy-choice",
+   "title": "Vaginal vs abdominal hysterectomy choice",
+   "aliases": [
+    "vaginal hysterectomy",
+    "abdominal hysterectomy",
+    "route of hysterectomy",
+    "acog hysterectomy"
+   ],
+   "mergedFrom": [
+    "Vaginal vs abdominal hysterectomy choice"
+   ]
+  },
+  {
+   "conceptId": "OBG-functional-ovarian-and-luteal-cysts",
+   "title": "Functional ovarian and luteal cysts",
+   "aliases": [
+    "follicular cyst",
+    "corpus luteum cyst",
+    "haemorrhagic cyst",
+    "ring of fire"
+   ],
+   "mergedFrom": [
+    "Functional ovarian and luteal cysts"
+   ]
+  },
+  {
+   "conceptId": "OBG-adnexal-mass-management-in-pregnancy",
+   "title": "Adnexal mass management in pregnancy",
+   "aliases": [
+    "adnexal mass pregnancy",
+    "luteoma of pregnancy",
+    "second trimester surgery",
+    "hyperreactio luteinalis"
+   ],
+   "mergedFrom": [
+    "Adnexal mass management in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-immature-ovarian-teratoma-and-grading",
+   "title": "Immature ovarian teratoma and grading",
+   "aliases": [
+    "immature teratoma",
+    "neuroectoderm grade",
+    "bep chemotherapy",
+    "germ cell tumour"
+   ],
+   "mergedFrom": [
+    "Immature ovarian teratoma and grading"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-cancer-staging-and-cytoreduction",
+   "title": "Ovarian cancer staging and cytoreduction",
+   "aliases": [
+    "figo ovarian staging",
+    "optimal debulking",
+    "r0 resection",
+    "high-grade serous"
+   ],
+   "mergedFrom": [
+    "Ovarian cancer staging and cytoreduction"
+   ]
+  },
+  {
+   "conceptId": "OBG-neoadjuvant-chemotherapy-ovarian-cancer",
+   "title": "Neoadjuvant chemotherapy ovarian cancer",
+   "aliases": [
+    "nact ovarian cancer",
+    "interval debulking",
+    "fagotti score",
+    "carboplatin paclitaxel"
+   ],
+   "mergedFrom": [
+    "Neoadjuvant chemotherapy ovarian cancer"
+   ]
+  },
+  {
+   "conceptId": "OBG-mucinous-ovarian-tumours-and-appendix",
+   "title": "Mucinous ovarian tumours and appendix",
+   "aliases": [
+    "mucinous cystadenoma",
+    "mucinous carcinoma",
+    "pseudomyxoma peritonei",
+    "appendicectomy"
+   ],
+   "mergedFrom": [
+    "Mucinous ovarian tumours and appendix"
+   ]
+  },
+  {
+   "conceptId": "OBG-vaginal-pessaries-for-pelvic-prolapse",
+   "title": "Vaginal pessaries for pelvic prolapse",
+   "aliases": [
+    "ring pessary",
+    "gellhorn pessary",
+    "vaginal erosion",
+    "pessary care"
+   ],
+   "mergedFrom": [
+    "Vaginal pessaries for pelvic prolapse"
+   ]
+  },
+  {
+   "conceptId": "OBG-anterior-and-posterior-compartment-pop",
+   "title": "Anterior and posterior compartment POP",
+   "aliases": [
+    "cystocele repair",
+    "rectocele repair",
+    "anterior colporrhaphy",
+    "sacrospinous fixation"
+   ],
+   "mergedFrom": [
+    "Anterior and posterior compartment POP"
+   ]
+  },
+  {
+   "conceptId": "OBG-hysteroscopic-septum-and-polyp-resection",
+   "title": "Hysteroscopic septum and polyp resection",
+   "aliases": [
+    "metroplasty",
+    "endometrial polyp",
+    "uterine septum",
+    "hysteroscopic resection"
+   ],
+   "mergedFrom": [
+    "Hysteroscopic septum and polyp resection"
+   ]
+  },
+  {
+   "conceptId": "OBG-post-sterilisation-reversal-vs-ivf",
+   "title": "Post-sterilisation reversal vs IVF",
+   "aliases": [
+    "tubal anastomosis",
+    "sterilisation regret",
+    "ivf after ligation",
+    "ectopic after reversal"
+   ],
+   "mergedFrom": [
+    "Post-sterilisation reversal vs IVF"
+   ]
+  },
+  {
+   "conceptId": "OBG-barrier-contraception-and-spermicides",
+   "title": "Barrier contraception and spermicides",
+   "aliases": [
+    "male condom",
+    "nonoxynol-9",
+    "diaphragm",
+    "cervical cap"
+   ],
+   "mergedFrom": [
+    "Barrier contraception and spermicides"
+   ]
+  },
+  {
+   "conceptId": "OBG-fertility-awareness-and-withdrawal",
+   "title": "Fertility awareness and withdrawal",
+   "aliases": [
+    "symptothermal method",
+    "standard days method",
+    "basal body temp",
+    "coitus interruptus"
+   ],
+   "mergedFrom": [
+    "Fertility awareness and withdrawal"
+   ]
+  },
+  {
+   "conceptId": "OBG-sickle-cell-disease-in-pregnancy",
+   "title": "Sickle cell disease in pregnancy",
+   "aliases": [
+    "sickle cell pregnancy",
+    "vaso-occlusive crisis",
+    "hydroxyurea stop",
+    "acute chest syndrome"
+   ],
+   "mergedFrom": [
+    "Sickle cell disease in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-sickle-cell-trait-and-thalassaemia",
+   "title": "Sickle cell trait and thalassaemia",
+   "aliases": [
+    "sickle cell trait",
+    "bacteriuria sct",
+    "beta thalassaemia",
+    "haemoglobinopathy"
+   ],
+   "mergedFrom": [
+    "Sickle cell trait and thalassaemia"
+   ]
+  },
+  {
+   "conceptId": "OBG-maternal-heart-disease-and-mwho-risk",
+   "title": "Maternal heart disease and mWHO risk",
+   "aliases": [
+    "mwho class iv",
+    "eisenmenger pregnancy",
+    "aortic stenosis",
+    "cardiac pregnancy"
+   ],
+   "mergedFrom": [
+    "Maternal heart disease and mWHO risk"
+   ]
+  },
+  {
+   "conceptId": "OBG-mitral-stenosis-in-pregnancy-and-labour",
+   "title": "Mitral stenosis in pregnancy and labour",
+   "aliases": [
+    "mitral stenosis",
+    "pmbv pregnancy",
+    "rheumatic heart",
+    "beta blocker ms"
+   ],
+   "mergedFrom": [
+    "Mitral stenosis in pregnancy and labour"
+   ]
+  },
+  {
+   "conceptId": "OBG-tachyarrhythmias-and-scad-in-pregnancy",
+   "title": "Tachyarrhythmias and SCAD in pregnancy",
+   "aliases": [
+    "scad pregnancy",
+    "maternal svt",
+    "amiodarone fetal",
+    "adenosine pregnancy"
+   ],
+   "mergedFrom": [
+    "Tachyarrhythmias and SCAD in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-tuberculosis-in-pregnancy-and-neonate",
+   "title": "Tuberculosis in pregnancy and neonate",
+   "aliases": [
+    "tb in pregnancy",
+    "hrze pregnancy",
+    "congenital tb",
+    "pyridoxine isoniazid"
+   ],
+   "mergedFrom": [
+    "Tuberculosis in pregnancy and neonate"
+   ]
+  },
+  {
+   "conceptId": "OBG-malaria-in-pregnancy-and-artemisinin",
+   "title": "Malaria in pregnancy and artemisinin",
+   "aliases": [
+    "placental malaria",
+    "falciparum pregnancy",
+    "artesunate pregnancy",
+    "csa placenta"
+   ],
+   "mergedFrom": [
+    "Malaria in pregnancy and artemisinin"
+   ]
+  },
+  {
+   "conceptId": "OBG-hepatitis-e-fulminant-failure-pregnancy",
+   "title": "Hepatitis E fulminant failure pregnancy",
+   "aliases": [
+    "hepatitis e pregnancy",
+    "hev fulminant",
+    "third trimester hev",
+    "fecal-oral hev"
+   ],
+   "mergedFrom": [
+    "Hepatitis E fulminant failure pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-obesity-in-pregnancy-and-gwg-targets",
+   "title": "Obesity in pregnancy and GWG targets",
+   "aliases": [
+    "maternal obesity",
+    "gestational weight gain",
+    "iom gwg",
+    "obesity complications"
+   ],
+   "mergedFrom": [
+    "Obesity in pregnancy and GWG targets"
+   ]
+  },
+  {
+   "conceptId": "OBG-substance-use-and-oud-in-pregnancy",
+   "title": "Substance use and OUD in pregnancy",
+   "aliases": [
+    "opioid use pregnancy",
+    "buprenorphine pregnancy",
+    "methadone pregnancy",
+    "oud prenatal"
+   ],
+   "mergedFrom": [
+    "Substance use and OUD in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "OBG-neonatal-abstinence-syndrome",
+   "title": "Neonatal abstinence syndrome (NAS)",
+   "aliases": [
+    "neonatal abstinence",
+    "nas triad",
+    "finnegan score",
+    "opioid withdrawal"
+   ],
+   "mergedFrom": [
+    "Neonatal abstinence syndrome (NAS)"
+   ]
+  },
+  {
+   "conceptId": "OBG-smoking-and-fetal-alcohol-spectrum",
+   "title": "Smoking and fetal alcohol spectrum",
+   "aliases": [
+    "fetal alcohol syndrome",
+    "smoking pregnancy",
+    "vaping pregnancy",
+    "alcohol detox"
+   ],
+   "mergedFrom": [
+    "Smoking and fetal alcohol spectrum"
+   ]
+  },
+  {
+   "conceptId": "OBG-maternal-vaccination-tdap-and-influenza",
+   "title": "Maternal vaccination Tdap and influenza",
+   "aliases": [
+    "tdap pregnancy",
+    "influenza vaccine",
+    "live vaccines",
+    "transplacental igg"
+   ],
+   "mergedFrom": [
+    "Maternal vaccination Tdap and influenza"
+   ]
+  },
+  {
+   "conceptId": "OBG-dermatoses-of-pregnancy-puppp-and-aep",
+   "title": "Dermatoses of pregnancy PUPPP and AEP",
+   "aliases": [
+    "puppp",
+    "polymorphic eruption",
+    "striae sparing",
+    "atopic eruption"
+   ],
+   "mergedFrom": [
+    "Dermatoses of pregnancy PUPPP and AEP"
+   ]
+  },
+  {
+   "conceptId": "OBG-pemphigoid-gestationis-bullous-rash",
+   "title": "Pemphigoid gestationis bullous rash",
+   "aliases": [
+    "pemphigoid gestationis",
+    "herpes gestationis",
+    "bp180 antibody",
+    "linear c3"
+   ],
+   "mergedFrom": [
+    "Pemphigoid gestationis bullous rash"
+   ]
+  },
+  {
+   "conceptId": "OBG-congenital-diaphragmatic-hernia-prenatal",
+   "title": "Congenital diaphragmatic hernia prenatal",
+   "aliases": [
+    "cdh prenatal",
+    "bochdalek hernia",
+    "lung-to-head ratio",
+    "pulmonary hypoplasia"
+   ],
+   "mergedFrom": [
+    "Congenital diaphragmatic hernia prenatal"
+   ]
+  },
+  {
+   "conceptId": "OBG-potter-sequence-and-renal-agenesis",
+   "title": "Potter sequence and renal agenesis",
+   "aliases": [
+    "potter sequence",
+    "bilateral renal agenesis",
+    "oligohydramnios facies",
+    "lung hypoplasia"
+   ],
+   "mergedFrom": [
+    "Potter sequence and renal agenesis"
+   ]
+  },
+  {
+   "conceptId": "OBG-fetal-ventriculomegaly-and-hydrocephalus",
+   "title": "Fetal ventriculomegaly and hydrocephalus",
+   "aliases": [
+    "ventriculomegaly",
+    "atrial width 10 mm",
+    "aqueductal stenosis",
+    "fetal mri brain"
+   ],
+   "mergedFrom": [
+    "Fetal ventriculomegaly and hydrocephalus"
+   ]
+  },
+  {
+   "conceptId": "OBG-single-umbilical-artery-prenatal-workup",
+   "title": "Single umbilical artery prenatal workup",
+   "aliases": [
+    "single umbilical artery",
+    "two-vessel cord",
+    "left ua absent",
+    "renal cardiac screen"
+   ],
+   "mergedFrom": [
+    "Single umbilical artery prenatal workup"
+   ]
+  },
+  {
+   "conceptId": "OBG-velamentous-cord-insertion-and-risks",
+   "title": "Velamentous cord insertion and risks",
+   "aliases": [
+    "velamentous cord",
+    "whartons jelly",
+    "vasa praevia risk",
+    "marginal insertion"
+   ],
+   "mergedFrom": [
+    "Velamentous cord insertion and risks"
+   ]
+  },
+  {
+   "conceptId": "OBG-pudendal-nerve-block-in-second-stage",
+   "title": "Pudendal nerve block in second stage",
+   "aliases": [
+    "pudendal block",
+    "ischial spine",
+    "s2-s4 nerve",
+    "sacrospinous ligament"
+   ],
+   "mergedFrom": [
+    "Pudendal nerve block in second stage"
+   ]
+  },
+  {
+   "conceptId": "OBG-twin-delivery-locked-twins-and-b-mode",
+   "title": "Twin delivery locked twins and B mode",
+   "aliases": [
+    "twin delivery mode",
+    "locked twins",
+    "breech extraction",
+    "cephalic twin a"
+   ],
+   "mergedFrom": [
+    "Twin delivery locked twins and B mode"
+   ]
+  },
+  {
+   "conceptId": "OBG-placental-physiology-and-transfer",
+   "title": "Placental physiology and transfer",
+   "aliases": [
+    "placental transfer",
+    "glut1 glucose",
+    "hpl insulin resistance",
+    "cotyledon barrier"
+   ],
+   "mergedFrom": [
+    "Placental physiology and transfer"
+   ]
+  },
+  {
+   "conceptId": "OBG-antepartum-bacterial-and-viral-sepsis",
+   "title": "Antepartum bacterial and viral sepsis",
+   "aliases": [
+    "listeria pregnancy",
+    "varicella pregnancy",
+    "vzig prophylaxis",
+    "antepartum infection"
+   ],
+   "mergedFrom": [
+    "Antepartum bacterial and viral sepsis"
+   ]
+  },
+  {
+   "conceptId": "OBG-age-related-fertility-decline-and-dor",
+   "title": "Age-related fertility decline and DOR",
+   "aliases": [
+    "reproductive ageing",
+    "oocyte aneuploidy",
+    "35 years workup",
+    "diminished reserve"
+   ],
+   "mergedFrom": [
+    "Age-related fertility decline and DOR"
+   ]
+  },
+  {
+   "conceptId": "OBG-congenital-adrenal-hyperplasia-21-oh",
+   "title": "Congenital adrenal hyperplasia 21-OH",
+   "aliases": [
+    "21-hydroxylase",
+    "17-ohp",
+    "salt-wasting cah",
+    "46,xx virilisation"
+   ],
+   "mergedFrom": [
+    "Congenital adrenal hyperplasia 21-OH"
+   ]
+  },
+  {
+   "conceptId": "OBG-non-classic-cah-and-pregnancy-steroids",
+   "title": "Non-classic CAH and pregnancy steroids",
+   "aliases": [
+    "non-classic cah",
+    "hydrocortisone cah",
+    "stress dose steroids",
+    "late-onset cah"
+   ],
+   "mergedFrom": [
+    "Non-classic CAH and pregnancy steroids"
+   ]
+  },
+  {
+   "conceptId": "OBG-secondary-amenorrhoea-diagnostic-workup",
+   "title": "Secondary amenorrhoea diagnostic workup",
+   "aliases": [
+    "secondary amenorrhoea",
+    "progestin challenge",
+    "tsh prolactin",
+    "oestrogen-progestin"
+   ],
+   "mergedFrom": [
+    "Secondary amenorrhoea diagnostic workup"
+   ]
+  },
+  {
+   "conceptId": "OBG-functional-hypothalamic-amenorrhoea",
+   "title": "Functional hypothalamic amenorrhoea",
+   "aliases": [
+    "hypothalamic amenorrhoea",
+    "female athlete triad",
+    "red-s",
+    "transdermal oestrogen"
+   ],
+   "mergedFrom": [
+    "Functional hypothalamic amenorrhoea"
+   ]
+  },
+  {
+   "conceptId": "OBG-ovarian-reserve-amh-and-afc-testing",
+   "title": "Ovarian reserve AMH and AFC testing",
+   "aliases": [
+    "amh testing",
+    "antral follicle count",
+    "day 3 fsh",
+    "ovarian reserve"
+   ],
+   "mergedFrom": [
+    "Ovarian reserve AMH and AFC testing"
+   ]
+  },
+  {
+   "conceptId": "OBG-unexplained-infertility-and-iui-vs-ivf",
+   "title": "Unexplained infertility and IUI vs IVF",
+   "aliases": [
+    "unexplained infertility",
+    "iui letrozole",
+    "fast-track ivf",
+    "expectant fertility"
+   ],
+   "mergedFrom": [
+    "Unexplained infertility and IUI vs IVF"
+   ]
+  },
+  {
+   "conceptId": "OBG-fertility-preservation-in-cancer-care",
+   "title": "Fertility preservation in cancer care",
+   "aliases": [
+    "oocyte vitrification",
+    "ovarian tissue freeze",
+    "oncofertility",
+    "ovarian transposition"
+   ],
+   "mergedFrom": [
+    "Fertility preservation in cancer care"
+   ]
+  },
+  {
+   "conceptId": "OBG-imperforate-hymen-and-haematocolpos",
+   "title": "Imperforate hymen and haematocolpos",
+   "aliases": [
+    "imperforate hymen",
+    "haematocolpos",
+    "cruciate incision",
+    "bluish bulging hymen"
+   ],
+   "mergedFrom": [
+    "Imperforate hymen and haematocolpos"
+   ]
+  },
+  {
+   "conceptId": "OBG-labial-adhesions-in-prepubertal-girls",
+   "title": "Labial adhesions in prepubertal girls",
+   "aliases": [
+    "labial adhesions",
+    "labial agglutination",
+    "topical oestrogen",
+    "prepubertal vulva"
+   ],
+   "mergedFrom": [
+    "Labial adhesions in prepubertal girls"
+   ]
+  },
+  {
+   "conceptId": "OBG-paediatric-vulvovaginitis-evaluation",
+   "title": "Paediatric vulvovaginitis evaluation",
+   "aliases": [
+    "paediatric vaginitis",
+    "vaginal foreign body",
+    "pinworm vaginitis",
+    "non-specific vulvitis"
+   ],
+   "mergedFrom": [
+    "Paediatric vulvovaginitis evaluation"
+   ]
+  },
+  {
+   "conceptId": "OBG-sexual-assault-acute-gynaecologic-care",
+   "title": "Sexual assault acute gynaecologic care",
+   "aliases": [
+    "sexual assault care",
+    "sane exam",
+    "hiv pep assault",
+    "sti prophylaxis"
+   ],
+   "mergedFrom": [
+    "Sexual assault acute gynaecologic care"
+   ]
+  },
+  {
+   "conceptId": "OBG-lower-genitourinary-trauma-and-fgm",
+   "title": "Lower genitourinary trauma and FGM",
+   "aliases": [
+    "fgm types",
+    "infibulation",
+    "deinfibulation",
+    "straddle injury"
+   ],
+   "mergedFrom": [
+    "Lower genitourinary trauma and FGM"
+   ]
+  },
+  {
+   "conceptId": "OBG-vulvodynia-and-vestibulodynia-therapy",
+   "title": "Vulvodynia and vestibulodynia therapy",
+   "aliases": [
+    "vulvodynia",
+    "provoked vestibulodynia",
+    "cotton swab test",
+    "vestibulectomy"
+   ],
+   "mergedFrom": [
+    "Vulvodynia and vestibulodynia therapy"
+   ]
+  },
+  {
+   "conceptId": "OBG-interstitial-cystitis-bladder-pain-care",
+   "title": "Interstitial cystitis bladder pain care",
+   "aliases": [
+    "interstitial cystitis",
+    "bladder pain syndrome",
+    "hunner lesions",
+    "amitriptyline ic"
+   ],
+   "mergedFrom": [
+    "Interstitial cystitis bladder pain care"
+   ]
+  },
+  {
+   "conceptId": "OBG-overactive-bladder-and-antimuscarinics",
+   "title": "Overactive bladder and antimuscarinics",
+   "aliases": [
+    "overactive bladder",
+    "mirabegron",
+    "antimuscarinic",
+    "dementia risk oab"
+   ],
+   "mergedFrom": [
+    "Overactive bladder and antimuscarinics"
+   ]
+  },
+  {
+   "conceptId": "OBG-refractory-oab-botox-and-neuromodulation",
+   "title": "Refractory OAB Botox and neuromodulation",
+   "aliases": [
+    "intravesical botox",
+    "sacral neuromodulation",
+    "ptns",
+    "refractory oab"
+   ],
+   "mergedFrom": [
+    "Refractory OAB Botox and neuromodulation"
+   ]
+  },
+  {
+   "conceptId": "OBG-urodynamic-testing-and-leak-point",
+   "title": "Urodynamic testing and leak point",
+   "aliases": [
+    "urodynamics",
+    "vlpp",
+    "intrinsic sphincter",
+    "detrusor overactivity"
+   ],
+   "mergedFrom": [
+    "Urodynamic testing and leak point"
+   ]
+  },
+  {
+   "conceptId": "OBG-pelvic-congestion-syndrome-embolisation",
+   "title": "Pelvic congestion syndrome embolisation",
+   "aliases": [
+    "pelvic congestion",
+    "ovarian vein reflux",
+    "nutcracker syndrome",
+    "vein embolisation"
+   ],
+   "mergedFrom": [
+    "Pelvic congestion syndrome embolisation"
+   ]
+  },
+  {
+   "conceptId": "OBG-gestational-choriocarcinoma-metastases",
+   "title": "Gestational choriocarcinoma metastases",
+   "aliases": [
+    "choriocarcinoma",
+    "absent chorionic villi",
+    "cannonball lung",
+    "ema-co chemo"
+   ],
+   "mergedFrom": [
+    "Gestational choriocarcinoma metastases"
+   ]
+  },
+  {
+   "conceptId": "OBG-placental-site-trophoblastic-tumour",
+   "title": "Placental site trophoblastic tumour",
+   "aliases": [
+    "pstt",
+    "intermediate trophoblast",
+    "hpl positive",
+    "chemoresistant gtn"
+   ],
+   "mergedFrom": [
+    "Placental site trophoblastic tumour"
+   ]
+  },
+  {
+   "conceptId": "OBG-borderline-ovarian-tumours-and-fertility",
+   "title": "Borderline ovarian tumours and fertility",
+   "aliases": [
+    "borderline ovarian",
+    "low malignant potential",
+    "fertility sparing bot",
+    "no stromal invasion"
+   ],
+   "mergedFrom": [
+    "Borderline ovarian tumours and fertility"
+   ]
+  },
+  {
+   "conceptId": "OBG-clear-cell-and-endometrioid-ovarian-ca",
+   "title": "Clear cell and endometrioid ovarian ca",
+   "aliases": [
+    "clear cell ovarian",
+    "hobnail cells",
+    "endometriosis ovarian",
+    "arid1a mutation"
+   ],
+   "mergedFrom": [
+    "Clear cell and endometrioid ovarian ca"
+   ]
+  },
+  {
+   "conceptId": "OBG-cervical-cancer-in-pregnancy-management",
+   "title": "Cervical cancer in pregnancy management",
+   "aliases": [
+    "cervical cancer pregnancy",
+    "trimester 2 chemo",
+    "classical caesarean ca",
+    "delay delivery"
+   ],
+   "mergedFrom": [
+    "Cervical cancer in pregnancy management"
+   ]
+  },
+  {
+   "conceptId": "OBG-radical-hysterectomy-wertheim-meigs",
+   "title": "Radical hysterectomy Wertheim-Meigs",
+   "aliases": [
+    "wertheim hysterectomy",
+    "parametrectomy",
+    "lacc trial",
+    "open radical"
+   ],
+   "mergedFrom": [
+    "Radical hysterectomy Wertheim-Meigs"
+   ]
+  },
+  {
+   "conceptId": "OBG-cervical-stenosis-and-haematometra",
+   "title": "Cervical stenosis and haematometra",
+   "aliases": [
+    "cervical stenosis",
+    "haematometra",
+    "pyometra",
+    "post-leep stenosis"
+   ],
+   "mergedFrom": [
+    "Cervical stenosis and haematometra"
+   ]
+  }
+ ],
+ "toExisting": [
+  {
+   "concept": "Physiological changes in pregnancy",
+   "conceptId": "OBG-physiological-changes"
+  },
+  {
+   "concept": "Placenta accreta spectrum (PAS)",
+   "conceptId": "OBG-placenta-accreta"
+  },
+  {
+   "concept": "Twin-twin transfusion syndrome (TTTS)",
+   "conceptId": "OBG-ttts"
+  },
+  {
+   "concept": "Acute fatty liver of pregnancy (AFLP)",
+   "conceptId": "OBG-aflp"
+  },
+  {
+   "concept": "Amniotic fluid embolism (AFE)",
+   "conceptId": "OBG-amniotic-fluid-embolism"
+  }
+ ],
+ "wrongSubject": []
+}

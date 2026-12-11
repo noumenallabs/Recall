@@ -1,0 +1,3256 @@
+{
+ "subject": "Obstetrics & Gynaecology",
+ "code": "OBG",
+ "proposed": [
+  {
+   "concept": "First-Trimester Combined Screening",
+   "count": 5,
+   "aliases": [
+    "combined test",
+    "nt scan",
+    "papp-a",
+    "first trimester screen"
+   ],
+   "sampleTopics": [
+    "First-Trimester Combined Screening",
+    "First-Trimester Combined Screening",
+    "First-Trimester Combined Screening"
+   ]
+  },
+  {
+   "concept": "Second-Trimester Quadruple Screening",
+   "count": 5,
+   "aliases": [
+    "quadruple test",
+    "quad screen",
+    "msafp",
+    "inhibin a"
+   ],
+   "sampleTopics": [
+    "Second-Trimester Quadruple Screening",
+    "Second-Trimester Quadruple Screening",
+    "Second-Trimester Quadruple Screening"
+   ]
+  },
+  {
+   "concept": "Cell-Free DNA NIPT Principles",
+   "count": 5,
+   "aliases": [
+    "nipt",
+    "cfdna screening",
+    "fetal fraction",
+    "noninvasive prenatal"
+   ],
+   "sampleTopics": [
+    "Cell-Free DNA NIPT Principles",
+    "Cell-Free DNA NIPT Principles",
+    "Cell-Free DNA NIPT Principles"
+   ]
+  },
+  {
+   "concept": "Chorionic Villus Sampling Nuances",
+   "count": 5,
+   "aliases": [
+    "cvs",
+    "chorionic villus",
+    "placental mosaicism",
+    "limb reduction"
+   ],
+   "sampleTopics": [
+    "Chorionic Villus Sampling Nuances",
+    "Chorionic Villus Sampling Nuances",
+    "Chorionic Villus Sampling Nuances"
+   ]
+  },
+  {
+   "concept": "Amniocentesis & Genetic Microarray",
+   "count": 5,
+   "aliases": [
+    "amniocentesis",
+    "cma",
+    "chromosomal microarray",
+    "early amnio"
+   ],
+   "sampleTopics": [
+    "Amniocentesis & Genetic Microarray",
+    "Amniocentesis & Genetic Microarray",
+    "Amniocentesis & Genetic Microarray"
+   ]
+  },
+  {
+   "concept": "Umbilical Artery Doppler Staging",
+   "count": 5,
+   "aliases": [
+    "umbilical doppler",
+    "aedf",
+    "redf",
+    "ua pi"
+   ],
+   "sampleTopics": [
+    "Umbilical Artery Doppler Staging",
+    "Umbilical Artery Doppler Staging",
+    "Umbilical Artery Doppler Staging"
+   ]
+  },
+  {
+   "concept": "MCA Doppler & Brain Sparing",
+   "count": 5,
+   "aliases": [
+    "mca doppler",
+    "brain sparing",
+    "cpr ratio",
+    "cerebroplacental"
+   ],
+   "sampleTopics": [
+    "MCA Doppler & Brain Sparing",
+    "MCA Doppler & Brain Sparing",
+    "MCA Doppler & Brain Sparing"
+   ]
+  },
+  {
+   "concept": "Ductus Venosus Doppler & TRUFFLE",
+   "count": 5,
+   "aliases": [
+    "ductus venosus",
+    "truffle trial",
+    "dv a-wave",
+    "venous doppler"
+   ],
+   "sampleTopics": [
+    "Ductus Venosus Doppler & TRUFFLE",
+    "Ductus Venosus Doppler & TRUFFLE",
+    "Ductus Venosus Doppler & TRUFFLE"
+   ]
+  },
+  {
+   "concept": "Early vs Late FGR Consensus Criteria",
+   "count": 5,
+   "aliases": [
+    "early fgr",
+    "late fgr",
+    "isuog fgr",
+    "delphi fgr"
+   ],
+   "sampleTopics": [
+    "Early vs Late FGR Consensus Criteria",
+    "Early vs Late FGR Consensus Criteria",
+    "Early vs Late FGR Consensus Criteria"
+   ]
+  },
+  {
+   "concept": "Uterine Artery Doppler & Aspirin",
+   "count": 5,
+   "aliases": [
+    "uterine doppler",
+    "aspre trial",
+    "aspirin prophylaxis",
+    "notching"
+   ],
+   "sampleTopics": [
+    "Uterine Artery Doppler & Aspirin",
+    "Uterine Artery Doppler & Aspirin",
+    "Uterine Artery Doppler & Aspirin"
+   ]
+  },
+  {
+   "concept": "Oligohydramnios Diagnostic Thresholds",
+   "count": 5,
+   "aliases": [
+    "oligohydramnios",
+    "afi cutoff",
+    "sdp cutoff",
+    "potter sequence"
+   ],
+   "sampleTopics": [
+    "Oligohydramnios Diagnostic Thresholds",
+    "Oligohydramnios Diagnostic Thresholds",
+    "Oligohydramnios Diagnostic Thresholds"
+   ]
+  },
+  {
+   "concept": "Polyhydramnios Etiology & Management",
+   "count": 5,
+   "aliases": [
+    "polyhydramnios",
+    "amnioreduction",
+    "double bubble",
+    "hydramnios"
+   ],
+   "sampleTopics": [
+    "Polyhydramnios Etiology & Management",
+    "Polyhydramnios Etiology & Management",
+    "Polyhydramnios Etiology & Management"
+   ]
+  },
+  {
+   "concept": "Rh Alloimmunization Critical Titre",
+   "count": 5,
+   "aliases": [
+    "rh isoimmunization",
+    "critical titre",
+    "anti-d titre",
+    "anti-kell"
+   ],
+   "sampleTopics": [
+    "Rh Alloimmunization Critical Titre",
+    "Rh Alloimmunization Critical Titre",
+    "Rh Alloimmunization Critical Titre"
+   ]
+  },
+  {
+   "concept": "MCA-PSV & Intrauterine Transfusion",
+   "count": 5,
+   "aliases": [
+    "mca-psv",
+    "intrauterine transfusion",
+    "cordocentesis",
+    "fetal anemia"
+   ],
+   "sampleTopics": [
+    "MCA-PSV & Intrauterine Transfusion",
+    "MCA-PSV & Intrauterine Transfusion",
+    "MCA-PSV & Intrauterine Transfusion"
+   ]
+  },
+  {
+   "concept": "Anti-D Prophylaxis & Kleihauer-Betke",
+   "count": 5,
+   "aliases": [
+    "anti-d prophylaxis",
+    "kleihauer-betke",
+    "rhogam dose",
+    "fmh"
+   ],
+   "sampleTopics": [
+    "Anti-D Prophylaxis & Kleihauer-Betke",
+    "Anti-D Prophylaxis & Kleihauer-Betke",
+    "Anti-D Prophylaxis & Kleihauer-Betke"
+   ]
+  },
+  {
+   "concept": "Non-Immune Hydrops Fetalis Workup",
+   "count": 5,
+   "aliases": [
+    "nonimmune hydrops",
+    "nihf",
+    "mirror syndrome",
+    "ballantyne"
+   ],
+   "sampleTopics": [
+    "Non-Immune Hydrops Fetalis Workup",
+    "Non-Immune Hydrops Fetalis Workup",
+    "Non-Immune Hydrops Fetalis Workup"
+   ]
+  },
+  {
+   "concept": "Fetal Biophysical Profile & Modified BPP",
+   "count": 5,
+   "aliases": [
+    "biophysical profile",
+    "manning score",
+    "modified bpp",
+    "fetal hypoxia"
+   ],
+   "sampleTopics": [
+    "Fetal Biophysical Profile & Modified BPP",
+    "Fetal Biophysical Profile & Modified BPP",
+    "Fetal Biophysical Profile & Modified BPP"
+   ]
+  },
+  {
+   "concept": "Fetal Cardiac Anomalies & Screening",
+   "count": 5,
+   "aliases": [
+    "fetal echo",
+    "fetal svt",
+    "conotruncal defect",
+    "three vessel view"
+   ],
+   "sampleTopics": [
+    "Fetal Cardiac Anomalies & Screening",
+    "Fetal Cardiac Anomalies & Screening",
+    "Fetal Cardiac Anomalies & Screening"
+   ]
+  },
+  {
+   "concept": "Neural Tube Defects & Prenatal Surgery",
+   "count": 5,
+   "aliases": [
+    "neural tube defect",
+    "lemon banana sign",
+    "moms trial",
+    "folic acid 4mg"
+   ],
+   "sampleTopics": [
+    "Neural Tube Defects & Prenatal Surgery",
+    "Neural Tube Defects & Prenatal Surgery",
+    "Neural Tube Defects & Prenatal Surgery"
+   ]
+  },
+  {
+   "concept": "Parvovirus B19 & Fetal Anaemia",
+   "count": 5,
+   "aliases": [
+    "parvovirus b19",
+    "fifth disease",
+    "erythroblast lysis",
+    "fetal hydrops"
+   ],
+   "sampleTopics": [
+    "Parvovirus B19 & Fetal Anaemia",
+    "Parvovirus B19 & Fetal Anaemia",
+    "Parvovirus B19 & Fetal Anaemia"
+   ]
+  },
+  {
+   "concept": "Recurrent Pregnancy Loss Workup",
+   "count": 5,
+   "aliases": [
+    "recurrent miscarriage",
+    "rpl workup",
+    "asrm rpl",
+    "uterine septum"
+   ],
+   "sampleTopics": [
+    "Recurrent Pregnancy Loss Workup",
+    "Recurrent Pregnancy Loss Workup",
+    "Recurrent Pregnancy Loss Workup"
+   ]
+  },
+  {
+   "concept": "Antiphospholipid Syndrome in Pregnancy",
+   "count": 5,
+   "aliases": [
+    "obstetric aps",
+    "apla syndrome",
+    "lupus anticoagulant",
+    "lmwh aspirin"
+   ],
+   "sampleTopics": [
+    "Antiphospholipid Syndrome in Pregnancy",
+    "Antiphospholipid Syndrome in Pregnancy",
+    "Antiphospholipid Syndrome in Pregnancy"
+   ]
+  },
+  {
+   "concept": "Cervical Insufficiency Diagnosis",
+   "count": 5,
+   "aliases": [
+    "cervical insufficiency",
+    "short cervix",
+    "transvaginal cl",
+    "painless dilation"
+   ],
+   "sampleTopics": [
+    "Cervical Insufficiency Diagnosis",
+    "Cervical Insufficiency Diagnosis",
+    "Cervical Insufficiency Diagnosis"
+   ]
+  },
+  {
+   "concept": "Cervical Cerclage Techniques & Care",
+   "count": 5,
+   "aliases": [
+    "mcdonald cerclage",
+    "shirodkar cerclage",
+    "transabdominal cerclage",
+    "cerclage removal"
+   ],
+   "sampleTopics": [
+    "Cervical Cerclage Techniques & Care",
+    "Cervical Cerclage Techniques & Care",
+    "Cervical Cerclage Techniques & Care"
+   ]
+  },
+  {
+   "concept": "Subchorionic Hematoma & Miscarriage",
+   "count": 5,
+   "aliases": [
+    "subchorionic hematoma",
+    "breus mole",
+    "missed miscarriage",
+    "misoprostol"
+   ],
+   "sampleTopics": [
+    "Subchorionic Hematoma & Miscarriage",
+    "Subchorionic Hematoma & Miscarriage",
+    "Subchorionic Hematoma & Miscarriage"
+   ]
+  },
+  {
+   "concept": "Ectopic Pregnancy Diagnostic Thresholds",
+   "count": 5,
+   "aliases": [
+    "ectopic diagnosis",
+    "discriminatory zone",
+    "beta-hcg rise",
+    "double decidual"
+   ],
+   "sampleTopics": [
+    "Ectopic Pregnancy Diagnostic Thresholds",
+    "Ectopic Pregnancy Diagnostic Thresholds",
+    "Ectopic Pregnancy Diagnostic Thresholds"
+   ]
+  },
+  {
+   "concept": "Methotrexate Protocols for Ectopic",
+   "count": 5,
+   "aliases": [
+    "methotrexate ectopic",
+    "single dose mtx",
+    "day 4 day 7 hcg",
+    "mtx contraindication"
+   ],
+   "sampleTopics": [
+    "Methotrexate Protocols for Ectopic",
+    "Methotrexate Protocols for Ectopic",
+    "Methotrexate Protocols for Ectopic"
+   ]
+  },
+  {
+   "concept": "Surgical Management of Tubal Ectopic",
+   "count": 5,
+   "aliases": [
+    "salpingectomy",
+    "salpingostomy",
+    "esep trial",
+    "interstitial ectopic"
+   ],
+   "sampleTopics": [
+    "Surgical Management of Tubal Ectopic",
+    "Surgical Management of Tubal Ectopic",
+    "Surgical Management of Tubal Ectopic"
+   ]
+  },
+  {
+   "concept": "Caesarean Scar & Heterotopic Pregnancy",
+   "count": 5,
+   "aliases": [
+    "cesarean scar ectopic",
+    "heterotopic pregnancy",
+    "csp",
+    "local kcl"
+   ],
+   "sampleTopics": [
+    "Caesarean Scar & Heterotopic Pregnancy",
+    "Caesarean Scar & Heterotopic Pregnancy",
+    "Caesarean Scar & Heterotopic Pregnancy"
+   ]
+  },
+  {
+   "concept": "Pregnancy of Unknown Location (PUL)",
+   "count": 5,
+   "aliases": [
+    "pul",
+    "persistent pul",
+    "m6 model",
+    "villi float test"
+   ],
+   "sampleTopics": [
+    "Pregnancy of Unknown Location (PUL)",
+    "Pregnancy of Unknown Location (PUL)",
+    "Pregnancy of Unknown Location (PUL)"
+   ]
+  },
+  {
+   "concept": "Complete vs Partial Hydatidiform Mole",
+   "count": 5,
+   "aliases": [
+    "complete mole",
+    "partial mole",
+    "p57 staining",
+    "theca lutein cysts"
+   ],
+   "sampleTopics": [
+    "Complete vs Partial Hydatidiform Mole",
+    "Complete vs Partial Hydatidiform Mole",
+    "Complete vs Partial Hydatidiform Mole"
+   ]
+  },
+  {
+   "concept": "Molar Evacuation & Post-Molar Care",
+   "count": 5,
+   "aliases": [
+    "suction evacuation",
+    "molar follow-up",
+    "post-molar hcg",
+    "molar contraception"
+   ],
+   "sampleTopics": [
+    "Molar Evacuation & Post-Molar Care",
+    "Molar Evacuation & Post-Molar Care",
+    "Molar Evacuation & Post-Molar Care"
+   ]
+  },
+  {
+   "concept": "GTN FIGO Diagnostic Criteria",
+   "count": 5,
+   "aliases": [
+    "gtn diagnosis",
+    "figo gtn criteria",
+    "hcg plateau",
+    "choriocarcinoma"
+   ],
+   "sampleTopics": [
+    "GTN FIGO Diagnostic Criteria",
+    "GTN FIGO Diagnostic Criteria",
+    "GTN FIGO Diagnostic Criteria"
+   ]
+  },
+  {
+   "concept": "FIGO Anatomic Staging & WHO Scoring",
+   "count": 5,
+   "aliases": [
+    "figo gtn staging",
+    "who prognostic score",
+    "ultra-high risk gtn",
+    "gtn metastasis"
+   ],
+   "sampleTopics": [
+    "FIGO Anatomic Staging & WHO Scoring",
+    "FIGO Anatomic Staging & WHO Scoring",
+    "FIGO Anatomic Staging & WHO Scoring"
+   ]
+  },
+  {
+   "concept": "Low-Risk GTN Chemotherapy Regimens",
+   "count": 5,
+   "aliases": [
+    "low-risk gtn",
+    "methotrexate gtn",
+    "actinomycin d",
+    "consolidation chemo"
+   ],
+   "sampleTopics": [
+    "Low-Risk GTN Chemotherapy Regimens",
+    "Low-Risk GTN Chemotherapy Regimens",
+    "Low-Risk GTN Chemotherapy Regimens"
+   ]
+  },
+  {
+   "concept": "High-Risk GTN & EMA-CO Protocol",
+   "count": 5,
+   "aliases": [
+    "high-risk gtn",
+    "ema-co regimen",
+    "ultra-high risk ep",
+    "brain mets gtn"
+   ],
+   "sampleTopics": [
+    "High-Risk GTN & EMA-CO Protocol",
+    "High-Risk GTN & EMA-CO Protocol",
+    "High-Risk GTN & EMA-CO Protocol"
+   ]
+  },
+  {
+   "concept": "PSTT & ETT Trophoblastic Tumours",
+   "count": 5,
+   "aliases": [
+    "pstt",
+    "ett",
+    "placental site tumour",
+    "hpl positive"
+   ],
+   "sampleTopics": [
+    "PSTT & ETT Trophoblastic Tumours",
+    "PSTT & ETT Trophoblastic Tumours",
+    "PSTT & ETT Trophoblastic Tumours"
+   ]
+  },
+  {
+   "concept": "Hyperemesis Gravidarum Management",
+   "count": 5,
+   "aliases": [
+    "hyperemesis gravidarum",
+    "wernicke pregnancy",
+    "puqe score",
+    "thiamine iv"
+   ],
+   "sampleTopics": [
+    "Hyperemesis Gravidarum Management",
+    "Hyperemesis Gravidarum Management",
+    "Hyperemesis Gravidarum Management"
+   ]
+  },
+  {
+   "concept": "Septic Abortion & Post-Abortion Care",
+   "count": 5,
+   "aliases": [
+    "septic abortion",
+    "clostridium perfringens",
+    "uterine perforation",
+    "post-abortion sepsis"
+   ],
+   "sampleTopics": [
+    "Septic Abortion & Post-Abortion Care",
+    "Septic Abortion & Post-Abortion Care",
+    "Septic Abortion & Post-Abortion Care"
+   ]
+  },
+  {
+   "concept": "Medical Termination of Pregnancy (MTP)",
+   "count": 5,
+   "aliases": [
+    "mtp act 2021",
+    "medical abortion",
+    "mifepristone",
+    "abortion law india"
+   ],
+   "sampleTopics": [
+    "Medical Termination of Pregnancy (MTP)",
+    "Medical Termination of Pregnancy (MTP)",
+    "Medical Termination of Pregnancy (MTP)"
+   ]
+  },
+  {
+   "concept": "Pre-Eclampsia With Severe Features",
+   "count": 5,
+   "aliases": [
+    "severe preeclampsia",
+    "acog severe criteria",
+    "nonproteinuric pe",
+    "delivery 34 weeks"
+   ],
+   "sampleTopics": [
+    "Pre-Eclampsia With Severe Features",
+    "Pre-Eclampsia With Severe Features",
+    "Pre-Eclampsia With Severe Features"
+   ]
+  },
+  {
+   "concept": "Acute Severe Hypertension Control",
+   "count": 5,
+   "aliases": [
+    "acute severe htn",
+    "iv labetalol",
+    "oral nifedipine",
+    "hypertensive crisis"
+   ],
+   "sampleTopics": [
+    "Acute Severe Hypertension Control",
+    "Acute Severe Hypertension Control",
+    "Acute Severe Hypertension Control"
+   ]
+  },
+  {
+   "concept": "Eclampsia & MgSO4 Regimens",
+   "count": 5,
+   "aliases": [
+    "eclampsia",
+    "pritchard regimen",
+    "zuspan regimen",
+    "magpie trial"
+   ],
+   "sampleTopics": [
+    "Eclampsia & MgSO4 Regimens",
+    "Eclampsia & MgSO4 Regimens",
+    "Eclampsia & MgSO4 Regimens"
+   ]
+  },
+  {
+   "concept": "Magnesium Sulphate Toxicity & Rescue",
+   "count": 5,
+   "aliases": [
+    "mgso4 toxicity",
+    "calcium gluconate",
+    "patellar reflex",
+    "therapeutic mg"
+   ],
+   "sampleTopics": [
+    "Magnesium Sulphate Toxicity & Rescue",
+    "Magnesium Sulphate Toxicity & Rescue",
+    "Magnesium Sulphate Toxicity & Rescue"
+   ]
+  },
+  {
+   "concept": "HELLP Syndrome Diagnosis & Care",
+   "count": 5,
+   "aliases": [
+    "hellp syndrome",
+    "tennessee criteria",
+    "hepatic hematoma",
+    "mississippi class"
+   ],
+   "sampleTopics": [
+    "HELLP Syndrome Diagnosis & Care",
+    "HELLP Syndrome Diagnosis & Care",
+    "HELLP Syndrome Diagnosis & Care"
+   ]
+  },
+  {
+   "concept": "Chronic & Superimposed Hypertension",
+   "count": 5,
+   "aliases": [
+    "chronic htn pregnancy",
+    "chap trial",
+    "superimposed pe",
+    "postpartum nsaid"
+   ],
+   "sampleTopics": [
+    "Chronic & Superimposed Hypertension",
+    "Chronic & Superimposed Hypertension",
+    "Chronic & Superimposed Hypertension"
+   ]
+  },
+  {
+   "concept": "GDM Screening: DIPSI vs IADPSG",
+   "count": 5,
+   "aliases": [
+    "dipsi criteria",
+    "iadpsg ogtt",
+    "gdm screening",
+    "overt diabetes"
+   ],
+   "sampleTopics": [
+    "GDM Screening: DIPSI vs IADPSG",
+    "GDM Screening: DIPSI vs IADPSG",
+    "GDM Screening: DIPSI vs IADPSG"
+   ]
+  },
+  {
+   "concept": "GDM Glycaemic Targets & Therapy",
+   "count": 5,
+   "aliases": [
+    "gdm targets",
+    "insulin gdm",
+    "metformin pregnancy",
+    "postpartum ogtt"
+   ],
+   "sampleTopics": [
+    "GDM Glycaemic Targets & Therapy",
+    "GDM Glycaemic Targets & Therapy",
+    "GDM Glycaemic Targets & Therapy"
+   ]
+  },
+  {
+   "concept": "Pregestational Diabetes & Embryopathy",
+   "count": 5,
+   "aliases": [
+    "diabetic embryopathy",
+    "caudal regression",
+    "dka pregnancy",
+    "white classification"
+   ],
+   "sampleTopics": [
+    "Pregestational Diabetes & Embryopathy",
+    "Pregestational Diabetes & Embryopathy",
+    "Pregestational Diabetes & Embryopathy"
+   ]
+  },
+  {
+   "concept": "Cardiac Disease & Valvular Lesions",
+   "count": 5,
+   "aliases": [
+    "heart disease pregnancy",
+    "mitral stenosis",
+    "mwho class iv",
+    "scad pregnancy"
+   ],
+   "sampleTopics": [
+    "Cardiac Disease & Valvular Lesions",
+    "Cardiac Disease & Valvular Lesions",
+    "Cardiac Disease & Valvular Lesions"
+   ]
+  },
+  {
+   "concept": "Peripartum Cardiomyopathy (PPCM)",
+   "count": 5,
+   "aliases": [
+    "ppcm",
+    "16 kda prolactin",
+    "bromocriptine ppcm",
+    "lvef 45"
+   ],
+   "sampleTopics": [
+    "Peripartum Cardiomyopathy (PPCM)",
+    "Peripartum Cardiomyopathy (PPCM)",
+    "Peripartum Cardiomyopathy (PPCM)"
+   ]
+  },
+  {
+   "concept": "Anaemia in Pregnancy & IV Iron",
+   "count": 5,
+   "aliases": [
+    "anemia pregnancy",
+    "who 2024 hb",
+    "iv iron sucrose",
+    "ganzoni formula"
+   ],
+   "sampleTopics": [
+    "Anaemia in Pregnancy & IV Iron",
+    "Anaemia in Pregnancy & IV Iron",
+    "Anaemia in Pregnancy & IV Iron"
+   ]
+  },
+  {
+   "concept": "Hypothyroidism in Pregnancy",
+   "count": 5,
+   "aliases": [
+    "hypothyroidism pregnancy",
+    "levothyroxine dose",
+    "ata tsh",
+    "tpo antibody"
+   ],
+   "sampleTopics": [
+    "Hypothyroidism in Pregnancy",
+    "Hypothyroidism in Pregnancy",
+    "Hypothyroidism in Pregnancy"
+   ]
+  },
+  {
+   "concept": "Hyperthyroidism & Thyroid Storm",
+   "count": 5,
+   "aliases": [
+    "graves pregnancy",
+    "ptu vs methimazole",
+    "thyroid storm",
+    "aplasia cutis"
+   ],
+   "sampleTopics": [
+    "Hyperthyroidism & Thyroid Storm",
+    "Hyperthyroidism & Thyroid Storm",
+    "Hyperthyroidism & Thyroid Storm"
+   ]
+  },
+  {
+   "concept": "Intrahepatic Cholestasis of Pregnancy",
+   "count": 5,
+   "aliases": [
+    "icp",
+    "obstetric cholestasis",
+    "bile acids 100",
+    "udca pregnancy"
+   ],
+   "sampleTopics": [
+    "Intrahepatic Cholestasis of Pregnancy",
+    "Intrahepatic Cholestasis of Pregnancy",
+    "Intrahepatic Cholestasis of Pregnancy"
+   ]
+  },
+  {
+   "concept": "Acute Fatty Liver of Pregnancy (AFLP)",
+   "count": 5,
+   "aliases": [
+    "aflp",
+    "swansea criteria",
+    "lchad deficiency",
+    "microvesicular steatosis"
+   ],
+   "sampleTopics": [
+    "Acute Fatty Liver of Pregnancy (AFLP)",
+    "Acute Fatty Liver of Pregnancy (AFLP)",
+    "Acute Fatty Liver of Pregnancy (AFLP)"
+   ]
+  },
+  {
+   "concept": "HIV in Pregnancy & PPTCT Regimen",
+   "count": 5,
+   "aliases": [
+    "hiv pregnancy",
+    "pptct naco",
+    "tld regimen",
+    "viral load 1000"
+   ],
+   "sampleTopics": [
+    "HIV in Pregnancy & PPTCT Regimen",
+    "HIV in Pregnancy & PPTCT Regimen",
+    "HIV in Pregnancy & PPTCT Regimen"
+   ]
+  },
+  {
+   "concept": "Hepatitis B & Vertical Transmission",
+   "count": 5,
+   "aliases": [
+    "hbv pregnancy",
+    "tenofovir 200000",
+    "hbig newborn",
+    "vertical hbv"
+   ],
+   "sampleTopics": [
+    "Hepatitis B & Vertical Transmission",
+    "Hepatitis B & Vertical Transmission",
+    "Hepatitis B & Vertical Transmission"
+   ]
+  },
+  {
+   "concept": "Syphilis in Pregnancy & Penicillin Care",
+   "count": 5,
+   "aliases": [
+    "syphilis pregnancy",
+    "benzathine penicillin",
+    "jarisch-herxheimer",
+    "congenital syphilis"
+   ],
+   "sampleTopics": [
+    "Syphilis in Pregnancy & Penicillin Care",
+    "Syphilis in Pregnancy & Penicillin Care",
+    "Syphilis in Pregnancy & Penicillin Care"
+   ]
+  },
+  {
+   "concept": "TORCH: CMV & Toxoplasmosis in Pregnancy",
+   "count": 5,
+   "aliases": [
+    "congenital cmv",
+    "toxoplasmosis",
+    "spiramycin",
+    "igg avidity"
+   ],
+   "sampleTopics": [
+    "TORCH: CMV & Toxoplasmosis in Pregnancy",
+    "TORCH: CMV & Toxoplasmosis in Pregnancy",
+    "TORCH: CMV & Toxoplasmosis in Pregnancy"
+   ]
+  },
+  {
+   "concept": "Placenta Praevia Classification & Care",
+   "count": 5,
+   "aliases": [
+    "placenta previa",
+    "low-lying placenta",
+    "painless aph",
+    "delivery 36-37 wk"
+   ],
+   "sampleTopics": [
+    "Placenta Praevia Classification & Care",
+    "Placenta Praevia Classification & Care",
+    "Placenta Praevia Classification & Care"
+   ]
+  },
+  {
+   "concept": "Placenta Accreta Spectrum (PAS)",
+   "count": 5,
+   "aliases": [
+    "placenta accreta",
+    "pas",
+    "nitabuch layer",
+    "caesarean hysterectomy"
+   ],
+   "sampleTopics": [
+    "Placenta Accreta Spectrum (PAS)",
+    "Placenta Accreta Spectrum (PAS)",
+    "Placenta Accreta Spectrum (PAS)"
+   ]
+  },
+  {
+   "concept": "Placental Abruption & Couvelaire Uterus",
+   "count": 5,
+   "aliases": [
+    "placental abruption",
+    "couvelaire uterus",
+    "abruptio placentae",
+    "dic abruption"
+   ],
+   "sampleTopics": [
+    "Placental Abruption & Couvelaire Uterus",
+    "Placental Abruption & Couvelaire Uterus",
+    "Placental Abruption & Couvelaire Uterus"
+   ]
+  },
+  {
+   "concept": "Vasa Praevia Diagnosis & Emergency",
+   "count": 5,
+   "aliases": [
+    "vasa previa",
+    "velamentous cord",
+    "apt test",
+    "fetal exsanguination"
+   ],
+   "sampleTopics": [
+    "Vasa Praevia Diagnosis & Emergency",
+    "Vasa Praevia Diagnosis & Emergency",
+    "Vasa Praevia Diagnosis & Emergency"
+   ]
+  },
+  {
+   "concept": "Chorionicity & Zygosity in Twins",
+   "count": 5,
+   "aliases": [
+    "chorionicity twins",
+    "lambda sign",
+    "t sign mcda",
+    "twin delivery timing"
+   ],
+   "sampleTopics": [
+    "Chorionicity & Zygosity in Twins",
+    "Chorionicity & Zygosity in Twins",
+    "Chorionicity & Zygosity in Twins"
+   ]
+  },
+  {
+   "concept": "Twin-Twin Transfusion Syndrome (TTTS)",
+   "count": 5,
+   "aliases": [
+    "ttts",
+    "quintero staging",
+    "fetoscopic laser",
+    "solomon technique"
+   ],
+   "sampleTopics": [
+    "Twin-Twin Transfusion Syndrome (TTTS)",
+    "Twin-Twin Transfusion Syndrome (TTTS)",
+    "Twin-Twin Transfusion Syndrome (TTTS)"
+   ]
+  },
+  {
+   "concept": "TAPS, TRAP Sequence & sFGR in Twins",
+   "count": 5,
+   "aliases": [
+    "taps twins",
+    "trap sequence",
+    "acardiac twin",
+    "sfgr gratacos"
+   ],
+   "sampleTopics": [
+    "TAPS, TRAP Sequence & sFGR in Twins",
+    "TAPS, TRAP Sequence & sFGR in Twins",
+    "TAPS, TRAP Sequence & sFGR in Twins"
+   ]
+  },
+  {
+   "concept": "Single Twin Demise & MCMA Twins",
+   "count": 5,
+   "aliases": [
+    "single twin demise",
+    "mcma twins",
+    "cord entanglement",
+    "cotwin brain injury"
+   ],
+   "sampleTopics": [
+    "Single Twin Demise & MCMA Twins",
+    "Single Twin Demise & MCMA Twins",
+    "Single Twin Demise & MCMA Twins"
+   ]
+  },
+  {
+   "concept": "Preterm Labour Diagnosis & Tocolytics",
+   "count": 5,
+   "aliases": [
+    "preterm labor",
+    "tocolytics",
+    "nifedipine tocolysis",
+    "indomethacin ptl"
+   ],
+   "sampleTopics": [
+    "Preterm Labour Diagnosis & Tocolytics",
+    "Preterm Labour Diagnosis & Tocolytics",
+    "Preterm Labour Diagnosis & Tocolytics"
+   ]
+  },
+  {
+   "concept": "Antenatal Steroids & Neuroprotection",
+   "count": 5,
+   "aliases": [
+    "antenatal steroids",
+    "betamethasone dose",
+    "alps trial",
+    "mgso4 neuroprotection"
+   ],
+   "sampleTopics": [
+    "Antenatal Steroids & Neuroprotection",
+    "Antenatal Steroids & Neuroprotection",
+    "Antenatal Steroids & Neuroprotection"
+   ]
+  },
+  {
+   "concept": "PPROM Diagnosis & Latency Antibiotics",
+   "count": 5,
+   "aliases": [
+    "pprom",
+    "mercer regimen",
+    "oracle trial",
+    "pamg-1 test"
+   ],
+   "sampleTopics": [
+    "PPROM Diagnosis & Latency Antibiotics",
+    "PPROM Diagnosis & Latency Antibiotics",
+    "PPROM Diagnosis & Latency Antibiotics"
+   ]
+  },
+  {
+   "concept": "Clinical Chorioamnionitis (Triple I)",
+   "count": 5,
+   "aliases": [
+    "chorioamnionitis",
+    "triple i",
+    "intraamniotic infection",
+    "ampicillin gentamicin"
+   ],
+   "sampleTopics": [
+    "Clinical Chorioamnionitis (Triple I)",
+    "Clinical Chorioamnionitis (Triple I)",
+    "Clinical Chorioamnionitis (Triple I)"
+   ]
+  },
+  {
+   "concept": "Group B Streptococcus (GBS) Prophylaxis",
+   "count": 5,
+   "aliases": [
+    "gbs prophylaxis",
+    "group b strep",
+    "intrapartum penicillin",
+    "gbs screening"
+   ],
+   "sampleTopics": [
+    "Group B Streptococcus (GBS) Prophylaxis",
+    "Group B Streptococcus (GBS) Prophylaxis",
+    "Group B Streptococcus (GBS) Prophylaxis"
+   ]
+  },
+  {
+   "concept": "Preterm Birth Prevention & Progesterone",
+   "count": 5,
+   "aliases": [
+    "preterm prevention",
+    "vaginal progesterone",
+    "asymptomatic bacteriuria",
+    "short cervix"
+   ],
+   "sampleTopics": [
+    "Preterm Birth Prevention & Progesterone",
+    "Preterm Birth Prevention & Progesterone",
+    "Preterm Birth Prevention & Progesterone"
+   ]
+  },
+  {
+   "concept": "Twin Delivery Mode & Second-Twin Care",
+   "count": 5,
+   "aliases": [
+    "twin delivery",
+    "twin birth study",
+    "breech extraction",
+    "locked twins"
+   ],
+   "sampleTopics": [
+    "Twin Delivery Mode & Second-Twin Care",
+    "Twin Delivery Mode & Second-Twin Care",
+    "Twin Delivery Mode & Second-Twin Care"
+   ]
+  },
+  {
+   "concept": "Placental Anomalies: Battledore & More",
+   "count": 5,
+   "aliases": [
+    "circumvallate placenta",
+    "succenturiate lobe",
+    "velamentous cord",
+    "chorioangioma"
+   ],
+   "sampleTopics": [
+    "Placental Anomalies: Battledore & More",
+    "Placental Anomalies: Battledore & More",
+    "Placental Anomalies: Battledore & More"
+   ]
+  },
+  {
+   "concept": "Post-Term Pregnancy & Surveillance",
+   "count": 5,
+   "aliases": [
+    "post-term pregnancy",
+    "arrive trial",
+    "late-term induction",
+    "dysmaturity syndrome"
+   ],
+   "sampleTopics": [
+    "Post-Term Pregnancy & Surveillance",
+    "Post-Term Pregnancy & Surveillance",
+    "Post-Term Pregnancy & Surveillance"
+   ]
+  },
+  {
+   "concept": "Antepartum Haemorrhage Triage & Shock",
+   "count": 5,
+   "aliases": [
+    "aph triage",
+    "shock index",
+    "massive transfusion",
+    "obstetric shock"
+   ],
+   "sampleTopics": [
+    "Antepartum Haemorrhage Triage & Shock",
+    "Antepartum Haemorrhage Triage & Shock",
+    "Antepartum Haemorrhage Triage & Shock"
+   ]
+  },
+  {
+   "concept": "Fetal Fibronectin & Cervical Biomarkers",
+   "count": 5,
+   "aliases": [
+    "fetal fibronectin",
+    "ffn test",
+    "phigfbp-1",
+    "preterm biomarker"
+   ],
+   "sampleTopics": [
+    "Fetal Fibronectin & Cervical Biomarkers",
+    "Fetal Fibronectin & Cervical Biomarkers",
+    "Fetal Fibronectin & Cervical Biomarkers"
+   ]
+  },
+  {
+   "concept": "Intrauterine Fetal Demise (IUFD) Care",
+   "count": 5,
+   "aliases": [
+    "iufd management",
+    "stillbirth workup",
+    "spalding sign",
+    "mifepristone iufd"
+   ],
+   "sampleTopics": [
+    "Intrauterine Fetal Demise (IUFD) Care",
+    "Intrauterine Fetal Demise (IUFD) Care",
+    "Intrauterine Fetal Demise (IUFD) Care"
+   ]
+  },
+  {
+   "concept": "WHO Labour Care Guide & Active Phase",
+   "count": 5,
+   "aliases": [
+    "who labour care guide",
+    "active labour 5 cm",
+    "partograph update",
+    "intrapartum care"
+   ],
+   "sampleTopics": [
+    "WHO Labour Care Guide & Active Phase",
+    "WHO Labour Care Guide & Active Phase",
+    "WHO Labour Care Guide & Active Phase"
+   ]
+  },
+  {
+   "concept": "Labour Arrest & Protraction Disorders",
+   "count": 5,
+   "aliases": [
+    "arrest of labor",
+    "montevideo units",
+    "bandl ring",
+    "active phase arrest"
+   ],
+   "sampleTopics": [
+    "Labour Arrest & Protraction Disorders",
+    "Labour Arrest & Protraction Disorders",
+    "Labour Arrest & Protraction Disorders"
+   ]
+  },
+  {
+   "concept": "Bishop Score & Cervical Ripening",
+   "count": 5,
+   "aliases": [
+    "bishop score",
+    "cervical ripening",
+    "foley balloon",
+    "dinoprostone"
+   ],
+   "sampleTopics": [
+    "Bishop Score & Cervical Ripening",
+    "Bishop Score & Cervical Ripening",
+    "Bishop Score & Cervical Ripening"
+   ]
+  },
+  {
+   "concept": "Oxytocin Augmentation & Hyperstimulation",
+   "count": 5,
+   "aliases": [
+    "oxytocin augmentation",
+    "uterine tachysystole",
+    "water intoxication",
+    "oxytocin protocol"
+   ],
+   "sampleTopics": [
+    "Oxytocin Augmentation & Hyperstimulation",
+    "Oxytocin Augmentation & Hyperstimulation",
+    "Oxytocin Augmentation & Hyperstimulation"
+   ]
+  },
+  {
+   "concept": "CTG Nomenclature & Baseline Variability",
+   "count": 5,
+   "aliases": [
+    "ctg variability",
+    "sinusoidal fhr",
+    "fhr accelerations",
+    "nichd terminology"
+   ],
+   "sampleTopics": [
+    "CTG Nomenclature & Baseline Variability",
+    "CTG Nomenclature & Baseline Variability",
+    "CTG Nomenclature & Baseline Variability"
+   ]
+  },
+  {
+   "concept": "CTG Category I, II & III Management",
+   "count": 5,
+   "aliases": [
+    "ctg category iii",
+    "late decelerations",
+    "variable decelerations",
+    "amnioinfusion"
+   ],
+   "sampleTopics": [
+    "CTG Category I, II & III Management",
+    "CTG Category I, II & III Management",
+    "CTG Category I, II & III Management"
+   ]
+  },
+  {
+   "concept": "Occiput Posterior & Transverse Arrest",
+   "count": 5,
+   "aliases": [
+    "occiput posterior",
+    "deep transverse arrest",
+    "manual rotation",
+    "face to pubis"
+   ],
+   "sampleTopics": [
+    "Occiput Posterior & Transverse Arrest",
+    "Occiput Posterior & Transverse Arrest",
+    "Occiput Posterior & Transverse Arrest"
+   ]
+  },
+  {
+   "concept": "Breech: ECV & Vaginal Breech Delivery",
+   "count": 5,
+   "aliases": [
+    "breech presentation",
+    "external cephalic version",
+    "lovset manoeuvre",
+    "piper forceps"
+   ],
+   "sampleTopics": [
+    "Breech: ECV & Vaginal Breech Delivery",
+    "Breech: ECV & Vaginal Breech Delivery",
+    "Breech: ECV & Vaginal Breech Delivery"
+   ]
+  },
+  {
+   "concept": "Face, Brow & Transverse Lie Delivery",
+   "count": 5,
+   "aliases": [
+    "face presentation",
+    "brow presentation",
+    "transverse lie",
+    "mentum posterior"
+   ],
+   "sampleTopics": [
+    "Face, Brow & Transverse Lie Delivery",
+    "Face, Brow & Transverse Lie Delivery",
+    "Face, Brow & Transverse Lie Delivery"
+   ]
+  },
+  {
+   "concept": "Shoulder Dystocia & HELPERR Protocol",
+   "count": 5,
+   "aliases": [
+    "shoulder dystocia",
+    "mcroberts maneuver",
+    "woods corkscrew",
+    "zavanelli maneuver"
+   ],
+   "sampleTopics": [
+    "Shoulder Dystocia & HELPERR Protocol",
+    "Shoulder Dystocia & HELPERR Protocol",
+    "Shoulder Dystocia & HELPERR Protocol"
+   ]
+  },
+  {
+   "concept": "Operative Vaginal Delivery: Forceps",
+   "count": 5,
+   "aliases": [
+    "forceps delivery",
+    "outlet forceps",
+    "kielland forceps",
+    "operative vaginal birth"
+   ],
+   "sampleTopics": [
+    "Operative Vaginal Delivery: Forceps",
+    "Operative Vaginal Delivery: Forceps",
+    "Operative Vaginal Delivery: Forceps"
+   ]
+  },
+  {
+   "concept": "Vacuum Extraction: Technique & Risks",
+   "count": 5,
+   "aliases": [
+    "vacuum extraction",
+    "flexion point",
+    "subgaleal hemorrhage",
+    "ventouse delivery"
+   ],
+   "sampleTopics": [
+    "Vacuum Extraction: Technique & Risks",
+    "Vacuum Extraction: Technique & Risks",
+    "Vacuum Extraction: Technique & Risks"
+   ]
+  },
+  {
+   "concept": "VBAC & TOLAC Eligibility Criteria",
+   "count": 5,
+   "aliases": [
+    "vbac criteria",
+    "tolac eligibility",
+    "scar rupture risk",
+    "prior cesarean"
+   ],
+   "sampleTopics": [
+    "VBAC & TOLAC Eligibility Criteria",
+    "VBAC & TOLAC Eligibility Criteria",
+    "VBAC & TOLAC Eligibility Criteria"
+   ]
+  },
+  {
+   "concept": "Uterine Rupture: Recognition & Care",
+   "count": 5,
+   "aliases": [
+    "uterine rupture",
+    "scar dehiscence",
+    "loss of station",
+    "tolac emergency"
+   ],
+   "sampleTopics": [
+    "Uterine Rupture: Recognition & Care",
+    "Uterine Rupture: Recognition & Care",
+    "Uterine Rupture: Recognition & Care"
+   ]
+  },
+  {
+   "concept": "Umbilical Cord Prolapse Emergency",
+   "count": 5,
+   "aliases": [
+    "cord prolapse",
+    "bladder filling",
+    "cord presentation",
+    "category 1 cs"
+   ],
+   "sampleTopics": [
+    "Umbilical Cord Prolapse Emergency",
+    "Umbilical Cord Prolapse Emergency",
+    "Umbilical Cord Prolapse Emergency"
+   ]
+  },
+  {
+   "concept": "Anal Sphincter Injuries (OASIS) Repair",
+   "count": 5,
+   "aliases": [
+    "oasis repair",
+    "sultan classification",
+    "mediolateral episiotomy",
+    "fourth degree tear"
+   ],
+   "sampleTopics": [
+    "Anal Sphincter Injuries (OASIS) Repair",
+    "Anal Sphincter Injuries (OASIS) Repair",
+    "Anal Sphincter Injuries (OASIS) Repair"
+   ]
+  },
+  {
+   "concept": "Caesarean Techniques & Robson Classes",
+   "count": 5,
+   "aliases": [
+    "robson classification",
+    "joel-cohen incision",
+    "cesarean prophylaxis",
+    "misgav ladach"
+   ],
+   "sampleTopics": [
+    "Caesarean Techniques & Robson Classes",
+    "Caesarean Techniques & Robson Classes",
+    "Caesarean Techniques & Robson Classes"
+   ]
+  },
+  {
+   "concept": "Labour Analgesia: Neuraxial & Systemic",
+   "count": 5,
+   "aliases": [
+    "labour epidural",
+    "pudendal block",
+    "pdph blood patch",
+    "spinal hypotension"
+   ],
+   "sampleTopics": [
+    "Labour Analgesia: Neuraxial & Systemic",
+    "Labour Analgesia: Neuraxial & Systemic",
+    "Labour Analgesia: Neuraxial & Systemic"
+   ]
+  },
+  {
+   "concept": "Maternal Pelvimetry & Labour Mechanism",
+   "count": 5,
+   "aliases": [
+    "obstetric conjugate",
+    "diagonal conjugate",
+    "caldwell moloy",
+    "cardinal movements"
+   ],
+   "sampleTopics": [
+    "Maternal Pelvimetry & Labour Mechanism",
+    "Maternal Pelvimetry & Labour Mechanism",
+    "Maternal Pelvimetry & Labour Mechanism"
+   ]
+  },
+  {
+   "concept": "Intrapartum Fetal Surveillance Adjuncts",
+   "count": 5,
+   "aliases": [
+    "fetal scalp stimulation",
+    "fetal blood sampling",
+    "maternal heart artifact",
+    "umbilical cord ph"
+   ],
+   "sampleTopics": [
+    "Intrapartum Fetal Surveillance Adjuncts",
+    "Intrapartum Fetal Surveillance Adjuncts",
+    "Intrapartum Fetal Surveillance Adjuncts"
+   ]
+  },
+  {
+   "concept": "Primary PPH & AMTSL Prevention",
+   "count": 5,
+   "aliases": [
+    "amtsl",
+    "e-motive bundle",
+    "carbetocin",
+    "primary pph"
+   ],
+   "sampleTopics": [
+    "Primary PPH & AMTSL Prevention",
+    "Primary PPH & AMTSL Prevention",
+    "Primary PPH & AMTSL Prevention"
+   ]
+  },
+  {
+   "concept": "Uterotonic Drugs & Contraindications",
+   "count": 5,
+   "aliases": [
+    "methylergometrine",
+    "carboprost",
+    "misoprostol pph",
+    "uterotonic trap"
+   ],
+   "sampleTopics": [
+    "Uterotonic Drugs & Contraindications",
+    "Uterotonic Drugs & Contraindications",
+    "Uterotonic Drugs & Contraindications"
+   ]
+  },
+  {
+   "concept": "Tranexamic Acid (WOMAN) & Fibrinogen",
+   "count": 5,
+   "aliases": [
+    "woman trial",
+    "tranexamic acid pph",
+    "fibrinogen pph",
+    "cryoprecipitate"
+   ],
+   "sampleTopics": [
+    "Tranexamic Acid (WOMAN) & Fibrinogen",
+    "Tranexamic Acid (WOMAN) & Fibrinogen",
+    "Tranexamic Acid (WOMAN) & Fibrinogen"
+   ]
+  },
+  {
+   "concept": "Uterine Tamponade & Compression Sutures",
+   "count": 5,
+   "aliases": [
+    "bakri balloon",
+    "b-lynch suture",
+    "jada system",
+    "tamponade test"
+   ],
+   "sampleTopics": [
+    "Uterine Tamponade & Compression Sutures",
+    "Uterine Tamponade & Compression Sutures",
+    "Uterine Tamponade & Compression Sutures"
+   ]
+  },
+  {
+   "concept": "Pelvic Devascularisation & Hysterectomy",
+   "count": 5,
+   "aliases": [
+    "o'leary stitch",
+    "internal iliac ligation",
+    "uterine embolisation",
+    "peripartum hysterectomy"
+   ],
+   "sampleTopics": [
+    "Pelvic Devascularisation & Hysterectomy",
+    "Pelvic Devascularisation & Hysterectomy",
+    "Pelvic Devascularisation & Hysterectomy"
+   ]
+  },
+  {
+   "concept": "Retained Placenta & Secondary PPH",
+   "count": 5,
+   "aliases": [
+    "retained placenta",
+    "secondary pph",
+    "manual removal placenta",
+    "brandt andrews"
+   ],
+   "sampleTopics": [
+    "Retained Placenta & Secondary PPH",
+    "Retained Placenta & Secondary PPH",
+    "Retained Placenta & Secondary PPH"
+   ]
+  },
+  {
+   "concept": "Acute Puerperal Uterine Inversion",
+   "count": 5,
+   "aliases": [
+    "uterine inversion",
+    "johnson maneuver",
+    "o'sullivan hydrostatic",
+    "haultain procedure"
+   ],
+   "sampleTopics": [
+    "Acute Puerperal Uterine Inversion",
+    "Acute Puerperal Uterine Inversion",
+    "Acute Puerperal Uterine Inversion"
+   ]
+  },
+  {
+   "concept": "Amniotic Fluid Embolism (AFE)",
+   "count": 5,
+   "aliases": [
+    "amniotic fluid embolism",
+    "afe triad",
+    "a-ok protocol",
+    "anaphylactoid pregnancy"
+   ],
+   "sampleTopics": [
+    "Amniotic Fluid Embolism (AFE)",
+    "Amniotic Fluid Embolism (AFE)",
+    "Amniotic Fluid Embolism (AFE)"
+   ]
+  },
+  {
+   "concept": "Postpartum Endometritis & Pelvic SPT",
+   "count": 5,
+   "aliases": [
+    "postpartum endometritis",
+    "clindamycin gentamicin",
+    "pelvic thrombophlebitis",
+    "puerperal fever"
+   ],
+   "sampleTopics": [
+    "Postpartum Endometritis & Pelvic SPT",
+    "Postpartum Endometritis & Pelvic SPT",
+    "Postpartum Endometritis & Pelvic SPT"
+   ]
+  },
+  {
+   "concept": "Group A Strep & Necrotising Fasciitis",
+   "count": 5,
+   "aliases": [
+    "group a strep",
+    "puerperal sepsis",
+    "necrotising fasciitis",
+    "streptococcal toxic shock"
+   ],
+   "sampleTopics": [
+    "Group A Strep & Necrotising Fasciitis",
+    "Group A Strep & Necrotising Fasciitis",
+    "Group A Strep & Necrotising Fasciitis"
+   ]
+  },
+  {
+   "concept": "Lactational Mastitis & Breast Abscess",
+   "count": 5,
+   "aliases": [
+    "lactational mastitis",
+    "breast abscess",
+    "abm mastitis",
+    "staph aureus breast"
+   ],
+   "sampleTopics": [
+    "Lactational Mastitis & Breast Abscess",
+    "Lactational Mastitis & Breast Abscess",
+    "Lactational Mastitis & Breast Abscess"
+   ]
+  },
+  {
+   "concept": "Postpartum VTE & Anticoagulation",
+   "count": 5,
+   "aliases": [
+    "postpartum vte",
+    "pregnancy dvt",
+    "lmwh postpartum",
+    "warfarin lactation"
+   ],
+   "sampleTopics": [
+    "Postpartum VTE & Anticoagulation",
+    "Postpartum VTE & Anticoagulation",
+    "Postpartum VTE & Anticoagulation"
+   ]
+  },
+  {
+   "concept": "Postpartum Blues, PPD & Psychosis",
+   "count": 5,
+   "aliases": [
+    "postpartum depression",
+    "postpartum psychosis",
+    "epds score",
+    "zuranolone"
+   ],
+   "sampleTopics": [
+    "Postpartum Blues, PPD & Psychosis",
+    "Postpartum Blues, PPD & Psychosis",
+    "Postpartum Blues, PPD & Psychosis"
+   ]
+  },
+  {
+   "concept": "Normal Puerperium & Lochia Physiology",
+   "count": 5,
+   "aliases": [
+    "uterine involution",
+    "lochia rubra",
+    "puerperium physiology",
+    "postpartum ovulation"
+   ],
+   "sampleTopics": [
+    "Normal Puerperium & Lochia Physiology",
+    "Normal Puerperium & Lochia Physiology",
+    "Normal Puerperium & Lochia Physiology"
+   ]
+  },
+  {
+   "concept": "Lactation Endocrinology & LAM Criteria",
+   "count": 5,
+   "aliases": [
+    "lactation physiology",
+    "lam contraception",
+    "prolactin oxytocin",
+    "cabergoline suppression"
+   ],
+   "sampleTopics": [
+    "Lactation Endocrinology & LAM Criteria",
+    "Lactation Endocrinology & LAM Criteria",
+    "Lactation Endocrinology & LAM Criteria"
+   ]
+  },
+  {
+   "concept": "Drugs & Safety in Breastfeeding",
+   "count": 5,
+   "aliases": [
+    "breastfeeding drugs",
+    "lactation safety",
+    "galactosaemia",
+    "hiv breastfeeding"
+   ],
+   "sampleTopics": [
+    "Drugs & Safety in Breastfeeding",
+    "Drugs & Safety in Breastfeeding",
+    "Drugs & Safety in Breastfeeding"
+   ]
+  },
+  {
+   "concept": "Peripartum Maternal Cardiac Arrest",
+   "count": 5,
+   "aliases": [
+    "maternal cardiac arrest",
+    "perimortem cesarean",
+    "resuscitative hysterotomy",
+    "left uterine displacement"
+   ],
+   "sampleTopics": [
+    "Peripartum Maternal Cardiac Arrest",
+    "Peripartum Maternal Cardiac Arrest",
+    "Peripartum Maternal Cardiac Arrest"
+   ]
+  },
+  {
+   "concept": "Postpartum Hypertension & Late Eclampsia",
+   "count": 5,
+   "aliases": [
+    "postpartum hypertension",
+    "late postpartum eclampsia",
+    "nsaid preeclampsia",
+    "enalapril lactation"
+   ],
+   "sampleTopics": [
+    "Postpartum Hypertension & Late Eclampsia",
+    "Postpartum Hypertension & Late Eclampsia",
+    "Postpartum Hypertension & Late Eclampsia"
+   ]
+  },
+  {
+   "concept": "Sheehan Syndrome & Postpartum Pituitary",
+   "count": 5,
+   "aliases": [
+    "sheehan syndrome",
+    "pituitary necrosis",
+    "agalactia pph",
+    "empty sella"
+   ],
+   "sampleTopics": [
+    "Sheehan Syndrome & Postpartum Pituitary",
+    "Sheehan Syndrome & Postpartum Pituitary",
+    "Sheehan Syndrome & Postpartum Pituitary"
+   ]
+  },
+  {
+   "concept": "Postpartum Trauma, Haematomas & Fistula",
+   "count": 5,
+   "aliases": [
+    "cervical laceration",
+    "supralevator haematoma",
+    "obstetric fistula",
+    "puerperal haematoma"
+   ],
+   "sampleTopics": [
+    "Postpartum Trauma, Haematomas & Fistula",
+    "Postpartum Trauma, Haematomas & Fistula",
+    "Postpartum Trauma, Haematomas & Fistula"
+   ]
+  },
+  {
+   "concept": "Primary Amenorrhoea Diagnostic Workup",
+   "count": 5,
+   "aliases": [
+    "primary amenorrhoea",
+    "swyer syndrome",
+    "kallmann syndrome",
+    "imperforate hymen"
+   ],
+   "sampleTopics": [
+    "Primary Amenorrhoea Diagnostic Workup",
+    "Primary Amenorrhoea Diagnostic Workup",
+    "Primary Amenorrhoea Diagnostic Workup"
+   ]
+  },
+  {
+   "concept": "Secondary Amenorrhoea & Workup Tests",
+   "count": 5,
+   "aliases": [
+    "secondary amenorrhoea",
+    "progestin challenge",
+    "hypothalamic amenorrhoea",
+    "female athlete triad"
+   ],
+   "sampleTopics": [
+    "Secondary Amenorrhoea & Workup Tests",
+    "Secondary Amenorrhoea & Workup Tests",
+    "Secondary Amenorrhoea & Workup Tests"
+   ]
+  },
+  {
+   "concept": "Mullerian Agenesis: MRKH vs CAIS",
+   "count": 5,
+   "aliases": [
+    "mrkh syndrome",
+    "androgen insensitivity",
+    "frank dilation",
+    "vaginal agenesis"
+   ],
+   "sampleTopics": [
+    "Mullerian Agenesis: MRKH vs CAIS",
+    "Mullerian Agenesis: MRKH vs CAIS",
+    "Mullerian Agenesis: MRKH vs CAIS"
+   ]
+  },
+  {
+   "concept": "Congenital Uterine Anomalies (ASRM)",
+   "count": 5,
+   "aliases": [
+    "septate uterus",
+    "bicornuate uterus",
+    "unicornuate uterus",
+    "hysteroscopic metroplasty"
+   ],
+   "sampleTopics": [
+    "Congenital Uterine Anomalies (ASRM)",
+    "Congenital Uterine Anomalies (ASRM)",
+    "Congenital Uterine Anomalies (ASRM)"
+   ]
+  },
+  {
+   "concept": "Asherman Syndrome & Synechiae Care",
+   "count": 5,
+   "aliases": [
+    "asherman syndrome",
+    "intrauterine adhesions",
+    "uterine adhesiolysis",
+    "synechiae"
+   ],
+   "sampleTopics": [
+    "Asherman Syndrome & Synechiae Care",
+    "Asherman Syndrome & Synechiae Care",
+    "Asherman Syndrome & Synechiae Care"
+   ]
+  },
+  {
+   "concept": "PCOS Diagnosis (2023) & Metabolic Care",
+   "count": 5,
+   "aliases": [
+    "pcos 2023 guidelines",
+    "rotterdam criteria",
+    "pcos ogtt",
+    "amh pcos"
+   ],
+   "sampleTopics": [
+    "PCOS Diagnosis (2023) & Metabolic Care",
+    "PCOS Diagnosis (2023) & Metabolic Care",
+    "PCOS Diagnosis (2023) & Metabolic Care"
+   ]
+  },
+  {
+   "concept": "PCOS Ovulation Induction: Letrozole/CC",
+   "count": 5,
+   "aliases": [
+    "letrozole pcos",
+    "clomiphene citrate",
+    "ovarian drilling",
+    "ppc os ii trial"
+   ],
+   "sampleTopics": [
+    "PCOS Ovulation Induction: Letrozole/CC",
+    "PCOS Ovulation Induction: Letrozole/CC",
+    "PCOS Ovulation Induction: Letrozole/CC"
+   ]
+  },
+  {
+   "concept": "Primary Ovarian Insufficiency (POI)",
+   "count": 5,
+   "aliases": [
+    "ovarian insufficiency",
+    "fmr1 premutation",
+    "poi mht",
+    "fragile x poi"
+   ],
+   "sampleTopics": [
+    "Primary Ovarian Insufficiency (POI)",
+    "Primary Ovarian Insufficiency (POI)",
+    "Primary Ovarian Insufficiency (POI)"
+   ]
+  },
+  {
+   "concept": "Hyperprolactinaemia & Prolactinoma Care",
+   "count": 5,
+   "aliases": [
+    "prolactinoma",
+    "cabergoline",
+    "hook effect",
+    "macroprolactin"
+   ],
+   "sampleTopics": [
+    "Hyperprolactinaemia & Prolactinoma Care",
+    "Hyperprolactinaemia & Prolactinoma Care",
+    "Hyperprolactinaemia & Prolactinoma Care"
+   ]
+  },
+  {
+   "concept": "Hirsutism, NCCAH & Androgen Excess",
+   "count": 5,
+   "aliases": [
+    "hirsutism workup",
+    "nccah 17-ohp",
+    "ferriman gallwey",
+    "virilising tumour"
+   ],
+   "sampleTopics": [
+    "Hirsutism, NCCAH & Androgen Excess",
+    "Hirsutism, NCCAH & Androgen Excess",
+    "Hirsutism, NCCAH & Androgen Excess"
+   ]
+  },
+  {
+   "concept": "Female Infertility & Ovarian Reserve",
+   "count": 5,
+   "aliases": [
+    "ovarian reserve",
+    "amh test",
+    "antral follicle count",
+    "mid-luteal progesterone"
+   ],
+   "sampleTopics": [
+    "Female Infertility & Ovarian Reserve",
+    "Female Infertility & Ovarian Reserve",
+    "Female Infertility & Ovarian Reserve"
+   ]
+  },
+  {
+   "concept": "Tubal Factor Infertility & Hydrosalpinx",
+   "count": 5,
+   "aliases": [
+    "hydrosalpinx ivf",
+    "hysterosalpingography",
+    "chromopertubation",
+    "tubal infertility"
+   ],
+   "sampleTopics": [
+    "Tubal Factor Infertility & Hydrosalpinx",
+    "Tubal Factor Infertility & Hydrosalpinx",
+    "Tubal Factor Infertility & Hydrosalpinx"
+   ]
+  },
+  {
+   "concept": "Male Infertility & WHO 2021 Semen Norms",
+   "count": 5,
+   "aliases": [
+    "who semen analysis",
+    "azoospermia",
+    "cbavd cftr",
+    "y microdeletion"
+   ],
+   "sampleTopics": [
+    "Male Infertility & WHO 2021 Semen Norms",
+    "Male Infertility & WHO 2021 Semen Norms",
+    "Male Infertility & WHO 2021 Semen Norms"
+   ]
+  },
+  {
+   "concept": "Unexplained Infertility & IUI Protocols",
+   "count": 5,
+   "aliases": [
+    "unexplained infertility",
+    "iui protocol",
+    "total motile sperm",
+    "fastt trial"
+   ],
+   "sampleTopics": [
+    "Unexplained Infertility & IUI Protocols",
+    "Unexplained Infertility & IUI Protocols",
+    "Unexplained Infertility & IUI Protocols"
+   ]
+  },
+  {
+   "concept": "Controlled Ovarian Stimulation & IVF",
+   "count": 5,
+   "aliases": [
+    "ivf antagonist protocol",
+    "single embryo transfer",
+    "icsi indications",
+    "gnrh agonist trigger"
+   ],
+   "sampleTopics": [
+    "Controlled Ovarian Stimulation & IVF",
+    "Controlled Ovarian Stimulation & IVF",
+    "Controlled Ovarian Stimulation & IVF"
+   ]
+  },
+  {
+   "concept": "Ovarian Hyperstimulation Syndrome (OHSS)",
+   "count": 5,
+   "aliases": [
+    "ohss management",
+    "vegf capillary leak",
+    "cabergoline ohss",
+    "freeze-all ivf"
+   ],
+   "sampleTopics": [
+    "Ovarian Hyperstimulation Syndrome (OHSS)",
+    "Ovarian Hyperstimulation Syndrome (OHSS)",
+    "Ovarian Hyperstimulation Syndrome (OHSS)"
+   ]
+  },
+  {
+   "concept": "Fertility Preservation & Oncofertility",
+   "count": 5,
+   "aliases": [
+    "oncofertility",
+    "oocyte vitrification",
+    "ovarian tissue freeze",
+    "letrozole breast ivf"
+   ],
+   "sampleTopics": [
+    "Fertility Preservation & Oncofertility",
+    "Fertility Preservation & Oncofertility",
+    "Fertility Preservation & Oncofertility"
+   ]
+  },
+  {
+   "concept": "Menstrual Cycle & Luteal Physiology",
+   "count": 5,
+   "aliases": [
+    "two-cell theory",
+    "lh surge ovulation",
+    "corpus luteum",
+    "luteal phase"
+   ],
+   "sampleTopics": [
+    "Menstrual Cycle & Luteal Physiology",
+    "Menstrual Cycle & Luteal Physiology",
+    "Menstrual Cycle & Luteal Physiology"
+   ]
+  },
+  {
+   "concept": "Precocious Puberty & Pubertal Disorders",
+   "count": 5,
+   "aliases": [
+    "precocious puberty",
+    "mccune albright",
+    "gnrh stimulation test",
+    "leuprolide puberty"
+   ],
+   "sampleTopics": [
+    "Precocious Puberty & Pubertal Disorders",
+    "Precocious Puberty & Pubertal Disorders",
+    "Precocious Puberty & Pubertal Disorders"
+   ]
+  },
+  {
+   "concept": "Menopause, MHT & Non-Hormonal Care",
+   "count": 5,
+   "aliases": [
+    "menopause mht",
+    "timing hypothesis",
+    "fezolinetant",
+    "gsm vaginal oestrogen"
+   ],
+   "sampleTopics": [
+    "Menopause, MHT & Non-Hormonal Care",
+    "Menopause, MHT & Non-Hormonal Care",
+    "Menopause, MHT & Non-Hormonal Care"
+   ]
+  },
+  {
+   "concept": "AUB & PALM-COEIN Classification",
+   "count": 5,
+   "aliases": [
+    "aub",
+    "palm coein",
+    "heavy menstrual bleeding"
+   ],
+   "sampleTopics": [
+    "AUB & PALM-COEIN Classification",
+    "AUB & PALM-COEIN Classification",
+    "AUB & PALM-COEIN Classification"
+   ]
+  },
+  {
+   "concept": "Acute Heavy AUB Management",
+   "count": 5,
+   "aliases": [
+    "acute aub",
+    "tranexamic acid",
+    "uterine tamponade"
+   ],
+   "sampleTopics": [
+    "Acute Heavy AUB Management",
+    "Acute Heavy AUB Management",
+    "Acute Heavy AUB Management"
+   ]
+  },
+  {
+   "concept": "FIGO Fibroid Classification",
+   "count": 5,
+   "aliases": [
+    "fibroids",
+    "figo leiomyoma",
+    "submucosal myoma"
+   ],
+   "sampleTopics": [
+    "FIGO Fibroid Classification",
+    "FIGO Fibroid Classification",
+    "FIGO Fibroid Classification"
+   ]
+  },
+  {
+   "concept": "Fibroid UAE, Medical & Surgery",
+   "count": 5,
+   "aliases": [
+    "myomectomy",
+    "uae fibroid",
+    "fibroid therapy"
+   ],
+   "sampleTopics": [
+    "Fibroid UAE, Medical & Surgery",
+    "Fibroid UAE, Medical & Surgery",
+    "Fibroid UAE, Medical & Surgery"
+   ]
+  },
+  {
+   "concept": "Adenomyosis Imaging & Therapy",
+   "count": 5,
+   "aliases": [
+    "adenomyosis",
+    "junctional zone",
+    "globular uterus"
+   ],
+   "sampleTopics": [
+    "Adenomyosis Imaging & Therapy",
+    "Adenomyosis Imaging & Therapy",
+    "Adenomyosis Imaging & Therapy"
+   ]
+  },
+  {
+   "concept": "POP-Q Staging & Compartments",
+   "count": 5,
+   "aliases": [
+    "pop-q",
+    "pelvic organ prolapse",
+    "delancey levels"
+   ],
+   "sampleTopics": [
+    "POP-Q Staging & Compartments",
+    "POP-Q Staging & Compartments",
+    "POP-Q Staging & Compartments"
+   ]
+  },
+  {
+   "concept": "Prolapse Surgical & Pessary Care",
+   "count": 5,
+   "aliases": [
+    "sacrocolpopexy",
+    "pessary",
+    "prolapse surgery"
+   ],
+   "sampleTopics": [
+    "Prolapse Surgical & Pessary Care",
+    "Prolapse Surgical & Pessary Care",
+    "Prolapse Surgical & Pessary Care"
+   ]
+  },
+  {
+   "concept": "Stress vs Urge Incontinence",
+   "count": 5,
+   "aliases": [
+    "stress incontinence",
+    "urge incontinence",
+    "overactive bladder"
+   ],
+   "sampleTopics": [
+    "Stress vs Urge Incontinence",
+    "Stress vs Urge Incontinence",
+    "Stress vs Urge Incontinence"
+   ]
+  },
+  {
+   "concept": "Vesicovaginal & Rectovaginal",
+   "count": 5,
+   "aliases": [
+    "vesicovaginal fistula",
+    "rectovaginal fistula",
+    "three swab test"
+   ],
+   "sampleTopics": [
+    "Vesicovaginal & Rectovaginal",
+    "Vesicovaginal & Rectovaginal",
+    "Vesicovaginal & Rectovaginal"
+   ]
+  },
+  {
+   "concept": "Chronic Pelvic Pain & Dysmen",
+   "count": 5,
+   "aliases": [
+    "dysmenorrhea",
+    "chronic pelvic pain",
+    "pelvic congestion"
+   ],
+   "sampleTopics": [
+    "Chronic Pelvic Pain & Dysmen",
+    "Chronic Pelvic Pain & Dysmen",
+    "Chronic Pelvic Pain & Dysmen"
+   ]
+  },
+  {
+   "concept": "Endometriosis Pathogenesis & rASRM",
+   "count": 5,
+   "aliases": [
+    "endometriosis",
+    "sampson theory",
+    "rasrm staging"
+   ],
+   "sampleTopics": [
+    "Endometriosis Pathogenesis & rASRM",
+    "Endometriosis Pathogenesis & rASRM",
+    "Endometriosis Pathogenesis & rASRM"
+   ]
+  },
+  {
+   "concept": "Deep Infiltrating Endometriosis",
+   "count": 5,
+   "aliases": [
+    "deep endometriosis",
+    "die rectovaginal",
+    "uterosacral nodule"
+   ],
+   "sampleTopics": [
+    "Deep Infiltrating Endometriosis",
+    "Deep Infiltrating Endometriosis",
+    "Deep Infiltrating Endometriosis"
+   ]
+  },
+  {
+   "concept": "Endometriosis Medical & Fertility",
+   "count": 5,
+   "aliases": [
+    "endometriosis therapy",
+    "dienogest",
+    "endometrioma fertility"
+   ],
+   "sampleTopics": [
+    "Endometriosis Medical & Fertility",
+    "Endometriosis Medical & Fertility",
+    "Endometriosis Medical & Fertility"
+   ]
+  },
+  {
+   "concept": "Chronic Pelvic Pain & Dysmenorrhoea",
+   "count": 5,
+   "aliases": [
+    "dysmenorrhea",
+    "chronic pelvic pain",
+    "pelvic congestion"
+   ],
+   "sampleTopics": [
+    "Chronic Pelvic Pain & Dysmenorrhoea",
+    "Chronic Pelvic Pain & Dysmenorrhoea",
+    "Chronic Pelvic Pain & Dysmenorrhoea"
+   ]
+  },
+  {
+   "concept": "WHO MEC Combined Hormonal Pills",
+   "count": 5,
+   "aliases": [
+    "who mec",
+    "combined oral pills",
+    "cocp contraindications"
+   ],
+   "sampleTopics": [
+    "WHO MEC Combined Hormonal Pills",
+    "WHO MEC Combined Hormonal Pills",
+    "WHO MEC Combined Hormonal Pills"
+   ]
+  },
+  {
+   "concept": "Progestin-Only Contraception",
+   "count": 5,
+   "aliases": [
+    "dmpa injection",
+    "progestin implant",
+    "minipill pop"
+   ],
+   "sampleTopics": [
+    "Progestin-Only Contraception",
+    "Progestin-Only Contraception",
+    "Progestin-Only Contraception"
+   ]
+  },
+  {
+   "concept": "Copper IUD Mechanisms & Risks",
+   "count": 5,
+   "aliases": [
+    "copper iud",
+    "cu-t 380a",
+    "iud complications"
+   ],
+   "sampleTopics": [
+    "Copper IUD Mechanisms & Risks",
+    "Copper IUD Mechanisms & Risks",
+    "Copper IUD Mechanisms & Risks"
+   ]
+  },
+  {
+   "concept": "Levonorgestrel IUS Clinical Uses",
+   "count": 5,
+   "aliases": [
+    "lng-ius",
+    "mirena iud",
+    "levonorgestrel iud"
+   ],
+   "sampleTopics": [
+    "Levonorgestrel IUS Clinical Uses",
+    "Levonorgestrel IUS Clinical Uses",
+    "Levonorgestrel IUS Clinical Uses"
+   ]
+  },
+  {
+   "concept": "Emergency Contraception Protocols",
+   "count": 5,
+   "aliases": [
+    "emergency contraception",
+    "ulipristal acetate",
+    "levonorgestrel ec"
+   ],
+   "sampleTopics": [
+    "Emergency Contraception Protocols",
+    "Emergency Contraception Protocols",
+    "Emergency Contraception Protocols"
+   ]
+  },
+  {
+   "concept": "Tubal Sterilisation & Vasectomy",
+   "count": 5,
+   "aliases": [
+    "tubal ligation",
+    "pomeroy technique",
+    "vasectomy"
+   ],
+   "sampleTopics": [
+    "Tubal Sterilisation & Vasectomy",
+    "Tubal Sterilisation & Vasectomy",
+    "Tubal Sterilisation & Vasectomy"
+   ]
+  },
+  {
+   "concept": "Pelvic Inflammatory Disease CDC",
+   "count": 5,
+   "aliases": [
+    "pid cdc regimen",
+    "pelvic inflammatory",
+    "ceftriaxone doxycycline"
+   ],
+   "sampleTopics": [
+    "Pelvic Inflammatory Disease CDC",
+    "Pelvic Inflammatory Disease CDC",
+    "Pelvic Inflammatory Disease CDC"
+   ]
+  },
+  {
+   "concept": "Fitz-Hugh-Curtis & TOA Management",
+   "count": 5,
+   "aliases": [
+    "fitz-hugh-curtis",
+    "tubo-ovarian abscess",
+    "perihepatitis pid"
+   ],
+   "sampleTopics": [
+    "Fitz-Hugh-Curtis & TOA Management",
+    "Fitz-Hugh-Curtis & TOA Management",
+    "Fitz-Hugh-Curtis & TOA Management"
+   ]
+  },
+  {
+   "concept": "Bacterial Vaginosis & Amsel Criteria",
+   "count": 5,
+   "aliases": [
+    "bacterial vaginosis",
+    "amsel criteria",
+    "nugent score"
+   ],
+   "sampleTopics": [
+    "Bacterial Vaginosis & Amsel Criteria",
+    "Bacterial Vaginosis & Amsel Criteria",
+    "Bacterial Vaginosis & Amsel Criteria"
+   ]
+  },
+  {
+   "concept": "Vulvovaginal Candidiasis Regimens",
+   "count": 5,
+   "aliases": [
+    "vulvovaginal candidiasis",
+    "vaginal yeast",
+    "candida glabrata"
+   ],
+   "sampleTopics": [
+    "Vulvovaginal Candidiasis Regimens",
+    "Vulvovaginal Candidiasis Regimens",
+    "Vulvovaginal Candidiasis Regimens"
+   ]
+  },
+  {
+   "concept": "Trichomoniasis Diagnosis & Therapy",
+   "count": 5,
+   "aliases": [
+    "trichomoniasis",
+    "trichomonas vaginalis",
+    "strawberry cervix"
+   ],
+   "sampleTopics": [
+    "Trichomoniasis Diagnosis & Therapy",
+    "Trichomoniasis Diagnosis & Therapy",
+    "Trichomoniasis Diagnosis & Therapy"
+   ]
+  },
+  {
+   "concept": "Genital Ulcer Diseases Differential",
+   "count": 5,
+   "aliases": [
+    "genital ulcer",
+    "chancroid",
+    "donovanosis lgv"
+   ],
+   "sampleTopics": [
+    "Genital Ulcer Diseases Differential",
+    "Genital Ulcer Diseases Differential",
+    "Genital Ulcer Diseases Differential"
+   ]
+  },
+  {
+   "concept": "STI Syndromic Management Kits",
+   "count": 5,
+   "aliases": [
+    "sti syndromic kits",
+    "naco color kits",
+    "vaginal discharge kit"
+   ],
+   "sampleTopics": [
+    "STI Syndromic Management Kits",
+    "STI Syndromic Management Kits",
+    "STI Syndromic Management Kits"
+   ]
+  },
+  {
+   "concept": "Female Genital Tuberculosis",
+   "count": 5,
+   "aliases": [
+    "genital tuberculosis",
+    "tb endometritis",
+    "fgbt infertility"
+   ],
+   "sampleTopics": [
+    "Female Genital Tuberculosis",
+    "Female Genital Tuberculosis",
+    "Female Genital Tuberculosis"
+   ]
+  },
+  {
+   "concept": "HPV Vaccination & Serotypes",
+   "count": 5,
+   "aliases": [
+    "hpv vaccine",
+    "gardasil 9",
+    "hpv 16 18"
+   ],
+   "sampleTopics": [
+    "HPV Vaccination & Serotypes",
+    "HPV Vaccination & Serotypes",
+    "HPV Vaccination & Serotypes"
+   ]
+  },
+  {
+   "concept": "Cervical Screening Cytology & hrHPV",
+   "count": 5,
+   "aliases": [
+    "pap smear",
+    "cervical screening",
+    "via cervical"
+   ],
+   "sampleTopics": [
+    "Cervical Screening Cytology & hrHPV",
+    "Cervical Screening Cytology & hrHPV",
+    "Cervical Screening Cytology & hrHPV"
+   ]
+  },
+  {
+   "concept": "Colposcopy & Swede Score",
+   "count": 5,
+   "aliases": [
+    "colposcopy",
+    "swede score",
+    "transformation zone"
+   ],
+   "sampleTopics": [
+    "Colposcopy & Swede Score",
+    "Colposcopy & Swede Score",
+    "Colposcopy & Swede Score"
+   ]
+  },
+  {
+   "concept": "LEEP & Cold-Knife Conisation",
+   "count": 5,
+   "aliases": [
+    "leep procedure",
+    "cold knife conisation",
+    "lletz cervix"
+   ],
+   "sampleTopics": [
+    "LEEP & Cold-Knife Conisation",
+    "LEEP & Cold-Knife Conisation",
+    "LEEP & Cold-Knife Conisation"
+   ]
+  },
+  {
+   "concept": "CIN 1, 2 & 3 Management Guidelines",
+   "count": 5,
+   "aliases": [
+    "cin management",
+    "asccp guidelines",
+    "cin1 cin2 cin3"
+   ],
+   "sampleTopics": [
+    "CIN 1, 2 & 3 Management Guidelines",
+    "CIN 1, 2 & 3 Management Guidelines",
+    "CIN 1, 2 & 3 Management Guidelines"
+   ]
+  },
+  {
+   "concept": "Cervical Adenocarcinoma In Situ",
+   "count": 5,
+   "aliases": [
+    "cervical ais",
+    "adenocarcinoma in situ",
+    "glandular atypia"
+   ],
+   "sampleTopics": [
+    "Cervical Adenocarcinoma In Situ",
+    "Cervical Adenocarcinoma In Situ",
+    "Cervical Adenocarcinoma In Situ"
+   ]
+  },
+  {
+   "concept": "Vulvar & Vaginal Intraepithelial",
+   "count": 5,
+   "aliases": [
+    "vin vulvar",
+    "vaginal vain",
+    "dvin hpv"
+   ],
+   "sampleTopics": [
+    "Vulvar & Vaginal Intraepithelial",
+    "Vulvar & Vaginal Intraepithelial",
+    "Vulvar & Vaginal Intraepithelial"
+   ]
+  },
+  {
+   "concept": "Endometrial Hyperplasia Non-Atypical",
+   "count": 5,
+   "aliases": [
+    "endometrial hyperplasia",
+    "non-atypical hyperplasia",
+    "unopposed estrogen"
+   ],
+   "sampleTopics": [
+    "Endometrial Hyperplasia Non-Atypical",
+    "Endometrial Hyperplasia Non-Atypical",
+    "Endometrial Hyperplasia Non-Atypical"
+   ]
+  },
+  {
+   "concept": "Atypical Endometrial Hyperplasia EIN",
+   "count": 5,
+   "aliases": [
+    "atypical hyperplasia",
+    "endometrial ein",
+    "ein premalignant"
+   ],
+   "sampleTopics": [
+    "Atypical Endometrial Hyperplasia EIN",
+    "Atypical Endometrial Hyperplasia EIN",
+    "Atypical Endometrial Hyperplasia EIN"
+   ]
+  },
+  {
+   "concept": "Vulvar Lichen Sclerosus Management",
+   "count": 5,
+   "aliases": [
+    "lichen sclerosus",
+    "clobetasol vulva",
+    "figure of eight vulva"
+   ],
+   "sampleTopics": [
+    "Vulvar Lichen Sclerosus Management",
+    "Vulvar Lichen Sclerosus Management",
+    "Vulvar Lichen Sclerosus Management"
+   ]
+  },
+  {
+   "concept": "Vulvar Paget & Lichen Planus",
+   "count": 5,
+   "aliases": [
+    "vulvar paget disease",
+    "lichen planus vulva",
+    "cake icing vulva"
+   ],
+   "sampleTopics": [
+    "Vulvar Paget & Lichen Planus",
+    "Vulvar Paget & Lichen Planus",
+    "Vulvar Paget & Lichen Planus"
+   ]
+  },
+  {
+   "concept": "Cervicitis & Postcoital Bleeding",
+   "count": 5,
+   "aliases": [
+    "postcoital bleeding",
+    "mucopurulent cervicitis",
+    "cervical ectropion"
+   ],
+   "sampleTopics": [
+    "Cervicitis & Postcoital Bleeding",
+    "Cervicitis & Postcoital Bleeding",
+    "Cervicitis & Postcoital Bleeding"
+   ]
+  },
+  {
+   "concept": "Cervical Cancer FIGO 2018 Staging",
+   "count": 5,
+   "aliases": [
+    "figo 2018 cervix",
+    "cervical staging",
+    "stage iiic cervix"
+   ],
+   "sampleTopics": [
+    "Cervical Cancer FIGO 2018 Staging",
+    "Cervical Cancer FIGO 2018 Staging",
+    "Cervical Cancer FIGO 2018 Staging"
+   ]
+  },
+  {
+   "concept": "Early Cervical Cancer Surgery",
+   "count": 5,
+   "aliases": [
+    "wertheim hysterectomy",
+    "radical trachelectomy",
+    "lacc trial cervix"
+   ],
+   "sampleTopics": [
+    "Early Cervical Cancer Surgery",
+    "Early Cervical Cancer Surgery",
+    "Early Cervical Cancer Surgery"
+   ]
+  },
+  {
+   "concept": "Locally Advanced Cervical Therapy",
+   "count": 5,
+   "aliases": [
+    "cervical chemoradiation",
+    "cisplatin brachytherapy",
+    "point a manchester"
+   ],
+   "sampleTopics": [
+    "Locally Advanced Cervical Therapy",
+    "Locally Advanced Cervical Therapy",
+    "Locally Advanced Cervical Therapy"
+   ]
+  },
+  {
+   "concept": "Endometrial Cancer Staging Surgery",
+   "count": 5,
+   "aliases": [
+    "endometrial cancer",
+    "figo endometrial",
+    "sentinel node uterus"
+   ],
+   "sampleTopics": [
+    "Endometrial Cancer Staging Surgery",
+    "Endometrial Cancer Staging Surgery",
+    "Endometrial Cancer Staging Surgery"
+   ]
+  },
+  {
+   "concept": "Endometrial Molecular Classification",
+   "count": 5,
+   "aliases": [
+    "polemut endometrial",
+    "mmrd lynch uterus",
+    "p53abn endometrial"
+   ],
+   "sampleTopics": [
+    "Endometrial Molecular Classification",
+    "Endometrial Molecular Classification",
+    "Endometrial Molecular Classification"
+   ]
+  },
+  {
+   "concept": "Epithelial Ovarian Cancer Staging",
+   "count": 5,
+   "aliases": [
+    "ovarian cancer figo",
+    "hgsc fallopian tube",
+    "debulking ovarian"
+   ],
+   "sampleTopics": [
+    "Epithelial Ovarian Cancer Staging",
+    "Epithelial Ovarian Cancer Staging",
+    "Epithelial Ovarian Cancer Staging"
+   ]
+  },
+  {
+   "concept": "BRCA HRD & PARP Inhibitors",
+   "count": 5,
+   "aliases": [
+    "brca ovarian cancer",
+    "parp inhibitors",
+    "olaparib maintenance"
+   ],
+   "sampleTopics": [
+    "BRCA HRD & PARP Inhibitors",
+    "BRCA HRD & PARP Inhibitors",
+    "BRCA HRD & PARP Inhibitors"
+   ]
+  },
+  {
+   "concept": "Ovarian Germ Cell Tumors",
+   "count": 5,
+   "aliases": [
+    "dysgerminoma",
+    "yolk sac tumor",
+    "bep chemotherapy"
+   ],
+   "sampleTopics": [
+    "Ovarian Germ Cell Tumors",
+    "Ovarian Germ Cell Tumors",
+    "Ovarian Germ Cell Tumors"
+   ]
+  },
+  {
+   "concept": "Ovarian Sex Cord-Stromal Tumors",
+   "count": 5,
+   "aliases": [
+    "granulosa cell tumor",
+    "meigs syndrome",
+    "sertoli-leydig tumor"
+   ],
+   "sampleTopics": [
+    "Ovarian Sex Cord-Stromal Tumors",
+    "Ovarian Sex Cord-Stromal Tumors",
+    "Ovarian Sex Cord-Stromal Tumors"
+   ]
+  },
+  {
+   "concept": "RMI IOTA Rules & Adnexal Masses",
+   "count": 5,
+   "aliases": [
+    "rmi ovarian score",
+    "iota simple rules",
+    "adnexal mass triage"
+   ],
+   "sampleTopics": [
+    "RMI IOTA Rules & Adnexal Masses",
+    "RMI IOTA Rules & Adnexal Masses",
+    "RMI IOTA Rules & Adnexal Masses"
+   ]
+  },
+  {
+   "concept": "Adnexal Torsion Diagnosis Surgery",
+   "count": 5,
+   "aliases": [
+    "ovarian torsion",
+    "adnexal detorsion",
+    "whirlpool sign ovary"
+   ],
+   "sampleTopics": [
+    "Adnexal Torsion Diagnosis Surgery",
+    "Adnexal Torsion Diagnosis Surgery",
+    "Adnexal Torsion Diagnosis Surgery"
+   ]
+  },
+  {
+   "concept": "Vulvar Carcinoma Staging Surgery",
+   "count": 5,
+   "aliases": [
+    "vulvar carcinoma",
+    "inguinofemoral nodes",
+    "sentinel node vulva"
+   ],
+   "sampleTopics": [
+    "Vulvar Carcinoma Staging Surgery",
+    "Vulvar Carcinoma Staging Surgery",
+    "Vulvar Carcinoma Staging Surgery"
+   ]
+  },
+  {
+   "concept": "Primary Vaginal Carcinoma",
+   "count": 5,
+   "aliases": [
+    "vaginal cancer",
+    "des clear cell",
+    "sarcoma botryoides"
+   ],
+   "sampleTopics": [
+    "Primary Vaginal Carcinoma",
+    "Primary Vaginal Carcinoma",
+    "Primary Vaginal Carcinoma"
+   ]
+  },
+  {
+   "concept": "Hysterectomy Routes & Complications",
+   "count": 5,
+   "aliases": [
+    "hysterectomy route",
+    "vaginal hysterectomy",
+    "cuff dehiscence"
+   ],
+   "sampleTopics": [
+    "Hysterectomy Routes & Complications",
+    "Hysterectomy Routes & Complications",
+    "Hysterectomy Routes & Complications"
+   ]
+  },
+  {
+   "concept": "Intraoperative Ureteric Injury",
+   "count": 5,
+   "aliases": [
+    "ureteric injury gyn",
+    "water under bridge",
+    "ureteroneocystostomy"
+   ],
+   "sampleTopics": [
+    "Intraoperative Ureteric Injury",
+    "Intraoperative Ureteric Injury",
+    "Intraoperative Ureteric Injury"
+   ]
+  },
+  {
+   "concept": "Laparoscopy Entry & Pneumoperitoneum",
+   "count": 5,
+   "aliases": [
+    "palmer point",
+    "veress needle",
+    "laparoscopy entry"
+   ],
+   "sampleTopics": [
+    "Laparoscopy Entry & Pneumoperitoneum",
+    "Laparoscopy Entry & Pneumoperitoneum",
+    "Laparoscopy Entry & Pneumoperitoneum"
+   ]
+  },
+  {
+   "concept": "Laparoscopic Electrosurgery Safety",
+   "count": 5,
+   "aliases": [
+    "electrosurgery safety",
+    "capacitive coupling",
+    "bipolar vs monopolar"
+   ],
+   "sampleTopics": [
+    "Laparoscopic Electrosurgery Safety",
+    "Laparoscopic Electrosurgery Safety",
+    "Laparoscopic Electrosurgery Safety"
+   ]
+  },
+  {
+   "concept": "Hysteroscopy Distension & Overload",
+   "count": 5,
+   "aliases": [
+    "hysteroscopy fluid",
+    "glycine hyponatremia",
+    "fluid deficit limit"
+   ],
+   "sampleTopics": [
+    "Hysteroscopy Distension & Overload",
+    "Hysteroscopy Distension & Overload",
+    "Hysteroscopy Distension & Overload"
+   ]
+  },
+  {
+   "concept": "Postmenopausal Bleeding Evaluation",
+   "count": 5,
+   "aliases": [
+    "postmenopausal bleeding",
+    "endometrial thickness",
+    "pmb ultrasound"
+   ],
+   "sampleTopics": [
+    "Postmenopausal Bleeding Evaluation",
+    "Postmenopausal Bleeding Evaluation",
+    "Postmenopausal Bleeding Evaluation"
+   ]
+  },
+  {
+   "concept": "Menopausal Hormone Therapy HRT",
+   "count": 5,
+   "aliases": [
+    "menopausal hrt",
+    "mht timing hypothesis",
+    "transdermal estradiol"
+   ],
+   "sampleTopics": [
+    "Menopausal Hormone Therapy HRT",
+    "Menopausal Hormone Therapy HRT",
+    "Menopausal Hormone Therapy HRT"
+   ]
+  }
+ ],
+ "existing": [
+  "OBG-abnormal-uterine-bleeding | Abnormal uterine bleeding (AUB)",
+  "OBG-aflp | Acute fatty liver of pregnancy (AFLP)",
+  "OBG-adenomyosis | Adenomyosis",
+  "OBG-amniotic-fluid | Amniotic fluid disorders",
+  "OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE)",
+  "OBG-anaemia-in-pregnancy | Anaemia in pregnancy",
+  "OBG-cais | Androgen insensitivity (CAIS)",
+  "OBG-antenatal-corticosteroids | Antenatal corticosteroids",
+  "OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH)",
+  "OBG-asherman | Asherman syndrome",
+  "OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS)",
+  "OBG-benign-uterine-and-pelvic-disorders | Benign uterine and pelvic disorders",
+  "OBG-cardiac-disease-in-pregnancy | Cardiac disease in pregnancy",
+  "OBG-cervical-cancer | Cervical cancer",
+  "OBG-cervical-screening-cin | Cervical screening & CIN",
+  "OBG-cholestasis-of-pregnancy | Cholestasis of pregnancy (ICP)",
+  "OBG-combined-oral-contraceptives | Combined oral contraceptives (COC)",
+  "OBG-torch-infections | Congenital infections (TORCH)",
+  "OBG-contraception-and-family-planning | Contraception and family planning",
+  "OBG-gestational-diabetes | Diabetes in pregnancy (GDM)",
+  "OBG-pregnancy-dating | Diagnosis & dating of pregnancy",
+  "OBG-down-syndrome | Down syndrome (trisomy 21)",
+  "OBG-early-pregnancy-complications-and-gtd | Early pregnancy complications and GTD",
+  "OBG-ectopic-pregnancy | Ectopic pregnancy",
+  "OBG-emergency-contraception | Emergency contraception",
+  "OBG-endometrial-cancer | Endometrial cancer",
+  "OBG-endometriosis | Endometriosis",
+  "OBG-epithelial-ovarian-cancer | Epithelial ovarian cancer",
+  "OBG-fgr | Fetal growth restriction (FGR)",
+  "OBG-fetal-monitoring | Fetal monitoring (CTG, NST, BPP)",
+  "OBG-fetal-surveillance-and-antenatal-imaging | Fetal surveillance and antenatal imaging",
+  "OBG-granulosa-cell-tumour | Granulosa cell tumour",
+  "OBG-gbs | Group B streptococcus (GBS)",
+  "OBG-gynaecologic-oncology-and-imaging | Gynaecologic oncology and imaging",
+  "OBG-gynaecological-infections-and-anomalies | Gynaecological infections and anomalies",
+  "OBG-hellp-syndrome | HELLP syndrome",
+  "OBG-hiv-in-pregnancy | HIV in pregnancy",
+  "OBG-hormones-of-pregnancy | Hormones of pregnancy",
+  "OBG-hydatidiform-mole | Hydatidiform mole",
+  "OBG-hyperemesis-gravidarum | Hyperemesis gravidarum (NVP)",
+  "OBG-hypertension-in-pregnancy | Hypertension in pregnancy",
+  "OBG-hypertensive-disorders-of-pregnancy | Hypertensive disorders of pregnancy",
+  "OBG-induction-of-labour | Induction of labour",
+  "OBG-infertility-and-assisted-reproduction | Infertility and assisted reproduction",
+  "OBG-infertility-work-up | Infertility work-up",
+  "OBG-labour-delivery-and-puerperium | Labour, delivery and puerperium",
+  "OBG-lactation | Lactation physiology",
+  "OBG-lichen-sclerosus | Lichen sclerosus & vulvar cancer",
+  "OBG-larc | Long-acting contraception (LARC)",
+  "OBG-magnesium-sulfate | Magnesium sulfate (MgSO4)",
+  "OBG-malpresentation | Malpresentation (breech, face)",
+  "OBG-maternal-pku | Maternal phenylketonuria",
+  "OBG-mechanism-of-labour | Mechanism of labour",
+  "OBG-medical-disorders-in-pregnancy | Medical disorders in pregnancy",
+  "OBG-meigs-syndrome | Meigs syndrome",
+  "OBG-menopause | Menopause & hormone therapy",
+  "OBG-miscarriage | Miscarriage & septic abortion",
+  "OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate)",
+  "OBG-multiple-pregnancy-and-complications | Multiple pregnancy and complications",
+  "OBG-neural-tube-defects | Neural tube defects (NTD)",
+  "OBG-operative-vaginal-delivery | Operative vaginal delivery",
+  "OBG-ovarian-cysts | Ovarian cysts & adnexal mass",
+  "OBG-ovarian-germ-cell-tumours | Ovarian germ cell tumours",
+  "OBG-pprom | PPROM",
+  "OBG-partograph-labour-arrest | Partograph & arrest of labour",
+  "OBG-pelvic-inflammatory-disease | Pelvic inflammatory disease (PID)",
+  "OBG-pelvic-organ-prolapse | Pelvic organ prolapse (POP)",
+  "OBG-perimortem-cesarean | Perimortem caesarean delivery",
+  "OBG-physiological-changes | Physiological changes in pregnancy",
+  "OBG-placenta-accreta | Placenta accreta spectrum (PAS)",
+  "OBG-placenta-praevia | Placenta praevia",
+  "OBG-placental-abruption | Placental abruption",
+  "OBG-placental-disorders-and-haemorrhage | Placental disorders and haemorrhage",
+  "OBG-pcos | Polycystic ovary syndrome (PCOS)",
+  "OBG-postmenopausal-bleeding | Postmenopausal bleeding",
+  "OBG-postpartum-haemorrhage | Postpartum haemorrhage (PPH)",
+  "OBG-pre-eclampsia | Pre-eclampsia (PE)",
+  "OBG-preterm-labour | Preterm labour",
+  "OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann)",
+  "OBG-primary-dysmenorrhoea | Primary dysmenorrhoea",
+  "OBG-puerperal-sepsis | Puerperal sepsis & mastitis",
+  "OBG-puerperium | Puerperium: lochia & blues",
+  "OBG-reproductive-endocrinology-and-pcos | Reproductive endocrinology and PCOS",
+  "OBG-rh-alloimmunisation | Rh alloimmunisation (anti-D)",
+  "OBG-sle-in-pregnancy | SLE in pregnancy",
+  "OBG-shoulder-dystocia | Shoulder dystocia",
+  "OBG-sterilisation | Sterilisation (male & female)",
+  "OBG-tolac-uterine-rupture | TOLAC & uterine rupture",
+  "OBG-third-stage-of-labour | Third stage of labour",
+  "OBG-thyroid-in-pregnancy | Thyroid disease in pregnancy",
+  "OBG-gtn | Trophoblastic neoplasia (GTN)",
+  "OBG-tubal-factor-infertility | Tubal factor infertility",
+  "OBG-twin-chorionicity | Twin chorionicity",
+  "OBG-ttts | Twin-twin transfusion syndrome (TTTS)",
+  "OBG-uti-in-pregnancy | UTI in pregnancy",
+  "OBG-cord-prolapse | Umbilical cord prolapse",
+  "OBG-urinary-incontinence | Urinary incontinence",
+  "OBG-urinary-tract-injury | Urinary tract injury (VVF, ureter)",
+  "OBG-uterine-fibroids | Uterine fibroids (leiomyoma)",
+  "OBG-uterotonic-drugs | Uterotonic drugs",
+  "OBG-vte-in-pregnancy | VTE in pregnancy",
+  "OBG-vaginitis | Vaginitis (BV, VVC, trichomonas)",
+  "OBG-vasa-praevia | Vasa praevia",
+  "OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma)",
+  "OBG-bishop-score-and-cervical-ripening | Bishop score and cervical ripening",
+  "OBG-cervical-insufficiency-and-cerclage | Cervical insufficiency and cerclage",
+  "OBG-acute-uterine-inversion | Acute uterine inversion",
+  "OBG-chorioamnionitis | Chorioamnionitis (intraamniotic)",
+  "OBG-sheehan-syndrome | Sheehan syndrome",
+  "OBG-ovarian-torsion | Ovarian torsion",
+  "OBG-krukenberg-tumour | Krukenberg tumour",
+  "OBG-brenner-tumour-of-ovary | Brenner tumour of ovary",
+  "OBG-sertoli-leydig-cell-tumour | Sertoli-Leydig cell tumour",
+  "OBG-gestational-thrombocytopenia | Gestational thrombocytopenia",
+  "OBG-postmenopausal-osteoporosis | Postmenopausal osteoporosis",
+  "OBG-post-term-pregnancy | Post-term pregnancy",
+  "OBG-hyperprolactinaemia-and-amenorrhoea | Hyperprolactinaemia and amenorrhoea",
+  "OBG-premature-ovarian-insufficiency | Premature ovarian insufficiency",
+  "OBG-maternal-pelvic-anatomy-and-diameters | Maternal pelvic anatomy and diameters",
+  "OBG-fetal-skull-diameters-and-moulding | Fetal skull diameters and moulding",
+  "OBG-breech-presentation-and-ecv | Breech presentation and ECV",
+  "OBG-transverse-lie-and-oblique-lie | Transverse lie and oblique lie",
+  "OBG-face-and-brow-malpresentations | Face and brow malpresentations",
+  "OBG-occipitoposterior-position-in-labour | Occipitoposterior position in labour",
+  "OBG-obstructed-labour-and-bandl-ring | Obstructed labour and Bandl ring",
+  "OBG-episiotomy-and-perineal-tears | Episiotomy and perineal tears",
+  "OBG-caesarean-section-technique-and-risks | Caesarean section technique and risks",
+  "OBG-pph-surgical-and-tamponade-therapy | PPH surgical and tamponade therapy",
+  "OBG-retained-placenta-and-manual-removal | Retained placenta and manual removal",
+  "OBG-secondary-postpartum-haemorrhage | Secondary postpartum haemorrhage",
+  "OBG-intrauterine-fetal-demise | Intrauterine fetal demise (stillbirth)",
+  "OBG-recurrent-pregnancy-loss-and-aps | Recurrent pregnancy loss and APS",
+  "OBG-first-trimester-aneuploidy-screening | First-trimester aneuploidy screening",
+  "OBG-invasive-prenatal-testing | Invasive prenatal testing (CVS/amnio)",
+  "OBG-fetal-doppler-velocimetry-in-fgr | Fetal Doppler velocimetry in FGR",
+  "OBG-biophysical-profile-and-manning-score | Biophysical profile and Manning score",
+  "OBG-peripartum-cardiomyopathy | Peripartum cardiomyopathy",
+  "OBG-viral-hepatitis-b-and-c-in-pregnancy | Viral hepatitis B and C in pregnancy",
+  "OBG-gtn-figo-scoring-and-chemotherapy | GTN FIGO scoring and chemotherapy",
+  "OBG-endometrial-hyperplasia-and-ein | Endometrial hyperplasia and EIN",
+  "OBG-endometrial-carcinoma-2023-figo-staging | Endometrial carcinoma 2023 FIGO staging",
+  "OBG-cervical-intraepithelial-neoplasia | Cervical intraepithelial neoplasia (CIN)",
+  "OBG-cervical-cancer-figo-staging-and-care | Cervical cancer FIGO staging and care",
+  "OBG-vulvar-intraepithelial-neoplasia | Vulvar intraepithelial neoplasia (VIN)",
+  "OBG-vulvar-carcinoma-staging-and-groin-nodes | Vulvar carcinoma staging and groin nodes",
+  "OBG-vaginal-carcinoma-and-des-exposure | Vaginal carcinoma and DES exposure",
+  "OBG-uterine-sarcoma-and-leiomyosarcoma | Uterine sarcoma and leiomyosarcoma",
+  "OBG-mature-cystic-teratoma-and-struma-ovarii | Mature cystic teratoma and struma ovarii",
+  "OBG-ovarian-cancer-brca-and-parp-therapy | Ovarian cancer BRCA and PARP therapy",
+  "OBG-fibroids-figo-classification-and-uae | Fibroids FIGO classification and UAE",
+  "OBG-endometrioma-and-deep-endometriosis | Endometrioma and deep endometriosis",
+  "OBG-pelvic-organ-prolapse-pop-q-staging | Pelvic organ prolapse POP-Q staging",
+  "OBG-hirsutism-and-hyperandrogenism-workup | Hirsutism and hyperandrogenism workup",
+  "OBG-ovulation-induction-agents-and-protocols | Ovulation induction agents and protocols",
+  "OBG-male-infertility-and-semen-analysis | Male infertility and semen analysis",
+  "OBG-pcos-2023-rotterdam-and-metabolic-care | PCOS 2023 Rotterdam and metabolic care",
+  "OBG-medical-termination-of-pregnancy | Medical termination of pregnancy (MTP)",
+  "OBG-postpartum-contraception-and-who-mec | Postpartum contraception and WHO MEC",
+  "OBG-ectopic-pregnancy-methotrexate-criteria | Ectopic pregnancy methotrexate criteria",
+  "OBG-rh-alloimmunisation-mca-doppler-care | Rh alloimmunisation MCA Doppler care",
+  "OBG-shoulder-dystocia-manoeuvres-and-risks | Shoulder dystocia manoeuvres and risks",
+  "OBG-pprom-latency-antibiotics-and-timing | PPROM latency antibiotics and timing",
+  "OBG-gestational-diabetes-screening-and-care | Gestational diabetes screening and care",
+  "OBG-normal-labour-stages-and-partograph | Normal labour stages and partograph",
+  "OBG-cardinal-movements-of-vertex-labour | Cardinal movements of vertex labour",
+  "OBG-multiple-gestation-chorionicity-signs | Multiple gestation chorionicity signs",
+  "OBG-preterm-labour-tocolytics-and-mgso4 | Preterm labour tocolytics and MgSO4",
+  "OBG-short-cervix-and-vaginal-progesterone | Short cervix and vaginal progesterone",
+  "OBG-intrahepatic-cholestasis-of-pregnancy | Intrahepatic cholestasis of pregnancy",
+  "OBG-hellp-syndrome-diagnosis-and-care | HELLP syndrome diagnosis and care",
+  "OBG-eclampsia-mgso4-pritchard-and-zuspan | Eclampsia MgSO4 Pritchard and Zuspan",
+  "OBG-thyroid-disorders-in-pregnancy | Thyroid disorders in pregnancy",
+  "OBG-intrapartum-ctg-and-nichd-categories | Intrapartum CTG and NICHD categories",
+  "OBG-fetal-growth-restriction-types | Fetal growth restriction (FGR) types",
+  "OBG-teratogenic-drugs-in-pregnancy | Teratogenic drugs in pregnancy",
+  "OBG-lactational-mastitis-and-breast-abscess | Lactational mastitis and breast abscess",
+  "OBG-placental-abruption-grading-and-dic | Placental abruption grading and DIC",
+  "OBG-placenta-praevia-types-and-delivery | Placenta praevia types and delivery",
+  "OBG-preeclampsia-aspirin-and-sflt-1-plgf | Preeclampsia aspirin and sFlt-1/PlGF",
+  "OBG-who-2025-pph-e-motive-bundle-care | WHO 2025 PPH E-MOTIVE bundle care",
+  "OBG-hydatidiform-mole-complete-vs-partial | Hydatidiform mole complete vs partial",
+  "OBG-monochorionic-twins-taps-and-trap | Monochorionic twins TAPS and TRAP",
+  "OBG-pregnancy-cardiovascular-haemodynamics | Pregnancy cardiovascular haemodynamics",
+  "OBG-menstrual-cycle-hpo-axis-physiology | Menstrual cycle HPO axis physiology",
+  "OBG-palm-coein-abnormal-uterine-bleeding | PALM-COEIN abnormal uterine bleeding",
+  "OBG-acute-heavy-uterine-bleeding-therapy | Acute heavy uterine bleeding therapy",
+  "OBG-adenomyosis-imaging-and-medical-care | Adenomyosis imaging and medical care",
+  "OBG-turner-syndrome-and-swyer-dysgenesis | Turner syndrome and Swyer dysgenesis",
+  "OBG-premenstrual-dysphoric-disorder | Premenstrual dysphoric disorder (PMDD)",
+  "OBG-menopause-physiology-and-hrt-regimens | Menopause physiology and HRT regimens",
+  "OBG-genitourinary-syndrome-of-menopause | Genitourinary syndrome of menopause",
+  "OBG-bacterial-vaginosis-and-amsel-criteria | Bacterial vaginosis and Amsel criteria",
+  "OBG-trichomoniasis-diagnosis-and-partner | Trichomoniasis diagnosis and partner",
+  "OBG-vulvovaginal-candidiasis-and-recurrent | Vulvovaginal candidiasis and recurrent",
+  "OBG-lichen-sclerosus-and-vulvar-dermatoses | Lichen sclerosus and vulvar dermatoses",
+  "OBG-vesicovaginal-fistula-workup-and-repair | Vesicovaginal fistula workup and repair",
+  "OBG-combined-oral-contraceptives-who-mec | Combined oral contraceptives WHO MEC",
+  "OBG-missed-oral-pills-and-drug-interactions | Missed oral pills and drug interactions",
+  "OBG-emergency-contraception-regimens | Emergency contraception regimens",
+  "OBG-copper-and-levonorgestrel-iud-care | Copper and levonorgestrel IUD care",
+  "OBG-subdermal-implant-and-dmpa-injectables | Subdermal implant and DMPA injectables",
+  "OBG-ovarian-dysgerminoma-diagnosis-and-care | Ovarian dysgerminoma diagnosis and care",
+  "OBG-ovarian-yolk-sac-tumour-and-afp-care | Ovarian yolk sac tumour and AFP care",
+  "OBG-diagnostic-and-operative-hysteroscopy | Diagnostic and operative hysteroscopy",
+  "OBG-hysteroscopy-distension-media-toxicity | Hysteroscopy distension media toxicity",
+  "OBG-uterine-physiology-and-endometrial-cycle | Uterine physiology and endometrial cycle",
+  "OBG-mifepristone-pharmacology-and-cautions | Mifepristone pharmacology and cautions",
+  "OBG-female-infertility-tubal-and-ovarian | Female infertility tubal and ovarian",
+  "OBG-fetal-circulation-and-postnatal-shunts | Fetal circulation and postnatal shunts",
+  "OBG-fetal-haemoglobin-and-oxygen-transfer | Fetal haemoglobin and oxygen transfer",
+  "OBG-asthma-management-during-pregnancy | Asthma management during pregnancy",
+  "OBG-maternal-and-congenital-syphilis-care | Maternal and congenital syphilis care",
+  "OBG-congenital-syphilis-clinical-stigmata | Congenital syphilis clinical stigmata",
+  "OBG-parvovirus-b19-and-fetal-anaemia | Parvovirus B19 and fetal anaemia",
+  "OBG-zika-virus-and-antepartum-hsv-care | Zika virus and antepartum HSV care",
+  "OBG-non-immune-hydrops-fetalis-workup | Non-immune hydrops fetalis workup",
+  "OBG-gastroschisis-vs-omphalocele-prenatal | Gastroschisis vs omphalocele prenatal",
+  "OBG-blunt-trauma-in-pregnancy-management | Blunt trauma in pregnancy management",
+  "OBG-pregnancy-airway-and-trauma-physiology | Pregnancy airway and trauma physiology",
+  "OBG-non-obstetric-surgery-and-anaesthesia | Non-obstetric surgery and anaesthesia",
+  "OBG-perinatal-depression-screening-and-care | Perinatal depression screening and care",
+  "OBG-postpartum-psychosis-emergency-care | Postpartum psychosis emergency care",
+  "OBG-postpartum-thyroiditis-biphasic-course | Postpartum thyroiditis biphasic course",
+  "OBG-apgar-score-and-neonatal-resuscitation | Apgar score and neonatal resuscitation",
+  "OBG-fourth-trimester-postpartum-visit-care | Fourth trimester postpartum visit care",
+  "OBG-postpartum-diastasis-recti-and-pelvic | Postpartum diastasis recti and pelvic",
+  "OBG-antepartum-radiation-fetal-dose-limits | Antepartum radiation fetal dose limits",
+  "OBG-antiepileptic-and-folate-teratogenesis | Antiepileptic and folate teratogenesis",
+  "OBG-anticoagulants-and-lithium-in-pregnancy | Anticoagulants and lithium in pregnancy",
+  "OBG-antimicrobial-safety-during-pregnancy | Antimicrobial safety during pregnancy",
+  "OBG-fetal-ductus-arteriosus-and-pge1 | Fetal ductus arteriosus and PGE1",
+  "OBG-intrapartum-intermittent-auscultation | Intrapartum intermittent auscultation",
+  "OBG-uterine-tachysystole-and-management | Uterine tachysystole and management",
+  "OBG-precocious-puberty-central-vs-peripheral | Precocious puberty central vs peripheral",
+  "OBG-premature-thelarche-and-adrenarche | Premature thelarche and adrenarche",
+  "OBG-condylomata-acuminata-genital-warts | Condylomata acuminata genital warts",
+  "OBG-hpv-vaccination-9-valent-schedules | HPV vaccination 9-valent schedules",
+  "OBG-infectious-cervicitis-chlamydia-and-gc | Infectious cervicitis chlamydia and GC",
+  "OBG-mycoplasma-genitalium-and-sti-cervicitis | Mycoplasma genitalium and STI cervicitis",
+  "OBG-chronic-pelvic-pain-myofascial-and-cbt | Chronic pelvic pain myofascial and CBT",
+  "OBG-pelvic-floor-hypertonicity-dysfunction | Pelvic floor hypertonicity dysfunction",
+  "OBG-rectovaginal-fistula-low-vs-high-repair | Rectovaginal fistula low vs high repair",
+  "OBG-meigs-syndrome-and-pseudo-meigs-triad | Meigs syndrome and pseudo-Meigs triad",
+  "OBG-laparoscopic-hysterectomy-trocar-setup | Laparoscopic hysterectomy trocar setup",
+  "OBG-robotic-hysterectomy-and-energy-devices | Robotic hysterectomy and energy devices",
+  "OBG-vaginal-vs-abdominal-hysterectomy-choice | Vaginal vs abdominal hysterectomy choice",
+  "OBG-functional-ovarian-and-luteal-cysts | Functional ovarian and luteal cysts",
+  "OBG-adnexal-mass-management-in-pregnancy | Adnexal mass management in pregnancy",
+  "OBG-immature-ovarian-teratoma-and-grading | Immature ovarian teratoma and grading",
+  "OBG-ovarian-cancer-staging-and-cytoreduction | Ovarian cancer staging and cytoreduction",
+  "OBG-neoadjuvant-chemotherapy-ovarian-cancer | Neoadjuvant chemotherapy ovarian cancer",
+  "OBG-mucinous-ovarian-tumours-and-appendix | Mucinous ovarian tumours and appendix",
+  "OBG-vaginal-pessaries-for-pelvic-prolapse | Vaginal pessaries for pelvic prolapse",
+  "OBG-anterior-and-posterior-compartment-pop | Anterior and posterior compartment POP",
+  "OBG-hysteroscopic-septum-and-polyp-resection | Hysteroscopic septum and polyp resection",
+  "OBG-post-sterilisation-reversal-vs-ivf | Post-sterilisation reversal vs IVF",
+  "OBG-barrier-contraception-and-spermicides | Barrier contraception and spermicides",
+  "OBG-fertility-awareness-and-withdrawal | Fertility awareness and withdrawal",
+  "OBG-sickle-cell-disease-in-pregnancy | Sickle cell disease in pregnancy",
+  "OBG-sickle-cell-trait-and-thalassaemia | Sickle cell trait and thalassaemia",
+  "OBG-maternal-heart-disease-and-mwho-risk | Maternal heart disease and mWHO risk",
+  "OBG-mitral-stenosis-in-pregnancy-and-labour | Mitral stenosis in pregnancy and labour",
+  "OBG-tachyarrhythmias-and-scad-in-pregnancy | Tachyarrhythmias and SCAD in pregnancy",
+  "OBG-tuberculosis-in-pregnancy-and-neonate | Tuberculosis in pregnancy and neonate",
+  "OBG-malaria-in-pregnancy-and-artemisinin | Malaria in pregnancy and artemisinin",
+  "OBG-hepatitis-e-fulminant-failure-pregnancy | Hepatitis E fulminant failure pregnancy",
+  "OBG-obesity-in-pregnancy-and-gwg-targets | Obesity in pregnancy and GWG targets",
+  "OBG-substance-use-and-oud-in-pregnancy | Substance use and OUD in pregnancy",
+  "OBG-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS)",
+  "OBG-smoking-and-fetal-alcohol-spectrum | Smoking and fetal alcohol spectrum",
+  "OBG-maternal-vaccination-tdap-and-influenza | Maternal vaccination Tdap and influenza",
+  "OBG-dermatoses-of-pregnancy-puppp-and-aep | Dermatoses of pregnancy PUPPP and AEP",
+  "OBG-pemphigoid-gestationis-bullous-rash | Pemphigoid gestationis bullous rash",
+  "OBG-congenital-diaphragmatic-hernia-prenatal | Congenital diaphragmatic hernia prenatal",
+  "OBG-potter-sequence-and-renal-agenesis | Potter sequence and renal agenesis",
+  "OBG-fetal-ventriculomegaly-and-hydrocephalus | Fetal ventriculomegaly and hydrocephalus",
+  "OBG-single-umbilical-artery-prenatal-workup | Single umbilical artery prenatal workup",
+  "OBG-velamentous-cord-insertion-and-risks | Velamentous cord insertion and risks",
+  "OBG-pudendal-nerve-block-in-second-stage | Pudendal nerve block in second stage",
+  "OBG-twin-delivery-locked-twins-and-b-mode | Twin delivery locked twins and B mode",
+  "OBG-placental-physiology-and-transfer | Placental physiology and transfer",
+  "OBG-antepartum-bacterial-and-viral-sepsis | Antepartum bacterial and viral sepsis",
+  "OBG-age-related-fertility-decline-and-dor | Age-related fertility decline and DOR",
+  "OBG-congenital-adrenal-hyperplasia-21-oh | Congenital adrenal hyperplasia 21-OH",
+  "OBG-non-classic-cah-and-pregnancy-steroids | Non-classic CAH and pregnancy steroids",
+  "OBG-secondary-amenorrhoea-diagnostic-workup | Secondary amenorrhoea diagnostic workup",
+  "OBG-functional-hypothalamic-amenorrhoea | Functional hypothalamic amenorrhoea",
+  "OBG-ovarian-reserve-amh-and-afc-testing | Ovarian reserve AMH and AFC testing",
+  "OBG-unexplained-infertility-and-iui-vs-ivf | Unexplained infertility and IUI vs IVF",
+  "OBG-fertility-preservation-in-cancer-care | Fertility preservation in cancer care",
+  "OBG-imperforate-hymen-and-haematocolpos | Imperforate hymen and haematocolpos",
+  "OBG-labial-adhesions-in-prepubertal-girls | Labial adhesions in prepubertal girls",
+  "OBG-paediatric-vulvovaginitis-evaluation | Paediatric vulvovaginitis evaluation",
+  "OBG-sexual-assault-acute-gynaecologic-care | Sexual assault acute gynaecologic care",
+  "OBG-lower-genitourinary-trauma-and-fgm | Lower genitourinary trauma and FGM",
+  "OBG-vulvodynia-and-vestibulodynia-therapy | Vulvodynia and vestibulodynia therapy",
+  "OBG-interstitial-cystitis-bladder-pain-care | Interstitial cystitis bladder pain care",
+  "OBG-overactive-bladder-and-antimuscarinics | Overactive bladder and antimuscarinics",
+  "OBG-refractory-oab-botox-and-neuromodulation | Refractory OAB Botox and neuromodulation",
+  "OBG-urodynamic-testing-and-leak-point | Urodynamic testing and leak point",
+  "OBG-pelvic-congestion-syndrome-embolisation | Pelvic congestion syndrome embolisation",
+  "OBG-gestational-choriocarcinoma-metastases | Gestational choriocarcinoma metastases",
+  "OBG-placental-site-trophoblastic-tumour | Placental site trophoblastic tumour",
+  "OBG-borderline-ovarian-tumours-and-fertility | Borderline ovarian tumours and fertility",
+  "OBG-clear-cell-and-endometrioid-ovarian-ca | Clear cell and endometrioid ovarian ca",
+  "OBG-cervical-cancer-in-pregnancy-management | Cervical cancer in pregnancy management",
+  "OBG-radical-hysterectomy-wertheim-meigs | Radical hysterectomy Wertheim-Meigs",
+  "OBG-cervical-stenosis-and-haematometra | Cervical stenosis and haematometra"
+ ]
+}

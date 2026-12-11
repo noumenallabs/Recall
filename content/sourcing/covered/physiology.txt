@@ -1,124 +1,154 @@
-# Physiology: 123 concepts already in Recall (id | title | questions)
-PHY-accommodation-reflex | Accommodation reflex | 2
-PHY-acid-base-disorders | Acid-base disorders | 24
-PHY-catecholamines | Adrenal medulla catecholamines | 4
-PHY-aerospace | Aerospace physiology | 3
-PHY-ageing | Ageing physiology | 1
+# Physiology: 153 concepts already in Recall (id | title | questions)
+PHY-accommodation-reflex | Accommodation reflex | 12
+PHY-acid-base-disorders | Acid-base disorders | 34
+PHY-catecholamines | Adrenal medulla catecholamines | 14
+PHY-aerospace | Aerospace physiology | 8
+PHY-ageing | Ageing physiology | 6
 PHY-mucociliary-airway | Airway conditioning and clearance | 6
-PHY-alveolar-gas-equation | Alveolar gas equation | 5
-PHY-alveolar-ventilation | Alveolar ventilation and dead space | 10
-PHY-appetite-hormones | Appetite hormones (ghrelin, leptin) | 8
-PHY-arterial-compliance | Arterial compliance and pulse | 4
-PHY-auditory-pathway | Auditory pathway and middle ear | 27
-PHY-autonomic-nervous-system | Autonomic nervous system | 10
-PHY-basal-ganglia | Basal ganglia pathways | 7
-PHY-bile-fat-digestion | Bile salts and fat digestion | 15
-PHY-blood-groups-transfusion | Blood groups and alloimmunisation | 3
-PHY-blood-pressure-resistance | Blood pressure, flow and resistance | 12
-PHY-blood-brain-barrier-csf | Blood-brain barrier and CSF | 9
-PHY-body-fluid-compartments | Body fluid compartments | 15
-PHY-bone-cartilage-physiology | Bone and cartilage physiology | 7
-PHY-calcium-phosphate | Calcium and phosphate homeostasis | 26
-PHY-co2-transport | Carbon dioxide transport | 7
-PHY-cardiac-action-potential | Cardiac action potential | 3
-PHY-cardiac-conduction | Cardiac conduction and pacemaker | 3
-PHY-cardiac-cycle | Cardiac cycle and JVP | 6
-PHY-cardiac-output | Cardiac output and venous return | 7
-PHY-cardiovascular-reflexes | Cardiovascular reflexes | 8
+PHY-alveolar-gas-equation | Alveolar gas equation | 10
+PHY-alveolar-ventilation | Alveolar ventilation and dead space | 15
+PHY-appetite-hormones | Appetite hormones (ghrelin, leptin) | 18
+PHY-aqueous-humour-iop | Aqueous humour and IOP | 5
+PHY-arterial-compliance | Arterial compliance and pulse | 9
+PHY-auditory-pathway | Auditory pathway and middle ear | 37
+PHY-autonomic-nervous-system | Autonomic nervous system | 20
+PHY-renal-tubulopathies | Bartter, Gitelman and Liddle syndromes | 5
+PHY-basal-ganglia | Basal ganglia pathways | 22
+PHY-bile-fat-digestion | Bile salts and fat digestion | 25
+PHY-binocular-vision-stereopsis | Binocular vision and stereopsis | 5
+PHY-blood-groups-transfusion | Blood groups and alloimmunisation | 13
+PHY-blood-pressure-resistance | Blood pressure, flow and resistance | 22
+PHY-blood-brain-barrier-csf | Blood-brain barrier and CSF | 19
+PHY-body-fluid-compartments | Body fluid compartments | 20
+PHY-bone-cartilage-physiology | Bone and cartilage physiology | 12
+PHY-brainstem-syndromes | Brainstem alternating syndromes | 5
+PHY-calcium-phosphate | Calcium and phosphate homeostasis | 41
+PHY-co2-transport | Carbon dioxide transport | 12
+PHY-cardiac-action-potential | Cardiac action potential | 8
+PHY-cardiac-conduction | Cardiac conduction and pacemaker | 8
+PHY-cardiac-cycle | Cardiac cycle and JVP | 11
+PHY-cardiac-output | Cardiac output and venous return | 17
+PHY-cardiovascular-reflexes | Cardiovascular reflexes | 23
 PHY-cell-junctions | Cell junctions | 8
-PHY-cerebellum-motor-learning | Cerebellum and motor adaptation | 9
-PHY-synapse | Chemical synapse transmission | 15
-PHY-circadian-melatonin | Circadian rhythm and melatonin | 9
-PHY-coagulation-cascade | Coagulation and anticoagulation | 16
-PHY-cochlea | Cochlea: transduction and tonotopy | 19
-PHY-respiratory-control | Control of breathing | 25
-PHY-cortical-areas | Cortical areas and syndromes | 13
-PHY-cortisol-androgens | Cortisol and adrenal androgens | 22
-PHY-countercurrent | Countercurrent multiplier | 14
-PHY-diving-hyperbaric | Diving and hyperbaric physiology | 12
+PHY-central-neurotransmitters | Central neurotransmitter systems | 5
+PHY-cerebellum-motor-learning | Cerebellum and motor adaptation | 14
+PHY-synapse | Chemical synapse transmission | 20
+PHY-circadian-melatonin | Circadian rhythm and melatonin | 19
+PHY-coagulation-cascade | Coagulation and anticoagulation | 26
+PHY-cochlea | Cochlea: transduction and tonotopy | 34
+PHY-colonic-motility-defecation | Colonic motility and defecation | 5
+PHY-complement-acute-phase | Complement and acute phase proteins | 5
+PHY-respiratory-control | Control of breathing | 35
+PHY-cortical-areas | Cortical areas and syndromes | 28
+PHY-cortisol-androgens | Cortisol and adrenal androgens | 42
+PHY-countercurrent | Countercurrent multiplier | 19
+PHY-decerebrate-decorticate | Decerebrate and decorticate posture | 5
+PHY-distal-tubule-collecting-duct | Distal tubule and collecting duct | 5
+PHY-diving-hyperbaric | Diving and hyperbaric physiology | 17
 PHY-double-bohr-effect | Double Bohr effect (placenta) | 2
 PHY-eeg-evoked-potentials | EEG and event-related potentials | 7
-PHY-electromyography | Electromyography and muscle disease | 8
-PHY-energy-metabolism | Energy expenditure and metabolism | 5
-PHY-enteric-reflexes | Enteric nervous system reflexes | 13
+PHY-ecg-physiology | Electrocardiogram (ECG) | 5
+PHY-electromyography | Electromyography and muscle disease | 18
+PHY-energy-metabolism | Energy expenditure and metabolism | 15
+PHY-enteric-reflexes | Enteric nervous system reflexes | 18
+PHY-eosinophils-basophils-mast | Eosinophils, basophils and mast cells | 5
 PHY-erection-ejaculation | Erection and ejaculation | 6
-PHY-erythrocyte-physiology | Erythrocyte physiology and indices | 16
-PHY-exercise-physiology | Exercise physiology | 38
-PHY-feedback-control | Feedback and feedforward control | 4
-PHY-fetal-circulation | Fetal circulation shunts | 3
-PHY-fibrinolysis | Fibrinolysis and plasmin | 4
-PHY-frank-starling | Frank-Starling law and contractility | 4
-PHY-gas-diffusion | Gas diffusion and DLCO | 10
-PHY-gastric-acid | Gastric acid secretion | 17
-PHY-gastric-motility | Gastric motility and emptying | 5
-PHY-glomerular-filtration | Glomerular filtration (GFR) | 14
-PHY-glucagon | Glucagon and counter-regulation | 6
+PHY-erythrocyte-physiology | Erythrocyte physiology and indices | 26
+PHY-exercise-physiology | Exercise physiology | 58
+PHY-extraocular-muscles | Extraocular muscle actions | 5
+PHY-feedback-control | Feedback and feedforward control | 9
+PHY-fetal-circulation | Fetal circulation shunts | 13
+PHY-fibrinolysis | Fibrinolysis and plasmin | 9
+PHY-frank-starling | Frank-Starling law and contractility | 14
+PHY-gas-diffusion | Gas diffusion and DLCO | 15
+PHY-gastric-acid | Gastric acid secretion | 27
+PHY-gastric-motility | Gastric motility and emptying | 10
+PHY-glomerular-filtration | Glomerular filtration (GFR) | 24
+PHY-glucagon | Glucagon and counter-regulation | 11
 PHY-glycoprotein-hormones | Glycoprotein hormones and inhibin | 8
-PHY-growth-hormone | Growth hormone | 14
-PHY-haematopoiesis | Haematopoiesis and blood cells | 29
-PHY-heart-sounds | Heart sounds: S2 and S4 | 4
-PHY-high-altitude | High altitude physiology | 5
-PHY-hippocampus-ltp | Hippocampus, LTP and memory | 14
+PHY-growth-hormone | Growth hormone | 19
+PHY-haem-catabolism-bilirubin | Haem catabolism and bilirubin | 5
+PHY-haematopoiesis | Haematopoiesis and blood cells | 39
+PHY-heart-sounds | Heart sounds: S2 and S4 | 9
+PHY-hepatic-ammonia | Hepatic ammonia and encephalopathy | 5
+PHY-brain-herniation | Herniation syndromes and brain death | 5
+PHY-high-altitude | High altitude physiology | 20
+PHY-hippocampus-ltp | Hippocampus, LTP and memory | 19
 PHY-hypocalcaemia | Hypocalcaemia and tetany | 2
-PHY-hypothalamus-pituitary | Hypothalamic nuclei and pituitary | 11
+PHY-hypothalamus-pituitary | Hypothalamic nuclei and pituitary | 16
 PHY-hypoxia-cyanosis | Hypoxia and cyanosis | 4
-PHY-insulin-secretion | Insulin secretion | 19
+PHY-insulin-secretion | Insulin secretion | 24
 PHY-insulin-signalling | Insulin signalling and glucose uptake | 5
-PHY-intestinal-absorption | Intestinal absorption | 26
-PHY-signalling | Intracellular signalling pathways | 10
-PHY-lactation-physiology | Lactation and milk secretion | 4
+PHY-intestinal-absorption | Intestinal absorption | 36
+PHY-signalling | Intracellular signalling pathways | 15
+PHY-haemolysis-mechanisms | Intravascular vs extravascular lysis | 5
+PHY-iron-metabolism-hepcidin | Iron absorption and hepcidin | 5
+PHY-lactation-physiology | Lactation and milk secretion | 9
 PHY-laplace-law | Laplace law (wall stress) | 2
-PHY-liver-blood-flow | Liver acinus and hepatic flow | 5
+PHY-limbic-system-papez | Limbic system and Papez circuit | 5
+PHY-liver-blood-flow | Liver acinus and hepatic flow | 10
 PHY-local-flow-control | Local blood flow control | 9
-PHY-lung-volumes-compliance | Lung volumes and compliance | 38
+PHY-lung-volumes-compliance | Lung volumes and compliance | 43
+PHY-lymphocyte-immunity | Lymphocyte immunity and tolerance | 5
 PHY-male-hpg-axis | Male reproductive hormones | 8
 PHY-membrane-trafficking | Membrane fluidity and trafficking | 8
-PHY-membrane-transport | Membrane transport | 8
-PHY-menstrual-cycle | Menstrual cycle | 18
-PHY-micturition | Micturition and urinary outflow | 17
+PHY-membrane-transport | Membrane transport | 13
+PHY-menstrual-cycle | Menstrual cycle | 23
+PHY-micturition | Micturition and urinary outflow | 22
 PHY-motor-units | Motor units and fibre types | 16
-PHY-spindle-gto | Muscle spindle and Golgi tendon organ | 12
-PHY-nerve-action-potential | Nerve action potential | 14
-PHY-nerve-conduction | Nerve conduction and fibre types | 15
-PHY-neuromuscular-junction | Neuromuscular junction | 10
-PHY-oogenesis-fertilisation | Oogenesis and fertilisation | 7
-PHY-ovarian-steroids | Ovarian steroid synthesis | 9
-PHY-oxygen-content | Oxygen content and Hb derivatives | 12
-PHY-oxygen-hb-dissociation | Oxygen–haemoglobin dissociation curve | 11
-PHY-pain | Pain modulation | 14
-PHY-pancreatic-duodenal | Pancreatic and duodenal secretion | 13
+PHY-spindle-gto | Muscle spindle and Golgi tendon organ | 22
+PHY-nerve-action-potential | Nerve action potential | 19
+PHY-nerve-conduction | Nerve conduction and fibre types | 25
+PHY-neuromuscular-junction | Neuromuscular junction | 20
+PHY-neutrophil-function | Neutrophil chemotaxis and burst | 5
+PHY-oogenesis-fertilisation | Oogenesis and fertilisation | 12
+PHY-ovarian-steroids | Ovarian steroid synthesis | 14
+PHY-oxygen-content | Oxygen content and Hb derivatives | 17
+PHY-oxygen-hb-dissociation | Oxygen–haemoglobin dissociation curve | 16
+PHY-pain | Pain modulation | 24
+PHY-pancreatic-duodenal | Pancreatic and duodenal secretion | 18
+PHY-placental-endocrinology | Placental endocrinology | 5
 PHY-placental-transport | Placental transport physiology | 8
-PHY-platelets-haemostasis | Platelet function and haemostasis | 11
-PHY-potassium-homeostasis | Potassium homeostasis | 13
-PHY-pregnancy-parturition | Pregnancy and parturition physiology | 13
-PHY-proximal-tubule | Proximal tubule transport | 18
-PHY-pulmonary-circulation | Pulmonary circulation | 6
+PHY-platelets-haemostasis | Platelet function and haemostasis | 16
+PHY-potassium-homeostasis | Potassium homeostasis | 23
+PHY-pregnancy-parturition | Pregnancy and parturition physiology | 18
+PHY-prerenal-vs-atn | Prerenal vs intrinsic ATN indices | 5
+PHY-proximal-tubule | Proximal tubule transport | 23
+PHY-puberty-sexual-differentiation | Puberty and sexual differentiation | 5
+PHY-pulmonary-circulation | Pulmonary circulation | 16
 PHY-pulmonary-surfactant | Pulmonary surfactant | 11
-PHY-regional-circulation | Regional circulation | 11
-PHY-renal-acid-base | Renal acid-base handling | 19
-PHY-renal-autoregulation | Renal autoregulation and TGF | 9
-PHY-renal-clearance | Renal clearance | 15
+PHY-regional-circulation | Regional circulation | 21
+PHY-renal-acid-base | Renal acid-base handling | 29
+PHY-renal-autoregulation | Renal autoregulation and TGF | 14
+PHY-renal-clearance | Renal clearance | 25
 PHY-renal-scintigraphy | Renal scintigraphy (MAG3/DTPA) | 2
-PHY-raas | Renin–angiotensin–aldosterone system | 16
-PHY-membrane-potential | Resting membrane potential | 15
-PHY-retinal-phototransduction | Retinal phototransduction | 9
-PHY-shock-tamponade | Shock and cardiac tamponade | 2
-PHY-skeletal-muscle-contraction | Skeletal muscle contraction | 41
+PHY-raas | Renin–angiotensin–aldosterone system | 21
+PHY-membrane-potential | Resting membrane potential | 20
+PHY-reticular-activating-system | Reticular activating system | 5
+PHY-retinal-phototransduction | Retinal phototransduction | 19
+PHY-sarcomere-length-tension | Sarcomere and length-tension | 5
+PHY-sensory-receptors | Sensory receptors and transduction | 5
+PHY-shock-tamponade | Shock and cardiac tamponade | 17
+PHY-skeletal-muscle-contraction | Skeletal muscle contraction | 46
 PHY-skin-barrier-pigment | Skin barrier and melanogenesis | 7
-PHY-sleep | Sleep physiology | 23
-PHY-small-bowel-motility | Small bowel motility (MMC) | 12
-PHY-smooth-muscle | Smooth muscle contraction | 9
-PHY-somatosensory | Somatosensory pathways | 16
-PHY-spermatogenesis | Spermatogenesis and sperm function | 12
-PHY-spinal-reflexes | Spinal reflexes | 11
-PHY-spirometry | Spirometry and airway mechanics | 17
-PHY-starling-forces | Starling forces | 13
-PHY-swallowing-saliva | Swallowing, saliva and achalasia | 21
-PHY-taste-smell | Taste and smell | 22
-PHY-thermoregulation | Thermoregulation | 27
-PHY-thick-ascending-limb | Thick ascending limb (NKCC2) | 11
-PHY-thyroid-hormones | Thyroid hormones | 15
-PHY-tonicity-osmolality | Tonicity and osmolality | 13
-PHY-vq-mismatch-shunt | V/Q mismatch and shunt | 13
-PHY-vasopressin | Vasopressin (ADH) | 16
-PHY-vestibular | Vestibular system | 16
+PHY-sleep | Sleep physiology | 28
+PHY-small-bowel-motility | Small bowel motility (MMC) | 17
+PHY-smooth-muscle | Smooth muscle contraction | 14
+PHY-somatosensory | Somatosensory pathways | 26
+PHY-spermatogenesis | Spermatogenesis and sperm function | 17
+PHY-spinal-cord-syndromes | Spinal cord tracts and syndromes | 5
+PHY-spinal-reflexes | Spinal reflexes | 16
+PHY-spirometry | Spirometry and airway mechanics | 27
+PHY-splenic-filtration | Splenic filtration and sequestration | 5
+PHY-starling-forces | Starling forces | 28
+PHY-swallowing-saliva | Swallowing, saliva and achalasia | 26
+PHY-taste-smell | Taste and smell | 32
+PHY-tear-film-corneal-reflex | Tear film and corneal reflex | 5
+PHY-thermoregulation | Thermoregulation | 47
+PHY-thick-ascending-limb | Thick ascending limb (NKCC2) | 16
+PHY-thyroid-hormones | Thyroid hormones | 20
+PHY-tonicity-osmolality | Tonicity and osmolality | 18
+PHY-vq-mismatch-shunt | V/Q mismatch and shunt | 18
+PHY-vasopressin | Vasopressin (ADH) | 31
+PHY-vestibular | Vestibular system | 31
+PHY-visual-pathway | Visual pathway and field defects | 5

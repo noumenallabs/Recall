@@ -1,0 +1,781 @@
+{
+"subject": "Microbiology",
+"code": "MIC",
+"proposed": [
+{
+"concept": "Histoplasmosis (H. capsulatum)",
+"count": 5,
+"aliases": [
+"histoplasma",
+"histoplasmosis",
+"darling disease"
+],
+"sampleTopics": [
+"Histoplasmosis (H. capsulatum)",
+"Histoplasmosis (H. capsulatum)",
+"Histoplasmosis (H. capsulatum)"
+]
+},
+{
+"concept": "Mucormycosis (Mucorales)",
+"count": 5,
+"aliases": [
+"mucormycosis",
+"zygomycosis",
+"rhizopus",
+"mucor"
+],
+"sampleTopics": [
+"Mucormycosis (Mucorales)",
+"Mucormycosis (Mucorales)",
+"Mucormycosis (Mucorales)"
+]
+},
+{
+"concept": "Sporotrichosis (S. schenckii)",
+"count": 5,
+"aliases": [
+"sporotrichosis",
+"sporothrix",
+"rose gardener disease"
+],
+"sampleTopics": [
+"Sporotrichosis (S. schenckii)",
+"Sporotrichosis (S. schenckii)",
+"Sporotrichosis (S. schenckii)"
+]
+},
+{
+"concept": "Leishmaniasis (Kala-azar)",
+"count": 5,
+"aliases": [
+"leishmaniasis",
+"kala-azar",
+"leishmania donovani"
+],
+"sampleTopics": [
+"Leishmaniasis (Kala-azar)",
+"Leishmaniasis (Kala-azar)",
+"Leishmaniasis (Kala-azar)"
+]
+},
+{
+"concept": "Echinococcosis (Hydatid cyst)",
+"count": 5,
+"aliases": [
+"echinococcus",
+"hydatid cyst",
+"echinococcosis"
+],
+"sampleTopics": [
+"Echinococcosis (Hydatid cyst)",
+"Echinococcosis (Hydatid cyst)",
+"Echinococcosis (Hydatid cyst)"
+]
+},
+{
+"concept": "Lymphatic filariasis (W. bancrofti)",
+"count": 5,
+"aliases": [
+"filariasis",
+"wuchereria bancrofti",
+"elephantiasis"
+],
+"sampleTopics": [
+"Lymphatic filariasis (W. bancrofti)",
+"Lymphatic filariasis (W. bancrofti)",
+"Lymphatic filariasis (W. bancrofti)"
+]
+},
+{
+"concept": "Scrub typhus (O. tsutsugamushi)",
+"count": 5,
+"aliases": [
+"scrub typhus",
+"orientia tsutsugamushi",
+"chigger typhus"
+],
+"sampleTopics": [
+"Scrub typhus (O. tsutsugamushi)",
+"Scrub typhus (O. tsutsugamushi)",
+"Scrub typhus (O. tsutsugamushi)"
+]
+},
+{
+"concept": "Leptospirosis (Weil disease)",
+"count": 5,
+"aliases": [
+"leptospirosis",
+"leptospira",
+"weil disease"
+],
+"sampleTopics": [
+"Leptospirosis (Weil disease)",
+"Leptospirosis (Weil disease)",
+"Leptospirosis (Weil disease)"
+]
+},
+{
+"concept": "Listeria monocytogenes",
+"count": 5,
+"aliases": [
+"listeria",
+"listeriosis",
+"tumbling motility"
+],
+"sampleTopics": [
+"Listeria monocytogenes",
+"Listeria monocytogenes",
+"Listeria monocytogenes"
+]
+},
+{
+"concept": "Helicobacter pylori",
+"count": 5,
+"aliases": [
+"h pylori",
+"helicobacter",
+"urease breath test"
+],
+"sampleTopics": [
+"Helicobacter pylori",
+"Helicobacter pylori",
+"Helicobacter pylori"
+]
+},
+{
+"concept": "Herpes simplex virus (HSV)",
+"count": 5,
+"aliases": [
+"hsv",
+"herpes simplex",
+"tzanck smear",
+"cowdry a"
+],
+"sampleTopics": [
+"Herpes simplex virus (HSV)",
+"Herpes simplex virus (HSV)",
+"Herpes simplex virus (HSV)"
+]
+},
+{
+"concept": "Varicella-zoster virus (VZV)",
+"count": 5,
+"aliases": [
+"vzv",
+"chickenpox",
+"herpes zoster",
+"shingles"
+],
+"sampleTopics": [
+"Varicella-zoster virus (VZV)",
+"Varicella-zoster virus (VZV)",
+"Varicella-zoster virus (VZV)"
+]
+},
+{
+"concept": "Poliovirus (Poliomyelitis)",
+"count": 5,
+"aliases": [
+"polio",
+"poliovirus",
+"poliomyelitis",
+"sabin salk"
+],
+"sampleTopics": [
+"Poliovirus (Poliomyelitis)",
+"Poliovirus (Poliomyelitis)",
+"Poliovirus (Poliomyelitis)"
+]
+},
+{
+"concept": "Respiratory syncytial virus (RSV)",
+"count": 5,
+"aliases": [
+"rsv",
+"bronchiolitis",
+"palivizumab",
+"syncytia"
+],
+"sampleTopics": [
+"Respiratory syncytial virus (RSV)",
+"Respiratory syncytial virus (RSV)",
+"Respiratory syncytial virus (RSV)"
+]
+},
+{
+"concept": "Clostridium tetani (Tetanus)",
+"count": 5,
+"aliases": [
+"tetanus",
+"clostridium tetani",
+"tetanospasmin"
+],
+"sampleTopics": [
+"Clostridium tetani (Tetanus)",
+"Clostridium tetani (Tetanus)",
+"Clostridium tetani (Tetanus)"
+]
+},
+{
+"concept": "Chancroid (Haemophilus ducreyi)",
+"count": 5,
+"aliases": [
+"chancroid",
+"haemophilus ducreyi",
+"school of fish"
+],
+"sampleTopics": [
+"Chancroid (Haemophilus ducreyi)",
+"Chancroid (Haemophilus ducreyi)",
+"Chancroid (Haemophilus ducreyi)"
+]
+},
+{
+"concept": "Lyme disease (B. burgdorferi)",
+"count": 5,
+"aliases": [
+"lyme disease",
+"borrelia burgdorferi",
+"erythema migrans"
+],
+"sampleTopics": [
+"Lyme disease (B. burgdorferi)",
+"Lyme disease (B. burgdorferi)",
+"Lyme disease (B. burgdorferi)"
+]
+},
+{
+"concept": "Cryptosporidium parvum",
+"count": 5,
+"aliases": [
+"cryptosporidium",
+"cryptosporidiosis",
+"modified acid fast"
+],
+"sampleTopics": [
+"Cryptosporidium parvum",
+"Cryptosporidium parvum",
+"Cryptosporidium parvum"
+]
+},
+{
+"concept": "Trypanosoma cruzi (Chagas)",
+"count": 5,
+"aliases": [
+"chagas disease",
+"trypanosoma cruzi",
+"romana sign"
+],
+"sampleTopics": [
+"Trypanosoma cruzi (Chagas)",
+"Trypanosoma cruzi (Chagas)",
+"Trypanosoma cruzi (Chagas)"
+]
+},
+{
+"concept": "Japanese encephalitis virus (JEV)",
+"count": 5,
+"aliases": [
+"japanese encephalitis",
+"jev",
+"culex"
+],
+"sampleTopics": [
+"Japanese encephalitis virus (JEV)",
+"Japanese encephalitis virus (JEV)",
+"Japanese encephalitis virus (JEV)"
+]
+},
+{
+"concept": "Pityriasis versicolor (Malassezia)",
+"count": 5,
+"aliases": [
+"pityriasis versicolor",
+"tinea versicolor",
+"malassezia furfur"
+],
+"sampleTopics": [
+"Pityriasis versicolor (Malassezia)",
+"Pityriasis versicolor (Malassezia)",
+"Pityriasis versicolor (Malassezia)"
+]
+},
+{
+"concept": "Babesia microti (Babesiosis)",
+"count": 5,
+"aliases": [
+"babesia microti",
+"babesiosis",
+"maltese cross"
+],
+"sampleTopics": [
+"Babesia microti (Babesiosis)",
+"Babesia microti (Babesiosis)",
+"Babesia microti (Babesiosis)"
+]
+},
+{
+"concept": "Paragonimus westermani (Lung fluke)",
+"count": 5,
+"aliases": [
+"paragonimus westermani",
+"lung fluke",
+"paragonimiasis"
+],
+"sampleTopics": [
+"Paragonimus westermani (Lung fluke)",
+"Paragonimus westermani (Lung fluke)",
+"Paragonimus westermani (Lung fluke)"
+]
+},
+{
+"concept": "Hymenolepis nana (Dwarf tapeworm)",
+"count": 5,
+"aliases": [
+"hymenolepis nana",
+"dwarf tapeworm",
+"hymenolepiasis"
+],
+"sampleTopics": [
+"Hymenolepis nana (Dwarf tapeworm)",
+"Hymenolepis nana (Dwarf tapeworm)",
+"Hymenolepis nana (Dwarf tapeworm)"
+]
+},
+{
+"concept": "Gardnerella vaginalis (BV)",
+"count": 5,
+"aliases": [
+"bacterial vaginosis",
+"clue cells",
+"amsel criteria",
+"nugent score"
+],
+"sampleTopics": [
+"Gardnerella vaginalis (BV)",
+"Gardnerella vaginalis (BV)",
+"Gardnerella vaginalis (BV)"
+]
+},
+{
+"concept": "Donovanosis (K. granulomatis)",
+"count": 5,
+"aliases": [
+"granuloma inguinale",
+"klebsiella granulomatis",
+"donovan bodies",
+"pseudobubo"
+],
+"sampleTopics": [
+"Donovanosis (K. granulomatis)",
+"Donovanosis (K. granulomatis)",
+"Donovanosis (K. granulomatis)"
+]
+},
+{
+"concept": "Yersinia enterocolitica",
+"count": 5,
+"aliases": [
+"yersiniosis",
+"pseudoappendicitis",
+"cold enrichment",
+"cin agar"
+],
+"sampleTopics": [
+"Yersinia enterocolitica",
+"Yersinia enterocolitica",
+"Yersinia enterocolitica"
+]
+},
+{
+"concept": "Streptococcus gallolyticus",
+"count": 5,
+"aliases": [
+"streptococcus bovis",
+"colon cancer endocarditis",
+"group d streptococcus"
+],
+"sampleTopics": [
+"Streptococcus gallolyticus",
+"Streptococcus gallolyticus",
+"Streptococcus gallolyticus"
+]
+},
+{
+"concept": "Yellow fever virus",
+"count": 5,
+"aliases": [
+"17d vaccine",
+"councilman bodies",
+"aedes aegypti",
+"faget sign"
+],
+"sampleTopics": [
+"Yellow fever virus",
+"Yellow fever virus",
+"Yellow fever virus"
+]
+},
+{
+"concept": "Zika virus",
+"count": 5,
+"aliases": [
+"congenital zika syndrome",
+"microcephaly",
+"aedes aegypti",
+"sexual transmission"
+],
+"sampleTopics": [
+"Zika virus",
+"Zika virus",
+"Zika virus"
+]
+},
+{
+"concept": "African trypanosomiasis",
+"count": 5,
+"aliases": [
+"sleeping sickness",
+"tsetse fly",
+"trypanosoma brucei",
+"winterbottom sign"
+],
+"sampleTopics": [
+"African trypanosomiasis",
+"African trypanosomiasis",
+"African trypanosomiasis"
+]
+},
+{
+"concept": "Onchocerca volvulus",
+"count": 5,
+"aliases": [
+"river blindness",
+"simulium blackfly",
+"skin snip",
+"ivermectin"
+],
+"sampleTopics": [
+"Onchocerca volvulus",
+"Onchocerca volvulus",
+"Onchocerca volvulus"
+]
+},
+{
+"concept": "Loa loa (African eye worm)",
+"count": 5,
+"aliases": [
+"loiasis",
+"calabar swelling",
+"chrysops deerfly",
+"diurnal periodicity"
+],
+"sampleTopics": [
+"Loa loa (African eye worm)",
+"Loa loa (African eye worm)",
+"Loa loa (African eye worm)"
+]
+},
+{
+"concept": "Cyclospora and Cystoisospora",
+"count": 5,
+"aliases": [
+"cyclospora cayetanensis",
+"cystoisospora belli",
+"acid fast oocyst",
+"tmp smx"
+],
+"sampleTopics": [
+"Cyclospora and Cystoisospora",
+"Cyclospora and Cystoisospora",
+"Cyclospora and Cystoisospora"
+]
+},
+{
+"concept": "Bacterial conjugation & plasmids",
+"count": 5,
+"aliases": [
+"f plasmid",
+"hfr strain",
+"r plasmid",
+"sex pilus"
+],
+"sampleTopics": [
+"Bacterial conjugation & plasmids",
+"Bacterial conjugation & plasmids",
+"Bacterial conjugation & plasmids"
+]
+},
+{
+"concept": "Bacteriophages & transduction",
+"count": 5,
+"aliases": [
+"lysogenic conversion",
+"generalised transduction",
+"specialised transduction",
+"oabcde toxins"
+],
+"sampleTopics": [
+"Bacteriophages & transduction",
+"Bacteriophages & transduction",
+"Bacteriophages & transduction"
+]
+},
+{
+"concept": "Wiskott-Aldrich syndrome",
+"count": 5,
+"aliases": [
+"was gene",
+"microthrombocytopenia",
+"eczema",
+"x linked immunodeficiency"
+],
+"sampleTopics": [
+"Wiskott-Aldrich syndrome",
+"Wiskott-Aldrich syndrome",
+"Wiskott-Aldrich syndrome"
+]
+},
+{
+"concept": "DiGeorge syndrome (22q11.2)",
+"count": 5,
+"aliases": [
+"22q11.2 deletion",
+"thymic aplasia",
+"catch 22",
+"3rd 4th pharyngeal pouch"
+],
+"sampleTopics": [
+"DiGeorge syndrome (22q11.2)",
+"DiGeorge syndrome (22q11.2)",
+"DiGeorge syndrome (22q11.2)"
+]
+}
+],
+"existing": [
+"MIC-acinetobacter | Acinetobacter baumannii",
+"MIC-actinomyces-nocardia | Actinomyces and Nocardia",
+"MIC-adenovirus | Adenovirus",
+"MIC-aeromonas | Aeromonas hydrophila",
+"MIC-alcohol-antisepsis | Alcohol antisepsis",
+"MIC-anaerobic-culture | Anaerobic culture",
+"MIC-angiostrongylus | Angiostrongylus cantonensis",
+"MIC-ast | Antibiotic susceptibility testing (AST)",
+"MIC-antibody-deficiency | Antibody (B-cell) deficiencies",
+"MIC-arcanobacterium | Arcanobacterium haemolyticum",
+"MIC-ascaris | Ascaris lumbricoides",
+"MIC-aspergillus | Aspergillus (aspergillosis)",
+"MIC-autoimmunity-and-transplant-immunology | Autoimmunity and transplant immunology",
+"MIC-b-cell-immunology-and-humoral-immunity | B-cell immunology and humoral immunity",
+"MIC-bk-polyomavirus | BK polyomavirus",
+"MIC-bartonella | Bacillary angiomatosis",
+"MIC-anthrax | Bacillus anthracis (anthrax)",
+"MIC-bacillus-cereus | Bacillus cereus",
+"MIC-flagella | Bacterial flagella",
+"MIC-growth-curve | Bacterial growth curve",
+"MIC-bacteroides-fragilis | Bacteroides fragilis",
+"MIC-biosafety | Biosafety levels (BSL)",
+"MIC-blastomycosis | Blastomycosis",
+"MIC-blood-culture-contamination | Blood culture contamination",
+"MIC-bordetella | Bordetella pertussis",
+"MIC-botulism | Botulism",
+"MIC-brucella | Brucella (brucellosis)",
+"MIC-burkholderia-cepacia | Burkholderia cepacia complex",
+"MIC-cbnaat | CBNAAT (GeneXpert MTB/RIF)",
+"MIC-campylobacter | Campylobacter jejuni",
+"MIC-candida | Candida species",
+"MIC-capnocytophaga | Capnocytophaga canimorsus",
+"MIC-cre | Carbapenem-resistant Enterobacterales",
+"MIC-central-t-tolerance | Central T-cell tolerance",
+"MIC-chediak-higashi | Chediak-Higashi syndrome",
+"MIC-chikungunya | Chikungunya",
+"MIC-chlamydia | Chlamydia trachomatis",
+"MIC-cholera | Cholera (Vibrio cholerae)",
+"MIC-chromoblastomycosis | Chromoblastomycosis",
+"MIC-cgd | Chronic granulomatous disease",
+"MIC-cmc | Chronic mucocutaneous candidiasis",
+"MIC-citrobacter | Citrobacter koseri",
+"MIC-clinical-serology-and-immunoassays | Clinical serology and immunoassays",
+"MIC-clonorchis | Clonorchis sinensis",
+"MIC-cdifficile | Clostridioides difficile",
+"MIC-clostridium-perfringens | Clostridium perfringens",
+"MIC-coagulase-negative-staph | Coagulase-negative staphylococci",
+"MIC-coccidioidomycosis | Coccidioidomycosis",
+"MIC-complement-activation | Complement activation pathways",
+"MIC-complement-deficiency | Complement deficiencies",
+"MIC-complement-system-and-disorders | Complement system and disorders",
+"MIC-coombs | Coombs test",
+"MIC-diphtheria | Corynebacterium diphtheriae",
+"MIC-cchf | Crimean-Congo haemorrhagic fever",
+"MIC-cronobacter | Cronobacter sakazakii",
+"MIC-cryptococcus | Cryptococcus neoformans",
+"MIC-cutibacterium | Cutibacterium acnes (C. acnes)",
+"MIC-cytokines-autoinflammation-and-pid | Cytokines, autoinflammation and PID",
+"MIC-cmv | Cytomegalovirus (CMV)",
+"MIC-dna-virus-classes | DNA virus structure and classes",
+"MIC-dengue | Dengue",
+"MIC-dermatophytosis | Dermatophytosis (tinea)",
+"MIC-dimorphic | Dimorphic fungi",
+"MIC-diphyllobothrium | Diphyllobothrium latum",
+"MIC-disinfectant-testing | Disinfectant efficacy testing",
+"MIC-dracunculus | Dracunculus medinensis",
+"MIC-dry-heat | Dry heat sterilisation (hot air oven)",
+"MIC-elisa | ELISA (sandwich assay)",
+"MIC-esbl-ampc | ESBL and AmpC beta-lactamases",
+"MIC-eskape | ESKAPE pathogens",
+"MIC-ebola | Ebola virus",
+"MIC-ehrlichiosis | Ehrlichiosis (E. chaffeensis)",
+"MIC-endospore | Endospore",
+"MIC-endotoxin | Endotoxin (LPS)",
+"MIC-entamoeba | Entamoeba histolytica (amoebiasis)",
+"MIC-enterobius | Enterobius vermicularis",
+"MIC-enterococcus-vre | Enterococci and vancomycin resistance",
+"MIC-epidemic-typhus | Epidemic typhus (R. prowazekii)",
+"MIC-ebv | Epstein-Barr virus (EBV)",
+"MIC-erysipeloid | Erysipeloid (E. rhusiopathiae)",
+"MIC-escherichia-coli | Escherichia coli (IMViC)",
+"MIC-escherichia-pathotypes | Escherichia coli pathotypes",
+"MIC-eto | Ethylene oxide sterilisation",
+"MIC-fasciola | Fasciola hepatica",
+"MIC-free-living-amoebae | Free-living amoebae",
+"MIC-fungal-lab | Fungal laboratory diagnosis",
+"MIC-fusarium | Fusarium",
+"MIC-general-microbiology-and-diagnostics | General microbiology and diagnostics",
+"MIC-genital-mycoplasmas | Genital mycoplasmas",
+"MIC-giardia | Giardia duodenalis",
+"MIC-gram-stain | Gram stain",
+"MIC-gram-negative-bacteriology | Gram-negative bacteriology",
+"MIC-gram-positive-bacteriology | Gram-positive bacteriology",
+"MIC-hacek | HACEK organisms",
+"MIC-hiv-infection | HIV infection",
+"MIC-htlv1 | HTLV-1 infection",
+"MIC-haemophilus | Haemophilus influenzae",
+"MIC-hantavirus | Hantavirus",
+"MIC-hepatitis-a | Hepatitis A virus (HAV)",
+"MIC-hepatitis-b | Hepatitis B virus (HBV)",
+"MIC-hepatitis-c | Hepatitis C virus (HCV)",
+"MIC-hepatitis-d | Hepatitis D virus (HDV)",
+"MIC-hepatitis-e | Hepatitis E virus (HEV)",
+"MIC-herpes-b | Herpes B virus (macaque)",
+"MIC-hookworm | Hookworm infection",
+"MIC-hhv6 | Human herpesvirus 6 (HHV-6)",
+"MIC-hpv | Human papillomavirus (HPV)",
+"MIC-h2o2-plasma | Hydrogen peroxide gas plasma",
+"MIC-hyper-ige | Hyper-IgE (Job) syndrome",
+"MIC-transplant-rejection | Hyperacute transplant rejection",
+"MIC-hypersensitivity-and-allergic-immunology | Hypersensitivity and allergic immunology",
+"MIC-hypochlorite | Hypochlorite disinfection",
+"MIC-immunoglobulin-isotypes | Immunoglobulin isotypes",
+"MIC-influenza | Influenza virus",
+"MIC-innate-immunity-and-nk-cells | Innate immunity and NK cells",
+"MIC-katg | Isoniazid resistance (katG)",
+"MIC-jc-polyomavirus | JC polyomavirus (PML)",
+"MIC-kaposi-hhv8 | Kaposi sarcoma (HHV-8)",
+"MIC-klebsiella | Klebsiella pneumoniae",
+"MIC-kyasanur | Kyasanur forest disease",
+"MIC-legionella | Legionella (Legionnaires' disease)",
+"MIC-lad | Leukocyte adhesion deficiency",
+"MIC-lpa | Line probe assay (LPA)",
+"MIC-maldi-tof | MALDI-TOF mass spectrometry",
+"MIC-mhc-and-antigen-presentation | MHC and antigen presentation",
+"MIC-mhc | MHC class I and II",
+"MIC-macconkey | MacConkey agar",
+"MIC-measles | Measles (rubeola)",
+"MIC-medical-mycology | Medical mycology",
+"MIC-medical-parasitology | Medical parasitology",
+"MIC-melioidosis | Melioidosis (B. pseudomallei)",
+"MIC-membrane-filtration | Membrane filtration",
+"MIC-mrsa | Methicillin resistance (MRSA)",
+"MIC-microbiome-and-metagenomics | Microbiome and metagenomics",
+"MIC-moraxella | Moraxella catarrhalis",
+"MIC-mpox | Mpox (monkeypox)",
+"MIC-mumps | Mumps virus",
+"MIC-mycetoma | Mycetoma",
+"MIC-mycobacterium-leprae | Mycobacterium leprae (leprosy)",
+"MIC-mtb | Mycobacterium tuberculosis",
+"MIC-mycoplasma-pneumoniae | Mycoplasma pneumoniae",
+"MIC-nk-cells | Natural killer (NK) cells",
+"MIC-gonorrhoea | Neisseria gonorrhoeae",
+"MIC-neisseria-meningitidis | Neisseria meningitidis",
+"MIC-nipah | Nipah virus",
+"MIC-noncholera-vibrio | Non-cholera Vibrio species",
+"MIC-nonpolio-enterovirus | Non-polio enteroviruses",
+"MIC-ntm | Non-tuberculous mycobacteria (NTM)",
+"MIC-salmonella | Non-typhoidal Salmonella",
+"MIC-norovirus | Norovirus",
+"MIC-opsonisation | Opsonisation",
+"MIC-oxidase | Oxidase test",
+"MIC-paracoccidioidomycosis | Paracoccidioidomycosis",
+"MIC-parainfluenza | Parainfluenza virus",
+"MIC-parvovirus-b19 | Parvovirus B19",
+"MIC-pasteurisation | Pasteurisation",
+"MIC-plague | Plague (Yersinia pestis)",
+"MIC-falciparum | Plasmodium falciparum",
+"MIC-knowlesi | Plasmodium knowlesi",
+"MIC-vivax | Plasmodium vivax",
+"MIC-pneumocystis | Pneumocystis jirovecii",
+"MIC-poxvirus-molluscum | Poxviruses (molluscum)",
+"MIC-prion-decontamination | Prion decontamination",
+"MIC-procalcitonin | Procalcitonin",
+"MIC-proteus | Proteus mirabilis",
+"MIC-pseudomonas | Pseudomonas aeruginosa",
+"MIC-psittacosis | Psittacosis (C. psittaci)",
+"MIC-q-fever | Q fever (Coxiella burnetii)",
+"MIC-qac | Quaternary ammonium compounds",
+"MIC-quorum-sensing | Quorum sensing",
+"MIC-rna-virus-classes | RNA virus classification",
+"MIC-rabies | Rabies virus",
+"MIC-rat-bite-fever | Rat-bite fever",
+"MIC-relapsing-fever | Relapsing fever",
+"MIC-rhinosporidiosis | Rhinosporidiosis",
+"MIC-rhinovirus | Rhinovirus",
+"MIC-rmsf | Rocky Mountain spotted fever",
+"MIC-rotavirus | Rotavirus",
+"MIC-rubella | Rubella virus",
+"MIC-sars-cov-2 | SARS-CoV-2 (COVID-19)",
+"MIC-schistosoma | Schistosoma haematobium",
+"MIC-serratia | Serratia marcescens",
+"MIC-scid | Severe combined immunodeficiency (SCID)",
+"MIC-shigella | Shigella (bacillary dysentery)",
+"MIC-spaulding | Spaulding classification",
+"MIC-transport-media | Specimen transport media",
+"MIC-staph-toxins | Staphylococcal toxins",
+"MIC-staph-aureus | Staphylococcus aureus",
+"MIC-autoclave | Steam sterilisation (autoclave)",
+"MIC-stenotrophomonas | Stenotrophomonas maltophilia",
+"MIC-strep-agalactiae | Streptococcus agalactiae (group B)",
+"MIC-strep-pneumoniae | Streptococcus pneumoniae",
+"MIC-strep-pyogenes | Streptococcus pyogenes (group A)",
+"MIC-strongyloides | Strongyloidiasis",
+"MIC-syphilis | Syphilis (Treponema pallidum)",
+"MIC-syphilis-serology | Syphilis serology (VDRL, RPR)",
+"MIC-t-cell-immunology-and-regulation | T-cell immunology and regulation",
+"MIC-tb-smear-culture | TB smear and culture methods",
+"MIC-taenia-solium | Taenia solium (neurocysticercosis)",
+"MIC-talaromyces | Talaromyces marneffei",
+"MIC-tinea-nigra | Tinea nigra",
+"MIC-toll-like-receptors | Toll-like receptors",
+"MIC-toxocariasis | Toxocariasis",
+"MIC-toxoplasmosis | Toxoplasmosis",
+"MIC-trichinella | Trichinella spiralis",
+"MIC-trichomonas | Trichomonas vaginalis",
+"MIC-trichuris | Trichuris trichiura",
+"MIC-truenat | Truenat MTB",
+"MIC-tularaemia | Tularaemia (F. tularensis)",
+"MIC-tyndallisation | Tyndallisation",
+"MIC-type1-hypersensitivity | Type I hypersensitivity",
+"MIC-type3-hypersensitivity | Type III hypersensitivity",
+"MIC-type4-hypersensitivity | Type IV hypersensitivity",
+"MIC-typhoid | Typhoid fever (S. Typhi)",
+"MIC-viridans | Viridans streptococci",
+"MIC-weil-felix | Weil-Felix reaction",
+"MIC-west-nile | West Nile virus",
+"MIC-whipple | Whipple disease",
+"MIC-white-piedra | White piedra",
+"MIC-wiskott-aldrich | Wiskott-Aldrich syndrome",
+"MIC-yellow-fever | Yellow fever",
+"MIC-yersinia-enterocolitica | Yersinia enterocolitica",
+"MIC-zika | Zika virus"
+]
+}

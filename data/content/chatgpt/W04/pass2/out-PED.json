@@ -1,0 +1,2167 @@
+{
+ "subject": "Pediatrics",
+ "concepts": [
+  {
+   "conceptId": "PED-acute-epiglottitis",
+   "title": "Acute epiglottitis",
+   "aliases": [
+    "epiglottitis",
+    "supraglottitis",
+    "hib epiglottitis"
+   ],
+   "mergedFrom": [
+    "Acute epiglottitis"
+   ]
+  },
+  {
+   "conceptId": "PED-intussusception-in-children",
+   "title": "Intussusception in children",
+   "aliases": [
+    "intussusception",
+    "ileocolic intussusception",
+    "currant jelly stool"
+   ],
+   "mergedFrom": [
+    "Intussusception in children"
+   ]
+  },
+  {
+   "conceptId": "PED-biliary-atresia",
+   "title": "Biliary atresia",
+   "aliases": [
+    "biliary atresia",
+    "kasai portoenterostomy",
+    "neonatal cholestasis"
+   ],
+   "mergedFrom": [
+    "Biliary atresia"
+   ]
+  },
+  {
+   "conceptId": "PED-coarctation-of-aorta",
+   "title": "Coarctation of aorta",
+   "aliases": [
+    "coarctation of aorta",
+    "coa",
+    "rib notching"
+   ],
+   "mergedFrom": [
+    "Coarctation of aorta"
+   ]
+  },
+  {
+   "conceptId": "PED-omphalocele",
+   "title": "Omphalocele",
+   "aliases": [
+    "omphalocele",
+    "exomphalos",
+    "abdominal wall defect"
+   ],
+   "mergedFrom": [
+    "Omphalocele"
+   ]
+  },
+  {
+   "conceptId": "PED-haemolytic-uraemic-syndrome",
+   "title": "Haemolytic uraemic syndrome",
+   "aliases": [
+    "hus",
+    "stec-hus",
+    "microangiopathic anaemia"
+   ],
+   "mergedFrom": [
+    "Haemolytic uraemic syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-measles",
+   "title": "Measles (rubeola)",
+   "aliases": [
+    "measles",
+    "rubeola",
+    "koplik spots"
+   ],
+   "mergedFrom": [
+    "Measles (rubeola)"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-adrenal-hyperplasia",
+   "title": "Congenital adrenal hyperplasia",
+   "aliases": [
+    "cah",
+    "21-hydroxylase deficiency",
+    "salt-wasting crisis"
+   ],
+   "mergedFrom": [
+    "Congenital adrenal hyperplasia"
+   ]
+  },
+  {
+   "conceptId": "PED-down-syndrome",
+   "title": "Down syndrome (trisomy 21)",
+   "aliases": [
+    "down syndrome",
+    "trisomy 21",
+    "avsd"
+   ],
+   "mergedFrom": [
+    "Down syndrome (trisomy 21)"
+   ]
+  },
+  {
+   "conceptId": "PED-juvenile-idiopathic-arthritis",
+   "title": "Juvenile idiopathic arthritis",
+   "aliases": [
+    "jia",
+    "systemic jia",
+    "still disease"
+   ],
+   "mergedFrom": [
+    "Juvenile idiopathic arthritis"
+   ]
+  },
+  {
+   "conceptId": "PED-acute-lymphoblastic-leukaemia",
+   "title": "Acute lymphoblastic leukaemia",
+   "aliases": [
+    "all",
+    "pediatric all",
+    "pre-b all"
+   ],
+   "mergedFrom": [
+    "Acute lymphoblastic leukaemia"
+   ]
+  },
+  {
+   "conceptId": "PED-neuroblastoma",
+   "title": "Neuroblastoma",
+   "aliases": [
+    "neuroblastoma",
+    "opsoclonus myoclonus",
+    "n-myc amplification"
+   ],
+   "mergedFrom": [
+    "Neuroblastoma"
+   ]
+  },
+  {
+   "conceptId": "PED-immune-thrombocytopenia",
+   "title": "Immune thrombocytopenia (ITP)",
+   "aliases": [
+    "itp",
+    "pediatric itp",
+    "immune thrombocytopenia"
+   ],
+   "mergedFrom": [
+    "Immune thrombocytopenia (ITP)"
+   ]
+  },
+  {
+   "conceptId": "PED-cystic-fibrosis-in-children",
+   "title": "Cystic fibrosis in children",
+   "aliases": [
+    "cystic fibrosis",
+    "meconium ileus",
+    "sweat chloride test"
+   ],
+   "mergedFrom": [
+    "Cystic fibrosis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-meckel-diverticulum",
+   "title": "Meckel diverticulum",
+   "aliases": [
+    "meckel diverticulum",
+    "rule of twos",
+    "meckel scan"
+   ],
+   "mergedFrom": [
+    "Meckel diverticulum"
+   ]
+  },
+  {
+   "conceptId": "PED-malrotation-and-midgut-volvulus",
+   "title": "Malrotation and midgut volvulus",
+   "aliases": [
+    "malrotation",
+    "midgut volvulus",
+    "ladd procedure"
+   ],
+   "mergedFrom": [
+    "Malrotation and midgut volvulus"
+   ]
+  },
+  {
+   "conceptId": "PED-coeliac-disease-in-children",
+   "title": "Coeliac disease in children",
+   "aliases": [
+    "coeliac disease",
+    "celiac disease",
+    "anti-ttg iga"
+   ],
+   "mergedFrom": [
+    "Coeliac disease in children"
+   ]
+  },
+  {
+   "conceptId": "PED-laryngomalacia",
+   "title": "Laryngomalacia",
+   "aliases": [
+    "laryngomalacia",
+    "omega epiglottis",
+    "congenital stridor"
+   ],
+   "mergedFrom": [
+    "Laryngomalacia"
+   ]
+  },
+  {
+   "conceptId": "PED-retropharyngeal-abscess",
+   "title": "Retropharyngeal abscess",
+   "aliases": [
+    "retropharyngeal abscess",
+    "deep neck infection",
+    "prevertebral widening"
+   ],
+   "mergedFrom": [
+    "Retropharyngeal abscess"
+   ]
+  },
+  {
+   "conceptId": "PED-tuberous-sclerosis-complex",
+   "title": "Tuberous sclerosis complex",
+   "aliases": [
+    "tuberous sclerosis",
+    "ash-leaf spots",
+    "cardiac rhabdomyoma"
+   ],
+   "mergedFrom": [
+    "Tuberous sclerosis complex"
+   ]
+  },
+  {
+   "conceptId": "PED-sturge-weber-syndrome",
+   "title": "Sturge-Weber syndrome",
+   "aliases": [
+    "sturge-weber",
+    "port-wine stain",
+    "tram-track calcification"
+   ],
+   "mergedFrom": [
+    "Sturge-Weber syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-guillain-barre-syndrome",
+   "title": "Guillain-Barre syndrome",
+   "aliases": [
+    "gbs",
+    "aidp",
+    "albuminocytologic"
+   ],
+   "mergedFrom": [
+    "Guillain-Barre syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-duchenne-muscular-dystrophy",
+   "title": "Duchenne muscular dystrophy",
+   "aliases": [
+    "dmd",
+    "gower sign",
+    "dystrophin"
+   ],
+   "mergedFrom": [
+    "Duchenne muscular dystrophy"
+   ]
+  },
+  {
+   "conceptId": "PED-wiskott-aldrich-syndrome",
+   "title": "Wiskott-Aldrich syndrome",
+   "aliases": [
+    "wiskott-aldrich",
+    "was",
+    "microthrombocytopenia"
+   ],
+   "mergedFrom": [
+    "Wiskott-Aldrich syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-chronic-granulomatous-disease",
+   "title": "Chronic granulomatous disease",
+   "aliases": [
+    "cgd",
+    "nadph oxidase",
+    "dhr test"
+   ],
+   "mergedFrom": [
+    "Chronic granulomatous disease"
+   ]
+  },
+  {
+   "conceptId": "PED-bruton-agammaglobulinaemia",
+   "title": "Bruton agammaglobulinaemia",
+   "aliases": [
+    "xla",
+    "btk mutation",
+    "agammaglobulinaemia"
+   ],
+   "mergedFrom": [
+    "Bruton agammaglobulinaemia"
+   ]
+  },
+  {
+   "conceptId": "PED-hyper-ige-syndrome",
+   "title": "Hyper-IgE (Job) syndrome",
+   "aliases": [
+    "job syndrome",
+    "stat3 mutation",
+    "hyper-ige syndrome"
+   ],
+   "mergedFrom": [
+    "Hyper-IgE (Job) syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-indian-nis-immunisation-schedule",
+   "title": "Indian NIS immunisation schedule",
+   "aliases": [
+    "indian nis",
+    "pentavalent vaccine",
+    "fipv schedule"
+   ],
+   "mergedFrom": [
+    "Indian NIS immunisation schedule"
+   ]
+  },
+  {
+   "conceptId": "PED-imnci-sick-child-triage",
+   "title": "IMNCI sick child triage",
+   "aliases": [
+    "imnci",
+    "imci triage",
+    "general danger signs"
+   ],
+   "mergedFrom": [
+    "IMNCI sick child triage"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-tetanus",
+   "title": "Neonatal tetanus",
+   "aliases": [
+    "neonatal tetanus",
+    "tetanospasmin",
+    "opisthotonos"
+   ],
+   "mergedFrom": [
+    "Neonatal tetanus"
+   ]
+  },
+  {
+   "conceptId": "PED-phenylketonuria",
+   "title": "Phenylketonuria (PKU)",
+   "aliases": [
+    "pku",
+    "phenylketonuria",
+    "pah deficiency"
+   ],
+   "mergedFrom": [
+    "Phenylketonuria (PKU)"
+   ]
+  },
+  {
+   "conceptId": "PED-classic-galactosaemia",
+   "title": "Classic galactosaemia",
+   "aliases": [
+    "galactosaemia",
+    "galactosemia",
+    "galt deficiency"
+   ],
+   "mergedFrom": [
+    "Classic galactosaemia"
+   ]
+  },
+  {
+   "conceptId": "PED-maple-syrup-urine-disease",
+   "title": "Maple syrup urine disease",
+   "aliases": [
+    "msud",
+    "branched chain",
+    "bckdh deficiency"
+   ],
+   "mergedFrom": [
+    "Maple syrup urine disease"
+   ]
+  },
+  {
+   "conceptId": "PED-glycogen-storage-disease-type-i",
+   "title": "Glycogen storage disease type I",
+   "aliases": [
+    "von gierke",
+    "gsd type 1",
+    "g6pase deficiency"
+   ],
+   "mergedFrom": [
+    "Glycogen storage disease type I"
+   ]
+  },
+  {
+   "conceptId": "PED-wilson-disease-in-children",
+   "title": "Wilson disease in children",
+   "aliases": [
+    "wilson disease",
+    "atp7b mutation",
+    "kayser-fleischer"
+   ],
+   "mergedFrom": [
+    "Wilson disease in children"
+   ]
+  },
+  {
+   "conceptId": "PED-prader-willi-syndrome",
+   "title": "Prader-Willi syndrome",
+   "aliases": [
+    "prader-willi",
+    "15q11 deletion",
+    "infantile hypotonia"
+   ],
+   "mergedFrom": [
+    "Prader-Willi syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-angelman-syndrome",
+   "title": "Angelman syndrome",
+   "aliases": [
+    "angelman syndrome",
+    "ube3a gene",
+    "happy puppet"
+   ],
+   "mergedFrom": [
+    "Angelman syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-fragile-x-syndrome",
+   "title": "Fragile X syndrome",
+   "aliases": [
+    "fragile x",
+    "fmr1 gene",
+    "cgg repeat"
+   ],
+   "mergedFrom": [
+    "Fragile X syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-klinefelter-syndrome",
+   "title": "Klinefelter syndrome (47,XXY)",
+   "aliases": [
+    "klinefelter",
+    "47 xxy",
+    "primary hypogonadism"
+   ],
+   "mergedFrom": [
+    "Klinefelter syndrome (47,XXY)"
+   ]
+  },
+  {
+   "conceptId": "PED-marfan-syndrome-in-children",
+   "title": "Marfan syndrome in children",
+   "aliases": [
+    "marfan syndrome",
+    "fbn1 mutation",
+    "ectopia lentis"
+   ],
+   "mergedFrom": [
+    "Marfan syndrome in children"
+   ]
+  },
+  {
+   "conceptId": "PED-achondroplasia",
+   "title": "Achondroplasia",
+   "aliases": [
+    "achondroplasia",
+    "fgfr3 mutation",
+    "rhizomelic dwarfism"
+   ],
+   "mergedFrom": [
+    "Achondroplasia"
+   ]
+  },
+  {
+   "conceptId": "PED-osteogenesis-imperfecta",
+   "title": "Osteogenesis imperfecta",
+   "aliases": [
+    "osteogenesis imperfecta",
+    "brittle bone",
+    "blue sclerae"
+   ],
+   "mergedFrom": [
+    "Osteogenesis imperfecta"
+   ]
+  },
+  {
+   "conceptId": "PED-beckwith-wiedemann-syndrome",
+   "title": "Beckwith-Wiedemann syndrome",
+   "aliases": [
+    "beckwith-wiedemann",
+    "hemihypertrophy",
+    "macroglossia"
+   ],
+   "mergedFrom": [
+    "Beckwith-Wiedemann syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-retinoblastoma",
+   "title": "Retinoblastoma",
+   "aliases": [
+    "retinoblastoma",
+    "leukocoria",
+    "rb1 mutation"
+   ],
+   "mergedFrom": [
+    "Retinoblastoma"
+   ]
+  },
+  {
+   "conceptId": "PED-medulloblastoma",
+   "title": "Medulloblastoma",
+   "aliases": [
+    "medulloblastoma",
+    "posterior fossa tumor",
+    "drop metastases"
+   ],
+   "mergedFrom": [
+    "Medulloblastoma"
+   ]
+  },
+  {
+   "conceptId": "PED-craniopharyngioma",
+   "title": "Craniopharyngioma",
+   "aliases": [
+    "craniopharyngioma",
+    "rathke pouch",
+    "suprasellar mass"
+   ],
+   "mergedFrom": [
+    "Craniopharyngioma"
+   ]
+  },
+  {
+   "conceptId": "PED-langerhans-cell-histiocytosis",
+   "title": "Langerhans cell histiocytosis",
+   "aliases": [
+    "lch",
+    "birbeck granules",
+    "cd1a positive"
+   ],
+   "mergedFrom": [
+    "Langerhans cell histiocytosis"
+   ]
+  },
+  {
+   "conceptId": "PED-beta-thalassaemia-major",
+   "title": "Beta-thalassaemia major",
+   "aliases": [
+    "beta thalassemia",
+    "cooley anemia",
+    "iron chelation"
+   ],
+   "mergedFrom": [
+    "Beta-thalassaemia major"
+   ]
+  },
+  {
+   "conceptId": "PED-hereditary-spherocytosis",
+   "title": "Hereditary spherocytosis",
+   "aliases": [
+    "spherocytosis",
+    "ankyrin defect",
+    "osmotic fragility"
+   ],
+   "mergedFrom": [
+    "Hereditary spherocytosis"
+   ]
+  },
+  {
+   "conceptId": "PED-g6pd-deficiency-in-children",
+   "title": "G6PD deficiency in children",
+   "aliases": [
+    "g6pd deficiency",
+    "heinz bodies",
+    "bite cells"
+   ],
+   "mergedFrom": [
+    "G6PD deficiency in children"
+   ]
+  },
+  {
+   "conceptId": "PED-diamond-blackfan-anaemia",
+   "title": "Diamond-Blackfan anaemia",
+   "aliases": [
+    "diamond-blackfan",
+    "pure red cell aplasia",
+    "triphalangeal thumb"
+   ],
+   "mergedFrom": [
+    "Diamond-Blackfan anaemia"
+   ]
+  },
+  {
+   "conceptId": "PED-fanconi-anaemia",
+   "title": "Fanconi anaemia",
+   "aliases": [
+    "fanconi anemia",
+    "dna repair defect",
+    "diepoxybutane test"
+   ],
+   "mergedFrom": [
+    "Fanconi anaemia"
+   ]
+  },
+  {
+   "conceptId": "PED-haemophilia-a-in-children",
+   "title": "Haemophilia A in children",
+   "aliases": [
+    "hemophilia a",
+    "factor viii",
+    "hemarthrosis"
+   ],
+   "mergedFrom": [
+    "Haemophilia A in children"
+   ]
+  },
+  {
+   "conceptId": "PED-von-willebrand-disease",
+   "title": "Von Willebrand disease",
+   "aliases": [
+    "vwd",
+    "von willebrand",
+    "ristocetin assay"
+   ],
+   "mergedFrom": [
+    "Von Willebrand disease"
+   ]
+  },
+  {
+   "conceptId": "PED-severe-combined-immunodeficiency",
+   "title": "Severe combined immunodeficiency",
+   "aliases": [
+    "scid",
+    "il2rg mutation",
+    "absent thymic shadow"
+   ],
+   "mergedFrom": [
+    "Severe combined immunodeficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-ataxia-telangiectasia",
+   "title": "Ataxia-telangiectasia",
+   "aliases": [
+    "ataxia telangiectasia",
+    "atm gene",
+    "elevated afp"
+   ],
+   "mergedFrom": [
+    "Ataxia-telangiectasia"
+   ]
+  },
+  {
+   "conceptId": "PED-leukocyte-adhesion-deficiency",
+   "title": "Leukocyte adhesion deficiency",
+   "aliases": [
+    "lad type 1",
+    "cd18 deficiency",
+    "delayed cord separation"
+   ],
+   "mergedFrom": [
+    "Leukocyte adhesion deficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-chediak-higashi-syndrome",
+   "title": "Chediak-Higashi syndrome",
+   "aliases": [
+    "chediak-higashi",
+    "lyst mutation",
+    "giant granules"
+   ],
+   "mergedFrom": [
+    "Chediak-Higashi syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-x-linked-hyper-igm-syndrome",
+   "title": "X-linked hyper-IgM syndrome",
+   "aliases": [
+    "hyper-igm",
+    "cd40l deficiency",
+    "class switching"
+   ],
+   "mergedFrom": [
+    "X-linked hyper-IgM syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-selective-iga-deficiency",
+   "title": "Selective IgA deficiency",
+   "aliases": [
+    "iga deficiency",
+    "anaphylaxis transfusion",
+    "giardia infection"
+   ],
+   "mergedFrom": [
+    "Selective IgA deficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-alport-syndrome",
+   "title": "Alport syndrome",
+   "aliases": [
+    "alport syndrome",
+    "type iv collagen",
+    "anterior lenticonus"
+   ],
+   "mergedFrom": [
+    "Alport syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-gitelman-syndrome",
+   "title": "Gitelman syndrome",
+   "aliases": [
+    "gitelman syndrome",
+    "hypocalciuria",
+    "slc12a3 mutation"
+   ],
+   "mergedFrom": [
+    "Gitelman syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-proximal-renal-tubular-acidosis",
+   "title": "Proximal renal tubular acidosis",
+   "aliases": [
+    "proximal rta",
+    "fanconi syndrome",
+    "type 2 rta"
+   ],
+   "mergedFrom": [
+    "Proximal renal tubular acidosis"
+   ]
+  },
+  {
+   "conceptId": "PED-persistent-pulmonary-hypertension",
+   "title": "Persistent pulmonary hypertension",
+   "aliases": [
+    "pphn",
+    "inhaled nitric oxide",
+    "differential cyanosis"
+   ],
+   "mergedFrom": [
+    "Persistent pulmonary hypertension"
+   ]
+  },
+  {
+   "conceptId": "PED-alagille-syndrome",
+   "title": "Alagille syndrome",
+   "aliases": [
+    "alagille syndrome",
+    "jag1 mutation",
+    "butterfly vertebrae"
+   ],
+   "mergedFrom": [
+    "Alagille syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-crigler-najjar-syndrome",
+   "title": "Crigler-Najjar syndrome",
+   "aliases": [
+    "crigler-najjar",
+    "ugt1a1 deficiency",
+    "kernicterus"
+   ],
+   "mergedFrom": [
+    "Crigler-Najjar syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-infantile-botulism",
+   "title": "Infantile botulism",
+   "aliases": [
+    "infant botulism",
+    "honey botulism",
+    "babybig"
+   ],
+   "mergedFrom": [
+    "Infantile botulism"
+   ]
+  },
+  {
+   "conceptId": "PED-juvenile-myoclonic-epilepsy",
+   "title": "Juvenile myoclonic epilepsy",
+   "aliases": [
+    "jme",
+    "janz syndrome",
+    "myoclonic jerks"
+   ],
+   "mergedFrom": [
+    "Juvenile myoclonic epilepsy"
+   ]
+  },
+  {
+   "conceptId": "PED-lennox-gastaut-syndrome",
+   "title": "Lennox-Gastaut syndrome",
+   "aliases": [
+    "lennox-gastaut",
+    "drop attacks",
+    "slow spike wave"
+   ],
+   "mergedFrom": [
+    "Lennox-Gastaut syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-rett-syndrome",
+   "title": "Rett syndrome",
+   "aliases": [
+    "rett syndrome",
+    "mecp2 mutation",
+    "hand wringing"
+   ],
+   "mergedFrom": [
+    "Rett syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-autism-spectrum-disorder",
+   "title": "Autism spectrum disorder",
+   "aliases": [
+    "autism",
+    "m-chat screening",
+    "social communication"
+   ],
+   "mergedFrom": [
+    "Autism spectrum disorder"
+   ]
+  },
+  {
+   "conceptId": "PED-adhd-in-children",
+   "title": "ADHD in children",
+   "aliases": [
+    "adhd",
+    "methylphenidate",
+    "inattention hyperactivity"
+   ],
+   "mergedFrom": [
+    "ADHD in children"
+   ]
+  },
+  {
+   "conceptId": "PED-dengue-fever-in-children",
+   "title": "Dengue fever in children",
+   "aliases": [
+    "pediatric dengue",
+    "dengue shock",
+    "ns1 antigen"
+   ],
+   "mergedFrom": [
+    "Dengue fever in children"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-tuberculosis",
+   "title": "Paediatric tuberculosis",
+   "aliases": [
+    "pediatric tb",
+    "cbnaat",
+    "ghon complex"
+   ],
+   "mergedFrom": [
+    "Paediatric tuberculosis"
+   ]
+  },
+  {
+   "conceptId": "PED-severe-malaria-in-children",
+   "title": "Severe malaria in children",
+   "aliases": [
+    "cerebral malaria",
+    "iv artesunate",
+    "severe malaria"
+   ],
+   "mergedFrom": [
+    "Severe malaria in children"
+   ]
+  },
+  {
+   "conceptId": "PED-enteric-fever-in-children",
+   "title": "Enteric fever in children",
+   "aliases": [
+    "typhoid fever",
+    "salmonella typhi",
+    "rose spots"
+   ],
+   "mergedFrom": [
+    "Enteric fever in children"
+   ]
+  },
+  {
+   "conceptId": "PED-primary-ciliary-dyskinesia",
+   "title": "Primary ciliary dyskinesia",
+   "aliases": [
+    "kartagener syndrome",
+    "situs inversus",
+    "dynein arm"
+   ],
+   "mergedFrom": [
+    "Primary ciliary dyskinesia"
+   ]
+  },
+  {
+   "conceptId": "PED-retinopathy-of-prematurity",
+   "title": "Retinopathy of prematurity",
+   "aliases": [
+    "rop",
+    "plus disease",
+    "vegf retinopathy"
+   ],
+   "mergedFrom": [
+    "Retinopathy of prematurity"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-lobar-overinflation",
+   "title": "Congenital lobar overinflation",
+   "aliases": [
+    "congenital lobar",
+    "clo",
+    "left upper lobe"
+   ],
+   "mergedFrom": [
+    "Congenital lobar overinflation"
+   ]
+  },
+  {
+   "conceptId": "PED-slipped-capital-femoral-epiphysis",
+   "title": "Slipped capital femoral epiphysis",
+   "aliases": [
+    "scfe",
+    "klein line",
+    "hip pinning"
+   ],
+   "mergedFrom": [
+    "Slipped capital femoral epiphysis"
+   ]
+  },
+  {
+   "conceptId": "PED-choledochal-cyst",
+   "title": "Choledochal cyst",
+   "aliases": [
+    "choledochal cyst",
+    "todani classification",
+    "biliary cyst"
+   ],
+   "mergedFrom": [
+    "Choledochal cyst"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-achalasia-cardia",
+   "title": "Paediatric achalasia cardia",
+   "aliases": [
+    "achalasia",
+    "bird beak sign",
+    "heller myotomy"
+   ],
+   "mergedFrom": [
+    "Paediatric achalasia cardia"
+   ]
+  },
+  {
+   "conceptId": "PED-eosinophilic-oesophagitis",
+   "title": "Eosinophilic oesophagitis",
+   "aliases": [
+    "eoe",
+    "trachealization",
+    "swallowed steroids"
+   ],
+   "mergedFrom": [
+    "Eosinophilic oesophagitis"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-crohn-disease",
+   "title": "Paediatric Crohn disease",
+   "aliases": [
+    "pediatric crohn",
+    "skip lesions",
+    "exclusive enteral"
+   ],
+   "mergedFrom": [
+    "Paediatric Crohn disease"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-functional-constipation",
+   "title": "Paediatric functional constipation",
+   "aliases": [
+    "constipation",
+    "encopresis",
+    "peg 3350"
+   ],
+   "mergedFrom": [
+    "Paediatric functional constipation"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-pulmonary-airway-malformation",
+   "title": "Congenital pulmonary airway malformation",
+   "aliases": [
+    "cpam",
+    "ccam",
+    "lung malformation"
+   ],
+   "mergedFrom": [
+    "Congenital pulmonary airway malformation"
+   ]
+  },
+  {
+   "conceptId": "PED-developmental-dysplasia-of-hip",
+   "title": "Developmental dysplasia of hip",
+   "aliases": [
+    "ddh",
+    "ortolani barlow",
+    "pavlik harness"
+   ],
+   "mergedFrom": [
+    "Developmental dysplasia of hip"
+   ]
+  },
+  {
+   "conceptId": "PED-legg-calve-perthes-disease",
+   "title": "Legg-Calve-Perthes disease",
+   "aliases": [
+    "perthes disease",
+    "femoral head avn",
+    "childhood limp"
+   ],
+   "mergedFrom": [
+    "Legg-Calve-Perthes disease"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-talipes-equinovarus",
+   "title": "Congenital talipes equinovarus",
+   "aliases": [
+    "clubfoot",
+    "ponseti method",
+    "ctev"
+   ],
+   "mergedFrom": [
+    "Congenital talipes equinovarus"
+   ]
+  },
+  {
+   "conceptId": "PED-transient-synovitis-of-hip",
+   "title": "Transient synovitis of hip",
+   "aliases": [
+    "transient synovitis",
+    "kocher criteria",
+    "irritable hip"
+   ],
+   "mergedFrom": [
+    "Transient synovitis of hip"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-septic-arthritis",
+   "title": "Paediatric septic arthritis",
+   "aliases": [
+    "septic arthritis",
+    "kocher criteria",
+    "joint aspiration"
+   ],
+   "mergedFrom": [
+    "Paediatric septic arthritis"
+   ]
+  },
+  {
+   "conceptId": "PED-familial-mediterranean-fever",
+   "title": "Familial Mediterranean fever",
+   "aliases": [
+    "fmf",
+    "mefv mutation",
+    "colchicine fever"
+   ],
+   "mergedFrom": [
+    "Familial Mediterranean fever"
+   ]
+  },
+  {
+   "conceptId": "PED-dravet-syndrome",
+   "title": "Dravet syndrome",
+   "aliases": [
+    "dravet syndrome",
+    "scn1a mutation",
+    "febrile status"
+   ],
+   "mergedFrom": [
+    "Dravet syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-myasthenia-gravis-in-children",
+   "title": "Myasthenia gravis in children",
+   "aliases": [
+    "juvenile myasthenia",
+    "transient neonatal mg",
+    "achr antibody"
+   ],
+   "mergedFrom": [
+    "Myasthenia gravis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-friedreich-ataxia",
+   "title": "Friedreich ataxia",
+   "aliases": [
+    "friedreich ataxia",
+    "fxn gaa repeat",
+    "cardiomyopathy"
+   ],
+   "mergedFrom": [
+    "Friedreich ataxia"
+   ]
+  },
+  {
+   "conceptId": "PED-charcot-marie-tooth-disease",
+   "title": "Charcot-Marie-Tooth disease",
+   "aliases": [
+    "cmt1a",
+    "pmp22 duplication",
+    "pes cavus"
+   ],
+   "mergedFrom": [
+    "Charcot-Marie-Tooth disease"
+   ]
+  },
+  {
+   "conceptId": "PED-acute-disseminated-encephalomyelitis",
+   "title": "Acute disseminated encephalomyelitis",
+   "aliases": [
+    "adem",
+    "post-infectious",
+    "mog antibody"
+   ],
+   "mergedFrom": [
+    "Acute disseminated encephalomyelitis"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-brain-abscess",
+   "title": "Paediatric brain abscess",
+   "aliases": [
+    "brain abscess",
+    "cyanotic chd",
+    "ring enhancing"
+   ],
+   "mergedFrom": [
+    "Paediatric brain abscess"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-cytomegalovirus",
+   "title": "Congenital cytomegalovirus",
+   "aliases": [
+    "congenital cmv",
+    "periventricular calc",
+    "valganciclovir"
+   ],
+   "mergedFrom": [
+    "Congenital cytomegalovirus"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-toxoplasmosis",
+   "title": "Congenital toxoplasmosis",
+   "aliases": [
+    "congenital toxo",
+    "chorioretinitis",
+    "hydrocephalus"
+   ],
+   "mergedFrom": [
+    "Congenital toxoplasmosis"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-rubella-syndrome",
+   "title": "Congenital rubella syndrome",
+   "aliases": [
+    "congenital rubella",
+    "blueberry muffin",
+    "cataract pda"
+   ],
+   "mergedFrom": [
+    "Congenital rubella syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-perinatal-hiv-infection",
+   "title": "Perinatal HIV infection",
+   "aliases": [
+    "pediatric hiv",
+    "dna pcr infant",
+    "nevirapine"
+   ],
+   "mergedFrom": [
+    "Perinatal HIV infection"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-conjunctivitis",
+   "title": "Neonatal conjunctivitis",
+   "aliases": [
+    "ophthalmia neonatorum",
+    "chlamydia eye",
+    "gonococcal eye"
+   ],
+   "mergedFrom": [
+    "Neonatal conjunctivitis"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-herpes-simplex",
+   "title": "Neonatal herpes simplex",
+   "aliases": [
+    "neonatal hsv",
+    "sem disease",
+    "iv acyclovir"
+   ],
+   "mergedFrom": [
+    "Neonatal herpes simplex"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-omphalitis",
+   "title": "Neonatal omphalitis",
+   "aliases": [
+    "omphalitis",
+    "umbilical sepsis",
+    "cord care"
+   ],
+   "mergedFrom": [
+    "Neonatal omphalitis"
+   ]
+  },
+  {
+   "conceptId": "PED-sickle-cell-disease-in-children",
+   "title": "Sickle cell disease in children",
+   "aliases": [
+    "sickle cell",
+    "splenic sequestration",
+    "hydroxyurea"
+   ],
+   "mergedFrom": [
+    "Sickle cell disease in children"
+   ]
+  },
+  {
+   "conceptId": "PED-hodgkin-lymphoma-in-children",
+   "title": "Hodgkin lymphoma in children",
+   "aliases": [
+    "hodgkin lymphoma",
+    "reed-sternberg",
+    "mediastinal mass"
+   ],
+   "mergedFrom": [
+    "Hodgkin lymphoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-burkitt-lymphoma-in-children",
+   "title": "Burkitt lymphoma in children",
+   "aliases": [
+    "burkitt lymphoma",
+    "myc translocation",
+    "tumor lysis"
+   ],
+   "mergedFrom": [
+    "Burkitt lymphoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-ewing-sarcoma-in-children",
+   "title": "Ewing sarcoma in children",
+   "aliases": [
+    "ewing sarcoma",
+    "ews-fli1",
+    "onion skin"
+   ],
+   "mergedFrom": [
+    "Ewing sarcoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-osteosarcoma-in-children",
+   "title": "Osteosarcoma in children",
+   "aliases": [
+    "osteosarcoma",
+    "codman triangle",
+    "sunburst"
+   ],
+   "mergedFrom": [
+    "Osteosarcoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-hemophagocytic-lymphohistiocytosis",
+   "title": "Hemophagocytic lymphohistiocytosis",
+   "aliases": [
+    "hlh",
+    "hyperferritinemia",
+    "hemophagocytosis"
+   ],
+   "mergedFrom": [
+    "Hemophagocytic lymphohistiocytosis"
+   ]
+  },
+  {
+   "conceptId": "PED-common-variable-immunodeficiency",
+   "title": "Common variable immunodeficiency",
+   "aliases": [
+    "cvid",
+    "low igg iga",
+    "bronchiectasis"
+   ],
+   "mergedFrom": [
+    "Common variable immunodeficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-hyperinsulinism",
+   "title": "Congenital hyperinsulinism",
+   "aliases": [
+    "hyperinsulinism",
+    "diazoxide",
+    "abcc8 kcnj11"
+   ],
+   "mergedFrom": [
+    "Congenital hyperinsulinism"
+   ]
+  },
+  {
+   "conceptId": "PED-central-diabetes-insipidus",
+   "title": "Central diabetes insipidus",
+   "aliases": [
+    "central di",
+    "desmopressin",
+    "water deprivation"
+   ],
+   "mergedFrom": [
+    "Central diabetes insipidus"
+   ]
+  },
+  {
+   "conceptId": "PED-nephrogenic-diabetes-insipidus",
+   "title": "Nephrogenic diabetes insipidus",
+   "aliases": [
+    "nephrogenic di",
+    "avpr2 mutation",
+    "thiazide nsaid"
+   ],
+   "mergedFrom": [
+    "Nephrogenic diabetes insipidus"
+   ]
+  },
+  {
+   "conceptId": "PED-growth-hormone-deficiency",
+   "title": "Growth hormone deficiency",
+   "aliases": [
+    "gh deficiency",
+    "igf-1",
+    "somatropin"
+   ],
+   "mergedFrom": [
+    "Growth hormone deficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-tay-sachs-disease",
+   "title": "Tay-Sachs disease",
+   "aliases": [
+    "tay-sachs",
+    "hexosaminidase a",
+    "cherry red spot"
+   ],
+   "mergedFrom": [
+    "Tay-Sachs disease"
+   ]
+  },
+  {
+   "conceptId": "PED-gaucher-disease-in-children",
+   "title": "Gaucher disease in children",
+   "aliases": [
+    "gaucher disease",
+    "glucocerebrosidase",
+    "erlenmeyer flask"
+   ],
+   "mergedFrom": [
+    "Gaucher disease in children"
+   ]
+  },
+  {
+   "conceptId": "PED-iga-nephropathy-in-children",
+   "title": "IgA nephropathy in children",
+   "aliases": [
+    "iga nephropathy",
+    "berger disease",
+    "synpharyngitic"
+   ],
+   "mergedFrom": [
+    "IgA nephropathy in children"
+   ]
+  },
+  {
+   "conceptId": "PED-testicular-torsion-in-children",
+   "title": "Testicular torsion in children",
+   "aliases": [
+    "testicular torsion",
+    "bell clapper",
+    "absent cremasteric"
+   ],
+   "mergedFrom": [
+    "Testicular torsion in children"
+   ]
+  },
+  {
+   "conceptId": "PED-undescended-testis",
+   "title": "Undescended testis (cryptorchidism)",
+   "aliases": [
+    "cryptorchidism",
+    "orchidopexy",
+    "undescended testis"
+   ],
+   "mergedFrom": [
+    "Undescended testis (cryptorchidism)"
+   ]
+  },
+  {
+   "conceptId": "PED-hypospadias-in-children",
+   "title": "Hypospadias in children",
+   "aliases": [
+    "hypospadias",
+    "chordee",
+    "avoid circumcision"
+   ],
+   "mergedFrom": [
+    "Hypospadias in children"
+   ]
+  },
+  {
+   "conceptId": "PED-infective-endocarditis-in-children",
+   "title": "Infective endocarditis in children",
+   "aliases": [
+    "endocarditis",
+    "duke criteria",
+    "chd prophylaxis"
+   ],
+   "mergedFrom": [
+    "Infective endocarditis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-vascular-ring",
+   "title": "Vascular ring (double aortic arch)",
+   "aliases": [
+    "vascular ring",
+    "double aortic arch",
+    "tracheal compression"
+   ],
+   "mergedFrom": [
+    "Vascular ring (double aortic arch)"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-chylothorax",
+   "title": "Paediatric chylothorax",
+   "aliases": [
+    "chylothorax",
+    "thoracic duct",
+    "mct formula"
+   ],
+   "mergedFrom": [
+    "Paediatric chylothorax"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-obstructive-sleep-apnoea",
+   "title": "Paediatric obstructive sleep apnoea",
+   "aliases": [
+    "pediatric osa",
+    "adenotonsillectomy",
+    "polysomnography"
+   ],
+   "mergedFrom": [
+    "Paediatric obstructive sleep apnoea"
+   ]
+  },
+  {
+   "conceptId": "PED-iron-poisoning-in-children",
+   "title": "Iron poisoning in children",
+   "aliases": [
+    "iron toxicity",
+    "deferoxamine",
+    "radiopaque pills"
+   ],
+   "mergedFrom": [
+    "Iron poisoning in children"
+   ]
+  },
+  {
+   "conceptId": "PED-lead-poisoning-in-children",
+   "title": "Lead poisoning in children",
+   "aliases": [
+    "lead toxicity",
+    "basophilic stippling",
+    "succimer chelation"
+   ],
+   "mergedFrom": [
+    "Lead poisoning in children"
+   ]
+  },
+  {
+   "conceptId": "PED-organophosphate-poisoning",
+   "title": "Organophosphate poisoning",
+   "aliases": [
+    "organophosphate",
+    "atropine pralidoxime",
+    "cholinergic crisis"
+   ],
+   "mergedFrom": [
+    "Organophosphate poisoning"
+   ]
+  },
+  {
+   "conceptId": "PED-atopic-dermatitis-in-children",
+   "title": "Atopic dermatitis in children",
+   "aliases": [
+    "atopic dermatitis",
+    "filaggrin",
+    "topical steroids"
+   ],
+   "mergedFrom": [
+    "Atopic dermatitis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-pulmonary-valve-stenosis",
+   "title": "Pulmonary valve stenosis",
+   "aliases": [
+    "pulmonary stenosis",
+    "balloon valvuloplasty",
+    "ejection click"
+   ],
+   "mergedFrom": [
+    "Pulmonary valve stenosis"
+   ]
+  },
+  {
+   "conceptId": "PED-aortic-valve-stenosis-in-children",
+   "title": "Aortic valve stenosis in children",
+   "aliases": [
+    "aortic stenosis",
+    "bicuspid valve",
+    "balloon valvotomy"
+   ],
+   "mergedFrom": [
+    "Aortic valve stenosis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-anomalous-coronary-artery",
+   "title": "Anomalous coronary artery (ALCAPA)",
+   "aliases": [
+    "alcapa",
+    "bland-white-garland",
+    "infant mi"
+   ],
+   "mergedFrom": [
+    "Anomalous coronary artery (ALCAPA)"
+   ]
+  },
+  {
+   "conceptId": "PED-wolff-parkinson-white-syndrome",
+   "title": "Wolff-Parkinson-White syndrome",
+   "aliases": [
+    "wpw syndrome",
+    "delta wave",
+    "accessory pathway"
+   ],
+   "mergedFrom": [
+    "Wolff-Parkinson-White syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-complete-heart-block",
+   "title": "Congenital complete heart block",
+   "aliases": [
+    "complete heart block",
+    "neonatal lupus",
+    "anti-ro antibody"
+   ],
+   "mergedFrom": [
+    "Congenital complete heart block"
+   ]
+  },
+  {
+   "conceptId": "PED-subglottic-haemangioma",
+   "title": "Subglottic haemangioma",
+   "aliases": [
+    "subglottic hemangioma",
+    "beard distribution",
+    "propranolol"
+   ],
+   "mergedFrom": [
+    "Subglottic haemangioma"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-alloimmune-thrombocytopenia",
+   "title": "Neonatal alloimmune thrombocytopenia",
+   "aliases": [
+    "nait",
+    "hpa-1a antibody",
+    "intracranial bleed"
+   ],
+   "mergedFrom": [
+    "Neonatal alloimmune thrombocytopenia"
+   ]
+  },
+  {
+   "conceptId": "PED-alpha-1-antitrypsin-deficiency",
+   "title": "Alpha-1 antitrypsin deficiency",
+   "aliases": [
+    "alpha-1 antitrypsin",
+    "pizz phenotype",
+    "pas globules"
+   ],
+   "mergedFrom": [
+    "Alpha-1 antitrypsin deficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-neonatal-mastitis",
+   "title": "Neonatal mastitis",
+   "aliases": [
+    "neonatal mastitis",
+    "staph breast",
+    "incision avoid"
+   ],
+   "mergedFrom": [
+    "Neonatal mastitis"
+   ]
+  },
+  {
+   "conceptId": "PED-patent-urachus-and-urachal-cyst",
+   "title": "Patent urachus and urachal cyst",
+   "aliases": [
+    "patent urachus",
+    "urachal cyst",
+    "umbilical urine"
+   ],
+   "mergedFrom": [
+    "Patent urachus and urachal cyst"
+   ]
+  },
+  {
+   "conceptId": "PED-pompe-disease",
+   "title": "Pompe disease (GSD type II)",
+   "aliases": [
+    "pompe disease",
+    "acid maltase",
+    "cardiomegaly"
+   ],
+   "mergedFrom": [
+    "Pompe disease (GSD type II)"
+   ]
+  },
+  {
+   "conceptId": "PED-hurler-syndrome",
+   "title": "Hurler syndrome (MPS type I)",
+   "aliases": [
+    "hurler syndrome",
+    "iduronidase",
+    "corneal clouding"
+   ],
+   "mergedFrom": [
+    "Hurler syndrome (MPS type I)"
+   ]
+  },
+  {
+   "conceptId": "PED-hunter-syndrome",
+   "title": "Hunter syndrome (MPS type II)",
+   "aliases": [
+    "hunter syndrome",
+    "x-linked mps",
+    "no corneal cloud"
+   ],
+   "mergedFrom": [
+    "Hunter syndrome (MPS type II)"
+   ]
+  },
+  {
+   "conceptId": "PED-niemann-pick-disease",
+   "title": "Niemann-Pick disease",
+   "aliases": [
+    "niemann-pick",
+    "sphingomyelinase",
+    "foam cells"
+   ],
+   "mergedFrom": [
+    "Niemann-Pick disease"
+   ]
+  },
+  {
+   "conceptId": "PED-lesch-nyhan-syndrome",
+   "title": "Lesch-Nyhan syndrome",
+   "aliases": [
+    "lesch-nyhan",
+    "hgprt deficiency",
+    "self-mutilation"
+   ],
+   "mergedFrom": [
+    "Lesch-Nyhan syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-ornithine-transcarbamylase-deficiency",
+   "title": "Ornithine transcarbamylase deficiency",
+   "aliases": [
+    "otc deficiency",
+    "orotic aciduria",
+    "hyperammonemia"
+   ],
+   "mergedFrom": [
+    "Ornithine transcarbamylase deficiency"
+   ]
+  },
+  {
+   "conceptId": "PED-acute-bacterial-meningitis",
+   "title": "Acute bacterial meningitis",
+   "aliases": [
+    "bacterial meningitis",
+    "dexamethasone",
+    "csf pleocytosis"
+   ],
+   "mergedFrom": [
+    "Acute bacterial meningitis"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-osteomyelitis",
+   "title": "Paediatric osteomyelitis",
+   "aliases": [
+    "osteomyelitis",
+    "metaphysis bone",
+    "brodie abscess"
+   ],
+   "mergedFrom": [
+    "Paediatric osteomyelitis"
+   ]
+  },
+  {
+   "conceptId": "PED-infectious-mononucleosis",
+   "title": "Infectious mononucleosis (EBV)",
+   "aliases": [
+    "epstein-barr",
+    "monospot",
+    "splenic rupture"
+   ],
+   "mergedFrom": [
+    "Infectious mononucleosis (EBV)"
+   ]
+  },
+  {
+   "conceptId": "PED-cat-scratch-disease",
+   "title": "Cat scratch disease (Bartonella)",
+   "aliases": [
+    "cat scratch",
+    "bartonella henselae",
+    "parinaud ocular"
+   ],
+   "mergedFrom": [
+    "Cat scratch disease (Bartonella)"
+   ]
+  },
+  {
+   "conceptId": "PED-rocky-mountain-spotted-fever",
+   "title": "Rocky Mountain spotted fever",
+   "aliases": [
+    "rmsf",
+    "rickettsia",
+    "doxycycline child"
+   ],
+   "mergedFrom": [
+    "Rocky Mountain spotted fever"
+   ]
+  },
+  {
+   "conceptId": "PED-juvenile-dermatomyositis",
+   "title": "Juvenile dermatomyositis",
+   "aliases": [
+    "jdm",
+    "gottron papules",
+    "heliotrope rash"
+   ],
+   "mergedFrom": [
+    "Juvenile dermatomyositis"
+   ]
+  },
+  {
+   "conceptId": "PED-brachial-plexus-birth-injury",
+   "title": "Brachial plexus birth injury",
+   "aliases": [
+    "erb palsy",
+    "klumpke palsy",
+    "waiter tip"
+   ],
+   "mergedFrom": [
+    "Brachial plexus birth injury"
+   ]
+  },
+  {
+   "conceptId": "PED-congenital-muscular-torticollis",
+   "title": "Congenital muscular torticollis",
+   "aliases": [
+    "torticollis",
+    "sternocleidomastoid",
+    "plagiocephaly"
+   ],
+   "mergedFrom": [
+    "Congenital muscular torticollis"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-systemic-lupus",
+   "title": "Paediatric systemic lupus",
+   "aliases": [
+    "pediatric sle",
+    "anti-dsdna",
+    "lupus nephritis"
+   ],
+   "mergedFrom": [
+    "Paediatric systemic lupus"
+   ]
+  },
+  {
+   "conceptId": "PED-rhabdomyosarcoma-in-children",
+   "title": "Rhabdomyosarcoma in children",
+   "aliases": [
+    "rhabdomyosarcoma",
+    "sarcoma botryoides",
+    "desmin positive"
+   ],
+   "mergedFrom": [
+    "Rhabdomyosarcoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-hepatoblastoma-in-children",
+   "title": "Hepatoblastoma in children",
+   "aliases": [
+    "hepatoblastoma",
+    "alpha fetoprotein",
+    "beckwith liver"
+   ],
+   "mergedFrom": [
+    "Hepatoblastoma in children"
+   ]
+  },
+  {
+   "conceptId": "PED-acute-myeloid-leukaemia-in-children",
+   "title": "Acute myeloid leukaemia in children",
+   "aliases": [
+    "pediatric aml",
+    "auer rods",
+    "down syndrome aml"
+   ],
+   "mergedFrom": [
+    "Acute myeloid leukaemia in children"
+   ]
+  },
+  {
+   "conceptId": "PED-methemoglobinemia-in-children",
+   "title": "Methemoglobinemia in children",
+   "aliases": [
+    "methemoglobinemia",
+    "methylene blue",
+    "chocolate blood"
+   ],
+   "mergedFrom": [
+    "Methemoglobinemia in children"
+   ]
+  },
+  {
+   "conceptId": "PED-megaloblastic-anaemia-in-children",
+   "title": "Megaloblastic anaemia in children",
+   "aliases": [
+    "megaloblastic anemia",
+    "hypersegmented pmn",
+    "vitamin b12"
+   ],
+   "mergedFrom": [
+    "Megaloblastic anaemia in children"
+   ]
+  },
+  {
+   "conceptId": "PED-iron-deficiency-anaemia-in-children",
+   "title": "Iron deficiency anaemia in children",
+   "aliases": [
+    "iron deficiency",
+    "cow milk anemia",
+    "mentzer index"
+   ],
+   "mergedFrom": [
+    "Iron deficiency anaemia in children"
+   ]
+  },
+  {
+   "conceptId": "PED-annular-pancreas-in-children",
+   "title": "Annular pancreas in children",
+   "aliases": [
+    "annular pancreas",
+    "double bubble",
+    "ventral bud"
+   ],
+   "mergedFrom": [
+    "Annular pancreas in children"
+   ]
+  },
+  {
+   "conceptId": "PED-peutz-jeghers-syndrome",
+   "title": "Peutz-Jeghers syndrome",
+   "aliases": [
+    "peutz-jeghers",
+    "stk11 gene",
+    "hamartoma polyp"
+   ],
+   "mergedFrom": [
+    "Peutz-Jeghers syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-juvenile-polyposis-syndrome",
+   "title": "Juvenile polyposis syndrome",
+   "aliases": [
+    "juvenile polyposis",
+    "smad4 bmpr1a",
+    "rectal polyp"
+   ],
+   "mergedFrom": [
+    "Juvenile polyposis syndrome"
+   ]
+  },
+  {
+   "conceptId": "PED-multicystic-dysplastic-kidney",
+   "title": "Multicystic dysplastic kidney",
+   "aliases": [
+    "mcd kidney",
+    "nonfunctioning cyst",
+    "renal dysplasia"
+   ],
+   "mergedFrom": [
+    "Multicystic dysplastic kidney"
+   ]
+  },
+  {
+   "conceptId": "PED-ureteropelvic-junction-obstruction",
+   "title": "Ureteropelvic junction obstruction",
+   "aliases": [
+    "upj obstruction",
+    "anderson-hynes",
+    "mag3 renogram"
+   ],
+   "mergedFrom": [
+    "Ureteropelvic junction obstruction"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-urolithiasis",
+   "title": "Paediatric urolithiasis",
+   "aliases": [
+    "pediatric stones",
+    "hypercalciuria",
+    "renal ultrasound"
+   ],
+   "mergedFrom": [
+    "Paediatric urolithiasis"
+   ]
+  },
+  {
+   "conceptId": "PED-chiari-malformation-in-children",
+   "title": "Chiari malformation in children",
+   "aliases": [
+    "chiari malformation",
+    "tonsillar herniation",
+    "syringomyelia"
+   ],
+   "mergedFrom": [
+    "Chiari malformation in children"
+   ]
+  },
+  {
+   "conceptId": "PED-neural-tube-defects",
+   "title": "Neural tube defects (myelomeningocele)",
+   "aliases": [
+    "myelomeningocele",
+    "spina bifida",
+    "folic acid"
+   ],
+   "mergedFrom": [
+    "Neural tube defects (myelomeningocele)"
+   ]
+  },
+  {
+   "conceptId": "PED-bell-palsy-in-children",
+   "title": "Bell palsy in children",
+   "aliases": [
+    "bell palsy",
+    "facial nerve",
+    "lagophthalmos"
+   ],
+   "mergedFrom": [
+    "Bell palsy in children"
+   ]
+  },
+  {
+   "conceptId": "PED-paediatric-migraine-headache",
+   "title": "Paediatric migraine headache",
+   "aliases": [
+    "pediatric migraine",
+    "visual aura",
+    "triptan therapy"
+   ],
+   "mergedFrom": [
+    "Paediatric migraine headache"
+   ]
+  },
+  {
+   "conceptId": "PED-acute-otitis-media-in-children",
+   "title": "Acute otitis media in children",
+   "aliases": [
+    "otitis media",
+    "bulging tympanic",
+    "high-dose amox"
+   ],
+   "mergedFrom": [
+    "Acute otitis media in children"
+   ]
+  },
+  {
+   "conceptId": "PED-periorbital-and-orbital-cellulitis",
+   "title": "Periorbital and orbital cellulitis",
+   "aliases": [
+    "orbital cellulitis",
+    "preseptal cellulitis",
+    "ethmoid sinus"
+   ],
+   "mergedFrom": [
+    "Periorbital and orbital cellulitis"
+   ]
+  },
+  {
+   "conceptId": "PED-amblyopia-and-strabismus",
+   "title": "Amblyopia and strabismus",
+   "aliases": [
+    "amblyopia",
+    "lazy eye",
+    "patching therapy"
+   ],
+   "mergedFrom": [
+    "Amblyopia and strabismus"
+   ]
+  },
+  {
+   "conceptId": "PED-infantile-haemangioma",
+   "title": "Infantile haemangioma",
+   "aliases": [
+    "infantile hemangioma",
+    "phace syndrome",
+    "oral propranolol"
+   ],
+   "mergedFrom": [
+    "Infantile haemangioma"
+   ]
+  },
+  {
+   "conceptId": "PED-erythema-multiforme-and-sjs",
+   "title": "Erythema multiforme and SJS",
+   "aliases": [
+    "erythema multiforme",
+    "target lesions",
+    "hsv trigger"
+   ],
+   "mergedFrom": [
+    "Erythema multiforme and SJS"
+   ]
+  },
+  {
+   "conceptId": "PED-scabies-and-pediculosis-in-children",
+   "title": "Scabies and pediculosis in children",
+   "aliases": [
+    "scabies",
+    "permethrin 5%",
+    "nocturnal itch"
+   ],
+   "mergedFrom": [
+    "Scabies and pediculosis in children"
+   ]
+  },
+  {
+   "conceptId": "PED-acetaminophen-toxicity-in-children",
+   "title": "Acetaminophen toxicity in children",
+   "aliases": [
+    "paracetamol overdose",
+    "n-acetylcysteine",
+    "rumack-matthew"
+   ],
+   "mergedFrom": [
+    "Acetaminophen toxicity in children"
+   ]
+  },
+  {
+   "conceptId": "PED-caustic-ingestion-in-children",
+   "title": "Caustic ingestion in children",
+   "aliases": [
+    "caustic ingestion",
+    "alkali liquefaction",
+    "upper endoscopy"
+   ],
+   "mergedFrom": [
+    "Caustic ingestion in children"
+   ]
+  },
+  {
+   "conceptId": "PED-hydrocarbon-aspiration-in-children",
+   "title": "Hydrocarbon aspiration in children",
+   "aliases": [
+    "hydrocarbon toxicity",
+    "kerosene aspiration",
+    "chemical pneumonitis"
+   ],
+   "mergedFrom": [
+    "Hydrocarbon aspiration in children"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

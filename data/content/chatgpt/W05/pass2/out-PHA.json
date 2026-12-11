@@ -1,0 +1,980 @@
+{
+  "subject": "Pharmacology",
+  "concepts": [
+    {
+      "conceptId": "PHA-anticholinesterases",
+      "title": "Reversible anticholinesterases",
+      "aliases": [
+        "neostigmine",
+        "physostigmine",
+        "pyridostigmine"
+      ],
+      "mergedFrom": [
+        "Reversible Anticholinesterases"
+      ]
+    },
+    {
+      "conceptId": "PHA-organophosphates-oximes",
+      "title": "Organophosphate poisoning and oximes",
+      "aliases": [
+        "organophosphates",
+        "pralidoxime",
+        "cholinergic crisis"
+      ],
+      "mergedFrom": [
+        "Organophosphate Poisoning & Oximes"
+      ]
+    },
+    {
+      "conceptId": "PHA-nonselective-alpha-blockers",
+      "title": "Nonselective alpha blockers",
+      "aliases": [
+        "phenoxybenzamine",
+        "phentolamine",
+        "pheochromocytoma"
+      ],
+      "mergedFrom": [
+        "Nonselective Alpha Blockers"
+      ]
+    },
+    {
+      "conceptId": "PHA-glaucoma-drugs",
+      "title": "Glaucoma pharmacotherapy",
+      "aliases": [
+        "angle-closure",
+        "timolol",
+        "brimonidine",
+        "acetazolamide"
+      ],
+      "mergedFrom": [
+        "Aqueous Humor Suppressants",
+        "Acute Angle-Closure Glaucoma Rx"
+      ]
+    },
+    {
+      "conceptId": "PHA-ocular-bladder-autonomic",
+      "title": "Autonomic ocular and bladder drugs",
+      "aliases": [
+        "mirabegron",
+        "oxybutynin",
+        "mydriatics"
+      ],
+      "mergedFrom": [
+        "Autonomic Ocular & Bladder Drugs"
+      ]
+    },
+    {
+      "conceptId": "PHA-hypertensive-emergency-drugs",
+      "title": "Hypertensive emergency drugs",
+      "aliases": [
+        "nitroprusside",
+        "labetalol",
+        "clevidipine"
+      ],
+      "mergedFrom": [
+        "Hypertensive Emergency Drugs"
+      ]
+    },
+    {
+      "conceptId": "PHA-prostaglandin-analogues",
+      "title": "Prostaglandin analogues",
+      "aliases": [
+        "misoprostol",
+        "alprostadil",
+        "epoprostenol"
+      ],
+      "mergedFrom": [
+        "Prostaglandin Analogs in Clinic"
+      ]
+    },
+    {
+      "conceptId": "PHA-intravenous-anaesthetics",
+      "title": "Intravenous anaesthetics",
+      "aliases": [
+        "propofol",
+        "ketamine",
+        "etomidate"
+      ],
+      "mergedFrom": [
+        "Intravenous Anesthetics"
+      ]
+    },
+    {
+      "conceptId": "PHA-barbiturates",
+      "title": "Barbiturates",
+      "aliases": [
+        "phenobarbital",
+        "thiopental",
+        "porphyria"
+      ],
+      "mergedFrom": [
+        "Barbiturates & CNS Depressants"
+      ]
+    },
+    {
+      "conceptId": "PHA-status-epilepticus-drugs",
+      "title": "Status epilepticus and eclampsia drugs",
+      "aliases": [
+        "status epilepticus",
+        "magnesium sulfate",
+        "lorazepam iv"
+      ],
+      "mergedFrom": [
+        "Status Epilepticus & Eclampsia"
+      ]
+    },
+    {
+      "conceptId": "PHA-antiparkinson-anticholinergics",
+      "title": "Amantadine and central M-blockers",
+      "aliases": [
+        "amantadine",
+        "trihexyphenidyl",
+        "benztropine"
+      ],
+      "mergedFrom": [
+        "Amantadine & Central M-Blockers"
+      ]
+    },
+    {
+      "conceptId": "PHA-skeletal-muscle-relaxants",
+      "title": "Skeletal muscle relaxants",
+      "aliases": [
+        "baclofen",
+        "tizanidine",
+        "dantrolene"
+      ],
+      "mergedFrom": [
+        "Skeletal Muscle Relaxants"
+      ]
+    },
+    {
+      "conceptId": "PHA-neuroleptic-malignant-syndrome",
+      "title": "Neuroleptic malignant syndrome",
+      "aliases": [
+        "nms",
+        "bromocriptine",
+        "lead-pipe rigidity"
+      ],
+      "mergedFrom": [
+        "Neuroleptic Malignant Syndrome"
+      ]
+    },
+    {
+      "conceptId": "PHA-tricyclic-antidepressants",
+      "title": "Tricyclic antidepressants (TCAs)",
+      "aliases": [
+        "amitriptyline",
+        "tca overdose",
+        "qrs bicarbonate"
+      ],
+      "mergedFrom": [
+        "Tricyclic Antidepressants & Overdose",
+        "Salicylate & TCA Overdose"
+      ]
+    },
+    {
+      "conceptId": "PHA-bipolar-mood-stabilisers",
+      "title": "Bipolar mood stabilisers",
+      "aliases": [
+        "lamotrigine bipolar",
+        "valproate mania",
+        "quetiapine"
+      ],
+      "mergedFrom": [
+        "Bipolar Mood Stabilizers"
+      ]
+    },
+    {
+      "conceptId": "PHA-adhd-drugs",
+      "title": "ADHD stimulants and non-stimulants",
+      "aliases": [
+        "methylphenidate",
+        "atomoxetine",
+        "guanfacine"
+      ],
+      "mergedFrom": [
+        "ADHD Stimulants & Non-Stimulants"
+      ]
+    },
+    {
+      "conceptId": "PHA-h-pylori-regimens",
+      "title": "Helicobacter pylori eradication",
+      "aliases": [
+        "h pylori",
+        "quadruple therapy",
+        "clarithromycin"
+      ],
+      "mergedFrom": [
+        "Helicobacter pylori Eradication"
+      ]
+    },
+    {
+      "conceptId": "PHA-uterotonics",
+      "title": "Oxytocin and uterotonics",
+      "aliases": [
+        "oxytocin",
+        "uterotonics",
+        "methylergonovine",
+        "carboprost"
+      ],
+      "mergedFrom": [
+        "Oxytocin and Uterotonic Pharmacology"
+      ]
+    },
+    {
+      "conceptId": "PHA-metronidazole",
+      "title": "Metronidazole and nitroimidazoles",
+      "aliases": [
+        "metronidazole",
+        "tinidazole",
+        "disulfiram reaction"
+      ],
+      "mergedFrom": [
+        "Metronidazole and Nitroimidazoles"
+      ]
+    },
+    {
+      "conceptId": "PHA-heavy-metal-chelators",
+      "title": "Heavy metal chelators",
+      "aliases": [
+        "dimercaprol bal",
+        "succimer dmsa",
+        "deferoxamine iron"
+      ],
+      "mergedFrom": [
+        "Heavy Metal Chelators"
+      ]
+    },
+    {
+      "conceptId": "PHA-toxic-alcohols-fomepizole",
+      "title": "Toxic alcohols and fomepizole",
+      "aliases": [
+        "methanol toxicity",
+        "ethylene glycol",
+        "fomepizole adh"
+      ],
+      "mergedFrom": [
+        "Toxic Alcohols & Fomepizole"
+      ]
+    },
+    {
+      "conceptId": "PHA-co-snakebite-antidotes",
+      "title": "Carbon monoxide and snakebite antidotes",
+      "aliases": [
+        "carbon monoxide hbo",
+        "snakebite antivenom",
+        "neostigmine cobra"
+      ],
+      "mergedFrom": [
+        "Carbon Monoxide & Snakebite"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Drug Absorption & pH Partition",
+      "conceptId": "PHA-ion-trapping"
+    },
+    {
+      "concept": "Oral Bioavailability & First-Pass",
+      "conceptId": "PHA-bioavailability"
+    },
+    {
+      "concept": "Volume of Distribution Kinetics",
+      "conceptId": "PHA-volume-of-distribution"
+    },
+    {
+      "concept": "Plasma Protein Binding Dynamics",
+      "conceptId": "PHA-pharmacokinetics-and-drug-metabolism"
+    },
+    {
+      "concept": "First-Order vs Zero-Order Kinetics",
+      "conceptId": "PHA-zero-order-kinetics"
+    },
+    {
+      "concept": "Elimination Half-Life & Steady State",
+      "conceptId": "PHA-half-life-steady-state"
+    },
+    {
+      "concept": "Loading & Maintenance Dosing",
+      "conceptId": "PHA-loading-maintenance-dose"
+    },
+    {
+      "concept": "Cytochrome P450 Inducers & Inhibitors",
+      "conceptId": "PHA-cyp450-interactions"
+    },
+    {
+      "concept": "Phase I & Phase II Biotransformation",
+      "conceptId": "PHA-pharmacokinetics-and-drug-metabolism"
+    },
+    {
+      "concept": "Renal & Hepatic Drug Clearance",
+      "conceptId": "PHA-pharmacokinetics-and-drug-metabolism"
+    },
+    {
+      "concept": "Potency vs Efficacy on DRC",
+      "conceptId": "PHA-potency-efficacy"
+    },
+    {
+      "concept": "Competitive vs Noncompetitive Block",
+      "conceptId": "PHA-drug-antagonism"
+    },
+    {
+      "concept": "Partial Agonists & Inverse Agonists",
+      "conceptId": "PHA-drug-response-curves-and-selectivity"
+    },
+    {
+      "concept": "Spare Receptors & Desensitization",
+      "conceptId": "PHA-drug-response-curves-and-selectivity"
+    },
+    {
+      "concept": "Therapeutic Index & Safety Margin",
+      "conceptId": "PHA-potency-efficacy"
+    },
+    {
+      "concept": "G-Protein Coupled Receptor Signaling",
+      "conceptId": "PHA-receptor-signalling"
+    },
+    {
+      "concept": "Clinical Trial Phases I to IV",
+      "conceptId": "PHA-drug-development"
+    },
+    {
+      "concept": "Pharmacovigilance & ADR Types",
+      "conceptId": "PHA-adr-types"
+    },
+    {
+      "concept": "Pharmacogenetics & Polymorphisms",
+      "conceptId": "PHA-pharmacokinetics-and-drug-metabolism"
+    },
+    {
+      "concept": "Teratogenicity & Pregnancy Drugs",
+      "conceptId": "PHA-teratogenic-drugs"
+    },
+    {
+      "concept": "Direct Muscarinic Agonists",
+      "conceptId": "PHA-muscarinic-agonists"
+    },
+    {
+      "concept": "Atropine & Antimuscarinic Drugs",
+      "conceptId": "PHA-antimuscarinics"
+    },
+    {
+      "concept": "Depolarizing NMJ Blockers",
+      "conceptId": "PHA-nmbas"
+    },
+    {
+      "concept": "Nondepolarizing NMJ Blockers",
+      "conceptId": "PHA-nmbas"
+    },
+    {
+      "concept": "NMJ Block Reversal & Sugammadex",
+      "conceptId": "PHA-nmbas"
+    },
+    {
+      "concept": "Epinephrine & Norepinephrine",
+      "conceptId": "PHA-vasopressors-inotropes"
+    },
+    {
+      "concept": "Dopamine & Dobutamine Inotropes",
+      "conceptId": "PHA-vasopressors-inotropes"
+    },
+    {
+      "concept": "Indirect & Mixed Sympathomimetics",
+      "conceptId": "PHA-indirect-sympathomimetics"
+    },
+    {
+      "concept": "Selective Alpha-1 Adrenoceptor Drugs",
+      "conceptId": "PHA-alpha1-blockers"
+    },
+    {
+      "concept": "Central Alpha-2 Agonists",
+      "conceptId": "PHA-alpha2-agonists"
+    },
+    {
+      "concept": "Cardioselective Beta-1 Blockers",
+      "conceptId": "PHA-beta-blockers"
+    },
+    {
+      "concept": "Nonselective & Mixed Beta Blockers",
+      "conceptId": "PHA-beta-blockers"
+    },
+    {
+      "concept": "Beta-Blocker Toxicity & Reversal",
+      "conceptId": "PHA-beta-blockers"
+    },
+    {
+      "concept": "Prostaglandin Analogs in Glaucoma",
+      "conceptId": "PHA-prostaglandin-glaucoma"
+    },
+    {
+      "concept": "Loop Diuretics & Ototoxicity",
+      "conceptId": "PHA-loop-diuretics"
+    },
+    {
+      "concept": "Thiazides & Calcium Handling",
+      "conceptId": "PHA-thiazide-diuretics"
+    },
+    {
+      "concept": "Potassium-Sparing Diuretics",
+      "conceptId": "PHA-potassium-sparing-diuretics"
+    },
+    {
+      "concept": "Carbonic Anhydrase & Osmotics",
+      "conceptId": "PHA-carbonic-anhydrase-inhibitors"
+    },
+    {
+      "concept": "ACE Inhibitors & Bradykinin",
+      "conceptId": "PHA-ace-inhibitors"
+    },
+    {
+      "concept": "ARBs & ARNI (Sacubitril-Valsartan)",
+      "conceptId": "PHA-arb"
+    },
+    {
+      "concept": "Dihydropyridine Calcium Blockers",
+      "conceptId": "PHA-calcium-channel-blockers"
+    },
+    {
+      "concept": "Nondihydropyridine CCB Agents",
+      "conceptId": "PHA-calcium-channel-blockers"
+    },
+    {
+      "concept": "Direct Vasodilators & Minoxidil",
+      "conceptId": "PHA-direct-vasodilators"
+    },
+    {
+      "concept": "Organic Nitrates & Antianginals",
+      "conceptId": "PHA-nitrates"
+    },
+    {
+      "concept": "Heart Failure GDMT & Inotropes",
+      "conceptId": "PHA-digoxin"
+    },
+    {
+      "concept": "Class IA & IB Antiarrhythmics",
+      "conceptId": "PHA-antiarrhythmics"
+    },
+    {
+      "concept": "Class IC Antiarrhythmics",
+      "conceptId": "PHA-antiarrhythmics"
+    },
+    {
+      "concept": "Class III Amiodarone & Dronedarone",
+      "conceptId": "PHA-amiodarone"
+    },
+    {
+      "concept": "Adenosine & Nodal Antiarrhythmics",
+      "conceptId": "PHA-adenosine"
+    },
+    {
+      "concept": "Statins & Myopathy Interactions",
+      "conceptId": "PHA-statins"
+    },
+    {
+      "concept": "PCSK9 Inhibitors & Inclisiran",
+      "conceptId": "PHA-pcsk9"
+    },
+    {
+      "concept": "Ezetimibe, Bempedoic & Resins",
+      "conceptId": "PHA-ezetimibe-bempedoic"
+    },
+    {
+      "concept": "Fibrates, Niacin & Triglycerides",
+      "conceptId": "PHA-fibrates"
+    },
+    {
+      "concept": "Unfractionated Heparin & HIT",
+      "conceptId": "PHA-heparins"
+    },
+    {
+      "concept": "LMWH & Fondaparinux Kinetics",
+      "conceptId": "PHA-heparins"
+    },
+    {
+      "concept": "Warfarin & Vitamin K Reversal",
+      "conceptId": "PHA-warfarin"
+    },
+    {
+      "concept": "Direct Oral Anticoagulants",
+      "conceptId": "PHA-doacs"
+    },
+    {
+      "concept": "DOAC Reversal & Parenteral DTIs",
+      "conceptId": "PHA-doacs"
+    },
+    {
+      "concept": "Aspirin & P2Y12 Antiplatelets",
+      "conceptId": "PHA-p2y12"
+    },
+    {
+      "concept": "GP IIb/IIIa & PDE Antiplatelets",
+      "conceptId": "PHA-gpiib-iiia"
+    },
+    {
+      "concept": "Thrombolytics & Fibrinolysis",
+      "conceptId": "PHA-thrombolytics"
+    },
+    {
+      "concept": "Antifibrinolytics & Hemostatics",
+      "conceptId": "PHA-tranexamic-acid"
+    },
+    {
+      "concept": "Hematopoietic Growth Factors",
+      "conceptId": "PHA-g-csf"
+    },
+    {
+      "concept": "First & Second Gen H1 Blockers",
+      "conceptId": "PHA-h1-antihistamines"
+    },
+    {
+      "concept": "Serotonin Receptors & Syndrome",
+      "conceptId": "PHA-serotonin-receptors"
+    },
+    {
+      "concept": "Acute Migraine Triptans & Gepants",
+      "conceptId": "PHA-migraine-drugs"
+    },
+    {
+      "concept": "Migraine Prophylaxis & CGRP mAbs",
+      "conceptId": "PHA-migraine-drugs"
+    },
+    {
+      "concept": "Nonselective NSAIDs & Toxicity",
+      "conceptId": "PHA-nsaids"
+    },
+    {
+      "concept": "Selective COX-2 & Acetaminophen",
+      "conceptId": "PHA-paracetamol"
+    },
+    {
+      "concept": "Acute Gout & Colchicine Therapy",
+      "conceptId": "PHA-colchicine"
+    },
+    {
+      "concept": "Chronic Urate-Lowering Therapy",
+      "conceptId": "PHA-xanthine-oxidase-inhibitors"
+    },
+    {
+      "concept": "Rheumatoid DMARDs & Biologics",
+      "conceptId": "PHA-conventional-dmards"
+    },
+    {
+      "concept": "Inhalational Anesthetics & MAC",
+      "conceptId": "PHA-inhalational-anaesthetics"
+    },
+    {
+      "concept": "Local Anesthetics & LAST Toxicity",
+      "conceptId": "PHA-local-anaesthetics"
+    },
+    {
+      "concept": "Benzodiazepines & GABA-A Sites",
+      "conceptId": "PHA-benzodiazepines"
+    },
+    {
+      "concept": "Flumazenil & Z-Drug Hypnotics",
+      "conceptId": "PHA-z-drugs-dora"
+    },
+    {
+      "concept": "Phenytoin & Carbamazepine AEDs",
+      "conceptId": "PHA-carbamazepine"
+    },
+    {
+      "concept": "Valproate & Broad-Spectrum AEDs",
+      "conceptId": "PHA-valproate"
+    },
+    {
+      "concept": "Absence & Specialized AEDs",
+      "conceptId": "PHA-ethosuximide"
+    },
+    {
+      "concept": "Levodopa & Carbidopa Kinetics",
+      "conceptId": "PHA-levodopa"
+    },
+    {
+      "concept": "Dopamine Agonists in Parkinson",
+      "conceptId": "PHA-dopamine-agonists"
+    },
+    {
+      "concept": "MAO-B & COMT Inhibitors",
+      "conceptId": "PHA-levodopa"
+    },
+    {
+      "concept": "Strong Opioid Agonists",
+      "conceptId": "PHA-opioid-analgesics"
+    },
+    {
+      "concept": "Atypical Opioids & Tramadol",
+      "conceptId": "PHA-opioid-analgesics"
+    },
+    {
+      "concept": "Mixed Agonist-Antagonist Opioids",
+      "conceptId": "PHA-opioid-analgesics"
+    },
+    {
+      "concept": "Opioid Antagonists & Overdose",
+      "conceptId": "PHA-opioid-antagonists"
+    },
+    {
+      "concept": "Opioid Use Disorder Maintenance",
+      "conceptId": "PHA-opioid-analgesics"
+    },
+    {
+      "concept": "Typical Antipsychotics & EPS",
+      "conceptId": "PHA-typical-antipsychotics"
+    },
+    {
+      "concept": "Atypical Antipsychotics & Clozapine",
+      "conceptId": "PHA-atypical-antipsychotics"
+    },
+    {
+      "concept": "SSRIs & Discontinuation Syndrome",
+      "conceptId": "PHA-antidepressants"
+    },
+    {
+      "concept": "SNRIs & Atypical Antidepressants",
+      "conceptId": "PHA-antidepressants"
+    },
+    {
+      "concept": "MAO Inhibitors & Interactions",
+      "conceptId": "PHA-maoi"
+    },
+    {
+      "concept": "Lithium Pharmacology & Toxicity",
+      "conceptId": "PHA-lithium"
+    },
+    {
+      "concept": "Asthma Beta-2 Agonists & MART",
+      "conceptId": "PHA-beta-adrenergic-agonists"
+    },
+    {
+      "concept": "Inhaled Steroids & Antimuscarinics",
+      "conceptId": "PHA-inhaled-corticosteroids"
+    },
+    {
+      "concept": "Leukotriene & Methylxanthine Drugs",
+      "conceptId": "PHA-montelukast"
+    },
+    {
+      "concept": "Severe Asthma Biologics",
+      "conceptId": "PHA-asthma-atopy-biologics"
+    },
+    {
+      "concept": "Proton Pump Inhibitors & PCABs",
+      "conceptId": "PHA-ppi"
+    },
+    {
+      "concept": "H2 Blockers, Sucralfate & Antacids",
+      "conceptId": "PHA-h2-blockers"
+    },
+    {
+      "concept": "Antiemetic 5-HT3 & NK1 Blockers",
+      "conceptId": "PHA-antiemetics"
+    },
+    {
+      "concept": "Prokinetics & Laxative Classes",
+      "conceptId": "PHA-constipation-drugs"
+    },
+    {
+      "concept": "Inflammatory Bowel Disease Drugs",
+      "conceptId": "PHA-ibd-drugs"
+    },
+    {
+      "concept": "Insulin Preparations and Kinetics",
+      "conceptId": "PHA-insulin-analogues"
+    },
+    {
+      "concept": "Metformin Mechanism and Lactic Acidosis",
+      "conceptId": "PHA-metformin"
+    },
+    {
+      "concept": "Sulfonylureas and Meglitinides",
+      "conceptId": "PHA-oral-hypoglycaemics"
+    },
+    {
+      "concept": "SGLT2 Inhibitors and Cardiorenal Benefit",
+      "conceptId": "PHA-sglt2"
+    },
+    {
+      "concept": "GLP-1 Receptor Agonists and Tirzepatide",
+      "conceptId": "PHA-glp1"
+    },
+    {
+      "concept": "DPP-4 Inhibitors, TZDs, and Acarbose",
+      "conceptId": "PHA-oral-hypoglycaemics"
+    },
+    {
+      "concept": "Thyroid Hormone Replacement Therapy",
+      "conceptId": "PHA-levothyroxine"
+    },
+    {
+      "concept": "Thionamides and Thyroid Storm Therapy",
+      "conceptId": "PHA-antithyroid"
+    },
+    {
+      "concept": "Glucocorticoid Mechanisms and Potency",
+      "conceptId": "PHA-corticosteroids"
+    },
+    {
+      "concept": "Corticosteroid Adverse Effects",
+      "conceptId": "PHA-corticosteroids"
+    },
+    {
+      "concept": "Bisphosphonates and Osteoporosis",
+      "conceptId": "PHA-osteoporosis-drugs"
+    },
+    {
+      "concept": "Denosumab, Teriparatide, and Romosozumab",
+      "conceptId": "PHA-osteoporosis-drugs"
+    },
+    {
+      "concept": "Selective Estrogen Receptor Modulators",
+      "conceptId": "PHA-serms"
+    },
+    {
+      "concept": "Aromatase Inhibitors in Breast Cancer",
+      "conceptId": "PHA-aromatase-inhibitors"
+    },
+    {
+      "concept": "Combined Oral Contraceptives",
+      "conceptId": "PHA-hormonal-contraceptives"
+    },
+    {
+      "concept": "Progestins and Emergency Contraception",
+      "conceptId": "PHA-hormonal-contraceptives"
+    },
+    {
+      "concept": "Tocolytic Agents in Preterm Labor",
+      "conceptId": "PHA-tocolytics"
+    },
+    {
+      "concept": "Androgens, Antiandrogens, and 5-ARI",
+      "conceptId": "PHA-sex-steroids"
+    },
+    {
+      "concept": "Pituitary, Somatostatin, and ADH Drugs",
+      "conceptId": "PHA-vasopressin-drugs"
+    },
+    {
+      "concept": "Penicillin Pharmacology and Spectrum",
+      "conceptId": "PHA-beta-lactams"
+    },
+    {
+      "concept": "Beta-Lactamase Inhibitors and Combos",
+      "conceptId": "PHA-beta-lactams"
+    },
+    {
+      "concept": "Cephalosporin Generations and Spectrum",
+      "conceptId": "PHA-cephalosporins"
+    },
+    {
+      "concept": "Carbapenems and Monobactams",
+      "conceptId": "PHA-carbapenems"
+    },
+    {
+      "concept": "Vancomycin Pharmacology and Toxicity",
+      "conceptId": "PHA-vancomycin"
+    },
+    {
+      "concept": "Daptomycin and Lipoglycopeptides",
+      "conceptId": "PHA-daptomycin"
+    },
+    {
+      "concept": "Linezolid and Oxazolidinones",
+      "conceptId": "PHA-linezolid"
+    },
+    {
+      "concept": "Aminoglycoside Kinetics and Toxicity",
+      "conceptId": "PHA-aminoglycosides"
+    },
+    {
+      "concept": "Tetracyclines and Tigecycline",
+      "conceptId": "PHA-tetracyclines"
+    },
+    {
+      "concept": "Macrolides and Ketolides",
+      "conceptId": "PHA-macrolides"
+    },
+    {
+      "concept": "Clindamycin and Anaerobic Coverage",
+      "conceptId": "PHA-clindamycin"
+    },
+    {
+      "concept": "Fluoroquinolone Mechanisms and Spectrum",
+      "conceptId": "PHA-fluoroquinolones"
+    },
+    {
+      "concept": "Fluoroquinolone Adverse Effects",
+      "conceptId": "PHA-fluoroquinolones"
+    },
+    {
+      "concept": "Trimethoprim-Sulfamethoxazole Therapy",
+      "conceptId": "PHA-cotrimoxazole"
+    },
+    {
+      "concept": "Nitrofurantoin and Fosfomycin",
+      "conceptId": "PHA-urinary-antibiotics"
+    },
+    {
+      "concept": "Polymyxins and Chloramphenicol",
+      "conceptId": "PHA-polymyxins"
+    },
+    {
+      "concept": "Antimicrobial PK/PD Principles",
+      "conceptId": "PHA-antibiotic-pkpd"
+    },
+    {
+      "concept": "Antibiotic Resistance Mechanisms",
+      "conceptId": "PHA-antimicrobial-pharmacology"
+    },
+    {
+      "concept": "Antimicrobial Stewardship and Allergy",
+      "conceptId": "PHA-antimicrobial-pharmacology"
+    },
+    {
+      "concept": "First-Line Antitubercular Drugs",
+      "conceptId": "PHA-anti-tubercular"
+    },
+    {
+      "concept": "Drug-Resistant TB and BPaLM Regimen",
+      "conceptId": "PHA-anti-tubercular"
+    },
+    {
+      "concept": "Antileprosy Multidrug Therapy (MDT)",
+      "conceptId": "PHA-dapsone"
+    },
+    {
+      "concept": "Amphotericin B and Flucytosine",
+      "conceptId": "PHA-amphotericin-b"
+    },
+    {
+      "concept": "Azole Antifungals and Interactions",
+      "conceptId": "PHA-azole-antifungals"
+    },
+    {
+      "concept": "Echinocandins and Allylamines",
+      "conceptId": "PHA-echinocandins"
+    },
+    {
+      "concept": "Anti-Herpesvirus and CMV Antivirals",
+      "conceptId": "PHA-ganciclovir-foscarnet"
+    },
+    {
+      "concept": "Influenza and Respiratory Antivirals",
+      "conceptId": "PHA-influenza-antivirals"
+    },
+    {
+      "concept": "Hepatitis B and C Direct Antivirals",
+      "conceptId": "PHA-hepatitis-c-drugs"
+    },
+    {
+      "concept": "HIV NRTIs and NNRTIs",
+      "conceptId": "PHA-nrtis"
+    },
+    {
+      "concept": "HIV Integrase, Protease, and Entry Drugs",
+      "conceptId": "PHA-other-antiretrovirals"
+    },
+    {
+      "concept": "HIV ART Regimens, PrEP, and PEP",
+      "conceptId": "PHA-other-antiretrovirals"
+    },
+    {
+      "concept": "Chloroquine and Artemisinin Therapies",
+      "conceptId": "PHA-antimalarials"
+    },
+    {
+      "concept": "Primaquine, Tafenoquine, and Prophylaxis",
+      "conceptId": "PHA-antimalarials"
+    },
+    {
+      "concept": "Antiamoebic and Antigiardial Agents",
+      "conceptId": "PHA-antiprotozoal"
+    },
+    {
+      "concept": "Antileishmanial and Trypanocidal Drugs",
+      "conceptId": "PHA-antiprotozoal"
+    },
+    {
+      "concept": "Benzimidazoles and Nematode Therapy",
+      "conceptId": "PHA-anthelmintics"
+    },
+    {
+      "concept": "Ivermectin, DEC, and Praziquantel",
+      "conceptId": "PHA-anthelmintics"
+    },
+    {
+      "concept": "Antimalarial and Parasitic Resistance",
+      "conceptId": "PHA-antimalarials"
+    },
+    {
+      "concept": "Antimicrobial Pregnancy Safety Summary",
+      "conceptId": "PHA-teratogenic-drugs"
+    },
+    {
+      "concept": "Alkylating Agents & Mesna Rescue",
+      "conceptId": "PHA-alkylating-agents"
+    },
+    {
+      "concept": "Platinum Compounds Pharmacology",
+      "conceptId": "PHA-platinum-agents"
+    },
+    {
+      "concept": "Methotrexate & Leucovorin Rescue",
+      "conceptId": "PHA-methotrexate"
+    },
+    {
+      "concept": "Pyrimidine & Purine Antimetabolites",
+      "conceptId": "PHA-fluorouracil"
+    },
+    {
+      "concept": "Vinca Alkaloids & Taxanes",
+      "conceptId": "PHA-microtubule-agents"
+    },
+    {
+      "concept": "Topoisomerase & Anthracyclines",
+      "conceptId": "PHA-topoisomerase-inhibitors"
+    },
+    {
+      "concept": "Targeted Tyrosine Kinase Inhibitors",
+      "conceptId": "PHA-tyrosine-kinase-inhibitors"
+    },
+    {
+      "concept": "Monoclonal Antibodies & Checkpoint",
+      "conceptId": "PHA-checkpoint-inhibitors"
+    },
+    {
+      "concept": "Endocrine Cancer Therapy",
+      "conceptId": "PHA-serms"
+    },
+    {
+      "concept": "Calcineurin Inhibitors Pharmacology",
+      "conceptId": "PHA-calcineurin-inhibitors"
+    },
+    {
+      "concept": "mTOR & Antiproliferative Drugs",
+      "conceptId": "PHA-sirolimus"
+    },
+    {
+      "concept": "Paracetamol & N-Acetylcysteine",
+      "conceptId": "PHA-paracetamol"
+    },
+    {
+      "concept": "Cyanide & MetHb Antidotes",
+      "conceptId": "PHA-methaemoglobinaemia"
+    },
+    {
+      "concept": "Digoxin Toxicity & Fab Antidote",
+      "conceptId": "PHA-digoxin"
+    },
+    {
+      "concept": "LAST & Lipid Emulsion Rescue",
+      "conceptId": "PHA-local-anaesthetics"
+    },
+    {
+      "concept": "Beta-Blocker & CCB Overdose",
+      "conceptId": "PHA-beta-blockers"
+    }
+  ],
+  "wrongSubject": []
+}

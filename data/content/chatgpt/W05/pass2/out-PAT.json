@@ -1,0 +1,943 @@
+{
+  "subject": "Pathology",
+  "concepts": [
+    {
+      "conceptId": "PAT-intracellular-accumulations",
+      "title": "Intracellular protein accumulations",
+      "aliases": [
+        "mallory-denk bodies",
+        "russell bodies",
+        "hyaline droplets"
+      ],
+      "mergedFrom": [
+        "Intracellular Protein Accumulations"
+      ]
+    },
+    {
+      "conceptId": "PAT-mendelian-inheritance",
+      "title": "Mendelian inheritance patterns",
+      "aliases": [
+        "autosomal dominant",
+        "autosomal recessive",
+        "x-linked",
+        "mitochondrial"
+      ],
+      "mergedFrom": [
+        "Autosomal Dominant vs Recessive Traits",
+        "X-Linked and Mitochondrial Inheritance"
+      ]
+    },
+    {
+      "conceptId": "PAT-trinucleotide-repeats",
+      "title": "Trinucleotide repeat disorders",
+      "aliases": [
+        "trinucleotide repeat",
+        "fragile x",
+        "huntington disease"
+      ],
+      "mergedFrom": [
+        "Trinucleotide Repeat Disorders"
+      ]
+    },
+    {
+      "conceptId": "PAT-genomic-imprinting",
+      "title": "Genomic imprinting disorders",
+      "aliases": [
+        "genomic imprinting",
+        "prader-willi",
+        "angelman syndrome"
+      ],
+      "mergedFrom": [
+        "Genomic Imprinting Prader-Willi Angelman"
+      ]
+    },
+    {
+      "conceptId": "PAT-chromosomal-aneuploidies",
+      "title": "Chromosomal aneuploidies",
+      "aliases": [
+        "down syndrome",
+        "klinefelter syndrome",
+        "turner syndrome",
+        "trisomy"
+      ],
+      "mergedFrom": [
+        "Autosomal Trisomies and Cytogenetics",
+        "Sex Chromosome Aneuploidies"
+      ]
+    },
+    {
+      "conceptId": "PAT-proto-oncogenes",
+      "title": "Proto-oncogenes and driver mutations",
+      "aliases": [
+        "proto-oncogenes",
+        "ras myc abl",
+        "driver mutations"
+      ],
+      "mergedFrom": [
+        "Proto-Oncogenes RAS MYC and Kinases"
+      ]
+    },
+    {
+      "conceptId": "PAT-dna-repair-syndromes",
+      "title": "BRCA and DNA repair syndromes",
+      "aliases": [
+        "brca1 brca2",
+        "dna repair syndromes",
+        "xeroderma pigmentosum"
+      ],
+      "mergedFrom": [
+        "BRCA1 BRCA2 and DNA Repair Syndromes"
+      ]
+    },
+    {
+      "conceptId": "PAT-tumour-immunity",
+      "title": "Tumour immunity and checkpoints",
+      "aliases": [
+        "tumor immunity",
+        "pd-1 pd-l1 ctla-4",
+        "immune evasion"
+      ],
+      "mergedFrom": [
+        "Tumor Immunity and Checkpoint Blockade"
+      ]
+    },
+    {
+      "conceptId": "PAT-tumour-grading-staging",
+      "title": "Tumour grading and TNM staging",
+      "aliases": [
+        "tumor grading",
+        "tnm staging",
+        "prognostic value"
+      ],
+      "mergedFrom": [
+        "Tumor Grading Staging and TNM"
+      ]
+    },
+    {
+      "conceptId": "PAT-molecular-diagnostics",
+      "title": "Molecular pathology and liquid biopsy",
+      "aliases": [
+        "fish",
+        "pcr ngs oncology",
+        "liquid biopsy",
+        "ctdna"
+      ],
+      "mergedFrom": [
+        "Molecular Pathology and FISH PCR",
+        "Liquid Biopsy ctDNA and Exosomes"
+      ]
+    },
+    {
+      "conceptId": "PAT-haemolysis-patterns",
+      "title": "Intravascular vs extravascular lysis",
+      "aliases": [
+        "intravascular hemolysis",
+        "extravascular hemolysis",
+        "haptoglobin"
+      ],
+      "mergedFrom": [
+        "Intravascular vs Extravascular Lysis"
+      ]
+    },
+    {
+      "conceptId": "PAT-dic",
+      "title": "Disseminated intravascular coagulation",
+      "aliases": [
+        "dic",
+        "consumptive coagulopathy",
+        "d-dimer schistocytes"
+      ],
+      "mergedFrom": [
+        "Disseminated Intravascular Coagulation"
+      ]
+    },
+    {
+      "conceptId": "PAT-waldenstrom",
+      "title": "Waldenstrom macroglobulinaemia",
+      "aliases": [
+        "myd88 l265p",
+        "igm paraprotein",
+        "hyperviscosity",
+        "dutcher bodies"
+      ],
+      "mergedFrom": [
+        "Waldenstrom Macroglobulinemia"
+      ]
+    },
+    {
+      "conceptId": "PAT-sarcoidosis",
+      "title": "Pulmonary sarcoidosis",
+      "aliases": [
+        "sarcoidosis",
+        "schaumann bodies",
+        "asteroid bodies",
+        "noncaseating granuloma"
+      ],
+      "mergedFrom": [
+        "Pulmonary Sarcoidosis Pathology"
+      ]
+    },
+    {
+      "conceptId": "PAT-men-syndromes",
+      "title": "Multiple endocrine neoplasia (MEN)",
+      "aliases": [
+        "men1 menin",
+        "men2a sipple",
+        "men2b mucosal neuromas",
+        "carney complex"
+      ],
+      "mergedFrom": [
+        "Multiple Endocrine Neoplasia (MEN)"
+      ]
+    },
+    {
+      "conceptId": "PAT-neurodegenerative-movement",
+      "title": "Parkinson, Huntington and ALS",
+      "aliases": [
+        "lewy bodies synuclein",
+        "huntington cag",
+        "als tdp-43",
+        "substantia nigra"
+      ],
+      "mergedFrom": [
+        "Parkinson, Huntington & ALS"
+      ]
+    },
+    {
+      "conceptId": "PAT-cns-infections-vascular",
+      "title": "CNS infections and vascular lesions",
+      "aliases": [
+        "rabies negri bodies",
+        "hsv temporal lobe",
+        "csf meningitis",
+        "cerebral avm"
+      ],
+      "mergedFrom": [
+        "CNS Infections & Vascular Lesions"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Hypertrophy and Hyperplasia",
+      "conceptId": "PAT-adaptation"
+    },
+    {
+      "concept": "Atrophy and Ubiquitin Proteasome",
+      "conceptId": "PAT-atrophy"
+    },
+    {
+      "concept": "Metaplasia and Dysplasia",
+      "conceptId": "PAT-adaptation"
+    },
+    {
+      "concept": "Reversible vs Irreversible Cell Injury",
+      "conceptId": "PAT-cell-injury"
+    },
+    {
+      "concept": "Coagulative and Liquefactive Necrosis",
+      "conceptId": "PAT-necrosis"
+    },
+    {
+      "concept": "Caseous and Fat Necrosis",
+      "conceptId": "PAT-necrosis"
+    },
+    {
+      "concept": "Fibrinoid and Gangrenous Necrosis",
+      "conceptId": "PAT-necrosis"
+    },
+    {
+      "concept": "Intrinsic Mitochondrial Apoptosis",
+      "conceptId": "PAT-apoptosis"
+    },
+    {
+      "concept": "Extrinsic Death Receptor Apoptosis",
+      "conceptId": "PAT-apoptosis"
+    },
+    {
+      "concept": "Necroptosis and Pyroptosis",
+      "conceptId": "PAT-regulated-cell-death"
+    },
+    {
+      "concept": "Ferroptosis and Autophagy",
+      "conceptId": "PAT-regulated-cell-death"
+    },
+    {
+      "concept": "Oxidative Stress and Free Radicals",
+      "conceptId": "PAT-cell-injury"
+    },
+    {
+      "concept": "Ischaemia Reperfusion Injury",
+      "conceptId": "PAT-cell-injury"
+    },
+    {
+      "concept": "Hepatic Steatosis and Fatty Change",
+      "conceptId": "PAT-alcoholic-liver"
+    },
+    {
+      "concept": "Endogenous Pigments and Lipofuscin",
+      "conceptId": "PAT-pigments"
+    },
+    {
+      "concept": "Haemosiderin and Prussian Blue",
+      "conceptId": "PAT-pigments"
+    },
+    {
+      "concept": "Dystrophic Calcification Pathology",
+      "conceptId": "PAT-calcification"
+    },
+    {
+      "concept": "Metastatic Calcification Pathology",
+      "conceptId": "PAT-calcification"
+    },
+    {
+      "concept": "Cellular Ageing and Telomeres",
+      "conceptId": "PAT-senescence"
+    },
+    {
+      "concept": "Acute Inflammation Vascular Changes",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Leukocyte Adhesion and Diapedesis",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Leukocyte Adhesion Deficiencies",
+      "conceptId": "PAT-cgd"
+    },
+    {
+      "concept": "Phagocytosis and Respiratory Burst",
+      "conceptId": "PAT-cgd"
+    },
+    {
+      "concept": "Histamine Serotonin and Kinins",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Arachidonic Acid and Eicosanoids",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Complement System Pathways",
+      "conceptId": "PAT-complement"
+    },
+    {
+      "concept": "Cytokines and Acute Phase Proteins",
+      "conceptId": "PAT-acute-inflammation"
+    },
+    {
+      "concept": "Chronic Inflammation and Macrophages",
+      "conceptId": "PAT-chronic-inflammation"
+    },
+    {
+      "concept": "Granulomatous Inflammation Patterns",
+      "conceptId": "PAT-chronic-inflammation"
+    },
+    {
+      "concept": "Tissue Regeneration and Labile Cells",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Granulation Tissue and Angiogenesis",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Primary vs Secondary Wound Healing",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Growth Factors TGF-Beta and Keloids",
+      "conceptId": "PAT-wound-healing"
+    },
+    {
+      "concept": "Edema Pathophysiology and Transudate",
+      "conceptId": "PAT-oedema"
+    },
+    {
+      "concept": "Hyperaemia and Passive Congestion",
+      "conceptId": "PAT-passive-congestion"
+    },
+    {
+      "concept": "Virchow Triad and Thrombosis",
+      "conceptId": "PAT-thrombosis"
+    },
+    {
+      "concept": "Venous vs Arterial Thromboembolism",
+      "conceptId": "PAT-thrombosis"
+    },
+    {
+      "concept": "Fat Air and Amniotic Embolism",
+      "conceptId": "PAT-embolism"
+    },
+    {
+      "concept": "Infarction Types and Shock Stages",
+      "conceptId": "PAT-infarction"
+    },
+    {
+      "concept": "Type I Immediate Hypersensitivity",
+      "conceptId": "PAT-hypersensitivity"
+    },
+    {
+      "concept": "Type II Antibody Mediated Injury",
+      "conceptId": "PAT-hypersensitivity"
+    },
+    {
+      "concept": "Type III Immune Complex Disease",
+      "conceptId": "PAT-hypersensitivity"
+    },
+    {
+      "concept": "Type IV T-Cell Hypersensitivity",
+      "conceptId": "PAT-hypersensitivity"
+    },
+    {
+      "concept": "Systemic Lupus Erythematosus Pathology",
+      "conceptId": "PAT-autoimmune-ctd"
+    },
+    {
+      "concept": "Lupus Nephritis and Drug-Induced SLE",
+      "conceptId": "PAT-autoimmune-ctd"
+    },
+    {
+      "concept": "Rheumatoid Arthritis Joint Pathology",
+      "conceptId": "PAT-arthritis-joint-pathology"
+    },
+    {
+      "concept": "Sjogren Syndrome and Scleroderma",
+      "conceptId": "PAT-autoimmune-ctd"
+    },
+    {
+      "concept": "ANCA Associated Vasculitis Pathology",
+      "conceptId": "PAT-gpa"
+    },
+    {
+      "concept": "Transplant Rejection Histology",
+      "conceptId": "PAT-transplant"
+    },
+    {
+      "concept": "Graft Versus Host Disease Pathology",
+      "conceptId": "PAT-transplant"
+    },
+    {
+      "concept": "Amyloidosis Classification AL AA ATTR",
+      "conceptId": "PAT-amyloidosis"
+    },
+    {
+      "concept": "Amyloidosis Stains and Organ Pathology",
+      "conceptId": "PAT-amyloidosis"
+    },
+    {
+      "concept": "Primary Immunodeficiency Pathology",
+      "conceptId": "PAT-scid"
+    },
+    {
+      "concept": "Benign vs Malignant Neoplasms",
+      "conceptId": "PAT-neoplasia"
+    },
+    {
+      "concept": "Hallmarks of Cancer and Warburg Effect",
+      "conceptId": "PAT-cancer-metabolism"
+    },
+    {
+      "concept": "Retinoblastoma Gene and Two-Hit Model",
+      "conceptId": "PAT-tumour-suppressors"
+    },
+    {
+      "concept": "TP53 Guardian of the Genome",
+      "conceptId": "PAT-tumour-suppressors"
+    },
+    {
+      "concept": "APC Beta-Catenin and Familial Polyposis",
+      "conceptId": "PAT-polyposis"
+    },
+    {
+      "concept": "Invasion Cascade and Metastasis Pathways",
+      "conceptId": "PAT-metastasis"
+    },
+    {
+      "concept": "Chemical Carcinogenesis and Ames Test",
+      "conceptId": "PAT-chemical-carcinogenesis"
+    },
+    {
+      "concept": "Radiation Carcinogenesis Mechanisms",
+      "conceptId": "PAT-chemical-carcinogenesis"
+    },
+    {
+      "concept": "Oncogenic DNA Viruses HPV and EBV",
+      "conceptId": "PAT-oncogenic-viruses"
+    },
+    {
+      "concept": "Oncogenic Hepatitis and Retroviruses",
+      "conceptId": "PAT-oncogenic-viruses"
+    },
+    {
+      "concept": "Endocrine Paraneoplastic Syndromes",
+      "conceptId": "PAT-paraneoplastic"
+    },
+    {
+      "concept": "Neurologic and Cutaneous Paraneoplasia",
+      "conceptId": "PAT-paraneoplastic"
+    },
+    {
+      "concept": "Serum Tumor Markers Clinical Use",
+      "conceptId": "PAT-tumour-markers"
+    },
+    {
+      "concept": "Immunohistochemistry Panels in Tumors",
+      "conceptId": "PAT-tumour-markers"
+    },
+    {
+      "concept": "Iron Deficiency Anemia Pathology",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Alpha and Beta Thalassemias",
+      "conceptId": "PAT-thalassaemia"
+    },
+    {
+      "concept": "Sideroblastic Anemia and Lead",
+      "conceptId": "PAT-microcytic"
+    },
+    {
+      "concept": "Megaloblastic Anemia B12 Folate",
+      "conceptId": "PAT-megaloblastic"
+    },
+    {
+      "concept": "Hereditary Spherocytosis Pathology",
+      "conceptId": "PAT-hereditary-spherocytosis"
+    },
+    {
+      "concept": "G6PD and Pyruvate Kinase Deficiency",
+      "conceptId": "PAT-g6pd-pk"
+    },
+    {
+      "concept": "Sickle Cell Disease Pathology",
+      "conceptId": "PAT-sickle"
+    },
+    {
+      "concept": "Paroxysmal Nocturnal Hemoglobinuria",
+      "conceptId": "PAT-pnh"
+    },
+    {
+      "concept": "Warm and Cold Autoimmune Hemolysis",
+      "conceptId": "PAT-aiha"
+    },
+    {
+      "concept": "Aplastic Anemia Marrow Pathology",
+      "conceptId": "PAT-fanconi"
+    },
+    {
+      "concept": "Myelodysplastic Syndromes Pathology",
+      "conceptId": "PAT-mds"
+    },
+    {
+      "concept": "Primary Hemostasis and Platelet Defects",
+      "conceptId": "PAT-platelet-glycoprotein"
+    },
+    {
+      "concept": "Von Willebrand Disease Subtypes",
+      "conceptId": "PAT-vwd"
+    },
+    {
+      "concept": "Immune Thrombocytopenia Pathology",
+      "conceptId": "PAT-itp"
+    },
+    {
+      "concept": "Hemophilia A and B Coagulation",
+      "conceptId": "PAT-haemophilia"
+    },
+    {
+      "concept": "Thrombotic Thrombocytopenic Purpura",
+      "conceptId": "PAT-tma"
+    },
+    {
+      "concept": "Hemolytic Uremic Syndrome Pathology",
+      "conceptId": "PAT-tma"
+    },
+    {
+      "concept": "Mixing Studies and Vitamin K Deficit",
+      "conceptId": "PAT-coag-tests"
+    },
+    {
+      "concept": "Acute Lymphoblastic Leukemia",
+      "conceptId": "PAT-all"
+    },
+    {
+      "concept": "Acute Myeloid Leukemia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Acute Promyelocytic Leukemia",
+      "conceptId": "PAT-aml"
+    },
+    {
+      "concept": "Chronic Myeloid Leukemia",
+      "conceptId": "PAT-cml"
+    },
+    {
+      "concept": "Polycythemia Vera",
+      "conceptId": "PAT-myelofibrosis"
+    },
+    {
+      "concept": "ET & Primary Myelofibrosis",
+      "conceptId": "PAT-myelofibrosis"
+    },
+    {
+      "concept": "Chronic Lymphocytic Leukemia",
+      "conceptId": "PAT-cll"
+    },
+    {
+      "concept": "Hairy Cell Leukemia",
+      "conceptId": "PAT-cll"
+    },
+    {
+      "concept": "Classical Hodgkin Lymphoma",
+      "conceptId": "PAT-hodgkin"
+    },
+    {
+      "concept": "Nodular Lymphocyte-Predominant HL",
+      "conceptId": "PAT-hodgkin"
+    },
+    {
+      "concept": "Diffuse Large B-Cell Lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Follicular Lymphoma",
+      "conceptId": "PAT-follicular-lymphoma"
+    },
+    {
+      "concept": "Burkitt Lymphoma",
+      "conceptId": "PAT-burkitt"
+    },
+    {
+      "concept": "Mantle Cell & MALT Lymphoma",
+      "conceptId": "PAT-mantle"
+    },
+    {
+      "concept": "T-Cell & Cutaneous Lymphomas",
+      "conceptId": "PAT-t-nk-lymphoma"
+    },
+    {
+      "concept": "Multiple Myeloma Pathology",
+      "conceptId": "PAT-myeloma"
+    },
+    {
+      "concept": "MGUS & Plasmacytoma",
+      "conceptId": "PAT-mgus"
+    },
+    {
+      "concept": "Hemolytic Transfusion Reactions",
+      "conceptId": "PAT-transfusion-reactions"
+    },
+    {
+      "concept": "TRALI, TACO & Massive Transfusion",
+      "conceptId": "PAT-trali"
+    },
+    {
+      "concept": "Atherosclerosis Pathogenesis",
+      "conceptId": "PAT-hypertensive"
+    },
+    {
+      "concept": "Aortic Aneurysms & Dissection",
+      "conceptId": "PAT-aortic"
+    },
+    {
+      "concept": "Large & Medium Vessel Vasculitis",
+      "conceptId": "PAT-large-vasculitis"
+    },
+    {
+      "concept": "Myocardial Infarction Timeline",
+      "conceptId": "PAT-mi"
+    },
+    {
+      "concept": "Post-MI Mechanical Complications",
+      "conceptId": "PAT-mi"
+    },
+    {
+      "concept": "Rheumatic Heart Disease",
+      "conceptId": "PAT-rheumatic"
+    },
+    {
+      "concept": "Infective & Nonbacterial Endocarditis",
+      "conceptId": "PAT-endocarditis"
+    },
+    {
+      "concept": "Dilated & Hypertrophic Cardiomyopathy",
+      "conceptId": "PAT-cardiomyopathy"
+    },
+    {
+      "concept": "Restrictive CM & Myocarditis",
+      "conceptId": "PAT-cardiomyopathy"
+    },
+    {
+      "concept": "Cardiac Tumors & Pericarditis",
+      "conceptId": "PAT-pericarditis"
+    },
+    {
+      "concept": "Emphysema & Alpha-1 Antitrypsin",
+      "conceptId": "PAT-copd"
+    },
+    {
+      "concept": "Chronic Bronchitis & Bronchiectasis",
+      "conceptId": "PAT-bronchiectasis"
+    },
+    {
+      "concept": "Bronchial Asthma Pathology",
+      "conceptId": "PAT-copd"
+    },
+    {
+      "concept": "Idiopathic Pulmonary Fibrosis & ILD",
+      "conceptId": "PAT-ild"
+    },
+    {
+      "concept": "Coal & Silica Pneumoconioses",
+      "conceptId": "PAT-pneumoconiosis"
+    },
+    {
+      "concept": "Asbestosis & Malignant Mesothelioma",
+      "conceptId": "PAT-asbestos"
+    },
+    {
+      "concept": "Lung Adenocarcinoma & Squamous CA",
+      "conceptId": "PAT-lung-carcinoma"
+    },
+    {
+      "concept": "Small Cell & Neuroendocrine Lung CA",
+      "conceptId": "PAT-lung-carcinoma"
+    },
+    {
+      "concept": "Acute Respiratory Distress Syndrome",
+      "conceptId": "PAT-ards"
+    },
+    {
+      "concept": "Barrett Esophagus & Esophageal CA",
+      "conceptId": "PAT-oesophageal"
+    },
+    {
+      "concept": "Gastritis, Gastric CA & GIST",
+      "conceptId": "PAT-gastric"
+    },
+    {
+      "concept": "Celiac Disease & Malabsorption",
+      "conceptId": "PAT-coeliac"
+    },
+    {
+      "concept": "Crohn Disease vs Ulcerative Colitis",
+      "conceptId": "PAT-ibd-colitis-appendix"
+    },
+    {
+      "concept": "Colorectal Polyps & Polyposis",
+      "conceptId": "PAT-polyposis"
+    },
+    {
+      "concept": "Colorectal Carcinoma Pathways",
+      "conceptId": "PAT-crc"
+    },
+    {
+      "concept": "Viral Hepatitis & Cirrhosis",
+      "conceptId": "PAT-cirrhosis"
+    },
+    {
+      "concept": "Alcoholic & Metabolic Liver Disease",
+      "conceptId": "PAT-alcoholic-liver"
+    },
+    {
+      "concept": "Wilson, Hemochromatosis & PBC/PSC",
+      "conceptId": "PAT-hepatobiliary-pathology"
+    },
+    {
+      "concept": "Hepatocellular CA & Liver Tumors",
+      "conceptId": "PAT-hcc"
+    },
+    {
+      "concept": "Acute & Chronic Pancreatitis",
+      "conceptId": "PAT-pancreatitis"
+    },
+    {
+      "concept": "Pancreatic Ductal Adenocarcinoma",
+      "conceptId": "PAT-pdac"
+    },
+    {
+      "concept": "Minimal Change Disease & FSGS",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Membranous & Diabetic Nephropathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "PSGN & IgA Nephropathy",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Rapidly Progressive GN (RPGN)",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "MPGN & Alport Syndrome",
+      "conceptId": "PAT-gn"
+    },
+    {
+      "concept": "Renal Cell Carcinoma Subtypes",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Wilms Tumor & Pediatric Renal Mass",
+      "conceptId": "PAT-rcc"
+    },
+    {
+      "concept": "Urothelial CA & Bladder Pathology",
+      "conceptId": "PAT-urothelial"
+    },
+    {
+      "concept": "BPH & Prostatic Adenocarcinoma",
+      "conceptId": "PAT-prostate-ca"
+    },
+    {
+      "concept": "Testicular Germ Cell Tumors",
+      "conceptId": "PAT-germ-cell"
+    },
+    {
+      "concept": "Testicular Stromal & Scrotal",
+      "conceptId": "PAT-male-genital-uropathology"
+    },
+    {
+      "concept": "Cervical CIN & Carcinoma",
+      "conceptId": "PAT-female-genital-pathology"
+    },
+    {
+      "concept": "Endometrial CA & Uterine Tumors",
+      "conceptId": "PAT-female-genital-pathology"
+    },
+    {
+      "concept": "Epithelial Ovarian Tumors",
+      "conceptId": "PAT-ovarian"
+    },
+    {
+      "concept": "Ovarian Germ & Stromal Tumors",
+      "conceptId": "PAT-ovarian"
+    },
+    {
+      "concept": "Gestational Trophoblastic Disease",
+      "conceptId": "PAT-placental-gtd"
+    },
+    {
+      "concept": "Benign Breast & Phyllodes",
+      "conceptId": "PAT-paget-nipple"
+    },
+    {
+      "concept": "DCIS, LCIS & Invasive Breast CA",
+      "conceptId": "PAT-ilc"
+    },
+    {
+      "concept": "Breast Cancer Molecular Subtypes",
+      "conceptId": "PAT-breast-subtypes"
+    },
+    {
+      "concept": "Pituitary Adenomas & Craniopharyngioma",
+      "conceptId": "PAT-pituitary"
+    },
+    {
+      "concept": "Thyroiditis: Hashimoto & De Quervain",
+      "conceptId": "PAT-thyroiditis"
+    },
+    {
+      "concept": "Graves Disease & Nodular Goiter",
+      "conceptId": "PAT-thyroiditis"
+    },
+    {
+      "concept": "Papillary & Follicular Thyroid CA",
+      "conceptId": "PAT-ptc"
+    },
+    {
+      "concept": "Medullary & Anaplastic Thyroid CA",
+      "conceptId": "PAT-thyroid-carcinoma-types"
+    },
+    {
+      "concept": "Parathyroid & Calcium Pathology",
+      "conceptId": "PAT-parathyroid-pathology"
+    },
+    {
+      "concept": "Adrenal Cortex & Cushing/Addison",
+      "conceptId": "PAT-addison"
+    },
+    {
+      "concept": "Pheochromocytoma & Neuroblastoma",
+      "conceptId": "PAT-neuroblastoma"
+    },
+    {
+      "concept": "Glioblastoma & IDH-Mutant Gliomas",
+      "conceptId": "PAT-glioblastoma"
+    },
+    {
+      "concept": "Oligodendroglioma & Pilocytic",
+      "conceptId": "PAT-oligodendroglioma"
+    },
+    {
+      "concept": "Meningioma, Schwannoma & Medullo",
+      "conceptId": "PAT-meningioma"
+    },
+    {
+      "concept": "Alzheimer & Frontotemporal Dementia",
+      "conceptId": "PAT-alzheimer"
+    },
+    {
+      "concept": "Prion Diseases & Demyelinating CNS",
+      "conceptId": "PAT-demyelinating-toxic-cns"
+    },
+    {
+      "concept": "Osteosarcoma & Chondrosarcoma",
+      "conceptId": "PAT-chondrosarcoma"
+    },
+    {
+      "concept": "Ewing Sarcoma & Giant Cell Tumor",
+      "conceptId": "PAT-gct"
+    },
+    {
+      "concept": "Paget Disease & Metabolic Bone",
+      "conceptId": "PAT-osteopetrosis"
+    },
+    {
+      "concept": "Soft Tissue Sarcomas",
+      "conceptId": "PAT-soft-tissue"
+    },
+    {
+      "concept": "Cutaneous Melanoma Pathology",
+      "conceptId": "PAT-melanoma"
+    },
+    {
+      "concept": "Basal & Squamous Cell Carcinoma",
+      "conceptId": "PAT-bcc"
+    },
+    {
+      "concept": "Seborrheic Keratosis & Benign Skin",
+      "conceptId": "PAT-cutaneous-adnexal-deposits"
+    },
+    {
+      "concept": "Pemphigus vs Bullous Pemphigoid",
+      "conceptId": "PAT-inflammatory-dermatoses"
+    },
+    {
+      "concept": "Dermatitis Herpetiformis & EM/SJS",
+      "conceptId": "PAT-inflammatory-dermatoses"
+    },
+    {
+      "concept": "Psoriasis & Lichen Planus",
+      "conceptId": "PAT-inflammatory-dermatoses"
+    },
+    {
+      "concept": "Osteoarthritis, Gout & Pseudogout",
+      "conceptId": "PAT-arthritis-joint-pathology"
+    },
+    {
+      "concept": "Neuromuscular & Myopathy Pathology",
+      "conceptId": "PAT-muscle"
+    },
+    {
+      "concept": "Intracranial Hemorrhage Pathology",
+      "conceptId": "PAT-intracranial-haem"
+    }
+  ],
+  "wrongSubject": []
+}

@@ -1,0 +1,223 @@
+MIC-acinetobacter | Acinetobacter baumannii | acinetobacter, a baumannii, coccobacilli, oxidase negative
+MIC-actinomyces-nocardia | Actinomyces and Nocardia | actinomyces, israelii, sulfur granules, nocardia, tmp-smx
+MIC-adenovirus | Adenovirus | adenovirus, pharyngoconjunctival, hemorrhagic cystitis, penton
+MIC-aeromonas | Aeromonas hydrophila | aeromonas, a hydrophila, freshwater, nacl requirement
+MIC-alcohol-antisepsis | Alcohol antisepsis | ethanol, 70% alcohol, skin antisepsis, isopropyl alcohol
+MIC-anaerobic-culture | Anaerobic culture | gaspak, methylene blue indicator, anaerobic jar, bacteroides
+MIC-angiostrongylus | Angiostrongylus cantonensis | rat lungworm, eosinophilic meningitis, angiostrongyliasis, snail
+MIC-anthrax | Bacillus anthracis (anthrax) | anthrax, poly-d-glutamic, edema factor, lethal factor, woolsorter
+MIC-antibody-deficiency | Antibody (B-cell) deficiencies | xla, cvid, btk, cd40l, iga deficiency
+MIC-arcanobacterium | Arcanobacterium haemolyticum | arcanobacterium, a haemolyticum, reverse camp, pharyngitis
+MIC-ascaris | Ascaris lumbricoides | ascaris, loffler syndrome, roundworm, embryonated egg
+MIC-aspergillus | Aspergillus (aspergillosis) | aspergillus, fumigatus, septate hyphae, 45 degree branching, a terreus
+MIC-ast | Antibiotic susceptibility testing (AST) | kirby-bauer, e-test, mueller-hinton, mcfarland, epsilometer
+MIC-autoclave | Steam sterilisation (autoclave) | autoclave, moist heat, bowie dick, spore strips, geobacillus
+MIC-autoimmunity-and-transplant-immunology | Autoimmunity and transplant immunology | autoimmunity, transplant immunology, autoantibodies, gvhd, autoimmunity and
+MIC-b-cell-immunology-and-humoral-immunity | B-cell immunology and humoral immunity | b cell, germinal centre, humoral immunity, immunoglobulin, cell immunology
+MIC-bacillus-cereus | Bacillus cereus | cereulide, fried rice, emetic, food poisoning
+MIC-bacteroides-fragilis | Bacteroides fragilis | b fragilis, bacteroides, intra-abdominal abscess, metronidazole
+MIC-bartonella | Bacillary angiomatosis | bartonella, b henselae, warthin-starry, b quintana
+MIC-biosafety | Biosafety levels (BSL) | bsl-4, biosafety, containment
+MIC-bk-polyomavirus | BK polyomavirus | bk virus, decoy cells, polyomavirus, nephropathy
+MIC-blastomycosis | Blastomycosis | blastomyces, broad-based bud, great lakes, verrucous skin
+MIC-blood-culture-contamination | Blood culture contamination | contamination, csn, blood culture, coagulase-negative staph
+MIC-bordetella | Bordetella pertussis | pertussis, b pertussis, whooping cough, pertussis toxin, regan-lowe
+MIC-botulism | Botulism | clostridium botulinum, botulinum toxin, snare, infant botulism, flaccid paralysis
+MIC-brucella | Brucella (brucellosis) | brucella, castaneda, undulant fever, biphasic medium, slow growing
+MIC-burkholderia-cepacia | Burkholderia cepacia complex | bcc, b cepacia, cepacia syndrome, polymyxin resistance
+MIC-campylobacter | Campylobacter jejuni | campylobacter, c jejuni, skirrow, campy-bap, guillain-barre
+MIC-candida | Candida species | candida, germ tube, candidemia, c auris, c krusei
+MIC-capnocytophaga | Capnocytophaga canimorsus | capnocytophaga, dog bite, asplenia, fusobacterium-like
+MIC-cbnaat | CBNAAT (GeneXpert MTB/RIF) | cbnaat, genexpert, xpert, rpob, rifampicin resistance
+MIC-cchf | Crimean-Congo haemorrhagic fever | cchf, crimean congo, hyalomma, nairovirus
+MIC-cdifficile | Clostridioides difficile | cdi, toxin b, c diff, volcano lesions, rho gtpase
+MIC-central-t-tolerance | Central T-cell tolerance | aire, apeced, negative selection, thymus
+MIC-cgd | Chronic granulomatous disease | cgd, dhr, nadph oxidase, respiratory burst
+MIC-chediak-higashi | Chediak-Higashi syndrome | chs, lyst, giant granules, albinism
+MIC-chikungunya | Chikungunya | chikv, alphavirus, aedes, post-viral arthritis, chik
+MIC-chlamydia | Chlamydia trachomatis | chlamydia, c trachomatis, elementary body, ct, groove sign
+MIC-cholera | Cholera (Vibrio cholerae) | cholera, tcbs, v cholerae, rice water, cholera toxin, cholera management
+MIC-chromoblastomycosis | Chromoblastomycosis | medlar bodies, copper penny, sclerotic bodies
+MIC-citrobacter | Citrobacter koseri | citrobacter, c koseri, brain abscess, neonatal meningitis
+MIC-clinical-serology-and-immunoassays | Clinical serology and immunoassays | serology, immunoassay, elisa, flow cytometry, clinical serology
+MIC-clonorchis | Clonorchis sinensis | clonorchis, liver fluke, opisthorchis, cholangiocarcinoma
+MIC-clostridium-perfringens | Clostridium perfringens | gas gangrene, alpha toxin, lecithinase, myonecrosis, nagler
+MIC-cmc | Chronic mucocutaneous candidiasis | cmc, th17, il-17, candidiasis
+MIC-cmv | Cytomegalovirus (CMV) | cmv, congenital cmv, owl-eye, periventricular, blueberry muffin
+MIC-coagulase-negative-staph | Coagulase-negative staphylococci | s epidermidis, s saprophyticus, novobiocin, pia, s lugdunensis
+MIC-coccidioidomycosis | Coccidioidomycosis | coccidioides, valley fever, desert rheumatism, spherules
+MIC-complement-activation | Complement activation pathways | c3 convertase, factor b, factor d, properdin, c5a
+MIC-complement-deficiency | Complement deficiencies | c5-c9, mac deficiency, c1q deficiency, c4 deficiency, ch50
+MIC-complement-system-and-disorders | Complement system and disorders | complement, c1 inhibitor, factor h, membrane attack, complement system
+MIC-coombs | Coombs test | direct coombs, dat, indirect coombs, haemolytic disease
+MIC-cre | Carbapenem-resistant Enterobacterales | cre, ndm-1, metallo-beta-lactamase, aztreonam, carbapenemase
+MIC-cronobacter | Cronobacter sakazakii | cronobacter, enterobacter sakazakii, infant formula, yellow pigment
+MIC-cryptococcus | Cryptococcus neoformans | cryptococcus, india ink, crag, cgb agar, c gattii
+MIC-cutibacterium | Cutibacterium acnes (C. acnes) | c acnes, propionibacterium, p acnes, cutibacterium
+MIC-cytokines-autoinflammation-and-pid | Cytokines, autoinflammation and PID | autoinflammation, cytokine, immunodeficiency, interferon, cytokines
+MIC-dengue | Dengue | ns1, dhf, ade, dengue shock, dengue igm
+MIC-dermatophytosis | Dermatophytosis (tinea) | tinea, epidermophyton, trichophyton, macroconidia
+MIC-dimorphic | Dimorphic fungi | dimorphic, thermal dimorphism, spherule, yeast phase
+MIC-diphtheria | Corynebacterium diphtheriae | diphtheria, ef-2, elek test, albert stain, bull neck
+MIC-diphyllobothrium | Diphyllobothrium latum | fish tapeworm, broad tapeworm, b12 deficiency, pike
+MIC-disinfectant-testing | Disinfectant efficacy testing | phenol coefficient, chick-martin, rideal-walker, kelsey-sykes, capacity test
+MIC-dna-virus-classes | DNA virus structure and classes | dna virus, icosahedral, capsid symmetry, non-enveloped, pap mnemonic
+MIC-dracunculus | Dracunculus medinensis | guinea worm, dracunculiasis, cyclops, copepod
+MIC-dry-heat | Dry heat sterilisation (hot air oven) | hot air oven, dry heat, atrophaeus, bacillus atrophaeus
+MIC-ebola | Ebola virus | ebola, filovirus, evd, shepherd's crook
+MIC-ebv | Epstein-Barr virus (EBV) | ebv, mononucleosis, downey cells, ebna, glandular fever
+MIC-ehrlichiosis | Ehrlichiosis (E. chaffeensis) | ehrlichia, e chaffeensis, morulae, lone star tick
+MIC-elisa | ELISA (sandwich assay) | elisa, sandwich elisa, p24, capture antibody
+MIC-endospore | Endospore | sporulation, dipicolinate, heat resistance, spores
+MIC-endotoxin | Endotoxin (LPS) | lps, lipid a, tlr4, endotoxin shock, lal assay
+MIC-entamoeba | Entamoeba histolytica (amoebiasis) | amoebiasis, e histolytica, e dispar, erythrophagocytosis, quadrinucleate cyst
+MIC-enterobius | Enterobius vermicularis | pinworm, threadworm, scotch tape test, enterobiasis
+MIC-enterococcus-vre | Enterococci and vancomycin resistance | vre, vana, d-ala-d-lac, e faecalis, glycopeptide
+MIC-epidemic-typhus | Epidemic typhus (R. prowazekii) | brill-zinsser, r prowazekii, typhus, louse
+MIC-erysipeloid | Erysipeloid (E. rhusiopathiae) | erysipeloid, erysipelothrix, rhusiopathiae
+MIC-esbl-ampc | ESBL and AmpC beta-lactamases | esbl, ctx-m, ampc, ertapenem, derepression
+MIC-escherichia-coli | Escherichia coli (IMViC) | e coli, imvic, indole, ecoli
+MIC-escherichia-pathotypes | Escherichia coli pathotypes | ehec, etec, eaec, epec, shiga toxin
+MIC-eskape | ESKAPE pathogens | eskape, nosocomial, stewardship, multidrug resistant
+MIC-eto | Ethylene oxide sterilisation | eto, gas sterilisation, alkylating agent, heart-lung
+MIC-falciparum | Plasmodium falciparum | falciparum, cerebral malaria, pfemp1, malignant malaria
+MIC-fasciola | Fasciola hepatica | fasciola, triclabendazole, liver fluke, watercress
+MIC-flagella | Bacterial flagella | monotrichous, flagellum, vibrio cholerae, motility
+MIC-free-living-amoebae | Free-living amoebae | naegleria, acanthamoeba, pam, keratitis, contact lens
+MIC-fungal-lab | Fungal laboratory diagnosis | bdg, calcofluor, sabouraud, fungitell, sda
+MIC-fusarium | Fusarium | banana-shaped, fungemia, fusarium
+MIC-general-microbiology-and-diagnostics | General microbiology and diagnostics | microbiology diagnostics, antimicrobial resistance, infection control, sterilisation, general microbiology
+MIC-genital-mycoplasmas | Genital mycoplasmas | ureaplasma, u urealyticum, m hominis, ngu, clindamycin
+MIC-giardia | Giardia duodenalis | giardia, giardiasis, lamblia, falling leaf
+MIC-gonorrhoea | Neisseria gonorrhoeae | gonococcus, n gonorrhoeae, thayer-martin, vcnt, pilin
+MIC-gram-negative-bacteriology | Gram-negative bacteriology | gram negative, enterobacterales, pseudomonas, neisseria, gram
+MIC-gram-positive-bacteriology | Gram-positive bacteriology | gram positive, staphylococcus, streptococcus, clostridium, gram
+MIC-gram-stain | Gram stain | gram staining, decolourisation, crystal violet, safranin
+MIC-growth-curve | Bacterial growth curve | log phase, lag phase, stationary phase, beta-lactams
+MIC-h2o2-plasma | Hydrogen peroxide gas plasma | sterrad, h2o2 plasma, cellulose, low temp sterilisation
+MIC-hacek | HACEK organisms | hacek, kingella, eikenella, aggregatibacter, cardiobacterium
+MIC-haemophilus | Haemophilus influenzae | h influenzae, hib, x and v factors, hemin, epiglottitis
+MIC-hantavirus | Hantavirus | hantavirus, sin nombre, hps, deer mouse
+MIC-hepatitis-a | Hepatitis A virus (HAV) | hav, anti-hav, hepatitis a
+MIC-hepatitis-b | Hepatitis B virus (HBV) | hbv, hbsag, hbeag, window period, igm anti-hbc
+MIC-hepatitis-c | Hepatitis C virus (HCV) | hcv, anti-hcv, hcv rna, sofosbuvir, daa
+MIC-hepatitis-d | Hepatitis D virus (HDV) | hdv, delta agent, anti-hdv, hdv coinfection
+MIC-hepatitis-e | Hepatitis E virus (HEV) | hev, hepatitis e, water-borne, zoonotic hepatitis, hev genotype 3
+MIC-herpes-b | Herpes B virus (macaque) | herpes b, b virus, monkey bite, macacine herpesvirus
+MIC-hhv6 | Human herpesvirus 6 (HHV-6) | hhv-6, roseola, exanthem subitum, sixth disease
+MIC-hiv-infection | HIV infection | hiv, hiv pcr, eid, hiv-1, gag, pep
+MIC-hookworm | Hookworm infection | ancylostoma, necator, ground itch, creeping eruption, larva currens
+MIC-hpv | Human papillomavirus (HPV) | hpv, e6, e7, high-risk hpv, condyloma
+MIC-htlv1 | HTLV-1 infection | htlv-1, adult t-cell leukemia, atll, ham/tsp
+MIC-hyper-ige | Hyper-IgE (Job) syndrome | job syndrome, hies, stat3, cold abscess
+MIC-hypersensitivity-and-allergic-immunology | Hypersensitivity and allergic immunology | hypersensitivity, allergy, ige, anaphylaxis, hypersensitivity and
+MIC-hypochlorite | Hypochlorite disinfection | bleach, sodium hypochlorite, blood spill
+MIC-immunoglobulin-isotypes | Immunoglobulin isotypes | igm, igg, ige, iga, somatic hypermutation
+MIC-influenza | Influenza virus | influenza, antigenic shift, reassortment, flu, orthomyxovirus
+MIC-innate-immunity-and-nk-cells | Innate immunity and NK cells | nk cell, innate immunity, complement, inflammasome, innate
+MIC-jc-polyomavirus | JC polyomavirus (PML) | pml, jc virus, jc polyomavirus, natalizumab, glassy inclusions
+MIC-kaposi-hhv8 | Kaposi sarcoma (HHV-8) | kshv, hhv-8, kaposi, angioproliferative
+MIC-katg | Isoniazid resistance (katG) | inh, katg, isoniazid resistance
+MIC-klebsiella | Klebsiella pneumoniae | klebsiella, k pneumoniae, friedlander, currant jelly, hypervirulent
+MIC-knowlesi | Plasmodium knowlesi | knowlesi, macaque malaria, quotidian malaria, zoonotic malaria
+MIC-kyasanur | Kyasanur forest disease | kfd, monkey fever, kyasanur, haemaphysalis
+MIC-lad | Leukocyte adhesion deficiency | lad1, cd18, integrin, delayed cord separation
+MIC-legionella | Legionella (Legionnaires' disease) | legionella, bcye, urinary antigen, legionnaires, cooling tower
+MIC-lpa | Line probe assay (LPA) | lpa, genotype mtbdrplus, ntep, rpob
+MIC-macconkey | MacConkey agar | macconkey, lactose fermenter, bile salts, neutral red
+MIC-maldi-tof | MALDI-TOF mass spectrometry | maldi-tof, mass spectrometry, ribosomal proteins, bacterial identification
+MIC-measles | Measles (rubeola) | measles, koplik spots, rubeola, sspe, morbillivirus, vitamin a
+MIC-medical-mycology | Medical mycology | mycology, candida, aspergillus, dimorphic fungi, medical mycology
+MIC-medical-parasitology | Medical parasitology | parasitology, protozoa, helminth, malaria, medical parasitology
+MIC-melioidosis | Melioidosis (B. pseudomallei) | melioidosis, b pseudomallei, ashdown, safety pin
+MIC-membrane-filtration | Membrane filtration | 0.22 micron, brevundimonas, filter sterilisation, heat-labile
+MIC-mhc | MHC class I and II | mhc i, mhc ii, hla, tap1, bls
+MIC-mhc-and-antigen-presentation | MHC and antigen presentation | mhc, hla, antigen presentation, cross-presentation, mhc and
+MIC-microbiome-and-metagenomics | Microbiome and metagenomics | microbiome, microbiota, metagenomics, dysbiosis, microbiome and
+MIC-moraxella | Moraxella catarrhalis | moraxella, m catarrhalis, hockey puck, butyrate esterase
+MIC-mpox | Mpox (monkeypox) | mpox, monkeypox, lymphadenopathy, smallpox
+MIC-mrsa | Methicillin resistance (MRSA) | mrsa, meca, pbp2a, sccmec, cefoxitin
+MIC-mtb | Mycobacterium tuberculosis | mtb, cord factor, tdm, mdr-tb, xdr-tb
+MIC-mumps | Mumps virus | mumps, parotitis, hn protein, paramyxovirus
+MIC-mycetoma | Mycetoma | madura foot, eumycetoma, actinomycetoma, madurella
+MIC-mycobacterium-leprae | Mycobacterium leprae (leprosy) | m leprae, slit skin smear, fite stain, acid-fast, globi
+MIC-mycoplasma-pneumoniae | Mycoplasma pneumoniae | m pneumoniae, walking pneumonia, eaton agar, fried egg, cell wall
+MIC-neisseria-meningitidis | Neisseria meningitidis | meningococcus, n meningitidis, wfs, maltose, meningococci
+MIC-nipah | Nipah virus | nipah, henipavirus, date palm sap, pteropus
+MIC-nk-cells | Natural killer (NK) cells | nk cells, kir, missing self, mhc class i
+MIC-noncholera-vibrio | Non-cholera Vibrio species | v vulnificus, v parahaemolyticus, kanagawa, oysters, shellfish
+MIC-nonpolio-enterovirus | Non-polio enteroviruses | cvb, ev-a71, ev-d68, hfmd, afm
+MIC-norovirus | Norovirus | norovirus, calicivirus, norwalk, cruise ship
+MIC-ntm | Non-tuberculous mycobacteria (NTM) | mac, rgm, m kansasii, m marinum, buruli
+MIC-opsonisation | Opsonisation | opsonins, c3b, phagocytosis, igg
+MIC-oxidase | Oxidase test | cytochrome c oxidase, oxidase, tmpd, catalase
+MIC-paracoccidioidomycosis | Paracoccidioidomycosis | paracoccidioides, mariner's wheel, captain's wheel, sa blastomycosis
+MIC-parainfluenza | Parainfluenza virus | croup, parainfluenza, steeple sign, laryngotracheobronchitis
+MIC-parvovirus-b19 | Parvovirus B19 | parvovirus b19, b19, fifth disease, aplastic crisis, slapped cheek
+MIC-pasteurisation | Pasteurisation | htst, milk, flash pasteurisation, holder method, alkaline phosphatase
+MIC-plague | Plague (Yersinia pestis) | plague, y pestis, bubo, rat flea
+MIC-pneumocystis | Pneumocystis jirovecii | pneumocystis, pjp, gms stain, ping-pong cysts
+MIC-poxvirus-molluscum | Poxviruses (molluscum) | molluscum, poxvirus, henderson-paterson, umbilicated
+MIC-prion-decontamination | Prion decontamination | prion, naoh, creutzfeldt-jakob, cjd
+MIC-procalcitonin | Procalcitonin | pct, de-escalation, antibiotic stewardship, procalcitonin
+MIC-proteus | Proteus mirabilis | proteus, urease, struvite, swarming, dienes
+MIC-pseudomonas | Pseudomonas aeruginosa | pseudomonas, ecthyma, exotoxin a, pyocyanin, carbapenem
+MIC-psittacosis | Psittacosis (C. psittaci) | psittacosis, c psittaci, parrot fever, doxycycline
+MIC-q-fever | Q fever (Coxiella burnetii) | q fever, coxiella, c burnetii, sheep
+MIC-qac | Quaternary ammonium compounds | qac, benzalkonium chloride, disinfectant, pseudomonas
+MIC-quorum-sensing | Quorum sensing | autoinducer, biofilm, qs, s epidermidis
+MIC-rabies | Rabies virus | rabies, negri bodies, hydrophobia, lyssavirus, rig
+MIC-rat-bite-fever | Rat-bite fever | streptobacillus, s moniliformis, haverhill fever, sps
+MIC-relapsing-fever | Relapsing fever | borrelia recurrentis, louse borne, vmp, relapsing fever
+MIC-rhinosporidiosis | Rhinosporidiosis | rhinosporidium, seeberi, sporangia, nasal polyp
+MIC-rhinovirus | Rhinovirus | rhinovirus, common cold, acid labile, picornavirus
+MIC-rmsf | Rocky Mountain spotted fever | rmsf, rickettsia rickettsii, spotted fever, palms and soles
+MIC-rna-virus-classes | RNA virus classification | segmented rna, boar mnemonic, negative-sense, non-enveloped rna, rdrp
+MIC-rotavirus | Rotavirus | rotavirus, nsp4, viral gastroenteritis, infantile diarrhea
+MIC-rubella | Rubella virus | rubella, german measles, gregg triad
+MIC-salmonella | Non-typhoidal Salmonella | salmonella, s enterica, tsi agar, h2s, sickle cell
+MIC-sars-cov-2 | SARS-CoV-2 (COVID-19) | sars-cov-2, covid-19, ace2, spike protein
+MIC-schistosoma | Schistosoma haematobium | schistosomiasis, bilharzia, terminal spine, urinary schistosomiasis
+MIC-scid | Severe combined immunodeficiency (SCID) | scid, trec, newborn screening, pneumocystis
+MIC-serratia | Serratia marcescens | serratia, prodigiosin, red pigment, nosocomial
+MIC-shigella | Shigella (bacillary dysentery) | shigella, bacillary dysentery, s dysenteriae, shigellosis
+MIC-spaulding | Spaulding classification | spaulding, semicritical, endoscope, high-level disinfection, hld
+MIC-staph-aureus | Staphylococcus aureus | protein a, s aureus, staph, immune evasion, d-test
+MIC-staph-toxins | Staphylococcal toxins | tsst-1, toxic shock, enterotoxin, ssss, exfoliative toxin
+MIC-stenotrophomonas | Stenotrophomonas maltophilia | stenotrophomonas, s maltophilia, l1 enzyme
+MIC-strep-agalactiae | Streptococcus agalactiae (group B) | gbs, group b strep, camp test, neonatal meningitis
+MIC-strep-pneumoniae | Streptococcus pneumoniae | pneumococcus, optochin, bile solubility, s pneumoniae, quellung
+MIC-strep-pyogenes | Streptococcus pyogenes (group A) | gas, group a strep, bacitracin, pyr, stss
+MIC-strongyloides | Strongyloidiasis | strongyloides, hyperinfection, ivermectin, filariform, rhabditiform, rhabditiform larva
+MIC-syphilis | Syphilis (Treponema pallidum) | t pallidum, chancre, tabes dorsalis, jhr, penicillin reaction, jarisch-herxheimer
+MIC-syphilis-serology | Syphilis serology (VDRL, RPR) | vdrl, rpr, tppa, fta-abs, prozone
+MIC-t-cell-immunology-and-regulation | T-cell immunology and regulation | t cell, treg, ctla-4, t cell tolerance, cell immunology
+MIC-taenia-solium | Taenia solium (neurocysticercosis) | cysticercosis, taenia, pork tapeworm, scolex, ncc
+MIC-talaromyces | Talaromyces marneffei | marneffei, penicillium marneffei, penicilliosis, talaromycosis
+MIC-tb-smear-culture | TB smear and culture methods | petroff, nalc, lowenstein-jensen, mgit, zn stain
+MIC-tinea-nigra | Tinea nigra | hortaea werneckii, palmar macule, dematiaceous
+MIC-toll-like-receptors | Toll-like receptors | tlr3, tlr4, tlr9, dsrna, pattern recognition
+MIC-toxocariasis | Toxocariasis | toxocara, visceral larva migrans, ocular larva migrans, leukocoria
+MIC-toxoplasmosis | Toxoplasmosis | toxoplasma, oocysts, pyrimethamine, cerebral toxoplasmosis
+MIC-transplant-rejection | Hyperacute transplant rejection | hyperacute rejection, abo, hla antibodies, graft
+MIC-transport-media | Specimen transport media | cary-blair, stuart, transport medium, shigella
+MIC-trichinella | Trichinella spiralis | trichinella, trichinosis, nurse cell, periorbital edema
+MIC-trichomonas | Trichomonas vaginalis | trichomonas, trichomoniasis, strawberry cervix, t vaginalis
+MIC-trichuris | Trichuris trichiura | trichuris, whipworm, trichuriasis, rectal prolapse
+MIC-truenat | Truenat MTB | truenat, chip based pcr, icmr tb test, cbnaat
+MIC-tularaemia | Tularaemia (F. tularensis) | tularemia, f tularensis, ulceroglandular, rabbit fever
+MIC-tyndallisation | Tyndallisation | intermittent method, fractional sterilisation, steaming, spores
+MIC-type1-hypersensitivity | Type I hypersensitivity | ige, mast cell, fc epsilon ri, degranulation
+MIC-type3-hypersensitivity | Type III hypersensitivity | arthus, immune complex, serum sickness, polyarthralgia, equine serum
+MIC-type4-hypersensitivity | Type IV hypersensitivity | tuberculin, ppd, mantoux, quantiferon, delayed hypersensitivity
+MIC-typhoid | Typhoid fever (S. Typhi) | widal, s typhi, typhoid carrier, vi antibody, enteric fever
+MIC-viridans | Viridans streptococci | viridans, s mutans, s gallolyticus, nvs, endocarditis
+MIC-vivax | Plasmodium vivax | vivax, hypnozoite, relapse, primaquine, p vivax
+MIC-weil-felix | Weil-Felix reaction | weil felix, ox-19, proteus ox, ox-k
+MIC-west-nile | West Nile virus | wnv, west nile, culex, flavivirus
+MIC-whipple | Whipple disease | whipple, tropheryma, t whipplei, pas macrophages, myorhythmia
+MIC-white-piedra | White piedra | trichosporon, piedra, trichosporon asahii, beard nodules
+MIC-wiskott-aldrich | Wiskott-Aldrich syndrome | was, wasp, eczema, thrombocytopenia
+MIC-yellow-fever | Yellow fever | 17d vaccine, councilman bodies, flavivirus
+MIC-yersinia-enterocolitica | Yersinia enterocolitica | yersinia, y enterocolitica, pseudoappendicitis, cold enrichment
+MIC-zika | Zika virus | zika, microcephaly, flavivirus, sexual transmission, calcification

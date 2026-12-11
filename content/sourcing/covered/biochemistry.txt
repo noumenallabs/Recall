@@ -1,161 +1,342 @@
-# Biochemistry: 160 concepts already in Recall (id | title | questions)
+# Biochemistry: 341 concepts already in Recall (id | title | questions)
 BIO-rbc-glycolysis | 2,3-BPG and RBC glycolysis | 6
-BIO-abetalipoproteinaemia | Abetalipoproteinaemia | 4
-BIO-acetyl-coa-carboxylase | Acetyl-CoA carboxylase (ACC) | 3
+BIO-3-hmg-coa-synthase-2-deficiency | 3-HMG-CoA synthase 2 deficiency | 4
+BIO-3-mcc-deficiency | 3-MCC deficiency (MCCC1/2) | 4
+BIO-abetalipoproteinaemia | Abetalipoproteinaemia | 8
+BIO-aceruloplasminemia | Aceruloplasminemia (CP deficiency) | 4
+BIO-acetyl-coa-carboxylase | Acetyl-CoA carboxylase (ACC) | 7
+BIO-achondroplasia | Achondroplasia (FGFR3) | 4
 BIO-acid-base-electrolytes | Acid-base and electrolyte biochemistry | 14
-BIO-aip | Acute intermittent porphyria | 4
-BIO-ada-deficiency | Adenosine deaminase (ADA) deficiency | 4
+BIO-acrodermatitis-enteropathica | Acrodermatitis enteropathica (SLC39A4) | 4
+BIO-aip | Acute intermittent porphyria | 8
+BIO-ada-deficiency | Adenosine deaminase (ADA) deficiency | 8
+BIO-alad-porphyria | ALAD porphyria (Doss porphyria) | 4
+BIO-alagille-syndrome | Alagille syndrome (JAG1/NOTCH2) | 4
 BIO-alcohol-hypoglycaemia | Alcohol-induced hypoglycaemia | 8
-BIO-alkaptonuria | Alkaptonuria | 4
+BIO-aldolase-a-deficiency | Aldolase A deficiency (GSD XII) | 4
+BIO-alkaptonuria | Alkaptonuria | 8
+BIO-alpha-1-antitrypsin-deficiency | Alpha-1 antitrypsin deficiency | 4
+BIO-alpha-mannosidosis | Alpha-mannosidosis (MAN2B1) | 4
+BIO-alport-syndrome | Alport syndrome (COL4A) | 4
 BIO-amino-acid-derivatives | Amino acid derivatives | 17
 BIO-amino-acid-disorders | Amino acid metabolism and disorders | 22
 BIO-amino-acid-properties | Amino acid properties | 9
-BIO-ataxia-telangiectasia | Ataxia-telangiectasia | 2
+BIO-andersen-disease | Andersen disease (GSD IV) | 4
+BIO-angelman-syndrome | Angelman syndrome | 4
+BIO-aprt-deficiency | APRT deficiency (2,8-DHA) | 4
+BIO-arginase-deficiency | Arginase deficiency (ARG1) | 4
+BIO-argininosuccinic-aciduria | Argininosuccinic aciduria (ASL) | 4
+BIO-aromatic-l-amino-acid-decarboxylase | Aromatic L-amino acid decarboxylase | 4
+BIO-aspartylglucosaminuria | Aspartylglucosaminuria (AGA) | 4
+BIO-ataxia-telangiectasia | Ataxia-telangiectasia | 6
 BIO-autophagy-lysosomes | Autophagy and lysosomal disorders | 13
-BIO-bacterial-conjugation | Bacterial conjugation | 1
-BIO-bacterial-transduction | Bacterial transduction | 1
-BIO-bacterial-transformation | Bacterial transformation | 1
+BIO-bacterial-conjugation | Bacterial conjugation | 5
+BIO-bacterial-transduction | Bacterial transduction | 5
+BIO-bacterial-transformation | Bacterial transformation | 5
+BIO-barth-syndrome | Barth syndrome (TAFAZZIN / TAZ) | 4
+BIO-bartter-syndrome | Bartter syndrome (NKCC2) | 4
 BIO-base-excision-repair | Base excision repair (BER) | 7
+BIO-beckwith-wiedemann-syndrome | Beckwith-Wiedemann syndrome | 4
+BIO-beta-ketothiolase-deficiency | Beta-ketothiolase deficiency | 4
 BIO-beta-oxidation | Beta-oxidation and MCAD deficiency | 14
 BIO-bile-acids | Bile acid synthesis | 12
 BIO-bilirubin | Bilirubin metabolism | 13
 BIO-bioenergetics-mitochondria | Bioenergetics and mitochondrial biology | 23
 BIO-biotin | Biotin (vitamin B7) | 5
-BIO-birt-hogg-dube | Birt-Hogg-Dubé syndrome | 1
-BIO-blotting | Blotting techniques | 3
+BIO-biotinidase-deficiency | Biotinidase deficiency | 4
+BIO-birt-hogg-dube | Birt-Hogg-Dubé syndrome | 5
+BIO-bloom-syndrome | Bloom syndrome | 4
+BIO-blotting | Blotting techniques | 7
+BIO-butyrylcholinesterase-deficiency | Butyrylcholinesterase deficiency (BCHE) | 4
+BIO-cact-deficiency | CACT deficiency (SLC25A20) | 4
+BIO-canavan-disease | Canavan disease | 4
+BIO-carbonic-anhydrase-va-deficiency | Carbonic anhydrase VA deficiency | 4
 BIO-clinical-biomarkers | Cardiac, bone and tumour biomarkers | 13
-BIO-cardiolipin | Cardiolipin | 2
+BIO-cardiolipin | Cardiolipin | 6
 BIO-carnitine-cpt | Carnitine shuttle and CPT deficiency | 9
 BIO-cell-signalling-apoptosis | Cell signalling and apoptosis | 13
-BIO-charcot-marie-tooth | Charcot-Marie-Tooth disease (CMT) | 1
-BIO-chargaff | Chargaff rules | 1
+BIO-cerebral-folate-deficiency | Cerebral folate deficiency (FOLR1) | 4
+BIO-cerebrotendinous-xanthomatosis | Cerebrotendinous xanthomatosis | 4
+BIO-charcot-marie-tooth | Charcot-Marie-Tooth disease (CMT) | 5
+BIO-chargaff | Chargaff rules | 5
+BIO-chediak-higashi-syndrome | Chediak-Higashi syndrome (LYST) | 4
 BIO-cholesterol-biosynthesis | Cholesterol biosynthesis | 10
 BIO-analytical-biochemistry | Chromatography, spectrometry and QC | 45
+BIO-chronic-granulomatous-disease | Chronic granulomatous disease | 4
+BIO-chylomicron-retention-disease | Chylomicron retention disease (SAR1B) | 4
+BIO-citrin-deficiency | Citrin deficiency (SLC25A13) | 4
+BIO-citrullinemia-type-1 | Citrullinemia type 1 (ASS1) | 4
+BIO-cobalamin-c-defect | Cobalamin C (MMACHC) defect | 4
+BIO-cockayne-syndrome | Cockayne syndrome | 4
 BIO-collagen-elastin | Collagen and elastin synthesis | 12
-BIO-cori-disease | Cori disease (GSD III) | 2
-BIO-crispr | CRISPR-Cas9 | 2
+BIO-congenital-chloride-diarrhea | Congenital chloride diarrhea (SLC26A3) | 4
+BIO-congenital-dyserythropoietic-anemia | Congenital dyserythropoietic anemia | 4
+BIO-congenital-generalized-lipodystrophy | Congenital generalized lipodystrophy | 4
+BIO-conradi-hunermann-syndrome | Conradi-Hunermann syndrome (EBP) | 4
+BIO-cori-disease | Cori disease (GSD III) | 6
+BIO-cowden-syndrome | Cowden syndrome (PTEN) | 4
+BIO-cps1-deficiency | CPS1 deficiency | 4
+BIO-creatine-transporter-defect | Creatine transporter defect (SLC6A8) | 4
+BIO-crigler-najjar-syndrome | Crigler-Najjar syndrome | 4
+BIO-crispr | CRISPR-Cas9 | 6
+BIO-cyp2c19-clopidogrel-pharmacogenetics | CYP2C19 clopidogrel pharmacogenetics | 4
+BIO-cyp2d6-codeine-pharmacogenetics | CYP2D6 codeine pharmacogenetics | 4
 BIO-cystic-fibrosis | Cystic fibrosis (CFTR) | 7
-BIO-cystinosis | Cystinosis | 2
-BIO-cystinuria | Cystinuria | 3
+BIO-cystinosis | Cystinosis | 6
+BIO-cystinuria | Cystinuria | 7
+BIO-danon-disease | Danon disease (LAMP2) | 4
 BIO-de-novo-purine | De novo purine synthesis | 10
+BIO-diamond-blackfan-anemia | Diamond-Blackfan anemia (RPS19) | 4
 BIO-dna-damage-cancer-genetics | DNA repair and cancer genomics | 17
 BIO-dna-replication | DNA replication enzymes | 14
-BIO-duchenne | Duchenne muscular dystrophy | 4
-BIO-ehlers-danlos | Ehlers-Danlos syndrome | 2
+BIO-dpyd-fluorouracil-pharmacogenetics | DPYD fluorouracil pharmacogenetics | 4
+BIO-dubin-johnson-syndrome | Dubin-Johnson syndrome | 4
+BIO-duchenne | Duchenne muscular dystrophy | 8
+BIO-dyskeratosis-congenita | Dyskeratosis congenita (DKC1 / TERC) | 4
+BIO-ehlers-danlos | Ehlers-Danlos syndrome | 6
 BIO-eicosanoids-bioactive-lipids | Eicosanoids and bioactive lipids | 20
 BIO-electron-transport-chain | Electron transport chain | 26
 BIO-endocrine-biochemistry | Endocrine and peptide biochemistry | 25
 BIO-enzyme-kinetics | Enzyme kinetics (Km, Vmax, inhibition) | 27
 BIO-epigenetics | Epigenetics and chromatin | 19
+BIO-erythropoietic-protoporphyria | Erythropoietic protoporphyria | 4
 BIO-essential-fatty-acids | Essential fatty acids | 6
+BIO-essential-fructosuria | Essential fructosuria | 4
 BIO-extracellular-matrix-amyloid | Extracellular matrix and amyloid | 8
-BIO-fabry | Fabry disease | 3
-BIO-farber | Farber disease | 2
-BIO-fetal-hemoglobin | Fetal hemoglobin (HbF) | 1
+BIO-fabry | Fabry disease | 7
+BIO-familial-adenomatous-polyposis | Familial adenomatous polyposis | 4
+BIO-familial-combined-hypolipidemia | Familial combined hypolipidemia | 4
+BIO-familial-hypercholesterolemia | Familial hypercholesterolemia | 4
+BIO-familial-hypocalciuric-hypercalcemia | Familial hypocalciuric hypercalcemia | 4
+BIO-fanconi-anemia | Fanconi anemia | 4
+BIO-fanconi-bickel-syndrome | Fanconi-Bickel syndrome (GSD XI) | 4
+BIO-farber | Farber disease | 6
+BIO-fbp1-deficiency | FBP1 deficiency | 4
+BIO-fetal-hemoglobin | Fetal hemoglobin (HbF) | 5
 BIO-folate-deficiency | Folate deficiency | 11
-BIO-fragile-x | Fragile X syndrome | 3
+BIO-fragile-x | Fragile X syndrome | 7
+BIO-friedreich-ataxia | Friedreich ataxia | 4
+BIO-fucosidosis | Fucosidosis (FUCA1 deficiency) | 4
+BIO-fumarase-deficiency | Fumarase deficiency (FH) | 4
 BIO-g6pd | G6PD deficiency and HMP shunt | 14
+BIO-gaba-transaminase-deficiency | GABA transaminase deficiency (ABAT) | 4
+BIO-galactokinase-deficiency | Galactokinase deficiency | 4
 BIO-galactosaemia | Galactosaemia (classic, GALT) | 7
-BIO-gaucher | Gaucher disease | 3
+BIO-gamt-creatine-synthesis-deficiency | GAMT creatine synthesis deficiency | 4
+BIO-gaucher | Gaucher disease | 7
 BIO-gi-digestion-absorption | GI digestion and faecal biomarkers | 11
-BIO-glucokinase | Glucokinase and hexokinase | 4
+BIO-gilbert-syndrome | Gilbert syndrome (UGT1A1) | 4
+BIO-gitelman-syndrome | Gitelman syndrome (NCC) | 4
+BIO-glucokinase | Glucokinase and hexokinase | 8
 BIO-gluconeogenesis | Gluconeogenesis | 10
+BIO-glucose-galactose-malabsorption | Glucose-galactose malabsorption | 4
 BIO-glut-transporters | GLUT transporters | 9
+BIO-glut1-deficiency-syndrome | GLUT1 deficiency syndrome | 4
+BIO-glutaric-acidemia-type-1 | Glutaric acidemia type 1 | 4
+BIO-glutathione-synthetase-deficiency | Glutathione synthetase deficiency | 4
 BIO-glycaemic-markers | Glycaemic monitoring and HbA1c | 12
+BIO-glycerol-kinase-deficiency | Glycerol kinase deficiency (GK) | 4
+BIO-glycogen-storage-disease-0 | Glycogen storage disease 0 (GSD 0) | 4
 BIO-glycogen-metabolism | Glycogen synthesis and breakdown | 7
 BIO-glycolysis-regulation | Glycolysis regulation (PFK-1) | 12
 BIO-glycobiology-glycosylation | Glycosylation and sugar chemistry | 22
-BIO-gunther | Gunther disease (CEP) | 2
+BIO-gm1-gangliosidosis | GM1 gangliosidosis (GLB1) | 4
+BIO-gorlin-syndrome | Gorlin syndrome (PTCH1) | 4
+BIO-gtp-cyclohydrolase-i-deficiency | GTP cyclohydrolase I deficiency (GCH1) | 4
+BIO-gunther | Gunther disease (CEP) | 6
 BIO-haemoglobin-rbc-biochemistry | Haemoglobin and RBC biochemistry | 16
-BIO-hardy-weinberg | Hardy-Weinberg equilibrium | 2
-BIO-hartnup | Hartnup disease | 3
+BIO-hardy-weinberg | Hardy-Weinberg equilibrium | 6
+BIO-hartnup | Hartnup disease | 7
+BIO-hawkinsinuria | Hawkinsinuria (HPD gain-of-function) | 4
 BIO-hdl-metabolism | HDL metabolism (Tangier, LCAT) | 13
 BIO-heme-biosynthesis | Heme biosynthesis | 17
 BIO-hepcidin | Hepcidin and iron regulation | 12
-BIO-hereditary-fructose-intolerance | Hereditary fructose intolerance (HFI) | 4
-BIO-homocystinuria | Homocystinuria | 3
+BIO-hereditary-coproporphyria | Hereditary coproporphyria (CPOX) | 4
+BIO-hereditary-folate-malabsorption | Hereditary folate malabsorption | 4
+BIO-hereditary-fructose-intolerance | Hereditary fructose intolerance (HFI) | 8
+BIO-hereditary-hemochromatosis | Hereditary hemochromatosis | 4
+BIO-hereditary-orotic-aciduria | Hereditary orotic aciduria | 4
+BIO-hermansky-pudlak-syndrome | Hermansky-Pudlak syndrome (HPS1) | 4
+BIO-hers-disease | Hers disease (GSD VI) | 4
+BIO-hhh-syndrome | HHH syndrome (SLC25A15) | 4
+BIO-histidinemia | Histidinemia (HAL deficiency) | 4
+BIO-hmg-coa-lyase-deficiency | HMG-CoA lyase deficiency | 4
+BIO-hnf4a-hnf1a-mody-hyperinsulinism | HNF4A/HNF1A MODY hyperinsulinism | 4
+BIO-homocystinuria | Homocystinuria | 7
 BIO-hormone-sensitive-lipase | Hormone-sensitive lipase | 6
 BIO-huntington | Huntington disease | 6
+BIO-hutchinson-gilford-progeria | Hutchinson-Gilford progeria | 4
 BIO-hyperlipoproteinaemia | Hyperlipoproteinaemia (types I, III) | 7
-BIO-i-cell | I-cell disease (mucolipidosis II) | 3
+BIO-hypobetalipoproteinemia | Hypobetalipoproteinemia (APOB) | 4
+BIO-hypophosphatasia | Hypophosphatasia (ALPL deficiency) | 4
+BIO-i-cell | I-cell disease (mucolipidosis II) | 7
+BIO-imerslund-grasbeck-syndrome | Imerslund-Grasbeck syndrome | 4
 BIO-immunoassay-interferences | Immunoassay and analytical interference | 13
 BIO-immunochemistry-complement | Immunochemistry and complement | 23
-BIO-isovaleric-acidemia | Isovaleric acidemia | 4
+BIO-isovaleric-acidemia | Isovaleric acidemia | 8
+BIO-kearns-sayre-syndrome | Kearns-Sayre syndrome | 4
 BIO-ketone-bodies | Ketone bodies | 14
-BIO-krabbe | Krabbe disease | 2
-BIO-lac-operon | Lac operon | 1
-BIO-lesch-nyhan | Lesch-Nyhan syndrome | 3
+BIO-krabbe | Krabbe disease | 6
+BIO-lac-operon | Lac operon | 5
+BIO-lactose-intolerance | Lactose intolerance | 4
+BIO-lchad-deficiency | LCHAD deficiency | 4
+BIO-leber-hereditary-optic-neuropathy | Leber hereditary optic neuropathy | 4
+BIO-leigh-syndrome | Leigh syndrome (SURF1 / COX) | 4
+BIO-lesch-nyhan | Lesch-Nyhan syndrome | 7
+BIO-liddle-syndrome | Liddle syndrome (ENaC) | 4
 BIO-lipoproteins | Lipoproteins and apolipoproteins | 15
-BIO-lynch-syndrome | Lynch syndrome (HNPCC) | 3
+BIO-lynch-syndrome | Lynch syndrome (HNPCC) | 7
+BIO-lysinuric-protein-intolerance | Lysinuric protein intolerance (SLC7A7) | 4
+BIO-malignant-hyperthermia | Malignant hyperthermia (RYR1) | 4
 BIO-msud | Maple syrup urine disease (MSUD) | 6
-BIO-marfan | Marfan syndrome (fibrillin-1) | 2
-BIO-mcardle | McArdle disease (GSD V) | 4
-BIO-menkes | Menkes disease (ATP7A) | 4
-BIO-metachromatic-leukodystrophy | Metachromatic leukodystrophy | 3
+BIO-marfan | Marfan syndrome (fibrillin-1) | 6
+BIO-mcardle | McArdle disease (GSD V) | 8
+BIO-mccune-albright-syndrome | McCune-Albright syndrome | 4
+BIO-melas-syndrome | MELAS syndrome (MT-TL1 m.3243A>G) | 4
+BIO-men1 | MEN1 (Menin) | 4
+BIO-men2 | MEN2 (RET proto-oncogene) | 4
+BIO-menkes | Menkes disease (ATP7A) | 8
+BIO-metachromatic-leukodystrophy | Metachromatic leukodystrophy | 7
+BIO-methemoglobinemia | Methemoglobinemia | 4
 BIO-methionine-cycle | Methionine cycle and homocysteine | 10
-BIO-methylmalonic-acidemia | Methylmalonic acidemia | 4
-BIO-microrna | MicroRNA (miRNA) | 3
+BIO-methylmalonic-acidemia | Methylmalonic acidemia | 8
+BIO-mevalonate-kinase-deficiency | Mevalonate kinase deficiency (MVK) | 4
+BIO-microrna | MicroRNA (miRNA) | 7
 BIO-mitochondrial-inheritance | Mitochondrial inheritance and MERRF | 6
 BIO-molecular-diagnostics | Molecular diagnostics (PCR, RFLP) | 6
-BIO-molybdenum-cofactor | Molybdenum cofactor deficiency | 4
+BIO-molybdenum-cofactor | Molybdenum cofactor deficiency | 8
+BIO-mucolipidosis-type-iv | Mucolipidosis type IV (MCOLN1) | 4
 BIO-mucopolysaccharidoses | Mucopolysaccharidoses (MPS) | 15
-BIO-nf2 | Neurofibromatosis type 2 (NF2) | 1
+BIO-multiple-acyl-coa-dehydrogenase | Multiple acyl-CoA dehydrogenase (MADD) | 4
+BIO-multiple-sulfatase-deficiency | Multiple sulfatase deficiency (SUMF1) | 4
+BIO-myotonic-dystrophy-type-1 | Myotonic dystrophy type 1 | 4
+BIO-nags-deficiency | NAGS deficiency | 4
+BIO-nat2-isoniazid-acetylation-genetics | NAT2 isoniazid acetylation genetics | 4
+BIO-nephrogenic-diabetes-insipidus | Nephrogenic diabetes insipidus | 4
+BIO-nf2 | Neurofibromatosis type 2 (NF2) | 5
 BIO-neurotransmitter-biochemistry | Neurotransmitter biochemistry | 16
 BIO-niacin | Niacin (vitamin B3) deficiency | 10
-BIO-niemann-pick | Niemann-Pick disease | 4
-BIO-oculocutaneous-albinism | Oculocutaneous albinism | 1
+BIO-niemann-pick | Niemann-Pick disease | 8
+BIO-niemann-pick-disease-type-c | Niemann-Pick disease type C (NPC1/2) | 4
+BIO-nijmegen-breakage-syndrome | Nijmegen breakage syndrome (NBN) | 4
+BIO-nonketotic-hyperglycinemia | Nonketotic hyperglycinemia | 4
+BIO-noonan-syndrome | Noonan syndrome (PTPN11) | 4
+BIO-oculocutaneous-albinism | Oculocutaneous albinism | 5
+BIO-ornithine-aminotransferase | Ornithine aminotransferase (gyrate) | 4
+BIO-ornithine-transcarbamylase | Ornithine transcarbamylase (OTC) | 4
 BIO-osteogenesis-imperfecta | Osteogenesis imperfecta (OI) | 5
 BIO-oxidative-stress-detox | Oxidative stress and xenobiotic detox | 13
-BIO-p53-li-fraumeni | p53 and Li-Fraumeni syndrome | 2
-BIO-vitamin-b5 | Pantothenic acid (vitamin B5) | 3
-BIO-pcr | PCR (polymerase chain reaction) | 4
+BIO-p53-li-fraumeni | p53 and Li-Fraumeni syndrome | 6
+BIO-vitamin-b5 | Pantothenic acid (vitamin B5) | 7
+BIO-pcr | PCR (polymerase chain reaction) | 8
+BIO-pcsk9-gain-and-loss-of-function | PCSK9 gain- and loss-of-function | 4
+BIO-pendred-syndrome | Pendred syndrome (SLC26A4 pendrin) | 4
+BIO-peutz-jeghers-syndrome | Peutz-Jeghers syndrome | 4
+BIO-pfic-type-1 | PFIC type 1 (ATP8B1 / Byler) | 4
+BIO-pfic-type-2 | PFIC type 2 (ABCB11 / BSEP) | 4
+BIO-pfic-type-3 | PFIC type 3 (ABCB4 / MDR3) | 4
+BIO-pgm1-cdg | PGM1-CDG (GSD XIV) | 4
 BIO-pku | Phenylketonuria (PKU) | 8
+BIO-phosphoglycerate-kinase | Phosphoglycerate kinase (PGK1) | 4
 BIO-phospholipids-sphingolipids | Phospholipid and sphingolipid metabolism | 23
+BIO-phosphorylase-kinase-deficiency | Phosphorylase kinase deficiency (GSD IX) | 4
 BIO-plasma-proteins-electrophoresis | Plasma proteins and electrophoresis | 15
-BIO-pleiotropy | Pleiotropy | 1
+BIO-pleiotropy | Pleiotropy | 5
+BIO-pmm2-cdg | PMM2-CDG (CDG-Ia) | 4
+BIO-pnpo-deficiency | PNPO deficiency (PLP-responsive) | 4
 BIO-polyol-pathway | Polyol pathway (sorbitol) | 6
-BIO-pompe | Pompe disease (GSD II) | 3
+BIO-pompe | Pompe disease (GSD II) | 7
 BIO-pct | Porphyria cutanea tarda | 5
-BIO-prader-willi | Prader-Willi syndrome | 4
+BIO-prader-willi | Prader-Willi syndrome | 8
+BIO-primary-carnitine-deficiency | Primary carnitine deficiency | 4
+BIO-primary-hyperoxaluria-type-1 | Primary hyperoxaluria type 1 | 4
+BIO-prolidase-deficiency | Prolidase deficiency (PEPD) | 4
+BIO-propionic-acidemia | Propionic acidemia | 4
 BIO-protein-trafficking-er | Protein folding, ER and trafficking | 28
+BIO-pseudohypoparathyroidism | Pseudohypoparathyroidism | 4
+BIO-pyridoxine-dependent-epilepsy | Pyridoxine-dependent epilepsy (ALDH7A1) | 4
+BIO-pyrimidine-5-nucleotidase | Pyrimidine 5'-nucleotidase (NT5C3A) | 4
 BIO-pyrimidine | Pyrimidine synthesis and catabolism | 11
 BIO-pyruvate-carboxylase | Pyruvate carboxylase and anaplerosis | 6
 BIO-pdc | Pyruvate dehydrogenase complex (PDC) | 8
-BIO-real-time-pcr | Real-time PCR (Ct value) | 3
-BIO-refsum | Refsum disease | 2
+BIO-pyruvate-dehydrogenase-deficiency | Pyruvate dehydrogenase deficiency | 4
+BIO-pyruvate-kinase-deficiency | Pyruvate kinase deficiency | 4
+BIO-real-time-pcr | Real-time PCR (Ct value) | 7
+BIO-refsum | Refsum disease | 6
 BIO-renal-urinary-biochemistry | Renal function and urine biochemistry | 18
-BIO-retinoblastoma | Retinoblastoma (RB) protein | 3
+BIO-retinoblastoma | Retinoblastoma (RB) protein | 7
+BIO-rhizomelic-chondrodysplasia | Rhizomelic chondrodysplasia (PEX7) | 4
+BIO-rothmund-thomson-syndrome | Rothmund-Thomson syndrome (RECQL4) | 4
+BIO-rotor-syndrome | Rotor syndrome (SLCO1B1/1B3) | 4
+BIO-salla-disease | Salla disease (SLC17A5) | 4
+BIO-sandhoff-disease | Sandhoff disease | 4
+BIO-sanger-sequencing-and-fish | Sanger sequencing and FISH | 4
+BIO-scad-deficiency | SCAD deficiency (ACADS) | 4
+BIO-schad-deficiency | SCHAD deficiency (HADH hyperinsulinism) | 4
+BIO-scot-deficiency | SCOT deficiency (OXCT1 ketoacidosis) | 4
 BIO-selenium | Selenium (trace element) | 5
-BIO-short-chain-fatty-acids | Short-chain fatty acids | 1
-BIO-sirtuins | Sirtuins (SIRT1) | 3
-BIO-sitosterolaemia | Sitosterolaemia | 2
+BIO-sepiapterin-reductase-deficiency | Sepiapterin reductase deficiency (SPR) | 4
+BIO-severe-mthfr-deficiency | Severe MTHFR deficiency | 4
+BIO-short-chain-fatty-acids | Short-chain fatty acids | 5
+BIO-shwachman-diamond-syndrome | Shwachman-Diamond syndrome (SBDS) | 4
+BIO-sirtuins | Sirtuins (SIRT1) | 7
+BIO-sitosterolaemia | Sitosterolaemia | 6
+BIO-slc19a1-folate-transport-defect | SLC19A1 folate transport defect | 4
+BIO-smith-lemli-opitz-syndrome | Smith-Lemli-Opitz syndrome | 4
+BIO-spinal-muscular-atrophy | Spinal muscular atrophy | 4
 BIO-steroidogenesis | Steroidogenesis and CAH | 16
+BIO-succinic-semialdehyde-dehydrogenase | Succinic semialdehyde dehydrogenase | 4
+BIO-sulfite-oxidase-deficiency | Sulfite oxidase deficiency (SUOX) | 4
+BIO-tarui-disease | Tarui disease (GSD VII) | 4
 BIO-tay-sachs | Tay-Sachs disease (GM2) | 5
 BIO-tca-cycle | TCA cycle | 16
 BIO-telomerase | Telomerase | 5
 BIO-thiamine | Thiamine and Wernicke encephalopathy | 10
+BIO-tpmt-and-nudt15-thiopurine-genetics | TPMT and NUDT15 thiopurine genetics | 4
 BIO-trace-elements-minerals | Trace elements and mineral metabolism | 8
 BIO-transamination | Transamination and deamination | 12
+BIO-transcobalamin-ii-deficiency | Transcobalamin II deficiency (TCN2) | 4
 BIO-transcription | Transcription and splicing | 19
 BIO-translation | Translation (protein synthesis) | 16
-BIO-transposons | Transposons | 1
+BIO-transposons | Transposons | 5
+BIO-trichothiodystrophy | Trichothiodystrophy (ERCC2/XPD) | 4
+BIO-triosephosphate-isomerase | Triosephosphate isomerase (TPI1) | 4
+BIO-tuberous-sclerosis-complex | Tuberous sclerosis complex | 4
+BIO-tyrosine-hydroxylase-deficiency | Tyrosine hydroxylase deficiency (TH) | 4
+BIO-tyrosinemia-type-1 | Tyrosinemia type 1 | 4
+BIO-tyrosinemia-type-ii | Tyrosinemia type II (TAT) | 4
+BIO-tyrosinemia-type-iii | Tyrosinemia type III (HPD) | 4
 BIO-ubiquitin-proteasome | Ubiquitin-proteasome system | 8
 BIO-urea-cycle | Urea cycle and hyperammonemia | 21
-BIO-uric-acid | Uric acid metabolism | 3
+BIO-uric-acid | Uric acid metabolism | 7
+BIO-variegate-porphyria | Variegate porphyria | 4
 BIO-vitamin-a | Vitamin A and xerophthalmia | 13
 BIO-vitamin-b12 | Vitamin B12 (cobalamin) deficiency | 20
-BIO-vitamin-b2 | Vitamin B2 (riboflavin) | 4
+BIO-vitamin-b2 | Vitamin B2 (riboflavin) | 8
 BIO-vitamin-b6 | Vitamin B6 (PLP) | 6
 BIO-vitamin-c | Vitamin C (ascorbic acid) and scurvy | 7
 BIO-vitamin-d | Vitamin D activation (calcitriol) | 10
+BIO-vitamin-d-dependent-rickets-type-1a | Vitamin D-dependent rickets type 1A | 4
+BIO-vitamin-d-dependent-rickets-type-2a | Vitamin D-dependent rickets type 2A | 4
 BIO-vitamin-e | Vitamin E (tocopherol) | 7
-BIO-vitamin-k | Vitamin K | 4
+BIO-vitamin-k | Vitamin K | 8
+BIO-vkorc1-and-cyp2c9-warfarin-genetics | VKORC1 and CYP2C9 warfarin genetics | 4
+BIO-vlcad-deficiency | VLCAD deficiency (ACADVL) | 4
 BIO-von-gierke | Von Gierke disease (GSD I) | 6
-BIO-warburg-effect | Warburg effect (aerobic glycolysis) | 4
-BIO-wolman | Wolman disease (LAL deficiency) | 2
-BIO-x-inactivation | X-chromosome inactivation (Barr body) | 3
-BIO-x-ald | X-linked adrenoleukodystrophy | 2
-BIO-x-linked-inheritance | X-linked inheritance | 2
-BIO-xeroderma-pigmentosum | Xeroderma pigmentosum | 6
+BIO-von-hippel-lindau-disease | Von Hippel-Lindau disease | 4
+BIO-warburg-effect | Warburg effect (aerobic glycolysis) | 8
+BIO-werner-syndrome | Werner syndrome | 4
+BIO-wilson-disease | Wilson disease (ATP7B) | 4
+BIO-wolman | Wolman disease (LAL deficiency) | 6
+BIO-x-inactivation | X-chromosome inactivation (Barr body) | 7
+BIO-x-ald | X-linked adrenoleukodystrophy | 6
+BIO-x-linked-chondrodysplasia | X-linked chondrodysplasia (ARSL) | 4
+BIO-x-linked-hypophosphatemia | X-linked hypophosphatemia (PHEX) | 4
+BIO-x-linked-ichthyosis | X-linked ichthyosis (STS deficiency) | 4
+BIO-x-linked-inheritance | X-linked inheritance | 6
+BIO-x-linked-protoporphyria | X-linked protoporphyria (ALAS2 GOF) | 4
+BIO-x-linked-sideroblastic-anemia | X-linked sideroblastic anemia (ABCB7) | 4
+BIO-xanthinuria | Xanthinuria (XDH deficiency) | 4
+BIO-xeroderma-pigmentosum | Xeroderma pigmentosum | 10
 BIO-zellweger | Zellweger syndrome (peroxisomal) | 8
 BIO-zinc-deficiency | Zinc deficiency (acrodermatitis) | 8

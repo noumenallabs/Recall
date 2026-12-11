@@ -1,213 +1,235 @@
-# Pharmacology: 212 concepts already in Recall (id | title | questions)
-PHA-ace-inhibitors | ACE inhibitors | 8
+# Pharmacology: 234 concepts already in Recall (id | title | questions)
+PHA-ace-inhibitors | ACE inhibitors | 13
 PHA-acromegaly-drugs | Acromegaly drugs | 5
 PHA-acyclovir | Acyclovir | 5
-PHA-adenosine | Adenosine | 9
-PHA-adr-types | Adverse drug reactions (types A-D) | 1
-PHA-alkylating-agents | Alkylating agents | 7
-PHA-alpha1-blockers | Alpha-1 blockers | 5
-PHA-alpha2-agonists | Alpha-2 adrenergic agonists | 11
-PHA-aminoglycosides | Aminoglycosides | 8
-PHA-amiodarone | Amiodarone | 6
-PHA-amphotericin-b | Amphotericin B | 4
-PHA-sex-steroids | Androgens, estrogens and 5-ARIs | 4
-PHA-arb | Angiotensin receptor blockers | 4
+PHA-adenosine | Adenosine | 14
+PHA-adhd-drugs | ADHD stimulants and non-stimulants | 5
+PHA-adr-types | Adverse drug reactions (types A-D) | 6
+PHA-alkylating-agents | Alkylating agents | 12
+PHA-alpha1-blockers | Alpha-1 blockers | 10
+PHA-alpha2-agonists | Alpha-2 adrenergic agonists | 16
+PHA-antiparkinson-anticholinergics | Amantadine and central M-blockers | 5
+PHA-aminoglycosides | Aminoglycosides | 13
+PHA-amiodarone | Amiodarone | 11
+PHA-amphotericin-b | Amphotericin B | 9
+PHA-sex-steroids | Androgens, estrogens and 5-ARIs | 9
+PHA-arb | Angiotensin receptor blockers | 9
 PHA-antacids | Antacids | 2
-PHA-anthelmintics | Anthelminthic drugs | 6
+PHA-anthelmintics | Anthelminthic drugs | 16
 PHA-anti-cd20-cd19 | Anti-CD20 and CD19 antibodies | 3
-PHA-anti-tubercular | Anti-tubercular drugs | 6
+PHA-anti-tubercular | Anti-tubercular drugs | 16
 PHA-anti-vegf-egfr | Anti-VEGF and anti-EGFR antibodies | 3
-PHA-antiarrhythmics | Antiarrhythmic drugs | 7
-PHA-antibiotic-pkpd | Antibiotic PK/PD and killing | 2
+PHA-antiarrhythmics | Antiarrhythmic drugs | 17
+PHA-antibiotic-pkpd | Antibiotic PK/PD and killing | 7
 PHA-antidiarrhoeal | Antidiarrhoeal drugs | 6
-PHA-antiemetics | Antiemetic drugs | 6
-PHA-antimalarials | Antimalarial drugs | 8
-PHA-antimicrobial-pharmacology | Antimicrobial pharmacology | 22
-PHA-antimuscarinics | Antimuscarinic agents | 7
-PHA-antiprotozoal | Antiprotozoal drugs | 7
-PHA-antithyroid | Antithyroid drugs | 4
+PHA-antiemetics | Antiemetic drugs | 11
+PHA-antimalarials | Antimalarial drugs | 23
+PHA-antimicrobial-pharmacology | Antimicrobial pharmacology | 32
+PHA-antimuscarinics | Antimuscarinic agents | 12
+PHA-antiprotozoal | Antiprotozoal drugs | 17
+PHA-antithyroid | Antithyroid drugs | 9
 PHA-antitussives | Antitussives | 2
-PHA-aromatase-inhibitors | Aromatase inhibitors | 2
+PHA-aromatase-inhibitors | Aromatase inhibitors | 7
 PHA-aspirin | Aspirin (ASA) | 8
-PHA-asthma-atopy-biologics | Asthma and atopy biologics | 6
-PHA-atypical-antipsychotics | Atypical antipsychotics | 5
+PHA-asthma-atopy-biologics | Asthma and atopy biologics | 11
+PHA-atypical-antipsychotics | Atypical antipsychotics | 10
 PHA-autonomic-and-neuromuscular-pharmacology | Autonomic and neuromuscular pharmacology | 13
-PHA-azole-antifungals | Azole antifungals | 7
-PHA-benzodiazepines | Benzodiazepines | 8
-PHA-beta-adrenergic-agonists | Beta-adrenergic agonists | 8
-PHA-beta-blockers | Beta-blockers | 11
-PHA-beta-lactams | Beta-lactam antibiotics | 7
-PHA-bioavailability | Bioavailability and bioequivalence | 8
+PHA-ocular-bladder-autonomic | Autonomic ocular and bladder drugs | 5
+PHA-azole-antifungals | Azole antifungals | 12
+PHA-barbiturates | Barbiturates | 5
+PHA-benzodiazepines | Benzodiazepines | 13
+PHA-beta-adrenergic-agonists | Beta-adrenergic agonists | 13
+PHA-beta-blockers | Beta-blockers | 31
+PHA-beta-lactams | Beta-lactam antibiotics | 17
+PHA-bioavailability | Bioavailability and bioequivalence | 13
+PHA-bipolar-mood-stabilisers | Bipolar mood stabilisers | 5
 PHA-botulinum-toxin | Botulinum toxin | 1
 PHA-bupropion | Bupropion | 4
-PHA-calcineurin-inhibitors | Calcineurin inhibitors | 6
-PHA-calcium-channel-blockers | Calcium channel blockers | 7
-PHA-carbamazepine | Carbamazepine | 9
-PHA-carbapenems | Carbapenems | 4
-PHA-carbonic-anhydrase-inhibitors | Carbonic anhydrase inhibitors | 6
+PHA-calcineurin-inhibitors | Calcineurin inhibitors | 11
+PHA-calcium-channel-blockers | Calcium channel blockers | 17
+PHA-carbamazepine | Carbamazepine | 14
+PHA-carbapenems | Carbapenems | 9
+PHA-co-snakebite-antidotes | Carbon monoxide and snakebite antidotes | 5
+PHA-carbonic-anhydrase-inhibitors | Carbonic anhydrase inhibitors | 11
 PHA-cardiovascular-and-haem-pharmacology | Cardiovascular and haem pharmacology | 28
-PHA-cephalosporins | Cephalosporins | 6
+PHA-cephalosporins | Cephalosporins | 11
 PHA-chemo-rescue | Chemotherapy rescue agents | 7
 PHA-chloramphenicol | Chloramphenicol | 3
 PHA-cinacalcet | Cinacalcet | 2
-PHA-clindamycin | Clindamycin | 3
+PHA-clindamycin | Clindamycin | 8
 PHA-clozapine | Clozapine | 7
 PHA-cns-pharmacology-and-psychopharmacology | CNS pharmacology and psychopharmacology | 18
-PHA-colchicine | Colchicine | 7
+PHA-colchicine | Colchicine | 12
 PHA-eculizumab-complement | Complement inhibitors | 3
-PHA-constipation-drugs | Constipation drugs | 5
-PHA-conventional-dmards | Conventional DMARDs | 5
-PHA-corticosteroids | Corticosteroids | 8
-PHA-cotrimoxazole | Cotrimoxazole (TMP-SMX) | 4
-PHA-cyp450-interactions | CYP450 drug interactions | 4
+PHA-constipation-drugs | Constipation drugs | 10
+PHA-conventional-dmards | Conventional DMARDs | 10
+PHA-corticosteroids | Corticosteroids | 18
+PHA-cotrimoxazole | Cotrimoxazole (TMP-SMX) | 9
+PHA-cyp450-interactions | CYP450 drug interactions | 9
 PHA-cytarabine | Cytarabine | 2
 PHA-cytotoxic-antibiotics | Cytotoxic antibiotics | 6
-PHA-dapsone | Dapsone | 3
-PHA-daptomycin | Daptomycin | 5
+PHA-dapsone | Dapsone | 8
+PHA-daptomycin | Daptomycin | 10
 PHA-dermatophyte-antifungals | Dermatophyte antifungals | 7
 PHA-diazoxide | Diazoxide | 2
-PHA-digoxin | Digoxin | 7
-PHA-direct-vasodilators | Direct arterial vasodilators | 8
-PHA-doacs | DOACs (direct oral anticoagulants) | 4
+PHA-digoxin | Digoxin | 17
+PHA-direct-vasodilators | Direct arterial vasodilators | 13
+PHA-doacs | DOACs (direct oral anticoagulants) | 14
 PHA-donepezil | Donepezil | 2
-PHA-dopamine-agonists | Dopamine agonists | 4
-PHA-drug-antagonism | Drug antagonism | 5
-PHA-drug-development | Drug development and trials | 5
+PHA-dopamine-agonists | Dopamine agonists | 9
+PHA-drug-antagonism | Drug antagonism | 10
+PHA-drug-development | Drug development and trials | 10
 PHA-dili | Drug-induced liver injury (DILI) | 1
 PHA-drug-induced-lupus | Drug-induced lupus | 4
 PHA-drug-nephrotoxicity | Drug-induced nephrotoxicity | 2
-PHA-drug-response-curves-and-selectivity | Drug-response curves and selectivity | 50
-PHA-echinocandins | Echinocandins | 2
+PHA-drug-response-curves-and-selectivity | Drug-response curves and selectivity | 60
+PHA-echinocandins | Echinocandins | 7
 PHA-emicizumab | Emicizumab | 3
 PHA-endocrine-pharmacology | Endocrine pharmacology | 20
 PHA-enzyme-inhibitors-and-ion-channels | Enzyme inhibitors and ion channels | 61
-PHA-ethosuximide | Ethosuximide | 3
-PHA-ezetimibe-bempedoic | Ezetimibe and bempedoic acid | 2
+PHA-ethosuximide | Ethosuximide | 8
+PHA-ezetimibe-bempedoic | Ezetimibe and bempedoic acid | 7
 PHA-ferric-carboxymaltose | Ferric carboxymaltose (FCM) | 2
-PHA-fibrates | Fibrates (PPAR-alpha) | 3
+PHA-fibrates | Fibrates (PPAR-alpha) | 8
 PHA-fidaxomicin | Fidaxomicin | 1
 PHA-fingolimod | Fingolimod | 2
 PHA-flucytosine | Flucytosine (5-FC) | 3
-PHA-fluoroquinolones | Fluoroquinolones | 7
-PHA-fluorouracil | Fluorouracil (5-FU) | 5
-PHA-g-csf | G-CSF (filgrastim) | 1
-PHA-ganciclovir-foscarnet | Ganciclovir and foscarnet | 3
+PHA-fluoroquinolones | Fluoroquinolones | 17
+PHA-fluorouracil | Fluorouracil (5-FU) | 10
+PHA-g-csf | G-CSF (filgrastim) | 6
+PHA-ganciclovir-foscarnet | Ganciclovir and foscarnet | 8
 PHA-mucosal-protection | Gastric mucosal protection | 8
-PHA-glp1 | GLP-1 receptor agonists | 7
+PHA-glaucoma-drugs | Glaucoma pharmacotherapy | 10
+PHA-glp1 | GLP-1 receptor agonists | 12
 PHA-gnrh-analogues | GnRH analogues | 2
-PHA-gpiib-iiia | GPIIb/IIIa inhibitors | 1
-PHA-h1-antihistamines | H1 antihistamines | 3
-PHA-h2-blockers | H2 receptor blockers | 3
-PHA-half-life-steady-state | Half-life and steady state | 7
-PHA-heparins | Heparins and fondaparinux | 4
-PHA-hepatitis-c-drugs | Hepatitis C drugs | 5
-PHA-hormonal-contraceptives | Hormonal contraceptives | 2
+PHA-gpiib-iiia | GPIIb/IIIa inhibitors | 6
+PHA-h1-antihistamines | H1 antihistamines | 8
+PHA-h2-blockers | H2 receptor blockers | 8
+PHA-half-life-steady-state | Half-life and steady state | 12
+PHA-heavy-metal-chelators | Heavy metal chelators | 5
+PHA-h-pylori-regimens | Helicobacter pylori eradication | 5
+PHA-heparins | Heparins and fondaparinux | 14
+PHA-hepatitis-c-drugs | Hepatitis C drugs | 10
+PHA-hormonal-contraceptives | Hormonal contraceptives | 12
 PHA-hydroxyurea | Hydroxyurea | 3
-PHA-ibd-drugs | IBD drugs | 2
-PHA-checkpoint-inhibitors | Immune checkpoint inhibitors | 2
+PHA-hypertensive-emergency-drugs | Hypertensive emergency drugs | 5
+PHA-ibd-drugs | IBD drugs | 7
+PHA-checkpoint-inhibitors | Immune checkpoint inhibitors | 7
 PHA-immunopharmacology-and-oncology-drugs | Immunopharmacology and oncology drugs | 26
 PHA-inborn-error-drugs | Inborn errors of metabolism drugs | 3
-PHA-indirect-sympathomimetics | Indirect sympathomimetics | 2
-PHA-influenza-antivirals | Influenza antivirals | 3
-PHA-inhalational-anaesthetics | Inhalational anaesthetics | 1
-PHA-inhaled-corticosteroids | Inhaled corticosteroids | 4
-PHA-insulin-analogues | Insulin analogues | 2
-PHA-ion-trapping | Ion trapping | 3
+PHA-indirect-sympathomimetics | Indirect sympathomimetics | 7
+PHA-influenza-antivirals | Influenza antivirals | 8
+PHA-inhalational-anaesthetics | Inhalational anaesthetics | 6
+PHA-inhaled-corticosteroids | Inhaled corticosteroids | 9
+PHA-insulin-analogues | Insulin analogues | 7
+PHA-intravenous-anaesthetics | Intravenous anaesthetics | 5
+PHA-ion-trapping | Ion trapping | 8
 PHA-jak-inhibitors | JAK inhibitors | 4
 PHA-jarisch-herxheimer | Jarisch-Herxheimer reaction | 1
 PHA-asparaginase | L-asparaginase | 2
-PHA-levodopa | Levodopa and COMT inhibitors | 6
-PHA-levothyroxine | Levothyroxine | 2
-PHA-linezolid | Linezolid | 6
-PHA-lithium | Lithium | 9
+PHA-levodopa | Levodopa and COMT inhibitors | 16
+PHA-levothyroxine | Levothyroxine | 7
+PHA-linezolid | Linezolid | 11
+PHA-lithium | Lithium | 14
 PHA-liver-disease-drugs | Liver disease drugs | 6
-PHA-loading-maintenance-dose | Loading vs maintenance dose | 3
-PHA-local-anaesthetics | Local anaesthetics | 1
-PHA-loop-diuretics | Loop diuretics | 8
-PHA-macrolides | Macrolides | 6
+PHA-loading-maintenance-dose | Loading vs maintenance dose | 8
+PHA-local-anaesthetics | Local anaesthetics | 11
+PHA-loop-diuretics | Loop diuretics | 13
+PHA-macrolides | Macrolides | 11
 PHA-mannitol | Mannitol | 4
-PHA-maoi | MAO inhibitors | 3
-PHA-metformin | Metformin | 5
-PHA-methaemoglobinaemia | Methaemoglobinaemia | 9
-PHA-methotrexate | Methotrexate and antifolates | 8
+PHA-maoi | MAO inhibitors | 8
+PHA-metformin | Metformin | 10
+PHA-methaemoglobinaemia | Methaemoglobinaemia | 14
+PHA-methotrexate | Methotrexate and antifolates | 13
+PHA-metronidazole | Metronidazole and nitroimidazoles | 5
 PHA-metyrosine | Metyrosine | 1
 PHA-mifepristone | Mifepristone | 3
-PHA-migraine-drugs | Migraine drugs | 4
-PHA-montelukast | Montelukast | 4
+PHA-migraine-drugs | Migraine drugs | 14
+PHA-montelukast | Montelukast | 9
 PHA-morphine | Morphine | 3
 PHA-mupirocin | Mupirocin | 1
-PHA-muscarinic-agonists | Muscarinic agonists | 3
+PHA-muscarinic-agonists | Muscarinic agonists | 8
 PHA-mycophenolate | Mycophenolate | 3
-PHA-nmbas | Neuromuscular blockers | 5
+PHA-neuroleptic-malignant-syndrome | Neuroleptic malignant syndrome | 5
+PHA-nmbas | Neuromuscular blockers | 20
 PHA-newer-antiepileptics | Newer antiepileptic drugs | 10
 PHA-niacin | Niacin (nicotinic acid) | 3
-PHA-nitrates | Nitrates (organic) | 6
+PHA-nitrates | Nitrates (organic) | 11
 PHA-nmda-antagonists | NMDA receptor antagonists | 8
-PHA-antidepressants | Non-TCA antidepressants | 6
+PHA-antidepressants | Non-TCA antidepressants | 16
 PHA-non-tnf-biologics | Non-TNF biologics | 7
-PHA-nrtis | NRTIs (tenofovir, abacavir) | 3
-PHA-nsaids | NSAIDs | 11
-PHA-opioid-analgesics | Opioid analgesics | 10
-PHA-opioid-antagonists | Opioid antagonists | 5
-PHA-oral-hypoglycaemics | Oral hypoglycaemic agents | 6
-PHA-osteoporosis-drugs | Osteoporosis drugs | 8
-PHA-other-antiretrovirals | Other antiretroviral classes | 5
+PHA-nonselective-alpha-blockers | Nonselective alpha blockers | 5
+PHA-nrtis | NRTIs (tenofovir, abacavir) | 8
+PHA-nsaids | NSAIDs | 16
+PHA-opioid-analgesics | Opioid analgesics | 30
+PHA-opioid-antagonists | Opioid antagonists | 10
+PHA-oral-hypoglycaemics | Oral hypoglycaemic agents | 16
+PHA-organophosphates-oximes | Organophosphate poisoning and oximes | 5
+PHA-osteoporosis-drugs | Osteoporosis drugs | 18
+PHA-other-antiretrovirals | Other antiretroviral classes | 15
+PHA-uterotonics | Oxytocin and uterotonics | 5
 PHA-p-glycoprotein | P-glycoprotein (P-gp) efflux | 2
-PHA-p2y12 | P2Y12 inhibitors | 8
-PHA-paracetamol | Paracetamol (acetaminophen) | 4
+PHA-p2y12 | P2Y12 inhibitors | 13
+PHA-paracetamol | Paracetamol (acetaminophen) | 14
 PHA-parp-inhibitors | PARP inhibitors | 3
-PHA-pcsk9 | PCSK9 inhibitors | 5
-PHA-pharmacokinetics-and-drug-metabolism | Pharmacokinetics and drug metabolism | 137
+PHA-pcsk9 | PCSK9 inhibitors | 10
+PHA-pharmacokinetics-and-drug-metabolism | Pharmacokinetics and drug metabolism | 157
 PHA-pharmacovigilance-and-clinical-trials | Pharmacovigilance and clinical trials | 8
 PHA-pde-inhibitors | Phosphodiesterase inhibitors | 6
-PHA-platinum-agents | Platinum agents | 5
-PHA-polymyxins | Polymyxins (colistin) | 1
-PHA-potassium-sparing-diuretics | Potassium-sparing diuretics | 6
-PHA-potency-efficacy | Potency, efficacy, therapeutic index | 7
+PHA-platinum-agents | Platinum agents | 10
+PHA-polymyxins | Polymyxins (colistin) | 6
+PHA-potassium-sparing-diuretics | Potassium-sparing diuretics | 11
+PHA-potency-efficacy | Potency, efficacy, therapeutic index | 17
 PHA-propofol-infusion-syndrome | Propofol infusion syndrome | 3
-PHA-prostaglandin-glaucoma | Prostaglandin analogues (glaucoma) | 4
-PHA-ppi | Proton pump inhibitors | 7
+PHA-prostaglandin-analogues | Prostaglandin analogues | 5
+PHA-prostaglandin-glaucoma | Prostaglandin analogues (glaucoma) | 9
+PHA-ppi | Proton pump inhibitors | 12
 PHA-pulmonary-hypertension | Pulmonary hypertension drugs | 4
 PHA-ranolazine-ivabradine | Ranolazine and ivabradine | 6
 PHA-receptor-pharmacology-and-signalling | Receptor pharmacology and signalling | 251
-PHA-receptor-signalling | Receptor signalling pathways | 3
+PHA-receptor-signalling | Receptor signalling pathways | 8
 PHA-respiratory-gi-and-antidote-drugs | Respiratory, GI and antidote drugs | 25
+PHA-anticholinesterases | Reversible anticholinesterases | 5
 PHA-ritonavir-boosting | Ritonavir and CYP3A4 boosting | 2
-PHA-serms | SERMs (tamoxifen, clomiphene) | 11
-PHA-serotonin-receptors | Serotonin (5-HT) receptor drugs | 5
+PHA-serms | SERMs (tamoxifen, clomiphene) | 21
+PHA-serotonin-receptors | Serotonin (5-HT) receptor drugs | 10
 PHA-serotonin-syndrome | Serotonin syndrome | 6
-PHA-sglt2 | SGLT2 inhibitors | 8
-PHA-sirolimus | Sirolimus | 3
+PHA-sglt2 | SGLT2 inhibitors | 13
+PHA-sirolimus | Sirolimus | 8
+PHA-skeletal-muscle-relaxants | Skeletal muscle relaxants | 5
 PHA-statin-associated-myopathy | Statin-associated myopathy | 1
-PHA-statins | Statins (HMG-CoA reductase) | 5
+PHA-statins | Statins (HMG-CoA reductase) | 10
+PHA-status-epilepticus-drugs | Status epilepticus and eclampsia drugs | 5
 PHA-steroidogenesis-inhibitors | Steroidogenesis inhibitors | 5
 PHA-stevens-johnson | Stevens-Johnson syndrome (SJS/TEN) | 1
-PHA-teratogenic-drugs | Teratogenic drugs | 5
-PHA-tetracyclines | Tetracyclines | 8
-PHA-thiazide-diuretics | Thiazide diuretics | 10
+PHA-teratogenic-drugs | Teratogenic drugs | 15
+PHA-tetracyclines | Tetracyclines | 13
+PHA-thiazide-diuretics | Thiazide diuretics | 15
 PHA-thiopurines | Thiopurines (azathioprine, 6-MP) | 6
-PHA-thrombolytics | Thrombolytics (tPA) | 3
+PHA-thrombolytics | Thrombolytics (tPA) | 8
 PHA-tirzepatide | Tirzepatide | 3
 PHA-tnf-inhibitors | TNF-alpha inhibitors | 7
-PHA-tocolytics | Tocolytic drugs | 2
-PHA-topoisomerase-inhibitors | Topoisomerase inhibitors | 5
-PHA-tranexamic-acid | Tranexamic acid | 3
+PHA-tocolytics | Tocolytic drugs | 7
+PHA-topoisomerase-inhibitors | Topoisomerase inhibitors | 10
+PHA-toxic-alcohols-fomepizole | Toxic alcohols and fomepizole | 5
+PHA-tranexamic-acid | Tranexamic acid | 8
 PHA-transplant-biologics | Transplant biologics | 4
 PHA-trastuzumab | Trastuzumab (HER2 therapy) | 6
-PHA-typical-antipsychotics | Typical antipsychotics | 1
-PHA-tyrosine-kinase-inhibitors | Tyrosine kinase inhibitors | 4
+PHA-tricyclic-antidepressants | Tricyclic antidepressants (TCAs) | 10
+PHA-typical-antipsychotics | Typical antipsychotics | 6
+PHA-tyrosine-kinase-inhibitors | Tyrosine kinase inhibitors | 9
 PHA-uricosurics | Uricosuric agents | 3
-PHA-urinary-antibiotics | Urinary antibiotics | 5
-PHA-valproate | Valproate | 9
-PHA-vancomycin | Vancomycin | 7
-PHA-vasopressin-drugs | Vasopressin analogues and antagonists | 5
-PHA-vasopressors-inotropes | Vasopressors and inotropes | 12
+PHA-urinary-antibiotics | Urinary antibiotics | 10
+PHA-valproate | Valproate | 14
+PHA-vancomycin | Vancomycin | 12
+PHA-vasopressin-drugs | Vasopressin analogues and antagonists | 10
+PHA-vasopressors-inotropes | Vasopressors and inotropes | 22
 PHA-vedolizumab | Vedolizumab | 3
 PHA-venetoclax | Venetoclax | 2
-PHA-microtubule-agents | Vinca alkaloids and taxanes | 6
-PHA-volume-of-distribution | Volume of distribution | 3
-PHA-warfarin | Warfarin | 7
-PHA-xanthine-oxidase-inhibitors | Xanthine oxidase inhibitors | 8
+PHA-microtubule-agents | Vinca alkaloids and taxanes | 11
+PHA-volume-of-distribution | Volume of distribution | 8
+PHA-warfarin | Warfarin | 12
+PHA-xanthine-oxidase-inhibitors | Xanthine oxidase inhibitors | 13
 PHA-yohimbine-ganglion-blockers | Yohimbine and ganglion blockers | 2
-PHA-z-drugs-dora | Z-drugs and orexin antagonists | 5
-PHA-zero-order-kinetics | Zero-order (saturable) kinetics | 2
+PHA-z-drugs-dora | Z-drugs and orexin antagonists | 10
+PHA-zero-order-kinetics | Zero-order (saturable) kinetics | 7

@@ -1,0 +1,212 @@
+PHA-ace-inhibitors | ACE inhibitors | ramipril, enalapril, acei, ace inhibitor
+PHA-acromegaly-drugs | Acromegaly drugs | octreotide, pegvisomant, sandostatin, igf-1
+PHA-acyclovir | Acyclovir | thymidine kinase, zovirax, hsv encephalitis, crystal nephropathy
+PHA-adenosine | Adenosine | adenosine, avnrt, a1 receptor, svt
+PHA-adr-types | Adverse drug reactions (types A-D) | type a, type b, rawlins thompson, adr
+PHA-alkylating-agents | Alkylating agents | cyclophosphamide, busulfan, temozolomide, nitrosourea
+PHA-alpha1-blockers | Alpha-1 blockers | prazosin, tamsulosin, phentolamine, first-dose syncope
+PHA-alpha2-agonists | Alpha-2 adrenergic agonists | clonidine, methyldopa, brimonidine, rebound hypertension
+PHA-aminoglycosides | Aminoglycosides | gentamicin, amikacin, streptomycin, anaerobes
+PHA-amiodarone | Amiodarone | amiodarone, ild, lamellar bodies, pulmonary toxicity
+PHA-amphotericin-b | Amphotericin B | ampho b, liposomal amphotericin, l-amb, amphotericin
+PHA-antacids | Antacids | aluminium hydroxide, magnesium hydroxide, ckd
+PHA-anthelmintics | Anthelminthic drugs | albendazole, ivermectin, praziquantel, dec
+PHA-anti-cd20-cd19 | Anti-CD20 and CD19 antibodies | rituxan, cd20, cd19, hbv reactivation
+PHA-anti-tubercular | Anti-tubercular drugs | inh, rifampin, pza, emb
+PHA-anti-vegf-egfr | Anti-VEGF and anti-EGFR antibodies | bevacizumab, cetuximab, kras, vegf-a
+PHA-antiarrhythmics | Antiarrhythmic drugs | vaughan williams, class ib, sodium channel, lidocaine
+PHA-antibiotic-pkpd | Antibiotic PK/PD and killing | bactericidal, ft>mic, time-dependent, endocarditis
+PHA-antidepressants | Non-TCA antidepressants | ssri, fluoxetine, prozac, trazodone
+PHA-antidiarrhoeal | Antidiarrhoeal drugs | lomotil, racecadotril, eluxadoline, ibs-d
+PHA-antiemetics | Antiemetic drugs | ondansetron, aprepitant, metoclopramide, domperidone
+PHA-antimalarials | Antimalarial drugs | chloroquine, hcq, artesunate, mefloquine
+PHA-antimicrobial-pharmacology | Antimicrobial pharmacology | antibiotics, antivirals, antifungals, antimalarials, antimicrobial
+PHA-antimuscarinics | Antimuscarinic agents | atropine, scopolamine, anticholinergic, benztropine
+PHA-antiprotozoal | Antiprotozoal drugs | metronidazole, flagyl, nitazoxanide, pentamidine
+PHA-antithyroid | Antithyroid drugs | ptu, methimazole, carbimazole, graves, agranulocytosis, neutropenia
+PHA-antitussives | Antitussives | dextromethorphan, codeine, opioid, cough
+PHA-arb | Angiotensin receptor blockers | arb, losartan, arni, entresto
+PHA-aromatase-inhibitors | Aromatase inhibitors | anastrozole, letrozole, aromatase
+PHA-asparaginase | L-asparaginase | asparaginase, pegaspargase, asparagine depletion, all
+PHA-aspirin | Aspirin (ASA) | cox-1, asa, acetylsalicylic acid, salicylate
+PHA-asthma-atopy-biologics | Asthma and atopy biologics | omalizumab, mepolizumab, dupilumab, anti-ige
+PHA-atypical-antipsychotics | Atypical antipsychotics | snga, olanzapine, aripiprazole, partial agonist
+PHA-autonomic-and-neuromuscular-pharmacology | Autonomic and neuromuscular pharmacology | autonomic pharmacology, anticholinergic, beta blocker, sugammadex, autonomic and
+PHA-azole-antifungals | Azole antifungals | fluconazole, voriconazole, ergosterol, azoles
+PHA-benzodiazepines | Benzodiazepines | lorazepam, diazepam, gaba-a, flumazenil
+PHA-beta-adrenergic-agonists | Beta-adrenergic agonists | salbutamol, albuterol, laba, mirabegron
+PHA-beta-blockers | Beta-blockers | propranolol, nebivolol, beta-blocker, rebound tachycardia
+PHA-beta-lactams | Beta-lactam antibiotics | penicillin, cross reactivity, avibactam, aztreonam
+PHA-bioavailability | Bioavailability and bioequivalence | bioavailability, first pass, auc, 80-125 rule
+PHA-botulinum-toxin | Botulinum toxin | botox, snap-25, dystonia
+PHA-bupropion | Bupropion | ndri, sexual dysfunction, smoking cessation, weight gain, wellbutrin
+PHA-calcineurin-inhibitors | Calcineurin inhibitors | tacrolimus, cyclosporine, fkbp12, nfat
+PHA-calcium-channel-blockers | Calcium channel blockers | amlodipine, dihydropyridine, ccb, nimodipine
+PHA-carbamazepine | Carbamazepine | tegretol, hla-b*1502, trigeminal neuralgia, sjs
+PHA-carbapenems | Carbapenems | imipenem, meropenem, cilastatin, dhp-i
+PHA-carbonic-anhydrase-inhibitors | Carbonic anhydrase inhibitors | acetazolamide, carbonic anhydrase, altitude sickness, hco3-
+PHA-cardiovascular-and-haem-pharmacology | Cardiovascular and haem pharmacology | anticoagulant, antiplatelet, lipid lowering, heart failure drugs, cardiovascular and
+PHA-cephalosporins | Cephalosporins | ceftriaxone, ceftaroline, cefiderocol, rocephin
+PHA-checkpoint-inhibitors | Immune checkpoint inhibitors | pd-1, ctla-4, pembrolizumab, ipilimumab
+PHA-chemo-rescue | Chemotherapy rescue agents | leucovorin, mesna, dexrazoxane, rasburicase, cardiomyopathy, cystitis
+PHA-chloramphenicol | Chloramphenicol | grey baby, aplastic anaemia, bone marrow, ugt
+PHA-cinacalcet | Cinacalcet | calcimimetic, casr, sensipar
+PHA-clindamycin | Clindamycin | toxin synthesis, gas toxic shock, lincosamide, c difficile
+PHA-clozapine | Clozapine | clozaril, agranulocytosis, anc, treatment resistant
+PHA-cns-pharmacology-and-psychopharmacology | CNS pharmacology and psychopharmacology | antiseizure, antidepressant, antipsychotic, cns drugs, cns pharmacology
+PHA-colchicine | Colchicine | tubulin, gout flare, colchicine, acute gout
+PHA-constipation-drugs | Constipation drugs | lubiprostone, oic, methylnaltrexone, clc-2
+PHA-conventional-dmards | Conventional DMARDs | leflunomide, teriflunomide, sulfasalazine, sulfapyridine
+PHA-corticosteroids | Corticosteroids | steroids, dexamethasone, hydrocortisone, 11b-hsd2
+PHA-cotrimoxazole | Cotrimoxazole (TMP-SMX) | tmp-smx, sulfamethoxazole, pjp, dhfr
+PHA-cyp450-interactions | CYP450 drug interactions | cyp3a4, cyp2c9, enzyme inducer, enzyme inhibitor
+PHA-cytarabine | Cytarabine | ara-c, hidac, s-phase, cytarabine
+PHA-cytotoxic-antibiotics | Cytotoxic antibiotics | doxorubicin, bleomycin, dactinomycin, adriamycin, anthracycline, top2b
+PHA-dapsone | Dapsone | g6pd hemolysis, leprosy, dapsone, sulfone
+PHA-daptomycin | Daptomycin | cubicin, lipopeptide, surfactant, dapto
+PHA-dermatophyte-antifungals | Dermatophyte antifungals | terbinafine, griseofulvin, onychomycosis, microsporum
+PHA-diazoxide | Diazoxide | insulinoma, k-atp opener, hyperinsulinism
+PHA-digoxin | Digoxin | digoxin, digitalis, p-gp, dig toxicity
+PHA-dili | Drug-induced liver injury (DILI) | dili, hy's law, isoniazid hepatotoxicity, hepatotoxicity
+PHA-direct-vasodilators | Direct arterial vasodilators | hydralazine, minoxidil, fenoldopam, k-atp
+PHA-doacs | DOACs (direct oral anticoagulants) | dabigatran, idarucizumab, anticoagulant reversal, apixaban
+PHA-donepezil | Donepezil | aricept, ache inhibitor, cholinesterase inhibitor, alzheimer
+PHA-dopamine-agonists | Dopamine agonists | cabergoline, prolactinoma, bromocriptine, impulse control
+PHA-drug-antagonism | Drug antagonism | schild, surmountable, phenoxybenzamine, protamine
+PHA-drug-development | Drug development and trials | phase iv, pharmacovigilance, orphan drug, phase 1
+PHA-drug-induced-lupus | Drug-induced lupus | hydralazine, procainamide, anti-histone
+PHA-drug-nephrotoxicity | Drug-induced nephrotoxicity | nephrotoxicity, interstitial nephritis, ain, nafcillin
+PHA-drug-response-curves-and-selectivity | Drug-response curves and selectivity | ec50, potency, efficacy, dose response, drug response
+PHA-echinocandins | Echinocandins | caspofungin, micafungin, anidulafungin, glucan synthase
+PHA-eculizumab-complement | Complement inhibitors | eculizumab, soliris, pnh, c5a receptor
+PHA-emicizumab | Emicizumab | hemlibra, factor viii inhibitor, bispecific antibody, haemophilia
+PHA-endocrine-pharmacology | Endocrine pharmacology | antidiabetic, incretin, steroid, endocrine drugs, endocrine pharmacology
+PHA-enzyme-inhibitors-and-ion-channels | Enzyme inhibitors and ion channels | enzyme inhibitor, ion channel, transporter, kinase, enzyme inhibitors
+PHA-ethosuximide | Ethosuximide | zarontin, absence seizures, t-type calcium, petit mal
+PHA-ezetimibe-bempedoic | Ezetimibe and bempedoic acid | npc1l1, acsvl1, cholesterol absorption, statin intolerance
+PHA-ferric-carboxymaltose | Ferric carboxymaltose (FCM) | fcm, injectafer, iv iron, ferric
+PHA-fibrates | Fibrates (PPAR-alpha) | fenofibrate, ppar-alpha, apoc-iii, fibrates
+PHA-fidaxomicin | Fidaxomicin | dificid, c difficile, rna polymerase, macrocycle
+PHA-fingolimod | Fingolimod | s1p modulator, sphingosine, fingolimod, s1p
+PHA-flucytosine | Flucytosine (5-FC) | 5-fc, cytosine deaminase, flucytosine, 5-fu
+PHA-fluoroquinolones | Fluoroquinolones | ciprofloxacin, moxifloxacin, levofloxacin, uti
+PHA-fluorouracil | Fluorouracil (5-FU) | 5-fu, dpyd, capecitabine, thymidylate synthase
+PHA-g-csf | G-CSF (filgrastim) | filgrastim, pegfilgrastim, g-csf, bone pain
+PHA-ganciclovir-foscarnet | Ganciclovir and foscarnet | valganciclovir, cmv, pyrophosphate, ul97
+PHA-glp1 | GLP-1 receptor agonists | semaglutide, glp-1, medullary thyroid, men 2
+PHA-gnrh-analogues | GnRH analogues | leuprolide, leuprorelin, flare, pulsatile gnrh
+PHA-gpiib-iiia | GPIIb/IIIa inhibitors | eptifibatide, tirofiban, abciximab, gpiib/iiia
+PHA-h1-antihistamines | H1 antihistamines | fexofenadine, ketotifen, sedation, mast cell stabiliser
+PHA-h2-blockers | H2 receptor blockers | cimetidine, gynecomastia, vonoprazan, p-cab
+PHA-half-life-steady-state | Half-life and steady state | t1/2, css, steady state, half-life
+PHA-heparins | Heparins and fondaparinux | enoxaparin, heparin, lmwh, hit
+PHA-hepatitis-c-drugs | Hepatitis C drugs | sofosbuvir, velpatasvir, ns5a, ribavirin
+PHA-hormonal-contraceptives | Hormonal contraceptives | cocs, ocp, dmpa, depo-provera
+PHA-hydroxyurea | Hydroxyurea | hbf, sickle cell, hydroxycarbamide, fetal hemoglobin
+PHA-ibd-drugs | IBD drugs | 5-asa, mesalazine, vedolizumab, asacol
+PHA-immunopharmacology-and-oncology-drugs | Immunopharmacology and oncology drugs | monoclonal antibody, immunosuppressant, chemotherapy, kinase inhibitor, immunopharmacology and
+PHA-inborn-error-drugs | Inborn errors of metabolism drugs | givosiran, alas1, nitisinone, urea cycle
+PHA-indirect-sympathomimetics | Indirect sympathomimetics | amphetamine, ephedrine, tachyphylaxis, releasing agent
+PHA-influenza-antivirals | Influenza antivirals | oseltamivir, tamiflu, baloxavir, neuraminidase
+PHA-inhalational-anaesthetics | Inhalational anaesthetics | sevoflurane, blood:gas coefficient, volatile agents, isoflurane
+PHA-inhaled-corticosteroids | Inhaled corticosteroids | fluticasone, oral thrush, dysphonia, ics
+PHA-insulin-analogues | Insulin analogues | lispro, aspart, glargine
+PHA-ion-trapping | Ion trapping | weak base, henderson-hasselbalch, non-ionised, ion trapping
+PHA-jak-inhibitors | JAK inhibitors | tofacitinib, baricitinib, upadacitinib, jak
+PHA-jarisch-herxheimer | Jarisch-Herxheimer reaction | jarisch, herxheimer, penicillin reaction, spirochete lysis
+PHA-levodopa | Levodopa and COMT inhibitors | levodopa, carbidopa, sinemet, comt inhibitor
+PHA-levothyroxine | Levothyroxine | l-thyroxine, t4, thyroxine
+PHA-linezolid | Linezolid | oxazolidinone, vre, thrombocytopenia, streptogramin
+PHA-lithium | Lithium | lithium carbonate, lithium toxicity, bipolar, ebstein anomaly
+PHA-liver-disease-drugs | Liver disease drugs | udca, ursodiol, hepatic encephalopathy, mash
+PHA-loading-maintenance-dose | Loading vs maintenance dose | loading dose, maintenance dose, renal dosing, vancomycin dosing
+PHA-local-anaesthetics | Local anaesthetics | lidocaine, use-dependence, state-dependent, bupivacaine
+PHA-loop-diuretics | Loop diuretics | furosemide, nkcc2, lasix, ototoxicity
+PHA-macrolides | Macrolides | azithromycin, clarithromycin, erythromycin, motilin
+PHA-mannitol | Mannitol | mannitol, osmotic diuretic, raised icp
+PHA-maoi | MAO inhibitors | maoi, tranylcypromine, tyramine, cheese reaction
+PHA-metformin | Metformin | biguanide, egfr, glucophage, lactic acidosis
+PHA-methaemoglobinaemia | Methaemoglobinaemia | methemoglobin, methylene blue, benzocaine, methb, methemoglobinemia
+PHA-methotrexate | Methotrexate and antifolates | mtx, pemetrexed, glucarpidase, folate antagonist
+PHA-metyrosine | Metyrosine | metyrosine, alpha-methyltyrosine, tyrosine hydroxylase
+PHA-microtubule-agents | Vinca alkaloids and taxanes | vincristine, vinblastine, paclitaxel, docetaxel
+PHA-mifepristone | Mifepristone | ru-486, mtp, progesterone blocker
+PHA-migraine-drugs | Migraine drugs | triptans, sumatriptan, ergotamine, cgrp
+PHA-montelukast | Montelukast | cyslt1, leukotriene, montelukast, asthma
+PHA-morphine | Morphine | m6g, morphine-6-glucuronide, enterohepatic, renal failure
+PHA-mucosal-protection | Gastric mucosal protection | sucralfate, bismuth, misoprostol, pge2
+PHA-mupirocin | Mupirocin | bactroban, isoleucyl-trna, mrsa decolonisation, mupirocin
+PHA-muscarinic-agonists | Muscarinic agonists | bethanechol, carbachol, cholinomimetic, muscarinic agonist
+PHA-mycophenolate | Mycophenolate | mmf, impdh, mycophenolate, mycophenolic
+PHA-newer-antiepileptics | Newer antiepileptic drugs | levetiracetam, keppra, lamotrigine, topiramate
+PHA-niacin | Niacin (nicotinic acid) | flushing, vitamin b3, prostaglandin d2, niacin
+PHA-nitrates | Nitrates (organic) | nitroglycerin, nitrate tolerance, nitrate-free interval, gtn
+PHA-nmbas | Neuromuscular blockers | succinylcholine, suxamethonium, cisatracurium, hofmann elimination
+PHA-nmda-antagonists | NMDA receptor antagonists | memantine, amantadine, esketamine, spravato
+PHA-non-tnf-biologics | Non-TNF biologics | tocilizumab, abatacept, anakinra, il-17
+PHA-nrtis | NRTIs (tenofovir, abacavir) | tdf, taf, abacavir, hla-b*5701
+PHA-nsaids | NSAIDs | cox-2, celecoxib, naproxen, indomethacin
+PHA-opioid-analgesics | Opioid analgesics | opioid, tolerance, tramadol, methadone
+PHA-opioid-antagonists | Opioid antagonists | naloxone, naltrexone, narcan, vivitrol
+PHA-oral-hypoglycaemics | Oral hypoglycaemic agents | metformin, biguanide, sulfonylurea, pioglitazone
+PHA-osteoporosis-drugs | Osteoporosis drugs | bisphosphonates, teriparatide, denosumab, romosozumab
+PHA-other-antiretrovirals | Other antiretroviral classes | integrase, nnrti, lenacapavir, maraviroc
+PHA-p-glycoprotein | P-glycoprotein (P-gp) efflux | p-gp, mdr1, abcb1, efflux
+PHA-p2y12 | P2Y12 inhibitors | ticagrelor, prasugrel, clopidogrel, cyp2c19
+PHA-paracetamol | Paracetamol (acetaminophen) | napqi, nac, acetaminophen, mucolytic
+PHA-parp-inhibitors | PARP inhibitors | olaparib, synthetic lethality, brca, parp
+PHA-pcsk9 | PCSK9 inhibitors | pcsk9, evolocumab, ldl receptor, lipid lowering
+PHA-pde-inhibitors | Phosphodiesterase inhibitors | pde-3, pde-4, theophylline, cilostazol
+PHA-pharmacokinetics-and-drug-metabolism | Pharmacokinetics and drug metabolism | pharmacokinetics, clearance, cyp450, prodrug, pharmacokinetics and
+PHA-pharmacovigilance-and-clinical-trials | Pharmacovigilance and clinical trials | pharmacovigilance, pvpi, adverse drug reaction, clinical trial, pharmacovigilance and
+PHA-platinum-agents | Platinum agents | cisplatin, oxaliplatin, ototoxicity, cold neuropathy
+PHA-polymyxins | Polymyxins (colistin) | colistin, polymyxin e, acinetobacter, nephrotoxicity
+PHA-potassium-sparing-diuretics | Potassium-sparing diuretics | amiloride, spironolactone, eplerenone, enac blocker
+PHA-potency-efficacy | Potency, efficacy, therapeutic index | emax, ec50, ed50, therapeutic index
+PHA-ppi | Proton pump inhibitors | omeprazole, ppi, pantoprazole, hypomagnesaemia
+PHA-propofol-infusion-syndrome | Propofol infusion syndrome | brugada, pris, propofol, rhabdomyolysis
+PHA-prostaglandin-glaucoma | Prostaglandin analogues (glaucoma) | latanoprost, uveoscleral outflow, xalatan, timolol
+PHA-pulmonary-hypertension | Pulmonary hypertension drugs | bosentan, ambrisentan, riociguat, sgc stimulator
+PHA-ranolazine-ivabradine | Ranolazine and ivabradine | ranolazine, ivabradine, late sodium current, if current
+PHA-receptor-pharmacology-and-signalling | Receptor pharmacology and signalling | receptor pharmacology, agonist, antagonist, g protein, receptor
+PHA-receptor-signalling | Receptor signalling pathways | gq, rtk, jak stat, ip3
+PHA-respiratory-gi-and-antidote-drugs | Respiratory, GI and antidote drugs | respiratory drugs, gi pharmacology, nsaid, antidotes, respiratory and
+PHA-ritonavir-boosting | Ritonavir and CYP3A4 boosting | cobicistat, paxlovid, cyp3a4, ritonavir
+PHA-serms | SERMs (tamoxifen, clomiphene) | tamoxifen, raloxifene, clomiphene, chhaya
+PHA-serotonin-receptors | Serotonin (5-HT) receptor drugs | 5-ht1a, buspirone, prucalopride, ligand-gated
+PHA-serotonin-syndrome | Serotonin syndrome | linezolid, cyproheptadine, serotonin toxicity, clonus, hunter criteria, fluoxetine
+PHA-sex-steroids | Androgens, estrogens and 5-ARIs | finasteride, anabolic steroids, des, dutasteride
+PHA-sglt2 | SGLT2 inhibitors | empagliflozin, ketoacidosis, sglt2i, euglycemic dka, dapagliflozin, egfr dip
+PHA-sirolimus | Sirolimus | rapamycin, mtor inhibitor, fkbp12, sirolimus
+PHA-statin-associated-myopathy | Statin-associated myopathy | anti-hmgcr, atorvastatin, immune-mediated myopathy, necrotising myopathy
+PHA-statins | Statins (HMG-CoA reductase) | simvastatin, hmg-coa reductase, statin, bedtime dosing
+PHA-steroidogenesis-inhibitors | Steroidogenesis inhibitors | metyrapone, osilodrostat, abiraterone, cyp17a1
+PHA-stevens-johnson | Stevens-Johnson syndrome (SJS/TEN) | sjs, ten, lyell syndrome, drug rash
+PHA-teratogenic-drugs | Teratogenic drugs | teratogen, isotretinoin, accutane, critical period
+PHA-tetracyclines | Tetracyclines | doxycycline, minocycline, tetracycline, renal failure
+PHA-thiazide-diuretics | Thiazide diuretics | hctz, thiazide, ncc, hydrochlorothiazide
+PHA-thiopurines | Thiopurines (azathioprine, 6-MP) | azathioprine, 6-mp, tpmt, nudt15
+PHA-thrombolytics | Thrombolytics (tPA) | alteplase, streptokinase, tpa, fibrin specific
+PHA-tirzepatide | Tirzepatide | dual agonist, gip, glp-1, mounjaro
+PHA-tnf-inhibitors | TNF-alpha inhibitors | infliximab, adalimumab, latent tb, -umab, anti-tnf, tnf-alpha
+PHA-tocolytics | Tocolytic drugs | atosiban, terbutaline, preterm labour
+PHA-topoisomerase-inhibitors | Topoisomerase inhibitors | irinotecan, cpt-11, etoposide, vp-16
+PHA-tranexamic-acid | Tranexamic acid | txa, antifibrinolytic, lysine analogue, tranexamic
+PHA-transplant-biologics | Transplant biologics | basiliximab, belatacept, cd25, ctla-4-ig
+PHA-trastuzumab | Trastuzumab (HER2 therapy) | herceptin, her2, cardiotoxicity, t-dxd
+PHA-typical-antipsychotics | Typical antipsychotics | haloperidol, d2 blockade, hyperprolactinemia, butyrophenone
+PHA-tyrosine-kinase-inhibitors | Tyrosine kinase inhibitors | imatinib, gleevec, bcr-abl, btk inhibitor
+PHA-uricosurics | Uricosuric agents | probenecid, oat1, urate stones, urat1
+PHA-urinary-antibiotics | Urinary antibiotics | nitrofurantoin, fosfomycin, uti prophylaxis, monurol
+PHA-valproate | Valproate | valproic acid, sodium valproate, neural tube defects, pregnancy
+PHA-vancomycin | Vancomycin | vanco, red man syndrome, infusion reaction, histamine
+PHA-vasopressin-drugs | Vasopressin analogues and antagonists | tolvaptan, ddavp, siadh, desmopressin
+PHA-vasopressors-inotropes | Vasopressors and inotropes | norepinephrine, epinephrine, dopamine, dobutamine
+PHA-vedolizumab | Vedolizumab | entyvio, integrin, natalizumab, pml
+PHA-venetoclax | Venetoclax | bcl-2 inhibitor, bcl2, cll, venetoclax
+PHA-volume-of-distribution | Volume of distribution | vd, c0, apparent volume, protein binding
+PHA-warfarin | Warfarin | warfarin, skin necrosis, protein c deficiency, vitamin k, hypercoagulable, protein c
+PHA-xanthine-oxidase-inhibitors | Xanthine oxidase inhibitors | allopurinol, febuxostat, oxypurinol, xanthine oxidase
+PHA-yohimbine-ganglion-blockers | Yohimbine and ganglion blockers | yohimbine, mecamylamine, ganglion blocker, nicotinic
+PHA-z-drugs-dora | Z-drugs and orexin antagonists | zolpidem, zopiclone, dora, suvorexant
+PHA-zero-order-kinetics | Zero-order (saturable) kinetics | zero order, michaelis-menten, phenytoin kinetics, saturable

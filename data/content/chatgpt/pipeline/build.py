@@ -1,5 +1,5 @@
 # usage: python3 -I build.py W01
-# Adds one ChatGPT batch to data/content/normalized/{concepts.json,questions.jsonl}. Idempotent: anything
+# Adds one ChatGPT batch to data/content/normalized/{concepts.json,questions/*.jsonl}. Idempotent: anything
 # a previous run of the same batch added is removed first. Writes W01/REPORT.md. Checks keys and wording
 # against the raw zip before writing anything.
 import sys, os, glob, json, zipfile, collections, re
@@ -38,8 +38,8 @@ for qid, q in raw.items():
 if E: print('REFUSING TO BUILD:', len(E), 'errors'); print('\n'.join(E[:30])); sys.exit(1)
 
 # ---- assemble
-NQ = os.path.join(NORM, 'questions.jsonl'); NC = os.path.join(NORM, 'concepts.json')
-Q = [q for q in jl(NQ) if q.get('provenance', {}).get('batch') != B]
+NC = os.path.join(NORM, 'concepts.json')
+Q = [q for q in load_bank() if q.get('provenance', {}).get('batch') != B]
 C = [c for c in json.load(open(NC)) if c.get('provenance', {}).get('batch') != B]
 batch_ids = set(conv)
 for c in C: c['questionIds'] = [i for i in c['questionIds'] if i not in batch_ids]
@@ -66,7 +66,7 @@ outC = sorted(byid.values(), key=lambda c: (c['subject'], c['title']))
 allQ = sorted(Q + added, key=lambda x: (x['subject'], x['conceptId'], x['id']))
 assert len({q['id'] for q in allQ}) == len(allQ), 'duplicate question ids'
 json.dump(outC, open(NC, 'w'), ensure_ascii=False, indent=1)
-wjl(NQ, allQ)
+write_bank(allQ)
 
 # ---- report
 importable = [q for q in added if not ({'held_clinical', 'held_editorial', 'duplicate', 'key_doubtful'} & set(q['flags']))]

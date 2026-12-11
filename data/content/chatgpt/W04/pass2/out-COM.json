@@ -1,0 +1,1892 @@
+{
+ "subject": "Community Medicine",
+ "concepts": [
+  {
+   "conceptId": "COM-national-leprosy-eradication",
+   "title": "National Leprosy Eradication (NLEP)",
+   "aliases": [
+    "nlep",
+    "leprosy programme",
+    "mdt leprosy",
+    "sdr-pep"
+   ],
+   "mergedFrom": [
+    "National Leprosy Eradication (NLEP)"
+   ]
+  },
+  {
+   "conceptId": "COM-malaria-chemoprophylaxis-and-act",
+   "title": "Malaria Chemoprophylaxis and ACT",
+   "aliases": [
+    "malaria act",
+    "ncvbdc malaria",
+    "primaquine radical"
+   ],
+   "mergedFrom": [
+    "Malaria Chemoprophylaxis and ACT"
+   ]
+  },
+  {
+   "conceptId": "COM-dengue-case-management-and-surveillance",
+   "title": "Dengue Case Management and Surveillance",
+   "aliases": [
+    "dengue surveillance",
+    "ns1 antigen",
+    "dengue warning signs"
+   ],
+   "mergedFrom": [
+    "Dengue Case Management and Surveillance"
+   ]
+  },
+  {
+   "conceptId": "COM-measles-rubella-elimination",
+   "title": "Measles-Rubella Elimination (MR)",
+   "aliases": [
+    "mr vaccine",
+    "measles elimination",
+    "mr campaign"
+   ],
+   "mergedFrom": [
+    "Measles-Rubella Elimination (MR)"
+   ]
+  },
+  {
+   "conceptId": "COM-mission-indradhanush-and-u-win",
+   "title": "Mission Indradhanush and U-WIN",
+   "aliases": [
+    "mission indradhanush",
+    "imi 5.0",
+    "u-win portal"
+   ],
+   "mergedFrom": [
+    "Mission Indradhanush and U-WIN"
+   ]
+  },
+  {
+   "conceptId": "COM-anemia-mukt-bharat",
+   "title": "Anemia Mukt Bharat (AMB)",
+   "aliases": [
+    "anemia mukt bharat",
+    "amb abhiyaan",
+    "ifa supplementation"
+   ],
+   "mergedFrom": [
+    "Anemia Mukt Bharat (AMB)"
+   ]
+  },
+  {
+   "conceptId": "COM-janani-suraksha-yojana",
+   "title": "Janani Suraksha Yojana (JSY)",
+   "aliases": [
+    "jsy",
+    "lps states",
+    "institutional delivery"
+   ],
+   "mergedFrom": [
+    "Janani Suraksha Yojana (JSY)"
+   ]
+  },
+  {
+   "conceptId": "COM-diagnostic-test-accuracy-metrics",
+   "title": "Diagnostic Test Accuracy Metrics",
+   "aliases": [
+    "sensitivity specificity",
+    "screening validity",
+    "predictive value"
+   ],
+   "mergedFrom": [
+    "Diagnostic Test Accuracy Metrics"
+   ]
+  },
+  {
+   "conceptId": "COM-chikungunya-epidemiology-and-control",
+   "title": "Chikungunya Epidemiology and Control",
+   "aliases": [
+    "chikungunya",
+    "aedes albopictus",
+    "chikv surveillance"
+   ],
+   "mergedFrom": [
+    "Chikungunya Epidemiology and Control"
+   ]
+  },
+  {
+   "conceptId": "COM-scrub-typhus-surveillance-and-control",
+   "title": "Scrub Typhus Surveillance and Control",
+   "aliases": [
+    "scrub typhus",
+    "orientia tsutsugamushi",
+    "trombiculid mite"
+   ],
+   "mergedFrom": [
+    "Scrub Typhus Surveillance and Control"
+   ]
+  },
+  {
+   "conceptId": "COM-kyasanur-forest-disease",
+   "title": "Kyasanur Forest Disease (KFD)",
+   "aliases": [
+    "kfd",
+    "monkey fever",
+    "haemaphysalis tick"
+   ],
+   "mergedFrom": [
+    "Kyasanur Forest Disease (KFD)"
+   ]
+  },
+  {
+   "conceptId": "COM-nipah-virus-outbreak-preparedness",
+   "title": "Nipah Virus Outbreak Preparedness",
+   "aliases": [
+    "nipah virus",
+    "pteropus bat",
+    "niv surveillance"
+   ],
+   "mergedFrom": [
+    "Nipah Virus Outbreak Preparedness"
+   ]
+  },
+  {
+   "conceptId": "COM-disaster-management-cycle-and-ndma",
+   "title": "Disaster Management Cycle and NDMA",
+   "aliases": [
+    "disaster cycle",
+    "ndma india",
+    "disaster mitigation"
+   ],
+   "mergedFrom": [
+    "Disaster Management Cycle and NDMA"
+   ]
+  },
+  {
+   "conceptId": "COM-home-based-newborn-care",
+   "title": "Home-Based Newborn Care (HBNC)",
+   "aliases": [
+    "hbnc",
+    "asha home visits",
+    "newborn care india"
+   ],
+   "mergedFrom": [
+    "Home-Based Newborn Care (HBNC)"
+   ]
+  },
+  {
+   "conceptId": "COM-pradhan-mantri-surakshit-matritva",
+   "title": "Pradhan Mantri Surakshit Matritva",
+   "aliases": [
+    "pmsma",
+    "9th of every month",
+    "high risk pregnancy"
+   ],
+   "mergedFrom": [
+    "Pradhan Mantri Surakshit Matritva"
+   ]
+  },
+  {
+   "conceptId": "COM-ntep-drug-resistant-tb-regimens",
+   "title": "NTEP Drug-Resistant TB Regimens",
+   "aliases": [
+    "bpalm",
+    "mdr tb",
+    "ntep dr-tb"
+   ],
+   "mergedFrom": [
+    "NTEP Drug-Resistant TB Regimens"
+   ]
+  },
+  {
+   "conceptId": "COM-tb-preventive-treatment",
+   "title": "TB Preventive Treatment (TPT)",
+   "aliases": [
+    "3hp regimen",
+    "tpt ntep",
+    "ltbi prophylaxis"
+   ],
+   "mergedFrom": [
+    "TB Preventive Treatment (TPT)"
+   ]
+  },
+  {
+   "conceptId": "COM-sputum-microscopy-and-led-fm",
+   "title": "Sputum Microscopy and LED-FM",
+   "aliases": [
+    "zn staining",
+    "led microscopy",
+    "sputum afb"
+   ],
+   "mergedFrom": [
+    "Sputum Microscopy and LED-FM"
+   ]
+  },
+  {
+   "conceptId": "COM-kala-azar-elimination-and-rk39",
+   "title": "Kala-Azar Elimination and rK39",
+   "aliases": [
+    "kala azar",
+    "rk39 test",
+    "pkdl elimination"
+   ],
+   "mergedFrom": [
+    "Kala-Azar Elimination and rK39"
+   ]
+  },
+  {
+   "conceptId": "COM-malaria-vector-ecology-and-irs",
+   "title": "Malaria Vector Ecology and IRS",
+   "aliases": [
+    "anopheles",
+    "indoor residual spray",
+    "llin malaria"
+   ],
+   "mergedFrom": [
+    "Malaria Vector Ecology and IRS"
+   ]
+  },
+  {
+   "conceptId": "COM-epidemic-cholera-and-ors-guidelines",
+   "title": "Epidemic Cholera and ORS Guidelines",
+   "aliases": [
+    "who ors",
+    "cholera control",
+    "low osmolarity ors"
+   ],
+   "mergedFrom": [
+    "Epidemic Cholera and ORS Guidelines"
+   ]
+  },
+  {
+   "conceptId": "COM-typhoid-fever-and-vi-conjugate-vaccine",
+   "title": "Typhoid Fever and Vi Conjugate Vaccine",
+   "aliases": [
+    "typhoid conjugate",
+    "tcv vaccine",
+    "typhoid carrier"
+   ],
+   "mergedFrom": [
+    "Typhoid Fever and Vi Conjugate Vaccine"
+   ]
+  },
+  {
+   "conceptId": "COM-acute-flaccid-paralysis-surveillance",
+   "title": "Acute Flaccid Paralysis Surveillance",
+   "aliases": [
+    "afp surveillance",
+    "polio stool",
+    "reverse cold chain"
+   ],
+   "mergedFrom": [
+    "Acute Flaccid Paralysis Surveillance"
+   ]
+  },
+  {
+   "conceptId": "COM-diphtheria-and-pertussis-prophylaxis",
+   "title": "Diphtheria and Pertussis Prophylaxis",
+   "aliases": [
+    "diphtheria carrier",
+    "pertussis prophylaxis",
+    "tdap"
+   ],
+   "mergedFrom": [
+    "Diphtheria and Pertussis Prophylaxis"
+   ]
+  },
+  {
+   "conceptId": "COM-mumps-and-varicella-outbreak-control",
+   "title": "Mumps and Varicella Outbreak Control",
+   "aliases": [
+    "varicella vzig",
+    "mumps isolation",
+    "chickenpox outbreak"
+   ],
+   "mergedFrom": [
+    "Mumps and Varicella Outbreak Control"
+   ]
+  },
+  {
+   "conceptId": "COM-syndromic-management-of-stis",
+   "title": "Syndromic Management of STIs (NACP)",
+   "aliases": [
+    "naco sti kits",
+    "syndromic sti",
+    "suraksha clinic"
+   ],
+   "mergedFrom": [
+    "Syndromic Management of STIs (NACP)"
+   ]
+  },
+  {
+   "conceptId": "COM-hiv-post-exposure-prophylaxis",
+   "title": "HIV Post-Exposure Prophylaxis (NACO)",
+   "aliases": [
+    "hiv pep",
+    "tld pep",
+    "occupational hiv"
+   ],
+   "mergedFrom": [
+    "HIV Post-Exposure Prophylaxis (NACO)"
+   ]
+  },
+  {
+   "conceptId": "COM-prevention-of-parent-to-child-hiv",
+   "title": "Prevention of Parent to Child HIV",
+   "aliases": [
+    "pptct naco",
+    "emtct hiv",
+    "infant nevirapine"
+   ],
+   "mergedFrom": [
+    "Prevention of Parent to Child HIV"
+   ]
+  },
+  {
+   "conceptId": "COM-viral-hepatitis-a-and-e-outbreaks",
+   "title": "Viral Hepatitis A and E Outbreaks",
+   "aliases": [
+    "hepatitis e pregnancy",
+    "hav outbreak",
+    "waterborne hepatitis"
+   ],
+   "mergedFrom": [
+    "Viral Hepatitis A and E Outbreaks"
+   ]
+  },
+  {
+   "conceptId": "COM-hepatitis-c-control",
+   "title": "Hepatitis C Control (NVHCP)",
+   "aliases": [
+    "nvhcp",
+    "hepatitis c daa",
+    "sofosbuvir velpatasvir"
+   ],
+   "mergedFrom": [
+    "Hepatitis C Control (NVHCP)"
+   ]
+  },
+  {
+   "conceptId": "COM-zoonotic-anthrax-and-brucellosis",
+   "title": "Zoonotic Anthrax and Brucellosis",
+   "aliases": [
+    "anthrax woolsorter",
+    "brucellosis milk",
+    "zoonotic control"
+   ],
+   "mergedFrom": [
+    "Zoonotic Anthrax and Brucellosis"
+   ]
+  },
+  {
+   "conceptId": "COM-plague-surveillance-and-flea-indices",
+   "title": "Plague Surveillance and Flea Indices",
+   "aliases": [
+    "xenopsylla cheopis",
+    "flea index",
+    "plague control"
+   ],
+   "mergedFrom": [
+    "Plague Surveillance and Flea Indices"
+   ]
+  },
+  {
+   "conceptId": "COM-national-rural-and-urban-health-mission",
+   "title": "National Rural and Urban Health Mission",
+   "aliases": [
+    "nhm norms",
+    "sub centre chc",
+    "rogi kalyan samiti"
+   ],
+   "mergedFrom": [
+    "National Rural and Urban Health Mission"
+   ]
+  },
+  {
+   "conceptId": "COM-ayushman-arogya-mandir",
+   "title": "Ayushman Arogya Mandir (HWC)",
+   "aliases": [
+    "hwc cho",
+    "arogya mandir",
+    "esanjeevani"
+   ],
+   "mergedFrom": [
+    "Ayushman Arogya Mandir (HWC)"
+   ]
+  },
+  {
+   "conceptId": "COM-laqshya-and-suman-initiatives",
+   "title": "LaQshya and SUMAN Initiatives",
+   "aliases": [
+    "laqshya",
+    "suman scheme",
+    "labour room quality"
+   ],
+   "mergedFrom": [
+    "LaQshya and SUMAN Initiatives"
+   ]
+  },
+  {
+   "conceptId": "COM-rashtriya-kishor-swasthya-karyakram",
+   "title": "Rashtriya Kishor Swasthya Karyakram",
+   "aliases": [
+    "rksk",
+    "wifs",
+    "saathiya afhc"
+   ],
+   "mergedFrom": [
+    "Rashtriya Kishor Swasthya Karyakram"
+   ]
+  },
+  {
+   "conceptId": "COM-rmncah-n-continuum-of-care",
+   "title": "RMNCAH+N Continuum of Care",
+   "aliases": [
+    "rmncah+n",
+    "hbyc maa",
+    "saans pneumonia"
+   ],
+   "mergedFrom": [
+    "RMNCAH+N Continuum of Care"
+   ]
+  },
+  {
+   "conceptId": "COM-national-viral-hepatitis-control",
+   "title": "National Viral Hepatitis Control",
+   "aliases": [
+    "nvhcp india",
+    "viral hepatitis",
+    "model treatment"
+   ],
+   "mergedFrom": [
+    "National Viral Hepatitis Control"
+   ]
+  },
+  {
+   "conceptId": "COM-national-deworming-day",
+   "title": "National Deworming Day (NDD)",
+   "aliases": [
+    "deworming day",
+    "albendazole ndd",
+    "sth control"
+   ],
+   "mergedFrom": [
+    "National Deworming Day (NDD)"
+   ]
+  },
+  {
+   "conceptId": "COM-national-programme-for-elderly",
+   "title": "National Programme for Elderly (NPHCE)",
+   "aliases": [
+    "nphce",
+    "geriatric clinic",
+    "elderly care india"
+   ],
+   "mergedFrom": [
+    "National Programme for Elderly (NPHCE)"
+   ]
+  },
+  {
+   "conceptId": "COM-food-fortification-and-fssai",
+   "title": "Food Fortification and FSSAI (+F)",
+   "aliases": [
+    "fssai fortification",
+    "double fortified salt",
+    "fortified rice"
+   ],
+   "mergedFrom": [
+    "Food Fortification and FSSAI (+F)"
+   ]
+  },
+  {
+   "conceptId": "COM-food-adulteration-and-epidemic-dropsy",
+   "title": "Food Adulteration and Epidemic Dropsy",
+   "aliases": [
+    "epidemic dropsy",
+    "argemone oil",
+    "sanguinarine"
+   ],
+   "mergedFrom": [
+    "Food Adulteration and Epidemic Dropsy"
+   ]
+  },
+  {
+   "conceptId": "COM-aflatoxicosis-and-endemic-ascites",
+   "title": "Aflatoxicosis and Endemic Ascites",
+   "aliases": [
+    "aflatoxin b1",
+    "aspergillus flavus",
+    "endemic ascites"
+   ],
+   "mergedFrom": [
+    "Aflatoxicosis and Endemic Ascites"
+   ]
+  },
+  {
+   "conceptId": "COM-milk-pasteurization-and-quality-tests",
+   "title": "Milk Pasteurization and Quality Tests",
+   "aliases": [
+    "htst pasteurization",
+    "phosphatase test",
+    "methylene blue"
+   ],
+   "mergedFrom": [
+    "Milk Pasteurization and Quality Tests"
+   ]
+  },
+  {
+   "conceptId": "COM-water-chlorination-and-horrocks-test",
+   "title": "Water Chlorination and Horrocks Test",
+   "aliases": [
+    "horrocks test",
+    "breakpoint chlorine",
+    "residual chlorine"
+   ],
+   "mergedFrom": [
+    "Water Chlorination and Horrocks Test"
+   ]
+  },
+  {
+   "conceptId": "COM-sewage-treatment-and-oxidation-ponds",
+   "title": "Sewage Treatment and Oxidation Ponds",
+   "aliases": [
+    "activated sludge",
+    "septic tank",
+    "oxidation pond"
+   ],
+   "mergedFrom": [
+    "Sewage Treatment and Oxidation Ponds"
+   ]
+  },
+  {
+   "conceptId": "COM-solid-waste-disposal-methods",
+   "title": "Solid Waste Disposal Methods",
+   "aliases": [
+    "sanitary landfill",
+    "bangalore composting",
+    "refuse disposal"
+   ],
+   "mergedFrom": [
+    "Solid Waste Disposal Methods"
+   ]
+  },
+  {
+   "conceptId": "COM-housing-ventilation-and-kata-thermometer",
+   "title": "Housing Ventilation and Kata Thermometer",
+   "aliases": [
+    "kata thermometer",
+    "sling psychrometer",
+    "cooling power"
+   ],
+   "mergedFrom": [
+    "Housing Ventilation and Kata Thermometer"
+   ]
+  },
+  {
+   "conceptId": "COM-arthropod-vectors-and-insecticides",
+   "title": "Arthropod Vectors and Insecticides",
+   "aliases": [
+    "temephos abate",
+    "paris green",
+    "residual spray"
+   ],
+   "mergedFrom": [
+    "Arthropod Vectors and Insecticides"
+   ]
+  },
+  {
+   "conceptId": "COM-pneumoconiosis-asbestosis-and-coal",
+   "title": "Pneumoconiosis: Asbestosis and Coal",
+   "aliases": [
+    "asbestosis",
+    "mesothelioma",
+    "caplan syndrome"
+   ],
+   "mergedFrom": [
+    "Pneumoconiosis: Asbestosis and Coal"
+   ]
+  },
+  {
+   "conceptId": "COM-lead-poisoning-prevention",
+   "title": "Lead Poisoning (Plumbism) Prevention",
+   "aliases": [
+    "plumbism",
+    "coproporphyrin",
+    "basophilic stippling"
+   ],
+   "mergedFrom": [
+    "Lead Poisoning (Plumbism) Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-paired-t-and-wilcoxon",
+   "title": "Biostatistics: Paired t and Wilcoxon",
+   "aliases": [
+    "paired t test",
+    "wilcoxon signed rank",
+    "before after test"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Paired t and Wilcoxon"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-forest-plots-and-meta",
+   "title": "Biostatistics: Forest Plots and Meta",
+   "aliases": [
+    "forest plot",
+    "pooled diamond",
+    "meta analysis"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Forest Plots and Meta"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-sampling-techniques",
+   "title": "Biostatistics: Sampling Techniques",
+   "aliases": [
+    "systematic sampling",
+    "multistage sampling",
+    "snowball sampling"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Sampling Techniques"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-skewness-and-outliers",
+   "title": "Biostatistics: Skewness and Outliers",
+   "aliases": [
+    "positively skewed",
+    "negatively skewed",
+    "outlier robust"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Skewness and Outliers"
+   ]
+  },
+  {
+   "conceptId": "COM-epidemiology-natural-history-and-web",
+   "title": "Epidemiology: Natural History and Web",
+   "aliases": [
+    "web of causation",
+    "epidemiological triad",
+    "prepathogenesis"
+   ],
+   "mergedFrom": [
+    "Epidemiology: Natural History and Web"
+   ]
+  },
+  {
+   "conceptId": "COM-epidemiology-outbreak-epidemic-curves",
+   "title": "Epidemiology: Outbreak Epidemic Curves",
+   "aliases": [
+    "point source curve",
+    "propagated epidemic",
+    "common source"
+   ],
+   "mergedFrom": [
+    "Epidemiology: Outbreak Epidemic Curves"
+   ]
+  },
+  {
+   "conceptId": "COM-vitamin-d-and-rickets-prevention",
+   "title": "Vitamin D and Rickets Prevention",
+   "aliases": [
+    "vitamin d",
+    "rickets prophylaxis",
+    "25 oh vitamin d"
+   ],
+   "mergedFrom": [
+    "Vitamin D and Rickets Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-thiamine-and-beriberi-control",
+   "title": "Thiamine (B1) and Beriberi Control",
+   "aliases": [
+    "beriberi",
+    "thiamine deficiency",
+    "parboiled rice"
+   ],
+   "mergedFrom": [
+    "Thiamine (B1) and Beriberi Control"
+   ]
+  },
+  {
+   "conceptId": "COM-niacin-and-pellagra-prevention",
+   "title": "Niacin (B3) and Pellagra Prevention",
+   "aliases": [
+    "pellagra",
+    "niacin deficiency",
+    "jowar leucine"
+   ],
+   "mergedFrom": [
+    "Niacin (B3) and Pellagra Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-vitamin-c-and-scurvy-epidemiology",
+   "title": "Vitamin C and Scurvy Epidemiology",
+   "aliases": [
+    "scurvy",
+    "ascorbic acid",
+    "amla vitamin c"
+   ],
+   "mergedFrom": [
+    "Vitamin C and Scurvy Epidemiology"
+   ]
+  },
+  {
+   "conceptId": "COM-folate-and-neural-tube-defect-control",
+   "title": "Folate and Neural Tube Defect Control",
+   "aliases": [
+    "folic acid ntd",
+    "neural tube defect",
+    "spina bifida"
+   ],
+   "mergedFrom": [
+    "Folate and Neural Tube Defect Control"
+   ]
+  },
+  {
+   "conceptId": "COM-zinc-deficiency-and-acrodermatitis",
+   "title": "Zinc Deficiency and Acrodermatitis",
+   "aliases": [
+    "zinc deficiency",
+    "phytate zinc",
+    "childhood zinc"
+   ],
+   "mergedFrom": [
+    "Zinc Deficiency and Acrodermatitis"
+   ]
+  },
+  {
+   "conceptId": "COM-nutritional-anthropometry-in-adults",
+   "title": "Nutritional Anthropometry in Adults",
+   "aliases": [
+    "asian bmi cutoff",
+    "waist hip ratio",
+    "adult obesity"
+   ],
+   "mergedFrom": [
+    "Nutritional Anthropometry in Adults"
+   ]
+  },
+  {
+   "conceptId": "COM-diet-surveys-and-24-hour-recall",
+   "title": "Diet Surveys and 24-Hour Recall",
+   "aliases": [
+    "diet survey",
+    "24 hour recall",
+    "consumption unit"
+   ],
+   "mergedFrom": [
+    "Diet Surveys and 24-Hour Recall"
+   ]
+  },
+  {
+   "conceptId": "COM-icmr-nin-balanced-diet-and-my-plate",
+   "title": "ICMR-NIN Balanced Diet and My Plate",
+   "aliases": [
+    "my plate nin",
+    "icmr diet 2024",
+    "salt trans fat"
+   ],
+   "mergedFrom": [
+    "ICMR-NIN Balanced Diet and My Plate"
+   ]
+  },
+  {
+   "conceptId": "COM-endemic-goitre-and-cretinism-survey",
+   "title": "Endemic Goitre and Cretinism Survey",
+   "aliases": [
+    "goitre grading",
+    "urinary iodine",
+    "tgr endemic"
+   ],
+   "mergedFrom": [
+    "Endemic Goitre and Cretinism Survey"
+   ]
+  },
+  {
+   "conceptId": "COM-breast-milk-composition-and-colostrum",
+   "title": "Breast Milk Composition and Colostrum",
+   "aliases": [
+    "colostrum iga",
+    "foremilk hindmilk",
+    "ims act"
+   ],
+   "mergedFrom": [
+    "Breast Milk Composition and Colostrum"
+   ]
+  },
+  {
+   "conceptId": "COM-growth-charts-and-road-to-health",
+   "title": "Growth Charts and Road to Health",
+   "aliases": [
+    "road to health",
+    "growth chart",
+    "mcp card"
+   ],
+   "mergedFrom": [
+    "Growth Charts and Road to Health"
+   ]
+  },
+  {
+   "conceptId": "COM-maternal-near-miss-and-mdr-audit",
+   "title": "Maternal Near-Miss and MDR Audit",
+   "aliases": [
+    "mdsr audit",
+    "three delays",
+    "maternal near miss"
+   ],
+   "mergedFrom": [
+    "Maternal Near-Miss and MDR Audit"
+   ]
+  },
+  {
+   "conceptId": "COM-partograph-and-obstructed-labour",
+   "title": "Partograph and Obstructed Labour",
+   "aliases": [
+    "who partograph",
+    "alert action line",
+    "labour care guide"
+   ],
+   "mergedFrom": [
+    "Partograph and Obstructed Labour"
+   ]
+  },
+  {
+   "conceptId": "COM-kangaroo-mother-care-protocol",
+   "title": "Kangaroo Mother Care (KMC) Protocol",
+   "aliases": [
+    "kangaroo mother care",
+    "kmc lbw",
+    "skin to skin"
+   ],
+   "mergedFrom": [
+    "Kangaroo Mother Care (KMC) Protocol"
+   ]
+  },
+  {
+   "conceptId": "COM-essential-newborn-care-and-navjaat",
+   "title": "Essential Newborn Care and Navjaat",
+   "aliases": [
+    "nssk",
+    "delayed cord clamp",
+    "newborn vitamin k"
+   ],
+   "mergedFrom": [
+    "Essential Newborn Care and Navjaat"
+   ]
+  },
+  {
+   "conceptId": "COM-facility-based-newborn-care",
+   "title": "Facility-Based Newborn Care (SNCU)",
+   "aliases": [
+    "sncu",
+    "nbsu nbcc",
+    "fbnc india"
+   ],
+   "mergedFrom": [
+    "Facility-Based Newborn Care (SNCU)"
+   ]
+  },
+  {
+   "conceptId": "COM-imnci-colour-coded-triage-system",
+   "title": "IMNCI Colour-Coded Triage System",
+   "aliases": [
+    "imnci triage",
+    "pink yellow green",
+    "integrated child"
+   ],
+   "mergedFrom": [
+    "IMNCI Colour-Coded Triage System"
+   ]
+  },
+  {
+   "conceptId": "COM-emergency-contraception-india",
+   "title": "Emergency Contraception (ECP) India",
+   "aliases": [
+    "levonorgestrel ecp",
+    "emergency pill",
+    "postcoital iucd"
+   ],
+   "mergedFrom": [
+    "Emergency Contraception (ECP) India"
+   ]
+  },
+  {
+   "conceptId": "COM-postpartum-iucd-and-antara-injectable",
+   "title": "Postpartum IUCD and Antara Injectable",
+   "aliases": [
+    "ppiucd",
+    "antara mpa",
+    "cut 380a"
+   ],
+   "mergedFrom": [
+    "Postpartum IUCD and Antara Injectable"
+   ]
+  },
+  {
+   "conceptId": "COM-centchroman-non-steroidal",
+   "title": "Centchroman (Chhaya) Non-Steroidal",
+   "aliases": [
+    "chhaya pill",
+    "centchroman",
+    "ormeloxifene"
+   ],
+   "mergedFrom": [
+    "Centchroman (Chhaya) Non-Steroidal"
+   ]
+  },
+  {
+   "conceptId": "COM-medical-termination-of-pregnancy-act",
+   "title": "Medical Termination of Pregnancy Act",
+   "aliases": [
+    "mtp act 2021",
+    "abortion law india",
+    "medical board mtp"
+   ],
+   "mergedFrom": [
+    "Medical Termination of Pregnancy Act"
+   ]
+  },
+  {
+   "conceptId": "COM-pcpndt-act-and-female-foeticide",
+   "title": "PCPNDT Act and Female Foeticide",
+   "aliases": [
+    "pcpndt act",
+    "form f ultrasound",
+    "sex selection ban"
+   ],
+   "mergedFrom": [
+    "PCPNDT Act and Female Foeticide"
+   ]
+  },
+  {
+   "conceptId": "COM-registration-of-births-and-deaths-act",
+   "title": "Registration of Births and Deaths Act",
+   "aliases": [
+    "rbd act",
+    "21 day registration",
+    "civil registration"
+   ],
+   "mergedFrom": [
+    "Registration of Births and Deaths Act"
+   ]
+  },
+  {
+   "conceptId": "COM-population-pyramids-and-age-sex",
+   "title": "Population Pyramids and Age-Sex",
+   "aliases": [
+    "population pyramid",
+    "demographic dividend",
+    "expansive pyramid"
+   ],
+   "mergedFrom": [
+    "Population Pyramids and Age-Sex"
+   ]
+  },
+  {
+   "conceptId": "COM-demographic-cycle-five-stages",
+   "title": "Demographic Cycle Five Stages",
+   "aliases": [
+    "demographic cycle",
+    "late expanding",
+    "stage 3 india"
+   ],
+   "mergedFrom": [
+    "Demographic Cycle Five Stages"
+   ]
+  },
+  {
+   "conceptId": "COM-census-of-india-methodology",
+   "title": "Census of India Methodology",
+   "aliases": [
+    "indian census",
+    "de facto de jure",
+    "decennial census"
+   ],
+   "mergedFrom": [
+    "Census of India Methodology"
+   ]
+  },
+  {
+   "conceptId": "COM-fertility-indicators-cbr-gfr-grr",
+   "title": "Fertility Indicators: CBR, GFR, GRR",
+   "aliases": [
+    "general fertility",
+    "gross reproduction",
+    "crude birth rate"
+   ],
+   "mergedFrom": [
+    "Fertility Indicators: CBR, GFR, GRR"
+   ]
+  },
+  {
+   "conceptId": "COM-urban-slums-and-health-challenges",
+   "title": "Urban Slums and Health Challenges",
+   "aliases": [
+    "urban slum",
+    "nuhm slums",
+    "un habitat slum"
+   ],
+   "mergedFrom": [
+    "Urban Slums and Health Challenges"
+   ]
+  },
+  {
+   "conceptId": "COM-medical-sociology-and-family-types",
+   "title": "Medical Sociology and Family Types",
+   "aliases": [
+    "nuclear joint family",
+    "acculturation",
+    "medical sociology"
+   ],
+   "mergedFrom": [
+    "Medical Sociology and Family Types"
+   ]
+  },
+  {
+   "conceptId": "COM-health-communication-and-mass-media",
+   "title": "Health Communication and Mass Media",
+   "aliases": [
+    "socratic didactic",
+    "communication barriers",
+    "iec bcc"
+   ],
+   "mergedFrom": [
+    "Health Communication and Mass Media"
+   ]
+  },
+  {
+   "conceptId": "COM-health-education-spikes-and-models",
+   "title": "Health Education: Spikes and Models",
+   "aliases": [
+    "health belief model",
+    "transtheoretical",
+    "gather counselling"
+   ],
+   "mergedFrom": [
+    "Health Education: Spikes and Models"
+   ]
+  },
+  {
+   "conceptId": "COM-management-techniques-pert-and-ppbs",
+   "title": "Management Techniques: PERT and PPBS",
+   "aliases": [
+    "pert network",
+    "zero based budget",
+    "ppbs management"
+   ],
+   "mergedFrom": [
+    "Management Techniques: PERT and PPBS"
+   ]
+  },
+  {
+   "conceptId": "COM-inventory-control-ved-and-eoq",
+   "title": "Inventory Control: VED and EOQ",
+   "aliases": [
+    "economic order",
+    "buffer stock",
+    "lead time fefo"
+   ],
+   "mergedFrom": [
+    "Inventory Control: VED and EOQ"
+   ]
+  },
+  {
+   "conceptId": "COM-hospital-waste-colour-coded-bins",
+   "title": "Hospital Waste: Colour-Coded Bins",
+   "aliases": [
+    "bmw 2016 bins",
+    "yellow red white blue",
+    "biomedical waste"
+   ],
+   "mergedFrom": [
+    "Hospital Waste: Colour-Coded Bins"
+   ]
+  },
+  {
+   "conceptId": "COM-liquid-biomedical-waste-and-etp",
+   "title": "Liquid Biomedical Waste and ETP",
+   "aliases": [
+    "effluent treatment",
+    "hypochlorite waste",
+    "mercury spill"
+   ],
+   "mergedFrom": [
+    "Liquid Biomedical Waste and ETP"
+   ]
+  },
+  {
+   "conceptId": "COM-radiation-hazards-and-alara-rules",
+   "title": "Radiation Hazards and ALARA Rules",
+   "aliases": [
+    "alara radiation",
+    "20 msv limit",
+    "tld badge"
+   ],
+   "mergedFrom": [
+    "Radiation Hazards and ALARA Rules"
+   ]
+  },
+  {
+   "conceptId": "COM-occupational-cancers-and-carcinogens",
+   "title": "Occupational Cancers and Carcinogens",
+   "aliases": [
+    "bladder aniline",
+    "vinyl chloride",
+    "scrotal soot"
+   ],
+   "mergedFrom": [
+    "Occupational Cancers and Carcinogens"
+   ]
+  },
+  {
+   "conceptId": "COM-occupational-dermatitis-prevention",
+   "title": "Occupational Dermatitis Prevention",
+   "aliases": [
+    "contact dermatitis",
+    "chrome ulcer",
+    "patch testing"
+   ],
+   "mergedFrom": [
+    "Occupational Dermatitis Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-sickness-absenteeism-in-industry",
+   "title": "Sickness Absenteeism in Industry",
+   "aliases": [
+    "sickness absenteeism",
+    "preplacement exam",
+    "worker morale"
+   ],
+   "mergedFrom": [
+    "Sickness Absenteeism in Industry"
+   ]
+  },
+  {
+   "conceptId": "COM-mental-health-care-act-2017-india",
+   "title": "Mental Health Care Act 2017 India",
+   "aliases": [
+    "mhca 2017",
+    "advance directive",
+    "tele manas"
+   ],
+   "mergedFrom": [
+    "Mental Health Care Act 2017 India"
+   ]
+  },
+  {
+   "conceptId": "COM-substance-use-and-nasha-mukt-bharat",
+   "title": "Substance Use and Nasha Mukt Bharat",
+   "aliases": [
+    "nasha mukt bharat",
+    "audit alcohol",
+    "ost buprenorphine"
+   ],
+   "mergedFrom": [
+    "Substance Use and Nasha Mukt Bharat"
+   ]
+  },
+  {
+   "conceptId": "COM-international-health-agencies-unicef",
+   "title": "International Health Agencies: UNICEF",
+   "aliases": [
+    "unicef new york",
+    "fao rome ilo",
+    "red cross dunant"
+   ],
+   "mergedFrom": [
+    "International Health Agencies: UNICEF"
+   ]
+  },
+  {
+   "conceptId": "COM-international-health-regulations-2005",
+   "title": "International Health Regulations 2005",
+   "aliases": [
+    "ihr 2005",
+    "pheic declaration",
+    "24 hour nfp"
+   ],
+   "mergedFrom": [
+    "International Health Regulations 2005"
+   ]
+  },
+  {
+   "conceptId": "COM-sustainable-development-goals",
+   "title": "Sustainable Development Goals (SDG 3)",
+   "aliases": [
+    "sdg 3 targets",
+    "mmr 70 sdg",
+    "u5mr 25 nmr 12"
+   ],
+   "mergedFrom": [
+    "Sustainable Development Goals (SDG 3)"
+   ]
+  },
+  {
+   "conceptId": "COM-screening-validity-vs-screening-yield",
+   "title": "Screening Validity vs Screening Yield",
+   "aliases": [
+    "screening yield",
+    "high risk screening",
+    "multiphasic screen"
+   ],
+   "mergedFrom": [
+    "Screening Validity vs Screening Yield"
+   ]
+  },
+  {
+   "conceptId": "COM-epidemiology-cohort-study-measures",
+   "title": "Epidemiology: Cohort Study Measures",
+   "aliases": [
+    "cohort incidence",
+    "person time rate",
+    "attributable risk"
+   ],
+   "mergedFrom": [
+    "Epidemiology: Cohort Study Measures"
+   ]
+  },
+  {
+   "conceptId": "COM-epidemiology-cross-sectional-surveys",
+   "title": "Epidemiology: Cross-Sectional Surveys",
+   "aliases": [
+    "cross sectional",
+    "prevalence study",
+    "temporal ambiguity"
+   ],
+   "mergedFrom": [
+    "Epidemiology: Cross-Sectional Surveys"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-chi-square-and-yates",
+   "title": "Biostatistics: Chi-Square and Yates",
+   "aliases": [
+    "chi square df",
+    "yates correction",
+    "fisher exact"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Chi-Square and Yates"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-linear-regression-r2",
+   "title": "Biostatistics: Linear Regression R2",
+   "aliases": [
+    "linear regression",
+    "r squared",
+    "regression slope"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Linear Regression R2"
+   ]
+  },
+  {
+   "conceptId": "COM-soil-transmitted-helminth-epidemiology",
+   "title": "Soil-Transmitted Helminth Epidemiology",
+   "aliases": [
+    "kato katz",
+    "hookworm anaemia",
+    "sth mda"
+   ],
+   "mergedFrom": [
+    "Soil-Transmitted Helminth Epidemiology"
+   ]
+  },
+  {
+   "conceptId": "COM-guinea-worm-eradication",
+   "title": "Guinea Worm (Dracunculiasis) Eradication",
+   "aliases": [
+    "dracunculiasis",
+    "guinea worm",
+    "cyclops filter"
+   ],
+   "mergedFrom": [
+    "Guinea Worm (Dracunculiasis) Eradication"
+   ]
+  },
+  {
+   "conceptId": "COM-yaws-eradication-in-india",
+   "title": "Yaws Eradication in India (WHO 2016)",
+   "aliases": [
+    "yaws india",
+    "treponema pertenue",
+    "yaws azithromycin"
+   ],
+   "mergedFrom": [
+    "Yaws Eradication in India (WHO 2016)"
+   ]
+  },
+  {
+   "conceptId": "COM-trachoma-elimination-in-india",
+   "title": "Trachoma Elimination in India (2024)",
+   "aliases": [
+    "trachoma 2024",
+    "trachoma india",
+    "tf tt threshold"
+   ],
+   "mergedFrom": [
+    "Trachoma Elimination in India (2024)"
+   ]
+  },
+  {
+   "conceptId": "COM-zika-virus-and-congenital-microcephaly",
+   "title": "Zika Virus and Congenital Microcephaly",
+   "aliases": [
+    "zika microcephaly",
+    "zika sexual",
+    "zika aedes"
+   ],
+   "mergedFrom": [
+    "Zika Virus and Congenital Microcephaly"
+   ]
+  },
+  {
+   "conceptId": "COM-crimean-congo-haemorrhagic-fever",
+   "title": "Crimean-Congo Haemorrhagic Fever (CCHF)",
+   "aliases": [
+    "cchf hyalomma",
+    "crimean congo",
+    "cchf ribavirin"
+   ],
+   "mergedFrom": [
+    "Crimean-Congo Haemorrhagic Fever (CCHF)"
+   ]
+  },
+  {
+   "conceptId": "COM-monkeypox-outbreak-surveillance",
+   "title": "Monkeypox (Mpox) Outbreak Surveillance",
+   "aliases": [
+    "mpox surveillance",
+    "mpox clade",
+    "monkeypox rash"
+   ],
+   "mergedFrom": [
+    "Monkeypox (Mpox) Outbreak Surveillance"
+   ]
+  },
+  {
+   "conceptId": "COM-seasonal-influenza-and-avian-h5n1",
+   "title": "Seasonal Influenza and Avian H5N1",
+   "aliases": [
+    "antigenic shift",
+    "oseltamivir triage",
+    "h5n1 influenza"
+   ],
+   "mergedFrom": [
+    "Seasonal Influenza and Avian H5N1"
+   ]
+  },
+  {
+   "conceptId": "COM-covid-19-surveillance-and-variants",
+   "title": "COVID-19 Surveillance and Variants",
+   "aliases": [
+    "insacog",
+    "ct value covid",
+    "reproduction number"
+   ],
+   "mergedFrom": [
+    "COVID-19 Surveillance and Variants"
+   ]
+  },
+  {
+   "conceptId": "COM-rheumatic-heart-disease-prevention",
+   "title": "Rheumatic Heart Disease Prevention",
+   "aliases": [
+    "rheumatic heart",
+    "benzathine rhd",
+    "gas pharyngitis"
+   ],
+   "mergedFrom": [
+    "Rheumatic Heart Disease Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-hypertension-control-initiative",
+   "title": "Hypertension Control Initiative (IHCI)",
+   "aliases": [
+    "ihci india",
+    "hypertension protocol",
+    "bp control rate"
+   ],
+   "mergedFrom": [
+    "Hypertension Control Initiative (IHCI)"
+   ]
+  },
+  {
+   "conceptId": "COM-diabetes-screening-and-np-ncd-targets",
+   "title": "Diabetes Screening and NP-NCD Targets",
+   "aliases": [
+    "diabetes screening",
+    "cbac diabetes",
+    "np-ncd diabetes"
+   ],
+   "mergedFrom": [
+    "Diabetes Screening and NP-NCD Targets"
+   ]
+  },
+  {
+   "conceptId": "COM-cervical-cancer-via-screening-in-india",
+   "title": "Cervical Cancer VIA Screening in India",
+   "aliases": [
+    "via screening",
+    "cervical cancer via",
+    "acetic acid via"
+   ],
+   "mergedFrom": [
+    "Cervical Cancer VIA Screening in India"
+   ]
+  },
+  {
+   "conceptId": "COM-breast-cancer-cbe-screening-protocol",
+   "title": "Breast Cancer CBE Screening Protocol",
+   "aliases": [
+    "breast cbe",
+    "np-ncd breast",
+    "triple assessment"
+   ],
+   "mergedFrom": [
+    "Breast Cancer CBE Screening Protocol"
+   ]
+  },
+  {
+   "conceptId": "COM-oral-cancer-screening-and-tobacco",
+   "title": "Oral Cancer Screening and Tobacco",
+   "aliases": [
+    "oral visual exam",
+    "smokeless tobacco",
+    "erythroplakia"
+   ],
+   "mergedFrom": [
+    "Oral Cancer Screening and Tobacco"
+   ]
+  },
+  {
+   "conceptId": "COM-stroke-prevention-and-fast-triage",
+   "title": "Stroke Prevention and FAST Triage",
+   "aliases": [
+    "stroke fast",
+    "stroke hypertension",
+    "thrombolysis window"
+   ],
+   "mergedFrom": [
+    "Stroke Prevention and FAST Triage"
+   ]
+  },
+  {
+   "conceptId": "COM-chronic-kidney-disease-india",
+   "title": "Chronic Kidney Disease (PMNDP) India",
+   "aliases": [
+    "pmndp dialysis",
+    "ckdu uddanam",
+    "district dialysis"
+   ],
+   "mergedFrom": [
+    "Chronic Kidney Disease (PMNDP) India"
+   ]
+  },
+  {
+   "conceptId": "COM-sickle-cell-anaemia-elimination-2047",
+   "title": "Sickle Cell Anaemia Elimination 2047",
+   "aliases": [
+    "sickle cell 2047",
+    "tribal sickle cell",
+    "hydroxyurea sickle"
+   ],
+   "mergedFrom": [
+    "Sickle Cell Anaemia Elimination 2047"
+   ]
+  },
+  {
+   "conceptId": "COM-thalassaemia-prevention-and-hplc",
+   "title": "Thalassaemia Prevention and HPLC",
+   "aliases": [
+    "thalassaemia hplc",
+    "hba2 carrier",
+    "premarital screen"
+   ],
+   "mergedFrom": [
+    "Thalassaemia Prevention and HPLC"
+   ]
+  },
+  {
+   "conceptId": "COM-national-organ-transplant",
+   "title": "National Organ Transplant (NOTTO)",
+   "aliases": [
+    "notto rotto",
+    "thoa 1994",
+    "brainstem death"
+   ],
+   "mergedFrom": [
+    "National Organ Transplant (NOTTO)"
+   ]
+  },
+  {
+   "conceptId": "COM-blood-safety-and-haemovigilance-india",
+   "title": "Blood Safety and Haemovigilance India",
+   "aliases": [
+    "blood bank tti",
+    "haemovigilance",
+    "voluntary blood"
+   ],
+   "mergedFrom": [
+    "Blood Safety and Haemovigilance India"
+   ]
+  },
+  {
+   "conceptId": "COM-snakebite-envenoming-control",
+   "title": "Snakebite Envenoming Control (NAPSE)",
+   "aliases": [
+    "napse 2030",
+    "big four asv",
+    "20 min wbct"
+   ],
+   "mergedFrom": [
+    "Snakebite Envenoming Control (NAPSE)"
+   ]
+  },
+  {
+   "conceptId": "COM-drowning-and-burn-injury-prevention",
+   "title": "Drowning and Burn Injury Prevention",
+   "aliases": [
+    "drowning prevention",
+    "burn injuries",
+    "rural drowning"
+   ],
+   "mergedFrom": [
+    "Drowning and Burn Injury Prevention"
+   ]
+  },
+  {
+   "conceptId": "COM-domestic-violence-and-one-stop-centres",
+   "title": "Domestic Violence and One Stop Centres",
+   "aliases": [
+    "sakhi osc",
+    "pwdva 2005",
+    "181 helpline"
+   ],
+   "mergedFrom": [
+    "Domestic Violence and One Stop Centres"
+   ]
+  },
+  {
+   "conceptId": "COM-child-rights-pocso-and-child-labour",
+   "title": "Child Rights, POCSO, and Child Labour",
+   "aliases": [
+    "pocso act 2012",
+    "child labour ban",
+    "childline 1098"
+   ],
+   "mergedFrom": [
+    "Child Rights, POCSO, and Child Labour"
+   ]
+  },
+  {
+   "conceptId": "COM-maternity-benefit-act-2017-india",
+   "title": "Maternity Benefit Act 2017 India",
+   "aliases": [
+    "maternity benefit",
+    "maternity leave",
+    "creche"
+   ],
+   "mergedFrom": [
+    "Maternity Benefit Act 2017 India"
+   ]
+  },
+  {
+   "conceptId": "COM-esi-act-1948-medical-disablement",
+   "title": "ESI Act 1948: Medical & Disablement",
+   "aliases": [
+    "esi act",
+    "esic benefits",
+    "sickness benefit"
+   ],
+   "mergedFrom": [
+    "ESI Act 1948: Medical & Disablement"
+   ]
+  },
+  {
+   "conceptId": "COM-public-health-acts-epidemic-diseases",
+   "title": "Public Health Acts: Epidemic Diseases",
+   "aliases": [
+    "epidemic diseases act",
+    "eda 1897",
+    "public health law"
+   ],
+   "mergedFrom": [
+    "Public Health Acts: Epidemic Diseases"
+   ]
+  },
+  {
+   "conceptId": "COM-consumer-protection-act-and-healthcare",
+   "title": "Consumer Protection Act and Healthcare",
+   "aliases": [
+    "cpa 2019",
+    "medical negligence",
+    "consumer forum"
+   ],
+   "mergedFrom": [
+    "Consumer Protection Act and Healthcare"
+   ]
+  },
+  {
+   "conceptId": "COM-clinical-establishments-act-2010",
+   "title": "Clinical Establishments Act 2010",
+   "aliases": [
+    "cea 2010",
+    "hospital registration",
+    "minimum standards"
+   ],
+   "mergedFrom": [
+    "Clinical Establishments Act 2010"
+   ]
+  },
+  {
+   "conceptId": "COM-health-economics-cost-benefit-vs-cea",
+   "title": "Health Economics: Cost-Benefit vs CEA",
+   "aliases": [
+    "cost effectiveness",
+    "cost utility",
+    "qaly daly"
+   ],
+   "mergedFrom": [
+    "Health Economics: Cost-Benefit vs CEA"
+   ]
+  },
+  {
+   "conceptId": "COM-catastrophic-health-expenditure",
+   "title": "Catastrophic Health Expenditure (CHE)",
+   "aliases": [
+    "ooop",
+    "catastrophic expenditure",
+    "financial protection"
+   ],
+   "mergedFrom": [
+    "Catastrophic Health Expenditure (CHE)"
+   ]
+  },
+  {
+   "conceptId": "COM-health-systems-beveridge-vs-bismarck",
+   "title": "Health Systems: Beveridge vs Bismarck",
+   "aliases": [
+    "beveridge model",
+    "bismarck model",
+    "health financing"
+   ],
+   "mergedFrom": [
+    "Health Systems: Beveridge vs Bismarck"
+   ]
+  },
+  {
+   "conceptId": "COM-quality-of-care-donabedian-triad",
+   "title": "Quality of Care: Donabedian Triad",
+   "aliases": [
+    "donabedian model",
+    "structure process outcome",
+    "health quality"
+   ],
+   "mergedFrom": [
+    "Quality of Care: Donabedian Triad"
+   ]
+  },
+  {
+   "conceptId": "COM-patient-safety-who-surgical-checklist",
+   "title": "Patient Safety & WHO Surgical Checklist",
+   "aliases": [
+    "surgical safety",
+    "who checklist",
+    "time out"
+   ],
+   "mergedFrom": [
+    "Patient Safety & WHO Surgical Checklist"
+   ]
+  },
+  {
+   "conceptId": "COM-antimicrobial-stewardship",
+   "title": "Antimicrobial Stewardship (NAP-AMR)",
+   "aliases": [
+    "nap-amr",
+    "aware classification",
+    "antibiotic resistance"
+   ],
+   "mergedFrom": [
+    "Antimicrobial Stewardship (NAP-AMR)"
+   ]
+  },
+  {
+   "conceptId": "COM-one-health-approach-in-zoonoses",
+   "title": "One Health Approach in Zoonoses",
+   "aliases": [
+    "one health",
+    "zoonotic spillover",
+    "quadripartite"
+   ],
+   "mergedFrom": [
+    "One Health Approach in Zoonoses"
+   ]
+  },
+  {
+   "conceptId": "COM-climate-change-and-npcchh-india",
+   "title": "Climate Change and NPCCHH India",
+   "aliases": [
+    "npcchh",
+    "heatwave action plan",
+    "climate health"
+   ],
+   "mergedFrom": [
+    "Climate Change and NPCCHH India"
+   ]
+  },
+  {
+   "conceptId": "COM-indoor-air-pollution-and-pmuy-ujjwala",
+   "title": "Indoor Air Pollution and PMUY Ujjwala",
+   "aliases": [
+    "indoor air pollution",
+    "pmuy ujjwala",
+    "biomass smoke"
+   ],
+   "mergedFrom": [
+    "Indoor Air Pollution and PMUY Ujjwala"
+   ]
+  },
+  {
+   "conceptId": "COM-ambient-air-quality-index",
+   "title": "Ambient Air Quality Index (NAQI)",
+   "aliases": [
+    "naqi",
+    "pm2.5",
+    "air quality index"
+   ],
+   "mergedFrom": [
+    "Ambient Air Quality Index (NAQI)"
+   ]
+  },
+  {
+   "conceptId": "COM-drinking-water-slow-vs-rapid-sand",
+   "title": "Drinking Water: Slow vs Rapid Sand",
+   "aliases": [
+    "slow sand filter",
+    "rapid sand filter",
+    "schmutzdecke"
+   ],
+   "mergedFrom": [
+    "Drinking Water: Slow vs Rapid Sand"
+   ]
+  },
+  {
+   "conceptId": "COM-water-hardness-and-removal-methods",
+   "title": "Water Hardness and Removal Methods",
+   "aliases": [
+    "water hardness",
+    "permutit",
+    "clark method"
+   ],
+   "mergedFrom": [
+    "Water Hardness and Removal Methods"
+   ]
+  },
+  {
+   "conceptId": "COM-water-quality-mpn-and-e-coli-index",
+   "title": "Water Quality: MPN and E. coli Index",
+   "aliases": [
+    "mpn index",
+    "coliforms",
+    "faecal contamination"
+   ],
+   "mergedFrom": [
+    "Water Quality: MPN and E. coli Index"
+   ]
+  },
+  {
+   "conceptId": "COM-disaster-triage-and-rapid-assessment",
+   "title": "Disaster Triage and Rapid Assessment",
+   "aliases": [
+    "start triage",
+    "sphere standards",
+    "mass casualty"
+   ],
+   "mergedFrom": [
+    "Disaster Triage and Rapid Assessment"
+   ]
+  },
+  {
+   "conceptId": "COM-vaccine-hesitancy-and-who-3cs-model",
+   "title": "Vaccine Hesitancy and WHO 3Cs Model",
+   "aliases": [
+    "vaccine hesitancy",
+    "who 3cs",
+    "immunisation confidence"
+   ],
+   "mergedFrom": [
+    "Vaccine Hesitancy and WHO 3Cs Model"
+   ]
+  },
+  {
+   "conceptId": "COM-vaccine-efficacy-vs-effectiveness",
+   "title": "Vaccine Efficacy vs Effectiveness",
+   "aliases": [
+    "vaccine efficacy",
+    "vaccine effectiveness",
+    "attack rate"
+   ],
+   "mergedFrom": [
+    "Vaccine Efficacy vs Effectiveness"
+   ]
+  },
+  {
+   "conceptId": "COM-diagnostic-roc-curve-and-auc",
+   "title": "Diagnostic ROC Curve and AUC",
+   "aliases": [
+    "roc curve",
+    "auc",
+    "youden index"
+   ],
+   "mergedFrom": [
+    "Diagnostic ROC Curve and AUC"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-survival-hazard-ratio",
+   "title": "Biostatistics: Survival & Hazard Ratio",
+   "aliases": [
+    "kaplan meier",
+    "cox regression",
+    "hazard ratio"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Survival & Hazard Ratio"
+   ]
+  },
+  {
+   "conceptId": "COM-biostatistics-sample-size-determinants",
+   "title": "Biostatistics: Sample Size Determinants",
+   "aliases": [
+    "sample size",
+    "precision",
+    "power calculation"
+   ],
+   "mergedFrom": [
+    "Biostatistics: Sample Size Determinants"
+   ]
+  },
+  {
+   "conceptId": "COM-research-ethics-icmr-and-belmont",
+   "title": "Research Ethics: ICMR and Belmont",
+   "aliases": [
+    "belmont report",
+    "icmr ethics",
+    "informed consent"
+   ],
+   "mergedFrom": [
+    "Research Ethics: ICMR and Belmont"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

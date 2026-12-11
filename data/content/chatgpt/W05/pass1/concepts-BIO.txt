@@ -1,0 +1,160 @@
+BIO-abetalipoproteinaemia | Abetalipoproteinaemia | bassen-kornzweig, acanthocytosis, mtp, apob, chylomicron
+BIO-acetyl-coa-carboxylase | Acetyl-CoA carboxylase (ACC) | acc, malonyl-coa, citrate shuttle, atp-citrate lyase, fatty acid synthesis
+BIO-acid-base-electrolytes | Acid-base and electrolyte biochemistry | anion gap, osmolal gap, pseudohyponatraemia, d-lactate
+BIO-ada-deficiency | Adenosine deaminase (ADA) deficiency | ada deficiency, scid, datp, deoxyadenosine, ribonucleotide reductase
+BIO-aip | Acute intermittent porphyria | aip, hemin, porphobilinogen, pbg deaminase, port-wine urine
+BIO-alcohol-hypoglycaemia | Alcohol-induced hypoglycaemia | alcoholic hypoglycemia, ethanol, nadh/nad+, alcohol
+BIO-alkaptonuria | Alkaptonuria | homogentisate, ochronosis, homogentisic acid, black urine, homogentisate oxidase
+BIO-amino-acid-derivatives | Amino acid derivatives | serotonin, catecholamines, tyrosine hydroxylase, gsh, napqi
+BIO-amino-acid-disorders | Amino acid metabolism and disorders | hyperoxaluria, tyrosinaemia, glutaric aciduria, histidine metabolism
+BIO-amino-acid-properties | Amino acid properties | histidine, chirality, alpha helix, proline, 280 nm
+BIO-analytical-biochemistry | Chromatography, spectrometry and QC | chromatography, mass spectrometry, beer-lambert, quality control
+BIO-ataxia-telangiectasia | Ataxia-telangiectasia | atm, low iga, radiosensitivity, ataxia telangiectasia
+BIO-autophagy-lysosomes | Autophagy and lysosomal disorders | autophagy, mitophagy, lysosomal storage, mtorc1
+BIO-bacterial-conjugation | Bacterial conjugation | f plasmid, hfr, hfr donor, sex pilus
+BIO-bacterial-transduction | Bacterial transduction | specialized transduction, temperate phage, tox gene, transduction
+BIO-bacterial-transformation | Bacterial transformation | competence, dnase, griffith, naked dna
+BIO-base-excision-repair | Base excision repair (BER) | ber, uracil glycosylase, ap endonuclease, dna repair
+BIO-beta-oxidation | Beta-oxidation and MCAD deficiency | mcad, beta-oxidation, acylcarnitine, octanoylcarnitine, mct
+BIO-bile-acids | Bile acid synthesis | cyp7a1, bile acids, 7-alpha-hydroxylase, cholic acid, chenodeoxycholic acid
+BIO-bilirubin | Bilirubin metabolism | bilirubin, crigler-najjar, ugt1a1, dubin-johnson, mrp2
+BIO-bioenergetics-mitochondria | Bioenergetics and mitochondrial biology | gibbs free energy, mitochondrial dynamics, ampk, iron-sulfur clusters
+BIO-biotin | Biotin (vitamin B7) | biotin, avidin, vitamin b7, raw egg, carboxylase
+BIO-birt-hogg-dube | Birt-Hogg-Dubé syndrome | bhd, flcn, folliculin, fibrofolliculoma
+BIO-blotting | Blotting techniques | southern blot, northern blot, western blot, southwestern
+BIO-cardiolipin | Cardiolipin | cardiolipin, barth syndrome, diphosphatidylglycerol, vdrl
+BIO-carnitine-cpt | Carnitine shuttle and CPT deficiency | cpt-1, cpt-2, carnitine, octn2, malonyl-coa
+BIO-cell-signalling-apoptosis | Cell signalling and apoptosis | gpcr, jak-stat, apoptosis, hif-alpha
+BIO-charcot-marie-tooth | Charcot-Marie-Tooth disease (CMT) | cmt, pmp22, hnpp, pes cavus
+BIO-chargaff | Chargaff rules | chargaff, base pairing, melting temperature, tm
+BIO-cholesterol-biosynthesis | Cholesterol biosynthesis | hmg-coa reductase, statin, mevalonate, hmgcr, srebp-2
+BIO-clinical-biomarkers | Cardiac, bone and tumour biomarkers | troponin, nt-probnp, alp, psa
+BIO-collagen-elastin | Collagen and elastin synthesis | procollagen, lysyl oxidase, hydroxylation, desmosine, collagen
+BIO-cori-disease | Cori disease (GSD III) | cori disease, gsd iii, gsd 3, limit dextrin, cori
+BIO-crispr | CRISPR-Cas9 | crispr, cas9, sgrna, pam sequence, double-strand break
+BIO-cystic-fibrosis | Cystic fibrosis (CFTR) | cftr, delta-f508, cf, misfolding, chloride channel, delta f508
+BIO-cystinosis | Cystinosis | ctns, fanconi syndrome, cystine crystals, cystinosis
+BIO-cystinuria | Cystinuria | cystine stones, cola, staghorn, cystine crystals, hexagonal crystals
+BIO-de-novo-purine | De novo purine synthesis | de novo purine, prpp, amidotransferase, purine synthesis, rate-limiting step
+BIO-dna-damage-cancer-genetics | DNA repair and cancer genomics | dsb repair, cancer genomics, loh, fish
+BIO-dna-replication | DNA replication enzymes | dna polymerase i, okazaki fragments, dna ligase, topoisomerase, etoposide
+BIO-duchenne | Duchenne muscular dystrophy | dmd, dystrophin, becker, gowers sign, reading frame, gower sign
+BIO-ehlers-danlos | Ehlers-Danlos syndrome | eds, col3a1, type iii collagen, vascular eds, splenic rupture
+BIO-eicosanoids-bioactive-lipids | Eicosanoids and bioactive lipids | prostaglandins, leukotrienes, eicosanoids, endocannabinoids
+BIO-electron-transport-chain | Electron transport chain | etc, complex ii, uncoupler, dinitrophenol, atp synthase
+BIO-endocrine-biochemistry | Endocrine and peptide biochemistry | thyroid synthesis, glp-1, fgf23, metanephrines
+BIO-enzyme-kinetics | Enzyme kinetics (Km, Vmax, inhibition) | lineweaver-burk, km, vmax, competitive inhibition, enzyme classification
+BIO-epigenetics | Epigenetics and chromatin | histone acetylation, dna methylation, cpg island, nucleosome, h3k27ac
+BIO-essential-fatty-acids | Essential fatty acids | linoleic acid, alpha-linolenic, omega-3, omega-6
+BIO-extracellular-matrix-amyloid | Extracellular matrix and amyloid | basement membrane, amyloidosis, fibronectin, laminin
+BIO-fabry | Fabry disease | fabry, alpha-galactosidase a, angiokeratoma, gla, zebra bodies
+BIO-farber | Farber disease | farber, acid ceramidase, ceramidase, lipogranuloma
+BIO-fetal-hemoglobin | Fetal hemoglobin (HbF) | hbf, gamma-globin, fetal hemoglobin, 2,3-bpg, hemoglobin
+BIO-folate-deficiency | Folate deficiency | folate, thf, figlu, histidine load
+BIO-fragile-x | Fragile X syndrome | fragile x, fmr1, cgg repeat, macroorchidism, trinucleotide
+BIO-g6pd | G6PD deficiency and HMP shunt | g6pd, heinz bodies, primaquine, hmp shunt, nadph
+BIO-galactosaemia | Galactosaemia (classic, GALT) | galt, galactosemia, galt deficiency, gal-1-p uridyltransferase, galactose-1-p
+BIO-gaucher | Gaucher disease | gaucher, glucocerebrosidase, erlenmeyer flask, gaucher cells, crumpled tissue paper
+BIO-gi-digestion-absorption | GI digestion and faecal biomarkers | pancreatic lipase, faecal elastase, calprotectin, steatorrhoea
+BIO-glucokinase | Glucokinase and hexokinase | glucokinase, gck, hexokinase iv, hexokinase, km
+BIO-gluconeogenesis | Gluconeogenesis | gluconeogenesis, pepck, fbpase, cori cycle, cahill cycle
+BIO-glut-transporters | GLUT transporters | glut4, glut1, glut2, insulin-dependent, irs-1
+BIO-glycaemic-markers | Glycaemic monitoring and HbA1c | hba1c, fructosamine, glucose meter, 1,5-ag
+BIO-glycobiology-glycosylation | Glycosylation and sugar chemistry | glycosylation, hexosamine, cdg, anomers
+BIO-glycogen-metabolism | Glycogen synthesis and breakdown | glycogen synthase, glycogen phosphorylase, glycogenin, udp-glucose, phosphorylase kinase
+BIO-glycolysis-regulation | Glycolysis regulation (PFK-1) | pfk-1, pfk-2, f2,6-bisphosphate, sodium fluoride, glycolysis
+BIO-gunther | Gunther disease (CEP) | cep, gunther disease, erythrodontia, uro-iii synthase
+BIO-haemoglobin-rbc-biochemistry | Haemoglobin and RBC biochemistry | sickle cell, methaemoglobin, hba2, p50
+BIO-hardy-weinberg | Hardy-Weinberg equilibrium | hardy-weinberg, carrier frequency, 2pq, allele frequency
+BIO-hartnup | Hartnup disease | hartnup, tryptophan, neutral aminoaciduria, pellagra, niacin
+BIO-hdl-metabolism | HDL metabolism (Tangier, LCAT) | tangier, abca1, lcat, hdl deficiency, hdl maturation
+BIO-heme-biosynthesis | Heme biosynthesis | alas, ala synthase, heme, pyridoxal phosphate, sideroblastic anaemia
+BIO-hepcidin | Hepcidin and iron regulation | hepcidin, ferroportin, il-6, anemia of chronic disease, acd
+BIO-hereditary-fructose-intolerance | Hereditary fructose intolerance (HFI) | hfi, aldolase b, fructose-1-phosphate, fructose intolerance
+BIO-homocystinuria | Homocystinuria | cbs deficiency, cystathionine, pyridoxine, lens subluxation, b6 responsive
+BIO-hormone-sensitive-lipase | Hormone-sensitive lipase | hsl, lipolysis, adipocyte lipase, insulin
+BIO-huntington | Huntington disease | htt, cag repeat, anticipation, chorea, trinucleotide repeat, huntington
+BIO-hyperlipoproteinaemia | Hyperlipoproteinaemia (types I, III) | lpl, chylomicronemia, apoe2, palmar xanthoma, dysbetalipoproteinemia
+BIO-i-cell | I-cell disease (mucolipidosis II) | i-cell, ml ii, mucolipidosis, mannose-6-phosphate, gnptab
+BIO-immunoassay-interferences | Immunoassay and analytical interference | hook effect, biotin interference, heterophile, macroprolactin
+BIO-immunochemistry-complement | Immunochemistry and complement | mhc, complement, abo antigens, immunoglobulins
+BIO-isovaleric-acidemia | Isovaleric acidemia | iva, ivd, sweaty feet, leucine
+BIO-ketone-bodies | Ketone bodies | ketone bodies, acetoacetate, bhb, scot, thiophorase
+BIO-krabbe | Krabbe disease | krabbe, globoid cell, galc, leukodystrophy
+BIO-lac-operon | Lac operon | lac operon, lactose, cap, catabolite repression
+BIO-lesch-nyhan | Lesch-Nyhan syndrome | hgprt, hprt, lesch-nyhan, purine salvage, x-linked gout
+BIO-lipoproteins | Lipoproteins and apolipoproteins | apob-100, apoc-ii, lp(a), friedewald, ldl-c
+BIO-lynch-syndrome | Lynch syndrome (HNPCC) | hnpcc, msi-h, mlh1, msh2, mismatch repair
+BIO-marfan | Marfan syndrome (fibrillin-1) | marfan, fbn1, fibrillin, ectopia lentis, lens dislocation
+BIO-mcardle | McArdle disease (GSD V) | mcardle, gsd v, second wind, myophosphorylase, muscle phosphorylase
+BIO-menkes | Menkes disease (ATP7A) | menkes, atp7a, pili torti, lysyl oxidase, copper deficiency
+BIO-metachromatic-leukodystrophy | Metachromatic leukodystrophy | mld, arylsulfatase a, sulfatide, metachromatic
+BIO-methionine-cycle | Methionine cycle and homocysteine | sam, homocysteine, mthfr, c677t, folate
+BIO-methylmalonic-acidemia | Methylmalonic acidemia | mma, methylmalonyl-coa mutase, propionic acidemia, propionyl-coa
+BIO-microrna | MicroRNA (miRNA) | mirna, dicer, risc, sirna
+BIO-mitochondrial-inheritance | Mitochondrial inheritance and MERRF | mtdna, heteroplasmy, maternal inheritance, merrf, ragged red fibers
+BIO-molecular-diagnostics | Molecular diagnostics (PCR, RFLP) | pcr, taq polymerase, rflp, sanger sequencing, ddntp
+BIO-molybdenum-cofactor | Molybdenum cofactor deficiency | moco, molybdenum, sulfite oxidase, xanthine oxidase, molybdopterin
+BIO-msud | Maple syrup urine disease (MSUD) | msud, maple syrup, bckd, branched-chain, isoleucine
+BIO-mucopolysaccharidoses | Mucopolysaccharidoses (MPS) | mps, hunter, hurler, iduronate-2-sulfatase, hyaluronan
+BIO-neurotransmitter-biochemistry | Neurotransmitter biochemistry | acetylcholine, gaba, dopamine, histamine
+BIO-nf2 | Neurofibromatosis type 2 (NF2) | nf2, merlin, bilateral schwannoma, 22q
+BIO-niacin | Niacin (vitamin B3) deficiency | pellagra, niacin, vitamin b3, nicotinic acid, casal necklace, 3 ds
+BIO-niemann-pick | Niemann-Pick disease | niemann-pick, npc1, npc2, sphingomyelinase
+BIO-oculocutaneous-albinism | Oculocutaneous albinism | albinism, nystagmus, oca1, tyrosinase
+BIO-osteogenesis-imperfecta | Osteogenesis imperfecta (OI) | oi, col1a1, brittle bone, wormian bones, glycine substitution, blue sclerae
+BIO-oxidative-stress-detox | Oxidative stress and xenobiotic detox | antioxidants, glutathione, cyp450, xenobiotics
+BIO-p53-li-fraumeni | p53 and Li-Fraumeni syndrome | tp53, li-fraumeni, mdm2, p21, germline mutation
+BIO-pcr | PCR (polymerase chain reaction) | annealing, ct value, pcr, primers, taq polymerase
+BIO-pct | Porphyria cutanea tarda | pct, urod, blisters, coral-red, porphyria cutanea, phlebotomy
+BIO-pdc | Pyruvate dehydrogenase complex (PDC) | pdc, pyruvate dehydrogenase, lipoate, ketogenic diet, lactic acidosis
+BIO-phospholipids-sphingolipids | Phospholipid and sphingolipid metabolism | phospholipids, sphingolipids, triacylglycerol, plasmalogens
+BIO-pku | Phenylketonuria (PKU) | pku, pah, mousy odour, bh4, tetrahydrobiopterin
+BIO-plasma-proteins-electrophoresis | Plasma proteins and electrophoresis | spep, albumin, oligoclonal bands, aat deficiency
+BIO-pleiotropy | Pleiotropy | pleiotropy, locus heterogeneity, fbn1, marfan
+BIO-polyol-pathway | Polyol pathway (sorbitol) | sorbitol, aldose reductase, polyol, pentosuria, xylulose reductase
+BIO-pompe | Pompe disease (GSD II) | pompe, gsd ii, acid maltase, alpha-glucosidase, gsd 2
+BIO-prader-willi | Prader-Willi syndrome | prader-willi, angelman, 15q11-q13, genomic imprinting, pws
+BIO-protein-trafficking-er | Protein folding, ER and trafficking | er trafficking, upr, vesicular transport, protein folding
+BIO-pyrimidine | Pyrimidine synthesis and catabolism | orotic aciduria, ump synthase, orotate, beta-alanine, uracil
+BIO-pyruvate-carboxylase | Pyruvate carboxylase and anaplerosis | pyruvate carboxylase, anaplerosis, biotin, oaa, anaplerotic
+BIO-rbc-glycolysis | 2,3-BPG and RBC glycolysis | 2,3-bpg, rapoport shunt, luebering, rbc glycolysis, pyruvate kinase
+BIO-real-time-pcr | Real-time PCR (Ct value) | ct value, qrt-pcr, rt-pcr, viral load
+BIO-refsum | Refsum disease | refsum, phytanic acid, alpha-oxidation, phytanoyl-coa
+BIO-renal-urinary-biochemistry | Renal function and urine biochemistry | creatinine, cystatin c, bun, urine dipstick
+BIO-retinoblastoma | Retinoblastoma (RB) protein | rb, rb1, e2f, retinoblastoma, g1/s checkpoint
+BIO-selenium | Selenium (trace element) | selenium, selenocysteine, keshan disease, glutathione peroxidase, secis
+BIO-short-chain-fatty-acids | Short-chain fatty acids | butyrate, scfa, colonocytes, fibre fermentation
+BIO-sirtuins | Sirtuins (SIRT1) | sirt1, nad+ deacetylase, caloric restriction, ageing
+BIO-sitosterolaemia | Sitosterolaemia | abcg5, abcg8, plant sterols, sitosterolemia
+BIO-steroidogenesis | Steroidogenesis and CAH | star, cyp11a1, 21-hydroxylase, cyp21a2, salt wasting
+BIO-tay-sachs | Tay-Sachs disease (GM2) | tay-sachs, hexosaminidase a, cherry red spot, gm2, hexa
+BIO-tca-cycle | TCA cycle | tca, krebs, citric acid cycle, idh, succinate dehydrogenase
+BIO-telomerase | Telomerase | telomerase, tert, ttaggg, telomere
+BIO-thiamine | Thiamine and Wernicke encephalopathy | thiamine, vitamin b1, transketolase, wernicke, korsakoff
+BIO-trace-elements-minerals | Trace elements and mineral metabolism | copper, wilson disease, manganese, ionised calcium
+BIO-transamination | Transamination and deamination | transamination, aminotransferase, gdh, glutamate dehydrogenase, ketogenic
+BIO-transcription | Transcription and splicing | tfiid, tata box, spliceosome, enhancer, snrnp
+BIO-translation | Translation (protein synthesis) | genetic code, kozak, shine-dalgarno, ribosome, trna
+BIO-transposons | Transposons | jumping gene, transposon, vana, vancomycin resistance
+BIO-ubiquitin-proteasome | Ubiquitin-proteasome system | ubiquitin, proteasome, 26s, k48, polyubiquitin
+BIO-urea-cycle | Urea cycle and hyperammonemia | urea cycle, otc, hyperammonemia, cps-i, n-acetylglutamate
+BIO-uric-acid | Uric acid metabolism | uric acid, hyperuricemia, urate, fructose, ethanol
+BIO-vitamin-a | Vitamin A and xerophthalmia | vitamin a, retinal, rhodopsin, xerophthalmia, bitot spots
+BIO-vitamin-b12 | Vitamin B12 (cobalamin) deficiency | b12, cobalamin, mma, pernicious anaemia, intrinsic factor, folate masking
+BIO-vitamin-b2 | Vitamin B2 (riboflavin) | riboflavin, vitamin b2, fmn, fad, angular stomatitis
+BIO-vitamin-b5 | Pantothenic acid (vitamin B5) | pantothenic acid, vitamin b5, pantothenate, coenzyme a, burning feet
+BIO-vitamin-b6 | Vitamin B6 (PLP) | vitamin b6, plp, pyridoxal phosphate, pyridoxine
+BIO-vitamin-c | Vitamin C (ascorbic acid) and scurvy | vitamin c, scurvy, vit c, prolyl hydroxylase, corkscrew hairs
+BIO-vitamin-d | Vitamin D activation (calcitriol) | calcitriol, vitamin d, cyp27b1, 1-alpha hydroxylase, calcidiol
+BIO-vitamin-e | Vitamin E (tocopherol) | vitamin e, tocopherol, antioxidant, ataxia, abetalipoproteinemia
+BIO-vitamin-k | Vitamin K | vitamin k, vit k, gla domain, warfarin, haemorrhagic disease
+BIO-von-gierke | Von Gierke disease (GSD I) | von gierke, gsd i, g6pase, gsd 1a, glycogen storage
+BIO-warburg-effect | Warburg effect (aerobic glycolysis) | warburg effect, aerobic glycolysis, fdg pet, pasteur effect, crabtree effect
+BIO-wolman | Wolman disease (LAL deficiency) | wolman disease, lipa, lal deficiency, adrenal calcification
+BIO-x-ald | X-linked adrenoleukodystrophy | x-ald, abcd1, vlcfa, adrenoleukodystrophy
+BIO-x-inactivation | X-chromosome inactivation (Barr body) | xist, lyonization, barr body, dosage compensation, klinefelter
+BIO-x-linked-inheritance | X-linked inheritance | xld, hypophosphatemic rickets, pedigree, x-linked, colour blindness
+BIO-xeroderma-pigmentosum | Xeroderma pigmentosum | xp, nucleotide excision, ner, sunburn, uv damage
+BIO-zellweger | Zellweger syndrome (peroxisomal) | zellweger, pex genes, vlcfa, plasmalogens, peroxisome
+BIO-zinc-deficiency | Zinc deficiency (acrodermatitis) | zinc, acrodermatitis, slc39a4, enteropathica, alkaline phosphatase

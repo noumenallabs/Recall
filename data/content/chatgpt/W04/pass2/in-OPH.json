@@ -1,0 +1,3283 @@
+{
+"subject": "Ophthalmology",
+"code": "OPH",
+"proposed": [
+{
+"concept": "Pterygium",
+"count": 4,
+"aliases": [
+"pterygium",
+"surfer eye"
+],
+"sampleTopics": [
+"Pterygium",
+"Pterygium",
+"Pterygium"
+]
+},
+{
+"concept": "Pinguecula",
+"count": 4,
+"aliases": [
+"pinguecula",
+"pingueculitis"
+],
+"sampleTopics": [
+"Pinguecula",
+"Pinguecula",
+"Pinguecula"
+]
+},
+{
+"concept": "Bacterial keratitis",
+"count": 4,
+"aliases": [
+"bacterial corneal ulcer",
+"suppurative keratitis"
+],
+"sampleTopics": [
+"Bacterial keratitis",
+"Bacterial keratitis",
+"Bacterial keratitis"
+]
+},
+{
+"concept": "Trachoma",
+"count": 4,
+"aliases": [
+"trachoma",
+"chlamydial trachoma"
+],
+"sampleTopics": [
+"Trachoma",
+"Trachoma",
+"Trachoma"
+]
+},
+{
+"concept": "Episcleritis",
+"count": 4,
+"aliases": [
+"episcleritis",
+"nodular episcleritis"
+],
+"sampleTopics": [
+"Episcleritis",
+"Episcleritis",
+"Episcleritis"
+]
+},
+{
+"concept": "Scleritis",
+"count": 4,
+"aliases": [
+"anterior scleritis",
+"posterior scleritis"
+],
+"sampleTopics": [
+"Scleritis",
+"Scleritis",
+"Scleritis"
+]
+},
+{
+"concept": "Behcet uveitis",
+"count": 4,
+"aliases": [
+"behcet uveitis",
+"ocular behcet"
+],
+"sampleTopics": [
+"Behcet uveitis",
+"Behcet uveitis",
+"Behcet uveitis"
+]
+},
+{
+"concept": "Vogt-Koyanagi-Harada syndrome",
+"count": 4,
+"aliases": [
+"vkh syndrome",
+"vkh disease"
+],
+"sampleTopics": [
+"Vogt-Koyanagi-Harada syndrome",
+"Vogt-Koyanagi-Harada syndrome",
+"Vogt-Koyanagi-Harada syndrome"
+]
+},
+{
+"concept": "Central retinal vein occlusion (CRVO)",
+"count": 4,
+"aliases": [
+"crvo",
+"central vein occlusion"
+],
+"sampleTopics": [
+"Central retinal vein occlusion (CRVO)",
+"Central retinal vein occlusion (CRVO)",
+"Central retinal vein occlusion (CRVO)"
+]
+},
+{
+"concept": "Branch retinal vein occlusion (BRVO)",
+"count": 4,
+"aliases": [
+"brvo",
+"branch vein occlusion"
+],
+"sampleTopics": [
+"Branch retinal vein occlusion (BRVO)",
+"Branch retinal vein occlusion (BRVO)",
+"Branch retinal vein occlusion (BRVO)"
+]
+},
+{
+"concept": "Coats disease",
+"count": 4,
+"aliases": [
+"coats disease",
+"exudative retinitis"
+],
+"sampleTopics": [
+"Coats disease",
+"Coats disease",
+"Coats disease"
+]
+},
+{
+"concept": "Eales disease",
+"count": 4,
+"aliases": [
+"eales disease",
+"retinal periphlebitis"
+],
+"sampleTopics": [
+"Eales disease",
+"Eales disease",
+"Eales disease"
+]
+},
+{
+"concept": "Macular hole",
+"count": 4,
+"aliases": [
+"macular hole",
+"ftmh"
+],
+"sampleTopics": [
+"Macular hole",
+"Macular hole",
+"Macular hole"
+]
+},
+{
+"concept": "Epiretinal membrane",
+"count": 4,
+"aliases": [
+"epiretinal membrane",
+"macular pucker"
+],
+"sampleTopics": [
+"Epiretinal membrane",
+"Epiretinal membrane",
+"Epiretinal membrane"
+]
+},
+{
+"concept": "Optic disc drusen",
+"count": 4,
+"aliases": [
+"optic disc drusen",
+"pseudopapilledema"
+],
+"sampleTopics": [
+"Optic disc drusen",
+"Optic disc drusen",
+"Optic disc drusen"
+]
+},
+{
+"concept": "Non-arteritic AION (NAION)",
+"count": 4,
+"aliases": [
+"naion",
+"ischemic optic neuropathy"
+],
+"sampleTopics": [
+"Non-arteritic AION (NAION)",
+"Non-arteritic AION (NAION)",
+"Non-arteritic AION (NAION)"
+]
+},
+{
+"concept": "Ethambutol optic neuropathy",
+"count": 4,
+"aliases": [
+"ethambutol toxicity",
+"toxic optic neuropathy"
+],
+"sampleTopics": [
+"Ethambutol optic neuropathy",
+"Ethambutol optic neuropathy",
+"Ethambutol optic neuropathy"
+]
+},
+{
+"concept": "Adie tonic pupil",
+"count": 4,
+"aliases": [
+"adie pupil",
+"holmes-adie syndrome"
+],
+"sampleTopics": [
+"Adie tonic pupil",
+"Adie tonic pupil",
+"Adie tonic pupil"
+]
+},
+{
+"concept": "Relative afferent pupillary defect",
+"count": 4,
+"aliases": [
+"rapd",
+"marcus gunn pupil"
+],
+"sampleTopics": [
+"Relative afferent pupillary defect",
+"Relative afferent pupillary defect",
+"Relative afferent pupillary defect"
+]
+},
+{
+"concept": "Ocular myasthenia gravis",
+"count": 4,
+"aliases": [
+"ocular myasthenia",
+"myasthenia gravis"
+],
+"sampleTopics": [
+"Ocular myasthenia gravis",
+"Ocular myasthenia gravis",
+"Ocular myasthenia gravis"
+]
+},
+{
+"concept": "Oculomotor nerve (CN III) palsy",
+"count": 4,
+"aliases": [
+"third nerve palsy",
+"oculomotor palsy"
+],
+"sampleTopics": [
+"Oculomotor nerve (CN III) palsy",
+"Oculomotor nerve (CN III) palsy",
+"Oculomotor nerve (CN III) palsy"
+]
+},
+{
+"concept": "Abducens nerve (CN VI) palsy",
+"count": 4,
+"aliases": [
+"sixth nerve palsy",
+"abducens palsy"
+],
+"sampleTopics": [
+"Abducens nerve (CN VI) palsy",
+"Abducens nerve (CN VI) palsy",
+"Abducens nerve (CN VI) palsy"
+]
+},
+{
+"concept": "Scleral buckling and retinopexy",
+"count": 4,
+"aliases": [
+"scleral buckle",
+"pneumatic retinopexy"
+],
+"sampleTopics": [
+"Scleral buckling and retinopexy",
+"Scleral buckling and retinopexy",
+"Scleral buckling and retinopexy"
+]
+},
+{
+"concept": "LASIK and PRK refractive surgery",
+"count": 4,
+"aliases": [
+"lasik",
+"prk",
+"refractive surgery"
+],
+"sampleTopics": [
+"LASIK and PRK refractive surgery",
+"LASIK and PRK refractive surgery",
+"LASIK and PRK refractive surgery"
+]
+},
+{
+"concept": "Phacoemulsification cataract surgery",
+"count": 4,
+"aliases": [
+"phacoemulsification",
+"cataract phaco"
+],
+"sampleTopics": [
+"Phacoemulsification cataract surgery",
+"Phacoemulsification cataract surgery",
+"Phacoemulsification cataract surgery"
+]
+},
+{
+"concept": "Trabeculectomy and glaucoma surgery",
+"count": 4,
+"aliases": [
+"trabeculectomy",
+"glaucoma surgery"
+],
+"sampleTopics": [
+"Trabeculectomy and glaucoma surgery",
+"Trabeculectomy and glaucoma surgery",
+"Trabeculectomy and glaucoma surgery"
+]
+},
+{
+"concept": "Acute and chronic dacryocystitis",
+"count": 4,
+"aliases": [
+"dacryocystitis",
+"lacrimal sac infection"
+],
+"sampleTopics": [
+"Acute and chronic dacryocystitis",
+"Acute and chronic dacryocystitis",
+"Acute and chronic dacryocystitis"
+]
+},
+{
+"concept": "Entropion and ectropion",
+"count": 4,
+"aliases": [
+"entropion",
+"ectropion"
+],
+"sampleTopics": [
+"Entropion and ectropion",
+"Entropion and ectropion",
+"Entropion and ectropion"
+]
+},
+{
+"concept": "Blepharoptosis (ptosis)",
+"count": 4,
+"aliases": [
+"ptosis",
+"blepharoptosis"
+],
+"sampleTopics": [
+"Blepharoptosis (ptosis)",
+"Blepharoptosis (ptosis)",
+"Blepharoptosis (ptosis)"
+]
+},
+{
+"concept": "Blepharitis",
+"count": 4,
+"aliases": [
+"blepharitis",
+"lid margin inflammation"
+],
+"sampleTopics": [
+"Blepharitis",
+"Blepharitis",
+"Blepharitis"
+]
+},
+{
+"concept": "Hordeolum (stye)",
+"count": 4,
+"aliases": [
+"hordeolum",
+"stye",
+"external hordeolum"
+],
+"sampleTopics": [
+"Hordeolum (stye)",
+"Hordeolum (stye)",
+"Hordeolum (stye)"
+]
+},
+{
+"concept": "Dry eye disease",
+"count": 4,
+"aliases": [
+"dry eye",
+"dry eye syndrome"
+],
+"sampleTopics": [
+"Dry eye disease",
+"Dry eye disease",
+"Dry eye disease"
+]
+},
+{
+"concept": "Sjogren keratoconjunctivitis sicca",
+"count": 4,
+"aliases": [
+"sjogren dry eye",
+"sjogren syndrome"
+],
+"sampleTopics": [
+"Sjogren keratoconjunctivitis sicca",
+"Sjogren keratoconjunctivitis sicca",
+"Sjogren keratoconjunctivitis sicca"
+]
+},
+{
+"concept": "Kayser-Fleischer ring (Wilson disease)",
+"count": 4,
+"aliases": [
+"kayser-fleischer ring",
+"wilson disease eye"
+],
+"sampleTopics": [
+"Kayser-Fleischer ring (Wilson disease)",
+"Kayser-Fleischer ring (Wilson disease)",
+"Kayser-Fleischer ring (Wilson disease)"
+]
+},
+{
+"concept": "Endophthalmitis",
+"count": 4,
+"aliases": [
+"endophthalmitis",
+"postop endophthalmitis"
+],
+"sampleTopics": [
+"Endophthalmitis",
+"Endophthalmitis",
+"Endophthalmitis"
+]
+},
+{
+"concept": "Fuchs endothelial corneal dystrophy",
+"count": 4,
+"aliases": [
+"fuchs dystrophy",
+"corneal guttata"
+],
+"sampleTopics": [
+"Fuchs endothelial corneal dystrophy",
+"Fuchs endothelial corneal dystrophy",
+"Fuchs endothelial corneal dystrophy"
+]
+},
+{
+"concept": "Mooren peripheral ulcerative keratitis",
+"count": 4,
+"aliases": [
+"mooren ulcer",
+"puk"
+],
+"sampleTopics": [
+"Mooren peripheral ulcerative keratitis",
+"Mooren peripheral ulcerative keratitis",
+"Mooren peripheral ulcerative keratitis"
+]
+},
+{
+"concept": "Band keratopathy",
+"count": 4,
+"aliases": [
+"band keratopathy",
+"calcific keratopathy"
+],
+"sampleTopics": [
+"Band keratopathy",
+"Band keratopathy",
+"Band keratopathy"
+]
+},
+{
+"concept": "Interstitial keratitis",
+"count": 4,
+"aliases": [
+"interstitial keratitis",
+"salmon patch cornea"
+],
+"sampleTopics": [
+"Interstitial keratitis",
+"Interstitial keratitis",
+"Interstitial keratitis"
+]
+},
+{
+"concept": "Microsporidial keratitis",
+"count": 4,
+"aliases": [
+"microsporidia",
+"microsporidial keratitis"
+],
+"sampleTopics": [
+"Microsporidial keratitis",
+"Microsporidial keratitis",
+"Microsporidial keratitis"
+]
+},
+{
+"concept": "Phlyctenular keratoconjunctivitis",
+"count": 4,
+"aliases": [
+"phlycten",
+"phlyctenular keratitis"
+],
+"sampleTopics": [
+"Phlyctenular keratoconjunctivitis",
+"Phlyctenular keratoconjunctivitis",
+"Phlyctenular keratoconjunctivitis"
+]
+},
+{
+"concept": "Epidemic keratoconjunctivitis (EKC)",
+"count": 4,
+"aliases": [
+"adenoviral conjunctivitis",
+"ekc"
+],
+"sampleTopics": [
+"Epidemic keratoconjunctivitis (EKC)",
+"Epidemic keratoconjunctivitis (EKC)",
+"Epidemic keratoconjunctivitis (EKC)"
+]
+},
+{
+"concept": "Ocular cicatricial pemphigoid",
+"count": 4,
+"aliases": [
+"ocular pemphigoid",
+"mucous pemphigoid"
+],
+"sampleTopics": [
+"Ocular cicatricial pemphigoid",
+"Ocular cicatricial pemphigoid",
+"Ocular cicatricial pemphigoid"
+]
+},
+{
+"concept": "Pseudoexfoliation glaucoma (PXFG)",
+"count": 4,
+"aliases": [
+"pseudoexfoliation",
+"pxf glaucoma"
+],
+"sampleTopics": [
+"Pseudoexfoliation glaucoma (PXFG)",
+"Pseudoexfoliation glaucoma (PXFG)",
+"Pseudoexfoliation glaucoma (PXFG)"
+]
+},
+{
+"concept": "Pigment dispersion glaucoma",
+"count": 4,
+"aliases": [
+"pigmentary glaucoma",
+"krukenberg spindle"
+],
+"sampleTopics": [
+"Pigment dispersion glaucoma",
+"Pigment dispersion glaucoma",
+"Pigment dispersion glaucoma"
+]
+},
+{
+"concept": "Normal-tension glaucoma (NTG)",
+"count": 4,
+"aliases": [
+"normal tension glaucoma",
+"ntg"
+],
+"sampleTopics": [
+"Normal-tension glaucoma (NTG)",
+"Normal-tension glaucoma (NTG)",
+"Normal-tension glaucoma (NTG)"
+]
+},
+{
+"concept": "Phacomorphic glaucoma",
+"count": 4,
+"aliases": [
+"phacomorphic glaucoma",
+"intumescent cataract"
+],
+"sampleTopics": [
+"Phacomorphic glaucoma",
+"Phacomorphic glaucoma",
+"Phacomorphic glaucoma"
+]
+},
+{
+"concept": "Phacolytic glaucoma",
+"count": 4,
+"aliases": [
+"phacolytic glaucoma",
+"lens protein glaucoma"
+],
+"sampleTopics": [
+"Phacolytic glaucoma",
+"Phacolytic glaucoma",
+"Phacolytic glaucoma"
+]
+},
+{
+"concept": "Steroid-induced glaucoma",
+"count": 4,
+"aliases": [
+"steroid glaucoma",
+"steroid responder"
+],
+"sampleTopics": [
+"Steroid-induced glaucoma",
+"Steroid-induced glaucoma",
+"Steroid-induced glaucoma"
+]
+},
+{
+"concept": "Malignant glaucoma (aqueous misdirect)",
+"count": 4,
+"aliases": [
+"malignant glaucoma",
+"aqueous misdirection"
+],
+"sampleTopics": [
+"Malignant glaucoma (aqueous misdirect)",
+"Malignant glaucoma (aqueous misdirect)",
+"Malignant glaucoma (aqueous misdirect)"
+]
+},
+{
+"concept": "Posner-Schlossman syndrome",
+"count": 4,
+"aliases": [
+"posner-schlossman",
+"glaucomatocyclitic crisis"
+],
+"sampleTopics": [
+"Posner-Schlossman syndrome",
+"Posner-Schlossman syndrome",
+"Posner-Schlossman syndrome"
+]
+},
+{
+"concept": "Fuchs heterochromic iridocyclitis",
+"count": 4,
+"aliases": [
+"fuchs uveitis",
+"fuchs iridocyclitis"
+],
+"sampleTopics": [
+"Fuchs heterochromic iridocyclitis",
+"Fuchs heterochromic iridocyclitis",
+"Fuchs heterochromic iridocyclitis"
+]
+},
+{
+"concept": "Ocular toxoplasmosis",
+"count": 4,
+"aliases": [
+"ocular toxoplasmosis",
+"toxoplasma retinitis"
+],
+"sampleTopics": [
+"Ocular toxoplasmosis",
+"Ocular toxoplasmosis",
+"Ocular toxoplasmosis"
+]
+},
+{
+"concept": "Cytomegalovirus (CMV) retinitis",
+"count": 4,
+"aliases": [
+"cmv retinitis",
+"cytomegalovirus eye"
+],
+"sampleTopics": [
+"Cytomegalovirus (CMV) retinitis",
+"Cytomegalovirus (CMV) retinitis",
+"Cytomegalovirus (CMV) retinitis"
+]
+},
+{
+"concept": "Acute retinal necrosis (ARN)",
+"count": 4,
+"aliases": [
+"acute retinal necrosis",
+"arn"
+],
+"sampleTopics": [
+"Acute retinal necrosis (ARN)",
+"Acute retinal necrosis (ARN)",
+"Acute retinal necrosis (ARN)"
+]
+},
+{
+"concept": "Ocular tuberculosis",
+"count": 4,
+"aliases": [
+"ocular tb",
+"tuberculous uveitis"
+],
+"sampleTopics": [
+"Ocular tuberculosis",
+"Ocular tuberculosis",
+"Ocular tuberculosis"
+]
+},
+{
+"concept": "Ocular sarcoidosis",
+"count": 4,
+"aliases": [
+"ocular sarcoidosis",
+"sarcoid uveitis"
+],
+"sampleTopics": [
+"Ocular sarcoidosis",
+"Ocular sarcoidosis",
+"Ocular sarcoidosis"
+]
+},
+{
+"concept": "Pars planitis (intermediate uveitis)",
+"count": 4,
+"aliases": [
+"pars planitis",
+"intermediate uveitis"
+],
+"sampleTopics": [
+"Pars planitis (intermediate uveitis)",
+"Pars planitis (intermediate uveitis)",
+"Pars planitis (intermediate uveitis)"
+]
+},
+{
+"concept": "Ectopia lentis (lens subluxation)",
+"count": 4,
+"aliases": [
+"ectopia lentis",
+"lens subluxation"
+],
+"sampleTopics": [
+"Ectopia lentis (lens subluxation)",
+"Ectopia lentis (lens subluxation)",
+"Ectopia lentis (lens subluxation)"
+]
+},
+{
+"concept": "Congenital and pediatric cataract",
+"count": 4,
+"aliases": [
+"congenital cataract",
+"pediatric cataract"
+],
+"sampleTopics": [
+"Congenital and pediatric cataract",
+"Congenital and pediatric cataract",
+"Congenital and pediatric cataract"
+]
+},
+{
+"concept": "Chloroquine and HCQ maculopathy",
+"count": 4,
+"aliases": [
+"hydroxychloroquine eye",
+"bulls eye maculopathy"
+],
+"sampleTopics": [
+"Chloroquine and HCQ maculopathy",
+"Chloroquine and HCQ maculopathy",
+"Chloroquine and HCQ maculopathy"
+]
+},
+{
+"concept": "Stargardt macular dystrophy",
+"count": 4,
+"aliases": [
+"stargardt disease",
+"fundus flavimaculatus"
+],
+"sampleTopics": [
+"Stargardt macular dystrophy",
+"Stargardt macular dystrophy",
+"Stargardt macular dystrophy"
+]
+},
+{
+"concept": "Best vitelliform macular dystrophy",
+"count": 4,
+"aliases": [
+"best disease",
+"vitelliform dystrophy"
+],
+"sampleTopics": [
+"Best vitelliform macular dystrophy",
+"Best vitelliform macular dystrophy",
+"Best vitelliform macular dystrophy"
+]
+},
+{
+"concept": "Purtscher retinopathy",
+"count": 4,
+"aliases": [
+"purtscher retinopathy",
+"purtscher flecken"
+],
+"sampleTopics": [
+"Purtscher retinopathy",
+"Purtscher retinopathy",
+"Purtscher retinopathy"
+]
+},
+{
+"concept": "Valsalva retinopathy",
+"count": 4,
+"aliases": [
+"valsalva retinopathy",
+"premacular hemorrhage"
+],
+"sampleTopics": [
+"Valsalva retinopathy",
+"Valsalva retinopathy",
+"Valsalva retinopathy"
+]
+},
+{
+"concept": "Ocular ischemic syndrome (OIS)",
+"count": 4,
+"aliases": [
+"ocular ischemic syndrome",
+"ois"
+],
+"sampleTopics": [
+"Ocular ischemic syndrome (OIS)",
+"Ocular ischemic syndrome (OIS)",
+"Ocular ischemic syndrome (OIS)"
+]
+},
+{
+"concept": "Branch retinal artery occlusion (BRAO)",
+"count": 4,
+"aliases": [
+"brao",
+"branch artery occlusion"
+],
+"sampleTopics": [
+"Branch retinal artery occlusion (BRAO)",
+"Branch retinal artery occlusion (BRAO)",
+"Branch retinal artery occlusion (BRAO)"
+]
+},
+{
+"concept": "Posterior vitreous detachment (PVD)",
+"count": 4,
+"aliases": [
+"pvd",
+"weiss ring"
+],
+"sampleTopics": [
+"Posterior vitreous detachment (PVD)",
+"Posterior vitreous detachment (PVD)",
+"Posterior vitreous detachment (PVD)"
+]
+},
+{
+"concept": "Lattice retinal degeneration",
+"count": 4,
+"aliases": [
+"lattice degeneration",
+"retinal lattice"
+],
+"sampleTopics": [
+"Lattice retinal degeneration",
+"Lattice retinal degeneration",
+"Lattice retinal degeneration"
+]
+},
+{
+"concept": "Cystoid macular edema (Irvine-Gass)",
+"count": 4,
+"aliases": [
+"irvine-gass syndrome",
+"pseudophakic cme"
+],
+"sampleTopics": [
+"Cystoid macular edema (Irvine-Gass)",
+"Cystoid macular edema (Irvine-Gass)",
+"Cystoid macular edema (Irvine-Gass)"
+]
+},
+{
+"concept": "Leber hereditary optic neuropathy",
+"count": 4,
+"aliases": [
+"lhon",
+"leber optic neuropathy"
+],
+"sampleTopics": [
+"Leber hereditary optic neuropathy",
+"Leber hereditary optic neuropathy",
+"Leber hereditary optic neuropathy"
+]
+},
+{
+"concept": "Arteritic AION (giant cell arteritis)",
+"count": 4,
+"aliases": [
+"aaion",
+"giant cell arteritis eye"
+],
+"sampleTopics": [
+"Arteritic AION (giant cell arteritis)",
+"Arteritic AION (giant cell arteritis)",
+"Arteritic AION (giant cell arteritis)"
+]
+},
+{
+"concept": "Idiopathic intracranial hypertension",
+"count": 4,
+"aliases": [
+"iih",
+"pseudotumor cerebri"
+],
+"sampleTopics": [
+"Idiopathic intracranial hypertension",
+"Idiopathic intracranial hypertension",
+"Idiopathic intracranial hypertension"
+]
+},
+{
+"concept": "Internuclear ophthalmoplegia (INO)",
+"count": 4,
+"aliases": [
+"ino",
+"mlf lesion"
+],
+"sampleTopics": [
+"Internuclear ophthalmoplegia (INO)",
+"Internuclear ophthalmoplegia (INO)",
+"Internuclear ophthalmoplegia (INO)"
+]
+},
+{
+"concept": "Parinaud dorsal midbrain syndrome",
+"count": 4,
+"aliases": [
+"parinaud syndrome",
+"dorsal midbrain syndrome"
+],
+"sampleTopics": [
+"Parinaud dorsal midbrain syndrome",
+"Parinaud dorsal midbrain syndrome",
+"Parinaud dorsal midbrain syndrome"
+]
+},
+{
+"concept": "Foster Kennedy syndrome",
+"count": 4,
+"aliases": [
+"foster kennedy",
+"pseudo-foster kennedy"
+],
+"sampleTopics": [
+"Foster Kennedy syndrome",
+"Foster Kennedy syndrome",
+"Foster Kennedy syndrome"
+]
+},
+{
+"concept": "Peters anomaly",
+"count": 4,
+"aliases": [
+"peters anomaly",
+"anterior seg dysgenesis"
+],
+"sampleTopics": [
+"Peters anomaly",
+"Peters anomaly",
+"Peters anomaly"
+]
+},
+{
+"concept": "Uveal (choroidal) melanoma",
+"count": 4,
+"aliases": [
+"choroidal melanoma",
+"uveal melanoma"
+],
+"sampleTopics": [
+"Uveal (choroidal) melanoma",
+"Uveal (choroidal) melanoma",
+"Uveal (choroidal) melanoma"
+]
+},
+{
+"concept": "Carotid-cavernous fistula (CCF)",
+"count": 4,
+"aliases": [
+"carotid cavernous fistula",
+"ccf"
+],
+"sampleTopics": [
+"Carotid-cavernous fistula (CCF)",
+"Carotid-cavernous fistula (CCF)",
+"Carotid-cavernous fistula (CCF)"
+]
+},
+{
+"concept": "Rhabdomyosarcoma of the orbit",
+"count": 4,
+"aliases": [
+"orbital rhabdomyosarcoma",
+"pediatric orbital tumor"
+],
+"sampleTopics": [
+"Rhabdomyosarcoma of the orbit",
+"Rhabdomyosarcoma of the orbit",
+"Rhabdomyosarcoma of the orbit"
+]
+},
+{
+"concept": "Idiopathic orbital inflammation",
+"count": 4,
+"aliases": [
+"orbital pseudotumor",
+"ioi"
+],
+"sampleTopics": [
+"Idiopathic orbital inflammation",
+"Idiopathic orbital inflammation",
+"Idiopathic orbital inflammation"
+]
+},
+{
+"concept": "Blunt ocular trauma and hyphema",
+"count": 4,
+"aliases": [
+"traumatic hyphema",
+"blunt eye trauma"
+],
+"sampleTopics": [
+"Blunt ocular trauma and hyphema",
+"Blunt ocular trauma and hyphema",
+"Blunt ocular trauma and hyphema"
+]
+},
+{
+"concept": "Intraocular foreign body and siderosis",
+"count": 4,
+"aliases": [
+"iofb",
+"siderosis bulbi"
+],
+"sampleTopics": [
+"Intraocular foreign body and siderosis",
+"Intraocular foreign body and siderosis",
+"Intraocular foreign body and siderosis"
+]
+},
+{
+"concept": "Astigmatism and Sturm conoid",
+"count": 4,
+"aliases": [
+"astigmatism",
+"sturm conoid"
+],
+"sampleTopics": [
+"Astigmatism and Sturm conoid",
+"Astigmatism and Sturm conoid",
+"Astigmatism and Sturm conoid"
+]
+},
+{
+"concept": "WHO blindness classification and NPCBVI",
+"count": 4,
+"aliases": [
+"who blindness",
+"npcbvi blindness"
+],
+"sampleTopics": [
+"WHO blindness classification and NPCBVI",
+"WHO blindness classification and NPCBVI",
+"WHO blindness classification and NPCBVI"
+]
+},
+{
+"concept": "Pellucid marginal degeneration (PMD)",
+"count": 4,
+"aliases": [
+"pellucid degeneration",
+"pmd",
+"crab claw cornea"
+],
+"sampleTopics": [
+"Pellucid marginal degeneration (PMD)",
+"Pellucid marginal degeneration (PMD)",
+"Pellucid marginal degeneration (PMD)"
+]
+},
+{
+"concept": "Terrien marginal degeneration",
+"count": 4,
+"aliases": [
+"terrien degeneration",
+"marginal furrow",
+"superior thinning"
+],
+"sampleTopics": [
+"Terrien marginal degeneration",
+"Terrien marginal degeneration",
+"Terrien marginal degeneration"
+]
+},
+{
+"concept": "Granular corneal dystrophy (TGFBI)",
+"count": 4,
+"aliases": [
+"granular dystrophy",
+"groenouw type 1",
+"hyaline cornea"
+],
+"sampleTopics": [
+"Granular corneal dystrophy (TGFBI)",
+"Granular corneal dystrophy (TGFBI)",
+"Granular corneal dystrophy (TGFBI)"
+]
+},
+{
+"concept": "Lattice corneal dystrophy (amyloid)",
+"count": 4,
+"aliases": [
+"lattice dystrophy",
+"corneal amyloid",
+"congo red cornea"
+],
+"sampleTopics": [
+"Lattice corneal dystrophy (amyloid)",
+"Lattice corneal dystrophy (amyloid)",
+"Lattice corneal dystrophy (amyloid)"
+]
+},
+{
+"concept": "Macular corneal dystrophy (AR)",
+"count": 4,
+"aliases": [
+"macular dystrophy",
+"groenouw type 2",
+"chst6 cornea"
+],
+"sampleTopics": [
+"Macular corneal dystrophy (AR)",
+"Macular corneal dystrophy (AR)",
+"Macular corneal dystrophy (AR)"
+]
+},
+{
+"concept": "Cogan microcystic corneal dystrophy",
+"count": 4,
+"aliases": [
+"ebmd",
+"map dot fingerprint",
+"recurrent erosion"
+],
+"sampleTopics": [
+"Cogan microcystic corneal dystrophy",
+"Cogan microcystic corneal dystrophy",
+"Cogan microcystic corneal dystrophy"
+]
+},
+{
+"concept": "Corneal graft rejection (Khodadoust)",
+"count": 4,
+"aliases": [
+"graft rejection",
+"khodadoust line",
+"keratoplasty rejection"
+],
+"sampleTopics": [
+"Corneal graft rejection (Khodadoust)",
+"Corneal graft rejection (Khodadoust)",
+"Corneal graft rejection (Khodadoust)"
+]
+},
+{
+"concept": "Posterior capsular opacification (PCO)",
+"count": 4,
+"aliases": [
+"after cataract",
+"pco",
+"elschnig pearls"
+],
+"sampleTopics": [
+"Posterior capsular opacification (PCO)",
+"Posterior capsular opacification (PCO)",
+"Posterior capsular opacification (PCO)"
+]
+},
+{
+"concept": "Posterior polar cataract",
+"count": 4,
+"aliases": [
+"polar cataract",
+"onion ring cataract",
+"hydrodelineation"
+],
+"sampleTopics": [
+"Posterior polar cataract",
+"Posterior polar cataract",
+"Posterior polar cataract"
+]
+},
+{
+"concept": "Traumatic rosette cataract",
+"count": 4,
+"aliases": [
+"rosette cataract",
+"vossius ring",
+"blunt trauma lens"
+],
+"sampleTopics": [
+"Traumatic rosette cataract",
+"Traumatic rosette cataract",
+"Traumatic rosette cataract"
+]
+},
+{
+"concept": "Diabetic snowflake cataract",
+"count": 4,
+"aliases": [
+"snowflake cataract",
+"sorbitol cataract",
+"true diabetic cataract"
+],
+"sampleTopics": [
+"Diabetic snowflake cataract",
+"Diabetic snowflake cataract",
+"Diabetic snowflake cataract"
+]
+},
+{
+"concept": "Intraocular lens (IOL) power biometry",
+"count": 4,
+"aliases": [
+"iol biometry",
+"srk formula",
+"optical biometry"
+],
+"sampleTopics": [
+"Intraocular lens (IOL) power biometry",
+"Intraocular lens (IOL) power biometry",
+"Intraocular lens (IOL) power biometry"
+]
+},
+{
+"concept": "Toxic anterior segment syndrome (TASS)",
+"count": 4,
+"aliases": [
+"tass",
+"sterile postop uveitis",
+"toxic anterior segment"
+],
+"sampleTopics": [
+"Toxic anterior segment syndrome (TASS)",
+"Toxic anterior segment syndrome (TASS)",
+"Toxic anterior segment syndrome (TASS)"
+]
+},
+{
+"concept": "Prostaglandin analogs in glaucoma",
+"count": 4,
+"aliases": [
+"latanoprost",
+"prostaglandin drops",
+"uveoscleral outflow"
+],
+"sampleTopics": [
+"Prostaglandin analogs in glaucoma",
+"Prostaglandin analogs in glaucoma",
+"Prostaglandin analogs in glaucoma"
+]
+},
+{
+"concept": "Glaucoma carbonic anhydrase & alpha",
+"count": 4,
+"aliases": [
+"brimonidine",
+"dorzolamide",
+"acetazolamide glaucoma"
+],
+"sampleTopics": [
+"Glaucoma carbonic anhydrase & alpha",
+"Glaucoma carbonic anhydrase & alpha",
+"Glaucoma carbonic anhydrase & alpha"
+]
+},
+{
+"concept": "Plateau iris configuration and syndrome",
+"count": 4,
+"aliases": [
+"plateau iris",
+"double hump sign",
+"iridoplasty"
+],
+"sampleTopics": [
+"Plateau iris configuration and syndrome",
+"Plateau iris configuration and syndrome",
+"Plateau iris configuration and syndrome"
+]
+},
+{
+"concept": "Aqueous humor dynamics and drainage",
+"count": 4,
+"aliases": [
+"aqueous humor",
+"trabecular outflow",
+"goldmann equation"
+],
+"sampleTopics": [
+"Aqueous humor dynamics and drainage",
+"Aqueous humor dynamics and drainage",
+"Aqueous humor dynamics and drainage"
+]
+},
+{
+"concept": "Duane retraction syndrome",
+"count": 4,
+"aliases": [
+"duane syndrome",
+"globe retraction",
+"cn6 dysinnervation"
+],
+"sampleTopics": [
+"Duane retraction syndrome",
+"Duane retraction syndrome",
+"Duane retraction syndrome"
+]
+},
+{
+"concept": "Brown syndrome (superior oblique)",
+"count": 4,
+"aliases": [
+"brown syndrome",
+"trochlear restriction",
+"superior oblique sheath"
+],
+"sampleTopics": [
+"Brown syndrome (superior oblique)",
+"Brown syndrome (superior oblique)",
+"Brown syndrome (superior oblique)"
+]
+},
+{
+"concept": "Accommodative esotropia",
+"count": 4,
+"aliases": [
+"accommodative squint",
+"hyperopic esotropia",
+"high ac a ratio"
+],
+"sampleTopics": [
+"Accommodative esotropia",
+"Accommodative esotropia",
+"Accommodative esotropia"
+]
+},
+{
+"concept": "Congenital nasolacrimal duct obstruction",
+"count": 4,
+"aliases": [
+"cnldo",
+"valve of hasner",
+"crigler massage"
+],
+"sampleTopics": [
+"Congenital nasolacrimal duct obstruction",
+"Congenital nasolacrimal duct obstruction",
+"Congenital nasolacrimal duct obstruction"
+]
+},
+{
+"concept": "Giant papillary conjunctivitis (GPC)",
+"count": 4,
+"aliases": [
+"gpc",
+"contact lens papillae",
+"giant papillae"
+],
+"sampleTopics": [
+"Giant papillary conjunctivitis (GPC)",
+"Giant papillary conjunctivitis (GPC)",
+"Giant papillary conjunctivitis (GPC)"
+]
+},
+{
+"concept": "Superior limbic keratoconjunctivitis",
+"count": 4,
+"aliases": [
+"theodore slk",
+"superior limbic",
+"slk"
+],
+"sampleTopics": [
+"Superior limbic keratoconjunctivitis",
+"Superior limbic keratoconjunctivitis",
+"Superior limbic keratoconjunctivitis"
+]
+},
+{
+"concept": "Ocular surface squamous neoplasia",
+"count": 4,
+"aliases": [
+"ossn",
+"conjunctival cin",
+"squamous cornea"
+],
+"sampleTopics": [
+"Ocular surface squamous neoplasia",
+"Ocular surface squamous neoplasia",
+"Ocular surface squamous neoplasia"
+]
+},
+{
+"concept": "Vitamin A deficiency xerophthalmia",
+"count": 4,
+"aliases": [
+"xerophthalmia",
+"bitot spots",
+"keratomalacia"
+],
+"sampleTopics": [
+"Vitamin A deficiency xerophthalmia",
+"Vitamin A deficiency xerophthalmia",
+"Vitamin A deficiency xerophthalmia"
+]
+},
+{
+"concept": "Polypoidal choroidal vasculopathy",
+"count": 4,
+"aliases": [
+"pcv",
+"polypoidal choroid",
+"icga polyps"
+],
+"sampleTopics": [
+"Polypoidal choroidal vasculopathy",
+"Polypoidal choroidal vasculopathy",
+"Polypoidal choroidal vasculopathy"
+]
+},
+{
+"concept": "Pathologic myopia and Fuchs spot",
+"count": 4,
+"aliases": [
+"pathologic myopia",
+"fuchs spot",
+"lacquer cracks"
+],
+"sampleTopics": [
+"Pathologic myopia and Fuchs spot",
+"Pathologic myopia and Fuchs spot",
+"Pathologic myopia and Fuchs spot"
+]
+},
+{
+"concept": "Angioid streaks of Bruch membrane",
+"count": 4,
+"aliases": [
+"angioid streaks",
+"pepsi fundus",
+"pxe retina"
+],
+"sampleTopics": [
+"Angioid streaks of Bruch membrane",
+"Angioid streaks of Bruch membrane",
+"Angioid streaks of Bruch membrane"
+]
+},
+{
+"concept": "Retinal arterial macroaneurysm",
+"count": 4,
+"aliases": [
+"ram retina",
+"arterial macroaneurysm",
+"hourglass hemorrhage"
+],
+"sampleTopics": [
+"Retinal arterial macroaneurysm",
+"Retinal arterial macroaneurysm",
+"Retinal arterial macroaneurysm"
+]
+},
+{
+"concept": "Sickle cell retinopathy (sea-fan)",
+"count": 4,
+"aliases": [
+"sickle retinopathy",
+"sea fan neovasc",
+"goldberg stages"
+],
+"sampleTopics": [
+"Sickle cell retinopathy (sea-fan)",
+"Sickle cell retinopathy (sea-fan)",
+"Sickle cell retinopathy (sea-fan)"
+]
+},
+{
+"concept": "Persistent fetal vasculature (PFV)",
+"count": 4,
+"aliases": [
+"phpv",
+"persistent fetal",
+"mittendorf dot"
+],
+"sampleTopics": [
+"Persistent fetal vasculature (PFV)",
+"Persistent fetal vasculature (PFV)",
+"Persistent fetal vasculature (PFV)"
+]
+},
+{
+"concept": "Toxocara canis ocular larva migrans",
+"count": 4,
+"aliases": [
+"ocular toxocariasis",
+"toxocara granuloma",
+"larva migrans eye"
+],
+"sampleTopics": [
+"Toxocara canis ocular larva migrans",
+"Toxocara canis ocular larva migrans",
+"Toxocara canis ocular larva migrans"
+]
+},
+{
+"concept": "Presumed ocular histoplasmosis (POHS)",
+"count": 4,
+"aliases": [
+"pohs",
+"histo spots",
+"ocular histoplasmosis"
+],
+"sampleTopics": [
+"Presumed ocular histoplasmosis (POHS)",
+"Presumed ocular histoplasmosis (POHS)",
+"Presumed ocular histoplasmosis (POHS)"
+]
+},
+{
+"concept": "Birdshot chorioretinopathy (HLA-A29)",
+"count": 4,
+"aliases": [
+"birdshot uveitis",
+"hla-a29 uveitis",
+"birdshot retina"
+],
+"sampleTopics": [
+"Birdshot chorioretinopathy (HLA-A29)",
+"Birdshot chorioretinopathy (HLA-A29)",
+"Birdshot chorioretinopathy (HLA-A29)"
+]
+},
+{
+"concept": "Multiple evanescent white dot syndrome",
+"count": 4,
+"aliases": [
+"mewds",
+"foveal granularity",
+"white dot syndrome"
+],
+"sampleTopics": [
+"Multiple evanescent white dot syndrome",
+"Multiple evanescent white dot syndrome",
+"Multiple evanescent white dot syndrome"
+]
+},
+{
+"concept": "Serpiginous choroiditis",
+"count": 4,
+"aliases": [
+"serpiginous uveitis",
+"helicoid choroidopathy",
+"serpiginoid tb"
+],
+"sampleTopics": [
+"Serpiginous choroiditis",
+"Serpiginous choroiditis",
+"Serpiginous choroiditis"
+]
+},
+{
+"concept": "Retinal capillary hemangioblastoma",
+"count": 4,
+"aliases": [
+"von hippel lindau",
+"retinal hemangioma",
+"vhl retina"
+],
+"sampleTopics": [
+"Retinal capillary hemangioblastoma",
+"Retinal capillary hemangioblastoma",
+"Retinal capillary hemangioblastoma"
+]
+},
+{
+"concept": "Morning glory optic disc anomaly",
+"count": 4,
+"aliases": [
+"morning glory disc",
+"mgda",
+"funnel optic disc"
+],
+"sampleTopics": [
+"Morning glory optic disc anomaly",
+"Morning glory optic disc anomaly",
+"Morning glory optic disc anomaly"
+]
+},
+{
+"concept": "Optic disc pit and serous maculopathy",
+"count": 4,
+"aliases": [
+"optic disc pit",
+"optic pit macula",
+"pit maculopathy"
+],
+"sampleTopics": [
+"Optic disc pit and serous maculopathy",
+"Optic disc pit and serous maculopathy",
+"Optic disc pit and serous maculopathy"
+]
+},
+{
+"concept": "Optic nerve glioma (NF1)",
+"count": 4,
+"aliases": [
+"optic glioma",
+"pilocytic optic",
+"nf1 optic tumor"
+],
+"sampleTopics": [
+"Optic nerve glioma (NF1)",
+"Optic nerve glioma (NF1)",
+"Optic nerve glioma (NF1)"
+]
+},
+{
+"concept": "Optic nerve sheath meningioma",
+"count": 4,
+"aliases": [
+"onsm",
+"tram track optic",
+"hoyt spencer triad"
+],
+"sampleTopics": [
+"Optic nerve sheath meningioma",
+"Optic nerve sheath meningioma",
+"Optic nerve sheath meningioma"
+]
+},
+{
+"concept": "Chiasmal bitemporal hemianopia",
+"count": 4,
+"aliases": [
+"bitemporal hemianopia",
+"chiasmal lesion",
+"pituitary field loss"
+],
+"sampleTopics": [
+"Chiasmal bitemporal hemianopia",
+"Chiasmal bitemporal hemianopia",
+"Chiasmal bitemporal hemianopia"
+]
+},
+{
+"concept": "Homonymous hemianopia and Meyer loop",
+"count": 4,
+"aliases": [
+"homonymous hemianopia",
+"meyer loop",
+"macular sparing"
+],
+"sampleTopics": [
+"Homonymous hemianopia and Meyer loop",
+"Homonymous hemianopia and Meyer loop",
+"Homonymous hemianopia and Meyer loop"
+]
+},
+{
+"concept": "Cavernous sinus syndrome",
+"count": 4,
+"aliases": [
+"cavernous sinus",
+"cn6 cavernous",
+"sinus thrombosis"
+],
+"sampleTopics": [
+"Cavernous sinus syndrome",
+"Cavernous sinus syndrome",
+"Cavernous sinus syndrome"
+]
+},
+{
+"concept": "Preseptal versus orbital cellulitis",
+"count": 4,
+"aliases": [
+"preseptal cellulitis",
+"chandler stages",
+"periorbital vs orbital"
+],
+"sampleTopics": [
+"Preseptal versus orbital cellulitis",
+"Preseptal versus orbital cellulitis",
+"Preseptal versus orbital cellulitis"
+]
+},
+{
+"concept": "Orbital dermoid cyst",
+"count": 4,
+"aliases": [
+"dermoid cyst orbit",
+"superotemporal cyst",
+"choristoma orbit"
+],
+"sampleTopics": [
+"Orbital dermoid cyst",
+"Orbital dermoid cyst",
+"Orbital dermoid cyst"
+]
+},
+{
+"concept": "Basal cell carcinoma of the eyelid",
+"count": 4,
+"aliases": [
+"eyelid bcc",
+"rodent ulcer lid",
+"mohs eyelid"
+],
+"sampleTopics": [
+"Basal cell carcinoma of the eyelid",
+"Basal cell carcinoma of the eyelid",
+"Basal cell carcinoma of the eyelid"
+]
+},
+{
+"concept": "Sebaceous gland carcinoma of eyelid",
+"count": 4,
+"aliases": [
+"sebaceous carcinoma",
+"masquerade lid tumor",
+"oil red o eyelid"
+],
+"sampleTopics": [
+"Sebaceous gland carcinoma of eyelid",
+"Sebaceous gland carcinoma of eyelid",
+"Sebaceous gland carcinoma of eyelid"
+]
+},
+{
+"concept": "Pinhole test and stenopeic slit",
+"count": 4,
+"aliases": [
+"pinhole test",
+"stenopeic slit",
+"pinhole acuity"
+],
+"sampleTopics": [
+"Pinhole test and stenopeic slit",
+"Pinhole test and stenopeic slit",
+"Pinhole test and stenopeic slit"
+]
+},
+{
+"concept": "Retinoscopy and neutralization",
+"count": 4,
+"aliases": [
+"retinoscopy",
+"scissor reflex",
+"streak retinoscope"
+],
+"sampleTopics": [
+"Retinoscopy and neutralization",
+"Retinoscopy and neutralization",
+"Retinoscopy and neutralization"
+]
+},
+{
+"concept": "Keratoglobus",
+"count": 4,
+"aliases": [
+"keratoglobus",
+"globular cornea",
+"brittle cornea"
+],
+"sampleTopics": [
+"Keratoglobus",
+"Keratoglobus",
+"Keratoglobus"
+]
+},
+{
+"concept": "Megalocornea versus buphthalmos",
+"count": 4,
+"aliases": [
+"megalocornea",
+"x-linked megalocornea",
+"corneal diameter"
+],
+"sampleTopics": [
+"Megalocornea versus buphthalmos",
+"Megalocornea versus buphthalmos",
+"Megalocornea versus buphthalmos"
+]
+},
+{
+"concept": "Schnyder corneal dystrophy (UBIAD1)",
+"count": 4,
+"aliases": [
+"schnyder dystrophy",
+"crystalline cornea",
+"ubiad1 cornea"
+],
+"sampleTopics": [
+"Schnyder corneal dystrophy (UBIAD1)",
+"Schnyder corneal dystrophy (UBIAD1)",
+"Schnyder corneal dystrophy (UBIAD1)"
+]
+},
+{
+"concept": "Reis-Bucklers corneal dystrophy",
+"count": 4,
+"aliases": [
+"reis bucklers",
+"bowman dystrophy",
+"geographic bowman"
+],
+"sampleTopics": [
+"Reis-Bucklers corneal dystrophy",
+"Reis-Bucklers corneal dystrophy",
+"Reis-Bucklers corneal dystrophy"
+]
+},
+{
+"concept": "Posterior polymorphous corneal dystrophy",
+"count": 4,
+"aliases": [
+"ppcd",
+"railroad track cornea",
+"endothelial vesicles"
+],
+"sampleTopics": [
+"Posterior polymorphous corneal dystrophy",
+"Posterior polymorphous corneal dystrophy",
+"Posterior polymorphous corneal dystrophy"
+]
+},
+{
+"concept": "Salzmann nodular corneal degeneration",
+"count": 4,
+"aliases": [
+"salzmann degeneration",
+"corneal nodules",
+"bluish white nodules"
+],
+"sampleTopics": [
+"Salzmann nodular corneal degeneration",
+"Salzmann nodular corneal degeneration",
+"Salzmann nodular corneal degeneration"
+]
+},
+{
+"concept": "Climatic droplet keratopathy",
+"count": 4,
+"aliases": [
+"spheroidal degeneration",
+"labrador keratopathy",
+"climatic droplet"
+],
+"sampleTopics": [
+"Climatic droplet keratopathy",
+"Climatic droplet keratopathy",
+"Climatic droplet keratopathy"
+]
+},
+{
+"concept": "Cornea verticillata (vortex keratopathy)",
+"count": 4,
+"aliases": [
+"cornea verticillata",
+"vortex keratopathy",
+"amiodarone cornea"
+],
+"sampleTopics": [
+"Cornea verticillata (vortex keratopathy)",
+"Cornea verticillata (vortex keratopathy)",
+"Cornea verticillata (vortex keratopathy)"
+]
+},
+{
+"concept": "Neurotrophic keratopathy (CN V palsy)",
+"count": 4,
+"aliases": [
+"neurotrophic keratitis",
+"cn5 corneal ulcer",
+"cenegermin"
+],
+"sampleTopics": [
+"Neurotrophic keratopathy (CN V palsy)",
+"Neurotrophic keratopathy (CN V palsy)",
+"Neurotrophic keratopathy (CN V palsy)"
+]
+},
+{
+"concept": "Exposure keratopathy (lagophthalmos)",
+"count": 4,
+"aliases": [
+"exposure keratitis",
+"lagophthalmos",
+"bell palsy cornea"
+],
+"sampleTopics": [
+"Exposure keratopathy (lagophthalmos)",
+"Exposure keratopathy (lagophthalmos)",
+"Exposure keratopathy (lagophthalmos)"
+]
+},
+{
+"concept": "Thygeson superficial punctate keratitis",
+"count": 4,
+"aliases": [
+"thygeson spk",
+"thygeson keratitis",
+"stellate epithelial"
+],
+"sampleTopics": [
+"Thygeson superficial punctate keratitis",
+"Thygeson superficial punctate keratitis",
+"Thygeson superficial punctate keratitis"
+]
+},
+{
+"concept": "Filamentary keratitis",
+"count": 4,
+"aliases": [
+"corneal filaments",
+"acetylcysteine eye",
+"mucus strands cornea"
+],
+"sampleTopics": [
+"Filamentary keratitis",
+"Filamentary keratitis",
+"Filamentary keratitis"
+]
+},
+{
+"concept": "Aniridia (PAX6 mutation)",
+"count": 4,
+"aliases": [
+"aniridia",
+"pax6 mutation",
+"wagr syndrome"
+],
+"sampleTopics": [
+"Aniridia (PAX6 mutation)",
+"Aniridia (PAX6 mutation)",
+"Aniridia (PAX6 mutation)"
+]
+},
+{
+"concept": "Axenfeld-Rieger syndrome",
+"count": 4,
+"aliases": [
+"axenfeld rieger",
+"posterior embryotoxon",
+"pitx2 glaucoma"
+],
+"sampleTopics": [
+"Axenfeld-Rieger syndrome",
+"Axenfeld-Rieger syndrome",
+"Axenfeld-Rieger syndrome"
+]
+},
+{
+"concept": "Iridocorneal endothelial (ICE) syndrome",
+"count": 4,
+"aliases": [
+"ice syndrome",
+"chandler syndrome",
+"cogan reese"
+],
+"sampleTopics": [
+"Iridocorneal endothelial (ICE) syndrome",
+"Iridocorneal endothelial (ICE) syndrome",
+"Iridocorneal endothelial (ICE) syndrome"
+]
+},
+{
+"concept": "Ocular albinism and oculocutaneous",
+"count": 4,
+"aliases": [
+"ocular albinism",
+"foveal hypoplasia",
+"chiasmal misrouting"
+],
+"sampleTopics": [
+"Ocular albinism and oculocutaneous",
+"Ocular albinism and oculocutaneous",
+"Ocular albinism and oculocutaneous"
+]
+},
+{
+"concept": "Uveal effusion syndrome (nanophthalmos)",
+"count": 4,
+"aliases": [
+"uveal effusion",
+"nanophthalmos",
+"scleral window"
+],
+"sampleTopics": [
+"Uveal effusion syndrome (nanophthalmos)",
+"Uveal effusion syndrome (nanophthalmos)",
+"Uveal effusion syndrome (nanophthalmos)"
+]
+},
+{
+"concept": "Sturge-Weber ocular manifestations",
+"count": 4,
+"aliases": [
+"sturge weber eye",
+"tomato ketchup fundus",
+"choroidal hemangioma"
+],
+"sampleTopics": [
+"Sturge-Weber ocular manifestations",
+"Sturge-Weber ocular manifestations",
+"Sturge-Weber ocular manifestations"
+]
+},
+{
+"concept": "Tuberous sclerosis ocular hamartoma",
+"count": 4,
+"aliases": [
+"retinal hamartoma",
+"mulberry retina",
+"tuberous sclerosis eye"
+],
+"sampleTopics": [
+"Tuberous sclerosis ocular hamartoma",
+"Tuberous sclerosis ocular hamartoma",
+"Tuberous sclerosis ocular hamartoma"
+]
+},
+{
+"concept": "Wyburn-Mason syndrome (racemose)",
+"count": 4,
+"aliases": [
+"wyburn mason",
+"racemose hemangioma",
+"bag of worms retina"
+],
+"sampleTopics": [
+"Wyburn-Mason syndrome (racemose)",
+"Wyburn-Mason syndrome (racemose)",
+"Wyburn-Mason syndrome (racemose)"
+]
+},
+{
+"concept": "Exudative vs tractional RD",
+"count": 4,
+"aliases": [
+"exudative rd",
+"tractional rd",
+"shifting fluid rd"
+],
+"sampleTopics": [
+"Exudative vs tractional RD",
+"Exudative vs tractional RD",
+"Exudative vs tractional RD"
+]
+},
+{
+"concept": "Familial exudative vitreoretinopathy",
+"count": 4,
+"aliases": [
+"fevr",
+"wnt retina",
+"temporal dragging"
+],
+"sampleTopics": [
+"Familial exudative vitreoretinopathy",
+"Familial exudative vitreoretinopathy",
+"Familial exudative vitreoretinopathy"
+]
+},
+{
+"concept": "X-linked juvenile retinoschisis (RS1)",
+"count": 4,
+"aliases": [
+"xlrs",
+"juvenile retinoschisis",
+"spoke wheel fovea"
+],
+"sampleTopics": [
+"X-linked juvenile retinoschisis (RS1)",
+"X-linked juvenile retinoschisis (RS1)",
+"X-linked juvenile retinoschisis (RS1)"
+]
+},
+{
+"concept": "Choroideremia (X-linked CHM gene)",
+"count": 4,
+"aliases": [
+"choroideremia",
+"chm gene",
+"rep1 retina"
+],
+"sampleTopics": [
+"Choroideremia (X-linked CHM gene)",
+"Choroideremia (X-linked CHM gene)",
+"Choroideremia (X-linked CHM gene)"
+]
+},
+{
+"concept": "Gyrate atrophy (ornithine excess)",
+"count": 4,
+"aliases": [
+"gyrate atrophy",
+"ornithine retina",
+"oat deficiency"
+],
+"sampleTopics": [
+"Gyrate atrophy (ornithine excess)",
+"Gyrate atrophy (ornithine excess)",
+"Gyrate atrophy (ornithine excess)"
+]
+},
+{
+"concept": "Ocular syphilis (placoid)",
+"count": 4,
+"aliases": [
+"ocular syphilis",
+"syphilitic uveitis",
+"asppc retina"
+],
+"sampleTopics": [
+"Ocular syphilis (placoid)",
+"Ocular syphilis (placoid)",
+"Ocular syphilis (placoid)"
+]
+},
+{
+"concept": "Bartonella neuroretinitis",
+"count": 4,
+"aliases": [
+"cat scratch eye",
+"bartonella retina",
+"macular star"
+],
+"sampleTopics": [
+"Bartonella neuroretinitis",
+"Bartonella neuroretinitis",
+"Bartonella neuroretinitis"
+]
+},
+{
+"concept": "Ocular cysticercosis (Taenia solium)",
+"count": 4,
+"aliases": [
+"ocular cysticercosis",
+"intravitreal cyst",
+"taenia solium eye"
+],
+"sampleTopics": [
+"Ocular cysticercosis (Taenia solium)",
+"Ocular cysticercosis (Taenia solium)",
+"Ocular cysticercosis (Taenia solium)"
+]
+},
+{
+"concept": "Ocular onchocerciasis (river blindness)",
+"count": 4,
+"aliases": [
+"river blindness",
+"onchocerciasis eye",
+"simulium blackfly"
+],
+"sampleTopics": [
+"Ocular onchocerciasis (river blindness)",
+"Ocular onchocerciasis (river blindness)",
+"Ocular onchocerciasis (river blindness)"
+]
+},
+{
+"concept": "Loa loa subconjunctival migration",
+"count": 4,
+"aliases": [
+"loa loa eye",
+"african eye worm",
+"calabar swelling"
+],
+"sampleTopics": [
+"Loa loa subconjunctival migration",
+"Loa loa subconjunctival migration",
+"Loa loa subconjunctival migration"
+]
+},
+{
+"concept": "Orbital mucormycosis (rhino-orbital)",
+"count": 4,
+"aliases": [
+"mucormycosis orbit",
+"rhino orbital mucor",
+"black eschar orbit"
+],
+"sampleTopics": [
+"Orbital mucormycosis (rhino-orbital)",
+"Orbital mucormycosis (rhino-orbital)",
+"Orbital mucormycosis (rhino-orbital)"
+]
+},
+{
+"concept": "Allergic fungal sinusitis proptosis",
+"count": 4,
+"aliases": [
+"allergic fungal sinus",
+"charcot leyden orbit",
+"afsr proptosis"
+],
+"sampleTopics": [
+"Allergic fungal sinusitis proptosis",
+"Allergic fungal sinusitis proptosis",
+"Allergic fungal sinusitis proptosis"
+]
+},
+{
+"concept": "Lacrimal gland pleomorphic adenoma",
+"count": 4,
+"aliases": [
+"pleomorphic adenoma",
+"benign mixed lacrimal",
+"lacrimal fossa mass"
+],
+"sampleTopics": [
+"Lacrimal gland pleomorphic adenoma",
+"Lacrimal gland pleomorphic adenoma",
+"Lacrimal gland pleomorphic adenoma"
+]
+},
+{
+"concept": "Adenoid cystic carcinoma lacrimal",
+"count": 4,
+"aliases": [
+"adenoid cystic orbit",
+"lacrimal carcinoma",
+"swiss cheese orbit"
+],
+"sampleTopics": [
+"Adenoid cystic carcinoma lacrimal",
+"Adenoid cystic carcinoma lacrimal",
+"Adenoid cystic carcinoma lacrimal"
+]
+},
+{
+"concept": "Cavernous hemangioma of the orbit",
+"count": 4,
+"aliases": [
+"orbital hemangioma",
+"intraconal mass",
+"cavernous malformation"
+],
+"sampleTopics": [
+"Cavernous hemangioma of the orbit",
+"Cavernous hemangioma of the orbit",
+"Cavernous hemangioma of the orbit"
+]
+},
+{
+"concept": "Orbital lymphangioma (venolymphatic)",
+"count": 4,
+"aliases": [
+"orbital lymphangioma",
+"chocolate cyst orbit",
+"venolymphatic orbit"
+],
+"sampleTopics": [
+"Orbital lymphangioma (venolymphatic)",
+"Orbital lymphangioma (venolymphatic)",
+"Orbital lymphangioma (venolymphatic)"
+]
+},
+{
+"concept": "Orbital varix (postural proptosis)",
+"count": 4,
+"aliases": [
+"orbital varix",
+"valsalva proptosis",
+"intermittent proptosis"
+],
+"sampleTopics": [
+"Orbital varix (postural proptosis)",
+"Orbital varix (postural proptosis)",
+"Orbital varix (postural proptosis)"
+]
+},
+{
+"concept": "Primary vitreoretinal lymphoma",
+"count": 4,
+"aliases": [
+"ocular lymphoma",
+"masquerade uveitis",
+"pvrl dlbcl"
+],
+"sampleTopics": [
+"Primary vitreoretinal lymphoma",
+"Primary vitreoretinal lymphoma",
+"Primary vitreoretinal lymphoma"
+]
+},
+{
+"concept": "Choroidal metastasis (breast and lung)",
+"count": 4,
+"aliases": [
+"choroidal metastasis",
+"ocular metastasis",
+"metastatic choroid"
+],
+"sampleTopics": [
+"Choroidal metastasis (breast and lung)",
+"Choroidal metastasis (breast and lung)",
+"Choroidal metastasis (breast and lung)"
+]
+},
+{
+"concept": "Congenital hypertrophy of RPE (CHRPE)",
+"count": 4,
+"aliases": [
+"chrpe",
+"bear tracks retina",
+"gardner syndrome eye"
+],
+"sampleTopics": [
+"Congenital hypertrophy of RPE (CHRPE)",
+"Congenital hypertrophy of RPE (CHRPE)",
+"Congenital hypertrophy of RPE (CHRPE)"
+]
+},
+{
+"concept": "Solar and laser pointer retinopathy",
+"count": 4,
+"aliases": [
+"solar retinopathy",
+"eclipse retinopathy",
+"laser maculopathy"
+],
+"sampleTopics": [
+"Solar and laser pointer retinopathy",
+"Solar and laser pointer retinopathy",
+"Solar and laser pointer retinopathy"
+]
+},
+{
+"concept": "Commotio retinae (Berlin edema)",
+"count": 4,
+"aliases": [
+"commotio retinae",
+"berlin edema",
+"blunt retinal whitening"
+],
+"sampleTopics": [
+"Commotio retinae (Berlin edema)",
+"Commotio retinae (Berlin edema)",
+"Commotio retinae (Berlin edema)"
+]
+},
+{
+"concept": "Choroidal rupture after blunt trauma",
+"count": 4,
+"aliases": [
+"choroidal rupture",
+"crescentic scar retina",
+"traumatic cnv"
+],
+"sampleTopics": [
+"Choroidal rupture after blunt trauma",
+"Choroidal rupture after blunt trauma",
+"Choroidal rupture after blunt trauma"
+]
+},
+{
+"concept": "Avulsion of the optic nerve",
+"count": 4,
+"aliases": [
+"optic nerve avulsion",
+"lamina cribrosa tear",
+"traumatic npl"
+],
+"sampleTopics": [
+"Avulsion of the optic nerve",
+"Avulsion of the optic nerve",
+"Avulsion of the optic nerve"
+]
+},
+{
+"concept": "Terson syndrome (SAH vitreous bleed)",
+"count": 4,
+"aliases": [
+"terson syndrome",
+"sah vitreous bleed",
+"intracranial eye bleed"
+],
+"sampleTopics": [
+"Terson syndrome (SAH vitreous bleed)",
+"Terson syndrome (SAH vitreous bleed)",
+"Terson syndrome (SAH vitreous bleed)"
+]
+},
+{
+"concept": "Optic nerve hypoplasia (de Morsier)",
+"count": 4,
+"aliases": [
+"optic hypoplasia",
+"double ring sign",
+"septo optic dysplasia"
+],
+"sampleTopics": [
+"Optic nerve hypoplasia (de Morsier)",
+"Optic nerve hypoplasia (de Morsier)",
+"Optic nerve hypoplasia (de Morsier)"
+]
+},
+{
+"concept": "Nutritional tobacco-alcohol optic",
+"count": 4,
+"aliases": [
+"nutritional optic",
+"tobacco alcohol optic",
+"b12 optic neuropathy"
+],
+"sampleTopics": [
+"Nutritional tobacco-alcohol optic",
+"Nutritional tobacco-alcohol optic",
+"Nutritional tobacco-alcohol optic"
+]
+},
+{
+"concept": "Methanol toxic optic neuropathy",
+"count": 4,
+"aliases": [
+"methanol blindness",
+"formic acid optic",
+"snowstorm vision"
+],
+"sampleTopics": [
+"Methanol toxic optic neuropathy",
+"Methanol toxic optic neuropathy",
+"Methanol toxic optic neuropathy"
+]
+},
+{
+"concept": "Congenital color vision deficiency",
+"count": 4,
+"aliases": [
+"color blindness",
+"ishihara plates",
+"deuteranopia"
+],
+"sampleTopics": [
+"Congenital color vision deficiency",
+"Congenital color vision deficiency",
+"Congenital color vision deficiency"
+]
+},
+{
+"concept": "Low vision aids and Kestenbaum rule",
+"count": 4,
+"aliases": [
+"kestenbaum rule",
+"low vision aids",
+"galilean telescope"
+],
+"sampleTopics": [
+"Low vision aids and Kestenbaum rule",
+"Low vision aids and Kestenbaum rule",
+"Low vision aids and Kestenbaum rule"
+]
+},
+{
+"concept": "Trochlear nerve (CN IV) palsy",
+"count": 4,
+"aliases": [
+"cn iv palsy",
+"superior oblique palsy",
+"fourth nerve palsy"
+],
+"sampleTopics": [
+"Trochlear nerve (CN IV) palsy",
+"Trochlear nerve (CN IV) palsy",
+"Trochlear nerve (CN IV) palsy"
+]
+},
+{
+"concept": "Infantile (congenital) esotropia",
+"count": 4,
+"aliases": [
+"infantile esotropia",
+"congenital esotropia",
+"ciancia syndrome"
+],
+"sampleTopics": [
+"Infantile (congenital) esotropia",
+"Infantile (congenital) esotropia",
+"Infantile (congenital) esotropia"
+]
+},
+{
+"concept": "Intermittent exotropia (X(T))",
+"count": 4,
+"aliases": [
+"intermittent exotropia",
+"exotropia",
+"divergence excess"
+],
+"sampleTopics": [
+"Intermittent exotropia (X(T))",
+"Intermittent exotropia (X(T))",
+"Intermittent exotropia (X(T))"
+]
+},
+{
+"concept": "Dissociated vertical deviation (DVD)",
+"count": 4,
+"aliases": [
+"dvd",
+"dissociated vertical",
+"bielschowsky phenomenon"
+],
+"sampleTopics": [
+"Dissociated vertical deviation (DVD)",
+"Dissociated vertical deviation (DVD)",
+"Dissociated vertical deviation (DVD)"
+]
+},
+{
+"concept": "A-pattern and V-pattern strabismus",
+"count": 4,
+"aliases": [
+"a-pattern strabismus",
+"v-pattern strabismus",
+"alphabet patterns"
+],
+"sampleTopics": [
+"A-pattern and V-pattern strabismus",
+"A-pattern and V-pattern strabismus",
+"A-pattern and V-pattern strabismus"
+]
+},
+{
+"concept": "Cover-uncover and prism cover tests",
+"count": 4,
+"aliases": [
+"cover uncover test",
+"hirschberg test",
+"krimsky test"
+],
+"sampleTopics": [
+"Cover-uncover and prism cover tests",
+"Cover-uncover and prism cover tests",
+"Cover-uncover and prism cover tests"
+]
+},
+{
+"concept": "Synoptophore and binocular vision",
+"count": 4,
+"aliases": [
+"synoptophore",
+"binocular single vision",
+"bagolini glasses"
+],
+"sampleTopics": [
+"Synoptophore and binocular vision",
+"Synoptophore and binocular vision",
+"Synoptophore and binocular vision"
+]
+},
+{
+"concept": "Amblyopia classification and therapy",
+"count": 4,
+"aliases": [
+"amblyopia therapy",
+"patching",
+"crowding phenomenon"
+],
+"sampleTopics": [
+"Amblyopia classification and therapy",
+"Amblyopia classification and therapy",
+"Amblyopia classification and therapy"
+]
+},
+{
+"concept": "Presbyopia and accommodation",
+"count": 4,
+"aliases": [
+"presbyopia",
+"helmholtz accommodation",
+"near add"
+],
+"sampleTopics": [
+"Presbyopia and accommodation",
+"Presbyopia and accommodation",
+"Presbyopia and accommodation"
+]
+},
+{
+"concept": "Anisometropia and aniseikonia",
+"count": 4,
+"aliases": [
+"anisometropia",
+"aniseikonia",
+"knapp rule"
+],
+"sampleTopics": [
+"Anisometropia and aniseikonia",
+"Anisometropia and aniseikonia",
+"Anisometropia and aniseikonia"
+]
+},
+{
+"concept": "Aphakia and pseudophakia optics",
+"count": 4,
+"aliases": [
+"aphakia",
+"pseudophakia",
+"ring scotoma"
+],
+"sampleTopics": [
+"Aphakia and pseudophakia optics",
+"Aphakia and pseudophakia optics",
+"Aphakia and pseudophakia optics"
+]
+},
+{
+"concept": "Contact lens types and complications",
+"count": 4,
+"aliases": [
+"contact lens",
+"rgp lens",
+"corneal hypoxia"
+],
+"sampleTopics": [
+"Contact lens types and complications",
+"Contact lens types and complications",
+"Contact lens types and complications"
+]
+},
+{
+"concept": "Direct vs indirect ophthalmoscopy",
+"count": 4,
+"aliases": [
+"direct ophthalmoscope",
+"indirect ophthalmoscope",
+"fundoscopy"
+],
+"sampleTopics": [
+"Direct vs indirect ophthalmoscopy",
+"Direct vs indirect ophthalmoscopy",
+"Direct vs indirect ophthalmoscopy"
+]
+},
+{
+"concept": "Gonioscopy and Shaffer angle grading",
+"count": 4,
+"aliases": [
+"gonioscopy",
+"shaffer grading",
+"indentation gonioscopy"
+],
+"sampleTopics": [
+"Gonioscopy and Shaffer angle grading",
+"Gonioscopy and Shaffer angle grading",
+"Gonioscopy and Shaffer angle grading"
+]
+},
+{
+"concept": "Tonometry methods and CCT errors",
+"count": 4,
+"aliases": [
+"goldmann tonometry",
+"imbert-fick",
+"central corneal thickness"
+],
+"sampleTopics": [
+"Tonometry methods and CCT errors",
+"Tonometry methods and CCT errors",
+"Tonometry methods and CCT errors"
+]
+},
+{
+"concept": "Automated perimetry (Humphrey VF)",
+"count": 4,
+"aliases": [
+"humphrey visual field",
+"automated perimetry",
+"glaucoma field"
+],
+"sampleTopics": [
+"Automated perimetry (Humphrey VF)",
+"Automated perimetry (Humphrey VF)",
+"Automated perimetry (Humphrey VF)"
+]
+},
+{
+"concept": "Fundus fluorescein angiography (FFA)",
+"count": 4,
+"aliases": [
+"fluorescein angiography",
+"ffa",
+"hyperfluorescence"
+],
+"sampleTopics": [
+"Fundus fluorescein angiography (FFA)",
+"Fundus fluorescein angiography (FFA)",
+"Fundus fluorescein angiography (FFA)"
+]
+},
+{
+"concept": "Optical coherence tomography (OCT)",
+"count": 4,
+"aliases": [
+"oct imaging",
+"sd-oct",
+"oct angiography"
+],
+"sampleTopics": [
+"Optical coherence tomography (OCT)",
+"Optical coherence tomography (OCT)",
+"Optical coherence tomography (OCT)"
+]
+},
+{
+"concept": "Electroretinography (ERG) and EOG",
+"count": 4,
+"aliases": [
+"electroretinogram",
+"erg",
+"electro-oculogram"
+],
+"sampleTopics": [
+"Electroretinography (ERG) and EOG",
+"Electroretinography (ERG) and EOG",
+"Electroretinography (ERG) and EOG"
+]
+},
+{
+"concept": "Visual evoked potential (VEP)",
+"count": 4,
+"aliases": [
+"visual evoked potential",
+"vep",
+"p100 latency"
+],
+"sampleTopics": [
+"Visual evoked potential (VEP)",
+"Visual evoked potential (VEP)",
+"Visual evoked potential (VEP)"
+]
+},
+{
+"concept": "Keratometry and corneal topography",
+"count": 4,
+"aliases": [
+"keratometry",
+"corneal topography",
+"pentacam scheimpflug"
+],
+"sampleTopics": [
+"Keratometry and corneal topography",
+"Keratometry and corneal topography",
+"Keratometry and corneal topography"
+]
+},
+{
+"concept": "Laser photocoagulation in ophthalmology",
+"count": 4,
+"aliases": [
+"ophthalmic lasers",
+"nd yag laser",
+"argon laser"
+],
+"sampleTopics": [
+"Laser photocoagulation in ophthalmology",
+"Laser photocoagulation in ophthalmology",
+"Laser photocoagulation in ophthalmology"
+]
+},
+{
+"concept": "Intravitreal anti-VEGF pharmacology",
+"count": 4,
+"aliases": [
+"anti-vegf",
+"ranibizumab",
+"aflibercept"
+],
+"sampleTopics": [
+"Intravitreal anti-VEGF pharmacology",
+"Intravitreal anti-VEGF pharmacology",
+"Intravitreal anti-VEGF pharmacology"
+]
+},
+{
+"concept": "Topical ocular drug pharmacokinetics",
+"count": 4,
+"aliases": [
+"ocular pharmacokinetics",
+"corneal barrier",
+"punctal occlusion"
+],
+"sampleTopics": [
+"Topical ocular drug pharmacokinetics",
+"Topical ocular drug pharmacokinetics",
+"Topical ocular drug pharmacokinetics"
+]
+},
+{
+"concept": "Ocular manifestations of systemic SLE",
+"count": 4,
+"aliases": [
+"ocular sle",
+"lupus retinopathy",
+"cotton-wool spots"
+],
+"sampleTopics": [
+"Ocular manifestations of systemic SLE",
+"Ocular manifestations of systemic SLE",
+"Ocular manifestations of systemic SLE"
+]
+},
+{
+"concept": "Thyroid eye disease (Graves orbitopathy)",
+"count": 4,
+"aliases": [
+"thyroid eye disease",
+"graves orbitopathy",
+"ted"
+],
+"sampleTopics": [
+"Thyroid eye disease (Graves orbitopathy)",
+"Thyroid eye disease (Graves orbitopathy)",
+"Thyroid eye disease (Graves orbitopathy)"
+]
+},
+{
+"concept": "Stevens-Johnson syndrome ocular sequelae",
+"count": 4,
+"aliases": [
+"stevens-johnson ocular",
+"sjs ten eye",
+"symblepharon"
+],
+"sampleTopics": [
+"Stevens-Johnson syndrome ocular sequelae",
+"Stevens-Johnson syndrome ocular sequelae",
+"Stevens-Johnson syndrome ocular sequelae"
+]
+},
+{
+"concept": "Vernal keratoconjunctivitis (VKC)",
+"count": 4,
+"aliases": [
+"vernal conjunctivitis",
+"vkc",
+"trantas dots"
+],
+"sampleTopics": [
+"Vernal keratoconjunctivitis (VKC)",
+"Vernal keratoconjunctivitis (VKC)",
+"Vernal keratoconjunctivitis (VKC)"
+]
+},
+{
+"concept": "Atopic keratoconjunctivitis (AKC)",
+"count": 4,
+"aliases": [
+"atopic conjunctivitis",
+"akc",
+"dennie-morgan fold"
+],
+"sampleTopics": [
+"Atopic keratoconjunctivitis (AKC)",
+"Atopic keratoconjunctivitis (AKC)",
+"Atopic keratoconjunctivitis (AKC)"
+]
+},
+{
+"concept": "Infectious vs allergic conjunctivitis",
+"count": 4,
+"aliases": [
+"conjunctivitis",
+"follicular vs papillary",
+"red eye"
+],
+"sampleTopics": [
+"Infectious vs allergic conjunctivitis",
+"Infectious vs allergic conjunctivitis",
+"Infectious vs allergic conjunctivitis"
+]
+},
+{
+"concept": "Adult inclusion conjunctivitis",
+"count": 4,
+"aliases": [
+"inclusion conjunctivitis",
+"chlamydia conjunctivitis",
+"serovars d-k"
+],
+"sampleTopics": [
+"Adult inclusion conjunctivitis",
+"Adult inclusion conjunctivitis",
+"Adult inclusion conjunctivitis"
+]
+},
+{
+"concept": "Limbal stem cell deficiency (LSCD)",
+"count": 4,
+"aliases": [
+"limbal stem cell loss",
+"lscd",
+"palisades of vogt"
+],
+"sampleTopics": [
+"Limbal stem cell deficiency (LSCD)",
+"Limbal stem cell deficiency (LSCD)",
+"Limbal stem cell deficiency (LSCD)"
+]
+},
+{
+"concept": "Corneal arcus and lipid keratopathy",
+"count": 4,
+"aliases": [
+"corneal arcus",
+"arcus senilis",
+"lipid keratopathy"
+],
+"sampleTopics": [
+"Corneal arcus and lipid keratopathy",
+"Corneal arcus and lipid keratopathy",
+"Corneal arcus and lipid keratopathy"
+]
+},
+{
+"concept": "Keratoplasty (PKP, DALK, DSAEK, DMEK)",
+"count": 4,
+"aliases": [
+"keratoplasty",
+"dalk",
+"dmek dsaek"
+],
+"sampleTopics": [
+"Keratoplasty (PKP, DALK, DSAEK, DMEK)",
+"Keratoplasty (PKP, DALK, DSAEK, DMEK)",
+"Keratoplasty (PKP, DALK, DSAEK, DMEK)"
+]
+},
+{
+"concept": "Corneal collagen cross-linking (CXL)",
+"count": 4,
+"aliases": [
+"collagen cross-linking",
+"cxl",
+"dresden protocol"
+],
+"sampleTopics": [
+"Corneal collagen cross-linking (CXL)",
+"Corneal collagen cross-linking (CXL)",
+"Corneal collagen cross-linking (CXL)"
+]
+},
+{
+"concept": "Uveitis-glaucoma-hyphema (UGH) syndrome",
+"count": 4,
+"aliases": [
+"ugh syndrome",
+"ellingson syndrome",
+"iol chafing"
+],
+"sampleTopics": [
+"Uveitis-glaucoma-hyphema (UGH) syndrome",
+"Uveitis-glaucoma-hyphema (UGH) syndrome",
+"Uveitis-glaucoma-hyphema (UGH) syndrome"
+]
+},
+{
+"concept": "Glaucoma drainage devices (GDD)",
+"count": 4,
+"aliases": [
+"glaucoma drainage device",
+"ahmed valve",
+"baerveldt tube"
+],
+"sampleTopics": [
+"Glaucoma drainage devices (GDD)",
+"Glaucoma drainage devices (GDD)",
+"Glaucoma drainage devices (GDD)"
+]
+},
+{
+"concept": "Epiblepharon vs congenital entropion",
+"count": 4,
+"aliases": [
+"epiblepharon",
+"congenital entropion",
+"hotz procedure"
+],
+"sampleTopics": [
+"Epiblepharon vs congenital entropion",
+"Epiblepharon vs congenital entropion",
+"Epiblepharon vs congenital entropion"
+]
+},
+{
+"concept": "Trichiasis and distichiasis",
+"count": 4,
+"aliases": [
+"trichiasis",
+"distichiasis",
+"lymphedema-distichiasis"
+],
+"sampleTopics": [
+"Trichiasis and distichiasis",
+"Trichiasis and distichiasis",
+"Trichiasis and distichiasis"
+]
+},
+{
+"concept": "Floppy eyelid syndrome (FES)",
+"count": 4,
+"aliases": [
+"floppy eyelid syndrome",
+"fes",
+"obstructive sleep apnea"
+],
+"sampleTopics": [
+"Floppy eyelid syndrome (FES)",
+"Floppy eyelid syndrome (FES)",
+"Floppy eyelid syndrome (FES)"
+]
+},
+{
+"concept": "Essential blepharospasm and hemifacial",
+"count": 4,
+"aliases": [
+"blepharospasm",
+"hemifacial spasm",
+"meige syndrome"
+],
+"sampleTopics": [
+"Essential blepharospasm and hemifacial",
+"Essential blepharospasm and hemifacial",
+"Essential blepharospasm and hemifacial"
+]
+},
+{
+"concept": "Capillary hemangioma of the eyelid",
+"count": 4,
+"aliases": [
+"capillary hemangioma",
+"infantile hemangioma",
+"propranolol"
+],
+"sampleTopics": [
+"Capillary hemangioma of the eyelid",
+"Capillary hemangioma of the eyelid",
+"Capillary hemangioma of the eyelid"
+]
+},
+{
+"concept": "Squamous cell carcinoma of the eyelid",
+"count": 4,
+"aliases": [
+"eyelid scc",
+"squamous cell carcinoma",
+"mohs surgery"
+],
+"sampleTopics": [
+"Squamous cell carcinoma of the eyelid",
+"Squamous cell carcinoma of the eyelid",
+"Squamous cell carcinoma of the eyelid"
+]
+},
+{
+"concept": "Conjunctival melanoma and PAM",
+"count": 4,
+"aliases": [
+"conjunctival melanoma",
+"pam with atypia",
+"conjunctival pam"
+],
+"sampleTopics": [
+"Conjunctival melanoma and PAM",
+"Conjunctival melanoma and PAM",
+"Conjunctival melanoma and PAM"
+]
+},
+{
+"concept": "Epiphora and Jones dye tests",
+"count": 4,
+"aliases": [
+"epiphora",
+"jones dye test",
+"dacryocystorhinostomy"
+],
+"sampleTopics": [
+"Epiphora and Jones dye tests",
+"Epiphora and Jones dye tests",
+"Epiphora and Jones dye tests"
+]
+},
+{
+"concept": "Marcus Gunn jaw-winking ptosis",
+"count": 4,
+"aliases": [
+"marcus gunn jaw winking",
+"jaw-winking ptosis",
+"synkinetic ptosis"
+],
+"sampleTopics": [
+"Marcus Gunn jaw-winking ptosis",
+"Marcus Gunn jaw-winking ptosis",
+"Marcus Gunn jaw-winking ptosis"
+]
+},
+{
+"concept": "Blepharophimosis syndrome (BPES)",
+"count": 4,
+"aliases": [
+"bpes",
+"blepharophimosis",
+"foxl2 mutation"
+],
+"sampleTopics": [
+"Blepharophimosis syndrome (BPES)",
+"Blepharophimosis syndrome (BPES)",
+"Blepharophimosis syndrome (BPES)"
+]
+},
+{
+"concept": "Alport syndrome ocular manifestations",
+"count": 4,
+"aliases": [
+"alport syndrome eye",
+"anterior lenticonus",
+"col4a5"
+],
+"sampleTopics": [
+"Alport syndrome ocular manifestations",
+"Alport syndrome ocular manifestations",
+"Alport syndrome ocular manifestations"
+]
+},
+{
+"concept": "Myotonic dystrophy ocular signs",
+"count": 4,
+"aliases": [
+"myotonic dystrophy eye",
+"christmas tree cataract",
+"dmpk"
+],
+"sampleTopics": [
+"Myotonic dystrophy ocular signs",
+"Myotonic dystrophy ocular signs",
+"Myotonic dystrophy ocular signs"
+]
+},
+{
+"concept": "JIA-associated pediatric uveitis",
+"count": 4,
+"aliases": [
+"jia uveitis",
+"pediatric uveitis",
+"white-eye uveitis"
+],
+"sampleTopics": [
+"JIA-associated pediatric uveitis",
+"JIA-associated pediatric uveitis",
+"JIA-associated pediatric uveitis"
+]
+}
+],
+"existing": [
+"OPH-acanthamoeba-keratitis | Acanthamoeba keratitis",
+"OPH-aacg | Acute angle-closure glaucoma (AACG)",
+"OPH-amd | Age-related macular degeneration (AMD)",
+"OPH-amblyopia | Amblyopia",
+"OPH-anterior-segment-anomalies | Anterior segment and iris anomalies",
+"OPH-anterior-uveitis | Anterior uveitis (iridocyclitis)",
+"OPH-aqueous-humour | Aqueous humour",
+"OPH-argyll-robertson-pupil | Argyll Robertson pupil",
+"OPH-binocular-vision | Binocular vision and stereopsis",
+"OPH-cataract-lens | Cataract and lens disorders",
+"OPH-cataract-surgery-complications | Cataract surgery complications",
+"OPH-crao | Central retinal artery occlusion (CRAO)",
+"OPH-cscr | Central serous chorioretinopathy (CSCR)",
+"OPH-chalazion | Chalazion",
+"OPH-chemical-eye-burns | Chemical eye burns",
+"OPH-clinical-optics-lenses | Clinical optics, prisms and lenses",
+"OPH-congenital-glaucoma | Congenital glaucoma (buphthalmos)",
+"OPH-ocular-tumours | Conjunctival and intraocular tumours",
+"OPH-contact-lenses | Contact lens optics and fitting",
+"OPH-corneal-anatomy-surface | Corneal anatomy and ocular surface",
+"OPH-corneal-dystrophies-degenerations | Corneal dystrophies and degenerations",
+"OPH-corneal-endothelium | Corneal endothelium",
+"OPH-corneal-storage-media | Corneal storage media",
+"OPH-corneal-topography-optics | Corneal topography and aberrometry",
+"OPH-diabetic-retinopathy | Diabetic retinopathy (DR)",
+"OPH-erg | Electroretinogram (ERG)",
+"OPH-eyelid-lacrimal-disorders | Eyelid and lacrimal gland disorders",
+"OPH-fungal-keratitis | Fungal keratitis",
+"OPH-hsv-keratitis | Herpes simplex keratitis (HSV)",
+"OPH-herpes-zoster-ophthalmicus | Herpes zoster ophthalmicus (HZO)",
+"OPH-horner-syndrome | Horner syndrome",
+"OPH-hypertensive-retinopathy | Hypertensive retinopathy",
+"OPH-inherited-retinal-dystrophies | Inherited retinal dystrophies",
+"OPH-keratoconus | Keratoconus",
+"OPH-low-vision-rehabilitation | Low vision aids and rehabilitation",
+"OPH-mydriatics-cycloplegics | Mydriatics and cycloplegics",
+"OPH-cnldo | Nasolacrimal duct obstruction",
+"OPH-neovascular-glaucoma | Neovascular glaucoma (NVG)",
+"OPH-oct-retinal-imaging | OCT, OCTA and retinal imaging",
+"OPH-ocular-motility-nystagmus | Ocular motility, gaze and nystagmus",
+"OPH-ocular-trauma-toxicity | Ocular trauma and drug toxicity",
+"OPH-ophthalmia-neonatorum | Ophthalmia neonatorum",
+"OPH-optic-neuritis | Optic neuritis",
+"OPH-optic-neuropathies | Optic neuropathies and disc anomalies",
+"OPH-orbit-anatomy-pathology | Orbital anatomy and pathology",
+"OPH-blowout-fracture | Orbital blowout fracture",
+"OPH-orbital-cellulitis | Orbital cellulitis",
+"OPH-papilledema | Papilledema",
+"OPH-poag | Primary open-angle glaucoma (POAG)",
+"OPH-pupillary-pathways | Pupillary pathways and anisocoria",
+"OPH-refractive-errors | Refractive errors",
+"OPH-retinal-anatomy-phototransduction | Retinal anatomy and phototransduction",
+"OPH-retinal-detachment | Retinal detachment",
+"OPH-retinal-vascular-disorders | Retinal vascular disorders",
+"OPH-retinitis-pigmentosa | Retinitis pigmentosa",
+"OPH-retinoblastoma | Retinoblastoma",
+"OPH-rop | Retinopathy of prematurity (ROP)",
+"OPH-strabismus | Strabismus (squint)",
+"OPH-sympathetic-ophthalmia | Sympathetic ophthalmia",
+"OPH-thyroid-eye-disease | Thyroid eye disease (TED)",
+"OPH-tonometry-gonioscopy | Tonometry and gonioscopy",
+"OPH-trochlear-palsy | Trochlear nerve (CN IV) palsy",
+"OPH-uveitis-scleritis-infections | Uveitis, scleritis and ocular infections",
+"OPH-vkc | Vernal keratoconjunctivitis (VKC)",
+"OPH-visual-cortex-agnosias | Visual cortex and higher visual defects",
+"OPH-visual-field-defects | Visual field defects",
+"OPH-visual-psychophysics | Visual psychophysics and acuity",
+"OPH-vitreous-macular-interface | Vitreous and vitreomacular disorders"
+]
+}

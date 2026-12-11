@@ -1,0 +1,2152 @@
+{
+ "subject": "Biochemistry",
+ "concepts": [
+  {
+   "conceptId": "BIO-propionic-acidemia",
+   "title": "Propionic acidemia",
+   "aliases": [
+    "propionic aciduria",
+    "pcc deficiency",
+    "propionyl-coa carboxylase"
+   ],
+   "mergedFrom": [
+    "Propionic acidemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-tyrosinemia-type-1",
+   "title": "Tyrosinemia type 1",
+   "aliases": [
+    "hereditary tyrosinemia",
+    "fah deficiency",
+    "succinylacetone"
+   ],
+   "mergedFrom": [
+    "Tyrosinemia type 1"
+   ]
+  },
+  {
+   "conceptId": "BIO-essential-fructosuria",
+   "title": "Essential fructosuria",
+   "aliases": [
+    "fructokinase deficiency",
+    "khk deficiency",
+    "benign fructosuria"
+   ],
+   "mergedFrom": [
+    "Essential fructosuria"
+   ]
+  },
+  {
+   "conceptId": "BIO-wilson-disease",
+   "title": "Wilson disease (ATP7B)",
+   "aliases": [
+    "wilson disease",
+    "hepatolenticular",
+    "ceruloplasmin deficiency"
+   ],
+   "mergedFrom": [
+    "Wilson disease (ATP7B)"
+   ]
+  },
+  {
+   "conceptId": "BIO-methemoglobinemia",
+   "title": "Methemoglobinemia",
+   "aliases": [
+    "methb",
+    "cytochrome b5 reductase",
+    "chocolate brown blood"
+   ],
+   "mergedFrom": [
+    "Methemoglobinemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-pyruvate-kinase-deficiency",
+   "title": "Pyruvate kinase deficiency",
+   "aliases": [
+    "pk deficiency",
+    "pklr deficiency",
+    "glycolytic enzymopathy"
+   ],
+   "mergedFrom": [
+    "Pyruvate kinase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-alpha-1-antitrypsin-deficiency",
+   "title": "Alpha-1 antitrypsin deficiency",
+   "aliases": [
+    "aat deficiency",
+    "serpina1",
+    "pizz phenotype"
+   ],
+   "mergedFrom": [
+    "Alpha-1 antitrypsin deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-familial-hypercholesterolemia",
+   "title": "Familial hypercholesterolemia",
+   "aliases": [
+    "ldlr deficiency",
+    "type iia hyperlipidemia",
+    "pcsk9 gain of function"
+   ],
+   "mergedFrom": [
+    "Familial hypercholesterolemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-erythropoietic-protoporphyria",
+   "title": "Erythropoietic protoporphyria",
+   "aliases": [
+    "epp",
+    "ferrochelatase deficiency",
+    "protoporphyrin ix"
+   ],
+   "mergedFrom": [
+    "Erythropoietic protoporphyria"
+   ]
+  },
+  {
+   "conceptId": "BIO-chronic-granulomatous-disease",
+   "title": "Chronic granulomatous disease",
+   "aliases": [
+    "cgd",
+    "nadph oxidase deficiency",
+    "dhr 123 test"
+   ],
+   "mergedFrom": [
+    "Chronic granulomatous disease"
+   ]
+  },
+  {
+   "conceptId": "BIO-andersen-disease",
+   "title": "Andersen disease (GSD IV)",
+   "aliases": [
+    "gsd type iv",
+    "amylopectinosis",
+    "branching enzyme defect"
+   ],
+   "mergedFrom": [
+    "Andersen disease (GSD IV)"
+   ]
+  },
+  {
+   "conceptId": "BIO-tarui-disease",
+   "title": "Tarui disease (GSD VII)",
+   "aliases": [
+    "gsd type vii",
+    "muscle pfk deficiency",
+    "pfkm deficiency"
+   ],
+   "mergedFrom": [
+    "Tarui disease (GSD VII)"
+   ]
+  },
+  {
+   "conceptId": "BIO-biotinidase-deficiency",
+   "title": "Biotinidase deficiency",
+   "aliases": [
+    "biotinidase deficiency",
+    "btd deficiency",
+    "multiple carboxylase"
+   ],
+   "mergedFrom": [
+    "Biotinidase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-smith-lemli-opitz-syndrome",
+   "title": "Smith-Lemli-Opitz syndrome",
+   "aliases": [
+    "slos",
+    "dhcr7 deficiency",
+    "7-dehydrocholesterol"
+   ],
+   "mergedFrom": [
+    "Smith-Lemli-Opitz syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-glutaric-acidemia-type-1",
+   "title": "Glutaric acidemia type 1",
+   "aliases": [
+    "ga1",
+    "gcdh deficiency",
+    "glutaric aciduria"
+   ],
+   "mergedFrom": [
+    "Glutaric acidemia type 1"
+   ]
+  },
+  {
+   "conceptId": "BIO-cerebrotendinous-xanthomatosis",
+   "title": "Cerebrotendinous xanthomatosis",
+   "aliases": [
+    "ctx",
+    "cyp27a1 deficiency",
+    "cholestanol storage"
+   ],
+   "mergedFrom": [
+    "Cerebrotendinous xanthomatosis"
+   ]
+  },
+  {
+   "conceptId": "BIO-fanconi-anemia",
+   "title": "Fanconi anemia",
+   "aliases": [
+    "fanconi anemia",
+    "crosslink repair defect"
+   ],
+   "mergedFrom": [
+    "Fanconi anemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-sanger-sequencing-and-fish",
+   "title": "Sanger sequencing and FISH",
+   "aliases": [
+    "sanger sequencing",
+    "dideoxy sequencing",
+    "fish"
+   ],
+   "mergedFrom": [
+    "Sanger sequencing and FISH"
+   ]
+  },
+  {
+   "conceptId": "BIO-lactose-intolerance",
+   "title": "Lactose intolerance",
+   "aliases": [
+    "lactase deficiency",
+    "lactose malabsorption"
+   ],
+   "mergedFrom": [
+    "Lactose intolerance"
+   ]
+  },
+  {
+   "conceptId": "BIO-hereditary-hemochromatosis",
+   "title": "Hereditary hemochromatosis",
+   "aliases": [
+    "hfe hemochromatosis",
+    "bronze diabetes"
+   ],
+   "mergedFrom": [
+    "Hereditary hemochromatosis"
+   ]
+  },
+  {
+   "conceptId": "BIO-variegate-porphyria",
+   "title": "Variegate porphyria",
+   "aliases": [
+    "variegate porphyria",
+    "ppox deficiency"
+   ],
+   "mergedFrom": [
+    "Variegate porphyria"
+   ]
+  },
+  {
+   "conceptId": "BIO-sandhoff-disease",
+   "title": "Sandhoff disease",
+   "aliases": [
+    "sandhoff disease",
+    "hexb deficiency",
+    "gm2 gangliosidosis"
+   ],
+   "mergedFrom": [
+    "Sandhoff disease"
+   ]
+  },
+  {
+   "conceptId": "BIO-leber-hereditary-optic-neuropathy",
+   "title": "Leber hereditary optic neuropathy",
+   "aliases": [
+    "lhon",
+    "mt-nd4 mutation",
+    "mitochondrial optic"
+   ],
+   "mergedFrom": [
+    "Leber hereditary optic neuropathy"
+   ]
+  },
+  {
+   "conceptId": "BIO-kearns-sayre-syndrome",
+   "title": "Kearns-Sayre syndrome",
+   "aliases": [
+    "kearns-sayre syndrome",
+    "mtdna deletion"
+   ],
+   "mergedFrom": [
+    "Kearns-Sayre syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-lchad-deficiency",
+   "title": "LCHAD deficiency",
+   "aliases": [
+    "lchad deficiency",
+    "hadha mutation",
+    "aflp"
+   ],
+   "mergedFrom": [
+    "LCHAD deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-primary-carnitine-deficiency",
+   "title": "Primary carnitine deficiency",
+   "aliases": [
+    "octn2 deficiency",
+    "slc22a5 deficiency"
+   ],
+   "mergedFrom": [
+    "Primary carnitine deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-hers-disease",
+   "title": "Hers disease (GSD VI)",
+   "aliases": [
+    "hers disease",
+    "gsd vi",
+    "pygl deficiency"
+   ],
+   "mergedFrom": [
+    "Hers disease (GSD VI)"
+   ]
+  },
+  {
+   "conceptId": "BIO-primary-hyperoxaluria-type-1",
+   "title": "Primary hyperoxaluria type 1",
+   "aliases": [
+    "ph1",
+    "agxt deficiency",
+    "hyperoxaluria"
+   ],
+   "mergedFrom": [
+    "Primary hyperoxaluria type 1"
+   ]
+  },
+  {
+   "conceptId": "BIO-bloom-syndrome",
+   "title": "Bloom syndrome",
+   "aliases": [
+    "bloom syndrome",
+    "blm helicase defect"
+   ],
+   "mergedFrom": [
+    "Bloom syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-cockayne-syndrome",
+   "title": "Cockayne syndrome",
+   "aliases": [
+    "cockayne syndrome",
+    "ercc6 ercc8 defect",
+    "tc-ner defect"
+   ],
+   "mergedFrom": [
+    "Cockayne syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-x-linked-chondrodysplasia",
+   "title": "X-linked chondrodysplasia (ARSL)",
+   "aliases": [
+    "cdpx1",
+    "arsl deficiency",
+    "arylsulfatase l"
+   ],
+   "mergedFrom": [
+    "X-linked chondrodysplasia (ARSL)"
+   ]
+  },
+  {
+   "conceptId": "BIO-canavan-disease",
+   "title": "Canavan disease",
+   "aliases": [
+    "canavan disease",
+    "aspartoacylase defect",
+    "naa accumulation"
+   ],
+   "mergedFrom": [
+    "Canavan disease"
+   ]
+  },
+  {
+   "conceptId": "BIO-alport-syndrome",
+   "title": "Alport syndrome (COL4A)",
+   "aliases": [
+    "alport syndrome",
+    "col4a5 deficiency"
+   ],
+   "mergedFrom": [
+    "Alport syndrome (COL4A)"
+   ]
+  },
+  {
+   "conceptId": "BIO-angelman-syndrome",
+   "title": "Angelman syndrome",
+   "aliases": [
+    "angelman syndrome",
+    "ube3a imprinting"
+   ],
+   "mergedFrom": [
+    "Angelman syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-beckwith-wiedemann-syndrome",
+   "title": "Beckwith-Wiedemann syndrome",
+   "aliases": [
+    "bws",
+    "11p15 imprinting"
+   ],
+   "mergedFrom": [
+    "Beckwith-Wiedemann syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-werner-syndrome",
+   "title": "Werner syndrome",
+   "aliases": [
+    "werner syndrome",
+    "wrn helicase"
+   ],
+   "mergedFrom": [
+    "Werner syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-hutchinson-gilford-progeria",
+   "title": "Hutchinson-Gilford progeria",
+   "aliases": [
+    "hgps",
+    "progerin lmna"
+   ],
+   "mergedFrom": [
+    "Hutchinson-Gilford progeria"
+   ]
+  },
+  {
+   "conceptId": "BIO-friedreich-ataxia",
+   "title": "Friedreich ataxia",
+   "aliases": [
+    "friedreich ataxia",
+    "fxn frataxin"
+   ],
+   "mergedFrom": [
+    "Friedreich ataxia"
+   ]
+  },
+  {
+   "conceptId": "BIO-myotonic-dystrophy-type-1",
+   "title": "Myotonic dystrophy type 1",
+   "aliases": [
+    "dm1",
+    "dmpk ctg repeat"
+   ],
+   "mergedFrom": [
+    "Myotonic dystrophy type 1"
+   ]
+  },
+  {
+   "conceptId": "BIO-spinal-muscular-atrophy",
+   "title": "Spinal muscular atrophy",
+   "aliases": [
+    "sma",
+    "smn1 deletion"
+   ],
+   "mergedFrom": [
+    "Spinal muscular atrophy"
+   ]
+  },
+  {
+   "conceptId": "BIO-achondroplasia",
+   "title": "Achondroplasia (FGFR3)",
+   "aliases": [
+    "achondroplasia",
+    "fgfr3 g380r"
+   ],
+   "mergedFrom": [
+    "Achondroplasia (FGFR3)"
+   ]
+  },
+  {
+   "conceptId": "BIO-tuberous-sclerosis-complex",
+   "title": "Tuberous sclerosis complex",
+   "aliases": [
+    "tsc",
+    "hamartin tuberin mtor"
+   ],
+   "mergedFrom": [
+    "Tuberous sclerosis complex"
+   ]
+  },
+  {
+   "conceptId": "BIO-von-hippel-lindau-disease",
+   "title": "Von Hippel-Lindau disease",
+   "aliases": [
+    "vhl disease",
+    "hif ubiquitin ligase"
+   ],
+   "mergedFrom": [
+    "Von Hippel-Lindau disease"
+   ]
+  },
+  {
+   "conceptId": "BIO-peutz-jeghers-syndrome",
+   "title": "Peutz-Jeghers syndrome",
+   "aliases": [
+    "peutz-jeghers",
+    "stk11 lkb1"
+   ],
+   "mergedFrom": [
+    "Peutz-Jeghers syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-cowden-syndrome",
+   "title": "Cowden syndrome (PTEN)",
+   "aliases": [
+    "cowden syndrome",
+    "pten hamartoma"
+   ],
+   "mergedFrom": [
+    "Cowden syndrome (PTEN)"
+   ]
+  },
+  {
+   "conceptId": "BIO-familial-adenomatous-polyposis",
+   "title": "Familial adenomatous polyposis",
+   "aliases": [
+    "fap",
+    "apc beta-catenin"
+   ],
+   "mergedFrom": [
+    "Familial adenomatous polyposis"
+   ]
+  },
+  {
+   "conceptId": "BIO-men1",
+   "title": "MEN1 (Menin)",
+   "aliases": [
+    "men1",
+    "wermer syndrome menin"
+   ],
+   "mergedFrom": [
+    "MEN1 (Menin)"
+   ]
+  },
+  {
+   "conceptId": "BIO-men2",
+   "title": "MEN2 (RET proto-oncogene)",
+   "aliases": [
+    "men2a men2b",
+    "ret proto-oncogene"
+   ],
+   "mergedFrom": [
+    "MEN2 (RET proto-oncogene)"
+   ]
+  },
+  {
+   "conceptId": "BIO-gorlin-syndrome",
+   "title": "Gorlin syndrome (PTCH1)",
+   "aliases": [
+    "gorlin syndrome",
+    "ptch1 hedgehog"
+   ],
+   "mergedFrom": [
+    "Gorlin syndrome (PTCH1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-noonan-syndrome",
+   "title": "Noonan syndrome (PTPN11)",
+   "aliases": [
+    "noonan syndrome",
+    "ptpn11 rasopathy"
+   ],
+   "mergedFrom": [
+    "Noonan syndrome (PTPN11)"
+   ]
+  },
+  {
+   "conceptId": "BIO-mccune-albright-syndrome",
+   "title": "McCune-Albright syndrome",
+   "aliases": [
+    "mccune-albright",
+    "gnas gs-alpha"
+   ],
+   "mergedFrom": [
+    "McCune-Albright syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-pseudohypoparathyroidism",
+   "title": "Pseudohypoparathyroidism",
+   "aliases": [
+    "php1a",
+    "albright osteodystrophy"
+   ],
+   "mergedFrom": [
+    "Pseudohypoparathyroidism"
+   ]
+  },
+  {
+   "conceptId": "BIO-nephrogenic-diabetes-insipidus",
+   "title": "Nephrogenic diabetes insipidus",
+   "aliases": [
+    "hereditary ndi",
+    "avpr2 aqp2"
+   ],
+   "mergedFrom": [
+    "Nephrogenic diabetes insipidus"
+   ]
+  },
+  {
+   "conceptId": "BIO-liddle-syndrome",
+   "title": "Liddle syndrome (ENaC)",
+   "aliases": [
+    "liddle syndrome",
+    "enac gain of function"
+   ],
+   "mergedFrom": [
+    "Liddle syndrome (ENaC)"
+   ]
+  },
+  {
+   "conceptId": "BIO-gitelman-syndrome",
+   "title": "Gitelman syndrome (NCC)",
+   "aliases": [
+    "gitelman syndrome",
+    "slc12a3 ncc"
+   ],
+   "mergedFrom": [
+    "Gitelman syndrome (NCC)"
+   ]
+  },
+  {
+   "conceptId": "BIO-bartter-syndrome",
+   "title": "Bartter syndrome (NKCC2)",
+   "aliases": [
+    "bartter syndrome",
+    "nkcc2 slc12a1"
+   ],
+   "mergedFrom": [
+    "Bartter syndrome (NKCC2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-crigler-najjar-syndrome",
+   "title": "Crigler-Najjar syndrome",
+   "aliases": [
+    "crigler-najjar",
+    "ugt1a1 deficiency"
+   ],
+   "mergedFrom": [
+    "Crigler-Najjar syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-gilbert-syndrome",
+   "title": "Gilbert syndrome (UGT1A1)",
+   "aliases": [
+    "gilbert syndrome",
+    "ugt1a1*28",
+    "benign unconjugated"
+   ],
+   "mergedFrom": [
+    "Gilbert syndrome (UGT1A1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-dubin-johnson-syndrome",
+   "title": "Dubin-Johnson syndrome",
+   "aliases": [
+    "dubin-johnson",
+    "abcc2",
+    "mrp2"
+   ],
+   "mergedFrom": [
+    "Dubin-Johnson syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-rotor-syndrome",
+   "title": "Rotor syndrome (SLCO1B1/1B3)",
+   "aliases": [
+    "rotor syndrome",
+    "oatp1b1",
+    "slco1b1"
+   ],
+   "mergedFrom": [
+    "Rotor syndrome (SLCO1B1/1B3)"
+   ]
+  },
+  {
+   "conceptId": "BIO-galactokinase-deficiency",
+   "title": "Galactokinase deficiency",
+   "aliases": [
+    "galactokinase",
+    "galk1",
+    "galactitol cataracts"
+   ],
+   "mergedFrom": [
+    "Galactokinase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-hereditary-orotic-aciduria",
+   "title": "Hereditary orotic aciduria",
+   "aliases": [
+    "orotic aciduria",
+    "umps deficiency",
+    "uridine"
+   ],
+   "mergedFrom": [
+    "Hereditary orotic aciduria"
+   ]
+  },
+  {
+   "conceptId": "BIO-aprt-deficiency",
+   "title": "APRT deficiency (2,8-DHA)",
+   "aliases": [
+    "aprt deficiency",
+    "2,8-dihydroxyadenine",
+    "dha stones"
+   ],
+   "mergedFrom": [
+    "APRT deficiency (2,8-DHA)"
+   ]
+  },
+  {
+   "conceptId": "BIO-xanthinuria",
+   "title": "Xanthinuria (XDH deficiency)",
+   "aliases": [
+    "xanthinuria",
+    "xanthine oxidase",
+    "hypouricemia"
+   ],
+   "mergedFrom": [
+    "Xanthinuria (XDH deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-ornithine-transcarbamylase",
+   "title": "Ornithine transcarbamylase (OTC)",
+   "aliases": [
+    "otc deficiency",
+    "otc enzyme",
+    "x-linked ucd"
+   ],
+   "mergedFrom": [
+    "Ornithine transcarbamylase (OTC)"
+   ]
+  },
+  {
+   "conceptId": "BIO-argininosuccinic-aciduria",
+   "title": "Argininosuccinic aciduria (ASL)",
+   "aliases": [
+    "argininosuccinic aciduria",
+    "asl deficiency",
+    "trichorrhexis nodosa"
+   ],
+   "mergedFrom": [
+    "Argininosuccinic aciduria (ASL)"
+   ]
+  },
+  {
+   "conceptId": "BIO-citrullinemia-type-1",
+   "title": "Citrullinemia type 1 (ASS1)",
+   "aliases": [
+    "citrullinemia type 1",
+    "ass1 deficiency",
+    "classic citrullinemia"
+   ],
+   "mergedFrom": [
+    "Citrullinemia type 1 (ASS1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-citrin-deficiency",
+   "title": "Citrin deficiency (SLC25A13)",
+   "aliases": [
+    "citrin deficiency",
+    "citrullinemia type 2",
+    "slc25a13"
+   ],
+   "mergedFrom": [
+    "Citrin deficiency (SLC25A13)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hhh-syndrome",
+   "title": "HHH syndrome (SLC25A15)",
+   "aliases": [
+    "hhh syndrome",
+    "slc25a15",
+    "ornt1 deficiency"
+   ],
+   "mergedFrom": [
+    "HHH syndrome (SLC25A15)"
+   ]
+  },
+  {
+   "conceptId": "BIO-arginase-deficiency",
+   "title": "Arginase deficiency (ARG1)",
+   "aliases": [
+    "arginase deficiency",
+    "argininemia",
+    "arg1"
+   ],
+   "mergedFrom": [
+    "Arginase deficiency (ARG1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-nonketotic-hyperglycinemia",
+   "title": "Nonketotic hyperglycinemia",
+   "aliases": [
+    "glycine encephalopathy",
+    "gldc",
+    "nkh"
+   ],
+   "mergedFrom": [
+    "Nonketotic hyperglycinemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-tyrosinemia-type-ii",
+   "title": "Tyrosinemia type II (TAT)",
+   "aliases": [
+    "tyrosinemia type 2",
+    "richner-hanhart",
+    "tyrosine aminotransferase"
+   ],
+   "mergedFrom": [
+    "Tyrosinemia type II (TAT)"
+   ]
+  },
+  {
+   "conceptId": "BIO-3-mcc-deficiency",
+   "title": "3-MCC deficiency (MCCC1/2)",
+   "aliases": [
+    "3-mcc deficiency",
+    "mccc1",
+    "leucine catabolism"
+   ],
+   "mergedFrom": [
+    "3-MCC deficiency (MCCC1/2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hmg-coa-lyase-deficiency",
+   "title": "HMG-CoA lyase deficiency",
+   "aliases": [
+    "hmg-coa lyase",
+    "hmgcl",
+    "hypoketotic acidosis"
+   ],
+   "mergedFrom": [
+    "HMG-CoA lyase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-beta-ketothiolase-deficiency",
+   "title": "Beta-ketothiolase deficiency",
+   "aliases": [
+    "beta-ketothiolase",
+    "acat1",
+    "t2 deficiency"
+   ],
+   "mergedFrom": [
+    "Beta-ketothiolase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-vlcad-deficiency",
+   "title": "VLCAD deficiency (ACADVL)",
+   "aliases": [
+    "vlcad deficiency",
+    "acadvl",
+    "c14:1 acylcarnitine"
+   ],
+   "mergedFrom": [
+    "VLCAD deficiency (ACADVL)"
+   ]
+  },
+  {
+   "conceptId": "BIO-cact-deficiency",
+   "title": "CACT deficiency (SLC25A20)",
+   "aliases": [
+    "cact deficiency",
+    "slc25a20",
+    "carnitine translocase"
+   ],
+   "mergedFrom": [
+    "CACT deficiency (SLC25A20)"
+   ]
+  },
+  {
+   "conceptId": "BIO-glut1-deficiency-syndrome",
+   "title": "GLUT1 deficiency syndrome",
+   "aliases": [
+    "glut1 deficiency",
+    "slc2a1",
+    "de vivo disease"
+   ],
+   "mergedFrom": [
+    "GLUT1 deficiency syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-fbp1-deficiency",
+   "title": "FBP1 deficiency",
+   "aliases": [
+    "fbp1 deficiency",
+    "fbpase deficiency",
+    "gluconeogenesis defect"
+   ],
+   "mergedFrom": [
+    "FBP1 deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-carbonic-anhydrase-va-deficiency",
+   "title": "Carbonic anhydrase VA deficiency",
+   "aliases": [
+    "ca5a deficiency",
+    "carbonic anhydrase va",
+    "mitochondrial hco3"
+   ],
+   "mergedFrom": [
+    "Carbonic anhydrase VA deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-gm1-gangliosidosis",
+   "title": "GM1 gangliosidosis (GLB1)",
+   "aliases": [
+    "gm1 gangliosidosis",
+    "glb1",
+    "beta-galactosidase"
+   ],
+   "mergedFrom": [
+    "GM1 gangliosidosis (GLB1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-danon-disease",
+   "title": "Danon disease (LAMP2)",
+   "aliases": [
+    "danon disease",
+    "lamp2",
+    "vacuolar cardiomyopathy"
+   ],
+   "mergedFrom": [
+    "Danon disease (LAMP2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-nags-deficiency",
+   "title": "NAGS deficiency",
+   "aliases": [
+    "nags deficiency",
+    "n-acetylglutamate",
+    "carglumic acid"
+   ],
+   "mergedFrom": [
+    "NAGS deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-cps1-deficiency",
+   "title": "CPS1 deficiency",
+   "aliases": [
+    "cps1 deficiency",
+    "carbamoyl phosphate",
+    "proximal ucd"
+   ],
+   "mergedFrom": [
+    "CPS1 deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-salla-disease",
+   "title": "Salla disease (SLC17A5)",
+   "aliases": [
+    "salla disease",
+    "slc17a5",
+    "sialin"
+   ],
+   "mergedFrom": [
+    "Salla disease (SLC17A5)"
+   ]
+  },
+  {
+   "conceptId": "BIO-sulfite-oxidase-deficiency",
+   "title": "Sulfite oxidase deficiency (SUOX)",
+   "aliases": [
+    "sulfite oxidase",
+    "suox",
+    "isod"
+   ],
+   "mergedFrom": [
+    "Sulfite oxidase deficiency (SUOX)"
+   ]
+  },
+  {
+   "conceptId": "BIO-glycogen-storage-disease-0",
+   "title": "Glycogen storage disease 0 (GSD 0)",
+   "aliases": [
+    "gsd 0",
+    "gys2",
+    "glycogen synthase"
+   ],
+   "mergedFrom": [
+    "Glycogen storage disease 0 (GSD 0)"
+   ]
+  },
+  {
+   "conceptId": "BIO-phosphorylase-kinase-deficiency",
+   "title": "Phosphorylase kinase deficiency (GSD IX)",
+   "aliases": [
+    "gsd ix",
+    "phka2",
+    "phosphorylase kinase"
+   ],
+   "mergedFrom": [
+    "Phosphorylase kinase deficiency (GSD IX)"
+   ]
+  },
+  {
+   "conceptId": "BIO-fanconi-bickel-syndrome",
+   "title": "Fanconi-Bickel syndrome (GSD XI)",
+   "aliases": [
+    "fanconi-bickel",
+    "slc2a2",
+    "glut2 deficiency"
+   ],
+   "mergedFrom": [
+    "Fanconi-Bickel syndrome (GSD XI)"
+   ]
+  },
+  {
+   "conceptId": "BIO-aldolase-a-deficiency",
+   "title": "Aldolase A deficiency (GSD XII)",
+   "aliases": [
+    "aldolase a deficiency",
+    "gsd xii",
+    "aldoa"
+   ],
+   "mergedFrom": [
+    "Aldolase A deficiency (GSD XII)"
+   ]
+  },
+  {
+   "conceptId": "BIO-phosphoglycerate-kinase",
+   "title": "Phosphoglycerate kinase (PGK1)",
+   "aliases": [
+    "pgk1 deficiency",
+    "phosphoglycerate kinase",
+    "x-linked hemolysis"
+   ],
+   "mergedFrom": [
+    "Phosphoglycerate kinase (PGK1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pgm1-cdg",
+   "title": "PGM1-CDG (GSD XIV)",
+   "aliases": [
+    "pgm1-cdg",
+    "gsd xiv",
+    "phosphoglucomutase 1"
+   ],
+   "mergedFrom": [
+    "PGM1-CDG (GSD XIV)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pmm2-cdg",
+   "title": "PMM2-CDG (CDG-Ia)",
+   "aliases": [
+    "pmm2-cdg",
+    "cdg-ia",
+    "phosphomannomutase 2"
+   ],
+   "mergedFrom": [
+    "PMM2-CDG (CDG-Ia)"
+   ]
+  },
+  {
+   "conceptId": "BIO-triosephosphate-isomerase",
+   "title": "Triosephosphate isomerase (TPI1)",
+   "aliases": [
+    "tpi1 deficiency",
+    "triosephosphate isomerase",
+    "tpi deficiency"
+   ],
+   "mergedFrom": [
+    "Triosephosphate isomerase (TPI1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-glutathione-synthetase-deficiency",
+   "title": "Glutathione synthetase deficiency",
+   "aliases": [
+    "5-oxoprolinuria",
+    "pyroglutamic aciduria",
+    "gss deficiency"
+   ],
+   "mergedFrom": [
+    "Glutathione synthetase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-mevalonate-kinase-deficiency",
+   "title": "Mevalonate kinase deficiency (MVK)",
+   "aliases": [
+    "mvk deficiency",
+    "hids",
+    "mevalonic aciduria"
+   ],
+   "mergedFrom": [
+    "Mevalonate kinase deficiency (MVK)"
+   ]
+  },
+  {
+   "conceptId": "BIO-cerebral-folate-deficiency",
+   "title": "Cerebral folate deficiency (FOLR1)",
+   "aliases": [
+    "folr1 deficiency",
+    "cerebral folate",
+    "folate receptor alpha"
+   ],
+   "mergedFrom": [
+    "Cerebral folate deficiency (FOLR1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-severe-mthfr-deficiency",
+   "title": "Severe MTHFR deficiency",
+   "aliases": [
+    "mthfr deficiency",
+    "low methionine",
+    "betaine therapy"
+   ],
+   "mergedFrom": [
+    "Severe MTHFR deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-cobalamin-c-defect",
+   "title": "Cobalamin C (MMACHC) defect",
+   "aliases": [
+    "cblc",
+    "mmachc",
+    "combined mma hcy"
+   ],
+   "mergedFrom": [
+    "Cobalamin C (MMACHC) defect"
+   ]
+  },
+  {
+   "conceptId": "BIO-transcobalamin-ii-deficiency",
+   "title": "Transcobalamin II deficiency (TCN2)",
+   "aliases": [
+    "tcn2 deficiency",
+    "transcobalamin ii",
+    "normal serum b12"
+   ],
+   "mergedFrom": [
+    "Transcobalamin II deficiency (TCN2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-imerslund-grasbeck-syndrome",
+   "title": "Imerslund-Grasbeck syndrome",
+   "aliases": [
+    "imerslund-grasbeck",
+    "cubn",
+    "cubam receptor"
+   ],
+   "mergedFrom": [
+    "Imerslund-Grasbeck syndrome"
+   ]
+  },
+  {
+   "conceptId": "BIO-hereditary-folate-malabsorption",
+   "title": "Hereditary folate malabsorption",
+   "aliases": [
+    "slc46a1",
+    "pcft deficiency",
+    "folate malabsorption"
+   ],
+   "mergedFrom": [
+    "Hereditary folate malabsorption"
+   ]
+  },
+  {
+   "conceptId": "BIO-slc19a1-folate-transport-defect",
+   "title": "SLC19A1 folate transport defect",
+   "aliases": [
+    "slc19a1",
+    "reduced folate carrier",
+    "rfc deficiency"
+   ],
+   "mergedFrom": [
+    "SLC19A1 folate transport defect"
+   ]
+  },
+  {
+   "conceptId": "BIO-pyridoxine-dependent-epilepsy",
+   "title": "Pyridoxine-dependent epilepsy (ALDH7A1)",
+   "aliases": [
+    "aldh7a1",
+    "antiquitin",
+    "alpha-aasa"
+   ],
+   "mergedFrom": [
+    "Pyridoxine-dependent epilepsy (ALDH7A1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pnpo-deficiency",
+   "title": "PNPO deficiency (PLP-responsive)",
+   "aliases": [
+    "pnpo deficiency",
+    "plp-responsive epilepsy",
+    "pyridoxamine oxidase"
+   ],
+   "mergedFrom": [
+    "PNPO deficiency (PLP-responsive)"
+   ]
+  },
+  {
+   "conceptId": "BIO-glycerol-kinase-deficiency",
+   "title": "Glycerol kinase deficiency (GK)",
+   "aliases": [
+    "glycerol kinase",
+    "pseudo-hypertriglyceride",
+    "xp21 contiguous"
+   ],
+   "mergedFrom": [
+    "Glycerol kinase deficiency (GK)"
+   ]
+  },
+  {
+   "conceptId": "BIO-multiple-sulfatase-deficiency",
+   "title": "Multiple sulfatase deficiency (SUMF1)",
+   "aliases": [
+    "multiple sulfatase",
+    "sumf1",
+    "formylglycine"
+   ],
+   "mergedFrom": [
+    "Multiple sulfatase deficiency (SUMF1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-chylomicron-retention-disease",
+   "title": "Chylomicron retention disease (SAR1B)",
+   "aliases": [
+    "anderson disease",
+    "sar1b deficiency",
+    "chylomicron retention"
+   ],
+   "mergedFrom": [
+    "Chylomicron retention disease (SAR1B)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hypobetalipoproteinemia",
+   "title": "Hypobetalipoproteinemia (APOB)",
+   "aliases": [
+    "fhbl",
+    "apob truncation",
+    "hypobetalipoproteinemia"
+   ],
+   "mergedFrom": [
+    "Hypobetalipoproteinemia (APOB)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pcsk9-gain-and-loss-of-function",
+   "title": "PCSK9 gain- and loss-of-function",
+   "aliases": [
+    "pcsk9",
+    "ldlr degradation",
+    "evolocumab"
+   ],
+   "mergedFrom": [
+    "PCSK9 gain- and loss-of-function"
+   ]
+  },
+  {
+   "conceptId": "BIO-familial-combined-hypolipidemia",
+   "title": "Familial combined hypolipidemia",
+   "aliases": [
+    "angptl3 deficiency",
+    "combined hypolipidemia",
+    "evinacumab"
+   ],
+   "mergedFrom": [
+    "Familial combined hypolipidemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-congenital-generalized-lipodystrophy",
+   "title": "Congenital generalized lipodystrophy",
+   "aliases": [
+    "berardinelli-seip",
+    "agpat2",
+    "bscl2 seipin"
+   ],
+   "mergedFrom": [
+    "Congenital generalized lipodystrophy"
+   ]
+  },
+  {
+   "conceptId": "BIO-niemann-pick-disease-type-c",
+   "title": "Niemann-Pick disease type C (NPC1/2)",
+   "aliases": [
+    "npc1",
+    "npc2",
+    "lysosomal cholesterol"
+   ],
+   "mergedFrom": [
+    "Niemann-Pick disease type C (NPC1/2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-alagille-syndrome",
+   "title": "Alagille syndrome (JAG1/NOTCH2)",
+   "aliases": [
+    "alagille syndrome",
+    "jag1",
+    "bile duct paucity"
+   ],
+   "mergedFrom": [
+    "Alagille syndrome (JAG1/NOTCH2)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pfic-type-1",
+   "title": "PFIC type 1 (ATP8B1 / Byler)",
+   "aliases": [
+    "byler disease",
+    "atp8b1",
+    "fic1 deficiency"
+   ],
+   "mergedFrom": [
+    "PFIC type 1 (ATP8B1 / Byler)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pfic-type-2",
+   "title": "PFIC type 2 (ABCB11 / BSEP)",
+   "aliases": [
+    "bsep deficiency",
+    "abcb11",
+    "pfic2"
+   ],
+   "mergedFrom": [
+    "PFIC type 2 (ABCB11 / BSEP)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pfic-type-3",
+   "title": "PFIC type 3 (ABCB4 / MDR3)",
+   "aliases": [
+    "mdr3 deficiency",
+    "abcb4",
+    "pfic3"
+   ],
+   "mergedFrom": [
+    "PFIC type 3 (ABCB4 / MDR3)"
+   ]
+  },
+  {
+   "conceptId": "BIO-x-linked-ichthyosis",
+   "title": "X-linked ichthyosis (STS deficiency)",
+   "aliases": [
+    "steroid sulfatase",
+    "x-linked ichthyosis",
+    "sts deficiency"
+   ],
+   "mergedFrom": [
+    "X-linked ichthyosis (STS deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-rhizomelic-chondrodysplasia",
+   "title": "Rhizomelic chondrodysplasia (PEX7)",
+   "aliases": [
+    "rcdp1",
+    "pex7",
+    "plasmalogen deficiency"
+   ],
+   "mergedFrom": [
+    "Rhizomelic chondrodysplasia (PEX7)"
+   ]
+  },
+  {
+   "conceptId": "BIO-conradi-hunermann-syndrome",
+   "title": "Conradi-Hunermann syndrome (EBP)",
+   "aliases": [
+    "cdpx2",
+    "ebp deficiency",
+    "conradi-hunermann"
+   ],
+   "mergedFrom": [
+    "Conradi-Hunermann syndrome (EBP)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hereditary-coproporphyria",
+   "title": "Hereditary coproporphyria (CPOX)",
+   "aliases": [
+    "cpox deficiency",
+    "hereditary coproporphyria",
+    "coproporphyrin iii"
+   ],
+   "mergedFrom": [
+    "Hereditary coproporphyria (CPOX)"
+   ]
+  },
+  {
+   "conceptId": "BIO-alad-porphyria",
+   "title": "ALAD porphyria (Doss porphyria)",
+   "aliases": [
+    "alad porphyria",
+    "doss porphyria",
+    "ala dehydratase"
+   ],
+   "mergedFrom": [
+    "ALAD porphyria (Doss porphyria)"
+   ]
+  },
+  {
+   "conceptId": "BIO-x-linked-protoporphyria",
+   "title": "X-linked protoporphyria (ALAS2 GOF)",
+   "aliases": [
+    "xlp",
+    "alas2 gain of function",
+    "zinc protoporphyrin"
+   ],
+   "mergedFrom": [
+    "X-linked protoporphyria (ALAS2 GOF)"
+   ]
+  },
+  {
+   "conceptId": "BIO-x-linked-sideroblastic-anemia",
+   "title": "X-linked sideroblastic anemia (ABCB7)",
+   "aliases": [
+    "xlasa",
+    "abcb7",
+    "sideroblastic ataxia"
+   ],
+   "mergedFrom": [
+    "X-linked sideroblastic anemia (ABCB7)"
+   ]
+  },
+  {
+   "conceptId": "BIO-dpyd-fluorouracil-pharmacogenetics",
+   "title": "DPYD fluorouracil pharmacogenetics",
+   "aliases": [
+    "dpyd",
+    "dpd deficiency",
+    "5-fu toxicity"
+   ],
+   "mergedFrom": [
+    "DPYD fluorouracil pharmacogenetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-tpmt-and-nudt15-thiopurine-genetics",
+   "title": "TPMT and NUDT15 thiopurine genetics",
+   "aliases": [
+    "tpmt",
+    "nudt15",
+    "thiopurine toxicity"
+   ],
+   "mergedFrom": [
+    "TPMT and NUDT15 thiopurine genetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-butyrylcholinesterase-deficiency",
+   "title": "Butyrylcholinesterase deficiency (BCHE)",
+   "aliases": [
+    "pseudocholinesterase",
+    "bche",
+    "dibucaine number"
+   ],
+   "mergedFrom": [
+    "Butyrylcholinesterase deficiency (BCHE)"
+   ]
+  },
+  {
+   "conceptId": "BIO-malignant-hyperthermia",
+   "title": "Malignant hyperthermia (RYR1)",
+   "aliases": [
+    "malignant hyperthermia",
+    "ryr1",
+    "dantrolene"
+   ],
+   "mergedFrom": [
+    "Malignant hyperthermia (RYR1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-nat2-isoniazid-acetylation-genetics",
+   "title": "NAT2 isoniazid acetylation genetics",
+   "aliases": [
+    "nat2",
+    "slow acetylator",
+    "isoniazid"
+   ],
+   "mergedFrom": [
+    "NAT2 isoniazid acetylation genetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-cyp2c19-clopidogrel-pharmacogenetics",
+   "title": "CYP2C19 clopidogrel pharmacogenetics",
+   "aliases": [
+    "cyp2c19",
+    "clopidogrel",
+    "p2y12 prodrug"
+   ],
+   "mergedFrom": [
+    "CYP2C19 clopidogrel pharmacogenetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-cyp2d6-codeine-pharmacogenetics",
+   "title": "CYP2D6 codeine pharmacogenetics",
+   "aliases": [
+    "cyp2d6",
+    "codeine",
+    "ultrarapid metabolizer"
+   ],
+   "mergedFrom": [
+    "CYP2D6 codeine pharmacogenetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-vkorc1-and-cyp2c9-warfarin-genetics",
+   "title": "VKORC1 and CYP2C9 warfarin genetics",
+   "aliases": [
+    "vkorc1",
+    "cyp2c9",
+    "warfarin pharmacogenetics"
+   ],
+   "mergedFrom": [
+    "VKORC1 and CYP2C9 warfarin genetics"
+   ]
+  },
+  {
+   "conceptId": "BIO-tyrosinemia-type-iii",
+   "title": "Tyrosinemia type III (HPD)",
+   "aliases": [
+    "tyrosinemia type 3",
+    "hpd deficiency",
+    "4-hppd deficiency"
+   ],
+   "mergedFrom": [
+    "Tyrosinemia type III (HPD)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hawkinsinuria",
+   "title": "Hawkinsinuria (HPD gain-of-function)",
+   "aliases": [
+    "hawkinsinuria",
+    "swimming pool odor",
+    "hpd dominant"
+   ],
+   "mergedFrom": [
+    "Hawkinsinuria (HPD gain-of-function)"
+   ]
+  },
+  {
+   "conceptId": "BIO-histidinemia",
+   "title": "Histidinemia (HAL deficiency)",
+   "aliases": [
+    "histidinemia",
+    "histidase deficiency",
+    "urocanic acid"
+   ],
+   "mergedFrom": [
+    "Histidinemia (HAL deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-prolidase-deficiency",
+   "title": "Prolidase deficiency (PEPD)",
+   "aliases": [
+    "prolidase deficiency",
+    "pepd",
+    "imidodipeptiduria"
+   ],
+   "mergedFrom": [
+    "Prolidase deficiency (PEPD)"
+   ]
+  },
+  {
+   "conceptId": "BIO-ornithine-aminotransferase",
+   "title": "Ornithine aminotransferase (gyrate)",
+   "aliases": [
+    "gyrate atrophy",
+    "oat deficiency",
+    "hyperornithinemia"
+   ],
+   "mergedFrom": [
+    "Ornithine aminotransferase (gyrate)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hnf4a-hnf1a-mody-hyperinsulinism",
+   "title": "HNF4A/HNF1A MODY hyperinsulinism",
+   "aliases": [
+    "mody1",
+    "mody3",
+    "hnf4a hyperinsulinism"
+   ],
+   "mergedFrom": [
+    "HNF4A/HNF1A MODY hyperinsulinism"
+   ]
+  },
+  {
+   "conceptId": "BIO-lysinuric-protein-intolerance",
+   "title": "Lysinuric protein intolerance (SLC7A7)",
+   "aliases": [
+    "lpi slc7a7",
+    "slc7a7",
+    "y+lat1"
+   ],
+   "mergedFrom": [
+    "Lysinuric protein intolerance (SLC7A7)"
+   ]
+  },
+  {
+   "conceptId": "BIO-aromatic-l-amino-acid-decarboxylase",
+   "title": "Aromatic L-amino acid decarboxylase",
+   "aliases": [
+    "aadc deficiency",
+    "ddc deficiency",
+    "3-o-methyldopa"
+   ],
+   "mergedFrom": [
+    "Aromatic L-amino acid decarboxylase"
+   ]
+  },
+  {
+   "conceptId": "BIO-tyrosine-hydroxylase-deficiency",
+   "title": "Tyrosine hydroxylase deficiency (TH)",
+   "aliases": [
+    "tyrosine hydroxylase",
+    "th deficiency",
+    "infantile parkinsonism"
+   ],
+   "mergedFrom": [
+    "Tyrosine hydroxylase deficiency (TH)"
+   ]
+  },
+  {
+   "conceptId": "BIO-gtp-cyclohydrolase-i-deficiency",
+   "title": "GTP cyclohydrolase I deficiency (GCH1)",
+   "aliases": [
+    "segawa disease",
+    "gch1",
+    "dopa-responsive dystonia"
+   ],
+   "mergedFrom": [
+    "GTP cyclohydrolase I deficiency (GCH1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-sepiapterin-reductase-deficiency",
+   "title": "Sepiapterin reductase deficiency (SPR)",
+   "aliases": [
+    "sepiapterin reductase",
+    "spr deficiency",
+    "bh4 deficiency"
+   ],
+   "mergedFrom": [
+    "Sepiapterin reductase deficiency (SPR)"
+   ]
+  },
+  {
+   "conceptId": "BIO-succinic-semialdehyde-dehydrogenase",
+   "title": "Succinic semialdehyde dehydrogenase",
+   "aliases": [
+    "ssadh deficiency",
+    "aldh5a1",
+    "4-hydroxybutyric aciduria"
+   ],
+   "mergedFrom": [
+    "Succinic semialdehyde dehydrogenase"
+   ]
+  },
+  {
+   "conceptId": "BIO-gaba-transaminase-deficiency",
+   "title": "GABA transaminase deficiency (ABAT)",
+   "aliases": [
+    "gaba transaminase",
+    "abat deficiency",
+    "hyper-beta-alaninemia"
+   ],
+   "mergedFrom": [
+    "GABA transaminase deficiency (ABAT)"
+   ]
+  },
+  {
+   "conceptId": "BIO-creatine-transporter-defect",
+   "title": "Creatine transporter defect (SLC6A8)",
+   "aliases": [
+    "slc6a8",
+    "creatine transporter",
+    "x-linked creatine"
+   ],
+   "mergedFrom": [
+    "Creatine transporter defect (SLC6A8)"
+   ]
+  },
+  {
+   "conceptId": "BIO-gamt-creatine-synthesis-deficiency",
+   "title": "GAMT creatine synthesis deficiency",
+   "aliases": [
+    "gamt deficiency",
+    "guanidinoacetate",
+    "creatine synthesis"
+   ],
+   "mergedFrom": [
+    "GAMT creatine synthesis deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-acrodermatitis-enteropathica",
+   "title": "Acrodermatitis enteropathica (SLC39A4)",
+   "aliases": [
+    "ae zinc deficiency",
+    "slc39a4",
+    "zip4 zinc"
+   ],
+   "mergedFrom": [
+    "Acrodermatitis enteropathica (SLC39A4)"
+   ]
+  },
+  {
+   "conceptId": "BIO-aceruloplasminemia",
+   "title": "Aceruloplasminemia (CP deficiency)",
+   "aliases": [
+    "aceruloplasminemia",
+    "ceruloplasmin",
+    "brain iron overload"
+   ],
+   "mergedFrom": [
+    "Aceruloplasminemia (CP deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hypophosphatasia",
+   "title": "Hypophosphatasia (ALPL deficiency)",
+   "aliases": [
+    "hypophosphatasia",
+    "alpl deficiency",
+    "low alkaline phosphatase"
+   ],
+   "mergedFrom": [
+    "Hypophosphatasia (ALPL deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-x-linked-hypophosphatemia",
+   "title": "X-linked hypophosphatemia (PHEX)",
+   "aliases": [
+    "xlh",
+    "phex mutation",
+    "fgf23 rickets"
+   ],
+   "mergedFrom": [
+    "X-linked hypophosphatemia (PHEX)"
+   ]
+  },
+  {
+   "conceptId": "BIO-familial-hypocalciuric-hypercalcemia",
+   "title": "Familial hypocalciuric hypercalcemia",
+   "aliases": [
+    "fhh1",
+    "casr mutation",
+    "fhh casr"
+   ],
+   "mergedFrom": [
+    "Familial hypocalciuric hypercalcemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-vitamin-d-dependent-rickets-type-1a",
+   "title": "Vitamin D-dependent rickets type 1A",
+   "aliases": [
+    "vddr1a",
+    "cyp27b1",
+    "1-alpha-hydroxylase"
+   ],
+   "mergedFrom": [
+    "Vitamin D-dependent rickets type 1A"
+   ]
+  },
+  {
+   "conceptId": "BIO-vitamin-d-dependent-rickets-type-2a",
+   "title": "Vitamin D-dependent rickets type 2A",
+   "aliases": [
+    "vddr2a",
+    "vdr resistance",
+    "alopecia rickets"
+   ],
+   "mergedFrom": [
+    "Vitamin D-dependent rickets type 2A"
+   ]
+  },
+  {
+   "conceptId": "BIO-pendred-syndrome",
+   "title": "Pendred syndrome (SLC26A4 pendrin)",
+   "aliases": [
+    "pendred syndrome",
+    "slc26a4",
+    "pendrin"
+   ],
+   "mergedFrom": [
+    "Pendred syndrome (SLC26A4 pendrin)"
+   ]
+  },
+  {
+   "conceptId": "BIO-congenital-chloride-diarrhea",
+   "title": "Congenital chloride diarrhea (SLC26A3)",
+   "aliases": [
+    "ccd slc26a3",
+    "slc26a3",
+    "dra exchanger"
+   ],
+   "mergedFrom": [
+    "Congenital chloride diarrhea (SLC26A3)"
+   ]
+  },
+  {
+   "conceptId": "BIO-glucose-galactose-malabsorption",
+   "title": "Glucose-galactose malabsorption",
+   "aliases": [
+    "ggm",
+    "slc5a1",
+    "sglt1 deficiency"
+   ],
+   "mergedFrom": [
+    "Glucose-galactose malabsorption"
+   ]
+  },
+  {
+   "conceptId": "BIO-barth-syndrome",
+   "title": "Barth syndrome (TAFAZZIN / TAZ)",
+   "aliases": [
+    "barth syndrome",
+    "tafazzin",
+    "3-mga type ii"
+   ],
+   "mergedFrom": [
+    "Barth syndrome (TAFAZZIN / TAZ)"
+   ]
+  },
+  {
+   "conceptId": "BIO-melas-syndrome",
+   "title": "MELAS syndrome (MT-TL1 m.3243A>G)",
+   "aliases": [
+    "melas",
+    "m.3243a>g",
+    "mt-tl1"
+   ],
+   "mergedFrom": [
+    "MELAS syndrome (MT-TL1 m.3243A>G)"
+   ]
+  },
+  {
+   "conceptId": "BIO-leigh-syndrome",
+   "title": "Leigh syndrome (SURF1 / COX)",
+   "aliases": [
+    "leigh syndrome",
+    "surf1",
+    "subacute necrotizing"
+   ],
+   "mergedFrom": [
+    "Leigh syndrome (SURF1 / COX)"
+   ]
+  },
+  {
+   "conceptId": "BIO-pyruvate-dehydrogenase-deficiency",
+   "title": "Pyruvate dehydrogenase deficiency",
+   "aliases": [
+    "pdh deficiency",
+    "pdha1",
+    "lactic acidosis"
+   ],
+   "mergedFrom": [
+    "Pyruvate dehydrogenase deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-fumarase-deficiency",
+   "title": "Fumarase deficiency (FH)",
+   "aliases": [
+    "fumarase deficiency",
+    "fumarate hydratase",
+    "fumaric aciduria"
+   ],
+   "mergedFrom": [
+    "Fumarase deficiency (FH)"
+   ]
+  },
+  {
+   "conceptId": "BIO-multiple-acyl-coa-dehydrogenase",
+   "title": "Multiple acyl-CoA dehydrogenase (MADD)",
+   "aliases": [
+    "glutaric acidemia type 2",
+    "madd",
+    "etfdh"
+   ],
+   "mergedFrom": [
+    "Multiple acyl-CoA dehydrogenase (MADD)"
+   ]
+  },
+  {
+   "conceptId": "BIO-scad-deficiency",
+   "title": "SCAD deficiency (ACADS)",
+   "aliases": [
+    "scad deficiency",
+    "acads",
+    "ethylmalonic aciduria"
+   ],
+   "mergedFrom": [
+    "SCAD deficiency (ACADS)"
+   ]
+  },
+  {
+   "conceptId": "BIO-schad-deficiency",
+   "title": "SCHAD deficiency (HADH hyperinsulinism)",
+   "aliases": [
+    "hadh hyperinsulinism",
+    "schad deficiency",
+    "protein hypoglycemia"
+   ],
+   "mergedFrom": [
+    "SCHAD deficiency (HADH hyperinsulinism)"
+   ]
+  },
+  {
+   "conceptId": "BIO-3-hmg-coa-synthase-2-deficiency",
+   "title": "3-HMG-CoA synthase 2 deficiency",
+   "aliases": [
+    "hmgcs2 deficiency",
+    "ketogenesis defect",
+    "hypoketotic hypoglycemia"
+   ],
+   "mergedFrom": [
+    "3-HMG-CoA synthase 2 deficiency"
+   ]
+  },
+  {
+   "conceptId": "BIO-scot-deficiency",
+   "title": "SCOT deficiency (OXCT1 ketoacidosis)",
+   "aliases": [
+    "scot deficiency",
+    "oxct1",
+    "ketolysis defect"
+   ],
+   "mergedFrom": [
+    "SCOT deficiency (OXCT1 ketoacidosis)"
+   ]
+  },
+  {
+   "conceptId": "BIO-fucosidosis",
+   "title": "Fucosidosis (FUCA1 deficiency)",
+   "aliases": [
+    "fucosidosis",
+    "fuca1",
+    "angiokeratoma"
+   ],
+   "mergedFrom": [
+    "Fucosidosis (FUCA1 deficiency)"
+   ]
+  },
+  {
+   "conceptId": "BIO-alpha-mannosidosis",
+   "title": "Alpha-mannosidosis (MAN2B1)",
+   "aliases": [
+    "alpha-mannosidosis",
+    "man2b1",
+    "velmanase alfa"
+   ],
+   "mergedFrom": [
+    "Alpha-mannosidosis (MAN2B1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-aspartylglucosaminuria",
+   "title": "Aspartylglucosaminuria (AGA)",
+   "aliases": [
+    "aspartylglucosaminuria",
+    "aga deficiency",
+    "finnish heritage"
+   ],
+   "mergedFrom": [
+    "Aspartylglucosaminuria (AGA)"
+   ]
+  },
+  {
+   "conceptId": "BIO-mucolipidosis-type-iv",
+   "title": "Mucolipidosis type IV (MCOLN1)",
+   "aliases": [
+    "mucolipidosis iv",
+    "mcoln1",
+    "trpml1 channel"
+   ],
+   "mergedFrom": [
+    "Mucolipidosis type IV (MCOLN1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-chediak-higashi-syndrome",
+   "title": "Chediak-Higashi syndrome (LYST)",
+   "aliases": [
+    "chediak-higashi",
+    "lyst mutation",
+    "giant granules"
+   ],
+   "mergedFrom": [
+    "Chediak-Higashi syndrome (LYST)"
+   ]
+  },
+  {
+   "conceptId": "BIO-hermansky-pudlak-syndrome",
+   "title": "Hermansky-Pudlak syndrome (HPS1)",
+   "aliases": [
+    "hermansky-pudlak",
+    "hps1",
+    "platelet dense bodies"
+   ],
+   "mergedFrom": [
+    "Hermansky-Pudlak syndrome (HPS1)"
+   ]
+  },
+  {
+   "conceptId": "BIO-trichothiodystrophy",
+   "title": "Trichothiodystrophy (ERCC2/XPD)",
+   "aliases": [
+    "trichothiodystrophy",
+    "tiger-tail hair",
+    "tfiih xpd"
+   ],
+   "mergedFrom": [
+    "Trichothiodystrophy (ERCC2/XPD)"
+   ]
+  },
+  {
+   "conceptId": "BIO-nijmegen-breakage-syndrome",
+   "title": "Nijmegen breakage syndrome (NBN)",
+   "aliases": [
+    "nijmegen breakage",
+    "nbn nibrin",
+    "mrn complex"
+   ],
+   "mergedFrom": [
+    "Nijmegen breakage syndrome (NBN)"
+   ]
+  },
+  {
+   "conceptId": "BIO-rothmund-thomson-syndrome",
+   "title": "Rothmund-Thomson syndrome (RECQL4)",
+   "aliases": [
+    "rothmund-thomson",
+    "recql4",
+    "poikiloderma osteosarcoma"
+   ],
+   "mergedFrom": [
+    "Rothmund-Thomson syndrome (RECQL4)"
+   ]
+  },
+  {
+   "conceptId": "BIO-dyskeratosis-congenita",
+   "title": "Dyskeratosis congenita (DKC1 / TERC)",
+   "aliases": [
+    "dyskeratosis congenita",
+    "dkc1 dyskerin",
+    "telomeropathy"
+   ],
+   "mergedFrom": [
+    "Dyskeratosis congenita (DKC1 / TERC)"
+   ]
+  },
+  {
+   "conceptId": "BIO-diamond-blackfan-anemia",
+   "title": "Diamond-Blackfan anemia (RPS19)",
+   "aliases": [
+    "diamond-blackfan",
+    "rps19",
+    "ribosomopathy"
+   ],
+   "mergedFrom": [
+    "Diamond-Blackfan anemia (RPS19)"
+   ]
+  },
+  {
+   "conceptId": "BIO-shwachman-diamond-syndrome",
+   "title": "Shwachman-Diamond syndrome (SBDS)",
+   "aliases": [
+    "shwachman-diamond",
+    "sbds mutation",
+    "pancreatic neutropenia"
+   ],
+   "mergedFrom": [
+    "Shwachman-Diamond syndrome (SBDS)"
+   ]
+  },
+  {
+   "conceptId": "BIO-congenital-dyserythropoietic-anemia",
+   "title": "Congenital dyserythropoietic anemia",
+   "aliases": [
+    "cda type i",
+    "cda type ii",
+    "hempas"
+   ],
+   "mergedFrom": [
+    "Congenital dyserythropoietic anemia"
+   ]
+  },
+  {
+   "conceptId": "BIO-pyrimidine-5-nucleotidase",
+   "title": "Pyrimidine 5'-nucleotidase (NT5C3A)",
+   "aliases": [
+    "pyrimidine 5-nucleotidase",
+    "nt5c3a",
+    "basophilic stippling"
+   ],
+   "mergedFrom": [
+    "Pyrimidine 5'-nucleotidase (NT5C3A)"
+   ]
+  }
+ ],
+ "toExisting": [
+  {
+   "concept": "Xeroderma pigmentosum (NER defect)",
+   "conceptId": "BIO-xeroderma-pigmentosum"
+  }
+ ],
+ "wrongSubject": []
+}

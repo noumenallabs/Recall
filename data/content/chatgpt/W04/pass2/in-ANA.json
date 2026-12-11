@@ -1,0 +1,3205 @@
+{
+"subject": "Anatomy",
+"code": "ANA",
+"proposed": [
+{
+"concept": "Aortic arch derivatives",
+"count": 4,
+"aliases": [
+"aortic arches",
+"pharyngeal arch arteries",
+"fourth aortic arch"
+],
+"sampleTopics": [
+"Aortic arch derivatives",
+"Aortic arch derivatives",
+"Aortic arch derivatives"
+]
+},
+{
+"concept": "Venous embryology and IVC",
+"count": 4,
+"aliases": [
+"ivc embryology",
+"cardinal veins",
+"vitelline veins"
+],
+"sampleTopics": [
+"Venous embryology and IVC",
+"Venous embryology and IVC",
+"Venous embryology and IVC"
+]
+},
+{
+"concept": "Cardiac septation embryology",
+"count": 4,
+"aliases": [
+"atrial septation",
+"ventricular septum",
+"conotruncal septum"
+],
+"sampleTopics": [
+"Cardiac septation embryology",
+"Cardiac septation embryology",
+"Cardiac septation embryology"
+]
+},
+{
+"concept": "Tracheoesophageal development",
+"count": 4,
+"aliases": [
+"respiratory diverticulum",
+"tracheoesophageal septum",
+"lung bud embryology"
+],
+"sampleTopics": [
+"Tracheoesophageal development",
+"Tracheoesophageal development",
+"Tracheoesophageal development"
+]
+},
+{
+"concept": "Pancreas embryology",
+"count": 4,
+"aliases": [
+"dorsal pancreatic bud",
+"ventral pancreatic bud",
+"pancreas divisum"
+],
+"sampleTopics": [
+"Pancreas embryology",
+"Pancreas embryology",
+"Pancreas embryology"
+]
+},
+{
+"concept": "Weber syndrome",
+"count": 4,
+"aliases": [
+"ventral midbrain stroke",
+"cerebral peduncle stroke",
+"midbrain syndrome"
+],
+"sampleTopics": [
+"Weber syndrome",
+"Weber syndrome",
+"Weber syndrome"
+]
+},
+{
+"concept": "Trigeminal nerve branches",
+"count": 4,
+"aliases": [
+"cn v branches",
+"ophthalmic nerve",
+"mandibular nerve"
+],
+"sampleTopics": [
+"Trigeminal nerve branches",
+"Trigeminal nerve branches",
+"Trigeminal nerve branches"
+]
+},
+{
+"concept": "Abducens nerve course",
+"count": 4,
+"aliases": [
+"cn vi palsy",
+"dorello canal",
+"lateral rectus palsy"
+],
+"sampleTopics": [
+"Abducens nerve course",
+"Abducens nerve course",
+"Abducens nerve course"
+]
+},
+{
+"concept": "Vagus nerve branches",
+"count": 4,
+"aliases": [
+"cn x anatomy",
+"vagal trunks",
+"auricular branch vagus"
+],
+"sampleTopics": [
+"Vagus nerve branches",
+"Vagus nerve branches",
+"Vagus nerve branches"
+]
+},
+{
+"concept": "Anterior abdominal wall layers",
+"count": 4,
+"aliases": [
+"scarpa fascia",
+"camper fascia",
+"transversalis fascia"
+],
+"sampleTopics": [
+"Anterior abdominal wall layers",
+"Anterior abdominal wall layers",
+"Anterior abdominal wall layers"
+]
+},
+{
+"concept": "Ischiorectal fossa",
+"count": 4,
+"aliases": [
+"ischioanal fossa",
+"perianal space",
+"pudendal canal wall"
+],
+"sampleTopics": [
+"Ischiorectal fossa",
+"Ischiorectal fossa",
+"Ischiorectal fossa"
+]
+},
+{
+"concept": "Pudendal nerve and canal",
+"count": 4,
+"aliases": [
+"alcock canal",
+"pudendal nerve block",
+"ischial spine nerve"
+],
+"sampleTopics": [
+"Pudendal nerve and canal",
+"Pudendal nerve and canal",
+"Pudendal nerve and canal"
+]
+},
+{
+"concept": "Tarsal tunnel anatomy",
+"count": 4,
+"aliases": [
+"flexor retinaculum ankle",
+"tibial nerve entrapment",
+"medial malleolus tunnel"
+],
+"sampleTopics": [
+"Tarsal tunnel anatomy",
+"Tarsal tunnel anatomy",
+"Tarsal tunnel anatomy"
+]
+},
+{
+"concept": "Arches of the foot",
+"count": 4,
+"aliases": [
+"medial longitudinal arch",
+"spring ligament",
+"transverse foot arch"
+],
+"sampleTopics": [
+"Arches of the foot",
+"Arches of the foot",
+"Arches of the foot"
+]
+},
+{
+"concept": "Ankle joint ligaments",
+"count": 4,
+"aliases": [
+"deltoid ligament",
+"atfl",
+"lateral ankle ligaments"
+],
+"sampleTopics": [
+"Ankle joint ligaments",
+"Ankle joint ligaments",
+"Ankle joint ligaments"
+]
+},
+{
+"concept": "Scalene muscles anatomy",
+"count": 4,
+"aliases": [
+"scalenus anterior",
+"interscalene triangle",
+"phrenic nerve relation"
+],
+"sampleTopics": [
+"Scalene muscles anatomy",
+"Scalene muscles anatomy",
+"Scalene muscles anatomy"
+]
+},
+{
+"concept": "Cervical plexus anatomy",
+"count": 4,
+"aliases": [
+"ansa cervicalis",
+"erb point neck",
+"phrenic nerve root"
+],
+"sampleTopics": [
+"Cervical plexus anatomy",
+"Cervical plexus anatomy",
+"Cervical plexus anatomy"
+]
+},
+{
+"concept": "Suboccipital triangle",
+"count": 4,
+"aliases": [
+"vertebral artery third",
+"suboccipital nerve",
+"greater occipital nerve"
+],
+"sampleTopics": [
+"Suboccipital triangle",
+"Suboccipital triangle",
+"Suboccipital triangle"
+]
+},
+{
+"concept": "Dural venous sinuses",
+"count": 4,
+"aliases": [
+"superior sagittal sinus",
+"confluence of sinuses",
+"sigmoid sinus"
+],
+"sampleTopics": [
+"Dural venous sinuses",
+"Dural venous sinuses",
+"Dural venous sinuses"
+]
+},
+{
+"concept": "Circle of Willis",
+"count": 4,
+"aliases": [
+"cerebral arterial circle",
+"anterior communicating",
+"posterior communicating"
+],
+"sampleTopics": [
+"Circle of Willis",
+"Circle of Willis",
+"Circle of Willis"
+]
+},
+{
+"concept": "Brachial artery and anastomoses",
+"count": 4,
+"aliases": [
+"profunda brachii",
+"elbow anastomosis",
+"cubital artery"
+],
+"sampleTopics": [
+"Brachial artery and anastomoses",
+"Brachial artery and anastomoses",
+"Brachial artery and anastomoses"
+]
+},
+{
+"concept": "Azygos venous system",
+"count": 4,
+"aliases": [
+"azygos vein",
+"hemiazygos vein",
+"accessory hemiazygos"
+],
+"sampleTopics": [
+"Azygos venous system",
+"Azygos venous system",
+"Azygos venous system"
+]
+},
+{
+"concept": "Sympathetic trunk and ganglia",
+"count": 4,
+"aliases": [
+"stellate ganglion",
+"splanchnic nerves",
+"white rami communicantes"
+],
+"sampleTopics": [
+"Sympathetic trunk and ganglia",
+"Sympathetic trunk and ganglia",
+"Sympathetic trunk and ganglia"
+]
+},
+{
+"concept": "Laryngeal cartilages and membranes",
+"count": 4,
+"aliases": [
+"cricothyroid membrane",
+"conus elasticus",
+"quadrangular membrane"
+],
+"sampleTopics": [
+"Laryngeal cartilages and membranes",
+"Laryngeal cartilages and membranes",
+"Laryngeal cartilages and membranes"
+]
+},
+{
+"concept": "Cerebral cortex Brodmann areas",
+"count": 4,
+"aliases": [
+"broca area",
+"wernicke area",
+"brodmann areas"
+],
+"sampleTopics": [
+"Cerebral cortex Brodmann areas",
+"Cerebral cortex Brodmann areas",
+"Cerebral cortex Brodmann areas"
+]
+},
+{
+"concept": "Celiac trunk and foregut arteries",
+"count": 4,
+"aliases": [
+"celiac trunk",
+"foregut blood supply",
+"median arcuate ligament"
+],
+"sampleTopics": [
+"Celiac trunk and foregut arteries",
+"Celiac trunk and foregut arteries",
+"Celiac trunk and foregut arteries"
+]
+},
+{
+"concept": "Superior mesenteric artery anatomy",
+"count": 4,
+"aliases": [
+"sma branches",
+"midgut blood supply",
+"nutcracker syndrome"
+],
+"sampleTopics": [
+"Superior mesenteric artery anatomy",
+"Superior mesenteric artery anatomy",
+"Superior mesenteric artery anatomy"
+]
+},
+{
+"concept": "Inferior mesenteric artery anatomy",
+"count": 4,
+"aliases": [
+"ima branches",
+"hindgut blood supply",
+"sudeck critical point"
+],
+"sampleTopics": [
+"Inferior mesenteric artery anatomy",
+"Inferior mesenteric artery anatomy",
+"Inferior mesenteric artery anatomy"
+]
+},
+{
+"concept": "Perineal body and pelvic floor",
+"count": 4,
+"aliases": [
+"perineal body",
+"levator ani",
+"urogenital diaphragm"
+],
+"sampleTopics": [
+"Perineal body and pelvic floor",
+"Perineal body and pelvic floor",
+"Perineal body and pelvic floor"
+]
+},
+{
+"concept": "Cardiac conduction system anatomy",
+"count": 4,
+"aliases": [
+"sa node",
+"av node",
+"bundle of his"
+],
+"sampleTopics": [
+"Cardiac conduction system anatomy",
+"Cardiac conduction system anatomy",
+"Cardiac conduction system anatomy"
+]
+},
+{
+"concept": "Coronary sinus and cardiac veins",
+"count": 4,
+"aliases": [
+"coronary sinus",
+"great cardiac vein",
+"thebesian veins"
+],
+"sampleTopics": [
+"Coronary sinus and cardiac veins",
+"Coronary sinus and cardiac veins",
+"Coronary sinus and cardiac veins"
+]
+},
+{
+"concept": "Musculocutaneous nerve anatomy",
+"count": 4,
+"aliases": [
+"coracobrachialis nerve",
+"lateral forearm nerve",
+"biceps innervation"
+],
+"sampleTopics": [
+"Musculocutaneous nerve anatomy",
+"Musculocutaneous nerve anatomy",
+"Musculocutaneous nerve anatomy"
+]
+},
+{
+"concept": "Axillary nerve and quadrangular space",
+"count": 4,
+"aliases": [
+"axillary nerve",
+"quadrangular space",
+"regimental badge"
+],
+"sampleTopics": [
+"Axillary nerve and quadrangular space",
+"Axillary nerve and quadrangular space",
+"Axillary nerve and quadrangular space"
+]
+},
+{
+"concept": "Anterior interosseous nerve syndrome",
+"count": 4,
+"aliases": [
+"ain palsy",
+"kiloh-nevin syndrome",
+"ok sign palsy"
+],
+"sampleTopics": [
+"Anterior interosseous nerve syndrome",
+"Anterior interosseous nerve syndrome",
+"Anterior interosseous nerve syndrome"
+]
+},
+{
+"concept": "Posterior interosseous nerve syndrome",
+"count": 4,
+"aliases": [
+"pin palsy",
+"arcade of frohse",
+"finger drop"
+],
+"sampleTopics": [
+"Posterior interosseous nerve syndrome",
+"Posterior interosseous nerve syndrome",
+"Posterior interosseous nerve syndrome"
+]
+},
+{
+"concept": "Guyon canal and ulnar tunnel",
+"count": 4,
+"aliases": [
+"guyon canal",
+"ulnar tunnel syndrome",
+"pisohamate ligament"
+],
+"sampleTopics": [
+"Guyon canal and ulnar tunnel",
+"Guyon canal and ulnar tunnel",
+"Guyon canal and ulnar tunnel"
+]
+},
+{
+"concept": "Carpal bones and scaphoid osteology",
+"count": 4,
+"aliases": [
+"scaphoid blood supply",
+"carpal bones",
+"lunate dislocation"
+],
+"sampleTopics": [
+"Carpal bones and scaphoid osteology",
+"Carpal bones and scaphoid osteology",
+"Carpal bones and scaphoid osteology"
+]
+},
+{
+"concept": "Clavicle and scapula osteology",
+"count": 4,
+"aliases": [
+"clavicle fracture",
+"coracoid process",
+"glenoid labrum"
+],
+"sampleTopics": [
+"Clavicle and scapula osteology",
+"Clavicle and scapula osteology",
+"Clavicle and scapula osteology"
+]
+},
+{
+"concept": "Humerus fractures and nerve risks",
+"count": 4,
+"aliases": [
+"surgical neck humerus",
+"spiral groove",
+"medial epicondyle"
+],
+"sampleTopics": [
+"Humerus fractures and nerve risks",
+"Humerus fractures and nerve risks",
+"Humerus fractures and nerve risks"
+]
+},
+{
+"concept": "Femur neck and blood supply",
+"count": 4,
+"aliases": [
+"medial circumflex femoral",
+"retinacular arteries",
+"avascular necrosis"
+],
+"sampleTopics": [
+"Femur neck and blood supply",
+"Femur neck and blood supply",
+"Femur neck and blood supply"
+]
+},
+{
+"concept": "Skull base foramina and contents",
+"count": 4,
+"aliases": [
+"jugular foramen",
+"foramen spinosum",
+"foramen lacerum"
+],
+"sampleTopics": [
+"Skull base foramina and contents",
+"Skull base foramina and contents",
+"Skull base foramina and contents"
+]
+},
+{
+"concept": "Lateral pontine Marie-Foix syndrome",
+"count": 4,
+"aliases": [
+"aica stroke",
+"lateral pontine stroke",
+"marie-foix syndrome"
+],
+"sampleTopics": [
+"Lateral pontine Marie-Foix syndrome",
+"Lateral pontine Marie-Foix syndrome",
+"Lateral pontine Marie-Foix syndrome"
+]
+},
+{
+"concept": "Parinaud dorsal midbrain syndrome",
+"count": 4,
+"aliases": [
+"parinaud syndrome",
+"dorsal midbrain",
+"vertical gaze palsy"
+],
+"sampleTopics": [
+"Parinaud dorsal midbrain syndrome",
+"Parinaud dorsal midbrain syndrome",
+"Parinaud dorsal midbrain syndrome"
+]
+},
+{
+"concept": "Spinal cord ascending sensory tracts",
+"count": 4,
+"aliases": [
+"dorsal column",
+"spinothalamic tract",
+"medial lemniscus"
+],
+"sampleTopics": [
+"Spinal cord ascending sensory tracts",
+"Spinal cord ascending sensory tracts",
+"Spinal cord ascending sensory tracts"
+]
+},
+{
+"concept": "Anterior spinal artery syndrome",
+"count": 4,
+"aliases": [
+"anterior cord syndrome",
+"artery of adamkiewicz",
+"spinal cord infarct"
+],
+"sampleTopics": [
+"Anterior spinal artery syndrome",
+"Anterior spinal artery syndrome",
+"Anterior spinal artery syndrome"
+]
+},
+{
+"concept": "Thyroid embryology and thyroglossal",
+"count": 4,
+"aliases": [
+"thyroid embryology",
+"thyroglossal duct cyst",
+"foramen cecum"
+],
+"sampleTopics": [
+"Thyroid embryology and thyroglossal",
+"Thyroid embryology and thyroglossal",
+"Thyroid embryology and thyroglossal"
+]
+},
+{
+"concept": "Parathyroid embryology and migration",
+"count": 4,
+"aliases": [
+"parathyroid embryology",
+"pharyngeal pouch 3 4",
+"ectopic parathyroid"
+],
+"sampleTopics": [
+"Parathyroid embryology and migration",
+"Parathyroid embryology and migration",
+"Parathyroid embryology and migration"
+]
+},
+{
+"concept": "Face and palate embryology",
+"count": 4,
+"aliases": [
+"face embryology",
+"palate development",
+"cleft lip palate"
+],
+"sampleTopics": [
+"Face and palate embryology",
+"Face and palate embryology",
+"Face and palate embryology"
+]
+},
+{
+"concept": "Hindgut and cloacal embryology",
+"count": 4,
+"aliases": [
+"hindgut embryology",
+"cloaca urorectal septum",
+"pectinate line"
+],
+"sampleTopics": [
+"Hindgut and cloacal embryology",
+"Hindgut and cloacal embryology",
+"Hindgut and cloacal embryology"
+]
+},
+{
+"concept": "Spleen anatomy and embryology",
+"count": 4,
+"aliases": [
+"spleen anatomy",
+"spleen embryology",
+"splenorenal ligament"
+],
+"sampleTopics": [
+"Spleen anatomy and embryology",
+"Spleen anatomy and embryology",
+"Spleen anatomy and embryology"
+]
+},
+{
+"concept": "Thoracic duct and chyle drainage",
+"count": 4,
+"aliases": [
+"thoracic duct",
+"cisterna chyli",
+"chylothorax anatomy"
+],
+"sampleTopics": [
+"Thoracic duct and chyle drainage",
+"Thoracic duct and chyle drainage",
+"Thoracic duct and chyle drainage"
+]
+},
+{
+"concept": "Great vessels and aortic relations",
+"count": 4,
+"aliases": [
+"aortic arch relations",
+"great vessels thorax",
+"ligamentum arteriosum"
+],
+"sampleTopics": [
+"Great vessels and aortic relations",
+"Great vessels and aortic relations",
+"Great vessels and aortic relations"
+]
+},
+{
+"concept": "Hilum of lung anatomical relations",
+"count": 4,
+"aliases": [
+"lung hilum relations",
+"pulmonary root anatomy",
+"eparterial bronchus"
+],
+"sampleTopics": [
+"Hilum of lung anatomical relations",
+"Hilum of lung anatomical relations",
+"Hilum of lung anatomical relations"
+]
+},
+{
+"concept": "Coronary artery anomalies and supply",
+"count": 4,
+"aliases": [
+"coronary artery supply",
+"conduction blood supply",
+"papillary muscle supply"
+],
+"sampleTopics": [
+"Coronary artery anomalies and supply",
+"Coronary artery anomalies and supply",
+"Coronary artery anomalies and supply"
+]
+},
+{
+"concept": "Inguinal hernia surgical anatomy",
+"count": 4,
+"aliases": [
+"inguinal canal anatomy",
+"hesselbach triangle",
+"indirect direct hernia"
+],
+"sampleTopics": [
+"Inguinal hernia surgical anatomy",
+"Inguinal hernia surgical anatomy",
+"Inguinal hernia surgical anatomy"
+]
+},
+{
+"concept": "Femoral sheath and femoral hernia",
+"count": 4,
+"aliases": [
+"femoral sheath",
+"femoral canal hernia",
+"femoral ring relations"
+],
+"sampleTopics": [
+"Femoral sheath and femoral hernia",
+"Femoral sheath and femoral hernia",
+"Femoral sheath and femoral hernia"
+]
+},
+{
+"concept": "Gluteal region and piriformis relations",
+"count": 4,
+"aliases": [
+"gluteal region anatomy",
+"piriformis relations",
+"trendelenburg gait"
+],
+"sampleTopics": [
+"Gluteal region and piriformis relations",
+"Gluteal region and piriformis relations",
+"Gluteal region and piriformis relations"
+]
+},
+{
+"concept": "Common fibular nerve and foot drop",
+"count": 4,
+"aliases": [
+"common fibular nerve",
+"common peroneal palsy",
+"foot drop anatomy"
+],
+"sampleTopics": [
+"Common fibular nerve and foot drop",
+"Common fibular nerve and foot drop",
+"Common fibular nerve and foot drop"
+]
+},
+{
+"concept": "Popliteal artery and genicular network",
+"count": 4,
+"aliases": [
+"popliteal fossa",
+"popliteal artery",
+"genicular anastomosis"
+],
+"sampleTopics": [
+"Popliteal artery and genicular network",
+"Popliteal artery and genicular network",
+"Popliteal artery and genicular network"
+]
+},
+{
+"concept": "Liver ligaments and bare area",
+"count": 4,
+"aliases": [
+"liver ligaments",
+"bare area of liver",
+"pringle maneuver"
+],
+"sampleTopics": [
+"Liver ligaments and bare area",
+"Liver ligaments and bare area",
+"Liver ligaments and bare area"
+]
+},
+{
+"concept": "Caudate lobe and Budd-Chiari anatomy",
+"count": 4,
+"aliases": [
+"caudate lobe liver",
+"couinaud segment 1",
+"budd chiari anatomy"
+],
+"sampleTopics": [
+"Caudate lobe and Budd-Chiari anatomy",
+"Caudate lobe and Budd-Chiari anatomy",
+"Caudate lobe and Budd-Chiari anatomy"
+]
+},
+{
+"concept": "Facial nerve intrapetrous branches",
+"count": 4,
+"aliases": [
+"facial nerve branches",
+"chorda tympani",
+"bell palsy localization"
+],
+"sampleTopics": [
+"Facial nerve intrapetrous branches",
+"Facial nerve intrapetrous branches",
+"Facial nerve intrapetrous branches"
+]
+},
+{
+"concept": "Corneal and blink reflex pathways",
+"count": 4,
+"aliases": [
+"corneal reflex pathway",
+"blink reflex anatomy",
+"ophthalmic nerve v1"
+],
+"sampleTopics": [
+"Corneal and blink reflex pathways",
+"Corneal and blink reflex pathways",
+"Corneal and blink reflex pathways"
+]
+},
+{
+"concept": "Cavernous sinus thrombosis anatomy",
+"count": 4,
+"aliases": [
+"cavernous sinus anatomy",
+"cavernous sinus nerves",
+"danger triangle face"
+],
+"sampleTopics": [
+"Cavernous sinus thrombosis anatomy",
+"Cavernous sinus thrombosis anatomy",
+"Cavernous sinus thrombosis anatomy"
+]
+},
+{
+"concept": "Laryngeal lymphatic drainage anatomy",
+"count": 4,
+"aliases": [
+"larynx lymphatics",
+"vocal fold lymphatic",
+"glottic cancer spread"
+],
+"sampleTopics": [
+"Laryngeal lymphatic drainage anatomy",
+"Laryngeal lymphatic drainage anatomy",
+"Laryngeal lymphatic drainage anatomy"
+]
+},
+{
+"concept": "Diaphragm embryology and hernias",
+"count": 4,
+"aliases": [
+"diaphragm embryology",
+"bochdalek hernia",
+"diaphragmatic openings"
+],
+"sampleTopics": [
+"Diaphragm embryology and hernias",
+"Diaphragm embryology and hernias",
+"Diaphragm embryology and hernias"
+]
+},
+{
+"concept": "Spinal cord meninges and LP anatomy",
+"count": 4,
+"aliases": [
+"lumbar puncture layers",
+"conus medullaris level",
+"cauda equina meninges"
+],
+"sampleTopics": [
+"Spinal cord meninges and LP anatomy",
+"Spinal cord meninges and LP anatomy",
+"Spinal cord meninges and LP anatomy"
+]
+},
+{
+"concept": "Hypothalamus nuclei and functions",
+"count": 4,
+"aliases": [
+"hypothalamus nuclei",
+"suprachiasmatic nucleus",
+"satiety hunger nuclei"
+],
+"sampleTopics": [
+"Hypothalamus nuclei and functions",
+"Hypothalamus nuclei and functions",
+"Hypothalamus nuclei and functions"
+]
+},
+{
+"concept": "Hippocampus and limbic system",
+"count": 4,
+"aliases": [
+"hippocampus anatomy",
+"papez memory circuit",
+"kluver bucy syndrome"
+],
+"sampleTopics": [
+"Hippocampus and limbic system",
+"Hippocampus and limbic system",
+"Hippocampus and limbic system"
+]
+},
+{
+"concept": "Pelvic bone and sacrum osteology",
+"count": 4,
+"aliases": [
+"pelvis osteology",
+"pelvic inlet diameters",
+"sacrum anatomy"
+],
+"sampleTopics": [
+"Pelvic bone and sacrum osteology",
+"Pelvic bone and sacrum osteology",
+"Pelvic bone and sacrum osteology"
+]
+},
+{
+"concept": "Extraocular muscles and orbital actions",
+"count": 4,
+"aliases": [
+"extraocular muscles",
+"annulus of zinn",
+"inferior oblique"
+],
+"sampleTopics": [
+"Extraocular muscles and orbital actions",
+"Extraocular muscles and orbital actions",
+"Extraocular muscles and orbital actions"
+]
+},
+{
+"concept": "Orbit walls and blowout fracture",
+"count": 4,
+"aliases": [
+"orbit walls",
+"orbital blowout fracture",
+"lamina papyracea"
+],
+"sampleTopics": [
+"Orbit walls and blowout fracture",
+"Orbit walls and blowout fracture",
+"Orbit walls and blowout fracture"
+]
+},
+{
+"concept": "Middle ear ossicles and walls",
+"count": 4,
+"aliases": [
+"middle ear anatomy",
+"auditory ossicles",
+"tympanic cavity walls"
+],
+"sampleTopics": [
+"Middle ear ossicles and walls",
+"Middle ear ossicles and walls",
+"Middle ear ossicles and walls"
+]
+},
+{
+"concept": "Parotid gland and Frey syndrome",
+"count": 4,
+"aliases": [
+"parotid gland anatomy",
+"stensen duct",
+"frey syndrome"
+],
+"sampleTopics": [
+"Parotid gland and Frey syndrome",
+"Parotid gland and Frey syndrome",
+"Parotid gland and Frey syndrome"
+]
+},
+{
+"concept": "Submandibular gland and Wharton duct",
+"count": 4,
+"aliases": [
+"submandibular gland",
+"wharton duct",
+"lingual nerve relation"
+],
+"sampleTopics": [
+"Submandibular gland and Wharton duct",
+"Submandibular gland and Wharton duct",
+"Submandibular gland and Wharton duct"
+]
+},
+{
+"concept": "Rotator cuff muscles and impingement",
+"count": 4,
+"aliases": [
+"rotator cuff muscles",
+"supraspinatus impingement",
+"subscapularis"
+],
+"sampleTopics": [
+"Rotator cuff muscles and impingement",
+"Rotator cuff muscles and impingement",
+"Rotator cuff muscles and impingement"
+]
+},
+{
+"concept": "Cubital fossa boundaries and contents",
+"count": 4,
+"aliases": [
+"cubital fossa anatomy",
+"bicipital aponeurosis",
+"median cubital vein"
+],
+"sampleTopics": [
+"Cubital fossa boundaries and contents",
+"Cubital fossa boundaries and contents",
+"Cubital fossa boundaries and contents"
+]
+},
+{
+"concept": "Carpal tunnel and median nerve",
+"count": 4,
+"aliases": [
+"carpal tunnel syndrome",
+"median nerve anatomy",
+"palmar cutaneous branch"
+],
+"sampleTopics": [
+"Carpal tunnel and median nerve",
+"Carpal tunnel and median nerve",
+"Carpal tunnel and median nerve"
+]
+},
+{
+"concept": "Radial nerve lesions by level",
+"count": 4,
+"aliases": [
+"radial nerve palsy",
+"wrist drop anatomy",
+"spiral groove injury"
+],
+"sampleTopics": [
+"Radial nerve lesions by level",
+"Radial nerve lesions by level",
+"Radial nerve lesions by level"
+]
+},
+{
+"concept": "Knee cruciate ligaments and stability",
+"count": 4,
+"aliases": [
+"anterior cruciate acl",
+"posterior cruciate pcl",
+"knee stability anatomy"
+],
+"sampleTopics": [
+"Knee cruciate ligaments and stability",
+"Knee cruciate ligaments and stability",
+"Knee cruciate ligaments and stability"
+]
+},
+{
+"concept": "Knee menisci and unhappy triad",
+"count": 4,
+"aliases": [
+"knee menisci",
+"unhappy triad knee",
+"popliteus unlocking"
+],
+"sampleTopics": [
+"Knee menisci and unhappy triad",
+"Knee menisci and unhappy triad",
+"Knee menisci and unhappy triad"
+]
+},
+{
+"concept": "Pleural reflections and recesses",
+"count": 4,
+"aliases": [
+"pleural reflections",
+"costodiaphragmatic recess",
+"thoracentesis anatomy"
+],
+"sampleTopics": [
+"Pleural reflections and recesses",
+"Pleural reflections and recesses",
+"Pleural reflections and recesses"
+]
+},
+{
+"concept": "Mediastinum divisions and contents",
+"count": 4,
+"aliases": [
+"mediastinum divisions",
+"sternal angle plane",
+"posterior mediastinum"
+],
+"sampleTopics": [
+"Mediastinum divisions and contents",
+"Mediastinum divisions and contents",
+"Mediastinum divisions and contents"
+]
+},
+{
+"concept": "Pericardial sinuses and tamponade",
+"count": 4,
+"aliases": [
+"pericardial sinuses",
+"transverse sinus heart",
+"oblique sinus heart"
+],
+"sampleTopics": [
+"Pericardial sinuses and tamponade",
+"Pericardial sinuses and tamponade",
+"Pericardial sinuses and tamponade"
+]
+},
+{
+"concept": "Kidney relations and renal fascia",
+"count": 4,
+"aliases": [
+"kidney anatomy relations",
+"gerota renal fascia",
+"renal hilum order"
+],
+"sampleTopics": [
+"Kidney relations and renal fascia",
+"Kidney relations and renal fascia",
+"Kidney relations and renal fascia"
+]
+},
+{
+"concept": "Ureter constrictions and relations",
+"count": 4,
+"aliases": [
+"ureter constrictions",
+"water under the bridge",
+"ureteric calculus sites"
+],
+"sampleTopics": [
+"Ureter constrictions and relations",
+"Ureter constrictions and relations",
+"Ureter constrictions and relations"
+]
+},
+{
+"concept": "Prostate zones and venous drainage",
+"count": 4,
+"aliases": [
+"prostate zones",
+"batson venous plexus",
+"prostate cancer zone"
+],
+"sampleTopics": [
+"Prostate zones and venous drainage",
+"Prostate zones and venous drainage",
+"Prostate zones and venous drainage"
+]
+},
+{
+"concept": "Male urethra segments and rupture",
+"count": 4,
+"aliases": [
+"male urethra anatomy",
+"membranous urethra tear",
+"bulbar urethra injury"
+],
+"sampleTopics": [
+"Male urethra segments and rupture",
+"Male urethra segments and rupture",
+"Male urethra segments and rupture"
+]
+},
+{
+"concept": "Uterus ligaments and pouch of Douglas",
+"count": 4,
+"aliases": [
+"uterine ligaments",
+"pouch of douglas",
+"broad ligament contents"
+],
+"sampleTopics": [
+"Uterus ligaments and pouch of Douglas",
+"Uterus ligaments and pouch of Douglas",
+"Uterus ligaments and pouch of Douglas"
+]
+},
+{
+"concept": "Internal capsule tracts and strokes",
+"count": 4,
+"aliases": [
+"internal capsule anatomy",
+"lenticulostriate stroke",
+"genu corticobulbar"
+],
+"sampleTopics": [
+"Internal capsule tracts and strokes",
+"Internal capsule tracts and strokes",
+"Internal capsule tracts and strokes"
+]
+},
+{
+"concept": "Basal ganglia direct indirect pathways",
+"count": 4,
+"aliases": [
+"basal ganglia pathways",
+"subthalamic hemiballismus",
+"striatum anatomy"
+],
+"sampleTopics": [
+"Basal ganglia direct indirect pathways",
+"Basal ganglia direct indirect pathways",
+"Basal ganglia direct indirect pathways"
+]
+},
+{
+"concept": "Cerebellar peduncles and syndromes",
+"count": 4,
+"aliases": [
+"cerebellar peduncles",
+"cerebellar vermis ataxia",
+"deep cerebellar nuclei"
+],
+"sampleTopics": [
+"Cerebellar peduncles and syndromes",
+"Cerebellar peduncles and syndromes",
+"Cerebellar peduncles and syndromes"
+]
+},
+{
+"concept": "Compact bone and osteon histology",
+"count": 4,
+"aliases": [
+"bone histology osteon",
+"haversian volkmann canals",
+"howship lacunae"
+],
+"sampleTopics": [
+"Compact bone and osteon histology",
+"Compact bone and osteon histology",
+"Compact bone and osteon histology"
+]
+},
+{
+"concept": "Gastric gland and parietal histology",
+"count": 4,
+"aliases": [
+"gastric gland histology",
+"parietal cells",
+"intrinsic factor stomach"
+],
+"sampleTopics": [
+"Gastric gland and parietal histology",
+"Gastric gland and parietal histology",
+"Gastric gland and parietal histology"
+]
+},
+{
+"concept": "Epidermal layers and skin histology",
+"count": 4,
+"aliases": [
+"skin histology epidermis",
+"stratum lucidum",
+"langerhans merkel cells"
+],
+"sampleTopics": [
+"Epidermal layers and skin histology",
+"Epidermal layers and skin histology",
+"Epidermal layers and skin histology"
+]
+},
+{
+"concept": "Pharyngeal muscles and Waldeyer ring",
+"count": 4,
+"aliases": [
+"pharyngeal muscles",
+"stylopharyngeus nerve",
+"waldeyer tonsillar ring"
+],
+"sampleTopics": [
+"Pharyngeal muscles and Waldeyer ring",
+"Pharyngeal muscles and Waldeyer ring",
+"Pharyngeal muscles and Waldeyer ring"
+]
+},
+{
+"concept": "Killian dehiscence and Zenker pouch",
+"count": 4,
+"aliases": [
+"killian dehiscence",
+"zenker diverticulum",
+"cricopharyngeus muscle"
+],
+"sampleTopics": [
+"Killian dehiscence and Zenker pouch",
+"Killian dehiscence and Zenker pouch",
+"Killian dehiscence and Zenker pouch"
+]
+},
+{
+"concept": "Nasal cavity walls and sinus drainage",
+"count": 4,
+"aliases": [
+"paranasal sinus drainage",
+"nasal meatuses",
+"hiatus semilunaris"
+],
+"sampleTopics": [
+"Nasal cavity walls and sinus drainage",
+"Nasal cavity walls and sinus drainage",
+"Nasal cavity walls and sinus drainage"
+]
+},
+{
+"concept": "Kiesselbach plexus and epistaxis",
+"count": 4,
+"aliases": [
+"kiesselbach plexus",
+"little area epistaxis",
+"sphenopalatine artery"
+],
+"sampleTopics": [
+"Kiesselbach plexus and epistaxis",
+"Kiesselbach plexus and epistaxis",
+"Kiesselbach plexus and epistaxis"
+]
+},
+{
+"concept": "Hypoglossal nerve and tongue muscles",
+"count": 4,
+"aliases": [
+"hypoglossal nerve cn xii",
+"genioglossus deviation",
+"palatoglossus vagus"
+],
+"sampleTopics": [
+"Hypoglossal nerve and tongue muscles",
+"Hypoglossal nerve and tongue muscles",
+"Hypoglossal nerve and tongue muscles"
+]
+},
+{
+"concept": "Glossopharyngeal nerve and gag reflex",
+"count": 4,
+"aliases": [
+"glossopharyngeal cn ix",
+"gag reflex pathway",
+"carotid sinus nerve"
+],
+"sampleTopics": [
+"Glossopharyngeal nerve and gag reflex",
+"Glossopharyngeal nerve and gag reflex",
+"Glossopharyngeal nerve and gag reflex"
+]
+},
+{
+"concept": "Thymus histology and Hassall bodies",
+"count": 4,
+"aliases": [
+"thymus histology",
+"hassall corpuscles",
+"blood thymus barrier"
+],
+"sampleTopics": [
+"Thymus histology and Hassall bodies",
+"Thymus histology and Hassall bodies",
+"Thymus histology and Hassall bodies"
+]
+},
+{
+"concept": "Lymph node cortex and paracortex",
+"count": 4,
+"aliases": [
+"lymph node histology",
+"paracortex t cells",
+"high endothelial venules"
+],
+"sampleTopics": [
+"Lymph node cortex and paracortex",
+"Lymph node cortex and paracortex",
+"Lymph node cortex and paracortex"
+]
+},
+{
+"concept": "Gallbladder and Calot triangle anatomy",
+"count": 4,
+"aliases": [
+"calot triangle anatomy",
+"cystic artery origin",
+"gallbladder anatomy"
+],
+"sampleTopics": [
+"Gallbladder and Calot triangle anatomy",
+"Gallbladder and Calot triangle anatomy",
+"Gallbladder and Calot triangle anatomy"
+]
+},
+{
+"concept": "Extrahepatic biliary tree and Oddi",
+"count": 4,
+"aliases": [
+"common bile duct",
+"sphincter of oddi",
+"ampulla of vater"
+],
+"sampleTopics": [
+"Extrahepatic biliary tree and Oddi",
+"Extrahepatic biliary tree and Oddi",
+"Extrahepatic biliary tree and Oddi"
+]
+},
+{
+"concept": "Heart chambers and papillary valves",
+"count": 4,
+"aliases": [
+"heart chambers anatomy",
+"crista terminalis",
+"fossa ovalis"
+],
+"sampleTopics": [
+"Heart chambers and papillary valves",
+"Heart chambers and papillary valves",
+"Heart chambers and papillary valves"
+]
+},
+{
+"concept": "Fetal circulation and postnatal shunts",
+"count": 4,
+"aliases": [
+"fetal circulation shunts",
+"ductus venosus remnant",
+"ductus arteriosus"
+],
+"sampleTopics": [
+"Fetal circulation and postnatal shunts",
+"Fetal circulation and postnatal shunts",
+"Fetal circulation and postnatal shunts"
+]
+},
+{
+"concept": "Pharyngeal arch muscle derivatives",
+"count": 4,
+"aliases": [
+"pharyngeal arch muscles",
+"first arch derivatives",
+"second arch derivatives"
+],
+"sampleTopics": [
+"Pharyngeal arch muscle derivatives",
+"Pharyngeal arch muscle derivatives",
+"Pharyngeal arch muscle derivatives"
+]
+},
+{
+"concept": "Pharyngeal clefts and branchial cysts",
+"count": 4,
+"aliases": [
+"branchial cleft cyst",
+"cervical sinus of his",
+"external auditory meatus"
+],
+"sampleTopics": [
+"Pharyngeal clefts and branchial cysts",
+"Pharyngeal clefts and branchial cysts",
+"Pharyngeal clefts and branchial cysts"
+]
+},
+{
+"concept": "Brachial plexus cords and roots",
+"count": 4,
+"aliases": [
+"brachial plexus cords",
+"posterior cord branches",
+"medial lateral cords"
+],
+"sampleTopics": [
+"Brachial plexus cords and roots",
+"Brachial plexus cords and roots",
+"Brachial plexus cords and roots"
+]
+},
+{
+"concept": "Ulnar nerve cubital tunnel anatomy",
+"count": 4,
+"aliases": [
+"cubital tunnel syndrome",
+"ulnar nerve elbow",
+"osborne ligament"
+],
+"sampleTopics": [
+"Ulnar nerve cubital tunnel anatomy",
+"Ulnar nerve cubital tunnel anatomy",
+"Ulnar nerve cubital tunnel anatomy"
+]
+},
+{
+"concept": "Lumbricals and interossei hand actions",
+"count": 4,
+"aliases": [
+"hand lumbricals",
+"dorsal palmar interossei",
+"intrinsic hand muscles"
+],
+"sampleTopics": [
+"Lumbricals and interossei hand actions",
+"Lumbricals and interossei hand actions",
+"Lumbricals and interossei hand actions"
+]
+},
+{
+"concept": "Anatomical snuffbox boundaries",
+"count": 4,
+"aliases": [
+"anatomical snuffbox",
+"radial artery snuffbox",
+"de quervain tendons"
+],
+"sampleTopics": [
+"Anatomical snuffbox boundaries",
+"Anatomical snuffbox boundaries",
+"Anatomical snuffbox boundaries"
+]
+},
+{
+"concept": "Sciatic nerve course and divisions",
+"count": 4,
+"aliases": [
+"sciatic nerve anatomy",
+"tibial fibular divisions",
+"hamstring innervation"
+],
+"sampleTopics": [
+"Sciatic nerve course and divisions",
+"Sciatic nerve course and divisions",
+"Sciatic nerve course and divisions"
+]
+},
+{
+"concept": "Femoral triangle boundaries and hernia",
+"count": 4,
+"aliases": [
+"femoral triangle borders",
+"scarpa triangle",
+"femoral navl order"
+],
+"sampleTopics": [
+"Femoral triangle boundaries and hernia",
+"Femoral triangle boundaries and hernia",
+"Femoral triangle boundaries and hernia"
+]
+},
+{
+"concept": "Adductor canal and saphenous nerve",
+"count": 4,
+"aliases": [
+"adductor hunter canal",
+"saphenous nerve block",
+"subsartorial canal"
+],
+"sampleTopics": [
+"Adductor canal and saphenous nerve",
+"Adductor canal and saphenous nerve",
+"Adductor canal and saphenous nerve"
+]
+},
+{
+"concept": "Spinal cord descending motor tracts",
+"count": 4,
+"aliases": [
+"corticospinal tract",
+"pyramidal decussation",
+"rubrospinal tract"
+],
+"sampleTopics": [
+"Spinal cord descending motor tracts",
+"Spinal cord descending motor tracts",
+"Spinal cord descending motor tracts"
+]
+},
+{
+"concept": "Brainstem cranial nerve nuclei columns",
+"count": 4,
+"aliases": [
+"brainstem nuclei columns",
+"sulcus limitans",
+"nucleus ambiguus"
+],
+"sampleTopics": [
+"Brainstem cranial nerve nuclei columns",
+"Brainstem cranial nerve nuclei columns",
+"Brainstem cranial nerve nuclei columns"
+]
+},
+{
+"concept": "Vertebral and basilar artery strokes",
+"count": 4,
+"aliases": [
+"basilar artery occlusion",
+"locked in syndrome",
+"posterior circulation"
+],
+"sampleTopics": [
+"Vertebral and basilar artery strokes",
+"Vertebral and basilar artery strokes",
+"Vertebral and basilar artery strokes"
+]
+},
+{
+"concept": "Anterior and middle cerebral strokes",
+"count": 4,
+"aliases": [
+"mca stroke homunculus",
+"aca stroke leg weakness",
+"broca wernicke aphasia"
+],
+"sampleTopics": [
+"Anterior and middle cerebral strokes",
+"Anterior and middle cerebral strokes",
+"Anterior and middle cerebral strokes"
+]
+},
+{
+"concept": "Visual pathway and field defects",
+"count": 4,
+"aliases": [
+"visual field defects",
+"meyer loop temporal",
+"bitemporal hemianopia"
+],
+"sampleTopics": [
+"Visual pathway and field defects",
+"Visual pathway and field defects",
+"Visual pathway and field defects"
+]
+},
+{
+"concept": "Optic nerve and pupillary reflex",
+"count": 4,
+"aliases": [
+"optic nerve cn ii",
+"pupillary light reflex",
+"rapd marcus gunn"
+],
+"sampleTopics": [
+"Optic nerve and pupillary reflex",
+"Optic nerve and pupillary reflex",
+"Optic nerve and pupillary reflex"
+]
+},
+{
+"concept": "Ventricular system and CSF flow",
+"count": 4,
+"aliases": [
+"ventricular system csf",
+"foramen of monro",
+"foramina luschka magendie"
+],
+"sampleTopics": [
+"Ventricular system and CSF flow",
+"Ventricular system and CSF flow",
+"Ventricular system and CSF flow"
+]
+},
+{
+"concept": "Choroid plexus and blood-CSF barrier",
+"count": 4,
+"aliases": [
+"choroid plexus anatomy",
+"blood csf barrier",
+"anterior choroidal artery"
+],
+"sampleTopics": [
+"Choroid plexus and blood-CSF barrier",
+"Choroid plexus and blood-CSF barrier",
+"Choroid plexus and blood-CSF barrier"
+]
+},
+{
+"concept": "Esophagus constrictions and varices",
+"count": 4,
+"aliases": [
+"esophagus constrictions",
+"esophageal varices portal",
+"esophageal muscle layers"
+],
+"sampleTopics": [
+"Esophagus constrictions and varices",
+"Esophagus constrictions and varices",
+"Esophagus constrictions and varices"
+]
+},
+{
+"concept": "Breast lymphatics and Cooper ligaments",
+"count": 4,
+"aliases": [
+"breast lymphatic drainage",
+"cooper breast ligaments",
+"axillary lymph nodes"
+],
+"sampleTopics": [
+"Breast lymphatics and Cooper ligaments",
+"Breast lymphatics and Cooper ligaments",
+"Breast lymphatics and Cooper ligaments"
+]
+},
+{
+"concept": "Duodenum parts and ulcer arteries",
+"count": 4,
+"aliases": [
+"duodenum anatomy",
+"gastroduodenal ulcer",
+"ligament of treitz"
+],
+"sampleTopics": [
+"Duodenum parts and ulcer arteries",
+"Duodenum parts and ulcer arteries",
+"Duodenum parts and ulcer arteries"
+]
+},
+{
+"concept": "Vermiform appendix and McBurney point",
+"count": 4,
+"aliases": [
+"appendix anatomy",
+"mcburney point landmark",
+"retrocecal appendix"
+],
+"sampleTopics": [
+"Vermiform appendix and McBurney point",
+"Vermiform appendix and McBurney point",
+"Vermiform appendix and McBurney point"
+]
+},
+{
+"concept": "Cervical vertebrae atlas and axis",
+"count": 4,
+"aliases": [
+"cervical vertebrae c1 c2",
+"atlantoaxial joint dens",
+"transverse ligament atlas"
+],
+"sampleTopics": [
+"Cervical vertebrae atlas and axis",
+"Cervical vertebrae atlas and axis",
+"Cervical vertebrae atlas and axis"
+]
+},
+{
+"concept": "Sacroiliac joint and pelvic ligaments",
+"count": 4,
+"aliases": [
+"sacroiliac joint anatomy",
+"sacrotuberous ligament",
+"pelvic ring stability"
+],
+"sampleTopics": [
+"Sacroiliac joint and pelvic ligaments",
+"Sacroiliac joint and pelvic ligaments",
+"Sacroiliac joint and pelvic ligaments"
+]
+},
+{
+"concept": "Hyaline elastic and fibrocartilage",
+"count": 4,
+"aliases": [
+"cartilage histology types",
+"fibrocartilage type i",
+"elastic cartilage sites"
+],
+"sampleTopics": [
+"Hyaline elastic and fibrocartilage",
+"Hyaline elastic and fibrocartilage",
+"Hyaline elastic and fibrocartilage"
+]
+},
+{
+"concept": "Chondrocytes and cartilage growth",
+"count": 4,
+"aliases": [
+"chondrocyte lacunae",
+"isogenous groups",
+"interstitial appositional"
+],
+"sampleTopics": [
+"Chondrocytes and cartilage growth",
+"Chondrocytes and cartilage growth",
+"Chondrocytes and cartilage growth"
+]
+},
+{
+"concept": "Metanephros and ureteric bud",
+"count": 4,
+"aliases": [
+"renal embryology",
+"ureteric bud derivatives",
+"metanephric blastema"
+],
+"sampleTopics": [
+"Metanephros and ureteric bud",
+"Metanephros and ureteric bud",
+"Metanephros and ureteric bud"
+]
+},
+{
+"concept": "Congenital renal anomalies embryology",
+"count": 4,
+"aliases": [
+"pelvic ectopic kidney",
+"bifid ureter duplication",
+"urachal fistula cyst"
+],
+"sampleTopics": [
+"Congenital renal anomalies embryology",
+"Congenital renal anomalies embryology",
+"Congenital renal anomalies embryology"
+]
+},
+{
+"concept": "Wolffian mesonephric duct derivatives",
+"count": 4,
+"aliases": [
+"wolffian duct derivatives",
+"mesonephric duct male",
+"gartner duct cyst"
+],
+"sampleTopics": [
+"Wolffian mesonephric duct derivatives",
+"Wolffian mesonephric duct derivatives",
+"Wolffian mesonephric duct derivatives"
+]
+},
+{
+"concept": "Mullerian paramesonephric derivatives",
+"count": 4,
+"aliases": [
+"mullerian derivatives",
+"paramesonephric anomalies",
+"vaginal embryology"
+],
+"sampleTopics": [
+"Mullerian paramesonephric derivatives",
+"Mullerian paramesonephric derivatives",
+"Mullerian paramesonephric derivatives"
+]
+},
+{
+"concept": "Forearm fractures Monteggia Galeazzi",
+"count": 4,
+"aliases": [
+"monteggia fracture",
+"galeazzi fracture",
+"colles smith fracture"
+],
+"sampleTopics": [
+"Forearm fractures Monteggia Galeazzi",
+"Forearm fractures Monteggia Galeazzi",
+"Forearm fractures Monteggia Galeazzi"
+]
+},
+{
+"concept": "Elbow joint ligaments and carrying",
+"count": 4,
+"aliases": [
+"elbow joint ligaments",
+"nursemaid elbow",
+"carrying angle elbow"
+],
+"sampleTopics": [
+"Elbow joint ligaments and carrying",
+"Elbow joint ligaments and carrying",
+"Elbow joint ligaments and carrying"
+]
+},
+{
+"concept": "Shoulder joint stability and labrum",
+"count": 4,
+"aliases": [
+"glenohumeral joint",
+"shoulder dislocation",
+"glenoid labrum bankart"
+],
+"sampleTopics": [
+"Shoulder joint stability and labrum",
+"Shoulder joint stability and labrum",
+"Shoulder joint stability and labrum"
+]
+},
+{
+"concept": "Hip joint capsule and ligaments",
+"count": 4,
+"aliases": [
+"hip joint ligaments",
+"iliofemoral y ligament",
+"ligamentum teres hip"
+],
+"sampleTopics": [
+"Hip joint capsule and ligaments",
+"Hip joint capsule and ligaments",
+"Hip joint capsule and ligaments"
+]
+},
+{
+"concept": "Intercostal space and thoracic wall",
+"count": 4,
+"aliases": [
+"intercostal space layers",
+"van order costal groove",
+"internal thoracic artery"
+],
+"sampleTopics": [
+"Intercostal space and thoracic wall",
+"Intercostal space and thoracic wall",
+"Intercostal space and thoracic wall"
+]
+},
+{
+"concept": "Peritoneum lesser sac and Winslow",
+"count": 4,
+"aliases": [
+"lesser sac omental bursa",
+"epiploic foramen winslow",
+"morrison pouch"
+],
+"sampleTopics": [
+"Peritoneum lesser sac and Winslow",
+"Peritoneum lesser sac and Winslow",
+"Peritoneum lesser sac and Winslow"
+]
+},
+{
+"concept": "Rectum folds and portal-caval shunts",
+"count": 4,
+"aliases": [
+"rectum anatomy",
+"houston valves",
+"rectal arterial supply"
+],
+"sampleTopics": [
+"Rectum folds and portal-caval shunts",
+"Rectum folds and portal-caval shunts",
+"Rectum folds and portal-caval shunts"
+]
+},
+{
+"concept": "Bladder trigone and pelvic innervation",
+"count": 4,
+"aliases": [
+"urinary bladder trigone",
+"detrusor parasympathetic",
+"micturition innervation"
+],
+"sampleTopics": [
+"Bladder trigone and pelvic innervation",
+"Bladder trigone and pelvic innervation",
+"Bladder trigone and pelvic innervation"
+]
+},
+{
+"concept": "Testicular descent and spermatic cord",
+"count": 4,
+"aliases": [
+"spermatic cord contents",
+"testicular descent",
+"cremasteric reflex"
+],
+"sampleTopics": [
+"Testicular descent and spermatic cord",
+"Testicular descent and spermatic cord",
+"Testicular descent and spermatic cord"
+]
+},
+{
+"concept": "Auditory pathway and cochlear nuclei",
+"count": 4,
+"aliases": [
+"auditory pathway",
+"superior olivary complex",
+"medial geniculate body"
+],
+"sampleTopics": [
+"Auditory pathway and cochlear nuclei",
+"Auditory pathway and cochlear nuclei",
+"Auditory pathway and cochlear nuclei"
+]
+},
+{
+"concept": "Vestibular system and semicircular ducts",
+"count": 4,
+"aliases": [
+"semicircular canals",
+"utricle saccule otoliths",
+"vestibulo ocular reflex"
+],
+"sampleTopics": [
+"Vestibular system and semicircular ducts",
+"Vestibular system and semicircular ducts",
+"Vestibular system and semicircular ducts"
+]
+},
+{
+"concept": "Thalamus relay nuclei and strokes",
+"count": 4,
+"aliases": [
+"thalamic relay nuclei",
+"vpl vpm thalamus",
+"dejerine roussy syndrome"
+],
+"sampleTopics": [
+"Thalamus relay nuclei and strokes",
+"Thalamus relay nuclei and strokes",
+"Thalamus relay nuclei and strokes"
+]
+},
+{
+"concept": "Corpus callosum and commissural tracts",
+"count": 4,
+"aliases": [
+"corpus callosum splenium",
+"alexia without agraphia",
+"commissural white matter"
+],
+"sampleTopics": [
+"Corpus callosum and commissural tracts",
+"Corpus callosum and commissural tracts",
+"Corpus callosum and commissural tracts"
+]
+},
+{
+"concept": "Meningeal spaces and cranial hematomas",
+"count": 4,
+"aliases": [
+"epidural hematoma",
+"middle meningeal pterion",
+"bridging cortical veins"
+],
+"sampleTopics": [
+"Meningeal spaces and cranial hematomas",
+"Meningeal spaces and cranial hematomas",
+"Meningeal spaces and cranial hematomas"
+]
+},
+{
+"concept": "Cranial nerve foramina syndromes",
+"count": 4,
+"aliases": [
+"jugular foramen syndrome",
+"superior orbital fissure",
+"cerebellopontine angle"
+],
+"sampleTopics": [
+"Cranial nerve foramina syndromes",
+"Cranial nerve foramina syndromes",
+"Cranial nerve foramina syndromes"
+]
+},
+{
+"concept": "Deep cervical fascia and neck spaces",
+"count": 4,
+"aliases": [
+"deep cervical fascia",
+"retropharyngeal danger",
+"pretracheal fascia"
+],
+"sampleTopics": [
+"Deep cervical fascia and neck spaces",
+"Deep cervical fascia and neck spaces",
+"Deep cervical fascia and neck spaces"
+]
+},
+{
+"concept": "Carotid triangle and carotid sheath",
+"count": 4,
+"aliases": [
+"carotid sheath contents",
+"carotid triangle borders",
+"carotid bifurcation c4"
+],
+"sampleTopics": [
+"Carotid triangle and carotid sheath",
+"Carotid triangle and carotid sheath",
+"Carotid triangle and carotid sheath"
+]
+},
+{
+"concept": "Posterior triangle of neck anatomy",
+"count": 4,
+"aliases": [
+"posterior triangle neck",
+"erb point cervical",
+"external jugular vein"
+],
+"sampleTopics": [
+"Posterior triangle of neck anatomy",
+"Posterior triangle of neck anatomy",
+"Posterior triangle of neck anatomy"
+]
+},
+{
+"concept": "Thoracic outlet syndrome anatomy",
+"count": 4,
+"aliases": [
+"thoracic outlet syndrome",
+"interscalene triangle",
+"cervical rib compression"
+],
+"sampleTopics": [
+"Thoracic outlet syndrome anatomy",
+"Thoracic outlet syndrome anatomy",
+"Thoracic outlet syndrome anatomy"
+]
+},
+{
+"concept": "Axilla walls and axillary artery",
+"count": 4,
+"aliases": [
+"axillary artery parts",
+"axilla boundaries",
+"pectoralis minor landmark"
+],
+"sampleTopics": [
+"Axilla walls and axillary artery",
+"Axilla walls and axillary artery",
+"Axilla walls and axillary artery"
+]
+},
+{
+"concept": "Pectoral region and clavipectoral fascia",
+"count": 4,
+"aliases": [
+"clavipectoral fascia",
+"deltopectoral groove",
+"cephalic vein piercing"
+],
+"sampleTopics": [
+"Pectoral region and clavipectoral fascia",
+"Pectoral region and clavipectoral fascia",
+"Pectoral region and clavipectoral fascia"
+]
+},
+{
+"concept": "Wrist joint and flexor compartments",
+"count": 4,
+"aliases": [
+"radiocarpal wrist joint",
+"tfcc ulnar exclusion",
+"dorsal extensor tunnels"
+],
+"sampleTopics": [
+"Wrist joint and flexor compartments",
+"Wrist joint and flexor compartments",
+"Wrist joint and flexor compartments"
+]
+},
+{
+"concept": "Obturator nerve and medial thigh",
+"count": 4,
+"aliases": [
+"obturator nerve l2 l4",
+"medial thigh adductors",
+"adductor magnus dual"
+],
+"sampleTopics": [
+"Obturator nerve and medial thigh",
+"Obturator nerve and medial thigh",
+"Obturator nerve and medial thigh"
+]
+},
+{
+"concept": "Plantar foot layers and tibial nerve",
+"count": 4,
+"aliases": [
+"plantar foot layers",
+"medial lateral plantar",
+"tibial nerve foot"
+],
+"sampleTopics": [
+"Plantar foot layers and tibial nerve",
+"Plantar foot layers and tibial nerve",
+"Plantar foot layers and tibial nerve"
+]
+},
+{
+"concept": "Venous drainage of lower limb",
+"count": 4,
+"aliases": [
+"great saphenous vein",
+"small saphenous vein",
+"perforating veins leg"
+],
+"sampleTopics": [
+"Venous drainage of lower limb",
+"Venous drainage of lower limb",
+"Venous drainage of lower limb"
+]
+},
+{
+"concept": "Stomach blood supply and lymphatic zones",
+"count": 4,
+"aliases": [
+"stomach arterial supply",
+"lesser greater curvature",
+"stomach bed relations"
+],
+"sampleTopics": [
+"Stomach blood supply and lymphatic zones",
+"Stomach blood supply and lymphatic zones",
+"Stomach blood supply and lymphatic zones"
+]
+},
+{
+"concept": "Small intestine jejunum versus ileum",
+"count": 4,
+"aliases": [
+"jejunum versus ileum",
+"plicae circulares",
+"peyer patches ileum"
+],
+"sampleTopics": [
+"Small intestine jejunum versus ileum",
+"Small intestine jejunum versus ileum",
+"Small intestine jejunum versus ileum"
+]
+},
+{
+"concept": "Colon haustra taeniae and diverticula",
+"count": 4,
+"aliases": [
+"colon taeniae coli",
+"diverticulosis vasa recta",
+"sigmoid colon anatomy"
+],
+"sampleTopics": [
+"Colon haustra taeniae and diverticula",
+"Colon haustra taeniae and diverticula",
+"Colon haustra taeniae and diverticula"
+]
+},
+{
+"concept": "Portal hypertension portocaval shunts",
+"count": 4,
+"aliases": [
+"portocaval anastomoses",
+"caput medusae veins",
+"portal vein formation"
+],
+"sampleTopics": [
+"Portal hypertension portocaval shunts",
+"Portal hypertension portocaval shunts",
+"Portal hypertension portocaval shunts"
+]
+},
+{
+"concept": "Thoracic and lumbar vertebral osteology",
+"count": 4,
+"aliases": [
+"thoracic lumbar vertebrae",
+"costal facets spine",
+"vertebral column curves"
+],
+"sampleTopics": [
+"Thoracic and lumbar vertebral osteology",
+"Thoracic and lumbar vertebral osteology",
+"Thoracic and lumbar vertebral osteology"
+]
+},
+{
+"concept": "Intervertebral disc and herniation",
+"count": 4,
+"aliases": [
+"intervertebral disc",
+"lumbar disc herniation",
+"annulus fibrosus tear"
+],
+"sampleTopics": [
+"Intervertebral disc and herniation",
+"Intervertebral disc and herniation",
+"Intervertebral disc and herniation"
+]
+},
+{
+"concept": "Neural tube closure and spina bifida",
+"count": 4,
+"aliases": [
+"neural tube defects",
+"spina bifida occulta",
+"neuropore closure days"
+],
+"sampleTopics": [
+"Neural tube closure and spina bifida",
+"Neural tube closure and spina bifida",
+"Neural tube closure and spina bifida"
+]
+},
+{
+"concept": "Midgut rotation and omphalocele",
+"count": 4,
+"aliases": [
+"midgut rotation 270",
+"omphalocele gastroschisis",
+"meckel diverticulum"
+],
+"sampleTopics": [
+"Midgut rotation and omphalocele",
+"Midgut rotation and omphalocele",
+"Midgut rotation and omphalocele"
+]
+},
+{
+"concept": "Urogenital sinus and external genitalia",
+"count": 4,
+"aliases": [
+"external genitalia embryo",
+"hypospadias",
+"genital tubercle homologs"
+],
+"sampleTopics": [
+"Urogenital sinus and external genitalia",
+"Urogenital sinus and external genitalia",
+"Urogenital sinus and external genitalia"
+]
+},
+{
+"concept": "Gametogenesis and fertilization timing",
+"count": 4,
+"aliases": [
+"oogenesis arrest",
+"acrosome reaction",
+"zona reaction"
+],
+"sampleTopics": [
+"Gametogenesis and fertilization timing",
+"Gametogenesis and fertilization timing",
+"Gametogenesis and fertilization timing"
+]
+},
+{
+"concept": "Implantation and bilaminar disc",
+"count": 4,
+"aliases": [
+"blastocyst implantation",
+"bilaminar embryonic disc",
+"syncytiotrophoblast"
+],
+"sampleTopics": [
+"Implantation and bilaminar disc",
+"Implantation and bilaminar disc",
+"Implantation and bilaminar disc"
+]
+},
+{
+"concept": "Gastrulation and primitive streak",
+"count": 4,
+"aliases": [
+"primitive streak",
+"sacrococcygeal teratoma",
+"trilaminar disc"
+],
+"sampleTopics": [
+"Gastrulation and primitive streak",
+"Gastrulation and primitive streak",
+"Gastrulation and primitive streak"
+]
+},
+{
+"concept": "Neural crest cell derivatives",
+"count": 4,
+"aliases": [
+"neural crest",
+"neurocristopathy",
+"ectomesenchyme"
+],
+"sampleTopics": [
+"Neural crest cell derivatives",
+"Neural crest cell derivatives",
+"Neural crest cell derivatives"
+]
+},
+{
+"concept": "Somite differentiation and myotomes",
+"count": 4,
+"aliases": [
+"paraxial mesoderm",
+"sclerotome",
+"myotome dermatome"
+],
+"sampleTopics": [
+"Somite differentiation and myotomes",
+"Somite differentiation and myotomes",
+"Somite differentiation and myotomes"
+]
+},
+{
+"concept": "Placental barrier and fetal membranes",
+"count": 4,
+"aliases": [
+"chorion frondosum",
+"decidua basalis",
+"umbilical cord vessels"
+],
+"sampleTopics": [
+"Placental barrier and fetal membranes",
+"Placental barrier and fetal membranes",
+"Placental barrier and fetal membranes"
+]
+},
+{
+"concept": "Skeletal muscle sarcomere histology",
+"count": 4,
+"aliases": [
+"sarcomere bands",
+"skeletal muscle triad",
+"satellite cells"
+],
+"sampleTopics": [
+"Skeletal muscle sarcomere histology",
+"Skeletal muscle sarcomere histology",
+"Skeletal muscle sarcomere histology"
+]
+},
+{
+"concept": "Smooth muscle and myoepithelial cells",
+"count": 4,
+"aliases": [
+"smooth muscle histology",
+"dense bodies",
+"myoepithelial cells"
+],
+"sampleTopics": [
+"Smooth muscle and myoepithelial cells",
+"Smooth muscle and myoepithelial cells",
+"Smooth muscle and myoepithelial cells"
+]
+},
+{
+"concept": "Peripheral nerve sheaths and myelin",
+"count": 4,
+"aliases": [
+"endoneurium perineurium",
+"epineurium",
+"blood-nerve barrier"
+],
+"sampleTopics": [
+"Peripheral nerve sheaths and myelin",
+"Peripheral nerve sheaths and myelin",
+"Peripheral nerve sheaths and myelin"
+]
+},
+{
+"concept": "Pituitary gland histology and portal",
+"count": 4,
+"aliases": [
+"adenohypophysis histology",
+"herring bodies",
+"hypophyseal portal"
+],
+"sampleTopics": [
+"Pituitary gland histology and portal",
+"Pituitary gland histology and portal",
+"Pituitary gland histology and portal"
+]
+},
+{
+"concept": "Adrenal cortex zones and histology",
+"count": 4,
+"aliases": [
+"zona glomerulosa",
+"zona fasciculata",
+"spongiocytes chromaffin"
+],
+"sampleTopics": [
+"Adrenal cortex zones and histology",
+"Adrenal cortex zones and histology",
+"Adrenal cortex zones and histology"
+]
+},
+{
+"concept": "Thyroid and parathyroid histology",
+"count": 4,
+"aliases": [
+"thyroid follicular cells",
+"parafollicular c cells",
+"parathyroid oxyphil"
+],
+"sampleTopics": [
+"Thyroid and parathyroid histology",
+"Thyroid and parathyroid histology",
+"Thyroid and parathyroid histology"
+]
+},
+{
+"concept": "Renal corpuscle and filtration barrier",
+"count": 4,
+"aliases": [
+"glomerular filtration",
+"podocyte slit diaphragm",
+"juxtaglomerular apparatus"
+],
+"sampleTopics": [
+"Renal corpuscle and filtration barrier",
+"Renal corpuscle and filtration barrier",
+"Renal corpuscle and filtration barrier"
+]
+},
+{
+"concept": "Ovary follicles and corpus luteum",
+"count": 4,
+"aliases": [
+"graafian follicle",
+"granulosa theca cells",
+"corpus luteum"
+],
+"sampleTopics": [
+"Ovary follicles and corpus luteum",
+"Ovary follicles and corpus luteum",
+"Ovary follicles and corpus luteum"
+]
+},
+{
+"concept": "Uterine endometrium and cervical zone",
+"count": 4,
+"aliases": [
+"spiral arteries",
+"endometrium histology",
+"cervical transformation"
+],
+"sampleTopics": [
+"Uterine endometrium and cervical zone",
+"Uterine endometrium and cervical zone",
+"Uterine endometrium and cervical zone"
+]
+},
+{
+"concept": "Spleen white pulp and red pulp",
+"count": 4,
+"aliases": [
+"periarteriolar lymphoid",
+"cords of billroth",
+"splenic sinusoids"
+],
+"sampleTopics": [
+"Spleen white pulp and red pulp",
+"Spleen white pulp and red pulp",
+"Spleen white pulp and red pulp"
+]
+},
+{
+"concept": "Pancreas acini and islets histology",
+"count": 4,
+"aliases": [
+"centroacinar cells",
+"islets of langerhans",
+"pancreatic acini"
+],
+"sampleTopics": [
+"Pancreas acini and islets histology",
+"Pancreas acini and islets histology",
+"Pancreas acini and islets histology"
+]
+},
+{
+"concept": "Small intestine villi and Paneth cells",
+"count": 4,
+"aliases": [
+"brunner glands",
+"paneth cells",
+"peyer patches m cells"
+],
+"sampleTopics": [
+"Small intestine villi and Paneth cells",
+"Small intestine villi and Paneth cells",
+"Small intestine villi and Paneth cells"
+]
+},
+{
+"concept": "Temporomandibular joint and mastication",
+"count": 4,
+"aliases": [
+"tmj articular disc",
+"lateral pterygoid",
+"jaw dislocation"
+],
+"sampleTopics": [
+"Temporomandibular joint and mastication",
+"Temporomandibular joint and mastication",
+"Temporomandibular joint and mastication"
+]
+},
+{
+"concept": "Infratemporal fossa and maxillary artery",
+"count": 4,
+"aliases": [
+"infratemporal fossa",
+"maxillary artery parts",
+"pterygoid plexus"
+],
+"sampleTopics": [
+"Infratemporal fossa and maxillary artery",
+"Infratemporal fossa and maxillary artery",
+"Infratemporal fossa and maxillary artery"
+]
+},
+{
+"concept": "Oral cavity tongue papillae and taste",
+"count": 4,
+"aliases": [
+"tongue papillae",
+"foramen cecum",
+"tongue sensory supply"
+],
+"sampleTopics": [
+"Oral cavity tongue papillae and taste",
+"Oral cavity tongue papillae and taste",
+"Oral cavity tongue papillae and taste"
+]
+},
+{
+"concept": "Soft palate muscles and innervation",
+"count": 4,
+"aliases": [
+"tensor veli palatini",
+"levator veli palatini",
+"uvula deviation"
+],
+"sampleTopics": [
+"Soft palate muscles and innervation",
+"Soft palate muscles and innervation",
+"Soft palate muscles and innervation"
+]
+},
+{
+"concept": "External ear and tympanic membrane",
+"count": 4,
+"aliases": [
+"tympanic membrane",
+"cone of light",
+"arnold nerve cough"
+],
+"sampleTopics": [
+"External ear and tympanic membrane",
+"External ear and tympanic membrane",
+"External ear and tympanic membrane"
+]
+},
+{
+"concept": "Scalp layers and emissary veins",
+"count": 4,
+"aliases": [
+"scalp layers",
+"danger area of scalp",
+"galea aponeurotica"
+],
+"sampleTopics": [
+"Scalp layers and emissary veins",
+"Scalp layers and emissary veins",
+"Scalp layers and emissary veins"
+]
+},
+{
+"concept": "Facial expression muscles and bell palsy",
+"count": 4,
+"aliases": [
+"facial expression muscles",
+"buccinator parotid duct",
+"bell palsy branches"
+],
+"sampleTopics": [
+"Facial expression muscles and bell palsy",
+"Facial expression muscles and bell palsy",
+"Facial expression muscles and bell palsy"
+]
+},
+{
+"concept": "External carotid artery branches",
+"count": 4,
+"aliases": [
+"external carotid",
+"carotid bifurcation",
+"facial lingual arteries"
+],
+"sampleTopics": [
+"External carotid artery branches",
+"External carotid artery branches",
+"External carotid artery branches"
+]
+},
+{
+"concept": "Internal jugular vein and neck nodes",
+"count": 4,
+"aliases": [
+"internal jugular vein",
+"cervical lymph nodes",
+"virchow supraclavicular"
+],
+"sampleTopics": [
+"Internal jugular vein and neck nodes",
+"Internal jugular vein and neck nodes",
+"Internal jugular vein and neck nodes"
+]
+},
+{
+"concept": "Trachea and bronchial tree anatomy",
+"count": 4,
+"aliases": [
+"tracheal carina",
+"right main bronchus",
+"trachealis muscle"
+],
+"sampleTopics": [
+"Trachea and bronchial tree anatomy",
+"Trachea and bronchial tree anatomy",
+"Trachea and bronchial tree anatomy"
+]
+},
+{
+"concept": "Bronchopulmonary segments anatomy",
+"count": 4,
+"aliases": [
+"bronchopulmonary segments",
+"intersegmental veins",
+"lung segmentectomy"
+],
+"sampleTopics": [
+"Bronchopulmonary segments anatomy",
+"Bronchopulmonary segments anatomy",
+"Bronchopulmonary segments anatomy"
+]
+},
+{
+"concept": "Posterior mediastinum and splanchnic",
+"count": 4,
+"aliases": [
+"posterior mediastinum",
+"greater splanchnic nerve",
+"thoracic sympathetic"
+],
+"sampleTopics": [
+"Posterior mediastinum and splanchnic",
+"Posterior mediastinum and splanchnic",
+"Posterior mediastinum and splanchnic"
+]
+},
+{
+"concept": "Anterior thoracic wall and sternum",
+"count": 4,
+"aliases": [
+"sternal angle of louis",
+"internal thoracic artery",
+"manubriosternal joint"
+],
+"sampleTopics": [
+"Anterior thoracic wall and sternum",
+"Anterior thoracic wall and sternum",
+"Anterior thoracic wall and sternum"
+]
+},
+{
+"concept": "Posterior abdominal wall and psoas",
+"count": 4,
+"aliases": [
+"psoas major abscess",
+"quadratus lumborum",
+"posterior abdominal wall"
+],
+"sampleTopics": [
+"Posterior abdominal wall and psoas",
+"Posterior abdominal wall and psoas",
+"Posterior abdominal wall and psoas"
+]
+},
+{
+"concept": "Lumbar plexus nerves and lesions",
+"count": 4,
+"aliases": [
+"lumbar plexus",
+"genitofemoral nerve",
+"cremasteric reflex"
+],
+"sampleTopics": [
+"Lumbar plexus nerves and lesions",
+"Lumbar plexus nerves and lesions",
+"Lumbar plexus nerves and lesions"
+]
+},
+{
+"concept": "Abdominal aorta branches and levels",
+"count": 4,
+"aliases": [
+"abdominal aorta levels",
+"nutcracker syndrome",
+"aortic bifurcation l4"
+],
+"sampleTopics": [
+"Abdominal aorta branches and levels",
+"Abdominal aorta branches and levels",
+"Abdominal aorta branches and levels"
+]
+},
+{
+"concept": "Inferior vena cava and tributaries",
+"count": 4,
+"aliases": [
+"inferior vena cava",
+"left gonadal vein",
+"may-thurner syndrome"
+],
+"sampleTopics": [
+"Inferior vena cava and tributaries",
+"Inferior vena cava and tributaries",
+"Inferior vena cava and tributaries"
+]
+},
+{
+"concept": "Retroperitoneal organs and compartments",
+"count": 4,
+"aliases": [
+"sad pucker organs",
+"pararenal spaces",
+"secondary retroperitoneal"
+],
+"sampleTopics": [
+"Retroperitoneal organs and compartments",
+"Retroperitoneal organs and compartments",
+"Retroperitoneal organs and compartments"
+]
+},
+{
+"concept": "Pelvic autonomic nerves and erection",
+"count": 4,
+"aliases": [
+"pelvic splanchnic nerves",
+"nervi erigentes",
+"hypogastric plexus"
+],
+"sampleTopics": [
+"Pelvic autonomic nerves and erection",
+"Pelvic autonomic nerves and erection",
+"Pelvic autonomic nerves and erection"
+]
+},
+{
+"concept": "Internal iliac artery divisions",
+"count": 4,
+"aliases": [
+"internal iliac artery",
+"uterine artery ureter",
+"superior gluteal artery"
+],
+"sampleTopics": [
+"Internal iliac artery divisions",
+"Internal iliac artery divisions",
+"Internal iliac artery divisions"
+]
+},
+{
+"concept": "Anal canal pectinate line anatomy",
+"count": 4,
+"aliases": [
+"pectinate dentate line",
+"internal hemorrhoids",
+"anal canal lymphatics"
+],
+"sampleTopics": [
+"Anal canal pectinate line anatomy",
+"Anal canal pectinate line anatomy",
+"Anal canal pectinate line anatomy"
+]
+},
+{
+"concept": "Female perineum and vulvar anatomy",
+"count": 4,
+"aliases": [
+"bartholin gland",
+"pudendal nerve block",
+"female perineal pouch"
+],
+"sampleTopics": [
+"Female perineum and vulvar anatomy",
+"Female perineum and vulvar anatomy",
+"Female perineum and vulvar anatomy"
+]
+},
+{
+"concept": "Sternoclavicular and acromioclavicular",
+"count": 4,
+"aliases": [
+"sternoclavicular joint",
+"coracoclavicular ligament",
+"ac joint separation"
+],
+"sampleTopics": [
+"Sternoclavicular and acromioclavicular",
+"Sternoclavicular and acromioclavicular",
+"Sternoclavicular and acromioclavicular"
+]
+},
+{
+"concept": "Forearm flexor and extensor layers",
+"count": 4,
+"aliases": [
+"de quervain compartment",
+"fdp dual innervation",
+"extensor retinaculum"
+],
+"sampleTopics": [
+"Forearm flexor and extensor layers",
+"Forearm flexor and extensor layers",
+"Forearm flexor and extensor layers"
+]
+},
+{
+"concept": "Palmar arches and hand fascial spaces",
+"count": 4,
+"aliases": [
+"superficial palmar arch",
+"allen test",
+"kanavel flexor sheath"
+],
+"sampleTopics": [
+"Palmar arches and hand fascial spaces",
+"Palmar arches and hand fascial spaces",
+"Palmar arches and hand fascial spaces"
+]
+},
+{
+"concept": "Anterior thigh quadriceps and femoral",
+"count": 4,
+"aliases": [
+"quadriceps femoris",
+"pes anserinus",
+"patellar tendon reflex"
+],
+"sampleTopics": [
+"Anterior thigh quadriceps and femoral",
+"Anterior thigh quadriceps and femoral",
+"Anterior thigh quadriceps and femoral"
+]
+},
+{
+"concept": "Posterior thigh hamstrings and ischium",
+"count": 4,
+"aliases": [
+"hamstring muscles",
+"biceps femoris short head",
+"ischial tuberosity"
+],
+"sampleTopics": [
+"Posterior thigh hamstrings and ischium",
+"Posterior thigh hamstrings and ischium",
+"Posterior thigh hamstrings and ischium"
+]
+},
+{
+"concept": "Anterior and lateral leg compartments",
+"count": 4,
+"aliases": [
+"anterior leg compartment",
+"deep fibular nerve",
+"superficial fibular nerve"
+],
+"sampleTopics": [
+"Anterior and lateral leg compartments",
+"Anterior and lateral leg compartments",
+"Anterior and lateral leg compartments"
+]
+},
+{
+"concept": "Posterior leg calf and Achilles tendon",
+"count": 4,
+"aliases": [
+"triceps surae",
+"thompson test achilles",
+"soleal venous pump"
+],
+"sampleTopics": [
+"Posterior leg calf and Achilles tendon",
+"Posterior leg calf and Achilles tendon",
+"Posterior leg calf and Achilles tendon"
+]
+},
+{
+"concept": "Tibia fibula and foot tarsal osteology",
+"count": 4,
+"aliases": [
+"talus avascular necrosis",
+"sustentaculum tali",
+"jones fracture fifth"
+],
+"sampleTopics": [
+"Tibia fibula and foot tarsal osteology",
+"Tibia fibula and foot tarsal osteology",
+"Tibia fibula and foot tarsal osteology"
+]
+},
+{
+"concept": "Basal forebrain and olfactory pathway",
+"count": 4,
+"aliases": [
+"olfactory pathway",
+"piriform cortex uncus",
+"uncinate fits"
+],
+"sampleTopics": [
+"Basal forebrain and olfactory pathway",
+"Basal forebrain and olfactory pathway",
+"Basal forebrain and olfactory pathway"
+]
+},
+{
+"concept": "Reticular formation and brainstem nuclei",
+"count": 4,
+"aliases": [
+"reticular activating",
+"locus coeruleus",
+"periaqueductal gray"
+],
+"sampleTopics": [
+"Reticular formation and brainstem nuclei",
+"Reticular formation and brainstem nuclei",
+"Reticular formation and brainstem nuclei"
+]
+}
+],
+"existing": [
+"ANA-adductor-canal-and-obturator-nerve | Adductor canal and obturator nerve",
+"ANA-adrenal-gland-embryology | Adrenal gland embryology",
+"ANA-area-postrema | Area postrema",
+"ANA-axillary-artery-injury | Axillary artery injury",
+"ANA-axillary-lymph-node-levels | Axillary lymph node levels",
+"ANA-basal-ganglia-motor-tracts | Basal ganglia, internal capsule, tracts",
+"ANA-benedikt-syndrome | Benedikt syndrome",
+"ANA-vascular-histology | Blood vessel and capillary histology",
+"ANA-bone-ossification-histology | Bone histology and ossification",
+"ANA-brachial-plexus-branches | Brachial plexus branches",
+"ANA-brain-vesicles | Brain vesicles",
+"ANA-breast-anatomy | Breast anatomy and histology",
+"ANA-bronchopulmonary-segments | Bronchopulmonary segments",
+"ANA-brown-sequard-syndrome | Brown-Sequard syndrome",
+"ANA-csf-pathways | CSF pathways",
+"ANA-calots-triangle | Calot's triangle",
+"ANA-cardiac-muscle-histology | Cardiac muscle histology",
+"ANA-carotid-sheath | Carotid sheath",
+"ANA-cartilage-types | Cartilage types",
+"ANA-cavernous-sinus | Cavernous sinus",
+"ANA-cerebellum | Cerebellum",
+"ANA-cerebral-circulation | Cerebral and cerebellar vasculature",
+"ANA-colonic-watershed | Colonic watershed",
+"ANA-coronary-artery-dominance | Coronary artery dominance",
+"ANA-couinaud-segments | Couinaud segments",
+"ANA-cranial-parasympathetic-ganglia | Cranial parasympathetic ganglia",
+"ANA-cubital-fossa | Cubital fossa",
+"ANA-danger-spaces-and-triangles-of-head | Danger spaces and triangles of head",
+"ANA-diaphragm-openings-and-thoracic-duct | Diaphragm: openings and thoracic duct",
+"ANA-dorsalis-pedis-artery | Dorsalis pedis artery",
+"ANA-duodenum-pancreas | Duodenum and pancreas anatomy",
+"ANA-early-embryology-placenta | Early embryology and placentation",
+"ANA-pituitary-thyroid-histology | Endocrine gland histology",
+"ANA-general-histology-tissues | Epithelium, connective and muscle tissue",
+"ANA-erbs-palsy-upper-trunk | Erb's palsy (upper trunk)",
+"ANA-external-laryngeal-nerve | External laryngeal nerve",
+"ANA-facial-nerve-anatomy | Facial nerve course and branches",
+"ANA-female-reproductive-anatomy | Female reproductive anatomy",
+"ANA-femoral-triangle | Femoral triangle",
+"ANA-fetal-circulation-remnants | Fetal circulation remnants",
+"ANA-glossopharyngeal-nerve | Glossopharyngeal nerve",
+"ANA-great-saphenous-vein | Great saphenous vein",
+"ANA-hand-intrinsic-muscles | Hand intrinsic muscles",
+"ANA-heart-chambers-and-sinuses | Heart: chambers and sinuses",
+"ANA-hip-joint-ligaments | Hip joint ligaments",
+"ANA-horseshoe-kidney | Horseshoe kidney",
+"ANA-hypoglossal-nerve-palsy | Hypoglossal nerve palsy",
+"ANA-infrahyoid-muscles | Infrahyoid muscles",
+"ANA-inguinal-canal-and-hernia | Inguinal canal and hernia",
+"ANA-internal-iliac-artery | Internal iliac artery",
+"ANA-kidney-adrenal-anatomy | Kidney and adrenal anatomy",
+"ANA-kiesselbach-plexus | Kiesselbach plexus",
+"ANA-klumpke-palsy-lower-trunk | Klumpke palsy (lower trunk)",
+"ANA-knee-joint | Knee joint",
+"ANA-lateral-medullary-syndrome | Lateral medullary syndrome",
+"ANA-layers-of-the-sole | Layers of the sole",
+"ANA-lesser-sac-omental-bursa | Lesser sac (omental bursa)",
+"ANA-limb-lung-special-senses-dev | Limb, lung and special senses embryology",
+"ANA-liver-biliary-histology | Liver and gallbladder histology",
+"ANA-long-thoracic-nerve-injury | Long thoracic nerve injury",
+"ANA-lower-limb-lymphatic-drainage | Lower limb lymphatic drainage",
+"ANA-medial-medullary-syndrome | Medial medullary syndrome",
+"ANA-median-nerve-injury | Median nerve injury",
+"ANA-mediastinum | Mediastinum",
+"ANA-meninges-and-skull-base | Meninges and skull base",
+"ANA-meralgia-paresthetica | Meralgia paresthetica",
+"ANA-microglia-origin | Microglia origin",
+"ANA-midgut-rotation-and-derivatives | Midgut: rotation and derivatives",
+"ANA-millard-gubler-syndrome | Millard-Gubler syndrome",
+"ANA-muscles-of-mastication | Muscles of mastication",
+"ANA-neural-tube-and-neural-crest | Neural tube and neural crest",
+"ANA-notochord-remnant | Notochord remnant",
+"ANA-oculomotor-nerve-palsy | Oculomotor nerve palsy",
+"ANA-oesophagus-stomach | Oesophagus and stomach anatomy",
+"ANA-oral-dental-histology | Oral cavity, tongue and tooth histology",
+"ANA-palm-arches-and-fascial-spaces | Palm: arches and fascial spaces",
+"ANA-papez-circuit | Papez circuit",
+"ANA-pelvic-floor-and-perineum | Pelvic floor and perineum",
+"ANA-peripheral-nerve-layers | Peripheral nerve layers",
+"ANA-pharyngeal-arches-and-pouches | Pharyngeal arches and pouches",
+"ANA-pleura-and-intercostal-space | Pleura and intercostal space",
+"ANA-popliteal-fossa | Popliteal fossa",
+"ANA-portal-vein | Portal vein",
+"ANA-posterior-cricoarytenoid | Posterior cricoarytenoid (PCA)",
+"ANA-prostate-zones-mcneal | Prostate zones (McNeal)",
+"ANA-pterygopalatine-fossa | Pterygopalatine fossa (PPF)",
+"ANA-radial-nerve-injury | Radial nerve injury",
+"ANA-rectus-sheath | Rectus sheath",
+"ANA-recurrent-laryngeal-nerve | Recurrent laryngeal nerve",
+"ANA-respiratory-bronchiole-histology | Respiratory bronchiole histology",
+"ANA-retroperitoneal-organs | Retroperitoneal organs",
+"ANA-rotator-cuff | Rotator cuff",
+"ANA-salivary-glands | Salivary glands",
+"ANA-sciatic-nerve-and-branches | Sciatic nerve and branches",
+"ANA-skin-appendages-histology | Skin, hair, nail and sweat histology",
+"ANA-small-intestine-histology | Small intestine histology",
+"ANA-palate-pharynx | Soft palate, pharynx and tonsils",
+"ANA-spinal-accessory-nerve-injury | Spinal accessory nerve injury",
+"ANA-spinal-cord-termination-and-supply | Spinal cord: termination and supply",
+"ANA-spleen-lymphoid-histology | Spleen and lymph node histology",
+"ANA-subtalar-joint | Subtalar joint",
+"ANA-syringomyelia | Syringomyelia",
+"ANA-male-reproductive-histology | Testis and male reproductive histology",
+"ANA-thalamus-and-optic-radiation | Thalamus and optic radiation",
+"ANA-thoracic-outlet-syndrome | Thoracic outlet syndrome",
+"ANA-thumb-snuffbox-and-cmc-joint | Thumb: snuffbox and CMC joint",
+"ANA-thymus | Thymus",
+"ANA-thyroid-isthmus | Thyroid isthmus",
+"ANA-transitional-epithelium | Transitional epithelium",
+"ANA-trendelenburg-sign | Trendelenburg sign",
+"ANA-trochlear-nerve-cn-iv | Trochlear nerve (CN IV)",
+"ANA-tympanic-membrane-and-middle-ear | Tympanic membrane and middle ear",
+"ANA-ulnar-nerve-injury | Ulnar nerve injury",
+"ANA-upper-limb-joints | Upper limb joints (SC, elbow, wrist)",
+"ANA-ureter-in-pelvic-surgery | Ureter in pelvic surgery",
+"ANA-urogenital-embryology | Urogenital embryology",
+"ANA-vertebral-column-ligaments | Vertebral column and craniocervical"
+]
+}

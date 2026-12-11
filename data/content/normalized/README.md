@@ -7,7 +7,7 @@ This folder is generated from `data/content/expansion/*.json`. Those raw files a
   - `conceptId` (subject code + slug), the NMC `subject`, a `title` of ≤40 chars, and 2–6 typeable `aliases`
   - `card`: `core` (≤350 chars), `trap` (≤160 chars, `Trap: …`), and the `sourceIds` it was written from
   - `questionIds`, `questionCount`, and `possiblyMisfiled`
-- `questions.jsonl`: all 6,067 questions, one per line. Each has:
+- `questions/<CODE>.jsonl` (one file per subject, e.g. `MED.jsonl`; split so no file nears GitHub's 100 MB limit, read them all for the whole bank): every question, one per line (6,067 in the original bank; the ChatGPT batches add to it). Each has:
   - `conceptId`, the corrected `subject`, and `kind` (trap/recall)
   - `flags` and `flagNote`
   - `provenance`: original file, subject, title and unit

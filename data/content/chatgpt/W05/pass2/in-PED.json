@@ -1,0 +1,3312 @@
+{
+ "subject": "Pediatrics",
+ "code": "PED",
+ "proposed": [
+  {
+   "concept": "NRP Initial Steps & Preductal SpO2",
+   "count": 5,
+   "aliases": [
+    "nrp 8th edition",
+    "preductal spo2",
+    "golden minute",
+    "newborn transition"
+   ],
+   "sampleTopics": [
+    "NRP Initial Steps & Preductal SpO2",
+    "NRP Initial Steps & Preductal SpO2",
+    "NRP Initial Steps & Preductal SpO2"
+   ]
+  },
+  {
+   "concept": "NRP Positive Pressure Ventilation",
+   "count": 5,
+   "aliases": [
+    "nrp ppv",
+    "mr sopa",
+    "t-piece resuscitator",
+    "supraglottic airway"
+   ],
+   "sampleTopics": [
+    "NRP Positive Pressure Ventilation",
+    "NRP Positive Pressure Ventilation",
+    "NRP Positive Pressure Ventilation"
+   ]
+  },
+  {
+   "concept": "NRP Chest Compressions & Epinephrine",
+   "count": 5,
+   "aliases": [
+    "nrp compressions",
+    "neonatal epinephrine",
+    "3:1 ratio",
+    "uvc epinephrine"
+   ],
+   "sampleTopics": [
+    "NRP Chest Compressions & Epinephrine",
+    "NRP Chest Compressions & Epinephrine",
+    "NRP Chest Compressions & Epinephrine"
+   ]
+  },
+  {
+   "concept": "Neonatal RDS, CPAP & Surfactant",
+   "count": 5,
+   "aliases": [
+    "neonatal rds",
+    "hyaline membrane disease",
+    "insure lisa",
+    "surfactant therapy"
+   ],
+   "sampleTopics": [
+    "Neonatal RDS, CPAP & Surfactant",
+    "Neonatal RDS, CPAP & Surfactant",
+    "Neonatal RDS, CPAP & Surfactant"
+   ]
+  },
+  {
+   "concept": "Transient Tachypnoea of Newborn",
+   "count": 5,
+   "aliases": [
+    "ttn",
+    "wet lung syndrome",
+    "delayed fluid clearance",
+    "enac newborn"
+   ],
+   "sampleTopics": [
+    "Transient Tachypnoea of Newborn",
+    "Transient Tachypnoea of Newborn",
+    "Transient Tachypnoea of Newborn"
+   ]
+  },
+  {
+   "concept": "Meconium Aspiration Syndrome",
+   "count": 5,
+   "aliases": [
+    "mas",
+    "meconium aspiration",
+    "msaf neonate",
+    "chemical pneumonitis"
+   ],
+   "sampleTopics": [
+    "Meconium Aspiration Syndrome",
+    "Meconium Aspiration Syndrome",
+    "Meconium Aspiration Syndrome"
+   ]
+  },
+  {
+   "concept": "PPHN & Oxygenation Index",
+   "count": 5,
+   "aliases": [
+    "pphn",
+    "inhaled nitric oxide",
+    "oxygenation index",
+    "preductal gradient"
+   ],
+   "sampleTopics": [
+    "PPHN & Oxygenation Index",
+    "PPHN & Oxygenation Index",
+    "PPHN & Oxygenation Index"
+   ]
+  },
+  {
+   "concept": "Apnoea of Prematurity & Caffeine",
+   "count": 5,
+   "aliases": [
+    "apnea of prematurity",
+    "caffeine citrate",
+    "cap trial",
+    "mixed apnea"
+   ],
+   "sampleTopics": [
+    "Apnoea of Prematurity & Caffeine",
+    "Apnoea of Prematurity & Caffeine",
+    "Apnoea of Prematurity & Caffeine"
+   ]
+  },
+  {
+   "concept": "Bronchopulmonary Dysplasia (BPD)",
+   "count": 5,
+   "aliases": [
+    "bpd",
+    "new bpd",
+    "chronic lung disease",
+    "bpd-ph"
+   ],
+   "sampleTopics": [
+    "Bronchopulmonary Dysplasia (BPD)",
+    "Bronchopulmonary Dysplasia (BPD)",
+    "Bronchopulmonary Dysplasia (BPD)"
+   ]
+  },
+  {
+   "concept": "Early-Onset Neonatal Sepsis",
+   "count": 5,
+   "aliases": [
+    "eons",
+    "early onset sepsis",
+    "neonatal sepsis",
+    "sepsis screen"
+   ],
+   "sampleTopics": [
+    "Early-Onset Neonatal Sepsis",
+    "Early-Onset Neonatal Sepsis",
+    "Early-Onset Neonatal Sepsis"
+   ]
+  },
+  {
+   "concept": "Late-Onset Neonatal Sepsis",
+   "count": 5,
+   "aliases": [
+    "lons",
+    "late onset sepsis",
+    "cons bacteremia",
+    "neonatal candidiasis"
+   ],
+   "sampleTopics": [
+    "Late-Onset Neonatal Sepsis",
+    "Late-Onset Neonatal Sepsis",
+    "Late-Onset Neonatal Sepsis"
+   ]
+  },
+  {
+   "concept": "Neonatal Meningitis & CSF Traps",
+   "count": 5,
+   "aliases": [
+    "neonatal meningitis",
+    "citrobacter abscess",
+    "neonatal csf",
+    "hsv meningitis"
+   ],
+   "sampleTopics": [
+    "Neonatal Meningitis & CSF Traps",
+    "Neonatal Meningitis & CSF Traps",
+    "Neonatal Meningitis & CSF Traps"
+   ]
+  },
+  {
+   "concept": "Neonatal Hypothermia & Cold Stress",
+   "count": 5,
+   "aliases": [
+    "neonatal hypothermia",
+    "cold stress",
+    "warm chain",
+    "brown fat"
+   ],
+   "sampleTopics": [
+    "Neonatal Hypothermia & Cold Stress",
+    "Neonatal Hypothermia & Cold Stress",
+    "Neonatal Hypothermia & Cold Stress"
+   ]
+  },
+  {
+   "concept": "Kangaroo Mother Care Guidelines",
+   "count": 5,
+   "aliases": [
+    "kmc",
+    "kangaroo mother care",
+    "immediate kmc",
+    "who preterm care"
+   ],
+   "sampleTopics": [
+    "Kangaroo Mother Care Guidelines",
+    "Kangaroo Mother Care Guidelines",
+    "Kangaroo Mother Care Guidelines"
+   ]
+  },
+  {
+   "concept": "Congenital Neonatal Pneumonia",
+   "count": 5,
+   "aliases": [
+    "congenital pneumonia",
+    "neonatal pneumonia",
+    "gbs pneumonia",
+    "chlamydia pneumonia"
+   ],
+   "sampleTopics": [
+    "Congenital Neonatal Pneumonia",
+    "Congenital Neonatal Pneumonia",
+    "Congenital Neonatal Pneumonia"
+   ]
+  },
+  {
+   "concept": "Neonatal Pneumothorax & Air Leaks",
+   "count": 5,
+   "aliases": [
+    "neonatal pneumothorax",
+    "neonatal pie",
+    "needle thoracentesis",
+    "transillumination"
+   ],
+   "sampleTopics": [
+    "Neonatal Pneumothorax & Air Leaks",
+    "Neonatal Pneumothorax & Air Leaks",
+    "Neonatal Pneumothorax & Air Leaks"
+   ]
+  },
+  {
+   "concept": "Preterm Oxygen Saturation Targets",
+   "count": 5,
+   "aliases": [
+    "spo2 targets preterm",
+    "support trial",
+    "boost ii trial",
+    "neoprom"
+   ],
+   "sampleTopics": [
+    "Preterm Oxygen Saturation Targets",
+    "Preterm Oxygen Saturation Targets",
+    "Preterm Oxygen Saturation Targets"
+   ]
+  },
+  {
+   "concept": "Umbilical Venous Catheterisation",
+   "count": 5,
+   "aliases": [
+    "uvc",
+    "umbilical vein catheter",
+    "uvc tip position",
+    "shukla formula"
+   ],
+   "sampleTopics": [
+    "Umbilical Venous Catheterisation",
+    "Umbilical Venous Catheterisation",
+    "Umbilical Venous Catheterisation"
+   ]
+  },
+  {
+   "concept": "Delayed Cord Clamping Nuances",
+   "count": 5,
+   "aliases": [
+    "delayed cord clamping",
+    "dcc",
+    "umbilical cord milking",
+    "placental transfusion"
+   ],
+   "sampleTopics": [
+    "Delayed Cord Clamping Nuances",
+    "Delayed Cord Clamping Nuances",
+    "Delayed Cord Clamping Nuances"
+   ]
+  },
+  {
+   "concept": "Neonatal Respiratory Scoring",
+   "count": 5,
+   "aliases": [
+    "silverman anderson",
+    "downes score",
+    "rd severity score",
+    "neonatal grunting"
+   ],
+   "sampleTopics": [
+    "Neonatal Respiratory Scoring",
+    "Neonatal Respiratory Scoring",
+    "Neonatal Respiratory Scoring"
+   ]
+  },
+  {
+   "concept": "AAP 2022 Phototherapy Thresholds",
+   "count": 5,
+   "aliases": [
+    "aap 2022 jaundice",
+    "phototherapy",
+    "lumirubin",
+    "bhutani nomogram"
+   ],
+   "sampleTopics": [
+    "AAP 2022 Phototherapy Thresholds",
+    "AAP 2022 Phototherapy Thresholds",
+    "AAP 2022 Phototherapy Thresholds"
+   ]
+  },
+  {
+   "concept": "Exchange Transfusion & Kernicterus",
+   "count": 5,
+   "aliases": [
+    "exchange transfusion",
+    "kernicterus",
+    "abe bind score",
+    "bilirubin toxicity"
+   ],
+   "sampleTopics": [
+    "Exchange Transfusion & Kernicterus",
+    "Exchange Transfusion & Kernicterus",
+    "Exchange Transfusion & Kernicterus"
+   ]
+  },
+  {
+   "concept": "HIE Sarnat Staging & Cooling",
+   "count": 5,
+   "aliases": [
+    "hie",
+    "sarnat staging",
+    "therapeutic hypothermia",
+    "perinatal asphyxia"
+   ],
+   "sampleTopics": [
+    "HIE Sarnat Staging & Cooling",
+    "HIE Sarnat Staging & Cooling",
+    "HIE Sarnat Staging & Cooling"
+   ]
+  },
+  {
+   "concept": "Neonatal Hypoglycaemia & CHI",
+   "count": 5,
+   "aliases": [
+    "neonatal hypoglycemia",
+    "congenital hyperinsulinis",
+    "gir bolus",
+    "diazoxide"
+   ],
+   "sampleTopics": [
+    "Neonatal Hypoglycaemia & CHI",
+    "Neonatal Hypoglycaemia & CHI",
+    "Neonatal Hypoglycaemia & CHI"
+   ]
+  },
+  {
+   "concept": "Neonatal Hypocalcaemia & Polycythaemia",
+   "count": 5,
+   "aliases": [
+    "neonatal hypocalcemia",
+    "neonatal polycythemia",
+    "partial exchange",
+    "digeorge hypocalcemia"
+   ],
+   "sampleTopics": [
+    "Neonatal Hypocalcaemia & Polycythaemia",
+    "Neonatal Hypocalcaemia & Polycythaemia",
+    "Neonatal Hypocalcaemia & Polycythaemia"
+   ]
+  },
+  {
+   "concept": "NEC Modified Bell Staging",
+   "count": 5,
+   "aliases": [
+    "nec",
+    "bell staging",
+    "pneumatosis intestinalis",
+    "necrotizing enterocolitis"
+   ],
+   "sampleTopics": [
+    "NEC Modified Bell Staging",
+    "NEC Modified Bell Staging",
+    "NEC Modified Bell Staging"
+   ]
+  },
+  {
+   "concept": "Germinal Matrix IVH & PVL",
+   "count": 5,
+   "aliases": [
+    "neonatal ivh",
+    "papile grading",
+    "periventricular leukomala",
+    "pvhi"
+   ],
+   "sampleTopics": [
+    "Germinal Matrix IVH & PVL",
+    "Germinal Matrix IVH & PVL",
+    "Germinal Matrix IVH & PVL"
+   ]
+  },
+  {
+   "concept": "Retinopathy of Prematurity (ROP)",
+   "count": 5,
+   "aliases": [
+    "rop screening",
+    "plus disease",
+    "etrop criteria",
+    "anti-vegf rop"
+   ],
+   "sampleTopics": [
+    "Retinopathy of Prematurity (ROP)",
+    "Retinopathy of Prematurity (ROP)",
+    "Retinopathy of Prematurity (ROP)"
+   ]
+  },
+  {
+   "concept": "Congenital Diaphragmatic Hernia",
+   "count": 5,
+   "aliases": [
+    "cdh",
+    "bochdalek hernia",
+    "morgagni hernia",
+    "scaphoid abdomen"
+   ],
+   "sampleTopics": [
+    "Congenital Diaphragmatic Hernia",
+    "Congenital Diaphragmatic Hernia",
+    "Congenital Diaphragmatic Hernia"
+   ]
+  },
+  {
+   "concept": "TEF, Duodenal Atresia & Hirschsprung",
+   "count": 5,
+   "aliases": [
+    "tef esophageal atresia",
+    "duodenal atresia",
+    "hirschsprung disease",
+    "neonatal surgery"
+   ],
+   "sampleTopics": [
+    "TEF, Duodenal Atresia & Hirschsprung",
+    "TEF, Duodenal Atresia & Hirschsprung",
+    "TEF, Duodenal Atresia & Hirschsprung"
+   ]
+  },
+  {
+   "concept": "Neonatal Seizures & ILAE 2021",
+   "count": 5,
+   "aliases": [
+    "neonatal seizures",
+    "phenobarbital neonate",
+    "pyridoxine epilepsy",
+    "electrographic"
+   ],
+   "sampleTopics": [
+    "Neonatal Seizures & ILAE 2021",
+    "Neonatal Seizures & ILAE 2021",
+    "Neonatal Seizures & ILAE 2021"
+   ]
+  },
+  {
+   "concept": "Malrotation & Midgut Volvulus",
+   "count": 5,
+   "aliases": [
+    "malrotation",
+    "midgut volvulus",
+    "ladd procedure",
+    "corkscrew sign"
+   ],
+   "sampleTopics": [
+    "Malrotation & Midgut Volvulus",
+    "Malrotation & Midgut Volvulus",
+    "Malrotation & Midgut Volvulus"
+   ]
+  },
+  {
+   "concept": "Abdominal Wall Defects: Omphalocele",
+   "count": 5,
+   "aliases": [
+    "omphalocele",
+    "gastroschisis",
+    "beckwith wiedemann",
+    "abdominal wall defect"
+   ],
+   "sampleTopics": [
+    "Abdominal Wall Defects: Omphalocele",
+    "Abdominal Wall Defects: Omphalocele",
+    "Abdominal Wall Defects: Omphalocele"
+   ]
+  },
+  {
+   "concept": "Newborn Birth Trauma & Plexus Palsy",
+   "count": 5,
+   "aliases": [
+    "erb palsy",
+    "klumpke palsy",
+    "subgaleal hemorrhage",
+    "cephalohematoma"
+   ],
+   "sampleTopics": [
+    "Newborn Birth Trauma & Plexus Palsy",
+    "Newborn Birth Trauma & Plexus Palsy",
+    "Newborn Birth Trauma & Plexus Palsy"
+   ]
+  },
+  {
+   "concept": "Neonatal Hemorrhagic Disease (VKDB)",
+   "count": 5,
+   "aliases": [
+    "vkdb",
+    "vitamin k deficiency",
+    "hdn neonate",
+    "late vkdb"
+   ],
+   "sampleTopics": [
+    "Neonatal Hemorrhagic Disease (VKDB)",
+    "Neonatal Hemorrhagic Disease (VKDB)",
+    "Neonatal Hemorrhagic Disease (VKDB)"
+   ]
+  },
+  {
+   "concept": "Neonatal Alloimmune Thrombocytopenia",
+   "count": 5,
+   "aliases": [
+    "nait",
+    "fetal neonatal alloimmune",
+    "hpa-1a",
+    "neonatal platelets"
+   ],
+   "sampleTopics": [
+    "Neonatal Alloimmune Thrombocytopenia",
+    "Neonatal Alloimmune Thrombocytopenia",
+    "Neonatal Alloimmune Thrombocytopenia"
+   ]
+  },
+  {
+   "concept": "Congenital TORCH Infections Nuances",
+   "count": 5,
+   "aliases": [
+    "congenital cmv",
+    "congenital toxoplasma",
+    "congenital syphilis",
+    "congenital rubella"
+   ],
+   "sampleTopics": [
+    "Congenital TORCH Infections Nuances",
+    "Congenital TORCH Infections Nuances",
+    "Congenital TORCH Infections Nuances"
+   ]
+  },
+  {
+   "concept": "Post-Repair TEF & Neonatal Cholestasis",
+   "count": 5,
+   "aliases": [
+    "tracheomalacia tef",
+    "neonatal cholestasis",
+    "alagille syndrome",
+    "gald hemochromatosis"
+   ],
+   "sampleTopics": [
+    "Post-Repair TEF & Neonatal Cholestasis",
+    "Post-Repair TEF & Neonatal Cholestasis",
+    "Post-Repair TEF & Neonatal Cholestasis"
+   ]
+  },
+  {
+   "concept": "Neonatal Feeding & Preterm Nutrition",
+   "count": 5,
+   "aliases": [
+    "preterm nutrition",
+    "trophic feeds",
+    "human milk fortifier",
+    "metabolic bone disease"
+   ],
+   "sampleTopics": [
+    "Neonatal Feeding & Preterm Nutrition",
+    "Neonatal Feeding & Preterm Nutrition",
+    "Neonatal Feeding & Preterm Nutrition"
+   ]
+  },
+  {
+   "concept": "Newborn Screening & CCHD Oximetry",
+   "count": 5,
+   "aliases": [
+    "cchd screening",
+    "newborn pulse oximetry",
+    "newborn screening",
+    "critical chd"
+   ],
+   "sampleTopics": [
+    "Newborn Screening & CCHD Oximetry",
+    "Newborn Screening & CCHD Oximetry",
+    "Newborn Screening & CCHD Oximetry"
+   ]
+  },
+  {
+   "concept": "WHO Growth Charts & Z-Scores",
+   "count": 5,
+   "aliases": [
+    "who growth charts",
+    "stunting wasting",
+    "iap growth chart",
+    "mid-parental height"
+   ],
+   "sampleTopics": [
+    "WHO Growth Charts & Z-Scores",
+    "WHO Growth Charts & Z-Scores",
+    "WHO Growth Charts & Z-Scores"
+   ]
+  },
+  {
+   "concept": "Anthropometry & Body Proportions",
+   "count": 5,
+   "aliases": [
+    "us ls ratio",
+    "head circumference",
+    "arm span",
+    "bone age"
+   ],
+   "sampleTopics": [
+    "Anthropometry & Body Proportions",
+    "Anthropometry & Body Proportions",
+    "Anthropometry & Body Proportions"
+   ]
+  },
+  {
+   "concept": "Motor Milestones & Red Flags",
+   "count": 5,
+   "aliases": [
+    "motor milestones",
+    "developmental red flags",
+    "pincer grasp",
+    "hand dominance"
+   ],
+   "sampleTopics": [
+    "Motor Milestones & Red Flags",
+    "Motor Milestones & Red Flags",
+    "Motor Milestones & Red Flags"
+   ]
+  },
+  {
+   "concept": "Language, Social & Autism (M-CHAT-R)",
+   "count": 5,
+   "aliases": [
+    "autism spectrum",
+    "m-chat-r",
+    "language milestones",
+    "joint attention"
+   ],
+   "sampleTopics": [
+    "Language, Social & Autism (M-CHAT-R)",
+    "Language, Social & Autism (M-CHAT-R)",
+    "Language, Social & Autism (M-CHAT-R)"
+   ]
+  },
+  {
+   "concept": "ADHD & Childhood Behavioral Traps",
+   "count": 5,
+   "aliases": [
+    "adhd children",
+    "methylphenidate",
+    "atomoxetine",
+    "enuresis management"
+   ],
+   "sampleTopics": [
+    "ADHD & Childhood Behavioral Traps",
+    "ADHD & Childhood Behavioral Traps",
+    "ADHD & Childhood Behavioral Traps"
+   ]
+  },
+  {
+   "concept": "SAM Diagnosis & Complicated Triage",
+   "count": 5,
+   "aliases": [
+    "sam diagnosis",
+    "muac 115mm",
+    "appetite test sam",
+    "kwashiorkor marasmus"
+   ],
+   "sampleTopics": [
+    "SAM Diagnosis & Complicated Triage",
+    "SAM Diagnosis & Complicated Triage",
+    "SAM Diagnosis & Complicated Triage"
+   ]
+  },
+  {
+   "concept": "WHO 10-Step SAM Stabilization",
+   "count": 5,
+   "aliases": [
+    "who 10 steps sam",
+    "f-75 formula",
+    "resomal",
+    "sam hypoglycemia"
+   ],
+   "sampleTopics": [
+    "WHO 10-Step SAM Stabilization",
+    "WHO 10-Step SAM Stabilization",
+    "WHO 10-Step SAM Stabilization"
+   ]
+  },
+  {
+   "concept": "SAM Rehabilitation & Refeeding Syndrome",
+   "count": 5,
+   "aliases": [
+    "refeeding syndrome",
+    "f-100 formula",
+    "sam catch-up growth",
+    "hypophosphatemia"
+   ],
+   "sampleTopics": [
+    "SAM Rehabilitation & Refeeding Syndrome",
+    "SAM Rehabilitation & Refeeding Syndrome",
+    "SAM Rehabilitation & Refeeding Syndrome"
+   ]
+  },
+  {
+   "concept": "Vitamin A Deficiency & Xerophthalmia",
+   "count": 5,
+   "aliases": [
+    "vitamin a deficiency",
+    "xerophthalmia",
+    "bitot spots",
+    "who vitamin a"
+   ],
+   "sampleTopics": [
+    "Vitamin A Deficiency & Xerophthalmia",
+    "Vitamin A Deficiency & Xerophthalmia",
+    "Vitamin A Deficiency & Xerophthalmia"
+   ]
+  },
+  {
+   "concept": "Nutritional & Genetic Rickets",
+   "count": 5,
+   "aliases": [
+    "nutritional rickets",
+    "vddr type 1",
+    "xlh rickets",
+    "burosumab"
+   ],
+   "sampleTopics": [
+    "Nutritional & Genetic Rickets",
+    "Nutritional & Genetic Rickets",
+    "Nutritional & Genetic Rickets"
+   ]
+  },
+  {
+   "concept": "Iron Deficiency Anaemia & Mentzer",
+   "count": 5,
+   "aliases": [
+    "iron deficiency anemia",
+    "mentzer index",
+    "anemia mukt bharat",
+    "reticulocyte response"
+   ],
+   "sampleTopics": [
+    "Iron Deficiency Anaemia & Mentzer",
+    "Iron Deficiency Anaemia & Mentzer",
+    "Iron Deficiency Anaemia & Mentzer"
+   ]
+  },
+  {
+   "concept": "Zinc, Copper & Trace Deficiencies",
+   "count": 5,
+   "aliases": [
+    "acrodermatitis enteropath",
+    "zinc deficiency",
+    "menkes disease",
+    "keshan selenium"
+   ],
+   "sampleTopics": [
+    "Zinc, Copper & Trace Deficiencies",
+    "Zinc, Copper & Trace Deficiencies",
+    "Zinc, Copper & Trace Deficiencies"
+   ]
+  },
+  {
+   "concept": "Water-Soluble Vitamin Deficiencies",
+   "count": 5,
+   "aliases": [
+    "infantile beriberi",
+    "infantile scurvy",
+    "pellagra children",
+    "vitamin b12 infant"
+   ],
+   "sampleTopics": [
+    "Water-Soluble Vitamin Deficiencies",
+    "Water-Soluble Vitamin Deficiencies",
+    "Water-Soluble Vitamin Deficiencies"
+   ]
+  },
+  {
+   "concept": "Breastfeeding & Complementary Feeding",
+   "count": 5,
+   "aliases": [
+    "exclusive breastfeeding",
+    "complementary feeding",
+    "iycf guidelines",
+    "breast milk contraindicat"
+   ],
+   "sampleTopics": [
+    "Breastfeeding & Complementary Feeding",
+    "Breastfeeding & Complementary Feeding",
+    "Breastfeeding & Complementary Feeding"
+   ]
+  },
+  {
+   "concept": "NIS India Schedule & Pentavalent",
+   "count": 5,
+   "aliases": [
+    "nis india schedule",
+    "pentavalent vaccine",
+    "pcv uip",
+    "rotavirus uip"
+   ],
+   "sampleTopics": [
+    "NIS India Schedule & Pentavalent",
+    "NIS India Schedule & Pentavalent",
+    "NIS India Schedule & Pentavalent"
+   ]
+  },
+  {
+   "concept": "Polio Vaccines: bOPV, fIPV & VAPP",
+   "count": 5,
+   "aliases": [
+    "bopv",
+    "fipv intradermal",
+    "vapp polio",
+    "cvdpv2"
+   ],
+   "sampleTopics": [
+    "Polio Vaccines: bOPV, fIPV & VAPP",
+    "Polio Vaccines: bOPV, fIPV & VAPP",
+    "Polio Vaccines: bOPV, fIPV & VAPP"
+   ]
+  },
+  {
+   "concept": "BCG & Measles-Rubella Vaccines",
+   "count": 5,
+   "aliases": [
+    "bcg vaccine",
+    "mr vaccine india",
+    "bcg lymphadenitis",
+    "reconstituted vaccine"
+   ],
+   "sampleTopics": [
+    "BCG & Measles-Rubella Vaccines",
+    "BCG & Measles-Rubella Vaccines",
+    "BCG & Measles-Rubella Vaccines"
+   ]
+  },
+  {
+   "concept": "IAP Optional Vaccines & Catch-Up",
+   "count": 5,
+   "aliases": [
+    "iap immunization",
+    "varicella vaccine",
+    "typhoid conjugate",
+    "hpv vaccine"
+   ],
+   "sampleTopics": [
+    "IAP Optional Vaccines & Catch-Up",
+    "IAP Optional Vaccines & Catch-Up",
+    "IAP Optional Vaccines & Catch-Up"
+   ]
+  },
+  {
+   "concept": "Cold Chain, VVM & AEFI Management",
+   "count": 5,
+   "aliases": [
+    "vaccine cold chain",
+    "vvm stage",
+    "shake test",
+    "aefi anaphylaxis"
+   ],
+   "sampleTopics": [
+    "Cold Chain, VVM & AEFI Management",
+    "Cold Chain, VVM & AEFI Management",
+    "Cold Chain, VVM & AEFI Management"
+   ]
+  },
+  {
+   "concept": "JE Vaccine & Pediatric Rabies PEP",
+   "count": 5,
+   "aliases": [
+    "je vaccine india",
+    "rabies pep children",
+    "essen regimen",
+    "sa-14-14-2"
+   ],
+   "sampleTopics": [
+    "JE Vaccine & Pediatric Rabies PEP",
+    "JE Vaccine & Pediatric Rabies PEP",
+    "JE Vaccine & Pediatric Rabies PEP"
+   ]
+  },
+  {
+   "concept": "VSD Subtypes, Murmur & Closure",
+   "count": 5,
+   "aliases": [
+    "vsd children",
+    "perimembranous vsd",
+    "aortic prolapse vsd",
+    "eisenmenger vsd"
+   ],
+   "sampleTopics": [
+    "VSD Subtypes, Murmur & Closure",
+    "VSD Subtypes, Murmur & Closure",
+    "VSD Subtypes, Murmur & Closure"
+   ]
+  },
+  {
+   "concept": "ASD Subtypes, ECG & Device Closure",
+   "count": 5,
+   "aliases": [
+    "asd children",
+    "ostium secundum",
+    "ostium primum",
+    "sinus venosus asd"
+   ],
+   "sampleTopics": [
+    "ASD Subtypes, ECG & Device Closure",
+    "ASD Subtypes, ECG & Device Closure",
+    "ASD Subtypes, ECG & Device Closure"
+   ]
+  },
+  {
+   "concept": "PDA Medical & Device Closure",
+   "count": 5,
+   "aliases": [
+    "patent ductus arteriosus",
+    "preterm pda",
+    "ibuprofen pda",
+    "machinery murmur"
+   ],
+   "sampleTopics": [
+    "PDA Medical & Device Closure",
+    "PDA Medical & Device Closure",
+    "PDA Medical & Device Closure"
+   ]
+  },
+  {
+   "concept": "Coarctation of Aorta & AVSD",
+   "count": 5,
+   "aliases": [
+    "coarctation of aorta",
+    "avsd down syndrome",
+    "rib notching",
+    "shone complex"
+   ],
+   "sampleTopics": [
+    "Coarctation of Aorta & AVSD",
+    "Coarctation of Aorta & AVSD",
+    "Coarctation of Aorta & AVSD"
+   ]
+  },
+  {
+   "concept": "Tetralogy of Fallot & Tet Spells",
+   "count": 5,
+   "aliases": [
+    "tetralogy of fallot",
+    "tet spell",
+    "hypercyanotic spell",
+    "coeur en sabot"
+   ],
+   "sampleTopics": [
+    "Tetralogy of Fallot & Tet Spells",
+    "Tetralogy of Fallot & Tet Spells",
+    "Tetralogy of Fallot & Tet Spells"
+   ]
+  },
+  {
+   "concept": "d-TGA & Balloon Atrial Septostomy",
+   "count": 5,
+   "aliases": [
+    "d-tga",
+    "egg on a string",
+    "rashkind septostomy",
+    "jatene arterial switch"
+   ],
+   "sampleTopics": [
+    "d-TGA & Balloon Atrial Septostomy",
+    "d-TGA & Balloon Atrial Septostomy",
+    "d-TGA & Balloon Atrial Septostomy"
+   ]
+  },
+  {
+   "concept": "TAPVC, Tricuspid Atresia & Truncus",
+   "count": 5,
+   "aliases": [
+    "tapvc snowman",
+    "tricuspid atresia",
+    "truncus arteriosus",
+    "obstructed tapvc"
+   ],
+   "sampleTopics": [
+    "TAPVC, Tricuspid Atresia & Truncus",
+    "TAPVC, Tricuspid Atresia & Truncus",
+    "TAPVC, Tricuspid Atresia & Truncus"
+   ]
+  },
+  {
+   "concept": "Ebstein Anomaly & Duct-Dependent CHD",
+   "count": 5,
+   "aliases": [
+    "ebstein anomaly",
+    "himalayan p waves",
+    "hlhs",
+    "pge1 side effects"
+   ],
+   "sampleTopics": [
+    "Ebstein Anomaly & Duct-Dependent CHD",
+    "Ebstein Anomaly & Duct-Dependent CHD",
+    "Ebstein Anomaly & Duct-Dependent CHD"
+   ]
+  },
+  {
+   "concept": "Acute Rheumatic Fever: Jones 2015",
+   "count": 5,
+   "aliases": [
+    "acute rheumatic fever",
+    "jones criteria 2015",
+    "sydenham chorea",
+    "subclinical carditis"
+   ],
+   "sampleTopics": [
+    "Acute Rheumatic Fever: Jones 2015",
+    "Acute Rheumatic Fever: Jones 2015",
+    "Acute Rheumatic Fever: Jones 2015"
+   ]
+  },
+  {
+   "concept": "ARF Secondary Prophylaxis & Therapy",
+   "count": 5,
+   "aliases": [
+    "benzathine penicillin arf",
+    "rheumatic prophylaxis",
+    "arf carditis treatment",
+    "gas pharyngitis"
+   ],
+   "sampleTopics": [
+    "ARF Secondary Prophylaxis & Therapy",
+    "ARF Secondary Prophylaxis & Therapy",
+    "ARF Secondary Prophylaxis & Therapy"
+   ]
+  },
+  {
+   "concept": "Kawasaki Disease: Classic & Incomplete",
+   "count": 5,
+   "aliases": [
+    "kawasaki disease",
+    "incomplete kawasaki",
+    "bcg scar erythema",
+    "coronary aneurysm"
+   ],
+   "sampleTopics": [
+    "Kawasaki Disease: Classic & Incomplete",
+    "Kawasaki Disease: Classic & Incomplete",
+    "Kawasaki Disease: Classic & Incomplete"
+   ]
+  },
+  {
+   "concept": "Pediatric SVT & Adenosine Protocol",
+   "count": 5,
+   "aliases": [
+    "pediatric svt",
+    "adenosine dose",
+    "ice bag vagal",
+    "wpw children"
+   ],
+   "sampleTopics": [
+    "Pediatric SVT & Adenosine Protocol",
+    "Pediatric SVT & Adenosine Protocol",
+    "Pediatric SVT & Adenosine Protocol"
+   ]
+  },
+  {
+   "concept": "Pediatric Myocarditis & Cardiomyopathy",
+   "count": 5,
+   "aliases": [
+    "viral myocarditis",
+    "dilated cardiomyopathy",
+    "hypertrophic cm",
+    "long qt syndrome"
+   ],
+   "sampleTopics": [
+    "Pediatric Myocarditis & Cardiomyopathy",
+    "Pediatric Myocarditis & Cardiomyopathy",
+    "Pediatric Myocarditis & Cardiomyopathy"
+   ]
+  },
+  {
+   "concept": "Pediatric Heart Failure & Hypertension",
+   "count": 5,
+   "aliases": [
+    "ross classification",
+    "pediatric heart failure",
+    "pediatric hypertension",
+    "infective endocarditis"
+   ],
+   "sampleTopics": [
+    "Pediatric Heart Failure & Hypertension",
+    "Pediatric Heart Failure & Hypertension",
+    "Pediatric Heart Failure & Hypertension"
+   ]
+  },
+  {
+   "concept": "Innocent Murmurs & Pediatric Syncope",
+   "count": 5,
+   "aliases": [
+    "still murmur",
+    "venous hum",
+    "vasovagal syncope",
+    "pediatric chest pain"
+   ],
+   "sampleTopics": [
+    "Innocent Murmurs & Pediatric Syncope",
+    "Innocent Murmurs & Pediatric Syncope",
+    "Innocent Murmurs & Pediatric Syncope"
+   ]
+  },
+  {
+   "concept": "Pediatric Infective Endocarditis",
+   "count": 5,
+   "aliases": [
+    "infective endocarditis",
+    "duke criteria",
+    "ie prophylaxis aha",
+    "hacek endocarditis"
+   ],
+   "sampleTopics": [
+    "Pediatric Infective Endocarditis",
+    "Pediatric Infective Endocarditis",
+    "Pediatric Infective Endocarditis"
+   ]
+  },
+  {
+   "concept": "Pediatric Pericarditis & Tamponade",
+   "count": 5,
+   "aliases": [
+    "purulent pericarditis",
+    "cardiac tamponade",
+    "pulsus paradoxus",
+    "pericardial effusion"
+   ],
+   "sampleTopics": [
+    "Pediatric Pericarditis & Tamponade",
+    "Pediatric Pericarditis & Tamponade",
+    "Pediatric Pericarditis & Tamponade"
+   ]
+  },
+  {
+   "concept": "Pediatric Cardiogenic Shock & ECMO",
+   "count": 5,
+   "aliases": [
+    "cardiogenic shock child",
+    "milrinone pediatric",
+    "vasoactive inotropic",
+    "pediatric ecmo"
+   ],
+   "sampleTopics": [
+    "Pediatric Cardiogenic Shock & ECMO",
+    "Pediatric Cardiogenic Shock & ECMO",
+    "Pediatric Cardiogenic Shock & ECMO"
+   ]
+  },
+  {
+   "concept": "Fetal Circulation & Ductal Transitions",
+   "count": 5,
+   "aliases": [
+    "fetal circulation",
+    "ductus venosus",
+    "foramen ovale",
+    "umbilical vein spo2"
+   ],
+   "sampleTopics": [
+    "Fetal Circulation & Ductal Transitions",
+    "Fetal Circulation & Ductal Transitions",
+    "Fetal Circulation & Ductal Transitions"
+   ]
+  },
+  {
+   "concept": "Cyanotic CHD X-Ray, ECG & Hyperoxia",
+   "count": 5,
+   "aliases": [
+    "hyperoxia test",
+    "egg on a string",
+    "snowman sign",
+    "boot shaped heart"
+   ],
+   "sampleTopics": [
+    "Cyanotic CHD X-Ray, ECG & Hyperoxia",
+    "Cyanotic CHD X-Ray, ECG & Hyperoxia",
+    "Cyanotic CHD X-Ray, ECG & Hyperoxia"
+   ]
+  },
+  {
+   "concept": "Croup: Westley Score & Management",
+   "count": 5,
+   "aliases": [
+    "croup",
+    "westley croup score",
+    "racemic epinephrine",
+    "steeple sign"
+   ],
+   "sampleTopics": [
+    "Croup: Westley Score & Management",
+    "Croup: Westley Score & Management",
+    "Croup: Westley Score & Management"
+   ]
+  },
+  {
+   "concept": "Epiglottitis & Retropharyngeal Abscess",
+   "count": 5,
+   "aliases": [
+    "epiglottitis",
+    "retropharyngeal abscess",
+    "thumbprint sign",
+    "tripod position"
+   ],
+   "sampleTopics": [
+    "Epiglottitis & Retropharyngeal Abscess",
+    "Epiglottitis & Retropharyngeal Abscess",
+    "Epiglottitis & Retropharyngeal Abscess"
+   ]
+  },
+  {
+   "concept": "Pediatric Foreign Body Aspiration",
+   "count": 5,
+   "aliases": [
+    "foreign body aspiration",
+    "ball valve air trapping",
+    "rigid bronchoscopy"
+   ],
+   "sampleTopics": [
+    "Pediatric Foreign Body Aspiration",
+    "Pediatric Foreign Body Aspiration",
+    "Pediatric Foreign Body Aspiration"
+   ]
+  },
+  {
+   "concept": "Acute Bronchiolitis & RSV Prophylaxis",
+   "count": 5,
+   "aliases": [
+    "bronchiolitis",
+    "rsv bronchiolitis",
+    "nirsevimab",
+    "palivizumab"
+   ],
+   "sampleTopics": [
+    "Acute Bronchiolitis & RSV Prophylaxis",
+    "Acute Bronchiolitis & RSV Prophylaxis",
+    "Acute Bronchiolitis & RSV Prophylaxis"
+   ]
+  },
+  {
+   "concept": "IMNCI Childhood Pneumonia & Empyema",
+   "count": 5,
+   "aliases": [
+    "imnci pneumonia",
+    "fast breathing cutoff",
+    "pediatric empyema",
+    "staph pneumonia"
+   ],
+   "sampleTopics": [
+    "IMNCI Childhood Pneumonia & Empyema",
+    "IMNCI Childhood Pneumonia & Empyema",
+    "IMNCI Childhood Pneumonia & Empyema"
+   ]
+  },
+  {
+   "concept": "Pediatric Asthma: GINA Step Therapy",
+   "count": 5,
+   "aliases": [
+    "pediatric asthma",
+    "gina guidelines",
+    "mart therapy",
+    "ics formoterol"
+   ],
+   "sampleTopics": [
+    "Pediatric Asthma: GINA Step Therapy",
+    "Pediatric Asthma: GINA Step Therapy",
+    "Pediatric Asthma: GINA Step Therapy"
+   ]
+  },
+  {
+   "concept": "Pediatric Status Asthmaticus Management",
+   "count": 5,
+   "aliases": [
+    "status asthmaticus",
+    "magnesium sulfate asthma",
+    "silent chest",
+    "pulsus paradoxus"
+   ],
+   "sampleTopics": [
+    "Pediatric Status Asthmaticus Management",
+    "Pediatric Status Asthmaticus Management",
+    "Pediatric Status Asthmaticus Management"
+   ]
+  },
+  {
+   "concept": "Cystic Fibrosis: Screening & Sweat Test",
+   "count": 5,
+   "aliases": [
+    "cystic fibrosis",
+    "sweat chloride test",
+    "irt newborn screen",
+    "pseudo bartter"
+   ],
+   "sampleTopics": [
+    "Cystic Fibrosis: Screening & Sweat Test",
+    "Cystic Fibrosis: Screening & Sweat Test",
+    "Cystic Fibrosis: Screening & Sweat Test"
+   ]
+  },
+  {
+   "concept": "Cystic Fibrosis: CFTR Modulators & Care",
+   "count": 5,
+   "aliases": [
+    "cftr modulators",
+    "triple cftr modulator",
+    "abpa",
+    "dornase alfa"
+   ],
+   "sampleTopics": [
+    "Cystic Fibrosis: CFTR Modulators & Care",
+    "Cystic Fibrosis: CFTR Modulators & Care",
+    "Cystic Fibrosis: CFTR Modulators & Care"
+   ]
+  },
+  {
+   "concept": "PCD, Kartagener & Laryngomalacia",
+   "count": 5,
+   "aliases": [
+    "kartagener pcd",
+    "kartagener syndrome",
+    "laryngomalacia",
+    "nasal nitric oxide"
+   ],
+   "sampleTopics": [
+    "PCD, Kartagener & Laryngomalacia",
+    "PCD, Kartagener & Laryngomalacia",
+    "PCD, Kartagener & Laryngomalacia"
+   ]
+  },
+  {
+   "concept": "WHO Acute Diarrhea: Plan A, B & C",
+   "count": 5,
+   "aliases": [
+    "who plan a b c",
+    "pediatric dehydration",
+    "severe dehydration iv",
+    "ors rehydration"
+   ],
+   "sampleTopics": [
+    "WHO Acute Diarrhea: Plan A, B & C",
+    "WHO Acute Diarrhea: Plan A, B & C",
+    "WHO Acute Diarrhea: Plan A, B & C"
+   ]
+  },
+  {
+   "concept": "WHO ORS Osmolarity, Zinc & Dysentery",
+   "count": 5,
+   "aliases": [
+    "low osmolarity ors",
+    "zinc diarrhea",
+    "shigella dysentery",
+    "sglt1 cotransport"
+   ],
+   "sampleTopics": [
+    "WHO ORS Osmolarity, Zinc & Dysentery",
+    "WHO ORS Osmolarity, Zinc & Dysentery",
+    "WHO ORS Osmolarity, Zinc & Dysentery"
+   ]
+  },
+  {
+   "concept": "Persistent Diarrhea & Cow Milk Allergy",
+   "count": 5,
+   "aliases": [
+    "persistent diarrhea",
+    "cow milk protein allergy",
+    "lactose intolerance",
+    "fpies"
+   ],
+   "sampleTopics": [
+    "Persistent Diarrhea & Cow Milk Allergy",
+    "Persistent Diarrhea & Cow Milk Allergy",
+    "Persistent Diarrhea & Cow Milk Allergy"
+   ]
+  },
+  {
+   "concept": "Intussusception: Diagnosis & Reduction",
+   "count": 5,
+   "aliases": [
+    "intussusception",
+    "target sign",
+    "pneumatic enema",
+    "pathologic lead point"
+   ],
+   "sampleTopics": [
+    "Intussusception: Diagnosis & Reduction",
+    "Intussusception: Diagnosis & Reduction",
+    "Intussusception: Diagnosis & Reduction"
+   ]
+  },
+  {
+   "concept": "Hypertrophic Pyloric Stenosis Nuances",
+   "count": 5,
+   "aliases": [
+    "pyloric stenosis",
+    "ramstedt pyloromyotomy",
+    "hypochloremic alkalosis",
+    "olive mass"
+   ],
+   "sampleTopics": [
+    "Hypertrophic Pyloric Stenosis Nuances",
+    "Hypertrophic Pyloric Stenosis Nuances",
+    "Hypertrophic Pyloric Stenosis Nuances"
+   ]
+  },
+  {
+   "concept": "Celiac Disease: ESPGHAN & Serology",
+   "count": 5,
+   "aliases": [
+    "celiac disease",
+    "espghan criteria",
+    "ttg iga",
+    "marsh classification"
+   ],
+   "sampleTopics": [
+    "Celiac Disease: ESPGHAN & Serology",
+    "Celiac Disease: ESPGHAN & Serology",
+    "Celiac Disease: ESPGHAN & Serology"
+   ]
+  },
+  {
+   "concept": "Extrahepatic Biliary Atresia & Kasai",
+   "count": 5,
+   "aliases": [
+    "biliary atresia",
+    "kasai portoenterostomy",
+    "triangular cord sign",
+    "acholic stools"
+   ],
+   "sampleTopics": [
+    "Extrahepatic Biliary Atresia & Kasai",
+    "Extrahepatic Biliary Atresia & Kasai",
+    "Extrahepatic Biliary Atresia & Kasai"
+   ]
+  },
+  {
+   "concept": "GERD & Eosinophilic Esophagitis",
+   "count": 5,
+   "aliases": [
+    "eosinophilic esophagitis",
+    "sandifer syndrome",
+    "pediatric gerd",
+    "happy spitter"
+   ],
+   "sampleTopics": [
+    "GERD & Eosinophilic Esophagitis",
+    "GERD & Eosinophilic Esophagitis",
+    "GERD & Eosinophilic Esophagitis"
+   ]
+  },
+  {
+   "concept": "Meckel Diverticulum & Pediatric IBD",
+   "count": 5,
+   "aliases": [
+    "meckel diverticulum",
+    "rule of 2s",
+    "pediatric crohn disease",
+    "ulcerative colitis"
+   ],
+   "sampleTopics": [
+    "Meckel Diverticulum & Pediatric IBD",
+    "Meckel Diverticulum & Pediatric IBD",
+    "Meckel Diverticulum & Pediatric IBD"
+   ]
+  },
+  {
+   "concept": "Pediatric Acute Liver Failure & Wilson",
+   "count": 5,
+   "aliases": [
+    "pediatric liver failure",
+    "wilson disease",
+    "kayser fleischer ring",
+    "coombs negative hemolysis"
+   ],
+   "sampleTopics": [
+    "Pediatric Acute Liver Failure & Wilson",
+    "Pediatric Acute Liver Failure & Wilson",
+    "Pediatric Acute Liver Failure & Wilson"
+   ]
+  },
+  {
+   "concept": "SSNS: Initial Steroid Regimen & Relapse",
+   "count": 5,
+   "aliases": [
+    "nephrotic syndrome",
+    "minimal change disease",
+    "prednisolone ssns",
+    "nephrotic relapse"
+   ],
+   "sampleTopics": [
+    "SSNS: Initial Steroid Regimen & Relapse",
+    "SSNS: Initial Steroid Regimen & Relapse",
+    "SSNS: Initial Steroid Regimen & Relapse"
+   ]
+  },
+  {
+   "concept": "FRNS, SDNS & Steroid-Sparing Therapy",
+   "count": 5,
+   "aliases": [
+    "frequently relapsing ns",
+    "steroid dependent ns",
+    "levamisole",
+    "rituximab nephrotic"
+   ],
+   "sampleTopics": [
+    "FRNS, SDNS & Steroid-Sparing Therapy",
+    "FRNS, SDNS & Steroid-Sparing Therapy",
+    "FRNS, SDNS & Steroid-Sparing Therapy"
+   ]
+  },
+  {
+   "concept": "SRNS, Biopsy Indications & Congenital NS",
+   "count": 5,
+   "aliases": [
+    "steroid resistant ns",
+    "finnish congenital ns",
+    "nphs1 nephrin",
+    "fsgs biopsy"
+   ],
+   "sampleTopics": [
+    "SRNS, Biopsy Indications & Congenital NS",
+    "SRNS, Biopsy Indications & Congenital NS",
+    "SRNS, Biopsy Indications & Congenital NS"
+   ]
+  },
+  {
+   "concept": "Nephrotic Complications & Pneumococcal",
+   "count": 5,
+   "aliases": [
+    "nephrotic sbp peritonitis",
+    "nephrotic thrombosis",
+    "pneumococcal vaccine",
+    "albumin furosemide"
+   ],
+   "sampleTopics": [
+    "Nephrotic Complications & Pneumococcal",
+    "Nephrotic Complications & Pneumococcal",
+    "Nephrotic Complications & Pneumococcal"
+   ]
+  },
+  {
+   "concept": "Acute Post-Streptococcal GN (APSGN)",
+   "count": 5,
+   "aliases": [
+    "apsgn",
+    "post streptococcal gn",
+    "subepithelial humps",
+    "low c3 nephritis"
+   ],
+   "sampleTopics": [
+    "Acute Post-Streptococcal GN (APSGN)",
+    "Acute Post-Streptococcal GN (APSGN)",
+    "Acute Post-Streptococcal GN (APSGN)"
+   ]
+  },
+  {
+   "concept": "IgA Nephropathy, Alport & C3G",
+   "count": 5,
+   "aliases": [
+    "iga nephropathy",
+    "alport syndrome",
+    "c3 glomerulopathy",
+    "synpharyngitic hematuria"
+   ],
+   "sampleTopics": [
+    "IgA Nephropathy, Alport & C3G",
+    "IgA Nephropathy, Alport & C3G",
+    "IgA Nephropathy, Alport & C3G"
+   ]
+  },
+  {
+   "concept": "Typical STEC-HUS: Triad & Management",
+   "count": 5,
+   "aliases": [
+    "stec hus",
+    "hemolytic uremic syndrome",
+    "shiga toxin hus",
+    "schistocytes"
+   ],
+   "sampleTopics": [
+    "Typical STEC-HUS: Triad & Management",
+    "Typical STEC-HUS: Triad & Management",
+    "Typical STEC-HUS: Triad & Management"
+   ]
+  },
+  {
+   "concept": "Atypical HUS & Complement Blockade",
+   "count": 5,
+   "aliases": [
+    "atypical hus",
+    "eculizumab",
+    "factor h mutation",
+    "adamts13 ttp"
+   ],
+   "sampleTopics": [
+    "Atypical HUS & Complement Blockade",
+    "Atypical HUS & Complement Blockade",
+    "Atypical HUS & Complement Blockade"
+   ]
+  },
+  {
+   "concept": "Pediatric UTI: Collection & Management",
+   "count": 5,
+   "aliases": [
+    "pediatric uti",
+    "suprapubic aspiration",
+    "febrile uti",
+    "urine culture cutoff"
+   ],
+   "sampleTopics": [
+    "Pediatric UTI: Collection & Management",
+    "Pediatric UTI: Collection & Management",
+    "Pediatric UTI: Collection & Management"
+   ]
+  },
+  {
+   "concept": "Vesicoureteral Reflux Grading & Workup",
+   "count": 5,
+   "aliases": [
+    "vesicoureteral reflux",
+    "vcug grading",
+    "rivur trial",
+    "reflux nephropathy"
+   ],
+   "sampleTopics": [
+    "Vesicoureteral Reflux Grading & Workup",
+    "Vesicoureteral Reflux Grading & Workup",
+    "Vesicoureteral Reflux Grading & Workup"
+   ]
+  },
+  {
+   "concept": "Posterior Urethral Valves & CAKUT",
+   "count": 5,
+   "aliases": [
+    "posterior urethral valves",
+    "keyhole sign",
+    "upj obstruction",
+    "cakut"
+   ],
+   "sampleTopics": [
+    "Posterior Urethral Valves & CAKUT",
+    "Posterior Urethral Valves & CAKUT",
+    "Posterior Urethral Valves & CAKUT"
+   ]
+  },
+  {
+   "concept": "Distal (Type 1) & Proximal (Type 2) RTA",
+   "count": 5,
+   "aliases": [
+    "renal tubular acidosis",
+    "distal rta",
+    "proximal rta",
+    "urine anion gap"
+   ],
+   "sampleTopics": [
+    "Distal (Type 1) & Proximal (Type 2) RTA",
+    "Distal (Type 1) & Proximal (Type 2) RTA",
+    "Distal (Type 1) & Proximal (Type 2) RTA"
+   ]
+  },
+  {
+   "concept": "Type 4 RTA & Fanconi Syndrome",
+   "count": 5,
+   "aliases": [
+    "type 4 rta",
+    "fanconi syndrome",
+    "cystinosis",
+    "hypoaldosteronism"
+   ],
+   "sampleTopics": [
+    "Type 4 RTA & Fanconi Syndrome",
+    "Type 4 RTA & Fanconi Syndrome",
+    "Type 4 RTA & Fanconi Syndrome"
+   ]
+  },
+  {
+   "concept": "Bartter, Gitelman & Liddle Syndromes",
+   "count": 5,
+   "aliases": [
+    "bartter syndrome",
+    "gitelman syndrome",
+    "liddle syndrome",
+    "hypokalemic alkalosis"
+   ],
+   "sampleTopics": [
+    "Bartter, Gitelman & Liddle Syndromes",
+    "Bartter, Gitelman & Liddle Syndromes",
+    "Bartter, Gitelman & Liddle Syndromes"
+   ]
+  },
+  {
+   "concept": "Pediatric AKI, KDIGO & RRT Indications",
+   "count": 5,
+   "aliases": [
+    "pediatric aki",
+    "kdigo aki",
+    "peritoneal dialysis",
+    "fena prerenal"
+   ],
+   "sampleTopics": [
+    "Pediatric AKI, KDIGO & RRT Indications",
+    "Pediatric AKI, KDIGO & RRT Indications",
+    "Pediatric AKI, KDIGO & RRT Indications"
+   ]
+  },
+  {
+   "concept": "Holliday-Segar & Isotonic Maintenance",
+   "count": 5,
+   "aliases": [
+    "holliday segar",
+    "isotonic iv maintenance",
+    "aap maintenance fluids",
+    "siadh hyponatremia"
+   ],
+   "sampleTopics": [
+    "Holliday-Segar & Isotonic Maintenance",
+    "Holliday-Segar & Isotonic Maintenance",
+    "Holliday-Segar & Isotonic Maintenance"
+   ]
+  },
+  {
+   "concept": "Hyponatremic & Hypernatremic Dehydration",
+   "count": 5,
+   "aliases": [
+    "hypernatremic dehydration",
+    "doughy skin",
+    "sodium correction rate",
+    "osmotic demyelination"
+   ],
+   "sampleTopics": [
+    "Hyponatremic & Hypernatremic Dehydration",
+    "Hyponatremic & Hypernatremic Dehydration",
+    "Hyponatremic & Hypernatremic Dehydration"
+   ]
+  },
+  {
+   "concept": "Pediatric Hyperkalemia & Acid-Base Traps",
+   "count": 5,
+   "aliases": [
+    "pediatric hyperkalemia",
+    "calcium gluconate",
+    "winter formula",
+    "anion gap acidosis"
+   ],
+   "sampleTopics": [
+    "Pediatric Hyperkalemia & Acid-Base Traps",
+    "Pediatric Hyperkalemia & Acid-Base Traps",
+    "Pediatric Hyperkalemia & Acid-Base Traps"
+   ]
+  },
+  {
+   "concept": "Pediatric DKA: Fluids, Insulin & K+",
+   "count": 5,
+   "aliases": [
+    "pediatric dka",
+    "ispad dka",
+    "dka insulin infusion",
+    "dka potassium"
+   ],
+   "sampleTopics": [
+    "Pediatric DKA: Fluids, Insulin & K+",
+    "Pediatric DKA: Fluids, Insulin & K+",
+    "Pediatric DKA: Fluids, Insulin & K+"
+   ]
+  },
+  {
+   "concept": "Pediatric DKA Cerebral Edema & Rescue",
+   "count": 5,
+   "aliases": [
+    "dka cerebral edema",
+    "mannitol dka",
+    "cushing triad dka",
+    "pecarn dka"
+   ],
+   "sampleTopics": [
+    "Pediatric DKA Cerebral Edema & Rescue",
+    "Pediatric DKA Cerebral Edema & Rescue",
+    "Pediatric DKA Cerebral Edema & Rescue"
+   ]
+  },
+  {
+   "concept": "Simple vs Complex Febrile Seizures",
+   "count": 5,
+   "aliases": [
+    "febrile seizure",
+    "complex febrile seizure",
+    "aap febrile seizure",
+    "clobazam prophylaxis"
+   ],
+   "sampleTopics": [
+    "Simple vs Complex Febrile Seizures",
+    "Simple vs Complex Febrile Seizures",
+    "Simple vs Complex Febrile Seizures"
+   ]
+  },
+  {
+   "concept": "Infantile Spasms & West Syndrome",
+   "count": 5,
+   "aliases": [
+    "infantile spasms",
+    "west syndrome",
+    "hypsarrhythmia",
+    "vigabatrin tsc"
+   ],
+   "sampleTopics": [
+    "Infantile Spasms & West Syndrome",
+    "Infantile Spasms & West Syndrome",
+    "Infantile Spasms & West Syndrome"
+   ]
+  },
+  {
+   "concept": "Absence, Dravet & Lennox-Gastaut",
+   "count": 5,
+   "aliases": [
+    "absence epilepsy",
+    "dravet syndrome",
+    "lennox gastaut",
+    "scn1a mutation"
+   ],
+   "sampleTopics": [
+    "Absence, Dravet & Lennox-Gastaut",
+    "Absence, Dravet & Lennox-Gastaut",
+    "Absence, Dravet & Lennox-Gastaut"
+   ]
+  },
+  {
+   "concept": "BECTS, JME & Neonatal Epilepsies",
+   "count": 5,
+   "aliases": [
+    "rolandic epilepsy",
+    "jme epilepsy",
+    "landau kleffner",
+    "pyridoxine epilepsy"
+   ],
+   "sampleTopics": [
+    "BECTS, JME & Neonatal Epilepsies",
+    "BECTS, JME & Neonatal Epilepsies",
+    "BECTS, JME & Neonatal Epilepsies"
+   ]
+  },
+  {
+   "concept": "Pediatric Status Epilepticus Protocol",
+   "count": 5,
+   "aliases": [
+    "status epilepticus",
+    "seizure rescue protocol",
+    "ecsett trial",
+    "lorazepam pediatric"
+   ],
+   "sampleTopics": [
+    "Pediatric Status Epilepticus Protocol",
+    "Pediatric Status Epilepticus Protocol",
+    "Pediatric Status Epilepticus Protocol"
+   ]
+  },
+  {
+   "concept": "Pediatric Bacterial Meningitis Care",
+   "count": 5,
+   "aliases": [
+    "bacterial meningitis",
+    "dexamethasone meningitis",
+    "subdural effusion",
+    "meningitis prophylaxis"
+   ],
+   "sampleTopics": [
+    "Pediatric Bacterial Meningitis Care",
+    "Pediatric Bacterial Meningitis Care",
+    "Pediatric Bacterial Meningitis Care"
+   ]
+  },
+  {
+   "concept": "Tuberculous Meningitis (TBM) in Kids",
+   "count": 5,
+   "aliases": [
+    "tuberculous meningitis",
+    "tbm children",
+    "basal exudates",
+    "ntep pediatric tbm"
+   ],
+   "sampleTopics": [
+    "Tuberculous Meningitis (TBM) in Kids",
+    "Tuberculous Meningitis (TBM) in Kids",
+    "Tuberculous Meningitis (TBM) in Kids"
+   ]
+  },
+  {
+   "concept": "HSV Encephalitis, JE & Autoimmune",
+   "count": 5,
+   "aliases": [
+    "hsv encephalitis",
+    "japanese encephalitis",
+    "acyclovir pediatric",
+    "viral encephalitis"
+   ],
+   "sampleTopics": [
+    "HSV Encephalitis, JE & Autoimmune",
+    "HSV Encephalitis, JE & Autoimmune",
+    "HSV Encephalitis, JE & Autoimmune"
+   ]
+  },
+  {
+   "concept": "ADEM, Anti-NMDAR & Opsoclonus",
+   "count": 5,
+   "aliases": [
+    "adem pediatric",
+    "anti nmdar encephalitis",
+    "opsoclonus myoclonus",
+    "mogad"
+   ],
+   "sampleTopics": [
+    "ADEM, Anti-NMDAR & Opsoclonus",
+    "ADEM, Anti-NMDAR & Opsoclonus",
+    "ADEM, Anti-NMDAR & Opsoclonus"
+   ]
+  },
+  {
+   "concept": "Breath-Holding Spells & Seizure Mimics",
+   "count": 5,
+   "aliases": [
+    "breath holding spells",
+    "iron deficiency bhs",
+    "benign sleep myoclonus",
+    "torticollis mimic"
+   ],
+   "sampleTopics": [
+    "Breath-Holding Spells & Seizure Mimics",
+    "Breath-Holding Spells & Seizure Mimics",
+    "Breath-Holding Spells & Seizure Mimics"
+   ]
+  },
+  {
+   "concept": "Cerebral Palsy Subtypes & GMFCS",
+   "count": 5,
+   "aliases": [
+    "cerebral palsy",
+    "spastic diplegia",
+    "dyskinetic cp",
+    "gmfcs classification"
+   ],
+   "sampleTopics": [
+    "Cerebral Palsy Subtypes & GMFCS",
+    "Cerebral Palsy Subtypes & GMFCS",
+    "Cerebral Palsy Subtypes & GMFCS"
+   ]
+  },
+  {
+   "concept": "Pediatric GBS & Miller-Fisher Variant",
+   "count": 5,
+   "aliases": [
+    "guillain barre syndrome",
+    "miller fisher syndrome",
+    "albuminocytologic",
+    "ivig gbs"
+   ],
+   "sampleTopics": [
+    "Pediatric GBS & Miller-Fisher Variant",
+    "Pediatric GBS & Miller-Fisher Variant",
+    "Pediatric GBS & Miller-Fisher Variant"
+   ]
+  },
+  {
+   "concept": "Acute Flaccid Paralysis: Polio vs ATM",
+   "count": 5,
+   "aliases": [
+    "acute flaccid paralysis",
+    "transverse myelitis",
+    "afp surveillance",
+    "polio vs gbs"
+   ],
+   "sampleTopics": [
+    "Acute Flaccid Paralysis: Polio vs ATM",
+    "Acute Flaccid Paralysis: Polio vs ATM",
+    "Acute Flaccid Paralysis: Polio vs ATM"
+   ]
+  },
+  {
+   "concept": "Neural Tube Defects & Tethered Cord",
+   "count": 5,
+   "aliases": [
+    "myelomeningocele",
+    "spina bifida",
+    "chiari ii malformation",
+    "tethered cord"
+   ],
+   "sampleTopics": [
+    "Neural Tube Defects & Tethered Cord",
+    "Neural Tube Defects & Tethered Cord",
+    "Neural Tube Defects & Tethered Cord"
+   ]
+  },
+  {
+   "concept": "Pediatric Hydrocephalus & Shunt Failure",
+   "count": 5,
+   "aliases": [
+    "hydrocephalus pediatric",
+    "vp shunt malfunction",
+    "sunsetting eyes",
+    "cracked pot sign"
+   ],
+   "sampleTopics": [
+    "Pediatric Hydrocephalus & Shunt Failure",
+    "Pediatric Hydrocephalus & Shunt Failure",
+    "Pediatric Hydrocephalus & Shunt Failure"
+   ]
+  },
+  {
+   "concept": "Neurofibromatosis Type 1 (NF1) Criteria",
+   "count": 5,
+   "aliases": [
+    "neurofibromatosis type 1",
+    "nf1 criteria",
+    "optic pathway glioma",
+    "selumetinib"
+   ],
+   "sampleTopics": [
+    "Neurofibromatosis Type 1 (NF1) Criteria",
+    "Neurofibromatosis Type 1 (NF1) Criteria",
+    "Neurofibromatosis Type 1 (NF1) Criteria"
+   ]
+  },
+  {
+   "concept": "Tuberous Sclerosis Complex (TSC)",
+   "count": 5,
+   "aliases": [
+    "tuberous sclerosis",
+    "everolimus sega",
+    "ash leaf macule",
+    "cardiac rhabdomyoma"
+   ],
+   "sampleTopics": [
+    "Tuberous Sclerosis Complex (TSC)",
+    "Tuberous Sclerosis Complex (TSC)",
+    "Tuberous Sclerosis Complex (TSC)"
+   ]
+  },
+  {
+   "concept": "Sturge-Weber & Ataxia-Telangiectasia",
+   "count": 5,
+   "aliases": [
+    "sturge weber syndrome",
+    "ataxia telangiectasia",
+    "atm gene",
+    "port wine stain"
+   ],
+   "sampleTopics": [
+    "Sturge-Weber & Ataxia-Telangiectasia",
+    "Sturge-Weber & Ataxia-Telangiectasia",
+    "Sturge-Weber & Ataxia-Telangiectasia"
+   ]
+  },
+  {
+   "concept": "Duchenne & Becker Muscular Dystrophy",
+   "count": 5,
+   "aliases": [
+    "duchenne dystrophy",
+    "gowers sign",
+    "dystrophin deletion",
+    "deflazacort dmd"
+   ],
+   "sampleTopics": [
+    "Duchenne & Becker Muscular Dystrophy",
+    "Duchenne & Becker Muscular Dystrophy",
+    "Duchenne & Becker Muscular Dystrophy"
+   ]
+  },
+  {
+   "concept": "Spinal Muscular Atrophy & Gene Therapy",
+   "count": 5,
+   "aliases": [
+    "spinal muscular atrophy",
+    "smn1 gene",
+    "nusinersen",
+    "onasemnogene"
+   ],
+   "sampleTopics": [
+    "Spinal Muscular Atrophy & Gene Therapy",
+    "Spinal Muscular Atrophy & Gene Therapy",
+    "Spinal Muscular Atrophy & Gene Therapy"
+   ]
+  },
+  {
+   "concept": "Beta-Thalassemia Major & Transfusion",
+   "count": 5,
+   "aliases": [
+    "beta thalassemia",
+    "thalassemia transfusion",
+    "mentzer index",
+    "hplc thalassemia"
+   ],
+   "sampleTopics": [
+    "Beta-Thalassemia Major & Transfusion",
+    "Beta-Thalassemia Major & Transfusion",
+    "Beta-Thalassemia Major & Transfusion"
+   ]
+  },
+  {
+   "concept": "Thalassemia Iron Chelation & MRI T2*",
+   "count": 5,
+   "aliases": [
+    "iron chelation",
+    "deferasirox",
+    "deferiprone",
+    "cardiac mri t2 star"
+   ],
+   "sampleTopics": [
+    "Thalassemia Iron Chelation & MRI T2*",
+    "Thalassemia Iron Chelation & MRI T2*",
+    "Thalassemia Iron Chelation & MRI T2*"
+   ]
+  },
+  {
+   "concept": "Pediatric Sickle Cell Crises & ACS",
+   "count": 5,
+   "aliases": [
+    "sickle cell disease",
+    "acute chest syndrome",
+    "splenic sequestration",
+    "aplastic crisis"
+   ],
+   "sampleTopics": [
+    "Pediatric Sickle Cell Crises & ACS",
+    "Pediatric Sickle Cell Crises & ACS",
+    "Pediatric Sickle Cell Crises & ACS"
+   ]
+  },
+  {
+   "concept": "Sickle Cell TCD Stroke & Hydroxyurea",
+   "count": 5,
+   "aliases": [
+    "transcranial doppler",
+    "hydroxyurea sickle cell",
+    "sickle cell stroke",
+    "penicillin prophylaxis"
+   ],
+   "sampleTopics": [
+    "Sickle Cell TCD Stroke & Hydroxyurea",
+    "Sickle Cell TCD Stroke & Hydroxyurea",
+    "Sickle Cell TCD Stroke & Hydroxyurea"
+   ]
+  },
+  {
+   "concept": "Hereditary Spherocytosis & EMA Binding",
+   "count": 5,
+   "aliases": [
+    "hereditary spherocytosis",
+    "ema binding test",
+    "elevated mchc",
+    "ankyrin spectrin"
+   ],
+   "sampleTopics": [
+    "Hereditary Spherocytosis & EMA Binding",
+    "Hereditary Spherocytosis & EMA Binding",
+    "Hereditary Spherocytosis & EMA Binding"
+   ]
+  },
+  {
+   "concept": "G6PD Deficiency & Oxidant Hemolysis",
+   "count": 5,
+   "aliases": [
+    "g6pd deficiency",
+    "heinz bodies",
+    "bite cells",
+    "oxidant hemolysis"
+   ],
+   "sampleTopics": [
+    "G6PD Deficiency & Oxidant Hemolysis",
+    "G6PD Deficiency & Oxidant Hemolysis",
+    "G6PD Deficiency & Oxidant Hemolysis"
+   ]
+  },
+  {
+   "concept": "Diamond-Blackfan vs TEC & Fanconi",
+   "count": 5,
+   "aliases": [
+    "diamond blackfan anemia",
+    "fanconi anemia",
+    "tec red cell aplasia",
+    "deb chromosome test"
+   ],
+   "sampleTopics": [
+    "Diamond-Blackfan vs TEC & Fanconi",
+    "Diamond-Blackfan vs TEC & Fanconi",
+    "Diamond-Blackfan vs TEC & Fanconi"
+   ]
+  },
+  {
+   "concept": "Pediatric ITP: Observation vs IVIG",
+   "count": 5,
+   "aliases": [
+    "pediatric itp",
+    "immune thrombocytopenia",
+    "wet purpura",
+    "ash itp guidelines"
+   ],
+   "sampleTopics": [
+    "Pediatric ITP: Observation vs IVIG",
+    "Pediatric ITP: Observation vs IVIG",
+    "Pediatric ITP: Observation vs IVIG"
+   ]
+  },
+  {
+   "concept": "Hemophilia A/B, Inhibitors & Emicizumab",
+   "count": 5,
+   "aliases": [
+    "hemophilia a",
+    "factor viii inhibitor",
+    "emicizumab",
+    "mixing study aptt"
+   ],
+   "sampleTopics": [
+    "Hemophilia A/B, Inhibitors & Emicizumab",
+    "Hemophilia A/B, Inhibitors & Emicizumab",
+    "Hemophilia A/B, Inhibitors & Emicizumab"
+   ]
+  },
+  {
+   "concept": "vWD & Qualitative Platelet Defects",
+   "count": 5,
+   "aliases": [
+    "von willebrand disease",
+    "glanzmann thrombasthenia",
+    "bernard soulier",
+    "ddavp vwd"
+   ],
+   "sampleTopics": [
+    "vWD & Qualitative Platelet Defects",
+    "vWD & Qualitative Platelet Defects",
+    "vWD & Qualitative Platelet Defects"
+   ]
+  },
+  {
+   "concept": "Childhood ALL: Risk Stratification",
+   "count": 5,
+   "aliases": [
+    "childhood all",
+    "nci risk stratification",
+    "etv6 runx1",
+    "kmt2a infant all"
+   ],
+   "sampleTopics": [
+    "Childhood ALL: Risk Stratification",
+    "Childhood ALL: Risk Stratification",
+    "Childhood ALL: Risk Stratification"
+   ]
+  },
+  {
+   "concept": "ALL Therapy, MRD & CNS Prophylaxis",
+   "count": 5,
+   "aliases": [
+    "peg asparaginase",
+    "methotrexate leucovorin",
+    "tpmt mercaptopurine",
+    "blinatumomab all"
+   ],
+   "sampleTopics": [
+    "ALL Therapy, MRD & CNS Prophylaxis",
+    "ALL Therapy, MRD & CNS Prophylaxis",
+    "ALL Therapy, MRD & CNS Prophylaxis"
+   ]
+  },
+  {
+   "concept": "Pediatric AML, APL & Down Leukemia",
+   "count": 5,
+   "aliases": [
+    "pediatric aml",
+    "apl atra",
+    "down syndrome leukemia",
+    "transient myelopoiesis"
+   ],
+   "sampleTopics": [
+    "Pediatric AML, APL & Down Leukemia",
+    "Pediatric AML, APL & Down Leukemia",
+    "Pediatric AML, APL & Down Leukemia"
+   ]
+  },
+  {
+   "concept": "Tumor Lysis Syndrome & Rasburicase",
+   "count": 5,
+   "aliases": [
+    "tumor lysis syndrome",
+    "rasburicase",
+    "cairo bishop criteria",
+    "hyperphosphatemia tls"
+   ],
+   "sampleTopics": [
+    "Tumor Lysis Syndrome & Rasburicase",
+    "Tumor Lysis Syndrome & Rasburicase",
+    "Tumor Lysis Syndrome & Rasburicase"
+   ]
+  },
+  {
+   "concept": "Febrile Neutropenia & Superior Vena Cava",
+   "count": 5,
+   "aliases": [
+    "febrile neutropenia",
+    "typhlitis",
+    "svc syndrome pediatric",
+    "antipseudomonal therapy"
+   ],
+   "sampleTopics": [
+    "Febrile Neutropenia & Superior Vena Cava",
+    "Febrile Neutropenia & Superior Vena Cava",
+    "Febrile Neutropenia & Superior Vena Cava"
+   ]
+  },
+  {
+   "concept": "Neuroblastoma: MYCN & INRGSS Staging",
+   "count": 5,
+   "aliases": [
+    "neuroblastoma",
+    "mycn amplification",
+    "homer wright rosettes",
+    "stage ms neuroblastoma"
+   ],
+   "sampleTopics": [
+    "Neuroblastoma: MYCN & INRGSS Staging",
+    "Neuroblastoma: MYCN & INRGSS Staging",
+    "Neuroblastoma: MYCN & INRGSS Staging"
+   ]
+  },
+  {
+   "concept": "Wilms Tumor: WAGR, Staging & COG vs SIOP",
+   "count": 5,
+   "aliases": [
+    "wilms tumor",
+    "nephroblastoma",
+    "wagr syndrome",
+    "cog vs siop wilms"
+   ],
+   "sampleTopics": [
+    "Wilms Tumor: WAGR, Staging & COG vs SIOP",
+    "Wilms Tumor: WAGR, Staging & COG vs SIOP",
+    "Wilms Tumor: WAGR, Staging & COG vs SIOP"
+   ]
+  },
+  {
+   "concept": "Retinoblastoma: RB1, Leukocoria & Care",
+   "count": 5,
+   "aliases": [
+    "retinoblastoma",
+    "leukocoria",
+    "rb1 tumor suppressor",
+    "flexner wintersteiner"
+   ],
+   "sampleTopics": [
+    "Retinoblastoma: RB1, Leukocoria & Care",
+    "Retinoblastoma: RB1, Leukocoria & Care",
+    "Retinoblastoma: RB1, Leukocoria & Care"
+   ]
+  },
+  {
+   "concept": "Langerhans Cell Histiocytosis (LCH)",
+   "count": 5,
+   "aliases": [
+    "langerhans histiocytosis",
+    "birbeck granules",
+    "cd1a langerin",
+    "braf v600e lch"
+   ],
+   "sampleTopics": [
+    "Langerhans Cell Histiocytosis (LCH)",
+    "Langerhans Cell Histiocytosis (LCH)",
+    "Langerhans Cell Histiocytosis (LCH)"
+   ]
+  },
+  {
+   "concept": "Pediatric Brain Tumors & Medulloblastoma",
+   "count": 5,
+   "aliases": [
+    "medulloblastoma",
+    "pilocytic astrocytoma",
+    "craniopharyngioma",
+    "dipg brainstem"
+   ],
+   "sampleTopics": [
+    "Pediatric Brain Tumors & Medulloblastoma",
+    "Pediatric Brain Tumors & Medulloblastoma",
+    "Pediatric Brain Tumors & Medulloblastoma"
+   ]
+  },
+  {
+   "concept": "Congenital Hypothyroidism & Screening",
+   "count": 5,
+   "aliases": [
+    "congenital hypothyroidism",
+    "newborn tsh screen",
+    "levothyroxine infant",
+    "thyroid dysgenesis"
+   ],
+   "sampleTopics": [
+    "Congenital Hypothyroidism & Screening",
+    "Congenital Hypothyroidism & Screening",
+    "Congenital Hypothyroidism & Screening"
+   ]
+  },
+  {
+   "concept": "CAH 21-OH & Salt-Wasting Crisis",
+   "count": 5,
+   "aliases": [
+    "cah 21-hydroxylase",
+    "salt-wasting crisis",
+    "17-ohp newborn",
+    "hydrocortisone cah"
+   ],
+   "sampleTopics": [
+    "CAH 21-OH & Salt-Wasting Crisis",
+    "CAH 21-OH & Salt-Wasting Crisis",
+    "CAH 21-OH & Salt-Wasting Crisis"
+   ]
+  },
+  {
+   "concept": "Paediatric T1DM & DKA Management",
+   "count": 5,
+   "aliases": [
+    "pediatric dka",
+    "dka cerebral edema",
+    "ispad dka",
+    "two-bag dka"
+   ],
+   "sampleTopics": [
+    "Paediatric T1DM & DKA Management",
+    "Paediatric T1DM & DKA Management",
+    "Paediatric T1DM & DKA Management"
+   ]
+  },
+  {
+   "concept": "Short Stature & Growth Hormone Deficit",
+   "count": 5,
+   "aliases": [
+    "short stature",
+    "constitutional delay",
+    "gh deficiency",
+    "laron syndrome"
+   ],
+   "sampleTopics": [
+    "Short Stature & Growth Hormone Deficit",
+    "Short Stature & Growth Hormone Deficit",
+    "Short Stature & Growth Hormone Deficit"
+   ]
+  },
+  {
+   "concept": "Precocious vs Delayed Puberty in Kids",
+   "count": 5,
+   "aliases": [
+    "delayed puberty",
+    "male precocious puberty",
+    "testicular volume 4 ml",
+    "hypothalamic hamartoma"
+   ],
+   "sampleTopics": [
+    "Precocious vs Delayed Puberty in Kids",
+    "Precocious vs Delayed Puberty in Kids",
+    "Precocious vs Delayed Puberty in Kids"
+   ]
+  },
+  {
+   "concept": "Turner Syndrome Screening & Care",
+   "count": 5,
+   "aliases": [
+    "turner syndrome",
+    "45,x karyotype",
+    "horseshoe kidney",
+    "shox gene"
+   ],
+   "sampleTopics": [
+    "Turner Syndrome Screening & Care",
+    "Turner Syndrome Screening & Care",
+    "Turner Syndrome Screening & Care"
+   ]
+  },
+  {
+   "concept": "Klinefelter Syndrome (47,XXY)",
+   "count": 5,
+   "aliases": [
+    "klinefelter syndrome",
+    "47,xxy karyotype",
+    "small firm testes",
+    "eunuchoid habitus"
+   ],
+   "sampleTopics": [
+    "Klinefelter Syndrome (47,XXY)",
+    "Klinefelter Syndrome (47,XXY)",
+    "Klinefelter Syndrome (47,XXY)"
+   ]
+  },
+  {
+   "concept": "Down Syndrome: Cardiac & Heme Care",
+   "count": 5,
+   "aliases": [
+    "down syndrome",
+    "avsd trisomy 21",
+    "atlantoaxial instability",
+    "tamd leukemia"
+   ],
+   "sampleTopics": [
+    "Down Syndrome: Cardiac & Heme Care",
+    "Down Syndrome: Cardiac & Heme Care",
+    "Down Syndrome: Cardiac & Heme Care"
+   ]
+  },
+  {
+   "concept": "Noonan Syndrome (PTPN11 RASopathy)",
+   "count": 5,
+   "aliases": [
+    "noonan syndrome",
+    "ptpn11 mutation",
+    "pulmonary stenosis",
+    "rasopathy"
+   ],
+   "sampleTopics": [
+    "Noonan Syndrome (PTPN11 RASopathy)",
+    "Noonan Syndrome (PTPN11 RASopathy)",
+    "Noonan Syndrome (PTPN11 RASopathy)"
+   ]
+  },
+  {
+   "concept": "DiGeorge Syndrome (22q11.2 Deletion)",
+   "count": 5,
+   "aliases": [
+    "digeorge syndrome",
+    "22q11.2 deletion",
+    "conotruncal defects",
+    "catch-22 syndrome"
+   ],
+   "sampleTopics": [
+    "DiGeorge Syndrome (22q11.2 Deletion)",
+    "DiGeorge Syndrome (22q11.2 Deletion)",
+    "DiGeorge Syndrome (22q11.2 Deletion)"
+   ]
+  },
+  {
+   "concept": "Prader-Willi vs Angelman Imprinting",
+   "count": 5,
+   "aliases": [
+    "prader-willi syndrome",
+    "angelman syndrome",
+    "genomic imprinting",
+    "15q11-q13"
+   ],
+   "sampleTopics": [
+    "Prader-Willi vs Angelman Imprinting",
+    "Prader-Willi vs Angelman Imprinting",
+    "Prader-Willi vs Angelman Imprinting"
+   ]
+  },
+  {
+   "concept": "Phenylketonuria (PKU) & BH4 Defect",
+   "count": 5,
+   "aliases": [
+    "phenylketonuria",
+    "pku diet",
+    "bh4 deficiency",
+    "maternal pku"
+   ],
+   "sampleTopics": [
+    "Phenylketonuria (PKU) & BH4 Defect",
+    "Phenylketonuria (PKU) & BH4 Defect",
+    "Phenylketonuria (PKU) & BH4 Defect"
+   ]
+  },
+  {
+   "concept": "Classic Galactosaemia & GALK Defect",
+   "count": 5,
+   "aliases": [
+    "galactosaemia",
+    "galt deficiency",
+    "oil-drop cataract",
+    "e coli sepsis neonate"
+   ],
+   "sampleTopics": [
+    "Classic Galactosaemia & GALK Defect",
+    "Classic Galactosaemia & GALK Defect",
+    "Classic Galactosaemia & GALK Defect"
+   ]
+  },
+  {
+   "concept": "Maple Syrup Urine Disease (MSUD)",
+   "count": 5,
+   "aliases": [
+    "msud",
+    "branched chain amino",
+    "leucine encephalopathy",
+    "thiamine msud"
+   ],
+   "sampleTopics": [
+    "Maple Syrup Urine Disease (MSUD)",
+    "Maple Syrup Urine Disease (MSUD)",
+    "Maple Syrup Urine Disease (MSUD)"
+   ]
+  },
+  {
+   "concept": "Urea Cycle Disorders & Hyperammonaemia",
+   "count": 5,
+   "aliases": [
+    "urea cycle disorder",
+    "otc deficiency",
+    "hyperammonaemia",
+    "orotic aciduria"
+   ],
+   "sampleTopics": [
+    "Urea Cycle Disorders & Hyperammonaemia",
+    "Urea Cycle Disorders & Hyperammonaemia",
+    "Urea Cycle Disorders & Hyperammonaemia"
+   ]
+  },
+  {
+   "concept": "Glycogen Storage: Von Gierke & Pompe",
+   "count": 5,
+   "aliases": [
+    "von gierke disease",
+    "pompe disease",
+    "gsd type i",
+    "uncooked cornstarch"
+   ],
+   "sampleTopics": [
+    "Glycogen Storage: Von Gierke & Pompe",
+    "Glycogen Storage: Von Gierke & Pompe",
+    "Glycogen Storage: Von Gierke & Pompe"
+   ]
+  },
+  {
+   "concept": "Lysosomal Storage: Gaucher/Tay-Sachs",
+   "count": 5,
+   "aliases": [
+    "tay-sachs disease",
+    "gaucher disease",
+    "hurler syndrome",
+    "hunter syndrome"
+   ],
+   "sampleTopics": [
+    "Lysosomal Storage: Gaucher/Tay-Sachs",
+    "Lysosomal Storage: Gaucher/Tay-Sachs",
+    "Lysosomal Storage: Gaucher/Tay-Sachs"
+   ]
+  },
+  {
+   "concept": "11-beta-OH & 17-alpha-OH CAH Variants",
+   "count": 5,
+   "aliases": [
+    "11-beta-hydroxylase cah",
+    "17-alpha-hydroxylase",
+    "doc hypertension cah",
+    "lipoid cah"
+   ],
+   "sampleTopics": [
+    "11-beta-OH & 17-alpha-OH CAH Variants",
+    "11-beta-OH & 17-alpha-OH CAH Variants",
+    "11-beta-OH & 17-alpha-OH CAH Variants"
+   ]
+  },
+  {
+   "concept": "Neonatal Hypocalcaemia & Albright PHP",
+   "count": 5,
+   "aliases": [
+    "neonatal hypocalcaemia",
+    "pseudohypoparathyroidism",
+    "albright osteodystrophy",
+    "gnas1 imprinting"
+   ],
+   "sampleTopics": [
+    "Neonatal Hypocalcaemia & Albright PHP",
+    "Neonatal Hypocalcaemia & Albright PHP",
+    "Neonatal Hypocalcaemia & Albright PHP"
+   ]
+  },
+  {
+   "concept": "Paediatric Diabetes Insipidus (AVP-D/R)",
+   "count": 5,
+   "aliases": [
+    "diabetes insipidus",
+    "water deprivation test",
+    "nephrogenic di",
+    "desmopressin"
+   ],
+   "sampleTopics": [
+    "Paediatric Diabetes Insipidus (AVP-D/R)",
+    "Paediatric Diabetes Insipidus (AVP-D/R)",
+    "Paediatric Diabetes Insipidus (AVP-D/R)"
+   ]
+  },
+  {
+   "concept": "Measles, SSPE & Vitamin A Therapy",
+   "count": 5,
+   "aliases": [
+    "measles vitamin a",
+    "koplik spots",
+    "sspe measles"
+   ],
+   "sampleTopics": [
+    "Measles, SSPE & Vitamin A Therapy",
+    "Measles, SSPE & Vitamin A Therapy",
+    "Measles, SSPE & Vitamin A Therapy"
+   ]
+  },
+  {
+   "concept": "Congenital Rubella Syndrome",
+   "count": 5,
+   "aliases": [
+    "congenital rubella",
+    "gregg triad",
+    "rubella pda cataract"
+   ],
+   "sampleTopics": [
+    "Congenital Rubella Syndrome",
+    "Congenital Rubella Syndrome",
+    "Congenital Rubella Syndrome"
+   ]
+  },
+  {
+   "concept": "Varicella & Congenital Varicella",
+   "count": 5,
+   "aliases": [
+    "chickenpox varicella",
+    "congenital varicella",
+    "vzig neonate"
+   ],
+   "sampleTopics": [
+    "Varicella & Congenital Varicella",
+    "Varicella & Congenital Varicella",
+    "Varicella & Congenital Varicella"
+   ]
+  },
+  {
+   "concept": "Mumps & Paediatric Complications",
+   "count": 5,
+   "aliases": [
+    "mumps parotitis",
+    "mumps orchitis",
+    "mumps meningitis"
+   ],
+   "sampleTopics": [
+    "Mumps & Paediatric Complications",
+    "Mumps & Paediatric Complications",
+    "Mumps & Paediatric Complications"
+   ]
+  },
+  {
+   "concept": "Diphtheria Antitoxin & Airway",
+   "count": 5,
+   "aliases": [
+    "diphtheria antitoxin",
+    "bull neck diphtheria",
+    "pseudomembrane"
+   ],
+   "sampleTopics": [
+    "Diphtheria Antitoxin & Airway",
+    "Diphtheria Antitoxin & Airway",
+    "Diphtheria Antitoxin & Airway"
+   ]
+  },
+  {
+   "concept": "Pertussis Stages & Prophylaxis",
+   "count": 5,
+   "aliases": [
+    "whooping cough",
+    "pertussis macrolide",
+    "bordetella pertussis"
+   ],
+   "sampleTopics": [
+    "Pertussis Stages & Prophylaxis",
+    "Pertussis Stages & Prophylaxis",
+    "Pertussis Stages & Prophylaxis"
+   ]
+  },
+  {
+   "concept": "Neonatal & Paediatric Tetanus",
+   "count": 5,
+   "aliases": [
+    "neonatal tetanus",
+    "tetanospasmin",
+    "htig metronidazole"
+   ],
+   "sampleTopics": [
+    "Neonatal & Paediatric Tetanus",
+    "Neonatal & Paediatric Tetanus",
+    "Neonatal & Paediatric Tetanus"
+   ]
+  },
+  {
+   "concept": "Paediatric Tuberculosis & NTEP",
+   "count": 5,
+   "aliases": [
+    "pediatric tb ntep",
+    "tb meningitis child",
+    "bcg vaccine tb"
+   ],
+   "sampleTopics": [
+    "Paediatric Tuberculosis & NTEP",
+    "Paediatric Tuberculosis & NTEP",
+    "Paediatric Tuberculosis & NTEP"
+   ]
+  },
+  {
+   "concept": "Paediatric HIV & PMTCT Prophylaxis",
+   "count": 5,
+   "aliases": [
+    "pediatric hiv pmtct",
+    "infant dna pcr hiv",
+    "nevirapine prophylaxis"
+   ],
+   "sampleTopics": [
+    "Paediatric HIV & PMTCT Prophylaxis",
+    "Paediatric HIV & PMTCT Prophylaxis",
+    "Paediatric HIV & PMTCT Prophylaxis"
+   ]
+  },
+  {
+   "concept": "Severe Malaria & Dengue Shock",
+   "count": 5,
+   "aliases": [
+    "cerebral malaria child",
+    "dengue shock syndrome",
+    "iv artesunate malaria"
+   ],
+   "sampleTopics": [
+    "Severe Malaria & Dengue Shock",
+    "Severe Malaria & Dengue Shock",
+    "Severe Malaria & Dengue Shock"
+   ]
+  },
+  {
+   "concept": "Enteric Fever in Children",
+   "count": 5,
+   "aliases": [
+    "typhoid fever child",
+    "xdr salmonella typhi",
+    "enteric fever"
+   ],
+   "sampleTopics": [
+    "Enteric Fever in Children",
+    "Enteric Fever in Children",
+    "Enteric Fever in Children"
+   ]
+  },
+  {
+   "concept": "Severe Combined Immunodeficiency",
+   "count": 5,
+   "aliases": [
+    "scid infant",
+    "trec newborn screen",
+    "x-linked scid"
+   ],
+   "sampleTopics": [
+    "Severe Combined Immunodeficiency",
+    "Severe Combined Immunodeficiency",
+    "Severe Combined Immunodeficiency"
+   ]
+  },
+  {
+   "concept": "XLA & Hyper-IgM Syndromes",
+   "count": 5,
+   "aliases": [
+    "bruton xla",
+    "hyper-igm cd40l",
+    "btk deficiency"
+   ],
+   "sampleTopics": [
+    "XLA & Hyper-IgM Syndromes",
+    "XLA & Hyper-IgM Syndromes",
+    "XLA & Hyper-IgM Syndromes"
+   ]
+  },
+  {
+   "concept": "CGD, Wiskott-Aldrich & LAD",
+   "count": 5,
+   "aliases": [
+    "cgd nadph oxidase",
+    "wiskott-aldrich",
+    "leukocyte adhesion defect"
+   ],
+   "sampleTopics": [
+    "CGD, Wiskott-Aldrich & LAD",
+    "CGD, Wiskott-Aldrich & LAD",
+    "CGD, Wiskott-Aldrich & LAD"
+   ]
+  },
+  {
+   "concept": "Juvenile Idiopathic Arthritis & MAS",
+   "count": 5,
+   "aliases": [
+    "jia oligoarticular",
+    "systemic jia mas",
+    "still disease child"
+   ],
+   "sampleTopics": [
+    "Juvenile Idiopathic Arthritis & MAS",
+    "Juvenile Idiopathic Arthritis & MAS",
+    "Juvenile Idiopathic Arthritis & MAS"
+   ]
+  },
+  {
+   "concept": "IgA Vasculitis (HSP)",
+   "count": 5,
+   "aliases": [
+    "henoch-schonlein purpura",
+    "iga vasculitis child",
+    "hsp intussusception"
+   ],
+   "sampleTopics": [
+    "IgA Vasculitis (HSP)",
+    "IgA Vasculitis (HSP)",
+    "IgA Vasculitis (HSP)"
+   ]
+  },
+  {
+   "concept": "MIS-C Post-COVID Hyperinflammation",
+   "count": 5,
+   "aliases": [
+    "mis-c covid child",
+    "pims-ts",
+    "kawasaki vs mis-c"
+   ],
+   "sampleTopics": [
+    "MIS-C Post-COVID Hyperinflammation",
+    "MIS-C Post-COVID Hyperinflammation",
+    "MIS-C Post-COVID Hyperinflammation"
+   ]
+  },
+  {
+   "concept": "PALS Septic & Hypovolaemic Shock",
+   "count": 5,
+   "aliases": [
+    "pals septic shock",
+    "pediatric fluid bolus",
+    "epinephrine cold shock"
+   ],
+   "sampleTopics": [
+    "PALS Septic & Hypovolaemic Shock",
+    "PALS Septic & Hypovolaemic Shock",
+    "PALS Septic & Hypovolaemic Shock"
+   ]
+  },
+  {
+   "concept": "Paediatric Anaphylaxis & Drowning",
+   "count": 5,
+   "aliases": [
+    "pediatric anaphylaxis",
+    "im epinephrine thigh",
+    "pediatric drowning"
+   ],
+   "sampleTopics": [
+    "Paediatric Anaphylaxis & Drowning",
+    "Paediatric Anaphylaxis & Drowning",
+    "Paediatric Anaphylaxis & Drowning"
+   ]
+  },
+  {
+   "concept": "Paediatric Poisonings",
+   "count": 5,
+   "aliases": [
+    "kerosene aspiration",
+    "pediatric iron poisoning",
+    "pediatric lead poisoning"
+   ],
+   "sampleTopics": [
+    "Paediatric Poisonings",
+    "Paediatric Poisonings",
+    "Paediatric Poisonings"
+   ]
+  }
+ ],
+ "existing": [
+  "PED-arpkd | ARPKD (autosomal recessive PKD)",
+  "PED-rheumatic-fever | Acute rheumatic fever (ARF)",
+  "PED-awd | Acute watery diarrhoea (AWD)",
+  "PED-adolescent-gynaecology-eating | Adolescent gynaecology and eating",
+  "PED-apgar-score | Apgar score",
+  "PED-apnoea-prematurity | Apnoea of prematurity (AOP)",
+  "PED-asthma | Asthma in children",
+  "PED-asd | Atrial septal defect (ASD)",
+  "PED-bartter | Bartter syndrome",
+  "PED-bre | Benign rolandic epilepsy (BRE)",
+  "PED-birth-scalp-injuries | Birth injuries of the scalp",
+  "PED-breastfeeding-contraindications | Breastfeeding contraindications",
+  "PED-breath-holding-spells | Breath-holding spells",
+  "PED-rsv-bronchiolitis | Bronchiolitis (RSV)",
+  "PED-bpd | Bronchopulmonary dysplasia (BPD)",
+  "PED-button-battery | Button battery ingestion",
+  "PED-cardiomyopathy-myocarditis | Cardiomyopathy and myocarditis",
+  "PED-cerebral-palsy | Cerebral palsy",
+  "PED-childhood-absence-epilepsy | Childhood absence epilepsy",
+  "PED-cns-malformations-craniosynostosis | Congenital CNS and cranial anomalies",
+  "PED-congenital-torch | Congenital TORCH infections",
+  "PED-cdh | Congenital diaphragmatic hernia",
+  "PED-chd-structural | Congenital heart disease and Fontan",
+  "PED-cxr-signs-chd | Congenital heart disease: CXR signs",
+  "PED-congenital-hypothyroidism | Congenital hypothyroidism",
+  "PED-congenital-syphilis | Congenital syphilis",
+  "PED-constitutional-growth-delay | Constitutional growth delay",
+  "PED-corrected-age | Corrected age (preterm infant)",
+  "PED-cows-milk | Cow's milk in infancy",
+  "PED-croup | Croup (laryngotracheobronchitis)",
+  "PED-dandy-walker | Dandy-Walker malformation",
+  "PED-developmental-milestones | Developmental milestones",
+  "PED-digeorge | DiGeorge syndrome (22q11.2)",
+  "PED-diphtheria | Diphtheria",
+  "PED-drta | Distal renal tubular acidosis (RTA)",
+  "PED-duodenal-atresia | Duodenal atresia",
+  "PED-ebstein | Ebstein anomaly",
+  "PED-edwards | Edwards syndrome (trisomy 18)",
+  "PED-erythema-infectiosum | Erythema infectiosum (fifth disease)",
+  "PED-failure-to-thrive | Failure to thrive (FTT)",
+  "PED-febrile-seizures | Febrile seizures",
+  "PED-foreign-body-aspiration | Foreign body aspiration",
+  "PED-gastroschisis | Gastroschisis",
+  "PED-genetic-dysmorphology | Genetic and dysmorphology syndromes",
+  "PED-growth-milestones | Growth milestones (infant)",
+  "PED-haemolytic-disease-newborn | Haemolytic disease of newborn",
+  "PED-hfmd | Hand, foot and mouth disease",
+  "PED-heart-failure-infants | Heart failure in infants",
+  "PED-hsp | Henoch-Schonlein purpura (HSP)",
+  "PED-hirschsprung | Hirschsprung disease",
+  "PED-hyperoxia-test | Hyperoxia test (cyanotic newborn)",
+  "PED-hlhs | Hypoplastic left heart syndrome (HLHS)",
+  "PED-hie | Hypoxic-ischaemic encephalopathy (HIE)",
+  "PED-inborn-errors-metabolism | Inborn errors of metabolism",
+  "PED-innocent-murmur | Innocent (Still) murmur",
+  "PED-ivh | Intraventricular haemorrhage (IVH)",
+  "PED-kawasaki | Kawasaki disease",
+  "PED-long-qt | Long QT syndrome",
+  "PED-mis-c | MIS-C (multisystem inflammatory)",
+  "PED-maintenance-fluids | Maintenance IV fluids (Holliday-Segar)",
+  "PED-mas | Meconium aspiration syndrome (MAS)",
+  "PED-micronutrient-deficiencies | Micronutrient and vitamin deficiencies",
+  "PED-mumps | Mumps",
+  "PED-nec | Necrotising enterocolitis (NEC)",
+  "PED-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS)",
+  "PED-neonatal-hypoglycaemia | Neonatal hypoglycaemia",
+  "PED-neonatal-hypothermia | Neonatal hypothermia (KMC)",
+  "PED-neonatal-jaundice | Neonatal jaundice",
+  "PED-neonatal-polycythaemia | Neonatal polycythaemia",
+  "PED-neonatal-resuscitation | Neonatal resuscitation (NRP)",
+  "PED-neonatal-seizures | Neonatal seizures",
+  "PED-neonatal-sepsis | Neonatal sepsis and meningitis",
+  "PED-nephrotic-syndrome | Nephrotic syndrome in children",
+  "PED-neurodevelopmental-behaviour | Neurodevelopmental and behaviour",
+  "PED-nf1 | Neurofibromatosis type 1 (NF1)",
+  "PED-new-ballard-score | New Ballard score (gestational age)",
+  "PED-newborn-benign-skin | Newborn findings and dermatology",
+  "PED-nocturnal-enuresis | Nocturnal enuresis",
+  "PED-non-accidental-trauma | Non-accidental trauma (child abuse)",
+  "PED-noonan | Noonan syndrome",
+  "PED-nutritional-rickets | Nutritional rickets (vitamin D)",
+  "PED-oesophageal-atresia | Oesophageal atresia with TEF",
+  "PED-gi-surgical-functional | Paediatric GI and surgical disorders",
+  "PED-airway-pulmonary-disorders | Paediatric airway and chronic lung",
+  "PED-allergy-atopy-anaphylaxis | Paediatric allergy and anaphylaxis",
+  "PED-haemoglobinopathies-anaemia | Paediatric anaemias and sickle cell",
+  "PED-bleeding-platelet-disorders | Paediatric bleeding and platelets",
+  "PED-diabetes-dka | Paediatric diabetes and DKA",
+  "PED-endocrinology-dsd | Paediatric endocrinology and DSD",
+  "PED-epilepsy-neurology | Paediatric epilepsy and neuroimmunology",
+  "PED-paediatric-headache | Paediatric headache (red flags)",
+  "PED-hepatobiliary-disorders | Paediatric hepatobiliary disorders",
+  "PED-paediatric-hypertension | Paediatric hypertension (AAP)",
+  "PED-infectious-diseases | Paediatric infectious diseases",
+  "PED-nephrology-aki-urology | Paediatric nephrology and urology",
+  "PED-neuromuscular-disorders | Paediatric neuromuscular disorders",
+  "PED-paediatric-oncology | Paediatric oncology and leukaemias",
+  "PED-orthopaedics-skeletal | Paediatric orthopaedics and dysplasias",
+  "PED-rheumatology-autoinflammatory | Paediatric rheumatology and fevers",
+  "PED-critical-care-trauma | Paediatric shock, sepsis and trauma",
+  "PED-sleep-disorders | Paediatric sleep disorders",
+  "PED-patau | Patau syndrome (trisomy 13)",
+  "PED-pda | Patent ductus arteriosus (PDA)",
+  "PED-persistent-diarrhoea | Persistent diarrhoea",
+  "PED-truncus-arteriosus | Persistent truncus arteriosus",
+  "PED-pertussis | Pertussis (whooping cough)",
+  "PED-pneumonia-imnci | Pneumonia in children (IMNCI)",
+  "PED-psgn | Post-streptococcal GN (PSGN)",
+  "PED-puv | Posterior urethral valves (PUV)",
+  "PED-precocious-puberty | Precocious puberty",
+  "PED-immunodeficiency-hlh | Primary immunodeficiency and HLH",
+  "PED-primary-teeth | Primary teeth eruption",
+  "PED-primitive-reflexes | Primitive reflexes",
+  "PED-puberty-onset | Puberty onset (Tanner staging)",
+  "PED-pulmonary-sequestration | Pulmonary sequestration",
+  "PED-pyloric-stenosis | Pyloric stenosis",
+  "PED-rds | Respiratory distress syndrome (RDS)",
+  "PED-reye | Reye syndrome",
+  "PED-roseola | Roseola infantum (HHV-6)",
+  "PED-scarlet-fever | Scarlet fever",
+  "PED-scurvy | Scurvy (vitamin C deficiency)",
+  "PED-sam | Severe acute malnutrition (SAM)",
+  "PED-silverman-anderson-score | Silverman-Anderson score",
+  "PED-speech-language-hearing | Speech, language and hearing disorders",
+  "PED-sma | Spinal muscular atrophy (SMA)",
+  "PED-staph-pneumonia | Staphylococcal pneumonia",
+  "PED-sspe | Subacute sclerosing panencephalitis",
+  "PED-svt | Supraventricular tachycardia (SVT)",
+  "PED-tof | Tetralogy of Fallot",
+  "PED-tapvr | Total anomalous pulmonary return (TAPVR)",
+  "PED-ttn | Transient tachypnoea of newborn (TTN)",
+  "PED-tga | Transposition of great arteries (TGA)",
+  "PED-tricuspid-atresia | Tricuspid atresia",
+  "PED-turner | Turner syndrome (45,X)",
+  "PED-umbilical-granuloma | Umbilical granuloma",
+  "PED-umbilical-hernia | Umbilical hernia",
+  "PED-varicella | Varicella (chickenpox)",
+  "PED-vsd | Ventricular septal defect (VSD)",
+  "PED-vur | Vesicoureteric reflux (VUR)",
+  "PED-vitamin-a-deficiency | Vitamin A deficiency (xerophthalmia)",
+  "PED-vitamin-k-deficiency-bleeding | Vitamin K deficiency bleeding",
+  "PED-west-syndrome | West syndrome (infantile spasms)",
+  "PED-williams | Williams syndrome",
+  "PED-wilms | Wilms tumour (nephroblastoma)",
+  "PED-xlh | X-linked hypophosphatemic rickets (XLH)",
+  "PED-acute-epiglottitis | Acute epiglottitis",
+  "PED-intussusception-in-children | Intussusception in children",
+  "PED-biliary-atresia | Biliary atresia",
+  "PED-coarctation-of-aorta | Coarctation of aorta",
+  "PED-omphalocele | Omphalocele",
+  "PED-haemolytic-uraemic-syndrome | Haemolytic uraemic syndrome",
+  "PED-measles | Measles (rubeola)",
+  "PED-congenital-adrenal-hyperplasia | Congenital adrenal hyperplasia",
+  "PED-down-syndrome | Down syndrome (trisomy 21)",
+  "PED-juvenile-idiopathic-arthritis | Juvenile idiopathic arthritis",
+  "PED-acute-lymphoblastic-leukaemia | Acute lymphoblastic leukaemia",
+  "PED-neuroblastoma | Neuroblastoma",
+  "PED-immune-thrombocytopenia | Immune thrombocytopenia (ITP)",
+  "PED-cystic-fibrosis-in-children | Cystic fibrosis in children",
+  "PED-meckel-diverticulum | Meckel diverticulum",
+  "PED-malrotation-and-midgut-volvulus | Malrotation and midgut volvulus",
+  "PED-coeliac-disease-in-children | Coeliac disease in children",
+  "PED-laryngomalacia | Laryngomalacia",
+  "PED-retropharyngeal-abscess | Retropharyngeal abscess",
+  "PED-tuberous-sclerosis-complex | Tuberous sclerosis complex",
+  "PED-sturge-weber-syndrome | Sturge-Weber syndrome",
+  "PED-guillain-barre-syndrome | Guillain-Barre syndrome",
+  "PED-duchenne-muscular-dystrophy | Duchenne muscular dystrophy",
+  "PED-wiskott-aldrich-syndrome | Wiskott-Aldrich syndrome",
+  "PED-chronic-granulomatous-disease | Chronic granulomatous disease",
+  "PED-bruton-agammaglobulinaemia | Bruton agammaglobulinaemia",
+  "PED-hyper-ige-syndrome | Hyper-IgE (Job) syndrome",
+  "PED-indian-nis-immunisation-schedule | Indian NIS immunisation schedule",
+  "PED-imnci-sick-child-triage | IMNCI sick child triage",
+  "PED-neonatal-tetanus | Neonatal tetanus",
+  "PED-phenylketonuria | Phenylketonuria (PKU)",
+  "PED-classic-galactosaemia | Classic galactosaemia",
+  "PED-maple-syrup-urine-disease | Maple syrup urine disease",
+  "PED-glycogen-storage-disease-type-i | Glycogen storage disease type I",
+  "PED-wilson-disease-in-children | Wilson disease in children",
+  "PED-prader-willi-syndrome | Prader-Willi syndrome",
+  "PED-angelman-syndrome | Angelman syndrome",
+  "PED-fragile-x-syndrome | Fragile X syndrome",
+  "PED-klinefelter-syndrome | Klinefelter syndrome (47,XXY)",
+  "PED-marfan-syndrome-in-children | Marfan syndrome in children",
+  "PED-achondroplasia | Achondroplasia",
+  "PED-osteogenesis-imperfecta | Osteogenesis imperfecta",
+  "PED-beckwith-wiedemann-syndrome | Beckwith-Wiedemann syndrome",
+  "PED-retinoblastoma | Retinoblastoma",
+  "PED-medulloblastoma | Medulloblastoma",
+  "PED-craniopharyngioma | Craniopharyngioma",
+  "PED-langerhans-cell-histiocytosis | Langerhans cell histiocytosis",
+  "PED-beta-thalassaemia-major | Beta-thalassaemia major",
+  "PED-hereditary-spherocytosis | Hereditary spherocytosis",
+  "PED-g6pd-deficiency-in-children | G6PD deficiency in children",
+  "PED-diamond-blackfan-anaemia | Diamond-Blackfan anaemia",
+  "PED-fanconi-anaemia | Fanconi anaemia",
+  "PED-haemophilia-a-in-children | Haemophilia A in children",
+  "PED-von-willebrand-disease | Von Willebrand disease",
+  "PED-severe-combined-immunodeficiency | Severe combined immunodeficiency",
+  "PED-ataxia-telangiectasia | Ataxia-telangiectasia",
+  "PED-leukocyte-adhesion-deficiency | Leukocyte adhesion deficiency",
+  "PED-chediak-higashi-syndrome | Chediak-Higashi syndrome",
+  "PED-x-linked-hyper-igm-syndrome | X-linked hyper-IgM syndrome",
+  "PED-selective-iga-deficiency | Selective IgA deficiency",
+  "PED-alport-syndrome | Alport syndrome",
+  "PED-gitelman-syndrome | Gitelman syndrome",
+  "PED-proximal-renal-tubular-acidosis | Proximal renal tubular acidosis",
+  "PED-persistent-pulmonary-hypertension | Persistent pulmonary hypertension",
+  "PED-alagille-syndrome | Alagille syndrome",
+  "PED-crigler-najjar-syndrome | Crigler-Najjar syndrome",
+  "PED-infantile-botulism | Infantile botulism",
+  "PED-juvenile-myoclonic-epilepsy | Juvenile myoclonic epilepsy",
+  "PED-lennox-gastaut-syndrome | Lennox-Gastaut syndrome",
+  "PED-rett-syndrome | Rett syndrome",
+  "PED-autism-spectrum-disorder | Autism spectrum disorder",
+  "PED-adhd-in-children | ADHD in children",
+  "PED-dengue-fever-in-children | Dengue fever in children",
+  "PED-paediatric-tuberculosis | Paediatric tuberculosis",
+  "PED-severe-malaria-in-children | Severe malaria in children",
+  "PED-enteric-fever-in-children | Enteric fever in children",
+  "PED-primary-ciliary-dyskinesia | Primary ciliary dyskinesia",
+  "PED-retinopathy-of-prematurity | Retinopathy of prematurity",
+  "PED-congenital-lobar-overinflation | Congenital lobar overinflation",
+  "PED-slipped-capital-femoral-epiphysis | Slipped capital femoral epiphysis",
+  "PED-choledochal-cyst | Choledochal cyst",
+  "PED-paediatric-achalasia-cardia | Paediatric achalasia cardia",
+  "PED-eosinophilic-oesophagitis | Eosinophilic oesophagitis",
+  "PED-paediatric-crohn-disease | Paediatric Crohn disease",
+  "PED-paediatric-functional-constipation | Paediatric functional constipation",
+  "PED-congenital-pulmonary-airway-malformation | Congenital pulmonary airway malformation",
+  "PED-developmental-dysplasia-of-hip | Developmental dysplasia of hip",
+  "PED-legg-calve-perthes-disease | Legg-Calve-Perthes disease",
+  "PED-congenital-talipes-equinovarus | Congenital talipes equinovarus",
+  "PED-transient-synovitis-of-hip | Transient synovitis of hip",
+  "PED-paediatric-septic-arthritis | Paediatric septic arthritis",
+  "PED-familial-mediterranean-fever | Familial Mediterranean fever",
+  "PED-dravet-syndrome | Dravet syndrome",
+  "PED-myasthenia-gravis-in-children | Myasthenia gravis in children",
+  "PED-friedreich-ataxia | Friedreich ataxia",
+  "PED-charcot-marie-tooth-disease | Charcot-Marie-Tooth disease",
+  "PED-acute-disseminated-encephalomyelitis | Acute disseminated encephalomyelitis",
+  "PED-paediatric-brain-abscess | Paediatric brain abscess",
+  "PED-congenital-cytomegalovirus | Congenital cytomegalovirus",
+  "PED-congenital-toxoplasmosis | Congenital toxoplasmosis",
+  "PED-congenital-rubella-syndrome | Congenital rubella syndrome",
+  "PED-perinatal-hiv-infection | Perinatal HIV infection",
+  "PED-neonatal-conjunctivitis | Neonatal conjunctivitis",
+  "PED-neonatal-herpes-simplex | Neonatal herpes simplex",
+  "PED-neonatal-omphalitis | Neonatal omphalitis",
+  "PED-sickle-cell-disease-in-children | Sickle cell disease in children",
+  "PED-hodgkin-lymphoma-in-children | Hodgkin lymphoma in children",
+  "PED-burkitt-lymphoma-in-children | Burkitt lymphoma in children",
+  "PED-ewing-sarcoma-in-children | Ewing sarcoma in children",
+  "PED-osteosarcoma-in-children | Osteosarcoma in children",
+  "PED-hemophagocytic-lymphohistiocytosis | Hemophagocytic lymphohistiocytosis",
+  "PED-common-variable-immunodeficiency | Common variable immunodeficiency",
+  "PED-congenital-hyperinsulinism | Congenital hyperinsulinism",
+  "PED-central-diabetes-insipidus | Central diabetes insipidus",
+  "PED-nephrogenic-diabetes-insipidus | Nephrogenic diabetes insipidus",
+  "PED-growth-hormone-deficiency | Growth hormone deficiency",
+  "PED-tay-sachs-disease | Tay-Sachs disease",
+  "PED-gaucher-disease-in-children | Gaucher disease in children",
+  "PED-iga-nephropathy-in-children | IgA nephropathy in children",
+  "PED-testicular-torsion-in-children | Testicular torsion in children",
+  "PED-undescended-testis | Undescended testis (cryptorchidism)",
+  "PED-hypospadias-in-children | Hypospadias in children",
+  "PED-infective-endocarditis-in-children | Infective endocarditis in children",
+  "PED-vascular-ring | Vascular ring (double aortic arch)",
+  "PED-paediatric-chylothorax | Paediatric chylothorax",
+  "PED-paediatric-obstructive-sleep-apnoea | Paediatric obstructive sleep apnoea",
+  "PED-iron-poisoning-in-children | Iron poisoning in children",
+  "PED-lead-poisoning-in-children | Lead poisoning in children",
+  "PED-organophosphate-poisoning | Organophosphate poisoning",
+  "PED-atopic-dermatitis-in-children | Atopic dermatitis in children",
+  "PED-pulmonary-valve-stenosis | Pulmonary valve stenosis",
+  "PED-aortic-valve-stenosis-in-children | Aortic valve stenosis in children",
+  "PED-anomalous-coronary-artery | Anomalous coronary artery (ALCAPA)",
+  "PED-wolff-parkinson-white-syndrome | Wolff-Parkinson-White syndrome",
+  "PED-congenital-complete-heart-block | Congenital complete heart block",
+  "PED-subglottic-haemangioma | Subglottic haemangioma",
+  "PED-neonatal-alloimmune-thrombocytopenia | Neonatal alloimmune thrombocytopenia",
+  "PED-alpha-1-antitrypsin-deficiency | Alpha-1 antitrypsin deficiency",
+  "PED-neonatal-mastitis | Neonatal mastitis",
+  "PED-patent-urachus-and-urachal-cyst | Patent urachus and urachal cyst",
+  "PED-pompe-disease | Pompe disease (GSD type II)",
+  "PED-hurler-syndrome | Hurler syndrome (MPS type I)",
+  "PED-hunter-syndrome | Hunter syndrome (MPS type II)",
+  "PED-niemann-pick-disease | Niemann-Pick disease",
+  "PED-lesch-nyhan-syndrome | Lesch-Nyhan syndrome",
+  "PED-ornithine-transcarbamylase-deficiency | Ornithine transcarbamylase deficiency",
+  "PED-acute-bacterial-meningitis | Acute bacterial meningitis",
+  "PED-paediatric-osteomyelitis | Paediatric osteomyelitis",
+  "PED-infectious-mononucleosis | Infectious mononucleosis (EBV)",
+  "PED-cat-scratch-disease | Cat scratch disease (Bartonella)",
+  "PED-rocky-mountain-spotted-fever | Rocky Mountain spotted fever",
+  "PED-juvenile-dermatomyositis | Juvenile dermatomyositis",
+  "PED-brachial-plexus-birth-injury | Brachial plexus birth injury",
+  "PED-congenital-muscular-torticollis | Congenital muscular torticollis",
+  "PED-paediatric-systemic-lupus | Paediatric systemic lupus",
+  "PED-rhabdomyosarcoma-in-children | Rhabdomyosarcoma in children",
+  "PED-hepatoblastoma-in-children | Hepatoblastoma in children",
+  "PED-acute-myeloid-leukaemia-in-children | Acute myeloid leukaemia in children",
+  "PED-methemoglobinemia-in-children | Methemoglobinemia in children",
+  "PED-megaloblastic-anaemia-in-children | Megaloblastic anaemia in children",
+  "PED-iron-deficiency-anaemia-in-children | Iron deficiency anaemia in children",
+  "PED-annular-pancreas-in-children | Annular pancreas in children",
+  "PED-peutz-jeghers-syndrome | Peutz-Jeghers syndrome",
+  "PED-juvenile-polyposis-syndrome | Juvenile polyposis syndrome",
+  "PED-multicystic-dysplastic-kidney | Multicystic dysplastic kidney",
+  "PED-ureteropelvic-junction-obstruction | Ureteropelvic junction obstruction",
+  "PED-paediatric-urolithiasis | Paediatric urolithiasis",
+  "PED-chiari-malformation-in-children | Chiari malformation in children",
+  "PED-neural-tube-defects | Neural tube defects (myelomeningocele)",
+  "PED-bell-palsy-in-children | Bell palsy in children",
+  "PED-paediatric-migraine-headache | Paediatric migraine headache",
+  "PED-acute-otitis-media-in-children | Acute otitis media in children",
+  "PED-periorbital-and-orbital-cellulitis | Periorbital and orbital cellulitis",
+  "PED-amblyopia-and-strabismus | Amblyopia and strabismus",
+  "PED-infantile-haemangioma | Infantile haemangioma",
+  "PED-erythema-multiforme-and-sjs | Erythema multiforme and SJS",
+  "PED-scabies-and-pediculosis-in-children | Scabies and pediculosis in children",
+  "PED-acetaminophen-toxicity-in-children | Acetaminophen toxicity in children",
+  "PED-caustic-ingestion-in-children | Caustic ingestion in children",
+  "PED-hydrocarbon-aspiration-in-children | Hydrocarbon aspiration in children"
+ ]
+}

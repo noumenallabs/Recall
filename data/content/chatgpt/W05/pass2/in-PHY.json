@@ -1,0 +1,3011 @@
+{
+"subject": "Physiology",
+"code": "PHY",
+"proposed": [
+{
+"concept": "Resting membrane potential",
+"count": 5,
+"aliases": [
+"rmp",
+"nernst equation",
+"goldman equation",
+"potassium equilibrium"
+],
+"sampleTopics": [
+"Resting membrane potential",
+"Resting membrane potential",
+"Resting membrane potential"
+]
+},
+{
+"concept": "Neuronal action potential",
+"count": 5,
+"aliases": [
+"action potential",
+"refractory period",
+"voltage-gated sodium",
+"all or none law"
+],
+"sampleTopics": [
+"Neuronal action potential",
+"Neuronal action potential",
+"Neuronal action potential"
+]
+},
+{
+"concept": "Saltatory conduction & myelination",
+"count": 5,
+"aliases": [
+"saltatory conduction",
+"erlanger gasser",
+"nerve fiber types",
+"nodes of ranvier"
+],
+"sampleTopics": [
+"Saltatory conduction & myelination",
+"Saltatory conduction & myelination",
+"Saltatory conduction & myelination"
+]
+},
+{
+"concept": "Neuromuscular junction (NMJ)",
+"count": 5,
+"aliases": [
+"nmj",
+"endplate potential",
+"mepp",
+"motor endplate"
+],
+"sampleTopics": [
+"Neuromuscular junction (NMJ)",
+"Neuromuscular junction (NMJ)",
+"Neuromuscular junction (NMJ)"
+]
+},
+{
+"concept": "Skeletal muscle excitation-contraction",
+"count": 5,
+"aliases": [
+"ec coupling",
+"dhpr ryr1",
+"troponin c",
+"cross-bridge cycle"
+],
+"sampleTopics": [
+"Skeletal muscle excitation-contraction",
+"Skeletal muscle excitation-contraction",
+"Skeletal muscle excitation-contraction"
+]
+},
+{
+"concept": "Sarcomere & length-tension relation",
+"count": 5,
+"aliases": [
+"sarcomere bands",
+"length tension curve",
+"titin",
+"force velocity"
+],
+"sampleTopics": [
+"Sarcomere & length-tension relation",
+"Sarcomere & length-tension relation",
+"Sarcomere & length-tension relation"
+]
+},
+{
+"concept": "Smooth muscle physiology",
+"count": 5,
+"aliases": [
+"smooth muscle",
+"calmodulin mlck",
+"latch bridge",
+"single unit smooth"
+],
+"sampleTopics": [
+"Smooth muscle physiology",
+"Smooth muscle physiology",
+"Smooth muscle physiology"
+]
+},
+{
+"concept": "Membrane transport mechanisms",
+"count": 5,
+"aliases": [
+"active transport",
+"ficks law",
+"sglt1",
+"na k atpase"
+],
+"sampleTopics": [
+"Membrane transport mechanisms",
+"Membrane transport mechanisms",
+"Membrane transport mechanisms"
+]
+},
+{
+"concept": "Body fluid compartments & osmosis",
+"count": 5,
+"aliases": [
+"body fluid volumes",
+"indicator dilution",
+"darrow yannet",
+"reflection coefficient"
+],
+"sampleTopics": [
+"Body fluid compartments & osmosis",
+"Body fluid compartments & osmosis",
+"Body fluid compartments & osmosis"
+]
+},
+{
+"concept": "Homeostasis & feedback loops",
+"count": 5,
+"aliases": [
+"homeostasis",
+"negative feedback",
+"positive feedback",
+"feedforward control"
+],
+"sampleTopics": [
+"Homeostasis & feedback loops",
+"Homeostasis & feedback loops",
+"Homeostasis & feedback loops"
+]
+},
+{
+"concept": "Autonomic nervous system (ANS)",
+"count": 5,
+"aliases": [
+"autonomic nervous",
+"sympathetic",
+"parasympathetic",
+"muscarinic adrenergic"
+],
+"sampleTopics": [
+"Autonomic nervous system (ANS)",
+"Autonomic nervous system (ANS)",
+"Autonomic nervous system (ANS)"
+]
+},
+{
+"concept": "Synaptic transmission & IPSP/EPSP",
+"count": 5,
+"aliases": [
+"synaptic transmission",
+"epsp ipsp",
+"presynaptic inhibition",
+"gaba glycine"
+],
+"sampleTopics": [
+"Synaptic transmission & IPSP/EPSP",
+"Synaptic transmission & IPSP/EPSP",
+"Synaptic transmission & IPSP/EPSP"
+]
+},
+{
+"concept": "Sensory receptors & transduction",
+"count": 5,
+"aliases": [
+"sensory receptors",
+"pacinian corpuscle",
+"weber fechner",
+"mechanoreceptors"
+],
+"sampleTopics": [
+"Sensory receptors & transduction",
+"Sensory receptors & transduction",
+"Sensory receptors & transduction"
+]
+},
+{
+"concept": "Muscle spindle & stretch reflex",
+"count": 5,
+"aliases": [
+"muscle spindle",
+"stretch reflex",
+"alpha gamma",
+"jendrassik maneuver"
+],
+"sampleTopics": [
+"Muscle spindle & stretch reflex",
+"Muscle spindle & stretch reflex",
+"Muscle spindle & stretch reflex"
+]
+},
+{
+"concept": "Golgi tendon organ & inverse stretch",
+"count": 5,
+"aliases": [
+"golgi tendon organ",
+"inverse stretch",
+"clasp knife",
+"autogenic inhibition"
+],
+"sampleTopics": [
+"Golgi tendon organ & inverse stretch",
+"Golgi tendon organ & inverse stretch",
+"Golgi tendon organ & inverse stretch"
+]
+},
+{
+"concept": "Pain pathways & gate control theory",
+"count": 5,
+"aliases": [
+"pain pathway",
+"gate control theory",
+"a delta c fibers",
+"descending analgesia"
+],
+"sampleTopics": [
+"Pain pathways & gate control theory",
+"Pain pathways & gate control theory",
+"Pain pathways & gate control theory"
+]
+},
+{
+"concept": "Cardiac pacemaker & funny current",
+"count": 5,
+"aliases": [
+"sa node",
+"funny current",
+"pacemaker potential",
+"overdrive suppression"
+],
+"sampleTopics": [
+"Cardiac pacemaker & funny current",
+"Cardiac pacemaker & funny current",
+"Cardiac pacemaker & funny current"
+]
+},
+{
+"concept": "Ventricular myocyte action potential",
+"count": 5,
+"aliases": [
+"cardiac action potential",
+"plateau phase",
+"ventricular myocyte",
+"cicr cardiac"
+],
+"sampleTopics": [
+"Ventricular myocyte action potential",
+"Ventricular myocyte action potential",
+"Ventricular myocyte action potential"
+]
+},
+{
+"concept": "Cardiac cycle & Wiggers diagram",
+"count": 5,
+"aliases": [
+"cardiac cycle",
+"wiggers diagram",
+"jvp waves",
+"heart sounds s1 s2"
+],
+"sampleTopics": [
+"Cardiac cycle & Wiggers diagram",
+"Cardiac cycle & Wiggers diagram",
+"Cardiac cycle & Wiggers diagram"
+]
+},
+{
+"concept": "Frank-Starling & PV loops",
+"count": 5,
+"aliases": [
+"frank starling",
+"pv loop",
+"preload afterload",
+"ejection fraction"
+],
+"sampleTopics": [
+"Frank-Starling & PV loops",
+"Frank-Starling & PV loops",
+"Frank-Starling & PV loops"
+]
+},
+{
+"concept": "Haemodynamics & Poiseuille law",
+"count": 5,
+"aliases": [
+"poiseuille law",
+"vascular resistance",
+"reynolds number",
+"laminar turbulent flow"
+],
+"sampleTopics": [
+"Haemodynamics & Poiseuille law",
+"Haemodynamics & Poiseuille law",
+"Haemodynamics & Poiseuille law"
+]
+},
+{
+"concept": "Arterial blood pressure & Windkessel",
+"count": 5,
+"aliases": [
+"mean arterial pressure",
+"pulse pressure",
+"windkessel effect",
+"arterial compliance"
+],
+"sampleTopics": [
+"Arterial blood pressure & Windkessel",
+"Arterial blood pressure & Windkessel",
+"Arterial blood pressure & Windkessel"
+]
+},
+{
+"concept": "Baroreceptor & chemoreceptor reflexes",
+"count": 5,
+"aliases": [
+"baroreceptor reflex",
+"carotid sinus",
+"cushing reflex",
+"bainbridge reflex"
+],
+"sampleTopics": [
+"Baroreceptor & chemoreceptor reflexes",
+"Baroreceptor & chemoreceptor reflexes",
+"Baroreceptor & chemoreceptor reflexes"
+]
+},
+{
+"concept": "Microcirculation & Starling forces",
+"count": 5,
+"aliases": [
+"starling forces",
+"capillary filtration",
+"edema pathophysiology",
+"oncotic pressure"
+],
+"sampleTopics": [
+"Microcirculation & Starling forces",
+"Microcirculation & Starling forces",
+"Microcirculation & Starling forces"
+]
+},
+{
+"concept": "Venous return & Guyton curves",
+"count": 5,
+"aliases": [
+"venous return",
+"guyton curve",
+"msfp",
+"cardiac output curve"
+],
+"sampleTopics": [
+"Venous return & Guyton curves",
+"Venous return & Guyton curves",
+"Venous return & Guyton curves"
+]
+},
+{
+"concept": "Coronary & cerebral circulation",
+"count": 5,
+"aliases": [
+"coronary blood flow",
+"cerebral autoregulation",
+"adenosine",
+"monro kellie"
+],
+"sampleTopics": [
+"Coronary & cerebral circulation",
+"Coronary & cerebral circulation",
+"Coronary & cerebral circulation"
+]
+},
+{
+"concept": "Electrocardiogram (ECG) physiology",
+"count": 5,
+"aliases": [
+"ecg intervals",
+"einthoven triangle",
+"mean electrical axis",
+"pr qt interval"
+],
+"sampleTopics": [
+"Electrocardiogram (ECG) physiology",
+"Electrocardiogram (ECG) physiology",
+"Electrocardiogram (ECG) physiology"
+]
+},
+{
+"concept": "Fetal & neonatal circulation",
+"count": 5,
+"aliases": [
+"fetal circulation",
+"ductus arteriosus",
+"ductus venosus",
+"foramen ovale"
+],
+"sampleTopics": [
+"Fetal & neonatal circulation",
+"Fetal & neonatal circulation",
+"Fetal & neonatal circulation"
+]
+},
+{
+"concept": "Cardiovascular response to haemorrhage",
+"count": 5,
+"aliases": [
+"hemorrhagic shock",
+"shock compensation",
+"autotransfusion",
+"hypovolemic shock"
+],
+"sampleTopics": [
+"Cardiovascular response to haemorrhage",
+"Cardiovascular response to haemorrhage",
+"Cardiovascular response to haemorrhage"
+]
+},
+{
+"concept": "Pulmonary mechanics & compliance",
+"count": 5,
+"aliases": [
+"lung compliance",
+"pulmonary surfactant",
+"laplace law",
+"hysteresis lung"
+],
+"sampleTopics": [
+"Pulmonary mechanics & compliance",
+"Pulmonary mechanics & compliance",
+"Pulmonary mechanics & compliance"
+]
+},
+{
+"concept": "Spirometry & lung volumes",
+"count": 5,
+"aliases": [
+"spirometry",
+"lung volumes",
+"residual volume",
+"fev1 fvc ratio"
+],
+"sampleTopics": [
+"Spirometry & lung volumes",
+"Spirometry & lung volumes",
+"Spirometry & lung volumes"
+]
+},
+{
+"concept": "Dead space & alveolar ventilation",
+"count": 5,
+"aliases": [
+"dead space",
+"bohr equation",
+"alveolar ventilation",
+"alveolar gas equation"
+],
+"sampleTopics": [
+"Dead space & alveolar ventilation",
+"Dead space & alveolar ventilation",
+"Dead space & alveolar ventilation"
+]
+},
+{
+"concept": "Pulmonary circulation & West zones",
+"count": 5,
+"aliases": [
+"pulmonary circulation",
+"west zones",
+"hypoxic vasoconstriction",
+"pvr lung volume"
+],
+"sampleTopics": [
+"Pulmonary circulation & West zones",
+"Pulmonary circulation & West zones",
+"Pulmonary circulation & West zones"
+]
+},
+{
+"concept": "Ventilation-perfusion (V/Q) matching",
+"count": 5,
+"aliases": [
+"vq mismatch",
+"a-a gradient",
+"right to left shunt",
+"apex base vq"
+],
+"sampleTopics": [
+"Ventilation-perfusion (V/Q) matching",
+"Ventilation-perfusion (V/Q) matching",
+"Ventilation-perfusion (V/Q) matching"
+]
+},
+{
+"concept": "Alveolar-capillary gas diffusion",
+"count": 5,
+"aliases": [
+"dlco",
+"perfusion limited",
+"diffusion limited",
+"fick law lung"
+],
+"sampleTopics": [
+"Alveolar-capillary gas diffusion",
+"Alveolar-capillary gas diffusion",
+"Alveolar-capillary gas diffusion"
+]
+},
+{
+"concept": "Oxygen transport & Hb-O2 curve",
+"count": 5,
+"aliases": [
+"oxyhemoglobin curve",
+"bohr effect",
+"2 3 bpg",
+"carbon monoxide"
+],
+"sampleTopics": [
+"Oxygen transport & Hb-O2 curve",
+"Oxygen transport & Hb-O2 curve",
+"Oxygen transport & Hb-O2 curve"
+]
+},
+{
+"concept": "Carbon dioxide transport & Haldane",
+"count": 5,
+"aliases": [
+"co2 transport",
+"haldane effect",
+"chloride shift",
+"hamburger phenomenon"
+],
+"sampleTopics": [
+"Carbon dioxide transport & Haldane",
+"Carbon dioxide transport & Haldane",
+"Carbon dioxide transport & Haldane"
+]
+},
+{
+"concept": "Neural control of breathing",
+"count": 5,
+"aliases": [
+"respiratory centers",
+"pre botzinger",
+"hering breuer",
+"pneumotaxic center"
+],
+"sampleTopics": [
+"Neural control of breathing",
+"Neural control of breathing",
+"Neural control of breathing"
+]
+},
+{
+"concept": "Chemical control of ventilation",
+"count": 5,
+"aliases": [
+"central chemoreceptors",
+"peripheral chemoreceptors",
+"carotid body",
+"hypoxic drive"
+],
+"sampleTopics": [
+"Chemical control of ventilation",
+"Chemical control of ventilation",
+"Chemical control of ventilation"
+]
+},
+{
+"concept": "High-altitude & diving physiology",
+"count": 5,
+"aliases": [
+"high altitude",
+"acclimatization",
+"decompression sickness",
+"hape hace"
+],
+"sampleTopics": [
+"High-altitude & diving physiology",
+"High-altitude & diving physiology",
+"High-altitude & diving physiology"
+]
+},
+{
+"concept": "Glomerular filtration & Starling GFR",
+"count": 5,
+"aliases": [
+"gfr",
+"filtration barrier",
+"filtration fraction",
+"efferent arteriole"
+],
+"sampleTopics": [
+"Glomerular filtration & Starling GFR",
+"Glomerular filtration & Starling GFR",
+"Glomerular filtration & Starling GFR"
+]
+},
+{
+"concept": "Renal clearance & PAH/inulin",
+"count": 5,
+"aliases": [
+"renal clearance",
+"pah clearance",
+"inulin gfr",
+"effective rpf"
+],
+"sampleTopics": [
+"Renal clearance & PAH/inulin",
+"Renal clearance & PAH/inulin",
+"Renal clearance & PAH/inulin"
+]
+},
+{
+"concept": "Renal autoregulation & TGF",
+"count": 5,
+"aliases": [
+"renal autoregulation",
+"tubuloglomerular feedback",
+"macula densa",
+"myogenic mechanism"
+],
+"sampleTopics": [
+"Renal autoregulation & TGF",
+"Renal autoregulation & TGF",
+"Renal autoregulation & TGF"
+]
+},
+{
+"concept": "Proximal tubule reabsorption & Tm",
+"count": 5,
+"aliases": [
+"proximal tubule",
+"glucose tm",
+"sglt2",
+"fanconi syndrome"
+],
+"sampleTopics": [
+"Proximal tubule reabsorption & Tm",
+"Proximal tubule reabsorption & Tm",
+"Proximal tubule reabsorption & Tm"
+]
+},
+{
+"concept": "Loop of Henle & countercurrent",
+"count": 5,
+"aliases": [
+"loop of henle",
+"countercurrent multiplier",
+"nkcc2",
+"vasa recta"
+],
+"sampleTopics": [
+"Loop of Henle & countercurrent",
+"Loop of Henle & countercurrent",
+"Loop of Henle & countercurrent"
+]
+},
+{
+"concept": "Distal tubule & collecting duct",
+"count": 5,
+"aliases": [
+"distal tubule",
+"principal cells",
+"intercalated cells",
+"enac romk"
+],
+"sampleTopics": [
+"Distal tubule & collecting duct",
+"Distal tubule & collecting duct",
+"Distal tubule & collecting duct"
+]
+},
+{
+"concept": "ADH & free-water clearance",
+"count": 5,
+"aliases": [
+"adh vasopressin",
+"aquaporin 2",
+"free water clearance",
+"diabetes insipidus"
+],
+"sampleTopics": [
+"ADH & free-water clearance",
+"ADH & free-water clearance",
+"ADH & free-water clearance"
+]
+},
+{
+"concept": "RAAS & aldosterone physiology",
+"count": 5,
+"aliases": [
+"raas",
+"aldosterone escape",
+"angiotensin ii",
+"renin release"
+],
+"sampleTopics": [
+"RAAS & aldosterone physiology",
+"RAAS & aldosterone physiology",
+"RAAS & aldosterone physiology"
+]
+},
+{
+"concept": "Renal potassium & calcium handling",
+"count": 5,
+"aliases": [
+"potassium secretion",
+"calcium reabsorption",
+"pth renal",
+"hypokalemia diuretics"
+],
+"sampleTopics": [
+"Renal potassium & calcium handling",
+"Renal potassium & calcium handling",
+"Renal potassium & calcium handling"
+]
+},
+{
+"concept": "Acid-base balance & renal buffers",
+"count": 5,
+"aliases": [
+"acid base balance",
+"winters formula",
+"anion gap",
+"renal tubular acidosis"
+],
+"sampleTopics": [
+"Acid-base balance & renal buffers",
+"Acid-base balance & renal buffers",
+"Acid-base balance & renal buffers"
+]
+},
+{
+"concept": "Micturition reflex & bladder",
+"count": 5,
+"aliases": [
+"micturition reflex",
+"detrusor muscle",
+"cystometrogram",
+"neurogenic bladder"
+],
+"sampleTopics": [
+"Micturition reflex & bladder",
+"Micturition reflex & bladder",
+"Micturition reflex & bladder"
+]
+},
+{
+"concept": "Enteric nervous system & GI hormones",
+"count": 5,
+"aliases": [
+"enteric nervous system",
+"gi hormones",
+"cck secretin",
+"gastrin somatostatin"
+],
+"sampleTopics": [
+"Enteric nervous system & GI hormones",
+"Enteric nervous system & GI hormones",
+"Enteric nervous system & GI hormones"
+]
+},
+{
+"concept": "Salivary secretion & swallowing",
+"count": 5,
+"aliases": [
+"salivary secretion",
+"hypotonic saliva",
+"deglutition",
+"achalasia"
+],
+"sampleTopics": [
+"Salivary secretion & swallowing",
+"Salivary secretion & swallowing",
+"Salivary secretion & swallowing"
+]
+},
+{
+"concept": "Gastric acid secretion & mucosal barrier",
+"count": 5,
+"aliases": [
+"gastric acid",
+"parietal cell",
+"alkaline tide",
+"gastric mucosal barrier"
+],
+"sampleTopics": [
+"Gastric acid secretion & mucosal barrier",
+"Gastric acid secretion & mucosal barrier",
+"Gastric acid secretion & mucosal barrier"
+]
+},
+{
+"concept": "Gastric motility & emptying",
+"count": 5,
+"aliases": [
+"gastric emptying",
+"receptive relaxation",
+"migrating motor complex",
+"motilin"
+],
+"sampleTopics": [
+"Gastric motility & emptying",
+"Gastric motility & emptying",
+"Gastric motility & emptying"
+]
+},
+{
+"concept": "Exocrine pancreas secretion",
+"count": 5,
+"aliases": [
+"exocrine pancreas",
+"pancreatic bicarbonate",
+"enterokinase",
+"secretin cck"
+],
+"sampleTopics": [
+"Exocrine pancreas secretion",
+"Exocrine pancreas secretion",
+"Exocrine pancreas secretion"
+]
+},
+{
+"concept": "Bile secretion & enterohepatic cycle",
+"count": 5,
+"aliases": [
+"bile salts",
+"enterohepatic circulation",
+"micelles",
+"terminal ileum"
+],
+"sampleTopics": [
+"Bile secretion & enterohepatic cycle",
+"Bile secretion & enterohepatic cycle",
+"Bile secretion & enterohepatic cycle"
+]
+},
+{
+"concept": "Small intestinal digestion & absorption",
+"count": 5,
+"aliases": [
+"intestinal absorption",
+"sglt1 glut5",
+"iron folate b12",
+"chylomicrons"
+],
+"sampleTopics": [
+"Small intestinal digestion & absorption",
+"Small intestinal digestion & absorption",
+"Small intestinal digestion & absorption"
+]
+},
+{
+"concept": "Colonic motility & defecation reflex",
+"count": 5,
+"aliases": [
+"defecation reflex",
+"gastrocolic reflex",
+"anal sphincter",
+"mass movements"
+],
+"sampleTopics": [
+"Colonic motility & defecation reflex",
+"Colonic motility & defecation reflex",
+"Colonic motility & defecation reflex"
+]
+},
+{
+"concept": "GI slow waves & smooth muscle BER",
+"count": 5,
+"aliases": [
+"slow waves",
+"interstitial cells cajal",
+"basal electrical rhythm",
+"ber frequency"
+],
+"sampleTopics": [
+"GI slow waves & smooth muscle BER",
+"GI slow waves & smooth muscle BER",
+"GI slow waves & smooth muscle BER"
+]
+},
+{
+"concept": "Hormone signalling & receptors",
+"count": 5,
+"aliases": [
+"hormone receptors",
+"jak stat",
+"tyrosine kinase",
+"nuclear receptors"
+],
+"sampleTopics": [
+"Hormone signalling & receptors",
+"Hormone signalling & receptors",
+"Hormone signalling & receptors"
+]
+},
+{
+"concept": "Hypothalamic-pituitary axis",
+"count": 5,
+"aliases": [
+"pituitary axis",
+"portal system",
+"stalk effect",
+"prolactin dopamine"
+],
+"sampleTopics": [
+"Hypothalamic-pituitary axis",
+"Hypothalamic-pituitary axis",
+"Hypothalamic-pituitary axis"
+]
+},
+{
+"concept": "Growth hormone & IGF-1 axis",
+"count": 5,
+"aliases": [
+"growth hormone",
+"igf 1",
+"acromegaly",
+"laron dwarfism"
+],
+"sampleTopics": [
+"Growth hormone & IGF-1 axis",
+"Growth hormone & IGF-1 axis",
+"Growth hormone & IGF-1 axis"
+]
+},
+{
+"concept": "Prolactin & oxytocin physiology",
+"count": 5,
+"aliases": [
+"prolactin",
+"oxytocin",
+"milk letdown",
+"lactational amenorrhea"
+],
+"sampleTopics": [
+"Prolactin & oxytocin physiology",
+"Prolactin & oxytocin physiology",
+"Prolactin & oxytocin physiology"
+]
+},
+{
+"concept": "Thyroid hormone synthesis & actions",
+"count": 5,
+"aliases": [
+"thyroid hormone",
+"thyroid peroxidase",
+"wolff chaikoff",
+"peripheral t4 t3"
+],
+"sampleTopics": [
+"Thyroid hormone synthesis & actions",
+"Thyroid hormone synthesis & actions",
+"Thyroid hormone synthesis & actions"
+]
+},
+{
+"concept": "Calcium homeostasis & PTH",
+"count": 5,
+"aliases": [
+"parathyroid hormone",
+"calcium homeostasis",
+"casr receptor",
+"rankl osteoclast"
+],
+"sampleTopics": [
+"Calcium homeostasis & PTH",
+"Calcium homeostasis & PTH",
+"Calcium homeostasis & PTH"
+]
+},
+{
+"concept": "Vitamin D & calcitonin physiology",
+"count": 5,
+"aliases": [
+"vitamin d calcitriol",
+"calcitonin",
+"1 alpha hydroxylase",
+"calbindin"
+],
+"sampleTopics": [
+"Vitamin D & calcitonin physiology",
+"Vitamin D & calcitonin physiology",
+"Vitamin D & calcitonin physiology"
+]
+},
+{
+"concept": "Adrenal cortex & cortisol axis",
+"count": 5,
+"aliases": [
+"cortisol",
+"hpa axis",
+"zona fasciculata",
+"permissive action"
+],
+"sampleTopics": [
+"Adrenal cortex & cortisol axis",
+"Adrenal cortex & cortisol axis",
+"Adrenal cortex & cortisol axis"
+]
+},
+{
+"concept": "Adrenal medulla & catecholamines",
+"count": 5,
+"aliases": [
+"adrenal medulla",
+"pnmt enzyme",
+"catecholamines",
+"vma metanephrines"
+],
+"sampleTopics": [
+"Adrenal medulla & catecholamines",
+"Adrenal medulla & catecholamines",
+"Adrenal medulla & catecholamines"
+]
+},
+{
+"concept": "Endocrine pancreas & insulin",
+"count": 5,
+"aliases": [
+"insulin secretion",
+"katp channel",
+"glut4",
+"c peptide"
+],
+"sampleTopics": [
+"Endocrine pancreas & insulin",
+"Endocrine pancreas & insulin",
+"Endocrine pancreas & insulin"
+]
+},
+{
+"concept": "Glucagon & counter-regulatory hormones",
+"count": 5,
+"aliases": [
+"glucagon",
+"counterregulatory",
+"fasting metabolism",
+"ketogenesis"
+],
+"sampleTopics": [
+"Glucagon & counter-regulatory hormones",
+"Glucagon & counter-regulatory hormones",
+"Glucagon & counter-regulatory hormones"
+]
+},
+{
+"concept": "Pineal gland & circadian rhythm",
+"count": 5,
+"aliases": [
+"circadian rhythm",
+"suprachiasmatic nucleus",
+"melatonin",
+"retinohypothalamic"
+],
+"sampleTopics": [
+"Pineal gland & circadian rhythm",
+"Pineal gland & circadian rhythm",
+"Pineal gland & circadian rhythm"
+]
+},
+{
+"concept": "Adipokines & appetite regulation",
+"count": 5,
+"aliases": [
+"leptin ghrelin",
+"arcuate nucleus",
+"pomc npy",
+"appetite regulation"
+],
+"sampleTopics": [
+"Adipokines & appetite regulation",
+"Adipokines & appetite regulation",
+"Adipokines & appetite regulation"
+]
+},
+{
+"concept": "Male reproductive & spermatogenesis",
+"count": 5,
+"aliases": [
+"spermatogenesis",
+"sertoli leydig",
+"testosterone dht",
+"blood testis barrier"
+],
+"sampleTopics": [
+"Male reproductive & spermatogenesis",
+"Male reproductive & spermatogenesis",
+"Male reproductive & spermatogenesis"
+]
+},
+{
+"concept": "Female menstrual cycle & ovulation",
+"count": 5,
+"aliases": [
+"menstrual cycle",
+"two cell theory",
+"lh surge",
+"corpus luteum"
+],
+"sampleTopics": [
+"Female menstrual cycle & ovulation",
+"Female menstrual cycle & ovulation",
+"Female menstrual cycle & ovulation"
+]
+},
+{
+"concept": "Oestrogen & progesterone physiology",
+"count": 5,
+"aliases": [
+"estrogen progesterone",
+"cervical mucus",
+"ferning spinnbarkeit",
+"endometrial cycle"
+],
+"sampleTopics": [
+"Oestrogen & progesterone physiology",
+"Oestrogen & progesterone physiology",
+"Oestrogen & progesterone physiology"
+]
+},
+{
+"concept": "Fertilisation & implantation",
+"count": 5,
+"aliases": [
+"fertilization",
+"capacitation",
+"acrosome reaction",
+"polyspermy block"
+],
+"sampleTopics": [
+"Fertilisation & implantation",
+"Fertilisation & implantation",
+"Fertilisation & implantation"
+]
+},
+{
+"concept": "Placental endocrinology & hPL",
+"count": 5,
+"aliases": [
+"placental hormones",
+"hpl somatomammotropin",
+"estriol fetoplacental",
+"luteal placental shift"
+],
+"sampleTopics": [
+"Placental endocrinology & hPL",
+"Placental endocrinology & hPL",
+"Placental endocrinology & hPL"
+]
+},
+{
+"concept": "Pregnancy physiological adaptations",
+"count": 5,
+"aliases": [
+"pregnancy physiology",
+"physiological anemia",
+"maternal gfr",
+"aortocaval compression"
+],
+"sampleTopics": [
+"Pregnancy physiological adaptations",
+"Pregnancy physiological adaptations",
+"Pregnancy physiological adaptations"
+]
+},
+{
+"concept": "Puberty & sexual differentiation",
+"count": 5,
+"aliases": [
+"sexual differentiation",
+"sry gene",
+"wolffian mullerian",
+"puberty kisspeptin"
+],
+"sampleTopics": [
+"Puberty & sexual differentiation",
+"Puberty & sexual differentiation",
+"Puberty & sexual differentiation"
+]
+},
+{
+"concept": "Dorsal column & STT pathways",
+"count": 5,
+"aliases": [
+"dcml pathway",
+"spinothalamic tract",
+"somatosensory tracts"
+],
+"sampleTopics": [
+"Dorsal column & STT pathways",
+"Dorsal column & STT pathways",
+"Dorsal column & STT pathways"
+]
+},
+{
+"concept": "Primary motor cortex & CST",
+"count": 5,
+"aliases": [
+"motor cortex",
+"corticospinal tract",
+"betz cells"
+],
+"sampleTopics": [
+"Primary motor cortex & CST",
+"Primary motor cortex & CST",
+"Primary motor cortex & CST"
+]
+},
+{
+"concept": "Basal ganglia motor circuits",
+"count": 5,
+"aliases": [
+"basal ganglia",
+"direct indirect pathway",
+"striatum"
+],
+"sampleTopics": [
+"Basal ganglia motor circuits",
+"Basal ganglia motor circuits",
+"Basal ganglia motor circuits"
+]
+},
+{
+"concept": "Cerebellar circuitry & ataxia",
+"count": 5,
+"aliases": [
+"cerebellum",
+"purkinje cells",
+"cerebellar ataxia"
+],
+"sampleTopics": [
+"Cerebellar circuitry & ataxia",
+"Cerebellar circuitry & ataxia",
+"Cerebellar circuitry & ataxia"
+]
+},
+{
+"concept": "Decerebrate & decorticate posture",
+"count": 5,
+"aliases": [
+"decerebrate rigidity",
+"decorticate posturing",
+"red nucleus"
+],
+"sampleTopics": [
+"Decerebrate & decorticate posture",
+"Decerebrate & decorticate posture",
+"Decerebrate & decorticate posture"
+]
+},
+{
+"concept": "Hypothalamus & thermoregulation",
+"count": 5,
+"aliases": [
+"hypothalamus",
+"thermoregulation",
+"preoptic area"
+],
+"sampleTopics": [
+"Hypothalamus & thermoregulation",
+"Hypothalamus & thermoregulation",
+"Hypothalamus & thermoregulation"
+]
+},
+{
+"concept": "Limbic system & Papez circuit",
+"count": 5,
+"aliases": [
+"limbic system",
+"papez circuit",
+"kluver bucy"
+],
+"sampleTopics": [
+"Limbic system & Papez circuit",
+"Limbic system & Papez circuit",
+"Limbic system & Papez circuit"
+]
+},
+{
+"concept": "Sleep stages & EEG rhythms",
+"count": 5,
+"aliases": [
+"sleep stages",
+"eeg waves",
+"nrem rem sleep"
+],
+"sampleTopics": [
+"Sleep stages & EEG rhythms",
+"Sleep stages & EEG rhythms",
+"Sleep stages & EEG rhythms"
+]
+},
+{
+"concept": "Language areas & aphasia",
+"count": 5,
+"aliases": [
+"broca aphasia",
+"wernicke aphasia",
+"conduction aphasia"
+],
+"sampleTopics": [
+"Language areas & aphasia",
+"Language areas & aphasia",
+"Language areas & aphasia"
+]
+},
+{
+"concept": "Memory & synaptic LTP",
+"count": 5,
+"aliases": [
+"long term potentiation",
+"hippocampus memory",
+"nmda receptor"
+],
+"sampleTopics": [
+"Memory & synaptic LTP",
+"Memory & synaptic LTP",
+"Memory & synaptic LTP"
+]
+},
+{
+"concept": "CSF Formation & Circulation",
+"count": 5,
+"aliases": [
+"csf",
+"choroid plexus",
+"arachnoid villi"
+],
+"sampleTopics": [
+"CSF Formation & Circulation",
+"CSF Formation & Circulation",
+"CSF Formation & Circulation"
+]
+},
+{
+"concept": "Blood-Brain Barrier Transport",
+"count": 5,
+"aliases": [
+"blood brain barrier",
+"bbb",
+"circumventricular organs"
+],
+"sampleTopics": [
+"Blood-Brain Barrier Transport",
+"Blood-Brain Barrier Transport",
+"Blood-Brain Barrier Transport"
+]
+},
+{
+"concept": "Spinal Cord Tracts & Syndromes",
+"count": 5,
+"aliases": [
+"brown sequard",
+"spinal cord",
+"cord syndromes"
+],
+"sampleTopics": [
+"Spinal Cord Tracts & Syndromes",
+"Spinal Cord Tracts & Syndromes",
+"Spinal Cord Tracts & Syndromes"
+]
+},
+{
+"concept": "Vestibulo-Ocular Reflex Control",
+"count": 5,
+"aliases": [
+"vor",
+"vestibulo-ocular reflex",
+"caloric testing"
+],
+"sampleTopics": [
+"Vestibulo-Ocular Reflex Control",
+"Vestibulo-Ocular Reflex Control",
+"Vestibulo-Ocular Reflex Control"
+]
+},
+{
+"concept": "Polysynaptic Spinal Reflexes",
+"count": 5,
+"aliases": [
+"withdrawal reflex",
+"golgi tendon",
+"crossed extensor"
+],
+"sampleTopics": [
+"Polysynaptic Spinal Reflexes",
+"Polysynaptic Spinal Reflexes",
+"Polysynaptic Spinal Reflexes"
+]
+},
+{
+"concept": "Central Neurotransmitter Systems",
+"count": 5,
+"aliases": [
+"neurotransmitters",
+"dopamine pathways",
+"serotonin"
+],
+"sampleTopics": [
+"Central Neurotransmitter Systems",
+"Central Neurotransmitter Systems",
+"Central Neurotransmitter Systems"
+]
+},
+{
+"concept": "Reticular Activating System",
+"count": 5,
+"aliases": [
+"ras",
+"reticular formation",
+"arousal"
+],
+"sampleTopics": [
+"Reticular Activating System",
+"Reticular Activating System",
+"Reticular Activating System"
+]
+},
+{
+"concept": "Brainstem Autonomic Centers",
+"count": 5,
+"aliases": [
+"solitary nucleus",
+"rvlm",
+"baroreceptor reflex"
+],
+"sampleTopics": [
+"Brainstem Autonomic Centers",
+"Brainstem Autonomic Centers",
+"Brainstem Autonomic Centers"
+]
+},
+{
+"concept": "Referred & Visceral Pain Pathways",
+"count": 5,
+"aliases": [
+"referred pain",
+"gate control",
+"visceral pain"
+],
+"sampleTopics": [
+"Referred & Visceral Pain Pathways",
+"Referred & Visceral Pain Pathways",
+"Referred & Visceral Pain Pathways"
+]
+},
+{
+"concept": "Cerebral Blood Flow & ICP",
+"count": 5,
+"aliases": [
+"cerebral blood flow",
+"monro kellie",
+"icp"
+],
+"sampleTopics": [
+"Cerebral Blood Flow & ICP",
+"Cerebral Blood Flow & ICP",
+"Cerebral Blood Flow & ICP"
+]
+},
+{
+"concept": "Ocular Optics & Accommodation",
+"count": 5,
+"aliases": [
+"accommodation",
+"refraction",
+"presbyopia"
+],
+"sampleTopics": [
+"Ocular Optics & Accommodation",
+"Ocular Optics & Accommodation",
+"Ocular Optics & Accommodation"
+]
+},
+{
+"concept": "Retinal Phototransduction",
+"count": 5,
+"aliases": [
+"phototransduction",
+"rhodopsin",
+"dark current"
+],
+"sampleTopics": [
+"Retinal Phototransduction",
+"Retinal Phototransduction",
+"Retinal Phototransduction"
+]
+},
+{
+"concept": "Visual Pathway & Field Defects",
+"count": 5,
+"aliases": [
+"visual pathway",
+"hemianopia",
+"optic chiasm"
+],
+"sampleTopics": [
+"Visual Pathway & Field Defects",
+"Visual Pathway & Field Defects",
+"Visual Pathway & Field Defects"
+]
+},
+{
+"concept": "Color Vision & Dark Adaptation",
+"count": 5,
+"aliases": [
+"color vision",
+"dark adaptation",
+"rods and cones"
+],
+"sampleTopics": [
+"Color Vision & Dark Adaptation",
+"Color Vision & Dark Adaptation",
+"Color Vision & Dark Adaptation"
+]
+},
+{
+"concept": "Pupillary Light & Near Reflexes",
+"count": 5,
+"aliases": [
+"pupillary reflex",
+"rapd",
+"argyll robertson"
+],
+"sampleTopics": [
+"Pupillary Light & Near Reflexes",
+"Pupillary Light & Near Reflexes",
+"Pupillary Light & Near Reflexes"
+]
+},
+{
+"concept": "Aqueous Humor & IOP Dynamics",
+"count": 5,
+"aliases": [
+"aqueous humor",
+"intraocular pressure",
+"glaucoma"
+],
+"sampleTopics": [
+"Aqueous Humor & IOP Dynamics",
+"Aqueous Humor & IOP Dynamics",
+"Aqueous Humor & IOP Dynamics"
+]
+},
+{
+"concept": "Middle Ear Impedance Matching",
+"count": 5,
+"aliases": [
+"middle ear",
+"ossicles",
+"tympanic reflex"
+],
+"sampleTopics": [
+"Middle Ear Impedance Matching",
+"Middle Ear Impedance Matching",
+"Middle Ear Impedance Matching"
+]
+},
+{
+"concept": "Cochlear Mechanics & Tonotopy",
+"count": 5,
+"aliases": [
+"cochlea",
+"basilar membrane",
+"tonotopy"
+],
+"sampleTopics": [
+"Cochlear Mechanics & Tonotopy",
+"Cochlear Mechanics & Tonotopy",
+"Cochlear Mechanics & Tonotopy"
+]
+},
+{
+"concept": "Hair Cell Mechanotransduction",
+"count": 5,
+"aliases": [
+"hair cells",
+"stereocilia",
+"prestin"
+],
+"sampleTopics": [
+"Hair Cell Mechanotransduction",
+"Hair Cell Mechanotransduction",
+"Hair Cell Mechanotransduction"
+]
+},
+{
+"concept": "Auditory Pathway & Tuning Forks",
+"count": 5,
+"aliases": [
+"auditory pathway",
+"weber rinne",
+"hearing loss"
+],
+"sampleTopics": [
+"Auditory Pathway & Tuning Forks",
+"Auditory Pathway & Tuning Forks",
+"Auditory Pathway & Tuning Forks"
+]
+},
+{
+"concept": "Vestibular Canals & Otoliths",
+"count": 5,
+"aliases": [
+"utricle",
+"saccule",
+"semicircular canals"
+],
+"sampleTopics": [
+"Vestibular Canals & Otoliths",
+"Vestibular Canals & Otoliths",
+"Vestibular Canals & Otoliths"
+]
+},
+{
+"concept": "Olfactory Transduction Pathway",
+"count": 5,
+"aliases": [
+"olfaction",
+"olfactory bulb",
+"odorant receptors"
+],
+"sampleTopics": [
+"Olfactory Transduction Pathway",
+"Olfactory Transduction Pathway",
+"Olfactory Transduction Pathway"
+]
+},
+{
+"concept": "Gustatory Taste Transduction",
+"count": 5,
+"aliases": [
+"taste",
+"gustation",
+"taste buds"
+],
+"sampleTopics": [
+"Gustatory Taste Transduction",
+"Gustatory Taste Transduction",
+"Gustatory Taste Transduction"
+]
+},
+{
+"concept": "Tear Film & Corneal Reflex",
+"count": 5,
+"aliases": [
+"corneal reflex",
+"tear film",
+"lacrimation"
+],
+"sampleTopics": [
+"Tear Film & Corneal Reflex",
+"Tear Film & Corneal Reflex",
+"Tear Film & Corneal Reflex"
+]
+},
+{
+"concept": "Extraocular Muscle Actions",
+"count": 5,
+"aliases": [
+"extraocular muscles",
+"cranial nerves",
+"diplopia"
+],
+"sampleTopics": [
+"Extraocular Muscle Actions",
+"Extraocular Muscle Actions",
+"Extraocular Muscle Actions"
+]
+},
+{
+"concept": "Binocular Vision & Stereopsis",
+"count": 5,
+"aliases": [
+"stereopsis",
+"binocular vision",
+"amblyopia"
+],
+"sampleTopics": [
+"Binocular Vision & Stereopsis",
+"Binocular Vision & Stereopsis",
+"Binocular Vision & Stereopsis"
+]
+},
+{
+"concept": "Otoacoustic Emissions & Presbycusis",
+"count": 5,
+"aliases": [
+"oae",
+"presbycusis",
+"outer hair cells"
+],
+"sampleTopics": [
+"Otoacoustic Emissions & Presbycusis",
+"Otoacoustic Emissions & Presbycusis",
+"Otoacoustic Emissions & Presbycusis"
+]
+},
+{
+"concept": "Physiologic & Pathologic Nystagmus",
+"count": 5,
+"aliases": [
+"nystagmus",
+"optokinetic",
+"vestibular lesion"
+],
+"sampleTopics": [
+"Physiologic & Pathologic Nystagmus",
+"Physiologic & Pathologic Nystagmus",
+"Physiologic & Pathologic Nystagmus"
+]
+},
+{
+"concept": "Cutaneous Thermoreceptors & TRP",
+"count": 5,
+"aliases": [
+"thermoreceptors",
+"trpv1",
+"trpm8"
+],
+"sampleTopics": [
+"Cutaneous Thermoreceptors & TRP",
+"Cutaneous Thermoreceptors & TRP",
+"Cutaneous Thermoreceptors & TRP"
+]
+},
+{
+"concept": "Proprioception & Kinesthesia",
+"count": 5,
+"aliases": [
+"proprioception",
+"muscle spindle",
+"romberg test"
+],
+"sampleTopics": [
+"Proprioception & Kinesthesia",
+"Proprioception & Kinesthesia",
+"Proprioception & Kinesthesia"
+]
+},
+{
+"concept": "Erythropoiesis & EPO Regulation",
+"count": 5,
+"aliases": [
+"erythropoiesis",
+"erythropoietin",
+"reticulocytes"
+],
+"sampleTopics": [
+"Erythropoiesis & EPO Regulation",
+"Erythropoiesis & EPO Regulation",
+"Erythropoiesis & EPO Regulation"
+]
+},
+{
+"concept": "Hemoglobin Structure & Variants",
+"count": 5,
+"aliases": [
+"hemoglobin",
+"fetal hemoglobin",
+"bohr effect"
+],
+"sampleTopics": [
+"Hemoglobin Structure & Variants",
+"Hemoglobin Structure & Variants",
+"Hemoglobin Structure & Variants"
+]
+},
+{
+"concept": "Iron Absorption & Hepcidin Axis",
+"count": 5,
+"aliases": [
+"iron absorption",
+"hepcidin",
+"ferroportin"
+],
+"sampleTopics": [
+"Iron Absorption & Hepcidin Axis",
+"Iron Absorption & Hepcidin Axis",
+"Iron Absorption & Hepcidin Axis"
+]
+},
+{
+"concept": "RBC Membrane & Osmotic Fragility",
+"count": 5,
+"aliases": [
+"osmotic fragility",
+"rbc membrane",
+"spherocytosis"
+],
+"sampleTopics": [
+"RBC Membrane & Osmotic Fragility",
+"RBC Membrane & Osmotic Fragility",
+"RBC Membrane & Osmotic Fragility"
+]
+},
+{
+"concept": "Heme Catabolism & Bilirubin",
+"count": 5,
+"aliases": [
+"bilirubin",
+"heme oxygenase",
+"jaundice"
+],
+"sampleTopics": [
+"Heme Catabolism & Bilirubin",
+"Heme Catabolism & Bilirubin",
+"Heme Catabolism & Bilirubin"
+]
+},
+{
+"concept": "ABO & Rh Blood Group Physiology",
+"count": 5,
+"aliases": [
+"abo blood group",
+"rh factor",
+"transfusion reaction"
+],
+"sampleTopics": [
+"ABO & Rh Blood Group Physiology",
+"ABO & Rh Blood Group Physiology",
+"ABO & Rh Blood Group Physiology"
+]
+},
+{
+"concept": "Primary Hemostasis & Platelets",
+"count": 5,
+"aliases": [
+"primary hemostasis",
+"platelets",
+"von willebrand"
+],
+"sampleTopics": [
+"Primary Hemostasis & Platelets",
+"Primary Hemostasis & Platelets",
+"Primary Hemostasis & Platelets"
+]
+},
+{
+"concept": "Coagulation Cascade Pathways",
+"count": 5,
+"aliases": [
+"coagulation",
+"clotting factors",
+"vitamin k"
+],
+"sampleTopics": [
+"Coagulation Cascade Pathways",
+"Coagulation Cascade Pathways",
+"Coagulation Cascade Pathways"
+]
+},
+{
+"concept": "Natural Anticoagulant Systems",
+"count": 5,
+"aliases": [
+"antithrombin",
+"protein c",
+"thrombomodulin"
+],
+"sampleTopics": [
+"Natural Anticoagulant Systems",
+"Natural Anticoagulant Systems",
+"Natural Anticoagulant Systems"
+]
+},
+{
+"concept": "Fibrinolysis & Clot Dissolution",
+"count": 5,
+"aliases": [
+"fibrinolysis",
+"plasmin",
+"d-dimer"
+],
+"sampleTopics": [
+"Fibrinolysis & Clot Dissolution",
+"Fibrinolysis & Clot Dissolution",
+"Fibrinolysis & Clot Dissolution"
+]
+},
+{
+"concept": "Neutrophil Chemotaxis & Burst",
+"count": 5,
+"aliases": [
+"neutrophils",
+"respiratory burst",
+"chemotaxis"
+],
+"sampleTopics": [
+"Neutrophil Chemotaxis & Burst",
+"Neutrophil Chemotaxis & Burst",
+"Neutrophil Chemotaxis & Burst"
+]
+},
+{
+"concept": "Lymphocyte Immunity & Tolerance",
+"count": 5,
+"aliases": [
+"lymphocytes",
+"t cells",
+"b cells"
+],
+"sampleTopics": [
+"Lymphocyte Immunity & Tolerance",
+"Lymphocyte Immunity & Tolerance",
+"Lymphocyte Immunity & Tolerance"
+]
+},
+{
+"concept": "Eosinophils, Basophils & Mast",
+"count": 5,
+"aliases": [
+"eosinophils",
+"mast cells",
+"histamine"
+],
+"sampleTopics": [
+"Eosinophils, Basophils & Mast",
+"Eosinophils, Basophils & Mast",
+"Eosinophils, Basophils & Mast"
+]
+},
+{
+"concept": "Plasma Albumin & Oncotic Force",
+"count": 5,
+"aliases": [
+"albumin",
+"oncotic pressure",
+"plasma proteins"
+],
+"sampleTopics": [
+"Plasma Albumin & Oncotic Force",
+"Plasma Albumin & Oncotic Force",
+"Plasma Albumin & Oncotic Force"
+]
+},
+{
+"concept": "Splenic Filtration & Sequestration",
+"count": 5,
+"aliases": [
+"spleen",
+"howell jolly",
+"extravascular hemolysis"
+],
+"sampleTopics": [
+"Splenic Filtration & Sequestration",
+"Splenic Filtration & Sequestration",
+"Splenic Filtration & Sequestration"
+]
+},
+{
+"concept": "Vitamin B12 & Folate Maturation",
+"count": 5,
+"aliases": [
+"vitamin b12",
+"folate",
+"megaloblastic anemia"
+],
+"sampleTopics": [
+"Vitamin B12 & Folate Maturation",
+"Vitamin B12 & Folate Maturation",
+"Vitamin B12 & Folate Maturation"
+]
+},
+{
+"concept": "Intravascular vs Extravascular",
+"count": 5,
+"aliases": [
+"hemolysis",
+"haptoglobin",
+"reticulocytosis"
+],
+"sampleTopics": [
+"Intravascular vs Extravascular",
+"Intravascular vs Extravascular",
+"Intravascular vs Extravascular"
+]
+},
+{
+"concept": "Blood Viscosity & Hematocrit",
+"count": 5,
+"aliases": [
+"blood viscosity",
+"hematocrit",
+"fahraeus lindqvist"
+],
+"sampleTopics": [
+"Blood Viscosity & Hematocrit",
+"Blood Viscosity & Hematocrit",
+"Blood Viscosity & Hematocrit"
+]
+},
+{
+"concept": "Transfusion Physiology & Storage",
+"count": 5,
+"aliases": [
+"blood transfusion",
+"storage lesion",
+"2,3-bpg"
+],
+"sampleTopics": [
+"Transfusion Physiology & Storage",
+"Transfusion Physiology & Storage",
+"Transfusion Physiology & Storage"
+]
+},
+{
+"concept": "Complement & Acute Phase Proteins",
+"count": 5,
+"aliases": [
+"complement",
+"acute phase",
+"opsonization"
+],
+"sampleTopics": [
+"Complement & Acute Phase Proteins",
+"Complement & Acute Phase Proteins",
+"Complement & Acute Phase Proteins"
+]
+},
+{
+"concept": "Dynamic vs Isometric Exercise",
+"count": 5,
+"aliases": [
+"dynamic exercise",
+"isometric exercise",
+"blood pressure"
+],
+"sampleTopics": [
+"Dynamic vs Isometric Exercise",
+"Dynamic vs Isometric Exercise",
+"Dynamic vs Isometric Exercise"
+]
+},
+{
+"concept": "VO2 Max & Fick Determinants",
+"count": 5,
+"aliases": [
+"vo2 max",
+"fick equation",
+"aerobic capacity"
+],
+"sampleTopics": [
+"VO2 Max & Fick Determinants",
+"VO2 Max & Fick Determinants",
+"VO2 Max & Fick Determinants"
+]
+},
+{
+"concept": "Skeletal Muscle Energetics",
+"count": 5,
+"aliases": [
+"muscle metabolism",
+"phosphocreatine",
+"cori cycle"
+],
+"sampleTopics": [
+"Skeletal Muscle Energetics",
+"Skeletal Muscle Energetics",
+"Skeletal Muscle Energetics"
+]
+},
+{
+"concept": "Heat Acclimatization & Sweating",
+"count": 5,
+"aliases": [
+"heat acclimatization",
+"thermoregulation",
+"sweating"
+],
+"sampleTopics": [
+"Heat Acclimatization & Sweating",
+"Heat Acclimatization & Sweating",
+"Heat Acclimatization & Sweating"
+]
+},
+{
+"concept": "Cold Defense & Brown Adipose",
+"count": 5,
+"aliases": [
+"brown adipose",
+"ucp1",
+"cold thermogenesis"
+],
+"sampleTopics": [
+"Cold Defense & Brown Adipose",
+"Cold Defense & Brown Adipose",
+"Cold Defense & Brown Adipose"
+]
+},
+{
+"concept": "High-Altitude Acclimatization",
+"count": 5,
+"aliases": [
+"high altitude",
+"acclimatization",
+"hypobaric hypoxia"
+],
+"sampleTopics": [
+"High-Altitude Acclimatization",
+"High-Altitude Acclimatization",
+"High-Altitude Acclimatization"
+]
+},
+{
+"concept": "HAPE, HACE & Altitude Illness",
+"count": 5,
+"aliases": [
+"hape",
+"hace",
+"acute mountain sickness"
+],
+"sampleTopics": [
+"HAPE, HACE & Altitude Illness",
+"HAPE, HACE & Altitude Illness",
+"HAPE, HACE & Altitude Illness"
+]
+},
+{
+"concept": "Hyperbaric & Diving Physiology",
+"count": 5,
+"aliases": [
+"diving physiology",
+"decompression sickness",
+"henry law"
+],
+"sampleTopics": [
+"Hyperbaric & Diving Physiology",
+"Hyperbaric & Diving Physiology",
+"Hyperbaric & Diving Physiology"
+]
+},
+{
+"concept": "Microgravity & G-Force Stress",
+"count": 5,
+"aliases": [
+"microgravity",
+"g-force",
+"space physiology"
+],
+"sampleTopics": [
+"Microgravity & G-Force Stress",
+"Microgravity & G-Force Stress",
+"Microgravity & G-Force Stress"
+]
+},
+{
+"concept": "Physiology of Normal Aging",
+"count": 5,
+"aliases": [
+"aging physiology",
+"senescence",
+"organ reserve"
+],
+"sampleTopics": [
+"Physiology of Normal Aging",
+"Physiology of Normal Aging",
+"Physiology of Normal Aging"
+]
+},
+{
+"concept": "Neonatal Circulatory Transition",
+"count": 5,
+"aliases": [
+"fetal circulation",
+"ductus arteriosus",
+"foramen ovale"
+],
+"sampleTopics": [
+"Neonatal Circulatory Transition",
+"Neonatal Circulatory Transition",
+"Neonatal Circulatory Transition"
+]
+},
+{
+"concept": "Starvation & Fuel Partitioning",
+"count": 5,
+"aliases": [
+"starvation",
+"ketogenesis",
+"fasting metabolism"
+],
+"sampleTopics": [
+"Starvation & Fuel Partitioning",
+"Starvation & Fuel Partitioning",
+"Starvation & Fuel Partitioning"
+]
+},
+{
+"concept": "HPA Axis & Stress Physiology",
+"count": 5,
+"aliases": [
+"hpa axis",
+"cortisol",
+"stress response"
+],
+"sampleTopics": [
+"HPA Axis & Stress Physiology",
+"HPA Axis & Stress Physiology",
+"HPA Axis & Stress Physiology"
+]
+},
+{
+"concept": "Obesity, Leptin & Energy Balance",
+"count": 5,
+"aliases": [
+"leptin",
+"ghrelin",
+"appetite regulation"
+],
+"sampleTopics": [
+"Obesity, Leptin & Energy Balance",
+"Obesity, Leptin & Energy Balance",
+"Obesity, Leptin & Energy Balance"
+]
+},
+{
+"concept": "Mixed Acid-Base & Winters Rule",
+"count": 5,
+"aliases": [
+"acid base",
+"winters formula",
+"compensation"
+],
+"sampleTopics": [
+"Mixed Acid-Base & Winters Rule",
+"Mixed Acid-Base & Winters Rule",
+"Mixed Acid-Base & Winters Rule"
+]
+},
+{
+"concept": "Anion Gap & Delta-Delta Ratio",
+"count": 5,
+"aliases": [
+"anion gap",
+"delta ratio",
+"metabolic acidosis"
+],
+"sampleTopics": [
+"Anion Gap & Delta-Delta Ratio",
+"Anion Gap & Delta-Delta Ratio",
+"Anion Gap & Delta-Delta Ratio"
+]
+},
+{
+"concept": "Exercise Ventilation & Lactate",
+"count": 5,
+"aliases": [
+"ventilatory threshold",
+"exercise hyperpnea",
+"lactate threshold"
+],
+"sampleTopics": [
+"Exercise Ventilation & Lactate",
+"Exercise Ventilation & Lactate",
+"Exercise Ventilation & Lactate"
+]
+},
+{
+"concept": "Endurance Cardiovascular Remodel",
+"count": 5,
+"aliases": [
+"athlete heart",
+"eccentric hypertrophy",
+"bradycardia"
+],
+"sampleTopics": [
+"Endurance Cardiovascular Remodel",
+"Endurance Cardiovascular Remodel",
+"Endurance Cardiovascular Remodel"
+]
+},
+{
+"concept": "Hemorrhagic Shock Compensation",
+"count": 5,
+"aliases": [
+"hemorrhagic shock",
+"hypovolemia",
+"transcapillary refill"
+],
+"sampleTopics": [
+"Hemorrhagic Shock Compensation",
+"Hemorrhagic Shock Compensation",
+"Hemorrhagic Shock Compensation"
+]
+},
+{
+"concept": "Circadian Rhythm & Suprachiasmatic",
+"count": 5,
+"aliases": [
+"circadian rhythm",
+"suprachiasmatic",
+"melatonin"
+],
+"sampleTopics": [
+"Circadian Rhythm & Suprachiasmatic",
+"Circadian Rhythm & Suprachiasmatic",
+"Circadian Rhythm & Suprachiasmatic"
+]
+},
+{
+"concept": "Valsalva Maneuver 4 Phases",
+"count": 5,
+"aliases": [
+"valsalva maneuver",
+"baroreflex",
+"autonomic testing"
+],
+"sampleTopics": [
+"Valsalva Maneuver 4 Phases",
+"Valsalva Maneuver 4 Phases",
+"Valsalva Maneuver 4 Phases"
+]
+},
+{
+"concept": "Dynamic Murmur Auscultation",
+"count": 5,
+"aliases": [
+"heart murmurs",
+"hocm",
+"dynamic auscultation"
+],
+"sampleTopics": [
+"Dynamic Murmur Auscultation",
+"Dynamic Murmur Auscultation",
+"Dynamic Murmur Auscultation"
+]
+},
+{
+"concept": "Fick Cardiac Output & Shunts",
+"count": 5,
+"aliases": [
+"fick principle",
+"oxygen step-up",
+"cardiac output"
+],
+"sampleTopics": [
+"Fick Cardiac Output & Shunts",
+"Fick Cardiac Output & Shunts",
+"Fick Cardiac Output & Shunts"
+]
+},
+{
+"concept": "Pressure-Volume Loop Pathology",
+"count": 5,
+"aliases": [
+"pv loop",
+"preload afterload",
+"esrv"
+],
+"sampleTopics": [
+"Pressure-Volume Loop Pathology",
+"Pressure-Volume Loop Pathology",
+"Pressure-Volume Loop Pathology"
+]
+},
+{
+"concept": "Flow-Volume Loop Obstruction",
+"count": 5,
+"aliases": [
+"flow volume loop",
+"spirometry",
+"airway obstruction"
+],
+"sampleTopics": [
+"Flow-Volume Loop Obstruction",
+"Flow-Volume Loop Obstruction",
+"Flow-Volume Loop Obstruction"
+]
+},
+{
+"concept": "PEEP & Positive Pressure Vent",
+"count": 5,
+"aliases": [
+"peep",
+"mechanical ventilation",
+"west zones"
+],
+"sampleTopics": [
+"PEEP & Positive Pressure Vent",
+"PEEP & Positive Pressure Vent",
+"PEEP & Positive Pressure Vent"
+]
+},
+{
+"concept": "Carbon Monoxide & Methemoglobin",
+"count": 5,
+"aliases": [
+"carbon monoxide",
+"methemoglobinemia",
+"pulse oximetry"
+],
+"sampleTopics": [
+"Carbon Monoxide & Methemoglobin",
+"Carbon Monoxide & Methemoglobin",
+"Carbon Monoxide & Methemoglobin"
+]
+},
+{
+"concept": "A-a Gradient & Hypoxemia Causes",
+"count": 5,
+"aliases": [
+"a-a gradient",
+"hypoxemia",
+"shunt physiology"
+],
+"sampleTopics": [
+"A-a Gradient & Hypoxemia Causes",
+"A-a Gradient & Hypoxemia Causes",
+"A-a Gradient & Hypoxemia Causes"
+]
+},
+{
+"concept": "Pulmonary Edema Starling Forces",
+"count": 5,
+"aliases": [
+"pulmonary edema",
+"starling forces",
+"pcwp"
+],
+"sampleTopics": [
+"Pulmonary Edema Starling Forces",
+"Pulmonary Edema Starling Forces",
+"Pulmonary Edema Starling Forces"
+]
+},
+{
+"concept": "Cardiac Tamponade & Pulsus",
+"count": 5,
+"aliases": [
+"cardiac tamponade",
+"pulsus paradoxus",
+"beck triad"
+],
+"sampleTopics": [
+"Cardiac Tamponade & Pulsus",
+"Cardiac Tamponade & Pulsus",
+"Cardiac Tamponade & Pulsus"
+]
+},
+{
+"concept": "Clearance, PAH & Filtration",
+"count": 5,
+"aliases": [
+"renal clearance",
+"pah clearance",
+"filtration fraction"
+],
+"sampleTopics": [
+"Clearance, PAH & Filtration",
+"Clearance, PAH & Filtration",
+"Clearance, PAH & Filtration"
+]
+},
+{
+"concept": "Bartter, Gitelman & Liddle",
+"count": 5,
+"aliases": [
+"bartter syndrome",
+"gitelman syndrome",
+"liddle syndrome"
+],
+"sampleTopics": [
+"Bartter, Gitelman & Liddle",
+"Bartter, Gitelman & Liddle",
+"Bartter, Gitelman & Liddle"
+]
+},
+{
+"concept": "Renal Tubular Acidosis Types",
+"count": 5,
+"aliases": [
+"renal tubular acidosis",
+"rta",
+"hyperchloremic acidosis"
+],
+"sampleTopics": [
+"Renal Tubular Acidosis Types",
+"Renal Tubular Acidosis Types",
+"Renal Tubular Acidosis Types"
+]
+},
+{
+"concept": "Loop & Thiazide Diuretic Sites",
+"count": 5,
+"aliases": [
+"loop diuretics",
+"thiazides",
+"nephron transport"
+],
+"sampleTopics": [
+"Loop & Thiazide Diuretic Sites",
+"Loop & Thiazide Diuretic Sites",
+"Loop & Thiazide Diuretic Sites"
+]
+},
+{
+"concept": "Hyponatremia & Osmotic Myelin",
+"count": 5,
+"aliases": [
+"hyponatremia",
+"osmotic demyelination",
+"cerebral edema"
+],
+"sampleTopics": [
+"Hyponatremia & Osmotic Myelin",
+"Hyponatremia & Osmotic Myelin",
+"Hyponatremia & Osmotic Myelin"
+]
+},
+{
+"concept": "Hyperkalemia & Cardiac Membrane",
+"count": 5,
+"aliases": [
+"hyperkalemia",
+"resting potential",
+"ecg potassium"
+],
+"sampleTopics": [
+"Hyperkalemia & Cardiac Membrane",
+"Hyperkalemia & Cardiac Membrane",
+"Hyperkalemia & Cardiac Membrane"
+]
+},
+{
+"concept": "Nephrotic vs Nephritic Starling",
+"count": 5,
+"aliases": [
+"nephrotic syndrome",
+"nephritic syndrome",
+"glomerular barrier"
+],
+"sampleTopics": [
+"Nephrotic vs Nephritic Starling",
+"Nephrotic vs Nephritic Starling",
+"Nephrotic vs Nephritic Starling"
+]
+},
+{
+"concept": "Prerenal vs Intrinsic ATN Indices",
+"count": 5,
+"aliases": [
+"prerenal aki",
+"atn",
+"fena"
+],
+"sampleTopics": [
+"Prerenal vs Intrinsic ATN Indices",
+"Prerenal vs Intrinsic ATN Indices",
+"Prerenal vs Intrinsic ATN Indices"
+]
+},
+{
+"concept": "Free Water Clearance Dynamics",
+"count": 5,
+"aliases": [
+"free water clearance",
+"osmolar clearance",
+"urine concentration"
+],
+"sampleTopics": [
+"Free Water Clearance Dynamics",
+"Free Water Clearance Dynamics",
+"Free Water Clearance Dynamics"
+]
+},
+{
+"concept": "Renal Calcium & Phosphate Loop",
+"count": 5,
+"aliases": [
+"calcium reabsorption",
+"phosphate excretion",
+"pth kidney"
+],
+"sampleTopics": [
+"Renal Calcium & Phosphate Loop",
+"Renal Calcium & Phosphate Loop",
+"Renal Calcium & Phosphate Loop"
+]
+},
+{
+"concept": "Portal Hypertension & HVPG",
+"count": 5,
+"aliases": [
+"portal hypertension",
+"hvpg",
+"ascites"
+],
+"sampleTopics": [
+"Portal Hypertension & HVPG",
+"Portal Hypertension & HVPG",
+"Portal Hypertension & HVPG"
+]
+},
+{
+"concept": "Hepatic Ammonia & Encephalopathy",
+"count": 5,
+"aliases": [
+"hepatic encephalopathy",
+"ammonia",
+"urea cycle"
+],
+"sampleTopics": [
+"Hepatic Ammonia & Encephalopathy",
+"Hepatic Ammonia & Encephalopathy",
+"Hepatic Ammonia & Encephalopathy"
+]
+},
+{
+"concept": "Cholesterol & Pigment Gallstones",
+"count": 5,
+"aliases": [
+"gallstones",
+"bile salts",
+"enterohepatic"
+],
+"sampleTopics": [
+"Cholesterol & Pigment Gallstones",
+"Cholesterol & Pigment Gallstones",
+"Cholesterol & Pigment Gallstones"
+]
+},
+{
+"concept": "Zollinger-Ellison & Acid Control",
+"count": 5,
+"aliases": [
+"zollinger ellison",
+"gastric acid",
+"gastrinoma"
+],
+"sampleTopics": [
+"Zollinger-Ellison & Acid Control",
+"Zollinger-Ellison & Acid Control",
+"Zollinger-Ellison & Acid Control"
+]
+},
+{
+"concept": "Malabsorption & Steatorrhea Tests",
+"count": 5,
+"aliases": [
+"malabsorption",
+"d-xylose test",
+"steatorrhea"
+],
+"sampleTopics": [
+"Malabsorption & Steatorrhea Tests",
+"Malabsorption & Steatorrhea Tests",
+"Malabsorption & Steatorrhea Tests"
+]
+},
+{
+"concept": "SIADH & Euvolemic Hyponatremia",
+"count": 5,
+"aliases": [
+"siadh",
+"vasopressin",
+"euvolemic hyponatremia"
+],
+"sampleTopics": [
+"SIADH & Euvolemic Hyponatremia",
+"SIADH & Euvolemic Hyponatremia",
+"SIADH & Euvolemic Hyponatremia"
+]
+},
+{
+"concept": "Cushing Syndrome & Dexamethasone",
+"count": 5,
+"aliases": [
+"cushing syndrome",
+"dexamethasone test",
+"hypercortisolism"
+],
+"sampleTopics": [
+"Cushing Syndrome & Dexamethasone",
+"Cushing Syndrome & Dexamethasone",
+"Cushing Syndrome & Dexamethasone"
+]
+},
+{
+"concept": "Congenital Adrenal Hyperplasia",
+"count": 5,
+"aliases": [
+"cah",
+"21-hydroxylase",
+"adrenal steroidogenesis"
+],
+"sampleTopics": [
+"Congenital Adrenal Hyperplasia",
+"Congenital Adrenal Hyperplasia",
+"Congenital Adrenal Hyperplasia"
+]
+},
+{
+"concept": "Bone Remodeling & RANKL Axis",
+"count": 5,
+"aliases": [
+"bone remodeling",
+"rankl",
+"osteoclasts"
+],
+"sampleTopics": [
+"Bone Remodeling & RANKL Axis",
+"Bone Remodeling & RANKL Axis",
+"Bone Remodeling & RANKL Axis"
+]
+},
+{
+"concept": "Pheochromocytoma & Catechols",
+"count": 5,
+"aliases": [
+"pheochromocytoma",
+"catecholamines",
+"adrenal medulla"
+],
+"sampleTopics": [
+"Pheochromocytoma & Catechols",
+"Pheochromocytoma & Catechols",
+"Pheochromocytoma & Catechols"
+]
+},
+{
+"concept": "Stroke Vascular Territories",
+"count": 5,
+"aliases": [
+"stroke territories",
+"mca stroke",
+"aca stroke"
+],
+"sampleTopics": [
+"Stroke Vascular Territories",
+"Stroke Vascular Territories",
+"Stroke Vascular Territories"
+]
+},
+{
+"concept": "Brainstem Alternating Syndromes",
+"count": 5,
+"aliases": [
+"wallenberg syndrome",
+"weber syndrome",
+"brainstem stroke"
+],
+"sampleTopics": [
+"Brainstem Alternating Syndromes",
+"Brainstem Alternating Syndromes",
+"Brainstem Alternating Syndromes"
+]
+},
+{
+"concept": "Parkinson Direct-Indirect Loops",
+"count": 5,
+"aliases": [
+"parkinson disease",
+"basal ganglia loop",
+"substantia nigra"
+],
+"sampleTopics": [
+"Parkinson Direct-Indirect Loops",
+"Parkinson Direct-Indirect Loops",
+"Parkinson Direct-Indirect Loops"
+]
+},
+{
+"concept": "Huntington & Hemiballismus Loops",
+"count": 5,
+"aliases": [
+"huntington chorea",
+"hemiballismus",
+"hyperkinetic"
+],
+"sampleTopics": [
+"Huntington & Hemiballismus Loops",
+"Huntington & Hemiballismus Loops",
+"Huntington & Hemiballismus Loops"
+]
+},
+{
+"concept": "Myasthenia Gravis & Lambert-Eaton",
+"count": 5,
+"aliases": [
+"myasthenia gravis",
+"lambert eaton",
+"neuromuscular junction"
+],
+"sampleTopics": [
+"Myasthenia Gravis & Lambert-Eaton",
+"Myasthenia Gravis & Lambert-Eaton",
+"Myasthenia Gravis & Lambert-Eaton"
+]
+},
+{
+"concept": "Neuromuscular Channelopathies",
+"count": 5,
+"aliases": [
+"channelopathies",
+"myotonia",
+"periodic paralysis"
+],
+"sampleTopics": [
+"Neuromuscular Channelopathies",
+"Neuromuscular Channelopathies",
+"Neuromuscular Channelopathies"
+]
+},
+{
+"concept": "UMN vs LMN & Denervation EMG",
+"count": 5,
+"aliases": [
+"umn vs lmn",
+"fasciculations",
+"denervation"
+],
+"sampleTopics": [
+"UMN vs LMN & Denervation EMG",
+"UMN vs LMN & Denervation EMG",
+"UMN vs LMN & Denervation EMG"
+]
+},
+{
+"concept": "Demyelinating vs Axonal Conduction",
+"count": 5,
+"aliases": [
+"nerve conduction",
+"saltatory conduction",
+"demyelination"
+],
+"sampleTopics": [
+"Demyelinating vs Axonal Conduction",
+"Demyelinating vs Axonal Conduction",
+"Demyelinating vs Axonal Conduction"
+]
+},
+{
+"concept": "Autonomic Neuropathy & Dysreflexia",
+"count": 5,
+"aliases": [
+"autonomic dysreflexia",
+"orthostatic hypotension",
+"baroreflex"
+],
+"sampleTopics": [
+"Autonomic Neuropathy & Dysreflexia",
+"Autonomic Neuropathy & Dysreflexia",
+"Autonomic Neuropathy & Dysreflexia"
+]
+},
+{
+"concept": "Herniation Syndromes & Brain Death",
+"count": 5,
+"aliases": [
+"brain herniation",
+"uncal herniation",
+"brain death"
+],
+"sampleTopics": [
+"Herniation Syndromes & Brain Death",
+"Herniation Syndromes & Brain Death",
+"Herniation Syndromes & Brain Death"
+]
+}
+],
+"existing": [
+"PHY-accommodation-reflex | Accommodation reflex",
+"PHY-acid-base-disorders | Acid-base disorders",
+"PHY-catecholamines | Adrenal medulla catecholamines",
+"PHY-aerospace | Aerospace physiology",
+"PHY-ageing | Ageing physiology",
+"PHY-mucociliary-airway | Airway conditioning and clearance",
+"PHY-alveolar-gas-equation | Alveolar gas equation",
+"PHY-alveolar-ventilation | Alveolar ventilation and dead space",
+"PHY-appetite-hormones | Appetite hormones (ghrelin, leptin)",
+"PHY-arterial-compliance | Arterial compliance and pulse",
+"PHY-auditory-pathway | Auditory pathway and middle ear",
+"PHY-autonomic-nervous-system | Autonomic nervous system",
+"PHY-basal-ganglia | Basal ganglia pathways",
+"PHY-bile-fat-digestion | Bile salts and fat digestion",
+"PHY-blood-groups-transfusion | Blood groups and alloimmunisation",
+"PHY-blood-pressure-resistance | Blood pressure, flow and resistance",
+"PHY-blood-brain-barrier-csf | Blood-brain barrier and CSF",
+"PHY-body-fluid-compartments | Body fluid compartments",
+"PHY-bone-cartilage-physiology | Bone and cartilage physiology",
+"PHY-calcium-phosphate | Calcium and phosphate homeostasis",
+"PHY-co2-transport | Carbon dioxide transport",
+"PHY-cardiac-action-potential | Cardiac action potential",
+"PHY-cardiac-conduction | Cardiac conduction and pacemaker",
+"PHY-cardiac-cycle | Cardiac cycle and JVP",
+"PHY-cardiac-output | Cardiac output and venous return",
+"PHY-cardiovascular-reflexes | Cardiovascular reflexes",
+"PHY-cell-junctions | Cell junctions",
+"PHY-cerebellum-motor-learning | Cerebellum and motor adaptation",
+"PHY-synapse | Chemical synapse transmission",
+"PHY-circadian-melatonin | Circadian rhythm and melatonin",
+"PHY-coagulation-cascade | Coagulation and anticoagulation",
+"PHY-cochlea | Cochlea: transduction and tonotopy",
+"PHY-respiratory-control | Control of breathing",
+"PHY-cortical-areas | Cortical areas and syndromes",
+"PHY-cortisol-androgens | Cortisol and adrenal androgens",
+"PHY-countercurrent | Countercurrent multiplier",
+"PHY-diving-hyperbaric | Diving and hyperbaric physiology",
+"PHY-double-bohr-effect | Double Bohr effect (placenta)",
+"PHY-eeg-evoked-potentials | EEG and event-related potentials",
+"PHY-electromyography | Electromyography and muscle disease",
+"PHY-energy-metabolism | Energy expenditure and metabolism",
+"PHY-enteric-reflexes | Enteric nervous system reflexes",
+"PHY-erection-ejaculation | Erection and ejaculation",
+"PHY-erythrocyte-physiology | Erythrocyte physiology and indices",
+"PHY-exercise-physiology | Exercise physiology",
+"PHY-feedback-control | Feedback and feedforward control",
+"PHY-fetal-circulation | Fetal circulation shunts",
+"PHY-fibrinolysis | Fibrinolysis and plasmin",
+"PHY-frank-starling | Frank-Starling law and contractility",
+"PHY-gas-diffusion | Gas diffusion and DLCO",
+"PHY-gastric-acid | Gastric acid secretion",
+"PHY-gastric-motility | Gastric motility and emptying",
+"PHY-glomerular-filtration | Glomerular filtration (GFR)",
+"PHY-glucagon | Glucagon and counter-regulation",
+"PHY-glycoprotein-hormones | Glycoprotein hormones and inhibin",
+"PHY-growth-hormone | Growth hormone",
+"PHY-haematopoiesis | Haematopoiesis and blood cells",
+"PHY-heart-sounds | Heart sounds: S2 and S4",
+"PHY-high-altitude | High altitude physiology",
+"PHY-hippocampus-ltp | Hippocampus, LTP and memory",
+"PHY-hypocalcaemia | Hypocalcaemia and tetany",
+"PHY-hypothalamus-pituitary | Hypothalamic nuclei and pituitary",
+"PHY-hypoxia-cyanosis | Hypoxia and cyanosis",
+"PHY-insulin-secretion | Insulin secretion",
+"PHY-insulin-signalling | Insulin signalling and glucose uptake",
+"PHY-intestinal-absorption | Intestinal absorption",
+"PHY-signalling | Intracellular signalling pathways",
+"PHY-lactation-physiology | Lactation and milk secretion",
+"PHY-laplace-law | Laplace law (wall stress)",
+"PHY-liver-blood-flow | Liver acinus and hepatic flow",
+"PHY-local-flow-control | Local blood flow control",
+"PHY-lung-volumes-compliance | Lung volumes and compliance",
+"PHY-male-hpg-axis | Male reproductive hormones",
+"PHY-membrane-trafficking | Membrane fluidity and trafficking",
+"PHY-membrane-transport | Membrane transport",
+"PHY-menstrual-cycle | Menstrual cycle",
+"PHY-micturition | Micturition and urinary outflow",
+"PHY-motor-units | Motor units and fibre types",
+"PHY-spindle-gto | Muscle spindle and Golgi tendon organ",
+"PHY-nerve-action-potential | Nerve action potential",
+"PHY-nerve-conduction | Nerve conduction and fibre types",
+"PHY-neuromuscular-junction | Neuromuscular junction",
+"PHY-oogenesis-fertilisation | Oogenesis and fertilisation",
+"PHY-ovarian-steroids | Ovarian steroid synthesis",
+"PHY-oxygen-content | Oxygen content and Hb derivatives",
+"PHY-oxygen-hb-dissociation | Oxygen–haemoglobin dissociation curve",
+"PHY-pain | Pain modulation",
+"PHY-pancreatic-duodenal | Pancreatic and duodenal secretion",
+"PHY-placental-transport | Placental transport physiology",
+"PHY-platelets-haemostasis | Platelet function and haemostasis",
+"PHY-potassium-homeostasis | Potassium homeostasis",
+"PHY-pregnancy-parturition | Pregnancy and parturition physiology",
+"PHY-proximal-tubule | Proximal tubule transport",
+"PHY-pulmonary-circulation | Pulmonary circulation",
+"PHY-pulmonary-surfactant | Pulmonary surfactant",
+"PHY-regional-circulation | Regional circulation",
+"PHY-renal-acid-base | Renal acid-base handling",
+"PHY-renal-autoregulation | Renal autoregulation and TGF",
+"PHY-renal-clearance | Renal clearance",
+"PHY-renal-scintigraphy | Renal scintigraphy (MAG3/DTPA)",
+"PHY-raas | Renin–angiotensin–aldosterone system",
+"PHY-membrane-potential | Resting membrane potential",
+"PHY-retinal-phototransduction | Retinal phototransduction",
+"PHY-shock-tamponade | Shock and cardiac tamponade",
+"PHY-skeletal-muscle-contraction | Skeletal muscle contraction",
+"PHY-skin-barrier-pigment | Skin barrier and melanogenesis",
+"PHY-sleep | Sleep physiology",
+"PHY-small-bowel-motility | Small bowel motility (MMC)",
+"PHY-smooth-muscle | Smooth muscle contraction",
+"PHY-somatosensory | Somatosensory pathways",
+"PHY-spermatogenesis | Spermatogenesis and sperm function",
+"PHY-spinal-reflexes | Spinal reflexes",
+"PHY-spirometry | Spirometry and airway mechanics",
+"PHY-starling-forces | Starling forces",
+"PHY-swallowing-saliva | Swallowing, saliva and achalasia",
+"PHY-taste-smell | Taste and smell",
+"PHY-thermoregulation | Thermoregulation",
+"PHY-thick-ascending-limb | Thick ascending limb (NKCC2)",
+"PHY-thyroid-hormones | Thyroid hormones",
+"PHY-tonicity-osmolality | Tonicity and osmolality",
+"PHY-vq-mismatch-shunt | V/Q mismatch and shunt",
+"PHY-vasopressin | Vasopressin (ADH)",
+"PHY-vestibular | Vestibular system"
+]
+}
