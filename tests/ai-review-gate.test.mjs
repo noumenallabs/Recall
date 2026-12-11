@@ -378,6 +378,8 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
   await assert.rejects(db.query("insert into gate.ai_models(model, family) values ('Claude-Bad', 'bad')"), {code: '23514'});
   await assert.rejects(db.query("insert into gate.ai_models(model, family) values ('claude-bad-1', 'Opus')"), {code: '23514'});
+  await assert.rejects(db.query("insert into gate.ai_models(model, family) values ('openai-x', 'external')"), {code: '23514'});
+  assert.equal((await db.query("select family from gate.ai_models where model = 'external-1'")).rows[0].family, 'external');
  });
 
  await t.test('two models of one family count once; opus and sonnet make an AI basis', async () => {
