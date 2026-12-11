@@ -13,7 +13,8 @@ export async function POST(req: NextRequest) {
   const sameSite = site ? site === 'same-origin' || site === 'none'
     : !origin || (origin !== 'null' && new URL(origin).host === host);
   if (!sameSite) return new NextResponse(null, {status: 403});
-  let ok = false;
-  try { ok = await startGuest(); } catch { /* falls through to the retry message */ }
-  return new NextResponse(null, {status: 303, headers: {Location: ok ? '/' : '/?guest=failed'}});
+  let result: Awaited<ReturnType<typeof startGuest>> = false;
+  try { result = await startGuest(); } catch { /* falls through to the retry message */ }
+  const location = result === 'guest' ? '/diagnostic?from=start' : result === 'member' ? '/' : '/?guest=failed';
+  return new NextResponse(null, {status: 303, headers: {Location: location}});
 }

@@ -4,6 +4,7 @@ import {
   addEntryAction,
   answerAction,
   deleteMyDataAction,
+  diagnosticSummaryAction,
   huntAction,
   logGtAction,
   nextCardAction,
@@ -23,6 +24,7 @@ const serverActions = {
   huntAction,
   setPrefsAction,
   deleteMyDataAction,
+  diagnosticSummaryAction,
   tagMissAction,
 };
 
@@ -72,8 +74,14 @@ export const PREVIEW_INDEX: ConceptEntry[] = [
   {id: 'FIX-d', t: 'Fixture concept D', s: 'Pharmacology', a: []},
 ];
 
+/** Option choices are one index for a single-answer item and a toggleable set for native multiple-answer items. */
+export const chooseOption = (picked: number[], i: number, multiple: boolean): number[] =>
+  !multiple ? [i] : picked.includes(i) ? picked.filter((j) => j !== i) : [...picked, i];
+
 const PREVIEW_HUNT: HuntItem[] = [1, 2, 3, 4, 5].map((n) => ({
   itemId: `00000000-0000-4000-8000-00000000000${n}`,
+  versionId: `11111111-0000-4000-8000-00000000000${n}`,
+  selectionKind: 'single', reviewedAt: null,
   conceptId: `FIX-${n}`,
   title: `Fixture concept ${n}`,
   stem: `Fixture question ${n}: which option is the placeholder answer?`,
@@ -96,12 +104,13 @@ export const previewActions: StudentActions = {
   },
   answerAction: async (input) => {
     await wait();
-    const correct = input.chosen === PREVIEW_ANSWER_INDEX;
+    const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === PREVIEW_ANSWER_INDEX;
     return {
       ok: true,
       data: {
         correct,
-        answerIndex: PREVIEW_ANSWER_INDEX,
+        versionId: input.versionId, answerIndex: PREVIEW_ANSWER_INDEX, answerIndices: [PREVIEW_ANSWER_INDEX],
+        dueOn: null, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
@@ -110,6 +119,7 @@ export const previewActions: StudentActions = {
       },
     };
   },
+  diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();
     return {ok: true, data: {card: null}};

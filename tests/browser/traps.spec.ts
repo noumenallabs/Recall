@@ -1,5 +1,8 @@
 import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {readFileSync} from 'node:fs';
+
+const catalog: {href:string} = JSON.parse(readFileSync(new URL('../../lib/concept-catalog-current.json',import.meta.url),'utf8'));
 
 // Runs against native PostgreSQL seeded by native-staging.mjs (RECALL_TEST_TRAPS=1):
 // a fictional card + 3 questions under MED-wenckebach, released through the gate.
@@ -23,6 +26,15 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await signIn(page,'student@fixture.invalid');
  await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
+ const labels=await page.request.get(catalog.href);
+ expect(labels.status()).toBe(200);
+ expect(labels.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+ const released=await page.request.post('/api/released-concept-labels',{data:{q:'mobitz i'}});
+ expect(released.status()).toBe(200);
+ expect(released.headers()['cache-control']).toContain('private, no-store');
+ expect(await released.json()).toEqual({concepts:[{id:'MED-wenckebach',t:'Wenckebach (Mobitz I)',s:'Medicine',a:[]}]});
+ const hidden=await page.request.post('/api/released-concept-labels',{data:{q:'fixture unreviewed'}});
+ expect(await hidden.json()).toEqual({concepts:[]});
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
@@ -80,14 +92,19 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
 test('reviewer is routed to the desk, not the student app',async({page})=>{
  await signIn(page,'reviewer@fixture.invalid');
  await expect(page.getByRole('heading',{name:'Review desk'})).toBeVisible();
+ expect((await page.request.post('/api/released-concept-labels',{data:{q:'mobitz i'}})).status()).toBe(403);
  const res=await page.goto('/traps');
- expect(new URL(page.url()).pathname).toBe('/');
+ expect(new URL(page.url()).pathname).toBe('/review');
+ await expect(page.getByRole('heading',{name:'Review desk'})).toBeVisible();
  expect(res?.status()).toBeLessThan(500);
 });
 
 test('signed-out visitors get no student data',async({page,request})=>{
  const exp=await request.get('/settings/export');
  expect(exp.status()).toBe(404);
+ const names=await request.post('/api/released-concept-labels',{data:{q:'mobitz i'}});
+ expect(names.status()).toBe(401);
+ expect(names.headers()['cache-control']).toContain('private, no-store');
  await page.goto('/study');
  await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
 });

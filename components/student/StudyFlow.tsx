@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
-import {newRequestKey, previewActions, realActions} from './actions';
+import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -16,20 +16,23 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [card, setCard] = useState<StudyCard | null>(initial);
   const [position, setPosition] = useState(1);
   const [phase, setPhase] = useState<Phase>(initial ? 'read' : 'done');
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [graded, setGraded] = useState<Graded | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [skippable, setSkippable] = useState(false);
+  const stem = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {if (phase === 'test') stem.current?.focus();}, [phase, position]);
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   // One request key per card answer, reused if Check is sent again.
   const answerKey = useRef<string | null>(null);
 
-  const ready = selected !== null && (!card?.askConfidence || confidence !== null);
+  const ready = !skippable && selected.length > 0 && (!card?.askConfidence || confidence !== null);
 
   async function check() {
-    if (!card || selected === null || !ready || sending.current) return;
+    if (!card || !ready || sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
@@ -37,7 +40,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     const r = await act.answerAction({
       requestKey: answerKey.current,
       itemId: card.itemId,
-      chosen: selected,
+      versionId: card.versionId,
+      selectedIndices: selected,
       confidence: card.askConfidence ? confidence : null,
       mode: card.mode,
     });
@@ -45,6 +49,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
+      setSkippable('skippable' in r && Boolean(r.skippable));
       return;
     }
     setGraded(r.data);
@@ -63,7 +68,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       return;
     }
     answerKey.current = null;
-    setSelected(null);
+    setSelected([]);
+    setSkippable(false);
     setConfidence(null);
     setGraded(null);
     if (!r.data.card) {
@@ -93,9 +99,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         else void check();
         return;
       }
-      if (/^[1-4]$/.test(event.key) && !graded && !['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) {
+      if (/^[1-9]$/.test(event.key) && !graded && target?.closest('.student-question')) {
         const index = Number(event.key) - 1;
-        if (index < optionCount) setSelected(index);
+        if (index < optionCount && !answerKey.current) setSelected((p) => chooseOption(p, index, card?.selectionKind === 'multiple'));
       }
     }
     window.addEventListener('keydown', onKey);
@@ -126,9 +132,9 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
           I’ve read it. Test me
         </Button>
-      ) : graded ? (
+      ) : graded || skippable ? (
         <Button size="lg" className="student-cta" loading={busy} onClick={() => void next()}>
-          Next card
+          {skippable ? 'Refresh card' : 'Next card'}
         </Button>
       ) : (
         <Button size="lg" className="student-cta" disabled={!ready} loading={busy} onClick={() => void check()}>
@@ -166,12 +172,19 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             stem={card.stem}
             options={card.options}
             selected={selected}
+            multiple={card.selectionKind === 'multiple'}
+            stemRef={stem}
+            stemLabel={'Card ' + position}
+            reviewBasis={card.reviewBasis}
+            reviewedAt={card.reviewedAt}
+            itemId={preview ? undefined : card.itemId}
+            versionId={preview ? undefined : card.versionId}
             onSelect={(index) => {
-              if (!graded) setSelected(index);
+              if (!graded && !answerKey.current) setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
             }}
             askConfidence={card.askConfidence}
             confidence={confidence}
-            onConfidence={setConfidence}
+            onConfidence={(value) => {if (!answerKey.current) setConfidence(value);}}
             reveal={graded}
           />
         )}

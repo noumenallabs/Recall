@@ -1,6 +1,7 @@
 import {LinkButton} from '../ui';
-import type {DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
+import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
 import {formatDay, plural} from './format';
+import {PairedRecall} from './PairedRecall';
 
 /**
  * The mark sheet: an examiner's summary of everything answered so far.
@@ -22,7 +23,10 @@ const REASONS: {key: MissReason; label: string}[] = [
   {key: 'trap', label: 'Fell for a trap'},
 ];
 
-function Scores({baseline, recheck, opensOn}: {baseline: DiagnosticResult | null; recheck: DiagnosticResult | null; opensOn: string | null}) {
+function Scores({baseline, recheck, comparison, opensOn, today}: {
+  baseline: DiagnosticResult | null; recheck: DiagnosticResult | null; comparison: DiagnosticComparison | null;
+  opensOn: string | null; today: string;
+}) {
   if (!baseline || !baseline.finishedAt) {
     return (
       <section className="home-paper home-ruled msheet-scores" aria-labelledby="baseline-h">
@@ -30,7 +34,7 @@ function Scores({baseline, recheck, opensOn}: {baseline: DiagnosticResult | null
         <p className="home-muted">
           {baseline
             ? `${baseline.answered} of ${baseline.total} answered.`
-            : '20 questions across the subjects. It shows where you stand and seeds your daily practice.'}
+            : 'Up to 20 questions across available subjects to start your practice plan.'}
         </p>
         <LinkButton href="/diagnostic" size="lg" className="msheet-cta">
           {baseline ? 'Finish the baseline check' : 'Take the baseline check'}
@@ -38,17 +42,15 @@ function Scores({baseline, recheck, opensOn}: {baseline: DiagnosticResult | null
       </section>
     );
   }
-  const today = new Date().toISOString().slice(0, 10);
   const open = opensOn !== null && !recheck?.finishedAt && opensOn <= today;
   const done = recheck?.finishedAt ? recheck : null;
-  const diff = done ? done.correct - baseline.correct : null;
   return (
     <section className="home-paper home-ruled msheet-scores" aria-labelledby="baseline-h">
       <h2 id="baseline-h" className="home-h3">Baseline and day-30 recheck</h2>
       <div className="msheet-pair">
         <div className="msheet-score">
           <span className="msheet-score__label">Baseline</span>
-          <span className="msheet-score__value">{baseline.correct}<small>/{baseline.total}</small></span>
+          <span className="msheet-score__value">{baseline.correct}<small>/{baseline.answered}</small></span>
           <span className="home-muted">{formatDay(baseline.finishedAt.slice(0, 10))}</span>
         </div>
         <span className="msheet-arrow" aria-hidden="true">→</span>
@@ -56,7 +58,7 @@ function Scores({baseline, recheck, opensOn}: {baseline: DiagnosticResult | null
           <span className="msheet-score__label">Recheck</span>
           {done ? (
             <>
-              <span className="msheet-score__value">{done.correct}<small>/{done.total}</small></span>
+              <span className="msheet-score__value">{done.answered > 0 ? <>{done.correct}<small>/{done.answered}</small></> : '–'}</span>
               <span className="home-muted">{formatDay(done.finishedAt!.slice(0, 10))}</span>
             </>
           ) : (
@@ -66,15 +68,10 @@ function Scores({baseline, recheck, opensOn}: {baseline: DiagnosticResult | null
             </>
           )}
         </div>
-        {diff !== null ? (
-          <span className="home-hand msheet-diff" data-tone={diff >= 0 ? 'blue' : undefined}>
-            {diff > 0 ? `+${diff} kept and gained` : diff === 0 ? 'Held steady' : `${diff}: some slipped`}
-          </span>
-        ) : null}
       </div>
-      <p className="home-muted">
-        The recheck asks your baseline questions again 30 days later, so it measures what you kept, not what you just saw.
-      </p>
+      {done
+        ? <PairedRecall comparison={comparison} />
+        : <p className="home-muted">After 30 days, recheck the exact baseline versions that are still available.</p>}
       {open ? <LinkButton href="/recheck" size="lg" className="msheet-cta">Take the recheck</LinkButton> : null}
     </section>
   );
@@ -93,7 +90,7 @@ function SubjectTable({rows, home}: {rows: SubjectScore[]; home: Home}) {
             <th scope="col">Subject</th>
             <th scope="col" className="msheet-num">Right</th>
             <th scope="col">Accuracy</th>
-            <th scope="col" className="msheet-num">Due to slip</th>
+            <th scope="col" className="msheet-num">Due for review</th>
             <th scope="col" className="msheet-num">Sure but wrong</th>
           </tr>
         </thead>
@@ -170,21 +167,21 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
       </header>
 
       <div className="msheet-grid">
-        <Scores baseline={progress.baseline} recheck={progress.recheck} opensOn={progress.recheckOpensOn} />
+        <Scores baseline={progress.baseline} recheck={progress.recheck} comparison={progress.comparison} opensOn={progress.recheckOpensOn} today={home.today} />
         <section className="home-paper msheet-facts" aria-label="Memory">
           <div className="msheet-fact">
             <span className="msheet-fact__n" data-tone="blue">{pct(progress.retention.correct, progress.retention.answered)}</span>
             <span className="msheet-fact__text">
-              <strong>Kept after a week.</strong>{' '}
+              <strong>Same-version answers after a week.</strong>{' '}
               {progress.retention.answered > 0
                 ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
-                : 'Needs a week of practice: questions come back after a gap and this shows how many you kept.'}
+                : 'Answer the same question version again after a week to see how you did.'}
             </span>
           </div>
           <div className="msheet-fact">
             <span className="msheet-fact__n">{home.dueNow}</span>
             <span className="msheet-fact__text">
-              <strong>Due to slip today.</strong> Answered before and about to be forgotten.{' '}
+              <strong>Due for review today.</strong> Scheduled by your previous answers.{' '}
               {home.dueNow > 0 ? <a href="/practice">Revise them</a> : null}
             </span>
           </div>

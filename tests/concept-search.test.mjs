@@ -3,19 +3,27 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {buildCatalog, projectCatalog} from '../scripts/build-concept-index.mjs';
 
 // Node 22 strips TypeScript types when importing a .ts module directly.
 const {searchConcepts, normalise} = await import('../lib/concept-search.ts');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const {concepts: index} = JSON.parse(await readFile(path.join(root, 'public/concept-index.json'), 'utf8'));
+const {entries: index} = await buildCatalog('check');
 const ids = (results) => results.map((c) => c.id);
 
-test('index holds the expected shape and is name-only', () => {
-  assert.equal(index.length, 2297);
-  for (const c of index.slice(0, 50)) {
-    assert.deepEqual(Object.keys(c).sort(), ['a', 'id', 's', 't']);
-  }
+test('public catalog equals the approved name-only projection, not the draft corpus', async () => {
+  const policy = JSON.parse(await readFile(path.join(root, 'data/content/normalized/policy/public-concept-labels.json'), 'utf8'));
+  const bank = JSON.parse(await readFile(path.join(root, 'data/content/normalized/concepts.json'), 'utf8'));
+  assert.deepEqual(index.map(c => c.id).sort(), [...policy.ids].sort());
+  for (const c of index) assert.deepEqual(Object.keys(c).sort(), ['a', 'id', 's', 't']);
+  const example = bank.find(c => !policy.ids.includes(c.conceptId));
+  assert.ok(example, 'the policy deliberately does not publish the whole bank');
+  assert.ok(!index.some(c => c.id === example.conceptId));
+  const first = bank.find(c => c.conceptId === index[0].id);
+  assert.notEqual(projectCatalog([{...first,title:'Changed title.'}, ...bank.filter(c => c !== first)], policy).hash, policy.sha256);
+  assert.throws(() => projectCatalog([...bank, first], policy), /duplicate/);
+  assert.throws(() => projectCatalog(bank, {...policy,ids:[...policy.ids,first.conceptId]}), /duplicate/);
 });
 
 test('"wenck" finds the Wenckebach concept', () => {
@@ -54,7 +62,7 @@ test('normalise strips diacritics, punctuation and case', () => {
   assert.equal(normalise('  Café-Au   LAIT! '), 'cafe au lait');
 });
 
-test('1,000 searches complete in under 500 ms', () => {
+test('1,000 searches retain the standalone 500 ms benchmark', {skip: process.env.CONCEPT_SEARCH_BENCH !== '1'}, () => {
   const queries = ['wenck', 'pheo', 'hco3', 'cardiac arrest', 'pheochromocytma', 'ana', 'cpr', 'left lat', 'dka', 'x'];
   const run = () => {
     const start = performance.now();

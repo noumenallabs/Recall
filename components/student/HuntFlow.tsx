@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {newRequestKey, previewActions, realActions} from './actions';
+import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -29,7 +29,7 @@ export function HuntFlow({
   const [phase, setPhase] = useState<Phase>('pick');
   const [items, setItems] = useState<HuntItem[]>([]);
   const [index, setIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -42,6 +42,9 @@ export function HuntFlow({
   const answerKey = useRef<string | null>(null);
   const addKeys = useRef<{gt: string; entries: Record<string, string>} | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [skippable, setSkippable] = useState(false);
+  const stem = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (phase === 'asking') stem.current?.focus(); }, [index, phase]);
 
   useEffect(() => {
     if (phase !== 'asking') return;
@@ -57,10 +60,10 @@ export function HuntFlow({
         else void check();
         return;
       }
-      if (/^[1-4]$/.test(event.key) && !reveal && !['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) {
+      if (/^[1-9]$/.test(event.key) && !reveal && (event.target as Element | null)?.closest?.('.student-question')) {
         const i = Number(event.key) - 1;
         const item = items[index];
-        if (item && i < item.options.length) setSelected(i);
+        if (item && i < item.options.length && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
       }
     }
     window.addEventListener('keydown', onKey);
@@ -96,23 +99,25 @@ export function HuntFlow({
 
   function resetQuestion() {
     answerKey.current = null;
-    setSelected(null);
+    setSelected([]);
+    setSkippable(false);
     setConfidence(null);
     setReveal(null);
   }
 
   async function check() {
     const item = items[index];
-    if (!item || selected === null || confidence === null || sending.current) return;
+    if (!item || selected.length === 0 || confidence === null || skippable || sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
     answerKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, chosen: selected, confidence, mode: 'hunt', requestKey: answerKey.current});
+    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence, mode: 'hunt', requestKey: answerKey.current});
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
+      setSkippable('skippable' in r && Boolean(r.skippable));
       return;
     }
     setReveal(r.data);
@@ -123,6 +128,7 @@ export function HuntFlow({
   }
 
   function advance() {
+    setError(null);
     if (index + 1 < items.length) {
       setIndex(index + 1);
       resetQuestion();
@@ -287,18 +293,26 @@ export function HuntFlow({
           stem={item.stem}
           options={item.options}
           selected={selected}
+          multiple={item.selectionKind === 'multiple'}
+          stemRef={stem}
+          stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
+          reviewBasis={item.reviewBasis}
+          reviewedAt={item.reviewedAt}
+          itemId={preview ? undefined : item.itemId}
+          versionId={preview ? undefined : item.versionId}
           onSelect={(i) => {
-            if (!reveal) setSelected(i);
+            if (!reveal && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
           }}
           askConfidence
           confidence={confidence}
-          onConfidence={setConfidence}
+          onConfidence={(value) => {if (!answerKey.current) setConfidence(value);}}
           reveal={reveal}
         />
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
       </div>
       <div className="student-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
+        {skippable && !reveal ? <Button variant="secondary" onClick={advance}>Skip this question</Button> : null}
         {reveal ? (
           <Button size="lg" className="student-cta" onClick={advance}>
             {index + 1 < items.length ? 'Next question' : 'See result'}
@@ -307,7 +321,7 @@ export function HuntFlow({
           <Button
             size="lg"
             className="student-cta"
-            disabled={selected === null || confidence === null}
+            disabled={selected.length === 0 || confidence === null || skippable}
             loading={busy}
             onClick={() => void check()}
           >

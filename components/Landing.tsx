@@ -1,8 +1,8 @@
-import {buttonClassName} from './ui';
+import {buttonClassName} from './ui/Button';
 
 /**
  * Signed-out landing for guest mode, in the marked-script look: the pitch on
- * the left, a small marked answer sheet and forget forecast on the right
+ * the left, a small marked answer sheet and review schedule on the right
  * (decorative sample, hidden from screen readers), then three plain points.
  */
 
@@ -15,7 +15,7 @@ const SAMPLE: {chosen: number; key: number; sure: boolean}[] = [
 ];
 const DAYS = [['Fri', 3], ['Sat', 5], ['Sun', 4], ['Mon', 11], ['Tue', 6]] as const;
 
-export default function Landing({failed}: {failed: boolean}) {
+export default function Landing({failed, allowSignIn = false}: {failed: boolean; allowSignIn?: boolean}) {
   return (
     <main className="land">
       <header className="land-bar">
@@ -25,13 +25,14 @@ export default function Landing({failed}: {failed: boolean}) {
         <div className="land-pitch">
           <h1 className="land-h1">NEET-PG practice that remembers what you miss</h1>
           <p className="land-lede">
-            A short set of reviewed questions every day. Questions you miss come back tomorrow; ones you know come back later.
-            Start with a 20-question baseline, and see what stuck after 30 days.
+            Answer a question, see why, and know when to review it again.
+            Start with up to 20 baseline questions. You can pause after any answer you check.
           </p>
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
-            <button className={buttonClassName('primary', 'lg', 'land-start')}>Start</button>
-            <span className="land-note">No account needed: your progress stays in this browser.</span>
+            <button type="submit" aria-describedby="guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start my baseline</button>
+            <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile on Recall. Return in this browser; clearing its cookies can cut off access.</p>
+            {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}
           </form>
         </div>
         <div className="land-art" aria-hidden="true">
@@ -57,7 +58,7 @@ export default function Landing({failed}: {failed: boolean}) {
             <p className="land-score">3/5</p>
           </div>
           <div className="land-forecast">
-            <p className="land-sheet__title">Due to slip, next days</p>
+            <p className="land-sheet__title">Scheduled for review</p>
             <div className="land-bars">
               {DAYS.map(([d, n]) => (
                 <div key={d} className="forecast__day" data-peak={n === 11 ? 'true' : undefined}>
@@ -67,7 +68,7 @@ export default function Landing({failed}: {failed: boolean}) {
                 </div>
               ))}
             </div>
-            <p className="home-hand land-forecast__note">Monday is the big one.</p>
+            <p className="home-hand land-forecast__note">11 scheduled for Monday.</p>
           </div>
         </div>
       </section>
@@ -75,17 +76,17 @@ export default function Landing({failed}: {failed: boolean}) {
         <div>
           <p className="land-points__mark">1</p>
           <h2 className="home-h3">A daily paper</h2>
-          <p>Twenty questions a day, marked in red pen. Say how sure you were, and why you missed the ones you got wrong.</p>
+          <p>A short practice set, marked in red pen. Revise for NEET-PG and INI-CET without taking a timed mock.</p>
         </div>
         <div>
           <p className="land-points__mark">2</p>
-          <h2 className="home-h3">A forget forecast</h2>
-          <p>Recall tracks when each answer will start to slip and brings it back just before, so revision goes where it matters.</p>
+          <h2 className="home-h3">A review schedule</h2>
+          <p>Missed or guessed answers return sooner. Correct, confident answers are scheduled farther apart.</p>
         </div>
         <div>
           <p className="land-points__mark">3</p>
           <h2 className="home-h3">A day-30 recheck</h2>
-          <p>Your baseline questions come back 30 days later. The difference is what you actually kept.</p>
+          <p>Thirty days later, compare how you did on the same eligible questions. This measures repeat-question recall, not exam readiness.</p>
         </div>
       </section>
     </main>
