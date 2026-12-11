@@ -1,27 +1,29 @@
 import {redirect} from 'next/navigation';
-import {errorCode, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DiagnosticPage() {
+export default async function DiagnosticPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
   await requireStudent();
   let set;
   try {
     set = await startDiagnostic('baseline');
   } catch (e) {
     if (errorCode(e) !== '55000') throw e;
-    // Finished already, or nothing has been released yet.
+    // A repeat Start is a return to Today once the guest has finished the baseline.
+    const completed = Boolean((await progress())?.baseline?.finishedAt);
+    if (completed && (await searchParams).from === 'start') redirect('/');
     return (
       <main className="student-main">
         <div className="student-stack focus-session">
           <FocusHeader label="Baseline check" />
           <h1 className="student-h1">Baseline check</h1>
           <EmptyState
-            title="There’s no baseline check to take."
-            body="Either you’ve finished it already, or no questions have passed review yet."
+            title={completed ? "You’ve finished your baseline." : "No baseline questions are available yet."}
+            body={completed ? "Visit your mark sheet or return to Today for more practice." : "Questions appear here after they finish review and are released."}
             action={<LinkButton href="/progress" variant="secondary">See your progress</LinkButton>}
           />
         </div>
@@ -29,9 +31,11 @@ export default async function DiagnosticPage() {
     );
   }
   if (!set) redirect('/');
+  const answeredBefore = 'answeredBefore' in set && typeof set.answeredBefore === 'number'
+    ? set.answeredBefore : set.total - set.items.length;
   return (
     <main className="student-main">
-      <QuizFlow mode="diagnostic" items={set.items} answeredBefore={set.total - set.items.length} />
+      <QuizFlow mode="diagnostic" items={set.items} answeredBefore={answeredBefore} />
     </main>
   );
 }

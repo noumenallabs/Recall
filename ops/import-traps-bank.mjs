@@ -18,6 +18,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import pg from 'pg';
+import {authoredAnswer} from '../lib/exam-format.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NORMALISED_DIR = path.resolve(here, '../data/content/normalized');
@@ -29,6 +30,8 @@ const PACKET_SIZE = 250;
 // Questions carrying one of these flags stay out of the review gate until the flag is cleared
 // (ChatGPT's own holds, and repeats of a question already in the bank).
 const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate']);
+const REVIEW_ONLY_FLAGS = ['key_doubtful', 'multi_key', 'image_ref', 'chatgpt_clinical_gate'];
+const FLAG_RE = /^[a-z][a-z0-9_]{0,63}$/;
 const UPSERT_CHUNK = 1000;
 
 const ITEM_ID_RE = /^[A-Za-z0-9][A-Za-z0-9-]{1,79}$/;
@@ -122,7 +125,7 @@ function questionEntry(q) {
       title,
       stem: q.stem,
       options: q.options.map((o) => ({text: o.text, rationale: o.rationale})),
-      answerIndex: q.answerIndex,
+      ...authoredAnswer(q).fields,
       anchors,
       flags: q.flags ?? [],
       flagNote: q.flagNote ?? '',
@@ -137,7 +140,7 @@ function validQuestion(q) {
   if (typeof q.stem !== 'string' || !q.stem.trim()) return 'empty stem';
   if (!Array.isArray(q.options) || q.options.length < 2) return 'needs at least two options';
   if (q.options.some((o) => !o || typeof o.text !== 'string' || typeof o.rationale !== 'string')) return 'malformed option';
-  if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.options.length) return 'answerIndex out of range';
+  if (!authoredAnswer(q)) return 'legacy answerIndex or versioned answerIndices is malformed';
   if (!Array.isArray(q.anchors)) return 'anchors must be an array';
   return null;
 }
@@ -176,7 +179,12 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
   const questionsByConcept = new Map();
   for (const q of questions) {
     if (!selectedIds.has(q.conceptId)) continue;
-    const held = (q.flags ?? []).find((f) => HOLD_FLAGS.has(f));
+    const flags = q.flags === undefined ? [] : q.flags;
+    if (!Array.isArray(flags) || flags.some(f => typeof f !== 'string' || !FLAG_RE.test(f))) {
+      skipped.push({id: q.id ?? '(missing)', reason: 'question: malformed flag list'});
+      continue;
+    }
+    const held = flags.find((f) => HOLD_FLAGS.has(f));
     if (held) {
       skipped.push({id: q.id ?? '(missing)', reason: `question: held (${held})`});
       continue;
@@ -265,7 +273,11 @@ export function buildEntries({concepts, questions, subjects = null, conceptIds =
   }
   const touched = new Set(packets.flatMap((p) => p.conceptIds));
   const upserts = selected.filter((c) => !batch || touched.has(c.conceptId)).map((c) => ({conceptId: c.conceptId, subject: c.subject, title: c.title, aliases: c.aliases}));
+  const reviewOnly = packets.flatMap(({entries}) => entries).filter(e =>
+    e.kind === 'question' && REVIEW_ONLY_FLAGS.some(flag => e.body.flags.includes(flag)));
   const stats = {
+    provisionalQuestionHolds: reviewOnly.length,
+    provisionalHoldReasons: Object.fromEntries(REVIEW_ONLY_FLAGS.map(flag => [flag, reviewOnly.filter(e => e.body.flags.includes(flag)).length])),
     concepts: upserts.length,
     notes: packets.reduce((n, p) => n + p.noteCount, 0),
     questions: packets.reduce((n, p) => n + p.questionCount, 0),
@@ -355,7 +367,8 @@ function printPlan(plan) {
   for (const p of plan.packets) bySubject.set(p.subjectCode, (bySubject.get(p.subjectCode) ?? 0) + 1);
   console.log(`concepts: ${plan.stats.concepts}`);
   console.log(`notes: ${plan.stats.notes}`);
-  console.log(`questions: ${plan.stats.questions}`);
+  console.log(`questions (draft import, not release eligibility): ${plan.stats.questions}`);
+  console.log(`draft questions with release holds: ${plan.stats.provisionalQuestionHolds} (${Object.entries(plan.stats.provisionalHoldReasons).map(([f,n]) => f+': '+n).join(', ')})`);
   console.log(`packets: ${plan.stats.packets} (${[...bySubject].map(([k, v]) => `${k}: ${v}`).join(', ')})`);
   console.log(`dropped non-https anchors: ${plan.stats.droppedAnchors}`);
   console.log(`skipped: ${plan.stats.skipped}`);

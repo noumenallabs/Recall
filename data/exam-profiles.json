@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "neet-pg-2026",
+      "exam": "NEET-PG",
+      "session": "2026",
+      "mode": "reference-only",
+      "questionCount": 180,
+      "durationMinutes": 210,
+      "sectionPattern": null,
+      "selectionKinds": null,
+      "marks": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Health and Family Welfare",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2293072&lang=2&reg=48",
+          "locator": "1 August 2026, Optimised Examination Pattern"
+        }
+      ]
+    },
+    {
+      "id": "ini-cet-2027-jan",
+      "exam": "INI-CET",
+      "session": "January 2027",
+      "mode": "reference-only",
+      "questionCount": 200,
+      "durationMinutes": 180,
+      "sectionPattern": {
+        "count": 4,
+        "questionsPerSection": 50,
+        "minutesPerSection": 45,
+        "canReopenClosedSection": false
+      },
+      "selectionKinds": ["single", "multiple"],
+      "marks": {
+        "correct": { "numerator": 1, "denominator": 1 },
+        "incorrect": { "numerator": -1, "denominator": 3 },
+        "unanswered": { "numerator": 0, "denominator": 1 }
+      },
+      "sources": [
+        {
+          "publisher": "AIIMS Exams",
+          "url": "https://www.aiimsexams.ac.in/notification/6aaab710c7a01ed08da4242d",
+          "locator": "January 2027 Prospectus Part A, Section X.B, p. 15"
+        }
+      ]
+    }
+  ]
+}

@@ -39,6 +39,6 @@ export async function submitReview(input:{versionId:string;decision:'approve'|'r
   const code=errorCode(error);
   return {ok:false,message:code==='42501'?'Your account does not have verified reviewer access.':code==='55000'||code==='23505'?'This version is no longer accepting your review. Refresh the queue.':'The review could not be saved. Try again.'};
  }
- revalidatePath('/');
+ revalidatePath('/review');
  return {ok:true,message:input.decision==='approve'?'Approval recorded for this version. Nothing was published.':'Changes requested for this version.'};
 }

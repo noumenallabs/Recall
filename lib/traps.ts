@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,authConfig,errorCode} from './session';
+import {asVerified,authConfig,errorCode,type RuntimeTiming} from './session';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -17,33 +17,36 @@ export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:numb
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string};mode:'practice'|'retest';
- itemId:string;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
-export type Graded={correct:boolean;answerIndex:number;options:{text:string;rationale:string}[];cleared:boolean;conceptId:string};
-export type HuntItem={itemId:string;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
+ itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
+ options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[]};
+export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null};
 export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number};
-export type Diagnostic={kind:'baseline'|'recheck';total:number;items:QuizItem[]};
+export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
 export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:number;answered:number;correct:number;bySubject:SubjectScore[]};
+export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckCorrect:number;excluded:number};
+export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
- subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;recheckOpensOn:string|null};
+ subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
 export type RegisterRow={subject:string;total:number;unseen:number;slipping:number;solid:number;holding:number};
 export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[];register:RegisterRow[];
- paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number;options:number}[];
+ paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number|null;options:number;selectedIndices?:number[];answerIndices?:number[]}[];
  blindSpots:{count:number;subjects:{subject:string;count:number}[]};missReasons:Partial<Record<MissReason,number>>};
 
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
 
-async function rpc<T>(sql:string,args:unknown[]=[]):Promise<T|null>{
+async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
  return asVerified(async c=>{
   const {rows}=await c.query(sql,args);
   return (rows[0]?.r??null) as T;
- });
+ },timing);
 }
 
 // Memoised per request: student layouts and pages both check the role.
@@ -57,10 +60,11 @@ export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) a
 export const nextCard=()=>rpc<StudyCard|null>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
-export const daily=()=>rpc<Daily>('select traps.daily() as r');
+export const daily=()=>rpc<Daily>('select traps.daily() as r',[],'daily');
 export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('select traps.start_diagnostic($1) as r',[kind]);
-export const progress=()=>rpc<Progress>('select traps.progress() as r');
-export const home=()=>rpc<Home>('select traps.home() as r');
+export const diagnosticSummary=(kind:'baseline'|'recheck')=>rpc<DiagnosticSummary>('select traps.diagnostic_summary($1) as r',[kind]);
+export const progress=()=>rpc<Progress>('select traps.progress() as r',[],'progress');
+export const home=()=>rpc<Home>('select traps.home() as r',[],'home');
 export const blindSpots=(limit=20)=>rpc<QuizItem[]>('select traps.blind_spots($1) as r',[limit]);
 export const tagMiss=(itemId:string,reason:MissReason)=>rpc<null>('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
 export type BankSubject={subject:string;total:number;answered:number;correct:number;wrong:number;concepts:number};
@@ -85,8 +89,20 @@ export async function addEntry(input:{gtId:string;conceptId:string|null;notListe
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
 }
 export const removeEntry=(id:string)=>rpc<null>('select traps.remove_entry($1::uuid) as r',[id]);
-export async function answer(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null}){
- return rpc<Graded>('select traps.answer($1::uuid,$2,$3,$4,$5::uuid) as r',[input.itemId,input.chosen,input.confidence,input.mode,input.requestKey]);
+export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null}){
+ const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid) as r',
+  [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey],'answer');
+ if(!graded)return null;
+ // The immutable release carries optional references. Show only plain HTTPS references, post-grade.
+ const sources=graded.sources.flatMap(s=>{
+  try{
+   if(typeof s.url!=='string'||s.url.length>1000)return [];
+   const u=new URL(s.url);
+   if(u.protocol!=='https:'||u.username||u.password||!u.hostname)return [];
+   return [{url:u.href,label:(typeof s.label==='string'?s.label.trim().slice(0,160):'')||u.hostname}];
+  }catch{return [];}
+ });
+ return {...graded,sources};
 }
 export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
 export const deleteMyData=()=>rpc<null>('select traps.delete_my_data() as r');

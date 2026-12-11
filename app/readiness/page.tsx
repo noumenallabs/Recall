@@ -14,7 +14,7 @@ export default async function Readiness(){
  const report=await read();
  if(report===null)notFound();
  return <><a href="#readiness" className="skip">Skip to release readiness</a>
- <header className="top"><div className="mark"><span aria-hidden="true">R</span><strong>Recall</strong></div><Link href="/">Review queue</Link></header>
+ <header className="top"><div className="mark"><span aria-hidden="true">R</span><strong>Recall</strong></div><Link href="/review">Review queue</Link></header>
  <main id="readiness" className="readiness">
   <p className="eyebrow">PRIVATE · MEDICAL LEAD</p><h1>Release readiness</h1>
   <p>See what’s ready and what’s missing. This screen cannot approve or publish content.</p>
