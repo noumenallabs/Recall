@@ -1,22 +1,22 @@
-# Reviewing the question bank with ChatGPT
+# Reviewing the question bank with an external AI reviewer
 
-ChatGPT reviews work like the Haiku agents did. Each item is reviewed in two steps, and ChatGPT sees the answer key only after its own answers are locked.
+External reviews work like the Haiku agents did. Each item is reviewed in two steps, and the reviewer sees the answer key only after its own answers are locked.
 
 ## How a batch moves
 
-1. **Claude exports a batch** for the ChatGPT reviewer account and makes two zips:
+1. **Claude exports a batch** for an external reviewer account and makes two zips:
    - `blind-XX.zip`: questions with no key (`blind/NNN.json`, 25 questions per file).
    - `notes-XX.zip`: concept cards (`notes/NNN.json`); these have no blind step.
-2. **You** open a new ChatGPT chat, attach `blind-XX.zip` and paste **Prompt 1**. ChatGPT returns `answers-XX.zip`.
+2. **You** open a new chat with the reviewer, attach `blind-XX.zip` and paste **Prompt 1**. The reviewer returns `answers-XX.zip`.
 3. **You** give `answers-XX.zip` to Claude. Claude locks the answers and makes `verify-XX.zip`, which shows the keys and explanations.
-4. **You** attach `verify-XX.zip` (same chat or a new one) and paste **Prompt 2**. ChatGPT returns `verdicts-XX.zip`.
-5. Cards: attach `notes-XX.zip` and paste **Prompt 3**. ChatGPT returns `note-verdicts-XX.zip`.
+4. **You** attach `verify-XX.zip` (same chat or a new one) and paste **Prompt 2**. The reviewer returns `verdicts-XX.zip`.
+5. Cards: attach `notes-XX.zip` and paste **Prompt 3**. The reviewer returns `note-verdicts-XX.zip`.
 6. **You** give both verdict zips to Claude. Claude does a dry run, then submits.
 
 Rules:
-- Never give ChatGPT a verify zip before its answers for that batch are locked.
+- Never give the reviewer a verify zip before its answers for that batch are locked.
 - Answers that change after they are locked are thrown out.
-- Batch size: about 10 files (250 questions) per chat. If ChatGPT stops early, reply "continue".
+- Batch size: about 10 files (250 questions) per chat. If the reviewer stops early, reply "continue".
 
 ---
 
@@ -95,6 +95,6 @@ Check that every file is valid JSON, zip the verdicts/ folder as note-verdicts.z
 
 ## Before the first batch (Claude)
 
-- **New reviewer account.** ChatGPT's verdicts must be recorded as ChatGPT's own, not under the Haiku accounts. This needs a new `ai_reviewer` member whose model field names the ChatGPT model. It is a write to the live database and needs the owner's OK.
-- **Second reviewer.** The review gate needs two different reviewer accounts on each item. ChatGPT can be the second reviewer on the 500 items Haiku A already finished (files 001–012, 017–020 and 029–032 of the A2 export). It can also be both reviewers on new items, using two ChatGPT accounts and two separate chats.
+- **New reviewer account.** The external reviewer's verdicts are recorded under its own accounts, not the Haiku ones: two `ai_reviewer` members with the neutral model `external-1` (family `external`), from migration 202612120200_external_reviewer.sql.
+- **Two accounts.** The review gate needs two different reviewer accounts on each item. The external reviewer can be the second reviewer on the 500 items Haiku A already finished (files 001–012, 017–020 and 029–032 of the A2 export). It can also be both reviewers on new items, using the two external accounts and two separate chats.
 - **Answer locks.** Claude locks the answers with `node ops/agent-review.mjs reveal`, then submits with `submit --dry-run` first and `submit` after.
