@@ -1,0 +1,2721 @@
+{
+ "subject": "Ophthalmology",
+ "concepts": [
+  {
+   "conceptId": "OPH-pterygium",
+   "title": "Pterygium",
+   "aliases": [
+    "pterygium",
+    "surfer eye"
+   ],
+   "mergedFrom": [
+    "Pterygium"
+   ]
+  },
+  {
+   "conceptId": "OPH-pinguecula",
+   "title": "Pinguecula",
+   "aliases": [
+    "pinguecula",
+    "pingueculitis"
+   ],
+   "mergedFrom": [
+    "Pinguecula"
+   ]
+  },
+  {
+   "conceptId": "OPH-bacterial-keratitis",
+   "title": "Bacterial keratitis",
+   "aliases": [
+    "bacterial corneal ulcer",
+    "suppurative keratitis"
+   ],
+   "mergedFrom": [
+    "Bacterial keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-trachoma",
+   "title": "Trachoma",
+   "aliases": [
+    "trachoma",
+    "chlamydial trachoma"
+   ],
+   "mergedFrom": [
+    "Trachoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-episcleritis",
+   "title": "Episcleritis",
+   "aliases": [
+    "episcleritis",
+    "nodular episcleritis"
+   ],
+   "mergedFrom": [
+    "Episcleritis"
+   ]
+  },
+  {
+   "conceptId": "OPH-scleritis",
+   "title": "Scleritis",
+   "aliases": [
+    "anterior scleritis",
+    "posterior scleritis"
+   ],
+   "mergedFrom": [
+    "Scleritis"
+   ]
+  },
+  {
+   "conceptId": "OPH-behcet-uveitis",
+   "title": "Behcet uveitis",
+   "aliases": [
+    "behcet uveitis",
+    "ocular behcet"
+   ],
+   "mergedFrom": [
+    "Behcet uveitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-vogt-koyanagi-harada-syndrome",
+   "title": "Vogt-Koyanagi-Harada syndrome",
+   "aliases": [
+    "vkh syndrome",
+    "vkh disease"
+   ],
+   "mergedFrom": [
+    "Vogt-Koyanagi-Harada syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-central-retinal-vein-occlusion",
+   "title": "Central retinal vein occlusion (CRVO)",
+   "aliases": [
+    "crvo",
+    "central vein occlusion"
+   ],
+   "mergedFrom": [
+    "Central retinal vein occlusion (CRVO)"
+   ]
+  },
+  {
+   "conceptId": "OPH-branch-retinal-vein-occlusion",
+   "title": "Branch retinal vein occlusion (BRVO)",
+   "aliases": [
+    "brvo",
+    "branch vein occlusion"
+   ],
+   "mergedFrom": [
+    "Branch retinal vein occlusion (BRVO)"
+   ]
+  },
+  {
+   "conceptId": "OPH-coats-disease",
+   "title": "Coats disease",
+   "aliases": [
+    "coats disease",
+    "exudative retinitis"
+   ],
+   "mergedFrom": [
+    "Coats disease"
+   ]
+  },
+  {
+   "conceptId": "OPH-eales-disease",
+   "title": "Eales disease",
+   "aliases": [
+    "eales disease",
+    "retinal periphlebitis"
+   ],
+   "mergedFrom": [
+    "Eales disease"
+   ]
+  },
+  {
+   "conceptId": "OPH-macular-hole",
+   "title": "Macular hole",
+   "aliases": [
+    "macular hole",
+    "ftmh"
+   ],
+   "mergedFrom": [
+    "Macular hole"
+   ]
+  },
+  {
+   "conceptId": "OPH-epiretinal-membrane",
+   "title": "Epiretinal membrane",
+   "aliases": [
+    "epiretinal membrane",
+    "macular pucker"
+   ],
+   "mergedFrom": [
+    "Epiretinal membrane"
+   ]
+  },
+  {
+   "conceptId": "OPH-optic-disc-drusen",
+   "title": "Optic disc drusen",
+   "aliases": [
+    "optic disc drusen",
+    "pseudopapilledema"
+   ],
+   "mergedFrom": [
+    "Optic disc drusen"
+   ]
+  },
+  {
+   "conceptId": "OPH-non-arteritic-aion",
+   "title": "Non-arteritic AION (NAION)",
+   "aliases": [
+    "naion",
+    "ischemic optic neuropathy"
+   ],
+   "mergedFrom": [
+    "Non-arteritic AION (NAION)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ethambutol-optic-neuropathy",
+   "title": "Ethambutol optic neuropathy",
+   "aliases": [
+    "ethambutol toxicity",
+    "toxic optic neuropathy"
+   ],
+   "mergedFrom": [
+    "Ethambutol optic neuropathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-adie-tonic-pupil",
+   "title": "Adie tonic pupil",
+   "aliases": [
+    "adie pupil",
+    "holmes-adie syndrome"
+   ],
+   "mergedFrom": [
+    "Adie tonic pupil"
+   ]
+  },
+  {
+   "conceptId": "OPH-relative-afferent-pupillary-defect",
+   "title": "Relative afferent pupillary defect",
+   "aliases": [
+    "rapd",
+    "marcus gunn pupil"
+   ],
+   "mergedFrom": [
+    "Relative afferent pupillary defect"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-myasthenia-gravis",
+   "title": "Ocular myasthenia gravis",
+   "aliases": [
+    "ocular myasthenia",
+    "myasthenia gravis"
+   ],
+   "mergedFrom": [
+    "Ocular myasthenia gravis"
+   ]
+  },
+  {
+   "conceptId": "OPH-oculomotor-nerve-palsy",
+   "title": "Oculomotor nerve (CN III) palsy",
+   "aliases": [
+    "third nerve palsy",
+    "oculomotor palsy"
+   ],
+   "mergedFrom": [
+    "Oculomotor nerve (CN III) palsy"
+   ]
+  },
+  {
+   "conceptId": "OPH-abducens-nerve-palsy",
+   "title": "Abducens nerve (CN VI) palsy",
+   "aliases": [
+    "sixth nerve palsy",
+    "abducens palsy"
+   ],
+   "mergedFrom": [
+    "Abducens nerve (CN VI) palsy"
+   ]
+  },
+  {
+   "conceptId": "OPH-scleral-buckling-and-retinopexy",
+   "title": "Scleral buckling and retinopexy",
+   "aliases": [
+    "scleral buckle",
+    "pneumatic retinopexy"
+   ],
+   "mergedFrom": [
+    "Scleral buckling and retinopexy"
+   ]
+  },
+  {
+   "conceptId": "OPH-lasik-and-prk-refractive-surgery",
+   "title": "LASIK and PRK refractive surgery",
+   "aliases": [
+    "lasik",
+    "prk",
+    "refractive surgery"
+   ],
+   "mergedFrom": [
+    "LASIK and PRK refractive surgery"
+   ]
+  },
+  {
+   "conceptId": "OPH-phacoemulsification-cataract-surgery",
+   "title": "Phacoemulsification cataract surgery",
+   "aliases": [
+    "phacoemulsification",
+    "cataract phaco"
+   ],
+   "mergedFrom": [
+    "Phacoemulsification cataract surgery"
+   ]
+  },
+  {
+   "conceptId": "OPH-trabeculectomy-and-glaucoma-surgery",
+   "title": "Trabeculectomy and glaucoma surgery",
+   "aliases": [
+    "trabeculectomy",
+    "glaucoma surgery"
+   ],
+   "mergedFrom": [
+    "Trabeculectomy and glaucoma surgery"
+   ]
+  },
+  {
+   "conceptId": "OPH-acute-and-chronic-dacryocystitis",
+   "title": "Acute and chronic dacryocystitis",
+   "aliases": [
+    "dacryocystitis",
+    "lacrimal sac infection"
+   ],
+   "mergedFrom": [
+    "Acute and chronic dacryocystitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-entropion-and-ectropion",
+   "title": "Entropion and ectropion",
+   "aliases": [
+    "entropion",
+    "ectropion"
+   ],
+   "mergedFrom": [
+    "Entropion and ectropion"
+   ]
+  },
+  {
+   "conceptId": "OPH-blepharoptosis",
+   "title": "Blepharoptosis (ptosis)",
+   "aliases": [
+    "ptosis",
+    "blepharoptosis"
+   ],
+   "mergedFrom": [
+    "Blepharoptosis (ptosis)"
+   ]
+  },
+  {
+   "conceptId": "OPH-blepharitis",
+   "title": "Blepharitis",
+   "aliases": [
+    "blepharitis",
+    "lid margin inflammation"
+   ],
+   "mergedFrom": [
+    "Blepharitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-hordeolum",
+   "title": "Hordeolum (stye)",
+   "aliases": [
+    "hordeolum",
+    "stye",
+    "external hordeolum"
+   ],
+   "mergedFrom": [
+    "Hordeolum (stye)"
+   ]
+  },
+  {
+   "conceptId": "OPH-dry-eye-disease",
+   "title": "Dry eye disease",
+   "aliases": [
+    "dry eye",
+    "dry eye syndrome"
+   ],
+   "mergedFrom": [
+    "Dry eye disease"
+   ]
+  },
+  {
+   "conceptId": "OPH-sjogren-keratoconjunctivitis-sicca",
+   "title": "Sjogren keratoconjunctivitis sicca",
+   "aliases": [
+    "sjogren dry eye",
+    "sjogren syndrome"
+   ],
+   "mergedFrom": [
+    "Sjogren keratoconjunctivitis sicca"
+   ]
+  },
+  {
+   "conceptId": "OPH-kayser-fleischer-ring",
+   "title": "Kayser-Fleischer ring (Wilson disease)",
+   "aliases": [
+    "kayser-fleischer ring",
+    "wilson disease eye"
+   ],
+   "mergedFrom": [
+    "Kayser-Fleischer ring (Wilson disease)"
+   ]
+  },
+  {
+   "conceptId": "OPH-endophthalmitis",
+   "title": "Endophthalmitis",
+   "aliases": [
+    "endophthalmitis",
+    "postop endophthalmitis"
+   ],
+   "mergedFrom": [
+    "Endophthalmitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-fuchs-endothelial-corneal-dystrophy",
+   "title": "Fuchs endothelial corneal dystrophy",
+   "aliases": [
+    "fuchs dystrophy",
+    "corneal guttata"
+   ],
+   "mergedFrom": [
+    "Fuchs endothelial corneal dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-mooren-peripheral-ulcerative-keratitis",
+   "title": "Mooren peripheral ulcerative keratitis",
+   "aliases": [
+    "mooren ulcer",
+    "puk"
+   ],
+   "mergedFrom": [
+    "Mooren peripheral ulcerative keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-band-keratopathy",
+   "title": "Band keratopathy",
+   "aliases": [
+    "band keratopathy",
+    "calcific keratopathy"
+   ],
+   "mergedFrom": [
+    "Band keratopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-interstitial-keratitis",
+   "title": "Interstitial keratitis",
+   "aliases": [
+    "interstitial keratitis",
+    "salmon patch cornea"
+   ],
+   "mergedFrom": [
+    "Interstitial keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-microsporidial-keratitis",
+   "title": "Microsporidial keratitis",
+   "aliases": [
+    "microsporidia",
+    "microsporidial keratitis"
+   ],
+   "mergedFrom": [
+    "Microsporidial keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-phlyctenular-keratoconjunctivitis",
+   "title": "Phlyctenular keratoconjunctivitis",
+   "aliases": [
+    "phlycten",
+    "phlyctenular keratitis"
+   ],
+   "mergedFrom": [
+    "Phlyctenular keratoconjunctivitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-epidemic-keratoconjunctivitis",
+   "title": "Epidemic keratoconjunctivitis (EKC)",
+   "aliases": [
+    "adenoviral conjunctivitis",
+    "ekc"
+   ],
+   "mergedFrom": [
+    "Epidemic keratoconjunctivitis (EKC)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-cicatricial-pemphigoid",
+   "title": "Ocular cicatricial pemphigoid",
+   "aliases": [
+    "ocular pemphigoid",
+    "mucous pemphigoid"
+   ],
+   "mergedFrom": [
+    "Ocular cicatricial pemphigoid"
+   ]
+  },
+  {
+   "conceptId": "OPH-pseudoexfoliation-glaucoma",
+   "title": "Pseudoexfoliation glaucoma (PXFG)",
+   "aliases": [
+    "pseudoexfoliation",
+    "pxf glaucoma"
+   ],
+   "mergedFrom": [
+    "Pseudoexfoliation glaucoma (PXFG)"
+   ]
+  },
+  {
+   "conceptId": "OPH-pigment-dispersion-glaucoma",
+   "title": "Pigment dispersion glaucoma",
+   "aliases": [
+    "pigmentary glaucoma",
+    "krukenberg spindle"
+   ],
+   "mergedFrom": [
+    "Pigment dispersion glaucoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-normal-tension-glaucoma",
+   "title": "Normal-tension glaucoma (NTG)",
+   "aliases": [
+    "normal tension glaucoma",
+    "ntg"
+   ],
+   "mergedFrom": [
+    "Normal-tension glaucoma (NTG)"
+   ]
+  },
+  {
+   "conceptId": "OPH-phacomorphic-glaucoma",
+   "title": "Phacomorphic glaucoma",
+   "aliases": [
+    "phacomorphic glaucoma",
+    "intumescent cataract"
+   ],
+   "mergedFrom": [
+    "Phacomorphic glaucoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-phacolytic-glaucoma",
+   "title": "Phacolytic glaucoma",
+   "aliases": [
+    "phacolytic glaucoma",
+    "lens protein glaucoma"
+   ],
+   "mergedFrom": [
+    "Phacolytic glaucoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-steroid-induced-glaucoma",
+   "title": "Steroid-induced glaucoma",
+   "aliases": [
+    "steroid glaucoma",
+    "steroid responder"
+   ],
+   "mergedFrom": [
+    "Steroid-induced glaucoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-malignant-glaucoma",
+   "title": "Malignant glaucoma (aqueous misdirect)",
+   "aliases": [
+    "malignant glaucoma",
+    "aqueous misdirection"
+   ],
+   "mergedFrom": [
+    "Malignant glaucoma (aqueous misdirect)"
+   ]
+  },
+  {
+   "conceptId": "OPH-posner-schlossman-syndrome",
+   "title": "Posner-Schlossman syndrome",
+   "aliases": [
+    "posner-schlossman",
+    "glaucomatocyclitic crisis"
+   ],
+   "mergedFrom": [
+    "Posner-Schlossman syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-fuchs-heterochromic-iridocyclitis",
+   "title": "Fuchs heterochromic iridocyclitis",
+   "aliases": [
+    "fuchs uveitis",
+    "fuchs iridocyclitis"
+   ],
+   "mergedFrom": [
+    "Fuchs heterochromic iridocyclitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-toxoplasmosis",
+   "title": "Ocular toxoplasmosis",
+   "aliases": [
+    "ocular toxoplasmosis",
+    "toxoplasma retinitis"
+   ],
+   "mergedFrom": [
+    "Ocular toxoplasmosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-cytomegalovirus-retinitis",
+   "title": "Cytomegalovirus (CMV) retinitis",
+   "aliases": [
+    "cmv retinitis",
+    "cytomegalovirus eye"
+   ],
+   "mergedFrom": [
+    "Cytomegalovirus (CMV) retinitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-acute-retinal-necrosis",
+   "title": "Acute retinal necrosis (ARN)",
+   "aliases": [
+    "acute retinal necrosis",
+    "arn"
+   ],
+   "mergedFrom": [
+    "Acute retinal necrosis (ARN)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-tuberculosis",
+   "title": "Ocular tuberculosis",
+   "aliases": [
+    "ocular tb",
+    "tuberculous uveitis"
+   ],
+   "mergedFrom": [
+    "Ocular tuberculosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-sarcoidosis",
+   "title": "Ocular sarcoidosis",
+   "aliases": [
+    "ocular sarcoidosis",
+    "sarcoid uveitis"
+   ],
+   "mergedFrom": [
+    "Ocular sarcoidosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-pars-planitis",
+   "title": "Pars planitis (intermediate uveitis)",
+   "aliases": [
+    "pars planitis",
+    "intermediate uveitis"
+   ],
+   "mergedFrom": [
+    "Pars planitis (intermediate uveitis)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ectopia-lentis",
+   "title": "Ectopia lentis (lens subluxation)",
+   "aliases": [
+    "ectopia lentis",
+    "lens subluxation"
+   ],
+   "mergedFrom": [
+    "Ectopia lentis (lens subluxation)"
+   ]
+  },
+  {
+   "conceptId": "OPH-congenital-and-pediatric-cataract",
+   "title": "Congenital and pediatric cataract",
+   "aliases": [
+    "congenital cataract",
+    "pediatric cataract"
+   ],
+   "mergedFrom": [
+    "Congenital and pediatric cataract"
+   ]
+  },
+  {
+   "conceptId": "OPH-chloroquine-and-hcq-maculopathy",
+   "title": "Chloroquine and HCQ maculopathy",
+   "aliases": [
+    "hydroxychloroquine eye",
+    "bulls eye maculopathy"
+   ],
+   "mergedFrom": [
+    "Chloroquine and HCQ maculopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-stargardt-macular-dystrophy",
+   "title": "Stargardt macular dystrophy",
+   "aliases": [
+    "stargardt disease",
+    "fundus flavimaculatus"
+   ],
+   "mergedFrom": [
+    "Stargardt macular dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-best-vitelliform-macular-dystrophy",
+   "title": "Best vitelliform macular dystrophy",
+   "aliases": [
+    "best disease",
+    "vitelliform dystrophy"
+   ],
+   "mergedFrom": [
+    "Best vitelliform macular dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-purtscher-retinopathy",
+   "title": "Purtscher retinopathy",
+   "aliases": [
+    "purtscher retinopathy",
+    "purtscher flecken"
+   ],
+   "mergedFrom": [
+    "Purtscher retinopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-valsalva-retinopathy",
+   "title": "Valsalva retinopathy",
+   "aliases": [
+    "valsalva retinopathy",
+    "premacular hemorrhage"
+   ],
+   "mergedFrom": [
+    "Valsalva retinopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-ischemic-syndrome",
+   "title": "Ocular ischemic syndrome (OIS)",
+   "aliases": [
+    "ocular ischemic syndrome",
+    "ois"
+   ],
+   "mergedFrom": [
+    "Ocular ischemic syndrome (OIS)"
+   ]
+  },
+  {
+   "conceptId": "OPH-branch-retinal-artery-occlusion",
+   "title": "Branch retinal artery occlusion (BRAO)",
+   "aliases": [
+    "brao",
+    "branch artery occlusion"
+   ],
+   "mergedFrom": [
+    "Branch retinal artery occlusion (BRAO)"
+   ]
+  },
+  {
+   "conceptId": "OPH-posterior-vitreous-detachment",
+   "title": "Posterior vitreous detachment (PVD)",
+   "aliases": [
+    "pvd",
+    "weiss ring"
+   ],
+   "mergedFrom": [
+    "Posterior vitreous detachment (PVD)"
+   ]
+  },
+  {
+   "conceptId": "OPH-lattice-retinal-degeneration",
+   "title": "Lattice retinal degeneration",
+   "aliases": [
+    "lattice degeneration",
+    "retinal lattice"
+   ],
+   "mergedFrom": [
+    "Lattice retinal degeneration"
+   ]
+  },
+  {
+   "conceptId": "OPH-cystoid-macular-edema",
+   "title": "Cystoid macular edema (Irvine-Gass)",
+   "aliases": [
+    "irvine-gass syndrome",
+    "pseudophakic cme"
+   ],
+   "mergedFrom": [
+    "Cystoid macular edema (Irvine-Gass)"
+   ]
+  },
+  {
+   "conceptId": "OPH-leber-hereditary-optic-neuropathy",
+   "title": "Leber hereditary optic neuropathy",
+   "aliases": [
+    "lhon",
+    "leber optic neuropathy"
+   ],
+   "mergedFrom": [
+    "Leber hereditary optic neuropathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-arteritic-aion",
+   "title": "Arteritic AION (giant cell arteritis)",
+   "aliases": [
+    "aaion",
+    "giant cell arteritis eye"
+   ],
+   "mergedFrom": [
+    "Arteritic AION (giant cell arteritis)"
+   ]
+  },
+  {
+   "conceptId": "OPH-idiopathic-intracranial-hypertension",
+   "title": "Idiopathic intracranial hypertension",
+   "aliases": [
+    "iih",
+    "pseudotumor cerebri"
+   ],
+   "mergedFrom": [
+    "Idiopathic intracranial hypertension"
+   ]
+  },
+  {
+   "conceptId": "OPH-internuclear-ophthalmoplegia",
+   "title": "Internuclear ophthalmoplegia (INO)",
+   "aliases": [
+    "ino",
+    "mlf lesion"
+   ],
+   "mergedFrom": [
+    "Internuclear ophthalmoplegia (INO)"
+   ]
+  },
+  {
+   "conceptId": "OPH-parinaud-dorsal-midbrain-syndrome",
+   "title": "Parinaud dorsal midbrain syndrome",
+   "aliases": [
+    "parinaud syndrome",
+    "dorsal midbrain syndrome"
+   ],
+   "mergedFrom": [
+    "Parinaud dorsal midbrain syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-foster-kennedy-syndrome",
+   "title": "Foster Kennedy syndrome",
+   "aliases": [
+    "foster kennedy",
+    "pseudo-foster kennedy"
+   ],
+   "mergedFrom": [
+    "Foster Kennedy syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-peters-anomaly",
+   "title": "Peters anomaly",
+   "aliases": [
+    "peters anomaly",
+    "anterior seg dysgenesis"
+   ],
+   "mergedFrom": [
+    "Peters anomaly"
+   ]
+  },
+  {
+   "conceptId": "OPH-uveal-melanoma",
+   "title": "Uveal (choroidal) melanoma",
+   "aliases": [
+    "choroidal melanoma",
+    "uveal melanoma"
+   ],
+   "mergedFrom": [
+    "Uveal (choroidal) melanoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-carotid-cavernous-fistula",
+   "title": "Carotid-cavernous fistula (CCF)",
+   "aliases": [
+    "carotid cavernous fistula",
+    "ccf"
+   ],
+   "mergedFrom": [
+    "Carotid-cavernous fistula (CCF)"
+   ]
+  },
+  {
+   "conceptId": "OPH-rhabdomyosarcoma-of-the-orbit",
+   "title": "Rhabdomyosarcoma of the orbit",
+   "aliases": [
+    "orbital rhabdomyosarcoma",
+    "pediatric orbital tumor"
+   ],
+   "mergedFrom": [
+    "Rhabdomyosarcoma of the orbit"
+   ]
+  },
+  {
+   "conceptId": "OPH-idiopathic-orbital-inflammation",
+   "title": "Idiopathic orbital inflammation",
+   "aliases": [
+    "orbital pseudotumor",
+    "ioi"
+   ],
+   "mergedFrom": [
+    "Idiopathic orbital inflammation"
+   ]
+  },
+  {
+   "conceptId": "OPH-blunt-ocular-trauma-and-hyphema",
+   "title": "Blunt ocular trauma and hyphema",
+   "aliases": [
+    "traumatic hyphema",
+    "blunt eye trauma"
+   ],
+   "mergedFrom": [
+    "Blunt ocular trauma and hyphema"
+   ]
+  },
+  {
+   "conceptId": "OPH-intraocular-foreign-body-and-siderosis",
+   "title": "Intraocular foreign body and siderosis",
+   "aliases": [
+    "iofb",
+    "siderosis bulbi"
+   ],
+   "mergedFrom": [
+    "Intraocular foreign body and siderosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-astigmatism-and-sturm-conoid",
+   "title": "Astigmatism and Sturm conoid",
+   "aliases": [
+    "astigmatism",
+    "sturm conoid"
+   ],
+   "mergedFrom": [
+    "Astigmatism and Sturm conoid"
+   ]
+  },
+  {
+   "conceptId": "OPH-who-blindness-classification-and-npcbvi",
+   "title": "WHO blindness classification and NPCBVI",
+   "aliases": [
+    "who blindness",
+    "npcbvi blindness"
+   ],
+   "mergedFrom": [
+    "WHO blindness classification and NPCBVI"
+   ]
+  },
+  {
+   "conceptId": "OPH-pellucid-marginal-degeneration",
+   "title": "Pellucid marginal degeneration (PMD)",
+   "aliases": [
+    "pellucid degeneration",
+    "pmd",
+    "crab claw cornea"
+   ],
+   "mergedFrom": [
+    "Pellucid marginal degeneration (PMD)"
+   ]
+  },
+  {
+   "conceptId": "OPH-terrien-marginal-degeneration",
+   "title": "Terrien marginal degeneration",
+   "aliases": [
+    "terrien degeneration",
+    "marginal furrow",
+    "superior thinning"
+   ],
+   "mergedFrom": [
+    "Terrien marginal degeneration"
+   ]
+  },
+  {
+   "conceptId": "OPH-granular-corneal-dystrophy",
+   "title": "Granular corneal dystrophy (TGFBI)",
+   "aliases": [
+    "granular dystrophy",
+    "groenouw type 1",
+    "hyaline cornea"
+   ],
+   "mergedFrom": [
+    "Granular corneal dystrophy (TGFBI)"
+   ]
+  },
+  {
+   "conceptId": "OPH-lattice-corneal-dystrophy",
+   "title": "Lattice corneal dystrophy (amyloid)",
+   "aliases": [
+    "lattice dystrophy",
+    "corneal amyloid",
+    "congo red cornea"
+   ],
+   "mergedFrom": [
+    "Lattice corneal dystrophy (amyloid)"
+   ]
+  },
+  {
+   "conceptId": "OPH-macular-corneal-dystrophy",
+   "title": "Macular corneal dystrophy (AR)",
+   "aliases": [
+    "macular dystrophy",
+    "groenouw type 2",
+    "chst6 cornea"
+   ],
+   "mergedFrom": [
+    "Macular corneal dystrophy (AR)"
+   ]
+  },
+  {
+   "conceptId": "OPH-cogan-microcystic-corneal-dystrophy",
+   "title": "Cogan microcystic corneal dystrophy",
+   "aliases": [
+    "ebmd",
+    "map dot fingerprint",
+    "recurrent erosion"
+   ],
+   "mergedFrom": [
+    "Cogan microcystic corneal dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-corneal-graft-rejection",
+   "title": "Corneal graft rejection (Khodadoust)",
+   "aliases": [
+    "graft rejection",
+    "khodadoust line",
+    "keratoplasty rejection"
+   ],
+   "mergedFrom": [
+    "Corneal graft rejection (Khodadoust)"
+   ]
+  },
+  {
+   "conceptId": "OPH-posterior-capsular-opacification",
+   "title": "Posterior capsular opacification (PCO)",
+   "aliases": [
+    "after cataract",
+    "pco",
+    "elschnig pearls"
+   ],
+   "mergedFrom": [
+    "Posterior capsular opacification (PCO)"
+   ]
+  },
+  {
+   "conceptId": "OPH-posterior-polar-cataract",
+   "title": "Posterior polar cataract",
+   "aliases": [
+    "polar cataract",
+    "onion ring cataract",
+    "hydrodelineation"
+   ],
+   "mergedFrom": [
+    "Posterior polar cataract"
+   ]
+  },
+  {
+   "conceptId": "OPH-traumatic-rosette-cataract",
+   "title": "Traumatic rosette cataract",
+   "aliases": [
+    "rosette cataract",
+    "vossius ring",
+    "blunt trauma lens"
+   ],
+   "mergedFrom": [
+    "Traumatic rosette cataract"
+   ]
+  },
+  {
+   "conceptId": "OPH-diabetic-snowflake-cataract",
+   "title": "Diabetic snowflake cataract",
+   "aliases": [
+    "snowflake cataract",
+    "sorbitol cataract",
+    "true diabetic cataract"
+   ],
+   "mergedFrom": [
+    "Diabetic snowflake cataract"
+   ]
+  },
+  {
+   "conceptId": "OPH-intraocular-lens-power-biometry",
+   "title": "Intraocular lens (IOL) power biometry",
+   "aliases": [
+    "iol biometry",
+    "srk formula",
+    "optical biometry"
+   ],
+   "mergedFrom": [
+    "Intraocular lens (IOL) power biometry"
+   ]
+  },
+  {
+   "conceptId": "OPH-toxic-anterior-segment-syndrome",
+   "title": "Toxic anterior segment syndrome (TASS)",
+   "aliases": [
+    "tass",
+    "sterile postop uveitis",
+    "toxic anterior segment"
+   ],
+   "mergedFrom": [
+    "Toxic anterior segment syndrome (TASS)"
+   ]
+  },
+  {
+   "conceptId": "OPH-prostaglandin-analogs-in-glaucoma",
+   "title": "Prostaglandin analogs in glaucoma",
+   "aliases": [
+    "latanoprost",
+    "prostaglandin drops",
+    "uveoscleral outflow"
+   ],
+   "mergedFrom": [
+    "Prostaglandin analogs in glaucoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-glaucoma-carbonic-anhydrase-alpha",
+   "title": "Glaucoma carbonic anhydrase & alpha",
+   "aliases": [
+    "brimonidine",
+    "dorzolamide",
+    "acetazolamide glaucoma"
+   ],
+   "mergedFrom": [
+    "Glaucoma carbonic anhydrase & alpha"
+   ]
+  },
+  {
+   "conceptId": "OPH-plateau-iris-configuration-and-syndrome",
+   "title": "Plateau iris configuration and syndrome",
+   "aliases": [
+    "plateau iris",
+    "double hump sign",
+    "iridoplasty"
+   ],
+   "mergedFrom": [
+    "Plateau iris configuration and syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-aqueous-humor-dynamics-and-drainage",
+   "title": "Aqueous humor dynamics and drainage",
+   "aliases": [
+    "aqueous humor",
+    "trabecular outflow",
+    "goldmann equation"
+   ],
+   "mergedFrom": [
+    "Aqueous humor dynamics and drainage"
+   ]
+  },
+  {
+   "conceptId": "OPH-duane-retraction-syndrome",
+   "title": "Duane retraction syndrome",
+   "aliases": [
+    "duane syndrome",
+    "globe retraction",
+    "cn6 dysinnervation"
+   ],
+   "mergedFrom": [
+    "Duane retraction syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-brown-syndrome",
+   "title": "Brown syndrome (superior oblique)",
+   "aliases": [
+    "brown syndrome",
+    "trochlear restriction",
+    "superior oblique sheath"
+   ],
+   "mergedFrom": [
+    "Brown syndrome (superior oblique)"
+   ]
+  },
+  {
+   "conceptId": "OPH-accommodative-esotropia",
+   "title": "Accommodative esotropia",
+   "aliases": [
+    "accommodative squint",
+    "hyperopic esotropia",
+    "high ac a ratio"
+   ],
+   "mergedFrom": [
+    "Accommodative esotropia"
+   ]
+  },
+  {
+   "conceptId": "OPH-congenital-nasolacrimal-duct-obstruction",
+   "title": "Congenital nasolacrimal duct obstruction",
+   "aliases": [
+    "cnldo",
+    "valve of hasner",
+    "crigler massage"
+   ],
+   "mergedFrom": [
+    "Congenital nasolacrimal duct obstruction"
+   ]
+  },
+  {
+   "conceptId": "OPH-giant-papillary-conjunctivitis",
+   "title": "Giant papillary conjunctivitis (GPC)",
+   "aliases": [
+    "gpc",
+    "contact lens papillae",
+    "giant papillae"
+   ],
+   "mergedFrom": [
+    "Giant papillary conjunctivitis (GPC)"
+   ]
+  },
+  {
+   "conceptId": "OPH-superior-limbic-keratoconjunctivitis",
+   "title": "Superior limbic keratoconjunctivitis",
+   "aliases": [
+    "theodore slk",
+    "superior limbic",
+    "slk"
+   ],
+   "mergedFrom": [
+    "Superior limbic keratoconjunctivitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-surface-squamous-neoplasia",
+   "title": "Ocular surface squamous neoplasia",
+   "aliases": [
+    "ossn",
+    "conjunctival cin",
+    "squamous cornea"
+   ],
+   "mergedFrom": [
+    "Ocular surface squamous neoplasia"
+   ]
+  },
+  {
+   "conceptId": "OPH-vitamin-a-deficiency-xerophthalmia",
+   "title": "Vitamin A deficiency xerophthalmia",
+   "aliases": [
+    "xerophthalmia",
+    "bitot spots",
+    "keratomalacia"
+   ],
+   "mergedFrom": [
+    "Vitamin A deficiency xerophthalmia"
+   ]
+  },
+  {
+   "conceptId": "OPH-polypoidal-choroidal-vasculopathy",
+   "title": "Polypoidal choroidal vasculopathy",
+   "aliases": [
+    "pcv",
+    "polypoidal choroid",
+    "icga polyps"
+   ],
+   "mergedFrom": [
+    "Polypoidal choroidal vasculopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-pathologic-myopia-and-fuchs-spot",
+   "title": "Pathologic myopia and Fuchs spot",
+   "aliases": [
+    "pathologic myopia",
+    "fuchs spot",
+    "lacquer cracks"
+   ],
+   "mergedFrom": [
+    "Pathologic myopia and Fuchs spot"
+   ]
+  },
+  {
+   "conceptId": "OPH-angioid-streaks-of-bruch-membrane",
+   "title": "Angioid streaks of Bruch membrane",
+   "aliases": [
+    "angioid streaks",
+    "pepsi fundus",
+    "pxe retina"
+   ],
+   "mergedFrom": [
+    "Angioid streaks of Bruch membrane"
+   ]
+  },
+  {
+   "conceptId": "OPH-retinal-arterial-macroaneurysm",
+   "title": "Retinal arterial macroaneurysm",
+   "aliases": [
+    "ram retina",
+    "arterial macroaneurysm",
+    "hourglass hemorrhage"
+   ],
+   "mergedFrom": [
+    "Retinal arterial macroaneurysm"
+   ]
+  },
+  {
+   "conceptId": "OPH-sickle-cell-retinopathy",
+   "title": "Sickle cell retinopathy (sea-fan)",
+   "aliases": [
+    "sickle retinopathy",
+    "sea fan neovasc",
+    "goldberg stages"
+   ],
+   "mergedFrom": [
+    "Sickle cell retinopathy (sea-fan)"
+   ]
+  },
+  {
+   "conceptId": "OPH-persistent-fetal-vasculature",
+   "title": "Persistent fetal vasculature (PFV)",
+   "aliases": [
+    "phpv",
+    "persistent fetal",
+    "mittendorf dot"
+   ],
+   "mergedFrom": [
+    "Persistent fetal vasculature (PFV)"
+   ]
+  },
+  {
+   "conceptId": "OPH-toxocara-canis-ocular-larva-migrans",
+   "title": "Toxocara canis ocular larva migrans",
+   "aliases": [
+    "ocular toxocariasis",
+    "toxocara granuloma",
+    "larva migrans eye"
+   ],
+   "mergedFrom": [
+    "Toxocara canis ocular larva migrans"
+   ]
+  },
+  {
+   "conceptId": "OPH-presumed-ocular-histoplasmosis",
+   "title": "Presumed ocular histoplasmosis (POHS)",
+   "aliases": [
+    "pohs",
+    "histo spots",
+    "ocular histoplasmosis"
+   ],
+   "mergedFrom": [
+    "Presumed ocular histoplasmosis (POHS)"
+   ]
+  },
+  {
+   "conceptId": "OPH-birdshot-chorioretinopathy",
+   "title": "Birdshot chorioretinopathy (HLA-A29)",
+   "aliases": [
+    "birdshot uveitis",
+    "hla-a29 uveitis",
+    "birdshot retina"
+   ],
+   "mergedFrom": [
+    "Birdshot chorioretinopathy (HLA-A29)"
+   ]
+  },
+  {
+   "conceptId": "OPH-multiple-evanescent-white-dot-syndrome",
+   "title": "Multiple evanescent white dot syndrome",
+   "aliases": [
+    "mewds",
+    "foveal granularity",
+    "white dot syndrome"
+   ],
+   "mergedFrom": [
+    "Multiple evanescent white dot syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-serpiginous-choroiditis",
+   "title": "Serpiginous choroiditis",
+   "aliases": [
+    "serpiginous uveitis",
+    "helicoid choroidopathy",
+    "serpiginoid tb"
+   ],
+   "mergedFrom": [
+    "Serpiginous choroiditis"
+   ]
+  },
+  {
+   "conceptId": "OPH-retinal-capillary-hemangioblastoma",
+   "title": "Retinal capillary hemangioblastoma",
+   "aliases": [
+    "von hippel lindau",
+    "retinal hemangioma",
+    "vhl retina"
+   ],
+   "mergedFrom": [
+    "Retinal capillary hemangioblastoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-morning-glory-optic-disc-anomaly",
+   "title": "Morning glory optic disc anomaly",
+   "aliases": [
+    "morning glory disc",
+    "mgda",
+    "funnel optic disc"
+   ],
+   "mergedFrom": [
+    "Morning glory optic disc anomaly"
+   ]
+  },
+  {
+   "conceptId": "OPH-optic-disc-pit-and-serous-maculopathy",
+   "title": "Optic disc pit and serous maculopathy",
+   "aliases": [
+    "optic disc pit",
+    "optic pit macula",
+    "pit maculopathy"
+   ],
+   "mergedFrom": [
+    "Optic disc pit and serous maculopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-optic-nerve-glioma",
+   "title": "Optic nerve glioma (NF1)",
+   "aliases": [
+    "optic glioma",
+    "pilocytic optic",
+    "nf1 optic tumor"
+   ],
+   "mergedFrom": [
+    "Optic nerve glioma (NF1)"
+   ]
+  },
+  {
+   "conceptId": "OPH-optic-nerve-sheath-meningioma",
+   "title": "Optic nerve sheath meningioma",
+   "aliases": [
+    "onsm",
+    "tram track optic",
+    "hoyt spencer triad"
+   ],
+   "mergedFrom": [
+    "Optic nerve sheath meningioma"
+   ]
+  },
+  {
+   "conceptId": "OPH-chiasmal-bitemporal-hemianopia",
+   "title": "Chiasmal bitemporal hemianopia",
+   "aliases": [
+    "bitemporal hemianopia",
+    "chiasmal lesion",
+    "pituitary field loss"
+   ],
+   "mergedFrom": [
+    "Chiasmal bitemporal hemianopia"
+   ]
+  },
+  {
+   "conceptId": "OPH-homonymous-hemianopia-and-meyer-loop",
+   "title": "Homonymous hemianopia and Meyer loop",
+   "aliases": [
+    "homonymous hemianopia",
+    "meyer loop",
+    "macular sparing"
+   ],
+   "mergedFrom": [
+    "Homonymous hemianopia and Meyer loop"
+   ]
+  },
+  {
+   "conceptId": "OPH-cavernous-sinus-syndrome",
+   "title": "Cavernous sinus syndrome",
+   "aliases": [
+    "cavernous sinus",
+    "cn6 cavernous",
+    "sinus thrombosis"
+   ],
+   "mergedFrom": [
+    "Cavernous sinus syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-preseptal-versus-orbital-cellulitis",
+   "title": "Preseptal versus orbital cellulitis",
+   "aliases": [
+    "preseptal cellulitis",
+    "chandler stages",
+    "periorbital vs orbital"
+   ],
+   "mergedFrom": [
+    "Preseptal versus orbital cellulitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-orbital-dermoid-cyst",
+   "title": "Orbital dermoid cyst",
+   "aliases": [
+    "dermoid cyst orbit",
+    "superotemporal cyst",
+    "choristoma orbit"
+   ],
+   "mergedFrom": [
+    "Orbital dermoid cyst"
+   ]
+  },
+  {
+   "conceptId": "OPH-basal-cell-carcinoma-of-the-eyelid",
+   "title": "Basal cell carcinoma of the eyelid",
+   "aliases": [
+    "eyelid bcc",
+    "rodent ulcer lid",
+    "mohs eyelid"
+   ],
+   "mergedFrom": [
+    "Basal cell carcinoma of the eyelid"
+   ]
+  },
+  {
+   "conceptId": "OPH-sebaceous-gland-carcinoma-of-eyelid",
+   "title": "Sebaceous gland carcinoma of eyelid",
+   "aliases": [
+    "sebaceous carcinoma",
+    "masquerade lid tumor",
+    "oil red o eyelid"
+   ],
+   "mergedFrom": [
+    "Sebaceous gland carcinoma of eyelid"
+   ]
+  },
+  {
+   "conceptId": "OPH-pinhole-test-and-stenopeic-slit",
+   "title": "Pinhole test and stenopeic slit",
+   "aliases": [
+    "pinhole test",
+    "stenopeic slit",
+    "pinhole acuity"
+   ],
+   "mergedFrom": [
+    "Pinhole test and stenopeic slit"
+   ]
+  },
+  {
+   "conceptId": "OPH-retinoscopy-and-neutralization",
+   "title": "Retinoscopy and neutralization",
+   "aliases": [
+    "retinoscopy",
+    "scissor reflex",
+    "streak retinoscope"
+   ],
+   "mergedFrom": [
+    "Retinoscopy and neutralization"
+   ]
+  },
+  {
+   "conceptId": "OPH-keratoglobus",
+   "title": "Keratoglobus",
+   "aliases": [
+    "keratoglobus",
+    "globular cornea",
+    "brittle cornea"
+   ],
+   "mergedFrom": [
+    "Keratoglobus"
+   ]
+  },
+  {
+   "conceptId": "OPH-megalocornea-versus-buphthalmos",
+   "title": "Megalocornea versus buphthalmos",
+   "aliases": [
+    "megalocornea",
+    "x-linked megalocornea",
+    "corneal diameter"
+   ],
+   "mergedFrom": [
+    "Megalocornea versus buphthalmos"
+   ]
+  },
+  {
+   "conceptId": "OPH-schnyder-corneal-dystrophy",
+   "title": "Schnyder corneal dystrophy (UBIAD1)",
+   "aliases": [
+    "schnyder dystrophy",
+    "crystalline cornea",
+    "ubiad1 cornea"
+   ],
+   "mergedFrom": [
+    "Schnyder corneal dystrophy (UBIAD1)"
+   ]
+  },
+  {
+   "conceptId": "OPH-reis-bucklers-corneal-dystrophy",
+   "title": "Reis-Bucklers corneal dystrophy",
+   "aliases": [
+    "reis bucklers",
+    "bowman dystrophy",
+    "geographic bowman"
+   ],
+   "mergedFrom": [
+    "Reis-Bucklers corneal dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-posterior-polymorphous-corneal-dystrophy",
+   "title": "Posterior polymorphous corneal dystrophy",
+   "aliases": [
+    "ppcd",
+    "railroad track cornea",
+    "endothelial vesicles"
+   ],
+   "mergedFrom": [
+    "Posterior polymorphous corneal dystrophy"
+   ]
+  },
+  {
+   "conceptId": "OPH-salzmann-nodular-corneal-degeneration",
+   "title": "Salzmann nodular corneal degeneration",
+   "aliases": [
+    "salzmann degeneration",
+    "corneal nodules",
+    "bluish white nodules"
+   ],
+   "mergedFrom": [
+    "Salzmann nodular corneal degeneration"
+   ]
+  },
+  {
+   "conceptId": "OPH-climatic-droplet-keratopathy",
+   "title": "Climatic droplet keratopathy",
+   "aliases": [
+    "spheroidal degeneration",
+    "labrador keratopathy",
+    "climatic droplet"
+   ],
+   "mergedFrom": [
+    "Climatic droplet keratopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-cornea-verticillata",
+   "title": "Cornea verticillata (vortex keratopathy)",
+   "aliases": [
+    "cornea verticillata",
+    "vortex keratopathy",
+    "amiodarone cornea"
+   ],
+   "mergedFrom": [
+    "Cornea verticillata (vortex keratopathy)"
+   ]
+  },
+  {
+   "conceptId": "OPH-neurotrophic-keratopathy",
+   "title": "Neurotrophic keratopathy (CN V palsy)",
+   "aliases": [
+    "neurotrophic keratitis",
+    "cn5 corneal ulcer",
+    "cenegermin"
+   ],
+   "mergedFrom": [
+    "Neurotrophic keratopathy (CN V palsy)"
+   ]
+  },
+  {
+   "conceptId": "OPH-exposure-keratopathy",
+   "title": "Exposure keratopathy (lagophthalmos)",
+   "aliases": [
+    "exposure keratitis",
+    "lagophthalmos",
+    "bell palsy cornea"
+   ],
+   "mergedFrom": [
+    "Exposure keratopathy (lagophthalmos)"
+   ]
+  },
+  {
+   "conceptId": "OPH-thygeson-superficial-punctate-keratitis",
+   "title": "Thygeson superficial punctate keratitis",
+   "aliases": [
+    "thygeson spk",
+    "thygeson keratitis",
+    "stellate epithelial"
+   ],
+   "mergedFrom": [
+    "Thygeson superficial punctate keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-filamentary-keratitis",
+   "title": "Filamentary keratitis",
+   "aliases": [
+    "corneal filaments",
+    "acetylcysteine eye",
+    "mucus strands cornea"
+   ],
+   "mergedFrom": [
+    "Filamentary keratitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-aniridia",
+   "title": "Aniridia (PAX6 mutation)",
+   "aliases": [
+    "aniridia",
+    "pax6 mutation",
+    "wagr syndrome"
+   ],
+   "mergedFrom": [
+    "Aniridia (PAX6 mutation)"
+   ]
+  },
+  {
+   "conceptId": "OPH-axenfeld-rieger-syndrome",
+   "title": "Axenfeld-Rieger syndrome",
+   "aliases": [
+    "axenfeld rieger",
+    "posterior embryotoxon",
+    "pitx2 glaucoma"
+   ],
+   "mergedFrom": [
+    "Axenfeld-Rieger syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-iridocorneal-endothelial-syndrome",
+   "title": "Iridocorneal endothelial (ICE) syndrome",
+   "aliases": [
+    "ice syndrome",
+    "chandler syndrome",
+    "cogan reese"
+   ],
+   "mergedFrom": [
+    "Iridocorneal endothelial (ICE) syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-albinism-and-oculocutaneous",
+   "title": "Ocular albinism and oculocutaneous",
+   "aliases": [
+    "ocular albinism",
+    "foveal hypoplasia",
+    "chiasmal misrouting"
+   ],
+   "mergedFrom": [
+    "Ocular albinism and oculocutaneous"
+   ]
+  },
+  {
+   "conceptId": "OPH-uveal-effusion-syndrome",
+   "title": "Uveal effusion syndrome (nanophthalmos)",
+   "aliases": [
+    "uveal effusion",
+    "nanophthalmos",
+    "scleral window"
+   ],
+   "mergedFrom": [
+    "Uveal effusion syndrome (nanophthalmos)"
+   ]
+  },
+  {
+   "conceptId": "OPH-sturge-weber-ocular-manifestations",
+   "title": "Sturge-Weber ocular manifestations",
+   "aliases": [
+    "sturge weber eye",
+    "tomato ketchup fundus",
+    "choroidal hemangioma"
+   ],
+   "mergedFrom": [
+    "Sturge-Weber ocular manifestations"
+   ]
+  },
+  {
+   "conceptId": "OPH-tuberous-sclerosis-ocular-hamartoma",
+   "title": "Tuberous sclerosis ocular hamartoma",
+   "aliases": [
+    "retinal hamartoma",
+    "mulberry retina",
+    "tuberous sclerosis eye"
+   ],
+   "mergedFrom": [
+    "Tuberous sclerosis ocular hamartoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-wyburn-mason-syndrome",
+   "title": "Wyburn-Mason syndrome (racemose)",
+   "aliases": [
+    "wyburn mason",
+    "racemose hemangioma",
+    "bag of worms retina"
+   ],
+   "mergedFrom": [
+    "Wyburn-Mason syndrome (racemose)"
+   ]
+  },
+  {
+   "conceptId": "OPH-exudative-vs-tractional-rd",
+   "title": "Exudative vs tractional RD",
+   "aliases": [
+    "exudative rd",
+    "tractional rd",
+    "shifting fluid rd"
+   ],
+   "mergedFrom": [
+    "Exudative vs tractional RD"
+   ]
+  },
+  {
+   "conceptId": "OPH-familial-exudative-vitreoretinopathy",
+   "title": "Familial exudative vitreoretinopathy",
+   "aliases": [
+    "fevr",
+    "wnt retina",
+    "temporal dragging"
+   ],
+   "mergedFrom": [
+    "Familial exudative vitreoretinopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-x-linked-juvenile-retinoschisis",
+   "title": "X-linked juvenile retinoschisis (RS1)",
+   "aliases": [
+    "xlrs",
+    "juvenile retinoschisis",
+    "spoke wheel fovea"
+   ],
+   "mergedFrom": [
+    "X-linked juvenile retinoschisis (RS1)"
+   ]
+  },
+  {
+   "conceptId": "OPH-choroideremia",
+   "title": "Choroideremia (X-linked CHM gene)",
+   "aliases": [
+    "choroideremia",
+    "chm gene",
+    "rep1 retina"
+   ],
+   "mergedFrom": [
+    "Choroideremia (X-linked CHM gene)"
+   ]
+  },
+  {
+   "conceptId": "OPH-gyrate-atrophy",
+   "title": "Gyrate atrophy (ornithine excess)",
+   "aliases": [
+    "gyrate atrophy",
+    "ornithine retina",
+    "oat deficiency"
+   ],
+   "mergedFrom": [
+    "Gyrate atrophy (ornithine excess)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-syphilis",
+   "title": "Ocular syphilis (placoid)",
+   "aliases": [
+    "ocular syphilis",
+    "syphilitic uveitis",
+    "asppc retina"
+   ],
+   "mergedFrom": [
+    "Ocular syphilis (placoid)"
+   ]
+  },
+  {
+   "conceptId": "OPH-bartonella-neuroretinitis",
+   "title": "Bartonella neuroretinitis",
+   "aliases": [
+    "cat scratch eye",
+    "bartonella retina",
+    "macular star"
+   ],
+   "mergedFrom": [
+    "Bartonella neuroretinitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-cysticercosis",
+   "title": "Ocular cysticercosis (Taenia solium)",
+   "aliases": [
+    "ocular cysticercosis",
+    "intravitreal cyst",
+    "taenia solium eye"
+   ],
+   "mergedFrom": [
+    "Ocular cysticercosis (Taenia solium)"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-onchocerciasis",
+   "title": "Ocular onchocerciasis (river blindness)",
+   "aliases": [
+    "river blindness",
+    "onchocerciasis eye",
+    "simulium blackfly"
+   ],
+   "mergedFrom": [
+    "Ocular onchocerciasis (river blindness)"
+   ]
+  },
+  {
+   "conceptId": "OPH-loa-loa-subconjunctival-migration",
+   "title": "Loa loa subconjunctival migration",
+   "aliases": [
+    "loa loa eye",
+    "african eye worm",
+    "calabar swelling"
+   ],
+   "mergedFrom": [
+    "Loa loa subconjunctival migration"
+   ]
+  },
+  {
+   "conceptId": "OPH-orbital-mucormycosis",
+   "title": "Orbital mucormycosis (rhino-orbital)",
+   "aliases": [
+    "mucormycosis orbit",
+    "rhino orbital mucor",
+    "black eschar orbit"
+   ],
+   "mergedFrom": [
+    "Orbital mucormycosis (rhino-orbital)"
+   ]
+  },
+  {
+   "conceptId": "OPH-allergic-fungal-sinusitis-proptosis",
+   "title": "Allergic fungal sinusitis proptosis",
+   "aliases": [
+    "allergic fungal sinus",
+    "charcot leyden orbit",
+    "afsr proptosis"
+   ],
+   "mergedFrom": [
+    "Allergic fungal sinusitis proptosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-lacrimal-gland-pleomorphic-adenoma",
+   "title": "Lacrimal gland pleomorphic adenoma",
+   "aliases": [
+    "pleomorphic adenoma",
+    "benign mixed lacrimal",
+    "lacrimal fossa mass"
+   ],
+   "mergedFrom": [
+    "Lacrimal gland pleomorphic adenoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-adenoid-cystic-carcinoma-lacrimal",
+   "title": "Adenoid cystic carcinoma lacrimal",
+   "aliases": [
+    "adenoid cystic orbit",
+    "lacrimal carcinoma",
+    "swiss cheese orbit"
+   ],
+   "mergedFrom": [
+    "Adenoid cystic carcinoma lacrimal"
+   ]
+  },
+  {
+   "conceptId": "OPH-cavernous-hemangioma-of-the-orbit",
+   "title": "Cavernous hemangioma of the orbit",
+   "aliases": [
+    "orbital hemangioma",
+    "intraconal mass",
+    "cavernous malformation"
+   ],
+   "mergedFrom": [
+    "Cavernous hemangioma of the orbit"
+   ]
+  },
+  {
+   "conceptId": "OPH-orbital-lymphangioma",
+   "title": "Orbital lymphangioma (venolymphatic)",
+   "aliases": [
+    "orbital lymphangioma",
+    "chocolate cyst orbit",
+    "venolymphatic orbit"
+   ],
+   "mergedFrom": [
+    "Orbital lymphangioma (venolymphatic)"
+   ]
+  },
+  {
+   "conceptId": "OPH-orbital-varix",
+   "title": "Orbital varix (postural proptosis)",
+   "aliases": [
+    "orbital varix",
+    "valsalva proptosis",
+    "intermittent proptosis"
+   ],
+   "mergedFrom": [
+    "Orbital varix (postural proptosis)"
+   ]
+  },
+  {
+   "conceptId": "OPH-primary-vitreoretinal-lymphoma",
+   "title": "Primary vitreoretinal lymphoma",
+   "aliases": [
+    "ocular lymphoma",
+    "masquerade uveitis",
+    "pvrl dlbcl"
+   ],
+   "mergedFrom": [
+    "Primary vitreoretinal lymphoma"
+   ]
+  },
+  {
+   "conceptId": "OPH-choroidal-metastasis",
+   "title": "Choroidal metastasis (breast and lung)",
+   "aliases": [
+    "choroidal metastasis",
+    "ocular metastasis",
+    "metastatic choroid"
+   ],
+   "mergedFrom": [
+    "Choroidal metastasis (breast and lung)"
+   ]
+  },
+  {
+   "conceptId": "OPH-congenital-hypertrophy-of-rpe",
+   "title": "Congenital hypertrophy of RPE (CHRPE)",
+   "aliases": [
+    "chrpe",
+    "bear tracks retina",
+    "gardner syndrome eye"
+   ],
+   "mergedFrom": [
+    "Congenital hypertrophy of RPE (CHRPE)"
+   ]
+  },
+  {
+   "conceptId": "OPH-solar-and-laser-pointer-retinopathy",
+   "title": "Solar and laser pointer retinopathy",
+   "aliases": [
+    "solar retinopathy",
+    "eclipse retinopathy",
+    "laser maculopathy"
+   ],
+   "mergedFrom": [
+    "Solar and laser pointer retinopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-commotio-retinae",
+   "title": "Commotio retinae (Berlin edema)",
+   "aliases": [
+    "commotio retinae",
+    "berlin edema",
+    "blunt retinal whitening"
+   ],
+   "mergedFrom": [
+    "Commotio retinae (Berlin edema)"
+   ]
+  },
+  {
+   "conceptId": "OPH-choroidal-rupture-after-blunt-trauma",
+   "title": "Choroidal rupture after blunt trauma",
+   "aliases": [
+    "choroidal rupture",
+    "crescentic scar retina",
+    "traumatic cnv"
+   ],
+   "mergedFrom": [
+    "Choroidal rupture after blunt trauma"
+   ]
+  },
+  {
+   "conceptId": "OPH-avulsion-of-the-optic-nerve",
+   "title": "Avulsion of the optic nerve",
+   "aliases": [
+    "optic nerve avulsion",
+    "lamina cribrosa tear",
+    "traumatic npl"
+   ],
+   "mergedFrom": [
+    "Avulsion of the optic nerve"
+   ]
+  },
+  {
+   "conceptId": "OPH-terson-syndrome",
+   "title": "Terson syndrome (SAH vitreous bleed)",
+   "aliases": [
+    "terson syndrome",
+    "sah vitreous bleed",
+    "intracranial eye bleed"
+   ],
+   "mergedFrom": [
+    "Terson syndrome (SAH vitreous bleed)"
+   ]
+  },
+  {
+   "conceptId": "OPH-optic-nerve-hypoplasia",
+   "title": "Optic nerve hypoplasia (de Morsier)",
+   "aliases": [
+    "optic hypoplasia",
+    "double ring sign",
+    "septo optic dysplasia"
+   ],
+   "mergedFrom": [
+    "Optic nerve hypoplasia (de Morsier)"
+   ]
+  },
+  {
+   "conceptId": "OPH-nutritional-tobacco-alcohol-optic",
+   "title": "Nutritional tobacco-alcohol optic",
+   "aliases": [
+    "nutritional optic",
+    "tobacco alcohol optic",
+    "b12 optic neuropathy"
+   ],
+   "mergedFrom": [
+    "Nutritional tobacco-alcohol optic"
+   ]
+  },
+  {
+   "conceptId": "OPH-methanol-toxic-optic-neuropathy",
+   "title": "Methanol toxic optic neuropathy",
+   "aliases": [
+    "methanol blindness",
+    "formic acid optic",
+    "snowstorm vision"
+   ],
+   "mergedFrom": [
+    "Methanol toxic optic neuropathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-congenital-color-vision-deficiency",
+   "title": "Congenital color vision deficiency",
+   "aliases": [
+    "color blindness",
+    "ishihara plates",
+    "deuteranopia"
+   ],
+   "mergedFrom": [
+    "Congenital color vision deficiency"
+   ]
+  },
+  {
+   "conceptId": "OPH-low-vision-aids-and-kestenbaum-rule",
+   "title": "Low vision aids and Kestenbaum rule",
+   "aliases": [
+    "kestenbaum rule",
+    "low vision aids",
+    "galilean telescope"
+   ],
+   "mergedFrom": [
+    "Low vision aids and Kestenbaum rule"
+   ]
+  },
+  {
+   "conceptId": "OPH-infantile-esotropia",
+   "title": "Infantile (congenital) esotropia",
+   "aliases": [
+    "infantile esotropia",
+    "congenital esotropia",
+    "ciancia syndrome"
+   ],
+   "mergedFrom": [
+    "Infantile (congenital) esotropia"
+   ]
+  },
+  {
+   "conceptId": "OPH-intermittent-exotropia",
+   "title": "Intermittent exotropia (X(T))",
+   "aliases": [
+    "intermittent exotropia",
+    "exotropia",
+    "divergence excess"
+   ],
+   "mergedFrom": [
+    "Intermittent exotropia (X(T))"
+   ]
+  },
+  {
+   "conceptId": "OPH-dissociated-vertical-deviation",
+   "title": "Dissociated vertical deviation (DVD)",
+   "aliases": [
+    "dvd",
+    "dissociated vertical",
+    "bielschowsky phenomenon"
+   ],
+   "mergedFrom": [
+    "Dissociated vertical deviation (DVD)"
+   ]
+  },
+  {
+   "conceptId": "OPH-a-pattern-and-v-pattern-strabismus",
+   "title": "A-pattern and V-pattern strabismus",
+   "aliases": [
+    "a-pattern strabismus",
+    "v-pattern strabismus",
+    "alphabet patterns"
+   ],
+   "mergedFrom": [
+    "A-pattern and V-pattern strabismus"
+   ]
+  },
+  {
+   "conceptId": "OPH-cover-uncover-and-prism-cover-tests",
+   "title": "Cover-uncover and prism cover tests",
+   "aliases": [
+    "cover uncover test",
+    "hirschberg test",
+    "krimsky test"
+   ],
+   "mergedFrom": [
+    "Cover-uncover and prism cover tests"
+   ]
+  },
+  {
+   "conceptId": "OPH-synoptophore-and-binocular-vision",
+   "title": "Synoptophore and binocular vision",
+   "aliases": [
+    "synoptophore",
+    "binocular single vision",
+    "bagolini glasses"
+   ],
+   "mergedFrom": [
+    "Synoptophore and binocular vision"
+   ]
+  },
+  {
+   "conceptId": "OPH-amblyopia-classification-and-therapy",
+   "title": "Amblyopia classification and therapy",
+   "aliases": [
+    "amblyopia therapy",
+    "patching",
+    "crowding phenomenon"
+   ],
+   "mergedFrom": [
+    "Amblyopia classification and therapy"
+   ]
+  },
+  {
+   "conceptId": "OPH-presbyopia-and-accommodation",
+   "title": "Presbyopia and accommodation",
+   "aliases": [
+    "presbyopia",
+    "helmholtz accommodation",
+    "near add"
+   ],
+   "mergedFrom": [
+    "Presbyopia and accommodation"
+   ]
+  },
+  {
+   "conceptId": "OPH-anisometropia-and-aniseikonia",
+   "title": "Anisometropia and aniseikonia",
+   "aliases": [
+    "anisometropia",
+    "aniseikonia",
+    "knapp rule"
+   ],
+   "mergedFrom": [
+    "Anisometropia and aniseikonia"
+   ]
+  },
+  {
+   "conceptId": "OPH-aphakia-and-pseudophakia-optics",
+   "title": "Aphakia and pseudophakia optics",
+   "aliases": [
+    "aphakia",
+    "pseudophakia",
+    "ring scotoma"
+   ],
+   "mergedFrom": [
+    "Aphakia and pseudophakia optics"
+   ]
+  },
+  {
+   "conceptId": "OPH-contact-lens-types-and-complications",
+   "title": "Contact lens types and complications",
+   "aliases": [
+    "contact lens",
+    "rgp lens",
+    "corneal hypoxia"
+   ],
+   "mergedFrom": [
+    "Contact lens types and complications"
+   ]
+  },
+  {
+   "conceptId": "OPH-direct-vs-indirect-ophthalmoscopy",
+   "title": "Direct vs indirect ophthalmoscopy",
+   "aliases": [
+    "direct ophthalmoscope",
+    "indirect ophthalmoscope",
+    "fundoscopy"
+   ],
+   "mergedFrom": [
+    "Direct vs indirect ophthalmoscopy"
+   ]
+  },
+  {
+   "conceptId": "OPH-gonioscopy-and-shaffer-angle-grading",
+   "title": "Gonioscopy and Shaffer angle grading",
+   "aliases": [
+    "gonioscopy",
+    "shaffer grading",
+    "indentation gonioscopy"
+   ],
+   "mergedFrom": [
+    "Gonioscopy and Shaffer angle grading"
+   ]
+  },
+  {
+   "conceptId": "OPH-tonometry-methods-and-cct-errors",
+   "title": "Tonometry methods and CCT errors",
+   "aliases": [
+    "goldmann tonometry",
+    "imbert-fick",
+    "central corneal thickness"
+   ],
+   "mergedFrom": [
+    "Tonometry methods and CCT errors"
+   ]
+  },
+  {
+   "conceptId": "OPH-automated-perimetry",
+   "title": "Automated perimetry (Humphrey VF)",
+   "aliases": [
+    "humphrey visual field",
+    "automated perimetry",
+    "glaucoma field"
+   ],
+   "mergedFrom": [
+    "Automated perimetry (Humphrey VF)"
+   ]
+  },
+  {
+   "conceptId": "OPH-fundus-fluorescein-angiography",
+   "title": "Fundus fluorescein angiography (FFA)",
+   "aliases": [
+    "fluorescein angiography",
+    "ffa",
+    "hyperfluorescence"
+   ],
+   "mergedFrom": [
+    "Fundus fluorescein angiography (FFA)"
+   ]
+  },
+  {
+   "conceptId": "OPH-optical-coherence-tomography",
+   "title": "Optical coherence tomography (OCT)",
+   "aliases": [
+    "oct imaging",
+    "sd-oct",
+    "oct angiography"
+   ],
+   "mergedFrom": [
+    "Optical coherence tomography (OCT)"
+   ]
+  },
+  {
+   "conceptId": "OPH-electroretinography-and-eog",
+   "title": "Electroretinography (ERG) and EOG",
+   "aliases": [
+    "electroretinogram",
+    "erg",
+    "electro-oculogram"
+   ],
+   "mergedFrom": [
+    "Electroretinography (ERG) and EOG"
+   ]
+  },
+  {
+   "conceptId": "OPH-visual-evoked-potential",
+   "title": "Visual evoked potential (VEP)",
+   "aliases": [
+    "visual evoked potential",
+    "vep",
+    "p100 latency"
+   ],
+   "mergedFrom": [
+    "Visual evoked potential (VEP)"
+   ]
+  },
+  {
+   "conceptId": "OPH-keratometry-and-corneal-topography",
+   "title": "Keratometry and corneal topography",
+   "aliases": [
+    "keratometry",
+    "corneal topography",
+    "pentacam scheimpflug"
+   ],
+   "mergedFrom": [
+    "Keratometry and corneal topography"
+   ]
+  },
+  {
+   "conceptId": "OPH-laser-photocoagulation-in-ophthalmology",
+   "title": "Laser photocoagulation in ophthalmology",
+   "aliases": [
+    "ophthalmic lasers",
+    "nd yag laser",
+    "argon laser"
+   ],
+   "mergedFrom": [
+    "Laser photocoagulation in ophthalmology"
+   ]
+  },
+  {
+   "conceptId": "OPH-intravitreal-anti-vegf-pharmacology",
+   "title": "Intravitreal anti-VEGF pharmacology",
+   "aliases": [
+    "anti-vegf",
+    "ranibizumab",
+    "aflibercept"
+   ],
+   "mergedFrom": [
+    "Intravitreal anti-VEGF pharmacology"
+   ]
+  },
+  {
+   "conceptId": "OPH-topical-ocular-drug-pharmacokinetics",
+   "title": "Topical ocular drug pharmacokinetics",
+   "aliases": [
+    "ocular pharmacokinetics",
+    "corneal barrier",
+    "punctal occlusion"
+   ],
+   "mergedFrom": [
+    "Topical ocular drug pharmacokinetics"
+   ]
+  },
+  {
+   "conceptId": "OPH-ocular-manifestations-of-systemic-sle",
+   "title": "Ocular manifestations of systemic SLE",
+   "aliases": [
+    "ocular sle",
+    "lupus retinopathy",
+    "cotton-wool spots"
+   ],
+   "mergedFrom": [
+    "Ocular manifestations of systemic SLE"
+   ]
+  },
+  {
+   "conceptId": "OPH-stevens-johnson-syndrome-ocular-sequelae",
+   "title": "Stevens-Johnson syndrome ocular sequelae",
+   "aliases": [
+    "stevens-johnson ocular",
+    "sjs ten eye",
+    "symblepharon"
+   ],
+   "mergedFrom": [
+    "Stevens-Johnson syndrome ocular sequelae"
+   ]
+  },
+  {
+   "conceptId": "OPH-atopic-keratoconjunctivitis",
+   "title": "Atopic keratoconjunctivitis (AKC)",
+   "aliases": [
+    "atopic conjunctivitis",
+    "akc",
+    "dennie-morgan fold"
+   ],
+   "mergedFrom": [
+    "Atopic keratoconjunctivitis (AKC)"
+   ]
+  },
+  {
+   "conceptId": "OPH-infectious-vs-allergic-conjunctivitis",
+   "title": "Infectious vs allergic conjunctivitis",
+   "aliases": [
+    "conjunctivitis",
+    "follicular vs papillary",
+    "red eye"
+   ],
+   "mergedFrom": [
+    "Infectious vs allergic conjunctivitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-adult-inclusion-conjunctivitis",
+   "title": "Adult inclusion conjunctivitis",
+   "aliases": [
+    "inclusion conjunctivitis",
+    "chlamydia conjunctivitis",
+    "serovars d-k"
+   ],
+   "mergedFrom": [
+    "Adult inclusion conjunctivitis"
+   ]
+  },
+  {
+   "conceptId": "OPH-limbal-stem-cell-deficiency",
+   "title": "Limbal stem cell deficiency (LSCD)",
+   "aliases": [
+    "limbal stem cell loss",
+    "lscd",
+    "palisades of vogt"
+   ],
+   "mergedFrom": [
+    "Limbal stem cell deficiency (LSCD)"
+   ]
+  },
+  {
+   "conceptId": "OPH-corneal-arcus-and-lipid-keratopathy",
+   "title": "Corneal arcus and lipid keratopathy",
+   "aliases": [
+    "corneal arcus",
+    "arcus senilis",
+    "lipid keratopathy"
+   ],
+   "mergedFrom": [
+    "Corneal arcus and lipid keratopathy"
+   ]
+  },
+  {
+   "conceptId": "OPH-keratoplasty",
+   "title": "Keratoplasty (PKP, DALK, DSAEK, DMEK)",
+   "aliases": [
+    "keratoplasty",
+    "dalk",
+    "dmek dsaek"
+   ],
+   "mergedFrom": [
+    "Keratoplasty (PKP, DALK, DSAEK, DMEK)"
+   ]
+  },
+  {
+   "conceptId": "OPH-corneal-collagen-cross-linking",
+   "title": "Corneal collagen cross-linking (CXL)",
+   "aliases": [
+    "collagen cross-linking",
+    "cxl",
+    "dresden protocol"
+   ],
+   "mergedFrom": [
+    "Corneal collagen cross-linking (CXL)"
+   ]
+  },
+  {
+   "conceptId": "OPH-uveitis-glaucoma-hyphema-syndrome",
+   "title": "Uveitis-glaucoma-hyphema (UGH) syndrome",
+   "aliases": [
+    "ugh syndrome",
+    "ellingson syndrome",
+    "iol chafing"
+   ],
+   "mergedFrom": [
+    "Uveitis-glaucoma-hyphema (UGH) syndrome"
+   ]
+  },
+  {
+   "conceptId": "OPH-glaucoma-drainage-devices",
+   "title": "Glaucoma drainage devices (GDD)",
+   "aliases": [
+    "glaucoma drainage device",
+    "ahmed valve",
+    "baerveldt tube"
+   ],
+   "mergedFrom": [
+    "Glaucoma drainage devices (GDD)"
+   ]
+  },
+  {
+   "conceptId": "OPH-epiblepharon-vs-congenital-entropion",
+   "title": "Epiblepharon vs congenital entropion",
+   "aliases": [
+    "epiblepharon",
+    "congenital entropion",
+    "hotz procedure"
+   ],
+   "mergedFrom": [
+    "Epiblepharon vs congenital entropion"
+   ]
+  },
+  {
+   "conceptId": "OPH-trichiasis-and-distichiasis",
+   "title": "Trichiasis and distichiasis",
+   "aliases": [
+    "trichiasis",
+    "distichiasis",
+    "lymphedema-distichiasis"
+   ],
+   "mergedFrom": [
+    "Trichiasis and distichiasis"
+   ]
+  },
+  {
+   "conceptId": "OPH-floppy-eyelid-syndrome",
+   "title": "Floppy eyelid syndrome (FES)",
+   "aliases": [
+    "floppy eyelid syndrome",
+    "fes",
+    "obstructive sleep apnea"
+   ],
+   "mergedFrom": [
+    "Floppy eyelid syndrome (FES)"
+   ]
+  },
+  {
+   "conceptId": "OPH-essential-blepharospasm-and-hemifacial",
+   "title": "Essential blepharospasm and hemifacial",
+   "aliases": [
+    "blepharospasm",
+    "hemifacial spasm",
+    "meige syndrome"
+   ],
+   "mergedFrom": [
+    "Essential blepharospasm and hemifacial"
+   ]
+  },
+  {
+   "conceptId": "OPH-capillary-hemangioma-of-the-eyelid",
+   "title": "Capillary hemangioma of the eyelid",
+   "aliases": [
+    "capillary hemangioma",
+    "infantile hemangioma",
+    "propranolol"
+   ],
+   "mergedFrom": [
+    "Capillary hemangioma of the eyelid"
+   ]
+  },
+  {
+   "conceptId": "OPH-squamous-cell-carcinoma-of-the-eyelid",
+   "title": "Squamous cell carcinoma of the eyelid",
+   "aliases": [
+    "eyelid scc",
+    "squamous cell carcinoma",
+    "mohs surgery"
+   ],
+   "mergedFrom": [
+    "Squamous cell carcinoma of the eyelid"
+   ]
+  },
+  {
+   "conceptId": "OPH-conjunctival-melanoma-and-pam",
+   "title": "Conjunctival melanoma and PAM",
+   "aliases": [
+    "conjunctival melanoma",
+    "pam with atypia",
+    "conjunctival pam"
+   ],
+   "mergedFrom": [
+    "Conjunctival melanoma and PAM"
+   ]
+  },
+  {
+   "conceptId": "OPH-epiphora-and-jones-dye-tests",
+   "title": "Epiphora and Jones dye tests",
+   "aliases": [
+    "epiphora",
+    "jones dye test",
+    "dacryocystorhinostomy"
+   ],
+   "mergedFrom": [
+    "Epiphora and Jones dye tests"
+   ]
+  },
+  {
+   "conceptId": "OPH-marcus-gunn-jaw-winking-ptosis",
+   "title": "Marcus Gunn jaw-winking ptosis",
+   "aliases": [
+    "marcus gunn jaw winking",
+    "jaw-winking ptosis",
+    "synkinetic ptosis"
+   ],
+   "mergedFrom": [
+    "Marcus Gunn jaw-winking ptosis"
+   ]
+  },
+  {
+   "conceptId": "OPH-blepharophimosis-syndrome",
+   "title": "Blepharophimosis syndrome (BPES)",
+   "aliases": [
+    "bpes",
+    "blepharophimosis",
+    "foxl2 mutation"
+   ],
+   "mergedFrom": [
+    "Blepharophimosis syndrome (BPES)"
+   ]
+  },
+  {
+   "conceptId": "OPH-alport-syndrome-ocular-manifestations",
+   "title": "Alport syndrome ocular manifestations",
+   "aliases": [
+    "alport syndrome eye",
+    "anterior lenticonus",
+    "col4a5"
+   ],
+   "mergedFrom": [
+    "Alport syndrome ocular manifestations"
+   ]
+  },
+  {
+   "conceptId": "OPH-myotonic-dystrophy-ocular-signs",
+   "title": "Myotonic dystrophy ocular signs",
+   "aliases": [
+    "myotonic dystrophy eye",
+    "christmas tree cataract",
+    "dmpk"
+   ],
+   "mergedFrom": [
+    "Myotonic dystrophy ocular signs"
+   ]
+  },
+  {
+   "conceptId": "OPH-jia-associated-pediatric-uveitis",
+   "title": "JIA-associated pediatric uveitis",
+   "aliases": [
+    "jia uveitis",
+    "pediatric uveitis",
+    "white-eye uveitis"
+   ],
+   "mergedFrom": [
+    "JIA-associated pediatric uveitis"
+   ]
+  }
+ ],
+ "toExisting": [
+  {
+   "concept": "Trochlear nerve (CN IV) palsy",
+   "conceptId": "OPH-trochlear-palsy"
+  },
+  {
+   "concept": "Thyroid eye disease (Graves orbitopathy)",
+   "conceptId": "OPH-thyroid-eye-disease"
+  },
+  {
+   "concept": "Vernal keratoconjunctivitis (VKC)",
+   "conceptId": "OPH-vkc"
+  }
+ ],
+ "wrongSubject": []
+}

@@ -1,0 +1,181 @@
+PAT-acd | Anaemia of chronic disease | acd, anaemia of inflammation, anaemia of ckd, chronic disease, hepcidin, il-6
+PAT-acquired-haemophilia | Acquired haemophilia A | acquired haemophilia, fviii inhibitor, aha, acquired hemophilia, factor viii inhibitor, aptt mixing
+PAT-acute-inflammation | Acute inflammation and mediators | acute inflammation, chemotaxis, leukotrienes, lipoxins, acute-phase, esr
+PAT-adaptation | Hypertrophy, hyperplasia, metaplasia | hypertrophy, hyperplasia, metaplasia, cell adaptation
+PAT-addison | Addison disease | addison, adrenal insufficiency, hypoadrenalism, adrenal
+PAT-aiha | Autoimmune haemolytic anaemia | aiha, cold agglutinin, evans, coombs test, dat
+PAT-aire-foxp3 | AIRE and FOXP3 disorders | aps-1, aire, ipex, foxp3, polyendocrine
+PAT-alcoholic-liver | Fatty liver and alcoholic liver disease | alcoholic hepatitis, mallory bodies, steatosis, fatty liver, ald
+PAT-all | Acute lymphoblastic leukaemia (ALL) | all, b-all, t-all, lymphoblastic, csf blasts, intrathecal
+PAT-alzheimer | Dementias (Alzheimer, Pick) | ad, alzheimer, amyloid plaques, neurofibrillary tangles, pick disease, ftd
+PAT-aml | AML and APL | aml, auer rods, npm1, chloroma, myeloperoxidase, apl
+PAT-amyloidosis | Amyloidosis | amyloid, congo red, aa, al, attr
+PAT-antibody-deficiency | Primary antibody deficiencies | xla, bruton, selective iga, hyper-igm, cd40l
+PAT-aortic | Aortic aneurysm and dissection | aaa, aortic dissection, aortic aneurysm, medial necrosis
+PAT-apoptosis | Apoptosis | apoptosis, bcl-2, caspase-9, cytochrome c, programmed cell death, fas deficiency
+PAT-ards | ARDS and pulmonary oedema | ards, diffuse alveolar damage, cardiogenic oedema, pulmonary oedema
+PAT-arthritis-joint-pathology | Arthritis and synovial pathology | gout, rheumatoid arthritis, osteoarthritis, synovial lesions
+PAT-asbestos | Asbestos-related disease | asbestos, asbestosis, mesothelioma, pleural plaques, bronchogenic carcinoma
+PAT-atrophy | Atrophy | atrophy, lipofuscin, brown atrophy
+PAT-autoimmune-ctd | Autoimmune connective tissue diseases | sjogren syndrome, systemic sclerosis, scleroderma
+PAT-autophagy | Autophagy and ER stress | autophagy, upr, er stress, unfolded protein
+PAT-bcc | Non-melanoma skin cancers | bcc, gorlin, ptch1, nodular bcc, rodent ulcer
+PAT-berry-aneurysm | Berry aneurysm (saccular) | acom, circle of willis, saccular aneurysm, subarachnoid haemorrhage
+PAT-blood-components | Blood components and blood groups | cryoprecipitate, storage lesion, bombay, abo
+PAT-bone-tumours | Bone tumours and tumour-like lesions | osteosarcoma, ewing sarcoma, osteochondroma, aneurysmal bone cyst
+PAT-breast-subtypes | Breast cancer molecular subtypes | molecular subtypes, her2, brca, triple negative, er
+PAT-bronchiectasis | Bronchiectasis | bronchiectasis, pcd, kartagener, ciliary dyskinesia, hrct, pertussis
+PAT-burkitt | Burkitt lymphoma | burkitt, c-myc, t(8;14), starry sky, tumour lysis
+PAT-calcification | Calcification (dystrophic, metastatic) | dystrophic, metastatic calcification, psammoma, monckeberg, calcium deposits
+PAT-cancer-metabolism | Cancer metabolism (Warburg, IDH) | warburg, idh1, idh2, 2-hg, aerobic glycolysis
+PAT-carcinoid | Carcinoid tumour and syndrome | carcinoid, carcinoid heart, serotonin, 5-hiaa
+PAT-cardiomyopathy | Cardiomyopathy and myocarditis | hcm, arvc, cardiomyopathy, sudden death
+PAT-castleman | Castleman disease | castleman, hyaline vascular, plasma cell variant, paracortex
+PAT-cell-injury | Cell injury (reversible vs irreversible) | reversible injury, irreversible injury, hydropic swelling, myelin figures, ros
+PAT-cgd | Phagocytic disorders (LAD, CGD) | cgd, nadph oxidase, catalase positive, lad, chediak-higashi
+PAT-chemical-carcinogenesis | Chemical and UV carcinogenesis | carcinogen, uv, chemical carcinogenesis, skin cancer
+PAT-chiari | Chiari malformation | chiari, tonsillar herniation
+PAT-chondrosarcoma | Chondrosarcoma and chordoma | chondrosarcoma, chordoma, notochord
+PAT-chronic-inflammation | Chronic inflammation and granuloma | granuloma, m1 m2, mmp, chronic inflammation, macrophage
+PAT-chronic-pyelo | Pyelonephritis and renal stones | cpn, xgp, papillary necrosis, malakoplakia
+PAT-cirrhosis | Cirrhosis and chronic liver disease | cirrhosis, spur cells, acanthocytes, regenerative nodules, wilson, pbc
+PAT-cll | CLL and hairy cell leukaemia | cll, richter, chronic lymphocytic, hcl, hairy cell
+PAT-cml | Chronic myeloid leukaemia (CML) | cml, philadelphia, bcr-abl, leukaemoid, t315i, ponatinib
+PAT-cns-tumours-glioneuronal | Glioneuronal and rare CNS tumours | dnet, ganglioglioma, diffuse glioma, haemangioblastoma
+PAT-coag-tests | Coagulation cascade and tests | pt, aptt, d-dimer, teg, rotem
+PAT-coeliac | Coeliac disease and Whipple disease | coeliac, celiac, whipple, tropheryma, malabsorption
+PAT-complement | Complement deficiency and HAE | hae, c1 inhibitor, complement, angioedema, c1-inh
+PAT-congenital-gi | GI anomalies and diverticula | hirschsprung, pyloric stenosis, meckel, aganglionic
+PAT-congenital-heart | Congenital heart disease | tof, tetralogy, coarctation, congenital heart
+PAT-copd | Obstructive lung disease (COPD, asthma) | copd, emphysema, chronic bronchitis, alpha-1 antitrypsin, a1at
+PAT-cpm | Central pontine myelinolysis | cpm, osmotic demyelination, hyponatraemia, pons
+PAT-crc | Colorectal carcinoma (CRC) | crc, lynch, hnpcc, kras, msi
+PAT-cutaneous-adnexal-deposits | Cutaneous adnexal and deposition lesions | adnexal tumours, cutaneous mucinoses, xanthoma, acanthosis nigricans
+PAT-demyelinating-toxic-cns | Demyelinating, toxic and congenital CNS | multiple sclerosis, nmo, leukodystrophy, wernicke
+PAT-diabetes | Diabetes mellitus | dm, diabetic nephropathy, kimmelstiel-wilson
+PAT-ecthyma | Ecthyma gangrenosum | ecthyma, pseudomonas, pseudomonas aeruginosa, gangrene skin
+PAT-embolism | Embolism (air, fat, amniotic) | fat embolism, air embolism, amniotic fluid embolism, paradoxical embolism, fes
+PAT-endocarditis | Endocarditis (infective, NBTE) | endocarditis, nbte, marantic, vegetation
+PAT-ependymoma | Ependymoma | ependymoma, ependymal rosettes, ependymal
+PAT-fanconi | Bone marrow failure syndromes | fanconi, fanconi anemia, dba, diamond blackfan
+PAT-female-genital-pathology | Uterine, cervical and vulvar pathology | endometrial carcinoma, leiomyoma, cervical pathology, vulvar lesions
+PAT-fibrous-dysplasia | Fibrous dysplasia (McCune-Albright) | fibrous dysplasia, mccune, gnas, shepherd crook, ground glass, polyostotic
+PAT-follicular-lymphoma | Follicular lymphoma and DLBCL | fl, t(14;18), follicular, dlbcl, large b-cell
+PAT-ftc | Follicular thyroid carcinoma | ftc, follicular carcinoma, follicular adenoma, bethesda iv, capsular invasion, haematogenous
+PAT-g6pd-pk | G6PD and pyruvate kinase deficiency | g6pd, pyruvate kinase, pk deficiency
+PAT-gallstones | Gallstones (cholelithiasis) | gallstones, cholelithiasis, cholesterolosis, strawberry gallbladder
+PAT-gastric | Gastric tumours (adenocarcinoma, GIST) | gastric cancer, linitis plastica, signet ring, diffuse gastric, gist
+PAT-gbs | Guillain-Barre syndrome (GBS) | gbs, guillain-barre, ascending paralysis, demyelinating neuropathy, aidp, campylobacter
+PAT-gct | Giant cell tumour of bone | gct, giant cell tumour
+PAT-germ-cell | Testicular tumours | seminoma, yolk sac, choriocarcinoma, afp, hcg
+PAT-glioblastoma | Glioblastoma (GBM) | gbm, glioblastoma, astrocytoma grade 4, pseudopalisading
+PAT-gn | Glomerulonephritis (types) | psgn, iga nephropathy, berger, crescentic, mpgn
+PAT-gpa | Granulomatosis with polyangiitis (GPA) | gpa, wegener, c-anca, pr3
+PAT-haemophilia | Coagulation factor disorders | haemophilia a, factor viii, factor ix, haemophilia b, hemophilia, factor xiii
+PAT-hamartoma | Hamartoma and PTEN syndrome | hamartoma, pten, cowden, hamartomatous
+PAT-hcc | Hepatocellular carcinoma (HCC) | hcc, aflatoxin, hepatic adenoma, hepatoma, liver cancer, hcc surveillance
+PAT-head-neck-sinonasal | Head, neck and sinonasal pathology | sinonasal tumours, nut carcinoma, thyroglossal cyst, olfactory neuroblastoma
+PAT-hepatobiliary-pathology | Cholestatic and biliary liver pathology | cholestasis, psc, biliary tumours, gallbladder
+PAT-hereditary-kidney | Hereditary kidney disease | alport, adpkd, polycystic kidney, pkd1
+PAT-hereditary-spherocytosis | Hereditary spherocytosis | hs, spherocytosis, elliptocytosis, ankyrin, spectrin
+PAT-histiocytic | Histiocytic and mast cell disorders | lch, hlh, haemophagocytic syndrome, histiocytosis
+PAT-hodgkin | Hodgkin lymphoma | hl, hodgkin, reed-sternberg, nlphl, abvd, bleomycin
+PAT-hyperaldosteronism | Primary hyperaldosteronism | conn syndrome, aldosterone, hypokalaemia, conn
+PAT-hypersensitivity | Hypersensitivity (Gell and Coombs) | gell coombs, type i, type ii, arthus, serum sickness
+PAT-hypertensive | Atherosclerosis and arteriolosclerosis | atheroma, foam cells, malignant hypertension, arteriolosclerosis, hypertension
+PAT-hyposplenism | Hyposplenism and Howell-Jolly bodies | asplenia, howell-jolly, howell jolly, splenic function
+PAT-ibc | Inflammatory breast cancer | ibc, inflammatory breast, dermal lymphatic invasion, peau d'orange, breast erythema
+PAT-ibd-colitis-appendix | IBD, colitis and appendiceal pathology | colitis, crohn disease, appendiceal tumours, ibd
+PAT-ilc | Invasive lobular carcinoma (ILC) | ilc, lobular, e-cadherin, cdh1, lobular carcinoma
+PAT-ild | Interstitial lung disease | ipf, usual interstitial, hp, sarcoidosis, pap, ild
+PAT-infarction | Infarction and gangrene | red infarct, white infarct, watershed, gangrene, infarct
+PAT-inflammatory-dermatoses | Inflammatory and blistering dermatoses | psoriasis, pemphigus, lichen planus, panniculitis
+PAT-intracranial-haem | Brain injury (haemorrhage, hypoxia) | subdural, sdh, ich, caa, haemorrhage
+PAT-itp | Thrombocytopenia (ITP, HIT) | itp, thrombocytopenia, platelet antibody, hit, heparin, platelet transfusion
+PAT-large-vasculitis | Large vessel vasculitis (GCA, Takayasu) | gca, takayasu, temporal arteritis, giant cell arteritis
+PAT-liver-coagulopathy | Coagulopathy in liver disease | liver coagulopathy, vitamin k, inr, vitamin k-dependent
+PAT-lobar-pneumonia | Lobar pneumonia | pneumococcal, lobar pneumonia, s pneumoniae, red hepatisation
+PAT-lung-carcinoma | Lung carcinoma (types) | lung cancer, adenocarcinoma, scc, sclc, alk
+PAT-lymphoma-translocations | Lymphoma translocations | t(14;18), t(8;14), t(11;14), translocation
+PAT-male-genital-uropathology | Testicular, penile and bladder lesions | bladder lesions, testicular lesions, penile pathology, epididymis
+PAT-mantle | Mantle cell lymphoma | mcl, cyclin d1, t(11;14), mantle
+PAT-marginal-zone | Marginal zone lymphoma (MALT, splenic) | malt, marginal zone, splenic mzl, gastric lymphoma
+PAT-mds | Myelodysplastic syndrome (MDS) | mds, 5q-, pseudo-pelger, cmml, del(5q), lenalidomide
+PAT-medium-vasculitis | Medium vessel vasculitis (PAN, Kawasaki) | pan, kawasaki, polyarteritis nodosa, mucocutaneous lymph node
+PAT-medulloblastoma | Medulloblastoma | medulloblastoma, pnet, cerebellum, homer wright
+PAT-megaloblastic | Megaloblastic anaemia (B12) | megaloblastic, b12 deficiency, vitamin b12, macrocytic, autoimmune gastritis, pernicious
+PAT-melanoma | Cutaneous melanoma | melanoma, breslow, sentinel node, cutaneous melanoma
+PAT-meningioma | Meningioma | meningioma, psammoma, whorled pattern, dura
+PAT-metastasis | Metastasis (routes and sites) | metastasis, troisier, virchow node, bone metastases, brain metastases
+PAT-mgus | Monoclonal gammopathy (MGUS) | mgus, waldenstrom, igm paraprotein, lymphoplasmacytic, mgrs, lcdd
+PAT-mi | Myocardial infarction (MI) | mi, stemi, infarct
+PAT-microcytic | Microcytic anaemia (IDA, sideroblastic) | ida, iron deficiency, sideroblastic, ringed sideroblasts, microcytic
+PAT-muscle | Dermatomyositis and DMD | dermatomyositis, dmd, duchenne, dystrophin, gowers sign
+PAT-myelofibrosis | Myeloproliferative neoplasms | pmf, myelofibrosis, myelophthisis, pv, et, mpn
+PAT-myeloma | Multiple myeloma | myeloma, flame cells, crab, poems, russell bodies, bence jones
+PAT-myxoma | Cardiac myxoma | myxoma, atrial myxoma, cardiac tumour, ball valve
+PAT-necrosis | Necrosis (types and patterns) | liquefactive, caseous necrosis, fibrinoid, coagulative, fat necrosis
+PAT-neoplasia | Benign vs malignant neoplasia | neoplasia, anaplasia, tnm, tumour staging
+PAT-neuroblastoma | Neuroblastoma | neuroblastoma, homer wright rosettes, mycn, vma
+PAT-neurocutaneous | Neurocutaneous syndromes | nf1, tsc, neurofibromatosis, tuberous sclerosis, phakomatosis
+PAT-odontogenic-oral-pathology | Odontogenic and oral mucosal pathology | odontogenic tumours, odontogenic cysts, oral lesions, ameloblastoma
+PAT-oedema | Oedema (transudate vs exudate) | transudate, exudate, lymphoedema, oedema, effusion
+PAT-oesophageal | Oesophageal carcinoma and Barrett | barrett, oesophageal cancer, intestinal metaplasia
+PAT-oligodendroglioma | Oligodendroglioma | oligodendroglioma, fried egg, 1p/19q, codeletion
+PAT-oncogenic-viruses | Oncogenic viruses (HPV, EBV) | hpv, e6, e7, ebv, oncogenic virus
+PAT-osteomyelitis | Osteomyelitis | osteomyelitis, sequestrum, bone infection, staphylococcus
+PAT-osteopetrosis | Bone metabolic disorders | marble bone, osteopetrosis, osteoclast
+PAT-ovarian | Ovarian tumours | ovarian tumour, struma ovarii, krukenberg, ovarian neoplasm
+PAT-paediatric-pulmonary-vascular | Paediatric lung and pulmonary vascular | cpam, pulmonary vascular, bronchogenic cyst, ppb
+PAT-paget-nipple | Breast lesions (ADH, Paget, phyllodes) | paget nipple, mammary paget, underlying carcinoma, adh, phyllodes, paget disease
+PAT-pancreatic-neoplasms | Pancreatic cystic and endocrine tumours | pancreatic net, pancreatic cysts, serous cystadenoma, ipmn
+PAT-pancreatitis | Pancreatitis (acute, autoimmune) | acute pancreatitis, aip, igg4, pseudocyst
+PAT-paraneoplastic | Paraneoplastic syndromes | paraneoplastic, ectopic acth, pth-rp, acanthosis nigricans, tls, sclc
+PAT-parathyroid-pathology | Parathyroid pathology | parathyroid adenoma, hpt-jt, parathyroid tumour
+PAT-passive-congestion | Chronic passive congestion | heart failure cells, nutmeg liver, congestion, budd-chiari
+PAT-pdac | Pancreatic adenocarcinoma | pdac, pancreatic cancer, ductal adenocarcinoma
+PAT-pericarditis | Pericarditis and Dressler syndrome | dressler, post-mi pericarditis, fibrinous pericarditis, pericarditis
+PAT-pigments | Pigments (hemosiderin, melanin) | hemosiderin, melanin, pigment, hemosiderosis
+PAT-pilocytic | Pilocytic astrocytoma | pilocytic, rosenthal fibres, cerebellar astrocytoma, astrocytoma
+PAT-pituitary | Pituitary disorders | pituitary, sheehan, craniopharyngioma
+PAT-placental-gtd | Placental pathology and GTD | placenta, hydatidiform mole, gtd, placenta accreta
+PAT-platelet-glycoprotein | Glanzmann and Bernard-Soulier | glanzmann, bernard soulier, gpib, gpiib-iiia
+PAT-pneumoconiosis | Pneumoconioses | silicosis, silica, berylliosis, caplan, anthracosis
+PAT-pnh | Paroxysmal nocturnal haemoglobinuria | pnh, cd55, cd59, nocturnal haemoglobinuria, flaer, piga mutation
+PAT-polyposis | Colorectal polyposis syndromes | fap, apc, peutz-jeghers, polyp, hamartomatous polyp
+PAT-prostate-ca | Prostate: BPH and adenocarcinoma | prostate cancer, gleason, psa, prostate carcinoma
+PAT-ptc | Papillary thyroid carcinoma (PTC) | ptc, papillary thyroid, psammoma bodies, thyroglobulin, radioiodine, lobectomy
+PAT-rcc | Renal tumours (RCC, Wilms) | rcc, clear cell, vhl, hypernephroma, von hippel-lindau, wilms
+PAT-reactive-lymphadenopathy | Reactive lymphadenopathy and spleen | kikuchi disease, kimura disease, dermatopathic node, littoral cell angioma
+PAT-regulated-cell-death | Pyroptosis, necroptosis, ferroptosis | pyroptosis, necroptosis, ferroptosis, regulated necrosis
+PAT-rhabdomyosarcoma | Rhabdomyosarcoma | rhabdomyosarcoma, rms, myogenin, desmin
+PAT-rheumatic | Rheumatic heart disease | rhd, rheumatic fever, aschoff bodies, mitral stenosis
+PAT-schwannoma | Schwannoma | schwannoma, vestibular schwannoma, acoustic neuroma, s100
+PAT-scid | SCID and DiGeorge syndrome | scid, digeorge, 22q11.2, ataxia-telangiectasia, atm
+PAT-senescence | Cellular senescence and telomeres | senescence, telomerase, tert, werner, progeria
+PAT-shock | Shock and septic shock | septic shock, waterhouse, wf syndrome, shock
+PAT-sickle | Sickle cell disease and Hb variants | sickle cell, hbs, hbsc, hb c, sickling
+PAT-soft-tissue | Soft tissue sarcomas | liposarcoma, synovial sarcoma, dfsp, sarcoma, soft tissue
+PAT-t-nk-lymphoma | T-cell and NK/T-cell lymphomas | mycosis fungoides, sezary, atll, nk/t, htlv-1
+PAT-tao | Thromboangiitis obliterans (Buerger) | buerger, tao, thromboangiitis
+PAT-thalassaemia | Thalassaemia | beta thalassaemia, alpha thalassaemia, thalassemia, hb a2
+PAT-thrombophilia | Thrombophilia and anticoagulants | factor v leiden, protein c, protein s, aps, fvl, antiphospholipid
+PAT-thrombosis | Thrombosis and pulmonary embolism | thrombus, virchow triad, trousseau, pe, dvt
+PAT-thymoma | Thymoma | thymoma, mediastinum, thymic
+PAT-thyroid-carcinoma-types | Thyroid carcinoma (types) | thyroid cancer, anaplastic, atc, thyroid carcinoma
+PAT-thyroiditis | Thyroiditis and Graves disease | hashimoto, de quervain, riedel, subacute thyroiditis
+PAT-tma | Thrombotic microangiopathy (TTP, HUS) | tma, ttp, hus, adamts13, schistocytes
+PAT-trali | TRALI (transfusion lung injury) | fresh frozen plasma, taco, trali, transfusion lung injury
+PAT-transfusion-reactions | Transfusion reactions | ahtr, trali, transfusion gvhd, transfusion sepsis, ta-gvhd, rigors
+PAT-transplant | Transplant rejection | graft rejection, hyperacute, allograft
+PAT-tubulointerstitial-renal | Tubulointerstitial and vascular renal | atn, ain, nephrotoxicity, cast nephropathy
+PAT-tumour-markers | Tumour markers, IHC and PD-L1 | ihc, cea, ctdna, liquid biopsy, tumour marker
+PAT-tumour-suppressors | Tumour suppressor genes (TP53, Rb) | tp53, p53, knudson, rb1, two-hit
+PAT-typhoid | Typhoid ileal perforation | typhoid, enteric fever, peyer patch, ileal perforation
+PAT-urothelial | Urothelial carcinoma (bladder) | bladder cancer, urothelial, transitional cell
+PAT-vascular-tumours | Vascular tumours (angiosarcoma, Kaposi) | angiosarcoma, kaposi, glomus, hhv-8, vascular tumour
+PAT-vwd | von Willebrand disease (vWD) | vwd, vwf, weibel-palade, von willebrand, desmopressin, ddavp
+PAT-wallerian | Wallerian degeneration | wallerian, axonal degeneration, nerve injury
+PAT-warthin | Warthin tumour | warthin, parotid tumour, cystadenoma lymphomatosum
+PAT-was | Wiskott-Aldrich and hyper-IgE | was, wiskott-aldrich, wasp, hyper-ige, job syndrome
+PAT-wound-healing | Wound healing and keloid | keloid, granulation tissue, regeneration, healing, hypertrophic scar, tensile strength

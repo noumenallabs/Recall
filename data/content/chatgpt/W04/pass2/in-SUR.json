@@ -1,0 +1,2281 @@
+{
+"subject": "Surgery",
+"code": "SUR",
+"proposed": [
+{
+"concept": "Zenker diverticulum",
+"count": 4,
+"aliases": [
+"zenker diverticulum",
+"pharyngeal pouch",
+"killian dehiscence"
+],
+"sampleTopics": [
+"Zenker diverticulum",
+"Zenker diverticulum",
+"Zenker diverticulum"
+]
+},
+{
+"concept": "Renal cell carcinoma",
+"count": 4,
+"aliases": [
+"renal cell carcinoma",
+"rcc",
+"clear cell rcc"
+],
+"sampleTopics": [
+"Renal cell carcinoma",
+"Renal cell carcinoma",
+"Renal cell carcinoma"
+]
+},
+{
+"concept": "Gallstone ileus",
+"count": 4,
+"aliases": [
+"gallstone ileus",
+"rigler triad",
+"enterolithotomy"
+],
+"sampleTopics": [
+"Gallstone ileus",
+"Gallstone ileus",
+"Gallstone ileus"
+]
+},
+{
+"concept": "Nutcracker and SMA syndrome",
+"count": 4,
+"aliases": [
+"sma syndrome",
+"wilkie syndrome",
+"nutcracker syndrome"
+],
+"sampleTopics": [
+"Nutcracker and SMA syndrome",
+"Nutcracker and SMA syndrome",
+"Nutcracker and SMA syndrome"
+]
+},
+{
+"concept": "Mirizzi syndrome",
+"count": 4,
+"aliases": [
+"mirizzi syndrome",
+"cendes classification",
+"biliary fistula"
+],
+"sampleTopics": [
+"Mirizzi syndrome",
+"Mirizzi syndrome",
+"Mirizzi syndrome"
+]
+},
+{
+"concept": "Buerger disease",
+"count": 4,
+"aliases": [
+"buerger disease",
+"thromboangiitis",
+"smoker gangrene"
+],
+"sampleTopics": [
+"Buerger disease",
+"Buerger disease",
+"Buerger disease"
+]
+},
+{
+"concept": "Post-gastrectomy syndromes",
+"count": 4,
+"aliases": [
+"dumping syndrome",
+"afferent loop",
+"postgastrectomy"
+],
+"sampleTopics": [
+"Post-gastrectomy syndromes",
+"Post-gastrectomy syndromes",
+"Post-gastrectomy syndromes"
+]
+},
+{
+"concept": "Refeeding syndrome",
+"count": 4,
+"aliases": [
+"refeeding syndrome",
+"hypophosphataemia",
+"tpn nutrition"
+],
+"sampleTopics": [
+"Refeeding syndrome",
+"Refeeding syndrome",
+"Refeeding syndrome"
+]
+},
+{
+"concept": "Aortoenteric fistula",
+"count": 4,
+"aliases": [
+"aortoenteric fistula",
+"herald bleed",
+"graft erosion"
+],
+"sampleTopics": [
+"Aortoenteric fistula",
+"Aortoenteric fistula",
+"Aortoenteric fistula"
+]
+},
+{
+"concept": "Congenital diaphragmatic hernia",
+"count": 4,
+"aliases": [
+"cdh",
+"bochdalek hernia",
+"morgagni hernia"
+],
+"sampleTopics": [
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia"
+]
+},
+{
+"concept": "Hirschsprung disease",
+"count": 4,
+"aliases": [
+"hirschsprung",
+"aganglionic megacolon",
+"rectal biopsy"
+],
+"sampleTopics": [
+"Hirschsprung disease",
+"Hirschsprung disease",
+"Hirschsprung disease"
+]
+},
+{
+"concept": "Hypertrophic pyloric stenosis",
+"count": 4,
+"aliases": [
+"pyloric stenosis",
+"ramstedt pyloromyotomy",
+"olive mass"
+],
+"sampleTopics": [
+"Hypertrophic pyloric stenosis",
+"Hypertrophic pyloric stenosis",
+"Hypertrophic pyloric stenosis"
+]
+},
+{
+"concept": "Omphalocele and gastroschisis",
+"count": 4,
+"aliases": [
+"omphalocele",
+"gastroschisis",
+"abdominal wall defect"
+],
+"sampleTopics": [
+"Omphalocele and gastroschisis",
+"Omphalocele and gastroschisis",
+"Omphalocele and gastroschisis"
+]
+},
+{
+"concept": "Posterior urethral valves",
+"count": 4,
+"aliases": [
+"puv",
+"keyhole sign",
+"neonatal uropathy"
+],
+"sampleTopics": [
+"Posterior urethral valves",
+"Posterior urethral valves",
+"Posterior urethral valves"
+]
+},
+{
+"concept": "Wilms tumour",
+"count": 4,
+"aliases": [
+"wilms tumour",
+"nephroblastoma",
+"wagr syndrome"
+],
+"sampleTopics": [
+"Wilms tumour",
+"Wilms tumour",
+"Wilms tumour"
+]
+},
+{
+"concept": "Neuroblastoma",
+"count": 4,
+"aliases": [
+"neuroblastoma",
+"n-myc amplification",
+"opsoclonus myoclonus"
+],
+"sampleTopics": [
+"Neuroblastoma",
+"Neuroblastoma",
+"Neuroblastoma"
+]
+},
+{
+"concept": "Thoracic outlet syndrome",
+"count": 4,
+"aliases": [
+"thoracic outlet",
+"cervical rib",
+"roos test"
+],
+"sampleTopics": [
+"Thoracic outlet syndrome",
+"Thoracic outlet syndrome",
+"Thoracic outlet syndrome"
+]
+},
+{
+"concept": "Aortic dissection",
+"count": 4,
+"aliases": [
+"aortic dissection",
+"stanford type a",
+"debakey"
+],
+"sampleTopics": [
+"Aortic dissection",
+"Aortic dissection",
+"Aortic dissection"
+]
+},
+{
+"concept": "Fournier gangrene",
+"count": 4,
+"aliases": [
+"fournier gangrene",
+"perineal necrotising",
+"scrotal sepsis"
+],
+"sampleTopics": [
+"Fournier gangrene",
+"Fournier gangrene",
+"Fournier gangrene"
+]
+},
+{
+"concept": "Hydrocele and spermatocele",
+"count": 4,
+"aliases": [
+"hydrocele",
+"spermatocele",
+"jaboulay repair"
+],
+"sampleTopics": [
+"Hydrocele and spermatocele",
+"Hydrocele and spermatocele",
+"Hydrocele and spermatocele"
+]
+},
+{
+"concept": "Penile carcinoma",
+"count": 4,
+"aliases": [
+"penile cancer",
+"buschke-lowenstein",
+"inguinal nodes"
+],
+"sampleTopics": [
+"Penile carcinoma",
+"Penile carcinoma",
+"Penile carcinoma"
+]
+},
+{
+"concept": "Pelviureteric junction obstruction",
+"count": 4,
+"aliases": [
+"pujo",
+"anderson-hynes",
+"dietl crisis"
+],
+"sampleTopics": [
+"Pelviureteric junction obstruction",
+"Pelviureteric junction obstruction",
+"Pelviureteric junction obstruction"
+]
+},
+{
+"concept": "Retroperitoneal fibrosis",
+"count": 4,
+"aliases": [
+"ormond disease",
+"retroperitoneal fibrosis",
+"medial ureter"
+],
+"sampleTopics": [
+"Retroperitoneal fibrosis",
+"Retroperitoneal fibrosis",
+"Retroperitoneal fibrosis"
+]
+},
+{
+"concept": "Solitary rectal ulcer syndrome",
+"count": 4,
+"aliases": [
+"solitary rectal ulcer",
+"srus",
+"rectal intussusception"
+],
+"sampleTopics": [
+"Solitary rectal ulcer syndrome",
+"Solitary rectal ulcer syndrome",
+"Solitary rectal ulcer syndrome"
+]
+},
+{
+"concept": "Dieulafoy lesion",
+"count": 4,
+"aliases": [
+"dieulafoy lesion",
+"caliber-persistent",
+"gastric bleed"
+],
+"sampleTopics": [
+"Dieulafoy lesion",
+"Dieulafoy lesion",
+"Dieulafoy lesion"
+]
+},
+{
+"concept": "Soft tissue sarcoma",
+"count": 4,
+"aliases": [
+"soft tissue sarcoma",
+"liposarcoma",
+"retroperitoneal"
+],
+"sampleTopics": [
+"Soft tissue sarcoma",
+"Soft tissue sarcoma",
+"Soft tissue sarcoma"
+]
+},
+{
+"concept": "Cutaneous melanoma",
+"count": 4,
+"aliases": [
+"melanoma",
+"breslow thickness",
+"sentinel node"
+],
+"sampleTopics": [
+"Cutaneous melanoma",
+"Cutaneous melanoma",
+"Cutaneous melanoma"
+]
+},
+{
+"concept": "Basal cell carcinoma",
+"count": 4,
+"aliases": [
+"basal cell carcinoma",
+"rodent ulcer",
+"mohs surgery"
+],
+"sampleTopics": [
+"Basal cell carcinoma",
+"Basal cell carcinoma",
+"Basal cell carcinoma"
+]
+},
+{
+"concept": "Squamous cell carcinoma skin",
+"count": 4,
+"aliases": [
+"marjolin ulcer",
+"cutaneous scc",
+"keratin pearls"
+],
+"sampleTopics": [
+"Squamous cell carcinoma skin",
+"Squamous cell carcinoma skin",
+"Squamous cell carcinoma skin"
+]
+},
+{
+"concept": "Keloid and hypertrophic scar",
+"count": 4,
+"aliases": [
+"keloid",
+"hypertrophic scar",
+"triamcinolone"
+],
+"sampleTopics": [
+"Keloid and hypertrophic scar",
+"Keloid and hypertrophic scar",
+"Keloid and hypertrophic scar"
+]
+},
+{
+"concept": "Glomus tumour",
+"count": 4,
+"aliases": [
+"glomus tumour",
+"love pin test",
+"hildreth sign"
+],
+"sampleTopics": [
+"Glomus tumour",
+"Glomus tumour",
+"Glomus tumour"
+]
+},
+{
+"concept": "Chylothorax",
+"count": 4,
+"aliases": [
+"chylothorax",
+"thoracic duct",
+"pleural triglycerides"
+],
+"sampleTopics": [
+"Chylothorax",
+"Chylothorax",
+"Chylothorax"
+]
+},
+{
+"concept": "Empyema thoracis",
+"count": 4,
+"aliases": [
+"empyema thoracis",
+"decortication",
+"light criteria"
+],
+"sampleTopics": [
+"Empyema thoracis",
+"Empyema thoracis",
+"Empyema thoracis"
+]
+},
+{
+"concept": "Mediastinal masses",
+"count": 4,
+"aliases": [
+"thymoma",
+"anterior mediastinum",
+"myasthenia gravis"
+],
+"sampleTopics": [
+"Mediastinal masses",
+"Mediastinal masses",
+"Mediastinal masses"
+]
+},
+{
+"concept": "Solitary pulmonary nodule",
+"count": 4,
+"aliases": [
+"pulmonary nodule",
+"hamartoma",
+"popcorn calcium"
+],
+"sampleTopics": [
+"Solitary pulmonary nodule",
+"Solitary pulmonary nodule",
+"Solitary pulmonary nodule"
+]
+},
+{
+"concept": "Diaphragmatic rupture",
+"count": 4,
+"aliases": [
+"diaphragmatic injury",
+"left hemidiaphragm",
+"trauma"
+],
+"sampleTopics": [
+"Diaphragmatic rupture",
+"Diaphragmatic rupture",
+"Diaphragmatic rupture"
+]
+},
+{
+"concept": "Toxic megacolon",
+"count": 4,
+"aliases": [
+"toxic megacolon",
+"ulcerative colitis",
+"subtotal colectomy"
+],
+"sampleTopics": [
+"Toxic megacolon",
+"Toxic megacolon",
+"Toxic megacolon"
+]
+},
+{
+"concept": "Malignant hyperthermia",
+"count": 4,
+"aliases": [
+"malignant hyperthermia",
+"dantrolene",
+"ryr1 mutation"
+],
+"sampleTopics": [
+"Malignant hyperthermia",
+"Malignant hyperthermia",
+"Malignant hyperthermia"
+]
+},
+{
+"concept": "Postoperative fever",
+"count": 4,
+"aliases": [
+"postoperative fever",
+"atelectasis",
+"anastomotic leak"
+],
+"sampleTopics": [
+"Postoperative fever",
+"Postoperative fever",
+"Postoperative fever"
+]
+},
+{
+"concept": "Surgical drains and sutures",
+"count": 4,
+"aliases": [
+"surgical sutures",
+"jackson-pratt",
+"absorbable suture"
+],
+"sampleTopics": [
+"Surgical drains and sutures",
+"Surgical drains and sutures",
+"Surgical drains and sutures"
+]
+},
+{
+"concept": "Electrosurgery and laparoscopy",
+"count": 4,
+"aliases": [
+"pneumoperitoneum",
+"veress needle",
+"monopolar cautery"
+],
+"sampleTopics": [
+"Electrosurgery and laparoscopy",
+"Electrosurgery and laparoscopy",
+"Electrosurgery and laparoscopy"
+]
+},
+{
+"concept": "Hyperparathyroidism secondary",
+"count": 4,
+"aliases": [
+"secondary hpt",
+"tertiary hpt",
+"calciphylaxis"
+],
+"sampleTopics": [
+"Hyperparathyroidism secondary",
+"Hyperparathyroidism secondary",
+"Hyperparathyroidism secondary"
+]
+},
+{
+"concept": "Cushing syndrome surgery",
+"count": 4,
+"aliases": [
+"adrenalectomy",
+"cushing disease",
+"nelson syndrome"
+],
+"sampleTopics": [
+"Cushing syndrome surgery",
+"Cushing syndrome surgery",
+"Cushing syndrome surgery"
+]
+},
+{
+"concept": "Primary aldosteronism",
+"count": 4,
+"aliases": [
+"conn syndrome",
+"adrenal vein sampling",
+"aldosteronoma"
+],
+"sampleTopics": [
+"Primary aldosteronism",
+"Primary aldosteronism",
+"Primary aldosteronism"
+]
+},
+{
+"concept": "Thyroid storm",
+"count": 4,
+"aliases": [
+"thyroid storm",
+"burch-wartofsky",
+"lugol iodine"
+],
+"sampleTopics": [
+"Thyroid storm",
+"Thyroid storm",
+"Thyroid storm"
+]
+},
+{
+"concept": "Liver abscess pyogenic amoebic",
+"count": 4,
+"aliases": [
+"pyogenic liver abscess",
+"amoebic abscess",
+"anchovy sauce"
+],
+"sampleTopics": [
+"Liver abscess pyogenic amoebic",
+"Liver abscess pyogenic amoebic",
+"Liver abscess pyogenic amoebic"
+]
+},
+{
+"concept": "Budd-Chiari syndrome",
+"count": 4,
+"aliases": [
+"budd-chiari",
+"hepatic vein block",
+"caudate hypertrophy"
+],
+"sampleTopics": [
+"Budd-Chiari syndrome",
+"Budd-Chiari syndrome",
+"Budd-Chiari syndrome"
+]
+},
+{
+"concept": "Focal nodular hyperplasia",
+"count": 4,
+"aliases": [
+"fnh",
+"central stellate scar",
+"benign liver lesion"
+],
+"sampleTopics": [
+"Focal nodular hyperplasia",
+"Focal nodular hyperplasia",
+"Focal nodular hyperplasia"
+]
+},
+{
+"concept": "Hepatic haemangioma",
+"count": 4,
+"aliases": [
+"hepatic haemangioma",
+"kasabach-merritt",
+"nodular fill-in"
+],
+"sampleTopics": [
+"Hepatic haemangioma",
+"Hepatic haemangioma",
+"Hepatic haemangioma"
+]
+},
+{
+"concept": "Intestinal tuberculosis",
+"count": 4,
+"aliases": [
+"abdominal tb",
+"ileocaecal tb",
+"transverse ulcer"
+],
+"sampleTopics": [
+"Intestinal tuberculosis",
+"Intestinal tuberculosis",
+"Intestinal tuberculosis"
+]
+},
+{
+"concept": "Fibroadenoma of breast",
+"count": 4,
+"aliases": [
+"breast mouse",
+"giant fibroadenoma",
+"benign breast lump"
+],
+"sampleTopics": [
+"Fibroadenoma of breast",
+"Fibroadenoma of breast",
+"Fibroadenoma of breast"
+]
+},
+{
+"concept": "Intraductal papilloma breast",
+"count": 4,
+"aliases": [
+"solitary papilloma",
+"bloody nipple discharge",
+"microdochectomy"
+],
+"sampleTopics": [
+"Intraductal papilloma breast",
+"Intraductal papilloma breast",
+"Intraductal papilloma breast"
+]
+},
+{
+"concept": "Lactational mastitis and abscess",
+"count": 4,
+"aliases": [
+"puerperal mastitis",
+"breast abscess",
+"lactation abscess"
+],
+"sampleTopics": [
+"Lactational mastitis and abscess",
+"Lactational mastitis and abscess",
+"Lactational mastitis and abscess"
+]
+},
+{
+"concept": "Gynaecomastia",
+"count": 4,
+"aliases": [
+"male breast enlargement",
+"pseudogynaecomastia",
+"true gynaecomastia"
+],
+"sampleTopics": [
+"Gynaecomastia",
+"Gynaecomastia",
+"Gynaecomastia"
+]
+},
+{
+"concept": "Parathyroid carcinoma",
+"count": 4,
+"aliases": [
+"parathyroid cancer",
+"cdc73 mutation",
+"hrpt2 mutation"
+],
+"sampleTopics": [
+"Parathyroid carcinoma",
+"Parathyroid carcinoma",
+"Parathyroid carcinoma"
+]
+},
+{
+"concept": "Multiple endocrine neoplasia",
+"count": 4,
+"aliases": [
+"men1 wermer syndrome",
+"men2a sipple syndrome",
+"men2b syndrome"
+],
+"sampleTopics": [
+"Multiple endocrine neoplasia",
+"Multiple endocrine neoplasia",
+"Multiple endocrine neoplasia"
+]
+},
+{
+"concept": "Ludwig angina",
+"count": 4,
+"aliases": [
+"submandibular cellulitis",
+"floor of mouth cellulitis",
+"odontogenic space infecti"
+],
+"sampleTopics": [
+"Ludwig angina",
+"Ludwig angina",
+"Ludwig angina"
+]
+},
+{
+"concept": "Gastrointestinal stromal tumour",
+"count": 4,
+"aliases": [
+"gist",
+"cd117 c-kit tumour",
+"imatinib gist"
+],
+"sampleTopics": [
+"Gastrointestinal stromal tumour",
+"Gastrointestinal stromal tumour",
+"Gastrointestinal stromal tumour"
+]
+},
+{
+"concept": "Mallory-Weiss tear",
+"count": 4,
+"aliases": [
+"mallory weiss syndrome",
+"gej mucosal tear",
+"retching haematemesis"
+],
+"sampleTopics": [
+"Mallory-Weiss tear",
+"Mallory-Weiss tear",
+"Mallory-Weiss tear"
+]
+},
+{
+"concept": "Oesophageal leiomyoma",
+"count": 4,
+"aliases": [
+"benign oesophageal tumour",
+"submucosal oesophageal ma",
+"oesophageal enucleation"
+],
+"sampleTopics": [
+"Oesophageal leiomyoma",
+"Oesophageal leiomyoma",
+"Oesophageal leiomyoma"
+]
+},
+{
+"concept": "Oesophageal caustic injury",
+"count": 4,
+"aliases": [
+"corrosive oesophagitis",
+"alkali ingestion",
+"zargar classification"
+],
+"sampleTopics": [
+"Oesophageal caustic injury",
+"Oesophageal caustic injury",
+"Oesophageal caustic injury"
+]
+},
+{
+"concept": "Gastric bezoars and trichobezoar",
+"count": 4,
+"aliases": [
+"rapunzel syndrome",
+"phytobezoar",
+"gastric bezoar"
+],
+"sampleTopics": [
+"Gastric bezoars and trichobezoar",
+"Gastric bezoars and trichobezoar",
+"Gastric bezoars and trichobezoar"
+]
+},
+{
+"concept": "Peutz-Jeghers syndrome",
+"count": 4,
+"aliases": [
+"stk11 lkb1 syndrome",
+"hamartomatous polyps",
+"pjs intussusception"
+],
+"sampleTopics": [
+"Peutz-Jeghers syndrome",
+"Peutz-Jeghers syndrome",
+"Peutz-Jeghers syndrome"
+]
+},
+{
+"concept": "Hepatocellular carcinoma",
+"count": 4,
+"aliases": [
+"hcc",
+"milan criteria",
+"li-rads 5"
+],
+"sampleTopics": [
+"Hepatocellular carcinoma",
+"Hepatocellular carcinoma",
+"Hepatocellular carcinoma"
+]
+},
+{
+"concept": "Cholangiocarcinoma",
+"count": 4,
+"aliases": [
+"klatskin tumour",
+"hilar cholangiocarcinoma",
+"bismuth corlette"
+],
+"sampleTopics": [
+"Cholangiocarcinoma",
+"Cholangiocarcinoma",
+"Cholangiocarcinoma"
+]
+},
+{
+"concept": "Primary sclerosing cholangitis",
+"count": 4,
+"aliases": [
+"psc",
+"beaded bile ducts",
+"onion skin fibrosis"
+],
+"sampleTopics": [
+"Primary sclerosing cholangitis",
+"Primary sclerosing cholangitis",
+"Primary sclerosing cholangitis"
+]
+},
+{
+"concept": "IPMN of pancreas",
+"count": 4,
+"aliases": [
+"intraductal papillary muc",
+"main duct ipmn",
+"fish mouth papilla"
+],
+"sampleTopics": [
+"IPMN of pancreas",
+"IPMN of pancreas",
+"IPMN of pancreas"
+]
+},
+{
+"concept": "Pancreatic trauma",
+"count": 4,
+"aliases": [
+"blunt pancreatic injury",
+"pancreatic duct transecti",
+"aast pancreatic trauma"
+],
+"sampleTopics": [
+"Pancreatic trauma",
+"Pancreatic trauma",
+"Pancreatic trauma"
+]
+},
+{
+"concept": "Splenic trauma management",
+"count": 4,
+"aliases": [
+"blunt splenic injury",
+"aast spleen grading",
+"splenic angioembolisation"
+],
+"sampleTopics": [
+"Splenic trauma management",
+"Splenic trauma management",
+"Splenic trauma management"
+]
+},
+{
+"concept": "Intra-abdominal abscess",
+"count": 4,
+"aliases": [
+"subphrenic abscess",
+"pelvic abscess",
+"percutaneous drainage"
+],
+"sampleTopics": [
+"Intra-abdominal abscess",
+"Intra-abdominal abscess",
+"Intra-abdominal abscess"
+]
+},
+{
+"concept": "Umbilical hernia in adults",
+"count": 4,
+"aliases": [
+"adult umbilical hernia",
+"paraumbilical hernia",
+"mayo repair"
+],
+"sampleTopics": [
+"Umbilical hernia in adults",
+"Umbilical hernia in adults",
+"Umbilical hernia in adults"
+]
+},
+{
+"concept": "Anorectal abscess",
+"count": 4,
+"aliases": [
+"perianal abscess",
+"ischiorectal abscess",
+"cryptoglandular abscess"
+],
+"sampleTopics": [
+"Anorectal abscess",
+"Anorectal abscess",
+"Anorectal abscess"
+]
+},
+{
+"concept": "Lower GI angiodysplasia",
+"count": 4,
+"aliases": [
+"colonic angiodysplasia",
+"heyde syndrome",
+"vascular ectasia"
+],
+"sampleTopics": [
+"Lower GI angiodysplasia",
+"Lower GI angiodysplasia",
+"Lower GI angiodysplasia"
+]
+},
+{
+"concept": "Appendiceal mucocele and tumour",
+"count": 4,
+"aliases": [
+"appendiceal mucocele",
+"pseudomyxoma peritonei",
+"appendiceal carcinoid"
+],
+"sampleTopics": [
+"Appendiceal mucocele and tumour",
+"Appendiceal mucocele and tumour",
+"Appendiceal mucocele and tumour"
+]
+},
+{
+"concept": "Primary gastric lymphoma",
+"count": 4,
+"aliases": [
+"gastric maltoma",
+"gastric dlbcl",
+"extranodal gastric lympho"
+],
+"sampleTopics": [
+"Primary gastric lymphoma",
+"Primary gastric lymphoma",
+"Primary gastric lymphoma"
+]
+},
+{
+"concept": "Deep venous thrombosis",
+"count": 4,
+"aliases": [
+"dvt",
+"phlegmasia cerulea dolens",
+"ivc filter"
+],
+"sampleTopics": [
+"Deep venous thrombosis",
+"Deep venous thrombosis",
+"Deep venous thrombosis"
+]
+},
+{
+"concept": "Popliteal artery aneurysm",
+"count": 4,
+"aliases": [
+"peripheral aneurysm",
+"popliteal thrombosis",
+"bilateral popliteal"
+],
+"sampleTopics": [
+"Popliteal artery aneurysm",
+"Popliteal artery aneurysm",
+"Popliteal artery aneurysm"
+]
+},
+{
+"concept": "Renal artery stenosis",
+"count": 4,
+"aliases": [
+"fibromuscular dysplasia",
+"renovascular hypertension",
+"flash pulmonary oedema"
+],
+"sampleTopics": [
+"Renal artery stenosis",
+"Renal artery stenosis",
+"Renal artery stenosis"
+]
+},
+{
+"concept": "Raynaud phenomenon",
+"count": 4,
+"aliases": [
+"raynaud disease",
+"triphasic digital colour",
+"digital vasospasm"
+],
+"sampleTopics": [
+"Raynaud phenomenon",
+"Raynaud phenomenon",
+"Raynaud phenomenon"
+]
+},
+{
+"concept": "Acute limb compartment syndrome",
+"count": 4,
+"aliases": [
+"extremity compartment syn",
+"four-compartment fascioto",
+"volkmann contracture"
+],
+"sampleTopics": [
+"Acute limb compartment syndrome",
+"Acute limb compartment syndrome",
+"Acute limb compartment syndrome"
+]
+},
+{
+"concept": "Fat embolism syndrome",
+"count": 4,
+"aliases": [
+"fes",
+"gurd criteria",
+"long bone fat embolism"
+],
+"sampleTopics": [
+"Fat embolism syndrome",
+"Fat embolism syndrome",
+"Fat embolism syndrome"
+]
+},
+{
+"concept": "Venous leg ulcer",
+"count": 4,
+"aliases": [
+"venous stasis ulcer",
+"gaiter area ulcer",
+"ceap c6 ulcer"
+],
+"sampleTopics": [
+"Venous leg ulcer",
+"Venous leg ulcer",
+"Venous leg ulcer"
+]
+},
+{
+"concept": "Epididymo-orchitis",
+"count": 4,
+"aliases": [
+"acute epididymitis",
+"prehn sign",
+"sti epididymitis"
+],
+"sampleTopics": [
+"Epididymo-orchitis",
+"Epididymo-orchitis",
+"Epididymo-orchitis"
+]
+},
+{
+"concept": "Urethral stricture",
+"count": 4,
+"aliases": [
+"bulbar urethral stricture",
+"retrograde urethrogram",
+"buccal mucosa urethroplas"
+],
+"sampleTopics": [
+"Urethral stricture",
+"Urethral stricture",
+"Urethral stricture"
+]
+},
+{
+"concept": "Renal trauma",
+"count": 4,
+"aliases": [
+"kidney trauma",
+"aast renal injury",
+"shattered kidney"
+],
+"sampleTopics": [
+"Renal trauma",
+"Renal trauma",
+"Renal trauma"
+]
+},
+{
+"concept": "Peyronie disease",
+"count": 4,
+"aliases": [
+"penile curvature plaque",
+"tunica albuginea fibrosis",
+"nesbit plication"
+],
+"sampleTopics": [
+"Peyronie disease",
+"Peyronie disease",
+"Peyronie disease"
+]
+},
+{
+"concept": "Neurogenic bladder",
+"count": 4,
+"aliases": [
+"detrusor sphincter dyssyn",
+"clean intermittent cathet",
+"autonomic dysreflexia"
+],
+"sampleTopics": [
+"Neurogenic bladder",
+"Neurogenic bladder",
+"Neurogenic bladder"
+]
+},
+{
+"concept": "Horseshoe kidney",
+"count": 4,
+"aliases": [
+"renal fusion anomaly",
+"ima ascent arrest",
+"rovsign sign kidney"
+],
+"sampleTopics": [
+"Horseshoe kidney",
+"Horseshoe kidney",
+"Horseshoe kidney"
+]
+},
+{
+"concept": "Genitourinary tuberculosis",
+"count": 4,
+"aliases": [
+"renal tuberculosis",
+"sterile pyuria tb",
+"putty kidney"
+],
+"sampleTopics": [
+"Genitourinary tuberculosis",
+"Genitourinary tuberculosis",
+"Genitourinary tuberculosis"
+]
+},
+{
+"concept": "Necrotising enterocolitis",
+"count": 4,
+"aliases": [
+"nec neonate",
+"pneumatosis intestinalis",
+"bell staging nec"
+],
+"sampleTopics": [
+"Necrotising enterocolitis",
+"Necrotising enterocolitis",
+"Necrotising enterocolitis"
+]
+},
+{
+"concept": "Duodenal atresia",
+"count": 4,
+"aliases": [
+"double bubble sign",
+"duodenoduodenostomy",
+"kimura repair"
+],
+"sampleTopics": [
+"Duodenal atresia",
+"Duodenal atresia",
+"Duodenal atresia"
+]
+},
+{
+"concept": "Jejunoileal atresia",
+"count": 4,
+"aliases": [
+"intestinal atresia",
+"apple peel atresia",
+"triple bubble sign"
+],
+"sampleTopics": [
+"Jejunoileal atresia",
+"Jejunoileal atresia",
+"Jejunoileal atresia"
+]
+},
+{
+"concept": "Urachal anomalies",
+"count": 4,
+"aliases": [
+"patent urachus",
+"urachal cyst",
+"urachal adenocarcinoma"
+],
+"sampleTopics": [
+"Urachal anomalies",
+"Urachal anomalies",
+"Urachal anomalies"
+]
+},
+{
+"concept": "Infantile haemangioma",
+"count": 4,
+"aliases": [
+"strawberry haemangioma",
+"propranolol haemangioma",
+"glut-1 haemangioma"
+],
+"sampleTopics": [
+"Infantile haemangioma",
+"Infantile haemangioma",
+"Infantile haemangioma"
+]
+},
+{
+"concept": "Subarachnoid haemorrhage",
+"count": 4,
+"aliases": [
+"aneurysmal sah",
+"berry aneurysm",
+"nimodipine vasospasm"
+],
+"sampleTopics": [
+"Subarachnoid haemorrhage",
+"Subarachnoid haemorrhage",
+"Subarachnoid haemorrhage"
+]
+},
+{
+"concept": "Normal pressure hydrocephalus",
+"count": 4,
+"aliases": [
+"nph",
+"hakim-adams triad",
+"vp shunt nph"
+],
+"sampleTopics": [
+"Normal pressure hydrocephalus",
+"Normal pressure hydrocephalus",
+"Normal pressure hydrocephalus"
+]
+},
+{
+"concept": "Cauda equina syndrome",
+"count": 4,
+"aliases": [
+"conus medullaris",
+"saddle anaesthesia",
+"emergency laminectomy"
+],
+"sampleTopics": [
+"Cauda equina syndrome",
+"Cauda equina syndrome",
+"Cauda equina syndrome"
+]
+},
+{
+"concept": "Tracheostomy and complications",
+"count": 4,
+"aliases": [
+"tracheoinnominate fistula",
+"tracheal stenosis",
+"surgical tracheostomy"
+],
+"sampleTopics": [
+"Tracheostomy and complications",
+"Tracheostomy and complications",
+"Tracheostomy and complications"
+]
+},
+{
+"concept": "Surgical nutrition and TPN",
+"count": 4,
+"aliases": [
+"total parenteral nutritio",
+"enteral nutrition",
+"tpn complications"
+],
+"sampleTopics": [
+"Surgical nutrition and TPN",
+"Surgical nutrition and TPN",
+"Surgical nutrition and TPN"
+]
+},
+{
+"concept": "WHO surgical safety checklist",
+"count": 4,
+"aliases": [
+"safe surgery checklist",
+"sign in time out sign out",
+"surgical time out"
+],
+"sampleTopics": [
+"WHO surgical safety checklist",
+"WHO surgical safety checklist",
+"WHO surgical safety checklist"
+]
+},
+{
+"concept": "Pelvic ring fracture trauma",
+"count": 4,
+"aliases": [
+"open book pelvis",
+"pelvic binder",
+"pelvic angioembolisation"
+],
+"sampleTopics": [
+"Pelvic ring fracture trauma",
+"Pelvic ring fracture trauma",
+"Pelvic ring fracture trauma"
+]
+},
+{
+"concept": "Cardiac tamponade trauma",
+"count": 4,
+"aliases": [
+"beck triad",
+"penetrating cardiac traum",
+"pericardial tamponade"
+],
+"sampleTopics": [
+"Cardiac tamponade trauma",
+"Cardiac tamponade trauma",
+"Cardiac tamponade trauma"
+]
+},
+{
+"concept": "Blunt aortic injury",
+"count": 4,
+"aliases": [
+"traumatic aortic tear",
+"aortic isthmus injury",
+"tevar trauma"
+],
+"sampleTopics": [
+"Blunt aortic injury",
+"Blunt aortic injury",
+"Blunt aortic injury"
+]
+},
+{
+"concept": "Tracheobronchial injury",
+"count": 4,
+"aliases": [
+"bronchial rupture",
+"fallen lung sign",
+"airway trauma"
+],
+"sampleTopics": [
+"Tracheobronchial injury",
+"Tracheobronchial injury",
+"Tracheobronchial injury"
+]
+},
+{
+"concept": "Diffuse axonal injury",
+"count": 4,
+"aliases": [
+"dai",
+"shearing brain injury",
+"rotational brain trauma"
+],
+"sampleTopics": [
+"Diffuse axonal injury",
+"Diffuse axonal injury",
+"Diffuse axonal injury"
+]
+},
+{
+"concept": "Brain abscess",
+"count": 4,
+"aliases": [
+"cerebral abscess",
+"ring enhancing lesion",
+"dwi brain abscess"
+],
+"sampleTopics": [
+"Brain abscess",
+"Brain abscess",
+"Brain abscess"
+]
+},
+{
+"concept": "Glioblastoma multiforme",
+"count": 4,
+"aliases": [
+"gbm",
+"butterfly glioma",
+"stupp protocol"
+],
+"sampleTopics": [
+"Glioblastoma multiforme",
+"Glioblastoma multiforme",
+"Glioblastoma multiforme"
+]
+},
+{
+"concept": "Meningioma",
+"count": 4,
+"aliases": [
+"dural tail sign",
+"arachnoid cap cell",
+"parasagittal meningioma"
+],
+"sampleTopics": [
+"Meningioma",
+"Meningioma",
+"Meningioma"
+]
+},
+{
+"concept": "Thyroid nodule workup",
+"count": 4,
+"aliases": [
+"bethesda thyroid",
+"ti-rads",
+"thyroid fnac"
+],
+"sampleTopics": [
+"Thyroid nodule workup",
+"Thyroid nodule workup",
+"Thyroid nodule workup"
+]
+},
+{
+"concept": "Multinodular goitre",
+"count": 4,
+"aliases": [
+"toxic mng",
+"plummer disease",
+"pemberton sign"
+],
+"sampleTopics": [
+"Multinodular goitre",
+"Multinodular goitre",
+"Multinodular goitre"
+]
+},
+{
+"concept": "Sialadenitis and parotitis",
+"count": 4,
+"aliases": [
+"acute suppurative parotit",
+"submandibular sialadeniti",
+"sialadenosis"
+],
+"sampleTopics": [
+"Sialadenitis and parotitis",
+"Sialadenitis and parotitis",
+"Sialadenitis and parotitis"
+]
+},
+{
+"concept": "Nasopharyngeal carcinoma",
+"count": 4,
+"aliases": [
+"npc",
+"fossa of rosenmuller",
+"trotter triad"
+],
+"sampleTopics": [
+"Nasopharyngeal carcinoma",
+"Nasopharyngeal carcinoma",
+"Nasopharyngeal carcinoma"
+]
+},
+{
+"concept": "Laryngeal carcinoma",
+"count": 4,
+"aliases": [
+"glottic cancer",
+"supraglottic cancer",
+"laryngectomy"
+],
+"sampleTopics": [
+"Laryngeal carcinoma",
+"Laryngeal carcinoma",
+"Laryngeal carcinoma"
+]
+},
+{
+"concept": "Fat necrosis of breast",
+"count": 4,
+"aliases": [
+"breast oil cyst",
+"traumatic fat necrosis",
+"eggshell calcification"
+],
+"sampleTopics": [
+"Fat necrosis of breast",
+"Fat necrosis of breast",
+"Fat necrosis of breast"
+]
+},
+{
+"concept": "Mammary duct ectasia",
+"count": 4,
+"aliases": [
+"periductal mastitis",
+"slit nipple retraction",
+"plasma cell mastitis"
+],
+"sampleTopics": [
+"Mammary duct ectasia",
+"Mammary duct ectasia",
+"Mammary duct ectasia"
+]
+},
+{
+"concept": "Mondor disease of breast",
+"count": 4,
+"aliases": [
+"thoracoepigastric phlebit",
+"breast fibrous cord",
+"chest wall thrombophlebit"
+],
+"sampleTopics": [
+"Mondor disease of breast",
+"Mondor disease of breast",
+"Mondor disease of breast"
+]
+},
+{
+"concept": "Gastric volvulus",
+"count": 4,
+"aliases": [
+"borchardt triad",
+"organoaxial volvulus",
+"mesenteroaxial volvulus"
+],
+"sampleTopics": [
+"Gastric volvulus",
+"Gastric volvulus",
+"Gastric volvulus"
+]
+},
+{
+"concept": "Bouveret syndrome",
+"count": 4,
+"aliases": [
+"bilioduodenal fistula",
+"duodenal gallstone impact",
+"rigler triad"
+],
+"sampleTopics": [
+"Bouveret syndrome",
+"Bouveret syndrome",
+"Bouveret syndrome"
+]
+},
+{
+"concept": "Plummer-Vinson syndrome",
+"count": 4,
+"aliases": [
+"paterson-kelly syndrome",
+"postcricoid web",
+"sideropenic dysphagia"
+],
+"sampleTopics": [
+"Plummer-Vinson syndrome",
+"Plummer-Vinson syndrome",
+"Plummer-Vinson syndrome"
+]
+},
+{
+"concept": "Zollinger-Ellison syndrome",
+"count": 4,
+"aliases": [
+"gastrinoma",
+"gastrinoma triangle",
+"secretin test"
+],
+"sampleTopics": [
+"Zollinger-Ellison syndrome",
+"Zollinger-Ellison syndrome",
+"Zollinger-Ellison syndrome"
+]
+},
+{
+"concept": "Insulinoma",
+"count": 4,
+"aliases": [
+"whipple triad",
+"72 hour fast",
+"pancreatic beta cell tumo"
+],
+"sampleTopics": [
+"Insulinoma",
+"Insulinoma",
+"Insulinoma"
+]
+},
+{
+"concept": "Hepatoblastoma",
+"count": 4,
+"aliases": [
+"paediatric liver tumour",
+"pretext staging",
+"beckwith wiedemann liver"
+],
+"sampleTopics": [
+"Hepatoblastoma",
+"Hepatoblastoma",
+"Hepatoblastoma"
+]
+},
+{
+"concept": "Mesenteric cyst",
+"count": 4,
+"aliases": [
+"chylolymphatic cyst",
+"tillaux triad",
+"mesenteric lymphangioma"
+],
+"sampleTopics": [
+"Mesenteric cyst",
+"Mesenteric cyst",
+"Mesenteric cyst"
+]
+},
+{
+"concept": "Retroperitoneal sarcoma",
+"count": 4,
+"aliases": [
+"retroperitoneal liposarco",
+"en bloc multivisceral",
+"rps"
+],
+"sampleTopics": [
+"Retroperitoneal sarcoma",
+"Retroperitoneal sarcoma",
+"Retroperitoneal sarcoma"
+]
+},
+{
+"concept": "Epigastric hernia",
+"count": 4,
+"aliases": [
+"linea alba hernia",
+"fatty hernia linea alba",
+"ventral epigastric"
+],
+"sampleTopics": [
+"Epigastric hernia",
+"Epigastric hernia",
+"Epigastric hernia"
+]
+},
+{
+"concept": "Intestinal stomas",
+"count": 4,
+"aliases": [
+"ileostomy",
+"colostomy",
+"brooke stoma",
+"high-output stoma"
+],
+"sampleTopics": [
+"Intestinal stomas",
+"Intestinal stomas",
+"Intestinal stomas"
+]
+},
+{
+"concept": "Anastomotic leak",
+"count": 4,
+"aliases": [
+"bowel leak",
+"colorectal leak",
+"hartmann procedure",
+"peritonitis"
+],
+"sampleTopics": [
+"Anastomotic leak",
+"Anastomotic leak",
+"Anastomotic leak"
+]
+},
+{
+"concept": "Postoperative ileus",
+"count": 4,
+"aliases": [
+"paralytic ileus",
+"adynamic ileus",
+"eras protocol",
+"alvimopan"
+],
+"sampleTopics": [
+"Postoperative ileus",
+"Postoperative ileus",
+"Postoperative ileus"
+]
+},
+{
+"concept": "Peritoneal carcinomatosis",
+"count": 4,
+"aliases": [
+"hipec",
+"cytoreductive surgery",
+"pci score",
+"pseudomyxoma"
+],
+"sampleTopics": [
+"Peritoneal carcinomatosis",
+"Peritoneal carcinomatosis",
+"Peritoneal carcinomatosis"
+]
+},
+{
+"concept": "Clostridioides difficile colitis",
+"count": 4,
+"aliases": [
+"c diff colitis",
+"pseudomembranous",
+"toxic megacolon",
+"subtotal colectomy"
+],
+"sampleTopics": [
+"Clostridioides difficile colitis",
+"Clostridioides difficile colitis",
+"Clostridioides difficile colitis"
+]
+},
+{
+"concept": "Hidradenitis suppurativa",
+"count": 4,
+"aliases": [
+"acne inversa",
+"hurley staging",
+"apocrine sinus",
+"axillary abscess"
+],
+"sampleTopics": [
+"Hidradenitis suppurativa",
+"Hidradenitis suppurativa",
+"Hidradenitis suppurativa"
+]
+},
+{
+"concept": "Pyoderma gangrenosum",
+"count": 4,
+"aliases": [
+"neutrophilic ulcer",
+"pathergy",
+"undermined border",
+"ibd ulcer"
+],
+"sampleTopics": [
+"Pyoderma gangrenosum",
+"Pyoderma gangrenosum",
+"Pyoderma gangrenosum"
+]
+},
+{
+"concept": "Wound healing biology",
+"count": 4,
+"aliases": [
+"collagen maturation",
+"myofibroblast",
+"tensile strength",
+"wound phases"
+],
+"sampleTopics": [
+"Wound healing biology",
+"Wound healing biology",
+"Wound healing biology"
+]
+},
+{
+"concept": "Thoracic aortic aneurysm",
+"count": 4,
+"aliases": [
+"ascending aneurysm",
+"tevar",
+"adamkiewicz",
+"marfan aorta"
+],
+"sampleTopics": [
+"Thoracic aortic aneurysm",
+"Thoracic aortic aneurysm",
+"Thoracic aortic aneurysm"
+]
+},
+{
+"concept": "Aortoiliac occlusive disease",
+"count": 4,
+"aliases": [
+"leriche syndrome",
+"aortobifemoral",
+"buttock claudication",
+"iliac occlusion"
+],
+"sampleTopics": [
+"Aortoiliac occlusive disease",
+"Aortoiliac occlusive disease",
+"Aortoiliac occlusive disease"
+]
+},
+{
+"concept": "Vascular graft infection",
+"count": 4,
+"aliases": [
+"szilagyi grade",
+"aortoenteric fistula",
+"graft explantation",
+"staph graft"
+],
+"sampleTopics": [
+"Vascular graft infection",
+"Vascular graft infection",
+"Vascular graft infection"
+]
+},
+{
+"concept": "Superficial thrombophlebitis",
+"count": 4,
+"aliases": [
+"svt",
+"trousseau syndrome",
+"saphenous thrombus",
+"fondaparinux"
+],
+"sampleTopics": [
+"Superficial thrombophlebitis",
+"Superficial thrombophlebitis",
+"Superficial thrombophlebitis"
+]
+},
+{
+"concept": "Flaps and reconstructive ladder",
+"count": 4,
+"aliases": [
+"reconstructive ladder",
+"free flap",
+"axial flap",
+"skin graft"
+],
+"sampleTopics": [
+"Flaps and reconstructive ladder",
+"Flaps and reconstructive ladder",
+"Flaps and reconstructive ladder"
+]
+},
+{
+"concept": "Electrical burns",
+"count": 4,
+"aliases": [
+"high-voltage burn",
+"rhabdomyolysis",
+"myoglobinuria",
+"electrical injury"
+],
+"sampleTopics": [
+"Electrical burns",
+"Electrical burns",
+"Electrical burns"
+]
+},
+{
+"concept": "Chemical burns",
+"count": 4,
+"aliases": [
+"alkali burn",
+"acid burn",
+"hydrofluoric acid",
+"liquefactive necrosis"
+],
+"sampleTopics": [
+"Chemical burns",
+"Chemical burns",
+"Chemical burns"
+]
+},
+{
+"concept": "Hyperbaric oxygen therapy",
+"count": 4,
+"aliases": [
+"hbot",
+"carbon monoxide",
+"decompression",
+"barotrauma"
+],
+"sampleTopics": [
+"Hyperbaric oxygen therapy",
+"Hyperbaric oxygen therapy",
+"Hyperbaric oxygen therapy"
+]
+},
+{
+"concept": "Acute urinary retention",
+"count": 4,
+"aliases": [
+"aur",
+"suprapubic catheter",
+"bph retention",
+"post-obstructive diuresis"
+],
+"sampleTopics": [
+"Acute urinary retention",
+"Acute urinary retention",
+"Acute urinary retention"
+]
+},
+{
+"concept": "Phimosis and paraphimosis",
+"count": 4,
+"aliases": [
+"phimosis",
+"paraphimosis",
+"dorsal slit",
+"bxo"
+],
+"sampleTopics": [
+"Phimosis and paraphimosis",
+"Phimosis and paraphimosis",
+"Phimosis and paraphimosis"
+]
+},
+{
+"concept": "Adrenocortical carcinoma",
+"count": 4,
+"aliases": [
+"adrenal cancer",
+"mitotane",
+"weiss score",
+"cushing virilisation"
+],
+"sampleTopics": [
+"Adrenocortical carcinoma",
+"Adrenocortical carcinoma",
+"Adrenocortical carcinoma"
+]
+},
+{
+"concept": "Choledocholithiasis and ERCP",
+"count": 4,
+"aliases": [
+"cbd stone",
+"ercp",
+"mrcp",
+"post-ercp pancreatitis"
+],
+"sampleTopics": [
+"Choledocholithiasis and ERCP",
+"Choledocholithiasis and ERCP",
+"Choledocholithiasis and ERCP"
+]
+},
+{
+"concept": "Acute pancreatitis surgery",
+"count": 4,
+"aliases": [
+"necrotising pancreatitis",
+"step-up approach",
+"infected necrosis",
+"necrosectomy"
+],
+"sampleTopics": [
+"Acute pancreatitis surgery",
+"Acute pancreatitis surgery",
+"Acute pancreatitis surgery"
+]
+},
+{
+"concept": "Paediatric inguinal hernia",
+"count": 4,
+"aliases": [
+"processus vaginalis",
+"herniotomy",
+"silk glove sign",
+"paediatric hydrocele"
+],
+"sampleTopics": [
+"Paediatric inguinal hernia",
+"Paediatric inguinal hernia",
+"Paediatric inguinal hernia"
+]
+},
+{
+"concept": "Damage control surgery",
+"count": 4,
+"aliases": [
+"lethal triad",
+"abbreviated laparotomy",
+"open abdomen",
+"trauma packing"
+],
+"sampleTopics": [
+"Damage control surgery",
+"Damage control surgery",
+"Damage control surgery"
+]
+},
+{
+"concept": "Surgical antibiotic prophylaxis",
+"count": 4,
+"aliases": [
+"ssi prophylaxis",
+"cefazolin timing",
+"wound class",
+"redosing"
+],
+"sampleTopics": [
+"Surgical antibiotic prophylaxis",
+"Surgical antibiotic prophylaxis",
+"Surgical antibiotic prophylaxis"
+]
+},
+{
+"concept": "Preoperative risk assessment",
+"count": 4,
+"aliases": [
+"asa class",
+"rcri score",
+"functional mets",
+"preop cardiac"
+],
+"sampleTopics": [
+"Preoperative risk assessment",
+"Preoperative risk assessment",
+"Preoperative risk assessment"
+]
+}
+],
+"existing": [
+"SUR-abdominal-aortic-aneurysm | Abdominal aortic aneurysm (AAA)",
+"SUR-abdominal-compartment-syndrome | Abdominal compartment syndrome",
+"SUR-achalasia | Achalasia",
+"SUR-appendicitis | Acute appendicitis",
+"SUR-acute-cholangitis | Acute cholangitis",
+"SUR-acute-cholecystitis | Acute cholecystitis",
+"SUR-acute-limb-ischaemia | Acute limb ischaemia (ALI)",
+"SUR-adrenal-incidentaloma | Adrenal tumours (pheo, incidentaloma)",
+"SUR-airway-cricothyroidotomy | Airway management and cricothyroidotomy",
+"SUR-anal-cancer | Anal cancer",
+"SUR-anal-fissure | Anal fissure",
+"SUR-anal-fistula | Anal fistula and perianal abscess",
+"SUR-anaplastic-thyroid-carcinoma | Anaplastic thyroid carcinoma",
+"SUR-animal-bite | Animal bite and tetanus prophylaxis",
+"SUR-anorectal-malformation | Anorectal malformation (ARM)",
+"SUR-arteriovenous-fistula | Arteriovenous fistula (AVF)",
+"SUR-bariatric-surgery | Bariatric surgery and complications",
+"SUR-basilar-skull-fracture | Basilar skull fracture",
+"SUR-breast-cyst | Benign breast disease",
+"SUR-bile-duct-injury | Bile duct injury",
+"SUR-biliary-atresia | Biliary atresia",
+"SUR-gallbladder-carcinoma | Biliary tract cancer (GB, hilar)",
+"SUR-bladder-cancer | Bladder cancer",
+"SUR-blunt-abdominal-trauma | Blunt abdominal trauma (FAST)",
+"SUR-blunt-bowel-injury | Blunt bowel injury",
+"SUR-branchial-cleft-cyst | Branchial cleft cyst",
+"SUR-breast-cancer-pregnancy | Breast cancer in pregnancy",
+"SUR-breast-cancer-subtypes | Breast cancer subtypes and therapy",
+"SUR-breast-workup | Breast cancer work-up and staging",
+"SUR-breast-surgery-and-oncology | Breast surgery and oncology",
+"SUR-axillary-management | Breast surgery: BCT and axilla",
+"SUR-burns-wounds-and-reconstructive-surgery | Burns, wounds and reconstructive surgery",
+"SUR-burn-parkland | Burns: resuscitation and wound care",
+"SUR-carcinoid-tumours | Carcinoid tumours and syndrome",
+"SUR-carotid-body-tumour | Carotid body tumour",
+"SUR-carotid-stenosis | Carotid stenosis",
+"SUR-central-venous-catheter | Central venous catheterisation",
+"SUR-child-pugh-meld | Child-Pugh and MELD-Na scores",
+"SUR-choledochal-cyst | Choledochal cyst",
+"SUR-chronic-pancreatitis | Chronic pancreatitis",
+"SUR-cleft-lip-palate | Cleft lip and palate",
+"SUR-colonic-volvulus | Colonic volvulus (sigmoid, caecal)",
+"SUR-colorectal-cancer | Colorectal cancer (colon and rectal)",
+"SUR-cabg | Coronary artery bypass (CABG)",
+"SUR-critical-view-of-safety | Critical view of safety (Calot)",
+"SUR-crush-syndrome | Crush syndrome (rhabdomyolysis)",
+"SUR-cystic-hygroma | Cystic hygroma",
+"SUR-desmoid-tumour | Desmoid tumour",
+"SUR-diverticulitis | Diverticulitis",
+"SUR-eras | ERAS and enteral nutrition",
+"SUR-endocrine-surgery | Endocrine surgery",
+"SUR-enterocutaneous-fistula | Enterocutaneous fistula",
+"SUR-escharotomy | Escharotomy and inhalation injury",
+"SUR-extradural-haematoma | Extradural vs subdural haematoma",
+"SUR-extremity-vascular-trauma | Extremity vascular trauma",
+"SUR-femoral-hernia | Femoral hernia",
+"SUR-frostbite | Frostbite",
+"SUR-gi-colorectal-and-hernia-surgery | GI, colorectal and hernia surgery",
+"SUR-gastric-cancer | Gastric cancer and GIST",
+"SUR-gastric-outlet-obstruction | Gastric outlet obstruction",
+"SUR-gi-bleeding | Gastrointestinal bleeding",
+"SUR-haemorrhagic-shock | Haemorrhagic shock and resuscitation",
+"SUR-haemorrhoids | Haemorrhoids (piles)",
+"SUR-hepatic-adenoma | Hepatic adenoma",
+"SUR-hepatobiliary-and-pancreatic-surgery | Hepatobiliary and pancreatic surgery",
+"SUR-hereditary-crc | Hereditary colorectal cancer",
+"SUR-hiatal-hernia-gerd | Hiatal hernia and GERD",
+"SUR-hydatid-cyst | Hydatid cyst",
+"SUR-hyperchloraemic-acidosis | Hyperchloraemic acidosis",
+"SUR-hypospadias | Hypospadias",
+"SUR-iliopsoas-abscess | Iliopsoas abscess",
+"SUR-incisional-hernia | Incisional hernia",
+"SUR-inguinal-hernia | Inguinal hernia",
+"SUR-intussusception | Intussusception",
+"SUR-liver-resection | Liver resection (Couinaud, FLR)",
+"SUR-lobular-carcinoma-in-situ | Lobular carcinoma in situ (LCIS)",
+"SUR-lymphoedema | Lymphoedema (Stewart-Treves)",
+"SUR-male-breast-cancer | Male breast cancer",
+"SUR-malrotation | Malrotation with volvulus",
+"SUR-meckel-diverticulum | Meckel diverticulum",
+"SUR-meconium-ileus | Meconium ileus",
+"SUR-medullary-thyroid-carcinoma | Medullary thyroid carcinoma (MEN2)",
+"SUR-acute-mesenteric-ischaemia | Mesenteric ischaemia (acute, colitis)",
+"SUR-mucinous-cystic-neoplasm | Mucinous cystic neoplasm",
+"SUR-necrotising-fasciitis | Necrotising soft tissue infection",
+"SUR-nipple-discharge-paget | Nipple discharge and Paget disease",
+"SUR-obturator-hernia | Obturator hernia",
+"SUR-oesophageal-atresia-tef | Oesophageal atresia and TEF",
+"SUR-oesophageal-cancer | Oesophageal cancer",
+"SUR-oesophageal-perforation | Oesophageal perforation (Boerhaave)",
+"SUR-ogilvie-syndrome | Ogilvie syndrome",
+"SUR-oral-cavity-cancer | Oral cavity cancer and neck dissection",
+"SUR-pancreatic-head-cancer | Pancreatic head cancer (Whipple)",
+"SUR-pancreatic-neuroendocrine-tumours | Pancreatic neuroendocrine tumours",
+"SUR-pancreatic-pseudocyst | Pancreatic pseudocyst and necrosis",
+"SUR-parotid-tumours | Parotid and salivary gland tumours",
+"SUR-penetrating-neck-trauma | Penetrating neck trauma",
+"SUR-penile-emergencies | Penile emergencies (priapism, fracture)",
+"SUR-peptic-ulcer-disease | Peptic ulcer (perforation, bleed)",
+"SUR-perioperative-safety-and-eras | Perioperative safety and ERAS",
+"SUR-peripheral-arterial-disease | Peripheral arterial disease",
+"SUR-phyllodes-tumour | Phyllodes tumour",
+"SUR-pilonidal-sinus | Pilonidal sinus",
+"SUR-pneumothorax | Pneumothorax (tension, open)",
+"SUR-portal-hypertension | Portal hypertension (varices, TIPS)",
+"SUR-post-thyroidectomy-hypocalcaemia | Post-thyroidectomy complications",
+"SUR-pressure-injury | Pressure injury and diabetic foot",
+"SUR-primary-hyperparathyroidism | Primary hyperparathyroidism",
+"SUR-bph | Prostate disease (BPH, cancer)",
+"SUR-radiation-enteritis | Radiation enteritis",
+"SUR-raised-icp | Raised ICP and traumatic brain injury",
+"SUR-ranula | Ranula",
+"SUR-rectal-prolapse | Rectal prolapse",
+"SUR-rectus-sheath-haematoma | Rectus sheath haematoma",
+"SUR-retrosternal-goitre | Retrosternal goitre",
+"SUR-richter-hernia | Richter hernia",
+"SUR-sacrococcygeal-teratoma | Sacrococcygeal teratoma (SCT)",
+"SUR-short-bowel-syndrome | Short bowel syndrome",
+"SUR-sialolithiasis | Sialolithiasis",
+"SUR-small-bowel-obstruction | Small bowel obstruction (SBO)",
+"SUR-spigelian-hernia | Spigelian hernia",
+"SUR-spinal-shock | Spinal cord injury (shock, NEXUS)",
+"SUR-splenectomy | Splenectomy (OPSI, ITP)",
+"SUR-splenic-artery-aneurysm | Splenic artery aneurysm",
+"SUR-subclavian-steal | Subclavian steal syndrome",
+"SUR-surgical-outcomes-and-grading | Surgical outcomes and grading",
+"SUR-surgical-site-infection | Surgical site infection (SSI)",
+"SUR-testicular-germ-cell-tumour | Testicular germ cell tumour",
+"SUR-testicular-torsion | Testicular torsion",
+"SUR-flail-chest | Thoracic trauma (non-pneumothorax)",
+"SUR-thyroglossal-duct-cyst | Thyroglossal duct cyst",
+"SUR-transfusion-medicine-in-surgery | Transfusion medicine in surgery",
+"SUR-transplant-surgery | Transplant surgery",
+"SUR-trauma-in-pregnancy | Trauma in pregnancy",
+"SUR-trauma-thoracic-and-neurosurgery | Trauma, thoracic and neurosurgery",
+"SUR-undescended-testis | Undescended testis",
+"SUR-ureteric-injury | Ureteric injury",
+"SUR-ureterocele | Ureterocele",
+"SUR-urethral-injury | Urethral and bladder trauma",
+"SUR-overactive-bladder | Urinary incontinence and retention",
+"SUR-urolithiasis | Urolithiasis (stones, obstruction)",
+"SUR-urology-and-paediatric-surgery | Urology and paediatric surgery",
+"SUR-varicocele | Varicocele",
+"SUR-varicose-veins | Varicose veins and venous leg ulcer",
+"SUR-vascular-surgery | Vascular surgery",
+"SUR-vesicoureteral-reflux | Vesicoureteral reflux (VUR)",
+"SUR-skin-grafts | Wound closure and reconstruction",
+"SUR-wound-dehiscence | Wound dehiscence and evisceration"
+]
+}

@@ -1,0 +1,1832 @@
+{
+ "subject": "Surgery",
+ "concepts": [
+  {
+   "conceptId": "SUR-zenker-diverticulum",
+   "title": "Zenker diverticulum",
+   "aliases": [
+    "zenker diverticulum",
+    "pharyngeal pouch",
+    "killian dehiscence"
+   ],
+   "mergedFrom": [
+    "Zenker diverticulum"
+   ]
+  },
+  {
+   "conceptId": "SUR-renal-cell-carcinoma",
+   "title": "Renal cell carcinoma",
+   "aliases": [
+    "renal cell carcinoma",
+    "rcc",
+    "clear cell rcc"
+   ],
+   "mergedFrom": [
+    "Renal cell carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-gallstone-ileus",
+   "title": "Gallstone ileus",
+   "aliases": [
+    "gallstone ileus",
+    "rigler triad",
+    "enterolithotomy"
+   ],
+   "mergedFrom": [
+    "Gallstone ileus"
+   ]
+  },
+  {
+   "conceptId": "SUR-nutcracker-and-sma-syndrome",
+   "title": "Nutcracker and SMA syndrome",
+   "aliases": [
+    "sma syndrome",
+    "wilkie syndrome",
+    "nutcracker syndrome"
+   ],
+   "mergedFrom": [
+    "Nutcracker and SMA syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-mirizzi-syndrome",
+   "title": "Mirizzi syndrome",
+   "aliases": [
+    "mirizzi syndrome",
+    "cendes classification",
+    "biliary fistula"
+   ],
+   "mergedFrom": [
+    "Mirizzi syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-buerger-disease",
+   "title": "Buerger disease",
+   "aliases": [
+    "buerger disease",
+    "thromboangiitis",
+    "smoker gangrene"
+   ],
+   "mergedFrom": [
+    "Buerger disease"
+   ]
+  },
+  {
+   "conceptId": "SUR-post-gastrectomy-syndromes",
+   "title": "Post-gastrectomy syndromes",
+   "aliases": [
+    "dumping syndrome",
+    "afferent loop",
+    "postgastrectomy"
+   ],
+   "mergedFrom": [
+    "Post-gastrectomy syndromes"
+   ]
+  },
+  {
+   "conceptId": "SUR-refeeding-syndrome",
+   "title": "Refeeding syndrome",
+   "aliases": [
+    "refeeding syndrome",
+    "hypophosphataemia",
+    "tpn nutrition"
+   ],
+   "mergedFrom": [
+    "Refeeding syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-aortoenteric-fistula",
+   "title": "Aortoenteric fistula",
+   "aliases": [
+    "aortoenteric fistula",
+    "herald bleed",
+    "graft erosion"
+   ],
+   "mergedFrom": [
+    "Aortoenteric fistula"
+   ]
+  },
+  {
+   "conceptId": "SUR-congenital-diaphragmatic-hernia",
+   "title": "Congenital diaphragmatic hernia",
+   "aliases": [
+    "cdh",
+    "bochdalek hernia",
+    "morgagni hernia"
+   ],
+   "mergedFrom": [
+    "Congenital diaphragmatic hernia"
+   ]
+  },
+  {
+   "conceptId": "SUR-hirschsprung-disease",
+   "title": "Hirschsprung disease",
+   "aliases": [
+    "hirschsprung",
+    "aganglionic megacolon",
+    "rectal biopsy"
+   ],
+   "mergedFrom": [
+    "Hirschsprung disease"
+   ]
+  },
+  {
+   "conceptId": "SUR-hypertrophic-pyloric-stenosis",
+   "title": "Hypertrophic pyloric stenosis",
+   "aliases": [
+    "pyloric stenosis",
+    "ramstedt pyloromyotomy",
+    "olive mass"
+   ],
+   "mergedFrom": [
+    "Hypertrophic pyloric stenosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-omphalocele-and-gastroschisis",
+   "title": "Omphalocele and gastroschisis",
+   "aliases": [
+    "omphalocele",
+    "gastroschisis",
+    "abdominal wall defect"
+   ],
+   "mergedFrom": [
+    "Omphalocele and gastroschisis"
+   ]
+  },
+  {
+   "conceptId": "SUR-posterior-urethral-valves",
+   "title": "Posterior urethral valves",
+   "aliases": [
+    "puv",
+    "keyhole sign",
+    "neonatal uropathy"
+   ],
+   "mergedFrom": [
+    "Posterior urethral valves"
+   ]
+  },
+  {
+   "conceptId": "SUR-wilms-tumour",
+   "title": "Wilms tumour",
+   "aliases": [
+    "wilms tumour",
+    "nephroblastoma",
+    "wagr syndrome"
+   ],
+   "mergedFrom": [
+    "Wilms tumour"
+   ]
+  },
+  {
+   "conceptId": "SUR-neuroblastoma",
+   "title": "Neuroblastoma",
+   "aliases": [
+    "neuroblastoma",
+    "n-myc amplification",
+    "opsoclonus myoclonus"
+   ],
+   "mergedFrom": [
+    "Neuroblastoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-thoracic-outlet-syndrome",
+   "title": "Thoracic outlet syndrome",
+   "aliases": [
+    "thoracic outlet",
+    "cervical rib",
+    "roos test"
+   ],
+   "mergedFrom": [
+    "Thoracic outlet syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-aortic-dissection",
+   "title": "Aortic dissection",
+   "aliases": [
+    "aortic dissection",
+    "stanford type a",
+    "debakey"
+   ],
+   "mergedFrom": [
+    "Aortic dissection"
+   ]
+  },
+  {
+   "conceptId": "SUR-fournier-gangrene",
+   "title": "Fournier gangrene",
+   "aliases": [
+    "fournier gangrene",
+    "perineal necrotising",
+    "scrotal sepsis"
+   ],
+   "mergedFrom": [
+    "Fournier gangrene"
+   ]
+  },
+  {
+   "conceptId": "SUR-hydrocele-and-spermatocele",
+   "title": "Hydrocele and spermatocele",
+   "aliases": [
+    "hydrocele",
+    "spermatocele",
+    "jaboulay repair"
+   ],
+   "mergedFrom": [
+    "Hydrocele and spermatocele"
+   ]
+  },
+  {
+   "conceptId": "SUR-penile-carcinoma",
+   "title": "Penile carcinoma",
+   "aliases": [
+    "penile cancer",
+    "buschke-lowenstein",
+    "inguinal nodes"
+   ],
+   "mergedFrom": [
+    "Penile carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-pelviureteric-junction-obstruction",
+   "title": "Pelviureteric junction obstruction",
+   "aliases": [
+    "pujo",
+    "anderson-hynes",
+    "dietl crisis"
+   ],
+   "mergedFrom": [
+    "Pelviureteric junction obstruction"
+   ]
+  },
+  {
+   "conceptId": "SUR-retroperitoneal-fibrosis",
+   "title": "Retroperitoneal fibrosis",
+   "aliases": [
+    "ormond disease",
+    "retroperitoneal fibrosis",
+    "medial ureter"
+   ],
+   "mergedFrom": [
+    "Retroperitoneal fibrosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-solitary-rectal-ulcer-syndrome",
+   "title": "Solitary rectal ulcer syndrome",
+   "aliases": [
+    "solitary rectal ulcer",
+    "srus",
+    "rectal intussusception"
+   ],
+   "mergedFrom": [
+    "Solitary rectal ulcer syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-dieulafoy-lesion",
+   "title": "Dieulafoy lesion",
+   "aliases": [
+    "dieulafoy lesion",
+    "caliber-persistent",
+    "gastric bleed"
+   ],
+   "mergedFrom": [
+    "Dieulafoy lesion"
+   ]
+  },
+  {
+   "conceptId": "SUR-soft-tissue-sarcoma",
+   "title": "Soft tissue sarcoma",
+   "aliases": [
+    "soft tissue sarcoma",
+    "liposarcoma",
+    "retroperitoneal"
+   ],
+   "mergedFrom": [
+    "Soft tissue sarcoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-cutaneous-melanoma",
+   "title": "Cutaneous melanoma",
+   "aliases": [
+    "melanoma",
+    "breslow thickness",
+    "sentinel node"
+   ],
+   "mergedFrom": [
+    "Cutaneous melanoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-basal-cell-carcinoma",
+   "title": "Basal cell carcinoma",
+   "aliases": [
+    "basal cell carcinoma",
+    "rodent ulcer",
+    "mohs surgery"
+   ],
+   "mergedFrom": [
+    "Basal cell carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-squamous-cell-carcinoma-skin",
+   "title": "Squamous cell carcinoma skin",
+   "aliases": [
+    "marjolin ulcer",
+    "cutaneous scc",
+    "keratin pearls"
+   ],
+   "mergedFrom": [
+    "Squamous cell carcinoma skin"
+   ]
+  },
+  {
+   "conceptId": "SUR-keloid-and-hypertrophic-scar",
+   "title": "Keloid and hypertrophic scar",
+   "aliases": [
+    "keloid",
+    "hypertrophic scar",
+    "triamcinolone"
+   ],
+   "mergedFrom": [
+    "Keloid and hypertrophic scar"
+   ]
+  },
+  {
+   "conceptId": "SUR-glomus-tumour",
+   "title": "Glomus tumour",
+   "aliases": [
+    "glomus tumour",
+    "love pin test",
+    "hildreth sign"
+   ],
+   "mergedFrom": [
+    "Glomus tumour"
+   ]
+  },
+  {
+   "conceptId": "SUR-chylothorax",
+   "title": "Chylothorax",
+   "aliases": [
+    "chylothorax",
+    "thoracic duct",
+    "pleural triglycerides"
+   ],
+   "mergedFrom": [
+    "Chylothorax"
+   ]
+  },
+  {
+   "conceptId": "SUR-empyema-thoracis",
+   "title": "Empyema thoracis",
+   "aliases": [
+    "empyema thoracis",
+    "decortication",
+    "light criteria"
+   ],
+   "mergedFrom": [
+    "Empyema thoracis"
+   ]
+  },
+  {
+   "conceptId": "SUR-mediastinal-masses",
+   "title": "Mediastinal masses",
+   "aliases": [
+    "thymoma",
+    "anterior mediastinum",
+    "myasthenia gravis"
+   ],
+   "mergedFrom": [
+    "Mediastinal masses"
+   ]
+  },
+  {
+   "conceptId": "SUR-solitary-pulmonary-nodule",
+   "title": "Solitary pulmonary nodule",
+   "aliases": [
+    "pulmonary nodule",
+    "hamartoma",
+    "popcorn calcium"
+   ],
+   "mergedFrom": [
+    "Solitary pulmonary nodule"
+   ]
+  },
+  {
+   "conceptId": "SUR-diaphragmatic-rupture",
+   "title": "Diaphragmatic rupture",
+   "aliases": [
+    "diaphragmatic injury",
+    "left hemidiaphragm",
+    "trauma"
+   ],
+   "mergedFrom": [
+    "Diaphragmatic rupture"
+   ]
+  },
+  {
+   "conceptId": "SUR-toxic-megacolon",
+   "title": "Toxic megacolon",
+   "aliases": [
+    "toxic megacolon",
+    "ulcerative colitis",
+    "subtotal colectomy"
+   ],
+   "mergedFrom": [
+    "Toxic megacolon"
+   ]
+  },
+  {
+   "conceptId": "SUR-malignant-hyperthermia",
+   "title": "Malignant hyperthermia",
+   "aliases": [
+    "malignant hyperthermia",
+    "dantrolene",
+    "ryr1 mutation"
+   ],
+   "mergedFrom": [
+    "Malignant hyperthermia"
+   ]
+  },
+  {
+   "conceptId": "SUR-postoperative-fever",
+   "title": "Postoperative fever",
+   "aliases": [
+    "postoperative fever",
+    "atelectasis",
+    "anastomotic leak"
+   ],
+   "mergedFrom": [
+    "Postoperative fever"
+   ]
+  },
+  {
+   "conceptId": "SUR-surgical-drains-and-sutures",
+   "title": "Surgical drains and sutures",
+   "aliases": [
+    "surgical sutures",
+    "jackson-pratt",
+    "absorbable suture"
+   ],
+   "mergedFrom": [
+    "Surgical drains and sutures"
+   ]
+  },
+  {
+   "conceptId": "SUR-electrosurgery-and-laparoscopy",
+   "title": "Electrosurgery and laparoscopy",
+   "aliases": [
+    "pneumoperitoneum",
+    "veress needle",
+    "monopolar cautery"
+   ],
+   "mergedFrom": [
+    "Electrosurgery and laparoscopy"
+   ]
+  },
+  {
+   "conceptId": "SUR-hyperparathyroidism-secondary",
+   "title": "Hyperparathyroidism secondary",
+   "aliases": [
+    "secondary hpt",
+    "tertiary hpt",
+    "calciphylaxis"
+   ],
+   "mergedFrom": [
+    "Hyperparathyroidism secondary"
+   ]
+  },
+  {
+   "conceptId": "SUR-cushing-syndrome-surgery",
+   "title": "Cushing syndrome surgery",
+   "aliases": [
+    "adrenalectomy",
+    "cushing disease",
+    "nelson syndrome"
+   ],
+   "mergedFrom": [
+    "Cushing syndrome surgery"
+   ]
+  },
+  {
+   "conceptId": "SUR-primary-aldosteronism",
+   "title": "Primary aldosteronism",
+   "aliases": [
+    "conn syndrome",
+    "adrenal vein sampling",
+    "aldosteronoma"
+   ],
+   "mergedFrom": [
+    "Primary aldosteronism"
+   ]
+  },
+  {
+   "conceptId": "SUR-thyroid-storm",
+   "title": "Thyroid storm",
+   "aliases": [
+    "thyroid storm",
+    "burch-wartofsky",
+    "lugol iodine"
+   ],
+   "mergedFrom": [
+    "Thyroid storm"
+   ]
+  },
+  {
+   "conceptId": "SUR-liver-abscess-pyogenic-amoebic",
+   "title": "Liver abscess pyogenic amoebic",
+   "aliases": [
+    "pyogenic liver abscess",
+    "amoebic abscess",
+    "anchovy sauce"
+   ],
+   "mergedFrom": [
+    "Liver abscess pyogenic amoebic"
+   ]
+  },
+  {
+   "conceptId": "SUR-budd-chiari-syndrome",
+   "title": "Budd-Chiari syndrome",
+   "aliases": [
+    "budd-chiari",
+    "hepatic vein block",
+    "caudate hypertrophy"
+   ],
+   "mergedFrom": [
+    "Budd-Chiari syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-focal-nodular-hyperplasia",
+   "title": "Focal nodular hyperplasia",
+   "aliases": [
+    "fnh",
+    "central stellate scar",
+    "benign liver lesion"
+   ],
+   "mergedFrom": [
+    "Focal nodular hyperplasia"
+   ]
+  },
+  {
+   "conceptId": "SUR-hepatic-haemangioma",
+   "title": "Hepatic haemangioma",
+   "aliases": [
+    "hepatic haemangioma",
+    "kasabach-merritt",
+    "nodular fill-in"
+   ],
+   "mergedFrom": [
+    "Hepatic haemangioma"
+   ]
+  },
+  {
+   "conceptId": "SUR-intestinal-tuberculosis",
+   "title": "Intestinal tuberculosis",
+   "aliases": [
+    "abdominal tb",
+    "ileocaecal tb",
+    "transverse ulcer"
+   ],
+   "mergedFrom": [
+    "Intestinal tuberculosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-fibroadenoma-of-breast",
+   "title": "Fibroadenoma of breast",
+   "aliases": [
+    "breast mouse",
+    "giant fibroadenoma",
+    "benign breast lump"
+   ],
+   "mergedFrom": [
+    "Fibroadenoma of breast"
+   ]
+  },
+  {
+   "conceptId": "SUR-intraductal-papilloma-breast",
+   "title": "Intraductal papilloma breast",
+   "aliases": [
+    "solitary papilloma",
+    "bloody nipple discharge",
+    "microdochectomy"
+   ],
+   "mergedFrom": [
+    "Intraductal papilloma breast"
+   ]
+  },
+  {
+   "conceptId": "SUR-lactational-mastitis-and-abscess",
+   "title": "Lactational mastitis and abscess",
+   "aliases": [
+    "puerperal mastitis",
+    "breast abscess",
+    "lactation abscess"
+   ],
+   "mergedFrom": [
+    "Lactational mastitis and abscess"
+   ]
+  },
+  {
+   "conceptId": "SUR-gynaecomastia",
+   "title": "Gynaecomastia",
+   "aliases": [
+    "male breast enlargement",
+    "pseudogynaecomastia",
+    "true gynaecomastia"
+   ],
+   "mergedFrom": [
+    "Gynaecomastia"
+   ]
+  },
+  {
+   "conceptId": "SUR-parathyroid-carcinoma",
+   "title": "Parathyroid carcinoma",
+   "aliases": [
+    "parathyroid cancer",
+    "cdc73 mutation",
+    "hrpt2 mutation"
+   ],
+   "mergedFrom": [
+    "Parathyroid carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-multiple-endocrine-neoplasia",
+   "title": "Multiple endocrine neoplasia",
+   "aliases": [
+    "men1 wermer syndrome",
+    "men2a sipple syndrome",
+    "men2b syndrome"
+   ],
+   "mergedFrom": [
+    "Multiple endocrine neoplasia"
+   ]
+  },
+  {
+   "conceptId": "SUR-ludwig-angina",
+   "title": "Ludwig angina",
+   "aliases": [
+    "submandibular cellulitis",
+    "floor of mouth cellulitis",
+    "odontogenic space infecti"
+   ],
+   "mergedFrom": [
+    "Ludwig angina"
+   ]
+  },
+  {
+   "conceptId": "SUR-gastrointestinal-stromal-tumour",
+   "title": "Gastrointestinal stromal tumour",
+   "aliases": [
+    "gist",
+    "cd117 c-kit tumour",
+    "imatinib gist"
+   ],
+   "mergedFrom": [
+    "Gastrointestinal stromal tumour"
+   ]
+  },
+  {
+   "conceptId": "SUR-mallory-weiss-tear",
+   "title": "Mallory-Weiss tear",
+   "aliases": [
+    "mallory weiss syndrome",
+    "gej mucosal tear",
+    "retching haematemesis"
+   ],
+   "mergedFrom": [
+    "Mallory-Weiss tear"
+   ]
+  },
+  {
+   "conceptId": "SUR-oesophageal-leiomyoma",
+   "title": "Oesophageal leiomyoma",
+   "aliases": [
+    "benign oesophageal tumour",
+    "submucosal oesophageal ma",
+    "oesophageal enucleation"
+   ],
+   "mergedFrom": [
+    "Oesophageal leiomyoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-oesophageal-caustic-injury",
+   "title": "Oesophageal caustic injury",
+   "aliases": [
+    "corrosive oesophagitis",
+    "alkali ingestion",
+    "zargar classification"
+   ],
+   "mergedFrom": [
+    "Oesophageal caustic injury"
+   ]
+  },
+  {
+   "conceptId": "SUR-gastric-bezoars-and-trichobezoar",
+   "title": "Gastric bezoars and trichobezoar",
+   "aliases": [
+    "rapunzel syndrome",
+    "phytobezoar",
+    "gastric bezoar"
+   ],
+   "mergedFrom": [
+    "Gastric bezoars and trichobezoar"
+   ]
+  },
+  {
+   "conceptId": "SUR-peutz-jeghers-syndrome",
+   "title": "Peutz-Jeghers syndrome",
+   "aliases": [
+    "stk11 lkb1 syndrome",
+    "hamartomatous polyps",
+    "pjs intussusception"
+   ],
+   "mergedFrom": [
+    "Peutz-Jeghers syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-hepatocellular-carcinoma",
+   "title": "Hepatocellular carcinoma",
+   "aliases": [
+    "hcc",
+    "milan criteria",
+    "li-rads 5"
+   ],
+   "mergedFrom": [
+    "Hepatocellular carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-cholangiocarcinoma",
+   "title": "Cholangiocarcinoma",
+   "aliases": [
+    "klatskin tumour",
+    "hilar cholangiocarcinoma",
+    "bismuth corlette"
+   ],
+   "mergedFrom": [
+    "Cholangiocarcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-primary-sclerosing-cholangitis",
+   "title": "Primary sclerosing cholangitis",
+   "aliases": [
+    "psc",
+    "beaded bile ducts",
+    "onion skin fibrosis"
+   ],
+   "mergedFrom": [
+    "Primary sclerosing cholangitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-ipmn-of-pancreas",
+   "title": "IPMN of pancreas",
+   "aliases": [
+    "intraductal papillary muc",
+    "main duct ipmn",
+    "fish mouth papilla"
+   ],
+   "mergedFrom": [
+    "IPMN of pancreas"
+   ]
+  },
+  {
+   "conceptId": "SUR-pancreatic-trauma",
+   "title": "Pancreatic trauma",
+   "aliases": [
+    "blunt pancreatic injury",
+    "pancreatic duct transecti",
+    "aast pancreatic trauma"
+   ],
+   "mergedFrom": [
+    "Pancreatic trauma"
+   ]
+  },
+  {
+   "conceptId": "SUR-splenic-trauma-management",
+   "title": "Splenic trauma management",
+   "aliases": [
+    "blunt splenic injury",
+    "aast spleen grading",
+    "splenic angioembolisation"
+   ],
+   "mergedFrom": [
+    "Splenic trauma management"
+   ]
+  },
+  {
+   "conceptId": "SUR-intra-abdominal-abscess",
+   "title": "Intra-abdominal abscess",
+   "aliases": [
+    "subphrenic abscess",
+    "pelvic abscess",
+    "percutaneous drainage"
+   ],
+   "mergedFrom": [
+    "Intra-abdominal abscess"
+   ]
+  },
+  {
+   "conceptId": "SUR-umbilical-hernia-in-adults",
+   "title": "Umbilical hernia in adults",
+   "aliases": [
+    "adult umbilical hernia",
+    "paraumbilical hernia",
+    "mayo repair"
+   ],
+   "mergedFrom": [
+    "Umbilical hernia in adults"
+   ]
+  },
+  {
+   "conceptId": "SUR-anorectal-abscess",
+   "title": "Anorectal abscess",
+   "aliases": [
+    "perianal abscess",
+    "ischiorectal abscess",
+    "cryptoglandular abscess"
+   ],
+   "mergedFrom": [
+    "Anorectal abscess"
+   ]
+  },
+  {
+   "conceptId": "SUR-lower-gi-angiodysplasia",
+   "title": "Lower GI angiodysplasia",
+   "aliases": [
+    "colonic angiodysplasia",
+    "heyde syndrome",
+    "vascular ectasia"
+   ],
+   "mergedFrom": [
+    "Lower GI angiodysplasia"
+   ]
+  },
+  {
+   "conceptId": "SUR-appendiceal-mucocele-and-tumour",
+   "title": "Appendiceal mucocele and tumour",
+   "aliases": [
+    "appendiceal mucocele",
+    "pseudomyxoma peritonei",
+    "appendiceal carcinoid"
+   ],
+   "mergedFrom": [
+    "Appendiceal mucocele and tumour"
+   ]
+  },
+  {
+   "conceptId": "SUR-primary-gastric-lymphoma",
+   "title": "Primary gastric lymphoma",
+   "aliases": [
+    "gastric maltoma",
+    "gastric dlbcl",
+    "extranodal gastric lympho"
+   ],
+   "mergedFrom": [
+    "Primary gastric lymphoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-deep-venous-thrombosis",
+   "title": "Deep venous thrombosis",
+   "aliases": [
+    "dvt",
+    "phlegmasia cerulea dolens",
+    "ivc filter"
+   ],
+   "mergedFrom": [
+    "Deep venous thrombosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-popliteal-artery-aneurysm",
+   "title": "Popliteal artery aneurysm",
+   "aliases": [
+    "peripheral aneurysm",
+    "popliteal thrombosis",
+    "bilateral popliteal"
+   ],
+   "mergedFrom": [
+    "Popliteal artery aneurysm"
+   ]
+  },
+  {
+   "conceptId": "SUR-renal-artery-stenosis",
+   "title": "Renal artery stenosis",
+   "aliases": [
+    "fibromuscular dysplasia",
+    "renovascular hypertension",
+    "flash pulmonary oedema"
+   ],
+   "mergedFrom": [
+    "Renal artery stenosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-raynaud-phenomenon",
+   "title": "Raynaud phenomenon",
+   "aliases": [
+    "raynaud disease",
+    "triphasic digital colour",
+    "digital vasospasm"
+   ],
+   "mergedFrom": [
+    "Raynaud phenomenon"
+   ]
+  },
+  {
+   "conceptId": "SUR-acute-limb-compartment-syndrome",
+   "title": "Acute limb compartment syndrome",
+   "aliases": [
+    "extremity compartment syn",
+    "four-compartment fascioto",
+    "volkmann contracture"
+   ],
+   "mergedFrom": [
+    "Acute limb compartment syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-fat-embolism-syndrome",
+   "title": "Fat embolism syndrome",
+   "aliases": [
+    "fes",
+    "gurd criteria",
+    "long bone fat embolism"
+   ],
+   "mergedFrom": [
+    "Fat embolism syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-venous-leg-ulcer",
+   "title": "Venous leg ulcer",
+   "aliases": [
+    "venous stasis ulcer",
+    "gaiter area ulcer",
+    "ceap c6 ulcer"
+   ],
+   "mergedFrom": [
+    "Venous leg ulcer"
+   ]
+  },
+  {
+   "conceptId": "SUR-epididymo-orchitis",
+   "title": "Epididymo-orchitis",
+   "aliases": [
+    "acute epididymitis",
+    "prehn sign",
+    "sti epididymitis"
+   ],
+   "mergedFrom": [
+    "Epididymo-orchitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-urethral-stricture",
+   "title": "Urethral stricture",
+   "aliases": [
+    "bulbar urethral stricture",
+    "retrograde urethrogram",
+    "buccal mucosa urethroplas"
+   ],
+   "mergedFrom": [
+    "Urethral stricture"
+   ]
+  },
+  {
+   "conceptId": "SUR-renal-trauma",
+   "title": "Renal trauma",
+   "aliases": [
+    "kidney trauma",
+    "aast renal injury",
+    "shattered kidney"
+   ],
+   "mergedFrom": [
+    "Renal trauma"
+   ]
+  },
+  {
+   "conceptId": "SUR-peyronie-disease",
+   "title": "Peyronie disease",
+   "aliases": [
+    "penile curvature plaque",
+    "tunica albuginea fibrosis",
+    "nesbit plication"
+   ],
+   "mergedFrom": [
+    "Peyronie disease"
+   ]
+  },
+  {
+   "conceptId": "SUR-neurogenic-bladder",
+   "title": "Neurogenic bladder",
+   "aliases": [
+    "detrusor sphincter dyssyn",
+    "clean intermittent cathet",
+    "autonomic dysreflexia"
+   ],
+   "mergedFrom": [
+    "Neurogenic bladder"
+   ]
+  },
+  {
+   "conceptId": "SUR-horseshoe-kidney",
+   "title": "Horseshoe kidney",
+   "aliases": [
+    "renal fusion anomaly",
+    "ima ascent arrest",
+    "rovsign sign kidney"
+   ],
+   "mergedFrom": [
+    "Horseshoe kidney"
+   ]
+  },
+  {
+   "conceptId": "SUR-genitourinary-tuberculosis",
+   "title": "Genitourinary tuberculosis",
+   "aliases": [
+    "renal tuberculosis",
+    "sterile pyuria tb",
+    "putty kidney"
+   ],
+   "mergedFrom": [
+    "Genitourinary tuberculosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-necrotising-enterocolitis",
+   "title": "Necrotising enterocolitis",
+   "aliases": [
+    "nec neonate",
+    "pneumatosis intestinalis",
+    "bell staging nec"
+   ],
+   "mergedFrom": [
+    "Necrotising enterocolitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-duodenal-atresia",
+   "title": "Duodenal atresia",
+   "aliases": [
+    "double bubble sign",
+    "duodenoduodenostomy",
+    "kimura repair"
+   ],
+   "mergedFrom": [
+    "Duodenal atresia"
+   ]
+  },
+  {
+   "conceptId": "SUR-jejunoileal-atresia",
+   "title": "Jejunoileal atresia",
+   "aliases": [
+    "intestinal atresia",
+    "apple peel atresia",
+    "triple bubble sign"
+   ],
+   "mergedFrom": [
+    "Jejunoileal atresia"
+   ]
+  },
+  {
+   "conceptId": "SUR-urachal-anomalies",
+   "title": "Urachal anomalies",
+   "aliases": [
+    "patent urachus",
+    "urachal cyst",
+    "urachal adenocarcinoma"
+   ],
+   "mergedFrom": [
+    "Urachal anomalies"
+   ]
+  },
+  {
+   "conceptId": "SUR-infantile-haemangioma",
+   "title": "Infantile haemangioma",
+   "aliases": [
+    "strawberry haemangioma",
+    "propranolol haemangioma",
+    "glut-1 haemangioma"
+   ],
+   "mergedFrom": [
+    "Infantile haemangioma"
+   ]
+  },
+  {
+   "conceptId": "SUR-subarachnoid-haemorrhage",
+   "title": "Subarachnoid haemorrhage",
+   "aliases": [
+    "aneurysmal sah",
+    "berry aneurysm",
+    "nimodipine vasospasm"
+   ],
+   "mergedFrom": [
+    "Subarachnoid haemorrhage"
+   ]
+  },
+  {
+   "conceptId": "SUR-normal-pressure-hydrocephalus",
+   "title": "Normal pressure hydrocephalus",
+   "aliases": [
+    "nph",
+    "hakim-adams triad",
+    "vp shunt nph"
+   ],
+   "mergedFrom": [
+    "Normal pressure hydrocephalus"
+   ]
+  },
+  {
+   "conceptId": "SUR-cauda-equina-syndrome",
+   "title": "Cauda equina syndrome",
+   "aliases": [
+    "conus medullaris",
+    "saddle anaesthesia",
+    "emergency laminectomy"
+   ],
+   "mergedFrom": [
+    "Cauda equina syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-tracheostomy-and-complications",
+   "title": "Tracheostomy and complications",
+   "aliases": [
+    "tracheoinnominate fistula",
+    "tracheal stenosis",
+    "surgical tracheostomy"
+   ],
+   "mergedFrom": [
+    "Tracheostomy and complications"
+   ]
+  },
+  {
+   "conceptId": "SUR-surgical-nutrition-and-tpn",
+   "title": "Surgical nutrition and TPN",
+   "aliases": [
+    "total parenteral nutritio",
+    "enteral nutrition",
+    "tpn complications"
+   ],
+   "mergedFrom": [
+    "Surgical nutrition and TPN"
+   ]
+  },
+  {
+   "conceptId": "SUR-who-surgical-safety-checklist",
+   "title": "WHO surgical safety checklist",
+   "aliases": [
+    "safe surgery checklist",
+    "sign in time out sign out",
+    "surgical time out"
+   ],
+   "mergedFrom": [
+    "WHO surgical safety checklist"
+   ]
+  },
+  {
+   "conceptId": "SUR-pelvic-ring-fracture-trauma",
+   "title": "Pelvic ring fracture trauma",
+   "aliases": [
+    "open book pelvis",
+    "pelvic binder",
+    "pelvic angioembolisation"
+   ],
+   "mergedFrom": [
+    "Pelvic ring fracture trauma"
+   ]
+  },
+  {
+   "conceptId": "SUR-cardiac-tamponade-trauma",
+   "title": "Cardiac tamponade trauma",
+   "aliases": [
+    "beck triad",
+    "penetrating cardiac traum",
+    "pericardial tamponade"
+   ],
+   "mergedFrom": [
+    "Cardiac tamponade trauma"
+   ]
+  },
+  {
+   "conceptId": "SUR-blunt-aortic-injury",
+   "title": "Blunt aortic injury",
+   "aliases": [
+    "traumatic aortic tear",
+    "aortic isthmus injury",
+    "tevar trauma"
+   ],
+   "mergedFrom": [
+    "Blunt aortic injury"
+   ]
+  },
+  {
+   "conceptId": "SUR-tracheobronchial-injury",
+   "title": "Tracheobronchial injury",
+   "aliases": [
+    "bronchial rupture",
+    "fallen lung sign",
+    "airway trauma"
+   ],
+   "mergedFrom": [
+    "Tracheobronchial injury"
+   ]
+  },
+  {
+   "conceptId": "SUR-diffuse-axonal-injury",
+   "title": "Diffuse axonal injury",
+   "aliases": [
+    "dai",
+    "shearing brain injury",
+    "rotational brain trauma"
+   ],
+   "mergedFrom": [
+    "Diffuse axonal injury"
+   ]
+  },
+  {
+   "conceptId": "SUR-brain-abscess",
+   "title": "Brain abscess",
+   "aliases": [
+    "cerebral abscess",
+    "ring enhancing lesion",
+    "dwi brain abscess"
+   ],
+   "mergedFrom": [
+    "Brain abscess"
+   ]
+  },
+  {
+   "conceptId": "SUR-glioblastoma-multiforme",
+   "title": "Glioblastoma multiforme",
+   "aliases": [
+    "gbm",
+    "butterfly glioma",
+    "stupp protocol"
+   ],
+   "mergedFrom": [
+    "Glioblastoma multiforme"
+   ]
+  },
+  {
+   "conceptId": "SUR-meningioma",
+   "title": "Meningioma",
+   "aliases": [
+    "dural tail sign",
+    "arachnoid cap cell",
+    "parasagittal meningioma"
+   ],
+   "mergedFrom": [
+    "Meningioma"
+   ]
+  },
+  {
+   "conceptId": "SUR-thyroid-nodule-workup",
+   "title": "Thyroid nodule workup",
+   "aliases": [
+    "bethesda thyroid",
+    "ti-rads",
+    "thyroid fnac"
+   ],
+   "mergedFrom": [
+    "Thyroid nodule workup"
+   ]
+  },
+  {
+   "conceptId": "SUR-multinodular-goitre",
+   "title": "Multinodular goitre",
+   "aliases": [
+    "toxic mng",
+    "plummer disease",
+    "pemberton sign"
+   ],
+   "mergedFrom": [
+    "Multinodular goitre"
+   ]
+  },
+  {
+   "conceptId": "SUR-sialadenitis-and-parotitis",
+   "title": "Sialadenitis and parotitis",
+   "aliases": [
+    "acute suppurative parotit",
+    "submandibular sialadeniti",
+    "sialadenosis"
+   ],
+   "mergedFrom": [
+    "Sialadenitis and parotitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-nasopharyngeal-carcinoma",
+   "title": "Nasopharyngeal carcinoma",
+   "aliases": [
+    "npc",
+    "fossa of rosenmuller",
+    "trotter triad"
+   ],
+   "mergedFrom": [
+    "Nasopharyngeal carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-laryngeal-carcinoma",
+   "title": "Laryngeal carcinoma",
+   "aliases": [
+    "glottic cancer",
+    "supraglottic cancer",
+    "laryngectomy"
+   ],
+   "mergedFrom": [
+    "Laryngeal carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-fat-necrosis-of-breast",
+   "title": "Fat necrosis of breast",
+   "aliases": [
+    "breast oil cyst",
+    "traumatic fat necrosis",
+    "eggshell calcification"
+   ],
+   "mergedFrom": [
+    "Fat necrosis of breast"
+   ]
+  },
+  {
+   "conceptId": "SUR-mammary-duct-ectasia",
+   "title": "Mammary duct ectasia",
+   "aliases": [
+    "periductal mastitis",
+    "slit nipple retraction",
+    "plasma cell mastitis"
+   ],
+   "mergedFrom": [
+    "Mammary duct ectasia"
+   ]
+  },
+  {
+   "conceptId": "SUR-mondor-disease-of-breast",
+   "title": "Mondor disease of breast",
+   "aliases": [
+    "thoracoepigastric phlebit",
+    "breast fibrous cord",
+    "chest wall thrombophlebit"
+   ],
+   "mergedFrom": [
+    "Mondor disease of breast"
+   ]
+  },
+  {
+   "conceptId": "SUR-gastric-volvulus",
+   "title": "Gastric volvulus",
+   "aliases": [
+    "borchardt triad",
+    "organoaxial volvulus",
+    "mesenteroaxial volvulus"
+   ],
+   "mergedFrom": [
+    "Gastric volvulus"
+   ]
+  },
+  {
+   "conceptId": "SUR-bouveret-syndrome",
+   "title": "Bouveret syndrome",
+   "aliases": [
+    "bilioduodenal fistula",
+    "duodenal gallstone impact",
+    "rigler triad"
+   ],
+   "mergedFrom": [
+    "Bouveret syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-plummer-vinson-syndrome",
+   "title": "Plummer-Vinson syndrome",
+   "aliases": [
+    "paterson-kelly syndrome",
+    "postcricoid web",
+    "sideropenic dysphagia"
+   ],
+   "mergedFrom": [
+    "Plummer-Vinson syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-zollinger-ellison-syndrome",
+   "title": "Zollinger-Ellison syndrome",
+   "aliases": [
+    "gastrinoma",
+    "gastrinoma triangle",
+    "secretin test"
+   ],
+   "mergedFrom": [
+    "Zollinger-Ellison syndrome"
+   ]
+  },
+  {
+   "conceptId": "SUR-insulinoma",
+   "title": "Insulinoma",
+   "aliases": [
+    "whipple triad",
+    "72 hour fast",
+    "pancreatic beta cell tumo"
+   ],
+   "mergedFrom": [
+    "Insulinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-hepatoblastoma",
+   "title": "Hepatoblastoma",
+   "aliases": [
+    "paediatric liver tumour",
+    "pretext staging",
+    "beckwith wiedemann liver"
+   ],
+   "mergedFrom": [
+    "Hepatoblastoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-mesenteric-cyst",
+   "title": "Mesenteric cyst",
+   "aliases": [
+    "chylolymphatic cyst",
+    "tillaux triad",
+    "mesenteric lymphangioma"
+   ],
+   "mergedFrom": [
+    "Mesenteric cyst"
+   ]
+  },
+  {
+   "conceptId": "SUR-retroperitoneal-sarcoma",
+   "title": "Retroperitoneal sarcoma",
+   "aliases": [
+    "retroperitoneal liposarco",
+    "en bloc multivisceral",
+    "rps"
+   ],
+   "mergedFrom": [
+    "Retroperitoneal sarcoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-epigastric-hernia",
+   "title": "Epigastric hernia",
+   "aliases": [
+    "linea alba hernia",
+    "fatty hernia linea alba",
+    "ventral epigastric"
+   ],
+   "mergedFrom": [
+    "Epigastric hernia"
+   ]
+  },
+  {
+   "conceptId": "SUR-intestinal-stomas",
+   "title": "Intestinal stomas",
+   "aliases": [
+    "ileostomy",
+    "colostomy",
+    "brooke stoma",
+    "high-output stoma"
+   ],
+   "mergedFrom": [
+    "Intestinal stomas"
+   ]
+  },
+  {
+   "conceptId": "SUR-anastomotic-leak",
+   "title": "Anastomotic leak",
+   "aliases": [
+    "bowel leak",
+    "colorectal leak",
+    "hartmann procedure",
+    "peritonitis"
+   ],
+   "mergedFrom": [
+    "Anastomotic leak"
+   ]
+  },
+  {
+   "conceptId": "SUR-postoperative-ileus",
+   "title": "Postoperative ileus",
+   "aliases": [
+    "paralytic ileus",
+    "adynamic ileus",
+    "eras protocol",
+    "alvimopan"
+   ],
+   "mergedFrom": [
+    "Postoperative ileus"
+   ]
+  },
+  {
+   "conceptId": "SUR-peritoneal-carcinomatosis",
+   "title": "Peritoneal carcinomatosis",
+   "aliases": [
+    "hipec",
+    "cytoreductive surgery",
+    "pci score",
+    "pseudomyxoma"
+   ],
+   "mergedFrom": [
+    "Peritoneal carcinomatosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-clostridioides-difficile-colitis",
+   "title": "Clostridioides difficile colitis",
+   "aliases": [
+    "c diff colitis",
+    "pseudomembranous",
+    "toxic megacolon",
+    "subtotal colectomy"
+   ],
+   "mergedFrom": [
+    "Clostridioides difficile colitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-hidradenitis-suppurativa",
+   "title": "Hidradenitis suppurativa",
+   "aliases": [
+    "acne inversa",
+    "hurley staging",
+    "apocrine sinus",
+    "axillary abscess"
+   ],
+   "mergedFrom": [
+    "Hidradenitis suppurativa"
+   ]
+  },
+  {
+   "conceptId": "SUR-pyoderma-gangrenosum",
+   "title": "Pyoderma gangrenosum",
+   "aliases": [
+    "neutrophilic ulcer",
+    "pathergy",
+    "undermined border",
+    "ibd ulcer"
+   ],
+   "mergedFrom": [
+    "Pyoderma gangrenosum"
+   ]
+  },
+  {
+   "conceptId": "SUR-wound-healing-biology",
+   "title": "Wound healing biology",
+   "aliases": [
+    "collagen maturation",
+    "myofibroblast",
+    "tensile strength",
+    "wound phases"
+   ],
+   "mergedFrom": [
+    "Wound healing biology"
+   ]
+  },
+  {
+   "conceptId": "SUR-thoracic-aortic-aneurysm",
+   "title": "Thoracic aortic aneurysm",
+   "aliases": [
+    "ascending aneurysm",
+    "tevar",
+    "adamkiewicz",
+    "marfan aorta"
+   ],
+   "mergedFrom": [
+    "Thoracic aortic aneurysm"
+   ]
+  },
+  {
+   "conceptId": "SUR-aortoiliac-occlusive-disease",
+   "title": "Aortoiliac occlusive disease",
+   "aliases": [
+    "leriche syndrome",
+    "aortobifemoral",
+    "buttock claudication",
+    "iliac occlusion"
+   ],
+   "mergedFrom": [
+    "Aortoiliac occlusive disease"
+   ]
+  },
+  {
+   "conceptId": "SUR-vascular-graft-infection",
+   "title": "Vascular graft infection",
+   "aliases": [
+    "szilagyi grade",
+    "aortoenteric fistula",
+    "graft explantation",
+    "staph graft"
+   ],
+   "mergedFrom": [
+    "Vascular graft infection"
+   ]
+  },
+  {
+   "conceptId": "SUR-superficial-thrombophlebitis",
+   "title": "Superficial thrombophlebitis",
+   "aliases": [
+    "svt",
+    "trousseau syndrome",
+    "saphenous thrombus",
+    "fondaparinux"
+   ],
+   "mergedFrom": [
+    "Superficial thrombophlebitis"
+   ]
+  },
+  {
+   "conceptId": "SUR-flaps-and-reconstructive-ladder",
+   "title": "Flaps and reconstructive ladder",
+   "aliases": [
+    "reconstructive ladder",
+    "free flap",
+    "axial flap",
+    "skin graft"
+   ],
+   "mergedFrom": [
+    "Flaps and reconstructive ladder"
+   ]
+  },
+  {
+   "conceptId": "SUR-electrical-burns",
+   "title": "Electrical burns",
+   "aliases": [
+    "high-voltage burn",
+    "rhabdomyolysis",
+    "myoglobinuria",
+    "electrical injury"
+   ],
+   "mergedFrom": [
+    "Electrical burns"
+   ]
+  },
+  {
+   "conceptId": "SUR-chemical-burns",
+   "title": "Chemical burns",
+   "aliases": [
+    "alkali burn",
+    "acid burn",
+    "hydrofluoric acid",
+    "liquefactive necrosis"
+   ],
+   "mergedFrom": [
+    "Chemical burns"
+   ]
+  },
+  {
+   "conceptId": "SUR-hyperbaric-oxygen-therapy",
+   "title": "Hyperbaric oxygen therapy",
+   "aliases": [
+    "hbot",
+    "carbon monoxide",
+    "decompression",
+    "barotrauma"
+   ],
+   "mergedFrom": [
+    "Hyperbaric oxygen therapy"
+   ]
+  },
+  {
+   "conceptId": "SUR-acute-urinary-retention",
+   "title": "Acute urinary retention",
+   "aliases": [
+    "aur",
+    "suprapubic catheter",
+    "bph retention",
+    "post-obstructive diuresis"
+   ],
+   "mergedFrom": [
+    "Acute urinary retention"
+   ]
+  },
+  {
+   "conceptId": "SUR-phimosis-and-paraphimosis",
+   "title": "Phimosis and paraphimosis",
+   "aliases": [
+    "phimosis",
+    "paraphimosis",
+    "dorsal slit",
+    "bxo"
+   ],
+   "mergedFrom": [
+    "Phimosis and paraphimosis"
+   ]
+  },
+  {
+   "conceptId": "SUR-adrenocortical-carcinoma",
+   "title": "Adrenocortical carcinoma",
+   "aliases": [
+    "adrenal cancer",
+    "mitotane",
+    "weiss score",
+    "cushing virilisation"
+   ],
+   "mergedFrom": [
+    "Adrenocortical carcinoma"
+   ]
+  },
+  {
+   "conceptId": "SUR-choledocholithiasis-and-ercp",
+   "title": "Choledocholithiasis and ERCP",
+   "aliases": [
+    "cbd stone",
+    "ercp",
+    "mrcp",
+    "post-ercp pancreatitis"
+   ],
+   "mergedFrom": [
+    "Choledocholithiasis and ERCP"
+   ]
+  },
+  {
+   "conceptId": "SUR-acute-pancreatitis-surgery",
+   "title": "Acute pancreatitis surgery",
+   "aliases": [
+    "necrotising pancreatitis",
+    "step-up approach",
+    "infected necrosis",
+    "necrosectomy"
+   ],
+   "mergedFrom": [
+    "Acute pancreatitis surgery"
+   ]
+  },
+  {
+   "conceptId": "SUR-paediatric-inguinal-hernia",
+   "title": "Paediatric inguinal hernia",
+   "aliases": [
+    "processus vaginalis",
+    "herniotomy",
+    "silk glove sign",
+    "paediatric hydrocele"
+   ],
+   "mergedFrom": [
+    "Paediatric inguinal hernia"
+   ]
+  },
+  {
+   "conceptId": "SUR-damage-control-surgery",
+   "title": "Damage control surgery",
+   "aliases": [
+    "lethal triad",
+    "abbreviated laparotomy",
+    "open abdomen",
+    "trauma packing"
+   ],
+   "mergedFrom": [
+    "Damage control surgery"
+   ]
+  },
+  {
+   "conceptId": "SUR-surgical-antibiotic-prophylaxis",
+   "title": "Surgical antibiotic prophylaxis",
+   "aliases": [
+    "ssi prophylaxis",
+    "cefazolin timing",
+    "wound class",
+    "redosing"
+   ],
+   "mergedFrom": [
+    "Surgical antibiotic prophylaxis"
+   ]
+  },
+  {
+   "conceptId": "SUR-preoperative-risk-assessment",
+   "title": "Preoperative risk assessment",
+   "aliases": [
+    "asa class",
+    "rcri score",
+    "functional mets",
+    "preop cardiac"
+   ],
+   "mergedFrom": [
+    "Preoperative risk assessment"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

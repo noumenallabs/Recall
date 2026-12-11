@@ -1,0 +1,29 @@
+{
+ "batch": "W04",
+ "files": 10,
+ "checksumFailures": [],
+ "questions": 7000,
+ "converted": 7000,
+ "problems": [],
+ "byFormat": {
+  "single_best": 2734,
+  "clinical-vignette": 4263,
+  "multi_statement": 3
+ },
+ "bySubject": {
+  "Anatomy": 1000,
+  "Biochemistry": 1000,
+  "Community Medicine": 1000,
+  "Obstetrics & Gynaecology": 1000,
+  "Ophthalmology": 1000,
+  "Pediatrics": 1000,
+  "Surgery": 1000
+ },
+ "flags": {
+  "long_stem": 838,
+  "absolute_word_cue": 274,
+  "negative_stem": 18
+ },
+ "duplicates": 0,
+ "duplicateSample": []
+}
