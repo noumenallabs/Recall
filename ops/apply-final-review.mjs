@@ -155,7 +155,9 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
   if (!UUID_RE.test(reviewer ?? '') || !UUID_RE.test(admin ?? '')) throw fail('--reviewer and --admin must be member uuids');
   const [rows, bank] = await Promise.all([readRows(dir), loadBank()]);
   const pool = new pg.Pool({connectionString: ownerUrl(db), max: concurrency});
-  const out = {planned: {}, skipped: {}, done: {approved: 0, revised: 0, quarantined: 0, held: 0}};
+  // An idle connection that drops must not end the run; the next query opens a new one.
+  pool.on('error', () => {});
+  const out = {planned: {}, skipped: {}, done: {approved: 0, revised: 0, quarantined: 0, held: 0, failed: 0}};
   const count = (o, k) => { o[k] = (o[k] ?? 0) + 1; };
   try {
     await reviewerModel(pool, reviewer);
@@ -176,23 +178,30 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
       }
     }
     if (dryRun) return out;
+    const apply = async (w) => {
+      if (w.action === 'drop') {
+        await asLead(pool, admin, (c) => c.query('select study_api.quarantine($1::uuid)', [w.cur.item_id]));
+        out.done.quarantined += 1;
+        return;
+      }
+      let versionId = w.cur.version_id;
+      if (w.action === 'revise_approve') {
+        versionId = await asLead(pool, admin, async (c) => (await c.query('select study_api.revise_in_review($1::uuid, $2::uuid, $3::jsonb, $4) as v',
+          [w.cur.item_id, w.cur.version_id, JSON.stringify(w.body), `final review fix: ${String(w.row.note ?? '').trim().slice(0, 900) || 'corrected'}`])).rows[0].v);
+        out.done.revised += 1;
+      }
+      const r = await submitReview(pool, reviewer, versionId, 'approve', summary(w.row.decision, w.row.note), w.answer);
+      if (r === 'stale') out.done.held += 1; else out.done.approved += 1;
+    };
     let next = 0;
     const worker = async () => {
       while (next < work.length) {
         const w = work[next++];
-        if (w.action === 'drop') {
-          await asLead(pool, admin, (c) => c.query('select study_api.quarantine($1::uuid)', [w.cur.item_id]));
-          out.done.quarantined += 1;
-          continue;
+        // A dropped connection fails only this item; a rerun picks it up (each step is its own transaction).
+        try { await apply(w); } catch (e) {
+          if (e.code) throw e;
+          out.done.failed += 1;
         }
-        let versionId = w.cur.version_id;
-        if (w.action === 'revise_approve') {
-          versionId = await asLead(pool, admin, async (c) => (await c.query('select study_api.revise_in_review($1::uuid, $2::uuid, $3::jsonb, $4) as v',
-            [w.cur.item_id, w.cur.version_id, JSON.stringify(w.body), `final review fix: ${String(w.row.note ?? '').trim().slice(0, 900) || 'corrected'}`])).rows[0].v);
-          out.done.revised += 1;
-        }
-        const r = await submitReview(pool, reviewer, versionId, 'approve', summary(w.row.decision, w.row.note), w.answer);
-        if (r === 'stale') out.done.held += 1; else out.done.approved += 1;
       }
     };
     await Promise.all(Array.from({length: Math.max(1, Math.min(concurrency, 16))}, worker));

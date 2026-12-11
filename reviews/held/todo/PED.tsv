@@ -1,0 +1,636 @@
+line	id	flags	flag_note
+78	W01-PE-457	chatgpt_clinical_gate	
+79	W01-PE-458	chatgpt_clinical_gate	
+80	W01-PE-459	chatgpt_clinical_gate	
+81	W01-PE-460	chatgpt_clinical_gate	
+82	W01-PE-461	chatgpt_clinical_gate	
+83	W01-PE-462	chatgpt_clinical_gate	
+84	W01-PE-463	chatgpt_clinical_gate	
+85	W01-PE-702	chatgpt_clinical_gate	
+86	W01-PE-709	chatgpt_clinical_gate	Option 3 uses 'establishes', an absolute claim.
+94	W01-PE-173	chatgpt_clinical_gate	
+96	W01-PE-306	chatgpt_clinical_gate	Wrong statement 3 uses proves as a giveaway.
+97	W01-PE-399	chatgpt_clinical_gate	
+98	W01-PE-400	chatgpt_clinical_gate	
+99	W01-PE-401	chatgpt_clinical_gate	
+101	W01-PE-404	chatgpt_clinical_gate	
+102	W01-PE-505	chatgpt_clinical_gate	
+103	W01-PE-506	chatgpt_clinical_gate	
+104	W01-PE-507	chatgpt_clinical_gate	
+106	W01-PE-920	chatgpt_clinical_gate	
+107	W01-PE-928	chatgpt_clinical_gate	
+108	W01-PE-929	chatgpt_clinical_gate	
+110	W01-PE-936	chatgpt_clinical_gate	
+111	W01-PE-949	chatgpt_clinical_gate	
+112	W01-PE-951	chatgpt_clinical_gate	
+113	W01-PE-956	chatgpt_clinical_gate	
+114	W01-PE-958	chatgpt_clinical_gate	
+115	W01-PE-960	chatgpt_clinical_gate	
+120	W01-PE-410	chatgpt_clinical_gate	
+121	W01-PE-411	chatgpt_clinical_gate	
+122	W01-PE-412	chatgpt_clinical_gate	
+123	W01-PE-413	chatgpt_clinical_gate	
+124	W01-PE-414	chatgpt_clinical_gate	
+126	W01-PE-416	chatgpt_clinical_gate	
+127	W01-PE-417	chatgpt_clinical_gate	
+128	W01-PE-418	chatgpt_clinical_gate	
+129	W01-PE-419	chatgpt_clinical_gate	
+130	W01-PE-420	chatgpt_clinical_gate	
+131	W01-PE-733	chatgpt_clinical_gate	
+132	W01-PE-734	chatgpt_clinical_gate+image_ref	
+133	W01-PE-735	chatgpt_clinical_gate	
+134	W01-PE-737	chatgpt_clinical_gate	
+135	W01-PE-738	chatgpt_clinical_gate	
+137	W01-PE-740	chatgpt_clinical_gate	
+138	W01-PE-741	chatgpt_clinical_gate	
+139	W01-PE-742	chatgpt_clinical_gate	
+140	W01-PE-743	chatgpt_clinical_gate	
+141	W01-PE-894	chatgpt_clinical_gate	
+176	W01-PE-830	chatgpt_clinical_gate	
+183	W01-PE-235	chatgpt_clinical_gate	
+184	W01-PE-690	chatgpt_clinical_gate+image_ref	
+201	W01-PE-493	chatgpt_clinical_gate	
+202	W01-PE-856	chatgpt_clinical_gate	
+213	W01-PE-177	chatgpt_clinical_gate	
+215	W01-PE-509	chatgpt_clinical_gate	
+216	W01-PE-510	chatgpt_clinical_gate	
+217	W01-PE-511	chatgpt_clinical_gate	
+218	W01-PE-512	chatgpt_clinical_gate	
+219	W01-PE-513	chatgpt_clinical_gate	
+220	W01-PE-950	chatgpt_clinical_gate	
+254	W01-PE-229	chatgpt_clinical_gate	Option 95% is an absurd giveaway for percentage weight loss.
+255	W01-PE-230	chatgpt_clinical_gate	
+274	W01-PE-523	chatgpt_clinical_gate	
+275	W01-PE-524	chatgpt_clinical_gate	
+276	W01-PE-525	chatgpt_clinical_gate	
+277	W01-PE-527	chatgpt_clinical_gate	
+278	W01-PE-970	chatgpt_clinical_gate	
+317	W01-PE-637	chatgpt_clinical_gate	
+318	W01-PE-638	chatgpt_clinical_gate	
+319	W01-PE-639	chatgpt_clinical_gate	Options 1 and 4 use 'proves', an obvious giveaway.
+320	W01-PE-640	chatgpt_clinical_gate	
+324	W01-PE-373	chatgpt_clinical_gate	
+325	W01-PE-374	chatgpt_clinical_gate	Wrong statement 1 uses solely as an absolute giveaway.
+326	W01-PE-375	chatgpt_clinical_gate	Wrong options use should bleed only and same spontaneous tendency as absolute giveaways.
+327	W01-PE-376	chatgpt_clinical_gate	
+329	W01-PE-378	chatgpt_clinical_gate	
+330	W01-PE-379	chatgpt_clinical_gate	
+331	W01-PE-380	chatgpt_clinical_gate	
+332	W01-PE-536	chatgpt_clinical_gate	
+333	W01-PE-537	chatgpt_clinical_gate	
+334	W01-PE-671	chatgpt_clinical_gate	Option 3 is an absurd giveaway about colour vision.
+335	W01-PE-672	chatgpt_clinical_gate	Options 1 and 2 use 'proves' and 'necessarily'.
+336	W01-PE-904	chatgpt_clinical_gate	
+337	W01-PE-905	chatgpt_clinical_gate	
+338	W01-PE-906	chatgpt_clinical_gate	
+340	W01-PE-908	chatgpt_clinical_gate	
+341	W01-PE-909	chatgpt_clinical_gate	
+342	W01-PE-910	chatgpt_clinical_gate	
+343	W01-PE-911	chatgpt_clinical_gate	
+344	W01-PE-994	chatgpt_clinical_gate	
+346	W01-PE-514	chatgpt_clinical_gate	
+366	W01-PE-567	chatgpt_clinical_gate	
+391	W01-PE-916	chatgpt_clinical_gate	
+398	W01-PE-185	chatgpt_clinical_gate	
+427	W01-PE-1015	chatgpt_clinical_gate	
+428	W01-PE-1020	chatgpt_clinical_gate	
+429	W01-PE-499	chatgpt_clinical_gate	
+430	W01-PE-500	chatgpt_clinical_gate	
+431	W01-PE-503	chatgpt_clinical_gate	
+432	W01-PE-857	chatgpt_clinical_gate	
+433	W01-PE-858	chatgpt_clinical_gate	
+448	W01-PE-955	chatgpt_clinical_gate	
+471	W01-PE-129	chatgpt_clinical_gate	
+472	W01-PE-239	chatgpt_clinical_gate	Wrong option uses every affected infant as an absolute giveaway.
+478	W01-PE-849	chatgpt_clinical_gate	
+479	W01-PE-850	chatgpt_clinical_gate	
+493	W01-PE-1010	chatgpt_clinical_gate	
+494	W01-PE-1013	chatgpt_clinical_gate	
+495	W01-PE-1016	chatgpt_clinical_gate	
+497	W01-PE-1019	chatgpt_clinical_gate	
+498	W01-PE-321	chatgpt_clinical_gate	Wrong options use automatically and replacing as giveaways.
+501	W01-PE-498	chatgpt_clinical_gate	
+502	W01-PE-501	chatgpt_clinical_gate	
+503	W01-PE-626	chatgpt_clinical_gate	
+505	W01-PE-629	chatgpt_clinical_gate	Option 3 uses 'necessarily', an obvious giveaway.
+506	W01-PE-630	chatgpt_clinical_gate	
+507	W01-PE-631	chatgpt_clinical_gate	
+508	W01-PE-632	chatgpt_clinical_gate	
+509	W01-PE-634	chatgpt_clinical_gate	
+511	W01-PE-636	chatgpt_clinical_gate	
+513	W01-PE-957	chatgpt_clinical_gate	
+560	W01-PE-642	chatgpt_clinical_gate	
+561	W01-PE-793	chatgpt_clinical_gate	
+562	W01-PE-795	chatgpt_clinical_gate	
+563	W01-PE-796	chatgpt_clinical_gate	
+564	W01-PE-797	chatgpt_clinical_gate	
+565	W01-PE-798	chatgpt_clinical_gate	
+566	W01-PE-799	chatgpt_clinical_gate	
+567	W01-PE-800	chatgpt_clinical_gate	
+568	W01-PE-801	chatgpt_clinical_gate	
+569	W01-PE-802	chatgpt_clinical_gate	
+570	W01-PE-803	chatgpt_clinical_gate	
+571	W01-PE-804	chatgpt_clinical_gate	
+625	W01-PE-103	chatgpt_clinical_gate	
+626	W01-PE-421	chatgpt_clinical_gate	
+627	W01-PE-422	chatgpt_clinical_gate	
+628	W01-PE-423	chatgpt_clinical_gate	
+629	W01-PE-424	chatgpt_clinical_gate	
+630	W01-PE-425	chatgpt_clinical_gate	
+676	W01-PE-312	chatgpt_clinical_gate	Wrong statement 4 uses definitely as an absolute giveaway.
+695	W01-PE-080	chatgpt_clinical_gate	
+709	W01-PE-409	chatgpt_clinical_gate	
+723	W01-PE-925	chatgpt_clinical_gate	
+724	W01-PE-926	chatgpt_clinical_gate+image_ref	
+725	W01-PE-927	chatgpt_clinical_gate	
+726	W01-PE-930	chatgpt_clinical_gate	
+753	PD14-Q3	image_ref	Title says cyanotic CHD; coarctation is acyanotic and is in the matching list.
+777	W01-PE-794	chatgpt_clinical_gate	
+804	W01-PE-085	chatgpt_clinical_gate	
+829	W01-PE-217	chatgpt_clinical_gate	Distractor statement 4 is an absolute denial of urinary potassium loss.
+831	W01-PE-219	chatgpt_clinical_gate	Wrong option uses necessarily as a giveaway.
+832	W01-PE-220	chatgpt_clinical_gate	
+834	W01-PE-673	chatgpt_clinical_gate	
+835	W01-PE-674	chatgpt_clinical_gate	Option 3 uses 'proves' and claims permanent recovery, an obvious giveaway.
+836	W01-PE-675	chatgpt_clinical_gate	
+838	W01-PE-677	chatgpt_clinical_gate	
+839	W01-PE-678	chatgpt_clinical_gate	Options 2 to 4 use 'necessary', 'proves' and 'every', absolute claims.
+841	W01-PE-680	chatgpt_clinical_gate	
+842	W01-PE-681	chatgpt_clinical_gate	
+843	W01-PE-682	chatgpt_clinical_gate	Option 2 uses 'proves' and option 4 uses 'necessarily', both giveaways.
+844	W01-PE-683	chatgpt_clinical_gate	Options 2 and 3 use 'proves' and 'must', absolute claims.
+845	W01-PE-684	chatgpt_clinical_gate	
+871	W01-PE-210	chatgpt_clinical_gate	
+910	W01-PE-526	chatgpt_clinical_gate	
+926	W01-PE-649	chatgpt_clinical_gate	
+927	W01-PE-650	chatgpt_clinical_gate	
+934	W01-PE-625	chatgpt_clinical_gate	
+950	W01-PE-104	chatgpt_clinical_gate	
+952	W01-PE-223	chatgpt_clinical_gate	
+955	W01-PE-227	chatgpt_clinical_gate	
+956	W01-PE-228	chatgpt_clinical_gate	
+957	W01-PE-428	chatgpt_clinical_gate	
+958	W01-PE-430	chatgpt_clinical_gate	
+959	W01-PE-699	chatgpt_clinical_gate	
+960	W01-PE-700	chatgpt_clinical_gate	Options 1 to 3 use 'proves' and 'must', absolute claims.
+961	W01-PE-701	chatgpt_clinical_gate	
+962	W01-PE-703	chatgpt_clinical_gate	Options 2 and 4 use 'prove' and 'never', absolute claims.
+963	W01-PE-704	chatgpt_clinical_gate	Options 1 and 2 are absolute and absurd giveaways.
+964	W01-PE-705	chatgpt_clinical_gate	Options 1 and 3 are absolute or absurd claims.
+965	W01-PE-706	chatgpt_clinical_gate	Option 2 uses 'necessarily' and reverses the expected estrogen effect.
+966	W01-PE-877	chatgpt_clinical_gate	
+967	W01-PE-878	chatgpt_clinical_gate	
+968	W01-PE-879	chatgpt_clinical_gate	
+969	W01-PE-880	chatgpt_clinical_gate	
+970	W01-PE-882	chatgpt_clinical_gate	
+971	W01-PE-883	chatgpt_clinical_gate	
+972	W01-PE-884	chatgpt_clinical_gate	
+973	W01-PE-885	chatgpt_clinical_gate	
+974	W01-PE-888	chatgpt_clinical_gate	
+998	W01-PE-182	chatgpt_clinical_gate	
+999	W01-PE-565	chatgpt_clinical_gate	
+1000	W01-PE-566	chatgpt_clinical_gate	
+1001	W01-PE-568	chatgpt_clinical_gate	
+1002	W01-PE-569	chatgpt_clinical_gate	
+1003	W01-PE-570	chatgpt_clinical_gate	
+1004	W01-PE-571	chatgpt_clinical_gate	
+1005	W01-PE-781	chatgpt_clinical_gate	
+1006	W01-PE-782	chatgpt_clinical_gate	
+1007	W01-PE-783	chatgpt_clinical_gate	
+1008	W01-PE-784	chatgpt_clinical_gate	
+1009	W01-PE-785	chatgpt_clinical_gate	
+1010	W01-PE-786	chatgpt_clinical_gate	
+1011	W01-PE-787	chatgpt_clinical_gate	
+1012	W01-PE-788	chatgpt_clinical_gate	
+1013	W01-PE-789	chatgpt_clinical_gate	
+1014	W01-PE-790	chatgpt_clinical_gate	
+1015	W01-PE-792	chatgpt_clinical_gate	
+1023	W01-PE-892	chatgpt_clinical_gate	
+1038	W01-PE-887	chatgpt_clinical_gate	
+1054	W01-PE-183	chatgpt_clinical_gate	
+1055	W01-PE-572	chatgpt_clinical_gate	
+1111	W01-PE-326	chatgpt_clinical_gate	Wrong statement 3 uses impossible as an absolute giveaway.
+1116	W01-PE-336	chatgpt_clinical_gate	Wrong options use must, impossible and by definition as absolute giveaways.
+1117	W01-PE-707	chatgpt_clinical_gate	
+1118	W01-PE-708	chatgpt_clinical_gate	Options 1, 2 and 4 use 'requires', 'exclusively' and 'prove', absolute claims.
+1119	W01-PE-865	chatgpt_clinical_gate	
+1120	W01-PE-867	chatgpt_clinical_gate	
+1121	W01-PE-868	chatgpt_clinical_gate	
+1122	W01-PE-869	chatgpt_clinical_gate	
+1123	W01-PE-870	chatgpt_clinical_gate	
+1124	W01-PE-871	chatgpt_clinical_gate	
+1125	W01-PE-872	chatgpt_clinical_gate	
+1126	W01-PE-874	chatgpt_clinical_gate	
+1127	W01-PE-875	chatgpt_clinical_gate	
+1128	W01-PE-1021	chatgpt_clinical_gate	
+1129	W01-PE-1022	chatgpt_clinical_gate	
+1130	W01-PE-1023	chatgpt_clinical_gate	
+1131	W01-PE-1024	chatgpt_clinical_gate	
+1132	W01-PE-1025	chatgpt_clinical_gate	
+1133	W01-PE-1026	chatgpt_clinical_gate	
+1134	W01-PE-1027	chatgpt_clinical_gate	
+1135	W01-PE-1030	chatgpt_clinical_gate	
+1140	W01-PE-200	chatgpt_clinical_gate	
+1141	W01-PE-201	chatgpt_clinical_gate	
+1142	W01-PE-202	chatgpt_clinical_gate	
+1145	W01-PE-395	chatgpt_clinical_gate	
+1146	W01-PE-575	chatgpt_clinical_gate	
+1147	W01-PE-628	chatgpt_clinical_gate	
+1148	W01-PE-651	chatgpt_clinical_gate	Options 1 and 3 are absolute claims ('impossible', 'proves').
+1149	W01-PE-652	chatgpt_clinical_gate	
+1150	W01-PE-653	chatgpt_clinical_gate	
+1151	W01-PE-654	chatgpt_clinical_gate	
+1152	W01-PE-657	chatgpt_clinical_gate	Option 3 uses 'necessarily', an obvious giveaway.
+1153	W01-PE-658	chatgpt_clinical_gate	Options 2 and 3 use 'proves' and 'must', absolute claims.
+1154	W01-PE-659	chatgpt_clinical_gate	
+1155	W01-PE-660	chatgpt_clinical_gate	
+1156	W01-PE-744	chatgpt_clinical_gate	
+1157	W01-PE-922	chatgpt_clinical_gate	
+1158	W01-PE-923	chatgpt_clinical_gate	
+1159	W01-PE-924	chatgpt_clinical_gate	
+1207	W01-PE-827	chatgpt_clinical_gate	
+1208	W01-PE-992	chatgpt_clinical_gate	
+1209	W01-PE-993	chatgpt_clinical_gate	
+1236	W01-PE-145	chatgpt_clinical_gate	
+1243	W01-PE-152	chatgpt_clinical_gate	
+1244	W01-PE-153	chatgpt_clinical_gate	
+1246	W01-PE-155	chatgpt_clinical_gate	
+1249	W01-PE-529	chatgpt_clinical_gate	
+1250	W01-PE-530	chatgpt_clinical_gate	
+1252	W01-PE-532	chatgpt_clinical_gate	
+1253	W01-PE-533	chatgpt_clinical_gate	
+1254	W01-PE-534	chatgpt_clinical_gate	
+1255	W01-PE-535	chatgpt_clinical_gate	
+1256	W01-PE-661	chatgpt_clinical_gate	Options 1 and 4 use 'impossible' and 'proves', absolute claims.
+1257	W01-PE-662	chatgpt_clinical_gate	Options 2 and 3 use 'disproves' and 'permanently', absolute claims.
+1258	W01-PE-663	chatgpt_clinical_gate	
+1259	W01-PE-664	chatgpt_clinical_gate	
+1260	W01-PE-665	chatgpt_clinical_gate	
+1261	W01-PE-666	chatgpt_clinical_gate	Options 1 and 4 use 'confirms' and 'proves', absolute claims.
+1262	W01-PE-667	chatgpt_clinical_gate	
+1263	W01-PE-668	chatgpt_clinical_gate	
+1264	W01-PE-901	chatgpt_clinical_gate	
+1266	W01-PE-903	chatgpt_clinical_gate	
+1268	W01-PE-384	chatgpt_clinical_gate	
+1269	W01-PE-839	chatgpt_clinical_gate	
+1313	W01-PE-1028	chatgpt_clinical_gate	
+1314	W01-PE-1029	chatgpt_clinical_gate	
+1315	W01-PE-198	chatgpt_clinical_gate	
+1316	W01-PE-481	chatgpt_clinical_gate	
+1317	W01-PE-483	chatgpt_clinical_gate	
+1318	W01-PE-484	chatgpt_clinical_gate	
+1319	W01-PE-485	chatgpt_clinical_gate	
+1320	W01-PE-486	chatgpt_clinical_gate	
+1321	W01-PE-487	chatgpt_clinical_gate	
+1322	W01-PE-488	chatgpt_clinical_gate	
+1323	W01-PE-489	chatgpt_clinical_gate	
+1325	W01-PE-492	chatgpt_clinical_gate	
+1352	W01-PE-791	chatgpt_clinical_gate	
+1353	W01-PE-833	chatgpt_clinical_gate	
+1361	W01-PE-876	chatgpt_clinical_gate	
+1378	W01-PE-1006	chatgpt_clinical_gate	
+1380	W01-PE-587	chatgpt_clinical_gate	
+1381	W01-PE-997	chatgpt_clinical_gate	
+1431	W01-PE-108	chatgpt_clinical_gate	
+1437	W01-PE-538	chatgpt_clinical_gate	
+1438	W01-PE-669	chatgpt_clinical_gate	Option 4 uses 'always' and is an absurd giveaway.
+1439	W01-PE-670	chatgpt_clinical_gate	
+1452	W01-PE-553	chatgpt_clinical_gate	
+1453	W01-PE-554	chatgpt_clinical_gate	
+1454	W01-PE-555	chatgpt_clinical_gate	
+1455	W01-PE-556	chatgpt_clinical_gate	
+1456	W01-PE-557	chatgpt_clinical_gate	
+1457	W01-PE-558	chatgpt_clinical_gate	
+1458	W01-PE-559	chatgpt_clinical_gate	
+1459	W01-PE-560	chatgpt_clinical_gate	
+1460	W01-PE-561	chatgpt_clinical_gate	
+1461	W01-PE-562	chatgpt_clinical_gate	
+1462	W01-PE-563	chatgpt_clinical_gate	
+1463	W01-PE-564	chatgpt_clinical_gate	
+1464	W01-PE-730	chatgpt_clinical_gate	
+1465	W01-PE-937	chatgpt_clinical_gate	
+1466	W01-PE-938	chatgpt_clinical_gate	
+1467	W01-PE-939	chatgpt_clinical_gate	
+1468	W01-PE-940	chatgpt_clinical_gate	
+1469	W01-PE-942	chatgpt_clinical_gate	
+1470	W01-PE-945	chatgpt_clinical_gate	
+1471	W01-PE-946	chatgpt_clinical_gate	
+1472	W01-PE-947	chatgpt_clinical_gate	
+1473	W01-PE-948	chatgpt_clinical_gate	
+1514	W01-PE-308	chatgpt_clinical_gate	
+1518	W01-PE-349	chatgpt_clinical_gate	Wrong statement 4 uses definitively determine as an absolute giveaway.
+1519	W01-PE-350	chatgpt_clinical_gate	Wrong options use impossible by definition and establishes full recovery as absolute giveaways.
+1520	W01-PE-351	chatgpt_clinical_gate	Wrong statement 3 uses proves as a giveaway.
+1521	W01-PE-352	chatgpt_clinical_gate	
+1523	W01-PE-354	chatgpt_clinical_gate	Wrong options use definitively and no prior immune response was possible as absolute giveaways.
+1526	W01-PE-358	chatgpt_clinical_gate	Wrong option uses proves as an absolute giveaway.
+1528	W01-PE-360	chatgpt_clinical_gate	Wrong options use always and required in every case as absolute giveaways.
+1530	W01-PE-889	chatgpt_clinical_gate	
+1531	W01-PE-890	chatgpt_clinical_gate	
+1532	W01-PE-891	chatgpt_clinical_gate	
+1533	W01-PE-893	chatgpt_clinical_gate	
+1534	W01-PE-895	chatgpt_clinical_gate	
+1535	W01-PE-896	chatgpt_clinical_gate	
+1536	W01-PE-900	chatgpt_clinical_gate	
+1629	W01-PE-1017	chatgpt_clinical_gate	
+1630	W01-PE-300	chatgpt_clinical_gate	Wrong statements 1 and 3 use required and mandatory as absolute giveaways.
+1631	W01-PE-502	chatgpt_clinical_gate	
+1632	W01-PE-853	chatgpt_clinical_gate	
+1692	W01-PE-478	chatgpt_clinical_gate	
+1772	W01-PE-050	chatgpt_clinical_gate	
+1782	W01-PE-372	chatgpt_clinical_gate	Wrong options use cannot and every other nutrient absent as absolute giveaways.
+1783	W01-PE-540	chatgpt_clinical_gate	
+1794	W01-PE-854	chatgpt_clinical_gate	
+1889	W01-PE-067	chatgpt_clinical_gate	
+1890	W01-PE-479	chatgpt_clinical_gate	
+1891	W01-PE-838	chatgpt_clinical_gate	
+1892	W01-PE-840	chatgpt_clinical_gate	
+1915	W01-PE-835	chatgpt_clinical_gate	
+1938	W01-PE-646	chatgpt_clinical_gate	Option 3 uses 'proves', an obvious giveaway.
+1939	W01-PE-647	chatgpt_clinical_gate	Options 1 to 3 use 'must', 'proves' and 'necessarily'.
+1941	W01-PE-832	chatgpt_clinical_gate	
+1942	W01-PE-836	chatgpt_clinical_gate	
+1963	W01-PE-192	chatgpt_clinical_gate	
+1964	W01-PE-573	chatgpt_clinical_gate	
+1965	W01-PE-574	chatgpt_clinical_gate	
+1966	W01-PE-943	chatgpt_clinical_gate	
+2019	W01-PE-120	chatgpt_clinical_gate	Option requiring voluntary emptying every time is an absurd giveaway.
+2020	W01-PE-157	chatgpt_clinical_gate	
+2021	W01-PE-166	chatgpt_clinical_gate	
+2022	W01-PE-167	chatgpt_clinical_gate	
+2023	W01-PE-168	chatgpt_clinical_gate	
+2027	W01-PE-344	chatgpt_clinical_gate	Wrong options use necessarily and proves as absolute giveaways.
+2028	W01-PE-517	chatgpt_clinical_gate	
+2031	W01-PE-520	chatgpt_clinical_gate	
+2032	W01-PE-521	chatgpt_clinical_gate	
+2033	W01-PE-655	chatgpt_clinical_gate	
+2034	W01-PE-714	chatgpt_clinical_gate	
+2035	W01-PE-715	chatgpt_clinical_gate	
+2036	W01-PE-716	chatgpt_clinical_gate	Option 4 uses 'establishes' and an absolute claim.
+2037	W01-PE-717	chatgpt_clinical_gate	
+2039	W01-PE-962	chatgpt_clinical_gate	
+2040	W01-PE-965	chatgpt_clinical_gate	
+2041	W01-PE-968	chatgpt_clinical_gate	
+2042	W01-PE-969	chatgpt_clinical_gate	
+2043	W01-PE-972	chatgpt_clinical_gate	
+2060	W01-PE-158	chatgpt_clinical_gate	
+2062	W01-PE-528	chatgpt_clinical_gate	
+2063	W01-PE-963	chatgpt_clinical_gate	
+2064	W01-PE-966	chatgpt_clinical_gate	
+2106	W01-PE-253	chatgpt_clinical_gate	Wrong option uses necessarily establishes as a giveaway.
+2109	W01-PE-256	chatgpt_clinical_gate	Wrong options use necessarily and only as absolute giveaways.
+2111	W01-PE-259	chatgpt_clinical_gate	
+2112	W01-PE-260	chatgpt_clinical_gate	Wrong options use proves, necessarily and irrespective as giveaways.
+2113	W01-PE-465	chatgpt_clinical_gate	
+2114	W01-PE-466	chatgpt_clinical_gate	
+2115	W01-PE-467	chatgpt_clinical_gate	
+2116	W01-PE-576	chatgpt_clinical_gate	
+2117	W01-PE-805	chatgpt_clinical_gate	
+2118	W01-PE-806	chatgpt_clinical_gate	
+2119	W01-PE-807	chatgpt_clinical_gate	
+2120	W01-PE-808	chatgpt_clinical_gate	
+2121	W01-PE-809	chatgpt_clinical_gate	
+2122	W01-PE-810	chatgpt_clinical_gate	
+2123	W01-PE-811	chatgpt_clinical_gate	
+2124	W01-PE-812	chatgpt_clinical_gate	
+2125	W01-PE-813	chatgpt_clinical_gate	
+2126	W01-PE-815	chatgpt_clinical_gate	
+2127	W01-PE-816	chatgpt_clinical_gate	
+2128	W01-PE-1014	chatgpt_clinical_gate	
+2131	W01-PE-189	chatgpt_clinical_gate	
+2132	W01-PE-745	chatgpt_clinical_gate	
+2133	W01-PE-746	chatgpt_clinical_gate	
+2134	W01-PE-747	chatgpt_clinical_gate	
+2135	W01-PE-748	chatgpt_clinical_gate	
+2136	W01-PE-751	chatgpt_clinical_gate	
+2137	W01-PE-752	chatgpt_clinical_gate	
+2138	W01-PE-753	chatgpt_clinical_gate	
+2139	W01-PE-754	chatgpt_clinical_gate	
+2140	W01-PE-755	chatgpt_clinical_gate	
+2141	W01-PE-756	chatgpt_clinical_gate	
+2153	W01-PE-266	chatgpt_clinical_gate	Wrong option about parents diabetes is an absurd giveaway.
+2154	W01-PE-267	chatgpt_clinical_gate	
+2158	W01-PE-271	chatgpt_clinical_gate	Wrong option 3 uses All lesions as an absolute giveaway.
+2161	W01-PE-274	chatgpt_clinical_gate	Wrong options use excludes and mathematically determines as absolute giveaways.
+2162	W01-PE-276	chatgpt_clinical_gate	Wrong options use regardless and exclusively as absolute giveaways.
+2163	W01-PE-403	chatgpt_clinical_gate	
+2164	W01-PE-477	chatgpt_clinical_gate	
+2166	W01-PE-543	chatgpt_clinical_gate	
+2167	W01-PE-544	chatgpt_clinical_gate	
+2169	W01-PE-546	chatgpt_clinical_gate	
+2170	W01-PE-547	chatgpt_clinical_gate	
+2171	W01-PE-548	chatgpt_clinical_gate	
+2172	W01-PE-549	chatgpt_clinical_gate	
+2173	W01-PE-551	chatgpt_clinical_gate	
+2175	W01-PE-643	chatgpt_clinical_gate	
+2176	W01-PE-644	chatgpt_clinical_gate	
+2177	W01-PE-648	chatgpt_clinical_gate	
+2178	W01-PE-986	chatgpt_clinical_gate	
+2179	W01-PE-988	chatgpt_clinical_gate	
+2180	W01-PE-995	chatgpt_clinical_gate	
+2181	W01-PE-996	chatgpt_clinical_gate	
+2187	W01-PE-542	chatgpt_clinical_gate	
+2188	W01-PE-622	chatgpt_clinical_gate	
+2203	W01-PE-258	chatgpt_clinical_gate	
+2204	W01-PE-345	chatgpt_clinical_gate	Wrong options use proven by the daytime symptoms alone as absolute giveaways.
+2205	W01-PE-711	chatgpt_clinical_gate	Options 2 and 4 use 'establishes' and 'proves', absolute claims.
+2206	W01-PE-712	chatgpt_clinical_gate	Option 3 uses 'proves', an obvious giveaway.
+2207	W01-PE-713	chatgpt_clinical_gate	
+2230	W01-PE-369	chatgpt_clinical_gate	Wrong statement 3 uses proves in all cases as an absolute giveaway.
+2231	W01-PE-393	chatgpt_clinical_gate	
+2232	W01-PE-724	chatgpt_clinical_gate	
+2233	W01-PE-725	chatgpt_clinical_gate	
+2234	W01-PE-913	chatgpt_clinical_gate	
+2235	W01-PE-914	chatgpt_clinical_gate	
+2293	W01-PE-283	chatgpt_clinical_gate	Wrong options use cannot and necessarily as absolute giveaways.
+2296	W01-PE-286	chatgpt_clinical_gate	Wrong options use by definition and proves as giveaways.
+2297	W01-PE-287	chatgpt_clinical_gate	
+2298	W01-PE-288	chatgpt_clinical_gate	Wrong options use all and only as absolute giveaways.
+2300	W01-PE-446	chatgpt_clinical_gate	
+2301	W01-PE-447	chatgpt_clinical_gate+key_doubtful	Stmt 3 conflicts with standard teaching: the line should cross the capitellum middle third on normal views.
+2302	W01-PE-448	chatgpt_clinical_gate	
+2303	W01-PE-449	chatgpt_clinical_gate	
+2305	W01-PE-451	chatgpt_clinical_gate	
+2307	W01-PE-453	chatgpt_clinical_gate	
+2309	W01-PE-455	chatgpt_clinical_gate	
+2311	W01-PE-589	chatgpt_clinical_gate	
+2312	W01-PE-590	chatgpt_clinical_gate	
+2313	W01-PE-591	chatgpt_clinical_gate	
+2314	W01-PE-592	chatgpt_clinical_gate	
+2315	W01-PE-593	chatgpt_clinical_gate	
+2316	W01-PE-594	chatgpt_clinical_gate	
+2317	W01-PE-595	chatgpt_clinical_gate	
+2318	W01-PE-597	chatgpt_clinical_gate	
+2319	W01-PE-598	chatgpt_clinical_gate	
+2320	W01-PE-599	chatgpt_clinical_gate	
+2321	W01-PE-600	chatgpt_clinical_gate	
+2323	W01-PE-722	chatgpt_clinical_gate	
+2324	W01-PE-726	chatgpt_clinical_gate	
+2325	W01-PE-727	chatgpt_clinical_gate	
+2326	W01-PE-728	chatgpt_clinical_gate	
+2327	W01-PE-729	chatgpt_clinical_gate	
+2328	W01-PE-731	chatgpt_clinical_gate	
+2329	W01-PE-732	chatgpt_clinical_gate	
+2330	W01-PE-897	chatgpt_clinical_gate	
+2331	W01-PE-898	chatgpt_clinical_gate	
+2360	W01-PE-433	chatgpt_clinical_gate	
+2361	W01-PE-434	chatgpt_clinical_gate	
+2362	W01-PE-435	chatgpt_clinical_gate	
+2363	W01-PE-436	chatgpt_clinical_gate	
+2364	W01-PE-437	chatgpt_clinical_gate	
+2365	W01-PE-438	chatgpt_clinical_gate	
+2366	W01-PE-439	chatgpt_clinical_gate	
+2367	W01-PE-440	chatgpt_clinical_gate	
+2368	W01-PE-441	chatgpt_clinical_gate	
+2369	W01-PE-442	chatgpt_clinical_gate	
+2370	W01-PE-443	chatgpt_clinical_gate	
+2371	W01-PE-444	chatgpt_clinical_gate	
+2373	W01-PE-817	chatgpt_clinical_gate	
+2374	W01-PE-818	chatgpt_clinical_gate	
+2387	W01-PE-244	chatgpt_clinical_gate	
+2388	W01-PE-245	chatgpt_clinical_gate	Wrong options use necessarily and any as absolute giveaways.
+2390	W01-PE-247	chatgpt_clinical_gate	Wrong option uses by definition proves as a giveaway.
+2391	W01-PE-248	chatgpt_clinical_gate	Wrong statement 4 uses cannot and must as absolute giveaways.
+2393	W01-PE-252	chatgpt_clinical_gate	Wrong option uses proves as a giveaway.
+2394	W01-PE-327	chatgpt_clinical_gate	Wrong statements 1 and 4 use by definition and every as absolute giveaways.
+2395	W01-PE-550	chatgpt_clinical_gate	
+2396	W01-PE-614	chatgpt_clinical_gate	
+2397	W01-PE-615	chatgpt_clinical_gate	
+2398	W01-PE-616	chatgpt_clinical_gate	
+2399	W01-PE-617	chatgpt_clinical_gate	
+2400	W01-PE-618	chatgpt_clinical_gate	
+2401	W01-PE-619	chatgpt_clinical_gate	
+2402	W01-PE-620	chatgpt_clinical_gate	
+2403	W01-PE-621	chatgpt_clinical_gate	
+2404	W01-PE-623	chatgpt_clinical_gate	Option 4 uses 'necessary' and option 1 is an absurd giveaway.
+2405	W01-PE-624	chatgpt_clinical_gate	Options 2 and 4 are absurd giveaways.
+2406	W01-PE-912	chatgpt_clinical_gate	
+2407	W01-PE-975	chatgpt_clinical_gate	
+2408	W01-PE-976	chatgpt_clinical_gate	
+2409	W01-PE-977	chatgpt_clinical_gate	
+2410	W01-PE-978	chatgpt_clinical_gate	
+2411	W01-PE-979	chatgpt_clinical_gate	
+2412	W01-PE-980	chatgpt_clinical_gate	
+2413	W01-PE-981	chatgpt_clinical_gate	
+2414	W01-PE-982	chatgpt_clinical_gate	
+2415	W01-PE-983	chatgpt_clinical_gate	
+2416	W01-PE-984	chatgpt_clinical_gate	
+2469	W01-PE-024	chatgpt_clinical_gate	
+2498	W01-PE-656	chatgpt_clinical_gate	
+2499	W01-PE-917	chatgpt_clinical_gate	
+2500	W01-PE-918	chatgpt_clinical_gate	
+2501	W01-PE-919	chatgpt_clinical_gate	
+2517	W01-PE-294	chatgpt_clinical_gate	Wrong statements 1 and 3 use obligatory and rule out as absolute giveaways.
+2543	W01-PE-899	chatgpt_clinical_gate	
+2565	W01-PE-431	chatgpt_clinical_gate	
+2566	W01-PE-432	chatgpt_clinical_gate	
+2599	W01-PE-388	chatgpt_clinical_gate	
+2601	W01-PE-390	chatgpt_clinical_gate	
+2603	W01-PE-392	chatgpt_clinical_gate	
+2605	W01-PE-396	chatgpt_clinical_gate	
+2608	W01-PE-771	chatgpt_clinical_gate	
+2611	W01-PE-774	chatgpt_clinical_gate	
+2612	W01-PE-775	chatgpt_clinical_gate	
+2615	W01-PE-778	chatgpt_clinical_gate	
+2617	W01-PE-780	chatgpt_clinical_gate	
+2620	W01-PE-990	chatgpt_clinical_gate	
+2636	W01-PE-161	chatgpt_clinical_gate	
+2637	W01-PE-162	chatgpt_clinical_gate	
+2638	W01-PE-964	chatgpt_clinical_gate	
+2655	W01-PE-464	chatgpt_clinical_gate	
+2656	W01-PE-468	chatgpt_clinical_gate	
+2660	W01-PE-952	chatgpt_clinical_gate	
+2661	W01-PE-953	chatgpt_clinical_gate	
+2662	W01-PE-954	chatgpt_clinical_gate	
+2673	W01-PE-720	chatgpt_clinical_gate	Options 1 and 3 use 'guarantees' and 'must', absolute claims.
+2686	W01-PE-194	chatgpt_clinical_gate	
+2699	W01-PE-959	chatgpt_clinical_gate	
+2732	W01-PE-491	chatgpt_clinical_gate	
+2747	W01-PE-303	chatgpt_clinical_gate	Wrong options use cannot and every trace automatically as absolute giveaways.
+2762	W01-PE-1000	chatgpt_clinical_gate	
+2763	W01-PE-1001	chatgpt_clinical_gate	
+2764	W01-PE-1002	chatgpt_clinical_gate	
+2765	W01-PE-1003	chatgpt_clinical_gate	
+2766	W01-PE-1004	chatgpt_clinical_gate	
+2767	W01-PE-1005	chatgpt_clinical_gate	
+2768	W01-PE-1007	chatgpt_clinical_gate	
+2769	W01-PE-1008	chatgpt_clinical_gate	
+2770	W01-PE-1012	chatgpt_clinical_gate	
+2771	W01-PE-280	chatgpt_clinical_gate	Wrong option 3 uses regardless as an absolute giveaway.
+2772	W01-PE-577	chatgpt_clinical_gate	
+2773	W01-PE-578	chatgpt_clinical_gate	
+2774	W01-PE-579	chatgpt_clinical_gate	
+2775	W01-PE-580	chatgpt_clinical_gate	
+2776	W01-PE-581	chatgpt_clinical_gate	
+2777	W01-PE-582	chatgpt_clinical_gate	
+2778	W01-PE-583	chatgpt_clinical_gate	
+2779	W01-PE-584	chatgpt_clinical_gate	
+2781	W01-PE-586	chatgpt_clinical_gate	
+2782	W01-PE-588	chatgpt_clinical_gate	
+2783	W01-PE-736	chatgpt_clinical_gate	
+2784	W01-PE-998	chatgpt_clinical_gate	
+2785	W01-PE-999	chatgpt_clinical_gate	
+2807	W5E356	multi_key	Keyed option names two drugs with 'or' for a single-answer question.
+2813	W01-PE-031	chatgpt_clinical_gate	
+2814	W01-PE-361	chatgpt_clinical_gate	Wrong options use excludes, equivalent and exact cause as absolute giveaways.
+2815	W01-PE-362	chatgpt_clinical_gate	Wrong options use never and necessarily proves as absolute giveaways.
+2901	W01-PE-261	chatgpt_clinical_gate	Wrong option 4 uses always absent as a giveaway.
+2903	W01-PE-263	chatgpt_clinical_gate	Wrong options use equally at all and occurs only as giveaways.
+2904	W01-PE-264	chatgpt_clinical_gate	
+2905	W01-PE-685	chatgpt_clinical_gate	
+2908	W01-PE-688	chatgpt_clinical_gate	
+2909	W01-PE-689	chatgpt_clinical_gate	Option 2 uses 'guarantees' and option 4 uses 'every', absolute claims.
+2910	W01-PE-691	chatgpt_clinical_gate	
+2911	W01-PE-692	chatgpt_clinical_gate	Options 1 and 2 use 'proves', absolute claims.
+2912	W01-PE-693	chatgpt_clinical_gate	
+2913	W01-PE-694	chatgpt_clinical_gate	Options 2 to 4 are absurd giveaways.
+2914	W01-PE-695	chatgpt_clinical_gate	Options 2 to 4 use 'proves', 'excludes' and 'never', absolute claims.
+2915	W01-PE-696	chatgpt_clinical_gate	
+2922	W01-PE-749	chatgpt_clinical_gate	
+2923	W01-PE-750	chatgpt_clinical_gate	
+2931	W01-PE-091	chatgpt_clinical_gate	
+2934	W01-PE-398	chatgpt_clinical_gate	
+2935	W01-PE-405	chatgpt_clinical_gate	
+2936	W01-PE-406	chatgpt_clinical_gate	
+2937	W01-PE-407	chatgpt_clinical_gate	
+2938	W01-PE-408	chatgpt_clinical_gate	
+2941	W01-PE-603	chatgpt_clinical_gate	
+2942	W01-PE-604	chatgpt_clinical_gate	
+2943	W01-PE-605	chatgpt_clinical_gate	
+2948	W01-PE-610	chatgpt_clinical_gate	
+2949	W01-PE-611	chatgpt_clinical_gate	
+2975	W01-PE-313	chatgpt_clinical_gate	
+2977	W01-PE-318	chatgpt_clinical_gate	Wrong options use establishes, proves and exclude as absolute giveaways.
+2979	W01-PE-504	chatgpt_clinical_gate	
+2980	W01-PE-859	chatgpt_clinical_gate	
+2981	W01-PE-860	chatgpt_clinical_gate	
+2982	W01-PE-861	chatgpt_clinical_gate	
+2983	W01-PE-862	chatgpt_clinical_gate	
+2984	W01-PE-863	chatgpt_clinical_gate	
+2993	W01-PE-1009	chatgpt_clinical_gate	
+2994	W01-PE-496	chatgpt_clinical_gate	
+3004	W5I404	image_ref	
+3035	W01-PE-323	chatgpt_clinical_gate	Wrong statement 4 uses guaranteed as an absolute giveaway.
+3060	W01-PE-515	chatgpt_clinical_gate	
+3081	W01-PE-697	chatgpt_clinical_gate	Options 1 and 4 use 'proves' and 'every', absolute claims.
+3082	W01-PE-698	chatgpt_clinical_gate	
+3098	W01-PE-989	chatgpt_clinical_gate	
+3152	W01-PE-381	chatgpt_clinical_gate	
+3153	W01-PE-382	chatgpt_clinical_gate	
+3171	W01-PE-495	chatgpt_clinical_gate	
+3172	W01-PE-633	chatgpt_clinical_gate	Options using 'guaranteed' and 'must' are obvious giveaways.
+3180	W01-PE-346	chatgpt_clinical_gate	Wrong options use proves and all urinary organisms as absolute giveaways.
+3182	W01-PE-348	chatgpt_clinical_gate	Wrong options use proves and rules out as absolute giveaways.
+3183	W01-PE-522	chatgpt_clinical_gate	
+3184	W01-PE-710	chatgpt_clinical_gate	Options 2 to 4 use 'proves', absolute claims.
+3185	W01-PE-718	chatgpt_clinical_gate	
+3186	W01-PE-967	chatgpt_clinical_gate	
+3187	W01-PE-971	chatgpt_clinical_gate	
+3197	W01-PE-184	chatgpt_clinical_gate	
+3206	W01-PE-1011	chatgpt_clinical_gate	
+3208	W01-PE-866	chatgpt_clinical_gate	
+3216	W01-PE-242	chatgpt_clinical_gate	Wrong option uses definite without any other evidence, an absolute giveaway.
+3217	W01-PE-613	chatgpt_clinical_gate	
+3218	W01-PE-973	chatgpt_clinical_gate	
+3219	W01-PE-974	chatgpt_clinical_gate	
+3247	W01-PE-723	chatgpt_clinical_gate	
