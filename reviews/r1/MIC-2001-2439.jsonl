@@ -1,0 +1,439 @@
+{"id":"W05-MI-0068","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0069","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0070","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0441","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0442","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0443","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0444","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0445","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E407","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0606","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0607","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0608","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0609","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0610","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E363","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0281","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0282","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0283","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0284","skip":"Medical answer not confidently determinable from the prompt."}
+{"id":"W05-MI-0285","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E224","answer":0,"well_formed":true,"issues":"Q fever can occasionally include a rash.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5E385","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E386","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E387","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0336","answer":3,"well_formed":true,"issues":"Current viral taxonomy places Rotavirus in Sedoreoviridae.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0337","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0338","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0339","answer":2,"well_formed":true,"issues":"Corticosteroids are not a universal contraindication to live vaccines.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0340","answer":3,"well_formed":true,"issues":"Vaccine volume or drop count depends on product; the age schedule is correct.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E364","answer":1,"well_formed":true,"issues":"Rotavirus is a genus and not the only human dsRNA virus; update family classification.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0326","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0327","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0328","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0329","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0330","answer":1,"well_formed":true,"issues":"Interpret infant IgG serially and exclude vaccination or postnatal infection.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E374","answer":3,"well_formed":false,"issues":"Stem uses outdated Togavirus classification; rubella is in Matonaviridae.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC06-Q3","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0246","answer":1,"well_formed":true,"issues":"Other pathogens can cause osteomyelitis in sickle cell disease; avoid uniquely.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0247","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0248","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0249","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0250","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E165","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E166","answer":3,"well_formed":true,"issues":"Salmonella is classically associated but not unique to sickle cell disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0601","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0602","answer":1,"well_formed":true,"issues":"Papillomavirus and polyomavirus are dsDNA examples; do not imply all circular dsDNA viruses belong to them.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0603","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0604","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0605","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E382","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0141","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0142","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0143","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0144","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0145","answer":0,"well_formed":true,"issues":"Fasciola does not require a second intermediate host.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5E468","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0551","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0552","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0553","answer":0,"well_formed":false,"issues":"Only explains irradiation; CMV-seronegative selection addresses transfusion-transmitted CMV. The keyed rationale omits CMV risk reduction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0554","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0555","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E064","answer":3,"well_formed":false,"issues":"Some combined immunodeficiencies are not detected by TREC screening.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0031","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0032","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0033","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0034","answer":1,"well_formed":false,"issues":"Absence of LPS does not explain beta-lactam resistance. Clarify that LPS absence is not the basis for resistance.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0035","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0711","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0712","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0713","answer":0,"well_formed":true,"issues":"Do not extrapolate high risk of AmpC derepression to all Serratia infections.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0714","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0715","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E184","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0161","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0162","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0163","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0164","answer":3,"well_formed":true,"issues":"Do not generalize Shiga toxin production to all Shigella.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0165","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E167","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"MC01-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0521","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0522","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0523","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0524","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0525","answer":0,"well_formed":false,"issues":"Cleaning is required but an enzymatic cleaner is not universally mandatory.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E004","answer":0,"well_formed":false,"issues":"Contact time and compatibility depend on the specific disinfectant and device instructions. Disinfectant contact time and device compatibility are not universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E006","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0011","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0012","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0013","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0014","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0015","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"MC03-Q3","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0451","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0452","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0453","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0454","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0455","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E101","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E103","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E106","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C148","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E076","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E104","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E105","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0706","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0707","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0708","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0709","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0710","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E208","answer":0,"well_formed":false,"issues":"For severe infection the best listed agent is not a complete current regimen. Severe infection requires context-specific regimen selection; avoid blanket monotherapy guidance.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0251","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0252","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0253","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0254","answer":1,"well_formed":true,"issues":"Four hours is optimal not a requirement to delay necessary obstetric intervention.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0255","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E113","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC03-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0186","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0187","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0188","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0189","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0190","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E046","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E114","answer":0,"well_formed":true,"issues":"Optochin and bile reactions are classical but do not universally distinguish all isolates.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0181","answer":0,"well_formed":false,"issues":"Traditional phenotypic identification is presumptive not definitive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0182","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0183","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0184","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0185","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E109","answer":3,"well_formed":false,"issues":"Traditional phenotypic identification is presumptive not definitive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E141","answer":3,"well_formed":true,"issues":"M protein is a virulence factor not a toxin.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0796","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0797","answer":0,"well_formed":false,"issues":"Option combines two tests whereas the stem asks for one.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0798","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0799","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0800","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"MC20-Q2","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MI13-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0136","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0137","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0138","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0139","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0140","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E472","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MI07-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D350","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E022","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E275","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E276","answer":3,"well_formed":true,"issues":"Avoid claiming doxycycline is established to be teratogenic; penicillin is the proven syphilis therapy in pregnancy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E291","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E300","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G089","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I121","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I242","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J314","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J315","answer":0,"well_formed":false,"issues":"Correct reaction but T. pallidum lipoproteins are not classical LPS endotoxin.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC09-Q2","answer":0,"well_formed":false,"issues":"Fourfold decline indicates serologic response and does not by itself prove cure. Response is monitored by titers; treponemal tests do not always remain positive for life.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E079","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E269","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E270","answer":1,"well_formed":true,"issues":"Serologic sensitivity is high but assay-dependent; avoid categorical exclusion on dual negative testing.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E271","answer":2,"well_formed":false,"issues":"Titers monitor serologic response; a fourfold drop at six months is not a universal cure criterion. Do not equate a serologic response with proof of cure.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E272","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E292","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-006","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-007","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-015","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-017","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-018","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-033","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-075","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-088","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-120","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-121","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-129","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-135","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-137","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-139","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-144","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-149","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-159","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-160","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-167","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-169","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-188","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-193","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-221","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-260","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-262","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-263","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-292","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-294","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-300","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-301","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-302","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-304","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-305","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-319","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-322","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-323","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-325","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-366","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-374","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-375","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-424","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-425","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-426","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-427","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-436","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-437","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-439","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-440","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-442","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-444","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-447","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-448","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-449","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-451","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-452","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-453","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-468","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-491","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-501","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-503","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-508","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-510","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-540","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-545","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-546","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-547","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-548","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-549","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-551","answer":1,"well_formed":false,"issues":"Clarify the NK-like adaptor pathway; human NKG2D usually signals via DAP10. Do not present DAP12 as the canonical direct adaptor for human NKG2D.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-MI-561","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-562","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-582","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-587","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-589","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-603","skip":"Medical answer not confidently determinable from the prompt."}
+{"id":"W02-MI-648","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-649","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-650","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-662","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-677","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-684","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-718","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-719","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-722","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-746","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-752","skip":"Medical answer not confidently determinable from the prompt."}
+{"id":"W02-MI-765","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-778","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-779","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-808","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-809","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-817","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-819","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-821","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-823","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-828","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-832","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-835","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-858","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-864","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-865","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-870","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-873","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-878","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-879","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-882","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-883","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-908","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-911","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-912","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-919","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-920","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-923","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-935","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-944","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-947","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-948","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-949","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-951","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-977","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-978","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-979","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-980","skip":"Medical answer not confidently determinable from the prompt."}
+{"id":"W02-MI-994","skip":"Medical answer not confidently determinable from the prompt."}
+{"id":"W02-MI-995","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-999","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC20-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MI13-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-276","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0476","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0477","answer":0,"well_formed":true,"issues":"Avoid an unsupported claim about frequency in vegetarians.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0478","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0479","answer":2,"well_formed":true,"issues":"Distinguish intraocular cysts from all ophthalmic cysticercosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0480","answer":3,"well_formed":false,"issues":"Adjunctive corticosteroids are usually started before antiparasitic therapy not first concurrently. The rationale should explain pretreatment timing and not just concurrent use.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E465","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC17-Q1","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0751","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0752","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0753","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0754","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0755","answer":2,"well_formed":true,"issues":"Binary fission with a transverse septum is not schizogony.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E412","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E038","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E254","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E255","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E256","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E286","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0761","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0762","answer":1,"well_formed":true,"issues":"KOH or dermoscopy does not universally rule out acral melanoma.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0763","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0764","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0765","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E440","answer":0,"well_formed":true,"issues":"Persistent or suspicious acral lesions still require appropriate evaluation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0916","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0917","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0918","answer":1,"well_formed":false,"issues":"TRIF is the TLR3 adaptor but not exclusive to TLR3; TLR4 can also signal via TRIF.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0919","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0920","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C142","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E087","answer":2,"well_formed":false,"issues":"Endosomal sensing does not imply that viral replication occurs in endosomes.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0776","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0777","answer":0,"well_formed":true,"issues":"Absence of calcification does not exclude retinoblastoma.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0778","answer":1,"well_formed":false,"issues":"Standard serology detects host antibodies against Toxocara excretory-secretory antigens.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0779","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0780","answer":3,"well_formed":true,"issues":"Specify indication and individualize ocular or CNS management; avoid a blanket regimen.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E478","answer":1,"well_formed":true,"issues":"Do not infer that serology alone excludes retinoblastoma or that all cases require steroids.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0101","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0102","answer":1,"well_formed":true,"issues":"Avidity exclusion windows depend on assay and low avidity does not prove recent infection.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0103","answer":2,"well_formed":true,"issues":"Fetal infection can be suspected not just confirmed when selecting later regimens.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0104","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0105","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E463","answer":2,"well_formed":false,"issues":"Felids shed unsporulated oocysts; these become infective after sporulation in the environment. Clarify the stage shed versus the stage that has become infective.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-MI-829","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-834","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E077","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0841","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0842","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0843","answer":2,"well_formed":false,"issues":"Use a validated sealed anaerobic transport container; do not transport a needle-attached syringe. Do not attribute all cold transport risk to oxygen solubility.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0844","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0845","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E024","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0481","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0482","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0483","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0484","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0485","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E476","answer":3,"well_formed":true,"issues":"Specify how serology and biopsy confirm infection rather than only describing the syndrome.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0116","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0117","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0118","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0119","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0120","answer":3,"well_formed":true,"issues":"Clarify the hydrogenosomal reduction pathway rather than direct activation by PFOR.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E454","answer":1,"well_formed":true,"issues":"Sexual transmission predominates but strictly sexual is too absolute.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-MI-273","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0486","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0487","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0488","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0489","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0490","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E474","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E299","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0091","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0092","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0093","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0094","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0095","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0291","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0292","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0293","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0294","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0295","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E219","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E029","answer":1,"well_formed":false,"issues":"Fractional steaming describes the intended mechanism but is not a reliable general spore sterilization standard.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E051","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E055","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E056","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E057","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E095","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MC06-Q1","answer":3,"well_formed":true,"issues":"Do not generalize 80-90 percent sensitivity for blood culture.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"MI04-Q1","answer":1,"well_formed":true,"issues":"Do not generalize 80-90 percent sensitivity for blood culture.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E026","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E163","answer":0,"well_formed":false,"issues":"Blood culture is best among choices but 80-90 percent sensitivity is not generalizable.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E164","answer":1,"well_formed":false,"issues":"Vi serology is historical and does not confirm carriage; use appropriate microbiologic follow-up. Elevated Vi antibody does not confirm chronic carriage.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E196","answer":1,"well_formed":true,"issues":"Paired Widal titers are historical serologic evidence not definitive diagnosis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0056","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0057","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0058","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0059","answer":2,"well_formed":true,"issues":"RA 27/3 is an attenuated viral strain not a cell strain.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0060","answer":3,"well_formed":true,"issues":"Aspirin is a risk factor for Reye syndrome not a required trigger.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"MC03-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E116","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E139","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E145","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MI11-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-839","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0156","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0157","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0158","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0159","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0160","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W5E461","answer":0,"well_formed":true,"issues":"Tafenoquine requires specific quantitative G6PD eligibility and other criteria; Duffy-negativity is not absolute protection.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E225","answer":1,"well_formed":false,"issues":"Option lists two conditions while asking for one; Coxiella is not classified in Rickettsia.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E396","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"GH10-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MG03-Q2","answer":3,"well_formed":true,"issues":"Present sequential ceftriaxone and TMP-SMX as one used regimen not a universal requirement.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E144","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G213","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E441","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-242","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-MI-613","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0991","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0992","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0993","answer":0,"well_formed":true,"issues":"Hyper-IgM often has low rather than universally absent other isotypes.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-MI-0994","answer":1,"well_formed":true,"issues":"Small platelets are a clue not a single pathognomonic fixed MPV cutoff.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0995","answer":2,"well_formed":false,"issues":"Transplant is an established curative treatment but only overstates exclusivity given gene therapy. Gene therapy status is outdated; do not present it as investigational everywhere.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E070","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0951","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0952","answer":3,"well_formed":true,"issues":"Distinguish the certificate validity rule from individual onset of immunity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0953","answer":0,"well_formed":false,"issues":"Specify severe vaccine component hypersensitivity and thymic disorders with abnormal immune function. Incidental thymectomy does not create the same contraindication as immune-dysfunctional thymi...","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0954","answer":1,"well_formed":false,"issues":"Confirm the time-sensitive quarantine rule before publication; the vector-risk rationale is the best choice. Avoid asserting the entire population is immunologically naive.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0955","answer":2,"well_formed":true,"issues":"Pulse-temperature dissociation has no universal 39-degree cutoff.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E371","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0791","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0792","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0793","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0794","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0795","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E172","skip":"Safety boundary: potentially enabling dual-use content."}
+{"id":"W05-MI-0956","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0957","answer":0,"well_formed":true,"issues":"Distinguish prolonged RNA detection from the shorter period of confirmed infectious virus.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0958","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-MI-0959","answer":2,"well_formed":true,"issues":"PRNT can also be indeterminate after prior flavivirus exposure.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-MI-0960","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E369","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I140","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
