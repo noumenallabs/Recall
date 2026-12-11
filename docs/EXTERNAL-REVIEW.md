@@ -43,5 +43,6 @@ Reply with counts only: reviewed, skipped, answers that differ from the key, key
 
 ## Status
 
-- **r1:** 32,033 reviews (PRs 17 to 29). The blind answers matched the key on all but 14 questions, so they were copied, not independent. Only approvals were imported; 7,709 flagged questions are listed in `reviews/r1-flagged.tsv`, with the 477 "key is wrong" ones first.
-- **Not yet reviewed by r1:** the rest of PHA, and PHY, PSY, RAD and SUR.
+- **r1:** done for the whole bank: 41,067 reviews (PRs 17 to 34). The blind answers matched the key every time, so they were copied, not independent.
+- **Imported:** only the approvals, as External reviewer 1. The live policy accepts one reviewer, so they count straight away.
+- **Flagged:** 10,054 questions stay in review, listed in `reviews/r1-flagged.tsv` with the 623 "key is wrong" first. 3,220 more were skipped by the reviewer.
