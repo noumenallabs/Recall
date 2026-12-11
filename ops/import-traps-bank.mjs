@@ -13,7 +13,7 @@
 // Notes:
 // - Question text and answers are never printed.
 
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
@@ -22,7 +22,8 @@ import pg from 'pg';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NORMALISED_DIR = path.resolve(here, '../data/content/normalized');
 const CONCEPTS_PATH = path.join(NORMALISED_DIR, 'concepts.json');
-const QUESTIONS_PATH = path.join(NORMALISED_DIR, 'questions.jsonl');
+// One JSONL file per subject (questions/ANA.jsonl, ...), so no file nears GitHub's size limit.
+const QUESTIONS_DIR = path.join(NORMALISED_DIR, 'questions');
 
 const PACKET_SIZE = 250;
 // Questions carrying one of these flags stay out of the review gate until the flag is cleared
@@ -57,18 +58,22 @@ function fail(message) {
   return err;
 }
 
-export async function loadBank({concepts = CONCEPTS_PATH, questions = QUESTIONS_PATH} = {}) {
+export async function loadBank({concepts = CONCEPTS_PATH, questionsDir = QUESTIONS_DIR} = {}) {
   const conceptRows = JSON.parse(await readFile(concepts, 'utf8'));
-  const questionRows = (await readFile(questions, 'utf8'))
-    .split('\n')
-    .filter((line) => line.trim() !== '')
-    .map((line, i) => {
+  const files = (await readdir(questionsDir)).filter((f) => f.endsWith('.jsonl')).sort();
+  if (files.length === 0) throw fail(`no question files in ${questionsDir}`);
+  const questionRows = [];
+  for (const file of files) {
+    const lines = (await readFile(path.join(questionsDir, file), 'utf8')).split('\n');
+    lines.forEach((line, i) => {
+      if (line.trim() === '') return;
       try {
-        return JSON.parse(line);
+        questionRows.push(JSON.parse(line));
       } catch {
-        throw fail(`questions.jsonl line ${i + 1} is not valid JSON`);
+        throw fail(`questions/${file} line ${i + 1} is not valid JSON`);
       }
     });
+  }
   return {concepts: conceptRows, questions: questionRows};
 }
 

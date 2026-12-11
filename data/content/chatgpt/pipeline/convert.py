@@ -5,10 +5,11 @@
 import json, sys, os, re, zipfile, hashlib, random, csv, io, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../normalized/pipeline'))
 from ions import fix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import load_bank
 
 B = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__)); BD = os.path.join(HERE, '..', B)
-BANK = os.path.join(HERE, '../../normalized/questions.jsonl')
 LEDGER = os.path.join(HERE, '../ledger.csv')
 SUBJECTS = {"Anatomy","Physiology","Biochemistry","Pathology","Microbiology","Pharmacology","Forensic Medicine","Community Medicine","ENT","Ophthalmology","Medicine","Surgery","Obstetrics & Gynaecology","Pediatrics","Orthopaedics","Dermatology","Psychiatry","Anaesthesia","Radiology"}
 ALIAS = {"Paediatrics":"Pediatrics","OBG":"Obstetrics & Gynaecology","Obstetrics and Gynaecology":"Obstetrics & Gynaecology","PSM":"Community Medicine","Anesthesia":"Anaesthesia","Orthopedics":"Orthopaedics","Forensic Medicine and Toxicology":"Forensic Medicine","Forensic Medicine and Ethics":"Forensic Medicine","Internal Medicine":"Medicine","General Surgery":"Surgery","Obstetrics and Gynecology":"Obstetrics & Gynaecology","Obstetrics & Gynecology":"Obstetrics & Gynaecology","Medical Microbiology and Human Immunology":"Microbiology","Medical Microbiology and Immunology":"Microbiology","Otorhinolaryngology":"ENT","Pediatrics":"Pediatrics"}
@@ -141,8 +142,7 @@ def sh(s):
     w = norm(s); return {' '.join(w[i:i + 3]) for i in range(max(1, len(w) - 2))}
 def key_text(r): return r['options'][r['answerIndex']]['text'].lower().strip()
 prior = []
-for l in open(BANK):
-    r = json.loads(l)
+for r in load_bank():
     if r.get('provenance', {}).get('batch') != B: prior.append(r)
 seen_hash = {}
 for r in prior: seen_hash.setdefault(hashlib.sha1(' '.join(norm(r['stem'])).encode()).hexdigest(), r['id'])
