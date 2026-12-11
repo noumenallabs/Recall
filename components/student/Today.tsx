@@ -2,92 +2,122 @@ import Link from 'next/link';
 import {LinkButton} from '../ui';
 import type {Home, MissReason, Overview, Progress, RegisterRow} from '../../lib/traps';
 import {formatDay, plural} from './format';
+import {CountdownPlanner} from './CountdownPlanner';
+import {MemoryMap} from './MemoryMap';
 
-/**
- * Home, in the marked-script look: what is about to slip (the forecast and the concept
- * register), today's paper, and the examiner's notes. Baseline and recheck come first when due.
- */
+/** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
 export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
   const size = progress.dailySize;
   const paperDone = home.paper.length;
   const week = home.forecast.reduce((n, f) => n + f.count, 0);
   const recheckOpen = progress.recheckOpensOn !== null && !progress.recheck?.finishedAt && progress.recheckOpensOn <= home.today;
   const baselineDone = Boolean(progress.baseline?.finishedAt);
+  const questionCount = home.register.reduce((n, row) => n + row.total, 0);
+  const subjectCount = home.register.filter((row) => row.total > 0).length;
   const latestGt = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn))[0] ?? null;
 
   let headline: string;
   let lede: string;
   if (!baselineDone) {
-    headline = progress.baseline ? 'Finish your baseline first.' : 'Start with a 20-question baseline.';
-    lede = 'One question from each subject, so Recall knows where you stand. After that, every answer you give is marked, scheduled and tracked here.';
+    headline = progress.baseline ? 'Pick up your baseline.' : 'Start with a short baseline.';
+    lede = questionCount > 0
+      ? `There ${questionCount === 1 ? 'is one released question' : `are ${questionCount.toLocaleString('en-IN')} released questions`} across ${plural(subjectCount, 'subject', 'subjects')}. Your baseline uses up to ${Math.min(questionCount, 20)}. Pause after any checked answer.`
+      : 'There are no released questions yet. They’ll appear here after editorial review and release.';
   } else if (home.dueNow > 0) {
-    headline = `${plural(home.dueNow, 'question is', 'questions are')} due to slip today.`;
-    lede = 'These are questions you have answered before and are about to forget. Revising them now keeps them; they come first in today’s paper.';
+    headline = `${plural(home.dueNow, 'question is', 'questions are')} due for review.`;
+    lede = 'These are questions you’ve answered before. They come first in today’s paper.';
   } else if (week > 0) {
-    headline = `In the next 7 days, ${plural(week, 'question', 'questions')} will start to slip.`;
-    lede = 'Each one is due for revision on the day shown below. Keep up with today’s paper and they come back to you in time.';
+    headline = `${plural(week, 'question is', 'questions are')} scheduled this week.`;
+    lede = 'The schedule shows when to review each question next. You can keep practising today.';
   } else {
-    headline = paperDone > 0 ? 'Nothing is slipping this week.' : 'Nothing is slipping yet.';
+    headline = 'No reviews scheduled for the next 7 days.';
     lede = paperDone > 0
-      ? 'Everything you have answered is holding. Keep going with new questions to cover more of the syllabus.'
-      : 'Answer today’s paper and Recall starts tracking what you know and when you would forget it.';
+      ? 'You can keep going with new questions to cover more subjects.'
+      : 'Answer today’s paper to start building your review schedule.';
   }
 
   const primary = !baselineDone
-    ? {href: '/diagnostic', label: progress.baseline ? `Continue baseline (${progress.baseline.answered}/${progress.baseline.total})` : 'Take the baseline'}
+    ? questionCount > 0
+      ? {href: '/diagnostic', label: progress.baseline
+          ? `Resume baseline at question ${Math.min(progress.baseline.answered + 1, progress.baseline.total)}`
+          : 'Start my baseline'}
+      : {href: '/progress', label: 'See my mark sheet'}
     : home.dueNow > 0
       ? {href: '/practice', label: `Revise the ${home.dueNow} now`}
       : {href: '/practice', label: paperDone === 0 ? 'Start today’s paper' : paperDone < size ? 'Continue today’s paper' : 'Keep going'};
   const peak = Math.max(0, ...home.forecast.map((f) => f.count));
   const peakDay = home.forecast.find((f) => f.count === peak && peak > 0);
 
+  const dailyGoalPct = Math.min(100, Math.round((paperDone / Math.max(1, size)) * 100));
+
   return (
     <div className="home">
       <section className="home-top" aria-labelledby="home-h1">
         <div className="home-lead">
-          <p className="home-date">
-            {longDay(home.today)}
-            {progress.streak > 0 ? `, ${plural(progress.streak, 'day', 'days')} in a row` : ''}
-          </p>
+          <div className="home-row">
+            <p className="home-date">{longDay(home.today)}</p>
+            <Link href="/settings" className="ui-small home-muted">Settings</Link>
+          </div>
           <h1 id="home-h1" className="home-h1">{headline}</h1>
           <p className="home-lede">{lede}</p>
+          {progress.answered > 0 ? (
+            <div className="goal-ring-row" aria-label={`Daily target: ${paperDone} of ${size} questions answered today`}>
+              <span className="goal-ring-row__pill">
+                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%)
+              </span>
+              {progress.streak > 0 ? (
+                <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+              ) : null}
+            </div>
+          ) : null}
           <div className="home-actions">
-            <LinkButton href={primary.href} size="lg" className={home.dueNow > 0 && baselineDone ? 'home-btn-pen' : undefined}>
+            <LinkButton href={primary.href} prefetch={primary.href === '/diagnostic' ? false : undefined} size="lg" className={home.dueNow > 0 && baselineDone ? 'home-btn-pen' : undefined}>
               {primary.label}
             </LinkButton>
             {baselineDone ? (
-              <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
+              <>
+                <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
+                <LinkButton href="/mock" size="lg" variant="secondary">Timed mock</LinkButton>
+              </>
             ) : null}
           </div>
           {recheckOpen ? (
             <div className="home-callout">
               <h2 className="home-h3">Your day-30 recheck is open</h2>
-              <p className="home-muted">Your baseline questions again, to see what stuck.</p>
-              <LinkButton href="/recheck" variant="secondary">Take the recheck</LinkButton>
+              <p className="home-muted">Compare how you answered the same eligible baseline questions, 30 days later.</p>
+              <LinkButton href="/recheck" prefetch={false} variant="secondary">Take the recheck</LinkButton>
             </div>
           ) : null}
-          <div className="home-paper home-ruled">
-            <div className="home-row">
-              <h2 className="home-h3">Due to slip, next 7 days</h2>
-              <span className="home-muted">if you stop today</span>
+          {week > 0 ? (
+            <div className="home-paper">
+              <div className="home-row">
+                <h2 className="home-h3">Scheduled for the next 7 days</h2>
+              </div>
+              <div className="forecast" role="img" aria-label={home.forecast.map((f) => `${weekday(f.day)}: ${f.count} scheduled`).join(', ')}>
+                {home.forecast.map((f) => (
+                  <div key={f.day} className="forecast__day" data-peak={peakDay?.day === f.day}>
+                    <span className="forecast__n">{f.count}</span>
+                    <i className="forecast__bar" style={{height: peak ? `${Math.round((f.count / peak) * 84)}px` : '2px'}} />
+                    <span className="forecast__label">{weekday(f.day)}</span>
+                  </div>
+                ))}
+              </div>
+              {peakDay && peak > 1 ? (
+                <p className="home-hand" style={{fontSize: 21, marginTop: 8}}>
+                  {peak} scheduled for {weekday(peakDay.day, true)}.
+                </p>
+              ) : null}
             </div>
-            <div className="forecast" role="img" aria-label={home.forecast.map((f) => `${weekday(f.day)} ${f.count}`).join(', ')}>
-              {home.forecast.map((f) => (
-                <div key={f.day} className="forecast__day" data-peak={peakDay?.day === f.day}>
-                  <span className="forecast__n">{f.count}</span>
-                  <i className="forecast__bar" style={{height: peak ? `${Math.round((f.count / peak) * 84)}px` : '2px'}} />
-                  <span className="forecast__label">{weekday(f.day)}</span>
-                </div>
-              ))}
-            </div>
-            {peakDay && peak > 1 ? (
-              <p className="home-hand" style={{fontSize: 21, marginTop: 8}}>
-                {weekday(peakDay.day, true)} is the big one: {peak} at once.
+          ) : progress.answered === 0 && questionCount > 0 ? (
+            <div className="home-paper">
+              <h2 className="home-h3">Your 7-day forecast &amp; question map</h2>
+              <p className="home-muted">
+                Once you check your first few answers, Recall maps all {plural(subjectCount, 'subject', 'subjects')} and predicts which concepts are due to slip in the next 7 days.
               </p>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
         </div>
-        <Register rows={home.register} />
+        {progress.answered > 0 && questionCount > 0 ? <Register rows={home.register} /> : null}
       </section>
 
       <section className="home-mid">
@@ -98,18 +128,36 @@ export default function Today({overview, progress, home}: {overview: Overview; p
               {paperDone} answered{paperDone >= size ? '; no limit, keep going' : ` of ${size}`}
             </span>
           </div>
-          <Sheet paper={home.paper} size={size} />
-          <div className="home-actions">
-            <LinkButton href="/practice" variant="secondary">
-              {paperDone === 0 ? 'Start today’s paper' : paperDone < size ? `Continue at question ${paperDone + 1}` : 'Next 20 questions'}
-            </LinkButton>
-          </div>
+          {paperDone > 0 ? <Sheet paper={home.paper} size={size} /> : null}
+          {questionCount === 0 ? <p className="home-muted">No questions have been released.</p> :
+            <div className="home-actions">
+              <LinkButton href="/practice" variant="secondary">
+                {paperDone === 0 ? 'Start today’s paper' : paperDone < size ? `Continue at question ${paperDone + 1}` : 'Next questions'}
+              </LinkButton>
+            </div>}
         </div>
         <Notes home={home} progress={progress} latestGt={latestGt} studyable={overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length} />
       </section>
+
+      {questionCount > 0 ? (
+        <section className="student-stack" aria-label="Countdown planner and memory map">
+          <CountdownPlanner today={home.today} register={home.register} />
+          {progress.answered > 0 ? <MemoryMap rows={home.register} /> : null}
+        </section>
+      ) : null}
     </div>
   );
 }
+
+const SHORT_SUBJECT: Record<string, string> = {
+  'Community Medicine': 'Community Med',
+  'Obstetrics & Gynaecology': 'OBG',
+  'Obstetrics and Gynaecology': 'OBG',
+  'Otorhinolaryngology': 'ENT',
+  'Forensic Medicine': 'Forensic Med',
+  'General Medicine': 'Medicine',
+  'General Surgery': 'Surgery',
+};
 
 function Register({rows}: {rows: RegisterRow[]}) {
   const biggest = Math.max(1, ...rows.map((r) => r.total));
@@ -119,22 +167,22 @@ function Register({rows}: {rows: RegisterRow[]}) {
   return (
     <section className="home-paper" aria-labelledby="register-h">
       <div className="home-row" style={{marginBottom: 10}}>
-        <h2 id="register-h" className="home-h2">Your question register, {total.toLocaleString('en-IN')}</h2>
+        <h2 id="register-h" className="home-h2">Your question map, {total.toLocaleString('en-IN')}</h2>
         <div className="legend" aria-hidden="true">
-          <span><i className="register__cell" data-s="solid" />Solid</span>
+          <span><i className="register__cell" data-s="solid" />Solid (remembered well)</span>
           <span><i className="register__cell" data-s="holding" />Holding</span>
-          <span><i className="register__cell" data-s="slipping" />Due to slip</span>
+          <span><i className="register__cell" data-s="slipping" />Due within 7 days</span>
           <span><i className="register__cell" data-s="unseen" />Not seen</span>
         </div>
       </div>
       <div className="register">
         {rows.map((r) => (
           <div key={r.subject} className="register__row">
-            <span className="register__name">{r.subject}</span>
+            <span className="register__name" title={r.subject}>{SHORT_SUBJECT[r.subject] ?? r.subject}</span>
             <span
               className="register__cells"
               role="img"
-              aria-label={`${r.subject}: ${r.solid} solid, ${r.holding} holding, ${r.slipping} due to slip, ${r.unseen} not seen`}
+              aria-label={`${r.subject}: ${r.solid} solid, ${r.holding} holding, ${r.slipping} due within 7 days, ${r.unseen} not seen`}
             >
               {(['slipping', 'solid', 'holding', 'unseen'] as const).flatMap((s) =>
                 Array.from({length: cells(r[s])}, (_, i) => <i key={`${s}${i}`} className="register__cell" data-s={s} />),
@@ -145,7 +193,7 @@ function Register({rows}: {rows: RegisterRow[]}) {
         ))}
       </div>
       <p className="home-muted" style={{marginTop: 10}}>
-        {per > 1 ? `One square is about ${per} questions. ` : ''}A square is circled a few days before you would start getting it wrong.
+        {per > 1 ? `One square is about ${per} questions. ` : ''}A circled square represents questions due for review within 7 days.
       </p>
     </section>
   );
@@ -159,16 +207,19 @@ function Sheet({paper, size}: {paper: Home['paper']; size: number}) {
     <div className="home-paper sheet" role="list" aria-label="Today’s answer sheet">
       {Array.from({length: rows}, (_, i) => {
         const a = paper[i];
-        const n = a ? Math.min(a.options, 5) : 4;
+        const n = a ? Math.min(a.options, LETTERS.length) : 4;
+        // Both v1 answer sheets and exact-version multi-select receipts remain readable.
+        const chosen = a && 'selectedIndices' in a && Array.isArray(a.selectedIndices) ? a.selectedIndices : a ? [a.chosen] : [];
+        const keys = a && 'answerIndices' in a && Array.isArray(a.answerIndices) ? a.answerIndices : a && a.key !== null ? [a.key] : [];
         return (
           <div key={i} className="sheet__q" role="listitem" aria-label={a ? `Question ${i + 1}: ${a.correct ? 'right' : a.sure ? 'wrong, and you were sure' : 'wrong'}` : `Question ${i + 1}: not answered`}>
             <span className="sheet__n">{i + 1}</span>
-            {Array.from({length: 4}, (_, j) => (
+            {Array.from({length: Math.max(4, n)}, (_, j) => (
               <i
                 key={j}
                 className="sheet__b"
-                data-s={a && j === a.chosen ? 'done' : undefined}
-                style={a && !a.correct && j === a.key ? {boxShadow: '0 0 0 2px var(--surface), 0 0 0 4px var(--pen)'} : j >= n ? {visibility: 'hidden'} : undefined}
+                data-s={a && chosen.includes(j) ? 'done' : undefined}
+                style={a && !a.correct && j < n && keys.includes(j) ? {boxShadow: '0 0 0 2px var(--surface), 0 0 0 4px var(--pen)'} : j >= n ? {visibility: 'hidden'} : undefined}
                 title={LETTERS[j]}
               />
             ))}
@@ -206,9 +257,9 @@ function Notes({home, progress, latestGt, studyable}: {home: Home; progress: Pro
   }
   if (progress.recheck?.finishedAt && progress.baseline) {
     notes.push({mark: `${progress.recheck.correct}/${progress.recheck.total}`, tone: 'blue', hand: 'Day-30 recheck done.', href: '/progress', action: 'Compare with your baseline',
-      text: `Your baseline was ${progress.baseline.correct} of ${progress.baseline.total}.`});
+      text: 'Open your mark sheet for the comparison and any excluded questions.'});
   } else if (kept !== null && progress.retention.answered >= 5) {
-    notes.push({mark: `${kept}%`, tone: 'blue', hand: 'Kept after a week or more.', href: '/progress', action: 'Open your mark sheet',
+    notes.push({mark: `${kept}%`, tone: 'blue', hand: 'Answered again after at least a week.', href: '/progress', action: 'Open your mark sheet',
       text: `${progress.retention.correct} of ${progress.retention.answered} questions answered again at least 7 days later were right.`});
   }
   return (

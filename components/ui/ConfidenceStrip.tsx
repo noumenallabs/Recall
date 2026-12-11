@@ -14,13 +14,14 @@ const OPTIONS: ReadonlyArray<{value: Confidence; label: string}> = [
 
 export type ConfidenceStripProps = {
   label: string;
+  labelId?: string;
   value: Confidence | null;
   onChange: (value: Confidence) => void;
   disabled?: boolean;
   className?: string;
 };
 
-export function ConfidenceStrip({label, value, onChange, disabled = false, className}: ConfidenceStripProps) {
+export function ConfidenceStrip({label, labelId, value, onChange, disabled = false, className}: ConfidenceStripProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const checkedIndex = OPTIONS.findIndex((option) => option.value === value);
   const rovingIndex = checkedIndex >= 0 ? checkedIndex : 0;
@@ -48,7 +49,7 @@ export function ConfidenceStrip({label, value, onChange, disabled = false, class
   }
 
   return (
-    <div role="radiogroup" aria-label={label} className={cx('ui-confidence', className)}>
+    <div role="radiogroup" aria-label={labelId ? undefined : label} aria-labelledby={labelId} className={cx('ui-confidence', className)}>
       {OPTIONS.map((option, index) => {
         const checked = option.value === value;
         return (

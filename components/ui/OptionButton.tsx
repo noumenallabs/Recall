@@ -1,3 +1,4 @@
+import {forwardRef} from 'react';
 import type {ButtonHTMLAttributes, ReactNode} from 'react';
 import {Check, X} from 'lucide-react';
 import {cx} from './cx';
@@ -15,12 +16,18 @@ const STATE_LABEL: Partial<Record<OptionState, string>> = {
   wrong: 'Your answer, incorrect',
 };
 
-export function OptionButton({letter, state = 'idle', children, className, ...rest}: OptionButtonProps) {
-  const pressed = state === 'idle' ? false : state === 'selected' ? true : undefined;
+export const OptionButton = forwardRef<HTMLButtonElement, OptionButtonProps>(function OptionButton(
+  {letter, state = 'idle', children, className, role, ...rest},
+  ref,
+) {
+  const isCheckableRole = role === 'radio' || role === 'checkbox';
+  const pressed = isCheckableRole ? undefined : state === 'idle' ? false : state === 'selected' ? true : undefined;
   const hidden = STATE_LABEL[state];
   return (
     <button
+      ref={ref}
       type="button"
+      role={role}
       className={cx('ui-option', className)}
       data-state={state}
       aria-pressed={pressed}
@@ -42,4 +49,4 @@ export function OptionButton({letter, state = 'idle', children, className, ...re
       ) : null}
     </button>
   );
-}
+});

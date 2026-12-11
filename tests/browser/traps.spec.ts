@@ -1,5 +1,8 @@
 import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {readFileSync} from 'node:fs';
+
+const catalog: {href:string} = JSON.parse(readFileSync(new URL('../../lib/concept-catalog-current.json',import.meta.url),'utf8'));
 
 // Runs against native PostgreSQL seeded by native-staging.mjs (RECALL_TEST_TRAPS=1):
 // a fictional card + 3 questions under MED-wenckebach, released through the gate.
@@ -23,15 +26,26 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await signIn(page,'student@fixture.invalid');
  await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
+ const labels=await page.request.get(catalog.href);
+ expect(labels.status()).toBe(200);
+ expect(labels.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+ const released=await page.request.post('/api/released-concept-labels',{data:{q:'mobitz i'}});
+ expect(released.status()).toBe(200);
+ expect(released.headers()['cache-control']).toContain('private, no-store');
+ expect(await released.json()).toEqual({concepts:[{id:'MED-wenckebach',t:'Wenckebach (Mobitz I)',s:'Medicine',a:[]}]});
+ const hidden=await page.request.post('/api/released-concept-labels',{data:{q:'fixture unreviewed'}});
+ expect(await hidden.json()).toEqual({concepts:[]});
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
  await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByLabel('Platform').fill('Fixture platform');
- await page.getByLabel('GT name').fill('Fixture GT 1');
+ await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByLabel('Platform name').fill('Fixture platform');
+ await page.getByLabel('Test name').fill('Fixture GT 1');
+ await page.getByText('Date & score details', {exact: false}).click();
  await page.getByLabel('Questions answered (optional)').fill('100');
  await page.getByLabel('Flagged for review (optional)').fill('20');
- await page.getByRole('button',{name:'Start logging traps'}).click();
+ await page.getByRole('button',{name:'Start logging misses'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -54,9 +68,8 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const html=await page.content();
  expect(html).not.toContain('answerIndex');
  expect(html).not.toContain('Fixture rationale');
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
  await expect(page.getByText('Fixture rationale: B is keyed.').first()).toBeVisible();
  await axe(page);
 
@@ -80,14 +93,19 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
 test('reviewer is routed to the desk, not the student app',async({page})=>{
  await signIn(page,'reviewer@fixture.invalid');
  await expect(page.getByRole('heading',{name:'Review desk'})).toBeVisible();
+ expect((await page.request.post('/api/released-concept-labels',{data:{q:'mobitz i'}})).status()).toBe(403);
  const res=await page.goto('/traps');
- expect(new URL(page.url()).pathname).toBe('/');
+ expect(new URL(page.url()).pathname).toBe('/review');
+ await expect(page.getByRole('heading',{name:'Review desk'})).toBeVisible();
  expect(res?.status()).toBeLessThan(500);
 });
 
 test('signed-out visitors get no student data',async({page,request})=>{
  const exp=await request.get('/settings/export');
  expect(exp.status()).toBe(404);
+ const names=await request.post('/api/released-concept-labels',{data:{q:'mobitz i'}});
+ expect(names.status()).toBe(401);
+ expect(names.headers()['cache-control']).toContain('private, no-store');
  await page.goto('/study');
  await expect(page.getByRole('heading',{name:'Sign in to Recall'})).toBeVisible();
 });

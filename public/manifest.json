@@ -1,11 +1,21 @@
 {
+  "id": "/",
   "name": "Recall · NEET-PG practice",
   "short_name": "Recall",
   "description": "A short set of reviewed NEET-PG questions every day, spaced around what you miss.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F4F1EA",
-  "theme_color": "#F4F1EA",
-  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2340C8",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

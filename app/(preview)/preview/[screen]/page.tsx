@@ -8,6 +8,7 @@ import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
+import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
@@ -44,7 +45,7 @@ const PROGRESS: Progress = {
   retention: {answered: 24, correct: 17},
   baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
     bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
-  recheck: null,
+  recheck: null, comparison: null,
   recheckOpensOn: '2026-12-20',
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
@@ -72,6 +73,8 @@ const FIRST_HOME: Home = {...HOME, dueNow: 0, forecast: HOME.forecast.map((f) =>
 
 const QUIZ: QuizItem[] = [1, 2, 3].map((n) => ({
   itemId: `00000000-0000-4000-8000-00000000000${n}`,
+  versionId: `11111111-0000-4000-8000-00000000000${n}`,
+  selectionKind: 'single', reviewedAt: null,
   conceptId: `FIX-${n}`,
   title: `Fixture concept ${n}`,
   subject: 'Fixture subject',
@@ -87,6 +90,8 @@ const CARD: StudyCard = {
   card: {core: 'Fixture core text. Placeholder only, not medical content.', trap: 'Fixture trap text. Placeholder only, not medical content.'},
   mode: 'practice',
   itemId: '00000000-0000-4000-8000-0000000000c1',
+  versionId: '11111111-0000-4000-8000-0000000000c1',
+  selectionKind: 'single', reviewedAt: null,
   stem: 'Fixture question stem. Which option is the placeholder answer?',
   options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
   askConfidence: true,
@@ -141,6 +146,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <TrapsView overview={OVERVIEW} tab={parseTab(q('tab'))} />;
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
+    case 'mock':
+      return (
+        <MockExamFlow
+          items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}
+        />
+      );
     case 'settings':
       return (
         <div className="student-stack">

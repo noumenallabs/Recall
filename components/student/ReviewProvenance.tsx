@@ -1,17 +1,32 @@
 import type {ReactNode} from 'react';
+import {ShieldCheck, Info} from 'lucide-react';
 
 /** Says how a card or question was checked. Renders nothing when no review basis is recorded. */
 const LABEL = {
-  ai: {text: 'AI-reviewed', spoken: 'Checked by at least two independent AI reviews, each answering on its own and agreeing with the answer key. Not signed off by doctors.'},
-  clinician: {text: 'Clinician-reviewed', spoken: 'Checked and signed off by clinicians'},
+  ai: {
+    short: 'AI-reviewed · inspect',
+    detail: 'Checked by an AI review of the question, its key and every explanation. Not signed off by a clinician.',
+  },
+  clinician: {
+    short: 'Clinician-reviewed',
+    detail: 'Checked and signed off by clinicians against standard medical references.',
+  },
 } as const;
 
 export function ReviewProvenance({basis}: {basis: 'ai' | 'clinician' | null}): ReactNode {
   if (!basis) return null;
   const label = LABEL[basis];
   return (
-    <span className="ui-tag" role="note" aria-label={label.spoken}>
-      {label.text}
-    </span>
+    <details className="trust-strip" data-basis={basis}>
+      <summary className="trust-strip__summary">
+        {basis === 'clinician' ? (
+          <ShieldCheck size={14} aria-hidden="true" focusable="false" />
+        ) : (
+          <Info size={14} aria-hidden="true" focusable="false" />
+        )}
+        <span>{label.short}</span>
+      </summary>
+      <p className="trust-strip__detail">{label.detail}</p>
+    </details>
   );
 }

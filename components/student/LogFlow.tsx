@@ -1,5 +1,6 @@
 'use client';
 
+import conceptCatalog from '../../lib/concept-catalog-current.json';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {FormEvent, KeyboardEvent} from 'react';
 import {useRouter} from 'next/navigation';
@@ -11,9 +12,10 @@ import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {formatDraftTime, plural, todayLocal} from './format';
 
 const DRAFT_KEY = 'recall.log.v1';
+const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
 const DRAFT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const RESULT_LIMIT = 8;
-const PLATFORMS = ['Marrow', 'PrepLadder', 'Cerebellum', 'DAMS', 'eGurukul', 'Other'];
+const PLATFORMS = ['Marrow', 'PrepLadder', 'Cerebellum', 'DAMS', 'eGurukul', 'Other'] as const;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 type Step = 'details' | 'traps';
@@ -37,7 +39,7 @@ const EMPTY_FORM: Form = {platform: '', name: '', takenOn: '', nextOn: '', answe
 // The concept index is fetched once per page load and shared by every visit to this screen.
 let indexRequest: Promise<ConceptEntry[]> | null = null;
 function loadIndex(): Promise<ConceptEntry[]> {
-  indexRequest ??= fetch('/concept-index.json')
+  indexRequest ??= fetch(conceptCatalog.href)
     .then((res) => {
       if (!res.ok) throw new Error('concept index');
       return res.json() as Promise<{concepts: ConceptEntry[]}>;
@@ -79,6 +81,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
 
   const [step, setStep] = useState<Step>('details');
   const [gtId, setGtId] = useState<string | null>(null);
+  const [otherPlatform, setOtherPlatform] = useState(false);
   const [form, setForm] = useState<Form>(EMPTY_FORM);
   const [startedAt, setStartedAt] = useState<number>(() => Date.now());
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -94,7 +97,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0);
+  const [released, setReleased] = useState<{term:string; matches:ConceptEntry[]; failed:boolean} | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
   const [showNotListed, setShowNotListed] = useState(false);
@@ -110,13 +114,22 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     optionalCount(form.answered) !== undefined &&
     optionalCount(form.flagged) !== undefined;
 
-  const results = useMemo(
-    () => (index && query.trim().length >= 2 ? searchConcepts(index, query, RESULT_LIMIT) : []),
-    [index, query],
-  );
-  const noMatch = query.trim().length >= 2 && (indexFailed || (index !== null && results.length === 0));
+  const term = query.trim();
+  const lookupReleased = !preview && step === 'traps' && term.length >= 2 && term.length <= 80;
+  const searchingReleased = lookupReleased && released?.term !== term;
+  const results = useMemo(() => {
+    if (term.length < 2) return [];
+    const listed = index ? searchConcepts(index, term, RESULT_LIMIT) : [];
+    const current = lookupReleased && released?.term === term ? released.matches : [];
+    // A released label can fill a gap in the public taxonomy. Prefer results for
+    // currently available questions and keep public-only labels for log-only use.
+    const ids = new Set(current.map(c => c.id));
+    return [...current, ...listed.filter(c => !ids.has(c.id))].slice(0, RESULT_LIMIT);
+  }, [index, lookupReleased, released, term]);
+  const noMatch = term.length >= 2 && !searchingReleased &&
+    (indexFailed || index !== null || (lookupReleased && released?.term === term)) && results.length === 0;
   const listOpen = results.length > 0;
-  const activeIndex = listOpen ? Math.min(active, results.length - 1) : -1;
+  const activeIndex = listOpen ? Math.max(0, results.findIndex(c => c.id === activeId)) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
@@ -137,7 +150,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
     } else {
       window.localStorage.removeItem(DRAFT_KEY);
-      setForm((f) => ({...f, takenOn: todayLocal()}));
+      const lastPlatform = window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '';
+      setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
     }
     setReady(true);
   }, [preview]);
@@ -149,6 +163,28 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       .then(setIndex)
       .catch(() => setIndexFailed(true));
   }, [step, index, indexFailed, preview]);
+
+  // Supplement the locally cached labels with names from the active, already
+  // released catalog. Do not include typed search text in URL/query logs or
+  // fetch from staging/the public bank when in a local design fixture.
+  useEffect(() => {
+    if (!lookupReleased) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch('/api/released-concept-labels', {
+          method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store',
+          body:JSON.stringify({q:term}), signal:controller.signal,
+        });
+        if (!response.ok) throw Error('Released concept lookup');
+        const {concepts} = await response.json() as {concepts:ConceptEntry[]};
+        if (!controller.signal.aborted) setReleased({term,matches:concepts,failed:false});
+      } catch {
+        if (!controller.signal.aborted) setReleased({term,matches:[],failed:true});
+      }
+    }, 280);
+    return () => {window.clearTimeout(timer); controller.abort();};
+  }, [lookupReleased, term]);
 
   // Save the draft after every change, but only once there is something to keep.
   useEffect(() => {
@@ -188,6 +224,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       setError(r.message);
       return;
     }
+    if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, form.platform.trim());
     setGtId(r.data);
     setStep('traps');
   }
@@ -216,7 +253,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     setEntries((list) => [...list, entry]);
     setNotice(null);
     setQuery('');
-    setActive(0);
+    setActiveId(null);
     setQuestionNo('');
     setKeyDisputed(false);
     setShowNotListed(false);
@@ -231,10 +268,10 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     if (!listOpen) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setActive((i) => (i + 1) % results.length);
+      setActiveId(results[(activeIndex + 1) % results.length].id);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActive((i) => (i - 1 + results.length) % results.length);
+      setActiveId(results[(activeIndex - 1 + results.length) % results.length].id);
     } else if (event.key === 'Enter') {
       event.preventDefault();
       addConcept(results[activeIndex] ?? results[0]);
@@ -295,61 +332,91 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     .join(', ');
   const moreLabel = moreSummary ? `Question no. and key flag: ${moreSummary}` : 'Question no. and key flag';
 
+  const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
+  const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
+
   if (step === 'details') {
     return (
       <form className="student-stack" onSubmit={(e) => void startLogging(e)} noValidate>
-        <p className="ui-caption student-muted">Step 1 of 2 · GT details</p>
+        <p className="ui-caption student-muted">Step 1 of 2 · Quick test setup</p>
+        <div>
+          <p className="ui-label" style={{marginBottom: 8}}>Platform</p>
+          <div className="platform-chips" role="group" aria-label="Test platform">
+            {PLATFORMS.map((p) => {
+              const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  className="platform-chip"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setOtherPlatform(p === 'Other');
+                    setField('platform', p === 'Other' ? '' : p);
+                    if (!form.name.trim() && p !== 'Other') {
+                      setField('name', `${p} GT`);
+                    }
+                  }}
+                >
+                  {p}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {showCustomPlatform ? (
+          <TextField
+            label="Platform name"
+            name="platform"
+            autoComplete="off"
+            value={form.platform === 'Other' ? '' : form.platform}
+            onChange={(e) => setField('platform', e.target.value)}
+            hint="Where you sat the test."
+          />
+        ) : null}
         <TextField
-          label="Platform"
-          name="platform"
-          list="platform-options"
-          autoComplete="off"
-          value={form.platform}
-          onChange={(e) => setField('platform', e.target.value)}
-          hint="Where you sat the GT."
-        />
-        <datalist id="platform-options">
-          {PLATFORMS.map((p) => (
-            <option key={p} value={p} />
-          ))}
-        </datalist>
-        <TextField
-          label="GT name"
+          label="Test name"
           name="gtName"
           autoComplete="off"
+          placeholder="e.g. GT 14 or Mini Test 3"
           value={form.name}
           onChange={(e) => setField('name', e.target.value)}
         />
-        <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
-        <DateField
-          label="Next GT date (optional)"
-          name="nextOn"
-          value={form.nextOn}
-          onChange={(e) => setField('nextOn', e.target.value)}
-        />
-        <NumberField
-          label="Questions answered (optional)"
-          name="answered"
-          min={0}
-          max={300}
-          value={form.answered}
-          onChange={(e) => setField('answered', e.target.value)}
-          hint="From your GT result screen. Used only for your rate."
-          error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-        />
-        <NumberField
-          label="Flagged for review (optional)"
-          name="flagged"
-          min={0}
-          max={300}
-          value={form.flagged}
-          onChange={(e) => setField('flagged', e.target.value)}
-          error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-        />
+        <details className="student-more">
+          <summary>Date &amp; score details (optional · defaults to today)</summary>
+          <div className="student-more__body">
+            <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
+            <DateField
+              label="Next GT date (optional)"
+              name="nextOn"
+              value={form.nextOn}
+              onChange={(e) => setField('nextOn', e.target.value)}
+            />
+            <NumberField
+              label="Questions answered (optional)"
+              name="answered"
+              min={0}
+              max={300}
+              value={form.answered}
+              onChange={(e) => setField('answered', e.target.value)}
+              hint="From your result screen. Used only for your unflagged-miss rate."
+              error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+            />
+            <NumberField
+              label="Flagged for review (optional)"
+              name="flagged"
+              min={0}
+              max={300}
+              value={form.flagged}
+              onChange={(e) => setField('flagged', e.target.value)}
+              error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+            />
+          </div>
+        </details>
         {error ? <p className="student-error" role="alert">{error}</p> : null}
         <div className="student-cta-group">
           <Button type="submit" size="lg" className="student-cta" disabled={!detailsValid || !ready} loading={busy}>
-            Start logging traps
+            Start logging misses
           </Button>
         </div>
       </form>
@@ -382,10 +449,14 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            setActive(0);
+            setActiveId(null);
           }}
           onKeyDown={onSearchKeyDown}
-          hint={indexFailed ? 'The concept list did not load. Refresh to search it.' : undefined}
+          hint={indexFailed
+            ? 'The public list did not load. You can still look for released concepts or log by subject.'
+            : lookupReleased && released?.term === term && released.failed
+              ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+              : 'A listed name does not guarantee practice content.'}
         />
 
         <p className="ui-small student-muted student-count" role="status">

@@ -2,14 +2,19 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {ClipboardList, FileCheck2, Home, Library, Settings, type LucideIcon} from 'lucide-react';
+import {ClipboardList, FileCheck2, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
 
-export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon}> = [
+export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
   {href: '/', label: 'Home', icon: Home},
   {href: '/bank', label: 'Questions', icon: Library},
+  {href: '/log', label: 'Log a miss', icon: Plus, capture: true},
   {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
-  {href: '/traps', label: 'Mock tests', icon: ClipboardList},
+  {href: '/traps', label: 'My tests', icon: ClipboardList},
+];
+
+const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
+  ...NAV_ITEMS,
   {href: '/settings', label: 'Settings', icon: Settings},
 ];
 
@@ -42,14 +47,14 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
   return (
     <nav aria-label={label} className={cx('ui-nav', inline && 'ui-nav--inline', className)}>
       <ul className="ui-nav__list">
-        {NAV_ITEMS.map(({href, label, icon: Icon}) => (
+        {NAV_ITEMS.map(({href, label, icon: Icon, capture}) => (
           <li key={href}>
             <Link
               href={href}
-              className="ui-nav__link"
+              className={cx('ui-nav__link', capture && 'nav-capture-btn')}
               aria-current={isActivePath(current, href) ? 'page' : undefined}
             >
-              <Icon size={24} aria-hidden="true" focusable="false" />
+              <Icon size={capture ? 22 : 24} aria-hidden="true" focusable="false" />
               <span>{label}</span>
             </Link>
           </li>
@@ -65,11 +70,11 @@ export function TopNav({activePath, inline = false, label = 'Primary', className
   if (activePath === undefined && isFocusPath(current)) return null;
   return (
     <nav aria-label={label} className={cx('ui-topnav', inline && 'ui-topnav--inline', className)}>
-      {NAV_ITEMS.map(({href, label, icon: Icon}) => (
+      {TOP_NAV_ITEMS.map(({href, label, icon: Icon, capture}) => (
         <Link
           key={href}
           href={href}
-          className="ui-topnav__link"
+          className={cx('ui-topnav__link', capture && 'nav-capture-btn')}
           aria-current={isActivePath(current, href) ? 'page' : undefined}
         >
           <Icon size={18} aria-hidden="true" focusable="false" />

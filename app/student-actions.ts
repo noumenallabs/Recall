@@ -23,15 +23,18 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean}{
   const text=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
   const known:Record<string,string>={
    'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
-   'item not available':'This question has been taken out for review. Skip to the next one.',
+   'item not available':'This question is no longer available. It was not graded.',
+   'question version changed':'This question changed since you opened it. It was not graded. Refresh to load the current set.',
+   'question version required':'Recall was updated. Refresh the page to keep practising.',
+   'answer already saved':'An answer to this question was already saved. Refresh to resume with your saved result.',
    'not part of an open diagnostic':'This baseline is already finished. Open Progress to see your result.',
    'already finished':'This baseline is already finished. Open Progress to see your result.',
    'no recent wrong answer':'That answer could not be found. Carry on with the next question.',
    'recheck not open yet':'The recheck opens 30 days after your baseline.',
   };
-  return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.',skippable:text==='item not available'};
+  return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.',skippable:['item not available','question version changed','answer already saved'].includes(text)};
  }
- return {ok:false,message:'Something went wrong. Your entries are kept on this phone; try again.'};
+ return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
 }
 async function run<T>(f:()=>Promise<T|null>):Promise<Result<T>>{
  try{
@@ -59,16 +62,24 @@ export async function removeEntryAction(id:string){
  return run(async()=>{await traps.removeEntry(id);return true;});
 }
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
-export async function answerAction(input:{itemId:string;chosen:number;confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
- if(!input||!uuid.test(input.itemId)||!Number.isInteger(input.chosen)||input.chosen<0||input.chosen>9
+export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
+ if(!input||!uuid.test(input.itemId)||!Array.isArray(input.selectedIndices)||input.selectedIndices.length<1||input.selectedIndices.length>12
+  ||Array.from(input.selectedIndices).some(i=>!Number.isInteger(i)||i<0||i>11)
+  ||new Set(input.selectedIndices).size!==input.selectedIndices.length
   ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence))
   ||!MODES.includes(input.mode))return {ok:false,message:'Check your answer.'} as const;
+ if(typeof input.versionId!=='string'||!uuid.test(input.versionId))
+  return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
  const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
  // Daily, baseline and recheck sessions run on a fixed set: refreshing their page mid-session
  // would swap the screen (a finished baseline renders as "nothing to take"). Pages are dynamic,
  // so Today reloads fresh anyway.
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
  return r;
+}
+export async function diagnosticSummaryAction(kind:'baseline'|'recheck'){
+ if(kind!=='baseline'&&kind!=='recheck')return {ok:false,message:'Choose a check to review.'} as const;
+ return run(()=>traps.diagnosticSummary(kind));
 }
 const REASONS=['didnt_know','mixed_up','misread','trap'];
 export async function tagMissAction(itemId:string,reason:traps.MissReason){

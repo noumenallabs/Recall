@@ -1,0 +1,11 @@
+# Exact question versions and Day‑30 comparisons
+
+Apply the exam-item format and versioned-attempt migrations before switching the web application to this contract. Use a maintenance window or cut the app and DB over together: the previous app's unversioned write RPC deliberately fails closed after the migration. Learners should reload tabs opened before the update. If rolling the web app back, keep grading disabled until the version-aware app is restored. Do not reinterpret old option indexes against new content or fill historical version IDs from today's release.
+
+- Every pre-answer question carries its released version ID, selection kind, ordered choices, and review provenance. The transactional published cache carries the version with the body. No key, rationale, or source anchors appear in that response.
+- Submission records the exact version and chosen indices. A republished or withdrawn version is not scored from an older tab. In that set, skip the unavailable item or refresh; a baseline/recheck will never silently substitute a new version.
+- Retrying the same answer returns the original grade and scheduled due day while the same version is still eligible. A conflicting answer or a release change returns an explicit error and cannot write a second result.
+- Single-choice questions retain their historical key encoding. Native multiple-answer items check the exact set, regardless of selection order. This is practice, not a timed exam simulator and not an exam-score prediction.
+- The baseline and recheck summaries include every recorded sitting. Comparisons use only question versions with recorded answers in both checks. Withdrawn, revised, unanswered, and historical unversioned items that do not form a pair are excluded. An empty match is explicitly shown as unavailable for comparison; even a nonempty comparison is repeat-item performance and does not measure transfer to unseen items or establish learning gains. Historical full-attempt scores remain readable.
+- Today's paper never exposes a revised question's key due to an answer to an older version. Missing or withdrawn version metadata does not prevent the saved correctness from being counted.
+- The recipe for a clean install, synthetic load exercise, and production release remains the operator runbook. No tests should enroll guests or access learner data on production.

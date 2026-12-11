@@ -9,18 +9,18 @@ export const dynamic = 'force-dynamic';
 
 export default async function RecheckPage() {
   await requireStudent();
-  const p = await progress();
-  if (!p) redirect('/');
   let set;
   try {
     set = await startDiagnostic('recheck');
   } catch (e) {
     if (errorCode(e) !== '55000') throw e;
+    const p = await progress();
+    if (!p) redirect('/');
     const body = p.recheck?.finishedAt
       ? 'You’ve done your recheck. Your progress page compares it with your baseline.'
       : p.recheckOpensOn
         ? `It opens on ${formatDay(p.recheckOpensOn)}, 30 days after your baseline check.`
-        : 'Take the baseline check first. The recheck asks the same questions 30 days later.';
+        : 'Take the baseline check first. After 30 days, recheck the exact versions still available.';
     return (
       <main className="student-main">
         <div className="student-stack focus-session">
@@ -41,8 +41,7 @@ export default async function RecheckPage() {
       <QuizFlow
         mode="recheck"
         items={set.items}
-        answeredBefore={set.total - set.items.length}
-        baselineCorrect={p.baseline?.correct ?? null}
+        answeredBefore={set.answeredBefore}
       />
     </main>
   );

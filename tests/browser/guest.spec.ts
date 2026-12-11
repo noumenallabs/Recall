@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {Pool} from 'pg';
 
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
+const startName='Start my baseline';
 const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:4183/postgres',max:1});
 
 test('a visitor starts without an account, studies, and keeps progress across reloads',async({page})=>{
@@ -10,16 +11,20 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
  await expect(page.getByLabel('Invited email')).toHaveCount(0);
  // Start is the solid primary button, not the access page's outline style.
- const start=page.getByRole('button',{name:'Start'});
+ const start=page.getByRole('button',{name:startName});
  expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
- await page.getByRole('button',{name:'Start'}).click();
+ await expect(page.getByText(/saved to a guest profile/i)).toBeVisible();
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.goto('/');
  await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
 
  await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByLabel('Platform').fill('Fixture platform');
- await page.getByLabel('GT name').fill('Guest GT 1');
- await page.getByRole('button',{name:'Start logging traps'}).click();
+ await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByLabel('Platform name').fill('Fixture platform');
+ await page.getByLabel('Test name').fill('Guest GT 1');
+ await page.getByRole('button',{name:'Start logging misses'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -35,7 +40,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
 
  // Settings says progress is tied to this browser; Start over begins a new guest.
  await page.goto('/settings');
- await expect(page.getByText(/progress is tied to this browser/)).toBeVisible();
+ await expect(page.getByText(/browser/i).filter({hasText:/cookie|guest profile/i}).first()).toBeVisible();
  await page.getByRole('button',{name:'Start over'}).click();
  await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
 });
@@ -44,27 +49,24 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  const bodies:string[]=[];
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await page.goto('/');
- await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
- // A second Start (double tap, back button) keeps this guest instead of failing.
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ // A second Start (double tap, back button) keeps this guest and resumes the same baseline.
  const again=await page.request.post('/start',{headers:{'sec-fetch-site':'same-origin'},maxRedirects:0});
  expect(again.status()).toBe(303);
- expect(again.headers()['location']).toBe('/');
+ expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/diagnostic');
  await page.reload();
- await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toBeVisible();
- await expect(page.getByRole('link',{name:'Mark sheet'}).first()).toBeVisible();
- await expect(page.getByRole('link',{name:'Mock tests'}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
- await page.getByRole('link',{name:'Take the baseline'}).click();
 
  // The fixture bank has 3 released questions, so the baseline has 3.
- await expect(page.getByText('Question 1 of 3')).toBeVisible();
+ await expect(page.locator('.student-progress').getByText('Question 1 of 3', {exact:false})).toBeVisible();
  expect(await page.content()).not.toContain('answerIndex');
  expect(await page.content()).not.toContain('Fixture rationale');
  // The first answer reaches the server and is saved, but its response is lost (a phone losing
  // signal). The app sends it again with the same request key and shows the saved result.
  let dropped=0;
- await page.route('**/diagnostic',async route=>{
+ await page.route(url=>url.pathname==='/diagnostic',async route=>{
   if(dropped===0&&route.request().method()==='POST'&&route.request().headers()['next-action']){
    dropped++;
    await route.fetch();
@@ -72,21 +74,31 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   }else await route.fallback();
  });
  for(const [i,option] of ['B','A','B'].entries()){
-  await expect(page.getByText(`Question ${i+1} of 3`)).toBeVisible();
+  await expect(page.locator('.student-progress').getByText(`Question ${i+1} of 3`, {exact:false})).toBeVisible();
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
-  else await page.getByRole('button',{name:new RegExp(`Fixture option ${option}`)}).click();
+  else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
   await page.getByRole('radio',{name:i===1?'Sure':'Unsure',exact:true}).click();
-  if(i===1)await page.keyboard.press('Enter');
-  else await page.getByRole('button',{name:'Check'}).click();
-  await expect(page.getByText(option==='B'?'Correct.':/Not this one/).first()).toBeVisible();
-  if(i===0)expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+  // Picking a confidence checks a single-choice answer at once.
+  await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Not this one.');
+  if(i===0){
+   expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+   await page.getByText('Report an issue with this question',{exact:true}).press('Enter');
+   await page.getByLabel('Issue category').selectOption('answer_key');
+   await page.getByRole('button',{name:'Send report'}).click();
+   await expect(page.getByText('Report saved for this question version.')).toBeVisible();
+   const exported=await page.request.get('/settings/export');
+   expect(exported.ok()).toBe(true);
+   const {questionIssues}=await exported.json();
+   expect(questionIssues).toMatchObject([{category:'answer_key',versionId:expect.stringMatching(/^[0-9a-f-]{36}$/i)}]);
+  }
   await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
+  if(i===0)await expect(page.locator('.student-stem')).toBeFocused();
  }
  await expect(page.getByRole('heading',{name:'Baseline done.'})).toBeVisible();
  expect(dropped).toBe(1);
  await page.unrouteAll();
- await expect(page.getByText('2 of 3 right.',{exact:false})).toBeVisible();
+ await expect(page.getByText('2 of 3 checked answers right.',{exact:true})).toBeVisible();
  await expect(page.getByText(/You were sure but wrong on Wenckebach/)).toBeVisible();
  for(const b of bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale')))expect(b).not.toContain('answerIndex');
 
@@ -115,12 +127,11 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
- await expect(page.getByText('Question 1 of 1')).toBeVisible();
+ await expect(page.locator('.student-progress').getByText('Question 1 of 1', {exact:false})).toBeVisible();
  expect(await page.content()).not.toContain('answerIndex');
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
- await expect(page.getByText('Correct.').first()).toBeVisible();
+ await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await page.getByRole('button',{name:'See result'}).click();
  await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
  // The set cleared the last mistake: no dead-end "Next 20", but a way on.
@@ -137,13 +148,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('No concepts match.',{exact:false})).toBeVisible();
  await page.getByLabel('Find a concept').fill('');
  await page.getByRole('link',{name:'Random from all 3'}).click();
- await expect(page.getByText('Question 1 of 3')).toBeVisible();
+ await expect(page.locator('.student-progress').getByText('Question 1 of 3', {exact:false})).toBeVisible();
  // Exit goes back to the subject, not Home.
  await expect(page.getByRole('link',{name:'Exit'})).toHaveAttribute('href','/bank/Medicine');
  // After Check, the verdict is brought into view and takes focus.
- await page.getByRole('button',{name:/Fixture option B/}).click();
+ await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check'}).click();
  await expect(page.locator('.student-reveal__verdict')).toBeFocused();
  await expect(page.locator('.student-reveal__verdict')).toBeInViewport();
  // The Questions page shows the last 14 days.
@@ -189,12 +199,85 @@ test('Start works before scripts load (JavaScript off), and cross-site posts are
  const ctx=await browser.newContext({javaScriptEnabled:false});
  const page=await ctx.newPage();
  await page.goto('/');
- await page.getByRole('button',{name:'Start'}).click();
- await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ expect(new URL(page.url()).pathname).toBe('/diagnostic');
  expect((await ctx.cookies()).some(c=>c.name.endsWith('session_token')&&c.httpOnly)).toBeTruthy();
  await ctx.close();
  const forged=await request.post('/start',{headers:{origin:'https://evil.example'},maxRedirects:0});
  expect(forged.status()).toBe(403);
  const forgedFetch=await request.post('/start',{headers:{'sec-fetch-site':'cross-site',origin:'null'},maxRedirects:0});
  expect(forgedFetch.status()).toBe(403);
+});
+
+
+test('public landing preloads at most two fonts and does not ship the review desk',async({page})=>{
+ const response=await page.goto('/');
+ expect(response).not.toBeNull();
+ const fontPreloads=await page.locator('link[rel="preload"][as="font"]').count();
+ expect(fontPreloads).toBeLessThanOrEqual(2);
+ const fontDownloads=await page.evaluate(async()=>{
+  await document.fonts.ready;
+  return performance.getEntriesByType('resource').filter((r):r is PerformanceResourceTiming=>
+   /\.woff2(?:$|\?)/.test(r.name) && (r as PerformanceResourceTiming).transferSize>0).map(r=>r.name);
+ });
+ expect(new Set(fontDownloads).size).toBe(fontDownloads.length);
+ const scripts=await page.locator('script[src]').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
+ expect(scripts.length).toBeGreaterThan(0);
+ for(const src of new Set(scripts.filter((x):x is string=>!!x&&x.startsWith('/_next/static/')))){
+  const asset=await page.request.get(src);
+  expect(asset.ok()).toBe(true);
+  expect(await asset.text()).not.toMatch(/Review desk|Review queue|Review readiness/);
+ }
+});
+
+test('native multiple selection uses accessible checkboxes and the exact-set grader',async({page})=>{
+ const db=owner();
+ const actor=(i:number)=>`10000000-0000-4000-8000-00000000000${i}`;
+ const as=async (n:number,role:'recall_agent'|'recall_web'|'recall_lead',sql:string,args:unknown[]=[])=>{
+  const client=await db.connect();
+  try{
+   await client.query('begin');
+   await client.query('set local role '+role);
+   await client.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:actor(n)})]);
+   const result=await client.query(sql,args);
+   await client.query('commit');
+   return result;
+  }catch(error){await client.query('rollback');throw error;}
+  finally{client.release();}
+ };
+ const conceptId='MED-browser-format-fixture';
+ await as(3,'recall_agent','select traps.upsert_concepts($1::jsonb)',[JSON.stringify(
+  [{conceptId,subject:'Medicine',title:'Fictional option exercise',aliases:[]}]
+ )]);
+ const stem='In this fictional exercise, pick Alpha and Gamma.';
+ const body={title:'Fictional option exercise',conceptId,stem,formatVersion:1,selectionKind:'multiple',
+  options:['Alpha','Beta','Gamma','Delta'].map(text=>({text,rationale:'Synthetic fixture rationale.'})),
+  answerIndices:[0,2],anchors:[]};
+ try{
+  const {rows:[{id}]}=await as(3,'recall_agent',"select study_api.draft('question','C','normal',$1::jsonb) as id",[JSON.stringify(body)]);
+  const {rows:[{version}]}=await db.query('select current_version_id as version from gate.items where id=$1',[id]);
+  for(const i of [1,4])await as(i,'recall_web',"select study_api.submit_review($1,'approve','Synthetic shape-only fixture',array[true,true,true],12)",[version]);
+  await as(4,'recall_lead',"select study_api.attest_rights($1,'Synthetic test version text and rationale')",[version]);
+  const roster=(await db.query('select version_id from traps.published')).rows.map(r=>r.version_id);
+  await as(4,'recall_lead','select study_api.release($1::uuid[])',[[...roster,version]]);
+ }finally{await db.end();}
+
+ await page.setViewportSize({width:320,height:800});
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await page.goto('/bank/practice?concept='+conceptId+'&filter=all');
+ await expect(page.getByRole('heading',{name:new RegExp(stem)})).toBeVisible();
+ const choice=await page.getByRole('checkbox',{name:'Gamma'});
+ await expect(choice).toHaveAttribute('aria-checked','false');
+ await choice.click();
+ await expect(choice).toHaveAttribute('aria-checked','true');
+ await page.getByRole('checkbox',{name:'Alpha'}).click();
+ await expect(page.getByRole('checkbox',{name:'Alpha'})).toHaveAttribute('aria-checked','true');
+ await expect(page.getByText('Synthetic fixture rationale.')).toHaveCount(0);
+ expect(await page.locator('html').evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(320);
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check',exact:true}).click();
+ await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
+ await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });
