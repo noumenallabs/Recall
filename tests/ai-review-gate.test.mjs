@@ -489,6 +489,11 @@ test('AI policy: one family with two independent reviewers, when the owner sets 
  await review(h1, 'P-2', 'approve', 2);
  await assert.rejects(review(h1, 'P-2', 'approve', 2));
  assert.deepEqual(await status('P-2'), {status: 'in_review', basis: null});
+ // An owner may accept one reviewer account; going back to two restores the stricter rule.
+ await db.query('update gate.ai_policy set min_reviewers = 1');
+ assert.deepEqual(await status('P-2'), {status: 'approved', basis: 'ai'});
+ await db.query('update gate.ai_policy set min_reviewers = 2');
+ assert.deepEqual(await status('P-2'), {status: 'in_review', basis: null});
  // A blind answer that misses the key cannot approve, and a reject blocks.
  await review(h2, 'P-3', 'approve', 0);
  await review(h1, 'P-3', 'reject', 2);
@@ -501,7 +506,7 @@ test('AI policy: one family with two independent reviewers, when the owner sets 
  assert.deepEqual(await status('P-A'), {status: 'approved', basis: 'ai'});
  // The policy is owner-only.
  await assert.rejects(as(h1, 'recall_ai_reviewer', 'update gate.ai_policy set min_reviewers = 2'), {code: '42501'});
- await assert.rejects(db.query('update gate.ai_policy set min_reviewers = 1'), {code: '23514'});
+ await assert.rejects(db.query('update gate.ai_policy set min_reviewers = 0'), {code: '23514'});
 });
 
 test('AI review queue: a disabled AI reviewer is refused (42501); re-enabled, the queue works again', async t => {
