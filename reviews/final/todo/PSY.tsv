@@ -1,0 +1,297 @@
+line	id	why	r1_note
+1	W03-PS-0769	flagged	Describe a major established CNV risk without insisting on a universal strongest ranking.
+2	W03-PS-0770	flagged	COMT is a studied candidate; do not present its haploinsufficiency alone as an established cause of psychosis.
+3	W03-PS-0771	flagged	Calcium monitoring and correction reduce a modifiable risk but do not eliminate clozapine-associated seizures.
+4	W03-PS-0772	flagged	Distinguish microarray as first-line from targeted FISH, which can miss atypical deletions.
+11	W03-PS-0779	flagged	Avoid claiming a universally safest drug; specify the porphyria safety reference and patient context.
+13	W03-PS-0073	skipped	No valid option
+14	W03-PS-0074	flagged	Crossing one month does not by itself establish PTSD; additional diagnostic criteria must be met.
+17	W03-PS-0145	flagged	Not indicated for core ADHD symptoms is not the same as contraindicated in all patients with ADHD.
+25	W03-PS-0263	flagged	The additional six-month limit begins after the stressor or its consequences end.
+35	W03-PS-0149	flagged	Specify renal function and qualify safety in advanced cirrhosis.; Renal clearance supports consideration but does not establish safety without renal assessment.
+43	W03-PS-0125	flagged	Clorazepate forms nordazepam chiefly by acid decarboxylation; subsequent active-metabolite persistence is the concern.
+54	W03-PS-0154	flagged	NMDA antagonism is the mechanism; do not imply proven clinical slowing of neuronal loss.
+56	W03-PS-0156	flagged	Pick bodies characterize Pick disease, not frontotemporal dementia generally.
+57	W03-PS-0917	flagged	Present preferential low-dose autoreceptor blockade as a proposed explanation, not a proven clinical mechanism.; The dose-dependent behavioral mechanism is proposed rather than proven.
+58	W03-PS-0918	flagged	Amisulpride has relevant affinity at some serotonergic sites, including 5-HT7.
+59	W03-PS-0919	flagged	Low hepatic metabolism does not alone establish preference; renal function and QT risk matter.
+62	W03-PS-0354	flagged	Distinguish vesicular redistribution followed by reverse plasma-membrane monoamine transport from increased vesicular exocytosis.
+81	W03-PS-0041	flagged	Remorse is not a required feature of intermittent explosive disorder.
+96	W03-PS-0432	flagged	Specify partial D2 agonism restoring dopaminergic inhibition of pituitary prolactin secretion.
+114	W03-PS-0295	flagged	Psychotherapy is central; SSRIs may address comorbidity, but comparative superiority of combined treatment for avoidant personality disorder itself is not established.
+121	W03-PS-0345	flagged	Distinguish acute stabilization from a later taper. Flumazenil antagonizes the benzodiazepine site, not GABA-A signaling generally.
+124	W03-PS-0348	flagged	Clorazepate forms nordazepam by acid decarboxylation rather than direct hepatic oxidation.
+125	W03-PS-0169	flagged	Establish at least three associated binge features and marked distress; exclude all regular compensatory behaviors.
+132	W03-PS-0872	flagged	Home practice supports maintenance and generalization but does not guarantee prevention of relapse.
+136	W03-PS-0896	flagged	Titration reduces rather than prevents severe rash risk; schedule depends on concomitant drugs.
+138	W03-PS-0105	flagged	Necessary hospitalization can waive the duration criterion; psychosis alone is not a separate duration exception.
+139	W03-PS-0106	flagged	Do not imply zero mood-switch risk. Distinguish bipolar II evidence for quetiapine from bipolar I indications for lurasidone and cariprazine.
+158	W03-PS-0255	flagged	The rationale should not present this as an exhaustive list; catatonia can also be specified.
+161	W03-PS-0574	flagged	Do not make a general induction threshold universal or equate mild withdrawal scores with moderate withdrawal.
+165	W03-PS-0414	flagged	Explain the lower serotonergic reuptake effect rather than invoking lack of 5-HT2A inhibition.
+166	W03-PS-0415	flagged	Specify inhibition of norepinephrine and dopamine reuptake, not blockade of the transmitters or their receptors.
+168	W03-PS-0425	flagged	Do not imply that buspirone cannot impair alertness or is automatically compatible with commercial flight duties.; Describe low abuse potential rather than unequivocally claiming none.
+170	W03-PS-0427	flagged	Buspirone can cause drowsiness; the relevant difference is lack of GABAergic cross-tolerance.
+175	W03-PS-0668	skipped	Unable to judge
+176	W03-PS-0201	flagged	Hot bathing also occurs in cyclic vomiting syndrome and is not diagnostic on its own.
+178	W03-PS-0203	flagged	Adipose releases stored parent THC, which is subsequently metabolized; it does not principally release stored urinary THC-COOH.
+179	W03-PS-0204	flagged	Report the observed associations without attributing causation or earlier onset to exposure alone.
+188	W03-PS-0407	flagged	Drug-induced antidiuresis can occur without increased endogenous ADH; hyperglycemia causes translocational rather than pseudohyponatremia.
+191	W03-PS-0902	flagged	A long metabolite half-life does not rule out withdrawal symptoms or establish how long akathisia lasts in this patient.
+192	W03-PS-0903	flagged	Lower akathisia rates cannot be inferred directly from receptor affinities or treated as universal across indications and doses.; The receptor differences do not prove the clinical comparison.
+194	W03-PS-0081	flagged	A positive challenge supports but does not independently confirm the diagnosis, and rapid relief is not universal.
+208	W03-PS-0518	flagged	Toxic retinopathy may persist or progress, but irreversible blindness is not inevitable.
+215	W03-PS-0997	flagged	Specify neuronal perivascular phosphorylated tau, with or without astrocytic involvement, to distinguish it from aging-related astrocytic tau.
+216	W03-PS-0998	flagged	TES is a clinical research construct with separate criteria, not an automatic label or proof of underlying CTE.
+217	W03-PS-0999	flagged	Describe the proposed delayed progressive presentation without implying it is uniform or diagnostic of underlying CTE.
+251	W03-PS-0216	flagged	Six behaviors over 24 months do not necessarily meet a symptom threshold within the past 12 months.
+254	W03-PS-0886	flagged	Glucuronidation reduces some accumulation risks but does not eliminate oversedation in hepatic failure.
+259	W03-PS-0031	flagged	Frontal seizures can be scalp-EEG negative; weigh characteristic semiology and a captured typical event.
+260	W03-PS-0032	flagged	La belle indifference is nonspecific and not a former requirement. FND can warrant medical evaluation without documented distress or impairment.
+264	W03-PS-0328	flagged	Cotard symptoms from acyclovir neurotoxicity are uncommon case reports rather than a routine hallmark.
+267	W03-PS-0783	skipped	No valid option
+272	W03-PS-0800	flagged	Treating hypercortisolism addresses the driver but does not guarantee sustained psychiatric remission.
+280	W03-PS-0876	flagged	Diathermy is hazardous; MRI eligibility depends on the specific DBS system and its MR-conditional instructions.
+287	W03-PS-0121	flagged	Fast beta activity is not a reliable withdrawal finding and may reflect sedative treatment.
+290	W03-PS-0124	flagged	Present this as a proposed transmitter model, not an established primary cause of all delirium.
+308	W03-PS-0377	flagged	Name distress tolerance, emotion regulation, and interpersonal effectiveness rather than using truncated labels.
+318	W03-PS-0639	flagged	Describe increased relative risk rather than suggesting most patients necessarily develop an adult disorder.
+320	W03-PS-0221	flagged	Use the DSM-5-TR diagnosis dissociative amnesia with dissociative fugue rather than an isolated type label.; A normal scalp EEG does not exclude focal epilepsy.
+322	W03-PS-0223	flagged	Complete the option as a specifier of dissociative amnesia.
+325	W03-PS-0265	flagged	Factitious disorder requires identifiable deception, not proof of a sick-role motive.
+326	W03-PS-0266	flagged	A strong trauma association does not establish deterministic causation or a fixed age cutoff.
+328	W03-PS-0268	flagged	The option supplies a modality but not the requested goal; distinguish expert consensus from strong randomized evidence.
+333	W03-PS-0765	flagged	Neuropathology is very common by middle age but not necessarily universal by one exact age.
+341	W03-PS-0136	flagged	DSM uses contextually low weight, not a fixed cutoff, and bulimia does not require a normal or elevated BMI.
+353	W03-PS-0966	flagged	Separate the FDA coadministration warning, postmarketing reports, and jurisdiction-specific intervals; do not imply that waiting one hour makes co-use safe.
+355	W03-PS-0968	flagged	Dexmedetomidine film is correct, but its label includes a QT-prolongation warning.; Include the QT-prolongation warning in addition to hypotension and bradycardia.
+357	W03-PS-0462	flagged	DSM allows equivalent developmental level, not solely chronological age.
+360	W03-PS-0457	flagged	The symptom threshold also allows clinically significant distress or impairment as an alternative to the frequency pathway.
+363	W03-PS-0460	flagged	Urinalysis alone does not rule out diabetes; explicitly include prompt blood glucose assessment.
+365	W03-PS-0962	flagged	Describe timing and association without asserting that seizure control itself proved the cause.
+374	W03-PS-0331	flagged	The answer states only the clinical pattern, not the requested comparison with forensic samples.
+376	W03-PS-0485	flagged	Distinguish excessive response to somatic symptoms from illness preoccupation and avoid requiring a factitious sick-role motive.
+383	W03-PS-0860	flagged	Poor insight may impair engagement, but adding an SSRI is not an automatic consequence.; High-dose SSRI treatment is not automatic for poor insight; qualify its role and evidence.
+392	W03-PS-0225	flagged	A presumed sick-role motivation is not a required criterion; use deception without obvious external incentive.; Do not require demonstrated primary gain.
+393	W03-PS-0226	skipped	Unable to judge
+406	W03-PS-0334	flagged	Separation may help in selected cases but is not invariably sufficient or the automatic first step.; Include independent assessment and individualized care, not separation as a universal rule.
+410	W03-PS-0690	skipped	No valid option
+411	W03-PS-0691	flagged	Use the applicable surrogate hierarchy, and best interests if preferences are unknown. Emergency treatment may proceed when no surrogate is available in time.
+412	W03-PS-0692	flagged	Distinguish the California decision from jurisdiction-specific duties and avoid making the listed protective actions universally mandatory.
+417	W03-PS-0761	flagged	Hypermethylation silences FMR1 transcription; FMRP is the protein lost as a consequence.
+418	W03-PS-0762	flagged	Describe fragile X as a leading inherited single-gene cause of intellectual disability and autism-associated features, not an unqualified cross-category ranking.
+423	W03-PS-0323	flagged	The right-hemisphere association is useful, but avoid a universal percentage from selected case literature.
+430	W03-PS-0718	flagged	Respiratory depression is the concern, but the FDA communication and prescribing warnings are not a class boxed warning.
+439	W03-PS-0599	flagged	Ganser syndrome is historically conceptualized as dissociative but not a standalone DSM-5-TR diagnosis.; Describe this as possible clinical coding, not an explicit standalone DSM-5-TR classification.
+442	W03-PS-0498	flagged	DSM focuses on distress or impairment. ICD-11 places gender incongruence in sexual health without requiring distress as a diagnostic criterion.
+449	W03-PS-0881	flagged	The boxed warning concerns increased mortality; cerebrovascular adverse reactions are a separate warning.; The rationale incorrectly includes cerebrovascular events in the mortality boxed warning.
+458	W03-PS-0742	flagged	Name GABA-B as the predominant receptor for high-dose depressant effects rather than assigning equal roles to distinct GHB recognition sites.
+474	W03-PS-0950	flagged	The key concern is sedative susceptibility during active encephalopathy; prolonged clearance is not uniform across the named agents.
+482	W03-PS-0590	flagged	Multinucleated giant cells support classic HIV encephalitis, but routine morphology alone does not prove HIV etiology.
+483	W03-PS-0591	flagged	Prioritize effective suppressive ART, not a CNS-penetration score alone. Cognitive decline does not always halt or reverse.
+489	W03-PS-0585	flagged	Distinguish APP duplication from trisomy 21, which increases APP copy number as part of a whole-chromosome change.
+493	W03-PS-0709	flagged	Propranolol can cause fatigue or dizziness and is not appropriate for every patient; do not promise absence of sedation.
+495	W03-PS-0711	flagged	A history of misuse requires careful prescribing and favors alternatives; avoid equating this with a formal contraindication.
+507	W03-PS-0370	flagged	The keyed rationale and one distractor present distal RTA as established despite no urinary data to distinguish other mechanisms.
+511	W03-PS-0694	key_wrong	Concealment and flight are evidence of possible awareness, not proof that the defendant understood wrongfulness at the time.
+516	W03-PS-0191	flagged	Avoid categorical absence of liability; zolpidem modulates GABA-A receptors allosterically rather than acting as an orthosteric GABA agonist.
+519	W03-PS-0450	flagged	Macroorchidism is usually apparent after puberty; change patient age or avoid making it a hallmark at age nine.
+521	W03-PS-0452	key_wrong	Use the formal terms conceptual, social, and practical; 'daily' is not the domain name.
+522	W03-PS-0641	flagged	ASPD does not require premeditation; impulsivity may be part of its broader pattern.
+524	W03-PS-0643	flagged	The rationale overstates a universal first-line hierarchy and an established specific mechanism of benefit.
+525	W03-PS-0644	flagged	The first rationale should say these patterns can fulfill the frequency/severity criterion, not establish the entire diagnosis.
+530	W03-PS-0505	flagged	Document NMDA antagonism and label the rapid synaptogenesis pathway as proposed, not proven in treated patients.
+531	W03-PS-0506	flagged	Include respiratory depression among the monitored serious risks; spell out blood pressure elevation.
+532	W03-PS-0507	flagged	The contraindication concerns situations in which a BP rise poses serious risk; do not assert proven routine elevation of intracranial pressure.
+535	W03-PS-0490	flagged	This is the classic description, not a required full triad for diagnosis.
+536	W03-PS-0491	key_wrong	Avoid guaranteeing total interepisode normalization; clinical criteria and observed residual symptoms should be distinguished.
+537	W03-PS-0492	flagged	Identify the evidence as observational and limited rather than implying established prophylactic superiority.
+541	W03-PS-0820	flagged	Compelled attention and exploration are the defining features; not everyone must grasp or touch every visible object.
+549	W03-PS-0672	flagged	WHODAS was offered as an alternative disability measure; describing it as a direct mandatory replacement for the GAF overstates the change.
+552	W03-PS-0747	flagged	Reframe as limited published clinical experience with withdrawal and maintenance rather than proven long-term relapse prevention.
+555	W03-PS-0410	flagged	Use a valproate-specific starting and escalation schedule rather than a blanket half-dose rule. Slow titration lowers but does not eliminate SJS/TEN risk, and interaction magnitude varies.
+557	W03-PS-0412	flagged	Five half-lives is not universally five days; the keyed and distractor explanations should account for interacting drugs.
+561	W03-PS-0940	key_wrong	Do not make a universal quantitative claim or assert that striatal dopamine loss alone explains both motor and behavioral symptoms.
+563	W03-PS-0158	flagged	A distractor attributes neuroleptic sensitivity to established D2 receptor hypersensitivity; describe the clinical vulnerability without that mechanistic overclaim.
+564	W03-PS-0159	key_wrong	State dementia before or within one year after onset of parkinsonism, not merely 'within 1 year'.
+568	W03-PS-0927	flagged	Describe once-daily dosing as a potential risk reduction, not guaranteed kidney protection or a universal regimen.
+569	W03-PS-0928	flagged	Avoid a universal percentage; adjustment and rechecking depend on baseline level, kidney function and clinical context.
+574	W03-PS-0905	flagged	The stated receptor model is partly based on preclinical data; do not present it as a fully established clinical mechanism.
+575	W03-PS-0906	flagged	Distinguish recommended clinical ANC monitoring from a universal mandatory regulatory requirement in the clozapine distractor.
+576	W03-PS-0907	key_wrong	CNS entry is limited, not categorically impossible.
+577	W03-PS-0908	flagged	Attribute the contraindications to the entire combination; hepatic impairment is not a contraindication attributable to trospium alone.
+581	W03-PS-0112	key_wrong	Do not diagnose depressive cognitive impairment from response style or claim that Alzheimer patients characteristically minimize deficits or confabulate.
+584	W03-PS-0601	flagged	A person can exaggerate some symptoms while also having genuine psychosis; intentional fabrication does not exclude psychiatric illness.
+585	W03-PS-0602	flagged	Assuming a sick-role motive is not required under DSM-5-TR; identified deception without obvious external reward is key.
+586	W03-PS-0603	flagged	Do not require an unconscious cause for somatic symptom disorder; focus on excess symptom-related thoughts, feelings, or behaviors.
+587	W03-PS-0604	skipped	Hold for safety review; test diagnostic recognition without validating the described method of deliberately causing illness.
+593	W03-PS-0730	flagged	Both are serious recognized complications; the rationale repeats a blanket mortality ranking without qualifying population or data.
+599	W03-PS-0688	flagged	Avoid claiming uniformly poor placebo response and robust response to every listed somatic treatment as a function of the specifier.
+602	W03-PS-0563	flagged	Identify the stated dose as immediate-release; extended-release dosing is different.
+603	W03-PS-0564	flagged	Excitotoxicity reduction is a mechanistic rationale, not established clinical neuroprotection; memantine can still produce neuropsychiatric effects.
+604	W03-PS-0477	flagged	Preserve the rebuttable presumption and distinguish the Act's older IPC reference from present criminal-law applicability.
+606	W03-PS-0479	skipped	No valid option: the stem conflates the general prohibition on unmodified ECT with the approval exception for ECT in minors.
+609	W03-PS-0834	key_wrong	Distinguish an affect incongruent with content from one incongruent with the patient's self-reported mood, which is not provided.
+611	W03-PS-0836	flagged	A single hypothetical probes judgment in that scenario and does not establish intact real-world judgment.
+612	W03-PS-0229	flagged	Mirtazapine has comparatively fewer sexual effects; receptor blockade does not guarantee preserved function or prevention of nausea.
+614	W03-PS-0231	key_wrong	Evidence does not establish the proposed dose-dependent reduction in sedation or prove why it occurred in this vignette.
+617	W03-PS-0381	flagged	A person may recognize harm while remaining precontemplative; intention to consider change matters.
+619	W03-PS-0383	flagged	'Roll with resistance' is older terminology; modern MI emphasizes reflecting and responding to sustain talk or discord without arguing.
+621	W03-PS-0569	flagged	No hepatic metabolism supports preference among the listed choices, but rigorous safety data in advanced decompensated disease are limited.
+624	W03-PS-0572	flagged	Clarify oral naltrexone in the stem; injectable product labeling has distinct initiation conditions.
+625	W03-PS-0273	flagged	ASPD does not specifically require law-breaking and deceitfulness together; neither individual feature is mandatory.
+626	W03-PS-0274	flagged	Use 'may serve as' and avoid promising uniformly intact cognition or reality testing regardless of other conditions.
+627	W03-PS-0275	key_wrong	Lack of empathy can distinguish the example clinically but is not an individually requisite feature under the diagnostic threshold.
+629	W03-PS-0033	flagged	Autoimmune loss is strongly suspected; the demonstrated hallmark is loss of orexin signaling, not proof of one mechanism in every case.
+630	W03-PS-0034	flagged	The rationale calls the MSLT diagnostic on its own; address clinical criteria, exclusions and eligible PSG SOREMP substitution.
+632	W03-PS-0036	flagged	Avoid an imprecise fixed percentage and do not imply the allele is sufficient or diagnostic.
+633	W03-PS-0625	flagged	Standard administration gives feedback rather than explicitly announcing every rule change.
+634	W03-PS-0626	flagged	Make sensitivity conditional on the studied group and thresholds; 'far more' is not universal.
+636	W03-PS-0628	flagged	Do not describe an IQ score alone as an intellectual-disability threshold without adaptive functioning and clinical assessment.
+638	W03-PS-0786	flagged	A negative CSF FTA-ABS lowers the likelihood, especially with nonspecific signs, but does not independently rule out all cases.
+652	W03-PS-0092	flagged	Count from full recovery, not onset; longer waiting can be needed for depot exposure, and slow low-dose rechallenge with monitoring matters.
+656	W03-PS-0553	flagged	Low demonstrated abuse potential is not the same as zero liability or categorical preference in every substance use disorder.
+657	W03-PS-0554	flagged	Guanfacine is the more alpha-2A-selective agent; clonidine also affects other alpha-2 subtypes.
+659	W03-PS-0556	flagged	The atomoxetine boxed warning identifies children and adolescents; do not extend that specific warning to young adults as stated.
+666	W03-PS-0199	flagged	Connect the specific absence of emotion while discussing distressing material to isolation of affect, rather than merely listing three possible defenses.
+667	W03-PS-0200	flagged	Psychotherapy is the main approach, but comparative evidence does not establish a universal CBT first-line hierarchy over other psychotherapies.
+671	W03-PS-0400	flagged	Check sleep quantity, PAP efficacy and other causes of sleepiness before adjunct pharmacotherapy.
+672	W03-PS-0113	flagged	Use the validated name exposure and response prevention.
+678	W03-PS-0701	flagged	A distractor's claim of a universal weekly clozapine ANC schedule is unnecessary and inaccurate outside the labeled schedule and applicable jurisdiction.
+679	W03-PS-0702	flagged	The combination is approved for psychiatric indications, not as a stand-alone treatment for established weight gain.
+681	W03-PS-0704	flagged	U.S. labeling warns against coadministration; it is not a boxed combination warning, and a universal one-hour workaround is not established.
+685	W03-PS-0040	flagged	The interval needs a short-acting opioid qualifier, with longer washout and assessment potentially needed after long-acting agents.
+689	W03-PS-0188	flagged	Specify the exception for the vindictiveness criterion, which has a different frequency requirement. Both the keyed and distractor frequency rules omit the distinct vindictiveness criterion.
+691	W03-PS-0542	key_wrong	Antagonists block remaining orexin signaling; they do not directly cause further orexin cell loss.
+692	W03-PS-0543	flagged	Prolonged sleep maintenance is not zaleplon's indication; its short half-life does not categorically preclude all middle-of-night use.
+697	W03-PS-0804	flagged	Use antipsychotics as a commonly considered treatment rather than implying strong evidence for SGA class superiority in delusional disorder.
+699	W03-PS-0706	flagged	Explain the allele-associated risk without asserting structural cross-reactivity as the established causal mechanism.
+702	W03-PS-0097	key_wrong	The additional criterion can also be maladaptive behavior change; persistent worry is sufficient but not uniquely required.
+703	W03-PS-0098	flagged	A low initial dose is often useful, but do not present half the usual depression dose as a universal class rule.
+711	W03-PS-0661	flagged	Specify the applicable disorder-specific threshold, clinically significant distress or impairment, or acting on urges with a nonconsenting person.
+712	W03-PS-0662	flagged	The disorder requires further criteria beyond recurrent arousal; the acted-on-nonconsenting criterion is evident in this vignette.
+713	W03-PS-0663	flagged	Use 'individual' rather than 'perpetrator'; this disorder does not in every case require acting on urges.
+717	W03-PS-0959	flagged	Motor tolerability and antipsychotic efficacy are distinct; quetiapine efficacy evidence is weaker than clozapine's.
+718	W03-PS-0960	flagged	Latency varies widely; avoid making five to fifteen years a defining interval. Specify follow-up duration and cohort for any conversion rate; it is not a universal individual probability.
+720	W03-PS-0970	flagged	Avoid implying 12 is the current minimum approval age; verify the specified formulation's pediatric labeling.
+724	W03-PS-0974	flagged	Specify increased risk observed in short-term studies; this is not a categorical prediction in every person under 25.
+726	W03-PS-0976	flagged	Preserve the observed response finding, but describe suicide-related outcomes as observed group differences, not established protective mediation.
+727	W03-PS-0977	flagged	Typical OCD need not always develop gradually; the key is the combination and context, not a categorical onset distinction.
+728	W03-PS-0978	flagged	Molecular mimicry and the proposed basal ganglia targets are hypotheses in PANDAS; do not present them as established causal findings.
+730	W03-PS-0980	flagged	PANS also requires concurrent acute symptoms in additional domains and exclusion of alternative explanations.
+737	W03-PS-0879	key_wrong	Clearance and levels change during pregnancy and postpartum, but the key and rationale imply a universal immediate dose cut.
+742	W03-PS-0248	key_wrong	Irritable mood is permitted, not required, in children and adolescents.
+747	W03-PS-0617	key_wrong	Retrieval demonstrates object permanence in this task, not necessarily fully developed or stable performance across situations.
+752	W03-PS-0630	flagged	Age two is a developmental rule of thumb, not a stand-alone numeric diagnostic criterion.
+754	W03-PS-0632	flagged	Do not promise reversal with supplementation or present iron and zinc as equivalent associations in pagophagia.
+757	W03-PS-0311	flagged	A distractor incorrectly presents weekly ANC monitoring as the universal clozapine schedule.
+758	W03-PS-0312	key_wrong	Accounting for CYP3A4 inhibition alone does not resolve the concurrent QT-prolongation risk from clarithromycin.
+764	W03-PS-0953	flagged	Separate the classic teaching association from variable modern lesion-location evidence.
+766	W03-PS-0955	flagged	A general SSRI preference does not remove the need to assess bleeding and interaction risk with concurrent apixaban.
+769	W03-PS-0466	flagged	Infant levels are usually very low or undetectable, not always undetectable.
+770	W03-PS-0467	flagged	Brexanolone is formulated allopregnanolone, whereas zuranolone is a distinct synthetic neuroactive steroid; both are positive allosteric modulators.
+773	W03-PS-0094	flagged	Personal bipolar history and family history do not carry identical risk; prior postpartum psychosis is a particularly important predictor.
+779	W03-PS-0991	flagged	Specify cohort and ascertainment before quoting a psychosis proportion; the comparative direction is better established than a fixed estimate.
+782	W03-PS-0714	flagged	Focus on first-dose hypotension and syncope; do not present exact timing of getting into bed as a universal absolute.
+788	W03-PS-0240	flagged	The time threshold alone is insufficient; include frequency, absence of desire to ejaculate this early, and significant distress.
+791	W03-PS-0470	flagged	State that onset may occur within days rather than guaranteeing relief within 24–48 hours; the neurosteroid mechanism is proposed.
+792	W03-PS-0471	flagged	DSM allows minimal symptoms in the postmenstrual week; the rationale overstates total symptom freedom across the whole follicular phase.
+794	W03-PS-0673	flagged	Duration and impairment are necessary, not sufficient by themselves; include required symptom count and cultural context.
+798	W03-PS-0593	key_wrong	The symptom pattern and testing style do not independently diagnose depression or reliably distinguish it from neurodegenerative disease.
+799	W03-PS-0594	key_wrong	Confabulation, concealment, and near-miss answers are not dependable markers of early Alzheimer disease.
+800	W03-PS-0595	flagged	Depression treatment can improve cognitive symptoms; do not guarantee resolution or omit continued monitoring.
+804	W03-PS-0847	flagged	PHQ-9 maps to the nine symptom domains rather than all DSM-5-TR diagnostic criteria; it does not establish MDD by itself.
+809	W03-PS-0612	flagged	Rename the keyed term 'resistance'; the vague paraphrase obscures the concept being tested.
+811	W03-PS-0622	flagged	A high F profile can also reflect severe psychopathology; do not treat it as a reliable inference of intentional feigning.
+817	W03-PS-0119	flagged	Spell out eye movement desensitization and reprocessing.
+818	W03-PS-0120	flagged	A distractor overstates elevated CSF CRH as a consistent individual feature; neuroendocrine findings are heterogeneous.
+821	W03-PS-0646	flagged	Exclude pyromania on diagnostic grounds; avoid presenting a clinical item as a jurisdiction-independent finding of criminal liability.
+823	W03-PS-0648	flagged	Cite the limited randomized evidence rather than implying multiple definitive trials and a firmly established mechanism in kleptomania.
+824	W03-PS-0521	flagged	Haloperidol is not a treatment for bipolar depression; the distractor overstates that it necessarily worsens depressive symptoms.
+825	W03-PS-0522	flagged	Avoid prescribing a single efficacy range as a universal threshold; receptor occupancy and effective doses vary.
+826	W03-PS-0523	flagged	Among the listed agents, quetiapine has lower motor risk, but DLB neuroleptic sensitivity still warrants caution.
+827	W03-PS-0524	flagged	Specify partial 5-HT1A agonism; the metabolite's contribution does not fully establish the mechanism of clinical antidepressant benefit.
+828	W03-PS-0545	flagged	Low measured abuse potential and nonscheduled status should not be framed as a categorical absence of liability.
+830	W03-PS-0547	flagged	Pivotal studies enrolled totally blind patients, but avoid implying the adult non-24-hour indication is restricted to blindness.
+831	W03-PS-0548	flagged	These are chiefly associated roles in experimental models, not wholly exclusive functions.
+832	W03-PS-0929	flagged	Remission separating same-polarity episodes must last at least two months; provide qualifying remission or clear polarity switches for all four episodes.
+833	W03-PS-0930	flagged	Treat documented hypothyroidism and reassess antidepressant contribution, rather than declaring either proven to drive her cycling.
+834	W03-PS-0931	flagged	Demographic and clinical associations vary and do not constitute a uniformly established strongest risk profile.
+835	W03-PS-0932	flagged	Do not imply comparative superiority of all these drugs in rapid cycling; choices vary by current polarity, prior response and risks.
+841	W03-PS-0194	flagged	Provide cohort and follow-up context rather than stating a universal eventual conversion rate.
+842	W03-PS-0195	flagged	A distractor implies SOREMP count alone diagnoses narcolepsy; the clinical criteria and other sleep findings matter.
+845	W03-PS-0394	flagged	Use complete iron studies including transferrin saturation; treatment thresholds depend on clinical setting, including pregnancy.
+847	W03-PS-0396	flagged	Dopamine agonists can relieve RLS initially but cause augmentation with continued use; the ropinirole distractor is too absolute.
+849	W03-PS-0758	flagged	Male MECP2 phenotypes vary; severe neonatal encephalopathy is possible but not a categorical lethal outcome.
+850	W03-PS-0759	key_wrong	Hand-wringing is characteristic but not pathognomonic; the stem should ask for the most characteristic finding.
+853	W03-PS-0526	flagged	Risperidone is pharmacologically active itself; it does not require conversion to become an effective drug.
+854	W03-PS-0527	key_wrong	High D2 occupancy can increase EPS risk, but dose and symptoms do not establish a precise individual occupancy percentage.
+856	W03-PS-0049	flagged	Include the required concurrent mood episode and schizophrenia Criterion A illness; the other stated criteria alone are insufficient.
+859	W03-PS-0052	key_wrong	Distinguish the oral schizoaffective indication from formulation-specific evidence for maintenance relapse prevention with injectable paliperidone.
+860	W03-PS-0285	flagged	Describe general tendencies without asserting that all schizoid patients lack desire or all avoidant patients deeply crave relationships.
+864	W03-PS-0101	flagged	The keyed and distractor explanations omit that successfully treated active-phase symptoms may last less than a month.
+867	W03-PS-0104	flagged	A family history by itself is not a consistently useful standalone prognostic marker.
+873	W03-PS-0259	flagged	Explain that the specifier requires at least two of the four criteria and anchor rapid onset to the first noticeable change.
+888	W03-PS-0442	flagged	Classification as an anxiety disorder is correct, but severe social anxiety is not proven to be the primary cause in every case.
+889	W03-PS-0443	flagged	The disturbance must not be limited to the first school month; the rationale incorrectly excludes that entire month from counting.
+892	W03-PS-0078	flagged	DSM-5-TR describes adult duration as typically six months or more; avoid framing this as an inflexible minimum.
+896	W03-PS-0010	flagged	Inducible clonus needs associated findings in the Hunter criteria, unlike spontaneous clonus; avoid treating them as interchangeable standalone criteria.
+897	W03-PS-0011	flagged	Cyproheptadine may be considered as an adjunct for persistent toxicity; do not imply mandatory use or strong outcome evidence.
+899	W03-PS-0657	flagged	Context-dependent erections suggest a psychogenic component, but preserved morning erections do not prove all vascular and neural pathways are normal.
+902	W03-PS-0660	flagged	SSRIs increase synaptic serotonin; they are not direct 5-HT2C agonists, and the precise mediator of delayed ejaculation is not settled.
+904	W03-PS-0698	flagged	Eyes opening attenuates the posterior alpha rhythm; it does not necessarily transform the rhythm into beta waves.
+908	W03-PS-0234	flagged	Amnesia is typical, not universal; timing, incomplete arousal and poor recall together strengthen the distinction. Poor recall is typical, but complete amnesia for every sleep terror is not required.
+917	W03-PS-0418	flagged	Clarify that buspirone is not a first-line antidepressant monotherapy; it may be used as augmentation in MDD.
+929	W03-PS-0454	flagged	The final distractor says one week when the displayed option is one month.
+930	W03-PS-0455	flagged	Clarify that structured, explicit reading instruction is the intervention; an individualized education plan is its delivery framework.
+932	W03-PS-0017	flagged	The biphasic vasovagal pattern is characteristic, not unique or inevitable; include the blood-pressure component.
+935	W03-PS-0020	flagged	A person with specific phobia can endure the situation with intense fear, so active avoidance is not individually required.
+937	W03-PS-0058	flagged	Describe the small possible increase in risk and individualized decisions; avoid categorical avoidance of continuation in early pregnancy.
+938	W03-PS-0059	flagged	Other SSRI-to-MAOI intervals are drug- and guidance-specific; do not use one rule for all short-acting SSRIs.
+946	W03-PS-0791	flagged	These are broad tendencies, not mutually exclusive patterns.
+947	W03-PS-0792	flagged	State that preventive efficacy is supported chiefly by limited case-based evidence, not proven for either agent.
+948	W03-PS-0549	flagged	A distractor implies a universal weekly clozapine ANC requirement rather than a schedule dependent on treatment stage and guidance.
+951	W03-PS-0552	flagged	Do not equate delayed prodrug activation with absence of abuse liability; it remains a controlled stimulant.
+952	W03-PS-0889	flagged	Relapse and loss of treatment are well-supported risks; avoid overstating direct evidence for fetal demise from withdrawal.
+955	W03-PS-0892	flagged	The recommendation fits this patient, but HIV-related breastfeeding guidance varies by setting, viral suppression and counseling.
+957	W03-PS-0474	flagged	Prior attempt is a major risk marker among the choices, not a universal risk ranking or accurate individual prediction.
+958	W03-PS-0475	flagged	Describe outcomes and evidence separately: recurrent suicidal behavior and death by suicide are not interchangeable endpoints.
+961	W03-PS-0734	flagged	Many compounds are potent CB1 agonists; affinity, efficacy, other ingredients and toxicity vary, and CBD buffering is not assured.
+963	W03-PS-0736	skipped	Hold for safety review of the specific contamination pairing; the clinical finding can be tested without it.
+964	W03-PS-0737	flagged	Say structurally related to cathinone rather than implying necessarily extracted from the plant.
+969	W03-PS-0314	flagged	Frame incompatibility of anxiety and relaxation as Wolpe's theory, not an established absolute physiological rule.
+978	W03-PS-0501	flagged	VMAT2 inhibition reduces dopamine loading into vesicles; it does not deplete the vesicles themselves.
+979	W03-PS-0502	flagged	Describe D2 receptor supersensitivity as a hypothesis, not a proven primary mechanism in every case.
+981	W03-PS-0504	flagged	Clozapine is a reasonable lower-risk choice among these options; avoid a universal lowest-occupancy or reliably improved TD claim.
+986	W03-PS-0793	flagged	TSH is appropriate for this suggestive presentation, not a mandatory screening test for every person with new depression.
+990	W03-PS-0749	flagged	Infection-related inhibition of clozapine metabolism can also contribute; do not attribute all toxicity to smoking cessation alone in this case.
+992	W03-PS-0751	flagged	The direction of exposure change is supported; the magnitude varies, so avoid a single unsourced 30–50% range.
+996	W03-PS-0143	flagged	Habit reversal is a core component of CBIT, not the complete multicomponent protocol.
+999	W03-PS-0509	flagged	Refer to protocol- and device-specific FDA clearance; left high-frequency DLPFC is classic, not a universal 10–20 Hz prescription.
+1000	W03-PS-0510	flagged	Distinguish cochlear implants from other implants whose safety depends on material, device, coil distance, and device-specific labeling.
+1001	W03-PS-0511	flagged	rTMS has fewer memory effects than ECT; saying it causes no memory impairment is too absolute.
+1005	W03-PS-0995	flagged	Effects on plasticity and recovery are presented as uniform, without qualification for the evidence or clinical context.
+1006	W03-PS-0996	skipped	Unclear comparison and evidence hierarchy; offline judgment uncertain.
+1012	W03-PS-0898	flagged	'Never' is too absolute; the rationale should explain why this patient is not a candidate for DBS.
+1014	W03-PS-0900	flagged	The 67% figure is an estimated cumulative remission rate, not the raw observed fraction of all enrolled patients.
+1018	W03-PS-0184	flagged	The trial investigated adult symptom improvement; the proposed nucleus accumbens mechanism is not established clinically.
+1019	W03-PS-0065	flagged	The amiodarone distractor should not generalize a single mechanism to every class III drug.
+1020	W03-PS-0066	flagged	QRS prolongation predicts both, but threshold differs for seizures versus ventricular dysrhythmias.
+1022	W03-PS-0068	flagged	The GABA-A distractor overgeneralizes a proposed overdose mechanism across TCAs.
+1027	W03-PS-0165	flagged	Fluctuating attention is characteristic, but hourly fluctuation alone does not define delirium.
+1030	W03-PS-0168	key_wrong	Risk factor management can reduce further vascular injury, but cannot guarantee halting decline. Risk-factor and secondary stroke management can reduce recurrence, not ensure further cognitive deteri
+1031	W03-PS-0945	flagged	MMA and homocysteine support the diagnosis in context; elevations are not individually specific or independently confirmatory.
+1033	W03-PS-0947	skipped	Exact oxidation-state detail in the rationale needs verification.
+1034	W03-PS-0948	skipped	Precise neurologic B12 loading regimen needs guideline verification.
+1037	W03-PS-0535	flagged	Taking with food is correct; the rationale overstates an established reduction in nausea and diarrhea.
+1039	W03-PS-0053	skipped	The framing suggests delaying urgent glucose; none of the options addresses safe concurrent treatment.
+1044	W03-PS-0830	flagged	Broca aphasia often preserves basic comprehension but can impair understanding of complex syntax.
+1046	W03-PS-0832	flagged	Rapid recovery is not exclusive to TIA; resolution time alone cannot distinguish infarction.
+1047	W03-PS-0773	key_wrong	Stem asks for a confirmatory laboratory triad; the option contains only two supportive laboratory findings. The key gives two laboratory findings, not a triad; these support but do not alone confirm 
+1048	W03-PS-0774	flagged	Caution with dopamine blockade is appropriate, but the claim of sometimes irreversible drug-induced EPS is overbroad.
+1049	W03-PS-0775	key_wrong	Trientine chelates copper; zinc is not a chelator and should not be bundled in the answer. Trientine chelates copper; zinc reduces intestinal copper absorption and should not be combined as another c
+1050	W03-PS-0776	flagged	Specify preservation of the lateral substantia nigra pars reticulata, not the entire substantia nigra.
+1051	W03-PS-0537	key_wrong	Alpha-1 preference is strongest for zolpidem/zaleplon; not all Z-drugs have the same subtype selectivity. Subunit preference varies; eszopiclone is less alpha-1 selective than zolpidem, so the class-
+1055	W03-PS-0529	flagged	Avoid grapefruit, but distinguish that warning from formal contraindications for potent CYP3A4 inhibitors.
+1057	W03-PS-0531	flagged	Lurasidone generally has less weight gain than alternatives; weight neutrality is not guaranteed.
+1058	W03-PS-0532	flagged	High 5-HT7 affinity is correct; the absolute highest-affinity rank across atypicals is unsupported.

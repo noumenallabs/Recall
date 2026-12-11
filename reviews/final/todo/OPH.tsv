@@ -1,0 +1,514 @@
+line	id	why	r1_note
+3	W04-OP-0819	flagged	Transpose direction is correct for this setting, but the rule is not universal across cases.
+17	W04-OP-0001	skipped	Operational organism isolation detail omitted.
+18	W04-OP-0002	skipped	Exact treatment and dose require specialist review.
+23	W04-OP-0478	flagged	The near add should follow measured near alignment response; bifocals are not automatic.
+25	W04-OP-0480	flagged	Overcorrection is a risk, not an inevitable severe postoperative result.
+26	W04-OP-0165	skipped	Acute procedure safety requires specialist review.
+29	W04-OP-0168	flagged	Same-punctum reflux indicates the irrigated canaliculus, not necessarily the common canaliculus.
+31	W04-OP-0278	skipped	Acute antiviral management requires specialist review.
+32	W04-OP-0279	flagged	Retinal detachment is typically rhegmatogenous; a tractional component is not required. A tractional component is not universal.
+33	W04-OP-0280	flagged	Profound visual loss is common but bilateral no-light-perception outcome is not inevitable.
+36	W04-OP-0735	flagged	The unqualified exact five-year survival estimate is unsupported.
+37	W04-OP-0736	skipped	Specialist cancer treatment protocol needs verification.
+38	W04-OP-0129	flagged	Dilute-drug response is supportive rather than independently confirmatory.
+39	W04-OP-0130	flagged	An isolated Edinger–Westphal lesion does not inherently produce ptosis or extraocular weakness.
+41	W04-OP-0132	flagged	Pretectal injury is only a proposed explanation for the comparison pupil finding.
+43	W04-OP-0922	flagged	Characteristic inclusion morphology is not independently confirmatory.
+44	W04-OP-0923	skipped	Current systemic and partner management needs clinical verification.
+47	W04-OP-0726	skipped	Specialist surgical and steroid regimen needs verification.
+60	W04-OP-0830	flagged	Neutral-density response is not a reliable standalone discriminator from organic visual loss.
+61	W04-OP-0831	skipped	Exact pediatric regimen requires specialist verification.
+81	W04-OP-0511	flagged	Protective eyewear alone may be insufficient for the high-impact contact sport described. Keyed rationale omits risk-reduction counseling and distractor overstates a laser effect.
+83	W04-OP-0649	skipped	Urgent pediatric tumor screening needs current specialist verification.
+86	W04-OP-0652	flagged	Foveal hypoplasia is typical, not a universal sole determinant of acuity.
+87	W04-OP-0837	flagged	There is no fixed symptom threshold in percent disparity or diopters.
+90	W04-OP-0840	flagged	Spectacle magnification and tolerance vary; no fixed per-diopter rule or universal 5% ceiling applies.
+136	W04-OP-0843	flagged	Pincushion distortion is due to gaze-dependent magnification, not spherical aberration.
+154	W04-OP-0005	flagged	Pretectal dysfunction is the classical explanation; a specific site is not definitively established.
+155	W04-OP-0006	skipped	Exact systemic workup and regimen need current clinical verification.
+160	W04-OP-0345	skipped	Emergency treatment requires specialist review.
+162	W04-OP-0347	flagged	Use granulomatous arteritis with internal elastic lamina disruption; giant cells may be absent. A longer biopsy reduces sampling error; it does not eliminate false negatives.
+166	W04-OP-0395	flagged	Tear and corneal indices are closer than air and cornea, but are not identical.
+169	W04-OP-0914	flagged	The shield morphology is anterior; associated posterior opacities are a separate pattern.
+171	W04-OP-0916	flagged	Vernal disease can be sight-threatening, not uniformly benign or self-limiting.
+172	W04-OP-0861	flagged	The nasal defect should be described as respecting the horizontal meridian; nasal to that meridian is imprecise.
+177	W04-OP-0774	skipped	Acute post-trauma imaging choice requires specialist review.
+178	W04-OP-0775	flagged	There is no established restorative procedure; biological impossibility is stronger than the evidence.
+179	W04-OP-0776	flagged	The lamina is a collagenous structure; the proposed explanation is oversimplified.
+180	W04-OP-0653	flagged	ICE is usually unilateral; the rationale makes this unnecessarily absolute.
+186	W04-OP-0071	skipped	Sight-threatening disease and drug concentrations require specialist review.
+187	W04-OP-0072	flagged	Hypopyon can occur in sterile or infectious settings.
+189	W04-OP-0210	skipped	Exact procedural concentration requires specialist review.
+195	W04-OP-0708	skipped	Specific antimicrobial management requires specialist review.
+196	W04-OP-0585	flagged	The proportion of eyelid cancers that are BCC is population-dependent.
+197	W04-OP-0586	flagged	Margin control explains the choice; a fixed cure rate is not assured in high-risk cases.
+203	W04-OP-0088	flagged	TEN detachment reflects keratinocyte necrosis, not pemphigus-type acantholysis.
+206	W04-OP-0311	flagged	Macular hemorrhage raises suspicion but alone is not proof of neovascularization.
+219	W04-OP-0534	flagged	B-wave reduction does not necessarily make an ERG electronegative.
+221	W04-OP-0536	flagged	ICGA spots support occult choroidal involvement; their precise histology is not established by imaging alone.
+222	W04-OP-0177	flagged	Distinguish hard adherent staphylococcal crusts from cylindrical lash-base collarettes of Demodex.
+223	W04-OP-0178	flagged	Lid hygiene and warm compresses are foundational; oral antibiotics are selective adjuncts.
+224	W04-OP-0179	flagged	Diagnosis is supported; unnecessary treatment claim overstates evidence for tea-tree wipes.
+225	W04-OP-0180	flagged	Sterile hypersensitivity to staphylococcal antigens is the supported mechanism; exotoxin specificity is not established.
+226	W04-OP-0985	key_wrong	No full tetrad offered; answer omits telecanthus and does not specify epicanthus inversus.
+230	W04-OP-0173	flagged	Frontalis suspension fits; saying every levator resection is ineffective with poor function is too strong.
+236	W04-OP-0050	skipped	Exact emergency surgical timing requires specialist review.
+237	W04-OP-0051	flagged	Forced duction demonstrates mechanical restriction, not its exact cause, and is inappropriate when globe rupture is suspected.
+242	W04-OP-0386	skipped	Acute safety and drug selection require specialist review.
+244	W04-OP-0388	flagged	Corneal blood staining can clear over time; the stem should not present it as intrinsically irreversible.
+248	W04-OP-0328	flagged	Visual acuity outcome estimates are cohort-dependent and should not be presented as universal.
+251	W04-OP-0099	flagged	Anticipated first-line answer is anti-VEGF; steroid is an alternative in selected cases, not a coequal default.
+255	W04-OP-0475	skipped	Specific acquired inflammatory treatment needs specialist review.
+256	W04-OP-0476	flagged	The V pattern is recognized; describing the restrictive tendon as actively pulling the globe laterally misstates the mechanism.
+260	W04-OP-0968	flagged	GLUT1 is a useful discriminator here, not universally unique across all vascular tumors.
+261	W04-OP-0373	flagged	The correct option omits the requested explicit Barrow type A.
+262	W04-OP-0374	skipped	Specific invasive treatment requires specialist verification.
+264	W04-OP-0376	flagged	Two distractors are incomplete phrases. Intraocular calcification has a differential; it is not universally pathognomonic.
+307	W5J274	flagged	Marfan ectopia reflects abnormal zonular support; saying the zonules are intact is misleading.
+320	W04-OP-0740	flagged	Internal reflectivity can support the diagnosis but does not establish it by itself.
+322	W04-OP-0574	flagged	CN VI's location is correct; involvement is not invariably earliest for every cavernous sinus condition.
+324	W04-OP-0576	skipped	Emergency imaging choice needs specialist verification.
+327	W04-OP-0095	flagged	Do not present historic retinal-artery-occlusion maneuvers as recommended acute care.
+328	W04-OP-0096	flagged	Lamina cribrosa location and risk factor fit; arterial compression is proposed, not universal.
+335	W04-OP-0017	skipped	Acute injury management requires specialist review.
+337	W04-OP-0019	skipped	Acute medication management and injury grade need specialist verification.
+343	W04-OP-0568	skipped	Revealed text adds emergency treatment requiring specialist review.
+344	W04-OP-0301	flagged	Bull's-eye is the pattern; the stated pigment-binding mechanism is an oversimplification.
+345	W04-OP-0302	skipped	Current dose and screening guidelines need specialist verification.
+347	W04-OP-0304	flagged	Pericentral involvement explains broader testing; current guideline details need separate verification.
+351	W04-OP-0756	skipped	Specific oncology treatment planning requires specialist review.
+353	W04-OP-0770	flagged	Nonpenetrating trauma is not an absolute exclusion for sympathetic ophthalmia.
+358	W04-OP-0695	flagged	Carrier mottling is characteristic in context, not independently genotype-diagnostic.
+414	W04-OP-0101	flagged	Absence of calcification alone cannot exclude retinoblastoma; the question should not imply CT is the preferred test.
+420	W04-OP-0423	skipped	Exact topical prevention regimen requires specialist verification.
+424	W04-OP-0767	flagged	Peripheral examination checks for associated tears; it cannot guarantee exclusion in every case.
+426	W04-OP-0297	skipped	Exact neonatal surgery timing requires specialist review.
+428	W04-OP-0299	flagged	Visual-axis opacification risk is high but varies, and postoperative patching is not mandatory in every case.
+430	W04-OP-0793	flagged	Quoted prevalence varies by ancestry and population; the inheritance and subtype are correct.
+437	W04-OP-0023	flagged	Do not describe pressure-lowering drugs as categorically safe for infants.
+438	W04-OP-0024	flagged	Trabeculotomy fits poor visualization, but the addition of trabeculectomy is not invariably required.
+440	W04-OP-0757	skipped	Hereditary cancer screening urgency requires specialist verification.
+441	W04-OP-0758	flagged	A solitary typical lesion is not an FAP marker; it cannot establish that the patient has no FAP risk.
+443	W04-OP-0760	flagged	Scotoma depth varies with lesion characteristics; complete sensitivity loss is not universal.
+446	W04-OP-0483	skipped	Revealed text adds neonatal emergency procedure guidance requiring specialist review.
+448	W04-OP-0973	flagged	Malignant transformation risk depends on the histologic grade and cohort; avoid a blanket estimate.
+449	W04-OP-0974	skipped	Exact conjunctival oncology procedure requires specialist verification.
+454	W04-OP-0847	key_wrong	Intact epithelium favours a sterile peripheral infiltrate, not necessarily an ulcer; findings alone do not exclude infection.
+455	W04-OP-0848	flagged	The interval varies; stable serial corneal measurements are more informative than a fixed washout.
+468	W04-OP-0629	flagged	Isolated asymptomatic deposits do not require withdrawal, but vision alone is not the sole basis for continuing treatment. Other ocular or systemic reasons may also warrant changing the drug.
+471	W04-OP-0632	flagged	Krukenberg spindle pigment distribution is linked to aqueous convection, not simple gravitational settling.
+519	W04-OP-0930	flagged	Lipid assessment is supported; the stem overstates that fasting and urgent testing are required. Do not imply a separate universal coronary screening requirement.
+522	W04-OP-0937	skipped	Exact procedure parameters require specialist verification.
+523	W04-OP-0938	skipped	A procedural modification and safety threshold require specialist verification.
+524	W04-OP-0939	flagged	The numerical flattening in the distractor rationale is not universal.
+571	W04-OP-0427	skipped	Acute treatment and exact dosing require specialist verification.
+573	W04-OP-0025	skipped	Exact preservation parameters require specialist verification.
+574	W04-OP-0026	skipped	Exact preservation parameters require specialist verification.
+575	W04-OP-0027	skipped	Current donor eligibility criteria require specialist verification.
+598	W04-OP-0823	flagged	The endpoint is symmetric reflex position relative to the fellow eye, not necessarily absolute centration.
+610	W04-OP-0009	flagged	The plume is observed; convection is a proposed mechanism, not established by this angiogram.
+611	W04-OP-0010	skipped	Current management and medication changes require specialist verification.
+612	W04-OP-0011	skipped	Current treatment selection and dosing require specialist verification.
+613	W04-OP-0012	flagged	The distractor anatomy does not establish exact macular-hole stage.
+617	W04-OP-0339	skipped	Current treatment guidance requires specialist verification.
+618	W04-OP-0340	flagged	The singular stem should request two representative exposures; absence of fluorescein leakage should not be universalized. The added exposure threshold and guaranteed reversibility are not supported.
+620	W04-OP-0274	skipped	Sight-threatening treatment and dosing require specialist verification.
+622	W04-OP-0276	skipped	Current screening thresholds and stopping rules require specialist verification.
+638	W04-OP-0442	flagged	The reading symptom can imply a myopic shift, and no measured refraction is given; symptoms should match the intended hyperopic shift. The mechanism and recovery interval are overgeneralized.
+639	W04-OP-0443	flagged	Early dietary treatment may reverse the opacity; reversibility is not guaranteed.
+640	W04-OP-0444	skipped	Perioperative management requires specialist verification.
+648	W04-OP-0816	skipped	Current surgical selection requires specialist verification.
+650	W04-OP-0186	skipped	Exact diagnostic threshold and confirmation wording require specialist verification.
+651	W04-OP-0187	flagged	Preservative toxicity is cumulative and context dependent, not a universal cutoff.
+652	W04-OP-0188	flagged	Lissamine green is the intended dye, but staining is not strictly selective for devitalized or mucin-deprived cells.
+655	W04-OP-0471	skipped	Current surgical contraindications require specialist verification.
+658	W04-OP-0106	skipped	An added diagnostic workup requirement needs specialist verification.
+659	W04-OP-0107	skipped	Current stage-specific therapy requires specialist verification.
+660	W04-OP-0108	skipped	Surgical timing and intervention require specialist verification.
+661	W04-OP-0293	flagged	The distractor incorrectly attributes zonular disulfide bonds to the metabolic enzyme itself.
+663	W04-OP-0295	skipped	Added perioperative prophylaxis instructions require specialist verification.
+665	W04-OP-0873	flagged	The full-field photopic negative response can reflect ganglion-cell activity.
+667	W04-OP-0875	skipped	The exact laboratory threshold and diagnostic claim require specialist verification.
+669	W04-OP-0197	flagged	The fixed share of cases depends on study population and time period.
+670	W04-OP-0198	skipped	Emergency intervention and antibiotic selection require specialist verification.
+671	W04-OP-0199	skipped	Exact perioperative antisepsis guidance and evidence ranking require specialist verification.
+672	W04-OP-0200	flagged	Early onset and predominantly anterior inflammation are characteristic, but a strict 24-hour cutoff is not reliable. Infectious cases can present outside the narrow distractor interval.
+673	W04-OP-0169	flagged	Do not generalize the upper-lid distribution of trachoma to all cited cicatricial causes.
+675	W04-OP-0171	flagged	The exact threshold is technique-dependent; snap-back assesses a related but distinct feature.
+676	W04-OP-0172	flagged	Scar release and anterior lamellar lengthening are the principle; a full-thickness graft is an option, not essential in every case.
+679	W04-OP-0951	skipped	Current surgical selection requires specialist verification.
+680	W04-OP-0952	flagged	True congenital entropion is less likely to resolve, but the need and timing of surgery are case-specific. Corneal injury risk is real but not inevitable or uniformly rapid.
+681	W04-OP-0225	flagged	Classic association fits, but clarify historical type 19 nomenclature and avoid implying a fixed current frequency ranking.
+684	W04-OP-0228	skipped	Current procedural management and steroid use require specialist verification.
+685	W04-OP-0977	flagged	A negative Jones I result suggests impaired drainage but can be false-negative and does not establish a blockage alone.
+686	W04-OP-0978	flagged	Dye transit shows entry into the sac, not normal drainage dynamics or absence of partial proximal narrowing.
+688	W04-OP-0980	skipped	The exact surgical threshold and bypass selection require specialist verification.
+693	W04-OP-0077	flagged	Blanching supports a superficial process; it is not diagnostic in isolation.
+695	W04-OP-0079	flagged	Mobility and blanching support a superficial lesion but do not independently confirm it.
+720	W04-OP-0962	flagged	Neurovascular compression is typical; mandatory imaging wording needs clinical context. A tumor is a less common secondary cause, and an added universal angiography requirement is unsupported.
+723	W04-OP-0125	flagged	Ethambutol is the culprit; metal chelation and mitochondrial dysfunction are proposed mechanisms rather than established sole causation.
+725	W04-OP-0127	skipped	An urgent medication change requires specialist verification.
+726	W04-OP-0128	skipped	Current monitoring recommendations require specialist verification.
+727	W04-OP-0637	flagged	Inferior exposure is due to incomplete closure; the stem does not establish Bell rotation during sleep.
+728	W04-OP-0638	skipped	Immediate care for significant exposure requires specialist verification.
+729	W04-OP-0639	flagged	An eyelid weight aids passive closure but does not guarantee a full physiologic blink.
+730	W04-OP-0640	flagged	Combined exposure and denervation increase perforation risk; rapid perforation is not inevitable.
+732	W04-OP-0682	skipped	Retinal surgery selection and timing require specialist verification.
+733	W04-OP-0683	flagged	An underlying mass warrants consideration; imaging choices and urgency cannot be reduced to a single universal rule.
+734	W04-OP-0684	flagged	Predictive value varies by setting and prevalence; a fixed figure should not be presented as universal.
+766	W04-OP-0685	flagged	The distractor presents restrictive gestational-age and weight cutoffs as universal.
+767	W04-OP-0686	flagged	TSPAN12 is a pathway modulator, not itself a signaling ligand or receptor.
+768	W04-OP-0687	flagged	Wide-field angiography can reveal subtle changes; the absolute claim that only this method detects them is unsupported.
+769	W04-OP-0688	skipped	Pediatric retinal procedure selection requires specialist verification.
+770	W04-OP-0645	flagged	The tissue components fit, but the stated core-and-coating arrangement should not be generalized.
+771	W04-OP-0646	skipped	Exact topical drug concentration requires specialist verification.
+772	W04-OP-0647	flagged	The correct cluster contains associated disorders and patching, an exposure rather than a disorder; frequency ranking is not established here.
+773	W04-OP-0648	flagged	Addressing the underlying surface disease can reduce recurrence; aggressive immediate management is not justified universally. Relief and recurrence are not guaranteed.
+775	W04-OP-0958	flagged	Elastin loss is documented; a specific causal chain from mechanical traction to particular enzymes is not established here.
+776	W04-OP-0959	flagged	Consider obstructive sleep apnea evaluation; universal mandatory polysomnography should be replaced by context-dependent referral. The mortality benefit is not established here.
+777	W04-OP-0960	skipped	Current surgical selection requires specialist verification.
+780	W04-OP-0363	flagged	The distractor asserts obliteration of the nerve sheath space without supporting evidence.
+781	W04-OP-0364	skipped	Urgent neuro-ophthalmic diagnostic workup requires specialist verification.
+783	W04-OP-0202	skipped	Current treatment and exact concentration require specialist verification.
+785	W04-OP-0204	flagged	Lower density and polymegathism suggest risk, but the numerical cutoff is not universal and does not determine prognosis alone.
+786	W04-OP-0265	flagged	Pain, fibrin, hypopyon and dense synechiae are possible in the alternative diagnosis, not uniformly present.
+788	W04-OP-0267	skipped	Current treatment selection requires specialist verification.
+789	W04-OP-0268	flagged	Rubella is the major classic association; CMV should be distinguished as a cause of a Fuchs-like anterior uveitis phenotype.
+799	W04-OP-0485	flagged	Mechanical irritation and immune responses contribute; a fixed dual hypersensitivity mechanism is not established in every case.
+801	W04-OP-0487	skipped	Current medication and contact-lens resumption guidance require specialist verification.
+807	W04-OP-0945	flagged	Valving reduces but does not eliminate early hypotony, and non-valved flow restriction need not use a ligature.
+809	W04-OP-0947	skipped	An added postoperative drug recommendation requires specialist verification.
+810	W04-OP-0948	skipped	Surgical placement and anatomy-specific risks require specialist verification.
+814	W04-OP-0856	flagged	A wide angle makes closure unlikely in the observed setting; permanent impossibility is overclaimed.
+817	W04-OP-0411	flagged	The procedure can accelerate deposit accumulation and interface haze; avoid implying an invariant severe outcome.
+820	W04-OP-0698	skipped	Dietary and vitamin treatment selection require specialist verification.
+822	W04-OP-0700	skipped	Current treatment for this retinal complication requires specialist verification.
+824	W04-OP-0030	skipped	Exact antiviral regimen for a high-risk condition requires specialist verification.
+825	W04-OP-0031	flagged	Morphology favors the distinction but is not independently definitive in every case. The alternative dendrite is epithelial; deeply ulcerated can misleadingly imply stromal involvement.
+831	W04-OP-0572	flagged	The asymmetry is a classical clue; symmetric responses do not reliably prove occipital localization.
+834	W04-OP-0183	flagged	The distractor's claim that intravenous antibiotics are reserved solely for orbital involvement is too narrow.
+839	W04-OP-0034	skipped	Pediatric diagnostic medication safety requires specialist verification.
+840	W04-OP-0035	flagged	Preserved dilation suggests rather than proves proximal localization, especially if tested before transmitter stores are depleted.
+841	W04-OP-0036	skipped	Emergency diagnostic workup and modality selection require specialist verification.
+854	W04-OP-0349	skipped	Current pharmacologic treatment requires specialist verification.
+857	W04-OP-0352	skipped	Urgent surgical selection requires specialist verification.
+858	W04-OP-0381	flagged	Tendon involvement favors orbital myositis, but it is not an absolute discriminator.
+861	W04-OP-0384	skipped	Biopsy indications, timing, and workup require specialist verification.
+862	W04-OP-0805	flagged	The cited angle is a typical presentation, not an absolute diagnostic threshold.
+865	W04-OP-0808	skipped	Pediatric surgery selection and timing require specialist verification.
+869	W04-OP-0920	skipped	Emergency antibiotic selection requires specialist verification.
+905	W04-OP-0809	flagged	Bright-light closure is characteristic, not pathognomonic; the proposed mechanism is not established.
+907	W04-OP-0811	flagged	Bright-light monocular closure is characteristic, but disruption of fusion with diplopia is not established as a universal mechanism.
+908	W04-OP-0812	skipped	Current pediatric surgical selection requires specialist verification.
+910	W04-OP-0354	flagged	The age and laterality associations are classic patterns, not pathognomonic.
+912	W04-OP-0356	flagged	Ocular disease can be antibody-negative; a positive assay should not be implied as a defining requirement.
+914	W04-OP-0214	flagged	Ghost vessels support prior corneal vascularization and are not unique to this antecedent.
+915	W04-OP-0215	skipped	Urgent treatment requires specialist verification.
+916	W04-OP-0216	skipped	Current geographic frequency ranking requires verification.
+917	W04-OP-0389	flagged	Use ring-like peripheral copper deposition here rather than assuming a true systemic Wilson-disease ring.
+918	W04-OP-0390	skipped	Emergency imaging selection and contraindications require specialist verification.
+919	W04-OP-0391	skipped	An added urgent surgical instruction and numeric threshold require specialist verification.
+920	W04-OP-0392	flagged	ERG is sensitive; the order and direction of individual wave abnormalities are not invariant.
+921	W04-OP-0445	flagged	The supplied equation gives a change in calculated implant power, not directly the postoperative spectacle-plane refractive error.
+922	W04-OP-0446	flagged	Hoffer Q is the traditional comparator; clarify that modern formula performance varies rather than treating the two formulas as historically equivalent.
+923	W04-OP-0447	flagged	An unintended hyperopic result is a recognized risk, not a guaranteed individual outcome.
+924	W04-OP-0448	flagged	Optical measurement avoids contact compression, but errors remain possible with poor fixation or staphyloma.
+926	W04-OP-0890	skipped	Exact injection-site measurements require specialist verification.
+927	W04-OP-0891	skipped	Exact procedural antisepsis guidance requires specialist verification.
+928	W04-OP-0892	skipped	The added fixed injection-interval guidance requires specialist verification.
+929	W04-OP-0657	flagged	The alternative corneal dystrophy is often bilateral but can have asymmetric or unilateral expression.
+930	W04-OP-0658	flagged	The precise distribution of variants varies across case series.
+933	W04-OP-0997	flagged	Asymptomatic disease is the rationale; the fixed interval should be tied to risk category and a cited guideline. Vision loss is a risk, not an inevitable result of asymptomatic inflammation.
+934	W04-OP-0998	flagged	Young onset, ANA positivity and subtype support higher risk; requiring female sex is misleading. The exact risk estimate is cohort-dependent.
+936	W04-OP-1000	skipped	Pediatric immunomodulatory escalation and dosing thresholds require specialist verification.
+939	W04-OP-0195	flagged	The rings occur more often with neurologic presentation and can fade; exact percentages vary by case mix and detection method. Time to fading is not fixed.
+946	W04-OP-0601	flagged	Corneal diameter thresholds for enlargement must be interpreted by age.
+947	W04-OP-0602	flagged	Protective eyewear reduces injury risk but does not guarantee prevention or establish that contact sports are safe. The thickness figure is not universal, and traumatic rupture is not spontaneous.
+951	W04-OP-0882	flagged	Tomography measures posterior elevation and thickness distribution; no single metric is invariably the earliest sign.
+955	W04-OP-0934	flagged	Speed of recovery and lower rejection risk are the intended comparison; a fixed rate depends on the study and follow-up. Recovery to a specific visual acuity is not guaranteed.
+956	W04-OP-0935	skipped	Postoperative graft management requires specialist verification.
+957	W04-OP-0936	flagged	Big-bubble dissection may separate different posterior planes; the combined option is not one exact anatomical plane. The explanation also collapses the different planes.
+958	W04-OP-0729	flagged	The symptom-duration and bone-change distinction is typical, not a cutoff that excludes carcinoma.
+959	W04-OP-0730	skipped	Added surgical and quantified risk claims require specialist verification.
+960	W04-OP-0731	skipped	Current orbital surgical approach requires specialist verification.
+963	W04-OP-0886	flagged	Peripheral photocoagulation reduces oxygen demand and proangiogenic drive; the treated outer retina is not necessarily itself ischemic.
+966	W04-OP-0153	flagged	Direct photochemical ablation breaks molecular bonds; the stated intermolecular carbon-bond description is inaccurate.
+968	W04-OP-0155	skipped	Acute postoperative diagnosis and treatment pairing requires specialist verification.
+969	W04-OP-0156	skipped	Added refractive-surgery selection thresholds require specialist verification.
+970	W04-OP-0413	flagged	Von Kossa highlights mineral-associated anions indirectly; it is not a calcium-specific reaction.
+974	W04-OP-0333	flagged	Typically benign paving-stone changes should not be described with a guaranteed zero-risk claim.
+975	W04-OP-0334	skipped	Current management and follow-up criteria require specialist verification.
+976	W04-OP-0335	skipped	Urgent retinal tear treatment requires specialist verification.
+977	W04-OP-0336	flagged	The syndrome fits; distinguish overall retinal detachment risk from the stated risk of a giant-tear detachment and specify the population.
+979	W04-OP-0342	flagged	Frequency and visual recovery estimates depend on the population; avoid a universal ranking without qualification.
+980	W04-OP-0343	skipped	Treatment approval and current counseling require specialist verification.
+981	W04-OP-0344	flagged	Light responses are relatively preserved, not necessarily intact; asymmetric involvement can produce a relative afferent defect.
+983	W04-OP-0926	flagged	Descemet membrane lies anterior to the endothelial monolayer; the distractor reverses the anatomical relation.
+984	W04-OP-0927	skipped	Added exact surgical technique details require specialist verification.
+986	W04-OP-0717	skipped	Immediate ocular procedure selection requires specialist verification.
+987	W04-OP-0718	skipped	Added drug selection and exact safety thresholds require specialist verification.
+988	W04-OP-0719	skipped	Exact diagnostic collection guidance requires specialist verification.
+989	W04-OP-0720	flagged	Ocular loiasis is less commonly blinding, but calling the infection benign overstates its safety.
+990	W04-OP-0797	flagged	The heuristic provides a starting trial power; it does not determine every patient's reading performance.
+991	W04-OP-0798	flagged	The uncorrected Keplerian view is inverted; an erecting prism is one solution, not required for all designs.
+993	W04-OP-0800	flagged	Focal length shortens, but the field depends on lens dimensions and viewing geometry as well as power.
+1000	W04-OP-0417	flagged	Disease frequency and severity rankings vary by population; the inheritance and deposit characterization fit.
+1002	W04-OP-0419	flagged	Deep deposits favor full graft in selected cases; DALK does not necessarily fail.
+1003	W04-OP-0420	flagged	Comparative prognosis and recurrence statements are overly absolute.
+1008	W04-OP-0257	flagged	A normal B-scan cannot establish literal exclusion of every posterior cause.
+1009	W04-OP-0258	skipped	Acute ophthalmic treatment requires specialist verification.
+1010	W04-OP-0259	flagged	Correct option truncates the procedure name.
+1011	W04-OP-0260	flagged	Prior vitrectomy does not absolutely prevent recurrence or aqueous misdirection.
+1015	W04-OP-0984	flagged	The requirement to screen at every visit is unsupported as phrased.
+1016	W04-OP-0605	flagged	Simple megalocornea is not defined by unusually thick corneas.
+1020	W04-OP-0789	flagged	Alcohol dehydrogenase catalyzes the first step, not the conversion of formaldehyde to formate.
+1021	W04-OP-0790	skipped	Emergency toxicology management requires specialist verification.
+1022	W04-OP-0791	flagged	Folinic acid supports the folate-dependent pathway; the precise cofactor assignment is misleading.
+1026	W04-OP-0219	skipped	Preferred infectious keratitis management requires specialist verification.
+1031	W04-OP-0208	flagged	Reported associations do not by themselves establish universal screening. The distractor promotes a fixed expanded workup without qualifying when it is appropriate.
+1033	W04-OP-0550	flagged	Mandatory urgency is overstated outside a defined clinical protocol.
+1034	W04-OP-0551	flagged	Detachments can have more than one mechanism. The rate covers retinal detachment overall, not exclusively this mechanism.
+1036	W04-OP-0537	flagged	Foveal granularity is characteristic but not independently pathognomonic.
+1037	W04-OP-0538	flagged	Wreath-like hyperfluorescence is characteristic, not necessarily pathognomonic.
+1041	W04-OP-0038	skipped	Pediatric emergency antidote selection requires specialist verification.
+1045	W04-OP-0993	flagged	The constellation strongly suggests DM1 but is not sufficient to define it.
+1048	W04-OP-0996	flagged	Wording of the retinal finding is incomplete.
+1052	W04-OP-0043	skipped	Acute glaucoma intervention requires specialist verification.
+1053	W04-OP-0044	skipped	Urgent glaucoma surgery selection requires specialist verification.
+1056	W04-OP-0634	flagged	The stem asks for a single condition but the option combines two.
+1057	W04-OP-0635	flagged	The NSAID rationale overstates inevitable toxicity and sensory effects.
+1058	W04-OP-0636	skipped	Impending corneal perforation management requires specialist verification.
+1059	W04-OP-0121	flagged	Features support NAION rather than establishing it without exclusion of mimics.
+1061	W04-OP-0123	flagged	The study evaluated decompression, not the steroids also raised in the stem.
+1064	W04-OP-0242	flagged	The trial targeted a 30 percent reduction, not an established universal threshold. CNTGS used a 30 percent target; it did not establish an at-least-30 threshold.
+1066	W04-OP-0244	flagged	Nocturnal hypotension is a concern, but the rationale presents causation as established.
+1067	W04-OP-0785	flagged	Repletion can help, but reversibility is not assured.
+1069	W04-OP-0787	flagged	Bilaterally sluggish pupils are not necessary to explain the absent RAPD.
+1070	W04-OP-0788	flagged	Amiodarone-associated optic neuropathy is not established as the same mechanism as the other listed drugs. The rationale groups distinct toxic and suspected mechanisms together.
+1116	W04-OP-0661	flagged	Excess chiasmal crossing is not unique to albinism.
+1118	W04-OP-0663	flagged	Carrier mosaicism is characteristic but not invariably visible.
+1122	W04-OP-0231	flagged	Postoperative fibrosis is a risk, not inevitable rapid blindness.
+1124	W04-OP-0709	skipped	Procedure selection requires specialist verification.
+1125	W04-OP-0710	skipped	Acute orbital infection treatment requires specialist verification.
+1126	W04-OP-0711	skipped	Universal pre-treatment imaging requirement needs specialist verification.
+1128	W04-OP-0321	flagged	Exact stenosis percentage cannot be deduced from the clinical description. Severe disease can occur below the quoted stenosis threshold.
+1129	W04-OP-0322	skipped	No complete correct option: the plausible mechanism is paired with a misleading postoperative IOP direction.
+1130	W04-OP-0323	flagged	Correct option is truncated before naming delayed filling. Angiographic timing depends on the specific marker and protocol.
+1134	W04-OP-0899	flagged	Retinopathy can signal active systemic disease but does not establish active CNS lupus. The distractor asserts automatic treatment escalation without clinical qualification.
+1135	W04-OP-0900	flagged	Typical solitary CHRPE should not be conflated with FAP-associated lesions.
+1186	W04-OP-0139	flagged	Thymic imaging is indicated; an exclusive requirement for contrast CT is overstated. The rationale treats chest CT as uniquely mandatory when other thymic imaging may be appropriate.
+1190	W04-OP-0715	skipped	Exact anti-infective treatment course introduced in rationale requires specialist verification.
+1194	W04-OP-0287	flagged	Noncaseating granulomas support the diagnosis but are not entirely specific. The histologic pattern supports sarcoidosis but is not specific or sufficient in isolation.
+1197	W04-OP-0494	flagged	HPV association varies and the strongest ranking is underspecified.
+1198	W04-OP-0495	skipped	Exact operative parameters introduced in rationale require specialist verification.
+1199	W04-OP-0496	skipped	Exact medication concentrations introduced in rationale require specialist verification.
+1200	W04-OP-0701	skipped	Exact treatment course for acute ocular infection requires specialist verification.
+1201	W04-OP-0702	flagged	A negative ERG with schisis is characteristic but not necessarily uniquely diagnostic.
+1202	W04-OP-0703	flagged	Treponemal assays often remain reactive, but lifelong positivity is not universal.
+1203	W04-OP-0704	skipped	Acute post-infusion reaction management requires specialist verification.
+1205	W04-OP-0270	skipped	Sight-threatening infection management requires specialist verification.
+1206	W04-OP-0271	skipped	Sight-threatening infection management in pregnancy requires specialist verification.
+1218	W04-OP-0284	flagged	A positive sensitization test alone does not establish active ocular tuberculosis. The rationale treats dissemination as inevitable and assumes active TB is already established.
+1249	W04-OP-0141	flagged	Correct option ends mid-phrase.
+1250	W04-OP-0142	flagged	Correct option is truncated; pupil sparing is not absolute.
+1254	W04-OP-0045	skipped	Neonatal emergency treatment requires specialist verification.
+1257	W04-OP-0048	skipped	Neonatal emergency treatment requires specialist verification.
+1261	W04-OP-0118	flagged	Correct option is truncated.
+1262	W04-OP-0119	flagged	Marginal vessel obscuration supports edema but need not be present in early papilledema.
+1266	W04-OP-0555	flagged	Surgical fluid resolution is not guaranteed, and adjunctive procedures vary.
+1268	W04-OP-0557	flagged	Optic pathway gliomas are not invariably pilocytic, although that is the typical case here.
+1269	W04-OP-0558	flagged	Characteristic pilocytic morphology is not individually definitive.
+1271	W04-OP-0560	skipped	Current pediatric oncology first-line treatment requires specialist verification.
+1273	W04-OP-0782	flagged	Correct option is telegraphic and should specify midline malformations and pituitary dysfunction. The WAGR acronym also includes developmental or intellectual impairment.
+1274	W04-OP-0783	flagged	The clearer descriptor is the approximate normal disc margin at the scleral canal.
+1275	W04-OP-0784	flagged	Relative strength of the listed associations is not established in the stem. The rationale overstates specificity of maternal age and combines associations of varying strength.
+1276	W04-OP-0561	flagged	IIH may cause optic nerve sheath distension; normal sheaths are not characteristic.
+1278	W04-OP-0563	flagged	Surgical risk of optic nerve ischemia is high, but total blindness is not inevitable. Radiotherapy can preserve vision; the comparison overstates inevitable surgical blindness.
+1279	W04-OP-0564	flagged	FAP-associated retinal pigment lesions should not be equated with typical solitary CHRPE.
+1306	W04-OP-0869	flagged	Spectral-domain OCT reconstructs depth from spectral interference rather than directly timing optical echoes.
+1334	W01-OP-915	flagged	Preganglionic fibers synapse in the ganglion; the described outgoing fibers are postganglionic.
+1341	W04-OP-0053	flagged	These findings strongly support orbital involvement but are not individually definitive.
+1343	W04-OP-0055	skipped	Life-threatening infection treatment requires specialist verification.
+1344	W04-OP-0056	flagged	The venous route is correct, but describing ophthalmic veins as uniformly valveless is inaccurate.
+1347	W04-OP-0582	flagged	Untreated residual cyst lining, rather than spillage itself, drives recurrence.
+1351	W04-OP-0742	flagged	Severe surgical complications are risks, not inevitable outcomes.
+1353	W04-OP-0744	flagged	The flare can also involve intralesional hemorrhage and is not mechanistically unique. Infection-related lymphoid swelling and hemorrhage are possible, not a proven unique pathway.
+1354	W04-OP-0721	skipped	Life-threatening infection treatment requires specialist verification.
+1355	W04-OP-0722	flagged	The answer names agents from two different drug classes, although the stem asks for one class. Isavuconazole approval is not restricted to salvage or step-down treatment.
+1356	W04-OP-0723	skipped	Sensitive biological mechanism omitted.
+1357	W04-OP-0724	flagged	Absent enhancement is a supportive sign rather than proof of necrosis or an independent surgical indication.
+1359	W04-OP-0746	skipped	Additional provocative testing guidance requires specialist verification.
+1360	W04-OP-0747	flagged	Horner syndrome causes ptosis and apparent enophthalmos, not pseudoptosis.
+1370	W04-OP-0358	flagged	The finding is characteristic but not exclusive to one cause. Downbeat nystagmus has causes beyond cervicomedullary lesions.
+1376	W04-OP-0292	skipped	Current first-line intervention requires specialist verification; options are incomplete.
+1378	W04-OP-0506	skipped	Acute vision-threatening retinal treatment requires specialist verification.
+1383	W04-OP-0403	skipped	Acute corneal intervention requires specialist verification.
+1385	W04-OP-0521	flagged	Supplemental oxygen is not a necessary condition for ROP.
+1388	W04-OP-0524	skipped	Infant glaucoma surgery selection requires specialist verification.
+1390	W04-OP-0366	flagged	The option gives anatomy but omits the requested prognosis.
+1391	W04-OP-0367	flagged	Correct option is too abbreviated to specify short stature, cleft lip or palate, and developmental delay.
+1394	W04-OP-0158	flagged	The option ends before specifying alpha-1A receptor blockade. Alpha-1A antagonism is associated with IFIS; fixed iris dilator atrophy is not established in every case.
+1396	W04-OP-0160	skipped	Immediate intraoperative intervention requires specialist verification.
+1397	W04-OP-0249	flagged	Phacoantigenic inflammation and mechanical lens-particle glaucoma are distinct.
+1399	W04-OP-0251	skipped	Definitive intervention after an acute glaucoma attack requires specialist verification.
+1402	W04-OP-0246	skipped	Acute glaucoma surgical timing and treatment require specialist verification.
+1404	W04-OP-0248	flagged	Staining mainly improves visibility; capsule pressurization management reduces tear risk.
+1406	W04-OP-0222	flagged	The dendritic appearance is characteristic, not independently pathognomonic in every setting.
+1407	W04-OP-0223	skipped	Specific pediatric ocular and systemic treatment requires specialist verification.
+1411	W04-OP-0239	flagged	The named patterns should not be treated as exact synonyms without specifying location. The explanation conflates zonular insertion with the separate hyaloideocapsular ligament.
+1413	W04-OP-0065	flagged	OSSN includes noninvasive dysplasia and invasive carcinoma; invasion is not required.
+1414	W04-OP-0066	flagged	Topical steroid use is conditional rather than necessary in every mild case. The rationale presents adjunct steroid or NSAID therapy as routine.
+1417	W04-OP-0593	flagged	The option gives the optical mechanism but not the requested implication of refractive blur. Improvement supports refractive blur; it does not conclusively establish the cause.
+1418	W04-OP-0594	flagged	Worsening with pinhole is nonspecific and does not single out one pathology. Reduced retinal illumination can worsen performance but is not a consistent finding across these conditions.
+1423	W04-OP-0463	flagged	Iridoplasty is an option but is not necessarily definitive for every patient.
+1424	W04-OP-0464	skipped	Blind selection entry error; fresh independent review required.
+1448	W04-OP-0503	flagged	EVEREST II studied ranibizumab specifically, not arbitrary anti-VEGF rescue for treatment-resistant eyes. The trial comparison is overstated beyond the specific regimen and population.
+1449	W04-OP-0504	flagged	Thick choroid and fewer drusen are trends, not diagnostic distinctions across all patients. The rationale treats overlapping choroidal and demographic patterns too categorically.
+1452	W04-OP-0263	skipped	Acute glaucoma therapy requires specialist verification.
+1453	W04-OP-0264	flagged	IOP pattern is supportive, not an absolute discriminator.
+1457	W04-OP-0432	flagged	Optic pitting should specify pitting of the intraocular lens optic.
+1458	W04-OP-0433	skipped	Exact operative parameters introduced in rationale require specialist verification.
+1459	W04-OP-0434	flagged	Dense opacity can prevent definitive visualization of an intact capsule.
+1460	W04-OP-0435	flagged	Safest is context-dependent, although avoiding aggressive polishing is the intended principle. The claim that vacuum polishing is the most common cause is not supported.
+1461	W04-OP-0436	flagged	Central visual-axis obstruction is more direct than the vague nodal-point explanation. Central opacity and light scatter explain symptoms without establishing a nodal-point mechanism.
+1462	W04-OP-0617	flagged	ICE syndrome is usually unilateral, not invariably.
+1464	W04-OP-0619	flagged	The percentage depends on the cohort and follow-up.
+1465	W04-OP-0620	flagged	Alport syndrome fits the systemic findings; the corneal association is not a defining feature. The rationale overstates the strength of the corneal dystrophy association.
+1466	W04-OP-0329	flagged	It demonstrates detachment at the optic disc, not proof of complete separation everywhere.
+1467	W04-OP-0330	flagged	The numeric predictive value is cohort-dependent.
+1470	W04-OP-0833	flagged	Age-related stiffening of the lens is central; equating presbyopia primarily with nuclear sclerosis is misleading.
+1472	W04-OP-0835	flagged	A more-minus correction increases accommodative demand; the impossibility claim is too broad.
+1473	W04-OP-0836	flagged	Accommodation reserve is a prescribing heuristic, not a fixed individual rule. One-third to one-half is a rule of thumb and does not guarantee symptoms are prevented.
+1474	W04-OP-0577	skipped	Acute pediatric infection management requires specialist verification.
+1475	W04-OP-0578	flagged	Option uses shorthand that does not clearly name orbital cellulitis and orbital abscess.
+1476	W04-OP-0579	skipped	Emergency pediatric surgical indications require specialist verification.
+1479	W04-OP-0530	skipped	Current first-line intervention for active vision-threatening neovascularization requires specialist verification.
+1483	W04-OP-0750	flagged	The ratio is supportive and depends on assay and sampling; it is not definitive. A single ratio threshold does not perfectly separate lymphoma from inflammatory uveitis.
+1485	W04-OP-0752	flagged	The fatality claim is overstated and CSF collection depends on safety and specialist assessment. CNS involvement rates vary and CSF sampling needs individualized safety assessment.
+1488	W04-OP-0455	flagged	Risk is conditional; the wording treats adverse events as inevitable. The rationale states several conditional associations as certain worsening.
+1489	W04-OP-0456	flagged	Receptor desensitization is a proposed mechanism rather than a proven sole explanation.
+1490	W04-OP-0233	flagged	LOXL1 association does not establish that individual common alleles directly cause deposits.
+1493	W04-OP-0236	flagged	Infrared heat is a classic association but many contemporary cases are age-related or idiopathic. The rationale omits non-thermal age-related or idiopathic true exfoliation.
+1495	W04-OP-0062	flagged	The lowest recurrence claim is stronger than the comparisons provided. Recurrence depends on technique and population; a universal less-than-five-percent figure is not justified.
+1510	W04-OP-0313	key_wrong	The lesion label fits; the causal mechanism and diagnostic specificity are overstated.
+1511	W04-OP-0314	key_wrong	Presents a proposed mechanism as established. The suggested mechanism is not established as the sole cause.
+1512	W04-OP-0315	skipped	Clinical management judgement not adjudicated in this pass.
+1544	W04-OP-0615	skipped	Clinical management judgement not adjudicated in this pass.
+1546	W04-OP-0133	flagged	Afferent signals project to both nuclei; the explanation mislabels this as efferent output.
+1547	W04-OP-0134	key_wrong	Dense unilateral cataract can cause a contralateral relative defect; the finding is not guaranteed. The key and explanations rule out a contralateral effect too broadly.
+1552	W01-OP-113	flagged	Toward the vitreous is more superficial in retinal layer terminology.
+1587	W04-OP-0514	skipped	Clinical management judgement not adjudicated in this pass.
+1588	W04-OP-0515	skipped	Clinical management judgement not adjudicated in this pass.
+1592	W04-OP-0547	skipped	Exact regulatory indication not adjudicated in this pass.
+1668	W04-OP-0598	flagged	The rationale oversimplifies real versus virtual far points in with-motion.
+1669	W04-OP-0599	flagged	Scissoring is characteristic, but the blanket sensitivity claim is not supported.
+1672	W04-OP-0378	flagged	Prognosis is not determined by histologic subtype alone. Exact case proportions and survival depend on population and risk classification.
+1673	W04-OP-0379	skipped	Clinical management judgement not adjudicated in this pass.
+1688	W04-OP-0622	skipped	Clinical management judgement not adjudicated in this pass.
+1693	W04-OP-0611	flagged	A mild LDL elevation alone does not determine whether lipid-lowering treatment is indicated.
+1694	W04-OP-0612	skipped	Clinical management judgement not adjudicated in this pass.
+1695	W04-OP-0149	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1696	W04-OP-0150	flagged	The size of the myopic shift varies; the stated range is not a fixed result.
+1697	W04-OP-0151	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1698	W04-OP-0152	skipped	Additional concern not adjudicated in this pass.
+1701	W04-OP-0083	flagged	The sign is characteristic, not uniquely diagnostic.
+1703	W04-OP-0589	flagged	The distractor explanation states a blanket biopsy rule.
+1704	W04-OP-0590	key_wrong	Routine processing removes tissue lipids; the wording confuses the stain and the material it detects. The keyed explanation correctly distinguishes tissue lipids from the stain.
+1705	W04-OP-0591	skipped	Clinical management judgement not adjudicated in this pass.
+1708	W04-OP-0542	flagged	The risk of worsening is real but is not inevitable or uniformly catastrophic.
+1710	W04-OP-0544	skipped	Clinical management judgement not adjudicated in this pass.
+1711	W04-OP-0517	key_wrong	Presents a proposed mechanism as established. Risk estimates vary by cohort; the supplied mechanism is not established as the sole explanation.
+1714	W04-OP-0520	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1716	W04-OP-0190	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1717	W04-OP-0191	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1718	W04-OP-0192	skipped	Clinical management judgement not adjudicated in this pass.
+1719	W04-OP-0761	flagged	The effect is mainly short-wavelength visible light; the ultraviolet contribution depends on ocular transmission.
+1720	W04-OP-0762	skipped	Item omitted in this pass.
+1721	W04-OP-0763	skipped	Clinical management judgement not adjudicated in this pass.
+1722	W04-OP-0764	flagged	These exposures can cause a similar pattern; presentation is not necessarily identical.
+1725	W04-OP-0971	skipped	Clinical management judgement not adjudicated in this pass.
+1728	W04-OP-0306	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1732	W04-OP-0254	key_wrong	A drug ranking depends on potency, concentration, formulation, and exposure. The comparative risk is defensible but does not establish an absolute drug ranking.
+1733	W04-OP-0255	skipped	Clinical management judgement not adjudicated in this pass.
+1734	W04-OP-0256	flagged	The response percentage does not establish the high-responder rate defined in the stem.
+1735	W04-OP-0905	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1737	W04-OP-0907	skipped	Clinical management judgement not adjudicated in this pass.
+1744	W01-OP-115	flagged	Inferior oblique weakness can also limit elevation in adduction; restriction is not demonstrated.
+1774	W04-OP-0672	flagged	Forehead involvement is the key feature; the risk pattern does not map exactly to a trigeminal division. The explanation also uses the imprecise dermatomal rule.
+1775	W04-OP-0489	flagged	The association supports consideration of screening, not universal mandatory testing.
+1777	W04-OP-0491	skipped	Clinical management judgement not adjudicated in this pass.
+1778	W04-OP-0492	key_wrong	Superior findings can be missed without lifting the lid; they are not invariably completely hidden.
+1782	W04-OP-0058	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1783	W04-OP-0059	flagged	Relative sparing is a classic teaching feature, not a reliable separator on its own.
+1784	W04-OP-0060	skipped	Clinical management judgement not adjudicated in this pass.
+1788	W04-OP-0826	flagged	The result supports the adaptation but a single test is not definitive proof.
+1794	W04-OP-0408	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1796	W04-OP-0778	key_wrong	Presents a proposed mechanism as established. The suggested mechanism is not established as the sole cause.
+1797	W04-OP-0779	skipped	Clinical management judgement not adjudicated in this pass.
+1798	W04-OP-0780	flagged	Severity association is supported; the mechanism and independence are stated too strongly.
+1799	W04-OP-0641	flagged	The typical absence of scarring should not be presented as an absolute.
+1800	W04-OP-0642	skipped	Clinical management judgement not adjudicated in this pass.
+1801	W04-OP-0643	flagged	The typical absence of scarring should not be presented as an absolute.
+1802	W04-OP-0644	flagged	An HLA association does not establish mechanism or exclude an infectious contribution.
+1807	W04-OP-0901	flagged	This is a classic teaching order, not an invariable prevalence ranking or order of onset. Tendon sparing and the classic muscle order are tendencies, not absolute findings.
+1808	W04-OP-0902	skipped	Clinical management judgement not adjudicated in this pass.
+1810	W04-OP-0904	flagged	The distractor generalizes antioxidant and selenium benefit across settings.
+1827	W04-OP-0857	flagged	The instrument's design diameter is fixed, but the opposing forces only approximately balance.
+1828	W04-OP-0858	flagged	Thickness and biomechanics influence readings; the threshold and numerical correction are not universal.
+1829	W04-OP-0859	skipped	Cannot determine a unique answer from the information supplied.
+1831	W04-OP-0893	flagged	Corneal permeability is not governed by an absolute amphipathic requirement or size cutoff.
+1832	W04-OP-0894	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1833	W04-OP-0895	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1836	W04-OP-0450	flagged	Vitreous and corneal findings are useful patterns, not absolute exclusions of infection.
+1837	W04-OP-0451	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1839	W04-OP-0525	flagged	Animal vaccination status is not a useful indicator of the parasitic exposure in this vignette.
+1840	W04-OP-0526	key_wrong	No adult worms explains the stool finding, not the variable peripheral eosinophil response. The rationale supplies a second explanation missing from the keyed option.
+1841	W04-OP-0527	skipped	Clinical management judgement not adjudicated in this pass.
+1842	W04-OP-0528	key_wrong	Serum and aqueous assays are not equivalent; test performance and interpretation differ. Antibody detection supports diagnosis, while the paired-fluid coefficient is distinct from a single assay.
+1846	W04-OP-0164	flagged	Organism frequencies vary across series; the rationale presents a fixed predominant pair.
+1848	W04-OP-0074	skipped	Precise clinical dosing or administration guidance not adjudicated in this pass.
+1850	W04-OP-0076	key_wrong	The final component is environmental improvement, broader than generic hygiene.
+1853	W04-OP-0439	skipped	Clinical management judgement not adjudicated in this pass.
+1854	W04-OP-0440	flagged	The crystal composition is presented as definitively cholesterol although this is not established.
+1857	W04-OP-0955	skipped	Clinical management judgement not adjudicated in this pass.
+1858	W04-OP-0956	flagged	Follicle destruction and cosmetic effects are not uniformly permanent.
+1863	W04-OP-0801	flagged	The pattern supports the diagnosis; the test is not definitive, and opposite-eye hypotropia is the same relative deviation.
+1866	W04-OP-0804	flagged	The dorsal decussation also explains bilateral vulnerability; the course being long is not by itself specific.
+1869	W04-OP-0674	skipped	Clinical management judgement not adjudicated in this pass.
+1871	W04-OP-0676	skipped	Time-sensitive clinical guidance not adjudicated in this pass.
+1872	W04-OP-0665	flagged	The absence of an identified break with shifting fluid does not strictly exclude a rhegmatogenous component.
+1873	W04-OP-0666	skipped	Clinical management judgement not adjudicated in this pass.
+1874	W04-OP-0667	skipped	Additional concern not adjudicated in this pass.
+1875	W04-OP-0668	flagged	The numerical cutoff varies by definition; relative lens size and absent malformations also matter. The rationale also uses inconsistent hard cutoffs.
+1877	W04-OP-0370	key_wrong	Liver predominance is correct, but the percentage denominator and the distinction between monosomy and gene loss are unclear. A distractor additionally overstates the cause of liver tropism.
+1878	W04-OP-0371	key_wrong	No demonstrated survival difference is not proof of statistical equivalence.
+1881	W04-OP-0942	skipped	Clinical management judgement not adjudicated in this pass.
+1883	W04-OP-0944	skipped	Clinical management judgement not adjudicated in this pass.
+1912	W04-OP-0317	key_wrong	A premacular fluid level does not by itself distinguish the two listed anatomic planes. The rationale adds an unnecessary and overly broad venous anatomy claim.
+1913	W04-OP-0318	skipped	Clinical management judgement not adjudicated in this pass.
+1914	W04-OP-0319	skipped	Clinical management judgement not adjudicated in this pass.
+1938	W04-OP-0877	flagged	Delayed latency supports the history but is not specific enough to confirm demyelination by itself. The absolute latency cutoff is not universal.
+1939	W04-OP-0878	key_wrong	A valid monocular response can contradict the reported severity, but does not by itself establish the cause. The rationale overstates what a visual evoked response can prove.
+1940	W04-OP-0879	flagged	Latency and amplitude patterns overlap; compression can also substantially prolong latency.
+1943	W01-OP-010	flagged	
+2035	W04-OP-0497	flagged	The vignette also describes conjunctival xerosis; specify which two findings are being classified. The X3B description should use the correct corneal area criterion, not an obligatory full-thickness 
+2036	W04-OP-0498	skipped	Exact high-stakes paediatric treatment schedule not independently confirmed offline.
+2037	W04-OP-0499	flagged	The lesion is keratinized debris; bacterial colonization can contribute to foaming but is not required to define it.
+2038	W04-OP-0500	skipped	Exact criterion including age range and inequality not independently confirmed offline.
+2065	W04-OP-0909	flagged	The morphology is characteristic but the claim of absolute specificity is too strong.
+2066	W04-OP-0910	flagged	Geographic and dendritic HSV ulcers are distinct morphologies; the distractor explanation conflates them.
+2067	W04-OP-0911	flagged	Steroid-induced pressure elevation can be reversible; established glaucomatous damage may not be.
+2068	W04-OP-0912	flagged	The comparative superlative depends on formulation, severity, age and available evidence. The class is appropriate; concentration selection and safety cannot be generalized across formulations and pa
+2070	W04-OP-0089	flagged	The differential is typical rather than absolute; severe disc edema may have subretinal fluid.
+2073	W04-OP-0092	flagged	Systemic steroids are the indicated class; route, induction strategy and adjuncts depend on clinical context. Route, taper duration and early immunomodulation are individualized; they are not fixed m
+2074	W04-OP-0397	skipped	Exact current cross-jurisdiction definition not independently confirmed offline.
+2075	W04-OP-0398	flagged	Specify survey year, age group and whether the impairment definition includes uncorrected near vision. Rankings depend on the population, date and whether near or distance vision impairment is counte
+2077	W04-OP-0400	key_wrong	Check the notation: M.08 reads as 0.08 M; the standard equivalent is usually written M 0.8. Correct the printed unit and do not assign an exact Snellen equivalent to counting fingers.
+2078	W04-OP-0677	flagged	A retinal AVM prompts neuroimaging for associated brain AVMs; it alone does not document a cerebral lesion.
+2080	W04-OP-0679	flagged	Rapid shunting and minimal leakage are characteristic; leakage is not universally absent.
+2081	W04-OP-0680	flagged	Direct laser is not indicated here, but severe hemorrhage is a risk rather than inevitable.
+2082	W04-OP-0689	flagged	The morphology and gene fit; the broad prevalence ranking is unsupported.
+2083	W04-OP-0690	flagged	A nonleaking pattern is typical, but the absence of leakage is not absolute.
+2084	W04-OP-0691	flagged	Topical carbonic anhydrase inhibitors can reduce schisis cavities, but visual acuity benefit is inconsistent. A cavity-size response is variable and does not establish visual improvement or a single 
+2085	W04-OP-0692	flagged	Both are major complications, but the quoted hemorrhage frequency varies substantially by cohort.

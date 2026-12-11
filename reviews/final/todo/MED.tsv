@@ -1,0 +1,755 @@
+line	id	why	r1_note
+11	W05-ME-0611	flagged	One distractor is visibly truncated.
+29	W05-ME-0527	flagged	Best listed dynamic test, but premise overstates requirement before imaging with unequivocal IGF-1 elevation; Cosyntropin testing is not limited to primary adrenal insufficiency.
+32	W05-ME-0530	skipped	Current screening recommendation requires verification.
+36	W05-ME-0181	skipped	High-stakes acute respiratory management.
+38	W05-ME-0183	skipped	Acute medication regimen requires verification.
+39	W05-ME-0184	skipped	Acute prescribing recommendation.
+40	W05-ME-0185	skipped	High-stakes emergency airway management.
+52	W05-ME-0446	flagged	IgM can also occur in chronic HBV flares; its absence is not a definition of chronicity.
+54	W05-ME-0448	flagged	Precore changes may abolish HBeAg; basal core-promoter changes commonly reduce rather than uniformly abolish expression.
+57	W05-ME-0451	skipped	Medication selection depends on cirrhosis stage and guideline.
+58	W05-ME-0452	flagged	HBsAg is required for productive assembly and spread, not for intracellular RNA replication; HBsAg dependence is for assembly and productive infection, and severe progression is not universal.
+59	W05-ME-0453	skipped	Precise pregnancy preventive treatment timing.
+60	W05-ME-0454	skipped	Precise current surveillance guidance.
+61	W05-ME-0455	flagged	HEV is the best diagnosis; the fixed mortality generalization is overstated; Risk is elevated but the precise maternal fatality figure is not universally applicable.
+68	W05-ME-0311	flagged	Steroids may be considered in selected cases; delayed recovery is not an automatic indication.
+69	W05-ME-0312	skipped	Keyed rationale adds a precise emergency dialysis threshold.
+70	W05-ME-0313	skipped	High-stakes acute dialysis intervention.
+72	W05-ME-0315	flagged	Clinical and urine clues support suspicion but do not provide definitive confirmation.
+78	W05-ME-0602	skipped	Precise emergency stroke treatment threshold.
+79	W05-ME-0603	skipped	Precise emergency blood pressure guidance.
+80	W05-ME-0604	skipped	Emergency thrombolysis eligibility thresholds.
+81	W05-ME-0605	skipped	Emergency thrombolysis eligibility guidance.
+82	W05-ME-0606	skipped	High-stakes emergency stroke intervention.
+83	W05-ME-0607	skipped	Precise acute antiplatelet regimen.
+84	W05-ME-0608	skipped	Precise post-TIA intervention timing.
+85	W05-ME-0609	skipped	High-stakes emergency neurosurgical intervention.
+96	W05-ME-0301	flagged	FEurea is only supportive and not reliably diagnostic in all diuretic-treated patients; FEurea is not uniformly unaffected by diuretics or definitively diagnostic.
+97	W05-ME-0302	flagged	Option gives a lower AKI threshold but omits the stage 1 upper bound and urine-output criterion; General AKI criteria do not provide the complete stage 1 limits.
+98	W05-ME-0303	flagged	The pattern supports volume depletion but does not independently confirm etiology.
+99	W05-ME-0304	skipped	Acute anuria workup requires verification.
+100	W05-ME-0305	flagged	The prompt asks for two disorders, but the intended option lists three.
+104	W05-ME-0481	skipped	Emergency poisoning and liver failure treatment.
+106	W05-ME-0483	skipped	Precise emergency transplant criteria.
+107	W05-ME-0484	skipped	High-stakes acute transfusion guidance.
+108	W05-ME-0485	skipped	High-stakes emergency intracranial pressure treatment.
+111	W05-ME-0651	flagged	Nonvasoconstriction does not alone establish comprehensive cardiovascular safety for every alternative.
+112	W05-ME-0652	flagged	Pregnancy status and reproductive safety matter in clinical prescribing; Valproate avoidance is presented too categorically without distinction between migraine prevention and other indications.
+114	W05-ME-0654	skipped	Precise acute medication regimen.
+115	W05-ME-0655	flagged	Absence of added stroke risk is not literally zero background stroke risk.
+122	W05-ME-0436	skipped	Precise acute fluid regimen.
+123	W05-ME-0437	flagged	Local complications can yield moderately severe disease even without organ failure.
+124	W05-ME-0438	flagged	The urgent timing rule is overstated for obstruction without cholangitis.
+125	W05-ME-0439	skipped	Precise emergency biliary intervention timing.
+128	W05-ME-0442	skipped	High-stakes invasive management with active infection.
+129	W05-ME-0443	flagged	Values between 100 and 200 are usually indeterminate; the option overstates confirmation; A low result in the indeterminate range does not by itself confirm insufficiency.
+143	W05-ME-0086	flagged	Anticoagulation is not uniformly avoided if another compelling indication exists.
+144	W05-ME-0087	skipped	High-stakes urgent dialysis intervention.
+146	W05-ME-0089	skipped	Precise admission risk thresholds.
+147	W05-ME-0090	skipped	Keyed rationale adds precise return-to-exercise guidance.
+158	W05-ME-0172	skipped	Precise emergency asthma medication regimen.
+159	W05-ME-0173	skipped	High-stakes emergency ventilator management.
+165	W05-ME-0306	flagged	These findings strongly support acute tubular injury; the fractional-excretion profile is not pathognomonic.
+166	W05-ME-0307	skipped	High-stakes acute trauma and electrolyte management.
+167	W05-ME-0308	key_wrong	The listed segments are classic ischemic targets; aminoglycoside injury predominantly affects proximal tubules; No option correctly answers the combined toxic and ischemic localization; the stated me
+168	W05-ME-0309	flagged	Hydration and slow infusion reduce, but do not eliminate, risk; renal dose adjustment also matters.
+179	W05-ME-0561	flagged	The stimulated cortisol cutoff is assay-dependent; the stated threshold is not universal.
+181	W05-ME-0563	skipped	Keyed rationale adds precise hormone replacement dosing.
+182	W05-ME-0564	flagged	Hypoparathyroidism is the endocrinopathy; candidiasis is a separate feature; Graves disease is not restricted to APS-2; the useful discriminator here is the characteristic APS-1 pattern.
+184	W05-ME-0566	skipped	Precise emergency endocrine regimen.
+185	W05-ME-0567	skipped	Emergency steroid choice and assay dependence.
+187	W05-ME-0569	skipped	Precise sick-day medication guidance.
+197	W02-IM-621	skipped	Unverified recent evidence synthesis.
+198	W02-IM-802	skipped	Unverified recent good-practice statement.
+205	W05-ME-0109	skipped	Exact anticoagulant dosing.
+206	W05-ME-0110	skipped	Emergency anticoagulant reversal regimen.
+212	W05-ME-0496	skipped	Exact high-risk corticosteroid regimen.
+213	W05-ME-0497	skipped	Precise response-guided corticosteroid management.
+214	W05-ME-0498	flagged	Vitamin deficiency reduces measured enzyme activity rather than selectively destroying or necessarily suppressing synthesis.
+215	W05-ME-0499	flagged	Weight loss improves the likelihood of histologic response but does not guarantee reversal or fibrosis regression.
+216	W05-ME-0500	skipped	High-stakes acute management with active infection and bleeding.
+220	W02-IM-577	skipped	Exact primary trial results unverified.
+227	W05-ME-0751	flagged	The breadth of approval and guideline-supported disease stages differs among individual agents.
+230	W05-ME-0754	flagged	The quoted risk multipliers vary materially with age, ancestry and comparator.
+231	W05-ME-0755	flagged	Both are common initial tests, but mandatory in every workup is overstated; The rationale again presents common baseline tests and imaging as universally mandatory.
+233	W05-ME-0886	flagged	One distractor is visibly truncated; CRAB must also be attributable to the plasma-cell disorder; The SLiM summary omits minimum involved free-light-chain level and MRI lesion size; CRAB requires attr
+234	W05-ME-0887	skipped	High-stakes emergency hematologic treatment.
+236	W05-ME-0889	flagged	The explanation implies a single short pentostatin course and overstates durable complete response.
+237	W05-ME-0890	flagged	Treatment is for active disease meeting criteria, not any progression; regimen selection varies.
+246	W05-ME-0748	skipped	Keyed rationale adds precise ventilation criteria and trial effect size.
+247	W05-ME-0749	flagged	Conduction block with antibodies favors the mimic but is not a universal exclusion rule.
+248	W05-ME-0750	flagged	Bunina bodies fit the morphology; the bundled TDP-43 wording is broader and not pathognomonic; Typical ALS inclusions should not be bundled as one pathognomonic, eosinophilic finding.
+263	W05-ME-0841	skipped	High-risk acute induction regimen.
+267	W05-ME-0845	flagged	Mepolizumab targets IL-5; the bundled alternative benralizumab targets IL-5 receptor alpha; Both agents can treat EGPA, but the rationale incorrectly groups a receptor-directed agent as ligand-target
+278	W05-ME-0821	flagged	Rest may worsen symptoms, but the claimed acceleration of ankylosis is unsupported.
+279	W05-ME-0822	flagged	One distractor is visibly truncated.
+304	W05-ME-0811	flagged	Suggestive of lupus anticoagulant; a mixing study alone does not confirm specificity; The antibodies interact with phospholipid-binding proteins; mixing alone does not establish specificity.
+305	W05-ME-0812	flagged	Warfarin is best listed; INR intensity is individualized after arterial thrombosis; The keyed explanation presents one fixed INR target for arterial APS; trial populations are also conflated.
+306	W05-ME-0813	skipped	Keyed rationale adds precise pregnancy and postpartum medication guidance.
+307	W05-ME-0814	skipped	High-stakes emergency autoimmune treatment.
+327	W05-ME-0052	skipped	High-stakes emergency cardiogenic shock management.
+336	W05-ME-0047	flagged	The mild and critical distractor ranges are simplified, not formal universal severity categories.
+366	W05-ME-0226	flagged	Normal ejection fraction does not by itself exclude cardiac edema; the listed hemodynamics argue against it.
+369	W05-ME-0229	flagged	The ranking is cohort-dependent and the explanation separates pneumonia from the pulmonary-sepsis category used in the option.
+387	W02-IM-921	skipped	Unverified recent consensus endpoint definition.
+388	W05-ME-0461	key_wrong	This pattern supports cirrhotic portal hypertension but does not establish cirrhosis by itself; The profile favors a cirrhotic cause but cannot confirm it; diagnostic accuracy is overstated.
+390	W05-ME-0463	skipped	Exact diuretic dosing.
+391	W05-ME-0464	skipped	Precise intravenous replacement dosing.
+405	W05-ME-0167	flagged	Adrenal suppression can also occur with high-dose inhaled corticosteroid exposure.
+423	W05-ME-0101	skipped	High-stakes emergency unstable arrhythmia treatment.
+424	W05-ME-0102	skipped	Precise cardioversion anticoagulation protocol.
+426	W05-ME-0104	flagged	The strict trial strategy included an exercise target; RACE II was not confined to asymptomatic preserved-EF patients.
+439	W05-ME-0491	skipped	Current specialist induction guidance requires verification.
+443	W05-ME-0495	flagged	Brushings can help evaluate the stricture, but negative cytology does not by itself exclude malignancy; Sampling evaluates the concerning stricture but cannot independently rule out malignancy.
+454	W05-ME-0138	flagged	Typical athletic Wenckebach is usually nodal; asymptomatic Mobitz I is not universally supra-Hisian.
+460	W05-ME-0111	skipped	Precise acute antiarrhythmic regimen.
+463	W05-ME-0114	skipped	High-stakes acute arrhythmia management.
+469	W05-ME-0641	skipped	High-stakes acute meningitis regimen.
+470	W05-ME-0642	skipped	Precise emergency adjunct timing.
+471	W05-ME-0643	skipped	High-stakes emergency meningitis workup and treatment.
+472	W05-ME-0644	flagged	The CSF pattern supports bacterial meningitis but is not a categorical or standalone definition.
+473	W05-ME-0645	skipped	Precise exposure prophylaxis and resistance-dependent choice.
+485	W05-ME-0676	flagged	Steroids are not a routine universally supported treatment for vestibular neuritis.
+486	W05-ME-0677	flagged	A central pattern warrants evaluation for stroke; the examination does not independently prove infarction; A central HINTS pattern raises stroke concern; it does not prove infarction.
+487	W05-ME-0678	flagged	Maintenance measures may be offered; the diagnostic hallmark is the symptom and audiometry pattern; Diuretics or betahistine are optional maintenance choices, not universal requirements.
+488	W05-ME-0679	flagged	The intended imaging target is visibly truncated.
+494	W05-ME-0992	skipped	High-stakes emergency poisoning treatment.
+495	W05-ME-0993	skipped	Precise emergency poisoning treatment.
+496	W05-ME-0994	skipped	High-stakes emergency poisoning treatment.
+497	W05-ME-0995	flagged	Metoprolol is not accurately characterized as poorly dialyzable.
+509	W05-ME-0646	skipped	Urgent medication and dosing need clinical review.
+511	W05-ME-0648	skipped	Urgent empiric management requires clinical review.
+512	W05-ME-0649	skipped	High-risk treatment selection needs clinical review.
+513	W05-ME-0650	flagged	Central diffusion restriction favors abscess but is not unique to it.
+517	W02-IM-646	skipped	Specific professional-position criteria need verification.
+519	W05-ME-0777	flagged	Parenthetical conflates a radiculomedullary feeder with the anterior spinal artery. A distractor rationale overstates the selectivity of posterior spinal artery infarction.
+520	W05-ME-0778	key_wrong	The stored key names another anomaly; its explanation actually describes the independent answer.
+521	W05-ME-0779	flagged	Avoid presenting the disputed medial arm/lateral leg corticospinal model as established mechanism.
+525	W05-ME-0131	flagged	The explanation conflates recommendations for suspected arrhythmic syncope and prior cardiac arrest.
+526	W05-ME-0132	skipped	Urgent outpatient management requires clinical review.
+528	W05-ME-0134	skipped	Active arrhythmia treatment requires review; the keyed-looking option also mixes routes.
+544	W05-ME-0161	flagged	Tissue biopsy requires definitive amyloid typing to establish AL;… Congo red and monoclonal studies alone do not establish AL; deposits need definitive typing.
+546	W05-ME-0163	skipped	High-risk treatment selection needs clinical review.
+547	W05-ME-0164	flagged	Tropical endomyocardial fibrosis and eosinophilic Loeffler endoca… The explanation conflates tropical fibrosis with eosinophilic endomyocardial disease.
+548	W05-ME-0165	flagged	A distractor presents possible drug toxicity as inevitable.
+560	W05-ME-0095	skipped	Urgent procedural management needs clinical review.
+568	W05-ME-0036	skipped	Urgent drug selection requires clinical review.
+569	W05-ME-0037	skipped	Urgent drug selection requires clinical review.
+570	W05-ME-0038	flagged	A distractor turns observed associations with withdrawal into a categorical causal mortality claim.
+572	W05-ME-0040	flagged	A modest rise during effective decongestion can be functional, bu… Hemoconcentration can accompany successful decongestion but does not prove a creatinine rise is harmless or exclude intrinsic inju
+576	W5F136	skipped	Urgent inotrope selection requires clinical review.
+597	W02-IM-357	skipped	Named new definition and terminology require verification.
+631	W02-IM-850	skipped	New severity classification requires source verification.
+632	W02-IM-852	skipped	New guideline reporting recommendation needs verification.
+641	W05-ME-0791	flagged	Midodrine fits; the parenthetical alternatives do not all belong to the requested drug class. The explanation treats agents with different mechanisms and indications as uniformly first-line.
+643	W05-ME-0793	skipped	Exact indication class and symptomatic criteria require verification.
+644	W05-ME-0794	flagged	POTS is not established by tachycardia accompanying a sustained orthostatic pressure drop.
+645	W05-ME-0795	flagged	Cardiovascular findings suggest cardiac autonomic neuropathy; gastroparesis reflects broader autonomic involvement.
+650	W5F481	flagged	Subclavian infection risk is generally lower; a universal femoral… The trial result for a combined endpoint does not establish the claimed universal site ranking for infection alone.
+653	W5G038	flagged	A central pattern is not specific to stroke; interpretation also requires the right syndrome and a trained examiner.
+654	W05-ME-0691	skipped	Urgent empiric therapy requires clinical review.
+655	W05-ME-0692	skipped	Urgent procedural management requires clinical review.
+657	W05-ME-0694	flagged	Ocular inflammation can threaten vision; irreversible blindness is not inevitable.
+670	W05-ME-0318	flagged	The distractor gives an unqualified bicarbonate treatment threshold rather than separating it from the tested indication.
+671	W05-ME-0319	flagged	Extrapolating a cutoff to all agents and calling continuation unconditionally safe omits volume, perfusion, and other causes.
+672	W05-ME-0320	flagged	Small echogenic thinned kidneys support chronic disease but imaging does not by itself prove irreversible fibrosis.
+674	W5F414	skipped	Current target and safety guidance require verification.
+682	W05-ME-0731	flagged	The option does not distinguish an oral daily regimen from the type and route of a pulse regimen.
+691	W05-ME-0321	flagged	Iron deficiency can blunt response; ESAs are not invariably ineffective, and targets depend on setting.
+692	W05-ME-0322	skipped	Current target and safety guidance require verification.
+694	W05-ME-0324	flagged	A calcium-free binder avoids supplemental calcium load, not necessarily progression of established calcification.
+695	W05-ME-0325	flagged	The diagnosis is correct, but sodium thiosulfate is an adjunct with limited evidence, not an established standalone treatment.
+718	W02-IM-459	skipped	New diagnostic-version comparison requires source verification.
+729	W02-IM-605	skipped	New guideline timing in the explanation requires verification.
+730	W02-IM-607	skipped	New guideline numerical risk threshold requires verification.
+733	W02-IM-623	skipped	Assay-performance thresholds in the named guidance require verification.
+754	W02-IM-789	skipped	Recent guideline evidence summary requires source verification.
+777	W05-ME-0941	skipped	Exact follow-up timing and high-risk management require review.
+778	W05-ME-0942	flagged	The named guideline distinguishes preferred therapy from an acceptable alternative. The added emergency regimen conflates distinct indications and does not accurately describe the full approach.
+779	W05-ME-0943	skipped	Regimen and duration require clinical review.
+780	W05-ME-0944	skipped	High-risk regimen selection requires clinical review.
+781	W05-ME-0945	skipped	Country-specific high-risk therapy requires verification.
+787	W05-ME-0656	flagged	The stem requests one treatment but the option combines alternatives.
+788	W05-ME-0657	skipped	Specific preventive dosing and escalation require clinical verification.
+789	W05-ME-0658	flagged	Trigeminal neuralgia may have autonomic features; attack timing and the response pattern distinguish the vignette.
+791	W05-ME-0660	flagged	Restlessness is characteristic, but inability to lie still is not a universal requirement.
+797	W05-ME-0981	skipped	Emergency diagnosis and treatment require clinical review.
+798	W05-ME-0982	skipped	Emergency pregnancy treatment requires clinical review.
+799	W05-ME-0983	skipped	Emergency antidote choice and dosing require clinical review.
+800	W05-ME-0984	skipped	Emergency antidote choice and dosing require clinical review.
+801	W05-ME-0985	flagged	Pallidal lesions are classic for CO toxicity, but delayed neurops… Delayed sequelae often show white-matter injury; pallidal abnormalities are a classic exposure finding, not the sole delayed hallm
+810	W05-ME-0424	flagged	PAS-positive macrophages are suggestive in context, not sufficient alone to establish Whipple disease.
+817	W05-ME-0856	skipped	Precise timing for post-hemolysis reassay requires verification.
+818	W05-ME-0857	skipped	High-risk treatment selection requires clinical review.
+819	W05-ME-0858	skipped	High-risk steroid dosing requires clinical review.
+820	W05-ME-0859	flagged	Postinfectious cold agglutinin syndrome is more precise than prim… It conflates primary and secondary cold agglutinin syndromes and appends therapies not established for this postinfectious present
+821	W05-ME-0860	flagged	EMA is a useful first-line assay, but unqualified gold-standard wording overstates a standalone result. It presents EMA as an unconditional standalone gold standard.
+825	W05-ME-0186	flagged	A distractor infers a mandatory antibiotic route from CURB-65 alone.
+826	W05-ME-0187	skipped	Precise treatment dose requires clinical review.
+827	W05-ME-0188	flagged	Severe presentation alone does not establish that both resistant-organism coverages are indicated.
+828	W05-ME-0189	skipped	ICU adjunct selection and trial applicability need clinical review.
+829	W05-ME-0190	flagged	Three minor criteria define severe disease but are not the same direct ICU indication as a major criterion.
+833	W05-ME-0194	flagged	MRI or radiograph findings can suggest this superinfection but not establish it; empiric drug choice is context-dependent.
+834	W05-ME-0195	flagged	Species-level expected activity does not guarantee coverage without local or isolate susceptibility. The rationale lists drugs with expected activity but does not support guaranteed isolate coverage.
+846	W05-ME-0096	flagged	Surgery is definitive treatment for chronic constriction, but calling it a guaranteed cure overstates the outcome. Pericardiectomy is definitive treatment but does not guarantee cure.
+848	W05-ME-0098	flagged	The reversal is a relative pattern; an exact septal cutoff is a separate criterion.
+849	W05-ME-0099	skipped	Etiology-directed treatment requires clinical review.
+850	W05-ME-0100	skipped	Geographic and temporal prevalence claim requires verification.
+857	W05-ME-0396	skipped	Urgent contrast prophylaxis depends on clinical context.
+858	W05-ME-0397	flagged	The protein pad is preferentially sensitive to albumin, not literally specific for it alone.
+859	W05-ME-0398	skipped	Urgent disease-specific therapy requires clinical review.
+860	W05-ME-0399	flagged	The option and explanation give different recovery ranges; recovery timing varies.
+861	W05-ME-0400	flagged	Current low-risk agents carry very low risk, which is not an unqualified safety guarantee.
+868	W05-ME-0176	flagged	With high eosinophils, initial triple therapy may be considered;… High eosinophils support considering initial triple therapy, not an unconditional preference.
+870	W05-ME-0178	flagged	An acute COPD oxygen saturation target is not a universal long-term oxygen target.
+871	W05-ME-0179	flagged	The ratio confirms obstruction in context; spirometry alone does… A low FVC with preserved ratio can suggest restriction; measured TLC is needed to confirm it.
+890	W05-ME-0766	flagged	This pattern strongly supports CJD but does not independently establish the sporadic subtype.
+891	W05-ME-0767	skipped	Assay performance percentages depend on validation setting and need verification.
+892	W05-ME-0768	flagged	The steroid response and antibodies are not specific; this diagno… Thyroid autoantibodies and steroid response are nonspecific; competing causes still require exclusion.
+893	W05-ME-0769	flagged	This is a characteristic antibody association; pathognomonic overstates an isolated result. The phenotype is highly characteristic, not pathognomonic, and the added treatment claim is not required.
+894	W05-ME-0770	skipped	Newly introduced exact treatment dose and duration require clinical review.
+900	W05-ME-0431	skipped	Biologic and procedural selection requires clinical review.
+901	W05-ME-0432	key_wrong	TPMT activity is phenotypic testing, whereas NUDT15 risk is gener… The literal option incorrectly labels both assessments as enzyme activity; the rationale also collapses their different toxicity m
+902	W05-ME-0433	flagged	The abbreviated pretreatment testing list should not be presented as a complete screening protocol.
+904	W05-ME-0435	flagged	An epidemiologic association in UC does not establish tobacco exposure as a protective clinical intervention.
+911	W5E464	skipped	Newly exposed background details require scope and clinical review.
+915	EN08-Q3	flagged	High-dose suppression favors a pituitary source but does not prove localization. Feedback suppression is suggestive but not specific enough to rule out an ectopic source.
+918	W05-ME-0551	flagged	Name late-night salivary cortisol explicitly and distinguish initial screening from definitive confirmation.
+920	W05-ME-0553	flagged	Adrenal imaging is appropriate, but contrast washout is not necessarily required as the initial protocol.
+921	W05-ME-0554	flagged	These are possible adjuncts; performance varies and neither definitively distinguishes all cases. The additional tests can aid diagnosis but do not definitively distinguish every case.
+925	W05-ME-0558	skipped	Perioperative treatment and remission criteria require clinical review.
+941	W05-ME-0017	flagged	The other options are not P2Y12 inhibitors, so the requested comparison is not tested. The distractor's universal acute aspirin instruction omits relevant contraindications beyond allergy.
+942	W05-ME-0018	skipped	Urgent periprocedural anticoagulation needs clinical review.
+943	W05-ME-0019	skipped	Antithrombotic sequencing requires current clinical review.
+944	W05-ME-0020	flagged	The clinical intervention is appropriate, but a universal cost-effectiveness ranking requires a defined comparator and setting. The economic superlative requires a defined comparison and setting.
+948	W05-ME-0757	flagged	The phenotype and imaging support the diagnosis but do not establish a specific molecular pathology.
+949	W05-ME-0758	flagged	The unrelated SSRI parenthetical obscures the response to cholinesterase inhibitors. The categorical claim of intact cholinergic neurons is not needed or sufficient to explain the evidence.
+950	W05-ME-0759	flagged	Risk-factor management can reduce further vascular events, not guarantee against cognitive decline.
+955	W05-ME-0906	skipped	Urgent fluid management requires clinical review.
+956	W05-ME-0907	skipped	Current transfusion guidance requires clinical review.
+957	W05-ME-0908	flagged	The choice combines two different assays; the highest sensitivity… Early test choice is not reducible to a universal day cutoff, and the explanation does not distinguish assay performance.
+959	W05-ME-0910	skipped	Urgent hemorrhage recognition and transfusion require clinical review.
+966	W05-ME-0781	flagged	Malignancy assessment is risk-stratified; the question does not d… An identical CT and procedure bundle is not mandatory for every adult; workup varies by risk and context.
+967	W05-ME-0782	flagged	The prevalence claim should specify inflammatory myopathy rather than all acquired myopathies.
+968	W05-ME-0783	flagged	Surveillance is appropriate, but specifying a universal annual Holter schedule overstates the requirement.
+969	W05-ME-0784	skipped	High-risk immunosuppressive regimen requires clinical review.
+970	W05-ME-0785	flagged	Greater access to circulating glucose as well as fatty acids contributes to the second-wind phenomenon.
+974	W5F292	flagged	Disease outcome is variable, even with cessation; a very favorable prognosis is not assured.
+978	EN02-Q3	flagged	Chronic primary polydipsia can impair concentration; the distractor assigns a universal numerical response.
+980	W05-ME-0531	flagged	Longstanding primary polydipsia can blunt concentration, so the contrast is context-dependent.
+982	W05-ME-0533	flagged	The first two phases fit a triphasic response, but recurrence of polyuria is not documented. The third phase is not observed and subsequent permanent AVP deficiency is not inevitable.
+984	W05-ME-0535	flagged	The safety concern is correct, but the added dosing-pattern advice should not be unconditional.
+987	W5G159	flagged	A universal concentration threshold in primary polydipsia is not justified.
+1005	W02-IM-734	skipped	Trial-specific composite threshold requires source verification.
+1012	W05-ME-0881	skipped	Acute management requires clinical verification.
+1013	W05-ME-0882	skipped	Acute transfusion decision requires clinical verification.
+1014	W05-ME-0883	skipped	First-line treatment depends on response and clinical context.
+1015	W05-ME-0884	flagged	Lupus anticoagulant is usually thrombotic but does not categorically exclude bleeding; congenital cases need not first present in childhood.
+1016	W05-ME-0885	skipped	No offered test reliably resolves the stated distinction.
+1019	W5G415	skipped	No offered factor has the stated reliable distinguishing behavior.
+1036	W05-ME-0501	skipped	Acute treatment threshold requires clinical verification.
+1037	W05-ME-0502	skipped	Combined diagnosis and acute treatment requires clinical verification.
+1038	W05-ME-0503	skipped	Acute insulin and fluid adjustment requires clinical verification.
+1039	W05-ME-0504	skipped	Acute insulin transition requires clinical verification.
+1040	W05-ME-0505	skipped	No defensible option under current ketone-based resolution criteria.
+1051	W5F068	skipped	First-line post-infarction treatment requires clinical verification.
+1053	RS05-Q2	skipped	Program-specific eligibility requires current verification.
+1054	W5J102	flagged	Option 2 states the minimum definition, but option 3 also meets that minimum and additionally qualifies as XDR-TB.
+1055	W5J103	flagged	A distractor rationale assumes both first-line resistances, which the MDR/RR designation alone does not establish.
+1058	W05-ME-0923	skipped	Acute treatment interruption requires clinical verification.
+1059	W05-ME-0924	flagged	Withdrawal can help, but visual damage is not assured to reverse.
+1060	W05-ME-0925	flagged	The rationale is ambiguous about rifampicin-resistant disease without isoniazid resistance.
+1071	W5F036	skipped	Acute arrhythmia management requires clinical verification.
+1073	W02-IM-007	skipped	The cited guideline edition requires verification.
+1079	RS07-Q3	skipped	Acute pleural drainage decision requires clinical verification.
+1081	W05-ME-0206	skipped	Acute pleural drainage decision requires clinical verification.
+1082	W05-ME-0207	skipped	Acute intrapleural therapy requires clinical verification.
+1083	W05-ME-0208	flagged	Transudates do not invariably have pH above the stated cutoff.
+1084	W05-ME-0209	flagged	The rationale adds pneumomediastinum that was not reported and overstates diagnostic certainty.
+1085	W05-ME-0210	skipped	Clinical treatment selection requires verification.
+1114	W02-IM-686	skipped	Edition-specific pharmacotherapy recommendation requires verification.
+1120	W02-IM-913	skipped	The exact boundary depends on the cited classification edition.
+1124	W05-ME-0916	flagged	Widal may be negative early but is not invariably negative throughout week one.
+1125	W05-ME-0917	skipped	Antibiotic selection, dosing, and duration require local clinical verification.
+1126	W05-ME-0918	skipped	Acute adjunctive dosing and outcome claim require clinical verification.
+1127	W05-ME-0919	flagged	Diverticular perforation is less likely here but is not restricted to older adults.
+1128	W05-ME-0920	flagged	The treatment addendum is too prescriptive; susceptibility, anatomy, and clinical context affect eradication options.
+1131	RE11-Q1	flagged	Purine turnover raises uric acid production; it does not itself establish urine acidification.
+1141	W05-ME-0712	flagged	The gene and drug class fit, but tetrabenazine suitability depends on depression severity and control. The symptomatic drug explanation omits a consequential mood and suicidality caveat.
+1142	W05-ME-0713	skipped	Acute medication treatment requires clinical verification.
+1144	W05-ME-0715	flagged	The rationale describes an unsupported blanket contraindication rather than noting that haloperidol is not standard therapy.
+1149	W05-ME-0926	skipped	The current program-specific regimen requires verification.
+1150	W05-ME-0927	flagged	The numeric ADA performance claim is not universal, and bacterial empyema need not have a positive Gram stain.
+1151	W05-ME-0928	skipped	Adjunctive steroid recommendations vary by setting and require current verification.
+1152	W05-ME-0929	skipped	The added ECG monitoring and treatment-hold protocol requires current clinical verification.
+1153	W05-ME-0930	skipped	Current preventive regimen selection requires verification.
+1163	W05-ME-0901	skipped	Emergency antimalarial dosing requires clinical verification.
+1164	W05-ME-0902	skipped	Treatment duration and screening require current clinical verification.
+1165	W05-ME-0903	flagged	A single negative smear or DAT is not an absolute rule-out for recurrence or immune hemolysis.
+1166	W05-ME-0904	skipped	Pregnancy treatment recommendations require guideline and jurisdiction verification.
+1167	W05-ME-0905	skipped	The emergency monitoring protocol requires clinical verification.
+1170	W5I378	skipped	Pediatric emergency dosing requires clinical verification.
+1171	W5J108	skipped	Current regional treatment guidance requires verification.
+1184	W05-ME-0896	skipped	Emergency antibiotic selection and timing require clinical verification.
+1185	W05-ME-0897	skipped	Acute antifungal selection requires clinical verification.
+1186	W05-ME-0898	flagged	The emergency-treatment aside should not present radiotherapy as interchangeable with immediate decompression in threatened airways.
+1187	W05-ME-0899	skipped	Emergency hyperviscosity treatment requires clinical verification.
+1188	W05-ME-0900	skipped	Acute empiric antibiotic addition requires clinical verification.
+1207	W05-ME-0788	flagged	The association is strong, but the unexplained numeric probability is not transferable across tested populations.
+1345	W02-IM-593	skipped	The cited label revision requires verification.
+1348	W02-IM-604	skipped	The exact recommendation grades in the cited table require verification.
+1356	W02-IM-619	flagged	The explanation does not state the comparison for discontinuation due to adverse effects.
+1426	W02-IM-909	skipped	The exact sample adequacy rule in the cited revision requires verification.
+1452	W05-ME-0831	skipped	Suspected vision-threatening disease requires clinical verification of immediate treatment.
+1453	W05-ME-0832	skipped	Initial glucocorticoid dose requires clinical verification.
+1454	W05-ME-0833	flagged	The rationale conflates routes when attributing the demonstrated trial remission effect.
+1455	W05-ME-0834	flagged	It presents typical age and a historical blood-pressure feature as a defining universal rule.
+1456	W05-ME-0835	flagged	Biopsy may remain positive after treatment starts but is not guaranteed positive for a minimum interval.
+1471	MR08-Q3	flagged	Alizarin red is a supportive stain, not uniquely required or definitive for basic calcium phosphate.
+1477	W05-ME-0826	flagged	The acute regimen timing is presented too rigidly, and a distractor wrongly suggests culture must always be awaited.
+1479	W05-ME-0828	skipped	The rationale adds specific drug dosing that requires clinical verification.
+1481	W05-ME-0830	skipped	Acute management of possible joint infection requires clinical verification.
+1493	EN04-Q1	flagged	Switching medications later is a clinical decision, not an automatic next step for every patient.
+1495	W05-ME-0541	flagged	The correct first-trimester preference does not establish an automatic switch for every patient later.
+1496	W05-ME-0542	skipped	Suspected severe drug toxicity requires verification of the immediate clinical pathway.
+1497	W05-ME-0543	flagged	Steroid prophylaxis should not be presented as making radioiodine routinely suitable for this severity.
+1499	W05-ME-0545	flagged	The option lumps together severity-dependent anti-inflammatory choices; beta-blockade is for adrenergic symptoms.
+1508	W05-ME-0726	skipped	Exact dosing regimen needs source verification.
+1509	W05-ME-0727	skipped	Emergency airway decision requires specialist verification.
+1510	W05-ME-0728	flagged	The rationale overgeneralizes immediate treatment to all presentations, and a distractor overstates the CSF pattern.
+1511	W05-ME-0729	flagged	A positive antibody supports this syndrome but does not by itself confirm it.
+1512	W05-ME-0730	flagged	Calling an induction drug unconditionally safe is not justified.
+1519	W05-ME-0411	skipped	Precise guideline regimen needs source verification.
+1521	W05-ME-0413	skipped	Follow-up timing and whether universal surveillance is required need source verification.
+1522	W05-ME-0414	flagged	The precise false-negative percentage is assay- and context-dependent.
+1551	W02-IM-525	skipped	Precise severity criteria for this guideline version need source verification.
+1557	W02-IM-860	skipped	Terminology in the cited current guideline needs source verification.
+1561	W02-IM-911	skipped	Precise terminology in the cited consensus needs source verification.
+1572	W05-ME-0196	skipped	Empiric ICU regimen requires specialist verification; one option is truncated.
+1573	W05-ME-0197	flagged	An early non-VAP presentation is not necessarily community-acquired.
+1574	W05-ME-0198	flagged	Resolution within the quoted time is typical, not assured.
+1575	W05-ME-0199	flagged	The keyed explanation presents alternatives as interchangeable and a distractor overgeneralizes anaerobic activity.
+1576	W05-ME-0200	flagged	Two measures are bundled; the claim of greatest effectiveness is not established by the item.
+1588	W05-ME-0152	flagged	The explanation presents different risk markers, including NSVT, as uniformly major indications.
+1589	W05-ME-0153	flagged	The stem asks for one specific mutation but the option lists two genes.
+1596	CV39-INI1	skipped	Current guideline assertions and absence of a standalone statement 2 option need source verification.
+1605	W05-ME-0033	flagged	The scan must show a qualifying uptake pattern and be interpreted with appropriate monoclonal-protein testing.
+1606	W05-ME-0034	flagged	The mechanisms are proposed rather than sufficient evidence for a single explanation.
+1607	W05-ME-0035	flagged	The shift reflects increased passive stiffness, not impaired relaxation alone. The passive end-diastolic change is not caused by impaired relaxation alone.
+1629	W05-ME-0999	skipped	Emergency pediatric chelation and sequencing need specialist verification.
+1630	W05-ME-1000	skipped	Chelator choice in severe poisoning requires specialist verification.
+1637	W05-ME-0477	skipped	Exact treatment dose needs source verification.
+1638	W05-ME-0478	flagged	A normal ammonia should prompt diagnostic reconsideration and assessment for alternatives, not automatic attribution. The distractor overstates exclusion of an alternative encephalitis diagnosis.
+1644	W05-ME-0456	flagged	HCV RNA testing is the key; quantitative testing is not the only assay that can establish current infection. The needed test detects HCV RNA; quantitation is not mandatory for diagnosis.
+1646	W05-ME-0458	flagged	The rationale treats a proposed mechanism as certain and gives an incomplete baseline screening panel.
+1647	W05-ME-0459	flagged	SVR12 is the standard endpoint, but permanent cure is too absolute.
+1648	W05-ME-0460	flagged	The wording should distinguish other HCV-associated conditions from risk factors for this skin disorder.
+1662	W05-ME-0391	flagged	The stem may imply a routine 48-hour albumin challenge; newer criteria do not require it. The listed alternatives do not have equivalent status or evidence as first-line therapy.
+1664	W05-ME-0393	skipped	Precise albumin dosing and eligibility need specialist verification.
+1665	W05-ME-0394	flagged	Transplant addresses the underlying liver disease but does not guarantee full renal recovery.
+1682	W05-ME-0029	skipped	Exact starting dose needs source verification.
+1683	W05-ME-0030	skipped	Starting dose in chronic kidney disease needs source verification.
+1688	W05-ME-0273	flagged	Acetaminophen is not a treatment for malnutrition or sepsis; describe these as risk factors instead.
+1690	W05-ME-0275	flagged	The current acute-care threshold cited in some guidance differs from the rationale's fixed threshold.
+1693	W05-ME-0871	flagged	The rationale overgeneralizes treatment to intermediate probability without addressing bleeding risk.
+1695	W05-ME-0873	skipped	Precise platelet recovery threshold and anticoagulant transition need specialist verification.
+1697	W05-ME-0875	flagged	The timing and platelet nadir are typical patterns, not strict diagnostic boundaries.
+1702	W05-ME-0936	flagged	The cited treatment-timing trials do not by themselves establish the transmission claim.
+1703	W05-ME-0937	flagged	The rationale generalizes timing across guidelines and combines distinct meningitis exceptions into one interval.
+1705	W05-ME-0939	skipped	Exact drug interaction dose adjustment needs source verification.
+1706	W05-ME-0940	flagged	Negative cultures and immune recovery support but do not confirm the diagnosis or rule out treatment failure.
+1711	W05-ME-0932	flagged	The blanket CD4 rule does not distinguish ART status or viral suppression considerations across guidelines.
+1712	W05-ME-0933	flagged	For immediately sight-threatening disease, local therapy supplements rather than simply replaces systemic treatment.
+1727	W05-ME-0587	flagged	The enzyme mechanism is correct; a rapid normalization of calcium cannot be assumed.
+1728	W05-ME-0588	flagged	The rationale understates serious hypocalcemia risk in advanced kidney disease and overgeneralizes renal cutoffs.
+1729	W05-ME-0589	flagged	The arithmetic is correct, but the severity label and implied ability to infer ionized calcium are misleading.
+1730	W05-ME-0590	flagged	The hypokalemia distractor does not distinguish apparent QT prolongation from T–U fusion.
+1738	W05-ME-0366	flagged	This is a classic early finding, not an invariant sequence or reliable indicator of onset.
+1739	W05-ME-0367	flagged	In extreme leukocytosis, the plasma sample may also be affected; it does not confirm the artifact by itself.
+1741	W05-ME-0369	flagged	The pattern signals risk of cardiac arrest, not certainty about the next rhythm. This ECG pattern signals high risk, not certainty that the next rhythm will be specified.
+1742	W05-ME-0370	flagged	Absence of a potassium mechanism does not make an intubation drug unconditionally safe in burns or severe trauma.
+1743	W05-ME-0371	skipped	Exact emergency calcium formulation and dose require specialist verification.
+1745	W05-ME-0373	flagged	The listed removal approaches are not interchangeable in ESRD; residual kidney function and urgency matter.
+1746	W05-ME-0374	flagged	The rationale does not establish the comparison of adverse-event risk or explain the specific exchange mechanism.
+1747	W05-ME-0375	flagged	The rationale of one distractor overstates the net glucose effect of insulin given with dextrose.
+1753	W05-ME-0361	flagged	The distractor's calculation implies 210 exactly, and the description as impossible is unwarranted.
+1754	W05-ME-0362	skipped	Exact correction rate for chronic hypernatremia requires specialist verification.
+1755	W05-ME-0363	flagged	The explanation does not qualify lithium-specific treatment choice or acknowledge the drug interaction with thiazides.
+1757	W05-ME-0365	flagged	The keyed option is truncated; it should specify what water intake needs to match.
+1761	W05-ME-0508	flagged	Fluid resuscitation is the priority, but rate and choice of isotonic crystalloid should be individualized. The explanation gives a fixed aggressive rate without the necessary individualized limits.
+1762	W05-ME-0509	flagged	Current approaches do not switch fluids on corrected sodium alone; the osmolality response matters.
+1767	W5G182	flagged	Macroprolactin is a circulating complex that can be measured; calling it only an assay artifact is misleading.
+1771	CV22-INI1	skipped	Exact threshold and terminology in the cited guideline need source verification.
+1783	W05-ME-0147	flagged	Angioplasty is not uniformly curative and is an option in appropriately selected patients.
+1785	W05-ME-0149	flagged	The drug is appropriate among the alternatives, but kidney function is needed to support the proposed starting dose. The cited trial does not support the blanket comparison with all listed classes.
+1791	W05-ME-0141	skipped	Exact emergency hemodynamic targets and regimen need specialist verification.
+1792	W05-ME-0142	skipped	Exact emergency blood-pressure target needs specialist verification.
+1793	W05-ME-0143	flagged	The rationale treats the timeline as universal rather than tying it to outpatient reassessment and clinical context.
+1795	W05-ME-0145	skipped	Emergency pregnancy drug restrictions need specialist verification; the alternatives mix routes.
+1798	W05-ME-0592	skipped	Exact emergency infusion regimen needs specialist verification.
+1812	W05-ME-0377	flagged	Magnesium deficiency contributes to refractory hypokalemia, but repletion can proceed concurrently with urgent potassium treatment.
+1813	W05-ME-0378	skipped	Exact emergency potassium infusion parameters need specialist verification.
+1814	W05-ME-0379	flagged	The diagnosis is clear, but the keyed option does not state the requested acute precaution.
+1824	W05-ME-0351	flagged	The exact fluid limit should be individualized, and response to isotonic saline cannot be predicted from urine osmolality alone.
+1825	W05-ME-0352	flagged	The calculation follows the chosen coefficient, but the source omits an alternative commonly accepted coefficient.
+1842	GH11-Q2	flagged	Proctocolectomy removes colonic disease in ulcerative colitis but does not ensure all disease-associated manifestations resolve.
+1864	W05-ME-0668	flagged	Anticoagulation is appropriate; the added postpartum transition choices need qualification, especially if breastfeeding.
+1865	W05-ME-0669	flagged	A blood patch is a common initial intervention, but it is not necessarily definitive when a specific leak persists.
+1866	W05-ME-0670	flagged	The source lists stenting as an equivalent urgent option without specifying selection and the limits of evidence.
+1870	W05-ME-0082	flagged	The key combines two organisms although the stem asks for one; geographic ranking varies.
+1872	W05-ME-0084	flagged	The blanket statement does not distinguish ESC guidance permitting consideration in selected high-risk patients.
+1891	W05-ME-0847	flagged	The source uses a broad prevalence claim across groups without limiting population or era.
+1892	W05-ME-0848	flagged	Distinguishing auricular involvement is useful but not pathognomonic.
+1918	CV27-INI1	flagged	The surgical and PET criteria have qualifying conditions that the blanket rationale does not state.
+1925	W05-ME-0074	flagged	New block raises strong concern for local extension but does not independently demonstrate an abscess.
+1927	W05-ME-0076	flagged	The source's fixed course for every native-valve presentation overlooks selected shorter right-sided regimens.
+1928	W05-ME-0077	skipped	Precise prosthetic-valve regimen and adjunct durations need specialist verification.
+1929	W05-ME-0078	skipped	Exact dose and duration for infective endocarditis need specialist verification.
+1930	W05-ME-0079	flagged	A vegetation size threshold is attached to emboli, and several listed early surgery indications need clinical qualifications.
+1931	W05-ME-0080	flagged	The ranking and precise time definition depend on the population; perioperative origin is not established for every early case.
+1945	W5F200	flagged	The distractor explanations overgeneralize conclusions about specific non-primary outcomes.
+1948	W05-ME-0681	flagged	The frontal-eye-field distractor reverses the expected direction of the gaze deficit.
+1949	W05-ME-0682	flagged	A compressive aneurysm does not invariably involve the pupil; pupil sparing must not be used to rule it out.
+1950	W05-ME-0683	flagged	Painful Horner syndrome supports concern, but facial anhidrosis is variable and often absent in distal internal carotid lesions.
+1952	W05-ME-0685	flagged	The nerve's vulnerable course explains the finding, but the superlative length and exclusive vulnerability claims are overstatements.
+1956	W05-ME-0621	flagged	Endocarditis can cause cerebral microbleeds and need not present with fever in every case.
+1957	W05-ME-0622	skipped	Exact acute blood-pressure targets require specialist verification.
+1958	W05-ME-0623	skipped	Exact emergency reversal regimen requires specialist verification.
+1959	W05-ME-0624	flagged	Hydrocephalus and decline justify this choice; a diameter above 3 cm alone is not the universal current surgical rule.
+1968	W02-IM-674	skipped	The current product-label interaction needs source verification.
+1969	W05-ME-0236	flagged	The imaging describes UIP, but an idiopathic cause still requires exclusion of alternative etiologies.
+1970	W05-ME-0237	flagged	The cited trial's harmful arm was triple therapy, not a direct trial of the two-drug combination alone.
+1971	W05-ME-0238	flagged	Extrapulmonary restriction can also reduce measured DLCO, depending in part on alveolar volume.
+1972	W05-ME-0239	flagged	The distractor's claim that a precise delay necessarily causes fatal decline is too absolute.
+1980	W05-ME-0852	flagged	The rationale makes endoscopy and celiac testing universal without distinguishing contraindications and guideline scope.
+1988	W05-ME-0407	flagged	CTA is appropriate, but it is not limited to confirming a presumed arterial occlusion.
+1989	W05-ME-0408	flagged	The distractor characterizes C. difficile colitis as necessarily diffuse.
+1994	W05-ME-0866	flagged	The source overgeneralizes the treatment threshold and bleeding exceptions rather than reflecting the conditional recommendation.
+1995	W05-ME-0867	flagged	Alternative tubes help investigate clumping but do not invariably establish an accurate count without checking the repeat specimen.
+1996	W05-ME-0868	flagged	The broad combination is appropriate, but the rationale mislabels the fastest source of an immediate platelet increment.
+1997	W05-ME-0869	flagged	The option includes an injected alternative even though the stem asks for an oral agent.
+1998	W05-ME-0870	flagged	HIV and HCV testing are standard; routine H. pylori testing is not universally recommended for every adult.
+2004	W05-ME-0633	flagged	The stated rate appears to confuse overall major congenital malformations with neural tube defects.
+2007	W5G012	flagged	Near-duplicate of a preceding myoclonic epilepsy item.
+2008	W5I494	flagged	The treatment aside presents lamotrigine as broadly preferred without its potential to aggravate myoclonus. Near-duplicate of preceding myoclonic epilepsy items.
+2018	NE09-Q1	flagged	The distractor labels nonspecific findings as defining the comparator conditions.
+2022	W05-ME-0741	skipped	Acute emergency management item needs qualified clinical verification.
+2025	W05-ME-0744	skipped	Acute toxicologic presentation; selected option also gives emergency management.
+2026	W05-ME-0745	skipped	Acute toxicologic treatment requires qualified clinical verification.
+2028	W5G054	flagged	Near-duplicate of the preceding antibody item.
+2029	W5E384	skipped	Specialized infectious disease treatment requires qualified clinical verification.
+2051	W05-ME-0126	skipped	Emergency arrhythmia dosing requires qualified clinical verification.
+2052	W05-ME-0127	skipped	Emergency arrhythmia management requires qualified clinical verification.
+2075	MG19-Q2	skipped	Emergency spinal cord compression management requires qualified clinical verification.
+2076	W05-ME-0771	skipped	Emergency medication dosing requires qualified clinical verification.
+2077	W05-ME-0772	skipped	Emergency spinal management requires qualified clinical verification.
+2078	W05-ME-0773	flagged	The explanation presents overlapping syndromes as having invariant bedside distinctions. These are typical tendencies, not a reliable distinction in every case.
+2079	W05-ME-0774	skipped	Emergency spinal infection treatment requires qualified clinical verification.
+2080	W05-ME-0775	skipped	Invasive procedure decision in an emergency needs qualified clinical verification.
+2090	W05-ME-0231	skipped	Precise ventilator settings in critical illness require qualified clinical verification.
+2091	W05-ME-0232	skipped	Precise critical care intervention timing requires qualified clinical verification.
+2092	W05-ME-0233	skipped	Critical care ventilator management requires qualified clinical verification.
+2093	W05-ME-0234	flagged	The association does not validate the asserted universal treatment target. The association does not by itself establish a causal intervention target.
+2094	W05-ME-0235	skipped	Specialized emergency rescue management requires qualified clinical verification.
+2099	W5F330	flagged	A low calculated value does not strongly predict successful extubation by itself. The calculation is correct, but the index alone cannot predict extubation success.
+2123	W05-ME-0331	flagged	Diagnostic performance for membranous nephropathy does not establish primary attribution. Primary or idiopathic attribution requires clinical context; the antibody supports the associated disease.
+2125	W05-ME-0333	flagged	Linear staining also occurs in other contexts and is not conclusive by itself. The nodular pattern is characteristic, not uniquely diagnostic.
+2126	W05-ME-0334	flagged	The biopsy indication is individualized; absent retinopathy alone is not a universal mandate.
+2139	W05-ME-0286	skipped	Acute electrolyte replacement and wording about definitive therapy require qualified clinical verification.
+2140	W05-ME-0287	flagged	The pattern suggests mineralocorticoid activity but does not by itself define that etiology.
+2157	W05-ME-0061	skipped	Guideline-specific surgical referral criteria require qualified clinical verification.
+2159	W05-ME-0063	skipped	Interpreting precise echocardiographic severity cutoffs requires qualified clinical verification.
+2160	W05-ME-0064	flagged	Cardiac resynchronization is conditional on eligibility, not mandatory for every patient.
+2166	W05-ME-0057	skipped	Anticoagulation choice with a precise monitoring target needs qualified clinical verification.
+2167	W05-ME-0058	flagged	Low anatomy score alone is not sufficient to establish candidacy.
+2169	W05-ME-0060	skipped	Emergency management during pregnancy requires qualified clinical verification.
+2172	W5F120	flagged	Near-duplicate of preceding mitral prolapse auscultation item.
+2175	W05-ME-0281	flagged	The reported pH is inconsistent with bicarbonate and carbon dioxide values.
+2176	W05-ME-0282	flagged	An undefined ratio is not greater than a numeric cutoff. The requested ratio is undefined with a zero bicarbonate delta; the delta gap can support the inference.
+2179	W05-ME-0285	flagged	Overcorrection is not part of simple compensation; the claimed exception is incorrect. The universally stated principle is that simple compensation does not overcorrect; 'rarely' is imprecise.
+2191	W05-ME-0946	skipped	Emergency invasive fungal treatment requires qualified clinical verification.
+2192	W05-ME-0947	skipped	Urgent post-exposure prophylaxis requires qualified clinical verification.
+2193	W05-ME-0948	skipped	Emergency toxin-related illness treatment requires qualified clinical verification.
+2194	W05-ME-0949	skipped	Emergency bleeding management requires qualified clinical verification.
+2195	W05-ME-0950	skipped	Precise treatment dosing for severe illness requires qualified clinical verification.
+2202	EN12-Q2	flagged	The stem already supplies all matching pairs.
+2210	W05-ME-0716	skipped	Acute relapse treatment with a precise regimen requires qualified clinical verification.
+2213	W05-ME-0719	flagged	The antibody index characterizes risk; it is not the test that evaluates a symptomatic suspected case.
+2214	W05-ME-0720	flagged	The monitoring wording conflates scheduled ECG checks with universal continuous ECG monitoring.
+2224	W05-ME-0736	flagged	The comparator antibody is not specific to only the named syndrome. 'Most specific first-line' conflates performance and ordering; a negative result does not exclude the disorder.
+2225	W05-ME-0737	flagged	Thymic imaging is appropriate, but contrast CT is not the only modality and surgery is indication-dependent.
+2227	W05-ME-0739	flagged	Treatment can benefit this subtype but does not uniformly induce durable remission.
+2228	W05-ME-0740	flagged	A decrement supports impaired transmission but does not independently localize it to the postsynaptic side.
+2239	W5F198	skipped	Acute myopericarditis disposition requires qualified clinical verification.
+2251	W05-ME-0382	flagged	Strong evidence for a urinary effect should not be conflated with uniform reductions in recurrence. The question assesses the urinary effect, not whether treatment always reduces recurrence.
+2252	W05-ME-0383	skipped	Precise urine targets differ for dissolution and prevention and need clinical verification.
+2254	W05-ME-0385	skipped	Emergency obstructed urinary infection management requires qualified clinical verification.
+2255	W05-ME-0386	flagged	The rationale treats a pH level and an operative requirement as universal.
+2258	W05-ME-0389	skipped	Precise drug dosing and selection criteria require qualified clinical verification.
+2307	W05-ME-0326	flagged	Near-duplicate of preceding mechanism of nephrotic thrombosis item.
+2308	W05-ME-0327	flagged	The comparator description omits complement-mediated patterns without prominent IgG.
+2309	W05-ME-0328	flagged	The stem already identifies the variant.
+2310	W05-ME-0329	flagged	Edema and hyperlipidemia are classic features, not universal required components. The quartet is classic, but edema and hyperlipidemia need not independently define every case.
+2359	W02-IM-543	skipped	Exact current expert nomenclature is not sufficiently certain for a blind key.
+2381	W02-IM-880	flagged	Near-duplicate of the preceding sleep-related focal epilepsy pattern item.
+2394	W05-ME-0721	flagged	The distractor overstates syndrome specificity of the antibody. Near-duplicate of preceding antibody identification item.
+2395	W05-ME-0722	flagged	The rationale adds a drug that is generally ineffective rather than established to precipitate severe relapses.
+2397	W05-ME-0724	skipped	Emergency rescue treatment for acute neurologic injury requires qualified clinical verification.
+2398	W05-ME-0725	skipped	The rationale adds treatment for acute pediatric encephalopathy.
+2401	W05-ME-0276	flagged	Negative urine gap supports ammonium excretion here but cannot confirm the etiology on its own.
+2402	W05-ME-0277	flagged	Surrogate interpretation is conditional, not a one-to-one rule for causes.
+2404	W05-ME-0279	flagged	Urine pH can be relatively high in diarrheal acidosis and can vary in type 4 disease.
+2406	W5F435	flagged	The gap cannot prove the specific extrarenal cause. The negative gap supports ammonium excretion but does not identify diarrhea as the specific cause.
+2408	W05-ME-0761	flagged	The characteristic triad supports suspicion; it is not independently definitive.
+2409	W05-ME-0762	flagged	The stated opening-pressure cutoff is not a universal requirement, and response is not guaranteed. Near-duplicate of preceding lumbar tap test item.
+2410	W05-ME-0763	flagged	The fixed response percentage and proposed mechanism are overconfident. The quoted response rate is cohort-dependent and should be sourced or omitted.
+2411	W05-ME-0764	flagged	The distractor treats one imaging cutoff as a universal requirement.
+2412	W05-ME-0765	skipped	The explanation adds device adjustment for a potentially serious post-procedure complication.
+2417	W05-ME-0011	flagged	Elevated troponin alone does not establish acute injury; a rise or fall is needed. A troponin rise or fall would better distinguish acute infarction from chronic injury.
+2418	W05-ME-0012	skipped	Time-sensitive invasive cardiac management requires qualified clinical verification.
+2420	W05-ME-0014	skipped	Time-sensitive invasive cardiac management in shock requires qualified clinical verification.
+2421	W05-ME-0015	flagged	The mismatch alone is not sufficient to define infarction without acute injury and evidence of ischemia.
+2428	W05-ME-0986	skipped	Emergency reversal dosing requires qualified clinical verification.
+2429	W05-ME-0987	flagged	The correct option is truncated and should clearly distinguish the two seizure risk factors.
+2430	W05-ME-0988	skipped	Emergency treatment of stimulant-associated cardiac findings needs qualified clinical verification.
+2432	W05-ME-0990	skipped	Emergency toxin elimination decisions require qualified clinical verification.
+2433	W05-ME-0956	skipped	Emergency antidote titration requires qualified clinical verification.
+2435	W05-ME-0958	flagged	The rationale presents one proposed mechanism as established.
+2437	W05-ME-0960	skipped	The rationale adds emergency antidote selection and specific toxicology claims.
+2446	W05-ME-0356	skipped	Emergency electrolyte dosing requires qualified clinical verification.
+2447	W05-ME-0357	skipped	Precise correction limits in a high-risk case require qualified clinical verification.
+2448	W05-ME-0358	skipped	Emergency reversal of electrolyte overcorrection requires qualified clinical verification.
+2450	W05-ME-0360	flagged	The rationale omits exchangeable potassium in the sodium balance relation and misstates the role of simple cation shifting.
+2452	W5G039	skipped	Precise correction limits in a high-risk case require qualified clinical verification.
+2468	W05-ME-0597	flagged	The distractor conflates loss of anabolic gains with the distinctive withdrawal rebound seen with another drug class.
+2469	W05-ME-0598	flagged	A diagnosed atypical fracture requires clinical management, not simply consideration of an elective drug holiday.
+2470	W05-ME-0599	flagged	Avoid categorical claims about the effects of discontinuation across patient groups.
+2471	W05-ME-0600	skipped	Precise infusion dosing requires qualified clinical verification.
+2487	W05-ME-0251	flagged	Postcapillary hemodynamics are not sufficient to settle the etiology without context. Near-duplicate of preceding threshold item; these hemodynamics are not unique to Group 1.
+2488	W05-ME-0252	flagged	An epidemiologic estimate is given without distinguishing incidence from prevalence.
+2489	W05-ME-0253	flagged	A distractor assumes a wedge pressure not supplied in the case. These findings raise suspicion but cannot establish a pulmonary hypertension group without evaluating alternatives.
+2490	W05-ME-0254	flagged	Potential worsening is not universal; individualized assessment matters.
+2492	W05-ME-0256	flagged	The response definition omits the requirement that cardiac output be maintained or increase.
+2494	W05-ME-0258	flagged	Liver monitoring requirements are not uniform across the drugs grouped together.
+2495	W05-ME-0259	flagged	The distractor asserts a universal oxygen threshold rather than contextual eligibility.
+2496	W05-ME-0260	flagged	Low TAPSE is prognostic but is not a formal REVEAL risk-score component.
+2498	W5F312	flagged	The isolated postcapillary criterion includes an upper boundary that the distractor excludes. Near-duplicate of preceding precapillary hemodynamic threshold items.
+2508	W05-ME-0961	skipped	Emergency treatment decision; specialist review needed.
+2509	W05-ME-0962	flagged	Clarify the distinction between glutathione conjugation and downstream mercapturate formation.
+2510	W05-ME-0963	skipped	Emergency treatment decision; specialist review needed.
+2511	W05-ME-0964	skipped	Emergency transplant criteria; specialist verification needed.
+2512	W05-ME-0965	skipped	Acute decontamination dosing; specialist review needed.
+2514	W05-ME-0701	flagged	The peripheral inhibitor reduces nausea risk; it does not guarantee prevention.
+2517	W05-ME-0704	flagged	Compound option conflates agents with distinct receptor effects and evidence. The grouped options have different receptor profiles and evidence, and motor safety is not guaranteed.
+2523	W5G046	skipped	Precise dosage in a treatment question needs specialist verification.
+2527	W5F159	skipped	Current lactation guidance and the absolute wording need specialist verification.
+2532	W05-ME-0576	flagged	Asks for a single most sensitive test but combines two screening approaches in the answer.
+2533	W05-ME-0577	flagged	The second step is conditional, not mandatory.
+2536	W05-ME-0580	skipped	Immediate intraoperative treatment needs specialist review.
+2545	W05-ME-0201	flagged	The gradient supports a cardiac pseudoexudate without confirming the etiology by itself.
+2546	W05-ME-0202	flagged	LDH terms should specify the fluid-to-serum ratio and the serum laboratory reference limit. Very low triglycerides argue against, but do not always exclude, chylothorax.
+2547	W05-ME-0203	flagged	The distractor descriptions overgeneralize the fluid profile and appearance.
+2548	W05-ME-0204	flagged	Elevated ADA supports the likely diagnosis in context but does not confirm it alone.
+2556	W5F299	flagged	Staying above the rib reduces risk but does not eliminate vascular injury.
+2564	W05-ME-0211	skipped	Emergency procedure choice; specialist review needed.
+2566	W05-ME-0213	skipped	Urgent procedure indication; specialist review needed.
+2567	W05-ME-0214	flagged	Characteristic sign, but the absolute specificity claim is overstated. Absolute specificity is overstated; there are mimics.
+2571	W05-ME-0836	flagged	The distractors present common antibody associations as universal.
+2572	W05-ME-0837	skipped	Pediatric treatment dose and timing need specialist review.
+2573	W05-ME-0838	flagged	The diagnosis is supported, but added treatment wording is overly absolute for a complex vascular complication.
+2574	W05-ME-0839	skipped	Complex infection-associated vasculitis protocol needs specialist review.
+2575	W05-ME-0840	flagged	Cessation substantially reduces risk; avoid saying it guarantees prevention.
+2582	W5F477	skipped	Current postarrest management guidance needs specialist verification.
+2584	W05-ME-0337	flagged	An RPGN presentation does not independently indicate one immunosuppression and plasma exchange regimen.
+2586	W05-ME-0339	flagged	Specify X-linked disease; other forms can involve different type IV collagen chains.
+2587	W05-ME-0340	skipped	Current disease-specific treatment recommendations and absolute wording need specialist review.
+2596	W05-ME-0009	flagged	Avoid categorical claims about scar-healing effects, aneurysm risk, and anticoagulation without clinical context.
+2597	W05-ME-0010	flagged	The step-up is the distinguishing finding; the added numeric cutoff should not be presented as universally confirmatory.
+2610	W05-ME-0571	flagged	Fixed screening cutoffs are not universal across assays, units, patient preparation, and guidelines.
+2611	W05-ME-0572	flagged	The distractor wrongly credits the screening ratio alone with establishing this confirmed diagnosis.
+2613	W05-ME-0574	flagged	The correct response lists several distinct drug classes; ask which agents rather than which class. Do not present medication withdrawal as unconditional; timing and safety depend on context.
+2630	W05-ME-0581	flagged	Do not use a fixed parathyroid hormone number independent of assay and clinical context.
+2631	W05-ME-0582	flagged	Asks for diagnosis and management but the best option gives only a diagnosis. The ratio and family history are supportive rather than independently definitive; multiple genes can cause the disorder.
+2632	W05-ME-0583	skipped	Exact guideline thresholds should be verified; the item also obscures whether criteria are independent.
+2634	W05-ME-0585	flagged	These are commonly used studies, not a universally superior localization pair.
+2636	W05-ME-0041	flagged	Resynchronization and adding a defibrillator are separate eligibility decisions; the stated criteria do not alone establish both.
+2637	W05-ME-0042	skipped	Exact device eligibility timing is context-dependent and needs specialist review.
+2638	W05-ME-0043	skipped	Current device eligibility classifications need specialist review.
+2639	W05-ME-0044	skipped	Device eligibility depends on clinical and guideline context not fully supplied.
+2642	W5F024	skipped	Post-revascularization device reassessment timing needs specialist review.
+2649	W05-ME-0708	flagged	The clinical syndrome is identifiable; it does not establish the underlying pathology in parentheses.
+2651	W05-ME-0710	flagged	State what starts the one-year interval: motor symptoms of parkinsonism.
+2655	W05-ME-0521	flagged	First-line medical treatment is usual, but the rationale omits exceptions for immediately threatened vision.
+2656	W05-ME-0522	flagged	The hook effect is correct; the dilution needed is assay- and laboratory-dependent.
+2659	W05-ME-0525	flagged	Macroprolactin is usually less active, and residual monomeric prolactin can still matter.
+2662	W05-ME-0066	skipped	Exact anticoagulation targets require specialist verification.
+2663	W05-ME-0067	skipped	Exact anticoagulation targets require specialist verification.
+2664	W05-ME-0068	skipped	Urgent prosthetic valve evaluation needs specialist review.
+2666	W05-ME-0070	skipped	Pregnancy anticoagulation dosing and recommendations need specialist verification.
+2691	W05-ME-0216	flagged	The rule also requires ruling out qualifying recent trauma, which is not stated. The explanation applies a negative rule without establishing every criterion in the stem.
+2692	W05-ME-0217	flagged	The imaging recommendation is supported; added empiric anticoagulation cannot be presumed after recent surgery.
+2696	W05-ME-0221	skipped	Emergency reperfusion selection needs specialist review.
+2697	W05-ME-0222	skipped	Urgent intervention after major bleeding needs specialist review.
+2699	W05-ME-0224	flagged	Combines options without distinguishing tumor-associated GI bleeding risk relevant to treatment selection. Comparative treatment claims need agent selection and bleeding-risk qualification.
+2700	W05-ME-0225	flagged	Specify anatomically operable disease; the procedure is not universally suitable or curative.
+2701	W5F301	skipped	Emergency reperfusion after recent surgery needs specialist review.
+2715	W02-IM-161	skipped	Specific wording of the cited newer guidance was not independently verified.
+2750	W02-IM-847	skipped	Exact newly introduced classification categories need verification.
+2751	W02-IM-848	skipped	Exact newly introduced severity categories need verification.
+2752	W02-IM-849	skipped	Exact newly introduced severity categories need verification.
+2767	W05-ME-0674	flagged	Correct choice ends in a truncation; write out the respiratory finding.
+2768	W05-ME-0675	flagged	Reduced cerebral blood flow is the mechanism; a specific numeric cutoff does not establish safety.
+2771	W05-ME-0341	skipped	Emergency combination treatment needs specialist review.
+2772	W05-ME-0342	flagged	A full-house pattern is characteristic but not pathognomonic for lupus nephritis.
+2774	W05-ME-0344	skipped	Current induction regimens for severe disease need specialist review.
+2796	W05-ME-0346	flagged	Correct option ends with a truncated term that should be written out. Isolated proximal acidosis does not necessarily cause the additional solute losses listed in a distractor.
+2797	W05-ME-0347	flagged	Urine pH in proximal acidosis depends on the serum bicarbonate relative to its renal threshold.
+2800	W05-ME-0350	flagged	Aldosterone elevation is not universal in proximal acidosis.
+2806	W05-ME-0293	flagged	A normal gradient supports hypoventilation; the normal range depends on age and conditions and does not exclude concurrent disease.
+2815	W05-ME-0243	flagged	Stopping the drug is primary; systemic steroids depend on clinical severity and are not universal. Discontinuation is primary; steroids are not obligatory in all cases.
+2816	W05-ME-0244	flagged	The exposure-linked pattern supports the diagnosis but is not independently definitive.
+2817	W05-ME-0245	flagged	A single positive blood test is not equivalent to confirmed sensitization; interpret testing together with the lung findings.
+2827	W05-ME-0801	flagged	A fixed specificity above 95% is assay- and population-dependent. Fixed specificity estimates depend on the assay and comparison population.
+2828	W05-ME-0802	flagged	Folate is appropriate; schedules vary and not all listed protective effects are equally established.
+2829	W05-ME-0803	flagged	The listed tests identify key infections; describe serology in terms of the full screening and reactivation-risk assessment.
+2831	W05-ME-0805	flagged	This assesses instability when indicated; routine imaging is not uniformly required. Lumbar involvement is uncommon, not categorically absent.
+2860	W02-IM-561	flagged	A distractor invents an immunoglobulin-deposition result that is not reported in the stem.
+2880	W05-ME-0974	skipped	Emergency dialysis indication needs specialist review.
+2881	W05-ME-0975	skipped	Acute poisoning monitoring interval needs specialist review.
+2890	W05-ME-0246	flagged	Use spontaneous remission rather than cure. Use a qualitative remission statement unless the population and follow-up are specified.
+2893	W05-ME-0249	flagged	The distractor conflates a broad syndrome of gland enlargement with one particular cause.
+2905	W05-ME-0911	flagged	The eschar is characteristic but not pathognomonic, and the pediatric treatment generalization is too broad.
+2906	W05-ME-0912	skipped	Emergency infection management needs specialist review.
+2907	W05-ME-0913	skipped	Pregnancy antibiotic choice and exact course need specialist verification.
+2908	W05-ME-0914	flagged	The eschar is not pathognomonic; the distractor overstates its specificity.
+2909	W05-ME-0915	skipped	Acute drug reaction and subsequent management need specialist review.
+2911	W05-ME-0261	skipped	Emergency bundle details need specialist verification.
+2913	W05-ME-0263	skipped	Acute shock resuscitation choice needs specialist review.
+2915	W05-ME-0265	skipped	Urgent source control timing needs specialist verification.
+2927	W05-ME-0266	skipped	Emergency vasopressor choice and pressure target need specialist verification.
+2928	W05-ME-0267	skipped	Emergency vasopressor dosing needs specialist verification.
+2929	W05-ME-0268	skipped	Emergency corticosteroid regimen and dose need specialist verification.
+2930	W05-ME-0269	skipped	Exact critical-care transfusion threshold needs specialist verification.
+2931	W05-ME-0270	skipped	Emergency vasoactive drug selection needs specialist review.
+2944	W5I390	skipped	Pediatric antimicrobial selection depends on current guidelines and local susceptibility.
+2946	W05-ME-0296	flagged	The described findings fit, but fever, hypotension, and normal BNP are not required parts of the definition.
+2947	W05-ME-0297	skipped	Acute transfusion reaction management needs specialist review.
+2950	W05-ME-0300	skipped	Emergency transfusion reaction sequence needs specialist review.
+2953	W05-ME-0536	skipped	Exact fluid restriction prescription needs specialist verification.
+2956	W05-ME-0539	flagged	Correct option ends with a truncated term that should be written out.
+2957	W05-ME-0540	flagged	Volume findings and response to saline can help but do not make the distinction reliable on their own.
+2961	W05-ME-0861	skipped	Acute chest syndrome emergency management needs specialist review.
+2962	W05-ME-0862	flagged	The diagnostic mechanism is sound, but the added transfusion advice lacks clinical qualification.
+2963	W05-ME-0863	flagged	The distractor wrongly implies that iron deficiency cannot occur in people with this disorder.
+2964	W05-ME-0864	skipped	Pediatric stroke emergency treatment and target need specialist review.
+2965	W05-ME-0865	flagged	The association is established; avoid implying that the proposed risk factors are unique or wholly explain it.
+2986	W05-ME-0806	flagged	Retinal screening intervals depend on risk; do not use the same timing for everyone.
+2988	W05-ME-0808	skipped	Current induction regimens for severe disease need specialist review.
+2989	W05-ME-0809	flagged	Renal and CNS involvement are uncommon, not impossible; the choice states sparing categorically. Organ sparing and antibody patterns are typical only; involvement and serology vary by culprit drug.
+2990	W05-ME-0810	flagged	Diagnosis is clear, but the introductory surveillance requirement is guideline-dependent.
+2999	W05-ME-0951	skipped	Emergency antivenom dosing needs specialist verification.
+3000	W05-ME-0952	skipped	Emergency anaphylaxis dose and sequence need specialist verification.
+3001	W05-ME-0953	skipped	Exact high-stakes regimen not independently confirmed offline.
+3003	W05-ME-0955	flagged	Splinting is appropriate, but the limb position and elevation claims are not universal first-aid guidance.
+3013	W05-ME-0466	skipped	Exact high-stakes regimen not independently confirmed offline.
+3015	W05-ME-0468	flagged	The pattern supports secondary peritonitis but does not establish perforation specifically. The data suggest a secondary source, not specifically bowel perforation or universally operative management
+3016	W05-ME-0469	skipped	Exact high-stakes regimen not independently confirmed offline.
+3027	W05-ME-0636	flagged	The flat dose needs a weight-based maximum and route qualification.
+3028	W05-ME-0637	flagged	The trial found similar response rates, not proof of equivalence. Comparable response rates do not establish equivalence or identical safety.
+3029	W05-ME-0638	flagged	EEG is indicated, but a universal burst-suppression target is not established. Continuous EEG is appropriate; the required depth of suppression is not uniform.
+3030	W05-ME-0639	skipped	Exact high-stakes antidote instructions not independently confirmed offline.
+3031	W05-ME-0640	flagged	Clarify the duration criterion for recurrent seizures without recovery. The timing milestones mark risk and treatment thresholds; lasting injury is not inevitable at a fixed minute.
+3039	W05-ME-0001	skipped	Exact high-stakes regimen not independently confirmed offline.
+3040	W05-ME-0002	key_wrong	Half-dose tenecteplase is the intended modification; the proposed clopidogrel load is not routinely correct at this age. The exact option includes a clopidogrel load, conflicting with the explanation
+3041	W05-ME-0003	flagged	Concordance strongly supports an occlusion pattern but is not a stand-alone definitive diagnosis. An ECG criterion can strongly support, but not unconditionally confirm, an acute occlusion.
+3042	W05-ME-0004	flagged	Specify the lower end of the usual window, not just an upper limit.
+3043	W05-ME-0005	key_wrong	The ECG favors RCA over LCx but cannot reliably identify a proximal occlusion without more evidence. The findings favor RCA, not specifically its proximal segment.
+3044	W05-ME-0021	flagged	Preload reduction is dangerous here; output collapse is not universal and management is individualized.
+3046	W05-ME-0023	skipped	Exact high-stakes regimen not independently confirmed offline.
+3048	W05-ME-0025	key_wrong	With profound hypotension, dobutamine alone may be inappropriate; the item lacks a vasopressor choice. Profound hypotension may require pressor support; isolated inotropy is not a uniformly appropria
+3059	W05-ME-0797	flagged	The evidence for LAM concerns lung-function outcomes; it is not simply a lesion that shrinks.
+3061	W05-ME-0799	flagged	NF1-associated renal artery stenosis has several morphologies; it is not always classic fibromuscular dysplasia. Budd–Chiari is hepatic venous outflow obstruction, not portal-vein thrombosis.
+3062	W05-ME-0800	flagged	Surveillance targets, start ages and intervals differ; pheochromocytoma is not uniformly malignant. The rationale does not establish a single annual screening schedule or the claim of often-secreted 
+3064	MG10-Q3	flagged	Classic cape-like sensory loss involves crossing fibers in the anterior white commissure.
+3069	W05-ME-0626	flagged	Lumbar puncture is indicated in this timing context, but 'mandatory' overstates some accepted diagnostic pathways. Clearance of red cells across tubes is not a reliable discriminator; xanthochromia a
+3071	W05-ME-0628	flagged	Aneurysm-associated CN III findings are characteristic but not anatomically exclusive.
+3072	W05-ME-0629	flagged	Specify symptomatic delayed cerebral ischemia and eligibility before induced hypertension. Treatment escalation is conditional; TCD and timing do not by themselves establish the cause of deterioratio
+3077	W5G348	flagged	Cell-count ranges overlap and blood in a sample can clot; these categories are not absolute.
+3085	W05-ME-0816	flagged	Steroids increase risk, not precipitate crisis in every exposed patient; adjunct choices depend on context.
+3086	W05-ME-0817	flagged	The magnitude of excess lymphoma risk varies by cohort and lymphoma subtype.
+3087	W05-ME-0818	flagged	Anti-RNA polymerase III is the more characteristic renal-crisis association.
+3103	W05-ME-0156	flagged	A stressor and normal coronaries are common, not required diagnostic features.
+3104	W05-ME-0157	skipped	Current lactation safety for the drug class not independently confirmed offline.
+3106	W05-ME-0159	flagged	Clarify prevention during anthracycline exposure versus treatment of established cardiomyopathy.
+3107	W05-ME-0160	flagged	The toxoplasmosis explanation implies an unsupported link to megaesophagus with RBBB.
+3110	W05-ME-0977	flagged	These historical thresholds stratify risk rather than reliably predicting an impending event. Reported cutoffs give probabilistic risk estimates from historical cohorts, not an impending-event rule.
+3111	W05-ME-0978	flagged	Flumazenil acts at the benzodiazepine site; seizure risk is not inevitable in every exposure.
+3112	W05-ME-0979	flagged	Norepinephrine is preferred in this context; the explanation overgeneralizes alternative pressors and mechanism.
+3113	W05-ME-0980	flagged	This is a potential highly selected rescue adjunct, not a routine mandated intervention. Lipid emulsion is a selected rescue option with limited evidence, not a uniformly recommended regimen.
+3118	EN04-Q2	flagged	The sequence is guideline-dependent, and organification blockade and inhibition of release should not be conflated.
+3121	W05-ME-0546	flagged	The question should name the guideline; the mandatory timing is not stated identically across frameworks. This sequence is not universal across guidelines; beta-blockade also depends on hemodynamics.
+3123	W05-ME-0548	flagged	IV therapy is preferred; route availability and rewarming risk should not be framed as absolutes.
+3124	W05-ME-0549	flagged	Active peripheral warming can precipitate hypotension, not inevitably cause cardiovascular collapse.
+3125	W05-ME-0550	flagged	Scintigraphy is appropriate if eligible, not mandatory regardless of circumstances.
+3137	W05-ME-0966	skipped	Safety scope.
+3138	W05-ME-0967	flagged	The emergency dosing explanation omits important continuation/dialysis adjustments if read as a complete regimen.
+3139	W05-ME-0968	key_wrong	Calcium oxalate crystals can support but do not confirm a toxic alcohol diagnosis. Calcium oxalate crystals support but do not confirm the diagnosis.
+3140	W05-ME-0969	skipped	Exact high-stakes adjunct dosing not independently confirmed offline.
+3144	W05-ME-0696	flagged	The distractor explanations use excessive absolutes about epilepsy and chronic amnesia.
+3145	W05-ME-0697	flagged	Orexin neuron loss is established; autoimmune etiology is strongly supported rather than proven in every case.
+3146	W05-ME-0698	flagged	The neurodegenerative association is strong, but conversion timing is variable. Long-term conversion and medication choice vary with population, time and individual risks.
+3147	W05-ME-0699	flagged	The iron thresholds and oral/IV choice are distinct, and management recommendations require clinical context.
+3148	W05-ME-0700	flagged	PAP improves AHI and symptoms, but normalization and blood pressure response are not guaranteed.
+3151	W02-IM-251	flagged	MR angiography is often preferred; angiographic and metabolic imaging answer different questions.
+3157	W05-ME-0663	flagged	Forehead involvement does not exclude every central lesion; check for other signs.
+3158	W05-ME-0664	flagged	Combination therapy is common but evidence and individual contraindications matter; it is not unconditional.
+3159	W05-ME-0665	flagged	Forehead sparing is suggestive, not a completely reliable discriminator; brainstem lesions can mimic peripheral palsy. The forehead sign supports localization but is not completely sensitive or speci
+3166	W05-ME-0876	flagged	The keyed option is visibly truncated and should be completed.
+3168	W05-ME-0878	flagged	The trials support faster response and reduced composite events, not a definitive standalone mortality reduction.
+3169	W05-ME-0879	skipped	Safety scope.
+3170	W05-ME-0880	flagged	Normal ADAMTS13 and negative Shiga testing alone do not establish complement-mediated disease. Complement inhibition treats confirmed disease, but these tests alone do not establish it and infection 
+3182	W05-ME-0891	flagged	The tetrad is characteristic, but meeting laboratory criteria does not require every component.
+3183	W05-ME-0892	flagged	The enzyme action is correct; screening requirements are risk- and guideline-dependent.
+3186	W05-ME-0895	flagged	Hydration is foundational, but urate prophylaxis depends on specific risk; high risk can require a different agent. Hydration targets and urate prophylaxis must account for tumor-lysis risk and volum
+3189	W05-ME-0516	key_wrong	The biochemical pattern supports exogenous insulin, not motive or intentional factitious disorder by itself. The lab pattern supports exogenous insulin, not an intentional factitious diagnosis by its
+3190	W05-ME-0517	flagged	The profile establishes endogenous hyperinsulinemic hypoglycemia, not tumor localization or etiology by itself.
+3191	W05-ME-0518	skipped	Exact high-stakes medication dose not independently confirmed offline.
+3192	W05-ME-0519	key_wrong	Nocturnal lows warrant action; a morning rebound mechanism is not established by one measurement. One episode of nocturnal hypoglycemia does not establish a rebound hyperglycemia mechanism.
+3198	W05-ME-0512	flagged	A hereditary thiamine transporter defect can cause megaloblastic anemia, unlike ordinary dietary deficiency.
+3199	W05-ME-0513	flagged	The product-specific contraindication is right for semaglutide; the class-wide boxed-warning claim is overbroad.
+3206	W05-ME-0427	flagged	Urgent surgical consultation should not wait for perforation or a 48–72 hour trial.
+3207	W05-ME-0428	flagged	The surveillance interval is risk- and guideline-dependent, not uniformly 1–3 years. Diagnosis and symptom onset are not interchangeable, and follow-up intervals depend on risk and guideline.
+3208	W05-ME-0429	flagged	Serologic findings and surveillance interval are not uniform in all PSC/IBD guidance.
+3216	W05-ME-0401	flagged	Thresholds in cardiac disease and clinical bleeding are individualized; a universal cardiac threshold is not supported.
+3217	W05-ME-0402	flagged	Discharge also depends on clinical stability, comorbidities and follow-up. Clean-based ulcers are low risk, but discharge and treatment depend on the whole clinical picture.
+3218	W05-ME-0403	flagged	The exact proportion is setting-dependent; suspicion of an upper source, not a single ratio, guides endoscopy.
+3220	W05-ME-0405	flagged	The score identifies a low-risk group, but outpatient disposition also requires clinical and follow-up criteria.
+3226	W05-ME-0471	flagged	Endoscopy timing follows resuscitation and airway assessment; the interval is not unconditional.
+3227	W05-ME-0472	flagged	The grouped option does not directly distinguish the preferred drug from acceptable alternatives.
+3228	W05-ME-0473	flagged	Balloon tamponade is a bridge for selected cases, not a required part of definitive TIPS. Tamponade is an optional bridge; transfusion decisions are individualized rather than universally harmful.
+3229	W05-ME-0474	flagged	Splenectomy is not restricted to cases of splenic vein thrombosis.
+3248	W05-ME-0121	flagged	Antiarrhythmic choice in sustained VT depends on blood pressure, ventricular function and contraindications. Agent choice depends on ventricular function, hemodynamics and contraindications.
+3250	W05-ME-0123	flagged	Atropine is vagolytic; it does not directly increase sympathetic tone.
+3252	W05-ME-0125	flagged	The option conflates accepted drug choices, ablation preference and acute termination. Specify the first-line approach to symptomatic idiopathic RVOT VT rather than treating every option as equivalen
+3256	W5F041	flagged	Compensatory pauses are not reliable in all rhythms, particularly during atrial fibrillation.
+3267	W05-ME-0616	flagged	Horner syndrome is not a typical obligatory feature of an SCA-territory infarct.
+3268	W05-ME-0617	flagged	Vertical gaze and blinking are separable; blinking is not mediated simply by CN III.
+3270	W05-ME-0619	flagged	The splenial lesion blocks remaining left-field input from right visual cortex reaching left language areas.
+3271	W05-ME-0620	flagged	Medial medullary localization does not by itself prove the specific vessel rather than a vertebral branch.
+3283	W05-ME-0687	flagged	The reflex contrast is typical but not definitive in every presentation.
+3284	W05-ME-0688	flagged	The treatment is a possible adjunct; evidence and urgency of supportive care are separate. Cyproheptadine is a selected adjunct and does not replace aggressive supportive care.
+3285	W05-ME-0689	flagged	Withdrawal is not the only context where benzodiazepines can be appropriate.
+3288	GH14-Q1	flagged	These findings support the diagnosis but do not individually confirm it. The alternative laboratory results support, but do not by themselves define, their diagnoses.
+3292	W05-ME-0486	flagged	The pattern strongly supports Wilson-related acute liver failure but is not pathognomonic.
+3293	W05-ME-0487	flagged	Copper measurements and corneal findings must be interpreted together; cutoffs vary by context.
+3294	W05-ME-0488	flagged	Comparative neurologic worsening risk and appropriateness of zinc depend on clinical context. Comparative worsening rates and suitability of zinc depend on patient context and evidence.
+3295	W05-ME-0489	flagged	Urgent transplant evaluation is appropriate; allocation status is jurisdiction- and criteria-dependent. Urgent transplant evaluation is appropriate; mortality and allocation category are not uncondit
+3303	W05-ME-0116	flagged	Procainamide, ibutilide and cardioversion have patient-specific risks and eligibility; none is universally safe.
+3306	W05-ME-0119	flagged	Successful ablation lowers pathway-mediated risk but should not be said to eliminate every sudden-death risk. AV-node blockade promotes preferential accessory-pathway conduction; it does not necessar
+3308	W5D170	flagged	Procainamide is an option for stable patients; safety and termination are not guaranteed.
+3312	W5F282	flagged	Lymphatic dysfunction is a proposed mechanism, not a verified single defect in every case. Lymphatic impairment is a proposed mechanism; the syndrome does not prove congenital hypoplasia.
+3313	MG02-Q3	flagged	Give a specific validated cutoff; 'greater than 120–200' is not an interpretable single decision boundary.
+3314	W05-ME-0416	key_wrong	If 1,400 exceeds ten times the assay upper limit and pH is ≤2, the existing results can already establish the biochemical diagnosis. Marked fasting hypergastrinemia with acid pH can already fulfill t
+3316	W05-ME-0418	flagged	PAS-positive macrophages support the diagnosis but may require organism-specific confirmation.
+3318	W05-ME-0420	key_wrong	D-xylose is an imperfect historical discriminator; a normal result does not specifically diagnose pancreatic insufficiency. Normal D-xylose does not specifically distinguish every mucosal disorder or

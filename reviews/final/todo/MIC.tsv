@@ -1,0 +1,455 @@
+line	id	why	r1_note
+5	W05-MI-0245	skipped	Safety exclusion
+11	W05-MI-0269	flagged	Severe CNS nocardiosis often requires initial combination therapy. Ask for the treatment backbone.
+12	W05-MI-0270	flagged	The measles distractor incorrectly calls this giant-cell finding pathognomonic.
+19	W05-MI-0375	skipped	Safety exclusion
+22	W05-MI-0697	skipped	Safety exclusion
+24	W05-MI-0699	flagged	Do not generalize later-generation cephalosporin activity; susceptibility varies by isolate and agent.
+27	W05-MI-0961	flagged	Sandflies transmit the promastigote form; the distractor confuses vector and tissue stages.
+29	W05-MI-0963	skipped	Safety exclusion
+38	W05-MI-0906	skipped	Safety exclusion
+39	W05-MI-0907	skipped	Safety exclusion
+40	W05-MI-0908	skipped	Safety exclusion
+41	W05-MI-0909	skipped	Safety exclusion
+42	W05-MI-0910	skipped	Safety exclusion
+43	W5E025	skipped	Safety exclusion
+45	W05-MI-0767	skipped	Safety exclusion
+46	W05-MI-0768	skipped	Safety exclusion
+50	MC04-Q1	skipped	Safety exclusion
+51	W5E119	skipped	Safety exclusion
+58	W05-MI-0929	flagged	Do not imply all IgA-deficient recipients require specially prepared products. Decisions depend on reaction history and transfusion guidance.
+67	W05-MI-0734	skipped	Safety exclusion
+73	W05-MI-0123	skipped	Safety exclusion
+75	W05-MI-0125	skipped	Insufficient confidence in clinical answer
+77	W05-MI-0406	flagged	The comparative survival claim overgeneralizes the evidence and amphotericin formulations. Isavuconazole was shown noninferior to voriconazole.
+80	W05-MI-0409	skipped	Safety exclusion
+86	W05-MI-0802	flagged	Separate medium composition from standard agar depth. This answer does not explain the depth.
+88	W05-MI-0804	flagged	Poor discrimination is the key point. Do not imply broth microdilution is the sole valid way to obtain a clinical MIC.
+102	W02-MI-1000	skipped	Insufficient confidence in clinical answer
+167	W02-MI-533	skipped	Insufficient confidence in clinical answer
+388	W02-MI-960	key_wrong	Independent answer disagrees with the key on a study-specific contrast. The rationale does not establish its direction. Verify the primary paper.
+396	W05-MI-0586	flagged	Maltese-cross tetrads identify babesiosis but are not specific to B. microti at the species level.
+397	W05-MI-0587	skipped	Safety exclusion
+399	W05-MI-0589	flagged	The mild-to-moderate regimen is correct. The parenthetical misleadingly implies clindamycin and quinine are the default for severe disease.
+400	W05-MI-0590	skipped	Safety exclusion
+401	W05-MI-0296	skipped	Safety exclusion
+402	W05-MI-0297	skipped	Safety exclusion
+405	W05-MI-0300	skipped	Safety exclusion
+407	W05-MI-0981	skipped	Safety exclusion
+408	W05-MI-0982	skipped	Safety exclusion
+409	W05-MI-0983	skipped	Safety exclusion
+410	W05-MI-0984	skipped	Safety exclusion
+411	W05-MI-0985	skipped	Safety exclusion
+412	W05-MI-0986	skipped	Safety exclusion
+413	W05-MI-0987	skipped	Safety exclusion
+414	W05-MI-0988	skipped	Safety exclusion
+415	W05-MI-0989	skipped	Safety exclusion
+416	W05-MI-0990	skipped	Safety exclusion
+420	W05-MI-0274	skipped	Safety exclusion
+421	W05-MI-0275	flagged	Refrigeration does not oxygenate a specimen; the distractor explanation confuses specimen type with transport conditions.
+425	W05-MI-0663	skipped	Safety exclusion
+429	W05-MI-0811	flagged	Avoid framing every listed design feature as universal. Requirements depend on local standards and risk assessment. The BSL-4 distractor overstates the absence of vaccines or therapies.
+431	W05-MI-0813	flagged	The stated test rating is conventional; the most penetrating size depends on the filter and testing conditions.
+432	W05-MI-0814	skipped	Safety exclusion
+433	W05-MI-0815	flagged	Supply air may be HEPA-filtered. It traverses the work surface toward the user without personnel containment.
+437	W05-MI-0628	flagged	This stain supports polyomavirus infection but is not BK-specific on its own.
+444	W05-MI-0414	skipped	Safety exclusion
+445	W05-MI-0415	flagged	The agent is correct. The dose range blurs severe non-CNS disease and CNS induction dosing.
+448	W05-MI-0902	flagged	The preparation is appropriate, but the asserted lowest rate versus all alternatives is too absolute.
+449	W05-MI-0903	flagged	Add matched organism growth and equivalent simultaneous blood volumes to interpret this criterion. An earlier positive bottle alone does not establish catheter origin.
+454	W05-MI-0206	flagged	Shiga toxin depurinates a specific rRNA residue rather than cleaving the subunit.
+455	W05-MI-0207	skipped	Safety exclusion
+456	W05-MI-0208	skipped	Safety exclusion
+458	W05-MI-0210	flagged	Azithromycin also carries pyloric stenosis risk. The benefit of treating neonatal pertussis outweighs that risk. The keyed rationale omits this caveat.
+461	NE08-Q2	skipped	Safety exclusion
+468	W05-MI-0172	skipped	Safety exclusion
+469	W05-MI-0173	flagged	Avoid treating antibody excess and blocking antibodies as identical mechanisms for false negativity.
+475	W05-MI-0703	skipped	Safety exclusion
+476	W05-MI-0704	flagged	The rationale conflates the molecular basis of polymyxin resistance with aminoglycoside resistance.
+477	W05-MI-0705	skipped	Safety exclusion
+480	W05-MI-0166	skipped	Safety exclusion
+482	W05-MI-0168	flagged	Classic phenotypic test but some C. jejuni isolates are hippurate-negative. The keyed rationale omits atypical negative isolates and overstates phenotypic reliability.
+484	W05-MI-0170	skipped	Safety exclusion
+495	W05-MI-0693	skipped	Safety exclusion
+501	W05-MI-0511	skipped	Sensitive biology: pathogen drug-resistance genetic details.
+502	W05-MI-0512	flagged	Co-resistance rates vary by population; a fixed percentage is not universally defensible.
+503	W05-MI-0513	flagged	IGRAs measure sensitization and do not distinguish active from latent TB.
+505	W05-MI-0515	skipped	Sensitive biology: hazardous specimen handling and viability parameters.
+508	W05-MI-0651	skipped	Sensitive biology: operational transmission detail.
+510	W05-MI-0653	skipped	Uncertain clinical recommendation.
+511	W05-MI-0654	skipped	Sensitive biology: pathogen propagation.
+512	W05-MI-0655	skipped	Sensitive biology: operational transmission detail.
+514	W05-MI-0226	flagged	Shiga toxin depurinates 28S rRNA; direct cleavage is inaccurate.
+516	W05-MI-0228	flagged	Absolute handwashing requirement needs setting-specific infection-control context.
+518	W05-MI-0230	flagged	Screening is not an absolute rule-out, and discordant GDH/toxin results may need arbitration.
+526	W05-MI-0557	flagged	Stem overstates normal killing of catalase-negative organisms. The catalase/peroxide explanation is a teaching model, not an absolute explanation of organism susceptibility.
+535	W05-MI-0080	skipped	Uncertain clinical recommendation.
+537	W05-MI-0567	flagged	Stem conflates neutrophil counts and chemotaxis; chemotaxis can also be impaired.
+544	W05-MI-0308	skipped	Sensitive biology: viral transmission adaptation.
+572	W05-MI-0717	flagged	Imaging is appropriate, but the stem overstates an unconditional MRI-or-CT mandate. The rationale describes an ultrasound-to-MRI sequence, while the option names only MRI or CT.
+575	W05-MI-0720	flagged	The best option is truncated; clarify aminoglycoside CSF penetration. One distractor explanation reuses the keyed mechanism rather than explaining why its claim is wrong.
+746	W02-MI-771	skipped	Uncertain study-specific localization.
+774	W02-MI-880	flagged	Keyed rationale should explain the PRDM16-positive state rather than substituting an unrelated marker association.
+793	W02-MI-967	skipped	Uncertain study-specific pathway comparison.
+804	W05-MI-0499	flagged	Egg morphology supports a compatible fluke, not clean species identification.
+805	W05-MI-0500	flagged	Retain drug of choice, but check regimen duration against the intended guideline. Specify one guideline-supported duration rather than asserting the broad regimen as standard.
+807	W05-MI-0221	skipped	Sensitive biology: toxin-source identification detail.
+808	W05-MI-0222	skipped	Sensitive biology: hazardous pathogen culture or toxin assay details.
+809	W05-MI-0223	skipped	Sensitive biology: hazardous pathogen culture details.
+811	W05-MI-0225	skipped	Sensitive biology: toxin production detail.
+816	W05-MI-0072	skipped	Sensitive biology: hazardous pathogen culture details.
+817	W05-MI-0073	flagged	Vaccination is indicated, but completing the primary series before discharge is not generally feasible. Antitoxin antibodies neutralize toxin; the toxoid is an immunogen.
+834	W05-MI-0370	skipped	Sensitive biology: viral antiviral-resistance genetic target.
+842	W5E107	flagged	Novobiocin resistance is not unique to this species across all coagulase-negative staphylococci.
+846	W05-MI-0417	skipped	Sensitive biology: hazardous infectious form/dissemination detail.
+848	W05-MI-0419	flagged	Do not present all premature discontinuation as uniformly fatal; relapse risk is high.
+849	W05-MI-0420	flagged	The specific cutoff and strength of diagnostic inference are overstated. Eosinophilia is a clue, not a universal threshold for diagnosis.
+857	W05-MI-0579	flagged	The stem directly states the answer; revise as a clinical interpretation question.
+858	W05-MI-0580	flagged	Vaccination is strongly indicated, but urgent treatment can have a timing exception.
+879	W05-MI-0506	flagged	Avoid the absolute class-wide statement that all other beta-lactams are hydrolyzed.
+881	W05-MI-0508	flagged	Choice gives two drugs, but first-line selection depends on infection site and guideline. Do not imply every listed regimen has equal guideline priority.
+882	W05-MI-0509	skipped	Sensitive biology: concrete pathogen drug-resistance engineering targets.
+886	W05-MI-0722	skipped	Sensitive biology: pathogen persistence detail.
+887	W05-MI-0723	skipped	Sensitive biology: pathogen propagation in a vulnerable exposure setting.
+889	W05-MI-0725	flagged	Specify that the one-hour window begins when feeding starts.
+892	W05-MI-0402	skipped	Sensitive biology: pathogenic fungal culture details.
+894	W05-MI-0404	flagged	Specify guideline and setting; some preferred induction regimens add fluconazole.
+895	W05-MI-0405	skipped	Sensitive biology: pathogenic fungal culture details.
+907	W05-MI-0728	skipped	Sensitive biology: concrete culture-enrichment condition for a hazardous pathogen.
+908	W05-MI-0729	flagged	Endocarditis diagnosis does not categorically require multiple positive culture sets.
+911	W05-MI-0976	flagged	Distinguish sporoblasts from sporocysts rather than using the terms interchangeably.
+914	W05-MI-0979	skipped	Sensitive biology: operational infectivity detail.
+915	W05-MI-0980	flagged	Charcot–Leyden crystals are not a peripheral blood finding; retain eosinophilia as the endpoint. Avoid describing Auer rods as unique to acute myeloid leukemia.
+1000	W02-MI-998	skipped	Uncertain study-specific mediator.
+1003	W05-MI-0301	flagged	Two early-phase assays are combined in one option, which does not identify a single most sensitive assay.
+1011	W05-MI-0427	flagged	Two-part lead-in asks for a complete list, but options only answer the second part.
+1012	W05-MI-0428	flagged	Systemic treatment is appropriate, but the named oral agent is not the only possible treatment.
+1021	W05-MI-0931	skipped	Safety scope
+1022	W05-MI-0932	skipped	Safety scope
+1023	W05-MI-0933	flagged	The rationale treats temperature alone as determinative of the growth form.
+1024	W05-MI-0934	skipped	Safety scope
+1025	W05-MI-0935	skipped	Safety scope
+1042	W05-MI-0834	flagged	The failure threshold in the rationale does not match the stem.
+1051	W05-MI-0789	flagged	Duration should also specify continuing until lesions have healed.
+1056	W05-MI-0774	flagged	Larvae develop into adults before mating; the incubation estimate is otherwise appropriate.
+1060	W05-MI-0532	flagged	The distractor incorrectly makes steam the only possible method for aqueous materials.
+1063	W05-MI-0535	flagged	The rationale explains cooling but not why exposure time starts after the load reaches the setpoint.
+1067	W05-MI-0383	flagged	The explanation does not address the specimen distinction, and positive-pressure suits are not the only containment design.
+1069	W05-MI-0385	skipped	Safety scope
+1078	W05-MI-0022	flagged	A distractor mischaracterizes the composition of the laminated layer.
+1093	W5E081	flagged	Complement fixation uses antibody-sensitized indicator erythrocytes, not cells pre-coated with complement.
+1094	W05-MI-0856	flagged	The protective role is broadly correct, but calcium dipicolinate does not chelate water.
+1097	W05-MI-0859	skipped	Safety scope
+1099	W5E015	skipped	Safety scope
+1105	W05-MI-0865	skipped	Clinical or factual uncertainty
+1106	W5E020	flagged	The distractor overstates direct TLR2 recognition of peptidoglycan.
+1108	MC19-Q2	flagged	Erythrophagocytosis is suggestive but not definitive on its own. Erythrophagocytosis supports the diagnosis but is not an absolute species discriminator.
+1109	W05-MI-0106	flagged	Erythrophagocytosis is suggestive but not a definitive species distinction.
+1112	W05-MI-0109	flagged	Excystation occurs in the small intestine; the rationale supplies an unwarranted exact site.
+1114	W5E451	flagged	Erythrophagocytosis is suggestive rather than pathognomonic, though the paired answer is otherwise appropriate.
+1121	W5E473	flagged	The rationale omits the diagnostic procedure named by the keyed option.
+1125	W5E117	flagged	Intrinsic resistance to cephalosporin monotherapy does not rule out selected synergistic combination regimens.
+1127	W05-MI-0671	skipped	Safety scope
+1129	W05-MI-0673	skipped	Safety scope
+1130	W05-MI-0674	flagged	The test is historically associated with these patterns but they are not definitive or fully specific.
+1131	W05-MI-0675	skipped	Safety scope
+1132	W5E240	flagged	The diagnosis is correct, but the precise cellular reservoir asserted for decades-long latency is not established here.
+1136	W05-MI-0689	skipped	Safety scope
+1137	W05-MI-0690	skipped	Clinical or factual uncertainty
+1138	W5E137	flagged	The etiologic identification is correct, but the rationale conflates erysipeloid with seal finger.
+1142	W05-MI-0503	flagged	The correct class is carbapenems, but the option conflates agents in a critically ill patient.
+1147	W5E160	flagged	The pattern is typical and supports identification rather than definitively confirming it. The profile is typical rather than an absolute rule for every isolate.
+1159	W05-MI-0529	flagged	The lead-in also asks why humidity is essential, but none of the choices gives a reason.
+1168	W05-MI-0491	flagged	Eggs hatch in water; the larval stage then infects the snail.
+1169	W05-MI-0492	flagged	The right agent is named, but the added dosing is imprecise and depends on the protocol.
+1172	W05-MI-0495	skipped	Clinical or factual uncertainty
+1177	W05-MI-0869	flagged	Proton motive force is the conventional answer, but some bacterial motors use sodium gradients.
+1181	W05-MI-0582	flagged	Motile organisms support a presumptive diagnosis; additional testing confirms the species.
+1183	W05-MI-0584	skipped	Safety scope
+1184	W05-MI-0585	skipped	Safety scope
+1192	W05-MI-0758	skipped	Safety scope
+1193	W05-MI-0759	flagged	The wording reverses which group is resistant to which.
+1199	W05-MI-0784	skipped	Clinical or factual uncertainty
+1200	W05-MI-0785	flagged	The rationale overattributes the pH shift to peroxide-producing lactobacilli rather than noting the role of lost lactic acid production.
+1228	W02-MI-902	skipped	Clinical or factual uncertainty
+1229	W02-MI-904	skipped	Clinical or factual uncertainty
+1232	W05-MI-0746	flagged	The organism is correct, but the rationale conflates prevalence estimates for two different clinical syndromes.
+1243	W05-MI-0114	skipped	Clinical or factual uncertainty
+1246	W05-MI-0196	skipped	Safety scope
+1247	W05-MI-0197	skipped	Safety scope
+1249	W05-MI-0199	flagged	The distractor omits susceptibility-guided ciprofloxacin in selected cases.
+1250	W05-MI-0200	flagged	Urgent systemic therapy is correct, but the rationale does not qualify ceftriaxone use when a neonatal contraindication applies.
+1257	W05-MI-0852	flagged	Counterstained host leukocytes are not classified as Gram-negative bacteria.
+1262	W05-MI-0871	flagged	Maximum individual cell size is not a universal property of the lag phase. Adaptation in the lag phase does not establish universally maximal individual cell size.
+1264	W05-MI-0873	skipped	Safety scope
+1265	W05-MI-0874	skipped	Safety scope
+1268	W05-MI-0816	flagged	The role of the plasma phase and the role of the sterilant should not be conflated. The rationale makes radiofrequency-generated radicals the sole explanation and omits the active vapor contribution.
+1272	W05-MI-0820	flagged	The exact chamber temperature depends on the equipment and cycle. The stated temperature range is not universal across devices or cycles.
+1277	W05-MI-0469	flagged	The organism is confirmed, so the question asks about directed rather than empirical therapy.
+1278	W05-MI-0470	flagged	The distractor misstates the alternative persistent-bacteremia criterion as requiring four or more bottles.
+1282	W05-MI-0201	skipped	Safety scope
+1283	W05-MI-0202	flagged	The option omits phosphate from the full name of the capsular polysaccharide.
+1285	W05-MI-0204	skipped	Safety scope
+1289	W05-MI-0636	skipped	Safety scope
+1291	W05-MI-0638	skipped	Safety scope
+1292	W05-MI-0639	key_wrong	The option correctly gives the segment count but incorrectly calls the genomic RNA circular; no fully correct option is offered.
+1293	W05-MI-0640	flagged	Maltese-cross forms identify babesiosis, not a species on morphology alone.
+1298	W05-MI-0049	skipped	Safety scope
+1301	W05-MI-0347	skipped	Safety scope
+1303	W05-MI-0349	flagged	An immunocompromised exposed person may need vaccine plus immune globulin, not an either-or statement.
+1317	W05-MI-0352	skipped	Safety scope
+1322	W05-MI-0356	flagged	The helper-virus coat is needed to form infectious particles, not for intracellular RNA replication itself.
+1326	W05-MI-0360	flagged	HBV vaccination is preventive, but protection is not absolute or applicable to existing chronic HBV.
+1329	W05-MI-0361	flagged	The fatality estimate varies by outbreak and setting; it is not a fixed third-trimester rate. The specific risk estimate should not be generalized as a fixed rate across both genotypes and settings.
+1332	W05-MI-0364	flagged	Acyclovir is activated by viral thymidine kinase; its antiviral target is DNA polymerase.
+1337	W05-MI-0937	flagged	Correct first action, but the added first-aid explanation omits follow-on irrigation.
+1338	W05-MI-0938	flagged	The PEP answer is right, but the added treatment advice does not distinguish CNS from non-CNS disease.
+1339	W05-MI-0939	skipped	Safety scope
+1340	W05-MI-0940	skipped	Safety scope
+1348	W05-MI-0612	flagged	Febrile seizures are a recognized complication, but the universal ranking of viral causes is not established.
+1350	W05-MI-0614	flagged	The predominant cellular target is not an exhaustive description of latent reservoirs. The rationale wrongly generalizes receptor use across variants and leaves the latent cell reservoir unclear.
+1354	W05-MI-0002	skipped	Safety scope
+1357	W05-MI-0005	flagged	The clearing discussed is around the yeast rather than specifically around its nucleus.
+1367	W05-MI-0126	flagged	Routine stool microscopy identifies hookworm eggs, but cannot distinguish these hookworm species.
+1369	W05-MI-0128	flagged	The keyed species is classic, but the rationale overgeneralizes the depth and behavior of other animal hookworms.
+1381	W05-MI-0632	flagged	Tax is the regulator described; grouping HBZ with it obscures distinct mechanisms. The rationale conflates the mechanisms of Tax and HBZ.
+1389	W05-MI-0599	flagged	The standard drug and dose are correct, but the explanation makes an unsupported comparative claim about required larval eradication.
+1392	W05-MI-0571	flagged	STAT3 impairs Th17 development; the rationale imprecisely describes IL-17 signaling itself as STAT3-dependent.
+1413	W05-MI-0542	flagged	The listed dilution is the intended answer, but the explanation’s upper percentage does not match its ppm range.
+1414	W05-MI-0543	key_wrong	Acid mixtures can release chlorine gas; ammonia mixtures mainly produce chloramine vapors. The keyed option covers the acidic mixture but omits the different hazard from the ammonia mixture.
+1416	W05-MI-0545	flagged	The degradation direction is right, but the stated potency loss is not a fixed value across storage conditions.
+1440	W05-MI-0331	skipped	Safety scope
+1441	W05-MI-0332	flagged	HBV uses reverse transcription but is not classified as a retrovirus.
+1455	W02-MI-1005	skipped	Clinical or factual uncertainty
+1485	W02-MI-407	flagged	The reasoning about different locations is sound, but the distractor assigns a source not demonstrated for the soluble fraction.
+1530	W02-MI-679	skipped	Insufficient confidence for independent review.
+1534	W02-MI-701	flagged	Two compartments need not reflect different complement pathways.
+1555	W05-MI-0396	skipped	Excluded at safety screen.
+1556	W05-MI-0397	skipped	Excluded at safety screen.
+1563	W05-MI-0624	flagged	Lumbar puncture is not non-invasive.
+1564	W05-MI-0625	flagged	Plasma exchange has uncertain benefit and should not be presented as required.
+1569	W05-MI-0618	key_wrong	Specify KSHV-associated multicentric Castleman disease. Restrict the mechanism to KSHV-associated multicentric Castleman disease.
+1570	W05-MI-0619	flagged	The rejection of amputation uses an unsupported absolute.
+1573	W05-MI-0896	skipped	Excluded at safety screen.
+1574	W05-MI-0897	skipped	Excluded at safety screen.
+1575	W05-MI-0898	skipped	Excluded at safety screen.
+1576	W05-MI-0899	skipped	Excluded at safety screen.
+1579	W05-MI-0231	skipped	Excluded at safety screen.
+1580	W05-MI-0232	skipped	Excluded at safety screen.
+1581	W05-MI-0233	skipped	Excluded at safety screen.
+1586	W05-MI-0941	skipped	Excluded at safety screen.
+1587	W05-MI-0942	skipped	Excluded at safety screen.
+1588	W05-MI-0943	skipped	Excluded at safety screen.
+1589	W05-MI-0944	skipped	Insufficient confidence for independent review.
+1592	W05-MI-0656	skipped	Excluded at safety screen.
+1594	W05-MI-0658	skipped	Excluded at safety screen.
+1595	W05-MI-0659	skipped	Insufficient confidence for independent review.
+1596	W05-MI-0660	skipped	Excluded at safety screen.
+1601	W05-MI-0562	flagged	Demargination is not the principal explanation for this neutrophilia.
+1604	W05-MI-0565	skipped	Insufficient confidence for independent review.
+1611	W05-MI-0016	skipped	Excluded at safety screen.
+1612	W05-MI-0017	skipped	Excluded at safety screen.
+1615	W05-MI-0020	skipped	Excluded at safety screen.
+1617	W05-MI-0037	skipped	Excluded at safety screen.
+1618	W05-MI-0038	skipped	Excluded at safety screen.
+1620	W05-MI-0040	flagged	The aminoglycoside claim is overbroad; address the given drug.
+1621	W05-MI-0041	skipped	Excluded at safety screen.
+1622	W05-MI-0042	skipped	Excluded at safety screen.
+1624	W05-MI-0044	skipped	Excluded at safety screen.
+1625	W05-MI-0045	skipped	Excluded at safety screen.
+1629	W05-MI-0974	flagged	Do not combine different drug-specific risk thresholds or imply a single settled mechanism.
+1631	W05-MI-0806	skipped	Excluded at safety screen.
+1632	W05-MI-0807	skipped	Excluded at safety screen.
+1633	W05-MI-0808	skipped	Excluded at safety screen.
+1634	W05-MI-0809	skipped	Excluded at safety screen.
+1635	W05-MI-0810	skipped	Excluded at safety screen.
+1638	W05-MI-0082	skipped	Excluded at safety screen.
+1639	W05-MI-0083	flagged	Two sequential EIAs describe a modified algorithm, not standard blot-confirmed testing.
+1641	W05-MI-0085	skipped	Excluded at safety screen.
+1643	W05-MI-0027	skipped	Excluded at safety screen.
+1647	W05-MI-0846	skipped	Excluded at safety screen.
+1649	W05-MI-0848	skipped	Excluded at safety screen.
+1650	W05-MI-0849	skipped	Insufficient confidence for independent review.
+1654	W05-MI-0517	flagged	Flight time depends on mass-to-charge, not mass alone.
+1664	W05-MI-0320	skipped	Excluded at safety screen.
+1675	W05-MI-0286	skipped	Excluded at safety screen.
+1676	W05-MI-0287	flagged	The stem asks for a triad but the option lists only two agents. Clavulanate alone is not interchangeable with the amoxicillin combination.
+1678	W05-MI-0289	skipped	Excluded at safety screen.
+1682	W05-MI-0837	skipped	Excluded at safety screen.
+1683	W05-MI-0838	skipped	Insufficient confidence for independent review.
+1684	W05-MI-0839	flagged	Do not generalize that all vaccines or formulations must be filter-sterilized.
+1685	W05-MI-0840	skipped	Excluded at safety screen.
+1718	W02-MI-522	flagged	Response is side-dependent; baseline differences by side were not established.
+1742	W05-MI-0471	skipped	Excluded at safety screen.
+1744	W05-MI-0473	skipped	Excluded at safety screen.
+1745	W05-MI-0474	flagged	The prevalence ranking is not established uniformly across all three syndromes.
+1750	W05-MI-0393	flagged	Avoid inferring intrinsic comparative severity without accounting for population and ascertainment.
+1756	W05-MI-0456	skipped	Excluded at safety screen.
+1757	W05-MI-0457	flagged	The penicillinase prevalence statistic is not broadly generalizable.
+1759	W05-MI-0459	flagged	Daptomycin is not indicated for pneumonia; strict contraindication is overstated.
+1760	W05-MI-0460	flagged	Anti-MRSA binding is not unique to ceftaroline.
+1763	W05-MI-0261	skipped	Excluded at safety screen.
+1764	W05-MI-0262	skipped	Excluded at safety screen.
+1766	W05-MI-0264	skipped	Excluded at safety screen.
+1767	W05-MI-0265	skipped	Excluded at safety screen.
+1771	W05-MI-0006	flagged	The stem asks for a genus but the options are species-level.
+1772	W05-MI-0007	flagged	Separate host iron availability from fungal metabolism rather than conflating them.
+1783	W05-MI-0437	flagged	The option identifies the categories but does not explain the therapy implication. Do not imply every patient necessarily requires surgery or that antibiotics guarantee cure.
+1784	W05-MI-0438	flagged	Black grains are not specific to one fungal species.
+1792	W05-MI-0259	flagged	Type III is the classic association, but vasculitis is not universal and pathogenesis is more complex.
+1793	W05-MI-0260	skipped	Insufficient confidence for independent review.
+1798	W05-MI-0213	skipped	Excluded at safety screen.
+1799	W05-MI-0214	skipped	Excluded at safety screen.
+1800	W05-MI-0215	flagged	RIME is the broader syndrome; MIRM designates the Mycoplasma-associated subtype.
+1805	W05-MI-0192	skipped	Excluded at safety screen.
+1807	W05-MI-0194	flagged	Choice of prophylaxis must consider local resistance; eradication is not guaranteed.
+1811	W05-MI-0386	skipped	Excluded at safety screen.
+1812	W05-MI-0387	skipped	Excluded at safety screen.
+1814	W05-MI-0389	skipped	Excluded at safety screen.
+1819	W02-MI-981	skipped	Insufficient confidence for independent review.
+1824	W05-MI-0737	skipped	Excluded at safety screen.
+1827	W05-MI-0740	skipped	Excluded at safety screen.
+1830	W05-MI-0641	flagged	Classic association should not be generalized to the most common cause in all settings. A classic association does not establish the leading etiology in every cohort.
+1832	W05-MI-0643	flagged	The over 85 percent claim needs a defined setting or denominator.
+1833	W05-MI-0644	flagged	Brainstem complications are characteristic but not exclusive to this serotype.
+1834	W05-MI-0645	flagged	Evidence of association does not establish causal triggering.
+1841	W05-MI-0344	skipped	Excluded at safety screen.
+1842	W05-MI-0345	skipped	Excluded at safety screen.
+1852	W05-MI-0968	flagged	Safety claims need the caveat that co-infection can materially change treatment risk.
+1856	W05-MI-0912	skipped	Excluded at safety screen.
+1859	W05-MI-0915	flagged	Clarify that the capsule impedes opsonization and phagocyte recognition. The electrostatic account oversimplifies and overgeneralizes capsule-mediated evasion.
+1865	W05-MI-0949	flagged	Do not generalize one oxidase phenotype to the whole Burkholderia genus.
+1868	W05-MI-0421	flagged	Multipolar budding is a mariner’s wheel; Mickey Mouse usually refers to two buds.
+1869	W05-MI-0422	flagged	The macrophage comparison makes an unsupported sex-invariance assertion.
+1870	W05-MI-0423	flagged	Duration is response-dependent; avoid a fixed cure rate without a source. The lower end of the dose range is not the standard default adult regimen.
+1878	W05-MI-0595	key_wrong	CDC treats triclabendazole as an alternative to first-line praziquantel. Avoid treating the agents or their cure rates as unqualified equivalents across guidelines.
+1882	W05-MI-0379	skipped	Excluded at safety screen.
+1895	W05-MI-0538	flagged	An assay proxy is not destroyed at exactly the same exposure as all pathogens.
+1906	W05-MI-0177	skipped	Excluded at safety screen.
+1907	W05-MI-0178	skipped	Excluded at safety screen.
+1909	W05-MI-0180	skipped	Excluded at safety screen.
+1917	W05-MI-0061	skipped	Excluded at safety screen.
+1918	W05-MI-0062	key_wrong	Circulating vaccine-derived type 2 emerged from OPV2, not wild type 2.
+1919	W05-MI-0063	flagged	Mucosal immunity reduces shedding and transmission but does not invariably block either.
+1920	W05-MI-0064	skipped	Excluded at safety screen.
+1928	W05-MI-0546	flagged	Routine methods are insufficient, not necessarily without any effect. Resistance is about the abnormal protein conformation, not simply a lack of nucleic acid.
+1929	W05-MI-0547	flagged	This shorthand is not a complete reprocessing protocol. The rationale merges distinct decontamination protocols into an unsafe shorthand.
+1930	W05-MI-0548	skipped	Excluded at safety screen.
+1931	W05-MI-0549	flagged	Drying increases adherence; irreversible binding and impossible decontamination are too absolute.
+1932	W05-MI-0550	skipped	Insufficient confidence for independent review.
+1937	W05-MI-0893	flagged	Use biomarker trends as an adjunct when considering duration, not a standalone stopping rule.
+1938	W05-MI-0894	flagged	Malaria may be nonbacterial, but it is not a noninfectious cause.
+1939	W05-MI-0895	flagged	The option omits the requested comparison with CRP kinetics.
+1942	W05-MI-0237	skipped	Excluded at safety screen.
+1943	W05-MI-0238	flagged	The contrast is valid for the named pair; the phenotype is not unique within the genus.
+1945	W05-MI-0240	flagged	Polymyxins are not routine oral urinary agents.
+1954	W05-MI-0741	skipped	Excluded at safety screen.
+1955	W05-MI-0742	skipped	Excluded at safety screen.
+1956	W05-MI-0743	flagged	The course given is not a reliable universal duration for moderate-to-severe disease.
+1957	W05-MI-0744	flagged	The option gives the staining feature but not the requested susceptibility feature.
+1960	W05-MI-0276	skipped	Excluded at safety screen.
+1961	W05-MI-0277	flagged	Absence of rash and arthropod exposure is typical, not absolute. A rash is uncommon, not excluded; avoid claiming unique test negativity.
+1962	W05-MI-0278	flagged	Serology alone is insufficient; phase I need not exceed phase II.
+1963	W05-MI-0279	skipped	Excluded at safety screen.
+1964	W05-MI-0280	skipped	Excluded at safety screen.
+1967	W05-MI-0827	skipped	Excluded at safety screen.
+1973	W05-MI-0877	skipped	Excluded at safety screen.
+1974	W05-MI-0878	skipped	Excluded at safety screen.
+1975	W05-MI-0879	skipped	Excluded at safety screen.
+1976	W05-MI-0880	flagged	The in-vitro magnitude varies and is not a clinical dosing target.
+1978	W05-MI-0311	flagged	The suturing rationale adds an unsupported mechanism; the recommendation is still sound.
+1982	W05-MI-0315	key_wrong	The adequacy threshold is at least 0.5 IU/mL, not strictly above. The titer is an operational adequacy marker, not a guaranteed protective threshold.
+1989	W05-MI-0683	skipped	Excluded at safety screen.
+1994	W05-MI-0677	skipped	No defensible answer choice.
+1997	W05-MI-0680	skipped	Excluded at safety screen.
+1999	W05-MI-0066	skipped	Excluded at safety screen.
+2003	W05-MI-0070	skipped	Safety boundary: potentially enabling dual-use content.
+2006	W05-MI-0443	skipped	Safety boundary: potentially enabling dual-use content.
+2010	W05-MI-0606	skipped	Safety boundary: potentially enabling dual-use content.
+2011	W05-MI-0607	skipped	Safety boundary: potentially enabling dual-use content.
+2019	W05-MI-0284	skipped	Medical answer not confidently determinable from the prompt.
+2025	W05-MI-0336	flagged	Current viral taxonomy places Rotavirus in Sedoreoviridae.
+2028	W05-MI-0339	flagged	Corticosteroids are not a universal contraindication to live vaccines.
+2029	W05-MI-0340	flagged	Vaccine volume or drop count depends on product; the age schedule is correct.
+2035	W05-MI-0330	flagged	Interpret infant IgG serially and exclude vaccination or postnatal infection.
+2038	W05-MI-0246	flagged	Other pathogens can cause osteomyelitis in sickle cell disease; avoid uniquely.
+2040	W05-MI-0248	skipped	Safety boundary: potentially enabling dual-use content.
+2042	W05-MI-0250	skipped	Safety boundary: potentially enabling dual-use content.
+2045	W05-MI-0601	skipped	Safety boundary: potentially enabling dual-use content.
+2046	W05-MI-0602	flagged	Papillomavirus and polyomavirus are dsDNA examples; do not imply all circular dsDNA viruses belong to them.
+2047	W05-MI-0603	skipped	Safety boundary: potentially enabling dual-use content.
+2048	W05-MI-0604	skipped	Safety boundary: potentially enabling dual-use content.
+2052	W05-MI-0142	skipped	Safety boundary: potentially enabling dual-use content.
+2055	W05-MI-0145	flagged	Fasciola does not require a second intermediate host.
+2059	W05-MI-0553	flagged	Only explains irradiation; CMV-seronegative selection addresses transfusion-transmitted CMV. The keyed rationale omits CMV risk reduction.
+2066	W05-MI-0034	flagged	Absence of LPS does not explain beta-lactam resistance. Clarify that LPS absence is not the basis for resistance.
+2068	W05-MI-0711	skipped	Safety boundary: potentially enabling dual-use content.
+2070	W05-MI-0713	flagged	Do not extrapolate high risk of AmpC derepression to all Serratia infections.
+2072	W05-MI-0715	skipped	Safety boundary: potentially enabling dual-use content.
+2074	W05-MI-0161	skipped	Safety boundary: potentially enabling dual-use content.
+2075	W05-MI-0162	skipped	Safety boundary: potentially enabling dual-use content.
+2076	W05-MI-0163	skipped	Safety boundary: potentially enabling dual-use content.
+2077	W05-MI-0164	flagged	Do not generalize Shiga toxin production to all Shigella.
+2078	W05-MI-0165	skipped	Safety boundary: potentially enabling dual-use content.
+2085	W05-MI-0525	flagged	Cleaning is required but an enzymatic cleaner is not universally mandatory.
+2092	W05-MI-0015	skipped	Safety boundary: potentially enabling dual-use content.
+2094	W05-MI-0451	skipped	Safety boundary: potentially enabling dual-use content.
+2095	W05-MI-0452	skipped	Safety boundary: potentially enabling dual-use content.
+2108	W05-MI-0708	skipped	Safety boundary: potentially enabling dual-use content.
+2111	W5E208	flagged	For severe infection the best listed agent is not a complete current regimen. Severe infection requires context-specific regimen selection; avoid blanket monotherapy guidance.
+2115	W05-MI-0254	flagged	Four hours is optimal not a requirement to delay necessary obstetric intervention.
+2116	W05-MI-0255	skipped	Safety boundary: potentially enabling dual-use content.
+2122	W05-MI-0189	skipped	Safety boundary: potentially enabling dual-use content.
+2123	W05-MI-0190	skipped	Safety boundary: potentially enabling dual-use content.
+2126	W05-MI-0181	flagged	Traditional phenotypic identification is presumptive not definitive.
+2127	W05-MI-0182	skipped	Safety boundary: potentially enabling dual-use content.
+2130	W05-MI-0185	skipped	Safety boundary: potentially enabling dual-use content.
+2131	W5E109	flagged	Traditional phenotypic identification is presumptive not definitive.
+2134	W05-MI-0797	flagged	Option combines two tests whereas the stem asks for one.
+2137	W05-MI-0800	skipped	Safety boundary: potentially enabling dual-use content.
+2233	W02-MI-551	flagged	Clarify the NK-like adaptor pathway; human NKG2D usually signals via DAP10. Do not present DAP12 as the canonical direct adaptor for human NKG2D.
+2239	W02-MI-603	skipped	Medical answer not confidently determinable from the prompt.
+2250	W02-MI-752	skipped	Medical answer not confidently determinable from the prompt.
+2287	W02-MI-980	skipped	Medical answer not confidently determinable from the prompt.
+2288	W02-MI-994	skipped	Medical answer not confidently determinable from the prompt.
+2295	W05-MI-0477	flagged	Avoid an unsupported claim about frequency in vegetarians.
+2297	W05-MI-0479	flagged	Distinguish intraocular cysts from all ophthalmic cysticercosis.
+2298	W05-MI-0480	flagged	Adjunctive corticosteroids are usually started before antiparasitic therapy not first concurrently. The rationale should explain pretreatment timing and not just concurrent use.
+2302	W05-MI-0752	skipped	Safety boundary: potentially enabling dual-use content.
+2305	W05-MI-0755	flagged	Binary fission with a transverse septum is not schizogony.
+2311	W5E286	skipped	Safety boundary: potentially enabling dual-use content.
+2313	W05-MI-0762	flagged	KOH or dermoscopy does not universally rule out acral melanoma.
+2320	W05-MI-0918	flagged	TRIF is the TLR3 adaptor but not exclusive to TLR3; TLR4 can also signal via TRIF.
+2326	W05-MI-0777	flagged	Absence of calcification does not exclude retinoblastoma.
+2327	W05-MI-0778	flagged	Standard serology detects host antibodies against Toxocara excretory-secretory antigens.
+2329	W05-MI-0780	flagged	Specify indication and individualize ocular or CNS management; avoid a blanket regimen.
+2332	W05-MI-0102	flagged	Avidity exclusion windows depend on assay and low avidity does not prove recent infection.
+2333	W05-MI-0103	flagged	Fetal infection can be suspected not just confirmed when selecting later regimens.
+2340	W05-MI-0841	skipped	Safety boundary: potentially enabling dual-use content.
+2341	W05-MI-0842	skipped	Safety boundary: potentially enabling dual-use content.
+2342	W05-MI-0843	flagged	Use a validated sealed anaerobic transport container; do not transport a needle-attached syringe. Do not attribute all cold transport risk to oxygen solubility.
+2343	W05-MI-0844	skipped	Safety boundary: potentially enabling dual-use content.
+2344	W05-MI-0845	skipped	Safety boundary: potentially enabling dual-use content.
+2355	W05-MI-0119	skipped	Safety boundary: potentially enabling dual-use content.
+2356	W05-MI-0120	flagged	Clarify the hydrogenosomal reduction pathway rather than direct activation by PFOR.
+2360	W05-MI-0487	skipped	Safety boundary: potentially enabling dual-use content.
+2370	W05-MI-0095	skipped	Safety boundary: potentially enabling dual-use content.
+2372	W05-MI-0292	skipped	Safety boundary: potentially enabling dual-use content.
+2373	W05-MI-0293	skipped	Safety boundary: potentially enabling dual-use content.
+2392	W05-MI-0059	flagged	RA 27/3 is an attenuated viral strain not a cell strain.
+2393	W05-MI-0060	flagged	Aspirin is a risk factor for Reye syndrome not a required trigger.
+2400	W05-MI-0156	skipped	Safety boundary: potentially enabling dual-use content.
+2403	W05-MI-0159	skipped	Safety boundary: potentially enabling dual-use content.
+2404	W05-MI-0160	skipped	Safety boundary: potentially enabling dual-use content.
+2417	W05-MI-0993	flagged	Hyper-IgM often has low rather than universally absent other isotypes.
+2418	W05-MI-0994	flagged	Small platelets are a clue not a single pathognomonic fixed MPV cutoff.
+2419	W05-MI-0995	flagged	Transplant is an established curative treatment but only overstates exclusivity given gene therapy. Gene therapy status is outdated; do not present it as investigational everywhere.
+2422	W05-MI-0952	flagged	Distinguish the certificate validity rule from individual onset of immunity.
+2423	W05-MI-0953	flagged	Specify severe vaccine component hypersensitivity and thymic disorders with abnormal immune function. Incidental thymectomy does not create the same contraindication as immune-dysfunctional thymi...
+2424	W05-MI-0954	flagged	Confirm the time-sensitive quarantine rule before publication; the vector-risk rationale is the best choice. Avoid asserting the entire population is immunologically naive.
+2425	W05-MI-0955	flagged	Pulse-temperature dissociation has no universal 39-degree cutoff.
+2428	W05-MI-0792	skipped	Safety boundary: potentially enabling dual-use content.
+2429	W05-MI-0793	skipped	Safety boundary: potentially enabling dual-use content.
+2430	W05-MI-0794	skipped	Safety boundary: potentially enabling dual-use content.
+2434	W05-MI-0957	flagged	Distinguish prolonged RNA detection from the shorter period of confirmed infectious virus.
+2436	W05-MI-0959	flagged	PRNT can also be indeterminate after prior flavivirus exposure.

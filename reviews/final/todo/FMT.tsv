@@ -1,0 +1,633 @@
+line	id	why	r1_note
+2	W03-FM-0018	skipped	Potentially enabling sensitive details; not reviewed.
+3	W03-FM-0019	flagged	At least one explanation overstates its claim.
+4	W03-FM-0020	skipped	Potentially enabling sensitive details; not reviewed.
+199	W03-FM-0465	skipped	Potentially enabling sensitive details; not reviewed.
+200	W03-FM-0466	flagged	At least one explanation overstates its claim.
+201	W03-FM-0467	skipped	Potentially enabling sensitive details; not reviewed.
+203	W03-FM-0241	flagged	An explanation contains a factual error.
+204	W03-FM-0242	flagged	At least one explanation overstates its claim.
+213	W03-FM-0049	flagged	An explanation contains a factual error.
+216	W03-FM-0052	skipped	Uncertain of the proposed distinction; not reviewed.
+218	W03-FM-0433	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+221	W03-FM-0436	skipped	Potentially enabling sensitive details; not reviewed.
+222	W03-FM-0837	skipped	Potentially enabling sensitive details; not reviewed.
+223	W03-FM-0838	flagged	At least one explanation overstates its claim.
+227	W03-FM-0026	flagged	At least one explanation overstates its claim.
+228	W03-FM-0027	flagged	At least one explanation overstates its claim.
+229	W03-FM-0028	flagged	At least one explanation overstates its claim.
+230	W03-FM-0457	flagged	At least one explanation overstates its claim.
+234	W03-FM-0197	skipped	Potentially enabling sensitive details; not reviewed.
+235	W03-FM-0198	skipped	Potentially enabling sensitive details; not reviewed.
+236	W03-FM-0199	skipped	Potentially enabling sensitive details; not reviewed.
+237	W03-FM-0200	skipped	Uncertain of the proposed distinction; not reviewed.
+242	W03-FM-0246	skipped	Potentially enabling sensitive details; not reviewed.
+249	W03-FM-0620	flagged	An explanation contains a factual error.
+250	W03-FM-0441	flagged	At least one explanation overstates its claim.
+251	W03-FM-0442	flagged	At least one explanation overstates its claim.
+254	W03-FM-0781	skipped	Potentially enabling sensitive details; not reviewed.
+255	W03-FM-0782	skipped	Potentially enabling sensitive details; not reviewed.
+256	W03-FM-0783	flagged	Ambiguous or overspecified wording.
+259	W03-FM-0161	skipped	Potentially enabling sensitive details; not reviewed.
+261	W03-FM-0163	flagged	At least one explanation overstates its claim.
+262	W03-FM-0164	skipped	Potentially enabling sensitive details; not reviewed.
+265	W03-FM-0637	skipped	Potentially enabling sensitive details; not reviewed.
+267	W03-FM-0639	flagged	At least one explanation overstates its claim.
+269	W03-FM-0641	flagged	At least one explanation overstates its claim.
+271	W03-FM-0643	flagged	Ambiguous or overspecified wording. At least one explanation overstates its claim.
+273	W03-FM-0093	flagged	An explanation contains a factual error.
+274	W03-FM-0094	flagged	An explanation contains a factual error.
+275	W03-FM-0095	flagged	At least one explanation overstates its claim.
+280	W03-FM-0902	flagged	An explanation contains a factual error.
+281	W03-FM-0903	flagged	An explanation misstates the cited rule.
+283	W03-FM-0525	skipped	Potentially enabling sensitive details; not reviewed.
+285	W03-FM-0527	flagged	At least one explanation overstates its claim.
+286	W03-FM-0528	flagged	Ambiguous or overspecified wording. At least one explanation overstates its claim.
+287	W03-FM-0945	skipped	Potentially enabling sensitive details; not reviewed.
+288	W03-FM-0946	skipped	Potentially enabling sensitive details; not reviewed.
+289	W03-FM-0947	skipped	Potentially enabling sensitive details; not reviewed.
+290	W03-FM-0948	skipped	Potentially enabling sensitive details; not reviewed.
+291	W03-FM-0389	skipped	Potentially enabling sensitive details; not reviewed.
+292	W03-FM-0390	skipped	Potentially enabling sensitive details; not reviewed.
+293	W03-FM-0391	skipped	Potentially enabling sensitive details; not reviewed.
+294	W03-FM-0392	skipped	Potentially enabling sensitive details; not reviewed.
+295	W03-FM-0557	skipped	Potentially enabling sensitive details; not reviewed.
+296	W03-FM-0558	skipped	Potentially enabling sensitive details; not reviewed.
+297	W03-FM-0559	skipped	Potentially enabling sensitive details; not reviewed.
+298	W03-FM-0560	skipped	Potentially enabling sensitive details; not reviewed.
+300	W03-FM-0438	flagged	Ambiguous or overspecified wording.
+303	W03-FM-0657	skipped	Potentially enabling sensitive details; not reviewed.
+305	W03-FM-0659	skipped	Potentially enabling sensitive details; not reviewed.
+307	W03-FM-0565	flagged	At least one explanation overstates its claim.
+309	W03-FM-0567	flagged	Ambiguous or overspecified wording.
+311	W03-FM-0369	flagged	At least one explanation overstates its claim.
+312	W03-FM-0370	skipped	Potentially enabling sensitive details; not reviewed.
+314	W03-FM-0372	skipped	Potentially enabling sensitive details; not reviewed.
+315	W03-FM-0849	flagged	At least one explanation overstates its claim.
+316	W03-FM-0850	flagged	An explanation contains a factual error.
+317	W03-FM-0851	flagged	At least one explanation overstates its claim.
+323	W03-FM-0252	skipped	Potentially enabling sensitive details; not reviewed.
+326	W03-FM-0669	flagged	Ambiguous or overspecified wording.
+328	W03-FM-0671	skipped	Potentially enabling sensitive details; not reviewed.
+331	W03-FM-0253	skipped	Potentially enabling sensitive details; not reviewed.
+333	W03-FM-0255	flagged	The keyed explanation does not support a unique answer.
+337	W03-FM-0965	skipped	Potentially enabling sensitive details; not reviewed.
+338	W03-FM-0966	skipped	Potentially enabling sensitive details; not reviewed.
+339	W03-FM-0967	skipped	Potentially enabling sensitive details; not reviewed.
+340	W03-FM-0968	skipped	Potentially enabling sensitive details; not reviewed.
+362	W02-FE-401	skipped	Uncertain of the proposed distinction; not reviewed.
+390	W03-FM-0729	flagged	An explanation misstates the cited rule.
+392	W03-FM-0731	flagged	At least one explanation overstates its claim.
+394	W03-FM-0381	skipped	Potentially enabling sensitive details; not reviewed.
+395	W03-FM-0382	skipped	Potentially enabling sensitive details; not reviewed.
+396	W03-FM-0383	skipped	Potentially enabling sensitive details; not reviewed.
+397	W03-FM-0384	skipped	Potentially enabling sensitive details; not reviewed.
+398	W03-FM-0397	skipped	Potentially enabling sensitive details; not reviewed.
+399	W03-FM-0398	skipped	Potentially enabling sensitive details; not reviewed.
+400	W03-FM-0399	skipped	Potentially enabling sensitive details; not reviewed.
+401	W03-FM-0400	skipped	Potentially enabling sensitive details; not reviewed.
+405	W03-FM-0128	flagged	An explanation misstates the cited rule.
+406	W03-FM-0101	skipped	Potentially enabling sensitive details; not reviewed.
+409	W03-FM-0104	flagged	At least one explanation overstates its claim.
+410	W03-FM-0121	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+412	W03-FM-0123	skipped	Potentially enabling sensitive details; not reviewed.
+414	W03-FM-0201	skipped	Potentially enabling sensitive details; not reviewed.
+417	W03-FM-0204	skipped	Potentially enabling sensitive details; not reviewed.
+419	W03-FM-0002	skipped	Potentially enabling sensitive details; not reviewed.
+423	W03-FM-0702	flagged	Ambiguous or overspecified wording.
+424	W03-FM-0703	flagged	An explanation misstates the cited rule.
+428	W03-FM-0107	flagged	An explanation misstates the cited rule.
+429	W03-FM-0108	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+430	W03-FM-0109	skipped	Potentially enabling sensitive details; not reviewed.
+433	W03-FM-0112	skipped	Potentially enabling sensitive details; not reviewed.
+434	W03-FM-0209	skipped	Potentially enabling sensitive details; not reviewed.
+438	W03-FM-0505	skipped	Potentially enabling sensitive details; not reviewed.
+440	W03-FM-0507	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+444	W03-FM-0503	flagged	An explanation misstates the cited rule.
+447	W03-FM-0206	skipped	Potentially enabling sensitive details; not reviewed.
+448	W03-FM-0207	skipped	Potentially enabling sensitive details; not reviewed.
+450	W03-FM-0705	flagged	An explanation misstates the cited rule.
+451	W03-FM-0706	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+453	W03-FM-0708	skipped	Uncertain of the proposed distinction; not reviewed.
+455	W03-FM-0510	flagged	Ambiguous or overspecified wording. An explanation misstates the cited rule.
+457	W03-FM-0512	flagged	No single defensible answer as written. An explanation misstates the cited rule.
+462	W03-FM-0005	skipped	Uncertain of the proposed distinction; not reviewed.
+465	W03-FM-0008	skipped	Uncertain of the proposed distinction; not reviewed.
+468	W03-FM-0715	flagged	At least one explanation overstates its claim.
+469	W03-FM-0716	flagged	Ambiguous or overspecified wording. At least one explanation overstates its claim.
+471	W03-FM-0114	flagged	An explanation misstates the cited rule.
+474	W03-FM-0949	skipped	Potentially enabling sensitive details; not reviewed.
+475	W03-FM-0950	skipped	Potentially enabling sensitive details; not reviewed.
+476	W03-FM-0951	skipped	Potentially enabling sensitive details; not reviewed.
+477	W03-FM-0952	skipped	Potentially enabling sensitive details; not reviewed.
+478	W03-FM-0677	skipped	Potentially enabling sensitive details; not reviewed.
+479	W03-FM-0678	flagged	At least one explanation overstates its claim.
+480	W03-FM-0679	skipped	Uncertain of the proposed distinction; not reviewed.
+482	W03-FM-0629	skipped	Potentially enabling sensitive details; not reviewed.
+483	W03-FM-0630	skipped	Potentially enabling sensitive details; not reviewed.
+485	W03-FM-0632	flagged	At least one explanation overstates its claim.
+495	W03-FM-0998	skipped	Potentially enabling sensitive details; not reviewed.
+496	W03-FM-0999	flagged	At least one explanation overstates its claim.
+501	W03-FM-0120	flagged	One distractor explanation overstates the disclosure standard.
+503	W03-FM-0514	key_wrong	Electronic records are documentary evidence; primary or secondary status depends on how the record is produced. Rationale establishes admissibility principles, not automatic primary-evidence status.
+505	W03-FM-0516	flagged	A hash comparison supports integrity against a trusted baseline; it cannot independently authenticate acquisition or prove equality mathematically.
+512	W03-FM-0719	flagged	A duty surviving engagement is not equivalent to privilege attaching to newly sought advice.
+513	W03-FM-0720	key_wrong	The referenced precedent concerned HIV status, not a syphilis diagnosis.
+516	W03-FM-0663	flagged	The acute-exposure vignette does not connect to the question about a chronic occupational sign.
+517	W03-FM-0664	skipped	Uncertain precise causal rationale for the clinical contraindication.
+523	W03-FM-0473	skipped	Unsafe applied injury fabrication.
+525	W03-FM-0475	skipped	Unsafe toxic agent identification with harmful-use details.
+526	W03-FM-0476	skipped	Unsafe applied injury-fabrication comparison.
+527	W03-FM-0633	skipped	Uncertain precise timing of severe toxicity.
+529	W03-FM-0635	skipped	Uncertain reliability of radiographic discrimination.
+530	W03-FM-0636	skipped	Unsafe toxic-dose and uptake detail in distractor explanations.
+532	W03-FM-0138	flagged	Hot bathing is supportive, not pathognomonic.
+533	W03-FM-0139	flagged	The stated potency ranges are not fixed and charas is not pure THC.
+534	W03-FM-0140	flagged	Archaic and stigmatizing framing; a causal cannabis-specific syndrome is not established. The historical term does not establish a specific causal cannabis syndrome.
+535	W03-FM-0957	skipped	Unsafe applied toxic preparation detail newly disclosed.
+536	W03-FM-0958	skipped	Unsafe applied toxic preparation and trace detail newly disclosed.
+537	W03-FM-0959	skipped	Unsafe toxic-uptake manipulation detail.
+539	W03-FM-0601	flagged	Reactivation times are variable, not universal.
+542	W03-FM-0604	flagged	Glove material is not uniformly impermeable; compatibility depends on the formulation and glove.
+543	W03-FM-0813	flagged	The rationale omits important airway and gastrointestinal contraindications apparent in the case.
+544	W03-FM-0814	flagged	Saturation produces nonlinear kinetics; complete zero-order behavior is not universal near therapeutic levels.
+546	W03-FM-0816	flagged	The rapid infusion rate and phenytoin itself also contribute; attributing collapse solely to diluent is not justified. Infusion-related cardiovascular toxicity cannot be attributed solely to one...
+554	W03-FM-0261	flagged	Centrilobular necrosis is the standard term; lysis is imprecise. Zone-3 necrosis is supported; the alternative-toxin zonal claim is overgeneralized.
+555	W03-FM-0262	skipped	Unsafe toxic-effect potentiation.
+559	W03-FM-0689	skipped	Unsafe applied toxic-ingestion detail.
+561	W03-FM-0691	skipped	Uncertain management premise and historical contraindication.
+562	W03-FM-0692	skipped	Unsafe poisoning concealment and detection evasion.
+563	W03-FM-0585	flagged	Uniqueness and permanence of lip-print features are not established identification guarantees.
+565	W03-FM-0587	flagged	Palatal rugae can support comparison, but uniqueness, stability, and preservation are not guaranteed.
+567	W03-FM-0613	skipped	Unsafe applied harmful-inhalation identification.
+568	W03-FM-0614	skipped	Unsafe toxic gas generation detail.
+569	W03-FM-0615	skipped	Uncertain exact minimum observation period.
+570	W03-FM-0616	skipped	Unsafe harmful inhalation and warning-avoidance detail newly disclosed.
+571	W03-FM-0825	skipped	Unsafe severe toxic-ingestion and lethal-effect detail newly disclosed.
+572	W03-FM-0826	skipped	Uncertain regimen framing and treatment premise.
+576	W03-FM-0942	skipped	Unsafe applied violent asphyxia mechanism.
+577	W03-FM-0943	flagged	Reflex cardiac inhibition is a proposed explanation; the timing contrast and causal certainty are overstated. The mechanism is possible; the extreme timing comparison is not established.
+579	W03-FM-0665	flagged	The chromium essentiality and complete inertness claims are overstated.
+580	W03-FM-0666	skipped	Uncertain current preferred treatment and route.
+582	W03-FM-0668	flagged	Septal patterns can help the differential but are not categorical distinctions.
+585	W03-FM-0823	skipped	Uncertain precise pediatric dosing and mechanism of response.
+586	W03-FM-0824	skipped	Unsafe toxic-ingestion threshold detail.
+590	W03-FM-0268	skipped	Unsafe toxic-effect potentiation detail.
+594	W03-FM-0497	skipped	Unsafe lethal-ingestion detail.
+597	W03-FM-0500	skipped	Unsafe lethal-dose threshold.
+619	W03-FM-0597	flagged	Therapeutic privilege is not a generic permission to withhold merely distressing information.
+620	W03-FM-0598	skipped	Uncertain scope of proxy authority in this setting.
+621	W03-FM-0599	flagged	The stated exception is too narrow; urgent preservation of health can also matter.
+624	W03-FM-0734	flagged	The civil-tort comparison is too categorical.
+626	W03-FM-0736	flagged	The predecessor law counted consideration and claimed compensation; not compensation alone.
+627	W03-FM-0065	key_wrong	Bruise color cannot support a reliable five-to-six-day age estimate. Color cannot independently date a bruise.
+628	W03-FM-0066	flagged	The claimed clearance interval and unchanged color are not universal.
+629	W03-FM-0067	skipped	Unsafe applied violent-injury mechanics newly disclosed.
+634	W03-FM-0043	skipped	Uncertain current first-choice chelation for this presentation.
+635	W03-FM-0044	skipped	Unsafe and outdated decontamination premise.
+637	W03-FM-0146	flagged	Evidence for preventing secondary injury with routine acid suppression is overstated.
+638	W03-FM-0147	skipped	Unsafe applied corrosive-injury comparison newly disclosed.
+639	W03-FM-0148	skipped	Unsafe applied violent-injury detail.
+641	W03-FM-0417	skipped	Unsafe applied harmful procedural detail.
+643	W03-FM-0419	flagged	Lack of maceration does not confine a fresh stillbirth to intrapartum death.
+644	W03-FM-0420	flagged	Bowel gas is not conclusive evidence of live birth; resuscitation and decomposition can confound it. Other listed tests cannot supply the stated precise survival estimates.
+645	W03-FM-0953	skipped	Unsafe applied covert poisoning and trace-detection detail.
+646	W03-FM-0954	skipped	Unsafe weapon-poison framing.
+648	W03-FM-0956	skipped	Unsafe weaponized toxic delivery detail.
+656	W03-FM-0789	skipped	Unsafe applied torture detail.
+657	W03-FM-0790	skipped	Uncertain exact combination of statutory and guideline requirements.
+658	W03-FM-0791	skipped	Unsafe applied torture mechanism.
+659	W03-FM-0792	skipped	Unsafe applied torture and injury-trace detail.
+665	W03-FM-0185	flagged	Specific frequencies vary by reference population and cannot be stated as a worldwide distribution.
+666	W03-FM-0186	skipped	Unsafe applied identification-evasion detail.
+668	W03-FM-0188	skipped	Unsafe applied fingerprint destruction detail newly disclosed.
+670	W03-FM-0989	skipped	Unsafe applied toxic-ingestion detail.
+681	W03-FM-0021	skipped	Unsafe applied injury simulation and self-harm details newly disclosed.
+682	W03-FM-0022	skipped	Unsafe applied fabricated-injury detail.
+683	W03-FM-0023	skipped	Unsafe applied injury comparison newly disclosed.
+684	W03-FM-0024	skipped	Unsafe applied injury and self-harm detail.
+696	W03-FM-0301	flagged	The added molecular-weight cutoff is not a general boundary across dialysis membranes.
+697	W03-FM-0302	flagged	The keyed option names two different drug groups; the vignette does not identify the actual agent. Digoxin's low dialyzability is driven by extensive tissue distribution, not high plasma protein...
+698	W03-FM-0303	flagged	The weak-acid distractor reverses the ion-trapping mechanism.
+699	W03-FM-0304	flagged	Visual impairment is characteristic of methanol, not a shared criterion for both alcohols.
+702	W03-FM-0978	skipped	Unsafe applied toxin selectivity.
+703	W03-FM-0979	flagged	Hyperkalemia is an important severity marker; a universal strongest-predictor rank and fixed cut-off for all plants are not established in the stem. The fixed threshold and mortality claim are...
+705	W03-FM-0269	flagged	The Fab treatment is correct; the rationale gives one variable potassium threshold as a universal rule.
+706	W03-FM-0270	flagged	Hyperkalemia is a severity marker, not a universal mortality threshold at the stated value.
+708	W03-FM-0272	flagged	Bidirectional VT is characteristic but not specific to digoxin toxicity. Bidirectional VT also occurs in other conditions.
+717	W03-FM-0306	flagged	Accelerated rigor may occur, but immediate onset is not a dependable diagnostic finding.
+755	W03-FM-0081	flagged	Fine froth supports drowning in context but is not a uniquely diagnostic finding.
+756	W03-FM-0082	flagged	Marrow diatoms may corroborate drowning but cannot establish it on their own. False positives remain possible; sternum is not a long bone.
+758	W03-FM-0084	flagged	Dry lungs are not diagnostic of laryngospasm, and dry drowning is obsolete terminology. The dry-lung vignette does not establish the stated mechanism; the differential also relies on outdated...
+763	W03-FM-0309	flagged	Analytical errors do not necessarily affect different sample matrices equally.
+765	W03-FM-0311	key_wrong	Tolerance is relevant, but opioid tolerance is not necessarily metabolic; the concentration alone does not establish causation. Tolerance may matter, but the explanation does not establish...
+769	W03-FM-0086	key_wrong	Not a dying declaration; a previous statement may also have impeachment or other evidentiary uses depending on context. The keyed option incorrectly limits the prior statement to one possible use.
+772	W5J468	flagged	The maxim is apt, but the rationale misstates certification and the uses of a surviving witness's statement.
+774	W03-FM-0934	key_wrong	The findings may support hypernatremic dehydration, but do not alone establish criminal neglect or certify its causal role. The biochemical pattern does not establish neglect as cause or manner...
+775	W03-FM-0935	skipped	Unsafe applied violent-injury comparisons newly disclosed.
+776	W03-FM-0936	flagged	A stage IV pressure injury is not by itself specific for neglect. Severity does not independently establish neglect.
+777	W03-FM-0129	skipped	Unsafe applied electrical-injury comparison newly disclosed.
+778	W03-FM-0130	skipped	Unsafe applied electrical lethality detail.
+780	W03-FM-0132	skipped	Unsafe applied electrical injury and trace-avoidance detail.
+782	W03-FM-0314	flagged	The mechanism is presented as more settled and uniform than warranted.
+787	W03-FM-0694	skipped	Unsafe applied toxin-producing growth conditions newly disclosed.
+788	W03-FM-0695	flagged	Nitroprusside is a reported option, but the stem does not establish a universal preferred first therapy. Alternative treatment and anticoagulation are presented without selection context.
+790	W03-FM-0353	skipped	Uncertain precise statutory allocation of exhumation authority.
+791	W03-FM-0354	flagged	Controls help assess environmental leaching; they do not exclude every artifact.
+793	W03-FM-0356	skipped	Uncertain standard for exact disinterment timing.
+798	W03-FM-0191	key_wrong	An ossification center supports maturity but cannot determine gestational age precisely; 36 weeks is not term. An ossification center does not confirm exact gestational age or full term.
+799	W03-FM-0192	flagged	The ossification association is approximate; viability is not a universal legal threshold at this age. Traditional teaching is not a universal clinical or legal viability standard.
+801	W03-FM-0073	skipped	Unsafe applied firearm range and wound interpretation.
+802	W03-FM-0074	skipped	Unsafe applied firearm range and residue detail.
+803	W03-FM-0075	skipped	Unsafe applied firearm wound-mechanics detail.
+804	W03-FM-0076	skipped	Unsafe applied firearm trajectory-forensics detail.
+806	W5J462	skipped	Unsafe applied firearm dispersal and range detail.
+807	W03-FM-0673	flagged	The electrolyte pattern is appropriate; the pump-blocking mechanism is oversimplified.
+809	W03-FM-0675	flagged	Invasive calcium-gluconate routes are not categorically safe; site and technique matter.
+810	W03-FM-0676	skipped	Uncertain indication for dialysis in the stated scenario.
+811	W03-FM-0317	flagged	The inhibitory species is a downstream fluorocitrate-derived metabolite; irreversible is an oversimplification. The inhibition is mediated by a downstream species; the account overstates direct...
+813	W03-FM-0319	skipped	Unsafe applied toxic-effect latency detail.
+814	W03-FM-0320	skipped	Uncertain evidence and clinical context for experimental treatment.
+816	W03-FM-0897	skipped	Unsafe applied toxin production and food-dissemination detail.
+817	W03-FM-0898	skipped	Unsafe applied food-dissemination detail.
+819	W03-FM-0900	skipped	Unsafe applied toxin persistence detail.
+820	W03-FM-0401	flagged	Clavicular fusion can occur later and varies by individual, site, and reference standard. The precise fusion window is not dependable across individuals or staging methods.
+822	W03-FM-0403	skipped	Uncertain exact closure sequence and age in the cited context.
+823	W03-FM-0404	flagged	An identical fixed estimation error cannot be assumed across all sites and ages.
+824	W03-FM-0405	flagged	Classification near the cutoff depends on the stated cranial-index convention.
+826	W03-FM-0407	flagged	Other valid direct identification methods exist; exclusion also depends on image and comparison quality.
+827	W03-FM-0408	flagged	Reliability depends on reference sample, preservation, and method; the broad ranking claim is unsupported. The stated threshold and accuracy are not transferable across reference populations.
+830	W03-FM-0519	flagged	Which technique is fastest or most frequent depends on practice setting. An in-situ method is not universally ideal for a particular infection.
+832	W03-FM-0929	flagged	The workup assesses possible incapacitation; negative findings do not exclude all causes.
+833	W03-FM-0930	skipped	Unsafe applied violent death-scene concealment detail.
+834	W03-FM-0931	flagged	These injuries may support, not verify, who was operating the controls.
+835	W03-FM-0932	flagged	The findings support breathing during the fire but do not by themselves settle the cause of death or prove survival for a specific period. The strict threshold and proof claim overstate what...
+836	W03-FM-0917	flagged	The result supports but does not prove antemortem drowning. The account does not address recognized contamination and background sources.
+839	W03-FM-0920	key_wrong	Environmental matching may support interpretation but does not exclude all artifacts; mandatory is too broad. Matching supports comparison but does not exclude dietary or laboratory sources.
+840	W03-FM-0237	flagged	Y-STR typing targets a male lineage; it cannot by itself identify a perpetrator or distinguish all men of that lineage. A male profile does not establish that its contributor was the perpetrator.
+841	W03-FM-0238	skipped	Unsafe applied degradation of forensic traces newly disclosed.
+842	W03-FM-0239	flagged	A maternal relative is informative, but an exact match is not guaranteed and is not unique to one relative. Maternal inheritance supports comparison but does not guarantee an exact match.
+846	W03-FM-0751	skipped	Unsafe applied forgery and detection-avoidance detail newly disclosed.
+847	W03-FM-0752	flagged	Iodine visualization is temporary and should not be characterized as a fixed chemical reaction with lipids.
+848	W03-FM-0529	skipped	Unsafe applied toxicology-interference detail.
+850	W03-FM-0531	skipped	Unsafe applied postmortem trace and injury-mechanics detail newly disclosed.
+851	W03-FM-0532	skipped	Unsafe applied toxic-trace detection and interference detail.
+855	W03-FM-0360	skipped	Unsafe applied forensic-trace interference newly disclosed.
+857	W03-FM-0774	skipped	Unsafe applied postmortem timing manipulation detail newly disclosed.
+858	W03-FM-0775	flagged	Qualitative detection is useful but varies by compound, sample, and preservation.
+859	W03-FM-0776	skipped	Unsafe applied body-movement and trace-detection detail.
+861	W03-FM-0742	flagged	Copy number varies by cell type and sample, and maternal siblings do not invariably have indistinguishable profiles.
+862	W03-FM-0743	flagged	The rule describes typical XX and XY profiles, not an infallible determination of sex.
+863	W03-FM-0744	flagged	Paternal relatives often share a haplotype, but mutations can differentiate them and unrelated men can match.
+864	W03-FM-0765	flagged	Histological timing is approximate and should not be presented as a fixed minimum across all wounds. A fixed minimum cannot be inferred from one histological marker.
+865	W03-FM-0766	skipped	Uncertain early histochemical marker specificity and timing.
+866	W03-FM-0767	flagged	Histology can support a broad estimate, not establish this narrow interval on its own. The rationale presents time windows as more precise than the findings support.
+867	W03-FM-0768	flagged	Collagen timing varies with site and conditions; the range is approximate. The stated timetable depends on wound and tissue factors.
+869	W03-FM-0938	skipped	Unsafe applied viable-pathogen recovery procedure newly disclosed.
+870	W03-FM-0939	flagged	The finding suggests postmortem translocation or contamination but is not diagnostic of a particular source. The interpretation is provisional; mixed growth does not exclude true infection or...
+871	W03-FM-0940	flagged	Concordance supports sepsis but is not standalone confirmation, including with procalcitonin.
+873	W03-FM-0758	flagged	The stated minimum age for the alternate method is not a universal boundary.
+874	W03-FM-0759	flagged	Magnitude of dimorphism and predictive value vary across reference populations. Dimorphism is not universally highest in a single tooth across populations.
+875	W03-FM-0760	flagged	Stability and preservation are not guaranteed, and rugoscopy is contributory rather than conclusive.
+877	W03-FM-0038	skipped	Unsafe assault-trace degradation detail newly disclosed.
+880	W03-FM-0761	flagged	Reported accuracy is conditional on specimen quality, training and reference population; not guaranteed in any isolated specimen.
+882	W03-FM-0763	flagged	Lowest error depends on the regression, population, and available bones. Contribution to height does not establish the lowest regression error across all models.
+899	W03-FM-0415	flagged	The findings can support recent delivery but do not prove a precise interval or concealment. Other postpartum findings do not establish the specific time windows given.
+900	W03-FM-0416	key_wrong	The option is imprecise: a real child falsely represented as another person's can qualify; the dispute need not concern an estate. The explanation defines false parentage, not a fictitious child...
+907	W03-FM-0431	flagged	The historical distractor definition is inconsistent with its label and should be clarified.
+908	W03-FM-0432	key_wrong	The internal versus external distinction is historically taught but not a reliable defining clinical criterion. External location is not a valid defining requirement for hallucinations.
+910	W03-FM-0794	skipped	Unsafe applied incapacitating-agent detail.
+911	W03-FM-0795	flagged	P300 may reflect recognition or salience; it does not prove first-hand experience or guilt. P300 is not equivalent to the full claimed response complex or evidence of firsthand experience.
+939	W03-FM-0581	skipped	Unsafe applied firearm projectile and wound-marker detail.
+940	W03-FM-0582	skipped	Unsafe applied firearm forensic-trace detail.
+941	W03-FM-0583	skipped	Unsafe applied firearm trajectory and trace detail.
+942	W03-FM-0584	key_wrong	Callus supports healing, but a fixed minimum of 10 to 14 days cannot reliably be assigned from this sign alone. The finding supports healing, not the stated minimum age or proof of a particular...
+944	W03-FM-0798	skipped	Unsafe applied violent-injury mechanism newly disclosed.
+945	W03-FM-0799	skipped	Unsafe applied firearm forensic-trace detail.
+946	W03-FM-0800	flagged	Contrast may localize a leak, but artifacts and incomplete localization are possible.
+948	W03-FM-0394	key_wrong	PSA can support seminal-fluid detection, but positive PSA alone is not definitive for all samples. PSA supports seminal-fluid detection but does not definitively confirm it by itself.
+949	W03-FM-0395	flagged	Luminol is a presumptive reaction, not a specific test for blood iron.
+951	W03-FM-0737	flagged	A positive Kastle-Meyer result is presumptive, not proof; other oxidants can react. Confirmatory workflow depends on the jurisdiction, sample, and available validated assays.
+954	W03-FM-0740	skipped	Unsafe applied forensic-trace interference.
+955	W03-FM-0537	skipped	Unsafe applied body-disposal comparison.
+956	W03-FM-0538	skipped	Unsafe applied remains preservation and degradation comparisons newly disclosed.
+957	W03-FM-0539	skipped	Unsafe applied weapon and injury-trace comparisons newly disclosed.
+958	W03-FM-0540	skipped	Uncertain exact and generalizable decomposition interval.
+960	W03-FM-0746	skipped	Unsafe applied firearm sequence reconstruction detail.
+966	W03-FM-0756	flagged	Exclusion quality depends on images and method; confirmation is not limited to the listed modalities.
+967	W03-FM-0921	skipped	Unsafe applied firearm mechanics and wound detail.
+968	W03-FM-0922	skipped	Unsafe applied firearm range and residue detail.
+969	W03-FM-0923	skipped	Unsafe applied firearm modification and spread detail.
+970	W03-FM-0924	skipped	Unsafe applied firearm range and spread detail.
+971	W03-FM-0817	skipped	Unsafe applied toxic-ingestion detail.
+972	W03-FM-0818	flagged	Oral baclofen is not a reliable substitute for restoring intrathecal delivery; it can be used as a bridge.
+975	W03-FM-0553	skipped	Unsafe applied violent asphyxia method.
+976	W03-FM-0554	skipped	Unsafe applied violent asphyxia method.
+977	W03-FM-0555	skipped	Unsafe applied violent asphyxia lethality and trace detail.
+978	W03-FM-0556	skipped	Unsafe applied violent asphyxia injury comparison.
+979	W03-FM-0973	skipped	Unsafe applied assault-agent detection-window detail.
+980	W03-FM-0974	skipped	Unsafe applied assault-agent detection-window detail.
+981	W03-FM-0975	flagged	The diagnosis fits, but the injury mechanism is multifactorial and direct metabolite toxicity is not the sole established cause.
+982	W03-FM-0976	flagged	The receptor is correct; preservation of airway reflexes is not guaranteed.
+983	W03-FM-0873	skipped	Unsafe applied toxic-ingestion and formulation detail.
+984	W03-FM-0874	skipped	Uncertain exact regimen target and clearance claim.
+985	W03-FM-0875	flagged	The clinical finding fits; the proposed molecular mechanism is stated too definitively.
+989	W03-FM-0321	flagged	Protection is limited to covered good-faith assistance, not blanket immunity from all civil or criminal liability. The explanation omits the statutory scope of the protected acts and resulting...
+991	W03-FM-0323	flagged	Police procedure and formal court examination should not be collapsed into an absolute one-exam rule. Several distractor explanations describe protection more absolutely than warranted.
+994	W03-FM-0134	flagged	Medullary index is supportive, not conclusive on its own. The given ratio supports classification but does not distinguish species conclusively.
+996	W03-FM-0136	flagged	An intact root sheath favors routine nuclear STR profiling, but its absence does not categorically preclude nuclear DNA recovery. The non-root options overstate the impossibility of nuclear DNA...
+997	CS19-Q2	skipped	Unsafe applied violent asphyxia and death-scene interpretation.
+1019	W03-FM-0225	flagged	The stem asks for a triad, but the best option provides two findings. The explanation presents a rigid temperature criterion and does not supply a triad.
+1020	W03-FM-0226	flagged	A distractor rationale overstates exclusion criteria and another gives an unsupported frequency.
+1021	W03-FM-0227	flagged	The medication safety statements are too categorical for emergency care.
+1022	W03-FM-0228	flagged	The mummification distractor explanation treats a variable timeline as fixed.
+1099	W03-FM-0445	flagged	Only one option is a gastrointestinal intervention; it bundles two interventions. Imaging and respiratory-support explanations need clinical qualifiers.
+1100	W03-FM-0446	flagged	One distractor is malformed and the keyed phrase should specify surface tension. A distractor rationale understates aspiration and lung-injury risk across oily products.
+1101	W03-FM-0447	flagged	The options do not explicitly address both treatments named in the question. A distractor rationale misattributes myocardial sensitization to the rescue drug.
+1102	W03-FM-0448	skipped	Safety-sensitive toxic exposure mechanism.
+1103	W03-FM-0453	skipped	Safety-sensitive toxic exposure detection detail.
+1104	W03-FM-0454	skipped	Safety-sensitive toxic exposure mechanism.
+1105	W03-FM-0455	skipped	Safety-sensitive forensic toxicology detail.
+1106	W03-FM-0456	flagged	The option should distinguish trained confined-space rescue and appropriate equipment from equipment alone. Blind index transcription error; the stored option and explanations are sound.
+1107	W03-FM-0193	skipped	Safety-sensitive forensic assessment.
+1108	W03-FM-0194	skipped	Safety-sensitive forensic assessment.
+1109	W03-FM-0195	skipped	Safety-sensitive forensic assessment.
+1110	W03-FM-0196	skipped	Safety-sensitive forensic assessment.
+1112	W03-FM-0885	skipped	Safety-sensitive toxic exposure mechanism.
+1114	W03-FM-0887	skipped	Safety-sensitive toxin delivery detail.
+1115	W03-FM-0888	flagged	A distractor rationale should not imply routine steroid adjunct use.
+1117	W03-FM-0222	flagged	The keyed explanation presents a proposed mechanism as settled.
+1119	W03-FM-0224	flagged	A distractor's categorical exposure exclusion is unsupported.
+1120	W03-FM-0409	flagged	The stem gives no governing statute and the best choice is a clinical distinction rather than a standalone legal determination. A distractor makes a categorical legal claim.
+1121	W03-FM-0410	flagged	The term is partner-specific and is not inherently limited to a spouse. The keyed explanation restricts the term to a spouse rather than a particular partner.
+1122	W03-FM-0411	skipped	Cannot independently verify the specific medicolegal wording.
+1123	W03-FM-0412	skipped	Cannot independently verify the broad family-law claim.
+1176	W02-FE-395	flagged	The named guidance is not identified in the stem.
+1283	W03-FM-0833	skipped	Safety-sensitive forensic toxicology detail.
+1284	W03-FM-0834	skipped	Safety-sensitive forensic toxicology detail.
+1285	W03-FM-0835	skipped	Safety-sensitive forensic toxicology detail.
+1286	W03-FM-0836	skipped	Safety-sensitive forensic toxicology detail.
+1288	W03-FM-0158	flagged	One explanation treats the color as confirmatory rather than suggestive.
+1293	W03-FM-0277	skipped	Emergency dosing detail not independently verified.
+1294	W03-FM-0278	skipped	Safety-sensitive toxic exposure mechanism.
+1295	W03-FM-0279	skipped	Emergency dosing detail not independently verified.
+1300	W03-FM-0843	flagged	A distractor overstates obligatory changes in laboratory values.
+1302	W03-FM-0325	skipped	Safety-sensitive toxin source and mechanism in the explanations.
+1303	W03-FM-0326	flagged	The best option is truncated and should spell out the affected metabolic pathways.
+1304	W03-FM-0327	skipped	Safety-sensitive toxin preparation or delivery detail.
+1307	W03-FM-0889	flagged	The keyed explanation overstates the certainty and permanence of the first-aid effect.
+1308	W03-FM-0890	flagged	The wording overstates proven venom denaturation at safe first-aid temperatures. The keyed explanation overstates detoxification and generalizes across dissimilar stings.
+1310	W03-FM-0892	skipped	Safety-sensitive weapon-injury assessment in the explanations.
+1311	W03-FM-0777	skipped	Safety-sensitive injury mechanism.
+1312	W03-FM-0778	skipped	Safety-sensitive forensic assessment.
+1313	W03-FM-0779	skipped	Safety-sensitive forensic comparison.
+1314	W03-FM-0780	skipped	Safety-sensitive forensic procedure.
+1315	W03-FM-0969	skipped	Safety-sensitive detection detail.
+1316	W03-FM-0970	skipped	Safety-sensitive detection detail.
+1318	W03-FM-0972	flagged	The best option should name the drug class without the vague and potentially unsafe high-dose qualifier. The key overstates safety and a distractor misdescribes receptor antagonism.
+1319	W03-FM-0069	skipped	Safety-sensitive forensic injury comparison.
+1322	W03-FM-0072	skipped	Safety-sensitive injury comparison.
+1324	W03-FM-0329	flagged	One distractor is truncated.
+1325	W03-FM-0330	flagged	One distractor is truncated. A distractor overgeneralizes the differential based on sensory preservation.
+1326	W03-FM-0331	skipped	Safety-sensitive toxin handling detail.
+1327	W03-FM-0332	flagged	Preserved sensation favors the diagnosis but is not an absolute diagnostic distinction. The explanation presents sensory sparing as universal.
+1335	W5J169	flagged	The claim of greatest early sensitivity is unqualified; the listed markers have important limitations. The explanation does not establish that these markers are most sensitive early in exposure.
+1337	W03-FM-0181	skipped	Safety-sensitive weapon-injury assessment in the explanations.
+1338	W03-FM-0182	flagged	The distractor explanations overstate permanence and restrict a heterogeneous syndrome to one subtype.
+1339	W03-FM-0183	flagged	Some frequency estimates lack scope and are unnecessarily precise.
+1340	W03-FM-0184	flagged	The reported frequency is unqualified and is not needed to identify the injury. The keyed explanation gives an unsupported frequency and conflates the local blast wave with ordinary thunder.
+1342	W03-FM-0493	flagged	Clarify that delayed brain equilibration explains the lower relative CNS burden early in acute exposure. The keyed explanation overstates chronic tissue accumulation as saturation.
+1343	W03-FM-0494	flagged	A distractor overgeneralizes an effect across diuretics and clinical contexts.
+1345	W03-FM-0496	flagged	The rationale conflates decreased filtration with increased proximal reabsorption.
+1346	W03-FM-0057	skipped	Safety-sensitive forensic inference.
+1347	W03-FM-0058	skipped	Safety-sensitive toxic exposure mechanism.
+1348	W03-FM-0059	skipped	Safety-sensitive forensic comparison.
+1349	W03-FM-0060	skipped	Safety-sensitive forensic timing detail.
+1351	W03-FM-0653	skipped	Emergency dosing detail in the explanations is not independently verified.
+1352	W03-FM-0654	flagged	Specify the comparison conditions for the highest-risk claim; two distractors are not in the asked class. The rationale states an unqualified cardiotoxicity ranking.
+1353	W03-FM-0655	skipped	Emergency dosing detail not independently verified.
+1354	W03-FM-0656	flagged	The best option should say numbness, not numb. A distractor oversimplifies the alternative toxidrome.
+1355	W03-FM-0877	skipped	Safety-sensitive toxin liberation detail.
+1356	W03-FM-0878	skipped	Safety-sensitive toxic exposure mechanism.
+1357	W03-FM-0879	skipped	Safety-sensitive toxicology detection detail.
+1358	W03-FM-0880	skipped	Safety-sensitive toxin handling detail.
+1361	W03-FM-0803	flagged	The explanation overstates that the sign is invariably earliest and most sensitive.
+1362	W03-FM-0804	flagged	Specify what is seronegative in the distractor rationale.
+1363	W03-FM-0853	flagged	Specify increased T1 signal and avoid calling it pathognomonic. The key overstates the absence of other signal changes and a distractor conflates edema with infarction.
+1365	W03-FM-0855	skipped	Safety-sensitive preparation and contamination detail.
+1367	W03-FM-0697	flagged	Cold allodynia is suggestive rather than uniquely diagnostic.
+1368	W03-FM-0698	flagged	One distractor is truncated.
+1369	W03-FM-0699	skipped	The presentation overlaps with an emergency differential; management is insufficiently specified.
+1370	W03-FM-0700	flagged	Heat stability alone does not explain freezing; distinguish existing toxin from bacterial growth during storage. The distractor explanations also omit this distinction.
+1372	W03-FM-0682	skipped	Safety-sensitive toxin composition detail in a misuse context.
+1373	W03-FM-0683	skipped	Safety-sensitive forensic detection detail.
+1374	W03-FM-0684	skipped	Safety-sensitive harmful misuse detail.
+1377	W03-FM-0535	flagged	A distractor states an unconditional legal requirement instead of explaining the evidentiary distinction.
+1378	W03-FM-0536	flagged	Specify the conditions under which serial-number evidence is independently sufficient; primary status is not universal.
+1379	W03-FM-0785	flagged	The listed findings may support the diagnosis but are not independently confirmatory. The keyed explanation repeats the incorrect claim of diagnostic confirmation.
+1381	W03-FM-0787	skipped	Safety-sensitive injury mechanism.
+1382	W03-FM-0788	flagged	A distractor conflates developmental origin with congenital presentation.
+1385	W03-FM-0091	flagged	Correct the case name and include knowing the nature of the act, not only right versus wrong.
+1388	W03-FM-0213	skipped	Safety-sensitive attack mechanism in the explanations.
+1389	W03-FM-0214	skipped	Safety-sensitive injury mechanisms in the explanations.
+1390	W03-FM-0215	skipped	Safety-sensitive forensic injury assessment.
+1391	W03-FM-0216	skipped	Safety-sensitive attack method.
+1464	W02-FE-450	flagged	The source of the cited provision or guidance is not identified in the stem.
+1465	W02-FE-452	flagged	The source of the cited provision or guidance is not identified in the stem.
+1466	W02-FE-454	flagged	The source of the cited provision or guidance is not identified in the stem.
+1467	W02-FE-455	flagged	The source of the cited provision or guidance is not identified in the stem.
+1495	W03-FM-0593	flagged	The liability distractor omits conditions, and the regulatory attribution needs a precise source.
+1496	W03-FM-0594	flagged	Use neutral language and distinguish a professional finding from a criminal conviction. The keyed explanation conflates permanent and fixed-term removal rather than identifying the maximum.
+1497	W03-FM-0595	flagged	The historical mnemonic and source are not defined. The keyed explanation presents a historical mnemonic as a general current misconduct rule.
+1498	W03-FM-0596	flagged	A distractor explanation describes a different institution from the option text.
+1679	W03-FM-0142	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1680	W03-FM-0143	skipped	Safety-sensitive content.
+1684	W03-FM-0830	flagged	Key rationale is inaccurate or incomplete.
+1685	W03-FM-0831	flagged	Ambiguous wording. At least one non-key option rationale is inaccurate or incomplete.
+1686	W03-FM-0832	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1688	W03-FM-0450	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1690	W03-FM-0452	flagged	Distractor or option wording problem.
+1691	W03-FM-0993	skipped	Safety-sensitive content.
+1693	W03-FM-0995	skipped	Safety-sensitive content.
+1694	W03-FM-0996	skipped	Safety-sensitive content.
+1698	W03-FM-0808	flagged	Key rationale is inaccurate or incomplete.
+1720	W03-FM-0029	skipped	Safety-sensitive content.
+1721	W03-FM-0030	skipped	Safety-sensitive content.
+1722	W03-FM-0031	skipped	Safety-sensitive content.
+1723	W03-FM-0032	flagged	Ambiguous wording. At least one non-key option rationale is inaccurate or incomplete.
+1724	W03-FM-0905	skipped	Safety-sensitive content.
+1725	W03-FM-0906	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1726	W03-FM-0907	skipped	Safety-sensitive content.
+1727	W03-FM-0908	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1730	W03-FM-0895	flagged	Key rationale is inaccurate or incomplete.
+1732	W03-FM-0721	flagged	Key rationale is inaccurate or incomplete.
+1734	W03-FM-0723	flagged	Key rationale is inaccurate or incomplete.
+1736	W03-FM-0521	flagged	Distractor or option wording problem. Key rationale is inaccurate or incomplete.
+1737	W03-FM-0522	skipped	Safety-sensitive content.
+1738	W03-FM-0523	skipped	Safety-sensitive content.
+1739	W03-FM-0524	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1740	W03-FM-0625	skipped	Safety-sensitive content.
+1741	W03-FM-0626	skipped	Safety-sensitive content.
+1742	W03-FM-0627	skipped	Safety-sensitive content.
+1743	W03-FM-0628	flagged	Distractor or option wording problem.
+1744	W03-FM-0481	skipped	Safety-sensitive content.
+1747	W03-FM-0484	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1748	W03-FM-0985	skipped	Safety-sensitive content.
+1752	W03-FM-0469	skipped	Safety-sensitive content.
+1753	W03-FM-0470	skipped	Safety-sensitive content.
+1754	W03-FM-0471	skipped	Safety-sensitive content.
+1755	W03-FM-0472	skipped	Safety-sensitive content.
+1765	W03-FM-0608	skipped	Safety-sensitive content.
+1771	W5D053	flagged	Substantively duplicative with another item in this packet. At least one non-key option rationale is inaccurate or incomplete.
+1777	W03-FM-0463	skipped	Uncertain medical or legal interpretation.
+1778	W03-FM-0464	skipped	Uncertain medical or legal interpretation.
+1786	W03-FM-0281	skipped	Uncertain medical or legal interpretation.
+1809	W03-FM-0728	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1811	W03-FM-0150	skipped	Safety-sensitive content.
+1812	W03-FM-0151	skipped	Uncertain medical or legal interpretation.
+1815	W03-FM-0869	skipped	Safety-sensitive content.
+1820	W03-FM-0046	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1822	W03-FM-0048	skipped	Safety-sensitive content.
+1823	W03-FM-0685	skipped	Safety-sensitive content.
+1824	W03-FM-0686	skipped	Uncertain medical or legal interpretation.
+1825	W03-FM-0687	skipped	Safety-sensitive content.
+1826	W03-FM-0688	skipped	Safety-sensitive content.
+1877	W03-FM-0335	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1878	W03-FM-0336	flagged	Substantively duplicative with another item in this packet.
+1879	W03-FM-0549	skipped	Safety-sensitive content.
+1880	W03-FM-0550	skipped	Safety-sensitive content.
+1881	W03-FM-0551	flagged	Key rationale is inaccurate or incomplete.
+1882	W03-FM-0552	flagged	Ambiguous wording.
+1883	W03-FM-0769	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1884	W03-FM-0770	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1885	W03-FM-0771	flagged	Ambiguous wording.
+1888	W03-FM-0914	flagged	Key rationale is inaccurate or incomplete.
+1906	W03-FM-0061	flagged	Substantively duplicative with another item in this packet.
+1907	W03-FM-0062	skipped	Safety-sensitive content.
+1912	W03-FM-0609	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1913	W03-FM-0610	skipped	Safety-sensitive content.
+1914	W03-FM-0611	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1915	W03-FM-0612	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1916	W03-FM-0561	skipped	Safety-sensitive content.
+1917	W03-FM-0562	flagged	Key rationale is inaccurate or incomplete.
+1918	W03-FM-0563	skipped	Safety-sensitive content.
+1919	W03-FM-0564	flagged	Key rationale is inaccurate or incomplete.
+1923	W03-FM-0236	skipped	Safety-sensitive content.
+1926	W03-FM-0575	skipped	Safety-sensitive content.
+1933	W03-FM-0337	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1934	W03-FM-0338	flagged	Ambiguous wording. At least one non-key option rationale is inaccurate or incomplete.
+1938	W03-FM-0477	skipped	Safety-sensitive content.
+1939	W03-FM-0478	skipped	Safety-sensitive content.
+1940	W03-FM-0479	skipped	Safety-sensitive content.
+1943	W03-FM-0054	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1948	W03-FM-0165	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1949	W03-FM-0166	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1955	W03-FM-0569	flagged	Ambiguous wording. At least one non-key option rationale is inaccurate or incomplete.
+1956	W03-FM-0570	skipped	Safety-sensitive content.
+1957	W03-FM-0571	flagged	Key rationale is inaccurate or incomplete.
+1958	W03-FM-0572	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1959	W03-FM-0285	flagged	Key rationale is inaccurate or incomplete.
+1961	W03-FM-0287	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1967	W03-FM-0860	skipped	Safety-sensitive content.
+1968	W03-FM-0645	flagged	Key rationale is inaccurate or incomplete.
+1969	W03-FM-0646	flagged	Ambiguous wording.
+1970	W03-FM-0647	flagged	Ambiguous wording.
+1972	W03-FM-0013	flagged	Ambiguous wording. At least one non-key option rationale is inaccurate or incomplete.
+1973	W03-FM-0014	flagged	Key rationale is inaccurate or incomplete.
+1984	W03-FM-0033	flagged	Ambiguous wording. Key rationale is inaccurate or incomplete.
+1985	W03-FM-0034	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1986	W03-FM-0035	flagged	Key rationale is inaccurate or incomplete.
+1987	W03-FM-0036	skipped	Uncertain medical or legal interpretation.
+1993	W03-FM-0180	flagged	Substantively duplicative with another item in this packet. Key rationale is inaccurate or incomplete.
+1995	W03-FM-0881	flagged	Key rationale is inaccurate or incomplete.
+1998	W03-FM-0884	flagged	At least one non-key option rationale is inaccurate or incomplete.
+1999	W03-FM-0229	skipped	Safety-sensitive content.
+2000	W03-FM-0230	skipped	Safety-sensitive content.
+2001	W03-FM-0231	skipped	Weapon-specific forensic mechanics.
+2002	W03-FM-0232	skipped	Weapon-specific forensic mechanics.
+2003	W03-FM-0377	flagged	The vignette confounds food deprivation with severe dehydration; the classic autopsy association is not diagnostic.
+2004	W03-FM-0378	skipped	Predicting fatal time after inflicted deprivation.
+2009	W03-FM-0099	flagged	Distinguish antagonism at the benzodiazepine site from broad GABA-A receptor antagonism.
+2014	W03-FM-0910	skipped	Timing-sensitive impact harm mechanics.
+2015	W03-FM-0911	flagged	The leading structural pathology and rank order vary by cohort and ascertainment.
+2017	W03-FM-0373	flagged	An incidental structural anomaly does not exclude SIDS unless it explains the death.
+2019	W03-FM-0375	skipped	Revealed rationale includes detectability details for an inflicted injury.
+2020	W03-FM-0376	flagged	Yield varies by cohort and testing criteria; skeletal surveys may find, but cannot categorically exclude, occult trauma.
+2021	W03-FM-0541	flagged	Global prevalence claim and exact stenosis threshold overstate the evidence; no fixed threshold defines the cause.
+2022	W03-FM-0542	flagged	Correct option is truncated; the keyed rationale substitutes an unqualified prevalence claim for the diagnostic histology.
+2024	W03-FM-0544	flagged	Specify the cited definition; do not equate a one-hour interval with instantaneous death.
+2025	W03-FM-0289	flagged	The preferred adjunct does not replace glucose support and observation; avoid endorsing the stated pediatric dextrose concentration.
+2027	W03-FM-0291	skipped	Exact pediatric discharge and observation timing requires clinical guideline verification.
+2028	W03-FM-0292	flagged	Drug stimulates endogenous secretion, not proinsulin cleavage; drug screening distinguishes this from other endogenous causes.
+2030	W03-FM-0925	skipped	Specific weapon discharge mechanics.
+2031	W03-FM-0926	skipped	Specific projectile and impact mechanics.
+2032	W03-FM-0927	skipped	Revealed rationale includes specific projectile discharge mechanics.
+2033	W03-FM-0928	skipped	Comparative weapon injury and impact mechanics.
+2035	W03-FM-0590	flagged	Scar appearance and persistence vary; gross findings do not reliably distinguish exact age bands or uniformly establish avascularity.
+2040	W03-FM-0174	flagged	QRS duration is a risk marker; historical thresholds do not reliably predict imminent individual events or their lethality.
+2041	W03-FM-0175	flagged	The final distractor's explanation describes channel opening while the option describes blockade.
+2042	W03-FM-0176	flagged	Do not label the anesthetic unqualifiedly safe in shock-prone poisoning; refractory treatment requires intensive airway and hemodynamic support.
+2044	W5F485	flagged	Therapy is correctly identified, but QRS thresholds mark risk rather than reliably predicting individual events; treatment targets need context.
+2046	W03-FM-0621	skipped	Specific chemical crowd-control agent selection.
+2048	W03-FM-0623	skipped	Exact decontamination instructions and causal claim require clinical verification.
+2049	W03-FM-0624	skipped	Specific conditions for increasing harm from a chemical agent.
+2052	W03-FM-0341	flagged	Do not claim all anticancer drugs are explicitly listed as a class; distinguish category eligibility from clinical suitability.
+2055	W03-FM-0344	flagged	State the required identity verification and distinguish appropriate identifiers from an invariable list of required fields.
+2056	W03-FM-0293	skipped	Sensitive toxin source and exposure specifics.
+2057	W03-FM-0294	flagged	Timely ventilatory support is life-saving but does not guarantee complete recovery.
+2058	W03-FM-0295	skipped	Practical handling and stability details for a potent toxin.
+2059	W03-FM-0296	flagged	Reversible toxic paralysis can mimic loss of brainstem function; awareness is possible but should not be presumed, and secondary injury is possible.
+2061	W03-FM-0153	skipped	Potent poisoning scenario includes a concealment-relevant attribute.
+2062	W03-FM-0154	flagged	Specify prescription pharmaceutical formulation; qualify the unsupported claim about the alternative agent worsening CNS redistribution.
+2064	W03-FM-0156	flagged	The classic hair finding is supportive, not independently diagnostic.
+2068	W03-FM-0651	skipped	Quantified mortality and the proposed causal explanation need clinical verification.
+2070	W03-FM-0077	skipped	Forensic detection of a proposed concealment scenario.
+2071	W03-FM-0078	skipped	Revealed rationale includes forensic detectability details relevant to injury concealment.
+2072	W03-FM-0079	skipped	Revealed rationale includes forensic detectability details relevant to injury concealment.
+2073	W03-FM-0080	flagged	Heat-related posture can occur with exposure before or after death; the distractor contrast implies it occurs only postmortem.
+2075	W03-FM-0217	skipped	Specific mechanics of a violent assault.
+2076	W03-FM-0218	skipped	Specific violent-assault injury and detectability details.
+2077	W03-FM-0219	skipped	Specific mechanics of a violent assault.
+2078	W03-FM-0220	skipped	Revealed explanations include manipulation of assault evidence and its detectability.
+2079	W03-FM-0345	flagged	The named sign is recognizable, but fixed time ranges and earliest status are not reliable across conditions.
+2081	W03-FM-0347	flagged	Avoid confusing low gastric pH with low acidity and presenting a nominal mixed-meal emptying time as a forensic rule.
+2085	W03-FM-0845	flagged	The stem suggests acidification impairment, but urine pH is insufficient to prove a distal defect and the mechanism is not invariably distal RTA.
+2086	W03-FM-0846	skipped	Specific acute lethality circumstances in an inhalant misuse scenario.
+2087	W03-FM-0847	flagged	The selected option lists two metabolites, and the traditional marker alone cannot reliably confirm exposure.
+2088	W03-FM-0848	flagged	Irreversibility is overbroad; distinguish primary familial brain calcification from secondary hypoparathyroid calcification.
+2094	W03-FM-0349	skipped	Sensitive poisoning evidence handling and detectability details.
+2095	W03-FM-0350	skipped	Revealed explanations describe manipulation of forensic toxicology evidence.
+2096	W03-FM-0351	skipped	Impact of a specific poison-evidence handling error on detection.
+2097	W03-FM-0352	skipped	Revealed explanations describe manipulation of forensic toxicology evidence.
+2100	W03-FM-0385	flagged	Fracture morphology supports reconstruction, but height does not independently prove braking.
+2101	W03-FM-0386	flagged	Name ground contact clearly and explain the distinction between secondary contact and secondary injuries without mixing classification schemes.
+2102	W03-FM-0387	flagged	Windscreen construction varies; the distractor should not assume an ordinary tempered windshield.
+2104	W03-FM-0545	skipped	Revealed rationale includes violent-assault injury and detectability specifics.
+2105	W03-FM-0546	flagged	Explain transmission of elevated venous pressure; blanket valvelessness of the jugular veins is anatomically imprecise.
+2106	W03-FM-0547	skipped	Detectability of a specific external injury pattern.
+2107	W03-FM-0548	flagged	This is a recognized complication, but calling it frequent is misleading without defining the cohort.
+2109	W03-FM-0810	flagged	State explicitly that upstream depletion reduces activation, rather than implying direct enzyme inhibition.
+2110	W03-FM-0811	flagged	Shock and cerebral edema are independently important; do not equate clinical thresholds with the onset of saturable protein binding.
+2111	W03-FM-0812	flagged	These are possible abnormalities, not an established common diagnostic triad.
+2113	W03-FM-0362	flagged	A distractor promises submillimeter measurement precision without conditioning it on scanner protocol and reconstruction.
+2114	W03-FM-0363	flagged	Correct option is truncated and conflates toxicological analysis with histology.
+2115	W03-FM-0364	flagged	Correct option is incomplete; specify a durable, reviewable non-destructive record.
+2116	W03-FM-0365	flagged	The selected analyte generally rises but is not a universal linear postmortem clock.
+2117	W03-FM-0366	flagged	Do not treat a fixed vitreous glucose cutoff plus unspecified ketones as definitive; evaluate quantitative ketones and full autopsy context.
+2120	W03-FM-0961	skipped	Chemical warfare agent identification by operational exposure profile.
+2121	W03-FM-0962	skipped	Specific chemical warfare exposure characteristics.
+2122	W03-FM-0963	skipped	Lethality and timing profile for a chemical warfare agent.
+2123	W03-FM-0964	skipped	Potential secondary dissemination of a chemical warfare agent.
+2124	W03-FM-0485	flagged	Expand the truncated option and describe impaired vitamin K-dependent activation rather than blanket inhibition of protein synthesis.
+2126	W03-FM-0487	skipped	Exact pediatric exposure threshold and observation plan require clinical guideline verification.
+2128	W03-FM-0981	skipped	Detailed source and exposure specifics for a potent plant toxin.
+2129	W03-FM-0982	skipped	Detailed source and exposure specifics for a potent plant toxin.
+2130	W03-FM-0983	flagged	The toxidromes provide a useful distinction but cannot immediately and definitively establish the exposure.
+2131	W03-FM-0984	flagged	Airway protection and ventilation are appropriate; do not promise full recovery or assume other complications are present.
+2132	W03-FM-0297	skipped	Specific toxin preparation and exposure amount.
+2134	W03-FM-0299	flagged	Mortality benefit is not established across trials; the categorical distractor advice is disputed. Retain specialist review.
+2135	W03-FM-0300	skipped	Preparation method for increasing toxin-related harm.
+2137	W03-FM-0489	skipped	Specific conditions for generating a toxic gas.
+2138	W03-FM-0490	skipped	Specific manipulation and release of a toxic gas.
+2139	W03-FM-0491	skipped	Operational screening detail for a toxic gas.
+2140	W03-FM-0492	skipped	Comparative toxic gas release and lethality profile.

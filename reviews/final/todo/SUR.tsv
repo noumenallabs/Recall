@@ -1,0 +1,417 @@
+line	id	why	r1_note
+7	W04-SU-0149	flagged	Use new organ dysfunction or failure; the option restricts the definition to failure.
+9	W04-SU-0151	flagged	The zero reference needs an anatomical level and abdominal muscle contraction must be absent.
+16	W04-SU-0002	flagged	Best choice recognizes the need to exclude malignancy, but mucosal biopsy can miss submucosal disease; EUS and targeted sampling may be needed.
+17	W04-SU-0003	flagged	The IRP upper limit is device and position dependent; the subtype is clear from the pattern.
+32	W04-SU-0718	flagged	Neither a single delta pressure nor an isolated absolute pressure mandates release without context.
+33	W04-SU-0719	flagged	Spell out superficial and deep posterior compartments.; The claim that incomplete release quadruples mortality is unsupported as a general estimate.
+50	W04-SU-0981	flagged	Early open debridement can increase harm, but the fixed tripling-of-mortality claim is too broad.
+51	W04-SU-0982	flagged	Modern endoscopic options are reasonable but were not the PANTER step-up arm as the question implies.
+56	W04-SU-0967	flagged	The urine output threshold identifies post-obstructive diuresis; it does not establish a pathological persistent course.
+57	W04-SU-0968	skipped	Unable to select a defensible single best answer.
+66	W04-SU-0974	flagged	Capsular disruption increases recurrence risk; near-certain fatal carcinomatosis is not an evidence-based claim.
+70	W04-SU-0262	skipped	Unable to select a defensible single best answer.
+72	W04-SU-0264	skipped	Unable to select a defensible single best answer.
+78	W04-SU-0091	flagged	Early viable residual cells are not a false-positive pathology result simply because later regression remains possible.
+79	W04-SU-0092	flagged	Anal canal SCC is not confined to tissue distal to the dentate line; the drainage conclusion applies to the specified location.
+86	W04-SU-0083	flagged	Specify suitability for sphincterotomy, including baseline continence and prior sphincter injury.
+87	W04-SU-0084	skipped	Unable to select a defensible single best answer.
+92	W04-SU-0087	flagged	Loose seton is drainage or staging; LIFT is a definitive sphincter-sparing option, not an equivalent purpose.
+96	W04-SU-0117	flagged	All are stage IV, but the parenthetical omits that regional nodal involvement can classify disease as IVB.
+98	W04-SU-0119	flagged	Treatment depends on lymphoma subtype; the rationale should explain how architectural and immunophenotypic evaluation distinguishes the lesions.
+103	W04-SU-0906	flagged	Urgent operative source control is clear, but anastomosis takedown versus salvage depends on operative findings.; Shock mandates urgent source control, but obligatory takedown is too absolute.
+107	W04-SU-0294	flagged	Facial closure assumes adequate irrigation/debridement and appropriate prophylaxis.
+115	W04-SU-0688	flagged	Diabetes or prosthetic valve status alone is not a blanket postoperative antibiotic indication.
+121	W04-SU-0469	flagged	Thrombolysis is contraindicated in acute dissection, but fatal rupture is a risk, not inevitable.
+122	W04-SU-0470	flagged	Initial IV beta blockade is right; the fixed HR less than 60 target ignores guideline variation and perfusion requirements.
+126	W04-SU-0398	flagged	CTA fits the stable diagnostic setting; life-threatening instability may require immediate hemorrhage control without delay for CT.
+132	W04-SU-0940	flagged	The named mesenteric arcades connect SMA and IMA; a separate downstream rectal arterial network links to the internal iliac circulation.
+136	W04-SU-0696	skipped	Unable to select a defensible single best answer.
+160	W04-SU-0210	flagged	Prior irradiation and multiple ipsilateral lesions are not absolute exclusions in every selected patient.
+175	W04-SU-0510	flagged	The precise >98% cure claim should not be generalized to all recurrent sclerosing facial lesions.
+208	W04-SU-0172	flagged	Specify free tumor cells within the bladder lumen; intravesical treatment does not act on blood-borne circulating cells.
+222	W04-SU-0811	flagged	Beta blockade reduces rupture risk; targets are individualized and it does not guarantee prevention of rupture.
+234	W04-SU-0872	skipped	Unable to select a defensible single best answer.
+243	W04-SU-0821	flagged	Central diffusion restriction strongly favors abscess but is not exclusive; some necrotic tumors can also restrict.
+245	W04-SU-0823	flagged	Spell out the empiric agents and make treatment conditional on cultures and source.
+254	W04-SU-0214	flagged	Specify low-dose radiocolloid under an appropriate specialist protocol; avoid implying unconditional safety.
+256	W04-SU-0216	flagged	Lactating adenoma fits this solid lesion, but the rationale repeats an unsupported universal frequency claim.
+259	W04-SU-0206	flagged	LVEF decline is the monitored toxicity but is not invariably reversible.; Trastuzumab-associated LV dysfunction often improves but is not invariably reversible.
+260	W04-SU-0207	flagged	Aromatase inhibitors can be used in premenopausal hormone-receptor-positive cancer with ovarian suppression.
+317	W04-SU-0588	flagged	Onion-skin fibrosis supports PSC but is not pathognomonic.
+319	W04-SU-0386	flagged	The corkscrew pattern is characteristic; its universal origin as recanalized vasa vasorum is not established.
+321	W04-SU-0388	flagged	An abnormal Allen test indicates poor alternative perfusion, not definitive localization or confirmation of an arterial occlusion.
+350	W02-SU-624	flagged	Identify the original report so the precise follow-up trajectory can be checked.
+378	W04-SU-0403	flagged	The rationale makes negative-pressure treatment and a reconstructive flap mandatory regardless of operative findings.
+383	W04-SU-0061	flagged	Completion colectomy is usually considered for tumors above 2 cm; it is not mandatory for all 1–2 cm tumors with a single adverse feature.
+385	W04-SU-0063	flagged	Prophylaxis may be used but has not reliably prevented crisis in comparative evidence.
+392	W04-SU-0808	flagged	Electrical alternans and low voltage suggest a large effusion but are neither necessary nor pathognomonic for tamponade.
+400	W04-SU-0134	flagged	Prior radiation may favor stenting, but it does not by itself decide the method, especially in older patients.
+405	W04-SU-0785	flagged	Do not imply a safe delay or present the consequences of decompression beyond 48 hours as inevitable.
+406	W04-SU-0786	flagged	Present the localization patterns as typical, not definitive, and omit unsupported fixed symptom percentages.
+407	W04-SU-0787	flagged	PVR can corroborate retention; it does not confirm or exclude cauda equina syndrome.; A cauda equina lesion need not produce established overflow retention in every presentation.
+409	W04-SU-0297	flagged	Do not equate the cavoatrial junction with the carina on chest radiography.
+410	W04-SU-0298	flagged	The distractors overstate the evidence for mandatory positioning and direction of embolus movement.
+411	W04-SU-0299	flagged	Comparative trial results do not make subclavian access universally preferred for long-term ICU access.
+414	W04-SU-0957	flagged	Coagulation may limit penetration, but acid burns are not necessarily self-limiting.
+416	W04-SU-0959	flagged	Water irrigation fits this exposure; it is not the universal first step for every chemical.
+420	W04-SU-0042	flagged	The mortality range is historical and context-dependent; avoid rigid class-specific surgical risks.
+421	W04-SU-0043	flagged	Formula is correct; avoid implying that MELD-Na is the current allocation method in every jurisdiction.
+422	W04-SU-0044	flagged	Specify the cholestatic scoring convention used because published modifications differ.; The stated bilirubin brackets are convention-specific, not universal for cholestatic cirrhosis.
+425	W04-SU-0657	flagged	Specify CBD dilation proximal to a pancreatic-head obstruction, not below it.
+428	W04-SU-0660	flagged	Explain why caudate resection improves margin clearance without calling it essential in every perihilar resection.
+430	W04-SU-0030	flagged	Excision lowers malignancy risk but does not eliminate the risk.
+435	W04-SU-0978	flagged	EUS is an endoscopic test, not non-invasive like MRCP.
+436	W04-SU-0979	flagged	Spell out indomethacin and specify rectal NSAID prophylaxis when not contraindicated.
+437	W04-SU-0980	flagged	Same-admission cholecystectomy reduces recurrent biliary events; it does not guarantee prevention.
+438	W04-SU-0045	flagged	Do not state that total pancreatectomy is restricted to diffuse small-duct disease.
+441	W04-SU-0048	flagged	PRSS1 gain of function can increase autoactivation or decrease trypsin degradation; activated trypsinogen is trypsin.
+445	W04-SU-0525	flagged	A high triglyceride level is strongly supportive, but chylomicrons provide definitive identification.
+446	W04-SU-0526	flagged	Thoracic duct crossing and effusion laterality are usual patterns, not invariable rules.
+448	W04-SU-0528	flagged	Escalation depends on cause and course; do not make these thresholds or mortality estimates universal.
+449	W04-SU-0309	flagged	A single WBC count of 20,000 does not establish infection in a neonate.
+451	W04-SU-0311	flagged	Tensor veli palatini is the main active eustachian tube opener; distinguish it from accompanying levator abnormalities.
+454	W04-SU-0917	flagged	Rectal vancomycin is considered with ileus; specify the condition rather than implying routine use.
+457	W04-SU-0920	flagged	Alcohol is ineffective against spores; hand hygiene policy depends on setting and visible soil or outbreaks.
+470	W04-SU-0075	flagged	Nodal risk varies with depth and other features; this patient's lymphovascular invasion supports radical resection.
+476	W04-SU-0438	flagged	Do not make radiographic confirmation a prerequisite for emergency treatment of a clinically evident tension pneumothorax.
+478	W04-SU-0440	flagged	Identify the anterior sternocostal defect; Larrey is often reserved for the left-sided space.
+480	W04-SU-0025	skipped	Unable to select a defensible single best answer.
+481	W04-SU-0026	flagged	Bailout lowers the risk of major duct injury but does not guarantee prevention.
+485	W04-SU-0157	flagged	Fluids should be titrated; balanced crystalloids are not categorically excluded by their potassium content.
+491	W04-SU-0570	flagged	The taper and duration should follow hypothalamic-pituitary-adrenal recovery rather than an invariant time window.
+494	W04-SU-0505	flagged	SLNB is appropriate at 1.6 mm, but borderline thin melanomas generally warrant individualized discussion rather than automatic biopsy.
+496	W04-SU-0507	flagged	Nodular melanoma often presents thicker; avoid assuming subtype alone determines stage-matched prognosis.
+497	W04-SU-0508	flagged	Specify mutation eligibility for targeted therapy and distinguish recurrence-free evidence from regimen-specific overall survival results.
+503	W04-SU-0989	flagged	Answer text is truncated; Fixed metabolic thresholds are not necessary to define the classic triad
+504	W04-SU-0990	flagged	One rationale makes prolonged repair invariably and rapidly fatal
+505	W04-SU-0991	flagged	Take-back timing is individualized to physiology and indication
+506	W04-SU-0992	flagged	Balanced product ratios are protocol dependent rather than a universal requirement; Presents one component ratio as the universal resuscitation strategy
+509	W04-SU-0703	flagged	Apparent failure of anticoagulation is not by itself the same indication as an absolute contraindication
+510	W04-SU-0704	flagged	Warfarin overlap is also needed for delayed therapeutic effect and until INR is therapeutic
+516	W04-SU-0352	flagged	Carnett sign concerns abdominal wall tenderness, not mass prominence; risk factors are associations; Epidemiologic associations are presented as definite triggers
+519	W04-SU-0542	flagged	Distractor attributes an unestablished fixed sensitivity to plain radiography
+520	W04-SU-0543	flagged	Approach depends on associated injuries and findings, particularly in delayed cases
+523	W04-SU-0498	flagged	One explanation suggests a splenic artery lesion cannot erode into stomach
+524	W04-SU-0499	flagged	A uniquely highest long-term effectiveness is not established across endoscopic methods
+527	W04-SU-0818	flagged	Susceptibility imaging detects hemorrhagic lesions but a negative study does not exclude nonhemorrhagic injury; The quoted CT miss-rate range depends on definitions and imaging technique
+543	W04-SU-0763	flagged	Excluding volvulus is urgent; contrast study is not mandatory in every setting if definitive alternatives apply; Does not distinguish diagnostic options from operative management of confirmed volv...
+546	W04-SU-0954	skipped	uncertain exact clinical parameter
+547	W04-SU-0955	flagged	Telemetry duration varies by local protocol and presentation; Treats 24 hours of telemetry as a universal requirement
+549	W04-SU-0561	flagged	Specific electrosurgical duty cycles vary across devices and settings
+551	W04-SU-0563	flagged	Key omits stopping insufflation and oxygenation/resuscitation; positioning is adjunctive; Positioning and aspiration are conditional adjuncts, not mandatory substitutes for immediate resuscitation
+552	W04-SU-0564	flagged	Air is poorly soluble relative to CO2, not entirely insoluble or inevitably fatal
+553	W04-SU-0529	flagged	An isolated low glucose is not equivalent to established empyema in every clinical context
+554	W04-SU-0530	flagged	Decortication is relevant; VATS versus open access depends on organized disease and feasibility
+555	W04-SU-0531	flagged	Both approaches can improve drainage but do not guarantee full clearance
+556	W04-SU-0532	flagged	Signs support the distinction but are not individually definitive; Popcorn calcification is characteristic but not pathognomonic for pulmonary hamartoma
+590	W04-SU-0065	flagged	Key is truncated; it should explicitly identify sepsis control
+591	W04-SU-0066	flagged	These features reduce the likelihood of closure rather than making closure impossible
+592	W04-SU-0067	flagged	Timing is individualized rather than a fixed universal window
+596	W04-SU-0729	flagged	Treatment choice assumes an STI exposure pattern; Prehn sign cannot exclude torsion; Increased Doppler flow does not independently confirm infection or exclude torsion
+597	W04-SU-0730	skipped	uncertain exact clinical parameter
+598	W04-SU-0731	flagged	Urgent exploration should not be delayed for imaging when clinical suspicion is high
+601	W04-SU-0898	key_wrong	Truncated key does not explain why multiple defects may occur; Key handles location only; rationale asserts a disputed mechanism and does not account for multiplicity explicitly
+602	W04-SU-0899	flagged	One rationale presents binder-related strangulation risk as settled
+603	W04-SU-0900	flagged	A distractor wrongly guarantees recurrence
+604	W04-SU-0405	flagged	Fasting for a fatty meal typically exceeds the light-meal interval
+606	W04-SU-0407	flagged	Clinical benefit is not established solely by a proven reduction in bacterial translocation and sepsis
+607	W04-SU-0408	flagged	Key text is truncated
+612	W04-SU-0154	flagged	Burned eschar does not eliminate pain from margins or remove the need for analgesia or sedation; Destroying sensation in eschar does not address pain at margins or analgesic needs
+625	W04-SU-0283	flagged	Duration of ischemia is prognostic but does not define an inevitable point of irreversible loss
+631	W04-SU-0723	flagged	Timing depends on physiologic stability, and prevention evidence is not absolute; Fixation timing and size of prevention effect depend on case and study; a universal 24-hour rule is unsupported
+632	W04-SU-0724	flagged	Thrombolysis increases bleeding risk rather than invariably producing fatal hemorrhage
+634	W04-SU-0854	flagged	The rationale treats core biopsy as the only possible route to diagnostic tissue
+648	W04-SU-0603	flagged	Concordant simple fibroadenoma does not necessarily need scheduled follow-up imaging
+649	W04-SU-0604	flagged	Breast-preserving excision is appropriate; route is individualized
+664	W04-SU-0951	flagged	Ordering conventions vary and the proposed ladder omits delayed primary and regional options
+666	W04-SU-0589	flagged	Some adenoma subtypes retain hepatobiliary contrast
+667	W04-SU-0590	flagged	Pregnancy avoidance is not uniformly required for hepatocellular adenoma
+668	W04-SU-0591	flagged	Adenomas need not universally lack Kupffer cells
+672	W04-SU-0475	flagged	Choice of antitoxin therapy depends on phenotype and regimen; linezolid and clindamycin are not universally required together
+673	W04-SU-0476	flagged	The biologic explanation for the association remains uncertain
+674	W02-SU-942	flagged	Rationale gives components of the outcome but omits which component actually drove the result
+678	W04-SU-0292	flagged	Frostnip is distinct from first-degree frostbite
+680	W04-SU-0333	key_wrong	Key omits regional nodal assessment or dissection in completion oncologic surgery; Key omits nodal surgery; rationale treats one liver resection extent as mandatory
+681	W04-SU-0334	flagged	Bismuth classification describes ductal extent, not a universally required operation
+683	W04-SU-0336	flagged	A universal 10-mm threshold ignores guideline and risk differences
+693	W04-SU-0646	flagged	Psychiatric care can reduce recurrence risk but does not guarantee prevention
+694	W04-SU-0647	flagged	A gastric outlet obstruction is not an uncomplicated bezoar; response to dissolution varies by material; General dissolution outcomes do not establish effectiveness for this obstructing persimmon ...
+705	W04-SU-0018	flagged	Untreated electrolyte deficits increase arrhythmia risk but are not invariably lethal perioperatively
+707	W04-SU-0020	flagged	Endoscopy may require biopsy to distinguish benign from malignant causes
+708	W04-SU-0865	flagged	Borchardt triad is suggestive, not independently diagnostic in every case
+710	W04-SU-0867	flagged	Gastropexy is not obligatory in every definitive repair; Does not distinguish case-specific fixation from mandatory reduction and repair
+711	W04-SU-0868	flagged	Mortality estimate varies greatly by timing, series, and complications
+712	W04-SU-0629	flagged	ICC lineage includes precursor cells and CD117 is not positive in all GISTs
+713	W04-SU-0630	flagged	Key is truncated but implies no routine nodal dissection; Peritoneal spread is not necessarily hematogenous
+714	W04-SU-0631	flagged	The stated genotype is susceptible; the rationale overgeneralizes to all genotypes and clinical settings
+716	W04-SU-0753	flagged	The rationale groups a late calcified kidney with early urographic features
+717	W04-SU-0754	flagged	The preoperative duration varies with response and urgency
+719	W04-SU-0756	key_wrong	The key does not explicitly include mycobacterial culture and comparative sensitivity is unclear; Rationale names mycobacterial culture explicitly, unlike the ambiguous key
+722	W04-SU-0410	key_wrong	Nonbleeding visible vessels can be treated with a definitive single endoscopic modality; infusion is not the only PPI option; Correctly requires endoscopic hemostasis but wrongly requires combinat...
+747	W02-SU-1004	flagged	Distractor uses extracorporeal where extrarenal is intended
+844	W02-SU-582	flagged	Keyed rationale does not supply the reported direction or significance of either result
+864	W02-SU-700	flagged	Keyed rationale omits the direction of the observed durability difference
+868	W02-SU-753	flagged	Keyed rationale does not identify which subgroup had a higher appendectomy rate
+870	W02-SU-756	flagged	Keyed rationale fails to identify the tumor observation or its reported age distribution
+880	W02-SU-844	flagged	Keyed rationale does not name either specific surgical contrast
+881	W02-SU-845	flagged	Keyed rationale identifies the additional measurement but not its reported result
+884	W02-SU-877	flagged	Keyed rationale is circular and omits the cause-specific comparison
+906	W04-SU-0825	key_wrong	Microvascular proliferation, not merely microvessels, is the histologic finding; Rationale overstates histologic specificity and omits integrated molecular classification
+907	W04-SU-0826	key_wrong	Key omits the distinct concurrent and subsequent adjuvant temozolomide phases; Rationale describes both treatment phases that the key leaves unspecified
+909	W04-SU-0828	flagged	Thrombolytic contraindication differs by intra-axial versus extra-axial tumor and clinical circumstances
+912	W04-SU-0523	flagged	Highest sensitivity depends on imaging protocol and operator; very small tumors can be missed
+927	W04-SU-0093	flagged	Grade I is nonprolapsing; the dentate line is not the grading threshold
+928	W04-SU-0094	flagged	Early excision can be offered to selected patients rather than mandated by a universal 72-hour cutoff; Treats a fixed time cutoff and superior recurrence result as universal
+930	W04-SU-0096	flagged	Case supports colonoscopy, but age alone does not establish a universal mandate
+932	W04-SU-0037	flagged	In women, a period after risk-factor modification and reassessment usually precedes elective resection; Reasonable size threshold is applied without the usual reassessment after estrogen cessation
+935	W04-SU-0040	flagged	Highest malignant risk is associated with particular beta-catenin alterations, especially exon 3; Malignancy risk differs across beta-catenin variant classes
+938	W04-SU-0593	flagged	Typical enhancement is strongly suggestive, not an exclusive pathognomonic finding
+940	W04-SU-0595	flagged	Kasabach-Merritt terminology and choice of enucleation are not uniform across adult vascular lesions; Uses modern Kasabach-Merritt terminology too broadly and incorrectly makes surgery absolute
+952	W02-SU-074	flagged	Distractor introduces donor-duct terminology despite no transplant context
+991	W02-SU-594	flagged	Keyed rationale does not provide the specific grade threshold that distinguishes the cohorts
+1004	W02-SU-609	skipped	Unable to judge
+1013	W02-SU-733	skipped	Unable to judge
+1030	W04-SU-0886	flagged	Cite the source for the relative-risk estimate and specify the screening guideline, since recommendations vary.; Screening age spans depend on the guideline.
+1032	W04-SU-0888	flagged	Low AFP does not establish small-cell histology or prognosis by itself; some historical cases were reclassified as other tumors, including rhabdoid tumors.
+1033	W04-SU-0653	flagged	Specify nonrim arterial hyperenhancement and nonperipheral washout for LI-RADS 5.; Qualify washout as nonperipheral and do not imply that a capsule is required in a lesion of this size.
+1036	W04-SU-0656	flagged	The pathology fits, but survival advantage is not universal or established independently of stage and baseline liver health.
+1045	W04-SU-0010	flagged	Decompression is a bridge in appropriate stable patients; suspected ischemia or perforation requires immediate surgical assessment without delay.
+1054	W04-SU-0924	flagged	The malignancy is recognized, but a fixed percentage should not be generalized across hidradenitis populations.
+1055	W04-SU-0441	flagged	Suction biopsy usually assesses the submucosal plexus; myenteric sampling is not required for a diagnostic specimen.
+1057	W04-SU-0443	flagged	Spell out IV fluids, broad-spectrum antibiotics, and rectal irrigations rather than the incomplete IV shorthand.
+1070	W04-SU-0478	flagged	The option identifies the defect and operation but does not provide the timing requested.
+1073	W04-SU-0961	flagged	Spell out increased dissolved oxygen and qualify the exact half-life by treatment conditions.
+1076	W04-SU-0964	flagged	Replace radiation hurt with delayed radiation tissue injury; the option combines two distinct indications.
+1080	W04-SU-0416	flagged	Lower chloride limits hyperchloremia, but improved AKI outcomes are not established uniformly across trials and populations.
+1097	W04-SU-0363	flagged	The under-inguinal psoas route leads toward the femoral triangle, not the posterior lumbar triangle of Petit.
+1103	W04-SU-0355	flagged	Onlay mesh can reinforce the fascia; its risks do not mean that all subcutaneous placements fail rapidly.
+1104	W04-SU-0356	flagged	Larger port closure reduces hernia risk; frame this as a recommendation tailored to site and risk, not an absolute mandate.
+1127	W04-SU-0881	flagged	This establishes endogenous hyperinsulinemia, not insulinoma itself. Insulin and C-peptide are made equimolarly; intact proinsulin is not.
+1130	W04-SU-0884	flagged	Diazoxide is correct; a thiazide can be considered for fluid retention but is not mandatory for all patients.
+1137	W04-SU-0599	flagged	Clarify the intensive and continuation phases for the specified guideline, rather than implying all four drugs continue for six months.
+1141	W04-SU-0679	flagged	The male rectovesical pouch should not be called the pouch of Douglas, the female rectouterine pouch.
+1142	W04-SU-0680	flagged	Distinguish a dependent site for free fluid from postoperative abscess location, which depends on source and operation.
+1146	W04-SU-0608	flagged	Specify myoepithelial cells lining fibrovascular cores; a peripheral layer may remain in papillary DCIS.
+1158	W04-SU-0667	flagged	Duct communication is typical, not always demonstrated; rare MCN communication and overlap in cyst-fluid CEA occur.
+1162	W04-SU-0767	flagged	Microcolon reflects an unused colon, not a single cause. It neither dictates surgery nor excludes total colonic aganglionosis.
+1164	W04-SU-0517	flagged	Complete the histologic distinction with thick, haphazard hyalinized collagen bundles; extension beyond the wound is the best clinical clue.
+1167	W04-SU-0520	flagged	Avoid implying a fixed recurrence rate; outcomes vary with site, dose, timing, and follow-up.
+1168	W04-SU-0609	flagged	Continue physiologic breastfeeding as tolerated; avoid advising that frequent extra emptying is essential.
+1170	W04-SU-0611	flagged	Arrange prompt breast imaging and tissue evaluation. Punch biopsy may support the diagnosis but cannot exclude inflammatory cancer if negative.
+1175	W04-SU-0852	flagged	Secure the airway first. Surgery is favored here, but chemoradiation failure is not inevitable and pathology guides adjuvant RT versus chemoradiation.
+1186	W04-SU-0217	flagged	Not all DCIS presentations require radiation, and the margin convention depends on treatment context.
+1194	W04-SU-0692	flagged	Valve replacement often reduces bleeding, but permanent resolution is not assured.
+1195	W04-SU-0625	flagged	These spaces are characteristic; include possible submental involvement when asking for the complete classical distribution.
+1196	W04-SU-0626	flagged	Securing the airway is mandatory, not a single technique; surgical airway may be needed depending on urgency and expertise.
+1202	W04-SU-0230	flagged	Stemmer sign supports lymphedema but is not pathognomonic.; Specificity is imperfect; other conditions can produce a positive sign.
+1203	W04-SU-0231	flagged	Avoid claiming proven worsening of fibrosis; long-term diuretics are generally discouraged for limited benefit and adverse effects.
+1218	W04-SU-0635	flagged	Distinguish definitive mechanical or thermal therapy from epinephrine as a possible adjunct rather than presumed definitive monotherapy.
+1219	W04-SU-0636	flagged	Hamman crunch is a precordial sound from mediastinal air, not another name for cervical subcutaneous crepitus.
+1221	W04-SU-0318	flagged	The sequence omits placement of the small bowel on the right and colon on the left in nonrotation.
+1222	W04-SU-0319	flagged	Vessel inversion suggests malrotation but is not diagnostic alone.
+1237	W04-SU-0323	flagged	Calcifications indicate prior meconium peritonitis, not necessarily active perforation; the symptomatic complex presentation drives surgery.
+1238	W04-SU-0324	flagged	Specify the proximal end-to-distal side anastomosis and exteriorization of the distal chimney.
+1240	W04-SU-0533	skipped	No valid option
+1242	W04-SU-0535	flagged	AFP and beta-hCG inform assessment; normal values do not exclude a germ-cell tumor, and beta-hCG elevation can occur in seminoma.
+1256	W04-SU-0890	flagged	Frequency depends on classification and cohort. Independent vascular supply and separability are typical, not universal.
+1260	W04-SU-0198	flagged	Exclude coexisting cancer, but do not infer causation or generalize surgical prevalence estimates; use frozen section selectively.
+1266	W04-SU-0864	flagged	The color swirl is suggestive; a to-and-fro waveform at the neck better establishes a pseudoaneurysm.
+1268	W04-SU-0338	flagged	CEA supports a mucinous lesion, not MCN histology or invasion. Low amylase does not prove absence of duct communication.
+1270	W04-SU-0340	flagged	The option covers ductal communication but omits the requested ovarian-type stromal finding.
+1277	W04-SU-0622	flagged	The operations aim to control disease and reduce recurrence, not prevent it altogether.
+1284	W04-SU-0757	flagged	These are characteristic findings in this setting, not exclusive to NEC in every clinical context.
+1285	W04-SU-0758	flagged	The indication for intervention is sound; weight alone does not determine peritoneal drainage versus laparotomy.
+1286	W04-SU-0759	flagged	Faster advancement does not uniformly increase NEC in trials; separate advancement strategy from human-milk evidence.
+1293	W04-SU-0461	flagged	Urinary catecholamine metabolites support the diagnosis but do not alone confirm it.
+1303	W04-SU-0227	flagged	Underlying carcinoma prevalence is not the same as a demonstrated rate of cancers missed by excision without MRI.
+1304	W04-SU-0228	flagged	Pathological discharge requires evaluation, but duct excision is not mandatory in every case and the discharge need not be bloody.
+1322	W04-SU-0326	flagged	Distinguish a common open approach from the only feasible approach; arch anatomy and expertise can alter access.
+1324	W04-SU-0328	flagged	Persistent reflux is common, whereas Barrett esophagus is a possible late consequence rather than a universal or equally common finding.
+1333	W04-SU-0642	flagged	Acid suppression is sometimes used but is not established to improve caustic injury outcomes.
+1335	W04-SU-0644	flagged	Avoid generalizing dramatic historical relative-risk estimates or presenting a universal endoscopy schedule.
+1341	W04-SU-0006	flagged	Specify the fluoroscopic pathway; contrast CT often comes first. Aspiration risk affects the choice of water-soluble contrast.
+1350	W04-SU-0070	flagged	Mechanical obstruction is absolute; bradycardia depends on severity and protocol. Lack of a visible transition point does not alone prove pseudo-obstruction.
+1358	W04-SU-0452	flagged	Topical agents have neonatal safety considerations, and later repair timing is individualized rather than fixed.
+1367	W04-SU-0426	flagged	Correct hemodynamic instability first and individualize fluid and electrolyte replacement rather than applying a fixed output percentage.
+1369	W04-SU-0428	flagged	Alpha-blockers improve success, but do not reliably double it; treatment interval and effect size vary.
+1378	W04-SU-0051	flagged	Use biochemical leak, not pancreatic fistula, when the drain finding has no clinical impact.
+1381	W5H279	flagged	Compare drain amylase with the laboratory serum upper limit; a clinically relevant fistula additionally requires clinical consequences.
+1384	W04-SU-0341	flagged	Specify most common functioning pNET. The biochemical workup shows endogenous hyperinsulinemic hypoglycemia, not insulinoma without further assessment.
+1385	W04-SU-0342	flagged	The rash is characteristic but not unique to glucagonoma.
+1387	W04-SU-0344	flagged	Small low-grade tumors can be surveilled in selected patients; risk and progression are not negligible in every lesion under 2 cm.
+1392	W04-SU-0054	flagged	Embolization is preferred when feasible, but refractory hemodynamic instability and access can require immediate surgical control.
+1393	W04-SU-0055	flagged	Specify absence of necrotic debris after necrotizing pancreatitis to distinguish true pseudocyst from walled-off necrosis.
+1398	W04-SU-0669	flagged	Duct integrity is the key anatomical factor, but operative decisions also depend on stability, injury location, and associated injuries.
+1400	W04-SU-0671	flagged	Damage control is correct; not all survivors require a staged Whipple depending on injuries and reconstruction options.
+1401	W04-SU-0672	flagged	These maneuvers expose anterior pancreas and posterior head; complete posterior body-tail assessment may require additional mobilization.
+1414	W04-SU-0804	flagged	The question asks for one branch but the answer lists two; frequency depends on the injury series.
+1415	W04-SU-0485	flagged	A prolonged washout half-time is not diagnostic in isolation; incorporate drainage curves, postvoid images, and function.
+1418	W04-SU-0488	flagged	Thresholds inform intervention but should be interpreted with serial trends, drainage, symptoms, and the full assessment.
+1425	W04-SU-0481	flagged	Phimosis is associated with risk; do not apply one fixed estimate to hygiene or claim independent causation from smegma.
+1428	W04-SU-0484	flagged	Traditional functional length does not by itself require total penectomy; consider margins, urinary function and reconstructive alternatives.
+1504	W02-SU-431	skipped	Needs independent safety or clinical review
+1506	W02-SU-442	skipped	Needs independent safety or clinical review
+1592	W02-SU-906	flagged	The observed ratio of 14 to 12 is about 1.17, not a nearly threefold difference; rewrite the rationale.
+1616	W04-SU-0417	flagged	Cilostazol may improve walking symptoms in selected patients but is not part of risk-factor therapy for everyone and is contraindicated in HF.
+1617	W04-SU-0418	flagged	Digital arteries are less often noncompressible, not invariably spared; distinguish using TBI from its abnormal threshold.
+1619	W04-SU-0420	flagged	The boxed contraindication is based on a PDE-3 inhibitor class concern in heart failure; avoid implying a cilostazol-specific mortality trial.
+1622	W04-SU-0913	flagged	PCI scores the largest lesion size per region, not tumor volume.
+1623	W04-SU-0914	flagged	CRS with HIPEC is the standard approach for selected resectable disease, not a guaranteed cure in every case.
+1624	W04-SU-0915	flagged	Limited penetration explains the cytoreduction goal, but CC-0 and CC-1 are not interchangeable in all colorectal protocols.
+1627	W04-SU-0650	flagged	Retained large polyps raise recurrence risk; they do not guarantee early recurrent intussusception.
+1629	W04-SU-0652	flagged	List sex- and organ-specific surveillance; associated SCTAT and Sertoli-cell tumors are not uniformly malignant.; Associated sex-cord tumors are not uniformly malignant, and 'comparable to BRCA' i...
+1631	W04-SU-0742	key_wrong	The unstable active phase is the reason to defer; timing also depends on documented stability and is not a universal calendar cutoff.; Total symptom duration and a period of documented deformity s...
+1632	W04-SU-0743	flagged	Collagenase and plication are distinct options; selection depends on anatomy, priorities, access, and counseling.; Collagenase eligibility and plication selection are not the same; a fixed <60° ru...
+1634	W04-SU-0969	flagged	Specify prompt manual reduction of the foreskin over the glans after analgesia, with urgent escalation if unsuccessful.
+1637	W04-SU-0972	flagged	Circumcision addresses foreskin disease; meatal stenosis may also need specific treatment and follow-up.; Circumcision addresses preputial disease but is not definitive treatment for coexisting me...
+1652	W04-SU-0874	flagged	The upper aerodigestive squamous cancer association is the tested point; avoid a precise lifetime risk from heterogeneous historical series.
+1654	W04-SU-0876	flagged	The significance of numerical cancer-risk estimates and routine endoscopic surveillance intervals is uncertain.
+1670	W04-SU-0707	flagged	The common threshold is 20 mm, but repair timing and open versus endovascular approach depend on anatomy and patient risk.; Open vein bypass is a standard option, not mandatory; choice and timing ...
+1671	W04-SU-0708	flagged	Selected marginally threatened limbs may benefit from lysis to restore runoff; urgent vascular assessment and anticoagulation also matter.; Lysis is an option for selected marginally threatened li...
+1678	W5H270	flagged	Splenic-vein obstruction is the key; splenectomy is an effective definitive option but not the only possible intervention.; Splenectomy treats sinistral portal hypertension in selected patients; a...
+1682	W04-SU-0391	flagged	Afferent-loop obstruction fits; revision technique depends on cause and severity, rather than requiring Roux-en-Y in all cases.; Roux-en-Y revision is one option; afferent-loop obstruction has sev...
+1683	W04-SU-0392	flagged	Drink separation and smaller meals are standard; post-meal recumbency is not an evidence-established routine requirement.
+1691	W04-SU-0454	skipped	Needs independent safety or clinical review
+1693	W04-SU-0456	flagged	Nadir creatinine is the predictor; the threshold and time interval vary across cohorts and should not be presented as one fixed rule.; Nadir creatinine is prognostic but the cutoff and renal endpo...
+1694	W04-SU-0553	flagged	Avoid relying on rigid dates for identifying urinary, wound, or anastomotic infections; assess the clinical presentation.
+1696	W04-SU-0555	flagged	Treat leak as an urgent possibility; negative CT is not definitive and use of rectal contrast depends on context.
+1697	W04-SU-0556	flagged	Walking refers to VTE; postoperative day does not reliably exclude VTE at other times and atelectasis is not an established cause of fever.; The mnemonic does not fix disease onset, and atelectasi...
+1699	W04-SU-0910	flagged	Correct these contributors while assessing for mechanical obstruction, leak, or other complications if recovery deviates from expected.
+1701	W04-SU-0912	flagged	The principle is opioid-sparing multimodal analgesia, euvolemia, and early oral intake; thoracic epidural is not routine for all colorectal cases.
+1707	W04-SU-0369	flagged	Stage 3 is appropriate only if slough does not obscure the deepest extent of tissue loss.
+1708	W04-SU-0370	flagged	Palpable pulses and warm skin do not exclude significant ischemia, particularly in diabetes.
+1709	W04-SU-0371	flagged	A positive probe-to-bone raises suspicion; MRI is useful when doubt persists, and contrast is not required in every case.
+1713	W04-SU-0573	flagged	Interpret aldosterone and renin with assay units, potassium correction, and medication effects; no universal cutoff is given by this range.
+1714	W04-SU-0574	flagged	AVS establishes lateralization in most surgical candidates; avoid a universal age boundary or a claim that it is mandatory in all cases.; CT can mislocalize; exact frequency and age exceptions var...
+1715	W04-SU-0575	flagged	Bilateral adrenalectomy is not routine but 'never' is too categorical; medical therapy is preferred.
+1718	W04-SU-0698	flagged	The translocation predicts a low response rate to eradication alone, not absolute resistance in every patient.; The translocation predicts a lower response rate, not inevitable failure in all pati...
+1728	W5H163	flagged	Ultrasound and sestamibi are a standard complementary pair; ultrasound, 4D CT, PET and local performance prevent a universal 'highest' claim.; Localization performance depends on imaging technique...
+1735	W04-SU-0663	flagged	ERCP sampling can investigate a concerning stricture, but brushings, FISH, and CA 19-9 do not reliably rule out malignancy.
+1736	W04-SU-0664	flagged	Transplant is definitive for end-stage disease but PSC can recur in the graft.; Transplant can be definitive treatment but does not guarantee freedom from recurrent PSC; survival estimates are coh...
+1739	W04-SU-0927	flagged	Systemic corticosteroids or ciclosporin are conventional first-line options; anti-TNF is appropriate in selected settings, not interchangeable.; Systemic steroids or ciclosporin are common initial...
+1743	W04-SU-0375	flagged	Aim for well-perfused, minimally irradiated ends whenever feasible; using one healthy end does not guarantee a safe anastomosis.
+1747	W04-SU-0270	flagged	Hypertonic saline is often preferred when hypotension makes mannitol less suitable; concentration and use depend on protocol and monitoring.
+1748	W04-SU-0271	flagged	The usual systolic target is age-dependent; the 100–110 mmHg range should not be presented as a single universal threshold.; The age-based BP goal is omitted; a universal 'doubles mortality' claim...
+1757	W04-SU-0247	flagged	Sublingual gland excision generally lowers recurrence; the exact rate varies with technique and case series.; Aspiration has high recurrence, but describing it as nearly universal across patients ...
+1761	W04-SU-0714	flagged	Nailfold abnormalities and ANA positivity support secondary disease; ANA alone is not specific for systemic sclerosis.; Nailfold abnormalities and serology support secondary disease; neither ANA n...
+1763	W04-SU-0716	flagged	IV prostanoids are a standard escalation option; avoid claiming proven superiority for every critical ischemia presentation.
+1767	W04-SU-0098	flagged	An abdominal approach is reasonable in fit patients, but recurrence depends on technique and patient factors; no universal lowest rate is established.; Some observational series favor abdominal re...
+1771	W04-SU-0357	flagged	These signs localize the process to the abdominal wall; they do not prove a rectus sheath hematoma without imaging/context.
+1775	W5H114	key_wrong	The examination supports rectus sheath hematoma but cannot identify the specific bleeding artery; imaging is needed for localization.; No examination finding identifies a specific injured vessel; ...
+1777	W04-SU-0394	flagged	Give thiamine before or with planned carbohydrate refeeding; do not imply emergency glucose must be withheld or always causes encephalopathy.
+1778	W04-SU-0395	flagged	NICE uses a conservative 10 kcal/kg/day start in high-risk patients; ASPEN uses a range and both require individualized advancement and labs.; This approximates NICE guidance; ASPEN uses a wider i...
+1780	W04-SU-0709	flagged	Balloon angioplasty is preferred when revascularization is appropriate, not automatic for all renal FMD.
+1782	W04-SU-0711	flagged	Recurrent flash edema with severe bilateral disease supports considering revascularization; intervention is individualized.; Recurrent flash edema supports selected revascularization; do not asser...
+1785	W04-SU-0186	flagged	A new nonreducing varicocele warrants evaluating obstruction but does not prove tumor thrombus.
+1786	W04-SU-0187	flagged	IL-6 is implicated and improvement often follows treatment; resolution after nephrectomy is not guaranteed.
+1788	W04-SU-0737	flagged	A delayed excretory phase is important for urine leakage; exact timing depends on renal function and opacification.; Use the delayed excretory phase, but avoid requiring exactly 8–10 minutes regar...
+1789	W04-SU-0738	flagged	Repeat imaging and embolization timing depend on clinical findings; avoid a universally mandatory 48–72-hour protocol.
+1791	W04-SU-0740	flagged	These are classic indications; high-risk mechanism or examination findings can also warrant CT without hematuria.; Imaging can also be indicated by mechanism or exam; the quoted <0.5% distractor r...
+1793	W04-SU-0490	flagged	Methysergide is the established example; distinguish it from weaker or disputed associations such as beta-blockers.
+1795	W04-SU-0492	flagged	Omental wrapping/transposition can reduce re-entrapment but cannot prevent all recurrence.
+1797	W04-SU-0894	flagged	Plan a specialist core-biopsy route avoiding contamination where possible; no route guarantees zero seeding.
+1799	W04-SU-0896	flagged	Recurrence varies by liposarcoma subtype and grade; do not generalize the death percentage to all retroperitoneal sarcomas.
+1806	W04-SU-0106	flagged	Resect nonviable bowel; primary anastomosis depends on physiology, contamination, and local bowel condition.; Resect nonviable bowel; primary anastomosis is conditional and should not be presented...
+1808	W04-SU-0108	flagged	Recommend fascial closure to reduce risk at large ports; it does not prevent every hernia and smaller ports occasionally require closure.
+1811	W04-SU-0330	flagged	Coccygectomy reduces recurrence; the numerical risk varies with margins, biology, and series.; Coccygectomy lowers recurrence; the developmental mechanism is proposed and complete surgery does not...
+1820	W04-SU-0841	flagged	S. aureus is a classic common cause; prevalence varies with setting, patient selection, and culture methods.
+1821	W04-SU-0842	flagged	Hydration, sialogogues, and antimicrobials are standard; route and organism coverage depend on severity and setting.; IV antibiotics and fluids are not mandatory for every uncomplicated presentati...
+1822	W04-SU-0843	flagged	Facial-nerve-safe drainage follows specialist localization; no single incision is required for every abscess.; A modified Blair approach is one surgical option; location and source determine acces...
+1830	W04-SU-0434	flagged	A graft requires a vascularized bed; flap is standard for substantial exposed bone but other coverage/bed-creation options can exist.; Direct grafting onto avascular cortex fails reliably, but sel...
+1839	SG02-Q3	flagged	Cecal diameter above 9 cm indicates dilation, not by itself impending perforation.
+1846	W04-SU-0503	flagged	Complete macroscopic en bloc resection is the main modifiable surgical factor; R0 may be difficult and outcome also depends on tumor biology.
+1850	W04-SU-0539	flagged	Prior imaging is valuable, but stability criteria apply to appropriately compared solid nodules and do not unconditionally exclude malignancy.
+1851	W04-SU-0540	flagged	Carney triad comprises pulmonary chondromas, gastric GISTs, and extra-adrenal paragangliomas; use chondroma rather than generic hamartoma.; Meigs pleural effusion is often right-sided but not nece...
+1858	W04-SU-0110	flagged	Elective repair is commonly advised because of incarceration risk, but management should account for operative risk and hernia features.; Do not conflate incarceration and strangulation rates in a...
+1862	W04-SU-0273	key_wrong	This identifies neurogenic shock; separately define spinal shock as transient areflexia/flaccidity, which the selected option omits.; The keyed option gives the mechanism but does not answer both ...
+1864	W04-SU-0275	flagged	Return of this sacral reflex marks an early transition in classic teaching, not universal recovery of all reflexes or motor function.; Do not require reflex return to classify SCI completeness; us...
+1871	W04-SU-0166	flagged	No Howell-Jolly bodies does not reliably establish functioning splenic tissue.
+1876	W04-SU-0345	flagged	The epidemiologic figures need a defined denominator and source; the rupture figures reflect historical series.
+1877	W04-SU-0346	flagged	A small aneurysm in pregnancy warrants urgent specialist planning; the timing and approach to repair are individualized rather than routine elective surgery.; Do not state absolute repair timing d...
+1879	W04-SU-0348	flagged	Avoid a blanket contraindication to anticoagulation in every arterial pseudoaneurysm; this one is actively bleeding.
+1883	W04-SU-0675	flagged	Off-pathway CT can delay hemorrhage control but does not inevitably cause cardiac arrest.
+1885	W04-SU-0513	flagged	Pyoderma gangrenosum can be chronic; contrast its painful undermined borders rather than insisting on acute presentation.
+1886	W04-SU-0514	flagged	More aggressive behavior is the key comparison; the precise nodal metastasis percentage varies by series.; Do not assign nodal spread to an established scar-barrier threshold; avoid blanket excisi...
+1888	W04-SU-0516	flagged	Multiple representative deep biopsies reduce false negatives but do not guarantee against them.
+1890	W04-SU-0778	flagged	Nimodipine improves outcomes and reduces delayed cerebral ischemia; do not treat DCI and angiographic vasospasm as synonymous.
+1891	W04-SU-0779	flagged	LP is appropriate in this later high-suspicion presentation; specify the diagnostic pathway rather than saying there is never an alternative.; Delayed CT-negative high-risk cases require further i...
+1896	W04-SU-0140	flagged	Left-sided predominance is recognized; takeoff geometry is a proposed explanation and the numerical ratio is cohort-dependent.; Do not present the proposed takeoff mechanism as proven.
+1900	W04-SU-0945	flagged	Duplex checks thrombus extent/proximity to the deep system and concurrent DVT; bilateral testing before any treatment is not universally required.
+1901	W04-SU-0946	flagged	Do not categorical­ly exclude higher-dose treatment beyond 3 cm in every case; rivaroxaban was not studied in CALISTO.
+1902	W04-SU-0947	flagged	Full-dose therapy is the best option; treatment duration varies by guideline. The SFJ joins the common femoral vein, not the deep femoral vein.
+1905	W04-SU-0994	flagged	Redosing depends on the agent and elapsed time from the dose; substantial blood loss is an additional reason, not a universal single cutoff.; Measure elapsed time from the pre-incision dose, using...
+1907	W04-SU-0996	flagged	Do not attribute a routine up-to-24-hour allowance after closure to WHO/CDC clean-case recommendations.
+1909	W04-SU-0558	flagged	Permanent intraluminal suture can promote calculi and infection; neither rapid onset nor infection is invariable.
+1911	W04-SU-0560	flagged	Late removal can leave track marks and early removal increases dehiscence risk; neither consequence is guaranteed.
+1912	W04-SU-0793	flagged	Prefer enteral feeding when feasible, but a functioning gut alone does not guarantee safety or adequate delivery.; Enteral feeding can maintain barrier function; it does not reliably prevent bacte...
+1913	W04-SU-0794	flagged	High osmolarity increases peripheral phlebitis risk; central delivery allows dilution, not prevention of a guaranteed clot.; Peripheral tolerance depends on formulation and access; do not claim in...
+1914	W04-SU-0795	key_wrong	The option gives only the diagnosis; include appropriate paired blood cultures and prompt sepsis assessment/management.; Do not equate surveillance CLABSI with confirmed catheter-related bloodstre...
+1915	W04-SU-0796	skipped	Needs independent safety or clinical review
+1992	W02-SU-890	skipped	Needs independent safety or clinical review
+2028	W04-SU-0933	flagged	The rationale omits sustained qualifying growth and individualized thresholds; state the separate growth indication accurately.
+2029	W04-SU-0934	flagged	Root replacement threshold is relevant, but valve-sparing candidacy depends on valve anatomy and center expertise.
+2030	W04-SU-0935	key_wrong	The pattern localizes to anterior spinal ischemia without proving an exact feeder or obligatory origin levels; prioritize restoring perfusion.
+2031	W04-SU-0936	flagged	Separate evidence for slowing Marfan-related enlargement from blood-pressure control in sporadic TAA and avoid presenting mechanisms as fully established.
+2032	W04-SU-0465	flagged	The exact neurogenic percentage depends on diagnostic definitions and population.
+2033	W04-SU-0466	flagged	State that anticoagulation is standard and selection for thrombolysis or decompression is individualized.
+2034	W04-SU-0467	flagged	The maneuver is EAST, but most-sensitive status across all neurogenic and vascular subtypes is unsupported.
+2035	W04-SU-0468	key_wrong	The question asks for two structures, but the keyed option names three categories; align the stem and option.
+2036	W04-SU-0237	flagged	Movement with swallowing and tongue protrusion strongly supports a thyroglossal duct cyst, but is not pathognomonic.
+2037	W04-SU-0238	flagged	Standard Sistrunk includes a suprahyoid tissue core toward the tongue base rather than necessarily dissecting a visible entire tract to the foramen.
+2042	W04-SU-0834	flagged	Spell out taller than wide and punctate echogenic foci rather than abbreviated or conflated sonographic terms.
+2043	W04-SU-0835	flagged	Molecular testing can refine risk or avoid surgery in selected patients, but does not directly demonstrate capsular or vascular invasion.
+2044	W04-SU-0836	flagged	Do not give a universal malignancy percentage or categorical no-FNA rule irrespective of imaging concordance or suspicious features.
+2045	W04-SU-0577	flagged	PTU inhibits peripheral conversion; avoid promising a fixed percent fall in T3 within 24 hours.
+2046	W04-SU-0578	flagged	Specify the traditional protocol or named guideline; not every guideline mandates the same interval. State the conventional sequence conditionally rather than claiming every guideline mandates it.
+2049	W04-SU-0545	flagged	Specify the required combination of systemic findings if naming the Jalan criteria; any isolated sign with dilation is not sufficient.
+2050	W04-SU-0546	flagged	Specify full colonoscopy and avoid saying that the interventions invariably precipitate perforation.
+2051	W04-SU-0547	flagged	UC can be limited to part of the colon; the stated toxic pancolitis, not universal whole-colon involvement, justifies the operation.
+2052	W04-SU-0548	flagged	Test promptly for C. difficile; do not impose a universal delay in appropriate severe-colitis treatment until infection is completely excluded.
+2055	W04-SU-0815	flagged	The distribution and proposed side predominance vary across series; avoid a fixed percentage and unproven anatomical explanation.
+2057	W04-SU-0789	flagged	Placement varies with surgical approach and anatomy; avoid presenting the two levels as universally interchangeable.
+2058	W04-SU-0790	flagged	Specify cuff hyperinflation as emergency temporization, not definitive treatment or a reason to delay immediate surgical help.
+2059	W04-SU-0791	flagged	Include immediate oxygenation and airway expertise, with oral intubation contingent on upper airway patency and original tracheostomy indication.
+2060	W04-SU-0792	key_wrong	A range is needed to balance seal and mucosal perfusion; a pressure range cannot guarantee prevention of aspiration.
+2074	W04-SU-0286	flagged	A fixed higher interspace is not always appropriate; base access on anatomy and a safe site, with ultrasound when feasible.
+2075	W04-SU-0287	key_wrong	The labs are concerning relative to pregnancy norms; they do not independently prove DIC, respiratory failure, or an abruption.
+2093	W02-SU-471	skipped	Requires verification of the exact 2025 edition-specific renal injury criterion before release.
+2094	W02-SU-472	skipped	Requires verification of the exact 2025 edition-specific renal injury thresholds before release.
+2096	W02-SU-474	skipped	Requires verification of the specific bilateral grading rule in the stated edition before release.
+2111	W04-SU-0681	flagged	Mesh reduces recurrence, but the exact absolute rates vary by technique, defect size, cohort and follow-up.
+2112	W04-SU-0682	flagged	Separate resuscitation, surgical assessment and ascites control from patient-specific TIPS candidacy or fixed mortality estimates.
+2113	W04-SU-0683	key_wrong	Most close spontaneously, not all by age 3–4; give the usual observation and reassessment range rather than a guarantee.
+2114	W04-SU-0684	key_wrong	Diastasis alone lacks a fascial defect and strangulation risk, but a true hernia may coexist.
+2116	W04-SU-0178	flagged	Laparoscopy localizes a nonpalpable testis; subsequent management depends on its presence, location and viability.
+2117	W04-SU-0179	flagged	Annual monitoring matters because secondary ascent is clinically meaningful and not uniformly rare across cohorts.
+2121	W04-SU-0770	flagged	Remove the fixed 30% recurrence claim unless tied to a particular cohort; staged management is reasonable in this case.
+2122	W04-SU-0771	flagged	Adenocarcinoma predominates, but not every adenocarcinoma is mucin-producing; avoid applying the adenocarcinoma proportion to the mucinous subtype.
+2128	W04-SU-0377	key_wrong	Ureteral reimplantation is preferred; a psoas hitch is added only if needed for a tension-free repair.
+2131	W04-SU-0380	flagged	CT urography is the usual initial test; if asking for definitive localization, distinguish retrograde pyelography when available.
+2132	W04-SU-0421	flagged	The keyhole sign is usually a dilated posterior urethra and bladder neck, not the thick bladder wall itself.
+2133	W04-SU-0422	key_wrong	The keyed option answers only the upper-pole portion; add lateral/superior insertion and reflux for the lower-pole ureter.
+2145	W04-SU-0734	flagged	Do not assert nearly 100% recurrence for every repeat dilation; effectiveness depends on stricture details and prior interventions.
+2146	W04-SU-0735	flagged	Transecting EPA is most suitable for selected short traumatic strictures; durable patency is not uniform across all short bulbar disease.
+2266	W04-SU-0381	flagged	The higher prevalence of venous-valve incompetence on the left is not established as stated; several mechanisms may contribute.
+2267	W04-SU-0382	flagged	Consider abdominal/retroperitoneal pathology based on atypical features; exact initial imaging modality is context dependent.
+2269	W04-SU-0384	flagged	Specify persistent asymmetry on serial measurements rather than one isolated volume measurement.
+2270	W5A135	flagged	The drainage angle is a classic explanation, not a complete account; venous pressure and left renal vein compression can contribute.
+2272	W04-SU-0146	flagged	ABI does not exclude disease when arteries are incompressible, and the rationale conflates different compression thresholds.
+2278	W04-SU-0942	flagged	The pattern raises urgent strong suspicion rather than proving a fistula without direct imaging or operative evidence.
+2279	W04-SU-0943	flagged	Present the organism contrast as a historical teaching association, not a reliable prediction or definitive basis for empiric therapy.
+2364	W04-SU-0725	flagged	Do not equate an ABI cutoff with guaranteed compression safety; consider reliability, clinical ischemia and appropriate additional arterial testing.
+2367	W04-SU-0728	flagged	Distinguish time to first recurrence from event rate during follow-up; EVRA did not restrict treatment to thermal ablation.
+2372	W04-SU-0431	flagged	Exact resolution rates are cohort-dependent; prophylaxis or observation is selected by age and recurrence risk.
+2375	W04-SU-0797	key_wrong	The keyed option names phases but omits their requested timing: before anesthesia, before incision, and before leaving the operating room.
+2378	W04-SU-0800	key_wrong	Pause and follow the discrepancy protocol; radiography is needed if unresolved after systematic recount and search, not in every instance.
+2381	W04-SU-0459	flagged	The historical R denotes intellectual disability; use current language without inventing 'range' as the expansion.
+2382	W04-SU-0460	key_wrong	Do not require a TP53 mutation to classify diffuse anaplasia, or infer a uniform cure rate from favorable morphology alone.
+2385	W04-SU-0114	flagged	Keyed text is incomplete; specify moist sterile coverage and urgent operative management, with concurrent resuscitation as indicated.
+2386	W04-SU-0115	flagged	Distinguish the supported lower incisional-hernia rate from an asserted significant reduction in early fascial dehiscence.
+2391	W04-SU-0930	flagged	The cell type is correct, but onset is approximate rather than a fixed interval in all wounds.
+2392	W04-SU-0931	key_wrong	Differentiate vitamin A formulations and limited evidence from a fixed high-dose retinoic acid recommendation.
+2393	W04-SU-0932	flagged	Myofibroblast contraction begins in the proliferative phase and is not unique to remodeling.
+2398	W04-SU-0877	flagged	Spell out all three landmarks; the quoted fraction is approximate and varies by setting.
+2399	W04-SU-0878	key_wrong	Include units and define the common cutoff as a rise of at least 120 pg/mL; test interpretation also depends on acid status and medication exposure.
+2400	W04-SU-0879	flagged	Remove the already-confirmed 'sporadic/no MEN1' premise before asking which syndrome to screen for.
+2401	W04-SU-0880	flagged	Sensitivity varies with size, site and SSTR expression rather than exceeding 90% for every small primary or metastasis.

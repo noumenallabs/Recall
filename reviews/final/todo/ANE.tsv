@@ -1,0 +1,368 @@
+line	id	why	r1_note
+3	W03-AE-0515	flagged	Avoid indiscriminate fluid loading. Vasodilators and diuretics increase hypotension risk here rather than inevitably causing collapse.
+10	W03-AE-0890	flagged	Delta pressure ≤30 mmHg is concerning and must be interpreted with the exam and serial pressures; an isolated reading does not establish critical ischaemia.
+11	W03-AE-0891	flagged	Dilute block and serial surveillance are appropriate. Routine invasive pressure monitoring is not mandatory for every high-risk patient; verify attribution.
+12	W03-AE-0892	flagged	Pain with passive stretch is an important warning, not reliably present early, and no single sign rules the diagnosis in or out.
+16	W03-AE-0100	flagged	Heparin does not treat gas bubbles. Immediate postoperative bleeding risk is context-specific, not a universal anticoagulation contraindication.
+19	W03-AE-0165	flagged	Nitrous oxide supports combustion, but an unqualified claim of combustion 'just as vigorously as oxygen' is not warranted.
+20	W03-AE-0166	flagged	Use the lowest tolerated oxygen, stop nitrous oxide, and control the ignition source; do not impose a universal FiO2 cap or call volatile agents extinguishers.
+23	W03-AE-0693	key_wrong	No option includes all five PADSS domains; the keyed option omits surgical bleeding.
+29	W03-AE-0723	flagged	Prepare immediately with a goal of delivery by 5 minutes when indicated; delayed delivery worsens outcomes but does not ensure death.
+30	W03-AE-0724	flagged	Use haemorrhage protocols and early fibrinogen replacement when indicated; ratios are not fixed and TXA treats significant bleeding, not DIC per se.
+37	W03-AE-0303	flagged	Maintain adequate SVR and diastolic pressure; deliberately high SVR is not the goal.
+39	W03-AE-0573	flagged	Trendelenburg can worsen mechanics and oxygen reserve; immediate severe hypoxia is not inevitable.
+40	W03-AE-0574	flagged	Ideal-weight rocuronium is a conventional option, not a universal rule; specify induction urgency, dose and neuromuscular monitoring.
+42	W03-AE-0576	flagged	Tidal volume is based on predicted body weight from height and sex; using actual weight increases volutrauma risk, not inevitably severe barotrauma.
+44	W03-AE-0526	flagged	An open expiratory path is essential. A fixed FiO2 cap is not universal; use the lowest tolerated concentration during laser exposure.
+46	W03-AE-0528	flagged	Lidocaine toxicity can occur even below a guideline limit. Specify the technique, guideline, body-weight scalar and all concurrently administered local anaesthetic.
+49	W03-AE-0355	key_wrong	Immediate management of severe instability includes stopping sinus manipulation and supporting heart rate and blood pressure; infiltration is not sufficient alone.
+50	W03-AE-0356	flagged	LAST can be delayed, particularly with ongoing infusion or slow absorption; the timing and syndrome here favour hyperperfusion.
+51	W03-AE-0541	flagged	Nimodipine lowers delayed cerebral ischaemia risk and improves outcomes; it does not reliably prevent angiographic vasospasm.
+53	W03-AE-0543	flagged	Treat symptomatic delayed cerebral ischaemia with individualized BP augmentation after securing the aneurysm; induced hypertension is not universally required.
+56	W03-AE-0758	flagged	The Rule of 10s is historical; current timing and haemoglobin or weight thresholds vary by patient and centre.
+57	W03-AE-0759	flagged	Secure and account for any gauze used. A cuffed oral RAE tube is not required in every palatoplasty.
+60	W03-AE-0294	flagged	Diazepam can raise seizure threshold and shorten seizures, but will not necessarily abolish a therapeutic seizure.
+62	W03-AE-0296	key_wrong	Brief muscle relaxation lowers trauma and fracture risk, but succinylcholine can itself cause myalgia; no option states both correctly.
+65	W03-AE-0311	flagged	Sevoflurane is reasonable; halothane has substantial myocardial depressant and arrhythmogenic effects and is not a preferred modern agent.
+69	W03-AE-0535	flagged	Cisatracurium is predominantly organ-independent, not completely. Sugammadex reverses rocuronium blockade; it does not normalize hepatic clearance.
+71	W03-AE-0521	flagged	Loss of tone and position can worsen compression, but paralysis or positive pressure do not invariably worsen airway patency in adults.
+73	W03-AE-0523	flagged	Use the patient's known rescue position; lateral or prone repositioning can help but does not invariably lift the mass off airway and vessels.
+83	W03-AE-0345	flagged	Release traction first. Epinephrine may also be appropriate in persistent severe bradycardia with poor perfusion, not only after arrest.
+85	W03-AE-0347	flagged	Succinylcholine transiently raises IOP. The exact mechanism is uncertain and clinical evidence of open-globe content extrusion is limited.
+87	W03-AE-0537	flagged	Target adequate individualized graft perfusion and euvolaemia; fixed CVP and MAP ranges do not ensure brisk graft flow.
+88	W03-AE-0538	flagged	The answer text is incomplete: balanced fluids reduce hyperchloraemic acidosis and may reduce hyperkalaemia; they are not potassium-free.
+89	W03-AE-0539	flagged	Protect the access arm, but fistula puncture does not inevitably cause massive bleeding or permanent access loss.
+92	W03-AE-0554	key_wrong	No common threshold captures restrictive dysfunction and pulmonary hypertension onset; the explanation correctly gives distinct severity ranges.
+99	W03-AE-0753	flagged	High aspiration risk warrants an individualized emergency airway plan; a single rigid RSI technique is not mandatory in every child.
+101	W03-AE-0755	flagged	Codeine forms morphine; tramadol forms O-desmethyltramadol. Both can be dangerous in CYP2D6 ultrarapid metabolizers after paediatric tonsil surgery.
+103	W03-AE-0529	flagged	Reduce oxygen to the lowest tolerated level, stop nitrous oxide and avoid ignition sources. A universal FiO2 <30% target is not always feasible.
+109	W03-AE-0583	skipped	No correct mechanism offered: carpal tunnel affects the median nerve, not ulnar collateral arterial flow.
+112	W03-AE-0578	flagged	Etomidate inhibits cortisol synthesis and can increase adrenal crisis risk, but crisis is not inevitable and suppression duration varies.
+124	W03-AE-0330	key_wrong	5600 mL is the calculated first-eight-hour total; the entire amount remains only if no previous fluid has been given.
+127	W03-AE-0381	key_wrong	Octreotide is a traditional adjunct; promptly treat haemodynamic instability with fluids and vasopressors rather than relying on octreotide to abort crisis.
+128	W03-AE-0382	flagged	Phenylephrine or vasopressin is reasonable. The distractors overstate evidence that beta-agonists reliably trigger further tumour mediator release.
+135	W03-AE-0777	flagged	Severe cortisol excess may cause potassium wasting and alkalosis; sodium retention is not synonymous with serum hypernatraemia.
+142	W03-AE-0588	flagged	About 40–50% have any congenital heart defect, not AVSD and VSD specifically. AVSD remains the classic association.
+143	W03-AE-0981	flagged	Succinylcholine is contraindicated. Avoid volatiles where feasible, but do not imply all exposures cause fatal rhabdomyolysis or there are no exceptions.
+144	W03-AE-0982	key_wrong	With ventricular fibrillation, immediate defibrillation and CPR are mandatory; no answer includes them with trigger removal and hyperkalaemia treatment.
+145	W03-AE-0983	flagged	Cardiomyopathy and restrictive ventilatory impairment are important risks, not near-universal established findings in all teenagers with DMD.
+147	W03-AE-0337	flagged	The approximate 6% decline is appropriate; the rationale asserts a specific causal mechanism that is not established.
+154	W03-AE-0992	flagged	Mucosal instrumentation can cause bullae, bleeding and scarring; avoid unnecessary or traumatic instrumentation, not all instrumentation.
+156	W03-AE-0766	flagged	Chronic enzyme-inducing antiepileptics often shorten blockade, but rocuronium is not substantially CYP-metabolized and mechanisms are multifactorial.
+160	W03-AE-0794	flagged	Prilocaine and benzocaine chiefly cause methaemoglobinaemia; haemolytic risk is drug-specific, and sulfonamides should not be grouped together.
+161	W03-AE-0795	flagged	Stop the trigger and give individualized supportive hydration, renal monitoring and transfusion if indicated; 'generous' hydration is not always safe.
+162	W03-AE-0796	flagged	Ascorbate reduces MetHb but acts slowly and does not replace prompt escalation or possible exchange transfusion in severe symptomatic cases.
+164	W03-AE-0774	key_wrong	PEF is not maximal expiratory pressure. Use absolute MIP <30 and MEP <40 cm H2O with FVC <20 mL/kg and the clinical trajectory.
+167	W03-AE-0785	flagged	80–100% is appropriate pre-incision; postoperative targets vary with day and protocol, and inhibitor status can change replacement strategy.
+168	W03-AE-0786	flagged	Bleeding risk warrants route-specific factor targets; peripheral IV placement does not universally require prior factor infusion.
+170	W03-AE-0788	flagged	Tranexamic acid has other precautions and contraindications; haematuria is not its only limitation.
+176	W03-AE-0782	flagged	Hypocalcaemia is clear, but hungry bone syndrome is not established without a biochemical pattern distinguishing it from postoperative hypoparathyroidism.
+179	W03-AE-0285	flagged	Severe hepatic dysfunction can slow lactate clearance and confound monitoring. Sodium lactate is not lactic acid and does not inevitably worsen acidaemia.
+182	W03-AE-0288	flagged	Child-Pugh C confers high risk, but historical 50–80% mortality is not a current case-level estimate. Risk depends on urgency, procedure and patient.
+187	W03-AE-0797	flagged	Prior reactions and drug properties guide selection. NSAIDs do not universally trigger direct histamine release via the same mechanism as morphine.
+188	W03-AE-0798	flagged	Premedication is risk-stratified, not universal. Antihistamines primarily block effects of released histamine and do not reliably prevent degranulation.
+192	W03-AE-0290	flagged	Ideal-weight rocuronium is one protocol, not a universal standard for RSI in obesity.
+200	W03-AE-0274	flagged	Sugammadex is preferred after rocuronium, but incomplete reversal is possible in MG; monitor quantitatively and confirm recovery.
+201	W03-AE-0275	flagged	Fluoroquinolones have a boxed warning for worsening MG; don't extend that boxed-warning claim to polymyxins as a class.
+202	W03-AE-0276	flagged	Leventhal is the correct historical score, but '≥10–12' is not a defined threshold; cite and state the cutoff consistently.
+204	W03-AE-0978	flagged	DM1 is a DMPK CTG-repeat RNA spliceopathy. Secondary chloride-channel missplicing causes myotonia, not a primary DMPK channelopathy.
+205	W03-AE-0979	flagged	Maintain normothermia, but the exact temperature target and warming methods are individualized, not universally mandated at ≥36.5°C.
+206	W03-AE-0980	flagged	Sensitivity to non-depolarizers varies; do not present increased sensitivity or phenytoin rescue as universal.
+207	W03-AE-0341	flagged	Neonates have less stroke-volume reserve and rely more on heart rate; stroke volume is not fixed.
+212	W03-AE-0374	flagged	Avoid succinylcholine; avoid volatile maintenance where feasible rather than treating all volatile use as universally contraindicated.
+215	W03-AE-0569	flagged	The patient meets all eight STOP-Bang criteria, not six.
+216	W03-AE-0570	flagged	Awake, head-elevated extubation and CPAP reduce rather than prevent all apnoea. Tailor opioid exposure, monitoring and positive airway pressure.
+219	W03-AE-0985	flagged	A cuff-related fracture is a theoretical concern; careful padded NIBP can be safe in selected patients and an arterial line is not obligatory.
+221	W03-AE-0987	flagged	OI can be associated with non-MH temperature rises, but the asserted thyroid mechanism is unproven; evaluate dangerous causes before calling it benign.
+225	W03-AE-0763	key_wrong	Fentanyl can also interact serotonergically with selegiline; do not group it with low-serotonergic morphine as a routine alternative.
+226	W03-AE-0764	flagged	Regional techniques can reduce PONV and facilitate medication continuity, but neither benefit is guaranteed.
+227	W03-AE-0277	flagged	Adequate alpha blockade must precede beta blockade. The 10–14 days refers to typical preoperative preparation, not a fixed wait to start beta blockade.
+233	W03-AE-0379	flagged	Minimize fasting and permit appropriate carbohydrate intake; IV dextrose is useful with prolonged fasting, not universally essential.
+236	W03-AE-0386	flagged	Magnesium potentiates non-depolarizing blockade. A universal RSI statement ignores indications for individualized airway management.
+240	W03-AE-0366	flagged	Right coronary perfusion depends on the aortic-to-right-heart pressure gradient, not an 'aortic SVR' measurement.
+241	W03-AE-0367	flagged	mPAP >20 mmHg defines PH; the distractors' moderate/severe classifications are not reliably defined by mPAP alone.
+243	W03-AE-0281	flagged	Stable normokalaemic ESRD alone does not contraindicate succinylcholine; other risks (e.g., neuropathy or denervation) still must be evaluated.
+248	W03-AE-0590	flagged	Anterior C1 translation reduces the space available for the cord behind the dens. The wording misleadingly suggests anterior dens displacement.
+253	W03-AE-0359	flagged	Tourniquet ischaemia can promote sickling; massive local sickling is not inevitable, and selected cases can be managed with precautions.
+257	W03-AE-0371	flagged	Anaesthesia reduces dysreflexia risk. The duration of spinal shock varies; six weeks does not establish resolution by itself.
+260	W03-AE-0334	key_wrong	The keyed option says bleeding but the classic third component is coagulopathy; the rationale does give the correct triad.
+263	W03-AE-0789	flagged	DDAVP releases endothelial vWF and increases circulating FVIII; do not claim FVIII is directly co-released from conventional Weibel–Palade stores.
+264	W03-AE-0790	key_wrong	Type 2B release can worsen thrombocytopenia. The required type 3 explanation, absent releasable vWF, is not part of the keyed answer.
+267	W03-AE-0037	flagged	This is the safety logic in a conventional flowmeter bank; 'always' on all modern workstations ignores electronic gas-mixing designs.
+268	W03-AE-0038	flagged	The keyed O2 and N2O pins are correct; the distractor guidance confuses the CO2 versus oxygen/CO2 mixture pin positions.
+269	W03-AE-0039	flagged	The flush takes gas from intermediate pressure but does not apply full supply pressure to the patient's airway. Barotrauma risk is workstation-dependent.
+270	W03-AE-0040	flagged	The machine's low-pressure section ends at the common gas outlet; the connected circle breathing circuit is not itself part of that section.
+277	W03-AE-0219	flagged	Deep fibular supplies the first dorsal web space. 'Remainder of the dorsum' overstates superficial fibular territory; sural and saphenous contribute at borders.
+285	W03-AE-0666	flagged	Use plateau pressure minus total PEEP. Lower driving pressure is associated with survival, but this does not establish that a <15 target causally lowers mortality.
+288	W03-AE-0113	flagged	Rapid ulnar-release refill suggests collateral flow but cannot prove safety. Persistent blanching after both arteries are released is not the modified Allen result.
+298	W03-AE-0398	flagged	Dexmedetomidine offers cooperative sedation with relatively little respiratory depression; airway obstruction or apnoea remains possible.
+300	W03-AE-0400	key_wrong	The keyed option omits specific components, notably supratrochlear; the rationale gives a more complete list than any offered option.
+305	W03-AE-0005	flagged	Ipsilateral phrenic paresis is common with conventional volumes, not near-universal with every ultrasound-guided approach and dose.
+309	W03-AE-0485	flagged	Ancillary testing may be needed if part of the exam or apnoea test cannot be completed; it is not a substitute for resolving hypothermia or sedative effects.
+310	W03-AE-0486	key_wrong	AAN 2023 requires pH <7.30, PaCO2 ≥60 and ≥20 mmHg above baseline, and absent effort. The OR rule is not correct.
+321	W03-AE-0070	flagged	Cardiogenic oscillation may appear on the expiratory plateau; it is distinguished by smaller rhythmic oscillations, not a fixed waveform phase.
+323	W03-AE-0072	flagged	Pulmonary venous air embolic obstruction increases alveolar dead space; systemic arterial gas embolism does not necessarily have that mechanism.
+325	W03-AE-0653	flagged	Traditional soda lime formulation is approximate; water content does not prevent all sevoflurane Compound A formation.
+331	W03-AE-0895	flagged	Severe neurological or cardiac toxicity and pregnancy justify urgent hyperbaric consultation. COHb thresholds vary and should not alone determine treatment.
+335	W03-AE-0174	key_wrong	A sustained abrupt ETCO2 increase supports ROSC but a value of 40 mmHg is not required; CPR quality cannot be inferred using ETCO2 alone.
+349	W03-AE-0314	flagged	Rapid protamine-related hypotension fits type I; type II hypersensitivity includes both IgE and non-IgE mechanisms.
+353	W03-AE-0322	key_wrong	The rationale gives current reversal (and many devices compensate for impedance), but the keyed choice states benefits, not mechanism.
+357	W03-AE-0058	flagged	The infant dural sac can end more caudally. Avoid describing L3–L4 as the usual neonatal conus level; conus height varies and is usually higher.
+358	W03-AE-0059	key_wrong	The keyed volume at 0.25% delivers 3.125 mg/kg of bupivacaine; calling this within the usual maximum is unsafe, and T10 spread is not guaranteed.
+360	W03-AE-0045	flagged	The lower SVC/cavoatrial junction is appropriate, but the junction is generally below the carina, not at carina level.
+363	W03-AE-0048	flagged	Subclavian has a lower infection/thrombosis risk in major trials, but femoral is not invariably more infectious than internal jugular.
+369	W03-AE-0162	flagged	Hand warming supports upper-limb sympathetic blockade; it does not by itself confirm the block is complete.
+370	W03-AE-0163	key_wrong	The rationale gives both mechanisms; the option omits loss of sympathetic vasoconstriction for orthostatic hypotension.
+372	W03-AE-0997	flagged	This is an insertion-and-maintenance bundle. Femoral access is not categorically the highest infection-risk site in all contexts.
+373	W03-AE-0998	flagged	Subclavian is generally lower risk for infectious complications; femoral risk relative to jugular depends on context and is not invariably highest.
+374	W03-AE-0999	key_wrong	Differential positivity supports catheter-related bloodstream infection, not a sepsis diagnosis without organ dysfunction.
+375	W03-AE-1000	flagged	Normal saline does not disinfect skin; it does not inevitably cause severe catheter colonisation. Use alcohol-based CHG when not contraindicated.
+378	W03-AE-0843	flagged	Clonidine prolongs analgesia variably, not predictably twofold. Monitor for sedation, bradycardia and age-dependent respiratory effects.
+379	W03-AE-0844	flagged	Clonidine can reduce MAC, shivering and pressor responses; percentage reduction varies with dose and context, and shivering is not invariably abolished.
+381	W03-AE-0618	flagged	The stellate ganglion is usually near the C7–T1 junction; distinguish that from a C6 injection landmark.
+385	W03-AE-0206	flagged	A rapid catecholamine shift causing uterine hypertonus is a proposed mechanism, not established from the presented data; evaluate other causes.
+386	W03-AE-0207	flagged	A catheter can remain untested if only the spinal dose was used; the stem does not say whether the catheter has been dosed and assessed.
+393	W03-AE-0250	flagged	The steep y descent reflects rapid early diastolic right atrial emptying into a filling ventricle, not early diastolic RV emptying.
+394	W03-AE-0251	flagged	A giant systolic c-v wave is characteristic of severe tricuspid regurgitation, but 'pathognomonic' is too absolute.
+396	W03-AE-0065	flagged	BIS <40 is not synonymous with burst suppression; use the raw EEG or suppression ratio and do not interpret 40–60 as a guarantee.
+406	W03-AE-0919	flagged	Dexamethasone often prolongs analgesia, but effect varies by block, route and dose. Perineural use is off-label and not proven risk-free.
+408	W03-AE-0093	flagged	Propofol, midazolam and barbiturates mainly potentiate GABA-A receptor signaling; describing their usual effects as direct receptor agonism is misleading.
+414	W03-AE-0090	key_wrong	Specify a liftable epiglottis (IIIa) before recommending bougie passage; blind passage in a IIIb/IV view can cause airway trauma.
+420	W03-AE-0813	key_wrong	The keyed option gives the count but omits the requested volar-lateral course of proper palmar digital nerves.
+421	W03-AE-0814	flagged	Excessive digital volume can threaten perfusion; 160 mg is not uniformly a small lidocaine dose, and rare methaemoglobinaemia is possible.
+424	W03-AE-0805	flagged	Plain local anaesthetic is the conventional paediatric choice. The penis is not supplied solely by end arteries, and the absolute claim exceeds the evidence.
+425	W03-AE-0806	key_wrong	Scarpa fascia and Buck fascia are distinct. Specify the fascial boundary pierced in the described approach rather than treating them as synonyms.
+428	W03-AE-0673	flagged	VV is appropriate if isolated respiratory support is needed. VA is used for circulatory support in several settings, not just arrest or classic cardiogenic shock.
+431	W03-AE-0676	flagged	A distal reperfusion cannula reduces limb ischaemia risk; the exact effect size is not universally 50%.
+432	W03-AE-0457	key_wrong	Microshock does not have a single fixed minimum across patients, current paths and timing; the keyed value also conflicts with the rationale's range.
+433	W03-AE-0458	flagged	An LIM alarms when potential leakage exceeds threshold; this can be cumulative, not proof of one grounding fault. Disconnect new equipment only if safe.
+434	W03-AE-0459	flagged	A GFCI trips above its leakage threshold; the LIM warns without tripping power. Isolation does not guarantee that life support can never lose power.
+440	W03-AE-0049	flagged	20–30 cm H2O balances sealing and mucosal injury risk, but it does not prevent all aspiration or microaspiration.
+442	W03-AE-0051	flagged	The movements are correct; literal three-axis alignment is not required and that traditional mechanism is oversimplified.
+448	W03-AE-0969	flagged	The marked response strongly suggests intravascular placement but does not prove migration; resolve before dosing.
+451	W03-AE-0972	flagged	Contraction-related HR increases can confound the response. Timing between contractions reduces, but does not eliminate, false positives.
+454	W03-AE-0211	flagged	Craniocaudal spread is typical; anterior spread and capture of ventral rami vary and are not a proven universal mechanism.
+455	W03-AE-0212	flagged	Calculate total local anaesthetic exposure and monitor closely; LAST can occur even within recommended mg/kg limits.
+458	W03-AE-0927	flagged	Avoid unopposed alpha effects, but esmolol is predominantly beta-1 selective; it is misleading to describe its primary action here as beta-2 blockade.
+459	W03-AE-0928	key_wrong	Labetalol avoids nitroprusside-specific risks, but does not assure cerebral or uteroplacental perfusion independently of BP and clinical context.
+465	W03-AE-0602	flagged	TAP targets between internal oblique and transversus abdominis, not an external-oblique/rectus-sheath plane.
+466	W03-AE-0603	flagged	Spread is volume-dependent, but obturator coverage is not reliably achieved by increasing fascia iliaca block volume.
+467	W03-AE-0604	flagged	Quadriceps weakness can follow femoral blockade; motor block duration is not universally limited to 12–24 hours.
+475	W03-AE-0152	flagged	A very low stimulation threshold warns of possible intraneural contact; reposition and reassess. A numerical twitch endpoint alone does not confirm safety.
+477	W03-AE-0874	flagged	AF and low tidal volume impair PPV. A regular rhythm need not be sinus, and 8 mL/kg is not a universal threshold.
+481	W03-AE-0910	flagged	FDA's key warning is serious breathing difficulty with CNS depressants or respiratory risks. Delirium is a separate concern, and pregabalin metabolism is negligible, not strictly zero.
+489	W03-AE-0942	flagged	The greater cornu of the hyoid and superior horn of thyroid cartilage are different structures; describe the relevant superior laryngeal approach more precisely.
+490	W03-AE-0943	flagged	Nearby intravascular injection can cause immediate severe toxicity; seizures are not inevitable, and negative aspiration alone cannot exclude vascular placement.
+491	W03-AE-0944	key_wrong	The offered midpoint is a skin landmark. The bony target in the explanation, the styloid process, is missing from the choices.
+495	W03-AE-0848	flagged	Repeat exposure raises risk but severe halothane hepatitis can occur after a first known exposure; prior halothane is not required.
+502	W03-AE-0235	flagged	Dry high flow irritates mucosa; severe injury and bleeding are possible, not inevitable.
+504	W03-AE-0557	flagged	An absolute 15-minute cutoff for high spinal onset is not reliable.
+506	W03-AE-0559	flagged	Asks for surgical and anaesthetic steps but no suitable choice provides a surgical step.
+508	W03-AE-0661	flagged	Vasodilators can attenuate HPV; complete abolition is not assured.
+510	W03-AE-0663	flagged	Nitroglycerin can inhibit HPV without abolishing it completely.
+511	W03-AE-0664	flagged	Intrinsic HPV can persist, but graft dysfunction can blunt it.
+512	W03-AE-0489	flagged	The benzodiazepine mortality and lorazepam ranking claims are stronger than the guideline supports.
+513	W03-AE-0490	flagged	Inattention plus drowsiness alone does not establish delirium, and subtype frequencies vary.
+515	W03-AE-0492	flagged	Benzodiazepines are not categorically prohibited; trial claims mix prevention and treatment.
+518	W03-AE-0803	flagged	A genital branch block can cover cord sensory input but is not a reliable answer to visceral hernia sac traction.
+531	W03-AE-0939	flagged	Renal accumulation is correct, but the half-life and bolus advice depend on renal function and haemodynamics.
+536	W03-AE-0408	flagged	Dermatomal overlap is real; adjacent blocks do not guarantee full analgesia.
+537	W03-AE-0733	flagged	Only plausible option gives inflation correctly but deflation timing is vague; intended immediately before next systole. Aortic valve timing is correct; mistiming can be dangerous but need not cau...
+538	W03-AE-0734	flagged	Helium is favored for low density, not high blood solubility; CO2 is more soluble. Helium is low-density but comparatively poorly soluble; embolic complications can occur.
+540	W03-AE-0736	flagged	The subclavian origin is not visible on routine AP film; use aortic-knob/carina landmarks and verify the lower balloon position separately.
+544	W03-AE-0700	flagged	PTSD risk warrants structured follow-up; magnitude attributable to dismissal is not established here.
+545	W03-AE-0317	flagged	Recent perforation plus stricture prohibits routine TEE here; contraindication classifications for all tumours/lacerations vary.
+552	W03-AE-0836	flagged	Fentanyl adds rapid spinal analgesia, not necessarily faster onset of bupivacaine block; visceral pain is not the main issue in arthroscopy. Lipophilic fentanyl lowers the likelihood of delayed de...
+553	W03-AE-0421	flagged	Potential opioid and bowel-recovery benefits are not consistent across studies and protocols. Effects on these recovery outcomes differ by procedure and protocol; avoid implying uniform benefit.
+557	W03-AE-0033	flagged	Ropivacaine is not routinely recommended for IVRA despite lower cardiotoxicity than bupivacaine.
+559	W03-AE-0035	flagged	Waiting reduces risk; it does not guarantee prevention of systemic toxicity.
+560	W03-AE-0036	flagged	Arterial occlusion pressure and cuff margins are individualized rather than a universal 50–100 mmHg rule.
+561	W03-AE-0953	flagged	iPACK minimizes motor block but foot drop can occur after unintended spread.
+562	W03-AE-0954	flagged	Motor sparing and complete analgesia are not guaranteed, and VTE prophylaxis is individualized.
+565	W03-AE-0849	key_wrong	Isoflurane reduces CMRO2, but <=1 MAC alone does not reliably produce burst suppression. Rationale cites 1.5–2 MAC while the option claims burst suppression at <=1 MAC.
+578	W03-AE-0436	flagged	Reduces postoperative pain, opioid use, and hyperalgesia; not shown to reverse established tolerance routinely. An antisialagogue is not routinely required for ketamine.
+585	W03-AE-0103	flagged	Succinylcholine is correct, but the lowest stated IV dose may not be definitive for profound desaturation with bradycardia.
+587	W03-AE-0749	flagged	Use a tube tested for the specific laser; designs are not universally metallic.
+588	W03-AE-0750	flagged	Use the lowest oxygen concentration compatible with safe oxygenation; 30% is a target, not an absolute maximum. 30% is a commonly used threshold, not a fixed universal safe ceiling.
+590	W03-AE-0752	flagged	Protect eyes with wavelength-appropriate protection; wet pads are not a general alternative to staff goggles.
+593	W03-AE-0651	flagged	Duration varies, and perineural dexamethasone is off label. Precipitation depends on how much bicarbonate is added and on formulation; not every admixture precipitates immediately.
+594	W03-AE-0652	flagged	pH affects ionisation and binding kinetics; avoid a blanket claim of pH-independent affinity.
+604	W03-AE-0409	flagged	These are target distributions, but obturator coverage is not uniformly reliable.
+624	W03-AE-0261	flagged	Proven benefit is better haemostasis and fewer exsanguination deaths; all-cause mortality benefit is not established. Balanced transfusion improves haemostasis but does not prevent all trauma-indu...
+626	W03-AE-0263	flagged	Normal CVP/BNP and hypotension support TRALI but do not define it; evaluate pulmonary oedema and exclude substantial hydrostatic contribution.
+631	W03-AE-0024	flagged	Bronchospasm increases airway resistance rather than decreasing static compliance; either may increase peak pressure. VCV targets set volume, but pressure safety limits and leaks can prevent deliv...
+632	W03-AE-0853	flagged	Cherry-red coloration is not reliable in CO poisoning; conventional SpO2 may read falsely high.
+637	W03-AE-0838	flagged	Dependence and mixed proconvulsant overdose are key risk settings; not every prior benzodiazepine exposure is a contraindication.
+639	W03-AE-0840	flagged	The clinically important renally accumulating moiety is the glucuronide; accumulation of both metabolites is overgeneralized.
+643	W03-AE-0108	flagged	Severe anaemia can lower MAC and is not simply without effect.
+644	W03-AE-0429	flagged	For elective colorectal surgery, mechanical prep plus oral antibiotics can be appropriate; do not generalize avoidance.
+651	W03-AE-0880	flagged	Use a properly secured soft bite block; airway adjuncts can stimulate a lightly anaesthetised patient, and arrest is not an inevitable result of weakness.
+658	W03-AE-0179	flagged	An epinephrine response strongly suggests IV placement; it does not prove it in all patients.
+666	W03-AE-0155	flagged	Raised ICP is not a universal reason to exclude ketamine; ventilation and blood pressure matter.
+667	W03-AE-0156	flagged	Elevating the head often reduces ICP but can lower CPP; monitor perfusion.
+671	W03-AE-0868	flagged	Paralysis can suppress motor findings temporarily; it does not treat the underlying syndrome. Neuromuscular blockade can transiently reduce observable rigidity; complete resolution and diagnostic ...
+676	W03-AE-0929	flagged	Nitroprusside has five bound cyanide ligands; not all are necessarily released free, and this clinical pattern is not pathognomonic.
+677	W03-AE-0930	flagged	Hydroxocobalamin binds cyanide directly; thiosulfate has a different mechanism and is not required in every patient. Hydroxocobalamin is first line; adding thiosulfate is situation-dependent, not ...
+678	W03-AE-0931	flagged	Balanced dilation is correct; five free ions per molecule overstates nitroprusside metabolism.
+696	W03-AE-0729	key_wrong	Urgent surgery should not be delayed for trimester; second trimester is a traditional preference only when timing is flexible. The historical preference for the second trimester does not answer ho...
+697	W03-AE-0730	flagged	Clinically significant compression varies by patient and position; do not infer it inevitably occurs at a fixed gestational age.
+699	W03-AE-0732	flagged	PaCO2 and EtCO2 are not interchangeable; capnographic targets depend on the arterial–end-tidal gradient.
+701	W03-AE-0690	flagged	Zone III is restricted controlled access, not necessarily confined to a designated control room; exact resuscitation site follows local MRI protocol.
+702	W03-AE-0691	flagged	MR-conditional accessories and proper setup reduce, not eliminate, heating risk.
+703	W03-AE-0692	flagged	ASA calls for exhaled CO2 monitoring unless precluded or invalidated by the patient, procedure or equipment. ASA explicitly permits exceptions when exhaled CO2 monitoring is precluded or invalidated.
+706	W03-AE-0127	flagged	Direction is right, but a fixed 25–30% spinal dose reduction is not an across-the-board requirement.
+708	W03-AE-0725	flagged	Historical acid and volume values are experimental risk markers, not required diagnostic thresholds.
+709	W03-AE-0726	key_wrong	Sodium citrate raises gastric pH and is less injurious than particulate antacids, but aspiration is not safe. Buffering and avoiding particulate injury does not make aspirating sodium citrate safe.
+710	W03-AE-0727	flagged	Avoid routine antibiotics, but there is no fixed 48-hour withholding rule when infection is suspected.
+711	W03-AE-0728	flagged	The historical values increase risk but do not determine injury severity with certainty.
+713	W03-AE-0138	flagged	CPAP is suitable if exposure permits; severe or persistent hypoxaemia may require two-lung ventilation. CPAP can interfere with exposure and vasodilators may attenuate rather than abolish HPV.
+715	W03-AE-0140	flagged	Bronchopleural fistula generally calls for isolation to limit air leak/enable ventilation, not because fistula itself is blood or pus contamination.
+718	W03-AE-0871	flagged	Ketamine is the best listed option; evidence does not establish it as universally most effective. Ketamine may reduce OIH; it does not reliably prevent every occurrence.
+719	W03-AE-0872	flagged	Treatment is individualized; a specific antagonist or regional block is not universally required.
+723	W03-AE-0188	flagged	Pulmonary oedema and arrhythmias are rare possible adverse events; sympathetic surge is proposed, not a universal proven mechanism.
+726	W03-AE-0085	flagged	Fixed performance assumes total gas flow meets the patient’s inspiratory demand.
+728	W03-AE-0087	flagged	Do not rely on Venturi jet color alone; it varies by manufacturer.
+729	W03-AE-0088	flagged	Correct for common Indian coding; color schemes are not universal, so verify the label and pin index. Do not conflate Indian body/shoulder conventions with all ISO cylinder colors.
+730	W5J417	flagged	Indian pins and answer are correct; color conventions for other gases and countries should not be generalized.
+735	W03-AE-0452	flagged	Alarm and valve activation thresholds vary by machine design. The pressure switch, alarm and fail-safe cutoffs vary by machine and need not coincide.
+737	W03-AE-0658	flagged	Time to restore 2,3-DPG after transfusion varies; clinical impairment is not universal.
+739	W03-AE-0660	key_wrong	Best option is truncated; Haldane effect is oxygenation reducing haemoglobin CO2/H+ carriage. The rationales describe both effects correctly, but the keyed option is incomplete.
+740	W03-AE-0241	flagged	In a healthy spontaneous lung the apex is not always West zone 1; dead-space and ventilation heterogeneity create the gradient.
+741	W03-AE-0242	flagged	Hyperventilation does not guarantee an unchanged gradient; severe low flow can also cause the marked drop.
+744	W03-AE-0121	flagged	Cricoid is the fixed, least distensible functional bottleneck; imaging often finds a narrower glottic dimension. Modern imaging may show a narrower glottic dimension; cricoid is a fixed functional...
+745	W03-AE-0122	key_wrong	Cole gives 5.5 mm, but original Khine gives 4.5 mm cuffed; 5.0 mm uses a different formula. The rationale labels age/4 + 3.5 as Khine; Khine is age/4 + 3.0.
+747	W03-AE-0124	flagged	Cricoid is the complete cartilaginous ring of the larynx, not a tracheal ring.
+748	W03-AE-0713	flagged	Agitation can precipitate complete obstruction from swollen supraglottic structures, not necessarily true laryngospasm.
+750	W03-AE-0715	flagged	Dexamethasone reduces oedema; adrenaline can wear off and symptoms can recur, so observation is still needed.
+751	W03-AE-0716	flagged	Observe for recurrence as epinephrine wears off, not a proven rebound worse than baseline; duration varies. Symptoms may recur after vasoconstriction wanes; true rebound beyond baseline is not est...
+753	W03-AE-0718	flagged	Dextrose amount/need depends on age, glucose and procedure; glucose monitoring is distinct from supplementation.
+754	W03-AE-0719	key_wrong	ASA uses 4 h breast milk and 2 h clears; European pediatric guidance may use 3 h and 1 h, so shared latest times are incorrect. The rationale incorrectly treats ASA milk/formula times as common to...
+756	W03-AE-0425	key_wrong	Lockout limits dose stacking; a typical lockout does not ensure peak effect before every subsequent dose. Lockout limits stacking but can end well before opioid peak effect; there is no fully corr...
+764	W03-AE-0609	flagged	PENG aims to spare motor function; quadriceps weakness can still occur. PENG can still cause quadriceps weakness, particularly with unintended femoral spread.
+765	W03-AE-0610	flagged	Accessory obturator anatomy varies; coverage of all three branches is not assured.
+767	W03-AE-0612	flagged	The LFCN covers variable lateral thigh territory and may not cover the entire incision.
+768	W03-AE-0129	flagged	Routine steroids do not reliably prevent biphasic reactions and must not delay epinephrine.
+771	W03-AE-0132	flagged	Glucagon is an adjunct to resuscitation; phenylephrine does not universally worsen shock.
+775	W03-AE-0688	flagged	Plasma generally requires ABO compatibility, not RBC-style crossmatching.
+776	W03-AE-0681	flagged	Dilutional coagulopathy is a risk with large volumes, not an inevitable effect of reinfusion.
+777	W03-AE-0682	key_wrong	Faecal contamination can be a relative contraindication; avoid aspirating harmful solutions, but do not equate the two. Gross contamination is a relative contraindication in selected life-threaten...
+778	W03-AE-0683	key_wrong	Washing/filtration reduces amniotic contaminants but does not reliably remove fetal RBCs; Rh sensitisation remains possible. Fetal squamous debris can be reduced; fetal red cells are not reliably ...
+779	W03-AE-0684	flagged	Autologous cells avoid donor RBC antigens, but obstetric salvage can still expose a patient to fetal RBCs.
+781	W03-AE-0142	flagged	PaCO2 was not supplied; low HCO3 and hyperchloraemia identify the primary pattern without assuming a normal PaCO2.
+783	W03-AE-0144	flagged	Same-line compatibility follows local transfusion standards; calcium-related clotting is a concern, not inevitable.
+784	W03-AE-0269	flagged	Best listed range; many perioperative guidelines use 100–180 mg/dL rather than an identical 140–180 target in all settings. NICE-SUGAR involved critically ill patients; the perioperative range and...
+787	W03-AE-0272	flagged	Tremor is adrenergic, and monitoring frequency is individualized; masked symptoms are the key point.
+790	W03-AE-0475	flagged	A sine-wave tracing is a preterminal pattern distinct from VF; ECG changes are not uniformly sequential.
+791	W03-AE-0476	flagged	Beta blockade can blunt beta2-mediated uptake but does not directly inhibit Na/K ATPase as claimed.
+792	W03-AE-0053	flagged	Evaporative heat loss can occur immediately, even though redistribution dominates early cooling.
+793	W03-AE-0054	flagged	Forced-air is the best choice here; ambient temperature can have a meaningful effect on radiative loss.
+796	W03-AE-0325	flagged	A magnet often causes asynchronous pacing, but the response depends on model and programming; it is not guaranteed. Magnet effects must be confirmed for the specific programmed device rather than ...
+797	W03-AE-0326	flagged	Magnet generally suspends tachy therapies without changing brady pacing; confirm device-specific response. Most ICDs behave as described, but response and restoration after removal are programmabl...
+800	W03-AE-0461	flagged	Ulnar injury is a classic common positioning neuropathy, but the frequency ranking depends on cohort and ascertainment.
+803	W03-AE-0464	flagged	Avoid >90 degrees especially supine; prone recommendations consider arm and head positioning rather than a universal cutoff. Supine limit is conventionally 90 degrees; risk also reflects neck posi...
+804	W03-AE-0477	flagged	A conservative ceiling is 8 mEq/L/24 h, especially at high ODS risk; specified limits differ across guidance. Rate limitation reduces ODS risk but does not eliminate it, especially in susceptible ...
+805	W03-AE-0478	flagged	The 4–6 mEq/L figure is an initial total treatment goal, not the expected rise from one bolus.
+807	W03-AE-0480	flagged	Overcorrection raises ODS risk; it cannot be said to guarantee ODS.
+808	W03-AE-0465	flagged	Abrupt fall with RV strain suggests acute pulmonary perfusion loss, but does not distinguish thrombotic PE from other orthopedic embolic causes.
+813	W03-AE-0134	flagged	RLN dysfunction is not specific to neck surgery; airway instrumentation can cause it.
+814	W03-AE-0135	flagged	Meperidine is the classic answer, but not uniquely effective; nalbuphine also has evidence for treating shivering. The nalbuphine explanation ignores evidence of anti-shivering activity, so meperi...
+819	W03-AE-0016	flagged	Lower incidence in older adults is observed; reduced dural elasticity is not an established sole mechanism.
+822	W03-AE-0027	flagged	A different class is preferred; absence of benefit from every same-class rescue is overstated.
+823	W03-AE-0028	flagged	PONV differences depend on dosing and setting; avoid presenting neostigmine as uniformly emetogenic.
+829	W03-AE-0118	flagged	Citrate can rapidly raise gastric pH but cannot guarantee it exceeds 2.5; aspiration may still injure the lung.
+833	W03-AE-0254	flagged	Stair climbing is an approximation, not automatic clearance; evaluate the procedure, risk estimate, symptoms and capacity.
+835	W03-AE-0256	key_wrong	Drug-eluting stent placed for ACS usually calls for delaying elective surgery 12 months if antiplatelet interruption is needed; 6 months is not the best recommendation. For ACS DES, elective surge...
+837	W03-AE-0082	flagged	Intervals reflect conventional ASA guidance; pyloric obstruction still implies aspiration risk after fasting. These are conventional healthy-patient intervals, not adequate aspiration planning for...
+839	W03-AE-0084	flagged	Aspiration risk is increased, but induction approach is individualized; late pregnancy alone is not an automatic universal indication for RSI. Active labour may slow gastric emptying; late pregnan...
+841	W03-AE-0257	flagged	Even brief abstinence reduces CO; transient worsening of sputum or complications is not established.
+843	W03-AE-0259	flagged	The rationale for the allergy distractor does not address the claim it is attached to.
+845	W03-AE-0669	key_wrong	PROSEVA used sessions lasting at least 16 consecutive hours, not a 12–16 hour minimum. The trial protocol required at least 16 consecutive hours, so the 12–16-hour duration does not answer the cit...
+852	W03-AE-0860	flagged	Stopping propofol is essential; added lipid is not indicated, but the asserted inevitability of worsening or irreversible arrest is unsupported.
+854	W03-AE-0189	flagged	The nerve passes near the spine and sacrospinous ligament before reaching Alcock canal; these are not the same location.
+857	W03-AE-0192	flagged	Aspiration reduces the chance of intravascular injection, but a negative aspirate does not eliminate it. Needle guard limits puncture and aspiration reduces risk; neither guarantees absence of int...
+859	W03-AE-0245	flagged	A true wedge tracing is damped but shows left atrial-cycle a/v waves, not necessarily a flat line.
+865	W03-AE-0003	flagged	Venous pulsation is an artifact; direction of error is not fixed for all devices/conditions.
+866	W03-AE-0004	key_wrong	Indigo carmine is classic for ureteral patency, but methylene blue can also be used and produces the same pulse-ox artifact. Methylene blue explains the optical mechanism, but indigo carmine is a ...
+868	W03-AE-0710	flagged	Common resuscitation targets, but biochemical thresholds vary by protocol. Correcting alkalosis reduces but does not eliminate postoperative apnoea risk.
+871	W03-AE-0417	flagged	Potential visceral relief varies by technique and is not guaranteed. Paravertebral spread and visceral coverage are proposed and variable rather than assured.
+872	W03-AE-0418	flagged	T7–L1 is an approximate range; approach and spread can substantially alter coverage. Coverage is variable across QL techniques and can extend beyond commonly described levels.
+876	W03-AE-0010	flagged	Traditional Sellick description; actual compression involves the postcricoid hypopharynx and should be released if obstructive. C6 and 30 N are the classic Sellick teaching; the compressed structu...
+878	W03-AE-0012	flagged	Transient cortisol suppression is correct; 24–48 h is not a reliable duration after every single bolus.
+884	W03-AE-0886	flagged	Thiamine before feeding is key; IV route and dose depend on patient and guideline. Thiamine prophylaxis reduces risk; feeding without it does not inevitably cause Wernicke disease and route/dose a...
+885	W03-AE-0887	flagged	NICE reserves 5 kcal/kg/day for extreme risk; immediate full feeding does not inevitably cause fatal hypophosphataemia.
+888	W03-AE-0646	flagged	Rapid offset is certain; hyperalgesia is plausible, but severe early pain alone cannot confirm it. Rapid offset is established; this presentation alone does not prove OIH versus lack of transition...
+891	W03-AE-0901	flagged	Ester hydrolysis is correct, but clearance is not strictly organ-independent; severe hepatic dysfunction prolongs exposure. The inactive metabolite can accumulate with renal dysfunction despite sm...
+892	W03-AE-0902	flagged	Reversal is often rapid but may be incomplete or brief, especially with other sedatives or subsequent re-sedation.
+894	W03-AE-0904	flagged	Precipitation is a compatibility concern, but absolute coadministration restrictions depend on formulation, concentration and labeling. Physical precipitation depends on concentration/formulation ...
+897	W03-AE-0627	flagged	For orbital compartment syndrome canthotomy generally needs inferior cantholysis for adequate decompression.
+899	W03-AE-0897	flagged	Fluids reduce AKI risk but do not guarantee prevention; urine output and volume goals are individualized to avoid overload.
+901	W03-AE-0899	flagged	A CK threshold or marked rise supports diagnosis; the electrolyte triad is a possible early pattern, not required.
+902	W03-AE-0900	flagged	Dipsticks detect haem activity from either myoglobin or free haemoglobin, with variable grade; no specific chromogen or 3+ is guaranteed.
+904	W03-AE-0962	flagged	Saddle levels are correct; T10 is not an adequate upper sensory target for caesarean anaesthesia.
+906	W03-AE-0964	flagged	Bladder dysfunction may outlast motor recovery; specific recovery order and discharge requirements are not universal.
+910	W03-AE-0952	flagged	Dose limits and epinephrine addition depend on patient risk and agent; a maximum estimate is not a guarantee of safety.
+914	W03-AE-0216	flagged	Transient weakness can be expected while the block is active; persistent or worsening deficit requires evaluation. Regional blockade can mask pain from other pathology; monitor for deficits persis...
+916	W03-AE-0482	flagged	Criteria require both findings despite adequate fluid resuscitation and absence of hypovolaemia. Sepsis-3 uses an acute rise of at least 2 SOFA points, not universally a total score of 2.
+920	W03-AE-0862	flagged	Tramadol and methadone are not phenylpiperidines; serotonergic risk is real but varies by drug pair.
+921	W03-AE-0863	flagged	Descending paralysis is classic for botulism; myasthenia causes fatigable weakness, not a characteristic descending pattern.
+922	W03-AE-0864	flagged	Haloperidol is not strongly anticholinergic; cyproheptadine is an adjunct, with limited outcome evidence.
+923	W03-AE-0545	flagged	A large PFO creates major paradoxical air embolism risk; classifying all such cases as an absolute contraindication is protocol-dependent. Large PFO is high risk; an absolute positioning ban depen...
+924	W03-AE-0546	flagged	Attempt aspiration only if an appropriate catheter is already in place; removal is not assured and should not delay stabilization.
+925	W03-AE-0547	flagged	Excess flexion can cause injury but does not guarantee quadriplegia.
+927	W03-AE-0549	flagged	The listed high-dose regimens impair MEPs; effects of lighter volatile doses or partial NMB depend on signal and depth.
+928	W03-AE-0550	flagged	This pattern suggests an anterior motor pathway insult, but signal loss alone does not prove vascular injury.
+930	W03-AE-0552	flagged	Etomidate and ketamine can both augment cortical SSEPs; no unique single agent is identified as worded.
+932	W03-AE-0202	flagged	Decompression is urgent; delay worsens prognosis but does not invariably cause irreversible paraplegia.
+933	W03-AE-0203	flagged	Coordinate antiplatelet interruption with cardiology when stent timing or risk is unclear; defer neuraxial if interruption is unsafe.
+934	W03-AE-0204	key_wrong	ASRA recommends INR normal by local laboratory standard for neuraxial placement; 1.4 is not the universal cutoff. Neuraxial insertion requires normalization by the local INR reference range, not t...
+939	W03-AE-0973	flagged	LAST can be delayed and epidural spread can occasionally be extensive; the complete pattern favors subdural injection.
+941	W03-AE-0975	flagged	Preferential dorsal spread is a proposed anatomic explanation; motor sparing and spread are not invariably fixed.
+949	W03-AE-0638	flagged	The established labeling concern is reduced progestogen exposure; specific oestrogen encapsulation is not established here.
+953	W03-AE-0818	flagged	Pelvic visceral referral is correct; do not generalize direct superior hypogastric supply to the entire descending colon.
+956	W03-AE-0621	flagged	The tongue base is predominantly glossopharyngeal; internal SLN primarily supplies the supraglottic laryngeal mucosa.
+957	W03-AE-0622	flagged	Thyroarytenoid function includes shortening, slackening, and adduction; vocalis finely regulates tension.
+964	W03-AE-0957	flagged	This is a diaphragm-sparing alternative; exact analgesic coverage and phrenic risk depend on approach and volume. Percentage estimates are not reliable measurements of clinical pain relief, and di...
+966	W03-AE-0959	flagged	The rationale should not promise diaphragm preservation at a particular volume; spread depends on technique.
+967	W03-AE-0960	flagged	Brachialis is mainly musculocutaneous but often has a radial contribution.
+968	W03-AE-0677	flagged	Fever prevention is supported; guideline temperature targets allow individualized temperature control. Post-arrest target and duration depend on guideline/patient; 72 hours is not a uniform AHA re...
+972	W03-AE-0633	flagged	Immediately stop the injection; leaving the cannula in place can help evaluation and management. Stop the injection, leave the line and obtain urgent expert evaluation; no one empirical drug regim...
+974	W03-AE-0635	key_wrong	Acidic admixture lowers pH and converts thiopental into its insoluble undissociated acid; the listed mechanism is reversed. Acidification precipitates thiopental as the poorly soluble free acid; a...
+975	W03-AE-0636	flagged	These effects explain barbiturate use but are not exclusive to thiopental or barbiturates. Ketamine effects on CBF are context-dependent; barbiturates are not the only cerebral metabolic suppressa...
+977	W03-AE-0518	flagged	This is a classic target; some current guidance uses HR 60–80 and SBP <120 or the lowest that maintains perfusion. Guidelines vary; avoid a rigid HR <60 regardless of perfusion, and account for sh...
+981	W03-AE-0222	flagged	Psoas is related to caudal spread, not a universally defined inferior wall of the thoracic paravertebral compartment.
+987	W03-AE-0044	flagged	Relative difference is right; absolute context-sensitive times depend on infusion duration, regimen, and PK model.
+989	W03-AE-0562	flagged	The direction can occur, but EtCO2 change and core cooling vary and the entire triad is not guaranteed.
+990	W03-AE-0563	flagged	Typical maximum is around 2 hours; aim for the shortest possible inflation and individualize to limb risk. Safe duration and reperfusion intervals depend on clinical context; neuropraxia is by def...
+992	W03-AE-0705	flagged	Ideal when anatomy permits; at/near carina other strategies may be needed under bronchoscopic guidance. Anatomy may preclude above-carina placement distal to the fistula. The upper oesophageal pou...
+993	W03-AE-0706	flagged	Pouch suction reduces aspiration risk; it does not guarantee protection.
+995	W03-AE-0708	flagged	Associated anomalies are frequent, but VACTERL-associated findings are not equivalent to a confirmed VACTERL diagnosis.
+996	W03-AE-0921	flagged	TXA primarily inhibits fibrin binding and fibrin-dependent plasminogen activation; factor VIIa does not directly produce thrombin.
+997	W03-AE-0922	flagged	CRASH-2 showed increased bleeding-specific mortality after 3 hours, not a general rise in all-cause mortality.
+1001	W03-AE-0946	flagged	Option cites induced cough, but its rationale invokes cough suppression and asserts tumour seeding. Distinguish coughing/bleeding from later loss of protective reflexes.
+1002	W03-AE-0947	flagged	End expiration is an accepted approach, not mandatory. Neither a deep inspiration nor even drug spread is ensured.
+1003	W03-AE-0948	flagged	Cannula use reduces risk of posterior wall injury; it does not guarantee prevention.
+1007	W03-AE-0148	flagged	LAST is the concern. Do not impose a universal 3 mg/kg ropivacaine ceiling; fascial site, patient risk, and total exposure matter.
+1008	W03-AE-0297	flagged	The blindness is consistent with glycine retinal toxicity. Remove the absolute claim about anaesthetic reaching optic nerves only after apnoea/unconsciousness.
+1010	W03-AE-0299	key_wrong	Seizures from severe hyponatraemia warrant prompt, controlled hypertonic saline boluses; a generic slow infusion is not the best key. Diuresis depends on overload.
+1011	W03-AE-0300	flagged	Sterile water absorption increases haemolysis and hyponatraemia risk; not every amount absorbed causes fatal haemolysis.
+1015	W03-AE-0968	key_wrong	Unilateral block can reduce hypotension, but a fixed fourfold reduction is not established as a general effect.
+1022	W03-AE-0934	flagged	Ramipril does not block alpha-1 receptors; vasopressin acts independently of adrenergic and angiotensin pathways.
+1025	W03-AE-0881	flagged	Pneumonia in the first 48 hours can already be hospital-acquired; early timing does not limit it to community-acquired or aspiration pneumonia.
+1026	W03-AE-0882	flagged	Circuit changes are indicated if visibly soiled or malfunctioning, not only if visibly soiled.
+1027	W03-AE-0883	flagged	Septic shock supports broad empiric coverage; late onset alone does not mandate MRSA therapy. Local resistance and other patient risks matter.
+1035	W03-AE-0742	flagged	Low MAP raises hypoperfusion risk but does not invariably cause severe injury to all three listed organ beds below one cutoff.
+1036	W03-AE-0743	flagged	LVAD shutdown can permit retrograde flow through the pump graft; that is not valvular aortic regurgitation and immediate death is not inevitable.
+1037	W03-AE-0744	flagged	Bipolar cautery and driveline protection are appropriate; mandatory battery-to-wall transfer is not universal, and pump stoppage is not always immediately fatal.
+1039	W03-AE-0230	flagged	A shaped stylet can help, but requiring a rigid 60-degree stylet for every hyperangulated blade overstates the technique.
+1040	W03-AE-0231	flagged	Video laryngoscopy does not invariably reduce cervical motion. The specific classic injury here is soft-palate or tonsillar-pillar perforation.
+1042	W03-AE-0265	flagged	Consider residual heparin/heparinoid effect before giving plasma. Prolonged R due to heparin is not treated as clotting factor deficiency.
+1043	W03-AE-0266	flagged	A low MA is not platelet-specific. Assess the fibrin contribution and mechanism; platelets and desmopressin are not interchangeable.
+1044	W03-AE-0267	flagged	Specify injury-to-treatment timing. LY30 cutoffs are assay/protocol dependent; avoid generalising aminocaproic acid and TXA as interchangeable first-line trauma care.
+1045	W03-AE-0268	flagged	K and alpha reflect clot propagation but are not fibrinogen-specific. A universal 45-degree treatment threshold is not justified.
+1048	W03-AE-0455	flagged	These are historic waste-gas control recommendations, not universal agent-specific TWA limits. Distinguish ceilings from time-weighted sampling.
+1051	W03-AE-0494	flagged	Low cuff leak predicts higher stridor risk; it does not diagnose oedema, because tube size and other factors influence measured leak.
+1052	W03-AE-0495	flagged	Failed cuff-leak test raises the chance of extubation failure or needing reintubation, not necessarily unsuccessful reintubation.
+1053	W03-AE-0496	key_wrong	Daily SBTs can speed liberation vs gradual SIMV. Consistently fewer reintubations and proof of SIMV being least effective in all settings are overclaims.
+1057	W03-AE-0812	flagged	The anterior interosseous nerve runs deep to pronator quadratus, not the reverse as the distractor states.
+1059	W03-AE-0906	flagged	Low blood:gas solubility supports rapid equilibration but does not ensure near-instant emergence. Do not claim zero organ toxicity.
+1060	W03-AE-0907	flagged	The main haemodynamic explanation is reasonable; beta-1 is a receptor, not a catecholamine.

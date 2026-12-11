@@ -1,0 +1,394 @@
+line	id	why	r1_note
+7	W04-CM-0462	flagged	If polio is suspected, AFP surveillance can include patients of any age; the performance denominator uses children under 15.
+12	W04-CM-0203	flagged	Postoperative timing depends on guideline and stability; "wait at least 14 days" is too absolute.
+19	W04-CM-0059	key_wrong	The 400 m vector-control rule is in IHR (2005); the <1% index needs a specified Indian or historical standard.
+33	W04-CM-0542	skipped	Cannot judge a single exact storage threshold across maize and groundnuts.
+59	W04-CM-0960	flagged	CO2 is a greenhouse-gas emission marker, not a classic local ambient pollution indicator as the stem claims.
+60	W04-CM-0093	skipped	Uncertain of the version-specific beneficiary change.
+62	W04-CM-0095	flagged	For this case oral therapeutic IFA is usual first-line; IV iron is conditional on factors not supplied.
+66	W04-CM-0063	flagged	API can prioritize IRS or LLIN; the stated facts do not by themselves establish exactly two spray rounds.
+76	W04-CM-0941	flagged	Access is not exclusively narrow-spectrum or first-line; specify the policy version for the numeric target.
+86	W04-CM-0002	flagged	Class 10 is not an upper limit; national educational preference/minimum should be stated with the applicable version.
+102	W04-CM-0508	flagged	The common entry age does not mean every adult receives all three site-specific cancer screens; CBAC is risk assessment, not the screening tests.
+118	W04-CM-0146	flagged	The keyed treatment is the conventional one, but the rationale reverses the standard low-moisture storage advice and calls a bacterium a fungus.
+123	W04-CM-0018	flagged	Use only the product-supplied diluent, and do not teach clinically meaningful hemolysis from a tiny intradermal diluent volume.
+128	W5J119	flagged	Use the manufacturer-supplied diluent, not interchangeable generic normal saline; the phrasing "strictly" is misleading.
+136	W04-CM-0205	flagged	BOD5 specifies time and temperature, not a mandatory one-litre sample; alternative BOD methods also exist.
+137	W04-CM-0206	flagged	Sewage-strength category cutoffs vary with the adopted standard or reference; specify which table applies.
+138	W04-CM-0207	flagged	The key rationale uses a blanket comparison where usually higher is more accurate.
+165	W04-CM-0794	flagged	Fisher is the suitable listed test, but other exact tests exist; no universal expected-count rule makes Fisher mandatory.
+170	W04-CM-0583	flagged	Clinical heterogeneity may rule out pooling; a random-effects CI is often wider, not guaranteed to be wider.
+173	W04-CM-0798	flagged	The residual 51% is unexplained by this fit, not demonstrated to be caused by other factors.
+174	W04-CM-0799	flagged	Logistic regression is one option for binary outcomes, not the only one.
+175	W04-CM-0800	flagged	Covariate adjustment estimates conditional associations; included predictors are not all necessarily confounders or causally interpretable.
+176	W04-CM-0577	flagged	The paired t-test assumes approximately normal within-pair differences for small samples, not necessarily normally distributed raw outcomes.
+177	W04-CM-0578	flagged	Use of signed ranks depends on the paired differences; skew in the raw measurements does not establish the relevant assumption.
+186	W04-CM-0587	flagged	Design effects are not always above one; precision depends on clustering, stratification, weights and the estimator.
+187	W04-CM-0588	flagged	No design-based confidence interval follows from unknown probabilities; valid model-based inference can be possible under additional assumptions.
+188	W04-CM-0589	key_wrong	Mean > median > mode is a common heuristic, not an exact ordering implied by a right-skewed distribution.
+190	W04-CM-0591	flagged	A left tail is informative, but exact mean, median and mode ordering is not a theorem of negative skewness.
+203	W04-CM-0215	flagged	Cataract and 66.2% are right; the rationale appears to conflate leading causes of blindness with refractive error as a cause of visual impairment.
+219	W04-CM-0218	flagged	The statement about the median does not imply the observations follow a normal distribution.
+221	W04-CM-0220	flagged	Whiskers in a Tukey boxplot end at the most extreme nonoutliers, not necessarily at the minimum and maximum; specify the convention.
+228	W04-CM-0853	flagged	High-risk MRI is not reserved exclusively for BRCA mutation carriers.
+229	W04-CM-0854	flagged	The relative mortality reduction was an older-age subgroup finding; do not generalize it into overall survival benefit or assert zero screening harms.
+230	W04-CM-0855	flagged	Diagnostic accuracy varies; >99% is not guaranteed, and surgical/excisional biopsy can sometimes be indicated.
+233	W04-CM-0642	flagged	Fat rises gradually during a feed; poor weight gain does not establish a foremilk problem, and "empty one breast fully" overstates the advice.
+235	W04-CM-0644	flagged	Low iron content/bioavailability and gastrointestinal blood loss are separate mechanisms; poorly absorbed iron does not itself cause the bleeding.
+258	W04-CM-0222	flagged	CFR is observed severity among cases, not an intrinsic pathogen property; host, care, follow-up, and ascertainment influence it.
+262	W04-CM-0405	flagged	Visual outcome alone is not effective cataract surgical rate/coverage; eCSC also involves the population needing surgery.
+273	W04-CM-0231	flagged	The procedural exception concerns endourologic procedures with mucosal trauma, not every urologic procedure.
+276	W04-CM-0705	flagged	The phrase "continuously every 10 years" ignores the postponed 2021 census.
+277	W04-CM-0706	flagged	00:00 is midnight, not sunrise; clarify the census reference instant.
+278	W04-CM-0707	flagged	The census is the most detailed general population enumeration, not a perfectly complete or exact denominator at all times.
+282	W04-CM-0683	flagged	Do not infer complete breastfeeding safety or zero thrombotic risk merely from being nonsteroidal.
+283	W04-CM-0684	flagged	Distinguish typical delayed menses from a guarantee of zero breastfeeding, thromboembolic, or systemic effects.
+285	W04-CM-0850	flagged	A positive VIA screen is suggestive, not a CIN diagnosis; a lesion need not be raised.
+295	W04-CM-0175	skipped	Not evaluated: specific pathogen transmission-enhancement genetics.
+297	W04-CM-0897	key_wrong	Section 19 directs reports to the SJPU or local police; CWC alone is not the statutory alternative.
+298	W04-CM-0898	key_wrong	The Act makes narrow exceptions for eligible help in family enterprises and some entertainment work.
+307	W04-CM-0951	flagged	The effect of warming depends on initial temperature and vector/pathogen; a given rise does not invariably accelerate transmission.
+321	W04-CM-0919	key_wrong	Display of rates and record maintenance do not themselves establish real-time national reporting; specify the operative rule.
+341	W04-CM-0238	flagged	CV is 5%; calling that high precision needs a method-specific performance criterion.
+387	W5J081	flagged	No general 60% couple protection cutoff guarantees replacement reproduction; timing, methods, and demographics matter.
+389	W04-CM-0834	flagged	Ct is an inverse proxy for starting RNA in a comparable specimen and assay, not a standardized quantitative viral load across platforms.
+393	W04-CM-0822	flagged	Ribavirin has been used, but efficacy and optimal dosing are uncertain; describing it as uniformly recommended by WHO for both indications overstates guidance.
+405	W04-CM-0245	flagged	Washout is intended to reduce carryover; the information supplied does not establish that two weeks eliminates all effects.
+437	W04-CM-0082	flagged	Warning signs call for urgent evaluation and carefully titrated fluids; resuscitation-rate boluses are not automatic without shock.
+447	W04-CM-0846	flagged	Outside unequivocal symptomatic hyperglycemia, diagnostic abnormalities generally need confirmation; reaching one threshold is not enough.
+448	W04-CM-0847	flagged	The screening referral cutpoint is generally inclusive at 140 mg/dL; use the exact rule specified by the named edition.
+451	W04-CM-0986	flagged	AUC 0.50 equals chance-level overall ranking discrimination; it does not prove the entire ROC lies on the diagonal.
+452	W04-CM-0987	flagged	J at a given cutoff can be negative; the maximum over all thresholds is nonnegative when trivial endpoints are included.
+455	W04-CM-0170	flagged	The calculation assumes fixed sensitivity and specificity; these can differ with disease spectrum and case mix across settings.
+472	W01-CM-807	flagged	The rationale swaps the pathways: B is assisted centre-to-hub; A is the citizen-facing direct OPD.
+484	W04-CM-0465	flagged	Weekly doxycycline has been used in leptospirosis prevention; doxycycline prophylaxis for malaria is daily.
+487	W04-CM-0468	skipped	Not evaluated: a distractor rationale includes specific cultivation conditions for a toxin-producing pathogen.
+508	W04-CM-0973	key_wrong	START first checks ability to walk; the stem does not state ambulatory status.
+509	W04-CM-0974	flagged	15 L/person/day is the planning benchmark, not an invariant first-24-hour minimum in all acute settings.
+544	W04-CM-0961	flagged	The named layer is correct; bacterial removal includes retention and biological processes, not uniform destruction of >99% by this layer alone.
+545	W04-CM-0962	flagged	Backwashing frequency depends on filter conditions and criteria, rather than always occurring every 24–48 hours.
+546	W04-CM-0963	flagged	Removal percentages are textbook estimates and vary with design and operation; no fixed efficiencies can be assumed.
+548	W04-CM-0889	key_wrong	Barriers and crèches fit ages 1–4, but WHO's basic swimming/water safety recommendation targets children aged 6+.
+549	W04-CM-0890	flagged	Avoid asserting an undated nationwide mortality rank or that industrial male burns dominate in high-income countries.
+550	W04-CM-0891	flagged	Ice and contaminated topical substances can worsen burns; the explanations overstate frostbite and severe infection as inevitable.
+551	W04-CM-0892	flagged	Use the full programme title, National Programme for Prevention and Management of Burn Injuries.
+556	W04-CM-0255	key_wrong	The between-state versus within-state reversal is compatible with contextual or aggregate confounding, but does not establish it or demonstrate individual-level confounding.
+557	W04-CM-0256	flagged	Individual follow-up alone does not define a prospective cohort; retrospective cohorts and randomized trials can also follow individuals.
+565	W04-CM-0673	flagged	Extended high-dose estrogen is not EC and poses thromboembolic risk, but severe toxicity is not inevitable.
+566	W04-CM-0674	flagged	The Yuzpe method is less effective, but some guidelines allow use up to 120 hours; the 72-hour statement is too categorical.
+567	W04-CM-0675	flagged	Fertility can return in the same cycle after ovulation resumes; do not imply contraception lasts until the next cycle.
+572	W04-CM-0640	flagged	Neonatal Hb >18 g/dL can be normal and does not itself establish polycythemia.
+577	W04-CM-0785	key_wrong	Person-time denominators give an incidence rate ratio and attributable fraction on the rate scale, not an exact cumulative risk ratio.
+582	W04-CM-0790	flagged	Incidence density needs events and person-time at risk, but can be estimated from registries or dynamic/recurrent-event data, not only an initially disease-free cohort.
+587	W04-CM-0595	flagged	Interrupting a causal link can reduce incidence; the magnitude and time course are not guaranteed and depend on the contribution of that pathway.
+589	W04-CM-0597	flagged	Propagated peaks need not increase in height; inter-peak spacing reflects successive transmission generations, not necessarily incubation time.
+590	W04-CM-0598	flagged	Successive waves suggest propagation, but the serial interval and incubation period are distinct epidemiological measures.
+591	W04-CM-0599	flagged	A broad plateau is typical, but the earliest and latest onsets follow a distribution of incubation periods, not exactly one period after each exposure boundary.
+592	W04-CM-0600	flagged	The backward calculations estimate a probable exposure window; they do not pinpoint the exact exposure time.
+595	W04-CM-0258	flagged	Neutral wrist posture and breaks can reduce strain and may reduce risk; workstation changes do not guarantee carpal tunnel prevention.
+602	W04-CM-0908	key_wrong	90% applies while qualifying temporary disablement lasts, not necessarily to full recovery. Proportionate loss of capacity pertains to permanent partial disablement.
+629	W04-CM-0661	flagged	Delaying clamping can improve iron status and reduce anaemia risk; exact 30% loss and the alleged complications of a fixed 2 h delay are overstated.
+630	W04-CM-0662	flagged	Severe hypersensitivity is an IV phytonadione risk; haemolysis is not a routine modern K1 warning, and historically relates to synthetic menadione.
+637	W04-CM-0131	flagged	Breastfeeding restrictions after radiopharmaceuticals are agent- and dose-specific. Mastitis guidance does not require extra feeding or emptying the affected breast.
+642	W04-CM-0667	flagged	Distinguish invasive ventilation from CPAP/noninvasive support. Not every Level III NICU delivers on-site paediatric surgery.
+645	W04-CM-0150	flagged	The 48-hour/9-hour routine limits are correct. The claim of a blanket 60 overtime hours per quarter does not match the Act's exemption provisions.
+646	W04-CM-0151	flagged	The standard thresholds are correct; the canteen rule is made by state government and the safety officer provision also depends on state direction/notification.
+647	W04-CM-0152	key_wrong	The Act distinguishes pre-Act factories (9.9 m³/worker) from factories built after commencement (14.2 m³/worker); specify which.
+649	W04-CM-0709	flagged	240 versus 100 is a 2.4-fold difference, not a tenfold decimal error.
+652	W04-CM-0712	flagged	If age-specific fertility rates are stated per 1,000 women, 5 × their sum also needs division by 1,000 for births per woman.
+658	W04-CM-0133	key_wrong	BIS acceptable fluoride limit is 1.0 mg/L and WHO guideline value is 1.5 mg/L. A universal joint optimum of 0.5–0.8 is not established.
+665	W04-CM-0618	flagged	4 mg fits some recurrence-prevention protocols; other major guidelines use 5 mg. Name the dosing guideline.
+667	W04-CM-0620	flagged	Do not compare the upper limit for synthetic folic acid directly with amounts of naturally occurring dietary folate.
+670	W04-CM-0539	key_wrong	Capillary injury and leakage are characteristic, but a single pyruvate oxidation pathway should not be labeled the exact mechanism.
+672	W04-CM-0533	flagged	The named nutrients are right for rice sold/provided as fortified. FSSAI fortification standards do not by themselves mandate fortifying all rice.
+679	W04-CM-0261	flagged	This pattern suggests possible publication bias or another small-study effect. A symmetric plot does not establish that publication bias is absent.
+680	W04-CM-0262	flagged	The upper apex is near the central pooled/typical effect under the model, not a known true effect. Outliers may also arise by chance.
+682	W04-CM-0264	flagged	Prospective registration makes trials discoverable and helps detect selective nonpublication; registry listing does not guarantee disclosure of results.
+685	W04-CM-0265	key_wrong	Use the actual acronym expansion: growth monitoring, oral rehydration therapy, breastfeeding, immunization.
+686	W04-CM-0266	key_wrong	The keyed option calls the third F 'Food aid'; the rationale gives the conventional term 'Food supplementation'.
+687	W04-CM-0267	flagged	Serial weight-for-age can flag faltering, but does not directly diagnose wasting or guarantee detection before severe malnutrition.
+691	W04-CM-0269	flagged	6–12 is a common group-size recommendation, not an invariant optimum; discussion can also work with fewer participants or larger breakout formats.
+696	W04-CM-0645	flagged	Serial trajectory matters, but upward weight alone is not always reassuring if growth is slower than expected or crosses centiles.
+698	W04-CM-0647	flagged	Use normal at z ≥ −2; moderate underweight at −3 ≤ z < −2 and severe at z < −3.
+709	W04-CM-0721	flagged	The approach is interactive dialogue; its relative effect on behavior depends on implementation and cannot be claimed categorically.
+711	W04-CM-0723	flagged	Mass media's scalable reach is correct; neither mass media nor interpersonal counseling necessarily produces lasting behavior change.
+737	W04-CM-0923	flagged	CBA monetizes outcomes, but which direct and indirect costs it includes depends on the analytic perspective and scope.
+801	W04-CM-0932	flagged	PM-JAY covers eligible secondary as well as tertiary hospitalization; the contrast should not imply tertiary-only cover.
+805	W04-CM-0274	flagged	An internal comparison can reduce the healthy hire effect but does not ensure identical selection or eliminate survivor bias.
+807	W04-CM-0276	flagged	The survivor mechanism is correct, but the resulting bias can vary in direction; it is not always toward the null.
+810	W04-CM-0069	flagged	For a known HBsAg-positive mother, give both vaccine and HBIG as soon as possible, within 12 h. Don't imply it is preferable to wait 12–24 h.
+811	W04-CM-0070	flagged	Low anti-HBs management differs by vaccine history. Unvaccinated workers start the series, and documented two-series nonresponders generally get HBIG without a booster.
+820	W04-CM-0492	flagged	Prior infection does not guarantee protection against reinfection; avoid claiming all persistent HCV antibodies are non-neutralizing.
+833	W04-CM-0277	flagged	For this mixed-age household, specify the 600 mg/day maximum with 20 mg/kg/day for contacts aged ≥1 month.
+834	W04-CM-0278	flagged	No vulnerable household child is described. The immunocompromised-contact criterion generally specifies a child/adolescent, not any immunocompromised contact.
+846	W04-CM-0102	flagged	Prompt treatment regardless of CD4 is standard for this case. Certain opportunistic infections modify initiation timing, and TLD is not appropriate for every patient.
+852	W04-CM-0477	flagged	Start immediately and by 72 h under standard recommendations; evidence is insufficient beyond 72 h, not proof that benefit is impossible.
+853	W04-CM-0478	flagged	The urgent-start approach is correct. Use reliable source testing and consider suspected acute HIV rather than relying on a blanket negative-test stop rule.
+855	W04-CM-0480	flagged	The ~0.3% HIV risk is the classic estimate. Modern occupational HCV estimates are nearer 0.2%; 1.8–3% is historical.
+857	W04-CM-0194	flagged	These signs warrant urgent referral; delaying referral raises risk but does not invariably lead to rapid death.
+858	W04-CM-0195	flagged	The measurement tools are correct. The rationale should not present gentian violet or cotrimoxazole as standard ASHA kit contents without dated local guidance.
+859	W04-CM-0196	flagged	HBNC continues through day 42, but the neonatal period ends at 28 completed days.
+861	W04-CM-0738	flagged	Both are yellow, but discarded blood bags require pretreatment before final disposal; incineration is not the only authorized route for all circumstances.
+863	W04-CM-0740	flagged	The rule lists specified untreated waste. Beyond 48 h, safeguards and informing the prescribed authority with reasons are required; prior authorization is not the stated rule.
+866	W04-CM-0563	flagged	Window area and combined door-plus-window area have different conventional thresholds (1/5 vs 2/5); the stem conflates them.
+867	W04-CM-0564	key_wrong	Ventilation targets depend on occupancy, use, code and edition; ordinary workrooms and hospital wards should not be pooled into one minimum.
+868	W04-CM-0029	key_wrong	The option omits the age 35 and 45 high-performance screening targets and the separate treatment/management targets; stem asks for exact targets.
+870	W04-CM-0031	flagged	HPV vaccine is non-live and recommended for eligible people with HIV, but 'completely safe' is an absolute claim and ignores ordinary contraindications and adverse effects.
+871	W04-CM-0032	flagged	HPV 16/18 cause about 70% of invasive cervical cancers; don't apply that same percentage to the broader high-grade precancer category.
+879	W04-CM-0841	key_wrong	The question requests five IHCI pillars, but the intended option lists four and omits patient-centred decentralised care.
+880	W04-CM-0842	flagged	12.5% follows the textbook Rule of Halves; it is not a universal estimate for every community without an organized programme.
+882	W04-CM-0844	flagged	Local refills reduce travel and time costs; they do not necessarily eliminate wage loss or guarantee retention and control.
+897	W04-CM-0290	key_wrong	The intended option lists three diseases despite the singular stem and mixes symptomatic disease with infection; it does not establish the claimed near-universal progression.
+899	W04-CM-0292	flagged	The iceberg distinction is apparent versus inapparent disease. Diagnosis and symptoms are not identical; undiagnosed symptomatic disease can occur.
+902	W04-CM-0634	flagged	Don't equate added with all free sugars or call 5% the WHO main ceiling; WHO recommends <10% free sugars with <5% conditional for further benefit.
+903	W04-CM-0635	key_wrong	The intended option gives the cereal limit only, not the requested pulses/eggs/flesh-food energy share; additive risk alone is incomplete.
+904	W04-CM-0636	flagged	The keyed reference weights are correct; the previous male and female values should be stated consistently, and body weight alone does not establish overweight.
+931	W04-CM-0670	flagged	The age bands overlap as written at 12 months; specify 2 to <12 months and 12 to <60 months.
+933	W04-CM-0672	flagged	Fast breathing and indrawing support syndromic pneumonia; they do not conclusively establish bacterial etiology.
+936	W04-CM-0154	flagged	The committee is right, but the original proposal was about 3,000–3,500 people per sub-centre, not the later 5,000 plain-area norm.
+946	W04-CM-0293	flagged	The IMR computation is correct. The neonatal category is <28 completed days, not 0 through 28 completed days inclusive.
+949	W04-CM-0296	flagged	Correct the 28-day boundary and describe causal patterns rather than absolutes. Vaccines prevent some major pathogens, not all post-neonatal pneumonia.
+974	W04-CM-0769	flagged	UNICEF is a UN fund, not a UN specialized agency. Use 'UN organizations' in the stem.
+980	W04-CM-0775	flagged	The WHO Director-General makes the determination. Countries notify through the National IHR Focal Point, not necessarily through the health minister personally.
+984	W04-CM-0735	flagged	FEFO appropriately prioritizes X. FIFO could increase the risk of X expiring; it would not inevitably cause X to expire unused.
+989	W04-CM-0121	flagged	30 ppm at production is used to allow for anticipated losses, not to guarantee that every household sample retains ≥15 ppm.
+990	W04-CM-0122	flagged	The intended test is median urinary iodine; the threshold in the option lacks units (µg/L).
+992	W04-CM-0124	flagged	Blue/violet suggests iodine; use the kit's reference colour and confirm where needed. No colour does not prove exactly zero iodine.
+1016	W04-CM-0052	skipped	Uncertain about the stated reconstitution window.
+1028	W04-CM-0446	flagged	Threshold needs a time basis: annual incidence.
+1031	W04-CM-0657	flagged	Early home is incomplete; specify early discharge with follow-up.
+1032	W04-CM-0658	flagged	The supine distractor never specifies clothing; reject it based on the position itself.
+1059	W04-CM-0184	skipped	Uncertain whether historical KFD vaccination is still standard.
+1067	W04-CM-0068	flagged	The WHO operational categories treat Bti application as larviciding; predator introduction is biological control.
+1070	W04-CM-0573	key_wrong	Urinary coproporphyrin is historical and nonspecific; date and source the screening standard. Blood lead is the standard surveillance biomarker; urinary coproporphyrin lacks adequate specificity.
+1082	W04-CM-0297	flagged	Person-to-person transmission is exceptionally rare rather than categorically impossible.
+1085	W04-CM-0300	flagged	Temperature control reduces risk but cannot guarantee prevention of biofilm colonization.
+1087	W04-CM-0301	flagged	Describe doxycycline as a conditional option for selected short-term high-risk exposures rather than routine prevention.
+1088	W04-CM-0302	skipped	Uncertain about Indian guidance for prophylaxis in pregnancy.
+1115	W04-CM-0163	flagged	Likelihood ratios are not algebraically tied to prevalence but may change with case mix and diagnostic spectrum.
+1118	W04-CM-0741	key_wrong	Cultures and spill washings need different validated waste protocols; a single bleach concentration is not a universal treatment.
+1124	W04-CM-0039	flagged	The BCG exception requires vaccine-specific guidance and HIV treatment status, not just a universal CD4 rule.
+1137	W04-CM-0055	flagged	Distinguish the operational collection window from the population peak; the rationale presents inconsistent times.
+1138	W04-CM-0056	flagged	TAS tests whether recent transmission is likely below a threshold, not whether it is completely absent.
+1141	W04-CM-0077	flagged	Distinguish dated Indian treatment policy from WHO guidance; the blanket claim that non-artemisinin monotherapy is banned is false.
+1143	W04-CM-0079	skipped	Uncertain which first-trimester regimen applies under the current Indian guideline.
+1144	W04-CM-0080	key_wrong	The option omits when to start and dosing throughout exposure. The rationale supplies timing absent from the option; none states the complete schedule asked for.
+1156	W04-CM-0311	flagged	The tests are conventional alternatives, not exact counterparts with identical null hypotheses.
+1157	W04-CM-0312	flagged	The efficiency figures apply to particular alternatives; power is not uniformly higher under skew or outliers.
+1182	W04-CM-0652	flagged	Date the SRS cause distribution; do not present a historical percentage as a current estimate.
+1193	W04-CM-0085	flagged	Maternal antibody may reduce responses; it does not invariably neutralize all doses at earlier ages.
+1195	W04-CM-0087	key_wrong	Routine treatment uses two doses; a third requires specific signs. The mortality-benefit figure is not universal.
+1196	W04-CM-0088	flagged	A herd-immunity threshold is a fraction immune; 95% two-dose coverage is an operational target, not the formula itself.
+1210	W04-CM-0718	flagged	Socialization is not confined to children or to norms of a native society.
+1211	W04-CM-0719	flagged	The family labels are not necessarily mutually exclusive; the rationale overgeneralizes three-generation structure.
+1214	W04-CM-0686	key_wrong	The Medical Board route past 24 weeks is for substantial fetal abnormality; statutory emergency exceptions exist.
+1216	W04-CM-0688	key_wrong	The Act names three specialties plus other notified members; it does not prescribe exactly four specialists.
+1217	W04-CM-0105	flagged	Account for local ciprofloxacin resistance when choosing prophylaxis; do not state unconditional use.
+1225	W04-CM-0762	key_wrong	Section 115 presumes severe stress unless proved otherwise and protects against prosecution; it did not itself repeal the offence.
+1240	W04-CM-0545	flagged	UHT generally requires at least about 135 °C; 125–135 °C is not a defining UHT band.
+1247	W04-CM-0092	flagged	Do not infer uniformly high coverage at private tertiary hospitals; the priority is underserved communities.
+1249	W04-CM-0826	key_wrong	Contact monitoring is not automatic quarantine; ending isolation requires intact new skin after scab separation.
+1251	W04-CM-0828	flagged	Historical severity does not establish greater transmissibility for every clade I lineage than clade IIb.
+1255	W04-CM-0472	flagged	The usual mumps incubation range extends to about 25 days; 21 days is not the maximum.
+1256	W04-CM-0525	key_wrong	Age bands overlap at 2 years; distinguish 12–23 months from ages 2–19. The dosage age bands should use completed months to eliminate overlap at exactly 2 years.
+1259	W04-CM-0528	flagged	WHO population deworming in pregnancy adds a high maternal anemia threshold; distinguish that from India's AMB schedule.
+1275	W04-CM-0076	flagged	Do not equate a three-year zero-case requirement with every newer elimination or interruption milestone.
+1277	W04-CM-0878	flagged	Discuss death certification in the brainstem-death scenario; the distractor explanation overgeneralizes all deceased donation.
+1279	W04-CM-0880	flagged	Black is not one of the four current Indian biomedical-waste colour categories.
+1280	W04-CM-0529	flagged	The CHC clinic schedule should not be bundled with the PHC weekly schedule.
+1282	W04-CM-0531	flagged	Mumps is not classically a viral exanthem.
+1284	W04-CM-0501	flagged	The proposed incorrect population norms are not uniformly double the official values.
+1289	W04-CM-0522	key_wrong	Separate the routine 24-hour birth-dose target from the 12-hour target for combined prophylaxis after known exposure.
+1294	W04-CM-0318	key_wrong	Replacement depends on fertility and survival; there is no fixed contraceptive prevalence or universal TFR corresponding to NRR 1.
+1300	W04-CM-0322	skipped	Uncertain about the specific household toxin-reduction percentage.
+1301	W04-CM-0323	skipped	Uncertain about human evidence and the proposed preventive dose.
+1302	W04-CM-0324	flagged	Clarify that there may be a latent phase before the four clinical stages; the rationale currently lists five as four.
+1305	W04-CM-0326	key_wrong	Counting incident cases reduces bias only if rapid deaths and recoveries are ascertained too.
+1339	W01-CM-822	skipped	Uncertain of the two band cutoffs in this specific NUHM table.
+1354	W04-CM-0609	flagged	Excess leucine may impair conversion; do not present one enzyme or a complete pathway block as established.
+1358	W04-CM-0185	skipped	High-consequence pathogen reservoir detail; not reviewed.
+1359	W04-CM-0186	flagged	Human-to-human transmission is documented with close contact; the blanket claim that it spreads efficiently is misleading.
+1360	W04-CM-0187	skipped	Specific spillover-route detail for a high-consequence pathogen; not reviewed.
+1361	W04-CM-0188	flagged	Supportive care may improve survival; isolation primarily protects other people from infection.
+1370	W04-CM-0330	flagged	Nonstandard normal distributions can also have mean zero; their standard deviations need not be one.
+1384	W04-CM-0435	skipped	Uncertain that NTEP and WHO use the same fluoroquinolone-resistant regimen.
+1385	W04-CM-0436	key_wrong	Truenat detects TB first and uses a separate reflex rifampicin-resistance test; the stem asks for simultaneous detection.
+1393	W04-CM-0625	flagged	Distinguish the Indian consensus threshold from WHO's international classification; the latter is not a Western-only cutoff.
+1394	W04-CM-0626	flagged	Specify comparator standard; 102/88 cm is not the universal European threshold. Name the comparator framework; waist circumference estimates central adiposity and does not isolate visceral fat.
+1425	W04-CM-0751	key_wrong	AML is malignant; marrow aplasia is a separate nonmalignant effect and should not be included in the keyed answer.
+1428	W04-CM-0754	key_wrong	The conventional irritant fraction uses occupational contact dermatitis as its denominator, not all occupational skin disorders.
+1429	W04-CM-0755	flagged	Control exposure and consider accommodations; do not recommend a blanket pre-employment exclusion for skin disease.
+1449	W04-CM-0333	flagged	Label the figures as a historical mnemonic, not current average percutaneous risk estimates.
+1450	W04-CM-0334	flagged	Do not equate a 72-hour evidence-based recommendation with proven ineffectiveness after 72 hours. Distinguish WHO and NACO timing wording.
+1451	W04-CM-0335	flagged	PEP is started promptly when indicated; two hours is an ideal target in some guidance, not a universal mandatory deadline.
+1452	W04-CM-0336	key_wrong	No PEP is correct, but the promised full protocol must include baseline testing and follow-up after an initially negative RNA test.
+1460	W04-CM-0945	flagged	Vertical programmes need not exclude veterinary or ecological collaboration; the scenario best exemplifies One Health.
+1463	W04-CM-0948	skipped	Specific resistance-selection mechanism not reviewed.
+1472	W04-CM-0857	flagged	Dysplasia or carcinoma already present at biopsy is not prospective malignant transformation; the quoted percentage is malformed.
+1474	W04-CM-0859	flagged	The phenotype is correct but the fixed malignant-transformation range needs population and follow-up context.
+1488	W01-CM-012	flagged	Requiring exposure in the case definition excludes unexposed cases; it does not force every exposed person into the case group.
+1506	W5J196	flagged	The two-room limit is correct; the rationale incorrectly caps all dwellings with five or more rooms at 10 adults.
+1510	W04-CM-0337	flagged	The rationale for C incorrectly abbreviates the p-value as P(Data|H0), rather than the test statistic tail probability.
+1511	W04-CM-0338	key_wrong	No clinical importance threshold or outcome context is given; a small individual effect is not necessarily clinically trivial.
+1514	W04-CM-0653	flagged	The ergometrine rationale describes uterine rupture as a certainty instead of a risk of sustained contractions before delivery.
+1523	W04-CM-0690	key_wrong	Closest option conflates temporary suspension while proceedings are pending with five-year removal from the register after first conviction.
+1525	W04-CM-0692	flagged	The amendment bans sex-selection use, not portable ultrasound machines or IVF/PGD as such; equipment and clinics are regulated.
+1530	W04-CM-0344	key_wrong	The closest choice pools methods with different typical-use failure rates; injectables do not share the stated under-1% typical-use rate.
+1533	W04-CM-0022	flagged	The schedule is right, but India UIP also gives BCG and OPV-0 at birth, not only hepatitis B.
+1540	W04-CM-0348	key_wrong	Combining outcomes reduces sensitivity to cross-category misclassification but does not establish PMR as the single best unadjusted care-quality measure.
+1542	W04-CM-0497	flagged	An elevated species-specific index signals risk; it does not determine outbreak risk on its own.
+1543	W04-CM-0498	flagged	Amoxicillin is not recommended for this use; avoid categorical claims that all beta-lactams are clinically ineffective.
+1544	W04-CM-0499	skipped	Outside safe review scope.
+1545	W04-CM-0500	key_wrong	Six days is the classic fixed plague interval; the stem is misleading in attributing a disease-specific quarantine period to IHR 2005.
+1561	W04-CM-0571	flagged	Exceeding the sum supports more-than-additive interaction; it does not by itself establish multiplicative interaction or a universal 50-fold risk.
+1566	W5J126	skipped	Uncertain about the injection site specified for all three doses in the relevant schedule.
+1571	W04-CM-0350	flagged	The arithmetic is right, but zero/stationary growth has no finite doubling time; rate labels require a defined convention.
+1573	W04-CM-0352	flagged	The doubling time is correct, but the cutoffs are presented as universal; equal birth and death rates give zero natural growth, not necessarily zero total growth.
+1576	W04-CM-0698	flagged	A lower dependency ratio is an opportunity, not proof of a dividend; equal sex ratios alone also do not establish gender equity.
+1585	W04-CM-0677	flagged	The postpartum schedule is valid, but the distractor rationale turns guidance against routine use into an absolute contraindication across guidelines.
+1588	W04-CM-0680	flagged	DMPA is reversible, but the distractor understates thromboembolism risk; DMPA has been associated with elevated VTE risk.
+1592	W04-CM-0200	flagged	The programme arranges and incentivizes follow-up; it cannot guarantee that all recipients complete follow-up and have a safe delivery.
+1604	W04-CM-0483	flagged	Maternal IgG crosses the placenta before birth and can persist in the infant for up to about 18 months; the option conflates transfer and persistence.
+1605	W04-CM-0484	flagged	Exclusive breastfeeding is recommended, but the rationale states a proposed gut mechanism and excess transmission under suppressive ART as settled facts.
+1691	W04-CM-0357	key_wrong	SAM classification is clear, but WHO inpatient triage requires severe edema, complications, failed appetite testing or other criteria; edema grade is not provided.
+1693	W04-CM-0359	flagged	Fixed MUAC screening cutoffs are practical in this age band; MUAC still varies with age and is not biologically age-independent.
+1723	W04-CM-0934	flagged	This is a process measure, but the one-minute post-delivery timing is prophylaxis, not a treatment deadline measured from diagnosis of postpartum haemorrhage.
+1728	W04-CM-0363	flagged	Modified quarantine concerns exposed contacts. Restricting already infected food handlers is not an example of quarantine in the sense tested here.
+1733	W04-CM-0045	flagged	The wound-closure recommendation is sound, but attributing it to a proven trapping mechanism is unsupported.
+1734	W04-CM-0046	flagged	Category I also includes touching or feeding animals; intact-skin licks are one example.
+1738	W04-CM-0745	key_wrong	The five-year average is 20 mSv/year, but the 50 mSv single-year cap is ICRP; India AERB has used a distinct 30 mSv single-calendar-year limit.
+1740	W04-CM-0747	flagged	Radiation protection assumes a no-threshold model for stochastic effects; absence of a threshold is not established biological fact.
+1755	W01-CM-559	flagged	The rationales for C and D are swapped; the correct pooled comparison is criticized, and the duplicated comparator is endorsed.
+1761	W04-CM-0514	flagged	Specify newer AMB vs original WIFS. The 20 mg/100 mcg formulation described for ages 5–9 is for younger children; the 5–9 AMB tablet is 45 mg/400 mcg.
+1776	W04-CM-0366	flagged	Longer recall can worsen memory, but it need not amplify the differential error between cases and controls.
+1780	W04-CM-0693	flagged	The 21-day routine deadline is correct. Late requirements vary; the amended procedure no longer generally requires the former affidavit.
+1783	W04-CM-0696	flagged	The amendment accepts the birth certificate as proof for specified purposes for people born after commencement; it does not require a digital-only certificate.
+1832	W04-CM-0997	flagged	Guardian permission and written assent fit this case; the distractor wording should allow for an ethics-approved waiver when justified.
+1836	W04-CM-0409	key_wrong	The 0.5-3 micron textbook deposition range is not the operational definition of the respirable fraction; distinguish deposition from a sampling convention.
+1837	W04-CM-0410	key_wrong	No sound general answer: ultrafine particles can deposit by diffusion; their deposition and fibrogenicity cannot be inferred from a blanket exhalation claim.
+1842	W04-CM-0838	flagged	Specify at least 10 years after the last attack or until age 40, whichever is longer; the bare disjunction is ambiguous.
+1848	W04-CM-0520	flagged	The added N means integrated nutrition. The often quoted under-five mortality figure concerns undernutrition, not a combined estimate for all three groups named.
+1872	W04-CM-0028	skipped	Need the exact Rotavac/UIP instruction; redosing after regurgitation differs across oral rotavirus products and guidance.
+1873	W5I359	key_wrong	US, WHO and Indian catch-up rules differ. The rationale acknowledges different limits yet treats excess vaccine-attributable risk in older infants as established.
+1874	W04-CM-0109	key_wrong	No option distinguishes fetal infection from severe CRS risk, and mild maternal illness does not guarantee either fetal outcome.
+1877	W04-CM-0112	key_wrong	The seven-day window on either side is the usual period of communicability for contact tracing, not a claim that peak contagiousness spans the entire window.
+1883	W04-CM-0114	flagged	Azithromycin is first-line for trachoma MDA; being intracellular does not establish categorical beta-lactam ineffectiveness against C. trachomatis.
+1908	W04-CM-0158	flagged	Wilson and Jungner specified a recognizable latent or early symptomatic stage, not an early asymptomatic stage only.
+1912	W04-CM-0781	key_wrong	The settings have different clinical spectra; the same VIA test does not guarantee unchanged operating characteristics. The low-prevalence PPV is not given.
+1915	W04-CM-0784	flagged	With fixed reference labels, sensitivity cannot fall and specificity cannot rise; either can stay unchanged if no corresponding scores fall between cutoffs.
+1920	W04-CM-0829	flagged	Reassortment is the classic route to shift, not its sole route; the item treats the unresolved origin of the 1918 virus as a demonstrated example.
+1922	W04-CM-0831	flagged	WHO makes separate seasonal recommendations; vaccine components do not necessarily change at every recommendation or in both hemispheres.
+1923	W04-CM-0832	flagged	The measures reduce spillover risk, not guarantee prevention. Antiviral prophylaxis is guided by exposure risk and public-health advice, not automatically given.
+1927	W04-CM-0372	flagged	The timing supports treating the twin as co-primary for SAR; it does not prove that both children were infected from the same external source.
+1950	W04-CM-0374	flagged	Onset dates provide the serial interval in identified infector–infectee pairs; it does not by itself identify the incubation-period distribution.
+1962	W04-CM-0556	flagged	Trickling filters perform secondary biological treatment, not primary sewage treatment as stated.
+1965	W04-CM-0378	flagged	These ratios are signals, not direct causal measures; mortality, migration, ascertainment and other factors may influence them.
+1966	W04-CM-0379	key_wrong	The fine is up to ₹10,000; professional suspension during proceedings differs from removal for five years after first conviction.
+1967	W04-CM-0380	flagged	A highly skewed ratio can raise concern, but cannot prove prenatal selection without sample size, ascertainment and other evidence.
+1970	W04-CM-0870	key_wrong	Counseling informs reproductive decisions. Status cards do not themselves prevent births, and care should not be framed as prescriptive marriage matching.
+1971	W04-CM-0871	flagged	Avoid routine iron in iron overload, but hydroxyurea/folate are not substitutes for iron when deficiency is confirmed.
+1972	W04-CM-0872	flagged	The spleen principally clears opsonized organisms and supports antibody responses; avoid describing opsonization itself as a splenic filtration process.
+1975	W04-CM-0759	flagged	Satisfaction, fatigue and leave rules may influence recorded absence; the rationale overgeneralizes and implies inflated reporting without evidence.
+1981	W04-CM-0139	flagged	Large particles mostly deposit proximally, but ultrafine particles may deposit by diffusion; the distractor explanation wrongly assumes they are largely exhaled.
+1994	W04-CM-0885	flagged	20WBCT is the bedside test, but its result must be interpreted with specimen handling and clinical context; it is not infallible proof of coagulopathy.
+1996	W04-CM-0887	flagged	Avoid tight tourniquets and wound manipulation. Gangrene and sudden systemic deterioration after release are risks, not inevitable or always neurotoxic.
+2014	W04-CM-0802	skipped	Exact guideline threshold convention not independently confirmed offline.
+2017	W04-CM-0557	flagged	Daily cover reduces pests but alone cannot control leachate.
+2019	W04-CM-0559	key_wrong	Anaerobic composting does not reliably sustain the stated temperature; the best option also conflates cause and effect. Composting types do not share a universal >60°C threshold.
+2020	W04-CM-0560	flagged	A covered pit alone does not establish hygienic maturation. Maturation time and hygienic outcome are conditional.
+2021	W04-CM-0381	flagged	Computing Pearson r does not require bivariate normality.
+2023	W04-CM-0383	flagged	A strictly decreasing relationship gives rho = -1.
+2024	W04-CM-0384	flagged	Ranks reduce sensitivity to magnitude, not to changes in rank; robustness varies. Ranking reduces magnitude leverage but does not eliminate outlier influence.
+2027	W04-CM-0442	key_wrong	Date the microscopy-only protocol; do not present spot-plus-morning as the universal current NTEP algorithm. Historical smear workflow should not be described as the universal current diagnostic algo
+2029	W04-CM-0444	skipped	Safety scope.
+2033	W04-CM-0386	flagged	Sample SD is undefined at n=1 and may be zero for constant data.
+2034	W04-CM-0387	flagged	The octupling distractor compares sqrt(8) with 4 rather than 2.
+2035	W04-CM-0388	flagged	The normal CI multiplier is approximate; Student t is appropriate in some settings.
+2045	W04-CM-0391	flagged	Variance and standard deviation are distinct quantities; description conflates them.
+2046	W04-CM-0392	flagged	A p-value and sample size do not establish or quantify a false negative without a specified true effect.
+2065	W04-CM-0861	flagged	The mnemonic stresses emergency action; it does not determine individual treatment eligibility. The mnemonic says time to call; treatment timing and eligibility vary by acute stroke pathway.
+2066	W04-CM-0862	flagged	Population-attributable fractions vary across populations and stroke subtypes. The stated effect size/ranking should not be generalized across settings and stroke subtypes.
+2067	W04-CM-0863	flagged	Urgent brain imaging is essential; noncontrast CT is the standard rapid choice, not the only possible imaging modality. Urgent imaging is essential; the rationale is too categorical about outcomes an
+2068	W04-CM-0864	flagged	Salt reduction is the clear choice; fastest or most cost-effective is not universal. The stated number of strokes averted is not justified without a baseline and model.
+2069	W04-CM-0765	flagged	AUDIT is a screening tool, not a universal gold standard; Apgar is not for initial resuscitation decisions.
+2070	W04-CM-0766	flagged	Treatment reduces injecting risk; it does not universally eliminate it.
+2075	W04-CM-0393	flagged	This subtraction assumes comparable life-table years; Sullivan estimation requires age-specific prevalence and person-years. A valid subtraction requires expected disabled years from the same life ta
+2077	W04-CM-0395	flagged	Disability-free life expectancy and health-adjusted life expectancy are related, not interchangeable.
+2080	W04-CM-0777	flagged	The alternative thresholds cannot uniformly be called pre-MDG mortality rates.
+2084	W04-CM-0473	skipped	Exact current programme kit and treatment details not independently confirmed offline.
+2085	W04-CM-0474	skipped	Exact current programme kit and treatment details not independently confirmed offline.
+2086	W04-CM-0475	skipped	Exact current programme kit and treatment details not independently confirmed offline.
+2087	W04-CM-0476	skipped	Exact current programme kit and treatment details not independently confirmed offline.
+2095	W04-CM-0437	skipped	Cannot verify the age-specific programme regimen from the unstated guideline version.
+2096	W04-CM-0438	key_wrong	Exclude active TB using the appropriate evaluation; symptom screening alone does not suffice in every eligible group. Screening alone cannot exclude active disease in all groups; some explanations ov
+2098	W04-CM-0440	key_wrong	A positive TST is not universally required; treatment timing still depends on eligibility and exclusion of active disease. Immediate treatment without eligibility and active-disease assessment is too
+2107	W04-CM-0873	flagged	HPLC is best here; HbA2 thresholds and diagnostic interpretation can vary. A single HbA2 threshold does not universally confirm carrier state; interpretation is context dependent.
+2108	W04-CM-0874	key_wrong	Twenty-five percent applies to inheriting two variants; transfusion dependence is not guaranteed for all genotypes. Biallelic inheritance probability is 25%, but severe phenotype and transfusion depe
+2110	W04-CM-0876	flagged	TST detects delayed hypersensitivity, not protective TB immunity.
+2111	W04-CM-0605	flagged	Parboiling retains more thiamine; it does not prevent all losses during milling.
+2113	W04-CM-0607	key_wrong	The absolute sequencing claim is unsafe; do not imply urgent glucose should be withheld for thiamine. Give thiamine promptly when indicated; do not infer urgent glucose must be delayed.
+2114	W04-CM-0608	flagged	ETKAC is a traditional functional assay; a universal gold-standard claim is too broad. ETKAC is a functional marker, but a universal confirmatory threshold is not established.
+2137	W04-CM-0813	key_wrong	The trichiasis target refers to cases unknown to the health system; the option omits this qualifier. The adult threshold applies to cases unknown to the health system; the stated metrics are incomple
+2139	W04-CM-0815	skipped	Safety scope.
+2140	W04-CM-0816	flagged	Grade is identified correctly; urgency and choice of operation vary. The grade is correct; rapid progression and one mandatory procedure are not universal.
+2141	W04-CM-0397	flagged	Airborne precautions are correct; universal ACH and particle-size claims overstate facility-dependent requirements.
+2142	W04-CM-0398	key_wrong	Soap and water is preferred in certain CDI contexts; most guidelines do not mandate it after every contact. The hand-hygiene requirement differs by local guideline and outbreak/soiling context; the b
+2143	W04-CM-0399	flagged	Effective treatment and droplet precautions are correct, but fixed particle size/distance is an oversimplification.
+2144	W04-CM-0400	skipped	Safety scope.
+2178	W01-CM-984	skipped	Exact contemporary ministry source attribution not independently confirmed offline.
+2185	W04-CM-0166	flagged	No significant benefit is not evidence of no benefit; specify a false-negative test decision. A confidence level is not the probability of correctly retaining a true null hypothesis.
+2186	W04-CM-0167	flagged	Perfect power is not logically impossible in all finite-sample settings.
+2189	W04-CM-0457	flagged	Age eligibility of oral typhoid products depends on the formulation and jurisdiction.
+2190	W04-CM-0458	skipped	Safety scope.
+2191	W04-CM-0459	key_wrong	Serial culture and anti-Vi serology differ in specificity; the combined answer conflates them. Repeated culture and serologic testing are not equally specific; the combined option overstates identifi
+2199	W04-CM-0714	flagged	The aggregate can mask inequalities, but not all comparisons are worse than rural averages.
+2201	W04-CM-0716	flagged	Magnitude varies by city and conditions; the specific 3–5°C premise is not universal. Urban heat can impair nighttime cooling; the effect is not uniformly complete.
+2210	W04-CM-0982	flagged	Real-world effectiveness can also be measured in pragmatic trials, not exclusively observational designs.
+2211	W04-CM-0983	flagged	Participants are enrolled for symptoms and classified by test results, not enrolled only by result.
+2216	W04-CM-0980	flagged	The strongest strategy depends on the population and endpoint; the stem overstates comparative evidence. The evidence does not establish universal superiority for one communication approach.
+2218	W04-CM-0013	flagged	A passing heat indicator does not guarantee potency or satisfy all vial-use criteria.
+2219	W04-CM-0014	flagged	Shake testing applies only to appropriate vaccines and does not directly detect every freezing episode.
+2220	W04-CM-0015	skipped	Exact current policy depends on formulation and eligibility; not independently confirmed offline.
+2224	W04-CM-0413	flagged	Early pneumonia is not always community-acquired; the presentation and prior exposures matter.
+2227	W04-CM-0416	key_wrong	Timing alone cannot determine pathogen prevalence or required empiric coverage; local resistance and patient risk matter. Timing alone does not establish these pathogens or need for that empiric cove
+2230	W04-CM-0485	skipped	Safety scope.
+2231	W04-CM-0486	skipped	Safety scope.
+2233	W04-CM-0488	skipped	Safety scope.
+2242	W04-CM-0117	flagged	Give the actual timing of the second programme dose and specify the liquid concentration.
+2244	W04-CM-0119	skipped	High-stakes paediatric treatment schedule not independently confirmed offline.
+2245	W04-CM-0120	skipped	Exact WHO criterion, age range and inequality not independently confirmed offline.
+2248	W04-CM-0613	flagged	Amla is best among the options, but content varies and a universal richest-fruit claim is not supported. The claimed concentration and ranking depend on cultivar, preparation and data source.
+2255	W04-CM-0604	flagged	An intake range does not establish that every person with limited sun requires supplements.
+2256	W04-CM-0549	flagged	The apparatus arithmetic does not itself guarantee disinfection; the claimed breakpoint failure is not established.
+2258	W04-CM-0551	flagged	The relative disinfecting strength is not a constant across organisms and conditions.
+2259	W04-CM-0552	key_wrong	The alternative combines two test methods that do not automatically handle interferences identically. OTA and routine DPD do not automatically neutralize interference alike.
+2260	W04-CM-0965	flagged	Magnesium may precipitate as hydroxide on heating; the explanation oversimplifies both salts.
+2262	W04-CM-0967	key_wrong	Zero hardness alone does not determine corrosivity; pH, alkalinity and other factors matter. Corrosivity cannot be concluded from hardness alone; pH, alkalinity and system conditions matter.
+2263	W04-CM-0968	flagged	Hardness category thresholds vary by classification; name the framework. The classification is one convention, not a universal standard.
+2264	W04-CM-0969	flagged	A positive indicator does not uniquely prove recent contamination or a specific contamination source.
+2265	W04-CM-0970	flagged	Persistent spores can suggest older/intermittent contamination but do not uniquely date it. Persistent spores suggest possible earlier or intermittent pollution, not a specific time.
+2267	W04-CM-0972	flagged	E. coli persistence relative to every target pathogen is not uniform across environmental conditions.
+2271	W04-CM-0417	flagged	The three-term relation is specifically for direct solar load.
+2274	W04-CM-0420	flagged	There is no single mandated work/rest or ORS schedule across all authorities and situations.
+2280	W04-CM-0422	flagged	A single weight-for-age value is not a measurement of growth velocity.
+2281	W04-CM-0423	flagged	Faltering merits assessment, but the differential includes measurement error and intercurrent illness.
+2282	W04-CM-0424	flagged	Low height-for-age is a marker of cumulative growth restriction, not proof of a specific nutritional or infectious cause. Stunting does not identify a specific nutritional cause, and wasting need not
+2284	W04-CM-0425	flagged	Headquarters is correct; the regional membership count should be dated or checked.
+2290	W04-CM-0810	flagged	The claimed cure rate depends on setting, follow-up and resistance; it is not guaranteed in mass treatment. Population treatment outcomes vary; noninferiority does not imply exact equivalence or guar
+2291	W04-CM-0811	skipped	Exact certification criteria and age range not independently confirmed offline.
+2292	W04-CM-0812	flagged	Nontreponemal assays detect reagin antibodies; their reactivity is not all direct treponemal cross-reactivity.
+2293	W04-CM-0041	flagged	Certificate rules should not be conflated with an exact antibody-development timeline in every recipient.
+2294	W04-CM-0042	skipped	Exact current Indian quarantine provision not independently confirmed offline.
+2296	W04-CM-0044	flagged	Incidental thymectomy without immune dysfunction is not automatically the same as a relevant thymic disorder.
+2300	W04-CM-0431	flagged	Extreme z-scores can distinguish severity but are model-dependent and not guaranteed accurate far in the tails.
+2303	W04-CM-0817	skipped	Safety scope.
+2304	W04-CM-0818	flagged	Hydrophobia and aerophobia are characteristic, not logically exclusive to rabies.
+2305	W04-CM-0819	skipped	Safety scope.
+2306	W04-CM-0820	flagged	Molecular/confirmatory testing depends on timing, and neutralization is not always definitive after prior exposure.
+2308	W04-CM-0622	flagged	Other minerals do not uniformly inhibit zinc absorption; effects depend on dose and food matrix.
+2309	W04-CM-0623	flagged	Phytate reduction can involve leaching and microbial enzymes, not only activation of endogenous phytase.
+2310	W04-CM-0624	key_wrong	The benefit is a reduction in duration or subsequent risk, not guaranteed prevention for a fixed interval. Lower subsequent risk is not guaranteed prevention; exact benefit magnitude varies.
+2311	W04-CM-0493	skipped	Safety scope.
+2312	W04-CM-0494	skipped	Safety scope.
+2313	W04-CM-0495	skipped	Safety scope.
+2314	W04-CM-0496	skipped	Safety scope.

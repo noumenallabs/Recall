@@ -1,0 +1,268 @@
+line	id	why	r1_note
+21	W04-AN-0581	flagged	Specify vastus medialis and adductor longus/magnus; the posterior wall changes by level. The third option never specifies vastus lateralis. Its actual incorrect element is psoas.
+31	W04-AN-0001	flagged	Coelomic mesothelium of mesodermal origin is secure; a specifically intermediate-mesoderm origin is disputed.
+36	W04-AN-0953	flagged	Visceral afferents can signal distension and pain; specify lack of sharp somatic pain sensitivity rather than 'insensitive afferents'.
+37	W04-AN-0954	flagged	Superficial inguinal drainage is correct. Para-aortic nodes are not the usual primary drainage of the upper anal canal.
+38	W04-AN-0955	flagged	Conventional scheme; avoid implying the anal transitional epithelium changes at a perfectly sharp boundary. The explanation omits the anal transitional zone and arterial overlap.
+39	W04-AN-0956	flagged	The system contrast is correct, but 'exclusively' misstates a communicating rectal venous plexus.
+41	W04-AN-0570	flagged	Thumb tucked in the fist followed by ulnar deviation is Eichhoff's maneuver, not the original Finkelstein test.
+42	W04-AN-0571	flagged	The posterior interosseous nerve also carries articular sensory fibers; 'purely motor' is too absolute.
+44	W04-AN-0157	flagged	ATFL is typically injured first, but associated CFL injury does not require complete ATFL rupture.
+54	W04-AN-0983	key_wrong	For a lesion distal to motor branches, eversion may be preserved; the keyed combination is not necessarily expected.
+61	W04-AN-0254	flagged	Thenar supply is not uniformly recurrent median; the deep head of flexor pollicis brevis frequently has ulnar innervation.
+62	W04-AN-0255	flagged	AIN carries articular afferents but no cutaneous fibers. 'Purely motor' is anatomically inaccurate.
+67	W04-AN-0300	flagged	The ~75–80% estimate is for left-sided origin; it is not necessarily the joint rate for left-sided T9–T12 origins.
+69	W04-AN-0974	flagged	The trio is correct, but semitendinosus is supplied by the tibial division of sciatic before the tibial nerve proper.
+75	W04-AN-0924	flagged	The symphysis diagnosis is correct; remove the unsupported claim that fusion rarely occurs before late old age.
+85	W04-AN-0006	flagged	The third distractor discusses an efferent projection to NTS, not whether the area postrema receives afferent input.
+96	W04-AN-0744	flagged	Where muscles are named at the lateral wall, specify the short head of biceps, not biceps brachii as a whole.
+101	W01-AN-797	flagged	Pectoralis major forms the anterior axillary fold; pectoralis minor is part of the wall but does not form the fold.
+113	W04-AN-0250	key_wrong	The rationale has all four borders, but the keyed option omits the medial long head of triceps.
+116	W04-AN-0185	flagged	Azygos entry need not be via the aortic hiatus; passage through the right crus is an alternative.
+118	W04-AN-0187	flagged	Qualify the aortic-hiatus pathway as a common route; entry through the right crus also occurs.
+152	W04-AN-0009	flagged	The final distractor names CN VI nerve, but the explanation switches to the abducens nucleus; distinguish lateral rectus palsy from gaze palsy.
+157	W04-AN-0693	key_wrong	Wolffian ducts are a historical trigone attribution, not the demonstrated origin of all its smooth muscle; bladder and ureteral mesenchyme contribute.
+178	W04-AN-0182	flagged	Thoracoacromial mainly contributes to the acromial network; do not list its branches as core scapular anastomosis vessels.
+195	W04-AN-0557	key_wrong	The written rationale correctly lists all five, but the keyed option does not.
+198	W04-AN-0560	key_wrong	The explanation gives the long thoracic nerve, but the keyed option only says 'thoracic' and is incomplete.
+205	W04-AN-0589	flagged	The developmental rule applies at the ventricular floor; mature brainstem motor nuclei are not invariably medial to all sensory nuclei.
+218	W04-AN-0624	flagged	Ribs 2–6 are the usual teaching landmark, not a strict extent that applies to all adult breasts.
+235	W04-AN-0913	flagged	Say specifically intersegmental venous branches; not all segmental pulmonary veins run in the intersegmental planes.
+236	W04-AN-0914	flagged	Counting both specified left-sided fusions gives eight. Nine applies when only one pair is combined; right-sided anatomy also varies.
+262	W04-AN-0110	flagged	Primum closure requires septum primum to join the AV cushion complex. A blanket assertion of failed superior–inferior cushion fusion is incomplete.
+279	W04-AN-0730	flagged	The IJV is usually lateral or anterolateral. Avoid 'always' because carotid–jugular relations vary.
+280	W04-AN-0731	key_wrong	C4 or C3–C4 is a typical landmark, not a fixed level; an unusually high bifurcation can be near C2.
+307	W04-AN-0362	flagged	The left lateral/medial section boundary is commonly defined by the umbilical fissure; left hepatic vein is not an invariant divider of II–III from IV.
+309	W04-AN-0364	key_wrong	The rationale covers bilateral portal and arterial inflow, but the keyed option fails to address the arterial component.
+320	W04-AN-0375	key_wrong	The facial–angular–ophthalmic route is genuine, but superior ophthalmic/facial valves can occur; remove the valveless requirement and rationale.
+357	W04-AN-0197	flagged	BA41 is primary auditory cortex; BA42 is usually secondary/belt cortex. Both are auditory areas, not both A1.
+359	W04-AN-0199	flagged	BA8 is classical; human frontal eye-field sites can also involve premotor BA6 near the precentral sulcus.
+368	W04-AN-0636	flagged	Transverse foramina characterize cervical vertebrae but may be absent in a variant C7; avoid stating that every process invariably has one.
+375	W04-AN-0615	flagged	The temporal-horn plexus follows the medial choroidal fissure; it does not occupy the entire roof.
+381	W04-AN-0269	key_wrong	Correct rationale, but the keyed option omits gestational week 5–6 and fails to qualify predominantly intramembranous ossification.
+382	W04-AN-0270	flagged	Arm weight depresses the lateral fragment; pectoralis major generally contributes medial displacement rather than the principal downward pull.
+383	W04-AN-0271	flagged	The last distractor muddles origins and insertions: long-head biceps originates at the supraglenoid region and deltoid at acromion/spine/clavicle.
+388	W04-AN-0776	key_wrong	Sigmoid and cecum are frequent sites, but the usual cecum lacks a true mesentery; cecal volvulus requires abnormal mobility.
+405	W04-AN-0489	flagged	Canaliculi are extracellular matrix channels that contain osteocyte processes, not tunnels inside cytoplasm.
+406	W04-AN-0490	flagged	Myeloid lineage is correct. Embryonic osteoclast precursors also arise from yolk-sac erythromyeloid progenitors; do not equate them all with marrow.
+407	W04-AN-0491	flagged	Oxytalan fibers are fibrillin microfibril bundles and should not be equated with mature elastin-rich fibers.
+408	W04-AN-0492	flagged	Most of the clavicular shaft forms intramembranously, but its end regions include endochondral contribution.
+410	W04-AN-0654	key_wrong	The ureters insert inferomedially and superolaterally, respectively. The upper opening is not obligatorily ectopic or the lower one normal.
+418	W04-AN-0334	flagged	Circumflex AV nodal supply is not restricted without exception to left-dominant hearts; nodal branching varies.
+422	W04-AN-0021	flagged	PDA origin distinguishes right/left dominance, but some definitions of codominance also use the posterolateral supply. Separate or anomalous LAD origins exist.
+423	W04-AN-0022	flagged	Left dominance usually favors circumflex AV nodal supply, but nodal branch origins are not strictly determined by coronary dominance.
+425	W04-AN-0024	key_wrong	Codominance can mean RCA supplies the PDA and LCx supplies posterolateral territory. The two arteries need not both supply the PDA.
+431	W04-AN-0244	flagged	Hepatic sinusoids are lined by fenestrated endothelial cells; Kupffer macrophages are associated with that lining.
+451	W04-AN-0723	key_wrong	The explanation correctly distinguishes inside from outside, but no option provides both groups as the stem requests.
+516	W04-AN-0725	flagged	Mylohyoid is superior to the superficial submental space; the distractor reverses its boundary.
+517	W04-AN-0726	flagged	The scalenes are covered by prevertebral fascia; the axillary sheath is its lateral continuation, not the scalene covering itself.
+520	W04-AN-0381	flagged	Pleuroperitoneal fold maldevelopment is the classic association; Bochdalek defects can be right-sided, not universally due to left membrane failure.
+554	W04-AN-0625	flagged	The splenic artery typically runs along the superior border of the pancreas, not generally behind it.
+587	W04-AN-0672	flagged	Replace 'radial' with 'humeroradial' and spell out the proximal radioulnar joint.
+588	W04-AN-0497	flagged	Stratum basale keratinocytes can be cuboidal or columnar; not all its cells are stem cells.
+590	W04-AN-0499	flagged	Steady-state Langerhans cells are generally seeded by embryonic myeloid precursors; marrow-derived cells can replenish them.
+606	W04-AN-0889	flagged	The normal light reflex is correct; calling one myringotomy quadrant invariably safest without specifying context is misleading.
+608	W04-AN-0891	key_wrong	No option provides exactly two structures. The round window is also inferoposterior to the oval window, not a standard posterosuperior relation.
+615	W04-AN-0040	key_wrong	The medial boundary is the midline; the cricothyroid muscle forms part of the floor, not that medial boundary.
+623	W04-AN-0402	flagged	Adduction preferentially tests the inferior oblique; full adduction does not turn it into a strictly pure elevator.
+625	W04-AN-0404	flagged	Tenon fascia surrounds the globe from the optic nerve to near the limbus, rather than only the posterior eyeball.
+628	W04-AN-0311	flagged	The intermaxillary segment produces the premaxilla bearing the four incisors; do not say it directly forms the teeth.
+631	W04-AN-0898	flagged	Upper facial input is bilateral; lower facial input is predominantly, not invariably exclusively, contralateral.
+632	W04-AN-0899	flagged	Marginal mandibular nerve position varies around the inferior mandible; lower-lip depression, not active elevation, is impaired.
+640	W04-AN-0365	flagged	Greater petrosal function is spared, but both stapedius and chorda tympani deficits localize this proximal to the stapedius branch.
+646	W04-AN-0959	key_wrong	The keyed option gives only the female structures. Add their homologues: bulb of the penis and penile crura.
+679	W01-AN-603	flagged	Classically the descending branch runs in the rectus femoris–vastus lateralis interval, superficial to vastus intermedius.
+689	W04-AN-0578	key_wrong	No fixed medial distance can be inferred from the anatomical order; the vein relation varies and ultrasound should guide the procedure.
+693	W04-AN-0278	flagged	Posterior gluteus medius fibers can contribute to external rotation; the key remains the lesser trochanter muscle.
+697	W04-AN-0546	skipped	No option gives both remnants: ligamentum venosum and medial umbilical ligaments.
+699	W04-AN-0548	flagged	The tricuspid valve permits right atrial inflow into the ventricle; it does not specifically direct superior caval blood.
+700	CV14-INI1	flagged	The distal umbilical arteries obliterate into medial umbilical ligaments; their proximal segments remain patent.
+707	W04-AN-0965	flagged	Thumb tucked in the fist is the Eichhoff maneuver, not the original Finkelstein test.
+712	W04-AN-0666	key_wrong	The keyed option is incomplete. Galeazzi injury is a radial shaft fracture with distal radioulnar joint disruption.
+718	W04-AN-0536	flagged	Do not present maintenance of cystic duct patency as a proven function of Heister folds.
+720	W04-AN-0802	flagged	The acrosome reaction can start before zona binding in human fertilization; a required ZP3 trigger is an oversimplification.
+721	W04-AN-0803	flagged	Cortical granules modify the zona; describe ZP2 cleavage without asserting that ZP3 is necessarily cleaved as well.
+722	W04-AN-0804	flagged	Dictyotene is correct, but meiosis resumes in response to the preovulatory LH surge, before ovulation and not at puberty itself.
+726	W04-AN-0496	flagged	Enterochromaffin cells and enterochromaffin-like cells are distinct; histamine for acid secretion is from ECL cells.
+727	W04-AN-0809	flagged	Primitive-streak remnants are the traditional proposed origin, not a demonstrable cause in every sacrococcygeal teratoma.
+729	W04-AN-0811	flagged	Nodal cilia generate leftward flow that initiates asymmetric signaling; avoid claiming direct flow of Sonic hedgehog and Nodal signals.
+730	W04-AN-0812	flagged	The cloacal membrane is partitioned into anal and urogenital membranes before their breakdown.
+760	W04-AN-0345	flagged	The superior gluteal bundle is the typical suprapiriform exit; acknowledge uncommon variant courses of sciatic divisions.
+762	W04-AN-0347	flagged	Gluteus maximus is important for rising and climbing, particularly under load; it is not categorically essential to stand from sitting.
+763	W04-AN-0348	flagged	The traditional upper outer dorsogluteal location lowers risk but cannot guarantee avoidance of nerves or vessels.
+804	W04-AN-0543	skipped	Skipped a weapon-specific trauma stem; rewrite as a general cardiac-surface anatomy question.
+823	W04-AN-0679	flagged	The posterior-dislocation posture is correct. Avoid attributing it specifically to tension in the iliofemoral ligament; anterior patterns can also vary.
+841	W04-AN-0394	flagged	Klüver–Bucy is classically associated with bilateral anterior temporal damage including the amygdalae; avoid implying amygdala-only specificity.
+846	W04-AN-0041	flagged	The IMA is the traditional anatomical explanation; the isthmus is not invariably caught below it.
+854	W04-AN-0276	flagged	Proximal triceps branches explain relative sparing, but the medial head's branching is variable and can occur within the radial groove.
+856	W04-AN-0642	flagged	Only the cartilaginous portions of the ear canal and auditory tube are elastic; the whole structures are not. Avoid 'never calcifies'.
+858	W04-AN-0644	flagged	It is the annulus fibrosus, not the entire intervertebral disc, that is fibrocartilaginous; the nucleus pulposus is gelatinous.
+861	W04-AN-0519	flagged	Specify that only the traditionally named cranial rootlets of XI emerge in the postolivary sulcus; the spinal accessory roots arise from cervical cord.
+862	W04-AN-0520	flagged	Most tongue muscles arise from occipital myotomes; palatoglossus is the arch-derived, vagally innervated exception.
+868	W04-AN-0389	flagged	Ventromedial lesions classically cause hyperphagia; clinical obesity and behavioral changes do not identify only this nucleus.
+881	W04-AN-0938	flagged	The left venous course and drainage angle are contributory. Nutcracker compression is not present in every patient with a left varicocele.
+882	W04-AN-0939	flagged	The azygos vein may pass through the right crus rather than always using the aortic hiatus.
+883	W04-AN-0940	key_wrong	The options omit short accessory hepatic veins. Also, the main portal confluence is the superior mesenteric and splenic veins; IMV drainage varies.
+891	W04-AN-0877	flagged	The lateral pterygoid plate forms the medial bony wall; medial pterygoid is a muscle within the fossa.
+892	W04-AN-0878	flagged	The middle meningeal usually arises from the first part; the five branches do not each pass through a distinct bony foramen.
+898	W01-AN-552	flagged	The parietal peritoneum lies deep to preperitoneal tissues at the anterior wall, not simply medial to them.
+908	W04-AN-0339	flagged	The cremasteric layer is conventionally derived from internal oblique; transversus usually arches over the canal and does not provide a covering.
+927	W04-AN-0952	key_wrong	The distal umbilical artery becomes the medial umbilical ligament. The medial peritoneal fold is the overlying reflection, not the remnant.
+935	W04-AN-0788	flagged	C8 exits between C7 and T1; do not generalize intervertebral exit below the numbered vertebra to all sacral nerves.
+939	W04-AN-0144	flagged	Ischioanal fat accommodates expansion but is not avascular. Avoid claiming sparse blood supply alone explains abscess formation or healing.
+962	W04-AN-0460	flagged	Pelvic extension can occur through retroperitoneal fascial planes; the renal fascia is not uniformly open inferiorly.
+980	W04-AN-0515	skipped	No option lists all four standard contributors: anterior ethmoidal, sphenopalatine, greater palatine and superior labial.
+983	W04-AN-0506	flagged	A true diverticulum contains the entire wall, including all four standard gastrointestinal layers, not 'all three layers'.
+985	W04-AN-0508	flagged	The lower cricoid margin is conventionally near C6; the vertebral level is not universally fixed.
+1028	W04-AN-0380	flagged	Some supraglottic surfaces, notably the lingual side of the epiglottis, also use stratified squamous epithelium.
+1030	W04-AN-0053	flagged	The likely intended option does not name PICA fully; vertebral occlusion is also frequent.
+1035	W04-AN-0285	flagged	The likely intended AICA option is truncated and does not name a vessel.
+1036	W04-AN-0286	flagged	Ipsilateral LMN facial weakness and hearing loss favor pontine/AICA involvement, but are not uniquely diagnostic of AICA stroke.
+1104	W04-AN-0059	flagged	Rokitansky–Aschoff sinuses are mucosal outpouchings that can extend into the muscular wall, not a defining feature supported by normal lamina propria.
+1120	W04-AN-0066	flagged	The glans can drain to deep inguinal nodes, but a fixed direct Cloquet sentinel is not assured.
+1121	W04-AN-0067	flagged	Deep inguinal nodes drain to external iliac nodes; superficial nodes often first drain to deep inguinal nodes.
+1130	W04-AN-0567	flagged	The stem asks for action and innervation; no option gives both.
+1134	W04-AN-0531	flagged	No option gives the exact pathway, which includes subcapsular, cortical/trabecular and medullary sinuses.
+1140	W04-AN-0209	flagged	The barrier relies on Sertoli junctions; describing testicular capillaries uniformly as fenestrated is inaccurate.
+1147	W04-AN-0472	flagged	Colles fascia attaches to the ischiopubic rami and posterior membrane; its continuation, Scarpa fascia, fuses with fascia lata below the inguinal ligament.
+1187	W04-AN-0449	flagged	The diaphragm forms the inferior mediastinal boundary; the xiphisternal junction is only an anterior surface landmark.
+1188	W04-AN-0450	flagged	'Strictly' is inaccurate: the esophagus traverses the superior mediastinum, and the azygos arch also reaches it.
+1192	W04-AN-0718	flagged	The rationale substitutes a posterior communicating aneurysm for the listed posterior cerebral vessels.
+1194	W04-AN-0720	flagged	Epidural hematomas are usually suture-limited; some are venous, and a disrupted suture can permit extension across it.
+1212	W04-AN-0075	flagged	S1 contributes to the superior gluteal nerve but is not part of the L4–L5 lumbosacral trunk.
+1213	W04-AN-0076	flagged	Normal quadriceps strength/reflex supports meralgia but does not exclude L3 radiculopathy; hip-adduction weakness can also distinguish them in the other direction.
+1215	W04-AN-0649	flagged	Adult trigonal urothelium is endodermal; distinguish that lining from the classical incorporation of mesonephric duct tissue.
+1218	W04-AN-0652	flagged	Metanephric mesenchyme forms nephron epithelium, including podocytes; the glomerular capillary endothelium is vascular, not nephron epithelium.
+1228	W04-AN-0412	flagged	Do not call the posteroinferior quadrant universally safest; the anteroinferior quadrant is commonly used for myringotomy/tubes.
+1245	W04-AN-0794	flagged	The mechanism of gastroschisis is not established as failure of lateral fold fusion; present this as a hypothesis, not a fact.
+1246	W04-AN-0795	flagged	The two-foot distance is a teaching approximation, not a defining or consistent location, particularly in young children.
+1247	W04-AN-0796	flagged	A Bochdalek hernia is defined by its posterolateral diaphragmatic defect, not by intrathoracic bowel alone.
+1249	W04-AN-0082	flagged	Sparing the facial colliculus does not preserve facial movement if more distal facial fascicles are injured.
+1250	W04-AN-0083	flagged	Facial fascicles traverse the pontine tegmentum and emerge ventrolaterally; they do not lie entirely within the basis pontis.
+1265	W04-AN-0245	flagged	An isolated musculocutaneous lesion causes lateral forearm sensory loss, not numbness of the anatomical arm; no option states the full deficit.
+1271	W04-AN-0511	flagged	Frontal outflow can enter the middle meatus without passing through the infundibulum/hiatus; don't assign a single route to all three groups.
+1274	W04-AN-0814	flagged	Replace 'adrenal medulla' with chromaffin cells if asking for exclusively neural crest-derived tissue. Many chromaffin cells arise via Schwann cell precursors, not directly.
+1276	W04-AN-0816	flagged	Specify the cranial region; meningeal embryonic origin varies regionally. Odontoblasts and cranial leptomeninges are the best listed combination.
+1294	W04-AN-0087	flagged	SHH ventralizes the neural tube but is not the canonical inducer of the neural plate; the stem conflates neural induction and ventral patterning.
+1295	W04-AN-0088	flagged	The apical ligament is classically associated with possible notochordal remnants; their presence is not an established invariant.
+1301	W04-AN-0089	flagged	Anterior communicating aneurysms can compress the chiasm, but that is not their typical presentation.
+1302	W04-AN-0090	flagged	The vessels supplying the nerve are the vasa nervorum, not vasa vasorum. Pupillary sparing is a tendency, not a rule.
+1319	W04-AN-0605	flagged	Optic neuritis reduces afferent input in the optic nerve; an intact optic tract–pretectal projection conveys input, and its failure does not initiate the reflex.
+1369	W04-AN-0970	flagged	The vignette involves the index finger, but the question asks about a little-finger infection; make the injured digit consistent. Parona's forearm space is not the direct interbursal channel.
+1370	W04-AN-0971	flagged	The fifth-metacarpal septum separates the hypothenar region medially from the midpalmar region laterally; it is lateral to hypothenar muscles.
+1373	W04-AN-0866	flagged	Glucagon is made by alpha cells, but adult human islets do not consistently show a strict beta-cell core and alpha-cell mantle.
+1377	W04-AN-0118	flagged	Bifid ventral bud migration is one classical explanation for annular pancreas, not an established mechanism in every case.
+1388	W04-AN-0305	flagged	Inferior glands normally stop near the lower thyroid pole; ectopic glands may follow the thymus into the mediastinum.
+1392	W04-AN-0289	flagged	Pineal-region germinomas are one cause; pineal tumors are not synonymous with germinomas.
+1393	W04-AN-0290	flagged	The affected pathways are in the pretectal/posterior commissural vertical gaze circuitry; 'superior colliculus area' is only a broad location.
+1397	W04-AN-0414	flagged	Postganglionic parasympathetic fibers reinnervate cutaneous sweat glands and vessels, not sympathetic nerve fibers.
+1400	W04-AN-0745	flagged	The nearest option omits lymphatics and should specify the lateral pectoral nerve; no option lists all four requested structures.
+1406	W04-AN-0947	flagged	The pain line is a useful gross anatomy rule, not exclusive. Cervical pain during first-stage labor can travel with thoracolumbar afferents.
+1451	W04-AN-0453	flagged	Aorta and SVC are correctly related in the best option; the pulmonary trunk is also anterior. Pulmonary venous reflections are not all inferior boundaries of the oblique sinus.
+1452	W04-AN-0454	flagged	The left atrium forms the anterior relation of the oblique sinus, not its superior boundary.
+1453	W04-AN-0455	flagged	No option gives the correct artery–nerve pair: pericardiacophrenic artery and phrenic nerve. 'Pericardiacophrenic nerve' is erroneous.
+1454	W04-AN-0456	flagged	The rationale conflates the cardiac notch used in parasternal access with the subxiphoid approach; pneumothorax is not impossible.
+1458	W04-AN-0236	flagged	Bulbospongiosus covers the penile bulb/vestibular bulbs; ischiocavernosus covers each crus.
+1467	W04-AN-0836	flagged	Remak ensheathment describes the nerve trunk, not unmyelinated free sensory endings; avoid 'always'.
+1468	W04-AN-0685	flagged	The correct inferior boundary, first part of the duodenum, is missing. The anterior boundary is the hepatoduodenal ligament containing the portal triad.
+1469	W04-AN-0686	flagged	Morison pouch is a key dependent RUQ FAST window; the superlative 'single most sensitive' is not universal. Not necessarily the lowest point of the entire peritoneal cavity.
+1473	W04-AN-0550	flagged	The traditional second-arch assignment applies to the stapes superstructure; footplate lineage is more complex.
+1492	W01-AN-932	flagged	There is no 'cervical neuropore'; fusion starts in the cervical region, leaving rostral and caudal neuropores.
+1503	W04-AN-0555	flagged	The thyroid distractor repeats the obsolete neural-crest origin of mammalian C cells; they arise from ultimobranchial endoderm.
+1507	W04-AN-0503	flagged	The ascending cervical artery usually branches from the inferior thyroid artery, not directly from the thyrocervical trunk.
+1523	W04-AN-0822	flagged	The accreta distractor confuses abnormal attachment with invasion of the myometrium (increta under the traditional definitions).
+1524	W04-AN-0823	flagged	The layers approximate and their basal laminae may fuse; syncytiotrophoblast does not fuse with endothelium. Full term is not 'after 20 weeks'.
+1526	W04-AN-0757	flagged	The superficial lateral plantar branch can innervate interossei in the fourth intermetatarsal space; not all receive the deep branch.
+1527	W04-AN-0758	flagged	The intended option does not specify which abductor or short flexors, so it does not name all four muscles.
+1554	W04-AN-0445	key_wrong	No fixed interspace is safely inferred from surface landmarks. The rationale must distinguish textbook borders from ultrasound-guided site selection.
+1557	W04-AN-0448	flagged	Avoiding the main costal-groove bundle is correct, but 'always directly over' is unsafe without acknowledging collateral vessels at the superior rib border.
+1560	W04-AN-0355	flagged	The soleal arch is not synonymous with the lower border of popliteus; the distractor also incorrectly says lower border of soleus.
+1561	W04-AN-0356	flagged	The posterior tibial artery and tibioperoneal trunk are not synonymous; the trunk commonly divides into posterior tibial and fibular arteries.
+1573	W04-AN-0777	flagged	Inferior mesenteric venous drainage varies: it may go into the splenic vein, superior mesenteric vein, or their confluence.
+1605	W04-AN-0988	flagged	Soleal venous sinuses drain to deep veins; perforator inflow ordinarily runs from superficial into deep veins, not from sinuses out through perforators.
+1612	W04-AN-0979	flagged	Pectineus is usually supplied by the femoral nerve; an obturator or accessory obturator contribution is variable, not obligatory.
+1616	W04-AN-0735	flagged	The tracheoesophageal grooves are paired and posterolateral to the trachea, not in the anterior midline.
+1619	W04-AN-0466	flagged	The inferior mesenteric vein can drain to the splenic vein, superior mesenteric vein, or their confluence; splenic drainage is not obligatory.
+1636	W04-AN-0096	flagged	Vidian interruption reduces reflex/secretomotor tearing; it does not necessarily eliminate lacrimation, and 'dry eye' is the clearer term here.
+1638	W04-AN-0146	flagged	The dorsal penile/clitoral nerve passes anteriorly near the subpubic arch but ends distally in the genital tissues, not at the arch.
+1640	W04-AN-0148	flagged	Onuf nucleus supplies some pudendal motor fibers (notably external sphincters), not all branches or sensory fibers of the pudendal nerve.
+1651	W04-AN-0434	key_wrong	Correct the answer to say the radial motor branches arise proximal to the lesion.
+1653	W04-AN-0436	flagged	PIN has articular sensory/proprioceptive fibers despite having no cutaneous sensory territory; do not call it purely motor.
+1656	W04-AN-0691	flagged	The stem supplies the exact name of the fold that it asks the learner to identify.
+1670	W04-AN-0849	flagged	Nephrin spans the slit; podocin is a scaffold rather than a spanning component. Glomerular fenestrae are not the only ones without diaphragms.
+1671	W04-AN-0850	key_wrong	The option omits the second answer, and the relative roles of glyocalyx, basement membrane and slit diaphragm do not support the stated single primary charge barrier.
+1672	W04-AN-0851	flagged	Macula densa senses tubular NaCl delivery through NKCC2, rather than measuring total tubular osmolality.
+1697	W04-AN-0942	key_wrong	The intraperitoneal duodenal segment is the proximal ~2 cm of the first part, not the whole first part. The option should say 'proximal 2 cm of part 1,' as the rationale does.
+1699	W04-AN-0944	key_wrong	Do not present the classic inferior open-fascia model as invariable; hematoma can spread through communicating interfascial planes.
+1724	W04-AN-0638	flagged	The lacunar ligament is the medial boundary of the femoral ring; the inguinal ligament forms the anterior boundary.
+1738	W04-AN-0163	flagged	The second part lies behind anterior scalene in the interscalene interval; the third begins lateral to the muscle, not as the primary portion within it.
+1743	W04-AN-0896	flagged	Fibrous septa limit cut-vessel retraction and hold lumens open; this does not mean smooth muscle cannot vasoconstrict.
+1767	W04-AN-0674	flagged	In this shoulder item, a Bennett lesion is a posterior glenoid ossification in throwers, distinct from a Bennett fracture of the thumb base.
+1771	W04-AN-0826	flagged	T-tubules penetrate myofibers and run between myofibrils; they do not pass through the contractile myofibril interior.
+1801	W04-AN-0281	flagged	The hypoglossal canal also carries a venous plexus and may carry a meningeal arterial branch. CN XII is its only cranial nerve, not its only content.
+1803	W04-AN-0283	key_wrong	The rationale distinguishes emissary veins from the fibrocartilage plug; the option does not.
+1820	W04-AN-0871	key_wrong	Separate the basolateral pocket from the distinctive apical surface in the option.
+1821	W04-AN-0872	key_wrong	Make the requested jejunal comparison explicit in the option or remove that part of the stem.
+1822	W04-AN-0829	key_wrong	Include membrane-associated dense plaques as well as cytoplasmic dense bodies to cover both requested locations.
+1830	W04-AN-0817	flagged	Sclerotome differentiation starts in week 4, but vertebral chondrification centres appear later. Do not date the chondrification failure to week 4.
+1838	W04-AN-0099	flagged	The hypoglossal canal also contains venous channels and may carry a meningeal artery branch; CN XII is its only cranial nerve, not its only content.
+1842	W04-AN-0294	key_wrong	Add ipsilateral upper trunk to the option and rationale; the first option should not treat an approximate T6 boundary as exact.
+1844	W04-AN-0296	flagged	First-order fibers can ascend or descend within Lissauer tract; after synapse, second-order axons cross.
+1845	W04-AN-0585	key_wrong	Reframe as the traditional diagram. Human fibers need not follow the asserted rigid arrangement or 'always' lie in the stated positions.
+1847	W04-AN-0587	flagged	The stem places the injury below the red nucleus, interrupting its descending output without requiring transection of the nucleus itself.
+1848	W04-AN-0588	key_wrong	Specify that it is the crossing subset of anterior corticospinal fibers that decussates segmentally.
+1849	W04-AN-0385	flagged	The conus may reach L3 in a neonate, but L3 is not invariably the typical neonatal endpoint.
+1851	W04-AN-0387	flagged	Denticulate ligaments stabilize the cord along its own extent, not along the entire spinal canal below the conus.
+1852	W04-AN-0388	key_wrong	Describe neonatal conus as potentially reaching L3, not routinely ending there; the dural sac level also varies in newborns.
+1878	W04-AN-0318	flagged	The pancreatic head lies in the duodenal C-loop to the right of midline; the distractor incorrectly places it in the midline.
+1898	W04-AN-0864	flagged	Lymph nodes receive lymph through afferent vessels; efferent vessels carry lymph away. Correct the contrasting premise.
+1899	W04-AN-0961	flagged	Rockwood grade III entails complete disruption of both AC and coracoclavicular ligaments; do not imply isolated CC rupture is sufficient.
+1901	W04-AN-0963	flagged	The veins are immediately posterior; the airway and esophagus are deeper but may be threatened. Do not place all structures directly against the joint.
+1912	W04-AN-0170	flagged	The suboccipital nerve generally lacks a cutaneous field, but it conveys muscular afferents as well as motor fibers.
+1913	W04-AN-0171	flagged	Under common V1–V4 segment definitions, V2 ends at C2 and V3 includes the C2–C1 ascent. State the convention instead of extending V2 through C1 unqualified.
+1930	W04-AN-0225	flagged	IMV drainage is variable and may enter the splenic vein, SMV, or their junction; the distractor presents one as universal.
+1935	W04-AN-0190	flagged	Ipsilateral Horner syndrome shows cephalic sympathetic interruption, but does not by itself confirm adequate arm sympatholysis.
+1936	W04-AN-0191	flagged	White rami are peripheral connections of spinal nerves. T1–L2 is the usual range, with variants, not a strict universal limit.
+1940	W04-AN-0205	key_wrong	The rationale correctly names crossing spinothalamic fibers; the keyed option names their crossing location, not the requested tract.
+1941	W04-AN-0206	flagged	The medial lemniscus begins in the medulla after the sensory decussation; it is not confined to brainstem above the medulla.
+1947	W04-AN-0150	key_wrong	The rationale includes posterior tibial veins, but the option does not provide the complete requested sequence.
+1951	W04-AN-0874	key_wrong	Distinguish the fibrous articular covering from the mainly dense fibrous disc; the unsupported comparative healing claim is unnecessary.
+1956	W04-AN-0699	key_wrong	The best option names only two arteries. The third is the deferential artery (artery to the vas deferens). The rationale names all three arteries, but no option does.
+1957	W04-AN-0700	flagged	In anterior nutcracker syndrome the left renal vein, not the testicular vein, is compressed between the SMA and aorta.
+1968	W04-AN-0710	flagged	The gustatory VPM subdivision projects chiefly to anterior insula and frontal operculum; facial somatosensory projections go to postcentral cortex.
+1977	W04-AN-0323	flagged	Left supradiaphragmatic lymphatic trunks may terminate independently at the venous angle; not all drain directly into the thoracic duct.
+1978	W04-AN-0324	flagged	The thoracic duct normally ends at a vein, not a supraclavicular node. Explain metastatic spread through neighboring terminal lymphatics.
+2011	W04-AN-0845	flagged	Medullary carcinoma arises from C cells, but the key explanation asserts the outdated neural crest lineage; modern evidence favors pharyngeal endoderm.
+2017	W04-AN-0303	flagged	Ultimobranchial body is best, but modern mammalian lineage evidence supports pharyngeal endoderm rather than neural crest for C cells.
+2018	W04-AN-0304	flagged	The cricoid arch is superior, not inferior, to the thyroid isthmus.
+2031	W04-AN-0909	flagged	Adult bronchial lengths/angles should not be presented as measurements in a 2-year-old; soften the stated right-sided predominance.
+2032	W04-AN-0910	flagged	The carina varies with breathing and position; ask for the classical landmark. The xiphisternal/T8 distractor explanation also confuses levels.
+2034	W04-AN-0912	flagged	Supine aspiration can involve posterior upper or superior lower segments; no universal most-common segment. Option 2's explanation discusses a different basal segment.
+2037	W04-AN-0115	flagged	In an antenatal question, a distal fistula can permit fluid, not air, to reach the fetal stomach; the stomach bubble is not a definitive subtype test.
+2041	W04-AN-0213	flagged	Umbrella cells add apical membrane by vesicle fusion during stretch; the fusiform vesicles do not themselves unfold.
+2042	W04-AN-0214	flagged	Distal prostatic is the best option; the key rationale instead names membranous/spongy urethra and treats a variable transition too sharply.
+2043	W04-AN-0215	flagged	Umbrella cells normally flatten and remain intact, but apical uroplakin plaques do not themselves unfold.
+2063	W04-AN-0217	flagged	An oculomotor palsy can be partial or pupil-sparing; severe ptosis and mydriasis are not obligatory.
+2064	W04-AN-0218	flagged	Contralateral applies relative to the trochlear nucleus. The emerged nerve supplies the superior oblique on its own side; specify the reference.
+2065	W04-AN-0219	flagged	Adduction makes the superior oblique the primary depressor; it is not a pure depressor at all degrees of adduction.
+2066	W04-AN-0220	flagged	V2 exits via foramen rotundum; the infraorbital and zygomatic branches pass through the inferior orbital fissure.
+2091	W04-AN-0562	flagged	Dorsoulnar numbness excludes an isolated Guyon canal lesion, but localizes only proximal to the dorsal cutaneous takeoff, not specifically to the elbow.
+2128	W04-AN-0464	flagged	Genitofemoral is the best anatomic relation; classic colic referral is from shared spinal afferent levels, not direct mediation by that nerve.
+2160	W04-AN-0797	flagged	Clarify that labioscrotal swellings fuse in typical male development but remain unfused as the labia majora.
+2161	W04-AN-0798	flagged	Labia minora correspond to urethral folds, not the entire ventral shaft or spongy urethral lining. Ask for homologs of the two embryonic folds.
+2164	W04-AN-0857	flagged	The transformation zone is the region between the original and new squamocolumnar junctions, not the junction itself.
+2165	W04-AN-0858	flagged	Spiral arteries are correct. Avoid asserting that ischemic necrosis alone drives menstruation; progesterone withdrawal also initiates inflammatory tissue breakdown.
+2166	W04-AN-0859	flagged	Subnuclear glycogen vacuoles indicate early secretory differentiation under progesterone exposure; they do not independently confirm ovulation.
+2174	W04-AN-0135	flagged	The crow’s foot is a terminal fan of Latarjet branches. The celiac vagal branch travels via the plexus, rather than targeting the sympathetic celiac ganglion.
+2175	W04-AN-0136	flagged	Classical vagal supply reaches roughly the proximal two-thirds of transverse colon; 'proximal transverse colon' is not the actual transition landmark.
+2186	W04-AN-0763	flagged	The usual permitted flow is superficial to deep, but contraction can close perforator valves; transient outward flow is not necessarily pathological reflux.
+2190	W04-AN-0107	flagged	The persistent left umbilical vein forms ligamentum teres; ductus venosus is a separate fetal shunt, not a remnant of the paired veins.
+2191	W04-AN-0108	flagged	Common cardinal veins drain initially into the sinus venosus. The left brachiocephalic vein forms from the anterior cardinal anastomosis.
+2197	W04-AN-0630	flagged	The point is the junction of the lateral one-third and medial two-thirds of the right ASIS–umbilicus line, not the outer third generally.
+2200	W04-AN-0593	flagged	Cortical blindness alone is not Anton syndrome; denial is required. Isolated cerebral crus infarction need not produce Weber syndrome.
+2201	W04-AN-0594	flagged	The artery usually traverses C6–C1, but common segment conventions put the C2-to-C1 course in V3. Drop 'second segment' or define the convention.
+2202	W04-AN-0595	flagged	Only nasal retinal fibers cross at the chiasm; macular input includes crossed and uncrossed fibers.
+2227	W04-AN-0601	flagged	Calcified internal carotids are one uncommon cause of binasal field loss, not a requirement; bilateral ocular disease can also cause it.
+2228	W04-AN-0602	flagged	Optic tract lesions typically cause contralateral homonymous loss, often incongruous when incomplete; they are not always complete.
+2235	W04-AN-0657	key_wrong	The only plausible option omits the ejaculatory ducts, so it is not the requested complete SEED set.
+2238	W04-AN-0660	flagged	The prostatic utricle’s origin should not be presented as definitively Müllerian; urogenital sinus contributions have been described.

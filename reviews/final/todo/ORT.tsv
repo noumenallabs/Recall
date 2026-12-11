@@ -1,0 +1,327 @@
+line	id	why	r1_note
+9	W03-OR-0809	flagged	The Arc sign supports intratendinous pathology; it does not confirm it alone.
+10	W03-OR-0810	flagged	Alfredson is one effective loading protocol, not the sole first-line standard or a prerequisite to surgery.
+11	W03-OR-0811	flagged	A negative calf squeeze does not invariably exclude rupture when other findings are concerning.
+12	W03-OR-0812	flagged	The adverse effect is established, but the proposed cellular mechanism is stated too definitively.
+15	W03-OR-0155	flagged	The drug class is correct; avoid presenting a proposed cellular mechanism as conclusively established.
+20	W03-OR-0502	skipped	High-risk infant emergency framing.
+21	W03-OR-0503	flagged	Bamboo spine is characteristic of advanced ankylosing spondylitis but not independently pathognomonic.
+26	W03-OR-0150	flagged	Segond fractures are strongly associated with ACL injury, not pathognomonic.
+28	W03-OR-0152	flagged	The MCL attaches to the medial tibia deep to the pes; it does not insert into the pes anserinus.
+32	W03-OR-0114	flagged	Rockwood IV is the correct classification; treatment should not be stated as uniformly mandatory.
+37	W03-OR-0177	skipped	High-risk emergency bedside assessment.
+38	W03-OR-0178	skipped	High-risk emergency threshold and treatment.
+39	W03-OR-0179	skipped	High-risk emergency treatment.
+44	SS10-Q3	flagged	Replace uniquely associated with classically associated.
+48	W03-OR-0689	flagged	The histology supports adamantinoma; frequency estimates for all tibial involvement should not be applied to one precise subsite.
+52	W03-OR-0201	key_wrong	The explanation correctly diagnoses adhesive capsulitis; primary is imprecise if diabetes-associated disease is classified as secondary.
+54	W03-OR-0203	key_wrong	Diabetes is linked to adhesive capsulitis, but primary and uniquely most severe are misleading descriptions.
+58	W03-OR-0206	flagged	TLSO bracing reduces the risk of progression; it does not invariably prevent progression to surgery.
+64	W03-OR-0439	key_wrong	Rigid arthritic deformity often needs fusion; neither the option nor rationale should require triple fusion in every such case.
+69	W03-OR-0287	flagged	Urine HGA by GC-MS is valid; an obligatory 24-hour collection is overstated.
+72	W03-OR-0210	flagged	The class is correct, but syndesmotic disruption and automatic surgery are overgeneralized.
+73	W03-OR-0211	skipped	Variable exact stress threshold; surgery is not established by this measurement alone.
+74	W03-OR-0212	skipped	High-risk emergency treatment.
+93	W03-OR-0506	flagged	Stopping the implicated drug and contralateral imaging are appropriate; severe delay in healing from continued therapy is too categorical.
+95	W03-OR-0508	flagged	Suppressed remodeling is a leading proposed contributor, not a proven uniform mechanism.
+97	W03-OR-0145	flagged	The double-line sign is characteristic, not independently pathognomonic.
+98	W03-OR-0146	flagged	The distractor treats arthroplasty after any collapse and steroid-related progression as universal.
+112	W03-OR-0651	flagged	A bone-block procedure is appropriate here; continued dislocation with nonoperative care is not inevitable.
+116	W03-OR-0267	skipped	Exact operative cutoff and mandatory wording are not reliable without context.
+117	W03-OR-0268	flagged	Key feature is carpus following the rim fragment; the intended option describes ligament integrity instead.
+120	W03-OR-0219	flagged	Fixation addresses instability; precise reduction lowers but does not eliminate arthritis risk.
+123	W03-OR-0221	flagged	Correct test, but near-perfect diagnostic accuracy is not generalizable.
+129	W03-OR-0957	flagged	Type III is correct, but the reported bilaterality rate varies and one-half is not a stable estimate.
+134	W03-OR-0226	flagged	A high Drennan angle predicts progression risk, but untreated progression and response to bracing are not certain.
+136	W03-OR-0228	flagged	Valgus osteotomy is reasonable; the precise recovery proportion is not a universal result.
+138	W03-OR-0229	flagged	Use fallen fragment sign and avoid absolute specificity.
+139	W03-OR-0230	flagged	Simple bone cysts can also be mildly expansile and can show fluid levels after hemorrhage.
+140	W03-OR-0231	flagged	Biopsy excludes a close mimic; the imaging is not necessarily identical, and fluid levels alone do not distinguish cyst types.
+152	W03-OR-0395	flagged	Flexion separation increases deformity risk; a fixed contracture is not guaranteed.
+155	W03-OR-0274	key_wrong	Malrotation warrants correction, not necessarily surgery when stable closed reduction is possible.
+156	W03-OR-0275	skipped	New high-risk wound treatment guidance in explanation.
+157	W03-OR-0276	flagged	The safe position helps limit stiffness; extending the MCP does not invariably cause irreversible contracture.
+159	W03-OR-0234	flagged	Biceps recovery is prognostic; absent recovery in a single interval does not automatically dictate exploration.
+164	W03-OR-0377	flagged	A Segond fracture is not pathognomonic for ACL rupture.
+166	W03-OR-0379	key_wrong	Repair preserves hoop stress and can reduce osteoarthritis risk; neither option nor rationale should promise prevention.
+170	W03-OR-0238	skipped	High-risk spinal trauma; the exact radiographic threshold is not definitive.
+172	W03-OR-0240	flagged	Space around the cord is protective; the rule of thirds describes the atlas and fracture displacement differs by pattern.
+177	W03-OR-0242	flagged	The normal reference range is right; a low angle supports but does not by itself establish posterior facet collapse.
+178	W03-OR-0243	skipped	High-risk emergency treatment.
+183	W03-OR-0903	flagged	Barbotage removes calcific material; the explanation overstates certainty of improvement.
+187	W03-OR-0711	flagged	Untreated displacement raises stiffness and arthritis risk, but permanent block and rapid arthritis are not inevitable.
+190	W03-OR-0054	flagged	The described maneuver is Durkan; superiority in both sensitivity and specificity is not established across studies.
+194	W03-OR-0081	skipped	High-risk neurological emergency diagnostic action.
+195	W03-OR-0082	flagged	Cauda equina has lower motor neuron findings, but conus findings may be mixed rather than purely hyperreflexic.
+196	W03-OR-0083	skipped	High-risk emergency decompression timing.
+202	W03-OR-0983	flagged	A persistent varus shows a hindfoot contribution; it does not mandate arthrodesis or necessarily prove complete rigidity.
+203	W03-OR-0984	flagged	Dwyer is a lateral closing-wedge osteotomy, not synonymous with a lateralizing slide.
+207	W03-OR-0756	skipped	High-risk spinal injury management depends on stability and specialist assessment.
+208	W03-OR-0249	flagged	The midfoot answer is correct, but the rationale groups transverse tarsal involvement into the wrong Brodsky category.
+209	W03-OR-0250	flagged	Elevation may reduce Charcot erythema but cannot reliably distinguish or exclude infection.
+210	W03-OR-0251	flagged	Non-removable offloading is appropriate; exact weight-bearing limits and endpoint depend on the case.
+211	W03-OR-0252	key_wrong	The rationale gives the six Ds; the option substitutes an incomplete and imprecise list.
+217	W03-OR-0720	flagged	Fixation is reasonable in the given case; a universal 2 mm rule and guaranteed arthritis prevention are too strong.
+219	W03-OR-0254	flagged	The proximal humerus is a classic common site, but rankings vary; ask which site is typical.
+225	W03-OR-0263	flagged	Means vary with technique and population; pelvic width alone is not an established explanation.
+226	W03-OR-0264	key_wrong	Isolated VMO work is not the cornerstone; use individualized hip and knee strengthening without claiming selective tracking correction.
+228	W03-OR-0258	flagged	Relative treatment resistance is correct; incomplete resection raises but does not guarantee metastatic progression.
+230	W03-OR-0260	flagged	The dedifferentiated diagnosis and biphasic pattern are correct, but the unexplained grade IV label is nonstandard.
+238	W03-OR-0966	skipped	New safety-critical acute compartment pressure threshold in explanation.
+239	W03-OR-0967	flagged	Fasciotomy is a valid option, but durable resolution is not guaranteed and normal resting pulses do not exclude entrapment.
+240	W03-OR-0968	skipped	Specific injury-targeting detail omitted.
+244	W03-OR-0520	flagged	Avascular necrotic bone and biofilm hinder eradication; absolute drug impermeability and uniformly mandatory excision are too strong.
+249	W03-OR-0303	skipped	High-risk emergency treatment.
+253	W03-OR-0749	flagged	Flexion teardrop injury is a compression/shear injury; pure avulsion describes the extension variant.
+264	W03-OR-0079	flagged	Poor brace adherence is a strong risk factor; the stated relapse proportion and implied certainty need support.
+269	W03-OR-0043	flagged	Shortening is one risk marker; the stated ranking and exact comminution threshold are not universal.
+270	W03-OR-0044	flagged	Neutral positioning with molding is not offered; mild flexion does not itself guarantee avoidance of median nerve compression.
+275	W03-OR-0475	flagged	Plantarflexed immobilization increases contracture risk but does not invariably make it irreversible.
+280	W03-OR-0862	flagged	Anterolateral bowing predicts pseudarthrosis; posteromedial bowing often remodels but can leave important limb-length discrepancy.
+281	W03-OR-0863	flagged	The surgical principles are plausible but not proven to maximize union over contemporary alternatives.
+284	W03-OR-0522	flagged	Early supervised therapy is appropriate; success and timing vary by age and severity.
+292	W03-OR-0477	flagged	Septic arthritis can lack fever or systemic toxicity.
+293	W03-OR-0478	key_wrong	Type II requires an identifiable nerve injury, not necessarily a major one; vitamin C benefit is also stated too definitively.
+295	W03-OR-0480	flagged	Amputation is not routine but cannot be described as categorically contraindicated in all circumstances.
+298	W03-OR-0246	key_wrong	The keyed option is incomplete and does not name which columns; the rationale describes relevant long tracts.
+303	W03-OR-0390	flagged	Dorsal sensory loss favors a lesion proximal to Guyon canal; it does not uniquely localize to the elbow.
+312	W03-OR-0142	flagged	Abandoning unsuccessful harness treatment is reasonable; injury is a risk, and the next reduction pathway is individualized.
+318	W03-OR-0334	key_wrong	The stem describes Eichhoff and the answer names Finkelstein; the rationale conflates distinct maneuvers.
+324	W03-OR-0962	flagged	Three slices is a classic sign, not independent confirmation when age and imaging technique vary.
+325	W03-OR-0963	flagged	Total meniscectomy increases future osteoarthritis risk, but rapid osteoarthritis is not inevitable.
+328	W03-OR-0134	flagged	Classic criteria distinguish the disorders, but joint changes can overlap; the distractor overstates HLA associations.
+329	W03-OR-0135	flagged	Right-sided predominance is correct; the effect of aortic pulsations is a proposed explanation, not a proven absolute.
+333	W03-OR-0847	flagged	The vessel is correct; the soleal arch is distal to the knee, and the assessment protocol is context-dependent.
+334	W03-OR-0848	key_wrong	Fixation facilitates alignment and early mobilization; it does not invariably prevent complications or establish a causal mortality reduction.
+351	W03-OR-0707	flagged	The traditional threshold suggests interosseous membrane injury under the test protocol; it is not universally confirmatory.
+357	W03-OR-0172	flagged	Osteomyelitis is the key mimic, but always biopsying and culturing both is unclear and categorical.
+361	W03-OR-0929	flagged	Zone VIII covers dorsal distal forearm musculotendinous structures rather than phalangeal or metacarpal shaft.
+362	W03-OR-0930	skipped	New safety-critical antimicrobial and procedural guidance in explanation.
+364	W03-OR-0932	flagged	Continuous splinting is correct; a brief incidental flexion does not guarantee persistent extensor lag.
+366	W03-OR-0086	skipped	High-risk respiratory emergency treatment.
+367	W03-OR-0087	skipped	New exact timing claim for trauma fixation requires clinical verification.
+373	W03-OR-0743	skipped	Specific injury-targeting detail omitted.
+377	W03-OR-0955	skipped	High-risk emergency treatment and exact timing.
+382	W03-OR-0194	flagged	Head-preserving reduction and fixation is appropriate; vascular recovery and inevitable necrosis are overstated in distractors.
+388	W03-OR-0158	skipped	High-risk polytrauma stabilization decision.
+398	W03-OR-0990	flagged	Tissue trauma can trigger flares and should be avoided when possible; it does not invariably provoke severe progression.
+400	W03-OR-0992	skipped	Acute pediatric drug regimen and timing require specialist verification.
+406	W03-OR-0414	flagged	Zone 1 usually heals with supportive treatment; Zone 2/3 do not automatically require fixation.
+407	W03-OR-0415	flagged	Fixation is reasonable for an elite athlete; unrestricted activity does not invariably lead to displacement and nonunion.
+413	W03-OR-0739	skipped	High-risk possible joint inoculation requiring urgent procedure and antibiotic selection.
+414	W03-OR-0740	skipped	New high-risk acute wound antimicrobial selection in explanation.
+418	W03-OR-0352	flagged	Volar subluxation supports fixation consideration, but size thresholds and need for pinning are not universal.
+424	W03-OR-0736	flagged	The term is lumbrical plus, but FDP over-shortening is classically associated with quadriga, not a sufficient explanation of this finding.
+428	W03-OR-0844	flagged	The ligament assessment is correct; the final distractor rationale repeats the key rather than explaining why hip arthrography is irrelevant.
+429	W03-OR-0525	flagged	Primary healing is correct; excessive strain raises nonunion risk without guaranteeing the outcome.
+430	W03-OR-0526	flagged	The expected historical range is correct; the distractor presents the upper heuristic as an absolute healing limit.
+431	W03-OR-0527	flagged	Bridging callus is expected; absent callus is not exclusive to compression plating, and callus does not independently rule out infection.
+435	W03-OR-0626	flagged	The second head is the commonest site; the proposed anatomical explanation is not universal.
+439	W03-OR-0002	flagged	Adult displaced shaft fixation is right; the case does not demonstrate the DRUJ disruption needed to call it a Galeazzi injury.
+451	W03-OR-0066	key_wrong	The thermal effect on residual cells is proposed, not guaranteed or the sole reason to choose cement.
+460	W03-OR-0885	flagged	Gram stain cannot identify S. aureus by species or exclude coexisting crystal disease.
+465	W03-OR-0762	flagged	Septic bursitis may lack overt fever or systemic illness.
+466	W03-OR-0763	flagged	Progressive loading and education are reasonable, but the resolution rate and stretching claim overreach.
+467	W03-OR-0764	flagged	The maneuver is correct; its sensitivity and specificity are not uniformly high across settings.
+475	W03-OR-0820	flagged	Avulsion and fracture are plausible complications; the need for repair is not determined by a universally fixed cutoff.
+478	W03-OR-0807	flagged	Arthrodesis is correct; positioning angles need a reference plane and must be individualized.
+486	W03-OR-0894	skipped	High-risk acute pediatric bleeding treatment.
+488	W03-OR-0896	skipped	New safety-critical acute bleeding treatment guidance in explanation.
+490	W03-OR-0994	flagged	Concerning findings warrant specialist evaluation; a thick cap does not establish malignancy or automatically determine resection.
+491	W03-OR-0995	flagged	Corticomedullary continuity is classic; parosteal osteosarcoma may have medullary involvement.
+493	W03-OR-0857	flagged	Bone scan can detect early activity; venous ultrasonography does not invariably exclude thrombosis.
+494	W03-OR-0858	skipped	New exact drug and radiation regimen requires specialist verification.
+495	W03-OR-0859	skipped	New precise neurogenic surgical timing claims cannot be verified from this packet.
+496	W03-OR-0860	flagged	Class IV is correct; the class II and III comparison mishandles exactly one centimeter.
+500	W03-OR-0656	flagged	Off-track is the imaging classification; actual dynamic engagement is not directly demonstrated.
+503	W03-OR-0715	flagged	Spontaneous recovery is not proof of neuropraxia in that proportion; exploration timing is overstated.
+504	W03-OR-0716	skipped	Urgent management item held for qualified review.
+507	W03-OR-0331	flagged	Excision is common, but gold-standard wording ignores selected fixation cases. Both the key rationale and distractor explanations overstate treatment absolutes.
+510	W03-OR-0117	key_wrong	The nerve identification is clear, but the distal fracture localizes closer to the lateral intermuscular septum. Key misplaces the lesion despite identifying the nerve.
+511	W03-OR-0118	flagged	Electrodiagnostic timing is not universal, and recovery is conflated with neuropraxia.
+512	W03-OR-0119	flagged	The claim of more than 90% union is too broad for contemporary bracing cohorts.
+513	W03-OR-0120	skipped	Contested urgent surgical indication requires qualified review.
+515	W03-OR-0782	flagged	The fixed friction and translation model should not be presented as established.
+518	W03-OR-0173	flagged	Score 12 is correct, but the rationale makes fixation mandatory and overstates risk certainty.
+521	W03-OR-0176	flagged	Embolization can be considered, but massive bleeding without it is not inevitable.
+532	W03-OR-0121	flagged	The claimed strength of this risk factor is not established consistently.
+535	W03-OR-0124	flagged	Proximal row carpectomy and total wrist fusion are not limited to the stages named.
+537	W03-OR-0534	skipped	Categorical screening guidance requires qualified verification.
+541	W03-OR-0493	flagged	The phrenic nerve also includes C5, and the relevant finding is chiefly C4.
+545	W03-OR-0373	skipped	Urgent management item held for qualified review.
+548	W03-OR-0376	skipped	Urgent management item held for qualified review.
+550	W03-OR-0629	flagged	Müller-Weiss disease is not reliably characterized as simply adult-onset navicular osteonecrosis.
+561	W03-OR-0538	flagged	The test name is correct, but the explanation overstates specificity for ECRB rather than the middle-finger extensor apparatus.
+563	W03-OR-0540	flagged	The clinical distinction is correct, but the cited prevalence claim is unqualified.
+571	W03-OR-0070	flagged	The Gage sign specifically denotes lateral epiphyseal lucency, not simply lateral extrusion.
+582	W03-OR-0643	skipped	Urgent pediatric operative directive held for qualified review.
+590	W03-OR-0445	flagged	Cycling symptoms in peripheral arterial disease are not invariant.
+597	W03-OR-0327	skipped	Urgent management item held for qualified review.
+601	W03-OR-0541	flagged	Vickers is an anomalous radiolunate ligament; the added radiotriquetral equivalence is imprecise.
+602	W03-OR-0542	flagged	Turner syndrome causes SHOX haploinsufficiency through chromosomal loss, not typically the same point mutation.
+612	W03-OR-0879	flagged	Mitral valve prolapse is not equivalent to aortic disease as a mortality driver; the medication direction is overbroad.
+613	W03-OR-0880	skipped	Age-dependent scoring details require qualified verification.
+615	W03-OR-0790	key_wrong	Full-extension laxity suggests additional stabilizer injury but does not establish this exact combination of tears.
+617	W03-OR-0792	flagged	There is no basis for the superlative healing-rate claim for the distractor.
+625	W03-OR-0824	skipped	Specific return-to-running threshold requires evidence verification.
+632	W03-OR-0298	key_wrong	Normal strength and reflexes support the intended diagnosis but do not exclude a sensory radiculopathy. The keyed rationale repeats this invalid exclusion.
+633	W03-OR-0299	key_wrong	The selected option gives management but omits the requested prognosis.
+638	W03-OR-0047	flagged	Radiocapitellar alignment is assessed in each view, but exact central-third bisection is not obligatory in a normal pediatric elbow.
+649	W03-OR-0687	flagged	Prophylactic fixation is the relevant orthopedic intervention; adjunct radiotherapy is individualized. The rationale repeats a universal recommendation for adjuvant radiotherapy.
+652	W03-OR-0550	flagged	Premature excision raises recurrence risk but does not inevitably cause aggressive recurrence.
+654	W03-OR-0552	skipped	New precise prophylaxis regimens require qualified verification.
+661	W03-OR-0557	flagged	Callus suggests retained biological activity; it does not prove adequate perfusion or guarantee that fixation alone will heal.
+662	W03-OR-0558	flagged	Radiographic atrophy does not establish avascularity, and graft choice depends on the specific defect.
+664	W03-OR-0560	flagged	Failure is not guaranteed, and treatment need not always be staged.
+670	W03-OR-0320	flagged	The timing phrase about completion of ulnar shaft ossification is imprecise.
+675	W03-OR-0563	flagged	Urate crystals and negative initial microbiology cannot categorically exclude concomitant bacterial infection.
+676	W03-OR-0564	skipped	Diagnostic threshold for suspected infection requires qualified verification.
+680	W03-OR-0383	skipped	Ambiguous surgical anatomy requires qualified review.
+683	W03-OR-0566	flagged	Specific comparative malignancy risk percentages are unqualified and vary by series.
+687	W03-OR-0097	flagged	Type IIIA is not defined by wound length alone; IIIB does not require absence of every arterial injury.
+688	W03-OR-0098	skipped	Urgent management item held for qualified review.
+689	W03-OR-0099	skipped	Urgent medication regimen requires qualified verification.
+698	W03-OR-0570	flagged	The distractor conflates the percentage with persistent symptoms and the subset that needs surgery.
+710	W03-OR-0037	flagged	These are classic radiographic features, but all four are not required to confirm osteoarthritis.
+713	W03-OR-0040	flagged	Active local infection is a reason to defer, but latent or resolved infection is not automatically an absolute contraindication.
+714	W03-OR-0693	flagged	Tumor size is a useful discriminator, not a strict boundary.
+715	W03-OR-0694	flagged	Metastases are not required to diagnose osteosarcoma.
+716	W03-OR-0695	flagged	Concave-side localization is classic, not consistent in every case.
+717	W03-OR-0696	skipped	Management with neurologic involvement requires qualified review.
+720	W03-OR-0575	flagged	Edema without a fluid cleft is nonspecific and does not itself establish an exact disease stage.
+733	W03-OR-0058	flagged	The tumor size rule is typical rather than an absolute classification criterion.
+737	W03-OR-0577	flagged	Osteoclast dysfunction is correct, but not all osteopetrosis mechanisms are failures of acid secretion.
+738	W03-OR-0578	flagged	Transplant can be curative for suitable genotypes, not all forms of infantile osteopetrosis.
+739	W03-OR-0579	flagged	The intended option is unusually terse and does not clearly distinguish bone brittleness from breakage of drilling instruments.
+742	W03-OR-0109	flagged	A Z-score at or below -2.0 denotes low density for age; it is not a standalone osteoporosis diagnosis criterion.
+745	W03-OR-0112	flagged	The distractor explanation assumes normal mineral labs, which are not given.
+748	W03-OR-0166	key_wrong	The best option omits postoperative adjuvant chemotherapy, so it is not the complete treatment sequence requested.
+758	W03-OR-0637	flagged	The lateral condyle distractor misuses the Thurston-Holland eponym.
+761	W03-OR-0640	flagged	The proposed ischemic mechanism is plausible but should not be stated as established. The rationale treats a proposed vascular mechanism as settled.
+765	W03-OR-0368	flagged	An absent straight-leg raise can reflect pain inhibition as well as disruption.
+773	W03-OR-0774	flagged	The asserted numerical strain ratio is not substantiated and is unnecessary for the clinical answer.
+775	W03-OR-0776	skipped	Precise operative timing requires qualified verification.
+779	W03-OR-0404	flagged	The dial-test pattern supports combined injury but does not independently confirm it.
+785	W03-OR-0908	flagged	The stem effectively supplies the correct anatomical relationship.
+790	W03-OR-0949	flagged	The ischial site is not consistently the commonest across series.
+793	W03-OR-0952	skipped	Specific operative displacement threshold varies and requires qualified verification.
+794	W03-OR-0357	skipped	High-risk emergency management item held for qualified review.
+796	W03-OR-0359	skipped	High-risk emergency evaluation item held for qualified review.
+800	W03-OR-0726	key_wrong	The final stage describes lunate dislocation rather than a parallel named ligament failure. A distractor also misidentifies the final ligamentous failure.
+801	W03-OR-0727	skipped	Time-critical complication recognition item held for qualified review.
+802	W03-OR-0728	flagged	Definitive stabilization is usually needed, but the open approach is not mandatory in every case. The keyed rationale repeats the overbroad requirement for an open approach.
+804	W03-OR-0461	flagged	Complete recovery is expected, but not every neurapraxia resolves within weeks.
+805	W03-OR-0462	flagged	The structural description is correct; the uniform operative claim is not.
+809	W03-OR-0853	flagged	Revision is conventional, but selected loose-stem fracture patterns can be managed with fixation alone.
+810	W03-OR-0854	flagged	The B3 description should specify a loose stem as well as poor bone stock.
+815	W03-OR-0815	flagged	The prevalence estimate varies across series and is unnecessary for identifying the variant.
+824	W03-OR-0588	flagged	The anatomical variant is plausible, but a strong predictive association is overstated. The keyed rationale treats the association as established.
+827	W03-OR-0422	flagged	The usual incidental finding was incorrectly equated with never contributing to symptoms.
+834	W03-OR-0872	key_wrong	Poland syndrome usually features symbrachydactyly and does not consistently share the complex bony syndactyly typical of Apert syndrome.
+838	W03-OR-0191	skipped	Time-critical reduction guidance requires qualified review.
+839	W03-OR-0192	skipped	High-risk post-reduction management requires qualified review.
+841	W5H361	skipped	Time-critical reduction guidance requires qualified review.
+851	W03-OR-0793	flagged	Dial-test patterns support these injury combinations but are not independently diagnostic.
+856	W03-OR-0530	flagged	Aspiration can help confirm infection but is not mandatory in every clinically suspected case.
+857	W03-OR-0531	flagged	The risk is real; the rationale overstates the frequency of iatrogenic infection.
+866	W03-OR-0591	skipped	High-risk acute prosthetic infection management requires qualified review.
+867	W03-OR-0592	flagged	The spacer is correct; duration and route of antibiotics are not universal. The distractor makes an unsupported universal claim against selected local antibiotic carriers.
+876	W03-OR-0891	flagged	The listed secondary causes are relevant, but the age cutoff and four-item workup should not be treated as universal.
+878	W03-OR-0581	flagged	The imaging features are classic but not pathognomonic in isolation.
+881	W03-OR-0584	flagged	A target sign has central low and peripheral high signal; the description of a central rim is imprecise.
+884	W03-OR-0354	flagged	Passive-extension pain is a classic early sign, but the claim of uniquely highest sensitivity is overstated. The rationale repeats the unsupported sensitivity superlative.
+886	W03-OR-0356	skipped	Urgent infection management item held for qualified review.
+889	W03-OR-0770	flagged	A straight-leg raise can occasionally persist via intact retinacula despite a tendon rupture.
+891	W03-OR-0772	skipped	New precise surgical timing requires qualified verification.
+892	W03-OR-0865	skipped	Categorical infant screening guidance requires qualified verification.
+899	W03-OR-0316	flagged	A positive fat pad shows effusion; occult fracture is a common traumatic cause, not the sole possibility.
+903	W03-OR-0467	flagged	Observation is appropriate, but fixed timelines and exclusive exploration indications are not universal.
+909	W03-OR-0923	flagged	The maneuver can also elicit lateral epicondylitis pain and is not a specific discriminator by itself.
+910	W03-OR-0924	flagged	No evidence is offered that a local block is far more informative in every suspected case.
+912	W03-OR-0290	flagged	Specify subperiosteal resorption along the radial surface of the middle phalanges for anatomical precision.
+918	W03-OR-0940	skipped	High-risk management with neurologic involvement requires qualified review.
+923	W03-OR-0017	flagged	Nutritional rickets caused by low calcium intake does not require low 25-hydroxyvitamin D.
+926	W03-OR-0020	flagged	Phosphate monotherapy is not the general treatment for hypophosphatemic rickets.
+931	W03-OR-0309	key_wrong	Weakness on this maneuver suggests supraspinatus dysfunction but does not establish a full-thickness tear. The rationale also says the test isolates a single tendon.
+941	W03-OR-0947	flagged	The numerical neurologic-risk estimates are cohort dependent and should not be universalized.
+944	W03-OR-0050	flagged	Precise articular alignment is important, but neither displacement nor the need for an open approach is established.
+950	W03-OR-0182	flagged	The mechanism is correct; the numerical risk depends on fracture and population characteristics.
+958	W03-OR-0724	flagged	The standard staged SLAC distinction is capitolunate later degeneration rather than scaphocapitate as a defined stage.
+959	W03-OR-0909	skipped	High-risk trauma evaluation item held for qualified review.
+961	W03-OR-0911	skipped	Operative imaging threshold requires qualified verification.
+965	W03-OR-0663	flagged	Recovery time and completeness vary; the stated timeline is too broad for case-level prognosis.
+968	W03-OR-0073	flagged	The sign is classic for SCFE but is not exclusive to it.
+970	W03-OR-0075	flagged	The defining criterion is inability to bear weight even with crutches; the wording may imply that bearing weight on the crutches themselves is the test.
+978	W03-OR-0130	key_wrong	Statement 3 should place the lucency on the metaphyseal side of the line; proximal is incorrect at the proximal tibia. A distractor repeats the problematic direction.
+981	W03-OR-0833	flagged	The ACL association is classic but the percentage varies by population and should not be presented as universal. The rationale overstates specificity for an ACL tear.
+986	W03-OR-0161	skipped	Published prediction probabilities vary and require qualified verification.
+987	W03-OR-0162	skipped	High-risk emergency infection management held for qualified review.
+993	W03-OR-0497	flagged	Osteomyelitis need not produce overt systemic symptoms or fever.
+997	W03-OR-0777	flagged	Patellar sleeve fracture can also occur after lower-energy forceful contraction.
+999	W03-OR-0779	skipped	New urgent pediatric operative directive requires qualified review.
+1001	W03-OR-0985	key_wrong	Specify functional pain and the standard lesion-size/location definitions; cortical involvement alone may not yield an exact score. The stem does not unambiguously supply the required site, size and 
+1002	W03-OR-0986	flagged	These are characteristic patterns, not purely invariant lesions; embolization is selective.
+1004	W03-OR-0988	flagged	Benefits and indications depend on cancer type/state, prior therapy and clinical risks.
+1006	W03-OR-0197	flagged	Regional distribution and the quoted percentages vary across cohorts.
+1007	W03-OR-0198	flagged	MRI findings favor the diagnosis but are not definitive independently of microbiology and clinical context.
+1008	W03-OR-0199	flagged	Conservative-first management applies to selected stable patients; deterioration can warrant earlier surgery.
+1009	W03-OR-0200	flagged	Decompression is the key concept; approach and stabilization are individualized. The need is to address mechanical compression; the surgical route and stabilization are individualized.
+1018	W03-OR-0645	flagged	The maneuver is correct; reproduction of pain is not definitive evidence of a SLAP tear.
+1020	W03-OR-0647	flagged	Imaging performance depends on technique and population; no modality guarantees preoperative confirmation. MR arthrography is a useful comparator, not an absolute gold standard for confirming all cas
+1025	W03-OR-0008	flagged	Fixation may restore congruity but does not guarantee prevention of post-traumatic arthritis.
+1028	W03-OR-0767	flagged	MRI assesses associated lesions; dynamic ultrasound can better demonstrate the snapping itself. The quoted prevalence is not universal. MR arthrography assesses intra-articular lesions; dynamic snapp
+1033	W03-OR-0596	flagged	Resection and radiotherapy are typical for high-risk disease, but radiation is individualized. Radiotherapy is a common individualized adjunct, not automatically indicated for all resectable disease.
+1036	W03-OR-0457	flagged	The syndrome has a favorable prognosis among incomplete injuries, but a universal 'best' ranking is unwarranted. The injury pattern is right, but prognosis depends on baseline severity and setting ra
+1038	W03-OR-0459	key_wrong	Return of BCR does not reliably define the end of all shock phases or independently establish the complete injury classification. The reflex is one recovery sign; complete classification requires a s
+1043	W03-OR-0758	flagged	The leading organism is correct, but percentages vary by population and case definition. Empiric regimen and coverage depend on setting and pathogen risks, not a uniform combination.
+1045	W03-OR-0760	flagged	The urgent principles fit; decompression approach and antibiotics depend on anatomy and cultures. Urgent surgical management is correct; approach and antimicrobial selection depend on anatomy, risk a
+1046	W03-OR-0293	flagged	S. aureus predominates, but its proportion varies across populations.
+1047	W03-OR-0294	flagged	Obtain microbiologic specimens first when safe; do not require waiting indefinitely for positive cultures.
+1048	W03-OR-0295	flagged	Six weeks is a typical course for uncomplicated infection, not an absolute minimum for every case. Six weeks is a common default rather than a universally established minimum.
+1052	W03-OR-0451	flagged	Give nonoverlapping grade boundaries rather than including each junction in both ranges.
+1058	W03-OR-0616	flagged	Associated anomalies can prompt renal imaging, but the screening requirement and shared embryologic claim need qualification. Renal abnormalities are recognized in associated syndromes; the asserted 
+1063	W03-OR-0825	flagged	Tension-sided lesions usually warrant urgent orthopedic fixation assessment; the exact procedure is individualized. Tension-sided fracture is high risk; inevitable propagation or a single fixation te
+1065	W03-OR-0827	flagged	MRI detects early marrow stress change, but the quoted sensitivity and predictive certainty are not universal.
+1066	W03-OR-0828	flagged	Relative energy deficiency and the female athlete triad overlap but are not identical entities. Relative energy deficiency is a broader framework than the female athlete triad; do not equate them.
+1067	W03-OR-0033	flagged	Classically the painful arc starts around 60 degrees; 70–120 is the nearest offered range.
+1070	W03-OR-0036	flagged	Failure of rehabilitation alone does not automatically make decompression surgery beneficial or indicated.
+1074	W03-OR-0128	flagged	Varus raises the risk of nonunion and implant failure; it does not invariably cause either.
+1082	W03-OR-0730	flagged	Specify the MCP position used to assess intrinsic tightness; Type II restriction is position-dependent.
+1084	W03-OR-0732	flagged	These procedures address different mechanisms; specify which deformity component is being corrected.
+1089	W03-OR-0093	flagged	The artery is important, but a neck fracture does not invariably tear it.
+1090	W03-OR-0094	flagged	A positive sign is reassuring, not definitive proof of preserved perfusion across the entire talus.
+1091	W03-OR-0095	flagged	The classification is correct; the fixed osteonecrosis range varies substantially by cohort. Both joints are involved in Type III; osteonecrosis frequency varies substantially by cohort.
+1095	W03-OR-0622	flagged	A C-sign supports but does not independently confirm this coalition.
+1097	W03-OR-0624	flagged	Extensive coalition does not automatically require triple arthrodesis; anatomy and degeneration guide fusion decisions.
+1103	W03-OR-0701	flagged	Essex–Lopresti also involves distal radioulnar disruption; the distractor explanation is incomplete as a definition.
+1107	W03-OR-0601	flagged	Hip precautions vary and abduction beyond a fixed angle is not universally encouraged.
+1109	W03-OR-0603	flagged	The values define a historical target, not a universally protective dislocation zone.
+1113	W03-OR-0666	flagged	The subclavian vein runs anterior to the anterior scalene, not within the interscalene triangle.
+1116	W03-OR-0453	flagged	A classic bony Chance injury can traverse the vertebral body as well as posterior/middle structures.
+1118	W03-OR-0455	flagged	Specify posterior annulus and acknowledge variations in fractional shorthand for the posterior body.
+1119	W03-OR-0456	flagged	Nonoperative care fits the scenario; bracing is not necessarily required in every stable fracture. Stable compression can be treated without an orthosis in selected cases; surgical thresholds are con
+1121	W03-OR-0933	flagged	The grind test supports diagnosis but does not independently confirm it. Thumb-in-fist ulnar deviation is the Eichhoff variant, not the original Finkelstein maneuver.
+1124	W03-OR-0936	flagged	Trapeziectomy is common, but suspensionplasty is not universally superior to simple trapeziectomy.
+1128	W03-OR-0840	flagged	Nonoperative immobilization fits; position and duration vary by protocol and follow-up.
+1129	W03-OR-0277	flagged	Soft-tissue recovery timing and complication rates vary; do not promise readiness after a fixed interval.
+1131	W03-OR-0279	flagged	Wrinkling is a supportive readiness sign, not a guarantee of safe surgery or sufficient by itself. Wrinkles and healed blisters support readiness; neither guarantees a safe operative envelope.
+1135	W03-OR-0363	flagged	Medial plateau fracture-dislocation warrants concern, but the risk ranking is not universal. The fracture presentation can indicate dislocation-type risk, but not every medial plateau fracture has th
+1144	W03-OR-0971	flagged	The operative threshold usually concerns residual articular displacement after reduction; distinguish reduction from fixation. Residual displacement after reduction and stability guide fixation; redu
+1145	W03-OR-0972	flagged	Little remaining growth reduces risk but does not rule out clinically important disturbance.
+1146	W03-OR-0597	flagged	Septic arthritis can have atypical or afebrile presentation; the explanation should not imply otherwise.
+1147	W03-OR-0598	flagged	The need for repeat imaging depends on clinical recovery and diagnostic uncertainty. Follow-up imaging depends on clinical recovery and local protocol; it is not mandatory for every improving case.
+1148	W03-OR-0599	skipped	Safety scope.
+1152	W03-OR-0610	flagged	Clarify the boundary inequality in the original rule and avoid using it as a definitive diagnostic test. Preserve the exact inequalities from the chosen definition; ESR is often expressed as at least
+1153	W03-OR-0611	flagged	Ultrasound and normal inflammatory markers do not by themselves exclude septic arthritis.
+1158	W03-OR-0608	flagged	Trochanteric position alters abductor length/function; the direction of leverage depends on the geometry.
+1162	W03-OR-0343	flagged	Preserving pulley function is important, but the word 'never' overstates all possible tendon procedures.
+1168	W03-OR-0804	flagged	A drawer tests instability, but clinical findings alone do not always prove a complete tear.
+1170	W03-OR-0918	flagged	The maneuver reproduces characteristic pain; its accuracy is not universally the highest in all settings.
+1171	W03-OR-0919	flagged	The MR sign supports a distal injury, but surgery selection cannot be inferred from the sign alone. The T-sign supports distal injury; treatment selection is individualized and reconstruction is not 
+1176	W03-OR-0680	flagged	Peripheral vascularity supports healing; the exact fraction and outcome vary. Not all peripheral tears destabilize the distal radioulnar joint or heal uniformly after repair.
+1184	W03-OR-0406	flagged	Meniscal prevalence varies with case definition and cohort; specify the contemporary study context. Frequency differs by study and cannot be generalized to every acute combined ligament injury.
+1185	W03-OR-0407	flagged	MCL bracing is common, but whether and when ACL reconstruction is needed depends on the patient. Allowing recovery before ACL surgery can be appropriate, but the need and timing of surgery are indivi
+1188	W5H474	flagged	The PCL is not itself a component of the posterolateral corner.
+1191	W03-OR-0011	flagged	Fasciotomy is urgent; an exact four-hour cutoff should not imply a safe delay or predictable tissue outcome. Immediate decompression is indicated; a fixed four-hour threshold is not a guarantee of ti
+1192	W03-OR-0012	flagged	The transfer is a possible option; the choice depends on remaining motor units, contracture and joint mobility.
+1195	W03-OR-0675	flagged	Sensory symptoms and Tinel support superficial radial neuropathy, but coexisting disorders are possible. PIN palsy typically causes finger drop without complete wrist drop.
