@@ -1,0 +1,261 @@
+line	id	why	r1_note
+12	W04-BI-0003	flagged	Haptoglobin need not be depleted in predominantly extravascular hemolysis; the decrease is most characteristic of intravascular hemolysis.
+29	W04-BI-0434	flagged	The clavicle is a long bone with mixed ossification, not a flat bone.
+37	W01-BI-103	flagged	The glucose and BUN terms contribute to calculated osmolality; they are not part of a denominator.
+47	W04-BI-0862	flagged	Human milk improves zinc bioavailability, but the named ligands and a ZIP4-independent route are not established here.
+56	W04-BI-0016	flagged	Disc calcification alone is not pathognomonic of ochronotic arthropathy.
+61	W04-BI-0010	flagged	Marked urinary PBG supports an acute hepatic porphyria; it is not specific for AIP versus HCP or variegate porphyria.
+62	W04-BI-0011	flagged	Glucose can suppress ALAS1 but is not equivalent to hemin for an attack requiring hospitalization.
+72	W04-BI-0727	flagged	Many primary bile acid synthesis defects have normal or low routine serum bile acid measurements, not the elevated levels typical of PFIC1/2.
+83	W04-BI-0630	flagged	The stem asks to compare A and B, but the best option states only aldolase A's substrate and distribution.
+97	W04-BI-0180	flagged	Transferrin predominates in the beta-1 fraction; LDL commonly migrates in beta-2 rather than dominating beta-1.
+200	W04-BI-0194	flagged	GSD IV polyglucosan is poorly branched with long α-1,4 chains; describe aggregation and poor accessibility to diastase.
+222	W04-BI-0832	flagged	COMT consumes SAM, not folate directly; increased demand for folate-dependent remethylation is the proposed link.
+229	W04-BI-0022	flagged	ATM relays break signals after MRN recognition and regulates multiple repair pathways, not only homologous recombination.
+248	W04-BI-0303	flagged	Separate donor rolling-circle replication from recipient complementary-strand synthesis; the rationale conflates these.
+249	W04-BI-0304	skipped	Potential dual-use experimental detail.
+251	W04-BI-0305	skipped	Potential dual-use experimental or pathogen-engineering detail.
+253	W04-BI-0307	skipped	Potential dual-use experimental or pathogen-engineering detail.
+254	W04-BI-0308	skipped	Potential dual-use experimental or pathogen-engineering detail.
+256	W04-BI-0309	skipped	Potential dual-use experimental or pathogen-engineering detail.
+257	W04-BI-0310	skipped	Potential dual-use experimental or pathogen-engineering detail.
+258	W04-BI-0311	skipped	Potential dual-use experimental or pathogen-engineering detail.
+259	W04-BI-0312	skipped	Potential dual-use experimental or pathogen-engineering detail.
+262	W04-BI-0902	flagged	Tafazzin is a broadly acting phospholipid transacylase, not a linoleate-specific acyltransferase.
+264	W04-BI-0904	flagged	Type II 3-methylglutaconic aciduria is secondary to mitochondrial dysfunction, not a demonstrated primary branched-chain catabolic block.
+277	W04-BI-0410	flagged	Hepatoblastoma surveillance uses abdominal imaging; the described AFP protocol and intervals are not mandatory in every molecular subgroup/guideline.
+279	W04-BI-0412	flagged	Neonatal hypoglycemia in BWS is often transient; persistent hyperinsulinism is a subset, with genotype-dependent mechanisms.
+353	W04-BI-0323	flagged	Presymptomatic biotin is highly effective, but avoid guaranteeing prevention of every sequela in all patients; treatment and dosing require specialist follow-up.
+366	W04-BI-0025	flagged	A Southwestern blot requires restoration of DNA-binding activity after denaturing SDS-PAGE before applying the labeled probe.
+376	W04-BI-0578	flagged	CPT II reconverts matrix-side acylcarnitine to acyl-CoA; it does not itself transport acylcarnitine.
+381	W04-BI-0399	flagged	ASPA releases aspartate and acetate; acetate can contribute to myelin lipid synthesis, but calling this acetate supply essential overstates the evidence.
+384	W04-BI-0590	flagged	PDH, α-KGDH, BCKDH and the glycine cleavage system are lipoate-dependent complexes; glycine cleavage is not itself a dehydrogenase.
+386	W04-BI-0592	flagged	Maturation and CA5B compensation are possible explanations, not a demonstrated mechanism for the age-dependent course.
+416	W04-BI-0658	flagged	Folinic acid is preferred; folic acid can compete with reduced folates for residual transport rather than universally blocking FOLR1.
+417	W04-BI-0659	skipped	Uncertain whether the proposed age-dependent mechanism is established.
+418	W04-BI-0660	flagged	Low CSF 5-MTHF demonstrates cerebral folate deficiency, not specifically FOLR1 disease; molecular confirmation is required.
+420	W04-BI-0334	flagged	Early CDCA suppresses abnormal bile acid synthesis and can prevent or slow neurologic decline; it does not invariably halt established disease.
+422	W04-BI-0336	flagged	CTX xanthomas contain both cholesterol and cholestanol; abnormal cholestanol deposition can occur despite normal plasma cholesterol.
+447	W04-BI-0189	flagged	Myeloperoxidase deficiency can give a reduced/abnormal DHR response despite preserved superoxide generation; distinguish the assay from NADPH oxidase activity.
+448	W04-BI-0190	flagged	Catalase positivity and peroxide do not fully explain CGD susceptibility; some catalase-negative organisms can cause invasive disease.
+453	W04-BI-0703	flagged	The defect is ER-to-Golgi trafficking; COPII-dependent docking or fusion is distinct from prechylomicron-vesicle budding.
+456	W04-BI-0542	flagged	The malate–aspartate shuttle transfers reducing equivalents, not cytosolic NADH molecules across the inner mitochondrial membrane.
+458	W04-BI-0544	flagged	Reduced cytosolic aspartate can limit ASS1 flux, but a direct causal reduction of hepatic ASS1 protein is not established.
+461	W04-BI-0539	flagged	Arginine supplements a deficient product and provides ornithine for nitrogen disposal; it does not restore the defective ASS1 reaction.
+462	W04-BI-0540	flagged	Ammonia of 950 µmol/L requires urgent clearance; do not universalize the 500-µmol/L trigger across ages, trajectories or protocols.
+478	W04-BI-0667	flagged	Homogentisate dioxygenase is a non-heme Fe²⁺ enzyme; ascorbate is not an obligate catalytic cofactor.
+483	W04-BI-0392	flagged	Metronidazole is contraindicated because severe, including fatal, hepatic injury has occurred; fatal liver failure is not inevitable.
+497	W04-BI-0894	flagged	Explain impaired bicarbonate secretion and chloride loss, with volume depletion and renal maintenance of alkalosis; avoid assuming intact coupled NHE3 flux.
+498	W04-BI-0895	key_wrong	The keyed wording incorrectly requires a 90 mmol/L difference. Stool chloride must exceed 90 mmol/L and separately exceed stool Na⁺ + K⁺.
+511	W04-BI-0752	flagged	Do not imply sterol testing by GC-MS is required if genetic testing confirms the diagnosis.
+515	W04-BI-0035	flagged	GSD I typically calls for restricting rather than complete elimination of dietary galactose.
+519	W04-BI-0450	flagged	Adult Lhermitte-Duclos is a major criterion, not independently pathognomonic; SEGA is characteristic but not exclusive to TSC.
+521	W04-BI-0452	flagged	MEN2A can present with the listed thyroid, parathyroid, and adrenal triad.
+531	W04-BI-0498	flagged	Phenobarbital response supports type II but is not independently diagnostic.; Physiologic jaundice has variable bilirubin levels and timing; do not present these thresholds as absolute.
+533	W04-BI-0500	flagged	Liver transplant is established; investigational gene therapy cannot be described as proven permanent treatment.
+535	W04-BI-0037	skipped	Technical genome-editing item outside review scope.
+536	W04-BI-0038	flagged	HDR can use an endogenous sister template; end joining does not invariably cause knockout.
+540	W04-BI-0789	flagged	CYP2C19 poor metabolism substantially lowers, but does not abolish, active metabolite exposure.
+542	W04-BI-0791	flagged	Pantoprazole has less interaction than omeprazole; avoid claiming it is definitively the weakest among all PPIs.
+543	W04-BI-0792	flagged	Recall increased expression; independent increases in bleeding risk are not established after accounting for other alleles.
+544	W04-BI-0793	flagged	Direct dosing makes the child's genotype relevant, not the mother's.
+545	W04-BI-0794	flagged	Hydrocodone itself is active; reduced hydromorphone formation does not establish reduced clinical analgesia.
+547	W04-BI-0796	flagged	Tamoxifen itself has activity; inhibition reduces endoxifen but does not ensure treatment failure.
+557	W04-BI-0042	key_wrong	The mixed disulfide exits via the lysine transporter; free cysteine exits by a separate pathway.; No strictly correct option because only the mixed disulfide exits via PQLC2.
+583	W04-BI-0986	flagged	Ribosomal stress stabilizes p53; do not say this cuts GATA1. Reduced GATA1 translation is a distinct mechanism.
+619	W04-BI-0771	flagged	Unexpected dose increases greatly heighten risk of severe or fatal toxicity, not guarantee death.
+624	W04-BI-0508	flagged	Describe a proposed catecholamine-derived pigment; exact molecular composition is not established.
+629	W04-BI-0052	flagged	Benzodiazepines do not trigger rhabdomyolysis but can pose respiratory risks in DMD; avoid an unqualified safe label.
+633	W04-BI-0981	flagged	Fanconi anemia can also show shorter telomeres and oral premalignant lesions; neither is categorically absent.
+635	W04-BI-0983	flagged	Very short telomeres support the diagnosis but are not independently confirmatory; distinguish screening from confirmation.; Accuracy depends on the tested cell compartment, age, and comparison group
+636	W04-BI-0984	flagged	Replication-dependent histone mRNAs generally lack poly(A); some histone-variant mRNAs are polyadenylated.
+771	W04-BI-0090	flagged	Ketohexokinase loss blocks fructose-1-P formation; alternate hexokinase metabolism to fructose-6-P persists.
+773	W04-BI-0092	key_wrong	A nonspecific positive reducing-sugar test alone does not establish benign fructosuria; identify urinary fructose first.; The case does not establish that the reducing substance is fructose or that e
+784	W04-BI-0058	flagged	Zebra bodies are characteristic but not pathognomonic; drug-induced phospholipidosis can mimic them.
+785	W04-BI-0059	flagged	Tay-Sachs and Gaucher also occur across ethnic groups; prevalence can differ.
+789	W04-BI-0453	flagged	Use current APC cytogenetic mapping (5q22.2) or omit the band; 5q21 is an older assignment.
+793	W04-BI-0713	flagged	MTP deficiency can also lower HDL; use extremely low apoB lipoproteins and the distinct clinical findings.
+797	W04-BI-0181	flagged	APOE2/E2 predisposes to type III disease but usually requires additional factors for clinical expression.
+800	W04-BI-0184	flagged	HoFH often involves two pathogenic LDLR alleles, but these are not necessarily both null outside the receptor-negative subtype.
+801	W04-BI-0877	flagged	MEN1-associated primary hyperparathyroidism can have low or intermediate CCCR; urinary calcium is not defining.
+802	W04-BI-0878	flagged	CCCR is useful but distributions overlap substantially, and high urinary calcium does not specifically diagnose PHPT.
+803	W04-BI-0879	flagged	Severe neonatal hyperparathyroidism can occur with some heterozygous CASR variants; surgery is not inevitable in every genotype.
+805	W04-BI-0337	flagged	Most Fanconi anemia is recessive; rare FANCB and RAD51 forms do not follow biallelic inheritance.
+810	W04-BI-0626	flagged	Explain impaired hepatic glucose release and uptake; human beta cells do not rely on GLUT2 as their predominant glucose transporter.; Do not present impaired GLUT2-mediated beta-cell sensing as estab
+811	W04-BI-0627	flagged	GLUT2 normally exports glucose, not glycogen; intracellular glycogen deposition follows impaired glucose transport.
+820	W04-BI-0586	flagged	Glycerol does enter the pathway at DHAP but cannot efficiently yield glucose through the FBP1 block.
+821	W04-BI-0587	flagged	Phosphate trapping is classically emphasized in aldolase B deficiency; explain metabolite overload upstream of the FBP1 block.
+825	W04-BI-0067	flagged	Ribonucleotide reductase inhibition is established, but the mechanism of HbF induction is not fully resolved.; Gamma-globin induction may involve multiple mechanisms; the RNR/NO pathways are proposed
+826	W04-BI-0068	flagged	Hb Bart's binds oxygen but delivers it poorly due to its very high affinity; specify the functional deficit.
+840	W04-BI-0069	flagged	Distinguish conventional FMR1 translation from RAN translation documented in premutation disorders.
+846	W04-BI-0421	flagged	Biallelic expansions are most common; some affected individuals have an expansion in trans with another pathogenic FXN variant.
+849	W04-BI-0424	flagged	FXN expansion is diagnostic in context, not unique among GAA-expansion disorders (e.g. FGF14-related ataxia).
+853	W04-BI-0944	flagged	Kayser–Fleischer-like corneal rings can occur in other chronic cholestatic disorders; avoid labeling them universally specific.
+854	W04-BI-0917	flagged	The organic aciduria is not isolated if alpha-ketoglutarate is also elevated.
+855	W04-BI-0918	flagged	Counseling and surveillance should account for the specific FH variant; not all deficiency-associated alleles confer cancer risk.; Use variant-specific risk and current FH-deficient RCC terminology; 
+879	W04-BI-0516	flagged	Transplant is unwarranted in isolated GALK1 deficiency; avoid universal claims of completely spared liver.
+888	W04-BI-0858	flagged	Excess GAA is neurotoxic; the named channel and pump actions should be qualified as proposed mechanisms.
+910	W04-BI-0502	flagged	Reduced UGT1A1 increases severe toxicity risk; it does not make severe toxicity inevitable.
+911	W04-BI-0503	flagged	These are historical provocative tests, not diagnostic or recommended in routine suspected Gilbert syndrome.
+914	W04-BI-0490	flagged	Urine Ca/Cr cutoff needs units (0.07 mg/mg); hypomagnesemia and calciuria overlap with some Bartter subtypes.
+949	W04-BI-0582	flagged	Protein restriction is not indicated and does not intrinsically eliminate ketone production from fatty acids.
+950	W04-BI-0583	flagged	Low/normal CSF lactate supports a transport defect but cannot by itself exclude competing causes of hypoglycorrhachia.; CSF lactate supports but does not establish etiology; normoglycemia alone does 
+951	W04-BI-0584	key_wrong	Distinguish experimental GLUT1 inhibition from clinical recommendations; these agents are not all universally contraindicated.; The listed agents do not all directly inhibit GLUT1 with clinically est
+953	W04-BI-0330	flagged	Normal/equivocal urine organic acids do not exclude low-excretor GA1; biochemical follow-up can require genetic or enzyme confirmation.
+954	W04-BI-0331	flagged	Emergency treatment reduces risk but cannot guarantee prevention; lysine/tryptophan are precursors to neurotoxic metabolites, not intrinsically toxic.
+956	W04-BI-0649	flagged	Progressive cerebellar ataxia cannot be reliably assessed in a 5-day-old neonate; use age-appropriate neurologic signs.
+958	W04-BI-0651	flagged	Flucloxacillin inhibition of 5-oxoprolinase is a proposed mechanism; qualify the evidence.
+975	W04-BI-0696	flagged	Adipose glycerol kinase activity is generally low, not absent; do not claim that all adipocytes cannot recycle glycerol.; White adipose glycerol kinase is low or variable, not absent; glyceroneogenes
+1008	W04-BI-0620	flagged	Fasting risk does not mean hypoglycemia immediately occurs in every child.
+1021	W04-BI-0593	flagged	Acid sphingomyelinase deficiency can include some coarsening; the absolute exclusion is inaccurate.
+1028	W04-BI-0468	flagged	Radiotherapy increases in-field BCC risk, but rapid development of hundreds of invasive tumors is not the expected universal course.
+1031	W04-BI-0839	key_wrong	GCH1 directly produces dihydroneopterin triphosphate, not neopterin; option 3 is closest.
+1066	W04-BI-0112	flagged	Indole is oxidized to indoxyl before sulfation to indoxyl sulfate; the rationale omits the required conversion.
+1114	W04-BI-0753	key_wrong	Normal plasma peak at 626 nm is ambiguous: should say absent characteristic 626-nm peak.
+1115	W04-BI-0754	key_wrong	The VP-specific 626-nm peak and the HCP-specific stool pattern can both distinguish these diagnoses as worded.
+1119	W04-BI-0678	flagged	Folinic acid corrects the immune defect but does not itself rapidly treat Pneumocystis infection.
+1120	W04-BI-0679	key_wrong	The rationale allows high-dose oral folinic acid in some cases, so the keyed choice overstates parenteral necessity.
+1126	W04-BI-0114	flagged	Glycogen phosphorylase requires inorganic phosphate, not ATP; ATP depletion affects other pathways.
+1132	W04-BI-0351	key_wrong	Serial phlebotomy is first line; the rigid ferritin <50 target is not universal and omits treatment phase.; Rationale instead specifies 50–100 ng/mL.
+1136	W04-BI-0519	key_wrong	Stem asks for a single finding but option 2 combines two; option 1 also distinguishes OTC in the opposite direction.
+1139	W04-BI-0962	key_wrong	Stem requests platelet function plus electron microscopy, but the best option supplies only the microscopy finding.; VWF defects do not invariably prolong aPTT.
+1146	W04-BI-0545	flagged	OAT deficiency can rarely cause neonatal hyperammonemia; use the typical ocular phenotype, not an absolute exclusion.
+1156	W04-BI-0567	flagged	MCAD impairs ketone production but does not abolish the ability to form ketones.
+1157	W04-BI-0568	flagged	Diet and carnitine are individualized; the rationale overstates carnitine's effect and universal need for cornstarch.
+1158	W04-BI-0821	key_wrong	Classic neonatal hyperinsulinism points to HNF4A; the option combines it with a second gene despite asking for one.; HNF4A is the classic association; the rationale overstates HNF1A.
+1197	W04-BI-0870	flagged	Elevated plasma PLP reflects impaired dephosphorylation and does not prove normal intestinal absorption.
+1203	W04-BI-0123	flagged	Urinary GAG screening can be normal in MLII, but modern assays may find elevations; normal excretion is not universal.
+1208	W04-BI-0674	flagged	Renal function is usually preserved; the distractor explanation should not guarantee normal GFR throughout life.
+1285	W04-BI-0346	flagged	Methane is chiefly produced by methanogenic archaea, not directly by lactose-fermenting bacteria.
+1288	W04-BI-0369	flagged	GSD I typically has relatively little ketosis, not the characteristic ketotic hypoglycemia of other GSDs.
+1289	W04-BI-0370	flagged	These are characteristic, not unique to isolated LCHAD deficiency; trifunctional protein deficiency may also show them.; Adrenal calcification is not pathognomonic.
+1294	W04-BI-0363	flagged	Ethambutol poses optic toxicity risk, but the rationale overstates acute blindness and absolute avoidance.
+1297	W04-BI-0910	flagged	Elevated lactate is not universally present in Leigh syndrome.
+1310	W04-BI-0488	flagged	Glycyrrhetinic acid, a metabolite of glycyrrhizic acid, is the principal inhibitor.; The key rationale repeats the parent-compound error.
+1344	W04-BI-0147	flagged	Lower blood pressure reduces aortic wall stress; shear stress is distinct and the clinical TGF-beta effect is not certain.
+1345	W04-BI-0148	key_wrong	Options 2 and 3 both distinguish the two conditions in opposite directions; ask which findings favor Marfan syndrome.
+1350	W04-BI-0150	flagged	The block limits lactate from muscle glycogen but does not preclude glycolysis of circulating glucose.
+1357	W04-BI-0475	key_wrong	Transmission has not been reported; constitutionally lethal activation is a proposed explanation, not proven zero risk.; Rationales state proposed lethality as established.
+1360	W04-BI-0906	key_wrong	Strict valproate contraindication is clearest for POLG disease; the stem overstates it for all m.3243A>G MELAS.
+1362	W04-BI-0908	flagged	IV arginine is used in some protocols; evidence is limited and recommendation not universal.; Improved cerebral microcirculation is a proposed mechanism, not established clinical benefit.
+1381	W04-BI-0157	flagged	A cherry-red macula is classically associated with infantile neurovisceral ASMD and is not typical in type B.
+1384	W04-BI-0160	flagged	Adrenal calcification can have other causes and is not pathognomonic for Wolman disease.
+1388	W04-BI-0099	flagged	G6PD deficiency limits NADPH supply; affected red cells do not necessarily lack all NADPH.
+1403	W04-BI-0162	flagged	Odd-chain beta-oxidation yields acetyl-CoA as well as a terminal propionyl-CoA; distinguish terminal carbon fate.
+1416	W04-BI-0167	flagged	Cleavage requires a slicing-competent Argonaute such as AGO2; extensive pairing alone is not sufficient.
+1423	W01-BI-719	flagged	The assignments are not simply reversed: complex IV has both mitochondrial- and nuclear-encoded subunits.
+1436	W04-BI-0275	flagged	Fosdenopterin bypasses the block and improves survival; prevention of progressive brain injury is not guaranteed.
+1446	W04-BI-0954	key_wrong	High gastrin is characteristic in context but not highly specific alone; achlorhydria and PPIs also elevate it.; Wilson disease generally lowers but does not eliminate serum ceruloplasmin.
+1448	W04-BI-0956	flagged	Gastric acid solubilizes iron and favors reduction; acid does not itself reduce Fe³⁺ to Fe²⁺.
+1464	W04-BI-0921	flagged	Residual activity varies. The glutaric acidemia I rationale also omits 3-hydroxyglutaric acid.
+1467	W04-BI-0924	key_wrong	Isovaleric acid derives from isovaleryl-CoA, not butyryl-CoA; butyrate is a separate volatile acid.
+1472	W04-BI-0425	flagged	35–49 CTG repeats are mutable normal; symptomatic DM1 alleles generally start at 50 and can exceed 1,000.
+1476	W04-BI-0601	flagged	Diagnostic response fits NAGS deficiency; do not imply carglumic acid alone is standard for severe neonatal hyperammonemia.; Avoid promising complete restoration.
+1482	W04-BI-0787	flagged	Slow-acetylator lupus association is best established for hydralazine and procainamide; qualify sulfasalazine separately.; The key overgeneralizes the lupus association.
+1485	W04-BI-0482	flagged	PKA phosphorylates AQP2 and regulatory proteins, not the vesicles themselves.
+1530	W04-BI-0724	key_wrong	Glucosylceramide synthase is at the Golgi, not in lysosomes. The rationale gives the right enzyme but the keyed option is incorrect as written.
+1531	W04-BI-0973	flagged	The phrase 'IgG/IgA radiosensitivity' conflates immunoglobulin levels and radiation sensitivity; Bloom syndrome can also cause immunodeficiency.
+1534	W04-BI-0976	flagged	Severe radiosensitivity supports radiation avoidance when feasible, but NBN does not abolish all repair or make all standard therapy uniformly lethal.
+1538	W04-BI-0556	flagged	A ratio above 0.08 fits classic severe disease; attenuated NKH can have lower ratios despite normal urine organic acids.
+1555	W04-BI-0532	flagged	The acute IV combination uses phenylacetate, not phenylbutyrate; the parenthetical conflates formulations.
+1578	W04-BI-0208	flagged	ATM directly targets Ser15; Ser20 is chiefly downstream CHK2 signaling. Stabilization is not simply direct phosphorylation at both sites by ATM.
+1584	W04-BI-0215	flagged	Not all restriction endonucleases recognize palindromic sites; reverse transcription is still the best answer.
+1585	W04-BI-0216	skipped	Cannot safely review a protocol-optimization question involving this pathogen.
+1588	W04-BI-0709	flagged	Gain-of-function PCSK9 shifts LDLR toward degradation; increased binding affinity is a mechanism for some variants, not all.
+1591	W04-BI-0712	flagged	The lipase distractor says PCSK9 lowers LDL by raising receptor availability. That is the effect of reduced PCSK9 function, not PCSK9 itself.
+1608	W04-BI-0892	key_wrong	A pressure mechanism is proposed, not established. Evidence does not justify a blanket rule against contact sports in all patients.
+1611	W04-BI-0447	key_wrong	The STK11 association is correct, but the tumor also occurs in Carney complex and is not unique to STK11.
+1612	W04-BI-0448	flagged	The cancer risk is real, but the rationale treats PJS-associated SCTAT, often benign, as the ovarian malignancy risk without qualification.
+1613	W04-BI-0729	flagged	ATP8B1 is the correct PFIC1 protein; describing it as an established phosphatidylserine-specific flippase overstates the evidence.
+1615	W04-BI-0731	skipped	Cannot confidently judge the stated ATP8B1 substrate specificity.
+1618	W04-BI-0734	flagged	Reduced bile salt–mediated GGT shedding is proposed, not an established complete explanation.
+1627	W04-BI-0639	flagged	Clinical response varies; the distractor explanations overstate uniform rapid correction of coagulation and endocrine abnormalities.
+1632	W04-BI-0636	flagged	The shunt yields zero net ATP if all flux takes it, but pyruvate kinase still produces ATP. The stem confuses gross with net production.
+1658	W04-BI-0623	flagged	PHKG2 loss of function increases fibrosis risk, but biallelic variants do not necessarily abolish the catalytic protein or all enzyme activity.
+1686	W04-BI-0320	flagged	Tissue-specific enhancers can localize an effect, but this is not universal or guaranteed harmless; coding variants do not always affect all functions.
+1689	W04-BI-0642	flagged	GNPTAB initially adds GlcNAc-1-phosphate to mannose; a separate uncovering enzyme exposes the final mannose-6-phosphate tag.
+1718	W04-BI-0374	flagged	Levocarnitine is right; cell uptake is not established here as exclusively passive diffusion, and dietary restriction does not inherently precipitate cardiac arrest.
+1724	W04-BI-0384	flagged	The liver overproduces soluble oxalate; calcium oxalate crystallizes in the graft and other tissues, not directly as a hepatic product.
+1725	W04-BI-0813	flagged	Lysyl oxidase activity is copper-dependent and impaired in Menkes; generic Ehlers–Danlos syndrome is not a lysyl oxidase deficiency.
+1730	W04-BI-0082	flagged	The precursor set is right. Blanket odd-chain fat avoidance is not universal; the aromatic-amino-acid distractor also overgeneralizes the fate of tryptophan.
+1762	W04-BI-0478	flagged	The primary hypoparathyroidism distractor calls Gsα a receptor; Gsα couples the intact PTH receptor to adenylyl cyclase.
+1763	W04-BI-0479	flagged	If he inherited his affected mother's GNAS variant, it would be maternal in him. A paternal allele requires a separate source not established here.
+1764	W04-BI-0480	key_wrong	GHRH is a hypothalamic peptide, not a pituitary glycoprotein. TSH resistance causes hypothyroidism, and the rationale should specify paternal Gsα silencing.
+1767	W04-BI-0687	flagged	Lysine-lowering therapy can reduce accumulated metabolites and may improve outcomes; it does not guarantee prevention of neurotoxicity.
+1790	W04-BI-0913	flagged	Pyruvate carboxylase deficiency does not have one universal lactate:pyruvate ratio or low-ketone pattern; phenotype varies by subtype.
+1791	W04-BI-0914	flagged	PDH itself generates mitochondrial NADH. Unlike a respiratory-chain block, PDH deficiency does not primarily raise the cytosolic NADH/NAD⁺ ratio.
+1794	W04-BI-0173	flagged	ATP depletion contributes to hemolysis, but a fixed 50% reduction in RBC ATP generation is not a general finding.
+1797	W04-BI-0176	flagged	The PK reaction is correct. ATP depletion affects multiple pumps; PKD dehydration and echinocytosis are not explained solely by Na⁺/K⁺-ATPase failure.
+1806	W04-BI-0225	key_wrong	1,024-fold is an ideal matched-input assay calculation, not a patient viral-load ratio. Ct depends on log starting quantity, not an inverse linear proportion.
+1808	W04-BI-0227	flagged	A melt curve can flag primer-dimers and suspected nonspecific products but does not verify unique sequence identity or guarantee specificity.
+1813	W04-BI-0230	flagged	The β-methyl branch precludes ordinary β oxidation. α oxidation initially releases C1 as formyl-CoA, not directly as CO₂.
+1814	W04-BI-0231	flagged	It is chlorophyll-bound phytol that is poorly available from ordinary green vegetables; free phytol and food-derived phytanic acid are distinct.
+1837	W04-BI-0234	flagged	A germline hit leaves only one additional inactivating event; it does not increase the per-allele hit rate. LOH is not the only second hit and penetrance varies.
+1845	W04-BI-0748	key_wrong	The keyed enzymes explain RCDP2/3, but phytanic acid can be normal in PEX7-deficient infants before appreciable dietary exposure.
+1850	W04-BI-0509	flagged	Rotor requires biallelic inactivation of both genes; the pathogenic alleles need not be identical (homozygous).
+1851	W04-BI-0510	flagged	HIDA patterns can support the differential, but a normal study alone is not a definitive exclusion test for both syndromes.
+1853	W04-BI-0512	flagged	Loss of hepatic uptake could increase systemic statin exposure and myopathy risk; direct Rotor-specific adverse-event data are limited.
+1864	W04-BI-0343	flagged	Separation is primarily by length; terminal bases and fluorescent dyes can also shift electrophoretic mobility.
+1873	W04-BI-0932	flagged	K-ATP channel closure increases insulin and can aggravate hypoglycemia; fatality is not inevitable.
+1885	W04-BI-0843	flagged	The CSF signature is right, but its explanation omits alternate reductase reactions; both metabolites do not simply arise nonenzymatically from one precursor.
+1887	W04-BI-0661	flagged	MTR deficiency can lack megaloblastic anemia. The pattern supports MTHFR deficiency but is not uniquely diagnostic.
+1896	W04-BI-0989	flagged	Sweat chloride is typically elevated in CF, not invariably above 60 mmol/L.
+1898	W04-BI-0991	flagged	Normal sweat chloride with neutropenia favors SDS; not every person with CF has sweat chloride ≥60 mmol/L.
+1909	W04-BI-0238	flagged	Ezetimibe is first-line, but resolution of xanthomas and hematologic findings is not guaranteed; 'maximally suppressed' overstates HMG-CoA reductase feedback.
+1915	W04-BI-0683	flagged	Folic acid has poor RFC affinity and may compete for receptor-mediated folate transport; it is not a simple FOLR1 blocker.
+1920	W04-BI-0328	flagged	UVA photosensitivity is characteristic; direct UVA absorption by 7-DHC is not an established explanation for the whole response.
+1922	W04-BI-0430	flagged	Exon 7 skipping yields an unstable truncated SMN protein. The explanation incorrectly attributes the instability to the exon-skipped transcripts.
+1946	W04-BI-0614	flagged	Sulfite plus cystine yields S-sulfocysteine and cysteine; thiosulfate is not the coproduct of that same reaction.
+1947	W04-BI-0615	flagged	Sulfitolysis acts on disulfides and alters measured total homocysteine; direct reaction with free thiols should not be stated as the same step.
+1949	W04-BI-0197	flagged	PFKM deficiency impairs muscle glycolysis, but residual activity varies and is not universally zero.
+1951	W04-BI-0199	flagged	The PFKM block blunts the glycolytic lactate rise; 'cannot form lactate' incorrectly rules out any lactate production.
+1991	W04-BI-0775	flagged	The mercaptopurine start is protocol-based and titrated. Standard azathioprine is unsafe here, but toxicity is not necessarily identical or lethal.
+2015	W04-BI-0671	flagged	Parenteral B12 is correct. Passive diffusion is not established here; schedules and outcomes require qualification.
+2031	W01-BI-651	flagged	Initiation factors recognize the 5′ cap; they do not add it.
+2052	W04-BI-0297	flagged	Autonomous LINE-1 encodes RT; nonautonomous class I elements can borrow another element’s RT.
+2055	W04-BI-0300	skipped	Safety hold: technical antimicrobial-resistance mobility.
+2057	W04-BI-0969	flagged	Photosensitive TTD generally lacks the XP-like cancer predisposition; “without cancer” is an absolute.
+2058	W04-BI-0970	flagged	Use “not usually associated with increased cancer risk,” not the absolute “cancer-free.”; Altered apoptosis/transcription is a proposed explanation, not established proof of absent cancer risk.
+2059	W04-BI-0971	flagged	Tyrosinase deficiency causes classic OCA; dietary tyrosine deficiency is not an equivalent cause.
+2060	W04-BI-0972	key_wrong	Only the first four features of PIBIDS are listed; decreased fertility and short stature are missing.
+2061	W04-BI-0645	flagged	TPI deficiency fits, but the claim that only this glycolytic disorder can combine hemolysis with neurologic disease overstates specificity.
+2063	W04-BI-0647	flagged	Methylglyoxal is the best answer; its contribution to the syndrome is proposed rather than proven to drive it.; Describe methylglyoxal-mediated neurodegeneration as a proposed mechanism.
+2066	W04-BI-0438	flagged	Sirolimus generally stabilizes lung function in LAM; do not describe cystic pulmonary LAM as simply shrinking.
+2068	W04-BI-0440	flagged	The correct locus option names PKD1 but does not say how contiguous deletion affects the kidney phenotype.
+2070	W04-BI-0834	flagged	Use the CSF metabolite pattern as supportive; a ratio alone does not reliably establish the differential.
+2073	W04-BI-0085	flagged	Succinylacetone strongly supports FAH deficiency but can rise in rare maleylacetoacetate isomerase deficiency.
+2075	W04-BI-0087	flagged	Nitisinone lowers liver cancer risk but does not eliminate it; surveillance remains necessary.; Nitisinone-associated hypertyrosinemia is not necessarily benign and needs management.
+2076	W04-BI-0088	key_wrong	“Cutaneous keratitis” is anatomically incorrect. Distinguish corneal keratopathy from skin findings.
+2088	W01-BI-658	key_wrong	Failure before transfer to E2 does not establish that the E1 thioester is absent; it could be formed but not transferred.
+2119	W04-BI-0244	flagged	Best answer describes renal clearance only. If asking about hepatic and renal mechanisms, include increased purine degradation.
+2122	W04-BI-0354	key_wrong	PPOX deficiency, hepatic heme feedback loss and ALAS1 induction are established; direct PBG deaminase inhibition is overstated as causal.
+2123	W04-BI-0355	flagged	Qualify the drug warning to sulfamethoxazole and relevant agents rather than all sulfonamides as a class.
+2124	W04-BI-0356	flagged	The characteristic peak supports VP; a negative scan in asymptomatic carriers does not exclude it.
+2168	W04-BI-0210	flagged	Burning feet is classical; alopecia/adrenal insufficiency are not well established as typical human B5 findings.
+2169	W04-BI-0211	flagged	PANK2 catalyzes a first step and helps regulate the mitochondrial CoA pool; avoid implying the full pathway is intramitochondrial.
+2170	W04-BI-0212	flagged	Pantothenate itself has one amide linking beta-alanine to pantoate, not multiple peptide bonds.
+2195	W5B330	flagged	25-OH-D concentration, not 25-hydroxylation itself, assesses status; extra-renal CYP27B1 can occur in parathyroid tissue.
+2197	W04-BI-0882	flagged	Calcitriol can be very low rather than necessarily undetectable, depending on residual activity.
+2198	W04-BI-0883	flagged	Calcitriol bypasses the defect and can heal rickets with appropriate management; “completely cures” overstates the effect.; Calcitriol is active; alfacalcidol bypasses renal activation but must under
+2201	W04-BI-0886	flagged	VDR heterodimerizes with RXR; HR is an associated corepressor, not a third heterodimer component.
+2203	W04-BI-0888	key_wrong	Oral calcium is administered, not infused. Separate high-dose oral supplementation from IV calcium infusion.
+2221	W04-BI-0799	flagged	The exact primary VKOR reaction is epoxide to quinone; hydroquinone is reached after a further reduction.; Explain the quinone intermediate and distinguish VKORC1 inhibition from the net loss of hydr
+2236	W04-BI-0444	flagged	Ectopic EPO and erythrocytosis may occur but are not frequent in most patients; use “can develop.”
+2240	W04-BI-0254	flagged	PKM2 is the splice isoform; the dimer is one oligomeric state, and preferential tumor expression is not universal.; Do not equate the PKM2 isoform with the dimer or imply every tumor relies on this p
+2242	W04-BI-0256	flagged	FDG trapping is not tumor-specific; normal and inflamed tissues also phosphorylate FDG.; Trapping is relative; FDG-6-P can be dephosphorylated and leave as FDG, so “cannot exit” is too absolute.
+2248	W04-BI-0416	key_wrong	Thyroid carcinoma is epithelial, not mesenchymal. Ask for the broader associated malignancy spectrum.
+2261	W04-BI-0266	flagged	CPT1 forms acylcarnitines; the translocase transports them. Very-long-chain oxidation is predominantly peroxisomal.
+2262	W04-BI-0267	flagged	Transplant candidacy requires early active cerebral disease and specialist staging; an asymptomatic lesion alone is insufficient.; Early treatment can arrest progression in selected patients, but doe
+2263	W04-BI-0268	flagged	The role of skewed X-inactivation in symptomatic women is not established as a sole or consistent explanation.
+2268	W04-BI-0263	key_wrong	Skewed inactivation of the normal X fits, but parental origin is not established; with a shared maternal variant the normal copy is paternal.
+2269	W04-BI-0264	flagged	Escape and dosage sensitivity vary by gene and tissue; not every X-inactivation escape gene requires two active copies.
+2273	W04-BI-0394	key_wrong	Distinguish established vitamin K antagonism from proposed direct ARSL inhibition as an explanation for the embryopathy.; Direct ARSL inhibition is a proposed mechanism, not an established cause of f
+2279	W04-BI-0876	flagged	Burosumab improves these measures, but normalization of all three is not guaranteed; ask which therapy targets FGF23.
+2281	W04-BI-0742	key_wrong	Isolated very low estriol favors STS deficiency, but is not diagnostic and can occur in other fetal disorders; ask “most likely.”; The rationale uses normal fetal anatomy, which the stem did not esta
+2284	W04-BI-0269	key_wrong	No father-to-son transmission in a small pedigree supports X-linked inheritance but cannot definitively rule out autosomal dominance.
+2286	W04-BI-0271	flagged	One-third is the classic Haldane estimate under mutation–selection balance and similar mutation rates; state the assumptions.
+2287	W04-BI-0272	flagged	Extra X copies do not simply remain simultaneously active; X-inactivation still governs expression.
+2294	W04-BI-0765	flagged	ALAS2-related sideroblastic anemia is often, but not invariably, pyridoxine responsive.
+2295	W04-BI-0766	flagged	Erythrocyte protoporphyrin in ALAS2-related disease can be low or normal; the separation is not absolute.; ABCB7–ferrochelatase effects do not justify claiming a universal low protoporphyrin result i
+2297	W04-BI-0768	flagged	The mother is not an obligate carrier solely because her son is affected; iron deficiency need not yield uniform cell sizes.
+2309	W04-BI-0967	flagged	XPA–XPG affect NER proteins; not all are catalytic enzymes, and variants do not necessarily abolish protein expression.

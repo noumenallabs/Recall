@@ -1,0 +1,1394 @@
+line	id	why	r1_note
+8	W04-OG-0509	skipped	Emergency regimen and dose need clinical review.
+9	W04-OG-0510	flagged	Not every continuous progestin regimen suppresses ovulation; anticoagulation can worsen rather than invariably severely worsen bleeding.
+10	W04-OG-0511	skipped	High-risk regimen and dose need clinical review.
+11	W04-OG-0512	skipped	Emergency intervention needs clinical review.
+12	W05-OG-0706	skipped	Emergency regimen and dose need clinical review.
+13	W05-OG-0707	skipped	High-risk regimen needs clinical review.
+14	W05-OG-0708	skipped	Emergency intervention needs clinical review.
+17	W04-OG-0081	skipped	Obstetric emergency action needs clinical review.
+18	W04-OG-0082	skipped	Obstetric emergency medication needs clinical review.
+19	W04-OG-0083	skipped	Obstetric emergency sequence needs clinical review.
+21	W05-OG-0531	skipped	Obstetric emergency action needs clinical review.
+22	W05-OG-0532	skipped	Obstetric emergency medication needs clinical review.
+23	W05-OG-0533	skipped	Obstetric emergency procedure needs clinical review.
+37	W05-OG-0721	flagged	Say most supportive among these choices; isolated thickness is not uniquely specific. Key rationale adds microcysts to an option that specifies thickness alone; qualify thin-zone exclusion.
+38	W05-OG-0722	flagged	Replace the incoherent oral intrauterine-device distractor.
+42	W04-OG-0757	skipped	Precise pregnancy procedure timing needs clinical review.
+44	W04-OG-0759	flagged	Cyst resection does not necessarily induce menopause; the offered distractor was removal of both ovaries.
+50	W04-OG-0437	skipped	Obstetric emergency management needs clinical review.
+53	W04-OG-0440	flagged	Prefer characteristic, not pathognomonic; other disorders can show microvesicular fat.
+54	W05-OG-0276	flagged	Gestational diabetes insipidus is an occasional association, not a defining manifestation.
+55	W05-OG-0277	flagged	Identify the cited variant as a common example, not the sole cause, and qualify the proposed mechanism.
+56	W05-OG-0278	skipped	Obstetric emergency sequence needs clinical review.
+57	W05-OG-0279	flagged	Key rationale omits exclusion of competing causes; the sensitivity figure needs its specific study context.
+58	W05-OG-0280	skipped	Mandatory screening and numeric recurrence claim need clinical review.
+61	W04-OG-0897	skipped	Precise evaluation timing tied to guidelines needs confirmation.
+63	W04-OG-0899	flagged	Replace relentless atresia with the standard developmental description.
+64	W04-OG-0900	flagged	Define the denominator and source if retaining a live-birth percentage. Per-transfer is not per-cycle, and success is not independent of all recipient factors.
+66	W04-OG-0001	skipped	Exact screening protocol and urgency need clinical review.
+68	W04-OG-0003	flagged	The distractor explanations call boundary values normal although the stated cutoffs include them.
+69	W04-OG-0004	flagged	AFI 34 cm should not be labeled severe under the usual AFI bands. Infection can precede membrane rupture; do not infer a required timeline.
+70	W05-OG-0051	flagged	Distinguish choosing a metric from applying its cutoff; the supplied deepest pocket is above that cutoff. AFI below 8 cm includes values in the oligohydramnios range; only part is borderline.
+71	W05-OG-0052	flagged	Distractor rationales do not address sepsis or NEC as written.
+72	W05-OG-0053	skipped	Precise delivery timing needs clinical review.
+74	W05-OG-0055	skipped	Intrapartum emergency intervention needs clinical review.
+75	W05-OG-0056	flagged	Reverse the denominator: the estimate describes trisomy 21 among duodenal atresia cases, not vice versa.
+76	W05-OG-0057	skipped	Guideline-specific intervention in a symptomatic pregnancy needs clinical review.
+77	W05-OG-0058	flagged	Specify continuous intervals to avoid gaps in decimal ultrasound measurements. The strict source bins are continuous; the rationale leaves gaps and calls the 8 cm boundary normal.
+78	W05-OG-0059	skipped	Guideline-dependent rescreening needs clinical review.
+79	W05-OG-0060	skipped	Immediate intrapartum assessment needs clinical review.
+86	W04-OG-0454	flagged	Clinical diagnosis of exclusion is not a definitive confirmatory test; rephrase. Replace the absolute fatality claim with the problem of delaying immediate resuscitation.
+87	W04-OG-0455	skipped	Precise maternal resuscitation timing needs clinical review.
+88	W04-OG-0456	flagged	Label the immune mechanism as a hypothesis rather than a proven single mechanism. The rationale treats a proposed mechanism as established.
+89	W05-OG-0536	flagged	Distinguish strict research case criteria from a bedside diagnostic standard.
+90	W05-OG-0537	flagged	Present the biphasic course as a proposed model, not a universal mechanism. Mechanism and temporal phases are described with unsupported certainty.
+91	W05-OG-0538	flagged	Emergency surgery and transfusion are conditional, not automatically indicated in every suspected case.
+92	W05-OG-0539	skipped	Emergency drug protocol and evidence status need clinical review.
+93	W05-OG-0540	skipped	Precise maternal resuscitation timing needs clinical review.
+97	W02-OG-534	skipped	This exact current guideline threshold needs confirmation.
+99	W04-OG-0006	flagged	Findings suggest thalassemia; HPLC can support beta trait but does not exclude alpha trait or prove the specific subtype.
+100	W04-OG-0007	skipped	Pregnancy treatment selection at this severity needs clinical review.
+101	W04-OG-0008	flagged	Identify the reference standard if retaining a specific ferritin cutoff.
+103	W05-OG-0257	flagged	Rephrase strictly avoided as generally avoided in the absence of safety data. The rationale still uses blanket contraindication language where data limitations and product guidance matter.
+105	W05-OG-0259	flagged	The indices suggest thalassemia trait but do not specifically diagnose beta trait; avoid an absolute transfusion claim.
+106	W05-OG-0260	skipped	Exact national prophylactic dosing needs clinical review.
+111	W04-OG-0013	skipped	Exact antenatal drug dosing needs clinical review.
+112	W04-OG-0014	flagged	Do not imply that the principal late-preterm trial quantified this effect in pregestational diabetes. Separate trial evidence from extrapolation.
+113	W04-OG-0015	skipped	Precise administration-to-delivery window needs clinical review.
+115	W05-OG-0346	skipped	Exact antenatal regimens need clinical review.
+116	W05-OG-0347	key_wrong	ALPS demonstrated a respiratory-support composite benefit, not necessarily an isolated RDS benefit. Eligibility also has exclusions; avoid recasting the composite as RDS.
+117	W05-OG-0348	skipped	Timing and magnitude of an antenatal intervention need clinical review.
+118	W05-OG-0349	skipped	Eligibility for a repeat drug course needs clinical review.
+122	W04-OG-0893	skipped	Treatment of an antenatal infection needs clinical review.
+123	W04-OG-0894	skipped	Exact exposure prophylaxis and timing need clinical review.
+124	W04-OG-0895	skipped	Exact neonatal exposure management needs clinical review.
+131	W04-OG-0203	flagged	State the jurisdiction if giving a standard anti-D dose; dose and product conventions vary.
+133	W05-OG-0386	flagged	Treat the stated percentage as approximate; compensation can mask shock without a fixed loss threshold. The fixed loss and shock-index claims overstate what the physiology and index establish.
+134	W05-OG-0387	skipped	Obstetric emergency transfusion regimen needs clinical review.
+136	W05-OG-0389	skipped	Specific obstetric triage cutoffs need clinical review.
+138	W04-OG-0673	skipped	Exact fetal dose counseling needs source and clinical review.
+140	W04-OG-0675	flagged	Reassuring safety data do not prove absolute safety; distinguish gadolinium association from causation.
+144	W04-OG-0783	flagged	Dyspareunia is a complication risk, not inevitable; mesh regulatory status is jurisdiction-specific.
+145	W04-OG-0784	key_wrong	Kinking masks leakage rather than causing the underlying stress incontinence.
+148	W04-OG-0683	skipped	Drug elimination threshold and protocol need clinical review.
+149	W04-OG-0684	flagged	Distinguish the mechanistic and animal evidence from proven occurrence in exposed human fetuses.
+150	W04-OG-0677	key_wrong	The roughly 10% estimate describes major congenital malformations overall, not neural tube defects alone.
+151	W04-OG-0678	flagged	Polytherapy risk depends on the drugs used; not every combination multiplies risk.
+152	W04-OG-0679	flagged	Clearance increases vary individually; monitoring and titration should not be stated as a fixed universal schedule.
+153	W04-OG-0680	skipped	Emergency seizure medication needs clinical review.
+154	W04-OG-0685	flagged	Qualify the hearing-risk association and source the exact estimate rather than applying it to all exposures.
+156	W04-OG-0687	flagged	Attribute the risks to the relevant drugs rather than implying both cause both effects.
+157	W04-OG-0688	flagged	Describe the phenotype as a rare association, not an inevitable outcome of high-dose exposure.
+159	W04-OG-0662	skipped	Acute neonatal resuscitation wording needs clinical review.
+161	W04-OG-0664	flagged	Distinguish poor individual prediction from no association; cooling eligibility is not defined by one necessary metabolic finding.
+165	W04-OG-0019	flagged	Describe barriers and hormones as options, not a universally required combined protocol. Adjuncts can reduce recurrence, not guarantee prevention; do not imply the combination is required.
+168	W05-OG-0622	skipped	The exact postoperative regimen and evidence status need clinical review.
+170	W05-OG-0624	flagged	Targeted ultrasound is primary; MRI is selective rather than routine after diagnosis of the risk factor.
+171	W05-OG-0625	key_wrong	The recently pregnant uterus is not gravid; explain basalis injury and qualify the timing and mechanism. The rationale overstates hypoestrogenism as a universal mechanism.
+177	W04-OG-0023	skipped	Prophylaxis during severe acute illness needs clinical review.
+178	W04-OG-0024	flagged	A ruptured corpus luteum can cause hemoperitoneum and hypotension; it does not explain the full pattern as well.
+179	W05-OG-0671	flagged	The protocol cannot safely assure numerous euploid oocytes.
+180	W05-OG-0672	flagged	Do not equate strong single-transfer guidance with universal replacement of multi-embryo transfer.
+181	W05-OG-0673	flagged	Specify prior failed or very low fertilization, not any failed IVF cycle. No demonstrated routine benefit is not proof of exactly zero effect.
+182	W05-OG-0674	flagged	Ask for the blastocyst stage rather than an exact day; later usable blastocysts can also be biopsied. Pronuclear sampling and mosaicism claims also need qualification.
+183	W05-OG-0675	flagged	Explain the broader stimulation-associated luteal insufficiency rather than treating one mechanism as universal. The therapy endpoint is not universal.
+185	W05-OG-0677	skipped	Severe acute complication prophylaxis needs clinical review.
+187	W05-OG-0679	skipped	Exact preventive medication dose and duration need clinical review.
+188	W05-OG-0680	skipped	Emergency surgery recommendation needs clinical review.
+192	W04-OG-0610	flagged	Bronchospasm can be a rare drug reaction; alternatives depend on the emergency context.
+193	W04-OG-0611	flagged	Elevated PaCO2 is a warning sign in context, not a fixed threshold proving impending arrest.
+195	W04-OG-0533	skipped	Exact treatment regimen needs clinical review.
+196	W04-OG-0534	key_wrong	No option reflects the updated evidence on partner treatment and recurrence; specify episode history and guidance.
+201	W05-OG-0813	skipped	Version-specific partner management and newer recurrence evidence need review.
+202	W05-OG-0814	skipped	Guideline-dependent treatment in pregnancy needs clinical review.
+203	W05-OG-0815	key_wrong	No fully correct option: lactobacilli decrease while anaerobes expand, rather than both being lost.
+206	W04-OG-0795	skipped	Exact wear limits depend on device instructions and need verification.
+207	W04-OG-0796	flagged	Switching methods can help but does not guarantee resolution.
+230	W02-OG-193	flagged	Distinguish the separately measured solid diameter from the derived solid proportion used as a predictor.
+255	W02-OG-293	flagged	Rupture to contraction onset is three days, not four.
+324	W02-OG-548	flagged	State that conventional IVF met the prespecified noninferiority criterion, not merely that a universal advantage was not shown.
+361	W02-OG-633	flagged	State explicitly that studied plasma-cell thresholds differ and a universal cutoff is not established.
+391	W02-OG-722	skipped	The precise side-specific source threshold needs verification.
+428	W02-OG-853	flagged	Report the observed lower disease-free survival, not merely failure to show equivalence.
+438	W02-OG-870	flagged	State the growth endpoint result: no demonstrated increase in small-for-gestational-age births.
+456	W04-OG-0290	skipped	Term delivery management needs clinical review.
+458	W04-OG-0292	skipped	Urgent obstetric delivery action needs clinical review.
+459	W05-OG-0081	flagged	The sequence is a heuristic, and loss of reactivity does not establish a particular fetal pH.
+460	W05-OG-0082	skipped	Term delivery management needs clinical review.
+461	W05-OG-0083	flagged	Specify the clinical endpoint and follow-up for any false-negative rate.
+462	W05-OG-0084	flagged	Avoid fixed recovery times and do not imply that normal Doppler rules out fetal compromise.
+464	W04-OG-0073	flagged	A score of 12 need not have all the listed features.
+467	W04-OG-0076	key_wrong	A favorable cervix does not uniquely determine an oxytocin-only induction plan. The rationale supports favorability, not the implied unique induction method.
+468	W05-OG-0411	key_wrong	No correct score is provided; standard component scoring gives 6. Station minus one scores two points.
+470	W05-OG-0413	skipped	Ripening after uterine surgery needs clinical review.
+471	W05-OG-0414	skipped	Emergency intrapartum medication and route need clinical review.
+472	W05-OG-0415	key_wrong	The named trial combination is absent; the closest option names a different drug. Do not combine different regimens under one unsupported halving claim.
+474	W04-OG-0638	skipped	Emergency trauma tests and prophylaxis need clinical review.
+475	W04-OG-0639	skipped	Maternal trauma resuscitation wording needs clinical review.
+476	W04-OG-0640	skipped	Exact trauma monitoring thresholds need clinical review.
+477	W04-OG-0981	key_wrong	Specify destructive stromal invasion and the distinction from permissible microinvasion.
+479	W04-OG-0983	flagged	Use current terminology: former invasive implants are classified as low-grade serous carcinoma.
+481	W04-OG-0229	flagged	Separate the societies rather than assigning one shared nulliparous timing rule.
+482	W04-OG-0230	skipped	Acute intrapartum maneuver needs clinical review.
+484	W04-OG-0232	flagged	A prominent perineal curve is the distinguishing feature; avoid saying Piper forceps have no pelvic curve.
+485	W05-OG-0436	skipped	Exact ECV timing across guidelines needs verification.
+486	W05-OG-0437	skipped	Acute intrapartum maneuver needs clinical review.
+487	W05-OG-0438	flagged	Kielland forceps have minimal pelvic curvature, rather than a categorical absence.
+488	W05-OG-0439	flagged	Avoid presenting approximate fetal weight, angle and complication rates as universal precise thresholds.
+489	W05-OG-0440	skipped	Emergency cervical procedure needs clinical review.
+493	W04-OG-0176	flagged	State the convention including benign fibroma-like tumors; some sources use narrower terminology. State the broad Meigs convention rather than implying all sources use the same definition.
+494	W04-OG-0253	skipped	Precise perioperative antibiotic timing needs clinical review.
+496	W04-OG-0255	skipped	Perioperative antibiotic dose needs clinical review.
+498	W05-OG-0481	key_wrong	Give full group definitions: both require term singleton cephalic pregnancy, and prior cesarean alone is insufficient. Group 10 must be cephalic; group 5 is not universally the largest contributor.
+499	W05-OG-0482	skipped	Exact perioperative antibiotic dose needs clinical review.
+501	W05-OG-0484	skipped	Exact source-specific guidance not independently verified.
+502	W05-OG-0485	skipped	Exact source-specific guidance not independently verified.
+518	W04-OG-0410	flagged	Zero station generally suggests engagement but does not absolutely establish passage of the biparietal diameter. Rationale repeats an unqualified equivalence.
+519	W04-OG-0411	flagged	90 degrees applies to the usual anterior rotation; the stem presents it as an invariant outcome. Rationale needs the anterior rotation assumption.
+520	W04-OG-0412	flagged	Synclitism refers to equidistance of the sagittal suture, not simply its parallelism.
+522	W02-OG-171	skipped	Dated public-health update not independently verified.
+528	W02-OG-429	skipped	Exact wording of the specified classification convention not independently verified.
+529	W02-OG-846	skipped	Exact surveillance timing cannot be independently verified here.
+532	W02-OG-925	skipped	Exact anatomic terminology from the named reporting document not independently verified.
+534	W05-OG-0912	flagged	Closest option mixes the original fornix reference and external os; the lateral offset is from the uterine canal/midline at the prescribed level. Rationale conflates historical reference methods.
+535	W05-OG-0913	flagged	The precise daily decrement is not a universal claim and should distinguish local control from survival.
+536	W05-OG-0914	flagged	The trials evaluated different additions. KEYNOTE-826 tested pembrolizumab plus platinum-taxane with optional bevacizumab; the option reverses optionality. Neither trial establishes the combined/opti
+546	W04-OG-0319	flagged	With microscopic 4.2 mm invasion this can be IA2 under FIGO 2018; tumor width does not upstage it, and radical trachelectomy is not necessarily indicated. The rationale relies on the unsupported IB1 
+549	W05-OG-0902	flagged	IB2 is at least 2 cm but less than 4 cm; make the upper endpoint explicit.
+551	W05-OG-0904	flagged	Stage IB is not solely a measured-depth rule for a macroscopically visible lesion.
+553	W04-OG-0989	skipped	Specialist pregnancy-oncology management cannot be resolved from this information.
+554	W04-OG-0990	flagged	Platinum-based treatment can be considered in selected cases; 'safely administered' overstates certainty and omits individualized fetal and maternal risk assessment. Rationale overstates fetal safety
+555	W04-OG-0991	skipped	Exact operative delivery plan not independently verified.
+557	W04-OG-0077	flagged	A distractor incorrectly states that no cerclage is placed after viability across all indications.
+558	W04-OG-0078	flagged	Previability does not categorically contraindicate indicated delivery.
+559	W04-OG-0079	flagged	A transvaginal stitch can also be removed at a planned caesarean rather than beforehand.
+561	W05-OG-0111	flagged	Cerclage is the clear option; concurrent progesterone is not universally required or preferred. Keyed rationale explains cerclage but does not justify the progesterone addition.
+562	W05-OG-0112	skipped	Exact medication regimen not independently verified.
+563	W05-OG-0113	flagged	Aneuploidy screening does not establish viability and is not an invariant precondition of cerclage.
+565	W05-OG-0115	flagged	The stem never introduces an intervention, though the intended exam-indicated category is clear. The universal timing restriction stated for transabdominal placement is overbroad.
+567	W05-OG-0117	flagged	Distractor explanations overstate contraindications and generalize adverse effects across all twin cases.
+569	W05-OG-0119	skipped	Urgent obstetric management is not independently verified.
+570	W05-OG-0120	flagged	The cited trial addresses failed vaginal cerclage; it should not be presented as direct proof across all post-trachelectomy anatomy.
+571	W04-OG-0313	flagged	Excision is preferred in the named setting, not an absolute requirement across all eligible CIN3 cases.
+572	W04-OG-0314	flagged	Keyed rationale makes 12-week surveillance universal when the interval is individualized.
+577	W05-OG-0858	flagged	The listed choice does not give preferred HPV-based assessment; alternative assessment is not equivalent and fertility concerns alter the repeat-excision choice. The explanation misidentifies the pre
+578	W05-OG-0859	skipped	Urgent bleeding management not independently verified.
+579	W05-OG-0860	flagged	Type 1 transformation zone is not universally required if the zone and lesion can be fully visualized and reached.
+581	W05-OG-0862	flagged	Deferring treatment applies, but a fixed 12-week surveillance interval is not universal.
+582	W05-OG-0863	flagged	For this under-25 patient the age-specific pathway uses colposcopy with cytology rather than the overgeneralized HPV-based pathway.
+583	W05-OG-0864	flagged	HPV-18 NILM can prompt colposcopy because of cancer risk despite a lower immediate CIN3+ estimate.
+585	W05-OG-0866	flagged	The precise residual AIS or occult invasion estimate is not reliable as a single pooled claim.
+586	W05-OG-0867	flagged	The universal initial workup wording omits special cytology categories and pregnancy caveats. The rationale retains the universal overstatement and does not specify the pertinent exceptions.
+587	W05-OG-0868	flagged	Hysterectomy is not mandatory after completion of childbearing if follow-up testing remains consistently negative.
+588	W05-OG-0869	skipped	Blind record transcription did not align; requires a fresh independent review.
+589	W05-OG-0870	skipped	Blind record transcription did not align; requires a fresh independent review.
+590	W05-OG-0846	skipped	Blind record transcription did not align; requires a fresh independent review.
+591	W05-OG-0847	skipped	Blind record transcription did not align; requires a fresh independent review.
+592	W05-OG-0848	skipped	Blind record transcription did not align; requires a fresh independent review.
+593	W05-OG-0849	skipped	Blind record transcription did not align; requires a fresh independent review.
+594	W05-OG-0850	skipped	Blind record transcription did not align; requires a fresh independent review.
+595	W05-OG-0851	skipped	Blind record transcription did not align; requires a fresh independent review.
+596	W05-OG-0852	skipped	Blind record transcription did not align; requires a fresh independent review.
+597	W05-OG-0853	skipped	Blind record transcription did not align; requires a fresh independent review.
+598	W05-OG-0854	skipped	Blind record transcription did not align; requires a fresh independent review.
+599	W05-OG-0855	skipped	Blind record transcription did not align; requires a fresh independent review.
+605	W04-OG-0997	flagged	A single negative pregnancy result is not a universal exclusion where a high-dose assay hook effect is possible.
+606	W04-OG-0998	skipped	Urgent treatment details not independently verified.
+607	W04-OG-0999	skipped	Exact procedural medication details not independently verified.
+614	W04-OG-0085	skipped	Urgent antibiotic regimen not independently verified.
+615	W04-OG-0086	flagged	A tachycardic baseline does not meet Category I criteria; intra-amniotic infection alone is not an indication for caesarean.
+616	W04-OG-0087	skipped	Exact perioperative antibiotic regimen not independently verified.
+618	W05-OG-0356	skipped	Urgent obstetric treatment not independently verified.
+619	W05-OG-0357	skipped	Exact perioperative antibiotic regimen not independently verified.
+620	W05-OG-0358	skipped	Exact source-specific postpartum regimen cannot be independently verified.
+621	W05-OG-0359	flagged	Atonic postpartum hemorrhage fits; dysfunctional labor is not itself a third-stage complication.
+622	W05-OG-0360	flagged	The stem asks for one organism but the option groups multiple organisms. The explanation names multiple taxa, not a single most frequently isolated pathogen.
+623	W04-OG-0725	flagged	Six months is a traditional threshold; noncyclic pain is not a necessary qualifier across definitions. The keyed definition is too narrow across contemporary definitions of chronic pelvic pain.
+625	W04-OG-0727	flagged	A normal scan and laparoscopy make advanced disease less likely but should not be framed as infallible exclusion.
+626	W04-OG-0728	flagged	The rationale treats systemic neuromodulators as a proven superior bundle; gabapentin lacks demonstrated benefit in idiopathic chronic pelvic pain.
+629	W05-OG-0768	flagged	Arterial flow may persist in ovarian torsion.
+631	W05-OG-0770	flagged	A functional-disability requirement and six-month timing are not uniform across all contemporary definitions.
+643	W04-OG-0553	flagged	The no-aura distractor rationale omits the initiation-versus-continuation distinction.
+647	W05-OG-0771	flagged	The no-aura distractor rationale omits the initiation-versus-continuation distinction.
+651	W05-OG-0775	flagged	Rifampin can interact with drospirenone-containing contraceptives through enzyme induction despite no relevant potassium mechanism.
+653	W04-OG-0710	flagged	The intended clinician-administered option includes cryotherapy, which is a procedure rather than a topical therapy. Provider-applied treatments may be used when appropriate; the blanket safety langu
+658	W04-OG-0903	skipped	Urgent intervention not independently verified.
+659	W04-OG-0904	flagged	A reassuring repeat screening trend or normal electrolytes alone does not confirm exclusion of CAH.
+662	W04-OG-0863	skipped	Delivery-room resuscitation protocol not independently verified.
+664	W04-OG-0617	skipped	Exact neonatal treatment course not independently verified.
+687	W02-OG-888	skipped	Exact source-specific initiation and continuation categories not independently verified.
+702	W05-OG-0783	flagged	A device not visualized in the uterus may be expelled or extrauterine; ultrasound alone does not establish the difference.
+705	W05-OG-0786	flagged	The comparative advantage is credible; the rationale should not generalize first-line treatment across all abnormal bleeding etiologies.
+709	W05-OG-0790	flagged	The rationale implies an implantation-blocking primary mechanism instead of the prevention of pregnancy, usually before fertilization.
+712	W04-OG-0145	skipped	Urgent obstetric management not independently verified.
+713	W04-OG-0146	skipped	Urgent obstetric maneuvers not independently verified.
+714	W04-OG-0147	skipped	Urgent route-of-delivery decision not independently verified.
+715	W04-OG-0148	flagged	Engagement reduces the risk rather than completely protecting against prolapse.
+716	W05-OG-0471	skipped	Urgent obstetric management not independently verified.
+717	W05-OG-0472	skipped	Exact emergency protocol not independently verified.
+718	W05-OG-0473	flagged	Funic presentation need not be limited to intact membranes; the answer overstates that distinction. The explanation repeats the incorrect intact-membrane restriction.
+719	W05-OG-0474	skipped	Urgent route-of-delivery decision not independently verified.
+720	W05-OG-0475	flagged	The near-50% estimate commonly refers to iatrogenic contributors collectively, not to amniotomy alone. The key supplies a valid mechanism but does not support the near-50% attributed fraction.
+723	W04-OG-0854	flagged	Severe maternal itching itself is morbidity; the reassurance should be about lack of established adverse fetal outcome.
+724	W04-OG-0855	flagged	Elevated bile acids remain relevant, but fasting collection is not mandatory in all diagnostic frameworks.
+725	W04-OG-0856	skipped	Urgent pregnancy-specific treatment not independently verified.
+727	W04-OG-0582	skipped	Emergency procedural management added in the explanations is not independently verified.
+728	W04-OG-0583	flagged	Early-cycle visualization is favored because the lining is thin; 'avascular' is inaccurate.
+729	W04-OG-0584	flagged	Known gynecologic cancer should not be described as a blanket contraindication to diagnostic hysteroscopy.
+732	W05-OG-0006	flagged	The screening threshold varies by context and elevated AFP is not guaranteed in every open defect.
+733	W05-OG-0007	flagged	AFP can be elevated with gastroschisis but not universally above the stated cutoff.
+736	W05-OG-0010	flagged	The prognostic association does not establish a specific placental mechanism in every elevated-AFP case.
+762	W02-OG-783	skipped	Exact staging and annotation in the named revision not independently verified.
+763	W02-OG-784	skipped	Exact nodal size threshold in the named revision not independently verified.
+765	W02-OG-788	skipped	Exact CT lesion counting rule in the named revision not independently verified.
+773	W04-OG-0445	skipped	Exact emergency medication regimen not independently verified.
+774	W04-OG-0446	skipped	Exact emergency treatment and dose not independently verified.
+775	W04-OG-0447	skipped	Exact therapeutic range in emergency care not independently verified.
+776	W04-OG-0448	skipped	Exact anticonvulsant duration in obstetric emergency care not independently verified.
+777	W05-OG-0211	skipped	Exact emergency dosing regimen not independently verified.
+778	W05-OG-0212	skipped	Exact urgent pharmacological intervention not independently verified.
+780	W05-OG-0214	skipped	Exact postpartum anticonvulsant protocol not independently verified.
+781	W05-OG-0215	skipped	Additional emergency drug recommendations in the rationale are not independently verified.
+791	W02-OG-786	skipped	Exact antecedent-pregnancy coding rule in the named revision not independently verified.
+792	W05-OG-0126	flagged	Serial hCG and follow-up imaging are appropriate; the timing of the repeat scan need not always be exactly 48 hours. The cutoff is not an absolute diagnostic demarcation; the explanation does not jus
+793	W05-OG-0127	flagged	This is a commonly expected lower bound, not an absolute minimum establishing viability or nonviability. Observed viability can fall below modeled values; the explanation should call them risk estima
+794	W05-OG-0128	flagged	The finding is better described as intracavitary fluid; the appearance alone does not prove location or establish an ectopic. The wording makes a nondefinitive fluid appearance sound pathognomonic.
+795	W05-OG-0129	flagged	A low value strongly suggests nonviability but does not confirm it with certainty or establish location. A very low progesterone is suggestive, not absolute; exact specificity depends on the setting.
+796	W05-OG-0130	flagged	Call-Exner bodies are characteristic, not invariably pathognomonic.
+797	W05-OG-0136	skipped	Procedure choice for acute rupture and application of the named evidence not independently verified.
+798	W05-OG-0137	flagged	Prophylactic treatment is not a substitute for serial post-procedure follow-up.
+799	W05-OG-0138	flagged	The imaging identifies the subtype; the exact rupture window is variable.
+800	W05-OG-0139	flagged	The site association is classical; the exact rupture timing is not reliable in an individual case. The explanation repeats an overly precise timing claim.
+803	W05-OG-0142	skipped	Specialist procedural management not independently verified.
+804	W05-OG-0143	flagged	Risk is substantial, but 'almost inevitable' overstates the certainty of severe complications. The distractors describe progression as unavoidable rather than a materially raised risk.
+806	W05-OG-0145	flagged	The observed ART association does not establish a universal procedure-specific causal increase.
+807	W05-OG-0146	flagged	Villi establish intrauterine pregnancy tissue; a large biochemical decline can support resolution without proving the location by itself. A rapid decline can support resolution, but only tissue confi
+808	W05-OG-0147	skipped	Exact surveillance schedule not independently verified.
+809	W05-OG-0148	flagged	Progesterone applies to the M6P variant; the stem does not distinguish the model variants. Progesterone identifies the M6P variant rather than every M6 implementation.
+810	W05-OG-0149	skipped	Management of a persistent pregnancy of unknown location not independently verified.
+811	W05-OG-0150	flagged	The stem gives away the frequency range being tested.
+818	W04-OG-0381	flagged	Surgery is favored, but 'bars' oversimplifies differences between relative and absolute contraindications across frameworks.
+819	W04-OG-0382	skipped	Exact repeat treatment decision not independently verified.
+820	W04-OG-0383	flagged	Potential exposure and harm are not equivalent to demonstrated toxicity in every infant; guidance depends on regimen.
+821	W04-OG-0384	flagged	A nonsignificant difference is not proof of equivalence, and repeat ectopic risk is not eliminated.
+822	W05-OG-0131	flagged	A rise can occur by day 4; the proposed mechanism is not established from the laboratory trend alone. The early trend does not prove treatment success or the mechanism stated in the choice.
+824	W05-OG-0133	flagged	The anti-D rule in the distractor does not apply universally to medical management.
+825	W05-OG-0134	flagged	The pharmacokinetic claim overstates the rationale for a conservative waiting interval.
+826	W05-OG-0135	flagged	Stability alone does not exclude rupture, and new or persistent pain still needs clinical assessment.
+832	W04-OG-0561	flagged	The Cu-IUD option is correct; the rationale overgeneralizes the evidence and guideline status for LNG-IUS as an interchangeable alternative.
+833	W04-OG-0562	flagged	Regulatory labeling and practice windows are not identical across jurisdictions.
+835	W04-OG-0564	flagged	Starting the contraceptive still depends on its usual eligibility criteria; the pharmacodynamic delay does not imply complete safety for everyone.
+837	W05-OG-0792	flagged	The evidence generally favors ulipristal over levonorgestrel at higher BMI but does not establish efficacy as preserved at every BMI.
+851	W04-OG-0310	flagged	Under the named 2023 revision, distant organ metastases are not the blanket Stage IVB definition.
+853	W04-OG-0312	flagged	Lynch syndrome is correct, but the quoted lifetime risk is not uniform across mismatch-repair genes.
+856	W05-OG-0918	flagged	The distractor uses older IVB terminology for distant organs, inconsistent with the cited 2023 system.
+858	W05-OG-0920	flagged	Omental and peritoneal assessment is the distinction; the exact omental procedure varies by guideline and should not be presented as universal. Omental assessment approach and adjuvant treatment depe
+859	W05-OG-0921	flagged	POLEmut is favorable, but a precise survival figure requires a population and time horizon; de-escalation also depends on stage. Survival estimates require their study population and time horizon; th
+860	W05-OG-0922	flagged	The stage is correct; adjuvant treatment is not determined by molecular status alone.
+861	W05-OG-0923	flagged	The pattern warrants hereditary risk assessment, but tumor loss alone does not establish a germline cause.
+869	W05-OG-0877	flagged	The described schedule matches the usual RCOG approach; the separate ACOG attribution is not established for nonatypical hyperplasia.
+870	W05-OG-0878	skipped	Exact medication selection and dose not independently verified.
+875	W05-OG-0883	flagged	Careful sampling to exclude carcinoma is important, but pelvic MRI is not a universal mandatory step for every EIN case. MRI does not by itself exclude occult cancer or microscopic invasion and is no
+876	W05-OG-0884	flagged	Crowded glands exceeding stroma is the usual morphologic descriptor; an exact gland-area threshold of greater than 55% should not be treated as universal. The rationale equates nonidentical quantitat
+877	W05-OG-0885	flagged	The biopsy interval is sound; subsequent conception and definitive surgery timing should be individualized after response.
+882	W05-OG-0756	flagged	Greater than 5 mm is a historical convention, not a universal formal requirement in current definitions. The explanation presents a historical depth convention as a universal current formal criterion
+904	W02-OG-919	skipped	Exact consensus reporting assignment not independently verified.
+905	W02-OG-920	skipped	Exact consensus subdivision not independently verified.
+907	W02-OG-923	skipped	Exact consensus location convention not independently verified.
+908	W02-OG-924	skipped	Exact consensus agreement fields not independently verified.
+909	W02-OG-926	skipped	Exact consensus agreement fields not independently verified.
+910	W02-OG-927	skipped	Exact consensus compartment definitions not independently verified.
+914	W02-OG-936	skipped	Exact source-specific comparison not independently verified.
+917	W05-OG-0751	flagged	Retrograde menstruation is a leading hypothesis, not an established complete explanation of most cases.
+920	W05-OG-0754	flagged	Glands, stroma and hemosiderin are classic findings; all three are not required in every diagnostic specimen. The explanation and option disagree on how many features are required and do not allow su
+924	W05-OG-0763	flagged	Lack of proven live-birth benefit is clear, but a reduced oocyte yield is not invariant.
+925	W05-OG-0764	flagged	Cystectomy reduces recurrence versus simple drainage/coagulation; universal superiority for spontaneous pregnancy is too strong. The recurrence rationale does not establish superior spontaneous pregn
+926	W05-OG-0765	flagged	No proven fertility improvement is not proof of exactly zero effect across all populations.
+934	W04-OG-0251	skipped	Exact perioperative pharmacologic protocol not independently verified.
+937	W05-OG-0477	skipped	Exact obstetric procedural specification not independently verified.
+939	W05-OG-0479	flagged	Offering an elective caesarean is appropriate, but it cannot guarantee prevention of permanent incontinence.
+940	W05-OG-0480	skipped	Exact repair-material guideline and comparative outcome claims not independently verified.
+948	W04-OG-0237	skipped	Urgent route-of-delivery decision not independently verified.
+949	W04-OG-0238	flagged	Vaginal birth may be possible with mentoanterior presentation and normal progress; the option should not imply delivery mode is guaranteed. The explanation says vaginal birth occurs rather than stati
+952	W05-OG-0441	flagged	The correct route assumes persistence at term; exact pelvic dimensions and universal outcomes are overgeneralized.
+954	W05-OG-0443	flagged	Vaginal birth may be possible with normal progress, rather than predictably safe or guaranteed on these findings alone. Vaginal birth may be possible when mentoanterior and progressing, but the ratio
+955	W05-OG-0444	skipped	Urgent obstetric operative management not independently verified.
+956	W05-OG-0445	flagged	The distractor asserts an unestablished certain conversion to transverse presentation.
+959	W05-OG-0838	flagged	Detection of nonviable DNA is one limitation, but the degree and source of false positivity depend on assay and setting. Assay performance varies, and nonviable DNA or contamination is only part of t
+961	W05-OG-0840	flagged	Management of a hydrosalpinx is case-dependent and a hydrosalpinx was not established in this stem.
+964	W04-OG-0599	flagged	A high isolated FSH value is not by itself diagnostic of premature ovarian insufficiency.
+966	W04-OG-0797	flagged	Outside days 8–19 is not an absolute infertile state; this is a method-defined schedule.
+967	W04-OG-0798	flagged	A basal temperature shift is often retrospective but does not definitively confirm ovulation alone.
+968	W04-OG-0799	flagged	Thick mucus is less favorable to sperm rather than universally impenetrable.
+969	W04-OG-0800	flagged	The typical-use estimate is conventional; emergency contraception is an option after an exposure, not the only relevant backup or alternative.
+971	W04-OG-0926	flagged	Letrozole usually lowers peak estradiol; physiological levels and oncological safety cannot be guaranteed in every case.
+972	W04-OG-0927	flagged	Tissue preservation is the standard option before puberty when feasible, but the stem overstates feasibility as universal. Tissue freezing is the established prepubertal option, but immediate feasibi
+973	W04-OG-0928	flagged	Transposition reduces ovarian radiation exposure but is not a complete shield against scatter.
+974	W05-OG-0681	flagged	Letrozole limits estradiol exposure; 'safely low' implies a universal safety threshold or guarantee. Adjunct letrozole reduces exposure without an invariant estradiol level or individual safety guara
+976	W05-OG-0683	flagged	Alkylators are the high-risk class, but the rationale attributes one molecular mechanism to every example.
+977	W05-OG-0684	flagged	The distractor generalizes vitrification outcome statistics beyond a defined cohort and outcome.
+978	W05-OG-0685	flagged	Preservation rates depend on exposure and technique; the quoted range is not universally applicable.
+979	W04-OG-0601	flagged	Only a portion of umbilical venous blood bypasses hepatic sinusoids through the ductus venosus.
+983	W04-OG-0285	flagged	These are recognized abnormalities, but their order is not fixed and this sequence is not inevitable. The rationale presents a variable Doppler course as an invariant sequence.
+984	W04-OG-0286	skipped	Exact indicated delivery timing and route not independently verified.
+986	W04-OG-0288	flagged	An a-wave refers to atrial contraction; 'during systole' should explicitly distinguish atrial from ventricular systole.
+987	W05-OG-0026	skipped	Exact physiological threshold not independently verified.
+988	W05-OG-0027	skipped	Exact indicated delivery timing and route not independently verified.
+989	W05-OG-0028	skipped	Exact indicated delivery timing not independently verified.
+990	W05-OG-0029	skipped	Exact indicated delivery timing not independently verified.
+991	W05-OG-0030	flagged	Fetal-side sampling is not reserved only for twin cord identification; the free loop remains the usual standard.
+993	W05-OG-0032	flagged	Loss of autoregulation is a concern, but a single normalized value is not proof of a preterminal state. The finding may flag deterioration but does not prove edema or impending demise.
+995	W05-OG-0034	flagged	Probe pressure can alter diastolic flow; the distractor overstates this as collapse.
+997	W05-OG-0036	flagged	The finding can reflect elevated central venous pressure or altered cardiac compliance; it is not specific for myocardial hypoxia. Reversal reflects altered central venous hemodynamics and is not its
+998	W05-OG-0037	flagged	The trial did not establish a statistically conclusive primary composite superiority and did not have an MCA-only trigger arm.
+999	W05-OG-0038	skipped	Exact urgent protocol trigger not independently verified.
+1000	W05-OG-0039	flagged	These are late abnormalities, but the claimed immediate progression to collapse or death is not a universal sequence. Late venous findings are concerning but do not universally signal terminal acidae
+1001	W05-OG-0040	skipped	Requires specialist or current guidance verification.
+1002	W04-OG-0689	flagged	The explanation implies a settled bradykinin mechanism for oxygen-mediated ductal constriction.
+1003	W04-OG-0690	skipped	Requires specialist or current guidance verification.
+1005	W04-OG-0692	skipped	Requires specialist or current guidance verification.
+1008	W04-OG-0463	flagged	The distractor explanation treats ponderal index patterns as absolute.
+1009	W04-OG-0464	skipped	Requires specialist or current guidance verification.
+1011	W05-OG-0042	flagged	Ambiguity in the stem or options.
+1012	W05-OG-0043	skipped	Requires specialist or current guidance verification.
+1014	W05-OG-0045	skipped	Requires specialist or current guidance verification.
+1017	W04-OG-0607	flagged	Near-adult HbF percentages by four months are overstated; the decline is gradual and age-dependent.
+1018	W04-OG-0608	skipped	Unclear best answer from the information provided.
+1023	W02-OG-684	skipped	Requires specialist or current guidance verification.
+1024	W05-OG-0496	skipped	Requires specialist or current guidance verification.
+1026	W05-OG-0498	skipped	Requires specialist or current guidance verification.
+1028	W05-OG-0500	skipped	Requires specialist or current guidance verification.
+1030	W5I017	flagged	Wording overstates a nonabsolute finding. The explanation does not establish a single invariably first lost component.
+1033	W04-OG-0225	flagged	Occiput posterior is not itself equivalent to a deflexed vertex.
+1072	W02-OG-281	skipped	Requires specialist or current guidance verification.
+1073	W02-OG-287	skipped	Requires specialist or current guidance verification.
+1074	W02-OG-288	skipped	Requires specialist or current guidance verification.
+1075	W02-OG-290	skipped	Requires specialist or current guidance verification.
+1078	W02-OG-309	skipped	Requires specialist or current guidance verification.
+1083	W02-OG-369	skipped	Requires specialist or current guidance verification.
+1084	W02-OG-373	skipped	Requires specialist or current guidance verification.
+1103	W02-OG-467	skipped	Requires specialist or current guidance verification.
+1109	W02-OG-475	skipped	Requires specialist or current guidance verification.
+1112	W02-OG-495	skipped	Requires specialist or current guidance verification.
+1131	W02-OG-518	skipped	Requires specialist or current guidance verification.
+1133	W02-OG-520	skipped	Requires specialist or current guidance verification.
+1137	W02-OG-525	skipped	Requires specialist or current guidance verification.
+1138	W02-OG-526	skipped	Requires specialist or current guidance verification.
+1140	W02-OG-532	skipped	Requires specialist or current guidance verification.
+1142	W02-OG-536	skipped	Requires specialist or current guidance verification.
+1148	W02-OG-626	skipped	Requires specialist or current guidance verification.
+1150	W02-OG-637	skipped	Requires specialist or current guidance verification.
+1152	W02-OG-645	skipped	Requires specialist or current guidance verification.
+1153	W02-OG-646	skipped	Requires specialist or current guidance verification.
+1154	W02-OG-648	skipped	Requires specialist or current guidance verification.
+1180	W02-OG-732	skipped	Requires specialist or current guidance verification.
+1200	W02-OG-778	skipped	Requires specialist or current guidance verification.
+1203	W02-OG-801	skipped	Requires specialist or current guidance verification.
+1223	W02-OG-939	skipped	Requires specialist or current guidance verification.
+1225	W02-OG-941	skipped	Requires specialist or current guidance verification.
+1243	W02-OG-991	skipped	Requires specialist or current guidance verification.
+1249	W05-OG-0086	flagged	Wording overstates a nonabsolute finding. A normal four-chamber view is possible in transposition, not guaranteed.
+1250	W05-OG-0087	skipped	Requires specialist or current guidance verification.
+1252	W05-OG-0089	skipped	Requires specialist or current guidance verification.
+1253	W05-OG-0090	skipped	Requires specialist or current guidance verification.
+1254	W04-OG-0869	skipped	Requires specialist or current guidance verification.
+1255	W04-OG-0870	skipped	Requires specialist or current guidance verification.
+1257	W04-OG-0872	skipped	Requires specialist or current guidance verification.
+1264	W04-OG-0346	skipped	Requires specialist or current guidance verification.
+1265	W04-OG-0347	skipped	Requires specialist or current guidance verification.
+1269	W05-OG-0713	skipped	Requires specialist or current guidance verification.
+1270	W05-OG-0714	flagged	Ambiguity in the stem or options. The notation example does not establish those exact digits without the lesion's relationships and intramural proportions.
+1271	W05-OG-0715	skipped	Requires specialist or current guidance verification.
+1272	W04-OG-0277	flagged	Increased NT is a screening association, not a universal fixed cutoff in affected pregnancies.
+1273	W04-OG-0278	flagged	Wording overstates a nonabsolute finding.
+1275	W04-OG-0280	skipped	Requires specialist or current guidance verification.
+1277	W05-OG-0002	flagged	The triploidy rationale treats a variable sonographic feature as absent in all such cases.
+1278	W05-OG-0003	flagged	The stated CRL endpoints are included in the validity window.
+1279	W05-OG-0004	skipped	Requires specialist or current guidance verification.
+1280	W05-OG-0005	flagged	Clinical framing needs qualification or specialist review. The association is not a reliable individual prediction or proof of impaired invasion.
+1281	W05-OG-0011	flagged	Clinical framing needs qualification or specialist review. A fixed fetal-fraction cutoff is not universal across platforms.
+1282	W05-OG-0012	flagged	The rationale should distinguish offering diagnostic confirmation from requiring a procedure.
+1284	W05-OG-0014	flagged	The distractor rationale should address the vanishing twin, not imply heparin never interferes with assays.
+1285	W05-OG-0015	flagged	Wording overstates a nonabsolute finding. The pattern can raise concern for malignancy but has other explanations.
+1286	W04-OG-0665	skipped	Requires specialist or current guidance verification.
+1287	W04-OG-0666	skipped	Requires specialist or current guidance verification.
+1288	W04-OG-0667	flagged	Distractors are weak or categorically mismatched.
+1289	W04-OG-0668	skipped	Requires specialist or current guidance verification.
+1291	W04-OG-0914	skipped	Requires specialist or current guidance verification.
+1292	W04-OG-0915	flagged	One distractor explanation incorrectly conflates diagnostic features of preeclampsia and HELLP.
+1293	W04-OG-0916	skipped	Requires specialist or current guidance verification.
+1294	W04-OG-0753	skipped	Requires specialist or current guidance verification.
+1295	W04-OG-0754	flagged	A negative urine marker alone does not exclude ectopic pregnancy.
+1296	W04-OG-0755	skipped	Requires specialist or current guidance verification.
+1297	W04-OG-0756	skipped	Requires specialist or current guidance verification.
+1299	W04-OG-0634	skipped	Requires specialist or current guidance verification.
+1300	W04-OG-0635	flagged	The explanation adds an unqualified surgical indication about a distinct condition.
+1301	W04-OG-0636	flagged	Clinical framing needs qualification or specialist review.
+1303	W04-OG-0037	skipped	Requires specialist or current guidance verification.
+1304	W04-OG-0038	skipped	Requires specialist or current guidance verification.
+1305	W04-OG-0039	skipped	Requires specialist or current guidance verification.
+1306	W04-OG-0040	skipped	Requires specialist or current guidance verification.
+1309	W05-OG-0363	skipped	Requires specialist or current guidance verification.
+1310	W05-OG-0364	skipped	Requires specialist or current guidance verification.
+1311	W05-OG-0365	skipped	Requires specialist or current guidance verification.
+1314	W05-OG-0827	skipped	Requires specialist or current guidance verification.
+1315	W05-OG-0828	skipped	Requires specialist or current guidance verification.
+1316	W05-OG-0829	skipped	Requires specialist or current guidance verification.
+1318	W04-OG-0529	skipped	Requires specialist or current guidance verification.
+1319	W04-OG-0530	skipped	Requires specialist or current guidance verification.
+1320	W04-OG-0531	skipped	Requires specialist or current guidance verification.
+1323	W04-OG-0974	flagged	Wording overstates a nonabsolute finding.
+1324	W04-OG-0975	skipped	Requires specialist or current guidance verification.
+1325	W04-OG-0976	flagged	Wording overstates a nonabsolute finding. A term antecedent adds points, but does not by itself determine timing, overall risk, or treatment.
+1329	W02-OG-382	skipped	Requires specialist or current guidance verification.
+1332	W05-OG-0236	skipped	Requires specialist or current guidance verification.
+1333	W05-OG-0237	flagged	Wording overstates a nonabsolute finding. The distractor wording conflates limited long-term evidence with established lack of safety.
+1334	W05-OG-0238	skipped	Requires specialist or current guidance verification.
+1335	W05-OG-0239	skipped	Requires specialist or current guidance verification.
+1336	W05-OG-0240	skipped	Requires specialist or current guidance verification.
+1337	W05-OG-0241	flagged	Wording overstates a nonabsolute finding.
+1339	W05-OG-0243	skipped	Requires specialist or current guidance verification.
+1340	W05-OG-0244	skipped	Requires specialist or current guidance verification.
+1349	W04-OG-0398	skipped	Requires specialist or current guidance verification.
+1350	W04-OG-0399	skipped	Requires specialist or current guidance verification.
+1351	W04-OG-0400	skipped	Requires specialist or current guidance verification.
+1352	W05-OG-0231	skipped	Requires specialist or current guidance verification.
+1354	W05-OG-0233	flagged	The supplied results fit overt diabetes, but the explanation overgeneralizes diagnosis from one standalone result.
+1355	W05-OG-0234	skipped	Requires specialist or current guidance verification.
+1356	W05-OG-0235	skipped	Requires specialist or current guidance verification.
+1357	W04-OG-0181	skipped	Requires specialist or current guidance verification.
+1360	W04-OG-0184	flagged	Wording overstates a nonabsolute finding. The explanation guarantees neonatal outcomes rather than describing the usual absence of excess risk.
+1364	W04-OG-0034	flagged	Terminology or staging needs clarification.
+1365	W04-OG-0035	skipped	Requires specialist or current guidance verification.
+1366	W04-OG-0036	flagged	Marker performance varies and is especially useful when the marker was elevated at baseline.
+1368	W05-OG-0942	flagged	Wording overstates a nonabsolute finding. The endocrine phenotype is usually estrogenic but rare androgen-producing cases occur.
+1370	W05-OG-0944	flagged	The distractor explanation overstates that all granulosa tumors lack androgen production.
+1371	W05-OG-0945	skipped	Requires specialist or current guidance verification.
+1376	W02-OG-785	skipped	Requires specialist or current guidance verification.
+1377	W02-OG-792	skipped	Requires specialist or current guidance verification.
+1378	W05-OG-0161	skipped	Requires specialist or current guidance verification.
+1379	W05-OG-0162	skipped	Requires specialist or current guidance verification.
+1380	W05-OG-0163	flagged	Vaginal involvement does not fix the stage at II if higher-stage spread is present.
+1381	W05-OG-0164	flagged	The explanation overgeneralizes the histologic distribution after a nonmolar pregnancy.
+1385	W04-OG-0301	skipped	Requires specialist or current guidance verification.
+1386	W04-OG-0302	skipped	Requires specialist or current guidance verification.
+1387	W04-OG-0303	skipped	Requires specialist or current guidance verification.
+1388	W04-OG-0304	skipped	Requires specialist or current guidance verification.
+1389	W05-OG-0166	flagged	Clinical framing needs qualification or specialist review.
+1390	W05-OG-0167	skipped	Requires specialist or current guidance verification.
+1391	W05-OG-0168	skipped	Requires specialist or current guidance verification.
+1392	W05-OG-0169	skipped	Unclear best answer from the information provided.
+1393	W05-OG-0170	flagged	Antecedent type determines the score entry; the explanation overstates the reasons as applying to every case.
+1394	W05-OG-0171	flagged	Wording overstates a nonabsolute finding. Excellent outcomes are not a guarantee of individual fertility preservation.
+1395	W05-OG-0172	skipped	Requires specialist or current guidance verification.
+1396	W05-OG-0173	skipped	Requires specialist or current guidance verification.
+1397	W05-OG-0174	skipped	Requires specialist or current guidance verification.
+1399	W05-OG-0176	skipped	Requires specialist or current guidance verification.
+1400	W05-OG-0177	skipped	Requires specialist or current guidance verification.
+1401	W05-OG-0178	skipped	Requires specialist or current guidance verification.
+1402	W05-OG-0179	skipped	Requires specialist or current guidance verification.
+1403	W05-OG-0180	skipped	Requires specialist or current guidance verification.
+1413	W02-OG-181	flagged	The explanation does not specify why isolated staining should not override unequivocal low-grade morphology.
+1464	W02-OG-848	skipped	Requires specialist or current guidance verification.
+1483	W04-OG-0441	skipped	Requires specialist or current guidance verification.
+1484	W04-OG-0442	skipped	Requires specialist or current guidance verification.
+1485	W04-OG-0443	skipped	Requires specialist or current guidance verification.
+1486	W04-OG-0444	skipped	Requires specialist or current guidance verification.
+1487	W05-OG-0221	flagged	Wording overstates a nonabsolute finding. The explanation mixes diagnostic frameworks and gives an unqualified frequency estimate.
+1488	W05-OG-0222	skipped	Requires specialist or current guidance verification.
+1491	W05-OG-0225	skipped	Requires specialist or current guidance verification.
+1492	W04-OG-0829	flagged	Wording overstates a nonabsolute finding. The outcome is not unique to this virus and the reported mortality is context-dependent.
+1493	W04-OG-0830	flagged	The rationale should distinguish animal reproductive toxicity from established human outcomes and avoid blanket ICU advice.
+1495	W04-OG-0832	skipped	Requires specialist or current guidance verification.
+1497	W04-OG-0358	flagged	Wording overstates a nonabsolute finding. The stimulation threshold is assay-dependent and no stimulated result is provided.
+1498	W04-OG-0359	flagged	The explanation should frame fetal effects as a potential risk rather than an established human outcome.
+1499	W04-OG-0360	flagged	Wording overstates a nonabsolute finding. An adrenal biochemical source does not by itself establish a neoplasm.
+1500	W05-OG-0646	flagged	The explanation treats assay-dependent cutoffs and exclusion as universal.
+1501	W05-OG-0647	key_wrong	Ovarian source is likely, but the tumor subtype is not established by this pattern. The exclusion rationale wrongly treats high DHEAS as universal for adrenal carcinoma.
+1502	W05-OG-0648	flagged	The keyed explanation conflates the distinct mechanisms of the listed antiandrogens.
+1505	W04-OG-0041	skipped	Requires current clinical guidance verification.
+1506	W04-OG-0042	skipped	Requires current clinical guidance verification.
+1507	W04-OG-0043	skipped	Requires current clinical guidance verification.
+1508	W04-OG-0044	skipped	Emergency medication guidance requires verification.
+1509	W05-OG-0281	skipped	Requires current clinical guidance verification.
+1510	W05-OG-0282	skipped	Requires current clinical guidance verification.
+1511	W05-OG-0283	skipped	Requires current clinical guidance verification.
+1512	W05-OG-0284	skipped	Emergency medication guidance requires verification.
+1513	W05-OG-0285	flagged	Percentage depends on whether breastfeeding and specific transmission intervals are counted.
+1517	W02-OG-616	skipped	Requires current clinical guidance verification.
+1522	W04-OG-0713	skipped	Requires current clinical guidance verification.
+1523	W04-OG-0714	skipped	Requires current clinical guidance verification.
+1525	W04-OG-0716	flagged	The percentage refers to cancer burden attributable to covered genotypes, not the fraction of all oncogenic HPV types.
+1527	W05-OG-0842	skipped	Requires current clinical guidance verification.
+1528	W05-OG-0843	key_wrong	Reassurance should say inadvertent exposure does not warrant intervention, not guarantee no harm. The option promises no harm, while the keyed rationale correctly states no known teratogenicity.
+1529	W05-OG-0844	flagged	Uncovered cancer burden is not equivalent to a patient's residual risk.
+1530	W05-OG-0845	skipped	Requires current clinical guidance verification.
+1535	W05-OG-0156	skipped	Requires current clinical guidance verification.
+1536	W05-OG-0157	skipped	Requires current clinical guidance verification.
+1537	W05-OG-0158	skipped	Requires current clinical guidance verification.
+1538	W05-OG-0159	skipped	Requires current clinical guidance verification.
+1539	W05-OG-0160	skipped	Specific risk estimate depends on population and needs source verification.
+1545	W04-OG-0490	skipped	Exact operative medication timing requires verification.
+1546	W04-OG-0491	skipped	Exact follow-up and intrauterine contraception guidance require verification.
+1548	W05-OG-0151	key_wrong	A negative stain alone is not confirmatory, and rare biparental complete moles undermine the blanket genotype claim.
+1549	W05-OG-0152	key_wrong	The selected option describes the common mechanism but does not explain why 46,YY is nonviable.
+1551	W05-OG-0154	key_wrong	Intact hCG has weak thyrotropic activity. Neither the alpha subunit nor free beta-hCG alone explains it.
+1554	W04-OG-0046	flagged	The steroid rationale treats a disputed cleft-risk association as established.
+1556	W04-OG-0048	flagged	The reasons for endoscopy are not limited to bleeding or suspected refractory ulcers.
+1557	W05-OG-0186	skipped	Exact dosing and acute treatment require verification.
+1558	W05-OG-0187	flagged	Fetal thyroid injury from radioiodine depends on gestational uptake, although use is contraindicated throughout pregnancy.
+1559	W05-OG-0188	key_wrong	Historical features are not mandatory diagnostic criteria, especially ketonuria. Neither ketonuria nor a fixed weight-loss percentage is required by contemporary diagnostic criteria.
+1560	W05-OG-0189	skipped	Requires current clinical guidance verification.
+1564	W04-OG-0193	flagged	The surgery rationale omits other indications and appropriate shared decision-making.
+1568	W05-OG-0641	skipped	Exact drug dosing needs verification.
+1569	W05-OG-0642	flagged	Hook-effect thresholds and dilution are assay-dependent, and cabergoline control is not a guaranteed cure.
+1571	W05-OG-0644	flagged	Post-precipitation monomeric prolactin should be confirmed normal before reassurance. A normal absolute post-PEG monomeric level should be established before reassurance.
+1572	W05-OG-0645	flagged	Thyroid replacement often improves prolactin but cannot guarantee normalization if other causes coexist.
+1575	W04-OG-0205	skipped	Requires current clinical guidance verification.
+1576	W04-OG-0206	flagged	Repeat office pressures alone cannot exclude white-coat hypertension.
+1577	W04-OG-0207	skipped	Acute obstetric treatment requires verification.
+1578	W04-OG-0208	skipped	Requires current clinical guidance verification.
+1580	W05-OG-0207	skipped	Acute obstetric treatment requires verification.
+1581	W05-OG-0208	skipped	Requires current clinical guidance verification.
+1582	W05-OG-0209	skipped	Exact emergency infusion safety claims require verification.
+1589	W02-OG-869	flagged	An episode can span encounters, so encounter-specific is less precise.
+1591	W05-OG-0226	skipped	Requires current clinical guidance verification.
+1592	W05-OG-0227	skipped	Requires current clinical guidance verification.
+1594	W05-OG-0229	key_wrong	A BP surge alone can prompt evaluation but does not establish superimposed preeclampsia. A pressure rise alone triggers assessment but does not establish superimposed preeclampsia.
+1595	W05-OG-0230	skipped	Exact postpartum medication switching guidance requires verification.
+1596	W05-OG-0586	skipped	Added exact postpartum follow-up guidance requires verification.
+1597	W05-OG-0587	skipped	Acute obstetric treatment requires verification.
+1598	W05-OG-0588	flagged	Lactation compatibility is not unconditional for all infants, particularly preterm infants or those with renal concerns.
+1599	W05-OG-0589	skipped	Acute postpartum treatment requires verification.
+1600	W05-OG-0590	skipped	Trial dosing and applicability to an acute presentation require verification.
+1601	W04-OG-0785	skipped	Added exact post-procedure conception timing requires verification.
+1602	W04-OG-0786	key_wrong	Uterine-wall incision risks perforation, but perforation is not an inevitable result.
+1603	W04-OG-0787	key_wrong	Direct visualization helps complete removal but does not ensure it. Neither direct visualization nor the quoted miss rate guarantees complete resection.
+1604	W04-OG-0788	key_wrong	The option groups two dissimilar methods without establishing equal comparative adhesion risk.
+1605	W04-OG-0585	skipped	Acute complication treatment requires verification.
+1606	W04-OG-0586	skipped	Exact operative safety thresholds require verification.
+1607	W04-OG-0587	skipped	Added exact operative fluid safety threshold requires verification.
+1608	W04-OG-0588	skipped	Exact operative flow and safety guidance require verification.
+1609	W05-OG-0986	skipped	Exact operative safety threshold and action require verification.
+1610	W05-OG-0987	skipped	Exact operative safety thresholds require verification.
+1612	W05-OG-0989	skipped	Acute operative complication management requires verification.
+1613	W05-OG-0990	skipped	Added exact operative fluid safety threshold requires verification.
+1614	W04-OG-0761	flagged	Immature neural tissue determines grade, but stage also matters for prognosis.
+1615	W04-OG-0762	skipped	Added stage-specific oncology treatment guidance requires verification.
+1616	W04-OG-0763	skipped	Oncology treatment recommendations need verification.
+1617	W04-OG-0764	flagged	Mature glial implants should not be equated with carcinoma, but their staging and prognosis are not universally unaffected.
+1619	W04-OG-0930	flagged	An uncomplicated repair does not guarantee normal uterine anatomy or future fertility.
+1621	W04-OG-0932	key_wrong	The option identifies the anomaly but does not explain that MRI maps its position and thickness.
+1623	W04-OG-0049	skipped	Added exact delivery timing in a scarred uterus requires verification.
+1624	W04-OG-0050	skipped	Comparative safety of induction in a scarred uterus requires verification.
+1625	W04-OG-0051	skipped	Acute intrapartum management requires verification.
+1630	W04-OG-0718	skipped	Exact antimicrobial regimen and dosing require verification.
+1631	W04-OG-0719	skipped	Exact antimicrobial dosing in pregnancy requires verification.
+1632	W04-OG-0720	flagged	Early retesting can be falsely positive from residual nucleic acid, but not every early result is false positive.
+1637	W05-OG-0900	skipped	Exact antimicrobial regimen and dosing require verification.
+1638	W02-OG-131	skipped	Named current framework needs verification.
+1673	W04-OG-0953	flagged	Diagnostic criteria also require exclusion of other identifiable causes, and relief with voiding is common rather than mandatory.
+1674	W04-OG-0954	key_wrong	Hunner lesions are inflammatory mucosal lesions, not necessarily true ulcers.
+1675	W04-OG-0955	key_wrong	These may be options, but modern AUA guidance does not assign fixed treatment tiers or recommend PT indiscriminately.
+1676	W04-OG-0956	flagged	Screening advice is important, but mandatory overstates recommendations across authorities.
+1677	W04-OG-0433	skipped	Added exact diagnostic cutoff and medication dosing require verification.
+1678	W04-OG-0434	skipped	Requires current clinical guidance verification.
+1679	W04-OG-0435	flagged	Recurrence estimates vary and estrogen counseling should follow laboratory recovery and symptoms.
+1681	W05-OG-0271	flagged	The numerical estimate is for stillbirth, not a proven frequency of lethal arrhythmia.
+1682	W05-OG-0272	skipped	Requires current clinical guidance verification.
+1683	W05-OG-0273	skipped	Exact prescribing dose and trial wording require verification.
+1684	W05-OG-0274	skipped	Requires current clinical guidance verification.
+1687	W04-OG-0458	skipped	Acute intrapartum management requires verification.
+1690	W05-OG-0421	flagged	The fixed predictive value is unsupported without a defined study population and outcome.
+1691	W05-OG-0422	key_wrong	A sinusoidal pattern raises concern for severe anemia but is not diagnostic of its cause. The pattern raises urgent concern but does not itself establish anemia or specify delivery before evaluation.
+1695	W05-OG-0426	skipped	Acute intrapartum management requires verification.
+1696	W05-OG-0427	skipped	Acute intrapartum intervention requires verification.
+1700	W04-OG-0693	skipped	Added exact monitoring intervals and guideline comparison require verification.
+1701	W04-OG-0694	skipped	Requires current clinical guidance verification.
+1702	W04-OG-0695	flagged	Comparing maternal pulse helps identify signal substitution but does not prove a fetal signal if the source remains unclear.
+1703	W04-OG-0696	skipped	Exact monitoring escalation criteria require verification.
+1704	W04-OG-0269	flagged	The radiographic timing is variable, and Hegar sign does not establish viability.
+1705	W04-OG-0270	key_wrong	Genetic testing is core, but karyotype is not always highest yield and microarray is often preferred.
+1706	W04-OG-0271	skipped	Requires current clinical guidance verification.
+1708	W05-OG-0396	skipped	Exact induction regimen and safety require verification.
+1709	W05-OG-0397	skipped	Scarred-uterus induction recommendations require verification.
+1710	W05-OG-0398	flagged	Use the shared evaluation principles without treating the gestational stillbirth definition as universal.
+1711	W05-OG-0399	skipped	Quantitative risk and timing require verification.
+1712	W05-OG-0400	flagged	The gas and skull signs are correct, but their timing is neither fixed nor reliably ordered.
+1713	W04-OG-0281	skipped	Added exact gestational procedure timing requires verification.
+1714	W04-OG-0282	flagged	A chorionic sample reflects placental cytogenetics, not invariably the fetal karyotype.
+1715	W04-OG-0283	skipped	Exact prophylactic dosing requires verification.
+1716	W04-OG-0284	flagged	Doppler supports suspected anemia, but the threshold does not directly measure fetal hemoglobin severity.
+1718	W05-OG-0017	flagged	Amniocentesis can investigate fetal mosaicism but cannot guarantee exclusion, and cfDNA does not necessarily mirror CVS.
+1721	W05-OG-0020	flagged	Serial growth surveillance is appropriate, while Doppler use depends on growth and clinical findings. Outcome risk and Doppler use depend on the affected chromosome and evolving growth findings.
+1724	W05-OG-0023	flagged	Standard SNP arrays also generally miss balanced rearrangements, so the no-SNP qualifier is misleading.
+1725	W05-OG-0024	key_wrong	AFP and acetylcholinesterase support an open defect but do not establish spina bifida specifically or exclude contamination in all cases.
+1726	W05-OG-0025	key_wrong	Separate image-guided sampling reduces cross-sampling risk but does not guarantee it. Separate mapped punctures reduce rather than eliminate the possibility of repeat sampling.
+1728	W04-OG-0098	flagged	The distractors overstate specificity of granulosa markers and require all three germ layers for mature teratoma.
+1729	W04-OG-0099	key_wrong	Pseudo-Meigs is suggested, but resolution after treatment is not documented. Pseudo-Meigs is suspected rather than confirmed without resolution after treating the tumor.
+1730	W04-OG-0100	flagged	GI workup is the best option, but exact endoscopy and imaging choices are individualized. Exact endoscopic and staging workup is tailored and not mandated solely from the marker profile.
+1731	W04-OG-0933	flagged	Surgical assessment may also be needed for significant obstruction or other complications without a mandatory prior topical course.
+1732	W04-OG-0934	skipped	Pediatric drug formulation and treatment guidance require verification.
+1734	W04-OG-0936	flagged	The precise recurrence percentage is not universal. Barrier care reduces recurrence risk but does not ensure prevention.
+1739	W02-OG-107	flagged	The vignette establishes disproportionate activity, not necessarily a separately subnormal absolute activity value.
+1745	W02-OG-289	skipped	Exact guideline cutoffs in different obstetric populations require verification.
+1749	W02-OG-323	skipped	Current emergency recognition thresholds require verification.
+1774	W02-OG-638	flagged	The keyed rationale omits the actual direction and nonsignificance of the prespecified composite result.
+1799	W02-OG-961	skipped	Exact emergency referral timing requires verification.
+1806	W05-OG-0571	flagged	Progesterone inhibits lactogenic signaling, not by directly blocking prolactin receptors.
+1808	W05-OG-0573	flagged	Placental lactogen falls rapidly after delivery, not instantaneously.
+1809	W05-OG-0574	skipped	Exact lactation suppression dosing requires verification.
+1811	W05-OG-0576	flagged	Classic galactosemia precludes human milk, but lifelong soy formula is inaccurate. The defect impairs metabolism of galactose released from lactose rather than lactose digestion itself.
+1812	W05-OG-0577	skipped	Lactation safety of several drug classes requires verification.
+1813	W05-OG-0578	skipped	Guidelines vary with infection control context and jurisdiction.
+1814	W05-OG-0579	flagged	The mechanism raises risk of infant opioid toxicity, not inevitable arrest. Codeine forms morphine while tramadol has a different active metabolite. Severe toxicity is possible, not inevitable.
+1815	W05-OG-0580	skipped	Requires current clinical guidance verification.
+1820	W04-OG-0469	skipped	Susceptibility and exact antimicrobial dosing require verification.
+1821	W04-OG-0470	skipped	Added exact procedural threshold requires verification.
+1822	W04-OG-0471	flagged	Fever with localized inflammation does not independently establish bacterial mastitis.
+1823	W04-OG-0472	key_wrong	Urgent imaging and appropriate breast tissue sampling are needed, and a negative skin punch alone cannot rule out the diagnosis.
+1824	W05-OG-0551	skipped	Added exact antimicrobial dosing requires verification.
+1825	W05-OG-0552	flagged	Warmth may offer comfort although it is not a treatment for edema. Management and antibiotics depend on clinical evolution.
+1826	W05-OG-0553	skipped	Added exact operative selection threshold requires verification.
+1827	W05-OG-0554	skipped	Added exact timing and workup pathway require verification.
+1828	W05-OG-0555	flagged	Fever cutoffs and the suggested bacterial-versus-inflammatory timing are not diagnostic.
+1829	W04-OG-0741	flagged	The site is a reasonable alternative, not guaranteed to have the fewest adhesions in every patient.
+1830	W04-OG-0742	flagged	Visualization reduces vascular injury risk but cannot guarantee prevention.
+1832	W04-OG-0744	skipped	Added exact surgical insufflation pressure guidance requires verification.
+1833	W05-OG-0976	flagged	The distractor incorrectly equates the midpoint with McBurney's point.
+1834	W05-OG-0977	skipped	Exact operative confirmation thresholds require verification.
+1835	W05-OG-0978	flagged	The ovarian artery originates and initially courses retroperitoneally, not entirely within the peritoneal cavity.
+1837	W05-OG-0980	skipped	Acute operative complication treatment requires verification.
+1850	W04-OG-0545	skipped	Exact medication formulation requires verification.
+1851	W04-OG-0546	flagged	The percentage varies by cohort and treatment, although the associated malignant type is correct.
+1852	W04-OG-0547	key_wrong	The answer truncates the third feature rather than naming the bandlike inflammatory infiltrate.
+1853	W04-OG-0548	flagged	Lichen sclerosus can occur outside anogenital skin and very rarely affects oral mucosa.
+1854	W05-OG-0886	skipped	Exact medication formulation requires verification.
+1855	W05-OG-0887	key_wrong	Maintenance reduces disease activity and may lower malignancy risk, but it does not guarantee cancer or scar prevention.
+1856	W05-OG-0888	key_wrong	The answer truncates the third feature rather than naming the bandlike inflammatory infiltrate.
+1858	W05-OG-0890	skipped	Added exact pediatric drug formulation requires verification.
+1860	W05-OG-0892	skipped	Specific screening requirements need verification and individualization.
+1861	W05-OG-0893	flagged	Oral lichen sclerosus is rare rather than impossible. Vaginal involvement is the stronger distinction.
+1862	W05-OG-0894	flagged	Microscopic spread is plausible, but the precise recurrence rate varies.
+1863	W05-OG-0895	flagged	A limited biopsy does not invariably exclude melanoma when clinical and pathologic findings are discordant.
+1865	W04-OG-0946	key_wrong	Use deinfibulation rather than equating it with routine obstetric episiotomy, and avoid promising a safe delivery.
+1866	W04-OG-0947	skipped	Acute pediatric injury management requires verification.
+1867	W04-OG-0948	skipped	Added acute injury repair instructions require verification.
+1870	W05-OG-0216	skipped	Exact emergency antidote dosing requires verification.
+1871	W05-OG-0217	skipped	Exact toxicity and therapeutic thresholds require verification.
+1872	W05-OG-0218	skipped	Exact emergency dosing and renal adjustment require verification.
+1873	W05-OG-0219	skipped	Exact obstetric safety thresholds require verification.
+1874	W05-OG-0220	flagged	Magnesium modulates calcium-dependent physiology rather than acting as the same type of calcium-channel blocker as nifedipine.
+1879	W04-OG-0825	skipped	Additional source material omitted from review.
+1880	W04-OG-0826	skipped	Emergency management in pregnancy requires verification.
+1881	W04-OG-0827	skipped	Antimicrobial suppression recommendations in pregnancy require verification.
+1883	W04-OG-0365	flagged	These are lower fifth-centile reference limits, not binary normality cutoffs.
+1884	W04-OG-0366	flagged	These findings also occur with distal ejaculatory duct obstruction, which the options omit.
+1886	W04-OG-0368	flagged	ICSI is appropriate for severe male-factor cases, but highest fertilization rate is not universal.
+1887	W05-OG-0661	flagged	These are lower fifth-centile reference limits, not binary normality cutoffs. The distractor treats exactly five million as below five million.
+1888	W05-OG-0662	flagged	Partner testing is counseling-guided, and absent fructose does not by itself prove absent seminal vesicles.
+1890	W05-OG-0664	flagged	Exogenous testosterone suppresses spermatogenesis, and the rationale should not imply destruction.
+1891	W05-OG-0665	skipped	Exact indications and genetic testing thresholds require verification.
+1899	W04-OG-0614	skipped	Acute intrapartum evaluation and management require verification.
+1900	W04-OG-0615	skipped	Exact antimicrobial dosing in pregnancy requires verification.
+1901	W04-OG-0616	skipped	Requires current clinical guidance verification.
+1902	W05-OG-0291	skipped	High-stakes antimicrobial management in pregnancy requires verification.
+1903	W05-OG-0292	skipped	Acute intrapartum evaluation and management require verification.
+1904	W05-OG-0293	skipped	Exact antimicrobial dosing and intervals require verification.
+1906	W05-OG-0295	skipped	Exact treatment adequacy timing requires verification.
+1907	W04-OG-0809	flagged	The fixed high mortality range does not apply uniformly across current PAH populations.
+1908	W04-OG-0810	flagged	The classic renal fetopathy is principally tied to later exposure, although pregnancy use is avoided.
+1910	W04-OG-0812	flagged	Antepartum cardiac output and plasma volume have different trajectories, with no universal shared peak.
+1911	W05-OG-0246	skipped	Acute cardiac symptoms and treatment in pregnancy require verification.
+1912	W05-OG-0247	key_wrong	Class IV applies to pulmonary arterial hypertension or Eisenmenger syndrome, not all pulmonary hypertension.
+1913	W05-OG-0248	skipped	Intrapartum medication safety requires verification.
+1914	W05-OG-0249	flagged	The early postpartum peak is expected, but an exact time and fixed magnitude are not universal. A rise in central circulating volume is not equivalent to a new peak in total blood volume.
+1915	W05-OG-0250	flagged	The numerical attribution varies across cohorts and should not be generalized without context.
+1918	W04-OG-0223	flagged	The historical pelvic shape is recognizable, but its predictive value for labor arrest is limited.
+1920	W05-OG-0491	key_wrong	The estimate is approximate and cannot alone establish pelvic adequacy. The estimate is a range, and a static conjugate estimate cannot alone establish adequacy.
+1921	W05-OG-0492	flagged	The classical shape fits, but it does not reliably predict delivery outcome on its own. The historical class is descriptive, not a reliable predictor of cesarean delivery.
+1922	W05-OG-0493	flagged	The textbook sequence is conventional, but movements can overlap.
+1923	W05-OG-0494	flagged	Parity and comparative prognosis claims are not established by the anatomical finding.
+1926	W04-OG-0054	skipped	Exact preconception interval and target require verification.
+1927	W04-OG-0055	flagged	Clarify that the noncarrier is the other parent, not the newborn's partner.
+1930	W04-OG-0849	skipped	Exact immunization timing requires verification.
+1932	W04-OG-0851	skipped	Absolute vaccine safety claims and surveillance figures require verification.
+1933	W04-OG-0852	flagged	Fetal IgM is not always proof of infection without antigen specificity and clinical context.
+1967	W02-OG-709	skipped	Exact pulmonary embolism rule-out thresholds require verification.
+1979	W04-OG-0373	skipped	Exact medication dosing requires verification.
+1981	W04-OG-0375	key_wrong	Glucocorticoid receptor antagonism creates risk of adrenal insufficiency, not an inevitable crisis. The mechanism creates a risk of adrenal insufficiency rather than inevitably triggering crisis.
+1982	W04-OG-0376	skipped	Exact prophylactic antimicrobial dosing requires verification.
+1983	W05-OG-0196	flagged	The rationale should not imply unrestricted access regardless of the other statutory requirements.
+1984	W05-OG-0197	flagged	The fetal-abnormality exception is specific, and the distractors omit the separate emergency exception to preserve life.
+1986	W05-OG-0199	key_wrong	The statutory language allows a sonologist and a variable number of additional notified members.
+1994	W04-OG-0738	key_wrong	Effusions typically resolve and CA-125 generally falls, but complete normalization is not guaranteed in all cases. Effusions typically resolve, but categorical normalization of CA-125 is not assured.
+1995	W04-OG-0739	flagged	Transdiaphragmatic movement is a proposed mechanism, not definitive in every case. Right-sided transdiaphragmatic flow is a proposed explanation, not demonstrated in every case.
+1996	W04-OG-0740	key_wrong	Pseudo-Meigs is suggested, but resolution after resection is not documented. The findings suggest pseudo-Meigs, but diagnosis requires documenting resolution after the causative tumor is treated.
+1998	W05-OG-0996	key_wrong	Progestogen protects the endometrium against unopposed estrogen rather than blocking all cancer. Progestogen reduces endometrial risk from unopposed estrogen. It does not generally block cancer.
+1999	W05-OG-0997	flagged	The first-pass mechanism is supported, but the exact comparative stroke and thrombosis claims overstate observational evidence.
+2000	W05-OG-0998	flagged	The favorable symptom-treatment window does not establish cardiovascular or all-cause mortality benefit for all eligible patients.
+2001	W05-OG-0999	flagged	Fluconazole is unsuitable, but recurrent UTIs are not exclusively caused by microbiome changes.
+2008	W04-OG-0526	flagged	Lower thrombotic risk is not equivalent to avoiding all risk.
+2009	W04-OG-0527	flagged	Option mixes approved and off-label drugs. Efficacy and FDA approval are distinct.
+2011	W05-OG-0696	flagged	The age/time window is framed too narrowly in a distractor explanation.
+2012	W05-OG-0697	flagged	Neutral VTE risk is stated too categorically. Risk is characterized too definitively for observational data.
+2018	W04-OG-0503	flagged	Luteal phase is approximately, not literally, fixed. Other explanations overstate calendar-day and luteal-length precision.
+2021	W05-OG-0687	flagged	Does not specify when the ovulation interval starts.
+2022	W05-OG-0688	flagged	Sub-three-day bleeding can be normal.
+2024	W05-OG-0690	flagged	Confuses cycle days with post-ovulatory days.
+2025	W04-OG-0593	flagged	The approval targets eligible patients with diabetes or glucose intolerance after unsuccessful or unsuitable surgery.
+2027	W04-OG-0595	skipped	Exact clinical guidance needs verification.
+2031	W04-OG-0209	skipped	Exact clinical guidance needs verification.
+2032	W04-OG-0210	skipped	Emergency management needs verified clinical guidance.
+2035	W05-OG-0121	flagged	Reported risks vary; the quantified increase is not universal.
+2036	W05-OG-0122	skipped	Exact clinical guidance needs verification.
+2037	W05-OG-0123	skipped	Exact clinical guidance needs verification.
+2038	W05-OG-0124	skipped	Exact clinical guidance needs verification.
+2039	W05-OG-0125	flagged	The thrombophilia association is presented more firmly than limited evidence supports.
+2041	W05-OG-0192	skipped	Emergency management needs verified clinical guidance.
+2042	W05-OG-0193	skipped	Emergency management needs verified clinical guidance.
+2043	W05-OG-0194	skipped	Emergency management needs verified clinical guidance.
+2044	W05-OG-0195	skipped	Emergency management needs verified clinical guidance.
+2048	W04-OG-0558	skipped	Exact clinical guidance needs verification.
+2050	W04-OG-0560	flagged	Asks for a bidirectional interaction but the option gives one direction. The keyed explanation does not establish the reverse interaction.
+2051	W04-OG-0813	skipped	Exact clinical guidance needs verification.
+2052	W04-OG-0814	skipped	Emergency management needs verified clinical guidance.
+2053	W04-OG-0815	skipped	Exact clinical guidance needs verification.
+2054	W04-OG-0816	flagged	NYHA deterioration by at least one class is not inevitable.
+2055	W04-OG-0493	flagged	MCA diagnostic cutoffs are not a single fixed range; Rh effects need not be identical.
+2058	W04-OG-0496	flagged	Absent Doppler signal can be technical; it does not independently diagnose demise.
+2059	W05-OG-0331	flagged	MCA thresholds are framework-specific; the TTTS fluid threshold also varies.
+2060	W05-OG-0332	flagged	The mortality estimate is not universal across different clinical risk strata.
+2062	W05-OG-0334	flagged	Does not state which placental territory is bright.
+2063	W05-OG-0335	skipped	Exact clinical guidance needs verification.
+2070	W04-OG-0058	skipped	Exact clinical guidance needs verification.
+2072	W04-OG-0060	flagged	The numeric cleft criterion is specific to a classification system, not universal.
+2074	W05-OG-0612	skipped	Exact clinical guidance needs verification.
+2076	W05-OG-0614	flagged	Universal requirements and percentages are overstated. Type II MRKH is broader than MURCS; prevalence figures are not universal.
+2078	W05-OG-0616	skipped	Exact clinical guidance needs verification.
+2079	W05-OG-0617	skipped	Exact clinical guidance needs verification.
+2080	W05-OG-0618	skipped	Exact clinical guidance needs verification.
+2085	W04-OG-0421	flagged	Conjoined twinning timing is a traditional model, not directly established.
+2086	W04-OG-0422	flagged	The classic model is presented as fact with overlapping day boundaries.
+2087	W04-OG-0423	skipped	Exact clinical guidance needs verification.
+2088	W04-OG-0424	skipped	Exact clinical guidance needs verification.
+2089	W05-OG-0321	skipped	Exact clinical guidance needs verification.
+2090	W05-OG-0322	flagged	Day 8 overlaps and embryonic windows are approximate. The rationale repeats overlapping boundaries as exact.
+2091	W05-OG-0323	skipped	Exact clinical guidance needs verification.
+2092	W05-OG-0324	flagged	Monochorionic placentation may be bilobed; placental mass count is not definitive.
+2093	W05-OG-0325	flagged	Population-specific percentages are presented as universal. Rare monochorionic dizygotic twins are reported; the proportions are context-dependent.
+2103	W02-OG-478	skipped	Exact clinical guidance needs verification.
+2104	W02-OG-480	skipped	Exact clinical guidance needs verification.
+2106	W02-OG-484	skipped	Exact clinical guidance needs verification.
+2112	W05-OG-0336	skipped	Exact clinical guidance needs verification.
+2113	W05-OG-0337	skipped	Exact clinical guidance needs verification.
+2114	W05-OG-0338	flagged	Timing varies by guideline; delivery reduces, not eliminates, the risk. The explanation presents the timing and prevention of cord accidents too absolutely.
+2115	W05-OG-0339	flagged	Risk estimates depend on the outcome and study population.
+2116	W05-OG-0340	flagged	Generally favorable, but not a guarantee of negligible risk. Generally favorable prognosis does not establish absence of all adverse effects.
+2119	W04-OG-0723	skipped	Exact clinical guidance needs verification.
+2120	W04-OG-0724	skipped	Exact clinical guidance needs verification.
+2122	W04-OG-0770	flagged	Core biopsy is preferred; exceptional cases can use an alternative confirmation pathway.
+2123	W04-OG-0771	flagged	Formal noninferiority was framed around overall survival, not both outcomes.
+2124	W04-OG-0772	flagged	The original score predicted suboptimal residual disease, not a categorical inability to achieve R0.
+2125	W04-OG-0841	flagged	These are classic signs, not a validated defining triad. No validated most-specific diagnostic triad is established.
+2126	W04-OG-0842	flagged	Observation duration is not a single universal requirement. Timing varies and onset can occur later even with shorter-acting exposure.
+2129	W04-OG-0061	skipped	Exact clinical guidance needs verification.
+2130	W04-OG-0062	flagged	The lemon sign is frontal scalloping, not frontal bossing.
+2132	W04-OG-0064	flagged	The proposed mechanism is not completely established.
+2134	W05-OG-0092	skipped	Exact clinical guidance needs verification.
+2135	W05-OG-0093	flagged	Option should say improved walking outcomes, not lower walking.
+2136	W05-OG-0094	flagged	Proposed mechanisms are presented as established causes. The causal mechanism is incompletely understood.
+2138	W5I003	skipped	Exact clinical guidance needs verification.
+2140	W04-OG-0905	flagged	Stimulated cutoffs depend on assay; a number alone is not universally definitive.
+2141	W04-OG-0906	flagged	Fetal antiandrogenic effects are a potential concern, not established as inevitable.
+2142	W04-OG-0907	skipped	Exact clinical guidance needs verification.
+2143	W04-OG-0908	skipped	Exact clinical guidance needs verification.
+2145	W04-OG-0630	flagged	The leading identifiable category depends on the workup and study population.
+2147	W04-OG-0632	flagged	Infectious rankings vary by region and ascertainment.
+2148	W05-OG-0076	flagged	The quoted proportion varies where anti-D prophylaxis availability differs.
+2149	W05-OG-0077	flagged	Haemodilution is a distinguishing clue, not unique to this syndrome. Haemodilution is not unique, and preeclampsia can coexist.
+2150	W05-OG-0078	flagged	Rare severe HbH variants can present prenatally, so the blanket contrast is too strong.
+2151	W05-OG-0079	flagged	Cause prevalence depends on population and genetic workup; the ranking is not universal.
+2152	W05-OG-0080	skipped	Exact clinical guidance needs verification.
+2153	W04-OG-0645	flagged	A traditional preference when timing is flexible, not a general safety rule.
+2154	W04-OG-0646	skipped	Exact clinical guidance needs verification.
+2155	W04-OG-0647	flagged	Regional anesthesia reduces certain risks but does not eliminate exposure or prevent hypotension by itself.
+2156	W04-OG-0648	skipped	Exact clinical guidance needs verification.
+2157	W04-OG-0405	flagged	WHO and ACOG use different starting thresholds, not one shared threshold.
+2158	W04-OG-0406	skipped	Exact clinical guidance needs verification.
+2159	W04-OG-0407	skipped	Exact clinical guidance needs verification.
+2162	W05-OG-0402	skipped	Exact clinical guidance needs verification.
+2164	W05-OG-0404	skipped	Exact clinical guidance needs verification.
+2165	W05-OG-0405	skipped	Exact clinical guidance needs verification.
+2167	W04-OG-0834	flagged	A near doubling of overall cardiac malformation risk is not a general estimate for all obesity classes.
+2168	W04-OG-0835	skipped	Emergency management needs verified clinical guidance.
+2169	W04-OG-0836	flagged	Timing varies; the glucose-load concern is specific to procedures such as bypass.
+2171	W04-OG-0246	skipped	Emergency management needs verified clinical guidance.
+2173	W04-OG-0248	skipped	Exact clinical guidance needs verification.
+2179	W05-OG-0432	skipped	Exact clinical guidance needs verification.
+2180	W05-OG-0433	flagged	Mentum anterior face delivery involves marked extension, not a flexed head.
+2182	W05-OG-0435	flagged	Rate refers to initially posterior presentations, not persistent cases.
+2183	W04-OG-0065	skipped	Emergency management needs verified clinical guidance.
+2184	W04-OG-0066	skipped	Exact clinical guidance needs verification.
+2186	W04-OG-0068	skipped	Emergency management needs verified clinical guidance.
+2188	W05-OG-0452	flagged	A 9-cm cervix is not second stage; incomplete dilation raises injury risk but does not make it inevitable.
+2190	W05-OG-0454	flagged	Design features do not guarantee atraumatic rotation.
+2191	W05-OG-0455	flagged	The management claim is too categorical; expansion, stability, and site determine treatment.
+2192	W05-OG-0456	skipped	Exact clinical guidance needs verification.
+2194	W05-OG-0458	skipped	Exact clinical guidance needs verification.
+2195	W05-OG-0459	flagged	The added directive to use cesarean is too absolute; sequential use is discouraged, not invariably forbidden.
+2196	W05-OG-0460	skipped	Exact clinical guidance needs verification.
+2201	W04-OG-0343	flagged	Germ cell tumors arise from germ cells, not necessarily mature differentiated oocytes.
+2203	W05-OG-0931	flagged	Universal testing should be offered; calling it mandatory is inappropriate.
+2204	W05-OG-0932	flagged	Overall survival did not cross the trial's prespecified significance threshold. Distinguish the definitive PFS result from the descriptive overall survival analysis.
+2206	W05-OG-0934	skipped	Exact clinical guidance needs verification.
+2208	W04-OG-0765	flagged	Microscopic extrapelvic peritoneal disease would be IIIA2 even with positive nodes.
+2210	W04-OG-0767	flagged	Nodal staging requirements depend on histology and clinical context.
+2211	W04-OG-0768	flagged	No significant difference does not establish identical median survival.
+2213	W05-OG-0927	flagged	The IIIA1 explanation omits exclusion of microscopic extrapelvic peritoneal disease.
+2215	W05-OG-0929	skipped	Exact clinical guidance needs verification.
+2217	W04-OG-0213	flagged	Simple morphology supports observation but does not prove a functional cyst or inevitable resolution.
+2219	W04-OG-0215	flagged	Complications other than torsion, such as significant bleeding, can also require intervention.
+2221	W05-OG-0946	flagged	The risk threshold varies by guideline, though the arithmetic and referral are clear.
+2222	W05-OG-0947	flagged	IOTA's malignant Doppler feature requires very strong flow, not just any flow.
+2223	W05-OG-0948	skipped	Exact clinical guidance needs verification.
+2224	W05-OG-0949	flagged	Not every simple cyst of this size is proven physiologic. No follow-up need not imply a physiologic diagnosis or spontaneous resolution.
+2225	W05-OG-0950	flagged	Upstaging is clear; a worse outcome is not guaranteed.
+2232	W04-OG-0576	flagged	Pulmonary toxicity is correct; serial DLCO and fixed oxygen limits are not universal requirements.
+2236	W05-OG-0938	flagged	Selected Stage IA patients may be observed in pediatric protocols; the stage IC case is different.
+2237	W05-OG-0939	flagged	Grade informs chemotherapy but does not determine it by itself.
+2238	W05-OG-0940	flagged	Pulmonary toxicity is correct, but anesthetic oxygen should be individualized.
+2244	W04-OG-0918	flagged	AMH can be drawn any day, but is not literally invariant.
+2246	W04-OG-0920	flagged	Low AMH alone is a poor predictor, not proof of identical conception rates or individually earlier menopause.
+2247	W05-OG-0651	flagged	Earlier evaluation for women over 40 is individualized; the fixed immediate threshold is overstated.
+2248	W05-OG-0652	flagged	Low reserve cutoffs are assay- and context-specific.
+2249	W05-OG-0653	flagged	The finding can mask diminished reserve but does not diagnose it by itself.
+2250	W05-OG-0654	flagged	Timing is approximate; the result supports recent ovulation rather than exact timing. A single progesterone above 10 does not establish adequate luteal function.
+2251	W05-OG-0655	flagged	The cited natural-conception cohort did not establish IVF response; low AMH alone is a poor predictor.
+2252	W04-OG-0093	skipped	Emergency management needs verified clinical guidance.
+2253	W04-OG-0094	skipped	Emergency management needs verified clinical guidance.
+2254	W04-OG-0095	skipped	Emergency management needs verified clinical guidance.
+2255	W04-OG-0096	flagged	The sigmoid mobility explanation is plausible; the right ligament-length claim is not established.
+2257	W05-OG-0952	skipped	Emergency management needs verified clinical guidance.
+2258	W05-OG-0953	flagged	Size range is approximate, not a universal maximum-risk band. The quoted exact laterality and size distribution is not universal.
+2259	W05-OG-0954	skipped	Emergency management needs verified clinical guidance.
+2260	W05-OG-0955	flagged	Adhesions may lower risk, not categorically prevent torsion.
+2262	W04-OG-0578	skipped	Exact clinical guidance needs verification.
+2264	W04-OG-0580	flagged	Reinke crystalloids can occur in Leydig components but are not universal in Sertoli-Leydig tumors.
+2266	W04-OG-0958	flagged	Whether formally contraindicated depends on the regulator. Regulatory language varies, and the stated boxed warning is inaccurate.
+2267	W04-OG-0959	flagged	Specify uncontrolled narrow-angle glaucoma and urinary retention. The keyed explanation should distinguish untreated or uncontrolled narrow-angle glaucoma.
+2271	W04-OG-0363	flagged	Pulsatile GnRH is another option where available; treatment is not limited to FSH plus LH.
+2272	W04-OG-0364	skipped	Exact clinical guidance needs verification.
+2273	W05-OG-0631	skipped	Exact clinical guidance needs verification.
+2274	W05-OG-0632	flagged	Peripheral antiestrogen effects are plausible, but a fixed thickness and a single mechanism are not established.
+2275	W05-OG-0633	skipped	Emergency management needs verified clinical guidance.
+2276	W05-OG-0634	skipped	Exact clinical guidance needs verification.
+2277	W05-OG-0635	skipped	Exact clinical guidance needs verification.
+2281	W04-OG-0940	flagged	Autoinoculation is plausible, not proved by the history. Other organism detections require contextual evaluation, not a blanket inference of abuse.
+2284	W04-OG-0507	flagged	Normal pelvic ultrasound does not definitively exclude all submucosal lesions.
+2285	W04-OG-0508	flagged	The objection should focus on chronic unopposed estrogen and hyperplasia, not assume it always worsens bleeding.
+2288	W05-OG-0703	flagged	Lynch syndrome is a separate cancer risk factor, not an example of unopposed estrogen.
+2292	W02-OG-303	skipped	Exact clinical guidance needs verification.
+2295	W05-OG-0406	skipped	Exact clinical guidance needs verification.
+2296	W05-OG-0407	skipped	Exact clinical guidance needs verification.
+2298	W05-OG-0409	flagged	The threshold is a conventional adequacy marker, not a guarantee of labor progress.
+2299	W05-OG-0410	skipped	Exact clinical guidance needs verification.
+2303	W04-OG-0621	skipped	Excluded from this review.
+2304	W04-OG-0622	skipped	Exact clinical guidance needs verification.
+2305	W04-OG-0623	flagged	Favorable outcomes are possible; survivors of severe hydrops retain neurodevelopmental risk. Absence of structural teratogenicity does not eliminate hypoxia-related neurodevelopmental risk.
+2307	W05-OG-0096	skipped	Exact clinical guidance needs verification.
+2308	W05-OG-0097	skipped	Excluded from this review.
+2309	W05-OG-0098	flagged	The number of transfusions varies; resolution after one or two is not assured.
+2311	W05-OG-0100	flagged	Consistent with prior immunity, but 'no fetal risk' is too absolute. Past immunity is reassuring but rare exceptions make the absolute statement unwarranted.
+2324	W05-OG-0627	flagged	Ultrasound and AMH thresholds need technique- and assay-specific context. The ultrasound threshold was not newly introduced in 2023; volume/follicle criteria depend on technology.
+2325	W05-OG-0628	flagged	An ordinary OGTT measures glucose tolerance, not insulin resistance directly.
+2329	W04-OG-0970	flagged	The drainage anatomy is true but does not independently explain all laterality.
+2330	W04-OG-0971	flagged	Superiority and durability are stated more definitively than the evidence supports. The evidence supports symptom improvement but not definitive comparative superiority or a universal durable respons
+2331	W04-OG-0972	flagged	Diameter cutoffs are not standardized; reflux and anatomic context matter.
+2334	W04-OG-0731	flagged	Improvement rates vary, and the cited percentage should not be described as resolution without evidence.
+2335	W04-OG-0732	flagged	Trigger-point treatment and botulinum toxin are not usually the same treatment line. Treatment tiers and evidence differ for anesthetic trigger-point injections versus botulinum toxin.
+2336	W04-OG-0069	skipped	Exact clinical guidance needs verification.
+2338	W04-OG-0071	skipped	Exact clinical guidance needs verification.
+2339	W04-OG-0072	skipped	Emergency management needs verified clinical guidance.
+2340	W05-OG-0801	skipped	Exact clinical guidance needs verification.
+2341	W05-OG-0802	flagged	The rationale is better eradication of anaerobes; 'endometrial loss' is not the endpoint. The trial assessed organism detection and tenderness; it did not demonstrate prevention of M. genitalium sequ
+2343	W05-OG-0804	flagged	Sufficient only with compatible symptoms and no better explanation.
+2344	W05-OG-0805	skipped	Exact clinical guidance needs verification.
+2345	W05-OG-0806	flagged	A normal gallbladder ultrasound lowers likelihood but does not independently rule out cholecystitis.
+2346	W05-OG-0807	skipped	Exact clinical guidance needs verification.
+2347	W05-OG-0808	skipped	Exact clinical guidance needs verification.
+2348	W05-OG-0809	skipped	Emergency management needs verified clinical guidance.
+2359	W04-OG-0353	flagged	Assessment assumes no unreported point extends farther than Ba. Stage III stops strictly below TVL minus 2; wording is imprecise.
+2360	W04-OG-0354	flagged	Choice of obliterative surgery depends on future vaginal intercourse preferences, not age alone.
+2366	W05-OG-0729	flagged	TVL is measured without strain and with the prolapse fully reduced, not merely at rest.
+2369	W04-OG-0858	flagged	The cutaneous target in dermatitis herpetiformis is mainly epidermal transglutaminase.
+2371	W04-OG-0860	flagged	Recurrence and flare percentages vary substantially across cohorts.
+2372	W04-OG-0101	skipped	Emergency management needs verified clinical guidance.
+2374	W04-OG-0103	skipped	Emergency management needs verified clinical guidance.
+2375	W04-OG-0104	skipped	Emergency management needs verified clinical guidance.
+2376	W05-OG-0581	skipped	Emergency management needs verified clinical guidance.
+2377	W05-OG-0582	skipped	Emergency management needs verified clinical guidance.
+2378	W05-OG-0583	flagged	A rigid four-minute start should not be inferred from this physiology question. Improved venous return is the goal; a fixed output gain and ROSC cannot be promised.
+2379	W05-OG-0584	skipped	Emergency management needs verified clinical guidance.
+2382	W04-OG-0649	flagged	The EPDS supports screening but does not independently diagnose postpartum depression.
+2383	W04-OG-0650	flagged	EPDS is widely used, but guidelines allow other validated tools.
+2386	W05-OG-0561	flagged	Urgent admission is appropriate; the stated drug combination is not universal.
+2387	W05-OG-0562	flagged	The EPDS cutoff is not a diagnostic criterion.
+2389	W05-OG-0564	flagged	The specific antidepressant mechanism is plausible but not established.
+2390	W05-OG-0565	flagged	Thresholds vary by setting; item 10 needs assessment if endorsed. A high screening score warrants assessment, but is not equivalent to a diagnosis.
+2391	W04-OG-0293	flagged	PPCM need not involve ventricular dilation; the time window is not always rigid.
+2393	W04-OG-0295	flagged	The quantified risk combines different endpoints and cannot be applied as a mortality estimate.
+2394	W04-OG-0296	skipped	Exact clinical guidance needs verification.
+2395	W05-OG-0251	flagged	Omits exclusion of another cause; the five-month window is historical. The traditional five-month window is not an absolute criterion in all definitions.
+2396	W05-OG-0252	flagged	Low STAT3 contributes indirectly; it does not itself cleave prolactin.
+2397	W05-OG-0253	skipped	Exact clinical guidance needs verification.
+2398	W05-OG-0254	flagged	Relapse and mortality estimates should not be conflated or treated as universal.
+2403	W04-OG-0403	flagged	High for pregnancy and warrants evaluation; one result does not establish the cause.
+2419	W04-OG-0413	flagged	Imaging suggests percreta but does not definitively prove bladder invasion. The findings suggest PAS but do not establish histologic depth or bladder involvement.
+2420	W04-OG-0414	skipped	Exact clinical guidance needs verification.
+2421	W04-OG-0415	flagged	Abnormal spiral artery remodeling, not generic thrombosis alone, is central to placental disease.
+2422	W04-OG-0416	skipped	Exact clinical guidance needs verification.
+2424	W05-OG-0307	skipped	Exact cohort estimate needs verification.
+2425	W05-OG-0308	flagged	Avoid placental removal; the definitive surgical plan depends on individual circumstances.
+2426	W05-OG-0309	skipped	Exact clinical guidance needs verification.
+2427	W05-OG-0310	flagged	Specific sensitivity and specificity vary with population and technique. These signs support suspected PAS; they do not by themselves prove it.
+2437	W5I093	skipped	Exact clinical guidance needs verification.
+2438	W04-OG-0477	skipped	Exact clinical guidance needs verification.
+2439	W04-OG-0478	skipped	Exact clinical guidance needs verification.
+2441	W04-OG-0480	flagged	Cesarean delivery does not by itself exclude inversion.
+2443	W05-OG-0302	skipped	Exact clinical guidance needs verification.
+2444	W05-OG-0303	skipped	Exact clinical guidance needs verification.
+2445	W05-OG-0304	skipped	Exact clinical guidance needs verification.
+2446	W05-OG-0305	skipped	Exact clinical guidance needs verification.
+2453	W04-OG-0474	flagged	Should say no hysterectomy solely for this finding, not no surgery.
+2454	W04-OG-0475	skipped	Emergency management needs verified clinical guidance.
+2455	W04-OG-0476	flagged	Prior abruption is an important predictor; absolute recurrence rates vary across cohorts.
+2456	W05-OG-0311	skipped	Emergency management needs verified clinical guidance.
+2458	W05-OG-0313	flagged	Low fibrinogen signals risk, but 100% predictive value and a universal replacement trigger are unsupported.
+2483	W04-OG-0889	flagged	The sodium-potassium pump does not directly transport the other named nutrients.
+2485	W04-OG-0891	flagged	In pregnancy, placental synthesis also contributes to estrone; the distractor uses postmenopausal physiology.
+2487	W04-OG-0977	flagged	A complete mole can present below that hCG value.
+2489	W04-OG-0979	skipped	Exact clinical guidance needs verification.
+2491	W05-OG-0181	flagged	PSTT can metastasize if untreated; it does not invariably follow one course.
+2492	W05-OG-0182	skipped	Exact clinical guidance needs verification.
+2493	W05-OG-0183	flagged	The score's lack of validation and different prognostic factors are more precise than chemoresistance alone.
+2499	W04-OG-0792	flagged	The cited pregnancy rates are not live-birth rates; residual length and success are not fixed.
+2501	W04-OG-0190	skipped	Exact current guideline or threshold requires source verification.
+2504	W05-OG-0381	skipped	Exact current guideline or threshold requires source verification.
+2505	W05-OG-0382	flagged	A cesarean outcome does not establish lack of effect on rare stillbirth events.
+2507	W05-OG-0384	flagged	Avoid the unqualified greater-than-50% reduction; the keyed explanation should also identify inaccurate LMP dating.
+2511	W04-OG-0105	key_wrong	High negative predictive value does not address further evaluation for recurrent bleeding. The keyed option is a general imaging observation, not an answer to the recurrent-bleeding workup.
+2514	W04-OG-0108	flagged	The blanket claim that progestins worsen vaginal dryness is not needed or adequately qualified.
+2515	W05-OG-0991	skipped	Exact current guideline or threshold requires source verification.
+2516	W05-OG-0992	flagged	A thin stripe can occur with serous cancer; the explanation overstates its frequency.
+2518	W05-OG-0994	flagged	An incidental thickness decision depends on risk and focal findings; the estimate and threshold are not universal.
+2520	W5I220	skipped	Exact current guideline or threshold requires source verification.
+2521	W04-OG-0185	flagged	The alternate explanation incorrectly includes the normal -1.0 boundary in low bone mass.
+2522	W04-OG-0186	flagged	The instruction is appropriate for alendronate; do not generalize its 30-minute interval to every oral bisphosphonate.
+2523	W04-OG-0187	flagged	The age-65 result is sound; younger screening depends on risk assessment, not a universal equivalence cutoff.
+2525	W04-OG-0377	skipped	Exact current guideline or threshold requires source verification.
+2527	W04-OG-0379	skipped	Exact current guideline or threshold requires source verification.
+2528	W04-OG-0380	skipped	Exact current guideline or threshold requires source verification.
+2530	W04-OG-0670	flagged	The intended treatment option is truncated. Bladder training principally targets urgency; it is not a core first-line treatment for isolated stress leakage.
+2535	OB02-Q3	skipped	Active emergency management requires specialist verification.
+2539	W05-OG-0511	skipped	Exact dosing or procedural regimen requires specialist verification.
+2540	W05-OG-0512	skipped	Active emergency management requires specialist verification.
+2542	W05-OG-0514	skipped	Exact dosing or procedural regimen requires specialist verification.
+2543	W05-OG-0515	skipped	Exact dosing or procedural regimen requires specialist verification.
+2557	W04-OG-0653	skipped	Active emergency management requires specialist verification.
+2558	W04-OG-0654	flagged	Do not combine incident risk in all bipolar patients with relapse risk after a prior postpartum psychosis.
+2559	W04-OG-0655	skipped	Active emergency management requires specialist verification.
+2560	W04-OG-0656	flagged	The stem asks for one neurological emergency, but the correct option lists several causes, including non-neurological ones.
+2562	W04-OG-0658	flagged	TRAb is useful but not perfectly sensitive; isotope scanning requires a breastfeeding-specific caveat.
+2563	W04-OG-0659	flagged	The question presents variable cohort estimates as fixed, without defining the population or follow-up. Reported persistence and recurrence estimates depend on follow-up duration and cohort.
+2568	W04-OG-0868	flagged	The keyhole pattern supports lower urinary tract obstruction, but is not pathognomonic for posterior urethral valves.
+2569	W04-OG-0257	skipped	Active emergency management requires specialist verification.
+2570	W04-OG-0258	skipped	Active emergency management requires specialist verification.
+2572	W04-OG-0260	skipped	Exact dosing or procedural regimen requires specialist verification.
+2573	W05-OG-0516	skipped	Active emergency management requires specialist verification.
+2574	W05-OG-0517	skipped	Exact dosing or procedural regimen requires specialist verification.
+2575	W05-OG-0518	skipped	Exact dosing or procedural regimen requires specialist verification.
+2576	W05-OG-0519	skipped	Exact dosing or procedural regimen requires specialist verification.
+2577	W05-OG-0520	skipped	Exact dosing or procedural regimen requires specialist verification.
+2578	W05-OG-0521	skipped	Exact dosing or procedural regimen requires specialist verification.
+2579	W05-OG-0522	skipped	Exact dosing or procedural regimen requires specialist verification.
+2580	W05-OG-0523	skipped	Active emergency management requires specialist verification.
+2581	W05-OG-0524	flagged	The leading indication varies by setting and dataset; the worldwide assertion is too broad. Do not claim that placental invasion is the leading indication in every contemporary setting.
+2582	W05-OG-0525	flagged	The choice of hysterectomy extent depends on bleeding anatomy, not an absolute rule based on placental diagnosis.
+2589	W04-OG-0393	skipped	Exact dosing or procedural regimen requires specialist verification.
+2591	W04-OG-0395	skipped	Exact current guideline or threshold requires source verification.
+2593	W05-OG-0351	skipped	Exact dosing or procedural regimen requires specialist verification.
+2594	W05-OG-0352	flagged	The reasoning overstates direct causality and the strength of the neonatal sepsis effect.
+2595	W05-OG-0353	skipped	Exact current guideline or threshold requires source verification.
+2596	W05-OG-0354	flagged	The assay is identifiable, but the advertised accuracy is not universal and is not needed to answer. PAMG-1 test performance varies; absence of all listed interference is too strong.
+2607	W05-OG-0201	flagged	The thresholds described are ACOG severe-feature thresholds; do not present them as shared ISSHP classification.
+2608	W05-OG-0202	skipped	Active emergency management requires specialist verification.
+2610	W05-OG-0204	skipped	Exact current guideline or threshold requires source verification.
+2611	W05-OG-0205	skipped	Active emergency management requires specialist verification.
+2620	W5I087	skipped	Exact current guideline or threshold requires source verification.
+2625	W04-OG-0701	flagged	The stimulated LH strongly supports central activation here; the ratio and cutoffs are not universal diagnostic rules.
+2628	W04-OG-0704	skipped	Exact current guideline or threshold requires source verification.
+2629	W05-OG-0691	flagged	Stimulated thresholds vary by assay and the blanket instruction for brain MRI omits age and clinical context.
+2631	W05-OG-0693	flagged	Levothyroxine treats the cause, but a guarantee of complete reversal is too categorical.
+2632	W05-OG-0694	key_wrong	No fixed order applies to pubarche and the onset of the growth spurt; the explanation substitutes peak height velocity.
+2633	W05-OG-0695	flagged	Normal bone age and absent thelarche favor premature adrenarche here but do not independently exclude future progression.
+2634	W04-OG-0481	skipped	Exact dosing or procedural regimen requires specialist verification.
+2636	W04-OG-0483	flagged	The trial's negative predictive value does not independently establish that outpatient care is safe.
+2637	W04-OG-0484	flagged	These thresholds are ACOG-specific examples; NICE criteria are not identical and include uteroplacental dysfunction.
+2638	W05-OG-0046	skipped	Exact dosing or procedural regimen requires specialist verification.
+2640	W05-OG-0048	flagged	An effect on early placentation is proposed, not established as the sole reason for the timing. The pathway is plausible, but the rationale states an unproven causal mechanism as established.
+2641	W05-OG-0049	flagged	The reported predictive value was in a defined study population; the result is not an unconditional rule-out.
+2642	W05-OG-0050	flagged	Distinguish the halted Dutch STRIDER trial from the other STRIDER groups.
+2643	W04-OG-0641	skipped	Active emergency management requires specialist verification.
+2644	W04-OG-0642	flagged	The low value raises concern for consumption; a single fibrinogen measurement does not establish DIC.
+2645	W04-OG-0643	flagged	Reduced lower esophageal sphincter tone contributes to reflux; delayed gastric emptying is not universal outside labor.
+2649	W04-OG-0499	flagged	Specify which cardiac-output baseline is used and distinguish autotransfusion from relief of caval compression.
+2652	W04-OG-0030	flagged	The explanation uses the cutoff for 9 weeks onward even though the biometric age displayed is below 9 weeks.
+2653	W04-OG-0031	flagged	The approximate visualization range is not a reliable exclusion threshold and varies with equipment and pregnancy.
+2654	W04-OG-0032	flagged	Adding more days from transfer makes the estimated due date too late; it does not overestimate achieved gestational age.
+2659	W04-OG-0197	skipped	Exact current guideline or threshold requires source verification.
+2661	W04-OG-0199	flagged	Replacement is recommended, but a guarantee of cardiovascular disease prevention is too strong.
+2662	W04-OG-0200	flagged	Donor-oocyte IVF permits gestational but not oocyte-genetic parenthood; clarify the requested outcome.
+2663	W05-OG-0636	flagged	The updated joint guideline permits one qualifying FSH when clear and does not recommend routine thyroid antibody screening.
+2664	W05-OG-0637	flagged	Y chromosome material is a reason for gonadectomy in this context, not the sole possible reason for oophorectomy.
+2665	W05-OG-0638	flagged	Continuation is generally recommended in this context; certain prevention of cardiovascular and cognitive disease is overstated.
+2667	W05-OG-0640	flagged	The quoted progression risk depends on the cohort and time horizon; the test warrants endocrine evaluation.
+2669	W04-OG-0706	flagged	Basal 17-OHP is a screen and is not equivalent to a properly indicated stimulated test.
+2670	W04-OG-0707	flagged	The intended option is incomplete: specify insulin resistance or metabolic risk.
+2671	W04-OG-0708	flagged	Progression prompts evaluation for central precocious puberty, but does not by itself confirm its cause.
+2673	W04-OG-0522	skipped	Exact current guideline or threshold requires source verification.
+2674	W04-OG-0523	flagged	Prospective symptom ratings should establish minimal or absent postmenstrual symptoms, not necessarily no symptoms whatsoever.
+2675	W04-OG-0524	flagged	Rapid benefit is supported, but the allopregnanolone mechanism is proposed rather than proven as the sole explanation.
+2678	W02-OG-291	skipped	Exact current guideline or threshold requires source verification.
+2680	W05-OG-0391	flagged	A negative test is risk-stratifying; it does not unconditionally justify withholding indicated care.
+2681	W05-OG-0392	flagged	Exam and contaminants can affect fFN; a positive result is not universally invalid after every listed exposure.
+2682	W05-OG-0393	flagged	The location is sound, but gestational sampling windows are assay- and population-specific.
+2683	W05-OG-0394	flagged	The stem explicitly names the only correct assay.
+2690	W04-OG-0428	flagged	Infection is a contraindication, but the expanded list overstates unqualified placental abruption.
+2692	W05-OG-0342	flagged	Replace the categorical claim that indomethacin causes these effects after 32 weeks with increased risk and guideline context.
+2694	W05-OG-0344	flagged	Specify an abruption with clinically significant bleeding; the unqualified absolute claim is too broad. Dilation alone is not sufficient to infer indication without the full clinical assessment.
+2695	W05-OG-0345	skipped	Exact current guideline or threshold requires source verification.
+2702	W05-OG-0602	flagged	MRKH with functioning uterine remnants can cause cyclic pain; the distal obstruction finding is the discriminator.
+2704	W05-OG-0604	skipped	Exact current guideline or threshold requires source verification.
+2712	W04-OG-0116	flagged	Appearance of ovulatory cycling explains the usual timing, but ovulation is not an absolute requirement for prostaglandin-mediated pain.
+2714	W05-OG-0747	flagged	For predictable cycles, starting before anticipated symptoms is preferred; correct the advice about the optimal start.
+2715	W05-OG-0748	flagged	Embolization is an option for selected cases, not a guaranteed definitive treatment.
+2719	W04-OG-0881	flagged	The pudendal nerve turns around the ischial spine before entering the pudendal canal.
+2721	W04-OG-0883	skipped	Exact dosing or procedural regimen requires specialist verification.
+2724	W05-OG-0487	skipped	Active emergency management requires specialist verification.
+2726	W05-OG-0489	skipped	Exact dosing or procedural regimen requires specialist verification.
+2729	W04-OG-0117	skipped	Exact dosing or procedural regimen requires specialist verification.
+2733	W05-OG-0541	skipped	Exact dosing or procedural regimen requires specialist verification.
+2734	W05-OG-0542	skipped	Exact dosing or procedural regimen requires specialist verification.
+2735	W05-OG-0543	flagged	Right-sided predominance applies to ovarian vein thrombosis, not every form of septic pelvic thrombophlebitis; anticoagulation is individualized.
+2736	W05-OG-0544	flagged	Fluoroquinolone use in lactation is agent- and indication-dependent, not uniformly avoided.
+2737	W05-OG-0545	flagged	The prophylactic combination depends on cesarean circumstances and should not be generalized from this risk-factor question.
+2738	W05-OG-0546	flagged	The case supports the organism, but the unqualified mortality figure lacks a syndrome definition and population.
+2740	W05-OG-0548	skipped	Active emergency management requires specialist verification.
+2741	W05-OG-0549	skipped	Active emergency management requires specialist verification.
+2742	W05-OG-0550	flagged	An abscess requires source control; do not claim antibiotics cannot penetrate it at all.
+2749	W04-OG-0123	flagged	Lactational amenorrhea refers to return of menses, not the course of lochial bleeding.
+2755	W05-OG-0570	flagged	The mechanism is correct, but a percentage increase needs a stated comparison baseline.
+2758	W04-OG-0993	flagged	Pelvic nodal assessment is separate from the Querleu–Morrow hysterectomy type. Type C describes the radical hysterectomy extent; lymph node assessment is a separate staging procedure.
+2759	W04-OG-0994	flagged	LACC supports better outcomes with open surgery in its population; the trial does not itself establish a universally mandatory approach.
+2760	W04-OG-0995	flagged	Historical Sedlis evidence supports radiotherapy consideration; it is not the sole mandatory management for every current patient.
+2762	W05-OG-0906	flagged	The restriction of conservative excision to IA1 or IA2 is too broad; select low-risk IB1 pathways exist.
+2763	W05-OG-0907	flagged	The trial compared pooled minimally invasive surgery with open surgery; it does not prove each modality separately.
+2764	W05-OG-0908	flagged	Conization with suitable margins may be definitive even without fertility intent; hysterectomy is not required solely by completed childbearing.
+2765	W05-OG-0909	flagged	Negative nodes, margins, and parametria do not alone exclude the other intermediate-risk features.
+2766	W05-OG-0910	flagged	Adjuvant radiotherapy is supported by historical criteria, but contemporary selection and absolute benefit vary.
+2767	W04-OG-0733	flagged	Include obstetric ischemic injury from obstructed labor rather than narrowing the worldwide cause to perineal tears.
+2769	W04-OG-0735	flagged	The flap identity and rationale are sound; comparative closure benefit cannot be stated unconditionally.
+2770	W04-OG-0736	flagged	Control of active proctitis is the principle; near-universal repair breakdown is an unsupported absolute.
+2772	W04-OG-0274	flagged	Repeat positivity establishes persistence under the classification rule, not certain exclusion of every postinfectious cause.
+2773	W04-OG-0275	flagged	Routine parental karyotyping is not universally recommended; the guideline or selection criteria should be specified.
+2774	W04-OG-0276	flagged	The historical criterion specifies a morphologically normal fetus; the option omits that qualifier.
+2775	W05-OG-0101	flagged	ASRM and ESHRE differ on routine parental karyotyping; the premise should name a guideline or restrict the indication.
+2776	W05-OG-0102	key_wrong	The evidence does not establish that septum resection improves pregnancy outcomes; the rationale substitutes procedural preference for evidence.
+2777	W05-OG-0103	skipped	Exact dosing or procedural regimen requires specialist verification.
+2779	W05-OG-0105	flagged	Population-level cumulative or subsequent-pregnancy estimates are not interchangeable or individualized to this vignette.
+2781	W05-OG-0107	skipped	Exact dosing or procedural regimen requires specialist verification.
+2783	W05-OG-0109	skipped	Active emergency management requires specialist verification.
+2784	W05-OG-0110	flagged	The criterion concerns delivery for severe preeclampsia/eclampsia or defined placental insufficiency, not any FGR.
+2785	W04-OG-0961	flagged	The treatments are identifiable, but current shared decision-making guidelines do not use a mandatory third-line hierarchy.
+2786	W04-OG-0962	flagged	The correct point is urinary retention risk; a claim of zero carcinogenic risk is not justified.
+2788	W04-OG-0964	flagged	Percutaneous treatment uses a needle and should not be called noninvasive.
+2834	W04-OG-0261	skipped	Active emergency management requires specialist verification.
+2835	W04-OG-0262	flagged	An accessory placental lobe is not defined by being retained; it can be delivered normally.
+2836	W04-OG-0263	skipped	Active emergency management requires specialist verification.
+2837	W04-OG-0264	flagged	The finding suggests a missing accessory lobe; the clinical next step should not be inferred from this single sign alone.
+2838	W05-OG-0526	skipped	Active emergency management requires specialist verification.
+2840	W05-OG-0528	skipped	Active emergency management requires specialist verification.
+2841	W05-OG-0529	skipped	Active emergency management requires specialist verification.
+2842	W05-OG-0530	skipped	Exact dosing or procedural regimen requires specialist verification.
+2848	W05-OG-0061	flagged	The option combines fetal antigen testing and anemia surveillance, which answer distinct sequential clinical questions.
+2849	W05-OG-0062	flagged	Anti-K can also mediate hemolysis; erythropoietic suppression is distinctive but not the only mechanism.
+2850	W05-OG-0063	skipped	Exact current guideline or threshold requires source verification.
+2852	W05-OG-0065	flagged	Group A and B individuals can also have IgG isoagglutinins, although clinically important ABO disease is much more common with group O.
+2854	W05-OG-0072	flagged	The history favors passive antibody, but a low titer and elapsed time do not conclusively separate active from passive anti-D.
+2855	W05-OG-0073	skipped	Exact dosing or procedural regimen requires specialist verification.
+2857	W05-OG-0075	flagged	Anti-HbF alone may count maternal F cells; distinguish anti-D when applicable or validated dual-marker flow cytometry.
+2864	W04-OG-0385	flagged	MCA-PSV screens for moderate-to-severe anemia; it is not a definitive diagnostic measurement.
+2865	W04-OG-0386	skipped	Exact dosing or procedural regimen requires specialist verification.
+2866	W04-OG-0387	skipped	Active emergency management requires specialist verification.
+2867	W04-OG-0388	skipped	Exact dosing or procedural regimen requires specialist verification.
+2869	W05-OG-0067	skipped	Exact dosing or procedural regimen requires specialist verification.
+2870	W05-OG-0068	flagged	Different donor and fetal red cell properties plausibly affect screening, but the fixed threshold and causal attribution are overstated.
+2871	W05-OG-0069	skipped	Exact current guideline or threshold requires source verification.
+2873	W04-OG-0745	flagged	Confined current reduces some hazards, but the numerical thermal spread is device-specific and electrical injury is not eliminated.
+2874	W04-OG-0746	flagged	Thermal injury is a proposed contributor, not a proven single cause; incidence is variable.
+2875	W04-OG-0747	flagged	Similar routine outcomes and cost are the central points; operative duration varies across experience and settings.
+2876	W04-OG-0748	flagged	The rationale explains pressure and plexus risk but does not explain the corneal edema included in the keyed option.
+2878	W05-OG-0982	flagged	Mechanical perforations can also present late if missed; the quoted interval is not universal.
+2880	W05-OG-0984	flagged	Ventricular fibrillation from line-frequency current depends on magnitude, pathway, and exposure, not frequency alone.
+2881	W05-OG-0985	flagged	The vibration mechanism is correct; the quoted temperature is device- and activation-dependent, not a universal ceiling.
+2883	W04-OG-0910	flagged	The stem asks for a triad but the best option lists four assays.
+2884	W04-OG-0911	key_wrong	The option overstates what is confirmed; the rationale appropriately describes anovulation as a compatible interpretation.
+2885	W04-OG-0912	flagged	A failed challenge suggests an end-organ problem; it does not uniquely localize one without confirmation.
+2886	W05-OG-0606	key_wrong	Withdrawal supports patent outflow and estrogen exposure; it does not prove chronic anovulation or a serum estradiol cutoff.
+2887	W05-OG-0607	flagged	Pregnancy concerns justify caution with bisphosphonates, but established human teratogenicity is overstated.
+2890	W05-OG-0610	flagged	Failure of the challenge supports, but does not conclusively prove, an end-organ or outflow disorder.
+2894	W04-OG-0268	skipped	Active emergency management requires specialist verification.
+2895	W04-OG-0177	flagged	Rare granulosa tumors can produce androgens; the listed ovarian findings point to the best diagnosis, not absolute exclusion.
+2899	W04-OG-0941	flagged	The local legal framework governs written consent and reporting duties; neither should be asserted universally.
+2900	W04-OG-0942	skipped	Exact current guideline or threshold requires source verification.
+2901	W04-OG-0943	skipped	Exact current guideline or threshold requires source verification.
+2902	W04-OG-0944	skipped	Exact current guideline or threshold requires source verification.
+2906	W04-OG-0092	flagged	Primary hyperaldosteronism generally does not cause meaningful hypernatremia; cortisol deficiency is the key water-balance mechanism.
+2908	W05-OG-0592	flagged	The treatment order is correct; prior thyroid replacement can precipitate adrenal crisis, but it is not invariably fatal.
+2910	W05-OG-0594	flagged	Distinguish the typical T2 changes in Wilson disease from T1 basal ganglia signal in chronic hepatic disease.
+2911	W05-OG-0595	flagged	The best option identifies the marker but does not answer why TSH cannot be used.
+2912	W04-OG-0429	skipped	Exact current guideline or threshold requires source verification.
+2914	W04-OG-0431	skipped	Exact current guideline or threshold requires source verification.
+2915	W04-OG-0432	flagged	The high negative predictive value is population-specific and does not independently decide on admission.
+2917	W05-OG-0367	skipped	Exact dosing or procedural regimen requires specialist verification.
+2919	W05-OG-0369	skipped	Exact current guideline or threshold requires source verification.
+2926	W04-OG-0389	skipped	Active emergency management requires specialist verification.
+2928	W04-OG-0391	skipped	Exact current guideline or threshold requires source verification.
+2930	W05-OG-0446	skipped	Active emergency management requires specialist verification.
+2932	W05-OG-0448	skipped	Active emergency management requires specialist verification.
+2933	W05-OG-0449	skipped	Exact current guideline or threshold requires source verification.
+2934	W05-OG-0450	flagged	The distribution of recovery depends on injury pattern and the definition of full recovery.
+2935	W04-OG-0801	skipped	Exact current guideline or threshold requires source verification.
+2936	W04-OG-0802	skipped	Active emergency management requires specialist verification.
+2938	W04-OG-0804	skipped	Exact current guideline or threshold requires source verification.
+2939	W04-OG-0805	skipped	Exact current guideline or threshold requires source verification.
+2940	W04-OG-0806	flagged	A 25% risk applies when both parents carry relevant pathogenic variants, not upon finding trait in this patient alone.
+2941	W04-OG-0807	flagged	The phenotype is life-threatening; survival is possible with specialized fetal and postnatal treatment.
+2942	W04-OG-0808	flagged	The index favors one diagnosis but does not confirm it; iron deficiency and trait can coexist.
+2943	W04-OG-0873	flagged	The associated systems are appropriate, but the laterality claim is cohort-dependent and unnecessary.
+2945	W04-OG-0875	key_wrong	The laterality pattern varies by cohort, so a universal directional preference and percentage are not supported.
+2948	W04-OG-0126	flagged	MMF should be replaced before conception when appropriate, but the specific alternative is individualized and HCQ benefit is best supported for recurrence prevention.
+2950	W04-OG-0128	skipped	Exact current guideline or threshold requires source verification.
+2953	W04-OG-0845	flagged	Risks are not necessarily identical across all menthol and nonmenthol products; neither is a safe alternative.
+2954	W04-OG-0846	flagged	The observed inverse association does not establish a causal mechanism or a universal 30% effect.
+2955	W04-OG-0847	key_wrong	The key omits thin upper vermilion, although the keyed rationale correctly supplies all three facial findings.
+2960	W04-OG-0131	flagged	Semen analysis is needed, but timing and qualifying rare nonmotile sperm are protocol-specific.
+2963	W05-OG-0797	key_wrong	Azoospermia is sufficient but is not universally mandatory; some protocols accept very low nonmotile counts.
+2964	W05-OG-0798	flagged	Tubal sterilization should not be framed as highly reversible; success after reversal varies.
+2965	W05-OG-0799	flagged	The explanation uses absolute ectopic incidence rather than the proportion among failures and overstates a proposed mechanism.
+2966	W05-OG-0800	flagged	Parity and partner context may influence regret differently across populations; age is the better-supported discriminator.
+2969	W05-OG-0831	skipped	Exact current guideline or threshold requires source verification.
+2970	W05-OG-0832	skipped	Exact current guideline or threshold requires source verification.
+2971	W05-OG-0833	skipped	Exact current guideline or threshold requires source verification.
+2972	W05-OG-0834	skipped	Exact dosing or procedural regimen requires specialist verification.
+2973	W05-OG-0835	flagged	Prompt empiric treatment improves access and can reduce transmission; it does not ensure cure or prevent all sequelae.
+2974	W04-OG-0569	flagged	The US duration has changed and labeling varies by jurisdiction; a fixed three-year duration without context is stale.
+2975	W04-OG-0570	flagged	Separate time to ovulation from time to conception and avoid implying instantaneous fertility return for every alternative.
+2976	W04-OG-0571	flagged	The rationale overstates human teratogenicity evidence for bisphosphonates.
+2979	W05-OG-0777	flagged	Nine to ten months is commonly reported for time to conception after the last injection, not mean time to ovulation.
+2980	W05-OG-0778	skipped	Exact current guideline or threshold requires source verification.
+2981	W05-OG-0779	flagged	Mucus modulation is central, but the missed-dose rule is not a precise physiological loss of effect after three hours.
+2982	W05-OG-0780	skipped	Exact current guideline or threshold requires source verification.
+2983	W04-OG-0837	flagged	Medication treatment is preferred, but numerical relapse and fetal risks depend on the setting and should not be stated as inevitable.
+2984	W04-OG-0838	flagged	Do not imply that exposed newborns cannot develop opioid-related symptoms; breastfeeding guidance still calls for clinical monitoring.
+2985	W04-OG-0839	skipped	Active emergency management requires specialist verification.
+2986	W04-OG-0840	flagged	Continue maintenance and offer independent pain relief; regional analgesia is an option, not a mandatory intervention.
+2987	W04-OG-0817	skipped	Exact dosing or procedural regimen requires specialist verification.
+2988	W04-OG-0818	flagged	SCAD is the classic cause here; exact shares and arterial distributions are registry-dependent.
+2990	W04-OG-0820	skipped	Active emergency management requires specialist verification.
+2995	W04-OG-0133	skipped	Exact dosing or procedural regimen requires specialist verification.
+2996	W04-OG-0134	skipped	Exact current guideline or threshold requires source verification.
+2997	W04-OG-0135	skipped	Active emergency management requires specialist verification.
+2998	W04-OG-0136	skipped	Active emergency management requires specialist verification.
+3002	W04-OG-0449	flagged	The switch should be framed as a consideration, not mandatory for every patient.
+3003	W04-OG-0450	skipped	Exact dosing guidance needs source verification.
+3006	W05-OG-0266	skipped	Exact clinical guidance needs source verification.
+3007	W05-OG-0267	flagged	Attribution to specific guidelines and an exact switch week needs checking. Organogenesis does not end specifically after week 16; switching should not be presented as mandatory.
+3008	W05-OG-0268	flagged	Normal maternal TSH does not independently diagnose fetal overtreatment.
+3009	W05-OG-0269	skipped	Emergency management needs specialist verification.
+3010	W05-OG-0270	flagged	Exact repeat-testing window is guideline-dependent.
+3014	W05-OG-0261	skipped	Exact dosing guidance needs source verification.
+3015	W05-OG-0262	skipped	Exact clinical guidance needs source verification.
+3017	W05-OG-0264	flagged	The fetal thyroid onset and changing maternal contribution are simplified.
+3018	W05-OG-0265	skipped	Exact dosing guidance needs source verification.
+3023	W04-OG-0137	flagged	Fetal heart-rate changes are common and can be early, but the pattern is not invariably earliest.
+3024	W04-OG-0138	skipped	Emergency management needs specialist verification.
+3027	W05-OG-0461	skipped	Exact clinical guidance needs source verification.
+3028	W05-OG-0462	flagged	An exact rupture-risk range depends on the scar and population; the qualitative comparis… The same rate and eligibility statement cannot be assigned to every type of prior uterine injury or surgery.
+3029	W05-OG-0463	flagged	The numerical success estimate and exact reduction in rupture risk are not uniform.
+3030	W05-OG-0464	flagged	The keyed option should say that epidural does not mask fetal heart rate changes from rupture. Fetal bradycardia can be early but is not invariably the earliest sign.
+3031	W05-OG-0465	skipped	Exact clinical guidance needs source verification.
+3032	W05-OG-0466	flagged	The prevalence estimate and earliest-sign claim should be qualified.
+3034	W05-OG-0468	flagged	Extrusion is possible but not required, and adjacent-organ involvement is not universal.
+3035	W05-OG-0469	skipped	Emergency management needs specialist verification.
+3039	W04-OG-0025	skipped	Exact clinical guidance needs source verification.
+3040	W04-OG-0026	flagged	MCA velocity screens for fetal anemia; hydrops is demonstrated by ultrasound findings.
+3042	W04-OG-0028	flagged	The high percentage refers to reported early-pregnancy CRS risk, not uniformly severe multi-organ disease through 12 weeks.
+3043	W05-OG-0296	flagged	Avidity cutoffs and dating are assay-dependent; low avidity supports but does not prove recent … Avidity thresholds are inconsistent within the item and cannot precisely date infection in all cases.
+3044	W05-OG-0297	skipped	Exact clinical guidance needs source verification.
+3046	W05-OG-0299	skipped	Exact clinical guidance needs source verification.
+3050	W04-OG-0233	skipped	Emergency management needs specialist verification.
+3051	W04-OG-0234	flagged	Appropriateness depends on fetal size, operator expertise and immediate operative backup. This need not be the sole indication, and external cephalic version is a separate maneuver.
+3052	W04-OG-0235	flagged	Multiparity is a risk factor, but the asserted universal rank is unsupported by the stem.
+3054	W04-OG-0537	skipped	Exact dosing guidance needs source verification.
+3055	W04-OG-0538	skipped	Exact clinical guidance needs source verification.
+3056	W04-OG-0539	flagged	Rapid loss of motility is the mechanism; the exact minute and sensitivity estimates vary. Exact time to loss of motility and NAAT sensitivity are not universal.
+3059	W05-OG-0822	skipped	Exact dosing guidance needs source verification.
+3060	W05-OG-0823	skipped	Exact clinical guidance needs source verification.
+3061	W05-OG-0824	key_wrong	Symptom relief is supported; a reduction in preterm birth should not be presented as a pr… The only plausible option claims an unproven preterm-birth benefit; the rationale does not substantiate it.
+3062	W05-OG-0825	flagged	Historical 2021 CDC position is recognizable, but the option overstates it and should not override product-specific counseling.
+3069	W04-OG-0418	flagged	Fetoscopic laser is not synonymous with the Solomon technique.
+3071	W04-OG-0420	skipped	Exact clinical guidance needs source verification.
+3073	W05-OG-0327	flagged	Fetoscopic laser is the answer; the Solomon technique should not be implied to be mandatory. The standard supports fetoscopic laser, not a universally mandated adjunctive technique.
+3074	W05-OG-0328	skipped	Exact clinical guidance needs source verification.
+3078	W04-OG-0141	flagged	The sensitivity and exact scheduling window are not universal.
+3079	W04-OG-0142	flagged	Salpingectomy is supported; specify outcome evidence rather than asserting a uniform live-birth benefit. The explanation presents a specific doubling of live birth as established for all patients.
+3082	W05-OG-0656	flagged	The twofold live-birth claim is population-dependent and not established for this patient. The claimed fixed effects on miscarriage and live birth are not established for this patient.
+3083	W05-OG-0657	flagged	There is no universal exact day window; the oil-contrast outcome applies to the studied population. The quoted H2Oil rates refer to ongoing pregnancy, not live birth.
+3084	W05-OG-0658	flagged	Transient spasm is a valid explanation, but the exact proportion is not universal. A proportion of proximal occlusions is not a proportion of all HSG examinations.
+3085	W05-OG-0659	flagged	HSG is less invasive than laparoscopy, not noninvasive.
+3086	W05-OG-0660	skipped	Exact dosing guidance needs source verification.
+3090	W04-OG-0822	flagged	Neonatal vitamin K is standard prophylaxis, not unique to maternal TB therapy. Routine newborn vitamin K should not be represented as a separate indication created by rifampicin.
+3092	W04-OG-0824	flagged	The full criteria also require proven infant TB; first-week lesions alone are not proof.
+3094	W04-OG-0518	flagged	Prompt risk-reducing gonadectomy is the concept; this is not generally emergency surgery. Timing should be prompt, not emergent; mosaic gonadal dysgenesis decisions are individualized.
+3096	W04-OG-0520	flagged	An exact event rate should not be inferred for this high-risk subgroup.
+3100	W02-OG-487	skipped	Exact clinical guidance needs source verification.
+3103	W02-OG-490	skipped	Exact clinical guidance needs source verification.
+3109	W04-OG-0887	skipped	Procedural management details need specialist verification.
+3110	W04-OG-0888	skipped	Exact clinical guidance needs source verification.
+3111	W05-OG-0371	flagged	Planned vaginal birth is an option, not a requirement or proven universally superior to planned cesarean. An absence of a significant outcome difference is not evidence of identical outcomes.
+3112	W05-OG-0372	flagged	The claim of highest success depends on resources, expertise and case selection. The percentages are cohort-specific rather than an expected rate for every service.
+3113	W05-OG-0373	flagged	The presentation pairing is correct; universally is too strong.
+3114	W05-OG-0374	skipped	Exact dosing guidance needs source verification.
+3115	W05-OG-0375	flagged	A functioning catheter can facilitate these procedures, but does not guarantee immediate surgical anesthesia or avoidance of general anesthesia.
+3116	W04-OG-0921	skipped	Exact clinical guidance needs source verification.
+3117	W04-OG-0922	skipped	Exact clinical guidance needs source verification.
+3118	W04-OG-0923	flagged	Letrozole avoids clomiphene's direct receptor blockade; efficacy and pre… Less direct endometrial receptor blockade is plausible; lower multiple birth versus clomiphene is not uniformly established.
+3119	W04-OG-0924	flagged	The trial supports immediate IVF as a strategy in the studied … Specify which outcome and phase of the trial are compared; cumulative live birth should not be claimed superior without qualification.
+3120	W05-OG-0666	skipped	Exact clinical guidance needs source verification.
+3121	W05-OG-0667	flagged	Outcomes decline with low counts, but no exact universal threshold mandates IVF or ICSI. The threshold and claimed cost-effectiveness of IVF or ICSI are not universal.
+3122	W05-OG-0668	skipped	Exact clinical guidance needs source verification.
+3123	W05-OG-0669	skipped	Exact cycle-cancellation thresholds need source verification.
+3124	W05-OG-0670	flagged	Poor reproducibility and limited utility are supported; zero predictive value is too absolute.
+3127	W04-OG-0150	flagged	Mirabegron avoids antimuscarinic burden; universal superiority in efficacy or safety is not established.
+3128	W04-OG-0151	flagged	A standard option, not a universal gold standard; sling route and mesh use depend on context. The rationale treats retropubic and transobturator mesh slings as universal equivalents.
+3129	W04-OG-0152	flagged	The findings support overflow, but diabetes and residual volume alone do not establish a neurogenic cause.
+3131	W05-OG-0737	flagged	This best fits the options; safety still depends on other factors, including blood pressure.
+3132	W05-OG-0738	flagged	Urgency urinary incontinence can exist without demonstrable detrusor overactivity on urodynamics.
+3134	W05-OG-0740	flagged	Diabetic neuropathy is plausible, not proven by the residual alone.
+3142	W05-OG-0972	flagged	This is a recognized site when ligating ovarian vessels; the frequency rank is unsupported.
+3144	W05-OG-0974	flagged	Distal reimplantation is appropriate; a psoas hitch is used only if needed for a tension-free repair.
+3145	W05-OG-0975	flagged	Visible jets support patency at that moment but do not exclude partial or delayed injury.
+3149	W04-OG-0966	flagged	Low pressure supports intrinsic sphincter deficiency but is not diagnostic by one universal cutoff. Low pressures support the mechanism; fixed thresholds and choice of sling are not universal.
+3150	W04-OG-0967	flagged	VALUE compared office evaluation alone with added urodynamics, not with urodynamics in isolation. Describe the comparator as office evaluation plus urodynamics.
+3157	W05-OG-0717	flagged	This is the historical concern, not a universal contemporary contraindication.
+3158	W05-OG-0718	flagged	Short-term treatment can improve hemoglobin and shrink fibroids, but neither full correction nor a fixed reduction is assured.
+3160	W05-OG-0720	skipped	Exact clinical guidance needs source verification.
+3164	W04-OG-0589	flagged	Date is approximate, and histologic dating does not definitively establish ovulation.
+3168	W04-OG-0333	flagged	Suspicion is appropriate, but growth does not distinguish sarcoma from leiomyoma reliably.
+3173	W04-OG-0698	skipped	Emergency management needs specialist verification.
+3174	W04-OG-0699	skipped	Emergency management needs specialist verification.
+3177	W05-OG-0417	skipped	Newly disclosed emergency-related dose thresholds need source verification.
+3178	W05-OG-0418	skipped	Emergency management needs specialist verification.
+3179	W05-OG-0419	flagged	The half-life is plausible, but uterine-response equilibration is approximate and not a universal titration int… The pharmacodynamic estimate should not be taught as a universal safe titration rule.
+3180	W05-OG-0420	flagged	The issue is augmenting obstructed labor, not multiparity alone. Obstruction increases risk regardless of parity; the claimed nulliparous pattern is unsupported.
+3183	W04-OG-0159	flagged	Structural similarity explains ADH-like action only implicitly; state water retention and dilutional hyponatremia.
+3185	W05-OG-0506	flagged	The recognized hypertensive contraindication is clear; avoid extrapolating to all cardiac disease.
+3187	W05-OG-0508	skipped	Exact dosing guidance needs source verification.
+3188	W05-OG-0509	skipped	Newly disclosed emergency-related administration and dosing need specialist verification.
+3189	W05-OG-0510	skipped	Exact dosing guidance needs source verification.
+3193	W04-OG-0161	flagged	The quoted incidence is historical and not universal; the finding supports a reduction in risk, not guaranteed prevention.
+3195	W04-OG-0163	skipped	Emergency management needs specialist verification.
+3203	W05-OG-0961	flagged	Classification convention does not by itself prove biological recurrence in an individual.
+3206	W05-OG-0964	flagged	The diagnosis is clear; chemotherapy and local-control plans a… Chemotherapy plus local control is appropriate, but local control may use radiation and/or limited surgery based on response and risk.
+3207	W05-OG-0965	flagged	Definitive radiation with brachytherapy is central; concurrent chemotherapy depends on the treatm… Concurrent cisplatin is individualized; external-beam and brachytherapy are the radiation backbone.
+3209	W04-OG-0778	flagged	Temporary removal and reassessment are reasonable; estrogen use and pause length are individualized. Not all erosions need the same duration of interruption or local estrogen.
+3212	W05-OG-0731	flagged	Sacrocolpopexy is a durable reconstructive option; lowest recurrence without qualification is too broad. Colpocleisis is not restricted to a particular age or frailty status.
+3213	W05-OG-0732	flagged	Counseling about irreversible loss of vaginal intercourse a… Severe heart failure requires individualized anesthesia and perioperative risk assessment; current sexual activity alone is insufficient.
+3214	W05-OG-0733	flagged	Local estrogen is not proven to prevent every listed complication; follow-up matters. No fixed follow-up interval or estrogen regimen is proven to prevent every erosion.
+3215	W05-OG-0734	key_wrong	Manchester-Fothergill is the named operation; generic hysteropexy is not synonymous and … Only Manchester-Fothergill matches the named steps; generic hysteropexy is not an equivalent correct option.
+3222	W05-OG-0967	flagged	Higher reported rates depend on operative technique and cohort; a universal ranking is not establis… Effect size and mechanisms vary by cohorts and surgical techniques; causality is not established.
+3223	W05-OG-0968	flagged	Counsel on and offer salpingectomy rather than implying it is mandatory; ovarian conservation is i… Counseling and individual choice are essential; the age threshold is not a universal causal claim.
+3224	W05-OG-0969	skipped	Emergency management needs specialist verification.
+3225	W05-OG-0970	skipped	Exact clinical guidance needs source verification.
+3235	W04-OG-0165	skipped	Emergency management needs specialist verification.
+3236	W04-OG-0166	flagged	Doppler is the key test; a 2-cm distance is not a universal diagnostic or safety threshold.
+3237	W04-OG-0167	skipped	Exact clinical guidance needs source verification.
+3238	W04-OG-0168	flagged	A classic distinction; this test should not be presented as necessary or dependable for urgent decisions.
+3239	W05-OG-0316	skipped	Emergency management needs specialist verification.
+3240	W05-OG-0317	flagged	Type II includes connecting vessels between placental lobes, including succenturiate lobes.
+3241	W05-OG-0318	skipped	Exact clinical guidance needs source verification.
+3242	W05-OG-0319	flagged	The test result indicates alkali resistance, not an actual color change.
+3243	W05-OG-0320	flagged	The risk factors are sound; avoid assigning the same numerical risk to each group.
+3246	W04-OG-0877	flagged	The cord inserts into membranes; the exposed traversing vessels lack Wharton's jelly.
+3247	W04-OG-0878	flagged	Do not teach a 2-cm boundary as universal or safely excluding nearby exposed fetal vessels.
+3252	W05-OG-0378	flagged	Morphology is characteristic; outcome associations differ by ascertainment and … Outcome associations are stronger in some pathology-based cohorts and should not be stated as uniform causal effects.
+3254	W05-OG-0380	flagged	Third-trimester growth assessment is standard; repeated serial scans are not universal. A third-trimester growth assessment is the concept, not a uniform schedule of serial scans.
+3257	W04-OG-0551	flagged	Continuous drainage is an option in selected cases, but duration is individualized. Repair timing depends on tissue and clinical circumstances, not a fixed deadline and delay for every lesion.
+3260	W05-OG-0742	flagged	Key option is truncated and should name prolonged obstructed labor. The percentage estimates are setting- and cohort-dependent.
+3261	W05-OG-0743	flagged	Continuous drainage is an option in selected cases, but duration is individualized.
+3263	W05-OG-0745	flagged	An unaddressed tear increases incontinence risk but does not make it inevitable.
+3265	W04-OG-0298	skipped	Exact clinical guidance needs source verification.
+3266	W04-OG-0299	flagged	The counseling should specify appropriate infant immunoprophylaxis and ordinary obstetric indications.
+3267	W04-OG-0300	flagged	Do not imply that all HIV coinfection is an absolute breastfeeding contraindication; counseling varies by local guidance.
+3268	W05-OG-0286	skipped	Exact dosing guidance needs source verification.
+3269	W05-OG-0287	skipped	Exact clinical guidance needs source verification.
+3271	W05-OG-0289	flagged	Approximate historic ranges vary; the high chronicity refers to infants who become infected.
+3272	W05-OG-0290	skipped	Newly disclosed procedural risk thresholds need specialist verification.
+3275	W04-OG-0170	skipped	Exact clinical guidance needs source verification.
+3276	W04-OG-0171	flagged	Left iliac compression contributes, but the exact percentage is cohort-dependent.
+3277	W04-OG-0172	skipped	Exact clinical guidance needs source verification.
+3278	W05-OG-0556	flagged	Early postpartum is highest risk; precise relative-risk ranges and peak timing vary. The explanation should give an early-postpartum peak without unsupported exact subgroup timing or risk multiples.
+3279	W05-OG-0557	flagged	Left iliac compression contributes, but the exact percentage is cohort-dependent.
+3280	W05-OG-0558	flagged	Warfarin is the oral answer and LMWH is injectable; advice on individual DOACs varies by authority. Warfarin and heparin are compatible, but blanket advice on all DOACs requires a named guideline.
+3281	W05-OG-0559	skipped	Exact clinical guidance needs source verification.
+3282	W05-OG-0560	skipped	Exact clinical guidance needs source verification.
+3288	W04-OG-0218	flagged	Tissue assessment is important, but excisional biopsy is not mandatory in every case and adenocarcinoma is not the only concern.
+3289	W04-OG-0219	skipped	Emergency management needs specialist verification.
+3292	W05-OG-0597	flagged	Several pelvic vascular sources are possible; management is not dictated by anatomy alone.
+3295	W05-OG-0600	skipped	Newly disclosed emergency escalation thresholds need specialist verification.
+3300	W04-OG-0327	flagged	Bilateral drainage is sound for a midline tumor; thresholds for near-midline lesions depend on the guideline.
+3304	W05-OG-0958	flagged	The indication for this midline tumor is clear; lateralization thresholds differ by guideline.
+3305	W05-OG-0959	flagged	Groin node status is sound; the stated gross margin is historical and should not be taught as a universal target. The historical fixed-margin target is not a universal contemporary requirement.
+3306	W05-OG-0960	flagged	Answer is truncated; organ preservation is the rationale, not assured for every patient. Chemoradiation may avoid exenteration but cannot be assumed to preserve function or avoid surgery.
+3308	W04-OG-0322	flagged	Imiquimod is an accepted option, but application schedules vary.
+3311	W05-OG-0871	key_wrong	dVIN is HPV-independent with elevated progression risk; not all cases have a TP53 mutation. HPV independence and higher progression risk are sound, but TP53 mutation is not required or universal.
+3313	W05-OG-0873	flagged	Clobetasol is not a treatment for HSIL; the claim that it promotes progression is unsupported.
+3314	W05-OG-0874	flagged	The vault predominance is sound; the exact percentage varies across cohorts. Upper-vaginal predominance is supported, not a universal percentage.
+3315	W05-OG-0875	flagged	Excision can sample occult invasion and address buried dysplasia… Buried dysplasia can be missed by surface ablation; invasion rates depend on selection and cannot be inferred for every cuff lesion.
+3317	W04-OG-0950	flagged	The duration is correct, but pain can be intermittent rather than continuous.
+3318	W04-OG-0951	flagged	Evidence for compounded topical alternatives is limited; treatment components are individualized rather than mandatory.
+3319	W04-OG-0952	flagged	A selected-case option; success estimates depend on case selection and follow-up.
+3320	W04-OG-0541	flagged	State nonpregnant and uncomplicated before listing an oral azole as equivalent. The oral regimen should be explicitly limited to uncomplicated disease in a nonpregnant adult.
+3321	W04-OG-0542	skipped	Exact clinical guidance needs source verification.
+3322	W04-OG-0543	skipped	Exact dosing guidance needs source verification.
+3323	W04-OG-0544	skipped	Exact dosing guidance needs source verification.
+3324	W05-OG-0816	flagged	The answer option is truncated and should specify topical azole.
+3325	W05-OG-0817	skipped	Exact clinical guidance needs source verification.
+3326	W05-OG-0818	skipped	Exact dosing guidance needs source verification.
+3327	W05-OG-0819	skipped	Exact dosing guidance needs source verification.
+3329	W04-OG-0485	skipped	Newly disclosed emergency diagnostic thresholds need source verification.
+3330	W04-OG-0486	skipped	Newly disclosed emergency dosing guidance needs specialist verification.
+3331	W04-OG-0487	skipped	Emergency management needs specialist verification.
+3332	W04-OG-0488	flagged	The composite reduction does not establish a statistically significant reduction in surgical morbidity by itself.
+3333	W05-OG-0501	skipped	Exact clinical guidance needs source verification.
+3334	W05-OG-0502	flagged	The roughly 60% reduction was in the composite endpoint, not necessarily each component.
+3335	W05-OG-0503	flagged	ACOG also includes blood loss with signs or symptoms of hypovolemia; specify the… Describe the WHO comparator as historical and separate definitions from thresholds for starting emergency treatment.
+3336	W05-OG-0504	skipped	Newly disclosed obstetric dosing and route guidance need specialist verification.
+3337	W05-OG-0505	flagged	Give approximate setting-specific frequencies and allow for overlapping causes.
+3338	W04-OG-0625	skipped	Exact clinical guidance needs source verification.
+3339	W04-OG-0626	skipped	Exact clinical guidance needs source verification.
+3340	W04-OG-0627	flagged	Use precise wording for intracranial calcifications; the manifestations form a spectrum.
+3341	W04-OG-0628	flagged	The contrast is sound; clarify newly acquired near delivery rather than any first recognized episode.

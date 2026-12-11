@@ -1,0 +1,390 @@
+line	id	why	r1_note
+2	W03-EN-0922	flagged	The keyed choice gives only two stated findings for a requested triad.
+8	W03-EN-0464	flagged	Pneumatic dilation can also be first-line in type II; specify that the question asks for myotomy approaches.
+10	W03-EN-0666	flagged	Serous differentiation does not establish the reason for the tumor's site distribution.
+11	W03-EN-0667	flagged	Complete excision need not imply universal total parotidectomy.
+23	W03-EN-0271	flagged	Plain amoxicillin does not reliably cover beta-lactamase-producing H. influenzae or M. catarrhalis.
+28	W03-EN-0432	skipped	Guideline-dependent empiric regimen.
+30	W03-EN-0002	flagged	Radiograph can support suspicion but does not independently confirm the diagnosis.
+31	W03-EN-0003	skipped	Guideline-dependent empiric regimen.
+32	W03-EN-0004	flagged	The adult shift is sound; the 3:1 ratio requires a specified population and interval.
+35	W03-EN-0185	flagged	Branch angles vary and morphology suggests mucormycosis rather than defining the agent by itself.
+37	W03-EN-0187	flagged	The beta-D-glucan wording is oversimplified: Mucorales are not reliably detected by the assay; this is not an absolute antigen claim.
+41	W03-EN-0067	flagged	Asks for triad components, but options list only syndrome names.
+53	W03-EN-0483	flagged	Image-guided aspiration may be appropriate in selected abscesses.
+54	W03-EN-0484	flagged	Serous secretion differs in mucin content, but the parotid does secrete IgA; revise the claimed mechanism. Reduced salivary flow is a clearer risk.
+56	W03-EN-0478	flagged	Most-common ranking in minor glands depends on anatomic site and series.
+63	W03-EN-0077	flagged	An air-fluid level is nonspecific and does not by itself indicate bacterial disease.
+65	W03-EN-0079	flagged	Routine systemic steroids are context-dependent; topical steroid therapy is the clearer mainstay.
+66	W03-EN-0080	flagged	The stem asks for a genus but the best option names a species and adds a misleading spp. suffix.
+68	W03-EN-0178	flagged	Duration alone is insufficient; the symptom-frequency condition also applies.
+69	W03-EN-0179	flagged	An exact universal five-day onset for rebound is unsupported.
+72	W03-EN-0942	flagged	The precise prevalence claim is not necessary and may conflate any congestion with pregnancy rhinitis. Hormonal attribution is not definitive.
+76	W03-EN-0542	flagged	Alport-associated hearing loss is generally not congenital; avoid universal newborn screening and onset claims.
+80	W03-EN-0678	flagged	Stellate reticulum is a tumor-center feature; Vickers-Gorlin peripheral criteria include subnuclear cytoplasmic vacuolization.
+81	W03-EN-0679	flagged	Resection margin and role of radiation depend on anatomy and scenario; the recurrence estimate needs a defined series.
+82	W03-EN-0680	flagged	The option is a specific mutation rather than the proto-oncogene alone; the gene is still clear.
+222	W03-EN-0755	flagged	Michel deformity is complete labyrinthine aplasia, not merely cochlear aplasia; use precise anatomic terms.
+225	W03-EN-0338	key_wrong	Poor discrimination is suggestive but not confirmatory; the expected ABR/OAE or cochlear microphonic dissociation is not listed.
+226	W03-EN-0339	flagged	Some infants with auditory neuropathy can pass OAE; not all have preserved emissions.
+234	W03-EN-0307	skipped	Empiric treatment is context-dependent.
+236	W03-EN-0725	flagged	Normal high-quality MRI argues against schwannoma; avoid an absolute exclusion.
+237	W03-EN-0726	flagged	The choice names a steroid trial but omits that objective improvement, not merely receiving treatment, is the supportive clue.
+239	W03-EN-0728	flagged	Steroid-sparing and intratympanic strategies are distinct; specialist selection and hearing monitoring are context-dependent. Evidence for individual treatments is uneven.
+243	W03-EN-0744	flagged	Anatomic immaturity lowers risk but does not prevent every pediatric case.
+245	W03-EN-0510	flagged	Normal vHIT does not exclude abnormal calorics; rotational-chair criteria also exist.
+246	W03-EN-0511	flagged	Replace "tonal" with "tonic"; the mechanism is lack of a marked interaural tonic vestibular imbalance.
+250	W03-EN-0259	flagged	The closest option is urgent release, but severe ongoing oculocardiac symptoms may not safely permit waiting 24–48 hours.
+258	W03-EN-0751	flagged	Age limits depend on device clearance, jurisdiction and clinical policy; use nonimplantable options when appropriate.
+259	W03-EN-0752	flagged	Exact fitting range depends on implant system and selected processor. Fitting and speech-score thresholds are device-specific, and alternative candidacy cannot be inferred from one threshold.
+270	W03-EN-0689	flagged	Third-pouch and fourth-pouch openings differ; the fourth is classically at the apex.
+273	W03-EN-0692	flagged	This is a proposed embryologic explanation; avoid stating that it is definitively established.
+277	W03-EN-0712	skipped	Strength of the claimed imaging correlation is uncertain.
+280	W03-EN-0311	skipped	Prognostic certainty is insufficient.
+288	W03-EN-0343	key_wrong	Preserved tonic deviation documents function in the tested brainstem circuitry, not that the whole brainstem is intact or the coma is cortical.
+289	W03-EN-0344	flagged	Replace "caloric shock" with an explanation of excessive vestibular stimulation and direct middle-ear exposure.
+291	W03-EN-0662	flagged	Extent is prognostic, but exact cutoffs and transformation risks are not uniform across series or classifications.
+294	W03-EN-0297	flagged	Replace "pathognomonic" with "classic"; the mobility pattern is not unique to this tumor.
+300	W03-EN-0891	skipped	Specialized biological mechanism not assessed.
+304	W03-EN-0763	skipped	Anticoagulation is context-dependent and the causal framing overstates the evidence.
+305	W03-EN-0764	flagged	The exact frequency and empiric regimen depend on source and local microbiology.
+308	W03-EN-0907	flagged	Use "chemical aseptic meningitis"; Mollaret meningitis refers to a recurrent lymphocytic syndrome and is not synonymous.
+312	W03-EN-0883	flagged	The named molecular assay detects rifampicin resistance, not a complete drug-susceptibility profile.
+314	W03-EN-0713	flagged	Detection rates depend on clinical criteria and cohort; the named gene is clear.
+315	W03-EN-0714	flagged	Semicircular canal anomalies are highly characteristic but not independently pathognomonic.
+318	W03-EN-0169	flagged	Newborns are preferential nasal breathers, not universally unable to breathe orally.
+320	W03-EN-0171	flagged	The severe bradycardia requires neonatal resuscitation and a reliable airway; a nipple is a temporary adjunct, not a sufficient universal action.
+321	W03-EN-0172	flagged	Persistent bucconasal membrane is a proposed mechanism, not established in all cases.
+330	W03-EN-0521	flagged	The signal pattern is characteristic, not unique; consider exceptions such as thrombosed vascular lesions.
+332	W03-EN-0523	flagged	Drainage is the goal but recurrence can occur, so do not promise cure.
+335	W03-EN-0938	flagged	The 87% estimate and "last resort" language are not generalizable.
+339	W03-EN-0618	flagged	Omit the unsupported recurrent-cancer fraction; targeted investigation remains important.
+340	W03-EN-0619	flagged	Limited evidence supports this adjunct; avoid asserting uniformly improved clinical healing.
+342	W03-EN-0373	key_wrong	The common threshold is at least 12 weeks, not strictly more than 12 weeks.
+344	W03-EN-0375	flagged	Prolonged decongestant use risks rebound, but onset after a fixed interval is not universal.
+345	W03-EN-0376	flagged	The conventional diagnostic label is silent sinus syndrome.
+358	W03-EN-0526	flagged	ABI may be considered after specialist evaluation; indications and access vary.
+359	W03-EN-0527	flagged	The choice gives a range rather than a single threshold; use a specific reference and measurement definition. A narrow canal suggests but does not establish nerve deficiency.
+361	W03-EN-0721	flagged	Negative serology argues against, rather than absolutely excludes, syphilis in every context.
+363	W03-EN-0723	flagged	The interval is one classification feature; atypical manifestations can also occur within two years.
+371	W03-EN-0519	flagged	Present persistent epidermoid rests as a leading theory rather than proven in every case.
+372	W03-EN-0520	flagged	Surgery is definitive treatment, but cure is not guaranteed and some lesions are indolent.
+390	W03-EN-0287	flagged	High recurrence is the point; the percentage varies by etiology and follow-up.
+391	W03-EN-0288	flagged	Excision can also be considered after refractory symptoms; it is not limited to the two listed scenarios.
+394	W03-EN-0971	flagged	Cervical instability requires assessment, and awake intubation can mitigate rather than guarantee avoidance of injury.
+395	W03-EN-0972	flagged	Distinguish emergency airway stabilization from definitive glottic widening; the two procedures are not universal substitutes.
+399	W03-EN-0460	flagged	The posterior midline Laimer triangle and lateral Killian-Jamieson area are distinct.
+401	W03-EN-0402	flagged	Pediatric cutoffs and rescue methods vary by protocol; the anatomic rationale is clear.
+402	W03-EN-0403	skipped	Timing and need for conversion are context-dependent.
+406	W03-EN-0195	flagged	Observe for return of symptoms as the drug wears off, not a proven rebound beyond baseline severity.
+425	W03-EN-0448	flagged	Image-guided sclerotherapy is the relevant modality, but the choice of agent is not universal.
+427	W03-EN-0590	flagged	The maxillary line overlies or approximates part of the lacrimal sac region; the distractor explanation contradicts the key.
+428	W03-EN-0591	flagged	The keyed choice gives the localization but should state that standard DCR does not bypass proximal canalicular blockage. Procedure choice depends on extent and usable canalicular anatomy.
+429	W03-EN-0592	flagged	Early endoscopic DCR can be considered in selected patients, not universally.
+432	W03-EN-0455	flagged	The location is a general pattern; root apex position varies between individuals and teeth.
+436	W03-EN-0083	flagged	Contralateral hypertrophy is characteristic; its exact adaptive purpose is not established.
+459	W02-EN-671	skipped	Exact operational cutoff is uncertain.
+477	W03-EN-0505	flagged	SP/AP cutoff depends on recording technique and laboratory reference; ECoG is supportive, not diagnostic alone. A high ratio need not reflect increased SP alone.
+479	W03-EN-0507	flagged	The responses correspond to peripheral neural activation but are not identical recordings.
+481	W03-EN-0557	flagged	Empty nose syndrome is multifactorial; the specific receptor and flow claims are not established as its sole mechanism.
+482	W03-EN-0558	flagged	Altered trigeminal cooling is a proposed contributor, not a demonstrated sole or necessary mechanism.
+483	W03-EN-0559	flagged	Response can support patient selection but does not guarantee augmentation outcome.
+484	W03-EN-0560	flagged	Mucosal and bulk preservation aim to reduce risk rather than eliminate it.
+487	W03-EN-0903	flagged	Early resection aims to preserve hearing and reduce future risk; it does not guarantee prevention of hearing loss.
+489	W03-EN-0529	flagged	The Cincinnati rule also uses an opercular measure and allows the midpoint threshold at 1.0 mm.
+491	W03-EN-0531	flagged	Evidence does not establish that strict avoidance prevents stepwise loss; do not present risk counseling as proven prevention.
+492	W03-EN-0532	flagged	A preserved reflex argues against clinically important fixation; it is not an absolute exclusion.
+493	W03-EN-0697	flagged	The histologic cutoff supports diagnosis in clinical context; other causes must be considered.
+511	W03-EN-0388	flagged	Combined treatment is best of these options; the absolute survival-superiority claim is stronger than the item establishes.; The rationale repeats that overstatement.
+514	W03-EN-0183	flagged	Inflammatory polyps bleed infrequently but are not literally avascular.
+554	W02-EN-489	flagged	An unchanged margin was not documented; the given feature was smooth cortication.
+594	W02-EN-976	flagged	Reveal confirms the best key is option index 1; the frozen blind index 2 was a transcription error.
+598	W03-EN-0213	flagged	Keratosis obturans typically has dense or hard impacted keratin; the distractor rationale calls it soft.
+604	W03-EN-0983	flagged	High ligation risks the nerve; the claim that it frequently entraps Type 1 is unsupported.
+638	W03-EN-0911	flagged	Post-resection function is variable, not guaranteed to remain exactly Grade III.
+639	W03-EN-0912	flagged	Two valid donor choices are bundled; surgical indications should not be implied by a fixed grade threshold.; Avoid 'never' for a nonstandard donor.
+640	W03-EN-0437	flagged	Bleeding and airway risk are relevant; accelerated toxin absorption is not established here.
+643	W03-EN-0440	flagged	Use observed bleeding from an adherent membrane, not a prompt to scrape or deliberately remove it.; Herpangina classically affects the posterior oropharynx.
+652	W03-EN-0121	flagged	Right-sided findings support right placement; right predominance in toddlers is less consistent than in adults.; Adult-pattern explanation overgeneralizes to toddlers.
+654	W03-EN-0123	flagged	Flexible bronchoscopy can retrieve selected foreign bodies; avoid claiming it universally lacks usable forceps.
+655	W03-EN-0124	flagged	Organic material can provoke marked inflammation, but this precise fatty-acid account is overstated.
+658	W03-EN-0127	flagged	Coronal versus sagittal orientation is typical, not invariant.
+663	W03-EN-0010	flagged	Moisture permits formation of a blue-black iodine–starch complex; starch is not simply dissolved by sweat.
+673	W03-EN-0363	flagged	This is an immediate emergency; do not frame 60–90 minutes as a permissible window.
+684	W03-EN-0993	flagged	A vascular loop alone does not establish symptomatic compression or a primary subtype.
+686	W03-EN-0995	flagged	Better describe CN IX afferents via the nucleus tractus solitarius and vagal cardioinhibitory efferents, not simply 'spillover'.; Avoid a dorsal-only vagal assignment.
+688	W03-EN-0717	flagged	Cleft palate is common in Robin sequence but is not required.
+689	W03-EN-0718	flagged	Keep the arch association; stapedial artery disruption is a proposed mechanism, not established.
+694	W03-EN-0575	flagged	Defer until sustained remission; a fixed one-year threshold is not universal.; Avoid unsupported 'catastrophic' extrusion rates and automatic failure.
+695	W03-EN-0576	flagged	Strawberry gingivitis is a characteristic clue, not formal proof of GPA.; Rationale repeats the overclaim.
+755	W03-EN-0913	flagged	Motor tics can persist in sleep; 'disappear completely' is not a reliable rule.
+756	W03-EN-0914	flagged	Pyridostigmine is not indicated here; the claimed exacerbation is unsupported.
+759	W03-EN-0569	flagged	Visceral involvement also includes gastrointestinal telangiectasia; HHT does not guarantee normal labs.
+760	W03-EN-0570	flagged	Complications are possible, not inevitable consequences of nasal packing.
+761	W03-EN-0571	flagged	Nasal closure can control bleeding; avoid guaranteeing cessation or that turbinectomy causes empty nose syndrome.
+765	W03-EN-0927	flagged	Local pressure is first-line; do not guarantee immediate safe control of a potentially brisk venous hemorrhage.
+776	W03-EN-0705	flagged	Marked QTc prolongation is typical, but >500 ms is not universally required.
+792	W03-EN-0795	flagged	Avoid guaranteeing cure after resection.
+794	W03-EN-0841	flagged	Mumps can be unilateral and occur after vaccination; ultrasound need not exclude every stone.
+796	W03-EN-0843	flagged	Sialendoscopy can help; evidence is limited and confounded by spontaneous improvement.
+797	W03-EN-0844	flagged	Negative anti-SSA/SSB does not rule out Sjögren disease.
+799	W03-EN-0782	flagged	Classic teaching answer; normal ultrastructure and sweat chloride do not by themselves exclude all genetic alternatives.; The distractor rationales overstate both exclusions.
+801	W03-EN-0784	flagged	Loss of normal directional nodal flow randomizes laterality; 'random nodal ciliary flow' is imprecise.; Some patients have heterotaxy rather than normal situs or complete inversion.
+810	W03-EN-0105	flagged	Profound permanent loss is common, not obligatory; nystagmus direction alone is not diagnostic.
+811	W03-EN-0106	flagged	The permanent destruction and nystagmus pattern are not universal rules.
+812	W03-EN-0107	flagged	The cochlear-aqueduct route particularly applies to meningitic cases, not every form of labyrinthitis.
+951	W02-EN-865	flagged	Reveal confirms the best key is option index 2; the frozen blind index 3 was a transcription error.
+998	W03-EN-0613	flagged	Chondroid calcification is characteristic, not pathognomonic; a chondroma can have a similar appearance.
+1002	W03-EN-0801	flagged	Type III clefts can completely split the cricoid without necessarily extending into the cervical trachea.
+1006	W03-EN-0965	skipped	Emergency-guideline sequence needs verification.
+1007	W03-EN-0966	skipped	Emergency first-aid technique needs current guideline verification.
+1013	W03-EN-0812	flagged	Aspiration and aphonia are possible effects, not inevitable after each named distractor procedure.
+1015	W03-EN-0974	flagged	The botulinum toxin explanation overstates a context-dependent myasthenia precaution as an absolute contraindication.
+1016	W03-EN-0975	flagged	PR3 and dsDNA serologies can support their diagnoses but do not independently establish them.
+1017	W03-EN-0976	flagged	Chest imaging is indicated, but mandatory contrast CT overstates the requirement; MRI may be used. The keyed and distractor rationales incorrectly claim chest CT itself is mandatory.
+1032	W03-EN-0014	flagged	Increased distal disease with tracheostomy is a concern; the claimed junction-mediated mechanism is not established.
+1034	W03-EN-0016	skipped	Outside safe review scope.
+1036	W03-EN-0293	skipped	Emergency airway management needs specialist verification.
+1039	W03-EN-0296	skipped	Urgent operative timing needs specialist verification.
+1042	W03-EN-0427	flagged	Stem asks for two steps, but the intended option lists three tests.
+1043	W03-EN-0428	flagged	High airborne infectiousness supports isolation, but the explanation makes an unsupported claim about aerosol magnitude.
+1050	W03-EN-0199	flagged	The stem asks for an endoscopic evaluation but the intended option gives the purpose rather than the procedure.
+1052	W03-EN-0017	flagged	Bilateral fold paralysis may preserve a relatively normal cry, and beard hemangiomas need not be present.
+1053	W03-EN-0018	flagged	The intended option is truncated and does not state the three requested supraglottic findings.
+1059	W03-EN-0282	flagged	The keyed rationale incorrectly treats absent carbonic anhydrase III as the normal laryngeal baseline.
+1060	W03-EN-0283	flagged	The intended option is truncated after 'posterior'.
+1061	W03-EN-0284	skipped	Treatment regimen and its indications require guideline verification.
+1069	W03-EN-0236	skipped	Urgent operative management needs specialist verification.
+1077	W03-EN-0021	flagged	The staphylococcal rationale conflates alternative Lemierre pathogens with central-line thrombophlebitis.
+1079	W03-EN-0023	skipped	Empiric treatment for severe infection needs guideline verification.
+1084	W03-EN-0443	flagged	With overt hypothyroidism, levothyroxine is replacement; phrasing this solely as TSH suppression is misleading.
+1085	W03-EN-0444	flagged	Rising thyroid hormone demand can expose limited ectopic reserve, but a rise in TSH is not a universal pregnancy response.
+1086	W03-EN-0985	flagged	The anatomy fits, but the rationale frames GERD and prior palatine tonsillectomy as proven compensatory causes.
+1087	W03-EN-0986	flagged	Mallampati grades visible oropharyngeal structures, not oral mouth opening itself.
+1091	W03-EN-0025	flagged	The location of the molar apices relative to the mylohyoid line varies; they do not all lie below it.
+1099	W03-EN-0354	flagged	Velocity-storage maladaptation is a proposed mechanism, not an established explanation.
+1101	W03-EN-0356	flagged	A commonly reported demographic is not the same as a measured highest incidence in a fixed age band. The rationale asserts an incidence peak from a commonly reported demographic pattern.
+1103	W03-EN-0930	flagged	Modified Pittsburgh is widely used, but calling it universally accepted is excessive.
+1104	W03-EN-0931	skipped	Cancer surgery and extent of parotid management need specialist verification.
+1107	W03-EN-0490	flagged	The stem asks for deviation and malocclusion, but no option states both. The intended answer omits the bite finding, and the rationale overstates deviation as invariable.
+1111	W03-EN-0878	flagged	Awake fiberoptic intubation is one option, not a universal standard for trismus.
+1112	W03-EN-0879	flagged	Definitive dental source control is needed, but the explanation presents extraction as the sole option.
+1113	W03-EN-0880	flagged	The line determines spread; the illustrated molar-root positions are tendencies, not universal anatomy.
+1114	W03-EN-0329	flagged	The classic anterior boundary of Trautmann triangle is the posterior semicircular canal; the facial-nerve wording is imprecise.
+1115	W03-EN-0330	flagged	Canal-wall-down cavities can need long-term care, but lifelong cleaning is not inevitable and only-hearing-ear technique is individualized.
+1119	W03-EN-0370	flagged	Dematiaceous fungi may occasionally cause fungal balls as well as allergic fungal rhinosinusitis.
+1121	W03-EN-0372	flagged	A proven zinc-mediated causal mechanism is not established by association with extruded sealers.
+1125	W03-EN-0268	skipped	Stage-specific oncologic treatment requires specialist verification.
+1138	W03-EN-0227	flagged	Earlier audibility promotes development; irreversible severe delay is not an inevitable consequence in every child.
+1139	W03-EN-0228	flagged	Adequate cartilage is the reason; minimum age differs among Brent and Nagata techniques.
+1143	W03-EN-0848	flagged	Caseating granulomas with giant cells support infection but are not by themselves specific for tuberculosis.
+1145	W03-EN-0854	flagged	The keyed rationale treats a gland-size mnemonic and site-specific prevalence estimates too generally.
+1149	W03-EN-0862	flagged	Removal of contributing gland lobules reduces recurrence risk but cannot guarantee no recurrence.
+1154	W03-EN-0255	flagged	Orbital displacement does not guarantee preservation of visual function in every mucocele.
+1156	W03-EN-0473	flagged	The most common minor-salivary malignancy varies across cohorts; the distractor asserts adenoid cystic carcinoma universally.
+1157	W03-EN-0474	flagged	The translocation is characteristic, but the source states specificity and favorable outcome more definitively than warranted.
+1159	W03-EN-0476	flagged	The intended option gives composition and solid architecture but omits the requested prognosis. The rationale cites an unspecified >90% survival estimate without a time horizon or clinical context.
+1164	W03-EN-0745	flagged	The narrow closure-rate range should not be generalized beyond the underlying series.
+1169	W03-EN-0110	flagged	The rationale repeats an unjustified day-7 lower bound for adult closed reduction.
+1173	W03-EN-0562	flagged	Intracranial extension must be assessed, but both CT and MRI are not universally mandatory and the quoted rate varies.
+1174	W03-EN-0563	flagged	The stem asks for a triad but the intended option contains only two findings. These signs prompt MRI assessment; the numeric threshold and predictive strength are not universally reliable.
+1177	W03-EN-0962	flagged	Mechanism and emergency are correct; the exact time to perforation is variable and the rationale gives an unsupported cutoff.
+1181	W03-EN-0566	flagged	Biopsy can cause CSF leak and meningitis when an intracranial connection exists; neither is inevitable.
+1183	W03-EN-0568	flagged	The explanation repeats the questionable claim that nasofrontal is the most frequent sincipital subtype.
+1186	W03-EN-0379	skipped	Historical treatment may be unsafe; needs specialist verification.
+1187	W03-EN-0380	flagged	Fly exclusion can prevent reinfestation; the stem overstates the need for strict isolation. The larval rationale overgeneralizes tissue feeding as restricted to necrotic tissue.
+1192	W03-EN-0030	flagged	Urgent evacuation is right, but bilateral packing is not required for every drainage technique.
+1196	W03-EN-0085	flagged	Whistling depends on perforation location, size, and flow; the stem overstates a universal loudness relationship. The distractor uses the internally contradictory phrase laminar turbulence.
+1203	W03-EN-0556	flagged	10–15 degrees is a traditional estimate, but a fixed angle below 10 degrees does not alone establish dynamic valve collapse.
+1205	W03-EN-0250	flagged	Avoid self-squeezing; the stem conflates it with clinician-directed drainage when clinically indicated.
+1206	W03-EN-0251	flagged	The submental vein usually drains to the facial vein, not directly into the anterior jugular system.
+1207	W03-EN-0252	flagged	The explanation makes systemic antibiotics routine in all early uncomplicated cases, rather than tailoring to extent.
+1208	W03-EN-0581	flagged	The feature is increased intercanthal distance with normal interpupillary distance; 35 mm is not a universal cutoff.
+1234	W03-EN-0452	flagged	The neck chyle leak workup cannot be reduced to the pleural triglyceride cutoff; compare with site-specific criteria.
+1248	W03-EN-0166	flagged	Noise-induced synaptic and neural injury is not invariably delayed until after outer hair cell destruction.
+1249	W03-EN-0167	flagged	Use a dedicated IAC/CPA protocol; gadolinium is not the only accepted method in all settings.
+1250	W03-EN-0168	flagged	The rationale presents an occupational rule as universal without specifying the governing standard.
+1273	W03-EN-0959	flagged	Dental source control is crucial, but sinus surgery and antibiotics are not universal requirements for cure in all cases.
+1274	W03-EN-0960	flagged	The microbiology is correct; the rationale extrapolates to empiric clindamycin without accounting for variable resistance.
+1276	W03-EN-0130	flagged	NPO reduces oral intake-related risk but does not prevent aspiration of secretions or vomiting.
+1277	W03-EN-0131	skipped	Emergency endoscopy timing needs guideline verification.
+1280	W03-EN-0894	flagged	The sizing convention is historical; a general reduction in perforations from the rule itself is not established.
+1317	W03-EN-0874	skipped	Treatment-before-biopsy and duration require specialist verification.
+1318	W03-EN-0875	flagged	Denture removal and disinfection reduce recurrence; they do not guarantee eradication.
+1319	W03-EN-0876	flagged	Coinfection is plausible, but the explanation adds nasal mupirocin without establishing colonization or indication.
+1347	W03-EN-0669	flagged	AJCC 8 combines DOI and greatest tumor dimension; the keyed shorthand gives misleading DOI-only T categories.
+1348	W03-EN-0670	flagged	Neck management is defensible, but the rationale gives an overly general occult-metastasis percentage and does not address the incorrect T label.
+1349	W03-EN-0671	flagged	The rationale repeats the unsupported global frequency claim; local exposures change oral SCC subsite frequencies.
+1350	W03-EN-0672	flagged	Pathological ENE in the specified single ipsilateral node <=3 cm means pN2a, not pN3b. The rationale omits that the specified small single ipsilateral ENE-positive node is pN2a, not pN3b.
+1352	W03-EN-0470	flagged	The explanations mix cross-sectional dysplasia/cancer prevalence with subsequent malignant transformation rates.
+1354	W03-EN-0472	flagged	These are recognized high-risk sites, but the explanation treats the anatomical ranking as universal.
+1361	W03-EN-0467	flagged	Cancer risk is established, but quoted transformation percentages vary by setting and follow-up.
+1362	W03-EN-0468	flagged	The rationale is too definite about efficacy and introduces placental extract without supporting evidence.
+1368	W03-EN-0262	flagged	Spontaneous closure depends on sinus health and defect context; published size thresholds are not uniform.
+1371	W03-EN-0497	flagged	The key identifies a common genotype and a valid surrogate, but neither diffuse p16 nor typical prevalence confirms HPV16 specifically.
+1372	W03-EN-0498	skipped	Outside safe review scope.
+1378	W03-EN-0336	flagged	Surgery on the only hearing ear is a relative risk decision rather than an absolute contraindication.
+1387	W03-EN-0673	flagged	Dental optimization reduces risk but cannot guarantee prevention; healing time is individualized and should not automatically delay RT.
+1388	W03-EN-0674	flagged	The named components are correct; direct efficacy in reducing radiation-related bone injury is not established to the degree implied.
+1390	W03-EN-0676	flagged	The rationale repeats an oversimplification of the mandible as depending on a single artery.
+1395	W03-EN-0205	flagged	A pressure gradient can persist during cruise if equilibration is incomplete; constant cabin altitude does not exclude it.
+1396	W03-EN-0206	flagged	The rationale treats serous effusion alone as the classic definition without specifying the grading variant.
+1397	W03-EN-0207	flagged	Inner-ear barotrauma is likely, but round or oval window rupture is one possible mechanism, not established by this history.
+1398	W03-EN-0208	flagged	The rationale gives a routine topical-decongestant schedule despite uncertain efficacy and fails to separate it from active equalization.
+1400	W03-EN-0738	flagged	The distractor gives a universal 250 mm H2O threshold despite age, sedation and measurement context affecting interpretation.
+1423	W03-EN-0064	flagged	Abnormal palatal muscle function impairs active tube opening; it does not necessarily prevent all opening.
+1428	W03-EN-0733	flagged	Meningitis is a leading complication; the rationale overgeneralizes its frequency to every acute and chronic series.
+1429	W03-EN-0734	flagged	The timing is right, but the magnitude of hearing benefit and duration vary with organism, age, and protocol.
+1438	W03-EN-0346	flagged	Treponemal serology often remains reactive but can revert after early treatment; lifelong positivity is not universal.
+1442	W03-EN-0202	flagged	DPOAEs directly assess outer hair cell function; extended high-frequency audiometry measures behavior/threshold, not the cellular lesion.
+1443	W03-EN-0203	flagged	Loop diuretic ototoxicity is often reversible; transient strial dysfunction is more accurate than reversible strial loss.
+1458	W02-EN-460	flagged	Specify what covers the adenoid surface in the stem rather than introducing bacterial communities only in the options.
+1472	W03-EN-0989	flagged	Incision risks fatal hemorrhage; the explanation incorrectly states that death is inevitable.
+1473	W03-EN-0990	flagged	Puncture risks catastrophic bleeding, but the distractor overstates fatal blowout as inevitable.
+1474	W03-EN-0991	skipped	Definitive vascular emergency treatment requires specialist verification.
+1478	W03-EN-0091	flagged	The findings warn of carotid rupture, but cannot establish that blowout is imminent.
+1479	W03-EN-0092	skipped	Emergency surgical approach needs specialist verification.
+1482	W03-EN-0639	flagged	Hemorrhage and tumor spillage are risks, not inevitable effects of transoral biopsy.
+1483	W03-EN-0640	flagged	A preserved fat plane supports extraparotid origin but cannot confirm minor salivary histology.
+1484	W03-EN-0685	flagged	The rationale correctly defines the reference sample but treats the threshold as inclusive and overstates prediction as confirmed cure.
+1486	W03-EN-0687	flagged	The usual nerve-plane relationship helps localization but is not dependable for every ectopic gland.
+1490	W03-EN-0839	flagged	The rationale groups botulinum toxin with routine initial measures without distinguishing persistent or refractory collections.
+1492	W03-EN-0217	flagged	The clinical pattern supports patulous ETD, but loss of Ostmann fat is not directly established by these symptoms.
+1497	W03-EN-0866	flagged	Rituximab depletes CD20-positive B cells, not mature antibody-secreting plasma cells directly.
+1501	W03-EN-0702	flagged	Strict universal contact-sport prohibition is stronger than supporting evidence; counsel on uncertain risk and individualize.
+1503	W03-EN-0704	key_wrong	The fixed 2–3-year lab interval is not established and follow-up should be individualized. The rationale supports periodic monitoring, not this fixed interval.
+1511	W03-EN-0034	flagged	The distractor overextends the retropharyngeal space to prevertebral fascia.
+1515	W03-EN-0513	flagged	Option abbreviates the formal diagnosis: persistent postural-perceptual dizziness.
+1517	W03-EN-0515	flagged	The combination is plausible but evidence for mandatory SSRI/SNRI use as first-line is limited. The key rationale makes the whole drug-inclusive combination first-line without qualification.
+1518	W03-EN-0516	flagged	Symptoms must be present on most days, not continuously.
+1519	W03-EN-0917	flagged	The vessel can supply the middle meningeal artery rather than replacing it.
+1528	W03-EN-0998	flagged	Vascularized tissue is beneficial, but the specific overlay strategy is not universally routine.
+1542	W03-EN-0037	flagged	A web alone does not define Plummer–Vinson syndrome; include the iron deficiency and dysphagia.
+1548	W03-EN-0433	flagged	Six-hour bleeding is reactionary in classical timing; the option conflates this with intraoperative primary bleeding in that scheme.
+1549	W03-EN-0434	flagged	Eschar separation is typical; infection is not necessarily present.
+1550	W03-EN-0435	flagged	Aspiration risk is the principle; induction technique is individualized, and classical rapid sequence is not universally mandatory.
+1552	W03-EN-0813	flagged	Posterior glottic stenosis can tether folds without fixing the joints; EMG also does not exclude mixed disease.
+1557	W03-EN-0274	flagged	Valveless diploic veins are a classic spread route; local frontal bone osteomyelitis can also result from direct extension.
+1558	W03-EN-0275	flagged	Intracranial complications are common, but the stated 60–85% frequency for the listed abscesses is not adequately supported.
+1559	W03-EN-0276	flagged	Correct option is truncated; specify drainage of indicated collections and frontal sinus source control.
+1560	W03-EN-0229	flagged	Hillock nonfusion is a traditional explanation, not an established exclusive developmental mechanism.
+1562	W03-EN-0231	flagged	Supra-auricular en bloc excision lowers recurrence versus simple sinusectomy; the absolute lowest rate is not established.
+1563	W03-EN-0232	flagged	Drainage can include aspiration; incision may disrupt tissue and complicate later excision, so wording should distinguish approaches.
+1584	W03-EN-0150	flagged	CN VIII involvement is correct, but direct spread by proximity to the geniculate ganglion is not established.
+1585	W03-EN-0151	flagged	Antibiotics may treat secondary bacterial infection but do not gain antiviral activity against VZV.
+1589	W03-EN-0139	flagged	Sublingual gland excision greatly reduces recurrence; it is not a guarantee.
+1590	W03-EN-0140	flagged	Thyroid follicles may be in a thyroglossal duct cyst wall, not its characteristic epithelial lining.
+1592	W03-EN-0978	flagged	Distal right sixth-arch regression explains the asymmetry; the stated dorsal fifth-arch mechanism is not needed or sound.
+1593	W03-EN-0979	key_wrong	Situs inversus with a right arch is a classic association, not obligatory; other arch variants can produce left nonrecurrence. The keyed rationale repeats the obligatory situs-inversus claim.
+1596	W03-EN-0934	flagged	Airway collapse is the best listed answer, but the single most frequent cause of death varies by cohort. Another option rationale repeats the unsupported universal mortality ranking.
+1605	W03-EN-0241	flagged	The chance and timing of rebound vary; more than 3–5 days does not invariably trigger severe symptoms.
+1606	W03-EN-0242	flagged	The maximum is product-dependent; many oxymetazoline labels specify three days. Neither guaranteed prevention at 3–5 days nor inevitable rebound at 2–3 weeks is established.
+1608	W03-EN-0244	flagged	Correct option is truncated and receptor desensitization is a proposed, not established exclusive, mechanism. Rationales treat a proposed mechanism as settled.
+1609	W03-EN-0381	flagged	The appearance is strongly suggestive, not pathognomonic; other calcified intranasal lesions can mimic it.
+1615	W03-EN-0951	flagged	The supporting L-strut is preserved, not harvested. Sequence is also technique-dependent. This possible operative sequence is not a universal rule.
+1618	W03-EN-0042	flagged	Russell bodies are intracytoplasmic immunoglobulin inclusions in plasma cells, not degenerated plasma cells themselves.
+1620	W03-EN-0044	flagged	Ciprofloxacin is a reasonable listed agent, but definitive regimen depends on susceptibility and clinical context.
+1710	W03-EN-0174	flagged	Broad pauciseptate hyphae suggest Mucorales; morphology alone does not establish the pathogen or invasion.
+1711	W03-EN-0175	flagged	Excision with base cauterization reduces recurrence risk; recurrence remains possible.
+1712	W03-EN-0176	flagged	Reported dapsone benefit is based on limited evidence; an exclusive proven effect is too strong.
+1715	W03-EN-0046	flagged	Profound unilateral SNHL can produce a false-negative Rinne, contrary to unconditional Rinne statements.
+1716	W03-EN-0047	flagged	Bedside tuning forks assess hearing patterns, not accurate diagnostic thresholds.
+1717	W03-EN-0048	flagged	Rinne conversion is technique- and threshold-dependent; 15–20 dB is approximate, not reliably universal. The 1024 Hz 45 dB threshold also varies.
+1753	W03-EN-0777	flagged	EGPA does not require ANCA positivity; the comparative clinical distinction is systemic vasculitis.
+1758	W03-EN-0578	flagged	Noncaseating granulomas support but do not alone confirm sarcoidosis; exclude alternative causes beyond negative stains. Inclusions are nonspecific; AFB staining does not identify species.
+1759	W03-EN-0579	flagged	Lupus pernio may warrant systemic therapy, but treatment is individualized.
+1767	W03-EN-0947	flagged	Unrepaired opposing tears increase perforation risk; they do not make a permanent perforation inevitable.
+1768	W03-EN-0948	flagged	Conservative cartilage preservation is the reason; unilateral mucosal elevation is not a required defining technique.
+1772	W03-EN-0652	flagged	Stone mobility, location, duct access and equipment also determine extraction; hard size-based requirements are overstated.
+1776	W03-EN-0656	flagged	Acinar hypertrophy is the hallmark; autonomic dysfunction is a proposed mechanism, not established in every case. The specific neuropathy and 2–3× size are stated as universal.
+1780	W03-EN-0772	flagged	Persistent significant globe malposition can also justify orbital reconstruction, not just diplopia.
+1785	W03-EN-0597	flagged	Melan-A and SOX10 are distinct markers and should not be written as synonyms.
+1788	W03-EN-0600	flagged	Complete surgical resection is central; postoperative radiation is case-dependent.
+1790	W03-EN-0786	flagged	The frontal predominance is classical, but site proportions vary between clinical and imaging series.
+1793	W03-EN-0485	flagged	Anti-SSA is the key classification antibody; isolated anti-SSB is not a classification criterion.
+1794	W03-EN-0486	flagged	The biopsy finding supports diagnosis, but does not independently meet the ACR/EULAR classification threshold. Count foci per 4 mm²; each focus contains at least 50 cells.
+1795	W03-EN-0487	flagged	MALT lymphoma risk is elevated, but the stated 15–40-fold figure is not universal.
+1803	W03-EN-0595	flagged	Optic nerve proximity matters; carotid involvement and bony dehiscence are variable, not typical paired requirements.
+1804	W03-EN-0596	flagged	Urgent drainage is appropriate with this neuropathy; failed antibiotics alone do not mandate biopsy in all cases.
+1807	W03-EN-0327	flagged	Incus erosion is plausible, but prosthesis displacement is a leading cause in revision series and is absent from the options.
+1808	W03-EN-0328	flagged	Active Ménière disease materially affects candidacy; absolute contraindication language is stronger than available evidence. The distractor rationale asserts an unsupported universal extreme risk.
+1811	W03-EN-0827	flagged	Option is incomplete, and ipsilateral thyroid resection and level VI management should be defined and individualized. Nodal disease is metastatic drainage, not invasion into nodes as written.
+1812	W03-EN-0828	flagged	Use the exact AJCC boundary and named landmark, not an approximate distance below an undefined glottis. The rationale also gives an approximate superior boundary.
+1814	W03-EN-0410	flagged	Critical airway compromise can require procedural intervention before a medication-refractory label applies.
+1818	W03-EN-0094	flagged	Tube pressure against the rigid ring compromises mucosal perfusion; edema explains narrowing, not the primary pressure injury.
+1819	W03-EN-0095	flagged	The term-neonate diameter cutoff is conventional; distinguish measured lumen from the internal diameter of an endotracheal tube.
+1822	W03-EN-0850	flagged	Adenoid cystic is the best listed histology, but ranking varies by rare-tumor series. The rationale treats a variable series ranking as universal.
+1826	W03-EN-0134	flagged	Wharton duct is not reliably longer than Stensen duct; emphasize its course rather than asserting relative length.
+1831	W03-EN-0049	flagged	Specify three contiguous frequencies; otherwise the definition is incomplete.
+1832	W03-EN-0050	flagged	Early systemic steroids may be offered, not mandated for every patient; shared decision and contraindications apply. The guideline gives an option rather than a universal directive.
+1836	W03-EN-0073	flagged	An absent reflex is common in advanced stapes fixation, not a universal finding in otosclerosis.
+1837	W03-EN-0074	flagged	An abnormal cVEMP supports third-window physiology; it is not diagnostic without compatible symptoms and imaging.
+1838	W03-EN-0075	flagged	These reformats reduce partial-volume artifact but do not eliminate false positives. CT can misclassify very thin bone.
+1839	W03-EN-0076	flagged	Reflexes are helpful but neither their presence nor absence is an absolute discriminator.
+1840	W03-EN-0757	flagged	State the injured eye has preserved acuity and no RAPD, not only that the fellow eye is intact.
+1844	W03-EN-0829	flagged	The relevant finding is sparse true-fold lymphatics and low occult nodal risk, not a categorical absence of nodal spread. A distractor again calls early glottic mucosa devoid of lymphatics.
+1846	W03-EN-0831	flagged	The key rationale omits neck management and presents adjuvant radiation without postoperative pathologic context.
+1848	W03-EN-0153	flagged	Fracture orientation and otic-capsule involvement are separate schemes and cannot be treated as equivalent.
+1849	W03-EN-0154	flagged	A transverse course can injure the capsule but does not by itself prove violation; the two classification schemes are distinct.
+1850	W03-EN-0155	flagged	This pattern may support consideration of decompression, but a threshold alone does not establish that surgery is mandatory. Both rationales make the cutoff a universal mandate.
+1854	W03-EN-0279	flagged	Correct option is truncated; name postnasal drainage, foul breath or taste, and typically occipital headache.
+1862	W03-EN-0683	flagged	State that initial IV calcium is given with appropriate monitoring; distinguish the initial slow bolus from a maintenance infusion.
+1863	W03-EN-0684	flagged	Emergency wound decompression may require opening deeper layers, not just skin sutures; activate airway and surgical support.
+1869	W03-EN-0102	flagged	Jugular suppression suggests a venous source; the symptoms raise suspected intracranial hypertension rather than confirming it. Compression does not exclude paraganglioma.
+1871	W03-EN-0104	flagged	CBT has evidence for reducing distress. Do not imply that adding sound therapy has the same comparative evidence.
+1876	W03-EN-0821	flagged	Over 30 cmH2O increases risk; there is no guaranteed single injury threshold independent of duration and perfusion. Key and distractor rationales overstate a deterministic threshold.
+1879	W03-EN-0824	flagged	The maximum length varies with site, patient and mobilization; 4–6 cm is an approximation, not a generally safe limit. Both keyed and alternative rationales state limits too rigidly.
+1881	W03-EN-0626	flagged	The option truncates conditional emergency steps into one sequence; require specialist review before publication. Rationale omits airway and emergency team context.
+1883	W03-EN-0628	flagged	Ligation with tissue interposition is established, but the comparative mortality assertion needs qualification.
+1884	W03-EN-0629	flagged	Boerhaave is a transmural esophageal rupture, not a primary pleural rupture.
+1885	W03-EN-0630	flagged	Stents may be used selectively as a bridge; harm is not inevitable.
+1886	W03-EN-0631	flagged	Stenting can seal the tract and reduce aspiration but does not necessarily restore safe oral intake.
+1888	W03-EN-0621	flagged	Dynamic bronchoscopy with spontaneous breathing is the principle; an awake examination is not universally required. The numerical threshold is not universally diagnostic.
+1889	W03-EN-0622	flagged	State percentage reduction of cross-sectional area, not diameter; the 50% cutoff is conventional and not universally diagnostic. Symptoms and test conditions matter.
+1915	W03-EN-0054	flagged	Superior canal dehiscence is a classic cause; the claim of highest frequency is not established across settings.
+1916	W03-EN-0055	flagged	Vertical-torsional movement in the affected canal plane is the principle; fixed upward direction without identifying fast or slow phase is imprecise. Rationale repeats phase ambiguity.
+1920	W03-EN-0190	flagged	The historical safe/unsafe distinction is not an absolute guarantee against subsequent complications.
+1922	W03-EN-0192	flagged	Option includes perforation size but overstates the round-window site; middle-ear and mastoid air volume also matter. Site effect is not reliable as asserted.
+1949	W03-EN-0324	flagged	An absent malleus alone does not exclude type II reconstruction; the absent incus also matters.
+1954	W03-EN-0537	flagged	The phenotype supports Usher type 1; it cannot specify MYO7A rather than another type 1 gene without genetic testing.
+1957	W03-EN-0540	flagged	Implantation supports auditory access and language development but does not guarantee normal hearing or spoken language.
+1958	W03-EN-0641	flagged	Symptoms and vessel geometry are suggestive, not pathognomonic.
+1959	W03-EN-0642	flagged	State that the sympathetic-chain lesion typically displaces the vessels together without separating them.
+1961	W03-EN-0644	flagged	Schwannoma splays the nerve fascicles around the tumor; the rationale reverses the described structures.
+1963	W03-EN-0246	flagged	Parasympathetic activity can contribute to secretions, but nonallergic rhinitis has heterogeneous and incompletely defined mechanisms. The proposed autonomic mechanism is treated as settled.
+1964	W03-EN-0247	flagged	Ipratropium reduces, not invariably stops, watery rhinorrhea; decongestant overuse is a risk rather than a guarantee.
+1965	W03-EN-0248	flagged	Posterior nasal neurectomy interrupts postganglionic fibers, unlike the preganglionic supply in the vidian nerve.
+1967	W03-EN-0502	flagged	Low-threshold or enhanced VEMPs are supportive, not pathognomonic; combine them with clinical and imaging criteria. Use lab-specific thresholds; an absent response does not exclude dehiscence.
+1970	W03-EN-0833	flagged	Document broad pushing invasion at the epithelial–stromal interface; the intact-basement-membrane wording can imply a noninvasive lesion.
+1971	W03-EN-0834	flagged	Correct option is truncated. Historical concerns about radiation should not be presented as established universal inferiority or transformation risk. Rationale overstates comparative RT outcomes.
+2023	W02-EN-876	flagged	Distractor feedback calls valid observations incorrect; explain that they are formal criteria, not complementary findings.
+2027	W03-EN-0357	flagged	Definite Meniere requires fluctuating aural symptoms, not aural fullness specifically; wording overstates what excludes it.
+2028	W03-EN-0358	flagged	Weeks alone do not meet PPPD duration (at least 3 months), and recurrent seconds-long vestibular migraine bursts can aggregate.
+2029	W03-EN-0359	flagged	Attack feature is photophobia AND phonophobia or visual aura; one light/sound symptom alone is insufficient, and at least half of episodes must qualify.
+2030	W03-EN-0360	flagged	These are preventive alternatives, not a regimen or universal first line. Remove unsupported claim that gentamicin worsens migraine dizziness.
+2031	W03-EN-0069	flagged	Recent viral illness and no hearing loss support but do not define neuritis; compatible peripheral signs and exclusion of mimics matter.
+2032	W03-EN-0070	key_wrong	Key omits direction-fixed horizontal nystagmus, which its rationale adds. Abnormal HIT and no skew alone are not a reassuring HINTS pattern.
+2033	W03-EN-0071	flagged	Superior division is usual, but a viral mechanism and the proposed edema susceptibility should be framed as hypotheses.
+2035	W03-EN-0349	key_wrong	Rightward HIT supports a rightward VOR deficit; it does not establish peripheral localization by itself in acute continuous vertigo.
+2036	W03-EN-0350	flagged	vHIT estimates VOR gain and detects covert saccades; its gain measurement is not exact and depends on technical quality.
+2039	W03-EN-0797	flagged	No facial motor fibers is correct, but only autonomic fibers omits palatal taste afferents; clarify whether reported dry-eye rates measure lasting symptoms.
+2040	W03-EN-0798	flagged	Chorda tympani is a CN VII branch that joins the V3 lingual nerve, not itself a V3 branch.
+2043	W03-EN-0057	key_wrong	Classic ANUG has fusobacteria and oral spirochetes; Borrelia spp. is outdated wording and specific taxa alone do not explain this polymicrobial disease.
+2045	W03-EN-0059	flagged	Confuses necrotising ulcerative gingivitis with Vincent angina (ulcerative tonsillitis). Clarify why systemic antibiotic is warranted.
+2046	W03-EN-0060	flagged	Remove Vincent angina synonym: the precursor described is necrotizing periodontal disease, not ulcerative tonsillitis.
+2049	W03-EN-0118	flagged	The superficial lamina propria is loose and relatively paucicellular, not acellular.
+2050	W03-EN-0119	flagged	Phonosurgery is definitive when needed, but some polyps regress or improve with conservative management; surgery is not obligatory.
+2051	W03-EN-0120	flagged	There is one anterior commissure; avoid opposing raw mucosal surfaces. Flap preservation also protects the vibratory cover.
+2052	W03-EN-0805	key_wrong	Histologic sampling is warranted; excisional biopsy is not universally mandatory. Rationale supports biopsy generally but not mandatory excision.
+2053	W03-EN-0806	flagged	Specify a lesion appropriate for microflap excision. Sampling must be deep enough to assess invasion; superficial removal alone may not suffice.
+2054	W03-EN-0807	flagged	An irregular perpendicular vascular pattern raises concern but is not a histologic diagnosis of high-grade dysplasia or SCC.
+2059	W03-EN-0608	flagged	Temporary injection may reduce aspiration while recovery is possible; it does not invariably prevent aspiration or last the whole recovery window.
+2063	W03-EN-0416	flagged	Complete cyst-wall removal reduces recurrence risk. Intact removal is preferred, not essential or a guarantee, and needle-puncture recurrence is overstated.
+2065	W02-EN-102	flagged	Near-duplicate of W03-EN-0414: both discriminate cyst versus polyp using marked local reduction of mucosal wave.
+2067	W02-EN-172	flagged	Substantial overlap with W03-EN-0117 and W03-EN-0118, reusing the Reinke edema diagnosis and superficial lamina propria discriminator.
+2068	W02-EN-173	flagged	Near-duplicate of W03-EN-0413: both use a longitudinal vocal-fold furrow to diagnose sulcus vocalis.
+2070	W03-EN-0633	key_wrong	TEP uniquely uses pulmonary air, but the fastest acquisition claim is unsupported; avoid promising the best voice or assuming all prostheses prevent leakage.
+2072	W03-EN-0635	key_wrong	Central leakage may reflect debris or mixed biofilm; assess/clean before replacing if appropriate. Antifungal hygiene is not routinely needed or a guarantee.
+2077	W03-EN-0536	key_wrong	Early implantation may yield comparable outcomes, not uniformly excellent speech. Normal MRI does not establish preserved spiral ganglion function.
+2092	W03-EN-0399	flagged	Use zygomaticomaxillary articulation rather than the ambiguous abbreviation ZMC, and ask for articulations rather than buttresses.
+2093	W03-EN-0400	flagged	A documented preoperative ocular assessment is important; whether formal ophthalmology consultation is mandatory depends on findings and local protocol.

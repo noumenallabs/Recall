@@ -1,0 +1,321 @@
+line	id	why	r1_note
+1	W03-RA-0301	flagged	Make the 4.0–4.9 cm annual interval sex-specific to the male case; larger aneurysm surveillance cutoffs differ for women.
+2	W03-RA-0302	flagged	A crescent sign raises concern in this symptomatic case; it does not prove imminent rupture in isolation.; Intramural blood is concerning, but an isolated crescent does not establish imminent or c...
+6	W03-RA-0718	flagged	Name the guidance if retaining that phrase; MRI is not routinely needed in a clear acute rupture.
+7	W03-RA-0719	flagged	Dorsiflexion tends to open the rupture gap; plantarflexion can approximate the stumps.
+11	W03-RA-0119	flagged	Appendicolith is neither required nor the defining third finding; use appendiceal enlargement with wall change and fat stranding.; Pneumobilia and an ectopic stone are only two components of Rigle...
+12	W03-RA-0120	skipped	Needs independent safety or clinical review
+13	W03-RA-0125	flagged	Wall thickness is supportive rather than confirmatory in isolation or in every clinical setting.
+14	W03-RA-0126	flagged	Specify persistent nonvisualization after delayed or augmented imaging, with adequate tracer transit; early nonvisualization alone is nonspecific.; Nonvisualization at 60 minutes alone is not diag...
+15	W03-RA-0127	flagged	Gas can be produced by facultative as well as obligate anaerobes.
+16	W03-RA-0128	skipped	Needs independent safety or clinical review
+18	W03-RA-0310	flagged	Emphysematous cystitis can also have intraluminal gas; intramural gas and the adjacent abnormal colon help distinguish it.
+20	W03-RA-0312	flagged	Include prior high-quality colonoscopy and whether this is the first episode; elective follow-up is not universal.
+21	W03-RA-0081	flagged	The dense triangle is a dural sinus sign; the cortical-vein cord sign is not synonymous with it.
+23	W03-RA-0083	flagged	DWI–FLAIR mismatch estimates lesion age and can support selected treatment; it does not prove a precise onset.; FLAIR signal evolves variably; do not present onset or treatment eligibility as fixe...
+25	W03-RA-0129	flagged	For necrosis staging this timing is appropriate in a stable patient; earlier CT can be needed for alternative diagnoses or deterioration.
+26	W03-RA-0130	flagged	Nonenhancement is the Atlanta feature; the exact HU cutoff is not an independent standardized definition.
+28	W03-RA-0132	flagged	Gas strongly suggests infection when there is no recent intervention or enteric fistula; it is not perfectly specific.; Gas strongly suggests infection but can follow intervention or fistula; drai...
+29	W03-RA-0697	flagged	Exact syndrome thresholds and survival windows vary; they are not needed to explain the latent phase.
+30	W03-RA-0698	skipped	Needs independent safety or clinical review
+31	W03-RA-0699	flagged	Time to emesis and serial lymphocyte counts are estimates; a fixed vomiting-to-dose threshold is unreliable.
+33	W03-RA-0253	flagged	Junctional-zone thickening supports adenomyosis but is not a standalone diagnostic rule; account for associated imaging findings.
+35	W03-RA-0255	skipped	Needs independent safety or clinical review
+36	W03-RA-0256	flagged	Absent enhancement predicts limited benefit; distinguish a nonviable target from an absolute procedural contraindication.; An already nonenhancing target is less likely to benefit; 'will not shrin...
+38	W03-RA-0326	flagged	These are traditional 15-minute washout thresholds, not proof of benignity; some nonadenomas overlap.; Washout alone does not confirm benignity; pheochromocytoma and some malignant lesions overlap.
+39	W03-RA-0327	flagged	Signal loss identifies intravoxel lipid; it supports but does not intrinsically prove a benign adenoma.
+40	W03-RA-0328	flagged	In this case confirm or exclude pheochromocytoma biochemically, then prepare appropriately if positive; avoid a rule for every benign adrenal nodule.
+41	W03-RA-0833	flagged	Finger-in-glove describes mucus impaction and is not pathognomonic of ABPA.
+43	W03-RA-0835	flagged	Quantify eosinophilia and state the diagnostic criteria; a normal CT can support the serologic subtype only after ABPA is established.
+45	W03-RA-0785	flagged	Typical subchondral marrow oedema supports active sacroiliitis; isolated oedema does not establish a clinical diagnosis.; Marrow oedema must be in a pattern highly suggestive of sacroiliitis; it i...
+47	W03-RA-0787	flagged	A fall can cause unstable transdiscal or transvertebral injury; associated epidural hematoma is possible, not automatic.
+48	W03-RA-0788	flagged	H-shaped vertebrae strongly suggest sickle-cell infarction but are not pathognomonic.
+51	W03-RA-0643	flagged	Barium shows anterior oesophageal indentation; attribute posterior tracheal indentation to airway or cross-sectional imaging.
+55	W03-RA-0107	flagged	Stanford B is defined by sparing the ascending aorta; not every type B dissection is strictly distal to the subclavian origin.
+57	W03-RA-0373	flagged	Radiographic changes may lag symptoms, but the quoted 5–10-year interval is not universal.
+60	W03-RA-0376	flagged	Urgent CT is central; MRI depends on neurologic findings, suspected soft-tissue injury, or unresolved concern.; Urgent CT is appropriate; MRI is added when indicated and fracture anatomy is not al...
+61	W03-RA-0237	flagged	MRI is most sensitive, but avoid a universal >95% figure across early-stage populations and protocols.
+69	W03-RA-0001	flagged	Lymphocytes are a classic exception to, rather than a prediction of, the stated law.
+70	W03-RA-0002	flagged	Ask about cell survival and specify cell-cycle radiosensitivity, not a direct premise of this law or a fixed DNA-damage rate.; The phase ranking describes radiosensitivity, but chromatin is not co...
+71	W03-RA-0003	flagged	Avoid attributing marrow sensitivity to all stem cells dividing rapidly; many are quiescent.
+76	W03-RA-0947	flagged	Absent bowel activity is nonspecific; avoid a universal sensitivity estimate without the applicable protocol and population.
+77	W03-RA-0948	flagged	Describe optional pretreatment; avoid delaying urgent biliary-atresia evaluation solely to complete phenobarbital priming.; Choleresis is the rationale for historical priming; improved specificity...
+79	W03-RA-0846	flagged	Use low-osmolar water-soluble contrast if aspiration is a concern; hyperosmolar Gastrografin is not safer to aspirate.
+80	W03-RA-0847	flagged	The distal left posterolateral site is typical; the >90% frequency is not needed and varies by series.
+81	W03-RA-0848	flagged	Use CT only when safe to transport; specify IV CTA for dissection and oral contrast only when safely feasible.; Do not imply oral contrast is required in an unstable patient or that routine chest ...
+82	W03-RA-0477	flagged	Kidney/bladder activity is typical, not always visible; myeloma lesions may also be unrevealing rather than overtly photopenic.
+85	W03-RA-0480	flagged	A healing flare is plausible, not proven by one post-treatment scan.; Healing can increase uptake transiently; the 3–6-month interval is not fixed and a single scan does not establish it.
+91	W03-RA-0634	key_wrong	Hemidiaphragm elevation suggests phrenic dysfunction, not a specific C5 avulsion; the phrenic nerve has C3–C5 contributions.; Neither hemidiaphragm elevation nor C3–C5 innervation identifies C5 as...
+94	W03-RA-0089	flagged	Brachytherapy is the standard curative boost, but technique may be intracavitary, hybrid, or interstitial.; The EQD2 number is a cumulative target and depends on target volume and clinical context...
+99	W03-RA-0610	flagged	Specify SWI for the classic discriminative dual-rim sign; rings on routine T2 are not uniquely specific.; The classic high-specificity dual-rim characterization is on SWI, not the stated routine T...
+101	W03-RA-0612	flagged	This spectral pattern supports pyogenic abscess; it does not by itself confirm the organism or exclude all mimics.; These peaks support abscess; avoid asserting that every necrotic glioma lacks ea...
+104	W03-RA-0407	flagged	Duret hemorrhages are ominous, not necessarily fatal, and diffuse axonal injury can also involve the brainstem.
+107	W03-RA-0154	flagged	Imaging favors glioblastoma but cannot establish IDH status; remove molecular typing from the imaging-only conclusion.
+109	W03-RA-0156	flagged	Inward cortical/white-matter buckling is a useful extra-axial clue, not an infallible confirmation.
+111	W03-RA-0286	flagged	Washout raises suspicion but is not specific to malignancy; its predictive value depends on lesion morphology and setting.
+113	W03-RA-0288	flagged	Contrast-enhanced mammography is an alternative when MRI is unsuitable, not interchangeable in all indications.; Routine contrast-enhanced mammography depicts enhancement but does not ordinarily p...
+115	W03-RA-0990	flagged	The hairpin may be a radiculomedullary feeder to the anterior spinal artery; do not equate the two structures.
+117	W03-RA-0992	flagged	An artery >2 mm can be enlarged, but caliber alone is not an indication for embolization.; A >2 mm vessel can be enlarged, but exact normal limits and embolization decisions should not be inferred...
+118	W03-RA-0205	flagged	A ratio above one is the classic description; interpret with age, accompanying signs, and lung volume.; A ratio >1 supports bronchiectasis but does not by itself define the diagnosis across ages a...
+123	W03-RA-0750	flagged	Normal hepatic venous phasicity varies with breathing and technique; sustained identical triphasicity is not guaranteed.
+129	W03-RA-0512	skipped	Needs independent safety or clinical review
+134	W03-RA-0437	flagged	Name the calcium-score scheme and include its boundary; the presented bins omit a score of exactly 400.
+135	W03-RA-0438	flagged	Negative predictive value is high in this setting but depends on pretest probability, image quality and the cohort.
+136	W03-RA-0439	flagged	Typical LGE distributions aid discrimination; avoid 'always' and do not label >50% wall thickness as transmural or invariably nonviable.
+137	W03-RA-0440	flagged	Calcium scoring excludes detectable calcium, not all vulnerable plaques; not every unstable plaque is noncalcified.
+138	W03-RA-0737	flagged	The characteristic fossa-ovalis stalk is diagnostic reasoning; omit an unrestricted prevalence ranking.; Use the fossa-ovalis stalk and mobility as discriminators, not an unrestricted tumour-frequ...
+139	W03-RA-0738	flagged	Lack of enhancement favors thrombus but is not definitive alone; use perfusion, long-TI LGE, and morphology.; Organized thrombi may enhance and some tumours enhance little; use multiple sequences ...
+141	W03-RA-0740	flagged	TEE improves stalk and small-lesion detection, but 2 mm is not a guaranteed detection limit.
+143	W03-RA-0710	flagged	Tendon sparing is typical rather than invariant and should be interpreted in context.
+145	W03-RA-0712	flagged	Endovascular treatment is the key; the quoted success rate depends on anatomy, technique, and series.; Closure rates depend on anatomy, device, and center; the exact uniform claim is unnecessary.
+146	W03-RA-0349	flagged	Severe velocities fit the case, but the distractor <50%/50–69% PSV bins are not current across IAC or local validated criteria.
+149	W03-RA-0352	flagged	Ultrasound echolucency suggests a vulnerable composition but does not histologically prove lipid or hemorrhage.
+150	W03-RA-0889	skipped	Needs independent safety or clinical review
+155	W03-RA-0618	flagged	A broad dural base and relative sparing of the IAC favor meningioma; neither a dural tail nor IAC sparing is mandatory.
+156	W03-RA-0619	flagged	DWI is the most useful sequence for this contrast; avoid an absolute claim for all atypical lesions.
+157	W03-RA-0620	key_wrong	An epidermoid is a developmental cyst, not a neoplasm; ask for the three common CPA masses.; An epidermoid is not a neoplasm. Treat the distribution and percentages as approximate and cohort-depen...
+158	W03-RA-0601	flagged	This supports probable CAA; Boston criteria also require absence of another cause and do not prove pathology.
+173	W03-RA-0228	flagged	Prevertebral thickening can indicate injury but does not by itself demonstrate fracture or hematoma.
+175	W03-RA-0974	skipped	Needs independent safety or clinical review
+176	W03-RA-0975	flagged	Prompt offloading reduces risk; a total-contact cast is one option and does not guarantee prevention.
+177	W03-RA-0976	flagged	Charcot is often unilateral; use polyarticular periarticular distribution and lack of contiguous ulcer as discriminators.
+178	W03-RA-0297	flagged	Golden S indicates central obstruction or mass; benign causes are possible and malignancy is not proven.
+183	W03-RA-0070	flagged	The silhouette localizes to the lingula, which contains superior and inferior segments; the specific segment is not shown.
+188	W03-RA-0747	flagged	Cancer risk depends on cyst type and age, and complete excision lowers but does not eliminate subsequent biliary cancer risk.
+190	W03-RA-0913	flagged	Chordomas are characteristically midline but not strictly so.
+191	W03-RA-0914	flagged	Site distribution estimates vary by population; the exact split and ~85% total are not universal.
+192	W03-RA-0915	flagged	The locations are typical patterns, not strict rules for every chordoma or chondrosarcoma.
+199	W03-RA-0318	flagged	A diameter above 13 mm is a traditional supportive sign, not a sufficient or sensitive diagnostic criterion.
+208	W03-RA-0270	flagged	MRI suggests HSV encephalitis but does not identify the viral type on its own.
+212	W03-RA-0410	flagged	This is characteristic imaging in the clinical setting but not a stand-alone confirmation or a reason to delay empiric thiamine.
+213	W03-RA-0411	flagged	The giant panda sign favors Wilson disease but is not uniquely pathognomonic.
+215	W03-RA-0933	flagged	Posterolateral defects include both sides; the quoted share should not be attributed solely to left-sided hernias.
+218	W03-RA-0936	flagged	Observed-to-expected LHR is measured on ultrasound; MRI more directly uses observed-to-expected total fetal lung volume.
+223	W03-RA-0461	flagged	This is the traditional anatomic explanation, not definitive proof that the artery mechanically arrests ascent.; Describe the traditional IMA relationship without asserting that mechanical arrest ...
+225	W03-RA-0463	key_wrong	The question asks about both moieties; the best option gives only the upper-pole behavior.; No option answers both halves of the question; the rationale supplies the classic paired insertion pattern.
+228	W03-RA-0638	flagged	Amyloidosis commonly has that pattern, but diffuse subendocardial LGE and difficult nulling are not pathognomonic.
+229	W03-RA-0639	flagged	An inflammatory pattern suggests potentially reversible constriction; it cannot guarantee reversibility or determine treatment alone.; T2 edema and LGE support inflammation and possible reversibil...
+231	W03-RA-0693	flagged	Specify FDA eGFR 30–60 or other listed risk conditions; 'reduced eGFR' is not a complete rule.
+232	W03-RA-0694	flagged	Isotonic fluid is the usual strategy when prophylaxis is indicated; eGFR 32 alone does not mandate it and urgent CTA must not be delayed.; Hydration is used when appropriately indicated, not an au...
+233	W03-RA-0695	flagged	Angiography-associated AKI rates are often higher; do not attribute the entire difference causally to route alone.; Do not assign fixed IV/intra-arterial AKI incidences or interpret procedure-asso...
+234	W03-RA-0696	flagged	These are proposed mechanisms; their relative role is not established for each case of postcontrast AKI.
+240	W03-RA-0910	flagged	A waxy nodule is characteristic but does not make the diagnosis virtually certain by itself.
+246	W03-RA-0052	flagged	Specify fixed tube-current time product per rotation; dose is approximately inversely proportional to pitch under that assumption.
+250	W03-RA-0112	flagged	Saddle describes clot location; 'massive' or high-risk PE requires hemodynamic criteria.
+252	W03-RA-0678	skipped	Needs independent safety or clinical review
+253	W03-RA-0679	flagged	DLP is a phantom-based scanner output index, not a direct measurement of total energy absorbed by the patient.
+260	W03-RA-0826	skipped	Needs independent safety or clinical review
+261	W03-RA-0827	flagged	Early fetal vermian visualization can be incomplete; avoid implying all vermian development finishes at exactly 18 weeks.; Early imaging may mimic inferior vermian hypoplasia; neither visibility n...
+263	W03-RA-0621	flagged	CT is the usual urgent contrast study after airway assessment; it does not perfectly distinguish phlegmon from drainable abscess.; CT is useful but cannot identify drainable abscess with near-100%...
+266	W03-RA-0624	flagged	CT indicates jugular thrombophlebitis; infection is established by clinical/microbiologic context, not enhancement alone.
+268	W03-RA-0354	flagged	Thrombus morphology can suggest chronicity, but echogenicity alone cannot date a clot.; Acute and chronic features overlap; neither morphology nor a fixed vein-to-artery ratio reliably dates an in...
+269	W03-RA-0355	flagged	Loss of phasicity suggests proximal venous obstruction; it cannot by itself prove or precisely localize a clot.
+271	W03-RA-0413	flagged	Performance depends on criteria and setting; DWI supports diagnosis but a universal >90% accuracy claim is too broad.
+275	W03-RA-0009	flagged	No threshold is a radiation-protection modeling convention for stochastic effects, not proof at every low dose.
+276	W03-RA-0010	flagged	Frame absence of a threshold as the conventional protection model, not an empirically proven claim at all doses.
+277	W03-RA-0011	flagged	Deterministic risk at the estimated 15 mGy is negligible, but avoid absolute gestation-independent growth-restriction/termination thresholds.
+283	W03-RA-0200	flagged	Residual barium can interfere; waiting intervals and supplement instructions are protocol-dependent, not one rule for all contrast.
+289	W03-RA-0894	flagged	Aortic pulsation is a proposed explanation, and an HLA-B8 association is not an established diagnostic feature.
+294	W03-RA-0055	key_wrong	Power Doppler is sensitive to slow flow and less angle dependent, not angle independent; detectable flow also does not exclude torsion.; Power Doppler is not angle independent; the rationale repea...
+297	W03-RA-0282	flagged	Bleeding-rate detectability is approximate and varies with technique and intermittency; avoid a fixed minimum.
+299	W03-RA-0284	flagged	To-and-fro refers to the neck waveform; the yin-yang appearance is colour swirling in the sac.
+302	W03-RA-0191	flagged	Echogenic fluid suggests hemoperitoneum, with ruptured ectopic pregnancy the leading emergency diagnosis in this context.; Free fluid indicates hemoperitoneum; a ruptured ectopic is the lead diagn...
+304	W03-RA-0897	flagged	MRE is less limited by obesity/ascites, not immune to scanner fit, technical failure, or other confounders.
+306	W03-RA-0899	flagged	The sulfur hexafluoride gas is exhaled; the shell is not exhaled intact as several distractor rationales imply.
+309	W03-RA-0574	key_wrong	Emphysematous pyelitis has better prognosis; antibiotics alone are appropriate only in selected patients without obstruction or need for drainage.; Antibiotics alone are not a universal management...
+313	W03-RA-0590	flagged	Compare with non-fat-suppressed T1: dermoid fat loses signal while endometrioma blood remains bright.
+317	W03-RA-0014	flagged	Suture limitation is typical, not absolute; epidural collections can cross dural reflection attachments in some locations.; Epidural collections are usually suture-limited, but rare exceptions mak...
+319	W03-RA-0016	flagged	The given volume and shift can fit observation, but thickness, serial imaging and neurosurgical monitoring are also needed.; A thickness or shift beyond observation criteria calls for neurosurgica...
+322	W03-RA-0858	flagged	The central vein can thrombose with or without demonstrated appendage torsion.
+323	W03-RA-0859	flagged	Resolution is generally spontaneous but can take longer than two weeks; avoid unconditional claims of harm from surgery.
+325	W03-RA-0093	flagged	Morrison pouch is a sensitive dependent upper-abdominal FAST window; it is not invariably the most dependent site in the entire peritoneum.
+331	W03-RA-0567	flagged	The canal explains increased strangulation risk, but a universal 15–20% figure depends on the studied population.
+334	W03-RA-0722	flagged	Crossover may reflect cranial retroversion, positioning, or AIIS morphology; it does not by itself prove pincer impingement.
+335	W03-RA-0723	flagged	Direct MRA is useful, but do not assert universal superiority over modern high-resolution 3T noncontrast MRI.
+336	W03-RA-0724	flagged	Transient synovitis is often post-viral but cannot be characterized as a proven viral effusion in every case.
+339	W03-RA-0775	flagged	Chondroblastoma favors younger patients but can present after physeal closure.
+343	W03-RA-0595	flagged	Ask explicitly for the earliest diagnostic interval, since a later scan also meets the criterion.
+344	W03-RA-0596	flagged	Some twin pregnancies share a gestational sac, and complete moles need not be avascular.
+345	W03-RA-0493	key_wrong	Low-energy photons improve differential photoelectric absorption; target characteristic peaks and filter K-edges shape the spectrum.; Incident photon energies improve differential absorption; a lo...
+348	W03-RA-0496	flagged	Specify acquisition magnification with automatic exposure control, not display-only digital zoom.; Explain automatic exposure control in true acquisition magnification; detector system behavior is...
+349	W03-RA-0557	flagged	Hepatobiliary hypointensity is not synonymous with dynamic contrast washout.
+350	W03-RA-0558	flagged	Most adenomas are hypointense, but some subtypes retain contrast through transporter expression; avoid describing all as lacking OATP.
+361	W03-RA-0020	flagged	Absence of characteristic T1 hyperintensity does not prove a structure cannot accumulate any gadolinium.
+366	W03-RA-0564	skipped	Needs independent safety or clinical review
+369	W03-RA-0855	flagged	Isoattenuation can hide an obstructing stone; omit the precise prevalence unless tied to supporting evidence.; Noncalcified stones may blend into bowel content; exact isoattenuation rates are stud...
+377	W03-RA-0851	flagged	Poor enhancement plus pneumatosis strongly suggests ischemia and needs urgent surgery; operative approach is not invariably open laparotomy.; Pneumatosis alone is not proof of necrosis; use the as...
+385	W03-RA-0923	flagged	An intact jugular plate supports tympanic origin but does not provide absolute confirmation by itself.
+387	W03-RA-0781	flagged	Chondrocalcinosis supports CPPD but does not by itself establish the cause of an acutely swollen joint.
+390	W03-RA-0784	flagged	DECT can help discriminate deposits, but sensitivity and specificity are imperfect; remove 'definitively'.
+391	W03-RA-0469	flagged	An intact low-signal stromal ring strongly argues against invasion; it cannot exclude it with certainty and NPV varies.
+392	W03-RA-0470	key_wrong	Specify classic anatomic staging or a low-grade endometrioid tumor without substantial LVSI under FIGO 2023.; The unqualified IA/IB division is incomplete under FIGO 2023; specify histology/grade,...
+393	W03-RA-0471	flagged	Krukenberg tumor denotes ovarian metastasis with characteristic mucin-rich signet-ring histology, not every enhancing metastasis.
+394	W03-RA-0472	flagged	Post-radiation insufficiency fracture is correct; incidence varies with population, treatment, imaging, and follow-up.
+396	W03-RA-0626	flagged	Specify invasion through the outer thyroid cartilage cortex; treatment selection is not categorically determined by imaging alone.; T4a is correctly defined; relative treatment outcomes and organ-...
+398	W03-RA-0628	flagged	Lower cervical/supraclavicular nodes can be advanced regional nodal disease, not distant metastases.
+400	W03-RA-0754	flagged	Biliary communication contraindicates injection of a scolicide; also distinguish multivesicular CE2 from routine PAIR candidates.
+401	W03-RA-0755	flagged	CE5 morphology generally indicates inactivity; calcification alone does not establish nonviability in every hydatid cyst.; CE4 is not defined by dense complete calcification; CE stage uses wall an...
+404	W03-RA-0822	flagged	An initially normal CT does not exclude HSV; omit an unsupported fixed 3–4-day window.; Onset of visible CT changes varies; there is no reliable 3–4-day time rule.
+408	W03-RA-0902	flagged	Use 'usually absent' rather than 'universally'; septal absence is a screening clue, not specific to holoprosencephaly.; Septal absence is a classic clue; avoid an unconditional rule or suggesting ...
+411	W03-RA-0021	flagged	A homogeneous low-attenuation lesion supports adenoma; attenuation is not a direct diagnosis regardless of morphology.
+419	W03-RA-0168	flagged	Define three-density pattern as normal, increased, and decreased attenuation together; expiratory air trapping alone is not the sign.
+421	W03-RA-0278	flagged	Angle cutoffs overlap between NPH and atrophy; they support a pattern rather than universally assigning etiology.
+423	W03-RA-0280	flagged	Communicating hydrocephalus can involve all four ventricles without equal degree of enlargement.
+427	W03-RA-0840	flagged	Upper/mid-zone distribution can favor fibrotic HP, but many cases do not spare the bases.; Relative basal sparing can favor fibrotic HP, but upper/mid predominance is not its universal or generall...
+428	W03-RA-0141	flagged	These are typical cutoffs; consider dynamic opening, age/size, and borderline measurements rather than using numbers alone.; Support the typical size criteria with morphology/dynamic opening; rigi...
+432	W03-RA-0121	flagged	Schedule after menses and before ovulation; exact dates depend on cycle length and local protocol.; Use early follicular timing tailored to the actual cycle and pregnancy screening rather than a f...
+437	W03-RA-0686	flagged	Use 'beam fluence,' not 'beam fluency'.
+451	W03-RA-0404	flagged	Noncontrast CT establishes SAH, not necessarily an aneurysmal source; DSA is appropriate when aneurysmal bleeding remains suspected.
+456	W03-RA-0949	flagged	Duct communication strongly favors an IPMN in context but is not universally specific for it.
+457	W03-RA-0950	key_wrong	Specify the guideline and mural nodule size (≥5 mm), or a solid component; an enhancing nodule of any size is not automatically high risk.; The option omits the nodule-size qualifier that the rati...
+461	W03-RA-0570	flagged	The accordion sign can accompany severe C. difficile colitis but is not specific to it.
+462	W03-RA-0571	flagged	Sudeck point lies between the last sigmoid branch and the superior rectal artery, both from the IMA.
+463	W03-RA-0572	flagged	This combination strongly suggests advanced ischemic injury in context but does not prove transmural necrosis in all cases.; Urgent assessment is warranted, but pneumatosis plus portal gas does no...
+467	W03-RA-0920	flagged	Use posterolateral nasal cavity near the sphenopalatine foramen rather than an unspecified posterior wall.
+469	W03-RA-0366	flagged	A Segond fracture strongly suggests ACL injury, but 'almost always complete' is too categorical.; The association is strong but not pathognomonic, and a complete ACL rupture cannot be guaranteed f...
+471	W03-RA-0368	flagged	Specify unequivocal contact with an articular meniscal surface; broader edge contact is ambiguous and repeat slices improve confidence.; Articular surface contact defines grade III signal; a two-s...
+476	W03-RA-0181	flagged	LR-5 can establish HCC without routine biopsy in this at-risk patient; actual next steps are staging and multidisciplinary evaluation.; Do not use 'never washout' for every hemangioma phenotype; L...
+478	W03-RA-0183	flagged	A scar is atypical in adenoma but not absolutely excluded across variants.
+479	W03-RA-0184	flagged	A sclerosed hemangioma can cause capsular retraction; distinguish typical, not universal, appearances.
+480	W03-RA-0649	flagged	Describe predominant arterial supply of HCC and predominant portal supply of background liver, not exclusive sources or guaranteed sparing.
+482	W03-RA-0651	flagged	TARE has less embolic effect than TACE; appropriateness still depends on liver reserve, anatomy, and shunt assessment.; Minimal embolic effect lowers ischemic risk but does not eliminate hepatic d...
+486	W03-RA-0423	flagged	N2 does not universally preclude resection; management and PET predictive value depend on case selection and prevalence.
+498	W03-RA-0943	flagged	Asymptomatic expiratory compression is often incidental; omit the prevalence range unless the imaging definition and source are specified.; Imaging prevalence depends on definition, phase and coho...
+501	W03-RA-0874	flagged	The first distractor explanation substitutes an unlisted disease and overstates a cortical association.
+503	W03-RA-0876	flagged	The phenotype identifies the syndrome; the quoted association frequency should be sourced. Alport syndrome does not characteristically cause cortical nephrocalcinosis.
+504	W03-RA-0305	flagged	CTA is the best choice; accuracy varies with protocol, stage, and population. Radiographs may show early nonspecific changes; the benefit of CTA is not a universal sensitivity estimate.
+505	W03-RA-0306	flagged	The composite pattern strongly favors severe ischemia, but pneumatosis and portal gas can occur in other settings.
+512	W03-RA-0801	flagged	Stage VI refers to disappearance of the distal carotid contribution and basal vessels, not necessarily the entire ICA.
+514	W03-RA-0803	flagged	Primary moyamoya disease can be unilateral.
+516	W03-RA-0249	flagged	The modality choice is sound, but a fixed diagnostic performance claim is not applicable to all stone sizes and settings.
+518	W03-RA-0251	flagged	The double-duct pattern is not necessarily smooth or necessarily caused by a periampullary mass.
+520	W03-RA-0489	skipped	No valid option as written.
+524	W03-RA-0681	flagged	The coolant explanation incorrectly attributes pump noise to the helium bath itself.
+528	W03-RA-0101	skipped	MRI clearance steps require site-specific safety verification.
+531	W03-RA-0104	flagged	The ferromagnetic clip is a hazard; other implant clearance is device-specific and subject to applicable conditions.
+532	W03-RA-0057	flagged	ADC in T2 shine-through is not invariably bright; the decisive point is lack of low ADC.
+542	W03-RA-0585	flagged	The rationale adds the internal septum missing from the selected choice; specify the classification system.
+546	W03-RA-0977	flagged	Sensitivity is limited by little osteoblastic reaction; lesions are not uniformly cold. Minimal osteoblastic activity limits uptake, but uptake in myeloma is not uniformly absent.
+547	W03-RA-0978	skipped	Exact treatment-defining criteria and boundary wording need specialist verification.
+550	W03-RA-0265	flagged	Perivascular spaces generally follow CSF; adjacent gliosis or partial volume can complicate absolute signal claims.
+551	W03-RA-0266	flagged	The rationale lists the classic four anatomical regions; it should identify the criteria version.
+554	W03-RA-0517	flagged	Outside-in maturation is useful, but the comparison is not a universal ossification rule for all osteosarcomas.
+557	W03-RA-0520	skipped	Exact therapeutic radiation dosing requires specialist verification.
+561	W03-RA-0664	flagged	A normal distal gas pattern does not exclude perforation; pneumoperitoneum is a major surgical finding.
+573	W03-RA-0196	flagged	Both leading-edge and outer-to-outer conventions are used with their corresponding charts.
+574	W03-RA-0029	skipped	Exact occupational exposure standard requires verification.
+575	W03-RA-0030	skipped	Exact pregnancy exposure standard and measured quantity require verification.
+576	W03-RA-0031	skipped	Exact occupational exposure standard requires verification.
+577	W03-RA-0032	skipped	Dosimeter placement and dose-estimation rules require protocol verification.
+586	W03-RA-0444	skipped	Emergency contrast selection depends on route and aspiration risk and needs verification.
+592	W03-RA-0790	flagged	In juvenile lesions, a simple high-signal rim is not enough to prove instability; interpretation requires the signal and associated signs.
+599	W03-RA-0377	flagged	Edema is sensitive but not specific; performance and time course vary, particularly in neuropathic or postoperative feet.
+607	W03-RA-0257	flagged	The sliding sign assesses mobility and adhesions; normal sliding does not exclude all deep endometriosis.
+616	W03-RA-0386	flagged	Other physeal fractures can also be occult, and prognosis is not guaranteed.
+620	W03-RA-0394	flagged	Urgent evaluation is needed, but the explanation makes one imaging pathway mandatory regardless of expertise and clinical status.
+622	W03-RA-0396	flagged	Reversal is a clue, not a definitive diagnosis. An anterior vein alone is less specific than definite inversion, and neither finding proves malrotation.
+623	W03-RA-0505	flagged	Posterior fat pad displacement supports an effusion, not a universally pathological finding in every positioning or context.
+626	W03-RA-0508	flagged	The distractor explanation misidentifies why normal values cannot be measured on a lateral view.
+627	W03-RA-0381	flagged	Abnormal alpha angle alone does not classify every hip or independently dictate the treatment decision.
+641	W03-RA-0671	flagged	An isolated half-time or curve pattern cannot establish mechanical obstruction without protocol, image, and function context.
+642	W03-RA-0672	flagged	The useful photon is a gamma emission; avoid an absolute claim excluding accompanying emissions. The main photon energy and half-life are right, but the decay is not literally pure gamma emission.
+653	W03-RA-0451	flagged	Visible communication favors IPMN, but does not establish it in every case; not all cyst contents are uniformly T2 bright.
+654	W03-RA-0452	skipped	Exact staging and treatment eligibility rules require specialist verification.
+655	W03-RA-0341	flagged	Posterior ethmoid cells usually drain through the superior meatus rather than the sphenoethmoidal recess.
+659	W03-RA-0985	flagged	The conventional index threshold does not establish surgical eligibility on its own. The rationale defines a conventional index; operative decisions require more than its value.
+663	W03-RA-0513	flagged	The pattern is high risk, but comparative mortality and blood loss cannot be assigned from mechanical classification alone.
+667	W03-RA-0881	flagged	A negative or nondiagnostic scan does not categorically exclude a tear when clinical suspicion is high.
+671	W03-RA-0653	flagged	Local access can be advantageous in this setting, but successful drainage is not guaranteed.
+674	W03-RA-0656	flagged	The triad raises concern for hemobilia; it does not by itself prove a pseudoaneurysm or dictate the embolization technique.
+679	W03-RA-0357	flagged	A grading shorthand is reasonable, but critical limb ischemia is a clinical syndrome and not defined by ABI alone.
+684	W03-RA-0614	flagged	Pilocytic astrocytomas are not restricted to the posterior fossa.
+687	W03-RA-0997	flagged	A pineal cyst can rarely cause mass effect and dorsal midbrain symptoms.
+689	W03-RA-0999	flagged	Neuroaxis staging is appropriate; the rationale should distinguish staging from selection of a radiation field.
+692	W03-RA-0274	flagged	A Rathke cleft cyst may contain a nonenhancing intracystic nodule.
+696	W03-RA-0466	flagged	The MRI signs support the spectrum; they do not independently confirm the diagnosis or establish bladder invasion.
+702	W03-RA-0204	flagged	Chylous fluid often has near-water attenuation and is not reliably distinguished by negative CT numbers.
+709	W03-RA-0215	flagged	Pericardial cysts are commonly cardiophrenic, not uniformly middle-mediastinal.
+710	W03-RA-0216	flagged	The cervicothoracic sign depends on whether the margin remains visible above the clavicles, not simply on extension above them.
+717	W03-RA-0074	skipped	Exact emergency procedure selection requires clinical verification.
+719	W03-RA-0076	flagged	Highly suggestive in context, but mimics exist; it does not determine tension physiology. The lung point strongly supports the diagnosis in context, but imaging mimics occur.
+720	W03-RA-0965	skipped	Exact current guideline threshold requires verification.
+726	W03-RA-0607	flagged	Posterior autonomic innervation is a proposed contributor; endothelial dysfunction and differing perfusion states also occur.
+729	W03-RA-0666	flagged	Urinary output is reduced in severe obstruction but not necessarily absent.
+730	W03-RA-0667	flagged	A multicystic dysplastic kidney is usually unilateral, not definitionally unilateral.
+731	W03-RA-0668	flagged	A pressure-relieving leak may occur; a protective renal outcome is not guaranteed. Decompression can occur, but neither preserved renal function nor causation by posterior urethral valves is assured.
+739	W03-RA-0332	flagged	Post-biopsy blood can obscure staging; the fixed delay recommendation ignores contextual and protocol differences.
+741	W03-RA-0294	flagged	Use markedly reduced distal dose rather than literal zero in all tissues. A sharp distal falloff reduces dose to anterior organs but does not make organ doses zero.
+743	W03-RA-0296	flagged	Neutrons are not charged; high-LET radiation is relatively less oxygen-dependent, not universally independent.
+745	W03-RA-0674	flagged	The renal rationale is sound, but thyroid blockade is not a general adjunct to therapeutic radioiodine intended to target thyroid tissue.
+747	W03-RA-0676	flagged	The selected emissions are correct; labeling the diagnostic isotope as literally pure gamma emission is imprecise.
+749	W03-RA-0830	flagged	A lavage eosinophil fraction alone does not uniquely determine the cause of eosinophilia.
+751	W03-RA-0832	flagged	The proportion applies to pulmonary alveolar proteinosis cases, not to all adults with a nonspecific CT pattern.
+754	W03-RA-0795	skipped	Exact intervention threshold depends on specialist guidance and anatomy.
+755	W03-RA-0796	flagged	Bubble timing helps characterize the shunt, but overlapping transit times preclude an absolute distinction.
+760	W03-RA-0433	flagged	These are supportive CT findings, not universal cutoffs across sex, aortic size and acquisition.
+767	W03-RA-0432	flagged	The sign can accompany immune recovery but does not by itself prove engraftment or a favorable response.
+769	W03-RA-0210	flagged	This is a teaching approximation, not a universal wedge-pressure threshold for edema. The staged pressure scheme is a teaching approximation, not a deterministic flooding threshold.
+775	W03-RA-0540	flagged	The primary connection is anomalous venous drainage, not necessarily an intracardiac defect or a reversible shunt.
+787	W03-RA-0292	skipped	Placement and interpretation depend on the monitoring protocol.
+796	W03-RA-0729	flagged	The waveform supports upstream stenosis but is not independently confirmatory.
+798	W03-RA-0731	flagged	A ratio near one does not independently prove normal flow when velocities or reference measurements are abnormal.
+801	W03-RA-0134	flagged	Indinavir stones may be occult, but CT visibility varies with composition and protocol; the reasoning is too categorical.
+804	W03-RA-0245	skipped	The imaging category is recognizable, but the proposed treatment is not universal.
+807	W03-RA-0248	flagged	A small rise can be equivocal; the stated range is not one dependable minimum for unequivocal enhancement.
+811	W03-RA-0960	flagged	The sloughed papilla fits; uric acid stones are generally visible on noncontrast CT despite being radiolucent on plain films.
+819	W03-RA-0868	flagged	Typical direction is correct, though signal and enhancement do not perfectly track inflammatory activity.
+827	W03-RA-0364	flagged	Narrowing supports chronic cuff insufficiency, but its converse does not rule it out or answer the claimed minimum.
+830	W03-RA-0339	flagged	Thyroglossal duct cysts can be slightly off midline, especially below the hyoid.
+836	W03-RA-0333	flagged	The rationale conflates an approximate caliber range with a single diagnostic cutoff and omits standardized assessment conditions.
+837	W03-RA-0334	flagged	New persistent or nonreducible findings raise suspicion; an isolated right-sided lesion alone does not strongly imply malignancy.
+838	W03-RA-0335	flagged	Partial or intermittent torsion and subsequent reperfusion can show preserved or increased flow.
+851	W03-RA-0232	flagged	Delay increases risk of lasting deficits but does not inevitably cause permanent fibrosis or diplopia.
+858	W03-RA-0631	flagged	The association is reported, but the proposed mechanism is not established as the sole explanation.
+862	W03-RA-0399	flagged	Conus level and filum thickness support the diagnosis, but neither is invariably required nor sufficient.
+863	W03-RA-0400	flagged	Contrast can reveal an underlying tumor when indicated; the fixed prevalence estimate and routine applicability are not established by the vignette.
+865	W03-RA-0714	flagged	The proposed categorical biological absence is not established; the imaging feature is relative early disc preservation.
+871	W03-RA-0372	flagged	Emergency evaluation is appropriate; a fixed decompression window is not justified for every patient.
+881	W03-RA-0322	flagged	Enlargement of the contrast pool favors active bleeding; treatment is not determined by the imaging feature alone.
+885	W03-RA-0954	skipped	Exact outcome estimates and intervention indications need specialist verification.
+886	W03-RA-0955	flagged	The wall defect explains rupture risk; size thresholds and the urgency and choice of repair should not be applied universally.
+891	W03-RA-0812	flagged	CSF opening pressure can be normal in spontaneous intracranial hypotension.
+893	W03-RA-0690	flagged	Focal treatment preserves cognition relative to conventional whole-brain treatment, but whole-brain schedules are not uniformly multi-week.
+903	W03-RA-0728	flagged	Colors indicate flow only relative to the beam and display map; opposing colors alone do not establish reversal.
+904	W03-RA-0037	flagged	An arterial rupture causing subarachnoid blood does not itself explain medial frontal infarction.
+906	W03-RA-0039	flagged	The clinical constellation raises concern; mixed attenuation does not prove repeated injury or date separate events.
+907	W03-RA-0040	flagged	A fluid level can result from sedimentation and does not by itself establish new bleeding or its source.
+911	W03-RA-0939	flagged	Coexisting compression anatomy is possible, but symptomatic renal venous entrapment is not necessarily frequent.
+914	W03-RA-0646	skipped	The requested contemporary prevalence is cohort dependent and needs source verification.
+918	W03-RA-0778	flagged	This is a classical supportive sign, not specific enough to be pathognomonic alone. The appearance is supportive, not pathognomonic.
+928	W03-RA-0188	flagged	Preserved intratesticular flow alone does not exclude partial or intermittent torsion.
+935	W03-RA-0551	flagged	The modalities are complementary; late enhancement generally reflects injury or scar and FDG can depict inflammatory activity.
+936	W03-RA-0552	flagged	The nonischemic pattern is typical, but cardiac sarcoidosis can occasionally involve the subendocardium.
+943	W03-RA-0475	flagged	The useful dominant gamma emission is correct; the isotope does not literally emit only gamma photons.
+944	W03-RA-0476	flagged	Autonomous nodules usually do not require FNA, but a fixed malignancy percentage and generalization to all cold nodules are misleading.
+946	W03-RA-0178	flagged	An unequivocally spongiform nodule needs no FNA under this system; surgery can still be considered for symptoms or other indications.
+947	W03-RA-0179	skipped	Exact biopsy threshold under the scoring system requires verification.
+950	W03-RA-0798	flagged	Increased preload can precipitate severe decompensation, but it does not make fatal failure inevitable.
+952	W03-RA-0800	flagged	The encephalopathy mechanism is reasonable; PRES and abducens palsy are each given an overly narrow mechanism.
+955	W03-RA-0743	flagged	The silhouette sign can occur with an adjacent opacity other than consolidation.
+956	W03-RA-0744	flagged	Positive pressure can conceal herniation; the natural-history and repair statement is too absolute.
+962	W03-RA-0962	flagged	This sonographic pattern supports but does not by itself confirm the diagnosis.
+965	W03-RA-0485	flagged	Acoustic shadowing follows substantial loss of transmitted sound; complete reflection or absorption is not required.
+976	W03-RA-0879	flagged	The location and morphology support urachal carcinoma, but the distractor descriptions overstate how reliably site excludes other histologies.
+977	W03-RA-0880	flagged	The valve association is clinically relevant; the categorical claim about absence of neonatal reports is not needed to exclude malignancy here.
+982	W03-RA-0457	flagged	The appearance supports extraperitoneal injury, but the frequency is overstated and catheter drainage applies to uncomplicated cases.
+985	W03-RA-0460	flagged	Retrograde distension is the key principle; the fixed instillation volume and absolute claims should not substitute for a clinical protocol.
+987	W03-RA-0886	flagged	Ovarian collateral supply is a recognized cause and best listed fit; the leading-cause ranking is not established by the scenario.
+989	W03-RA-0888	flagged	The syndrome is plausible; contained gas and modest fever alone cannot exclude infection or other complications if symptoms worsen.
+991	W03-RA-0482	flagged	Scar and attenuation can both produce fixed defects, and changing attenuation can mimic reversibility.
+992	W03-RA-0483	flagged	The classic segmental mismatch is the key finding; pneumonia and airway disease are not restricted to a single V/Q pattern.
+993	W03-RA-0484	skipped	Exact radiopharmaceutical safety protocol needs specialist verification.
+994	W03-RA-0137	flagged	DMSA can show renal cortical defects but is not the universal diagnostic gold standard for acute pyelonephritis.
+997	W03-RA-0140	flagged	Relative dose depends on the local fluoroscopic or radionuclide protocol. Radionuclide cystography is a follow-up option, but the magnitude and direction of a dose difference depend on protocols.
+998	W03-RA-0813	flagged	The keyed MRI pattern is correct; Huntington disease is better characterized by striatal atrophy than a generic symmetric lesion pattern.
+999	W03-RA-0814	flagged	Normal MRI does not rule it out. Warnings about glucose need context and must not delay emergency correction of hypoglycemia.
+1003	W03-RA-0502	flagged	Direct proximal arterial entry alone would not establish that the distal pole is endangered.
+1006	W03-RA-0045	flagged	Rotating anodes improve heat dissipation but are not necessary in all diagnostic X-ray tubes.
+1010	W03-RA-0577	flagged	The bear-paw sign is characteristic, not pathognomonic; a staghorn stone is not obligatory.
+1011	W03-RA-0578	skipped	Exact prevalence varies by series; cannot verify offline.
+1012	W03-RA-0579	flagged	Classic angiomyolipoma can be heterogeneous; macroscopic fat need not be distributed uniformly.
+1013	W03-RA-0580	flagged	Stage III requires spread beyond Gerota fascia into the pararenal space; adjacent organ invasion is possible but not required.

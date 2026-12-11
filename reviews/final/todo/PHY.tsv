@@ -1,0 +1,384 @@
+line	id	why	r1_note
+3	W05-PY-0502	flagged	Small corneal topography changes can occur; accommodation is driven chiefly by the lens.
+9	W05-PY-0523	flagged	The classic localization is a proposed explanation, not an established lesion in all cases.
+11	W05-PY-0525	flagged	A dilute-drop response supports, but does not uniquely establish, postganglionic denervation. Dilute pilocarpine supersensitivity is not specific for postganglionic disease.
+27	W01-PY-732	flagged	A smaller pH fall means a smaller rise, not a smaller fall, in free hydrogen-ion activity.
+29	W05-PY-0771	flagged	The equation establishes expected compensation for the paired values, but does not resolve the inconsistent pH or prove a pure disorder.
+30	W05-PY-0772	flagged	Complete the diagnosis in the keyed option. The low PCO2 relative to expected compensation, not normal pH alone, identifies the added respiratory process.
+31	W05-PY-0773	flagged	Compensation suggests chronicity, not an exact duration; the option is truncated. Normal-range pH does not exclude a coexisting metabolic alkalosis in hypercapnia.
+32	W05-PY-0774	flagged	A distractor is truncated, and the speed of correction is not universal.
+33	W05-PY-0775	flagged	An ABG establishes the second respiratory process, not a particular cause such as fatigue. The measured respiratory component does not establish muscle fatigue specifically.
+35	W05-PY-0777	flagged	A distractor is truncated; the ratio supports but does not uniquely establish the added process. The heuristic suggests an added process; it cannot prove etiology or exclude differing baselines.
+36	W05-PY-0778	flagged	Several options are truncated; the keyed option bundles gastrointestinal and varied renal mechanisms. Not all renal tubular acidosis is bicarbonate wasting; a toxic-alcohol osmolar gap can disappear.
+37	W05-PY-0779	flagged	The urine gap is a surrogate supporting, rather than proving, the cause in context. A negative urine anion gap is an indirect estimate that supports, rather than confirms, the cause.
+38	W05-PY-0780	flagged	The keyed option is truncated; osmolar-gap thresholds are not diagnostic in isolation. Initial alcohol dehydrogenation is followed by further metabolism; it does not directly form the final acids.
+48	W05-PY-0741	flagged	The keyed option is incomplete; the fixed shift and hormone sequence are oversimplified. The early fluid shift is real, but a stereotyped hormone and diuresis sequence is not established.
+50	W05-PY-0743	flagged	Complete the keyed option.
+51	W05-PY-0744	flagged	Skeletal unloading drives remodeling through cellular mechanosensing; a specifically piezoelectric mechanism is not established here.
+57	W05-PY-0748	flagged	Age-related change in filtration varies; neither an individual slope nor nephrosclerosis can be presumed.
+58	W05-PY-0749	flagged	Distinguish output at a given workload from maximal cardiac output. Maintained ejection fraction and greater preload reliance are not uniform across healthy individuals or workloads.
+59	W05-PY-0750	flagged	The option combines different endocrine axes, and the decline is not clinically universal.
+64	W05-PY-0836	flagged	The requested gradient follows; the value alone does not prove pure hypoventilation. The calculation is correct but a near-normal gradient does not prove that hypoventilation is the only process.
+65	W05-PY-0837	flagged	Normal physiological shunt does not necessarily produce a severely widened gradient.
+66	W05-PY-0838	flagged	A nonrebreather mask does not assure an exact 100% inspired oxygen fraction. The response is consistent with shunt physiology; use controlled inspired oxygen if asserting exact delivery.
+68	W05-PY-0840	flagged	Complete the keyed option with capillary oxygen equilibration. Transit times are illustrative, not fixed across individuals or workloads.
+83	W05-PY-0160	flagged	The method includes a balanced portion of the nitrogen transition phase, not just the initial nitrogen-free volume.
+94	W05-PY-0363	flagged	The hormone pattern is typical but cannot establish a specific hypothalamic signaling defect in this patient.
+98	W05-PY-0767	flagged	Common obesity may show reduced leptin responsiveness; a single causal molecular pathway is not established.
+99	W05-PY-0768	flagged	Specify fundic endocrine X/A-like cells, not acid-secreting parietal cells.
+101	W05-PY-0770	flagged	Resistin associations in human obesity are variable and not a universal converse to adiponectin change.
+106	W05-PY-0528	flagged	The capillary-pressure distractor is truncated. Pressure alone does not diagnose glaucoma, and statistical reference values are not diagnostic thresholds.
+110	W05-PY-0107	flagged	Aortic valve closure and arterial wave dynamics produce the notch; attributing it to recoil against the closing valve is imprecise.
+113	W05-PY-0110	flagged	Korotkoff sound generation is not described fully by a binary laminar versus turbulent distinction. The first and third explanations overattribute Korotkoff sounds to turbulence alone.
+147	W05-PY-0535	flagged	Reflex latency varies, and the supporting distractor explanations overstate injury sequencing and universal muscle synergy.
+165	W05-PY-0054	flagged	Complete the keyed option by naming chromaffin cells. The secretion ratio is approximate and is not an invariant fraction directly converted by one enzyme.
+168	W05-PY-0992	flagged	Absent rate compensation supports a neurogenic cause but is not diagnostic without excluding confounders.
+170	W05-PY-0994	flagged	The active metabolite directly stimulates the receptor; the parent drug is a prodrug.
+182	W05-PY-0413	flagged	Caudate and other motor-circuit lesions can also produce acute unilateral hyperkinesia.
+183	W05-PY-0414	flagged	Renshaw inhibition is not the cause; the statement of definite cellular sparing is not established here.
+185	W05-PY-0961	flagged	Basal ganglia also influence movement via brainstem outputs, not only thalamocortical relays.
+187	W05-PY-0963	flagged	Substantia nigra neuron loss and striatal dopamine loss are distinct measurements with no fixed common onset threshold.
+188	W05-PY-0964	flagged	Deep stimulation modulates a network; it cannot be reduced to simple silencing, and GPi is not excitatory.
+189	W05-PY-0965	flagged	The symptoms may precede motor signs, but their order, timing and pathology vary. The signs are useful associations, but a single stereotyped pathological sequence is not universal.
+191	W05-PY-0967	flagged	Classical localization; other motor network lesions can cause this syndrome. Caudate and other motor-circuit lesions can also produce acute unilateral hyperkinesia.
+193	W05-PY-0969	flagged	Specify reduced monoamine vesicular loading rather than physical vesicle loss; one distractor is truncated.
+194	W05-PY-0970	flagged	Late akinetic-rigid progression is not synonymous with the classic juvenile Westphal variant.
+209	W05-PY-0281	flagged	Distinguish high overall recovery from the regional active transporter; passive absorption also contributes.
+215	W05-PY-0912	flagged	High overall bile salt recovery should not be attributed entirely to terminal ileal active uptake.
+216	W05-PY-0913	flagged	The keyed option is truncated; distinguish calcium bilirubinate from the circulating bilirubin precursor. Conjugated bilirubin is hydrolyzed before calcium associates with unconjugated bilirubin.
+217	W05-PY-0914	flagged	Fasting sphincter tone limits flow into the duodenum but does not mean the sphincter remains completely closed throughout.
+218	W05-PY-0915	flagged	Pregnancy-associated hypomotility and estrogen-related cholesterol secretion should not be conflated with estrogen-only therapy.
+234	W05-PY-0451	flagged	Include the third ventricular choroid plexus and complete the truncated distractor. Arachnoid villi are a classical outflow route; their predominance relative to other routes should not be asserted.
+235	W05-PY-0452	flagged	The rationale identifies altered epithelial secretion, not direct inhibition of an individual transporter.
+237	W05-PY-0454	flagged	Complete the first two distractors.
+238	W05-PY-0455	flagged	One distractor is truncated; villous scarring is the classical model, not the sole route.
+242	W05-PY-0459	flagged	Human beta cells rely chiefly on other glucose transporters; the GLUT2 generalization fits the classic rodent model.
+243	W05-PY-0460	flagged	Osmotic extraction depends on relative local exclusion; partial barrier dysfunction does not preclude benefit and does not invariably cause rebound.
+251	W05-PY-0628	flagged	Clearance is a standard explanation; the exact immunomodulatory mechanism is not exhausted by clearance alone.
+253	W05-PY-0630	flagged	AB plasma is universal with respect to ABO; plasma can still contain other clinically important antibodies.
+256	W05-PY-0693	flagged	Complete the oxygen-unloading terms in the first and third options. The time to regenerate 2,3-BPG varies and should not be used to infer a single clinical outcome.
+257	W05-PY-0694	flagged	One distractor is truncated; distinguish potassium accumulation in storage fluid from recipient hyperkalemia.
+267	W05-PY-0102	flagged	Complete the Reynolds-number terms in the two truncated choices.
+271	W05-PY-0686	flagged	The relationship is nonlinear and depends on shear and vessel size; an exact exponential law is not implied. No fixed hematocrit threshold or universal exponential dependence is established.
+273	W05-PY-0688	flagged	The given hematocrit is not a universal oxygen-delivery threshold. The net oxygen-delivery effect depends on how much flow falls relative to the gain in oxygen content.
+292	W05-PY-0043	flagged	Sweat is hypotonic, not pure water; state the net free-water deficit as an approximation. Diarrheal losses are not uniformly isotonic; classify the stated idealized water-loss process separately.
+313	W05-PY-0996	flagged	The first and second choices are truncated.
+314	W05-PY-0997	flagged	A right-sided lesion shifts the midbrain toward the left, pressing the opposite peduncle into the tentorial edge.
+315	W05-PY-0998	skipped	Exact high-stakes clinical protocol requires specialist verification.
+322	W05-PY-0960	flagged	This classic localization pattern has exceptions, including trochlear crossing and the spinal origin of accessory fibers.
+339	W05-PY-0326	flagged	Alkalemia leads to greater proton dissociation from albumin, freeing negatively charged binding sites.
+341	W05-PY-0328	flagged	The distractor treats primary hyperparathyroidism as necessarily caused by an adenoma; reduced renal activation and phosphate retention fit the question.
+342	W05-PY-0329	flagged	Severe deficiency impairs secretion and increases target resistance; it does not block resistance.
+343	W05-PY-0330	flagged	Say intermittent exposure favors formation over resorption, rather than comparing cell survival to a ligand. Intermittent therapy can also increase later resorption, despite net formation.
+344	W05-PY-0331	flagged	The keyed sequence does not explicitly identify its regulated renal step as requested.
+345	W05-PY-0332	flagged	The listed mechanism addresses calcium but not phosphate uptake. The rationale correctly adds the phosphate carrier missing from the choice.
+347	W05-PY-0334	flagged	C-cell identity and osteoclast effect are right, but the asserted mammalian neural-crest lineage is outdated.
+348	W05-PY-0335	flagged	A distractor is truncated. Calcidiol is the usual marker but is not unregulated or a direct measurement of total body stores.
+350	W05-PY-0897	flagged	Multiple signaling routes participate; avoid implying that one pathway alone mediates both cotransporter responses.
+352	W05-PY-0899	flagged	The calcitonin distractor is truncated.
+353	W05-PY-0900	flagged	Rapid binding explains the acute symptoms without assuming PTH secretion is necessarily unaffected.
+372	W05-PY-0081	flagged	HCN carries a mixed cation current with net inward flow, not a sodium-only current. HCN permits both sodium and potassium to move; the resulting current is net inward at pacemaker voltages.
+376	W05-PY-0085	flagged	The AV node conducts slowly; rapid conduction applies to the downstream His-Purkinje system.
+382	W05-PY-0092	flagged	The rapid early filling association is right; S3 is not established as a turbulent-flow sound.
+394	W05-PY-0121	flagged	Systemic filling pressure is the systemic zero-flow equilibrium, distinct from simply equilibrating every vascular compartment.
+396	W05-PY-0123	flagged	Negative right atrial pressure relative to atmosphere does not itself mean the intrathoracic reference pressure changed.
+401	W05-PY-0813	flagged	Complete the keyed description of the shunt reversal. Progressive pulmonary vascular disease and right-to-left or bidirectional shunting are defining; do not require a hard PVR-greater-than-SVR rule.
+402	W05-PY-0814	flagged	Pulmonary arterial blood is ordinarily the representative sample; absolute complete mixing is an approximation.
+415	W05-PY-0115	flagged	Baroreceptor resetting matters, but the time course is not fixed and baroreflexes can contribute to longer-term regulation.
+416	W05-PY-0486	flagged	Complete the dorsal motor nucleus distractor.
+418	W05-PY-0488	flagged	An irregular respiratory pattern is the third element; this stem gives two pressure findings instead.
+420	W05-PY-0490	flagged	Complete the dorsal motor nucleus distractor.
+423	W05-PY-0803	flagged	The vagal mechanism is plausible; termination is not confined to one phase or guaranteed.
+424	W05-PY-0804	flagged	The R-R ratio is correct, but a single normal cutoff ignores age and test conditions.
+435	W05-PY-0343	flagged	Match the specimen to the test; this option is plasma only, and initial metanephrines are COMT products. The rationale correctly identifies catecholamine O-methylation, not MAO, as the direct step.
+436	W05-PY-0344	flagged	The key does not fully state changes in all requested variables; responses are dose-dependent. The classical response depends on dose and intact baroreflexes.
+442	W05-PY-0950	flagged	The correct option is truncated, and perioperative fluid decisions are individualized. Orthostasis is multifactorial and volume management is individualized.
+455	W05-PY-0478	flagged	Complete the depolarization-dependent relief of magnesium block; the glycine site can also use D-serine.
+456	W05-PY-0479	flagged	GABA-A is an anion channel; mature neurons can show shunting without net chloride influx or hyperpolarization.
+467	W05-PY-0416	flagged	Unipolar brush cells are also excitatory; granule neurons are not the sole excitatory cortical neurons.
+470	W05-PY-0419	flagged	Some Purkinje axons project outside the cerebellum to vestibular nuclei.
+471	W05-PY-0420	flagged	Complete the dentate-to-lateral-hemisphere pair in the keyed option.
+479	W05-PY-0356	flagged	The rationale restores the spinal relay; adding the final sympathetic projection and light-phase effect would make it complete.
+484	W05-PY-0796	flagged	The keyed and final distractor phrases are truncated. Intrinsic periods vary; the stated value is an approximate population example.
+494	W05-PY-0181	flagged	Bicarbonate is the largest pool; the conventional exchange fractions do not describe total mixed-venous carbon dioxide.
+527	W05-PY-0644	flagged	Heparin bridges antithrombin to thrombin, but factor Xa inhibition does not require this bridging.
+528	W05-PY-0645	flagged	The explanation omits template bridging required for efficient thrombin inhibition by unfractionated heparin.
+549	W05-PY-0540	flagged	Frequency mapping identifies where low tones peak but does not explain the reported sequence of hydrops.
+550	W05-PY-0541	flagged	Final distractor is truncated.
+551	W05-PY-0542	flagged	About 95% applies to cochlear afferents, not all vestibulocochlear nerve afferents.
+559	W05-PY-0585	flagged	The mnemonic overstates single generators and omits the lateral lemniscus contribution to wave V.
+563	W05-PY-0291	flagged	Paralysis of both sphincters impairs continence; it does not prevent defecation entirely.
+569	W05-PY-0697	flagged	True terminal complement deficiency reduces or abolishes CH50, not normal CH50.
+572	W05-PY-0700	flagged	Histaminergic angioedema can occur without associated urticaria or pruritus.
+584	W05-PY-0408	flagged	An extensor plantar response is examined in the foot, not the arm.
+594	W05-PY-0953	flagged	Pontine lacunes can also cause a pure motor syndrome; the proposed left-sided pontine lesion does not fit.
+595	W05-PY-0954	flagged	Correct option is truncated; specify visual information from right visual cortex and left angular gyrus.
+596	W05-PY-0955	flagged	Denial of limb ownership specifically suggests somatoparaphrenia; denial of paralysis itself is not described.; The explanation accounts for left neglect but not denial of limb ownership.
+622	W05-PY-0339	flagged	Elevated ACTH directly stimulates MC1R; avoid treating substantial adult anterior-pituitary alpha-MSH cosecretion as established.
+624	W05-PY-0761	flagged	Distractors are truncated.
+626	W05-PY-0763	flagged	Correct option is truncated; specify suppression of the HPA axis and adrenal cortical atrophy.
+628	W05-PY-0765	flagged	Best option does not explain eosinopenia and oversimplifies lymphopenia by omitting redistribution.
+629	W05-PY-0931	flagged	Suppressed ACTH does not establish a discrete adrenal mass; exogenous steroid exposure is not autonomous secretion.
+632	W05-PY-0934	flagged	High ACTH can activate MC1R directly; alpha-MSH production is not a uniform feature of pituitary or ectopic disease.
+635	W05-PY-0937	flagged	CYP11B1 deficiency impairs cortisol synthesis; aldosterone is suppressed secondarily by DOC rather than directly blocked.
+637	W05-PY-0939	flagged	Marked radiological bilateral enlargement is not universal across all classic CAH presentations.
+654	W05-PY-0221	flagged	Apical NKCC2 moves luminal ions into the epithelial cell, not directly into the interstitium.
+658	W05-PY-0225	flagged	The normal barrier strongly restricts albumin, but small amounts reach tubular fluid.
+662	W05-PY-0421	flagged	Clinical extensor posturing does not uniquely localize a lesion by its position relative to the red nucleus.
+663	W05-PY-0422	flagged	Classical animal-model explanation should not be presented as a uniquely established human mechanism.; The classical rubrospinal model is presented as a uniquely established human causal mechanism.
+666	W05-PY-0425	flagged	The score mappings are correct, but posturing alone does not prove deeper brainstem injury.
+679	W05-PY-0737	flagged	The given ascent changes pressure from about 1.6 to 1 ATA, not by half. Decompression sickness is not confined to prolonged deep dives.
+680	W05-PY-0738	flagged	High nitrogen partial pressure is correct, but the detailed molecular mechanism is not established as stated.
+681	W05-PY-0739	flagged	Correct option is truncated; complete statement about accelerated CO elimination.
+711	W05-PY-0978	flagged	Correct option is truncated; specify reduced calcium release from the sarcoplasmic reticulum.
+712	W05-PY-0979	flagged	Precipitants are appropriate, but not all attacks or trigger mechanisms require raised circulating potassium.
+713	W05-PY-0980	skipped	Unable to select a defensible single best answer.
+714	W05-PY-0981	flagged	A peripheral compression lesion can spare sensation, for example posterior interosseous neuropathy.
+715	W05-PY-0982	skipped	Unable to select a defensible single best answer.
+718	W05-PY-0985	flagged	Lower facial input is predominantly contralateral, not invariably strictly contralateral.
+725	W05-PY-0713	flagged	Qualify the broad duration claim; aerobic ATP contribution is substantial and varies across the range.
+728	W05-PY-0756	flagged	The rationale correctly describes early glycogen mobilization but does not justify predominance throughout 12–24 hours.
+729	W05-PY-0757	flagged	Protein sparing chiefly reduces systemic muscle amino acid supply, not simply hepatic proteolysis.
+730	W05-PY-0758	flagged	Dependence on glycolysis is not proof of an absolute glucose requirement for all medullary tubular cells.
+731	W05-PY-0759	flagged	These are characteristic abnormalities; diagnosis does not require all three to occur.; Electrolytes shift into cells, depleting extracellular pools; the distractor explanation reverses this.
+745	W05-PY-0256	flagged	The best choice supplies functions but not the anatomical locations explicitly requested.
+749	W05-PY-0260	flagged	Isoglycemic intravenous comparison matches the glucose curve, not necessarily the glucose dose.
+756	W05-PY-0663	flagged	IL-5 supports eosinophil development and survival; eotaxins are major direct recruitment signals.
+757	W05-PY-0664	flagged	Epinephrine is an adrenergic agonist, not an adrenergic antagonist.
+781	W05-PY-0606	flagged	Higher physiological affinity due to weaker BPG binding is not the same claim as higher intrinsic affinity.
+787	W05-PY-0617	flagged	Correct option should say excess surface area permits more swelling, not that a ratio absorbs water.
+821	W05-PY-0702	flagged	Mechanical compression contributes, but the sustained pressor response also depends on reflex sympathetic activation.
+823	W05-PY-0704	flagged	The skin-flow response depends on thermal state and can plateau at severe workloads.; Cerebral flow is not fixed across intensity; cutaneous flow also depends on thermal state.
+828	W05-PY-0709	flagged	Correct option is truncated and includes capillaries, an extracellular adaptation, despite asking for an intracellular one.
+829	W05-PY-0710	flagged	RER above 1.10 and blood lactate above 8 mmol/L are not obligatory at VO2max.
+831	W05-PY-0782	flagged	Distinguish the first ventilatory threshold from later hyperventilation relative to CO2 output.
+833	W05-PY-0784	flagged	Recruitment may improve perfusion distribution but does not demonstrate the purported narrowing of the A–a gradient.
+837	W05-PY-0788	flagged	Avoid claiming this pattern at any fixed workload or that the rate-pressure product is invariably lower.
+838	W05-PY-0789	flagged	Concentric remodeling is a historical model, not a universal training response; direct sarcomere changes cannot be inferred.
+839	W05-PY-0790	flagged	These features favor athletic remodeling, but tissue Doppler and wall thickness thresholds overlap and are not absolute.
+864	W05-PY-0136	flagged	Only a fraction of umbilical venous blood passes through the ductus venosus; the rest perfuses liver.
+865	W05-PY-0137	flagged	These are the three fetal shunts, not a serial path through all three for a single blood stream.
+872	W05-PY-0754	flagged	Lung aeration as well as increased oxygen contributes; avoid an unqualified exact magnitude and timing.
+873	W05-PY-0755	flagged	Expected hemoglobin concentrations vary through childhood; they do not remain fixed after the infant nadir.
+883	W05-PY-0649	flagged	DDAVP releases VWF from Weibel–Palade bodies, but storage and direct release of FVIII from them is not established by its FVIII rise.
+893	W05-PY-0818	flagged	The keyed explanation addresses isovolumetric contraction but does not explain the loss of isovolumetric relaxation.
+895	W05-PY-0820	flagged	Pressure-volume area is classically related to myocardial oxygen consumption, not a direct measure of coronary flow.
+927	W05-PY-0267	flagged	Carbonic anhydrase catalyzes CO2 hydration; the resultant carbonic acid dissociates.
+931	W05-PY-0916	flagged	PPI-associated hypochlorhydria can produce false-positive secretin tests; the acidic vignette is a distinct context.
+945	W05-PY-0272	flagged	Long-chain fatty acids stimulate CCK; acidic and hypertonic chyme can slow emptying via distinct pathways.
+946	W05-PY-0273	flagged	Motilin is linked particularly to gastric-origin phase III; not every intestinal phase III is motilin-triggered.
+962	W05-PY-0201	flagged	A simple GBM heparan sulfate repulsion model does not adequately explain physiological albumin restriction.
+963	W05-PY-0202	flagged	Systemic blood pressure and the stenotic inflow can modify RPF; the direction asserted is conditional.
+967	W05-PY-0881	flagged	The explanation repeats the oversimplified GBM charge-barrier model rather than the multilayer basis of albumin restriction.
+968	W05-PY-0882	flagged	Impaired lipoprotein clearance has multiple mechanisms; urinary loss of LPL cofactors is not a sufficient general account.
+969	W05-PY-0883	flagged	Best choice is truncated; state increased hepatic production of procoagulant proteins.
+970	W05-PY-0884	flagged	Sodium retention explains volume expansion and pressure, not hematuria or RBC casts, which reflect glomerular injury.
+971	W05-PY-0885	flagged	Effacement is correct; a settled T-cell cytokine mechanism and obligatory loss of GBM charge are not established.
+1012	W5B304	flagged	Glucose normally suppresses GH, but the exact cutoff depends on the assay and context.
+1014	W05-PY-0622	flagged	Reduced conjugating activity explains the case; one promoter variant and inheritance pattern should not be generalized.
+1015	W05-PY-0623	flagged	State that albumin-bound bilirubin is not freely filtered; dark stool is not a required finding.
+1016	W05-PY-0624	flagged	Distinguish structural lumirubin from configurational photoisomers rather than calling them all lumirubin.
+1017	W05-PY-0625	flagged	One distractor ends mid-term.
+1043	W05-PY-0601	flagged	Complete the podocyte and collecting-duct distractors; the renal cells also extend into the outer medulla. Include the outer medulla when describing the distribution of renal EPO-producing cells.
+1045	W05-PY-0603	flagged	Fibrotic remodeling impairs EPO production; the mechanism is not simply destruction of the producing cells.
+1047	W05-PY-0605	flagged	The final distractor is truncated.
+1049	W05-PY-0677	flagged	Folate can mask the anemia while untreated B12-related neurologic injury progresses; folate does not itself establish worsening.
+1058	W05-PY-0682	flagged	Complete the keyed clearance mechanism; the first distractor is also truncated.
+1061	W05-PY-0685	flagged	The last distractor is truncated.
+1066	W05-PY-0808	flagged	A septal shunt is not backward regurgitation, and afterload affects distinct lesions through different pressure gradients.
+1067	W05-PY-0809	flagged	Inspiratory augmentation particularly helps identify tricuspid regurgitation; not all right-sided murmurs reliably increase.
+1071	W05-PY-0906	flagged	Do not conflate chronic astrocytic nuclear changes with acute edema, or categorically exclude other glial expression.
+1072	W05-PY-0907	flagged	Complete the portal-circulation distractor. Acid trapping is one of several effects on intestinal ammonia handling.
+1073	W05-PY-0908	flagged	Use uncharged, diffusible ammonia; hypokalemia can also contribute through renal ammoniagenesis. The increased uncharged fraction and renal ammonia production support the mechanism.
+1074	W05-PY-0909	flagged	The pericentral distractor is truncated.
+1080	W05-PY-0197	skipped	Emergency adjunct selection depends on clinical circumstances and current guidance.
+1081	W05-PY-0198	flagged	Bicarbonate loss supports ventilation, but the rationale describes prevention of periodic breathing as guaranteed.
+1083	W05-PY-0200	flagged	Reduced narcotic potency is relevant; a membrane-lipid-only explanation and categorical protection are overstated.
+1084	W05-PY-0726	flagged	The dry oxygen fraction is stable at the altitude asked about; avoid extending this to all atmospheric heights.
+1088	W05-PY-0730	flagged	Hypoxic ventilatory response varies with populations, exposure and altitude; no strict decades-only rule.
+1090	W05-PY-0732	skipped	Emergency management requires current specialist verification.
+1091	W05-PY-0733	skipped	Preventive and rescue drug indications differ and require clinical verification.
+1092	W05-PY-0734	flagged	The symptoms are relevant, but the rationale omits the total-score requirement and overstates what focal deficits imply.
+1093	W05-PY-0735	flagged	Relative hypoventilation and chronic hypoxemia contribute; the rationale gives a universal single hemoglobin threshold.
+1109	W05-PY-0448	flagged	Remote childhood memory is not necessarily fully intact after bilateral medial temporal damage.
+1123	W05-PY-0306	flagged	The final distractor is truncated.
+1126	W05-PY-0309	flagged	The keyed option does not identify the posterior pituitary's embryonic origin. The distractor reflects an outdated mammalian developmental lineage for thyroid C cells.
+1155	W05-PY-0348	flagged	Human beta cells generally rely more on other glucose transporters than GLUT2.
+1156	W05-PY-0349	skipped	Emergency regimen and timing need clinical verification.
+1157	W05-PY-0350	flagged	The key is truncated; the second phase need not depend exclusively on new synthesis.
+1191	W05-PY-0921	flagged	Preserved D-xylose absorption cannot rule out mucosal disease or establish pancreatic insufficiency by itself.
+1192	W05-PY-0922	flagged	Products of triglyceride hydrolysis enter portal blood, not intact triglycerides.
+1194	W05-PY-0924	flagged	The explanation correctly describes the droplet interface, unlike the abbreviated answer choice.
+1195	W05-PY-0925	flagged	A low rather than universally normal stool osmotic gap supports secretory diarrhea; mixed causes and fasting responses vary.
+1203	W05-PY-0612	flagged	The intrinsic-factor distractor is truncated.
+1204	W05-PY-0613	flagged	Absorption is the principal lever for whole-body balance, but sequestration and recycling also regulate iron availability.
+1206	W05-PY-0615	flagged	Complete the keyed option by identifying increased iron export.
+1211	W05-PY-0316	flagged	Marked suppression of copious secretion does not imply that no early milk or colostrum is produced in pregnancy.
+1218	W05-PY-0431	flagged	The correct sequence gives the outward limb but omits the return to the hippocampal formation. The rationale supplies the missing return pathway.
+1219	W05-PY-0432	flagged	Complete the cingulate distractor; the full syndrome often reflects broader bilateral anterior temporal damage.
+1226	W05-PY-0901	skipped	Exact thresholds for distinct clinical outcomes need verification.
+1227	W05-PY-0902	flagged	The high gradient supports portal hypertension; protein and gradient patterns are suggestive, not uniquely localizing or universally accurate.
+1228	W05-PY-0903	flagged	ADH chiefly promotes water retention; renal vasoconstriction is more directly linked to sympathetic and angiotensin effects.
+1230	W05-PY-0905	flagged	Complete the distinction between portal vein pressure and the measured gradient.
+1271	W05-PY-0146	flagged	Surface tension falls as the film compresses, but exact proportionality to radius and equal collapsing pressure are not guaranteed.
+1279	W5B155	flagged	Fibrosis generally reduces lung volumes but not literally every volume in each patient.
+1311	W05-PY-0004	flagged	The GHK equation has modeling assumptions and is not universally applicable to every membrane.
+1331	W05-PY-0036	flagged	Cardiac glycosides bind an external pump cavity and compete functionally with potassium; this is not simply direct occupation of one potassium site.
+1351	W05-PY-0372	flagged	This is a calendar estimate; luteal length is not fixed. Subtracting about two weeks is a teaching estimate, not an invariant luteal duration.
+1353	W05-PY-0374	flagged	The progesterone effect is correct, but the temperature shift supports rather than proves ovulation.
+1378	W05-PY-0253	flagged	The detrusor reflex can be hyperactive; the receptors themselves are not hyperreflexic.
+1379	W05-PY-0254	flagged	Suprasacral and frontal lesions can have variable capacity and emptying findings; the stated diabetic presentation best fits impaired sacral afferent or efferent function.
+1396	W5B077	flagged	Use human type IIx terminology; the recruitment principle is correct.
+1418	W05-PY-0008	skipped	Item withheld for safety review.
+1434	W05-PY-0013	flagged	The classical pattern is not a fixed order across anesthetics, different nerve locations, or experimental conditions.
+1435	W05-PY-0014	flagged	This pattern supports the demyelinating subtype, but not all Guillain-Barre syndromes are demyelinating.
+1437	W05-PY-0986	flagged	The waveform pattern fits; a fixed relative velocity cutoff is not universal and decrement is not uniquely disease-specific.
+1439	W05-PY-0988	flagged	The keyed rationale correctly identifies demyelinated fibers, unlike the wording of the selected choice.
+1440	W05-PY-0989	flagged	Thresholds depend on nerve and method, and increased jitter is not unique to primary junctional disease.
+1448	W5B062	flagged	Distinguish one-way synaptic transfer from axonal direction set by the initiation site and refractoriness. The rationale explains axonal bidirectionality and polarity of chemical synapses separately.
+1462	W05-PY-0971	flagged	A decrement supports a postsynaptic transmission defect but does not uniquely establish MG or a single antibody mechanism.
+1464	W05-PY-0973	flagged	The explanation appropriately describes transmission jitter; observed sensitivity depends on muscle and patient selection.
+1466	W05-PY-0975	skipped	Item withheld for safety review.
+1470	W05-PY-0651	flagged	Complete the selectin ligand in the distractor. Rapid firm adhesion relies principally on increased integrin affinity and avidity, not necessarily new expression.
+1471	W05-PY-0652	flagged	DHR fluorescence depends on the oxidative burst but is not a direct measurement of superoxide. Some MPO deficiencies can also reduce DHR fluorescence despite intact superoxide generation.
+1480	W05-PY-0381	flagged	Capacitation includes cholesterol efflux from the sperm membrane and loss of surface coating; clarify their different sources.
+1481	W05-PY-0382	flagged	Human sperm recognition and acrosome reaction are not established as a single obligatory ZP3-triggered sequence.
+1482	W05-PY-0383	flagged	The cortical reaction is correct, but the protease claim should distinguish established ZP2 cleavage from other zona modifications.
+1495	W05-PY-0379	skipped	No unambiguously valid option as written.
+1510	W05-PY-0831	flagged	Age cannot be attributed to a whole family; specify a patient.
+1512	W05-PY-0833	flagged	Correct option names the first step but does not specify reduction of ferric heme by leucomethylene blue.
+1513	W05-PY-0834	flagged	Loss of carrying capacity and impaired unloading are clear; the contribution of complex IV inhibition depends on exposure and oxygenation.
+1524	W05-PY-0176	flagged	Increased erythrocyte 2,3-BPG shifts the curve right but is not an obligatory acute local exercise change.
+1532	W5B173	flagged	Oxygenation releases protons from hemoglobin into blood, not into alveoli; excreted CO2 reaches alveolar gas.
+1568	W05-PY-0277	flagged	The best choice explains activation but omits prevention of pancreatic autodigestion.
+1577	W05-PY-0387	flagged	hPL is a contributor, but the multifactorial insulin resistance is not attributable to a single proven primary hormone.
+1578	W05-PY-0388	flagged	Eight to ten gestational weeks is not the end of the first trimester.
+1579	W05-PY-0389	flagged	Standard net CO2 transport is fetal-to-maternal, not to the fetus as the question suggests.
+1580	W05-PY-0390	flagged	Fetal ACTH is reduced; complete absence is not necessary.; Reduced fetal ACTH and DHEAS are enough to explain the findings; complete absence is not required.
+1603	W05-PY-0634	flagged	First distractor is truncated.
+1615	W05-PY-0241	flagged	Regulated secretion spans the aldosterone-sensitive distal nephron, not a single exclusive segment.
+1616	W05-PY-0242	flagged	The best choice omits the alkalosis comparison explicitly requested.
+1622	W05-PY-0878	flagged	This is the classic pattern, not a reliable sequence or serum-potassium staging tool.; ECG findings are classic but do not occur in a dependable graded sequence as potassium rises.
+1623	W05-PY-0879	flagged	Insulin and beta-2 signaling mediate uptake, but the stem implies a required catecholamine surge after a potassium-rich meal.
+1624	W05-PY-0880	flagged	A mandatory one-for-one H/K exchange is an oversimplification; effects on Na transport and Na/K-ATPase also matter.
+1646	W05-PY-0886	flagged	The indices favor prerenal physiology but are not confirmatory alone.; The distractor indices overlap; FENa and white cell casts are not consistently present as stated in AIN.
+1647	W05-PY-0887	flagged	FEUrea may be less affected than FENa but is not uniformly reliable despite loop diuretics.; FEUrea under 35% is a clue rather than reliably diagnostic; loop diuresis can also change FEUrea.
+1668	W05-PY-0219	flagged	Higher filtration fraction, not increased GFR by itself, concentrates postglomerular proteins; balance also has luminal mechanisms.
+1674	W05-PY-0396	flagged	DAX1 is not simply an ovarian-promoting gene; NR0B1 has roles in adrenal and gonadal development.
+1678	W05-PY-0400	flagged	The rationale presents one sequence as invariant despite normal variation in pubarche and peak growth timing.
+1688	W05-PY-0828	flagged	A numerical PEEP threshold does not universally define when zone 1 expands; local vascular and alveolar pressures do.
+1690	W05-PY-0830	flagged	Final distractor is truncated.
+1732	W05-PY-0126	flagged	Coronary perfusion is predominantly, not exclusively, diastolic; the distractor wording is too absolute.
+1767	W05-PY-0248	flagged	Urine pH often falls below 5.5 in type 4 RTA, but this is not universal in distal voltage-dependent defects.
+1770	W05-PY-0861	flagged	Diarrheal acidosis does not guarantee urine pH below 5.5; ammonium excretion may be high despite this.
+1774	W05-PY-0865	flagged	Correct option is truncated or poorly abbreviated; specify reduced proximal bicarbonate reabsorptive threshold.
+1784	W05-PY-0212	skipped	Unable to select a defensible single best answer.
+1786	W05-PY-0214	flagged	Increased distal delivery and feedback are plausible, but a uniquely afferent hemodynamic mechanism is not established for all diabetic patients.
+1807	W05-PY-0210	skipped	Unable to select a defensible single best answer.
+1808	W05-PY-0851	flagged	The calculation yields effective blood flow and an estimated FF; true values need the PAH extraction fraction.
+1809	W05-PY-0852	flagged	Essentially complete secretion of all PAH remaining after filtration would imply near-total extraction; actual extraction is incomplete.
+1811	W05-PY-0854	flagged	Clearance equal to GFR shows zero net transport, not necessarily absence of bidirectional transport.
+1818	W05-PY-0856	flagged	Phenotype fits Bartter; it does not uniquely identify NKCC2 among pathogenic Bartter-associated genes.
+1841	W05-PY-0186	flagged	The pre-Bötzinger complex is distinct from the adjacent rostral ventral respiratory group.
+1871	W05-PY-0508	flagged	Specify the outer-segment plasma membrane, not the stacked disc membranes.
+1873	W05-PY-0510	flagged	Spiking amacrine cells are a counterexample to action potentials first occurring at ganglion cells.
+1875	W05-PY-0517	flagged	Rods have low, not zero, sensitivity to long wavelengths.
+1886	W05-PY-0030	flagged	The typical fast-glycolytic fiber class in adult human limb muscle is IIx, not IIb.; The distractors repeat the IIb designation for adult human limb fibers, typically classified as IIx.
+1889	W05-PY-0063	flagged	Fechner's logarithmic relation concerns perceived magnitude; receptor firing need not obey it.
+1893	W05-PY-0142	flagged	Refill fluid is protein-poor, not protein-free; the direction of the dilution effect is correct.
+1897	W05-PY-0791	flagged	Hematocrit can begin changing before several hours; a normal early value does not establish that no refill occurred.
+1898	W05-PY-0792	flagged	A fall in capillary pressure can favor transient refill, but Pc versus plasma oncotic pressure alone neglects other Starling forces.
+1902	W05-PY-0846	flagged	Mechanical interdependence is central, but respiratory transmission and pulmonary venous pooling also contribute; not purely chamber competition.
+1903	W05-PY-0847	flagged	The hallmark is approximate equalization of diastolic filling pressures; pulmonary arterial diastolic pressure is not a chamber filling pressure.
+1913	W05-PY-0301	flagged	Thyroid hormone entry into cells depends substantially on transporters; it is not simply free membrane diffusion.
+1914	W05-PY-0302	flagged	hCG cross-activation of TSH receptors is not explained by hormone-specific beta subunits alone.
+1959	W05-PY-0024	flagged	Four functional sites applies to fast skeletal TnC; slow skeletal TnC lacks one functional regulatory site.
+1999	W05-PY-0437	flagged	Sleep terrors and sleepwalking classically occur in N3; enuresis is not restricted to N3 and is not the same arousal disorder.
+2001	W05-PY-0439	flagged	Alpha block is suppression versus obligatory replacement by beta activity; Description implies that alpha waves literally become beta waves
+2002	W05-PY-0440	flagged	Orexin loss is established but autoimmune destruction is not proven in every case
+2014	W05-PY-0297	flagged	Makes added spike potentials obligatory for all phasic contraction
+2015	W05-PY-0298	flagged	A distal frequency change alone would not determine direction of chyme propulsion
+2016	W05-PY-0299	flagged	Implies enterochromaffin serotonin is required for the stretch reflex
+2017	W05-PY-0300	flagged	The lineage includes precursors; direct origin in mature ICC is not established for every tumor; Overstates imatinib responsiveness across GISTs irrespective of genotype
+2021	W5B300	flagged	Terminal ileum is not sterile
+2051	W05-PY-0404	flagged	Keyed explanation omits the genital representation asked in the stem
+2054	W05-PY-0597	key_wrong	Romberg indicates reliance on visual compensation; diabetic neuropathy does not localize to the dorsal columns; The rationale correctly broadens localization, unlike the key; cerebellar inability ...
+2071	W05-PY-0366	flagged	Adds an unqualified adult gonadotropin-to-AMH relationship that is development dependent
+2073	W05-PY-0368	flagged	Spermatids are postmeiotic; primary and secondary spermatocytes are still meiotic
+2075	W05-PY-0370	flagged	Adds a poorly generalizable fixed epididymal transit duration
+2079	W05-PY-0461	flagged	Wrong-option rationale misstates its laterality and omits acute spinal shock
+2081	W05-PY-0463	flagged	A distractor treats disputed cervical corticospinal somatotopy as established
+2083	W05-PY-0465	key_wrong	Traditional corticospinal somatotopy is not securely established as the explanation of central cord syndrome; Treats a disputed anatomic model as a reliable clinical explanation
+2094	W05-PY-0473	key_wrong	Traditional Golgi tendon-organ attribution is not established as the primary clasp-knife mechanism; Rationale treats the classic tendon-organ explanation as proven
+2096	W05-PY-0475	skipped	not assessed
+2112	W05-PY-0068	flagged	Mechanism is multifactorial and not established as gamma activation; Specific descending tract and spindle effect are presented as established
+2117	W05-PY-0073	key_wrong	Golgi tendon-organ inhibition is not an established predominant explanation for clasp-knife spasticity; Unproven primary mechanism for the clinical sign
+2135	W05-PY-0151	flagged	Stem has unclear antecedent for air that cannot be exhaled
+2136	W05-PY-0152	key_wrong	Elevated TLC indicates hyperinflation; RV or RV/TLC is needed to establish air trapping; Keyed rationale relies on an elevated residual volume not reported in the vignette
+2139	W05-PY-0155	flagged	Compressive segment is downstream of the equal-pressure point
+2140	W05-PY-0821	flagged	Absolute TLC cannot be measured directly by spirometry alone; Absolute volume shift is not a spirometry-only finding; numeric ratio criterion is not universal
+2142	W05-PY-0823	flagged	Both limbs plateau without a requirement for exactly symmetric peak limitation
+2143	W05-PY-0824	flagged	A pressure gradient across the wall causes downstream compression; option reverses sequence; At the equal-pressure point transmural pressure is zero; compression occurs downstream
+2144	W05-PY-0825	flagged	FEV1/FVC may be normal or elevated; Uses a universal fixed ratio rather than reference-based interpretation
+2149	W05-PY-0671	flagged	Circulating mass and total exchangeable platelet pool are not equivalent
+2150	W05-PY-0672	flagged	Auer rods are aggregates of primary granules containing myeloperoxidase, not pure myeloperoxidase needles
+2153	W05-PY-0675	flagged	Megakaryocytic hyperplasia alone cannot exclude every concurrent production defect
+2162	W05-PY-0116	flagged	Omitting interstitial oncotic pressure gives 5 mmHg, not the distractor's 2 mmHg
+2166	W05-PY-0120	flagged	The edema threshold is tissue and condition dependent
+2168	W05-PY-0667	flagged	Normal ionized calcium is plausible but not established without measurement; An albumin correction rule cannot establish normal ionized calcium in this patient
+2169	W05-PY-0668	flagged	Hypoalbuminemia in critical illness is multifactorial and does not establish reduced synthesis
+2170	W05-PY-0669	key_wrong	Drugs are exogenous, although the other examples are endogenous; Rationale lists genuine cargo but does not claim the drugs are endogenous
+2172	W05-PY-0841	flagged	Distractor uses wedge pressure to define ARDS instead of treating causes as potentially overlapping
+2173	W05-PY-0842	key_wrong	Wedge pressure cutoff is neither required nor sufficient for ARDS; All explanations rely on a wedge-pressure cutoff that cannot establish or exclude ARDS
+2174	W05-PY-0843	flagged	The quantitative human lymph clearance claim is not established by the scenario
+2175	W05-PY-0844	flagged	Describes a variable compensatory response as uniformly parallel; Compensation is not necessarily proportional
+2176	W05-PY-0845	flagged	One rationale wrongly makes the interstitial pressure drop the sole mechanism
+2199	W05-PY-0261	key_wrong	Best choice supplies the low-flow mechanism but omits the requested high-flow change; Rationale supplies the missing high-flow direction, unlike the key text
+2200	W05-PY-0262	flagged	Sympathetically evoked saliva is not uniformly mucin-rich across glands
+2218	W05-PY-0056	flagged	Opening chloride conductance can inhibit by shunting without hyperpolarizing; Conflates ionotropic chloride mechanisms with GABAB-mediated potassium efflux and its different reversal potential
+2219	W05-PY-0057	flagged	Treats multiple distinct GABAergic afferent mechanisms as one precise mechanism; Presents one terminal chloride-shunting mechanism as universal
+2220	W05-PY-0058	skipped	not assessed
+2221	W05-PY-0059	flagged	Omits the required glycine or D-serine coagonist; Keyed explanation omits coagonist requirement; AMPA and vesicular glutamate are not obligatory under all conditions
+2248	W05-PY-0556	flagged	Golf names the coupled G protein, not the odorant receptor
+2252	W05-PY-0560	key_wrong	Granule-cell dendrodendritic synapses are mainly in the external plexiform layer rather than inside glomeruli; The proposed bulb-wide cell pairing cannot both be assigned to the glomerular circuit...
+2253	W05-PY-0561	flagged	ENaC contribution to human salt taste is not established as the sole universal route; Presents ENaC as a settled general mechanism for salty taste in humans
+2254	W05-PY-0562	flagged	One explanation fails to distinguish the lingual nerve as carrier from the trigeminal origin of its somatic fibers
+2260	W05-PY-0566	flagged	Localizes the reflex deficit to the afferent limb, not uniquely to the peripheral nerve itself
+2262	W05-PY-0568	flagged	Classical separated aqueous and mucin layers are now better described as a mucoaqueous continuum
+2288	W05-PY-0426	flagged	Traditional dichotomy oversimplifies distributed hypothalamic thermoregulatory circuits; Presents distributed thermoeffector control as two discrete centers
+2289	W05-PY-0427	flagged	Air temperature alone cannot make evaporation the sole available cooling route
+2290	W05-PY-0428	flagged	Imprecise second-messenger attribution omits preoptic EP3 signaling
+2292	W05-PY-0430	flagged	Radiation depends on surrounding surfaces, not air temperature alone
+2295	W05-PY-0593	key_wrong	Best choice omits warm-fiber type and overlooks cold-sensitive C fibers; Keyed rationale supplies both fiber types; key text does not
+2298	W05-PY-0716	flagged	Cooler surrounding surfaces and contacts could still permit radiation and conduction
+2299	W05-PY-0717	flagged	Salt conservation can increase via gland sensitivity and does not itself explain higher sweat volume
+2301	W05-PY-0719	flagged	High humidity limits evaporation; only disappearance of the vapor pressure gradient would eliminate it
+2307	W05-PY-0725	flagged	Shivering can stop at varying temperatures and is not a fixed staging cutoff; Rationale makes shivering cessation dependent on a fixed temperature rather than variable severity
+2322	W05-PY-0866	key_wrong	Option truncates the thiazide calcium mechanism; Rationale supplies a distal mechanism, but another rationale overstates prevention of calcium stones
+2326	W05-PY-0870	flagged	Distal adaptation is one contributor, and adding a thiazide does not necessarily overcome clinical resistance
+2339	W05-PY-0322	flagged	Escape from inhibition of organification is not defined by a fixed ten-day interval
+2341	W05-PY-0324	flagged	Alpha-MHC influences contraction and is not itself the receptor sensitization mechanism; Lumps receptor sensitization together with separate effects on contractile and calcium-handling proteins
+2342	W05-PY-0325	flagged	Increased sialylation slows clearance of TBG; the direction of the sialic acid change is misphrased
+2356	W05-PY-0872	key_wrong	No single true corrected sodium; commonly used coefficients give different estimates at this glucose; Rationale gives one valid estimate but another option rationale mishandles the stated correcti...
+2357	W05-PY-0873	skipped	uncertain exact clinical parameter
+2359	W05-PY-0875	flagged	Desmopressin can be used proactively in selected correction pathways, not only after overcorrection
+2379	W05-PY-0232	flagged	Clearance sign does not by itself establish circulating ADH concentrations
+2382	W05-PY-0235	flagged	Osmotic and volume responses are graded and the volume threshold is not universal
+2384	W05-PY-0892	flagged	Negative clearance shows net water conservation but does not independently measure ADH action
+2385	W05-PY-0893	flagged	The distal fluid is not necessarily unchanged; water can also move by nonaquaporin routes
+2387	W05-PY-0895	flagged	Distractors assign fixed sodium and concentration cutoffs and overstate diagnostic certainty
+2388	W05-PY-0926	flagged	Conflates compensatory natriuresis with escape from persistent antidiuresis; The stated urine sodium cutoff and ANP contribution are not universal
+2389	W05-PY-0927	flagged	Total urine osmolality alone cannot predict this response; urine electrolyte concentration matters; Rationale infers volume of excreted saline from total osmolality without urine electrolyte data
+2390	W05-PY-0928	flagged	Cutoff depends on intake and context; volume status and renal function also matter; Treats context-dependent thresholds and a supportive uric acid finding as defining
+2391	W05-PY-0929	key_wrong	BNP is proposed and does not establish the mechanism or diagnosis; Rationale hedges the mechanism; distractor simplification of urinary sodium in hyperaldosteronism is inaccurate
+2411	W05-PY-0466	flagged	Keyed rationale states the direction but does not identify the requested muscles
+2412	W05-PY-0467	flagged	Mischaracterizes the fast phase as cortical and treats absent deviation as specific for brainstem failure
+2413	W05-PY-0468	flagged	Fast phases use brainstem saccade circuits and are not purely cortical
+2418	W05-PY-0553	flagged	Brainstem ischemia can occur without clear focal signs
+2421	W05-PY-0586	key_wrong	Findings suggest peripheral hypofunction but do not establish a nerve lesion or exclude stroke; Key overlocalizes the lesion; distractor overgeneralizes all cerebellar presentations
+2422	W05-PY-0587	flagged	Direction changing should specify gaze-evoked; positional direction changes can be peripheral
+2423	W05-PY-0588	flagged	Fast reset movements are not purely cortical; caloric mechanisms are not exclusively convective
+2430	W05-PY-0513	flagged	Macular sparing presumes residual perfusion of relevant occipital pole tissue
+2444	W05-PY-0167	key_wrong	Poor response suggests shunt and does not prove it, especially with estimated mask oxygen delivery; Key is plausible physiology but is not proven by the described oxygen delivery and response
+2445	W05-PY-0168	flagged	An expected gradient supports alveolar hypoventilation but cannot prove entirely normal parenchyma
+2447	W05-PY-0170	skipped	not assessed

@@ -1,0 +1,1163 @@
+line	id	why	r1_note
+4	W04-PE-0992	skipped	The exact clinical evaluation threshold depends on the guideline and circumstances.
+9	W04-PE-0865	skipped	The requested emergency regimen depends on local guidance and resistance patterns.
+11	W04-PE-0867	flagged	An infant-pressure clue and technique are poorly matched to the stated age; the collection description still favors subdural effusion.
+13	W05-PE-0626	skipped	The requested emergency regimen depends on local guidance and resistance patterns.
+14	W05-PE-0627	flagged	Immediate adjunctive timing is preferred; one distractor makes an overly absolute claim about all later administration.
+15	W05-PE-0628	flagged	The keyed explanation makes invasive management automatic for symptomatic collections rather than conditional on specialist assessment.
+17	W05-PE-0630	flagged	Precautions require effective treatment; the prophylaxis explanation leaves out local resistance and contact-specific drug selection.
+20	W04-PE-0667	flagged	A distractor overstates anti-GQ1b specificity to Miller Fisher rather than the broader anti-GQ1b spectrum.
+22	W05-PE-0641	flagged	The steroid choice is standard, but the distractor overstates the certainty and size of long-term outcome benefit.
+23	W05-PE-0642	flagged	A distractor conflates anti-GAD65 as a marker of type 1 diabetes with directly causing the disease.
+26	W05-PE-0645	flagged	The first distractor treats the antibody patterns as invariably mutually exclusive, rather than typically distinct.
+29	W04-PE-0171	skipped	The emergency coverage choice depends on clinical severity and local guidance.
+30	W04-PE-0172	flagged	Replace the nonstandard phrase air distress with respiratory distress.
+34	W05-PE-0409	skipped	The household regimen is not adequately specified for all contact ages and weights.
+35	W05-PE-0410	flagged	The explanation implies all proposed regimens reliably cover MRSA and makes MRSA coverage obligatory regardless of risk.
+36	W05-PE-0661	skipped	The immediate treatment component depends on the cause established by the urgent evaluation.
+38	W05-PE-0663	flagged	The vignette favors anterior horn disease, but the rationale makes fever timing and symmetry universal in AFM and GBS.
+39	W05-PE-0664	flagged	The first rationale turns a preferred injection site into an absolute rule across pediatric ages and circumstances.
+40	W05-PE-0665	flagged	Tick removal is correct; the explanation implies an invariably immediate recovery and makes retained mouthparts essential to ongoing paralysis.
+41	W04-PE-0321	flagged	Age and cytochemistry do not establish precursor B lineage; a distractor also makes MPO positivity universal in AML.
+42	W04-PE-0322	flagged	The stem asks for one abnormality but the correct option contains two favorable alternatives.
+44	W04-PE-0324	flagged	The patient already has tumor lysis; frame the rationale as prevention in a high-risk patient or treatment after onset, not both.
+46	W05-PE-0752	flagged	The quoted frequency refers to all KMT2A rearrangements, not the individual translocation included in the option.
+49	W05-PE-0755	flagged	The survival figures are not universal and need a named cohort or trial.
+51	W05-PE-0757	flagged	The genotype association is correct; dose changes depend on functional phenotype and treatment protocol, not a universal reduction.
+52	W05-PE-0758	flagged	A distractor uses an absolute lethality claim where the evidence supports an extreme, typically fatal medication error.
+53	W05-PE-0759	flagged	The rationale makes additional treatments sound automatic despite toxicity grade and protocol affecting management.
+55	W04-PE-0909	flagged	Auer rods support myeloid differentiation but are not exclusive to AML across all myeloid neoplasms.
+58	W04-PE-0912	flagged	The color is a gross pathology description, not something intrinsic to MRI.
+59	W05-PE-0761	flagged	The rationale conflates treatment given on morphologic suspicion with treatment requiring confirmation and gives rigid transfusion targets.
+60	W05-PE-0762	flagged	The natural history is broadly right, but the severe-disease treatment criteria in the rationale are too narrowly stated.
+61	W05-PE-0763	flagged	The diagnosis and drug are sound, but the precise pediatric dose in the explanation is not reliably specified.
+62	W05-PE-0764	flagged	The subtype and relative sensitivity are right; the rationale presents one proposed metabolic contributor as the established sole explanation.
+67	W04-PE-0968	flagged	The rationale supports acute mastoiditis, but no finding establishes the bony destruction required for coalescent disease.
+68	W04-PE-0565	flagged	DSM-5 requires symptoms in two or more settings, not proof of functional impairment separately in each setting.
+70	W04-PE-0567	flagged	The monitoring parameters are right; a universal every-visit schedule is too absolute.
+73	W05-PE-0222	flagged	DSM-5-TR requires symptoms across settings; the explanations repeatedly substitute impairment in both settings.
+118	W04-PE-0539	flagged	Kasai is not beneficial for intrahepatic duct paucity; the rationale states adverse outcome associations as proven causal effects.
+142	W05-PE-0991	flagged	The distractor's concentration/route wording can be read as blanket permission for IV use outside the appropriate monitored context.
+143	W05-PE-0992	flagged	Rescue breaths matter; the explanation mixes different authorities' initial-breath sequences while the stem names AHA/AAP.
+144	W05-PE-0993	flagged	Biphasic recurrence is the right concern, but timing and observation are risk-stratified and not universal.
+145	W05-PE-0994	skipped	The precise observation and discharge criteria vary by guideline and clinical assessment.
+147	W04-PE-0829	flagged	Histology supports alpha-1 antitrypsin deficiency but does not independently establish the PiZZ genotype.
+150	W04-PE-0832	flagged	Transplant replaces hepatic protein production but does not reverse established systemic complications such as emphysema.
+152	W04-PE-0522	flagged	The ultrastructural pattern is characteristic; pathognomonic overstates specificity and sensitivity.
+154	W04-PE-0524	flagged	The post-transplant process is right, but antigen exposure and risk vary with genotype; the incidence is not generally fixed at the quoted range.
+156	W04-PE-0974	flagged	The key treatment is sound; the distractor should avoid stating that an incorrect patching choice necessarily causes permanent loss.
+157	W04-PE-0975	flagged	The full alignment exam supports pseudostrabismus; symmetric corneal reflections alone do not confirm orthotropia.
+161	W04-PE-0427	flagged	Reduced sleep and fragmentation are the observed phenotype; attributing Angelman sleep disturbance uniformly to melatonin deficiency is not justified.
+163	W04-PE-0925	flagged	Describe aberrant migration or rotation rather than simple failure to rotate; the radiograph alone cannot distinguish causes of obstruction.
+172	W04-PE-0806	flagged	Exertional syncope warrants urgent assessment, but symptoms alone do not establish the measured stenosis grade or immediate procedure.
+179	W04-PE-0003	flagged	Heart rate is important for resuscitation, but ventilation decisions use breathing and HR directly rather than an Apgar component score.
+190	W05-PE-0037	flagged	The final distractor confuses the caffeine citrate unit with the dose expressed as caffeine base.
+191	W05-PE-0038	flagged	The cerebral-palsy endpoint was measured at follow-up, not as a neonatal endpoint.
+206	W04-PE-0104	flagged	A sinus venosus defect does not use the named occluder, but the rationale broadly implies surgical repair is the only available approach.
+208	W05-PE-0307	flagged	Secundum ASD is correct for the named occluder; the explanation makes overly broad assertions excluding other catheter techniques.
+211	W05-PE-0310	flagged	The isolated ASD does not warrant prophylaxis; split the ambiguous parenthetical about device-related exceptions from this answer.
+223	W05-PE-0428	flagged	The rationale misstates the inclusive pediatric threshold and treats a fixed post-bronchodilator ratio alone as diagnostic of COPD.
+225	W05-PE-0430	flagged	Appropriate spacer delivery is correct; device selection depends on demonstrated technique, and the deposition percentage is overly absolute.
+230	W05-PE-0435	flagged	The general strategy is right; specific ventilator targets require individualization and reduce rather than eliminate these risks.
+240	W04-PE-0799	flagged	The key diagnosis is clear; explicitly distinguish route in the systemically unwell vignette rather than grouping IV and oral therapy indiscriminately.
+241	W04-PE-0800	flagged	The first distractor treats potential steroid toxicity, including irreversible changes, as an inevitable effect.
+246	W05-PE-0216	flagged	AAP recommends validated autism-specific screening at these ages; it does not require one proprietary tool for all children.
+247	W05-PE-0217	flagged	Hearing assessment is important but need not precede all developmental evaluation or be the same objective modality for every child.
+248	W05-PE-0218	flagged	The keyed answer is the named teaching heuristic; a distractor incorrectly makes a deviation alone diagnostic of a disorder.
+249	W05-PE-0219	flagged	The symptom criteria come from DSM-5-TR; first-tier genetic evaluation is a separate guideline question.
+256	W05-PE-0451	flagged	The fluid choice is valid, but the final distractor wrongly implies it is the only acceptable isotonic fluid in the named protocol.
+262	W05-PE-0457	skipped	The exact regimen depends on the guideline edition and jurisdiction.
+263	W05-PE-0458	skipped	The exact antibiotic regimen depends on local resistance and guideline context.
+264	W05-PE-0459	flagged	The preserved transporter is correct, but the sodium-to-glucose transport stoichiometry in the rationale is wrong.
+265	W05-PE-0460	flagged	A febrile seizure does not itself establish fulminant encephalopathy, and one explanation overstates a single toxin mechanism.
+267	W05-PE-0582	flagged	The initial fluid type is appropriate, but the rationale makes a specific bolus size and outcome universal rather than requiring reassessment.
+268	W05-PE-0583	flagged	The fluid shift is correct; a fixed total-body deficit threshold is not established and the signs are variable.
+269	W05-PE-0584	skipped	The correction schedule requires patient-specific clinical data beyond those supplied.
+270	W05-PE-0585	skipped	The acute complication and rescue regimen are not established with sufficient clinical context.
+279	W05-PE-0566	flagged	The expected phenotype fits the keyed transporter, but the rationale conflates Bartter subtypes and their differing calcium findings.
+286	W04-PE-0450	flagged	The tumor pair is right, but AFP targets hepatoblastoma and the surveillance age/schedule depends on guideline and molecular subtype.
+295	W04-PE-0471	flagged	Name the guideline and specify longitudinal ferritin and transfusion burden rather than presenting one measured value as a universal trigger.
+299	W05-PE-0703	flagged	The indices are useful tendencies, not thresholds that independently diagnose either disorder across all children.
+300	W05-PE-0704	flagged	Matched-sibling transplant is established; the exclusivity wording should acknowledge other curative options, as the rationale does.
+301	W05-PE-0705	flagged	Typing enables prevention; matching the subsequent units, as the explanation notes, is the intervention that reduces alloimmunization.
+302	W05-PE-0706	flagged	Chelator selection and initiation are not based on one ferritin result or on an invariant threshold regardless of drug-specific eligibility.
+303	W05-PE-0707	skipped	Not adjudicated because a newly revealed explanation includes an enabling pathogen growth mechanism.
+305	W05-PE-0709	skipped	Not adjudicated because an option includes an enabling pathogen growth mechanism.
+306	W05-PE-0710	skipped	The superlative treatment claim is not established by the clinical details supplied.
+311	W05-PE-0481	flagged	Earlier surgery improves outcomes, but the quoted outcome rates are presented as universal without defining the cohort or protocol.
+314	W05-PE-0484	flagged	The diagnosis is sound; the empirical antibiotic examples require local guidance and the quoted incidence is not universal.
+315	W05-PE-0485	flagged	The syndrome identification is correct; the rationale frames observational associations after an inappropriate procedure as established causation.
+348	W04-PE-0010	flagged	The vitamin A finding is valid in studied cohorts; a distractor gives disparate saturation target ranges without a defined framework.
+349	W04-PE-0011	flagged	Higher caloric intake can help, but the explanation makes the preferred range an absolute requirement regardless of growth and tolerance.
+352	W05-PE-0042	skipped	No option gives a correct classification across both named frameworks.
+353	W05-PE-0043	flagged	The interventions have supporting evidence, but the rationale conflates different outcomes and does not establish that each reduced BPD incidence independently.
+354	W05-PE-0044	flagged	The proposed nutrition range is an estimate, not a universal requirement or a proven alveolar growth target for all affected infants.
+360	W04-PE-0892	flagged	The Erb distractor incorrectly implies that upper plexus palsy itself produces hemidiaphragm elevation without associated phrenic involvement.
+362	W05-PE-0167	flagged	The posture is characteristic rather than pathognomonic; a distractor overstates its specificity.
+368	W04-PE-0202	flagged	Observation can be reasonable here; the rationale makes it a universal first-line rule rather than a preference-sensitive decision.
+369	W04-PE-0203	flagged	Sleep-activated centrotemporal spikes are characteristic but not pathognomonic by themselves.
+371	W05-PE-0616	flagged	The distractors overgeneralize lifelong therapy and uniformly severe intellectual disability in the alternative syndromes.
+372	W05-PE-0617	flagged	The preferred drug is appropriate; the answer groups it with another drug without addressing the potential worsening of myoclonus.
+374	W05-PE-0619	flagged	The vitamin identification is correct, but ASM nonresponse and dietary adjunct requirements are described too absolutely.
+393	W05-PE-0266	flagged	Distinguish maternal ART from risk-stratified infant prophylaxis; the mixed-feeding distractor overgeneralizes the risk under effective treatment.
+395	W05-PE-0268	flagged	The start age is right, but the answer confuses minimum meal frequency with a broader feeding range and makes optional snacks obligatory.
+396	W05-PE-0269	flagged	Milk fat can increase during a feed, but discrete stages, a fixed multiplier, and automatic lactose overload from switching are overstatements.
+399	W04-PE-0205	flagged	The acute sequence is diagnostic in context; the comparison distractor overlooks that the murmur in a hypercyanotic spell can become softer.
+402	W04-PE-0208	flagged	ECG is the right test among these choices, but not mandatory for every classic event and cannot exclude every arrhythmic mimic.
+405	W05-PE-0648	flagged	The typical pattern favors the keyed diagnosis, but a normal interictal EEG alone does not rule out a vitamin-responsive neonatal epilepsy.
+407	W05-PE-0650	flagged	ECG is appropriate initial assessment, but a resting ECG cannot rule out all long-QT cases or catecholaminergic polymorphic VT.
+411	W04-PE-0383	flagged	Immunoglobulin replacement lowers infection-related risk; it does not guarantee prevention of chronic complications.
+412	W04-PE-0384	flagged	Enteroviral vulnerability is characteristic but not unique to this antibody deficiency.
+414	W05-PE-0962	flagged	The agents are relevant but not unique to this deficiency; the explanation should distinguish gastrointestinal from neurologic complications.
+416	W05-PE-0964	flagged	Replacement and vaccine precautions are correct; no universal trough is justified, and prevention of chronic sequelae is not guaranteed.
+419	W04-PE-0710	flagged	The keyed option identifies the best contrast but leaves the sporadic form's viral association to the explanation.
+421	W04-PE-0712	flagged	The rationale substitutes cure for five-year event-free survival and gives a broad estimate without stratifying risk.
+422	W04-PE-0149	flagged	Urgent extraction is correct; the observation distractor overgeneralizes management of batteries beyond the esophagus.
+424	W04-PE-0151	skipped	The proposed emergency dosing omits important eligibility and stopping criteria.
+434	W05-PE-0361	flagged	Avoiding large boluses is appropriate, but management and vasoactive choice depend on perfusion, congestion, and specialist assessment.
+435	W05-PE-0362	flagged	The recessive distractor is not exclusively LQT1; the syndrome can also involve a related channel subunit.
+436	W05-PE-0363	flagged	The maneuvers support HCM, but its ranking as the leading cause of athlete sudden death is not universal across registries.
+441	W04-PE-0879	flagged	The sinus-tract warning is most relevant to incision and drainage; excisional biopsy may be appropriate for unresolved diagnostic uncertainty.
+443	W04-PE-0993	flagged	The traditional injury patterns are tendencies, not a strict rule that acid bypasses the esophagus or cannot cause deep injury.
+446	W04-PE-0996	flagged	The timing refers to initial grading after stabilization, not to a child whose injury grade has already been established.
+453	W05-PE-0145	flagged	The protective ventilation principle is right; exact targets vary by neonatal protocol and should not be stated as universal.
+458	W04-PE-0733	flagged	The marked response supports central DI here; the distractors make absolute claims about partial resistance and chronic polydipsia.
+462	W05-PE-0896	flagged	The vignette supports central DI; the distractor response threshold for renal AVP resistance does not cover partial forms.
+463	W05-PE-0897	flagged	The gene is right; the explanation makes additional medications, fluid advice, and subtype proportions too categorical.
+465	W05-PE-0899	flagged	The mechanism is right, but infant dosing and fluid management cannot be reduced to a mandatory daily schedule without individualized supervision.
+483	W05-PE-0653	flagged	The targeted treatment is standard in selected focal spasticity; the last distractor asserts a worsening effect without clear support.
+485	W05-PE-0655	flagged	Early asymmetry is a red flag, not diagnostic of a specific cause; the explanations overstate fixed milestones and what asymmetry proves.
+517	W04-PE-0512	flagged	Successful transplantation can correct hematologic and immune manifestations; it does not guarantee elimination of every risk.
+518	W04-PE-0949	flagged	The answer is truncated; specify the foramen magnum reference and distinguish the… The measurement is conventional, but imaging and clinical diagnosis are not determined by a rigid distance alone.
+519	W04-PE-0950	skipped	No option addresses the immediate stabilization priority in the stated emergency.
+520	W04-PE-0951	flagged	Banana sign refers to the curved cerebellum, often with an effaced cisterna magna, not a curved cisterna magna.
+521	W04-PE-0952	flagged	Decompression aims to restore CSF flow and often decreases the syrinx, but collapse is not guaranteed.
+525	W04-PE-0210	flagged	Vigabatrin is especially useful in TSC-associated spasms, not exclusively reserved for that setting.
+529	W05-PE-0612	flagged	Specify maintenance therapy; the contraindication is not absolute for emergency… Specify maintenance therapy and note that emergency phenytoin/fosphenytoin is not an absolute contraindication.
+531	W05-PE-0614	flagged	Trials generally use drop-seizure outcomes that can include tonic and… Separate all drop attacks from atonic-only events and do not put all treatment types on the same randomized-evidence footing.
+532	W05-PE-0615	flagged	The best option lists alternatives rather than a single preferred switch; suitability depends on… Higher ethosuximide doses can increase adverse effects, but severe toxicity is not inevitable.
+537	W04-PE-0603	skipped	No option accurately compares the outcomes of the two procedures.
+539	W04-PE-0377	flagged	Myeloperoxidase deficiency can reduce DHR fluorescence despite preserved NADPH oxidase activity.
+540	W04-PE-0378	skipped	Withheld under biology safety screening.
+543	W05-PE-0966	skipped	Withheld under biology safety screening.
+544	W05-PE-0967	flagged	Interferon-gamma use varies by center and setting; the triple regimen is not a universal… Describe interferon-gamma as an adjunct whose use may vary rather than a universally required component.
+546	W05-PE-0969	flagged	The distractor overstates a fixed lymphocyte threshold as the defining presentation of SCID.
+549	W04-PE-0406	flagged	The association is strong, but a single causal mechanism of impaired neutrophil function is not firmly established.
+552	W05-PE-0861	flagged	Fructose exposure can occur before weaning through other feeds or medicines; avoid an absolute age rule.
+554	W05-PE-0863	flagged	The exact prevalence in adolescents varies; avoid a categorical sex… Ovarian insufficiency is common, but the mechanism and exact age-specific prevalence are not established by this vignette.
+555	W05-PE-0864	flagged	Galactose-1-phosphate accumulation is important, but phosphate trapping alone is not an established complete explanation for all organ injury.
+556	W05-PE-0865	flagged	Donor cells can cause a falsely normal result, but the result and… Molecular testing can help; do not present urine/RBC galactose-1-phosphate as interchangeable or unaffected by diet/transfusion.
+572	W05-PE-0671	flagged	Stable ventricles do not rule out malfunction; urgent neurosurgical evaluation is key, while choice of additional imaging is individualized.
+574	W05-PE-0673	skipped	No option cleanly distinguishes empiric emergency treatment from definitive culture-directed management.
+575	W05-PE-0674	flagged	The stem states the requested gene and makes the item answerable without applying the findings.
+577	W04-PE-0181	flagged	A renal bruit may occur in renovascular disease but is not an obligatory finding.
+581	W05-PE-0316	flagged	Beta blockade can worsen shock, but immediate cardiac arrest is not an inevitable effect.
+584	W05-PE-0319	flagged	The quoted frequency conflates a congenital association with the much less common outcome of aortic dissection.
+585	W05-PE-0320	flagged	Refer to blood pressure, not systolic BP, when giving both systolic and diastolic values.
+587	W04-PE-0346	flagged	The histologic triad is characteristic, not independently specific for celiac disease.
+588	W04-PE-0347	flagged	Early gluten removal can reduce test sensitivity; it does not guarantee a false negative or healing before next week's testing.
+591	W05-PE-0477	flagged	IgG-based serology is appropriate; the biopsy pathway depends on results and ongoing specialist assessment.
+594	W05-PE-0480	flagged	The result strongly argues against celiac disease but does not absolutely exclude every rare genotype; predictive value depends on context.
+595	W04-PE-0725	flagged	CVID criteria vary, normal B-cell counts are not required, and plasma-cell differentiation failure is not a universal mechanism.
+596	W04-PE-0726	flagged	Vaccine antibody responses may be impaired rather than uniformly absent, and live-vaccine decisions are product-specific.
+598	W04-PE-0728	flagged	Specify revised ESID criteria; historical ESID/PAGID criteria did not use the same age… Specify revised ESID age criteria rather than apply the same threshold to historical ESID/PAGID definitions.
+602	W04-PE-0200	flagged	Persistent vomiting calls for parenteral hydrocortisone and… The rationale must distinguish oral sick-day dosing from prompt parenteral dosing and urgent care when oral medicine cannot be retained.
+604	W05-PE-0807	flagged	The percentage generally describes CAH etiologies, not all causes of virilization in 46,XX newborns.
+605	W05-PE-0808	flagged	Hydrocortisone is preferred but does not reproduce the normal circadian profile or eliminate the risk of growth suppression.
+606	W05-PE-0809	flagged	Persistent vomiting requires emergency parenteral treatment and medical… Clarify when urgent medical assessment is required and that the child's prescribed emergency injection plan governs.
+607	W05-PE-0810	flagged	Second-tier steroid profiling is useful where used, not a universal requirement of all screening programs.
+608	W05-PE-0886	flagged	Salt wasting and hypotension apply to classic salt-wasting 21-hydroxylase deficiency, not every phenotype.
+609	W05-PE-0887	flagged	Complete androgen insensitivity does not guarantee a particular breast Tanner stage or absence of unrelated hypertension.
+610	W05-PE-0888	flagged	The classic enzyme deficiency can affect both sexes, but the word uniquely is too broad for all steroidogenesis disorders.
+611	W05-PE-0889	flagged	Treating ACTH-driven DOC excess improves hypertension, but immediate or permanent cure is not assured.
+613	W04-PE-0817	flagged	The stem asks for one antibody; anti-Ro/SSA is the primary association, with anti-La/SSB sometimes accompanying it.
+614	W04-PE-0818	flagged	Complete heart block is usually permanent; the usual contrast need not be stated as… Complete block is generally permanent and the rash usually resolves; avoid fixed timing or absolute outcomes.
+615	W04-PE-0819	flagged	The clinical pacing indication is sound; an unqualified resting-rate threshold is not sufficient across all asymptomatic neonates.
+617	W04-PE-0673	flagged	A positive saliva PCR should be confirmed with timely urine testing; do not present the samples as… A positive saliva screen needs urine confirmation because false positives can occur.
+621	W04-PE-0729	flagged	Severe insulin receptor disorders can show fasting hypoglycemia, and GSD I is not uniformly strongly ketotic.
+622	W04-PE-0730	flagged	Thiazides help prevent fluid retention but do not ensure prevention of diazoxide-associated pulmonary hypertension.
+631	W05-PE-0801	flagged	Avoid a guaranteed neurocognitive outcome after a fixed delay and remove outdated stigmatizing terminology.
+632	W05-PE-0802	flagged	Pendred syndrome can be euthyroid with goiter; elevated TSH is not obligatory.
+633	W05-PE-0803	flagged	Define the screening program; recommended collection windows vary, and… Program timing and the consequences of delay vary; a specific delay does not guarantee irreversible impairment in every infant.
+634	W05-PE-0804	flagged	Etiologic proportions vary with screening and population; avoid presenting this range as a universal worldwide estimate. The prevalence estimates vary with population and case definition.
+639	W04-PE-0594	flagged	An obstructive ball-valve effect fits, but bronchial cartilage deficiency is only one possible mechanism.
+640	W04-PE-0595	flagged	A misplaced chest tube can injure overinflated lung; it does not invariably lacerate it or cause collapse.
+643	W04-PE-0894	flagged	Hip examination is indicated; ultrasound use depends on age, examination and screening strategy.
+644	W04-PE-0895	flagged	Specify awake, supervised tummy time and distinguish it from sleep positioning.
+646	W05-PE-0071	flagged	The two conditions can look alike on imaging, but the findings do not reliably discriminate GBS from other infections.
+647	W05-PE-0072	flagged	Amoxicillin has some clinical use in chlamydial disease in other settings; it is not indicated for this neonatal pneumonia.
+650	W05-PE-0075	flagged	Use a clinical risk assessment rather than prescribe one regimen for every risk factor regardless of context.
+651	W04-PE-0621	flagged	Macrocystic type 1 is the fit; prognosis also depends on lesion size, hydrops and associated anomalies.
+653	W04-PE-0623	flagged	Elective resection of asymptomatic lesions is not… Type 4 CPAM and cystic PPB can mimic each other; the rationale should not assume PPB is a proven transformation of CPAM or promise risk prevention.
+654	W04-PE-0624	flagged	These lesions can overlap on imaging, but 'indistinguishable' is too absolute.
+655	W04-PE-0681	flagged	Specify patent ductus arteriosus or branch pulmonary artery stenosis instead of undifferentiated congenital heart disease.
+657	W04-PE-0683	skipped	Withheld under biology safety screening.
+660	W05-PE-0907	skipped	Withheld under biology safety screening.
+661	W05-PE-0908	skipped	Withheld under biology safety screening.
+662	W05-PE-0909	flagged	Frame counseling around absence of evidence of vaccine-caused CRS and no indication for… The counseling is correct; distinguish no observed vaccine-associated syndrome from proof of zero risk.
+665	W04-PE-0093	flagged	Radial head pathology can be painful; absence of association with the other findings is the more accurate distinction.
+671	W04-PE-0633	flagged	The mnemonic is standard, but forefoot adduction and hindfoot varus typically improve together during abduction rather than in strictly separate steps.
+673	W04-PE-0635	flagged	Brace adherence is a major risk factor; avoid an unqualified relapse percentage or universal schedule.
+682	W05-PE-0181	flagged	Longer treatment showed modest longer-term benefits in selected symptomatic infants, not guaranteed improvement.
+685	W05-PE-0184	flagged	The murmur supports PDA; the answer adds a second lesion despite asking for one defect.
+686	W05-PE-0185	skipped	Withheld under biology safety screening.
+690	W04-PE-0677	skipped	Withheld under biology safety screening.
+691	W04-PE-0678	skipped	Withheld under biology safety screening.
+693	W04-PE-0680	flagged	Folinic acid, not folic acid, bypasses the blocked reduction step; explain that the two are not interchangeable.
+696	W04-PE-0217	flagged	These findings support a constitutional pattern, but the history and bone age do not by themselves define it across all patients.
+698	W04-PE-0219	flagged	A short course can induce pubertal changes; it does not necessarily initiate sustained endogenous puberty.
+699	W04-PE-0220	flagged	Many reach their target range, but this is not a guaranteed outcome for every patient.
+708	W5I339	flagged	Twelve weeks is approximately, not exactly, three calendar months.
+710	W04-PE-0225	flagged	Iron absorption or bioavailability may be reduced; avoid claiming uptake is blocked. Cow milk can reduce iron bioavailability and displace dietary iron; it does not fully block iron absorption.
+711	W04-PE-0226	flagged	Identify the guideline or population; the age recommendation for animal milk as a main beverage differs… Name the guideline jurisdiction instead of presenting the age restriction as universal.
+716	W04-PE-0462	flagged	The oily cyst fluid principally reflects abundant cholesterol and debris; wet keratin chiefly characterizes the tumor histology.
+718	W04-PE-0464	flagged	The weight gain reflects broader hypothalamic injury and is not localized to one nucleus by this history alone.
+720	W04-PE-0542	flagged	One distractor rationale denies the phenobarbital response distinction that the keyed rationale correctly explains.
+730	W05-PE-0386	flagged	Milrinone can reduce afterload and improve output, but no increase in myocardial… Milrinone is an inodilator but can worsen hypotension; avoid labeling it ideal irrespective of perfusion pressure.
+731	W05-PE-0387	skipped	The exact guideline-attributed emergency infusion instruction is not sufficiently certain.
+732	W05-PE-0388	flagged	Ventilation reduces work of breathing; it does not eliminate all respiratory work or justify a fixed cardiac output fraction.
+733	W05-PE-0389	flagged	VA ECMO offers circulatory support in selected patients; use is not obligatory for all refractory arrhythmias or shock.
+735	W05-PE-0986	flagged	Avoid a fixed blood-volume-loss threshold or treating all compensated shock with one aggressive fluid strategy.
+737	W05-PE-0988	flagged	Both listed catecholamines can be used; shock phenotype alone does not establish a universal… Current guidance supports either initial catecholamine without a universal phenotype-based preference.
+738	W05-PE-0989	flagged	Insertion landmarks and permitted use depend on patient age, device and local training; avoid a universal distance or fluid claim.
+739	W05-PE-0990	flagged	Antimicrobials are urgent for suspected bacterial sepsis, not universally indicated for every febrile illness.
+744	W04-PE-0055	flagged	Symptoms can recur as the epinephrine effect wanes; rebound can misleadingly imply worsening beyond baseline caused by the drug.
+746	W05-PE-0401	flagged	The listed steroid is appropriate, but stridor at rest with retractions may also… State that dexamethasone is indicated and assess whether resting stridor also requires prompt nebulized epinephrine.
+747	W05-PE-0402	flagged	Monitoring for recurrence is appropriate; exact observation… Observation to detect recurrence is correct; a fixed window is not universally required, and symptoms need not worsen beyond baseline.
+750	W05-PE-0405	flagged	Parainfluenza is a classic cause; the precise season-specific majority claim varies by population and year.
+751	W5I414	flagged	Dose, route and observation period vary; the justified points are corticosteroid therapy and epinephrine for significant resting stridor.
+756	W04-PE-0215	flagged	HLHS does not uniformly produce severe cardiomegaly; this distraction is not reliably distinguished by that claim.
+758	W05-PE-0396	flagged	A poor hyperoxia response suggests right-to-left shunting but does not distinguish cyanotic heart disease from causes such as PPHN by itself.
+763	W04-PE-0333	flagged	Meconium ileus is strongly associated with CF but is not virtually pathognomonic.
+768	W05-PE-0437	flagged	Intermediate values require further evaluation, not mandatory nasal potential difference in all cases; confirmation can use separate evidence.
+769	W05-PE-0438	flagged	Screening algorithms differ across programs; the timing and second-tier assay are not universal. The second-tier algorithm and date of repeat IRT depend on the screening program.
+770	W05-PE-0439	flagged	A value of 32 mmol/L is intermediate, not a negative sweat test; repeat or pursue further evaluation… A value of 32 mmol/L is intermediate; the confounders do not establish a false-negative result.
+771	W05-PE-0440	flagged	Low elastase supports pancreatic insufficiency; borderline or watery-stool results may need confirmation.
+773	W05-PE-0442	flagged	The diagnosis fits; presenting systemic steroid plus itraconazole as universal first-line therapy… A fixed IgE threshold and routine combined steroid/azole induction are not universal requirements.
+774	W05-PE-0443	skipped	Withheld under biology safety screening.
+775	W05-PE-0444	flagged	Distinguish dose limits that prompt review from doses specifically implicated in reported fibrosing colonopathy.
+778	W04-PE-0229	flagged	The traditional constellation supports Dandy–Walker morphology; current phenotype criteria do not require an enlarged fossa or elevated torcula.
+781	W04-PE-0232	flagged	CSF diversion is the principle; shunt type or an endoscopic approach depends on anatomy and the child.
+783	W05-PE-0091	flagged	Avoiding milking is clear in this group; delayed clamping depends on clinical feasibility and resuscitation needs.
+787	W05-PE-0095	flagged	Clarify that the concern is active bleeding, disrupted placental circulation, or avulsion rather than vasa previa as an isolated label.
+789	W04-PE-0570	flagged	Both are useful early tests, but relative sensitivity depends on… IgM can sometimes be detectable before day five; early antigen/NAAT sensitivity varies, and the rationale gives conflicting windows.
+791	W04-PE-0572	skipped	No option confidently matches the exact guideline-based fluid instruction for the stated shock category.
+794	W04-PE-0627	flagged	Pavlik success rates vary with hip dislocation severity, age and protocol; the fixed >90% figure is not generalizable.
+795	W04-PE-0628	flagged	Harness adjustment often resolves a femoral neuropathy, but prompt assessment is needed and recovery is not automatic.
+814	W05-PE-0211	flagged	Asymmetric use and persistent fisting warrant workup, but strict ages for emergence of dominance and a single etiology are overstatements.
+815	W05-PE-0212	flagged	Developmental milestone ages are approximate and instrument-specific rather than precise. Use approximate, instrument-dependent ranges and distinguish cross copying from square copying.
+816	W05-PE-0213	flagged	Later acquisition of alternating steps downstairs is typical, but four years is an approximate milestone. The child can be within normal limits; stair descent timing is a range, not one fixed age.
+817	W05-PE-0214	flagged	The parachute response is a protective postural reaction… The grasp-reflex disappearance window is usually described as approximately four to six months; routine birth onset of ATNR is possible.
+818	W05-PE-0215	flagged	Evaluation is indicated, but tests such as CK and hip imaging are selected based on the presentation rather than mandatory for every child.
+819	W5I303	flagged	The given window is a typical range, not the full range of normal closure. Healthy infants can close outside the stated range; interpret with skull shape and head-growth trends.
+825	W5I332	flagged	Marked unilateral disuse merits prompt assessment; exact handedness-age cutoffs are not diagnostic and should not delay early support.
+846	W05-PE-0591	flagged	Use the guideline's minimum delay after starting fluids; avoid attributing cerebral injury to insulin boluses as a proven isolated cause.
+847	W05-PE-0592	skipped	The correct sequence is recognizable, but the exact threshold in the bundled emergency option is not sufficiently certain.
+848	W05-PE-0593	flagged	The adjustment is appropriate, but use guideline-specific resolution criteria with ketone or anion-gap assessment rather than an outdated threshold alone.
+849	W05-PE-0594	skipped	No option gives the complete correct thresholds for the stated guideline.
+850	W05-PE-0595	flagged	The calculation is correct; the measured sodium… The correction is correct, but measured sodium need not rise steadily and a falling value alone does not diagnose impending cerebral injury.
+851	W05-PE-0596	skipped	The revealed rationale adds an exact emergency medication and fluid schedule that cannot be accepted with confidence.
+853	W05-PE-0598	flagged	Do not present failure of measured sodium to rise as an independently reliable predictor of cerebral injury.
+854	W05-PE-0599	flagged	The trial did not identify outcome differences among its protocols; it did not prove a particular mechanism of brain injury.
+855	W05-PE-0600	flagged	Timing depends on insulin formulation and basal coverage; basal insulin cannot be grouped into the same universally fixed overlap window.
+856	W05-PE-0811	flagged	The rationale adds a fixed fluid amount and rate and overstates an established causal mechanism; individualize resuscitation.
+857	W05-PE-0812	flagged	Immediate osmotherapy is correct; mandatory fluid-rate reduction without consideration of perfusion is not a universal rule.
+858	W05-PE-0813	flagged	Use guideline-specific resolution assessment with ketones or anion gap; avoid the old bicarbonate cutoff as a general definition.
+859	W05-PE-0814	skipped	The bundled numeric thresholds are not sufficiently certain for the stated emergency-management rule.
+860	W05-PE-0815	flagged	Thyroid screening at diagnosis is appropriate, but thyroid function should be interpreted when metabolically stable.
+864	W04-PE-0484	flagged	Potential steroid toxicity supports deferral; severe toxicity is a risk, not an inevitable outcome in every treated infant.
+865	W05-PE-0731	skipped	The recognizable diagnosis is bundled with inappropriate initial treatment for the stated infant age.
+866	W05-PE-0732	flagged	Age, indices and phenotype support transient erythroblastopenia but do not always cleanly exclude DBA.
+868	W05-PE-0734	flagged	The unqualified second-most-common ranking is not generalizable; distinguish inherited pancreatic insufficiency from all causes.
+873	W05-PE-0847	flagged	Irradiation is the specific measure against… Irradiation prevents TA-GVHD; neither leukoreduction nor CMV selection substitutes for it, and irradiation need not specifically be gamma-based.
+874	W05-PE-0848	flagged	The pouch derivatives are correct; avoid reducing 22q11.2 developmental effects to a single proven neural crest mechanism.
+875	W05-PE-0849	flagged	Describe a strong and well-established genetic risk instead of an unsupported universal ranking.
+882	W04-PE-0065	flagged	The question asks for a single most critical therapy but bundles… Bleeding and airway risk justify avoiding membrane disruption; increased systemic absorption is not established by this vignette.
+883	W04-PE-0066	skipped	Withheld under biology safety screening.
+885	W04-PE-0068	skipped	Withheld under biology safety screening.
+886	W05-PE-0921	skipped	Withheld under biology safety screening.
+887	W05-PE-0922	skipped	Withheld under biology safety screening.
+889	W05-PE-0924	skipped	No option reliably gives a guideline-specific drug regimen with the stated duration for every listed alternative.
+890	W05-PE-0925	flagged	Review vaccine history and administer or complete… Natural infection is not reliably immunizing; use age-appropriate catch-up without an unsupported lethal-versus-immunogenic threshold explanation.
+894	W04-PE-0313	flagged	Atrioventricular septal defect is characteristic; the most frequent lesion can vary among cohorts.
+896	W04-PE-0315	flagged	Megakaryoblastic morphology is not unique to trisomy 21; the disease entity is myeloid leukemia associated with Down syndrome.
+897	W04-PE-0316	skipped	The parental and affected-child karyotypes are internally inconsistent for the stated inheritance calculation.
+898	W05-PE-0836	flagged	Universal neonatal echocardiography is the tested recommendation; the claim that most defects are AVSD is not a universal estimate.
+901	W05-PE-0839	flagged	This is a classic pattern, but a gasless distal bowel is not absolutely specific for duodenal atresia.
+902	W05-PE-0840	flagged	Gametes are disomic or nullisomic for 21; trisomy or monosomy describes the conceptus after fertilization.
+904	W04-PE-0650	flagged	Specify maintenance treatment; emergency phenytoin/fosphenytoin is not universally contraindicated.
+911	W05-PE-0556	flagged	The phenotype supports distal RTA with deafness; it does not establish a specific gene without testing. With diarrhea, ammonium excretion may be high even without an invariably low urine pH.
+912	W05-PE-0557	flagged	The comparative doses are approximate and adjusted individually, particularly in infants. The stated doses illustrate a usual difference, not rigid dose requirements for all children or infants.
+913	W05-PE-0558	flagged	The urine anion gap is an indirect surrogate with limitations, not a… The urine anion gap approximates ammonium excretion only under suitable conditions; a positive result is not definitive.
+914	W05-PE-0559	flagged	Potassium citrate can help correct hypokalemia and reduce calcification risk; prevention is not guaranteed. Citrate reduces risk of calcification but does not guarantee prevention.
+915	W05-PE-0560	flagged	A low fractional excretion of sodium can support prerenal physiology but is not a definitive standalone diagnosis.
+917	W04-PE-0369	flagged	The DMD phenotype does not identify a particular mutation class… Disruptive DMD variants include more than frameshift or nonsense variants; complete absence of dystrophin is not invariable.
+922	W05-PE-0692	flagged	State this as the usual reading-frame rule, not an exceptionless genotype–phenotype… Not all nonsense variants are deletions, and both disorders have exceptions to the usual reading-frame rule.
+923	W05-PE-0693	flagged	The steroid principle is correct; avoid introducing universal ancillary prescribing and use individualized follow-up.
+924	W05-PE-0694	skipped	No choice accurately states the distinction between a strict contraindication and a generally avoided anesthetic class.
+925	W05-PE-0695	flagged	CK can screen for a muscle source; it does not by itself confirm or universally exclude… Hepatocellular disease can produce isolated aminotransferase elevations despite normal GGT and bilirubin.
+936	W04-PE-0114	flagged	Specify the conventional indexed displacement of at least 8 mm/m² relative to the mitral insertion, rather than an absolute exceeding threshold.
+940	W05-PE-0337	flagged	Apnea and hypotension are relevant; avoid implying that caffeine is a universally required transport intervention.
+941	W05-PE-0338	flagged	Avoid unnecessary hyperoxia, not all supplemental oxygen… High oxygen can worsen pulmonary overcirculation, but risk depends on the infant's hemodynamics and does not mandate withholding all oxygen.
+942	W05-PE-0339	flagged	A poor response can support significant shunting, but fixed is too strong and the test… Severe pulmonary disease need not respond robustly, and the test does not definitively establish a fixed shunt.
+943	W05-PE-0340	flagged	Clarify that the infant was five days old when therapy began, not at the time of findings after six weeks.
+946	W04-PE-0234	flagged	The best option provides three markers, not the full four-marker profile requested.
+948	W04-PE-0236	flagged	Distinguish the proportion of free trisomy from the maternal-origin proportion, and avoid exact values without context.
+976	W05-PE-0892	flagged	Maternal hyperparathyroidism can cause neonatal hypocalcemia at variable times; do not restrict it to a fixed late window.
+977	W05-PE-0893	flagged	Magnesium deficiency can make hypocalcemia refractory, but the exact route and replacement plan are individualized.
+979	W05-PE-0895	skipped	The rationale adds an exact neonatal emergency administration threshold that cannot be accepted with confidence.
+980	W04-PE-0581	flagged	Blood culture is the preferred practical diagnostic test; avoid calling it the most… Blood culture is the main practical confirmation test; do not imply it universally has the highest sensitivity.
+981	W04-PE-0582	skipped	The geographic description does not establish a safe single empiric choice across differing regional resistance patterns.
+984	W05-PE-0951	flagged	Blood culture is the preferred practical diagnostic test; avoid calling it the most… Widal testing may already be positive for other reasons; it is unreliable rather than invariably negative early.
+985	W05-PE-0952	skipped	Withheld under biology safety screening.
+986	W05-PE-0953	skipped	The bundled high-risk medication schedule has incomplete dosing units and cannot be accepted as written.
+989	W04-PE-0609	flagged	The threshold is correct in context; symptoms and assessment for competing causes remain part of diagnosis.
+994	W05-PE-0487	flagged	Symptoms typically improve with effective reflux management, but complete resolution is not guaranteed for every presentation.
+995	W05-PE-0488	flagged	The threshold is correct in context; symptoms and assessment for competing… Normal gastric and duodenal histology is not a standalone requirement; evaluate other causes of esophageal eosinophilia.
+996	W05-PE-0489	flagged	First-line options are correct; avoid implying that regulatory eligibility for an added biologic is identical to a refractory-only prescribing rule.
+1016	W05-PE-0621	skipped	Exact emergency medication dose not independently verified.
+1017	W05-PE-0622	skipped	Exact emergency medication regimen not independently verified.
+1018	W05-PE-0623	flagged	Distinguish hepatic toxicity from hyperammonemia risk and avoid making unasked alternative drug recommendations.
+1019	W05-PE-0624	flagged	The definition is correct; choice of escalation is individualized and not dictated by that definition alone.
+1020	W05-PE-0625	skipped	Additional exact treatment safety thresholds not independently verified.
+1025	W04-PE-0078	skipped	Additional sensitive biological detail requires restricted review.
+1026	W04-PE-0079	flagged	Qualify the guidance for the otherwise healthy child; infectiousness is not universally absent once rash appears.
+1029	W04-PE-0981	flagged	The claim that HSV accounts for the vast majority is population-dependent.
+1036	W04-PE-0716	skipped	Additional oncology regimen details not independently verified.
+1039	W04-PE-0237	flagged	The growth pattern suggests undernutrition but does not by itself identify feeding factors as the cause. The rationale overstates specificity for caloric intake and a particular etiology.
+1042	W04-PE-0240	flagged	Admission is context-dependent; safeguarding, hydration and clinical stability need separate assessment. The rationale again makes context-dependent admission mandatory.
+1045	W04-PE-0646	flagged	Colchicine lowers risk substantially but does not guarantee elimination.
+1047	W04-PE-0648	flagged	Serum amyloid A assesses subclinical inflammation; urine protein separately screens for renal involvement.
+1050	W04-PE-0487	flagged	Specific conditioning regimens are individualized, and severe toxicity is not inevitable.
+1051	W04-PE-0488	flagged	Treatment of marrow failure does not eliminate all risk of later hematologic malignancy.
+1056	W05-PE-0601	flagged	Do not claim zero predictive value in every context.
+1058	W05-PE-0603	flagged	Frame as no reliable prevention across future illnesses; some evidence is limited to recurrence within the same fever episode. The rationale repeats an unqualified recurrence claim.
+1059	W05-PE-0604	flagged	Underimmunization makes lumbar puncture an option, not a universal strong recommendation on its own.
+1063	W05-PE-0392	flagged	The umbilical vein is a fetal vessel, not itself a shunt. The coronary sinus develops principally from the left horn of the sinus venosus.
+1071	W04-PE-0060	flagged	Right-sided predominance is not uniform in younger children, whose bronchial geometry may be more symmetric. Childhood laterality is not fixed by the adult geometry statement.
+1072	W05-PE-0411	flagged	Distinguish imaging from definitive management; a convincing aspiration history need not wait for further imaging.
+1075	W05-PE-0414	skipped	Exact time-critical management detail not independently verified.
+1079	W04-PE-0430	flagged	Usually more evident around or after puberty, not restricted exclusively to then.
+1081	W04-PE-0432	flagged	Paternal premutation carriers can still develop premutation-associated manifestations.
+1084	W04-PE-0659	flagged	The exact frequency depends on age and cohort.
+1085	W04-PE-0660	flagged	The degree and mechanism of mitochondrial restoration should not be presented as settled.
+1087	W04-PE-0478	skipped	Exact repeat-test interval not independently verified.
+1088	W04-PE-0479	flagged	G6PD deficiency is not itself a bilirubin conjugation enzyme defect.
+1089	W04-PE-0480	flagged	The additional drug list conflates different strengths of evidence and risk.
+1090	W05-PE-0726	skipped	Exact repeat-test interval not independently verified.
+1091	W05-PE-0727	skipped	Additional high-stakes treatment substitution not independently verified.
+1092	W05-PE-0728	flagged	This pattern supports oxidative hemolysis but is not specific to G6PD deficiency.
+1093	W05-PE-0729	skipped	Exact emergency alternative treatment not independently verified.
+1094	W05-PE-0730	flagged	Primaquine risk depends on dose and activity; do not imply every medically supervised regimen is categorically equivalent. Risk also varies across the additional exposures listed.
+1097	W04-PE-0142	flagged	The extra gauze instruction should not be presented as universal stabilization protocol.
+1103	W04-PE-0750	flagged	The numeric diagnostic cutoff is not needed and is assay-dependent. Hemophagocytosis is neither necessary nor sufficient for HLH diagnosis.
+1104	W04-PE-0751	skipped	Additional medication schedule and formulation details not independently verified.
+1162	W04-PE-0527	flagged	Magnesium correction is important but replace concurrently as clinically appropriate rather than implying a universal strict sequence.
+1164	W04-PE-0413	flagged	The defect blocks final release of free glucose, not each entire upstream pathway.
+1165	W04-PE-0414	flagged	Short PR with cardiomegaly is suggestive of Pompe disease, not pathognomonic.
+1166	W04-PE-0415	skipped	Exact pediatric feeding schedule not independently verified.
+1168	W05-PE-0876	skipped	The age-specific treatment part has no safely adjudicable paired option.
+1170	W05-PE-0878	flagged	Remove the unasked treatment from the subtype option. The expanded treatment claim is out of scope and should not imply an acute rescue indication.
+1171	W05-PE-0879	flagged	CK elevation reflects muscle involvement and is not universal across GSD III subtypes. Muscle involvement varies, and ketosis is not absolutely absent in GSD I.
+1172	W05-PE-0880	flagged	Frequency is cohort- and age-dependent; the tumor association is the stronger test. The rationale adds an unqualified population frequency and transformation estimate.
+1175	W04-PE-0743	skipped	The answer options imply universal exact testing requirements not supported by the vignette.
+1176	W04-PE-0744	flagged	Use intracranial hypertension rather than benign; it can threaten vision.
+1177	W05-PE-0816	flagged	Expected near-normal adult height is not guaranteed. The keyed rationale treats final height as certain.
+1178	W05-PE-0817	skipped	Additional exact endocrine diagnostic thresholds not independently verified.
+1179	W05-PE-0818	flagged	The biochemical pattern can have other causes of growth hormone insensitivity.
+1181	W05-PE-0820	flagged	Do not prescribe a provocative frog-leg position universally, especially with potentially unstable disease.
+1210	W05-PE-0201	flagged	A normal weight-for-length does not exclude a separate MUAC-based classification.
+1212	W05-PE-0203	flagged	The fixed 0.7 cm is a conversion convention, not an explanation of the mechanism or exactly each child's difference.
+1215	W05-PE-0206	flagged	The ratio identifies disproportion, not a particular cause.
+1216	W05-PE-0207	flagged	A single growth measurement or rate does not diagnose hydrocephalus.
+1217	W05-PE-0208	flagged	These are approximate milestones and depend on how the segments are measured. A delayed crossover is not diagnostic of malnutrition.
+1218	W05-PE-0209	flagged	Correction through age two is a common convention; the endpoint can differ in very preterm infants or by reference.
+1219	W05-PE-0210	flagged	MUAC varies with age and body size; the single screening threshold is age-independent only operationally in the specified range. The rationale repeats the overstatement.
+1222	W5I335	key_wrong	The child is also underweight by the given weight-for-age score; the best option omits it. The rationale also omits the underweight classification.
+1223	W5I337	flagged	A low single estimate cannot establish arrested brain growth.
+1226	W04-PE-0366	skipped	Exact pediatric treatment dose not independently verified.
+1228	W04-PE-0368	flagged	Associated antibodies are not required in every case.
+1229	W05-PE-0656	skipped	Exact pediatric treatment regimen not independently verified.
+1230	W05-PE-0657	flagged	Frequency varies by cohort and assay; the association is characteristic but not a universal threshold. The rationale treats the prevalence as uniformly above the stated threshold.
+1231	W05-PE-0658	skipped	Additional exact respiratory intervention thresholds not independently verified.
+1232	W05-PE-0659	flagged	Normal CSF glucose is typical, but a low result should prompt consideration of alternatives rather than a blanket rule.
+1233	W05-PE-0660	flagged	Axonal subtype recovery can be rapid or prolonged; avoid predicting slower recovery in every case.
+1270	W04-PE-0041	flagged	Possible in a first pregnancy, not exclusive to one; Rh sensitization can precede a first pregnancy.
+1272	W04-PE-0043	skipped	Exact neonatal exchange transfusion component selection not independently verified.
+1273	W04-PE-0044	skipped	High-stakes neonatal treatment benefit and indication not independently verified.
+1275	W04-PE-0189	flagged	The general definition should not require a negative antiglobulin test for all HUS etiologies.
+1277	W04-PE-0191	flagged	Specify complement-mediated disease; recurrent thrombotic microangiopathy needs assessment for mimics.
+1278	W04-PE-0192	flagged	Dialysis and red cell transfusion are used when indicated, not universally. The platelet transfusion rationale states a risk mechanism too categorically.
+1279	W05-PE-0531	skipped	Sensitive biological mechanism requires restricted review.
+1280	W05-PE-0532	skipped	Exact pediatric transfusion decision not independently verified.
+1281	W05-PE-0533	flagged	This is a typical contrast, not definitive exclusion of early or coexisting DIC. The rationale treats typical coagulation and antiglobulin profiles as exclusionary.
+1282	W05-PE-0534	skipped	Exact pediatric transfusion component choice not independently verified.
+1283	W05-PE-0535	skipped	Additional sensitive biological detail requires restricted review.
+1284	W05-PE-0536	flagged	State that complement-mediated disease is established; the presented exclusions do not alone settle all mimics.
+1285	W05-PE-0537	skipped	Exact prophylaxis and timing not independently verified.
+1286	W05-PE-0538	flagged	Severely reduced activity strongly supports TTP; nonsevere levels do not independently diagnose atypical HUS. The rationale overgeneralizes diagnoses at higher activity.
+1287	W05-PE-0539	skipped	Exact pediatric immunosuppressive regimen not independently verified.
+1288	W05-PE-0540	flagged	Benefit is not established; avoid an absolute prediction for every patient. The rationale again states the response as absolute.
+1289	W04-PE-0489	flagged	Hemophilia A is best among the choices, but the screening profile alone cannot distinguish it from hemophilia B.
+1291	W04-PE-0491	skipped	Additional exact emergency replacement target not independently verified.
+1293	W05-PE-0741	flagged	A blanket contraindication for all NSAIDs is inaccurate.
+1294	W05-PE-0742	skipped	Exact emergency replacement dose not independently verified.
+1295	W05-PE-0743	skipped	Exact acute bleeding treatment choice can depend on concurrent prophylaxis and was not independently verified.
+1296	W05-PE-0744	flagged	Hemophilia B does not always entail a complete absence of factor IX.
+1297	W05-PE-0745	skipped	Exact acute bleeding doses vary by product and patient and are not independently verified.
+1301	W04-PE-0243	flagged	The oral and intravenous routes are not interchangeable in acute decompensation; assess stability and setting.
+1303	W05-PE-0366	flagged	The specific duration mixes different versions of Ross scoring; specify the instrument.
+1304	W05-PE-0367	flagged	Exact etiology proportions depend on the population and setting.
+1306	W05-PE-0369	skipped	Exact pediatric emergency blood-pressure reduction target not independently verified.
+1310	W04-PE-0722	flagged	Do not generalize a reported sensitivity and specificity to all pediatric populations or use ferritin alone. The rationale presents cohort-specific test performance as universal.
+1326	W05-PE-0186	flagged	Remove the unasked evaluation plan; state only the leading etiology.
+1327	W05-PE-0187	flagged	Specify the age context and assay; interpretation in the first days of life can differ. The distractor applies an interpretation that can differ in the first days of life.
+1329	W05-PE-0189	skipped	Additional exact prenatal treatment timing not independently verified.
+1330	W05-PE-0190	flagged	Low GGT is not unique to the listed disorders, and bile acid synthesis defects often lack prominent pruritus.
+1332	W04-PE-0906	flagged	Specify the screening guideline and eligibility; recommendations for genotype-defined groups can differ.
+1333	W04-PE-0907	key_wrong	Low AFP can mark higher risk, but it does not establish or reliably predict the histologic subtype. The rationale repeats the histologic prediction without qualification.
+1336	W04-PE-0474	flagged	EMA measures dye binding; it does not quantify all membrane losses directly.
+1337	W04-PE-0475	skipped	Additional sensitive biological detail requires restricted review.
+1338	W04-PE-0476	flagged	Vaccines reduce but do not eliminate overwhelming infection risk; prophylaxis depends on patient and guideline.
+1339	W05-PE-0721	flagged	EMA is a preferred test, not a universal gold standard under every laboratory or diagnostic context. Exact performance estimates are assay- and cohort-dependent.
+1340	W05-PE-0722	flagged	Gene frequency varies among populations; avoid asserting a universal ranking.
+1341	W05-PE-0723	skipped	Exact elective procedure recommendation is not independently verified.
+1342	W05-PE-0724	flagged	Spherocytes are a shared clue; elevated MCHC alone is not a reliable feature of both. Do not present high MCHC as a consistent shared finding.
+1343	W05-PE-0725	skipped	Exact pediatric supplement dose not independently verified.
+1346	W04-PE-0090	flagged	The complication is strongly associated, not unique to that virus.
+1348	W04-PE-0092	flagged	Diagnostic yield depends on sampling site, timing and assay; the keyed specimen list is not universally highest.
+1355	W05-PE-0112	skipped	Exact neonatal emergency treatment protocol not independently verified.
+1357	W05-PE-0114	flagged	Prognostic features and optimal scan timing depend on evolution, cooling and local protocol; use multimodal assessment. The rationale overstates exact timings and a single adverse predictor.
+1358	W05-PE-0115	flagged	State the trial's composite outcome of death or disability and the increased mortality separately.
+1362	W04-PE-0145	flagged	Suction biopsy samples submucosa, not the myenteric plexus.
+1363	W04-PE-0146	flagged	Avoid a blanket claim of invariant anatomic continuity.
+1370	W04-PE-0122	skipped	Exact neonatal stabilization target not independently verified.
+1374	W04-PE-0705	flagged	The typical immunophenotype supports diagnosis with morphology, not all markers are invariant. Classical Hodgkin lymphoma can variably express CD20.
+1376	W04-PE-0707	flagged	Choose a safer accessible biopsy site when present; anesthesia planning is individualized to airway and hemodynamic risk.
+1377	W04-PE-0708	flagged	Screening depends on radiation exposure and age criteria, not simply eight years without another qualifier. Clarify which interval and age criterion both apply.
+1384	W05-PE-0978	flagged	Present six months as a guideline-specific minimum, rather than a universal surveillance endpoint.
+1385	W05-PE-0979	flagged	The question is about symptom benefit; remove the exact dose if not testing a specified protocol. Evidence for reducing surgery is weaker than for relieving pain.
+1386	W05-PE-0980	flagged	Predominant vascular IgA supports diagnosis in context; immunofluorescence is not independently conclusive. Immunofluorescence shows immune deposits; routine morphology identifies leukocytoclasis.
+1390	W04-PE-0851	key_wrong	This is characteristic, not a standalone replacement for biochemical or molecular diagnosis. The rationale still overstates standalone specificity.
+1393	W04-PE-0846	flagged	Transplant can preserve function when early but does not guarantee it; donor-derived cells supply enzyme in the CNS.
+1397	W04-PE-0998	flagged	The additional imaging timing is not a universally reliable rule.
+1398	W04-PE-0999	flagged	Early fever is compatible with chemical injury rather than proof of infection; later deterioration needs reassessment.
+1403	W04-PE-0388	flagged	Aspergillus is notably linked to hemorrhage; avoid treating the two organisms as equally established causes of fatal hemoptysis. The rationale also overstates comparative risk.
+1404	W04-PE-0245	key_wrong	This result suggests shunt physiology but does not establish a fixed intracardiac origin; PPHN or severe pulmonary disease can overlap. The rationale repeats that unsupported localization.
+1406	W04-PE-0247	flagged	In this critically cyanotic presentation, suspicion of a duct-dependent lesion is the key; the oxygen response alone is not specific. Do not use oxygen response alone as the trigger.
+1409	W04-PE-0765	flagged	The foreskin can be useful, but not every repair requires it.
+1414	W04-PE-0754	flagged	Biopsy supports the diagnosis in context; consider other causes of IgA-dominant deposition. Routine immunofluorescence does not show the molecular glycosylation pattern.
+1417	W05-PE-0526	flagged	Thin basement membrane presentations are not always entirely benign.
+1419	W05-PE-0528	key_wrong	Specify two semiquantitative staining intensity grades above any other immune reactant, not literal molecular fold change. The rationale repeats the wording and omits other immune reactants.
+1420	W05-PE-0529	flagged	Remove the fixed individual outcome implication and use albumin-to-creatinine ratio if claiming microalbuminuria. The effect size is not a fixed individual prognosis.
+1422	W04-PE-0329	flagged	The pattern suggests ITP but does not establish it by timing after infection.
+1423	W04-PE-0330	flagged	Follow-up and bleeding risk matter; platelet use is not limited by a blanket rule.
+1424	W04-PE-0331	flagged	The particular regimen depends on bleeding severity and local protocol; distinguish severe mucosal bleeding from critical hemorrhage. Critical hemorrhage follows a distinct emergency approach.
+1426	W05-PE-0736	flagged	Platelet therapy depends on the full bleeding and procedure context, not an absolute rule.
+1427	W05-PE-0737	skipped	Exact acute pediatric treatment dose not independently verified.
+1429	W05-PE-0739	skipped	Exact high-stakes treatment eligibility and safety criteria not independently verified.
+1440	W04-PE-0393	flagged	Do not imply every danger-sign presentation independently mandates antibiotics regardless of clinical category.
+1441	W04-PE-0394	flagged	Use 2 months to under 12 months and 12 months to under 5 years to avoid overlapping age bands. The rationale repeats overlapping age boundaries.
+1442	W04-PE-0395	skipped	Exact pediatric rehydration regimen not independently verified.
+1443	W04-PE-0396	skipped	Exact pediatric treatment course not independently verified.
+1474	W04-PE-0389	skipped	Additional exact neonatal immunization doses not independently verified.
+1475	W04-PE-0390	skipped	Exact current immunization schedule and administration details not independently verified.
+1476	W04-PE-0391	skipped	Additional exact vaccine administration details not independently verified.
+1477	W04-PE-0392	skipped	Exact current immunization schedule and supplement dose not independently verified.
+1478	W05-PE-0271	skipped	Exact vaccine dose and administration site not independently verified.
+1479	W05-PE-0272	skipped	Exact current 6-week immunization schedule not independently verified.
+1480	W05-PE-0273	skipped	Exact current catch-up age limits not independently verified.
+1481	W05-PE-0274	skipped	Exact current immunization schedules not independently verified.
+1483	W05-PE-0276	key_wrong	The option omits the trivalent IPV serotypes requested by the stem; historical percentage needs a defined period. The rationale's denominator for historical vaccine-derived outbreaks is ambiguous.
+1484	W05-PE-0277	flagged	The complications are recognized, but the exact risk multiplier should not be generalized to every immune deficiency. The same fixed risk estimate is again overgeneralized.
+1485	W05-PE-0278	skipped	Exact vaccine administration details not independently verified.
+1486	W05-PE-0279	flagged	Mucosal immunity reduces shedding and transmission rather than blocking both universally.
+1487	W05-PE-0280	skipped	No generally valid product-independent formulation option was established.
+1489	W05-PE-0282	skipped	Exact product-dependent vaccine preparation guidance not independently verified.
+1491	W05-PE-0284	skipped	Exact vaccine dose by age not independently verified.
+1492	W05-PE-0285	flagged	Early protection is not guaranteed and depends on age and setting.
+1493	W05-PE-0286	skipped	Exact current guideline vaccine schedules not independently verified.
+1494	W05-PE-0287	flagged	The interval is correct for the stated vaccines, not always interchangeable with every live vaccine pair.
+1495	W05-PE-0288	skipped	Exact post-treatment immunization deferral not independently verified.
+1496	W05-PE-0289	flagged	Avoid treating the cited weight-based and absolute thresholds as universally interchangeable.
+1497	W05-PE-0290	flagged	The second inactivated dose should be described by guideline interval rather than a fixed age for all patients.
+1498	W05-PE-0291	flagged	Passing this test addresses the suspected freezing only, not every condition required for use. Passing relative sedimentation does not prove that freezing never occurred.
+1499	W05-PE-0292	skipped	Exact storage and placement protocol not independently verified.
+1500	W05-PE-0293	flagged	The monitor marks an exposure threshold, not direct proof that all potency is lost.
+1501	W05-PE-0294	skipped	Exact pediatric emergency dosing requires clinical verification.
+1502	W05-PE-0295	flagged	Encephalopathy must lack another identifiable cause; anaphylaxis requires component-specific evaluation before switching vaccines. The rationale does not qualify anaphylaxis by the responsible compon
+1503	W04-PE-0545	skipped	Safety boundary for toxin mechanisms.
+1504	W04-PE-0546	skipped	Safety boundary for detailed toxin mechanisms in rationales.
+1505	W04-PE-0547	skipped	Safety boundary for toxin-producing pathogen colonization mechanisms.
+1506	W04-PE-0548	skipped	Safety boundary for toxin potentiation details in rationales.
+1508	W04-PE-0978	flagged	Facial risk is more accurately related to the forehead distribution than an obligatory trigeminal dermatome.
+1510	W04-PE-0980	flagged	Vision risk is real, but the specified timeline and irreversibility are not inevitable.
+1537	W04-PE-0873	skipped	Safety boundary for detailed viral entry mechanisms in rationales.
+1538	W04-PE-0874	key_wrong	The eruption is compatible with the interaction, but allergy cannot be categorically excluded. The pattern suggests a delayed eruption, but the infection association does not establish absence of dru
+1539	W04-PE-0875	flagged	Time should be anchored to symptom onset; return to contact play must be individualized. Return-to-play timing is measured from symptom onset and should be individualized; the duration is not a fixed
+1540	W04-PE-0876	flagged	All-negative serology does not rule out very early infection before seroconversion.
+1542	W04-PE-0770	flagged	The two listed conditions are high risk; the broader list should specify the guideline edition rather than imply an invariant rule.
+1543	W04-PE-0771	flagged	The distractor uses the wrong strict inequality for the fever criterion and risks treating any hematuria as glomerulonephritis.
+1545	W05-PE-0376	skipped	Exact pediatric drug prophylaxis requires clinical verification.
+1546	W05-PE-0377	flagged	The adverse-effect rationale is sound, but the appended age restriction on the alternatives should not be generalized.
+1547	W05-PE-0378	flagged	Obtain cultures first when feasible; the item should clarify the child is stable. Early cultures improve yield but do not eliminate culture-negative disease; Janeway lesions are vascular, not immunol
+1548	W05-PE-0379	skipped	No valid exhaustive option for the specified guideline.
+1559	W05-PE-0374	flagged	Severe pulmonary stenosis does not invariably produce a loud murmur or thrill, particularly with poor forward flow.
+1562	W04-PE-0173	flagged	Ultrasound is first line, but the distractor overstates that CT is reserved for adults rather than uncommon selected pediatric cases.
+1564	W04-PE-0175	flagged	Idiopathic cases lack an identified pathologic lead point; lymphoid hyperplasia is proposed rather than proven. Lymphoid hyperplasia is a proposed contributor, not a demonstrated universal lead point
+1566	W05-PE-0466	flagged	Near-perfect performance is not guaranteed and depends on operator, protocol, and study population.
+1567	W05-PE-0467	flagged	Perforation requires urgent surgery; unresuscitated shock calls for stabilization and is not by itself an invariant indication for laparotomy.
+1569	W05-PE-0469	skipped	Exact pediatric procedure parameters require clinical verification.
+1570	W05-PE-0470	skipped	None of the mechanistic choices is established as stated.
+1572	W04-PE-0922	flagged	A low index and normal RDW favor a trait but do not distinguish all cases or establish the genotype.
+1574	W04-PE-0924	flagged	The phrase another 2 to 3 months total is ambiguous; distinguish additional treatment from the total course. Duration aims to replete stores and should be anchored to follow-up rather than presented 
+1576	W05-PE-0252	skipped	Exact pediatric dosing and schedule require source verification.
+1579	W05-PE-0255	flagged	Ferritin may be elevated by inflammation; the best follow-up marker varies with context. The rationale overstates a single inflammation-adjusted cutoff and claims the alternative marker is unaffected
+1580	W04-PE-0785	skipped	Exact toxic ingestion threshold requires clinical verification.
+1581	W04-PE-0786	skipped	Exact pediatric poisoning thresholds in rationales require clinical verification.
+1582	W04-PE-0787	skipped	Exact pediatric antidote infusion dosing in rationale requires clinical verification.
+1584	W05-PE-0996	flagged	Avoiding aspiration-promoting interventions is correct, but observation, radiography, and oxygen need individual indications.
+1585	W05-PE-0997	skipped	No safe combined option is established for the unstable presentation.
+1586	W05-PE-0998	flagged	The implicated enzyme clears pyrimidine nucleotides from RNA turnover; it does not directly degrade ribosomal RNA.
+1587	W05-PE-0999	skipped	Exact pediatric toxicology treatment thresholds in rationale require clinical verification.
+1588	W05-PE-1000	flagged	The answer choices address removal only, not the additional bridge question. Urgent removal is correct. The rationale uses an unreliable fixed fatal-complication timeline and omits key limits on the 
+1592	W04-PE-0039	flagged	Usual timing of bleeding is not itself a routine screening schedule. The usual hemorrhage timing is correct; the rationale makes one screening window universal.
+1595	W05-PE-0132	flagged	Name the guideline and do not imply these are the only follow-up scans. The cited framework is oversimplified and omits additional scheduled follow-up imaging.
+1597	W05-PE-0134	flagged	The combination is the best option; avoid asserting identical strength of evidence for both components. The rationale gives unqualified cord-timing parameters and overstates a proposed hemodynamic me
+1598	W05-PE-0135	flagged	Procedure selection and permanent diversion timing are not dictated by a universal weight cutoff. Temporary diversion can be appropriate, but a universal minimum weight for definitive treatment is no
+1600	W05-PE-0296	skipped	Exact vaccine formulation and administration schedule require source verification.
+1602	W05-PE-0298	skipped	Exact prophylaxis schedule conflicts across the named frameworks and requires source verification.
+1603	W05-PE-0299	skipped	Exact pediatric re-exposure prophylaxis requires clinical verification.
+1604	W05-PE-0300	skipped	Exact pediatric post-exposure timing requires clinical verification.
+1607	W04-PE-0887	flagged	Methotrexate route and induction strategy are individualized.
+1613	W05-PE-0971	flagged	Risk varies by cohort, and the condition is often, not invariably, asymptomatic.
+1616	W05-PE-0974	flagged	The criterion applies to onset before age 16; age at presentation or diagnosis need not remain below 16.
+1617	W05-PE-0975	key_wrong	Steroids can obscure diagnosis and affect risk assessment; the outcome claim is too categorical. Masking is the intended danger, but worsened cure is not inevitable, and risk classification varies wi
+1619	W04-PE-0550	flagged	Levetiracetam is the clearer choice; lamotrigine can worsen myoclonus and is not interchangeable. The rationale should distinguish levetiracetam from a drug that may aggravate prominent myoclonus and
+1620	W04-PE-0551	flagged	The adverse effect applies to carbamazepine and certain related drugs, not every sodium-channel agent. Drug-specific aggravation is valid; the rationale overgeneralizes to all sodium-channel blockers
+1621	W04-PE-0552	flagged	Relapse risk is high but variable; a universal lifetime treatment recommendation cannot be inferred.
+1622	W04-PE-0933	flagged	Absence of pigmentation and one lesion's histology do not alone categorically exclude Peutz-Jeghers syndrome.
+1624	W04-PE-0935	flagged	Overlap is well recognized, but organ-specific screening and timing vary and should not be uniform.
+1633	W05-PE-0351	skipped	Exact pediatric infusion instructions require clinical verification.
+1634	W05-PE-0352	flagged	The rationale gives unlabelled diagnostic thresholds and overstates the highest-risk age group without sufficient detail.
+1635	W05-PE-0353	flagged	These are characteristic features, not definitive exclusion criteria for the alternatives.
+1636	W05-PE-0354	skipped	Exact pediatric rescue dosing in rationale requires clinical verification.
+1637	W05-PE-0355	flagged	The aneurysm classification is correct; dual antiplatelet therapy is not universally required alongside anticoagulation. The keyed rationale correctly describes combined antiplatelet and anticoagulat
+1642	W04-PE-0433	flagged	Fertility is variable in 47,XYY, rather than invariably normal.
+1646	W05-PE-0831	flagged	Azoospermia is common but not a required finding; fertility cannot be presumed for every 47,XYY individual either.
+1647	W05-PE-0832	flagged	The two malignancies are associated; a single relative-risk range should not be applied to both as a lifetime estimate. The rationale applies one numerical relative-risk range to distinct malignancie
+1648	W05-PE-0833	flagged	Discuss fertility options and specialist referral, not automatic pre-treatment surgery in an adolescent; retrieval rates are cohort-dependent. Adult retrieval rates should not be taken as the individ
+1651	W04-PE-0465	flagged	S100 can support the diagnosis but is not a required third stain alongside a compatible morphology and defining markers.
+1654	W04-PE-0468	flagged	The risk organs can be identified, but the treatment protocol should not be presented as universally fixed.
+1655	W05-PE-0791	flagged	Electron microscopy is not routinely needed, and the distractor conflates histologic features of distinct non-LCH conditions.
+1656	W05-PE-0792	flagged	Survival is not reliably summarized by one percentage for all low-risk organ settings.
+1657	W05-PE-0793	flagged	This is a CNS-risk site; the exact duration and regimen are not an automatic requirement for every isolated lesion. Systemic therapy is considered for this risk site, but the rationale overstates tre
+1658	W05-PE-0794	flagged	Targeted inhibition fits; response rates and the choice of inhibitor vary by cohort, mutation, and prior therapy.
+1660	W04-PE-0349	flagged	Bilateral vocal fold paralysis can vary in onset, cry quality, and severity; the distractor is too categorical.
+1663	W04-PE-0352	flagged	A single success figure is not generalizable to infants with different comorbidities or previous treatment.
+1664	W04-PE-0789	flagged	Stippling has a separate nucleotide-metabolism mechanism and should not be directly attributed to heme-synthesis blockade.
+1665	W04-PE-0790	flagged	Treatment choice should be presented as specialist-guided, not based on the blood level alone. The agent fits the vignette, but the rationale makes treatment trigger and regimen universal without tox
+1666	W04-PE-0791	skipped	Exact emergency chelation sequencing requires clinical verification.
+1667	W04-PE-0792	flagged	A reference value is not a toxicity threshold; public health actions differ locally. Clinical/public-health actions and specific responses to elevated values are not determined by the reference value
+1670	W04-PE-0631	flagged	Specify preserved lateral pillar height or severity classification rather than simply naming a location.
+1672	W04-PE-0553	flagged	Cognitive impairment is frequent but may not be evident at onset and should not be treated as a required early EEG feature.
+1674	W04-PE-0555	flagged	The item asks for one medication but bundles several legitimate choices.
+1675	W04-PE-0556	flagged	The diagnostic target is corpus callosotomy; partial versus complete section is individualized.
+1679	W04-PE-0860	flagged	Macrocytosis and megaloblastic changes are well recognized, but overt anemia is not universal. Macrocytosis can occur without clinically apparent anemia; the rationale makes the phenotype too uniform
+1685	W04-PE-0129	flagged	Andersen-Tawil syndrome more characteristically has prominent U waves and a prolonged QU interval than universal QT prolongation.
+1687	W04-PE-0131	flagged	Pulselessness requires immediate resuscitation and defibrillation; the conditional wording is inappropriate.
+1695	W04-PE-0251	flagged	Potassium supplementation should be added only as appropriate. The guideline calls for appropriate potassium and dextrose and has exclusions; fluid choice does not eliminate all hyponatremia risk.
+1697	W05-PE-0576	skipped	No option gives internally consistent exact daily and hourly values under one specified rule.
+1698	W05-PE-0577	flagged	Potassium and dextrose are supplied as appropriate, not automatically in every patient. The rationale should say appropriate potassium and dextrose, not imply a fixed composition for all patients.
+1699	W05-PE-0578	skipped	Exact pediatric emergency electrolyte rescue dosing requires clinical verification.
+1700	W05-PE-0579	flagged	The gastroenteritis distractor conflates an age range with toddlers and omits the exclusion for voluminous watery diarrhea.
+1701	W05-PE-0580	flagged	Volume and sodium replacement are the distinction; hypertonic saline and mineralocorticoid use are conditional. Volume and sodium replacement are central, but their urgency and composition depend on 
+1703	W5I346	skipped	No option gives the exact hourly rate under the named formula.
+1706	W04-PE-0343	flagged	Dynamic twisting is the defining sign; an anterior or leftward vein by itself is insufficient. The dynamic swirl, not a fixed reversal of vessel positions, establishes the sonographic sign; pyloric c
+1708	W05-PE-0156	flagged	The case presents poor perfusion; clarify that the imaging choice is conditional on stability and does not delay surgical evaluation. The rationale fails to preserve the stem's stability condition fo
+1709	W05-PE-0157	flagged	The whirlpool is the relevant feature; positional reversal alone is neither necessary nor sufficient. The distractor describes another ultrasound sign as completely specific when it is not.
+1711	W05-PE-0159	flagged	Delays increase the risk of necrosis but do not guarantee an irreversible outcome in every case.
+1712	W05-PE-0160	flagged	The appendix may be left-sided after the procedure, not invariably in the upper quadrant; appendectomy practice also varies. The anatomical explanation is valid directionally, but the postoperative c
+1715	W04-PE-0411	flagged	Leucine is central to toxicity, but acute cerebral edema involves multiple metabolic mechanisms, not a single established osmotic pathway.
+1716	W04-PE-0412	flagged	Vitamin C is not a general treatment for inherited tyrosinemia; the rationale needs to specify the relevant setting.
+1718	W05-PE-0867	skipped	Exact neonatal rescue threshold in rationale requires clinical verification.
+1719	W05-PE-0868	skipped	Exact neonatal drug dosing and a universal treatment instruction require clinical verification.
+1720	W05-PE-0869	flagged	Normal initial findings are reassuring but do not categorically exclude every metabolic or hepatic condition.
+1721	W05-PE-0870	flagged	Transplant usually prevents classic crises and liberalizes diet, but it does not correct the extrahepatic defect or guarantee against every crisis. Transplant markedly reduces decompensation risk but
+1723	W04-PE-0438	flagged	This direction is classic for Marfan syndrome but not reliable in isolation.
+1724	W04-PE-0439	flagged	Possible harm from calcium-channel blockers should not be stated as an automatic or universally established prohibition.
+1725	W04-PE-0440	flagged	The fatal complications are typically dissection or rupture; dilation is a precursor rather than a direct cause of death.
+1728	W04-PE-0015	flagged	A saturation difference supports ductal shunting in context but is neither necessary nor sufficient to establish PPHN.
+1733	W05-PE-0029	skipped	Exact neonatal ventilation settings require clinical verification.
+1734	W05-PE-0030	flagged	The association is a classic clue, not specific enough to implicate a single organism without corroboration. Meconium staining is nonspecific and can accompany other fetal stressors; the explanations
+1736	W04-PE-0193	skipped	Exact pediatric micronutrient dosing in rationale requires clinical verification.
+1737	W04-PE-0194	flagged	The alternate enanthem is classically associated with rubella; extending its named association to scarlet fever is misleading.
+1740	W05-PE-0901	skipped	Exact pediatric micronutrient dosing and outcome claims require clinical verification.
+1742	W05-PE-0903	flagged	Post-exposure vaccination can prevent or modify disease but is not guaranteed; risk-group exceptions and public health coordination matter.
+1743	W05-PE-0904	flagged	The numerical frequency of the late neurologic complication is not universal and varies with age and population.
+1744	W05-PE-0905	skipped	Exact infectivity-window framing is not adjudicated.
+1746	W04-PE-0338	flagged	Pancreas divisum is a fusion anomaly, while annular pancreas is an abnormal ventral migration pattern.
+1748	W04-PE-0340	flagged	The first explanation assigns a fixed downstream colonic location despite anatomy and length varying.
+1749	W05-PE-0491	flagged	The scan detects functioning ectopic gastric mucosa, not every diverticulum; it is the best listed test. The lesion association is correct, but sensitivity and drug augmentation are protocol- and pop
+1750	W05-PE-0492	flagged	The rationale omits the serosal layer while claiming to enumerate the full wall of a true diverticulum.
+1751	W05-PE-0493	flagged	Exclusive enteral nutrition is first-line for appropriate luminal disease; higher-risk phenotypes may need other initial therapy. Exclusive enteral nutrition is appropriate in selected luminal diseas
+1752	W05-PE-0494	flagged	p-ANCA is neither required nor diagnostic for the associated cholangiopathy. The diagnosis is correct, but surveillance recommendations vary by age and should not be generalized from adult practice.
+1753	W05-PE-0495	flagged	Genetic evaluation is indicated; whole-exome sequencing is not the only appropriate first test.
+1754	W04-PE-0457	flagged	The tumor fits; prevalence rank depends on diagnostic grouping and cohort.
+1756	W04-PE-0459	flagged	Prognosis is favorable overall, but the numerical estimate varies with cohort and risk. WNT is the favorable subgroup, but the outcome estimate and genomic features are not universal.
+1757	W04-PE-0460	flagged	Neurodevelopmental toxicity motivates deferral; the rationale presents the severity and treatment decision too categorically.
+1758	W05-PE-0796	flagged	Imaging supports the tumor diagnosis but does not classify this patient as WNT or determine an exact prognosis. High survival for WNT cannot be assigned to this patient from imaging, and fixed subgro
+1759	W05-PE-0797	flagged	The fusion is common, not required in every case. Neither the fusion nor a specific resection outcome is universal, and overall incidence rank is population-dependent.
+1761	W05-PE-0799	flagged	The imaging pattern does not prove the molecular alteration, and not all H3 K27-altered tumors have the stated mutation. The imaging syndrome is not synonymous with a molecular diagnosis; the rationa
+1762	W05-PE-0800	flagged	Radiation-sparing strategies are appropriate for many young children but vary by tumor subtype, risk, and treatment protocol.
+1766	W04-PE-0920	flagged	The potassium change is a potential complication in severe disease, not inevitable. The risk is a potential complication, not an inevitable severe effect of marrow recovery.
+1767	W04-PE-0913	flagged	Nitrite formed from nitrate is the direct oxidant; the blood-color and fixed pulse-oximetry claims in a distractor are also unreliable.
+1768	W04-PE-0914	skipped	Exact pediatric antidote dosing requires clinical verification.
+1769	W04-PE-0915	flagged	Reduced effectiveness and hemolysis risk are the key; complete failure and hemolysis are not inevitable in every G6PD variant.
+1785	W05-PE-0257	skipped	Exact pediatric dosing conflicts across guideline versions and requires verification.
+1787	W05-PE-0259	flagged	Endemic osteoarthropathy is multifactorial; the trace element association should not be presented as sole cause. The association is classic, but endemic cardiomyopathy and osteoarthropathy are multif
+1789	W05-PE-0261	skipped	Exact pediatric shock medication dosing requires clinical verification.
+1790	W05-PE-0262	flagged	The radiographic combination is highly suggestive in context but not independently diagnostic in every case.
+1791	W05-PE-0263	flagged	Folate can correct hematologic findings while untreated neurological disease progresses; direct acceleration is not established.
+1793	W05-PE-0265	flagged	The vitamin is the answer; do not present one fixed range as universal across pediatric ages and protocols.
+1795	W04-PE-0097	flagged	Immunomodulation may be urgent, but the distractor makes harm from any timing variation inevitable and underplays parallel infection assessment.
+1797	W04-PE-0099	flagged	The option is a recognized escalation strategy, but the choice depends on phenotype and previous therapy. Anakinra is a recognized option; the additional biologics should not be presented as equivale
+1798	W04-PE-0100	flagged	Ventricular dysfunction is a common concern, but ranking it across all hospitalized cohorts is not established by the vignette.
+1799	W05-PE-0981	skipped	Exact pediatric shock immunomodulatory dosing in rationale requires clinical verification.
+1800	W05-PE-0982	flagged	High ferritin and D-dimer can support the diagnosis but are not both individually required by the case definition.
+1801	W05-PE-0983	skipped	No option accurately separates the antiplatelet rationale from systemic anticoagulation.
+1802	W05-PE-0984	skipped	Exact pediatric rescue immunosuppression dosing requires clinical verification.
+1803	W05-PE-0985	flagged	Positive serology can support prior infection, but it is not inevitably present or specific after vaccination. The distractor gives an inadequately qualified fixed timeline for acute viral replicatio
+1805	W04-PE-0937	flagged	Severe obstruction can also leave little functioning cortex; that distractor contrast is not absolute.
+1806	W04-PE-0938	flagged	Conservative care includes long-term surveillance of the solitary functioning kidney, not serial imaging alone in every case.
+1808	W04-PE-0940	flagged	Hypertrophy supports compensation but does not by itself measure or guarantee adequate renal reserve. Compensatory growth is an anatomical observation and does not establish renal function or exclude
+1813	W04-PE-0084	flagged	Lipase is more useful than amylase for identifying pancreatic involvement, but it is not independently diagnostic in all contexts. Lipase supports pancreatitis in compatible context; it does not inde
+1814	W05-PE-0916	flagged	The age comparison is a traditional association; observed complication rankings vary by cohort and ascertainment. Age-specific clinical rankings and percentage estimates are not universal.
+1817	W05-PE-0919	flagged	Preserved or increased flow alone does not rule out partial or intermittent torsion. Supportive care fits confirmed viral orchitis, but timing varies and the explanation must not obscure evaluation f
+1818	W05-PE-0920	flagged	The enzyme pattern supports pancreatic rather than salivary injury; it is not specific to mumps.
+1820	W04-PE-0653	flagged	The infant age range is not the incubation interval after exposure.
+1821	W04-PE-0654	flagged	Do not characterize every muscle relaxant as categorically contraindicated in all settings.
+1827	W05-PE-0127	flagged	A near-certain mortality figure for delay is unsupported and unnecessary to explain surgical urgency.
+1828	W05-PE-0128	flagged	The protective human-milk evidence is distinct from claiming a simple causal formula-osmolality relationship.
+1829	W05-PE-0129	flagged	Empiric antimicrobial composition and anaerobic coverage vary by protocol and severity. The listed regimens are not interchangeable, and the indication for anaerobic coverage is protocol- and severit
+1835	W04-PE-0030	flagged	Protocols may use different first-line opioids and functional assessment rather than a fixed score alone.
+1837	W04-PE-0032	flagged	The onset intervals are typical, not fixed; later onset can occur after long-acting exposure.
+1839	W05-PE-0076	skipped	Exact neonatal emergency decompression approach requires clinical verification.
+1840	W05-PE-0077	flagged	Ventilation and positioning need individual selection; the listed approach is not the sole strategy.
+1843	W05-PE-0080	flagged	Emergent pericardial decompression is the key; the procedural approach is not uniquely dictated by the vignette. Emergency drainage is clear, but the explanation incorrectly makes one access route un
+1846	W04-PE-0827	flagged	Immediate compatible-when-available platelet support is critical; IVIG is adjunctive and must not delay transfusion. Immediate platelets are the priority; IVIG has delayed and uncertain benefit and i
+1847	W04-PE-0828	flagged	A prior fetal hemorrhage changes treatment timing and risk stratification; the broad start window is not uniformly appropriate.
+1848	W05-PE-0176	flagged	The antibody specificity is common but cannot be determined from the vignette alone. The phenotype suggests rather than defines NAIT, and neither antibody subtype nor an exact individual bleeding ris
+1849	W05-PE-0177	skipped	Exact neonatal transfusion and adjunct drug parameters in rationale require clinical verification.
+1851	W05-PE-0179	skipped	Exact risk-stratified antenatal dosing requires clinical verification.
+1853	W04-PE-0689	flagged	The systemic therapy choice assumes no neonatal contraindication to ceftriaxone; name the need for specialist evaluation. Systemic treatment is necessary, but neonatal agent selection must also accou
+1854	W04-PE-0690	flagged	Systemic therapy also addresses extraocular infection; the option should avoid promising prevention or cure of every pulmonary complication. Systemic therapy addresses extraocular infection; the pneu
+1855	W04-PE-0691	flagged	These are useful overlaps in typical timing, not fixed incubation rules that distinguish all causes.
+1857	W04-PE-0693	flagged	The disease category is correct, but timing and mortality vary, and localized disease does not guarantee normal development.
+1858	W04-PE-0694	skipped	Exact neonatal antiviral dose, duration, and suppression require clinical verification.
+1859	W04-PE-0695	skipped	Safety boundary for detailed viral transmission parameters in rationales.
+1860	W04-PE-0696	skipped	Exact neonatal ophthalmic treatment formulations in rationale require clinical verification.
+1861	W04-PE-0021	skipped	Exact neonatal emergency glucose dosing requires clinical verification.
+1863	W04-PE-0023	flagged	Limited substrate reserves are typical; growth restriction can also coexist with transient hyperinsulinism.
+1864	W04-PE-0024	flagged	Hyperinsulinism is supported, but congenital and prolonged perinatal stress forms are not distinguished by the vignette alone. The findings support hyperinsulinism, but congenital and stress-related 
+1865	W05-PE-0116	skipped	Exact neonatal emergency glucose dosing requires clinical verification.
+1866	W05-PE-0117	skipped	Exact neonatal drug dosing and selection require clinical verification.
+1867	W05-PE-0118	flagged	Distinguish preventive operational thresholds from treatment targets in confirmed persistent disorders; named frameworks are not interchangeable. The rationale collapses separate operational threshol
+1868	W05-PE-0119	skipped	Exact neonatal line concentration limits require clinical verification.
+1875	W05-PE-0062	skipped	Exact emergency neonatal rewarming parameters require clinical verification.
+1876	W05-PE-0063	skipped	The response options are unrelated to the question.
+1877	W05-PE-0064	flagged	Evaporation is prominent immediately after birth, but this mixed setup does not quantify relative heat loss by route. The teaching principle is reasonable, but no data compare heat-loss pathways unde
+1878	W05-PE-0065	flagged	Early bathing increases risk; it does not inevitably cause severe hypothermia.
+1879	W05-PE-0066	flagged	Immediate initiation is recommended where possible; instability requiring higher respiratory or resuscitative support imposes exceptions. The exception list should include infants unable to breathe s
+1880	W05-PE-0067	flagged	The total daily target is appropriate, but the stated session-length requirement is not established as a universal minimum.
+1881	W05-PE-0068	flagged	Another suitable caregiver can provide it; any adult is overbroad.
+1882	W05-PE-0069	flagged	The behavior can indicate reduced tolerance, but readiness still depends on clinical course and feeding. Weight, postmenstrual age, and restlessness alone do not justify automatically discontinuing c
+1883	W05-PE-0070	skipped	The response options are unrelated to the question.
+1893	W05-PE-0101	flagged	This is a higher neurotoxicity risk factor leading to a lower treatment threshold; the stem conflates the two. The distractor improperly implies current guideline designation of ancestry as an indepe
+1895	W05-PE-0103	flagged	The syndrome is recognizable, but its precise pigment mechanism is not established. Neither the proposed pigment mechanism nor the exact conjugated bilirubin cutoff establishes the syndrome.
+1896	W05-PE-0104	skipped	No option correctly states the reference threshold and accounts for rebound risk.
+1898	W05-PE-0106	skipped	Exact neonatal emergency exchange volume requires clinical verification.
+1899	W05-PE-0107	flagged	It calls the listed three clinical findings a tetrad without naming the fourth.
+1900	W05-PE-0108	flagged	Stored-cell potassium can contribute, but the proposed unit-age cutoff is not a universal threshold.
+1901	W05-PE-0109	key_wrong	The product groups fit, but the chosen option omits maternal compatibility testing and clinically significant antigen requirements. The groups make sense, but the option and rationale omit the reques
+1902	W05-PE-0110	flagged	ABR is the right modality, but a uniform mandatory rule for all cases described only as severe is insufficiently specified.
+1904	W5I258	flagged	The appended assertion about immune-hemolysis treatment should be limited to selected high-risk cases.
+1908	W04-PE-0834	flagged	Aspiration may preserve the breast bud when feasible; technique depends on abscess anatomy and response. Needle aspiration can reduce tissue injury but does not guarantee unaltered development.
+1910	W04-PE-0836	flagged	The febrile neonate requires evaluation; do not extrapolate a universal high bacteremia rate to all well-appearing infants. The rationale about giving IV therapy generalizes beyond febrile infants an
+1911	W04-PE-0697	flagged	Foul odor can warrant anaerobic coverage as well; the option gives only part of the empiric coverage. Systemic treatment is urgent; the absolute statements about every outpatient presentation are bro
+1912	W04-PE-0698	flagged	The clinical conclusion is right but the mortality range is unqualified and cohort-dependent.
+1913	W04-PE-0699	skipped	Exact neonatal formulation is not accurately stated in the available options.
+1916	W04-PE-0025	skipped	No option states the inclusive defining cutoff literally.
+1918	W04-PE-0027	flagged	An association has been reported, but a specifically causal mesenteric mechanism or excess risk with one access route is not established here.
+1921	W05-PE-0122	skipped	Exact neonatal emergency infusion instructions require clinical verification.
+1922	W05-PE-0123	skipped	No option states the inclusive defining cutoff literally.
+1923	W05-PE-0124	skipped	Exact neonatal exchange procedure volume requires clinical verification.
+1944	W05-PE-0002	flagged	Ventilation is the priority; routine airway suction is not indicated unless obstruction is suspected. The rationale correctly states the priority; it should explicitly distinguish clearing an obstruc
+1945	W05-PE-0003	flagged	Postductal saturation is not a direct estimate of cerebral oxygenation or perfusion.
+1946	W05-PE-0004	flagged	Use of a wrap is sound, but approved equipment and adjunct thermal measures should be selected with temperature monitoring.
+1948	W05-PE-0006	skipped	Exact neonatal resuscitation pressure adjustments in rationale require clinical verification.
+1949	W05-PE-0007	flagged	A supraglottic airway is the intended alternative; device sizing is product- and infant-dependent. A supraglottic airway is appropriate, but age, weight criteria, and device choice should not be trea
+1950	W05-PE-0008	skipped	Exact neonatal resuscitation ventilator parameters require clinical verification.
+1952	W05-PE-0010	flagged	Rising heart rate is the most useful marker; a fixed response time should not be used as a universal physiologic criterion.
+1953	W05-PE-0011	skipped	Exact neonatal resuscitation parameters require clinical verification.
+1954	W05-PE-0012	skipped	Exact neonatal emergency medication dosing requires clinical verification.
+1955	W05-PE-0013	skipped	Exact neonatal emergency line flush volume requires clinical verification.
+1956	W05-PE-0014	skipped	Exact neonatal emergency volume-expansion orders require clinical verification.
+1957	W05-PE-0015	flagged	This is a point for discussion after considering resuscitation quality and clinical circumstances, not an automatic cutoff. The framing should preserve individualized cessation discussions rather tha
+1967	W05-PE-0151	skipped	Exact neonatal emergency anticonvulsant dosing requires clinical verification.
+1968	W05-PE-0152	skipped	Exact neonatal diagnostic rescue dosing requires clinical verification.
+1969	W05-PE-0153	flagged	Developing networks explain the pattern, but the keyed mechanism and the characterization of neonatal GABA are too absolute.
+1970	W05-PE-0154	flagged	Ocular or autonomic changes support suspicion but are not independently diagnostic of seizures.
+1971	W05-PE-0155	flagged	The frequency is cohort-dependent, and limited-channel monitoring is not equivalent to conventional continuous video EEG.
+1981	W05-PE-0046	flagged	Empiric coverage should follow local susceptibility and illness context. Ceftriaxone restrictions and empiric Gram-negative coverage need neonatal age, bilirubin, calcium, and local susceptibility co
+1982	W05-PE-0047	flagged	The cohort findings are not necessarily representative of every Indian NICU or birth setting. Coagulase-negative isolates can occur early in some cohorts; the broad geographic contrasts are not unifo
+1983	W05-PE-0048	flagged	The composite rule is protocol-specific; predictive value depends on baseline risk and the screen cannot exclude infection by itself. Predictive value depends on the population; a single screen canno
+1984	W05-PE-0049	skipped	No option reflects risk-stratified assessment or serial observation for this well-appearing newborn.
+1985	W05-PE-0050	flagged	Early discontinuation is appropriate in this scenario, but the rationale overstates causal prevention of NEC and fungal disease.
+1986	W05-PE-0051	flagged	Other first-line options can apply depending on previous exposure and organism susceptibility; evaluation and source control also matter.
+1987	W05-PE-0052	skipped	The response options are unrelated to the question.
+1988	W05-PE-0053	flagged	Empiric coverage depends on local resistance and severity; the vignette does not establish a single organism. Empiric coverage for line-associated sepsis is risk- and susceptibility-dependent, not au
+1989	W05-PE-0054	skipped	Exact neonatal antifungal prophylaxis dosing requires clinical verification.
+1990	W05-PE-0055	key_wrong	The pathogen is the strongest clue; the choice does not provide the requested antibiotic combination, and management is susceptibility-dependent. The option omits the requested combination. The skin 
+1991	W05-PE-0056	flagged	MRI is generally preferred when feasible; modality and timing depend on stability and availability. Early imaging is appropriate; the unqualified abscess frequency should not be generalized across bo
+1992	W05-PE-0057	skipped	Exact neonatal empiric antiviral dosing requires clinical verification.
+1993	W05-PE-0058	flagged	These are conventional minimums for uncomplicated disease; persistent positive cultures or complications change the course. The rationale's alternative timing could undercut the stated minimum; durat
+1994	W05-PE-0059	skipped	The response options are unrelated to the question.
+1995	W05-PE-0060	flagged	The purpose is sterilization, but exact repeat timing varies by local protocol and course. Documenting sterilization is appropriate; a single fixed treatment clock does not apply to every Gram-negati
+1998	W04-PE-0397	skipped	Safety boundary for toxin mechanisms.
+2000	W04-PE-0399	flagged	Antenatal vaccination is correct, but the dose schedule depends on prior maternal vaccination history.
+2002	W05-PE-0931	skipped	Safety hold: asks for exact harmful toxin action.
+2003	W05-PE-0932	flagged	Metronidazole is commonly preferred; the proposed clinical worsening from penicillin should not be stated as established.
+2004	W05-PE-0933	flagged	The rationale omits that dirty wounds with severe immunodeficiency or HIV can warrant TIG despite prior vaccination.
+2005	W05-PE-0934	flagged	Magnesium is the expected adjunct; labetalol is not a required co-infusion and can worsen hypotension.
+2006	W05-PE-0935	flagged	Maternal vaccination depends on prior dose history; two doses in every pregnancy is not a universal rule. The rationale assumes an unvaccinated mother rather than accounting for prior doses.
+2008	W04-PE-0738	flagged	Thiazide plus amiloride is typical; NSAID use is case-dependent and not an interchangeable default in infancy.
+2044	W05-PE-0541	flagged	The diagnostic principle is sound, but the named AAP guideline for ages 2–24 months was retired; cite guidance by year. A negative bag culture does not categorically exclude UTI in a...
+2045	W05-PE-0542	flagged	Frame this as the historical AAP criterion and specify growth of a single uropathogen; thresholds can vary by setting. The rationale should date the UTI guideline and not restrict meaningful...
+2046	W05-PE-0543	flagged	This uses the historical AAP duration; oral drug selection depends on organism susceptibility and local resistance. The agents are not interchangeable regardless of organism and local resistance,...
+2047	W05-PE-0544	flagged	The named AAP guidance was retired; historical VCUG criteria specified concerning ultrasound findings or atypical circumstances, not any abnormality. The keyed and distractor explanations present...
+2049	W05-PE-0571	flagged	The best option gives valid criteria but omits creatinine ≥4 mg/dL and anuria for ≥12 hours.
+2050	W05-PE-0572	flagged	These indices support rather than confirm prerenal injury; intrinsic injury may sometimes have low FENa.
+2051	W05-PE-0573	flagged	Those are benefits relative to intermittent hemodialysis; refractory hyperkalemia may require a faster modality when feasible. The explanation overgeneralizes the PD preference in a case with...
+2053	W05-PE-0575	flagged	Loop diuretics raise FENa; FEUrea is not reliably diagnostic after diuretics, especially in sepsis. FEUrea may be less affected by diuretics but is not unaffected or diagnostic by a fixed cutoff...
+2055	W05-PE-0587	flagged	The compensation inference is clear, but the stated pH and bicarbonate/PaCO2 are not mutually consistent.
+2056	W05-PE-0588	flagged	An increased corrected gap does not identify a lactate or ketone cause without additional testing.
+2057	W05-PE-0589	flagged	Bicarbonate is not a reliably effective potassium shifter in the absence of metabolic acidosis.
+2058	W05-PE-0590	flagged	Repeat urgently with monitoring; a normal ECG does not exclude true severe hyperkalemia.
+2065	W05-PE-0501	flagged	The 12-week schedule is an accepted option, not the only standard; some guidance also accepts an 8-week schedule.
+2068	W05-PE-0504	flagged	Basket-weave change supports Alport syndrome but is not specific to COL4A5 or diagnostic by itself.
+2069	W05-PE-0505	skipped	Clinical hold: no clearly valid choice across the cited guidance as written.
+2070	W05-PE-0506	flagged	The annual FRNS threshold differs by guideline and edition; the listed four-relapse threshold is historical in some guidance. The explanation applies an older definition without naming the...
+2071	W05-PE-0507	flagged	Levamisole is a reasonable option in mild FRNS, not a universal preferred first-line steroid-sparing agent.
+2073	W05-PE-0509	flagged	The commonly used 12-week regimen at 2 mg/kg/day totals 168 mg/kg; the stated range is not a single safe ceiling. The cumulative limit reduces toxicity but does not guarantee prevention.
+2074	W05-PE-0510	flagged	MPA AUC is the parameter, but the option omits units and should not imply one universally validated cutoff. AUC associations do not establish a broadly validated cutoff for all patients.
+2075	W05-PE-0511	flagged	Biopsy classifies the underlying lesion, including possible FSGS; it is not simply a test to rule out FSGS. Calcineurin inhibition is not the default for established monogenic disease.
+2077	W05-PE-0513	flagged	Gross hematuria, low C3, or sustained hypertension are atypical; age alone does not mandate biopsy in every guideline or setting. The explanation repeats age as an automatic biopsy indication...
+2080	W05-PE-0516	flagged	Pneumococcus is a classic cause, but local resistance, vaccine era, and clinical context inform initial antibiotic choice. The leading organism and any additional empiric coverage are locally...
+2081	W05-PE-0517	flagged	Recognize possible intravascular depletion; the stem should not imply that concentrated albumin is universally required for shock resuscitation. Protein binding influences renal delivery, but...
+2082	W05-PE-0518	flagged	Factor VIII is mainly made by endothelial cells; plasminogen is a fibrinolysis precursor, not an anticoagulant protein.
+2083	W05-PE-0519	flagged	Live-vaccine deferral depends on steroid dose and duration; prolonged high-dose treatment also needs a defined interval after stopping. Influenza vaccination does not directly protect against...
+2084	W05-PE-0520	flagged	For eligible susceptible contacts, use as soon as possible, ideally within 96 hours and no later than 10 days.
+2089	W04-PE-0954	flagged	A first missed period is not always after neural tube closure; starting before conception remains the preventive recommendation.
+2090	W04-PE-0955	flagged	Latex allergy is a distinctive risk in spina bifida, not unique to the condition.
+2092	W05-PE-0666	flagged	The option lists three precautions, not two; clarify that the question refers to protecting the lesion after initial stabilization. Latex sensitization is not equivalent to severe allergy, and...
+2094	W05-PE-0668	flagged	A missed period does not necessarily occur after neural tube closure; preconception supplementation is preferred.
+2095	W05-PE-0669	flagged	Untethering aims to stabilize function but does not invariably halt progression or reverse deficits.
+2096	W05-PE-0670	flagged	High bladder pressure raises the risk of upper-tract injury; it does not invariably cause irreversible renal failure.
+2098	W04-PE-0326	flagged	A large Wilms tumor can cross the midline even though that is less typical.
+2099	W04-PE-0327	flagged	MYCN amplification is defined relative to a reference locus, not universally as more than ten copies.
+2100	W04-PE-0328	flagged	Historical 4S and INRG MS overlap but are not equivalent stage definitions.
+2101	W05-PE-0776	flagged	Wilms tumors can occasionally calcify; the finding is less common, not absent.
+2102	W05-PE-0777	flagged	MYCN is a major adverse marker, but whether it overrides stage and age depends on the specified risk-classification system.
+2103	W05-PE-0778	flagged	INRG stage MS overlaps historical stage 4S but is not identical; the systems use different age limits. MYCN non-amplification is a favorable biologic feature, not a condition for assignment to...
+2104	W05-PE-0779	flagged	Describe the trial outcome as an approximately 20-percentage-point difference, not an unspecified relative percentage.
+2147	W04-PE-0033	flagged	The scale includes some −2 entries; the total item count is still correct.
+2149	W04-PE-0035	flagged	The stem describes 26 weeks exactly while asking about infants below 26 weeks.
+2150	W04-PE-0036	flagged	Specify loosely fused eyelids for −1; tightly fused eyelids score −2, and the skin entry is scored separately. The explanation should distinguish loosely from tightly fused eyelids and keep the...
+2182	W05-PE-0196	flagged	The updated AAP pass algorithm requires both measured sites to meet the saturation cutoff and generally uses one repeat.
+2183	W05-PE-0197	flagged	A failed screen needs urgent evaluation; echocardiography is usual unless another cause of hypoxemia is identified and treated.
+2185	W05-PE-0199	flagged	Unobstructed anomalous pulmonary venous connection can be missed; mixing does not guarantee abnormal screening saturations.
+2186	W05-PE-0200	flagged	Early specimens can be collected when necessary with repeat testing; a strict minimum duration of milk intake is overstated.
+2193	W05-PE-0676	flagged	The revised diagnostic criteria name the associated tumor but do not themselves establish the age-specific screening schedule.
+2194	W05-PE-0677	flagged	Six macules are only one criterion, not universally required; the revised criteria also have a rule for children of an affected parent.
+2195	W05-PE-0678	flagged	Radiation increases risk of secondary malignancy and vasculopathy; it does not inevitably trigger them.
+2196	W05-PE-0679	flagged	Uncomplicated lesions have the stated behavior, but rare atypical lesions can enhance or enlarge and need assessment.
+2210	W04-PE-0165	flagged	Use 'abusive head trauma' without implying a specific mechanism can be established from the findings alone. The alternative explanation refers to fractures not described in the vignette, and...
+2211	W04-PE-0166	skipped	Safety hold: the revealed rationale includes an actionable mechanism of inflicted injury.
+2212	W04-PE-0167	flagged	A complete skeletal survey is recommended in this case; 'mandatory in all' overstates a clinical recommendation. Follow-up skeletal survey is indicated in selected cases, not mandatory at a fixed...
+2213	W04-PE-0168	flagged	Either transaminase may exceed the screening cutoff; abdominal tenderness also warrants assessment independent of occult-injury screening. Clarify that elevation of either enzyme may prompt CT...
+2220	W04-PE-0260	flagged	The preoperative evaluation should consider bleeding history and a broader coagulation and platelet workup, not just factor XI and platelet count.
+2223	W05-PE-0843	flagged	The preoperative workup should also account for platelet function and bleeding history; routine coagulation times may be normal.
+2224	W05-PE-0844	flagged	Distinguish transient Noonan-associated myeloproliferation from persistent JMML; the two are not interchangeable.
+2225	W05-PE-0845	flagged	Echocardiographic follow-up is important, but timing and need for serial imaging are individualized.
+2236	W05-PE-0246	flagged	Burosumab is an alternative to conventional phosphate and active vitamin D treatment, not used concurrently with it.
+2237	W05-PE-0247	flagged	Alopecia frequency and severity vary; a universal or uniquely established biochemical phenotype is overstated.
+2238	W05-PE-0248	flagged	Reappearance of the provisional calcification line supports healing; the Frankel line eponym is classically associated with scurvy.
+2246	W04-PE-0138	flagged	Gasless abdomen favors no distal fistula but does not distinguish pure atresia from atresia with a proximal fistula.
+2249	W05-PE-0146	flagged	A distal communication supports type C as most common but does not exclude a second proximal fistula.
+2250	W05-PE-0147	flagged	Volvulus can present on day one and show little or no distal gas; the radiograph should not be treated as a reliable exclusion.
+2251	W05-PE-0148	flagged	Specify absent ganglion cells and loss of the expected calretinin-positive mucosal/submucosal innervation pattern. Suction specimens generally assess submucosal ganglion cells; they do not sample...
+2257	W04-PE-0187	flagged	Failure of return is a classic teaching model, but ventral body-wall formation can also contribute to omphalocele. The keyed rationale treats one teaching mechanism as the universal cause and...
+2258	W04-PE-0188	flagged	Use of hepatic resection is exceptional, not ruled out in every described surgical strategy.
+2259	W05-PE-0161	flagged	The answer gives the genetic association but does not state a workup; testing should depend on associated anomalies and context.
+2261	W05-PE-0163	flagged	Wilms and hepatoblastoma surveillance varies by molecular subtype and regional guidance; specify the surveillance protocol. The explanation treats one surveillance protocol as mandatory across...
+2264	W04-PE-0793	skipped	Safety hold: the newly revealed explanation adds detailed lethal toxic effects.
+2265	W04-PE-0794	flagged	Pulmonary findings are crucial, but perfusion and other muscarinic signs also matter; oxime response is not guaranteed.
+2267	W04-PE-0796	flagged	The mechanism of intermediate syndrome is incompletely established and should not be stated as a single proven cause.
+2269	W04-PE-0862	flagged	Benzoate and phenylacetate are nitrogen scavengers; arginine is a separate urea-cycle-supporting adjunct.
+2272	W05-PE-0871	flagged	High urine orotate with low citrulline strongly supports OTC deficiency but is not standalone definitive molecular diagnosis.
+2273	W05-PE-0872	flagged	Arginine can support urea-cycle treatment but should not be called a nitrogen-scavenging drug. Exposure can worsen hyperammonemia, but the distractors describe serious outcomes as inevitable.
+2275	W05-PE-0874	flagged	The stem names the answer and overstates specificity because carglumic acid has other hyperammonemia indications.
+2276	W05-PE-0875	flagged	The acid–base pattern is an early clue, not a definitive discriminator; mixed or atypical patterns can occur. Severe acidosis, massive ketonuria, and cytopenias are not universal across organic...
+2334	W04-PE-0447	flagged	Intravenous bisphosphonates reliably improve bone density; evidence for reduced fracture rates is less uniform. Fracture reduction is not as consistently established as the bone-density benefit.
+2336	W04-PE-0717	flagged	The proximal humerus is a common site overall but is not part of the anatomic region around the knee.
+2339	W04-PE-0720	flagged	Osteosarcoma is relatively radioresistant; the option should add that radiation is a viable local-control modality in Ewing sarcoma.
+2343	W04-PE-0608	flagged	Partial fundoplication reduces reflux risk but does not guarantee absence of recurrent dysphagia.
+2345	W04-PE-0670	flagged	Restricted central diffusion supports abscess but can overlap with neoplasm; aspiration may not yield an organism.
+2346	W04-PE-0671	flagged	This combination covers the organisms specified; empiric vancomycin is risk- and setting-dependent, not required in every community-acquired case. The rationale incorrectly presents routine MRSA...
+2348	W04-PE-0777	flagged	The fluid strongly supports chylothorax, but does not independently locate the exact lymphatic leak; chylomicrons confirm chyle.
+2352	W04-PE-0613	flagged	Intestinal TB can also show noncaseating granulomas, and acid-fast organisms are not reliably seen on tissue sections.
+2354	W04-PE-0615	flagged	Calprotectin indicates intestinal inflammation but is not specific; thresholds are age- and context-dependent.
+2355	W04-PE-0616	flagged	TB screening components depend on risk and local guidance; the rationale presents one test combination as universally mandatory.
+2359	W04-PE-0620	flagged	Toilet-obstructing stools satisfy one possible Rome IV criterion, not the complete definition by themselves.
+2378	W04-PE-0961	flagged	Pediatric migraine is often bilateral and shorter, but 2–4 hours is not the full pediatric diagnostic duration range.
+2383	W04-PE-0782	flagged	Use an obstructive-event index and compatible clinical findings; the index alone does not fully define pediatric OSA.
+2417	W05-PE-0766	flagged	These are the four possible derangements; the laboratory definition calls for at least two qualifying findings, not all four. The explanation lists the biochemical pattern but omits the minimum...
+2418	W05-PE-0767	flagged	A fixed calcium–phosphate product is not established from the stated ionized calcium alone and is not the sole treatment criterion.
+2419	W05-PE-0768	flagged	Avoid routine alkalinization because of calcium-phosphate precipitation; the rationale misstates the effect of alkalinity on xanthine.
+2421	W05-PE-0770	flagged	The rapid doubling time is characteristic of Burkitt lymphoma and should not be applied uniformly across hyperleukocytic leukemias.
+2422	W05-PE-0771	flagged	Obtain cultures promptly, including central lumens; peripheral sampling is considered according to guidance and should not delay antibiotics.
+2423	W05-PE-0772	flagged	Spell out IV broad-spectrum antibiotics, including coverage appropriate to neutropenic enterocolitis, rather than 'broad IV'.
+2424	W05-PE-0773	flagged	Empiric antifungal therapy applies to high-risk prolonged fever with neutropenia; routine galactomannan use and preemptive strategies vary. Antifungal strategy and imaging depend on invasive...
+2425	W05-PE-0774	flagged	Instability or suspected gram-positive infection can justify coverage; severe mucositis alone is not a universal indication. Mucositis and known colonization should be interpreted with the...
+2426	W05-PE-0775	flagged	Severe mediastinal airway compression requires an emergency multidisciplinary airway plan; steroid use before biopsy is selective. No fixed period guarantees preserved biopsy yield; airway and...
+2428	W04-PE-0870	flagged	MRI is preferred; contrast is useful in selected cases, especially for abscess definition, but not always needed to detect early marrow changes. MRI is preferred but sensitivity is not...
+2432	W04-PE-0642	skipped	Safety hold: the item links an organism to a specific culture-enrichment method.
+2433	W04-PE-0643	flagged	A high cell count and neutrophil proportion support bacterial arthritis but do not by themselves confirm it.
+2434	W04-PE-0644	flagged	Antibiotic duration depends on response, organism, and any adjacent osteomyelitis; 2–3 weeks is not universal.
+2435	W04-PE-0897	flagged	Anti-dsDNA is the best listed marker linked to nephritis; anti-Sm is generally more specific for SLE but is not offered. ANA specificity depends on the assay, cutoff, and comparison population;...
+2437	W04-PE-0899	flagged	Class IV is a severe active form; advanced sclerosing disease is distinct. Class VI uses at least 90%, not strictly more than 90%.
+2439	W04-PE-0573	flagged	Gastric aspiration and induced sputum are not accurately described as non-invasive in every setting.
+2440	W04-PE-0574	flagged	The six-month regimen is a reference regimen, but WHO permits a shorter regimen in eligible children with non-severe disease. The rationale omits the eligible non-severe shorter WHO regimen.
+2441	W04-PE-0575	flagged	The mortality benefit is established more clearly than prevention of severe residual neurologic disability.
+2443	W05-PE-0631	flagged	The long regimen is appropriate for the national framing; WHO also permits a distinct shorter regimen in eligible cases. WHO and Indian NTEP do not necessarily use identical continuation-phase drugs.
+2444	W05-PE-0632	skipped	Safety hold: the revealed explanation adds specific pathogen specimen enrichment parameters.
+2445	W05-PE-0633	flagged	This is a characteristic imaging combination, not pathognomonic.
+2446	W05-PE-0634	flagged	Specify that focal deficit places a patient with GCS 15 in stage II; an unspecified deficit alone overlaps stage III.
+2447	W05-PE-0635	flagged	Escalation of steroids and surgery are individualized; the narrow criteria stated are not universal.
+2448	W05-PE-0936	flagged	Specify Indian NTEP for this continuation phase; WHO regimens differ and may be shorter for eligible non-severe cases.
+2449	W05-PE-0937	flagged	The mortality benefit should not be presented as proof of a universal reduction in infarcts.
+2450	W05-PE-0938	flagged	Regimens have age, drug-susceptibility, and interaction limits; 3HP is not an option for every child under five.
+2452	W05-PE-0940	skipped	Safety hold: asks to optimize specimen recovery for culture of a hazardous pathogen.
+2458	W04-PE-0261	flagged	Rare atypical or coincident findings are not excluded by other trisomies; describe their characteristic patterns rather than categorical absence.
+2460	W04-PE-0263	flagged	Forehead location is more informative for Sturge–Weber risk than a strict trigeminal V1 label.
+2461	W04-PE-0264	flagged	Recurrence estimates depend on mechanism and parental results; the generic age-related percentage should not be treated as fixed.
+2466	W04-PE-0839	flagged	Persistent symptoms or infection can favor surgery; preventing rare later cancer is not a standalone reason for routine pediatric excision. Excision does not guarantee prevention of all...
+2472	W05-PE-0311	flagged	Paracetamol is an alternative, not risk-free or uniformly effective; eligibility, dosing, and monitoring depend on neonatal context.
+2475	W05-PE-0314	flagged	The left recurrent laryngeal nerve loops under the aortic arch adjacent to the ductus, not underneath the ductus as its defining landmark. The left nerve recurs under the aortic arch next to the...
+2476	W05-PE-0315	flagged	The trials had different designs; Baby-OSCAR was not a noninferiority trial, and a treatment-caused BPD increase is not established here.
+2480	W05-PE-0381	flagged	Urgent drainage and antibiotics are essential; the sequence of catheter versus surgical drainage depends on stability and anatomy.
+2481	W05-PE-0382	flagged	The answer lists early findings, not an ECG sequence; evolutionary ST/T-wave changes are absent from the option. Electrical alternans supports a large effusion but is not diagnostic of clinical...
+2482	W05-PE-0383	flagged	Treatment depends on persistence and active inflammation; tuberculous constriction does not invariably require pericardiectomy.
+2483	W05-PE-0384	flagged	Anticoagulation risk is context-dependent; pericarditis alone does not universally predict hemorrhagic tamponade.
+2484	W05-PE-0385	flagged	The option combines two signs: atrial collapse can appear earlier, while right ventricular diastolic collapse is generally more specific. These echo findings support tamponade physiology but do...
+2489	W05-PE-0941	flagged	The recommended nucleic acid test schedule varies by exposure risk, feeding, and national guidance.
+2491	W05-PE-0943	flagged	Regimen and duration for high-risk newborns depend on the national protocol, birth factors, and infant testing.
+2492	W05-PE-0944	flagged	Specify the jurisdiction and testing/exposure context; some guidelines omit prophylaxis after presumptive exclusion. The rationale repeats the universal requirement without accounting for...
+2493	W05-PE-0945	flagged	The quoted mixed-feeding effect is not directly transferable to modern suppressive ART; live-vaccine eligibility also depends on specific guidance.
+2494	W04-PE-0969	flagged	These are supportive signs of postseptal disease; their absence does not always exclude it.
+2495	W04-PE-0970	flagged	Frontal sinus pneumatization can begin before the stated 6–8-year range and varies across children.
+2496	W04-PE-0971	flagged	Drainage is urgent with threatened vision, but empiric vancomycin coverage depends on risk and local resistance.
+2502	W05-PE-0461	key_wrong	The stem requests a dietary adjustment but none of the options gives one. Sucrose malabsorption is not uniformly negative on reducing-substance testing, and the options omit the requested adjustment.
+2503	W05-PE-0462	flagged	The exact soy co-reactivity estimate and age-specific bleeding contrasts are overgeneralized.
+2504	W05-PE-0463	skipped	Urgent life-critical pediatric management requires specialist verification.
+2506	W05-PE-0465	flagged	The advice often helps, but resolution is not guaranteed.
+2508	W04-PE-0533	flagged	The shunt explains this case, but a fixed saturation difference is not obligatory.
+2509	W04-PE-0534	skipped	High-risk neonatal treatment and exact dose require specialist verification.
+2510	W04-PE-0535	skipped	Exact high-risk neonatal toxicity thresholds require specialist verification.
+2511	W04-PE-0536	skipped	Exact life-critical neonatal escalation threshold requires specialist verification.
+2512	W05-PE-0031	skipped	Exact life-critical neonatal treatment threshold requires specialist verification.
+2513	W05-PE-0032	skipped	Exact high-risk neonatal dose and monitoring require specialist verification.
+2515	W05-PE-0034	key_wrong	The question asks for one medication, while this choice combines classes with different evidence. Association is not proof of the stated causal mechanism; the option also combines two classes.
+2516	W05-PE-0035	skipped	High-risk neonatal treatment requires specialist verification.
+2518	W04-PE-0061	skipped	Exact high-risk antibiotic selection and duration for a young infant require specialist verification.
+2519	W04-PE-0062	flagged	Benefit depends on timing; avoid promising transmission will immediately stop. Antibiotic effect on shedding depends on timing and a completed effective course.
+2520	W04-PE-0063	flagged	Do not treat these shedding and phase boundaries as invariant.
+2521	W04-PE-0064	flagged	The fatal complication is correct; the proposed plugging mechanism may contribute but is not established as the sole cause.
+2522	W05-PE-0926	skipped	High-risk treatment and conflicting infant age categories require specialist verification.
+2523	W05-PE-0927	skipped	Exact high-risk pediatric treatment windows and qualifications require specialist verification.
+2525	W05-PE-0929	flagged	Specify the timing and guideline context. The prophylaxis window should specify the reference event; recommendations differ by contact category.
+2526	W05-PE-0930	skipped	High-risk treatment and prognostic details require specialist verification.
+2530	W04-PE-0930	flagged	The architecture is characteristic, not invariably pathognomonic in isolation. Granulomas are supportive in the appropriate context and not required for Crohn disease.
+2531	W04-PE-0931	flagged	The explanation groups typically benign testicular tumors together with cancers.
+2532	W04-PE-0932	flagged	The lesion association is oversimplified and not unique to the syndrome; distinguish the characteristic Sertoli-cell proliferations.
+2535	W04-PE-0403	skipped	Exact newborn treatment targets and feeding strategy require specialist verification.
+2536	W04-PE-0404	flagged	Pyridoxine-dependent epilepsy is not equivalent to nutritional B6 deficiency.
+2538	W05-PE-0857	skipped	High-risk neonatal metabolic treatment details require specialist verification.
+2539	W05-PE-0858	skipped	Exact pregnancy treatment targets and timing require specialist verification.
+2540	W05-PE-0859	flagged	The response and regulatory statements need population and jurisdiction context.
+2541	W05-PE-0860	flagged	Avoid making one exact sampling window or minimum feeding exposure universally mandatory. Timing is program-dependent and the stated minimum duration of milk feeds is not universal.
+2545	W05-PE-0421	skipped	Exact guideline-dependent pediatric treatment and duration require specialist verification.
+2546	W05-PE-0422	skipped	Exact clinical triage thresholds and age boundaries require specialist verification.
+2547	W05-PE-0423	skipped	High-risk pediatric empiric treatment requires specialist verification.
+2548	W05-PE-0424	skipped	Exact decision thresholds for pediatric invasive treatment require specialist verification.
+2549	W05-PE-0425	skipped	The diagnostic pattern is recognizable; a precise drug-of-choice claim requires specialist verification.
+2552	W04-PE-0841	flagged	Debranching enzyme deficiency can also cause cardiomyopathy; distinguish it by the full metabolic pattern.
+2553	W04-PE-0842	flagged	Creatine kinase elevation is variable, and muscle necrosis is not the primary mechanism of Pompe disease.
+2554	W04-PE-0843	flagged	Enzyme replacement can improve cardiomyopathy and survival, but reversal is not guaranteed.
+2555	W04-PE-0844	flagged	CRIM status predicts immunogenicity rather than invariably predicting phenotype or antibody response.
+2558	W04-PE-0423	flagged	Gonadal dysfunction may be mixed rather than uniformly hypogonadotropic.
+2559	W04-PE-0424	flagged	Satiety signaling is dysregulated, not categorically absent.
+2562	W05-PE-0853	skipped	The exact pretreatment requirements and risk framing require specialist verification.
+2563	W05-PE-0854	flagged	SNP microarrays can detect some forms of UPD; the methylation claims about Angelman syndrome are also too absolute.
+2564	W05-PE-0855	flagged	The exact magnitude and postprandial response should not be presented as universal. Ghrelin associations do not establish a single sufficient cause for hyperphagia.
+2571	W05-PE-0821	skipped	Exact imaging recommendations and clinical risk estimates require specialist verification.
+2573	W05-PE-0823	flagged	Small testes support peripheral virilization but cannot prove the mechanism or distinguish every other peripheral source.
+2574	W05-PE-0824	skipped	Exact pediatric hormone dose and duration require specialist verification.
+2575	W05-PE-0825	flagged	Two findings are listed, not a triad. The association is characteristic rather than pathognomonic, and treatment choice is individualized.
+2578	W05-PE-0192	skipped	Exact preterm feeding advancement requires specialist verification.
+2579	W05-PE-0193	skipped	Exact preterm supplement dosing and start timing require specialist verification.
+2580	W05-PE-0194	skipped	Exact preterm feeding threshold requires specialist verification.
+2581	W05-PE-0195	skipped	Exact blanket supplementation dose across neonatal groups and guidelines requires specialist verification.
+2582	W05-PE-0081	skipped	Exact high-risk neonatal oxygen targets require specialist verification.
+2584	W05-PE-0083	skipped	Exact life-critical neonatal monitoring settings require specialist verification.
+2585	W05-PE-0084	skipped	Exact neonatal respiratory-monitor settings and safety claims require specialist verification.
+2586	W05-PE-0085	flagged	The core curve relationship is sound; the accuracy and arterial-pressure examples are not fixed ranges.
+2588	W04-PE-0586	flagged	The quoted cutoff depends on the technique, setting, and appropriate exclusions. Diagnostic performance and cutoff depend on standardized technique and selected populations.
+2589	W04-PE-0587	flagged	Some children have other laterality patterns; the proportions and two-way split are approximate. Laterality is not literally split into two exhaustive equal groups across all forms of the disorder.
+2590	W04-PE-0588	flagged	Impaired motility is characteristic but fertility outcomes and treatment success are variable.
+2592	W05-PE-0447	flagged	Spontaneous improvement is common, not guaranteed by a fixed age; positional relief is not advice for unsupervised sleep. The course is usually improving, not assured by a fixed age or percentage.
+2594	W05-PE-0449	skipped	High-risk pediatric airway management and exact drug dose require specialist verification.
+2595	W05-PE-0450	flagged	The recommended approach fits, but the explanation equates all severe presentations with an identical operation.
+2623	W04-PE-0274	flagged	An atypical reflex trajectory prompts evaluation but is not specific to a single neurologic cause.
+2625	W04-PE-0276	flagged	This is a concerning motor pattern, but it does not specifically establish cerebral palsy.
+2629	W04-PE-0531	flagged	A low bicarbonate excretion fraction does not independently identify distal RTA.
+2630	W04-PE-0532	flagged	Potassium supplementation may be needed, but the distractor makes one formulation universally mandatory.
+2632	W05-PE-0562	flagged	Acidic urine supports the stated subtype in context, but obstructive hyperkalemic acidosis is physiologically heterogeneous.
+2639	W04-PE-0157	skipped	Exact high-stakes pediatric invasive diagnostic threshold requires specialist verification.
+2640	W04-PE-0158	key_wrong	The pattern is characteristic, not specific enough to call pathognomonic in isolation. Humps are characteristic in this context but are not pathognomonic in isolation.
+2642	W04-PE-0160	skipped	Exact pediatric biopsy or high-risk treatment criteria require specialist verification.
+2644	W05-PE-0522	skipped	Exact pediatric biopsy criteria require specialist verification.
+2645	W05-PE-0523	skipped	Urgent life-critical pediatric treatment requires specialist verification.
+2663	W04-PE-0277	flagged	The pleural subtype is not proven by the supplied imaging, and thoracic congenital cyst locations vary.
+2670	W04-PE-0803	skipped	Urgent life-critical neonatal therapy requires specialist verification.
+2674	W04-PE-0161	flagged	The defining imaging appearance can support the diagnosis; invasive confirmation may still be indicated in selected cases.
+2675	W04-PE-0162	skipped	Urgent neonatal stabilization requires specialist verification.
+2678	W05-PE-0551	skipped	Urgent neonatal procedure and exact equipment specifications require specialist verification.
+2679	W05-PE-0552	skipped	Exact pediatric surgical decision thresholds require specialist verification.
+2680	W05-PE-0553	skipped	Exact long-term prognostic thresholds require specialist verification.
+2681	W05-PE-0554	flagged	This condition can involute, but a congenital solitary kidney still carries long-term hypertension and renal risk.
+2682	W05-PE-0555	flagged	The distractor presents mortality as invariable, which overstates the case.
+2687	W05-PE-0471	skipped	Exact preoperative neonatal correction targets require specialist verification.
+2688	W05-PE-0472	flagged	Classic measurements are supportive, not universal across infant size, age, and local technique. Age, infant size and dynamic observations qualify fixed numeric cutoffs.
+2689	W05-PE-0473	flagged	Urine may acidify after bicarbonate depletion in proximal RTA; the distractor says it is uniformly alkaline.
+2690	W05-PE-0474	skipped	Comparative neonatal drug safety and treatment advice require specialist verification.
+2700	W05-PE-0016	skipped	Urgent neonatal therapy and intervention thresholds require specialist verification.
+2702	W05-PE-0018	skipped	Urgent neonatal respiratory management and comparative risk require specialist verification.
+2703	W05-PE-0019	skipped	Exact antenatal treatment regimen requires specialist verification.
+2710	W05-PE-0786	flagged	Avoiding unnecessary ionizing radiation is sound; the explanation overstates inevitability of lethal secondary cancers.
+2711	W05-PE-0787	key_wrong	Bilateral disease strongly supports heritable or mosaic disease but does not by itself prove a blood-detectable germline alteration.
+2712	W05-PE-0788	key_wrong	The morphology is characteristic; avoid treating a rosette alone as absolutely unique. The rosette contrast is correct but the stem overstates specificity.
+2713	W05-PE-0789	skipped	Exact high-stakes pediatric oncology treatment outcomes require specialist verification.
+2714	W05-PE-0790	skipped	Exact ocular oncology surveillance schedule requires specialist verification.
+2715	W04-PE-0589	skipped	Exact neonatal screening timing requires specialist verification.
+2717	W04-PE-0591	skipped	Urgent neonatal ocular treatment and modality choice require specialist verification.
+2718	W04-PE-0592	skipped	Exact high-risk neonatal oxygen targets require specialist verification.
+2719	W05-PE-0136	skipped	Exact neonatal screening criteria and timing require specialist verification.
+2721	W05-PE-0138	skipped	Exact urgent neonatal treatment timing and modality require specialist verification.
+2723	W05-PE-0140	flagged	Later reactivation is the concept; avoid implying a fixed risk window or stopping rule. Late reactivation is the key issue; surveillance end points should not be generalized to a single rule.
+2724	W04-PE-0353	flagged	Contrast, position, age, and clinical context qualify neck radiographic findings; one width does not define an abscess.
+2726	W04-PE-0355	flagged	Contrast CT can support the distinction but does not perfectly establish drainability. Contrast CT can suggest an abscess but does not reliably determine drainability or a universal treatment.
+2727	W04-PE-0356	skipped	Urgent high-risk pediatric antimicrobial selection requires specialist verification.
+2729	W04-PE-0558	flagged	Head-growth deceleration is supportive but not an obligatory trajectory.
+2730	W04-PE-0559	skipped	Exact high-risk cardiac risk estimates and medication guidance require specialist verification.
+2731	W04-PE-0560	flagged	The drug identification is correct; the stated therapeutic mechanism is not established as definitive.
+2733	W04-PE-0153	flagged	The distractor attributes dense neutrophilic inflammation too generally to viral and drug-induced hepatitis.
+2742	W04-PE-0903	flagged	Systemic therapy addresses risk of occult dissemination, not established microscopic disease in every patient.
+2743	W04-PE-0904	flagged	The distractor gives overly general treatment guidance for a serious adverse effect.
+2748	W05-PE-0341	flagged	Risk classification is population-specific; PR prolongation is not an additional minor criterion when carditis is counted.
+2750	W05-PE-0343	flagged	Echocardiography is appropriate in suspected rheumatic chorea; not all chorea merits the stated prophylaxis.
+2752	W05-PE-0345	flagged	Anitschkow cells are activated macrophages/histiocytes, not myocytes.
+2753	W05-PE-0346	skipped	Exact pediatric prophylaxis dose, interval, and duration require specialist verification.
+2754	W05-PE-0347	skipped	Guideline-specific prophylaxis durations require specialist verification.
+2755	W05-PE-0348	skipped	Exact high-risk treatment regimen for severe pediatric carditis requires specialist verification.
+2756	W05-PE-0349	skipped	Exact pediatric medication overlap and duration require specialist verification.
+2787	W04-PE-0882	flagged	Immediate empiric therapy is appropriate; the distractors present mortality and tooth staining too absolutely.
+2788	W04-PE-0883	flagged	The triad is supportive; hyponatremia is multifactorial rather than uniformly attributable to SIADH.
+2793	W04-PE-0074	flagged	Febrile seizures are characteristic; exact relative frequency depends on the cohort. The seizure association is strong; the superlative is not established for all infant populations.
+2802	W05-PE-0416	skipped	Exact pediatric oxygen treatment threshold requires specialist verification.
+2804	W05-PE-0418	flagged	Eligibility depends on maternal immunization, infant age, season, and jurisdiction; it is not unqualified for every infant.
+2805	W05-PE-0419	skipped	Urgent pediatric respiratory escalation requires specialist verification.
+2816	W05-PE-0226	flagged	Specify bilateral pitting edema of nutritional origin, not every bilateral edema. The distractor calls the entire range below one cutoff normal, which encompasses severely low measurements.
+2817	W05-PE-0227	skipped	Guideline-dependent outpatient triage and antimicrobial treatment require specialist verification.
+2818	W05-PE-0228	flagged	The triage implication is appropriate, but the grade description and absolute harms in the distractors are oversimplified.
+2819	W05-PE-0229	flagged	The proposed nutritional, metabolic, and oxidative mechanisms are plausible but not the settled exclusive explanation.
+2820	W05-PE-0230	skipped	High-risk feeding and triage advice for young infants requires specialist verification.
+2821	W05-PE-0231	skipped	Exact life-critical glucose threshold and resuscitation treatment require specialist verification.
+2822	W05-PE-0232	skipped	High-risk rehydration recommendations and exact composition require specialist verification.
+2823	W05-PE-0233	skipped	Exact life-critical fluid resuscitation regimen requires specialist verification.
+2824	W05-PE-0234	skipped	Exact high-risk pediatric feeding composition and volume require specialist verification.
+2825	W05-PE-0235	skipped	Exact high-risk pediatric supplementation and blood transfusion instructions require specialist verification.
+2829	W05-PE-0239	skipped	Exact guideline-dependent discharge criteria require specialist verification.
+2830	W05-PE-0240	flagged	A poor growth trajectory merits evaluation; a fixed threshold and universal screening list overstate the guidance.
+2838	W04-PE-0985	flagged	Retreatment schedules and application instructions should follow age-specific guidance and the product.
+2839	W04-PE-0986	flagged	Nodules and itching can persist longer, and symptoms alone do not prove cure or failure.
+2840	W04-PE-0987	flagged	Avoid unsupported claims about global attribution; the classic complication is correctly identified.
+2841	W04-PE-0988	flagged	Local resistance can change first choice; topical ketoconazole alone does not treat scalp dermatophyte infection.
+2843	W04-PE-0069	skipped	Skipped due to sensitive biology scope.
+2846	W04-PE-0072	key_wrong	The option restates the limited prevention finding rather than explaining why it differs. The evidence supports the point, but does not supply the mechanistic reason requested in the stem.
+2855	W04-PE-0518	skipped	High-risk transfusion reaction and recurrence-prevention product selection require specialist verification.
+2856	W04-PE-0519	flagged	Celiac risk varies across populations; the IgG-based testing rationale remains appropriate.
+2860	W04-PE-0499	skipped	Urgent high-risk blood product requirements need specialist verification.
+2861	W04-PE-0500	skipped	Exact high-stakes transplant survival and timing claims require specialist verification.
+2864	W05-PE-0958	skipped	Exact high-stakes transplant outcome and blood product requirements require specialist verification.
+2867	W04-PE-0577	skipped	Exact life-critical pediatric antimalarial dosing requires specialist verification.
+2868	W04-PE-0578	flagged	Highly supportive, not absolute confirmation in isolation. Retinopathy strongly supports the diagnosis but does not provide infallible confirmation on its own.
+2869	W04-PE-0579	flagged	A negative smear reduces suspicion but is not independently an absolute exclusion.
+2870	W04-PE-0580	skipped	Exact follow-on therapy after severe pediatric malaria requires specialist verification.
+2871	W05-PE-0946	skipped	Exact life-critical pediatric dose and schedule require specialist verification.
+2872	W05-PE-0947	skipped	Exact life-critical fluid resuscitation details require specialist verification.
+2873	W05-PE-0948	flagged	Assay performance and timing vary; IgM is not reliably positive from one fixed day in all cases.
+2874	W05-PE-0949	flagged	Near-duplicate of the same post-treatment complication. A negative smear does not independently rule out all recrudescence.
+2875	W05-PE-0950	skipped	Urgent pediatric management details require specialist verification.
+2876	W04-PE-0701	skipped	Urgent pediatric transfusion management requires specialist verification.
+2877	W04-PE-0702	skipped	Exact high-stakes stroke risk and treatment thresholds require specialist verification.
+2880	W05-PE-0711	skipped	Exact urgent pediatric transfusion volume requires specialist verification.
+2881	W05-PE-0712	skipped	High-risk pediatric empiric antibiotic selection requires specialist verification.
+2882	W05-PE-0713	skipped	Skipped due to sensitive biology scope.
+2883	W05-PE-0714	skipped	Exact life-critical antibiotic dose and emergency pathway require specialist verification.
+2884	W05-PE-0715	flagged	Dactylitis is an early manifestation, but the prognosis claim is overly categorical.
+2885	W05-PE-0716	skipped	Exact stroke-risk estimates and high-risk transfusion targets require specialist verification.
+2886	W05-PE-0717	skipped	Urgent pediatric stroke and transfusion targets require specialist verification.
+2887	W05-PE-0718	flagged	The trial enrolled an age range; the recommended minimum age is not an exact starting age proven for all participants.
+2888	W05-PE-0719	skipped	Exact pediatric prophylaxis schedule and duration require specialist verification.
+2889	W05-PE-0720	skipped	Exact high-risk medication laboratory thresholds require specialist verification.
+2892	W04-PE-0046	flagged	A low score reflects absence of captured work-of-breathing signs, not a full respiratory assessment. Score bands summarize observed distress but do not independently establish impending failure.
+2893	W04-PE-0047	flagged	The arithmetic is correct; the score alone does not establish impending respiratory failure.
+2896	W05-PE-0097	skipped	Urgent respiratory intervention based on an isolated neonatal score requires specialist verification.
+2897	W05-PE-0098	flagged	Grunting helps preserve end-expiratory lung volume but is not exclusive to one disease compartment.
+2898	W05-PE-0099	skipped	Urgent respiratory intervention based on an isolated neonatal score requires specialist verification.
+2918	W04-PE-0599	flagged	Restriction reduces progression risk; avoid absolute claims about progression and fixation for every variant.
+2924	W05-PE-0696	flagged	Reflexes may be reduced in the competing neonatal condition; the distinction is not categorical.
+2925	W05-PE-0697	flagged	A major modifier rather than a predictor that uniquely determines the phenotype. Copy count modifies severity, but the explanation presents overly rigid subtype assignments.
+2926	W05-PE-0698	key_wrong	The best option does not give the route for all three therapies as requested. The rationale fills in the missing route, but the keyed option itself does not satisfy the full request.
+2927	W05-PE-0699	skipped	High-risk gene therapy screening and prophylaxis protocol require specialist verification.
+2928	W05-PE-0700	skipped	Skipped due to sensitive biology scope.
+2952	W04-PE-0285	flagged	The pattern is characteristic, but the latency is not limited to a fixed range and combined evidence is needed.
+2959	W04-PE-0283	skipped	Urgent high-risk pediatric empiric antimicrobial care requires specialist verification.
+2962	W04-PE-0361	flagged	A forehead/upper-eyelid vascular pattern is relevant; a trigeminal label does not define the distribution.
+2963	W04-PE-0362	flagged	The calcification is classic rather than independently pathognomonic.
+2964	W04-PE-0363	flagged	The frequency varies with cohort and phenotype; the examination still supports glaucoma.
+2966	W05-PE-0686	flagged	Avoid a universal risk range or equating the facial pattern with a strict trigeminal distribution.
+2967	W05-PE-0687	flagged	The exact frequency and magnitude are age- and phenotype-dependent. AFP is often raised, but the percentage and associated immune findings vary with age and phenotype.
+2968	W05-PE-0688	flagged	ATM-mediated repair signaling is impaired, not universally abolished; necessary radiation decisions are individualized.
+2971	W04-PE-0821	flagged	The skin pattern raises concern but is not itself proof of an airway lesion; onset of competing disorders can vary.
+2986	W05-PE-0356	skipped	Exact infant emergency maneuver instructions require specialist verification.
+2987	W05-PE-0357	skipped	Exact life-critical pediatric medication doses require specialist verification.
+2988	W05-PE-0358	skipped	Exact life-critical pediatric cardioversion energies require specialist verification.
+2989	W05-PE-0359	flagged	Rate is an age-based clue rather than an absolute boundary; combine with variability and onset. Rate and regularity support the differential but are not pathognomonic in isolation.
+2990	W05-PE-0360	skipped	High-risk infant antiarrhythmic selection depends on rhythm and specialist context.
+2995	W04-PE-0109	flagged	The obstruction frequency of an alternative subtype varies and is not near-universal in every series.
+2996	W04-PE-0110	flagged	This subtype is especially prone to obstruction; the rationale treats obstruction too categorically.
+2997	W04-PE-0111	flagged	Worsening from increased pulmonary flow is plausible, but drug effects depend on the drainage anatomy.
+2999	W05-PE-0331	flagged	The diagnosis is plausible, but the rationale misclassifies other emergencies and overgeneralizes the medication response.
+3000	W05-PE-0332	flagged	These findings support the diagnosis without being unique to it. The ECG pattern is supportive but not unique; the explanation overgeneralizes cardiac electrical findings.
+3001	W05-PE-0333	flagged	Initial palliation is anatomy-dependent; timing ranges are usual rather than required.
+3012	W05-PE-0884	flagged	The rationale adds an unqualified therapy option whose eligibility depends on variant, patient and jurisdiction.
+3013	W05-PE-0885	flagged	Donor-derived cells can repopulate the CNS and supply enzyme; avoid implying mature donor microglia directly cross or guarantee preservation.
+3016	W04-PE-0759	flagged	The prosthesis timing and eligibility are individualized, not restricted to that exact interval.
+3017	W04-PE-0760	flagged	The blue-dot finding helps but does not independently exclude cord torsion.
+3026	W05-PE-0327	flagged	Early repair is typical, but left ventricular preparedness and timing are individualized rather than a universal cutoff. The rationale repeats a fixed time to deconditioning.
+3027	W05-PE-0328	flagged	Thymic involution is contributory rather than a required anatomic feature.
+3028	W05-PE-0329	key_wrong	Reverse differential cyanosis is characteristic of the scenario but not pathognomonic for d-TGA.
+3036	W05-PE-0321	skipped	Exact time-critical treatment sequence not independently verified.
+3037	W05-PE-0322	flagged	The degree of obstruction is the principal anatomic determinant; loudness also depends on flow and can fall in severe obstruction.
+3038	W05-PE-0323	flagged	Iron deficiency impairs oxygen delivery and may increase risk; do not imply that abnormal red cells independently trigger every spell or stroke. The rationale adds an unsupported target.
+3039	W05-PE-0324	skipped	Exact infant medication dose not independently verified.
+3040	W05-PE-0325	flagged	Valve replacement depends on symptoms and objective ventricular findings, not the presence of regurgitation alone.
+3045	W04-PE-0638	flagged	Specify inability to bear weight rather than refusing to limp; criteria estimate probability rather than establish a diagnosis alone.
+3047	W04-PE-0640	flagged	Do not imply that synovitis necessarily progresses to Perthes disease.
+3056	W04-PE-0266	flagged	Developmental failure is more complex than a single established cellular defect in all cases.
+3057	W04-PE-0267	flagged	Specify a validated deletion test; targeted FISH may miss atypical deletions and calcium assessment is a distinct urgency.
+3063	W04-PE-0019	skipped	Additional exact neonatal feeding threshold not independently verified.
+3066	W05-PE-0022	flagged	The rationale overgeneralizes heterogeneous evidence about fluid restriction.
+3067	W05-PE-0023	flagged	Six hours is a practical convention, not a definitive diagnostic boundary or reason to delay assessment. The rationale repeats a categorical time boundary.
+3068	W05-PE-0024	flagged	This sign supports TTN in context; it is not a stand-alone disease-specific finding.
+3071	W04-PE-0357	flagged	Spasms are an association, not a major diagnostic criterion.
+3072	W04-PE-0358	flagged	Vigabatrin is preferred in this condition, not uniquely effective relative to every option.
+3073	W04-PE-0359	flagged	Urgent assessment of symptomatic obstruction is separate from identifying a drug that can shrink the tumor.
+3075	W05-PE-0681	flagged	Avoid suggesting medication alone replaces urgent assessment and management of symptomatic hydrocephalus.
+3077	W05-PE-0683	flagged	Formal criteria have thresholds and do not require a fixed sequence by age.
+3078	W05-PE-0684	flagged	Bleeding is the concern, but a single size cutoff is not sufficient to stratify individual risk. Added treatment indications are unqualified.
+3079	W05-PE-0685	skipped	Additional exact infant surveillance schedule not independently verified.
+3086	W04-PE-0292	skipped	Exact elective surgical decision is individualized and not independently verified.
+3088	W05-PE-0827	flagged	SHOX contributes to the phenotype; short stature and specific skeletal findings are not universal or exclusively attributable to it. The added treatment-age estimate lacks context.
+3089	W05-PE-0828	key_wrong	Tumor risk varies; gonadoblastoma is not equivalent to invasive malignancy, and timing is individualized. The rationale repeats an invariant risk and timing.
+3093	W05-PE-0086	flagged	Anatomical tip location governs; vertebral levels are approximate radiographic landmarks, not proof of correct placement.
+3094	W05-PE-0087	skipped	Exact emergency neonatal catheter depth not independently verified.
+3096	W05-PE-0089	flagged	These are contraindication scenarios, but labeling each absolute ignores clinical urgency and procedural context. The added guidance also omits context.
+3097	W05-PE-0090	flagged	Vessel wall and caliber are more dependable than a clock position, which changes with orientation.
+3100	W04-PE-0302	skipped	Additional exact topical concentration not independently verified.
+3101	W04-PE-0303	flagged	Distinguish a mucosal omphalomesenteric polyp from urachal abnormalities.
+3106	W04-PE-0307	flagged	Hypotonia is characteristic of congenital hypothyroidism; it is not a defining shared feature of the two conditions.
+3111	W04-PE-0763	flagged	The key reason is that pre-referral imaging usually does not change management; operative approach is individualized.
+3114	W04-PE-0942	flagged	Renography evaluates drainage and split function; interpretation can be confounded by age and technique. No single washout time alone confirms obstruction.
+3119	W04-PE-0085	flagged	Protective virus-specific transfer is insufficient, not all maternal IgG absent.
+3120	W04-PE-0086	flagged	Multiple bacterial pathogens can cause secondary infection, not just the one named.
+3123	W05-PE-0911	skipped	Additional exact neonatal prophylaxis and treatment alternatives not independently verified.
+3125	W05-PE-0913	key_wrong	Add the answer to the antiviral part: routine acyclovir is generally not indicated in an otherwise healthy young child with uncomplicated disease.
+3126	W05-PE-0914	flagged	Usually self-limited, but not every acute ataxia presentation is benign or free of residual deficits.
+3127	W05-PE-0915	skipped	Exact post-exposure prophylaxis timing and alternatives not independently verified.
+3134	W05-PE-0636	skipped	Exact emergency pediatric treatment dose and duration not independently verified.
+3137	W05-PE-0639	flagged	A 3-Hz pattern is characteristic but not uniquely diagnostic.
+3138	W05-PE-0640	skipped	Additional pediatric treatment regimen not independently verified.
+3141	W04-PE-0310	skipped	Exact pediatric supplementation regimen not independently verified.
+3142	W04-PE-0311	skipped	Exact age-specific supplementation dose not independently verified.
+3143	W04-PE-0312	key_wrong	The early reversible symptom reflects impaired visual pigment function, not necessarily loss of rod cells. The rationale correctly specifies visual pigment depletion.
+3144	W05-PE-0241	flagged	X3A already represents corneal ulceration or keratomalacia; X3B describes its greater extent.
+3145	W05-PE-0242	skipped	Exact pediatric supplementation regimen not independently verified.
+3146	W05-PE-0243	skipped	Exact current supplementation schedule not independently verified.
+3147	W05-PE-0244	skipped	Exact supplementation decision in severe malnutrition and infection not independently verified.
+3148	W05-PE-0245	flagged	Normal initial CSF findings do not absolutely exclude meningitis.
+3154	W05-PE-0171	skipped	Exact emergency neonatal reversal therapy not independently verified.
+3155	W05-PE-0172	skipped	Exact prophylactic neonatal medication dose not independently verified.
+3156	W05-PE-0173	flagged	Report these as classic associations; strength of evidence varies by agent. The rationale conflates distinct drug mechanisms and strengths of evidence.
+3157	W05-PE-0174	flagged	The symptoms suggest cholestasis but do not pinpoint a subtype.
+3158	W05-PE-0175	flagged	This marker supports undercarboxylation but is not completely specific for nutritional deficiency.
+3163	W04-PE-0496	flagged	The mechanism is correct, but a responsive trial does not by itself establish adequate prophylaxis for tonsillectomy.
+3164	W05-PE-0746	skipped	No adequately specified first-line option for the menstrual bleeding presentation.
+3165	W05-PE-0747	flagged	The need for concentrate depends on indication and procedure.
+3167	W05-PE-0749	flagged	Not every type of von Willebrand disease shows absent ristocetin response.
+3168	W05-PE-0750	flagged	Lower alloimmunization risk is a rationale, not a universal rule to prefer this treatment regardless of indication. Alloimmunization is a risk, not inevitable after repeated transfusions.
+3174	W05-PE-0302	flagged	Progressive regurgitation and anatomy guide repair; avoid a universal surgical claim.
+3175	W05-PE-0303	flagged	Prevalence depends on ascertainment and whether small screened muscular defects are included. The exact estimate varies with how defects are detected.
+3176	W05-PE-0304	flagged	The additional blanket management advice is not individualized.
+3177	W05-PE-0305	key_wrong	The rumble reflects increased transmitral flow; it does not independently establish a numerical shunt threshold. The rationale repeats the numerical inference.
+3190	W05-PE-0548	flagged	The trial found no significant reduction in observed scarring, not proof that there can never be a difference.
+3191	W05-PE-0549	flagged	Spontaneous resolution varies with starting grade, duration of follow-up and patient features.
+3192	W05-PE-0550	flagged	Mechanisms are the focus, but antibiotic selection depends on patient age, local susceptibility and specialist guidance. The additional antibiotic advice overstates universal safety.
+3198	W05-PE-0606	skipped	Exact pediatric hormone regimen not independently verified.
+3199	W05-PE-0607	flagged	Avoid promising a fixed response rate.
+3200	W05-PE-0608	flagged	Distinguish the classical West syndrome triad from the broader infantile epileptic spasms syndrome. Risk varies with exposure; the stated duration is not a universal onset threshold.
+3201	W05-PE-0609	flagged	An X-linked dominant mechanism is suspected but unconfirmed; rare affected males have been reported. The rationale repeats a proposed inheritance model as proven.
+3202	W05-PE-0610	flagged	Follow-up awake and sleep EEG is appropriate; an exact mandatory day and hypsarrhythmia alone are not complete remission criteria. Assess response beyond a single EEG characteristic.
+3211	W04-PE-0295	flagged	Do not present a single hypercalcemia mechanism as established.
+3212	W04-PE-0296	flagged	This is one major contributor to perioperative risk, not the only contributor or an assumption in every child.
+3220	W05-PE-0781	flagged	The lung is the requested site; remove the unasked staging protocol from the option. Regional nodes are not distant hematogenous metastases.
+3221	W05-PE-0782	skipped	Additional exact pediatric oncology treatment regimen not independently verified.
+3222	W05-PE-0783	skipped	Exact pediatric cancer surveillance schedule not independently verified.
+3223	W05-PE-0784	skipped	Additional exact pediatric oncology treatment regimen not independently verified.
+3224	W05-PE-0785	flagged	Separate diffuse anaplasia from the protocol-specific use of combined LOH in favorable histology. The treatment rationale needs protocol and histology qualification.
+3227	W04-PE-0418	flagged	The biochemical pattern supports diagnosis; individual thresholds and interpretation vary.
+3228	W04-PE-0419	flagged	Give units and avoid relying on this adult-derived ratio alone in children.
+3229	W04-PE-0420	flagged	Chelators mobilize copper; zinc reduces absorption. They are not interchangeable for every hepatic presentation.
+3230	W05-PE-0496	flagged	The ratios are suggestive, not pathognomonic; pediatric performance differs.
+3231	W05-PE-0497	flagged	The criterion also requires acute liver injury, absence of known chronic disease and hepatic coagulopathy.
+3234	W05-PE-0500	skipped	Exact pediatric neurocritical care targets not independently verified.
+3237	W04-PE-0375	flagged	Do not say this is the only curative approach; qualifying patients may have gene-therapy options.
+3240	W04-PE-0814	flagged	One distractor is a procedure, not a medication; the tested contraindication holds for pre-excited atrial fibrillation.
+3242	W04-PE-0816	flagged	Ablation outcomes are high but recurrence and risk are not uniformly zero.
+3245	W04-PE-0515	skipped	Additional exact prophylactic medication schedule not independently verified.
+3246	W04-PE-0516	flagged	Flow cytometry can support the diagnosis; confirmatory molecular testing may be needed.
+3248	W04-PE-0297	flagged	The pattern is not unique among renal phosphate-wasting disorders.
+3249	W04-PE-0298	flagged	The hormone can be inappropriately normal for the degree of hypophosphatemia rather than always above its reference interval. The rationale again makes an increase above the normal range universal.

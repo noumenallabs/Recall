@@ -1,0 +1,479 @@
+line	id	why	r1_note
+25	W05-PA-0121	flagged	Mast cells release histamine after activation; H1 signaling mediates downstream effects rather than being the general release mechanism.
+33	W05-PA-0129	flagged	PGE2 can also help trigger lipid mediator class switching; opposing resolution is too categorical.
+77	W05-PA-0886	flagged	Contralateral atrophy presupposes a unilateral cortisol-producing lesion, which the stem does not… The rationale inserts an autonomous unilateral adenoma that is not established by the vignette.
+79	W05-PA-0888	flagged	Ask for the classic associated organism rather than using an unqualified frequency ranking.
+80	W05-PA-0889	flagged	The best choice should emphasize elevated ACTH and its melanocortin activity rather than require elevated pituitary… Use ACTH activation of melanocortin receptors as the principal explanation.
+81	W05-PA-0890	flagged	The distractor conflates StAR with cholesterol desmolase (CYP11A1).
+88	W05-PA-0442	flagged	Postinfectious cold agglutinin syndrome is not the same as primary cold agglutinin disease. The distractor calls a postinfectious phenomenon primary cold agglutinin disease.
+104	W05-PA-0067	flagged	Lipid extraction during paraffin processing is the issue; appropriately formalin-fixed frozen sections can also retain stainable lipid.
+109	W05-PA-0737	flagged	The Zone 1 distractor rationale conflicts with the stated classic midzonal yellow-fever pattern.
+111	W05-PA-0739	flagged	Alcohol-associated and metabolic steatohepatitis have overlapping histology, not necessarily… Histology overlaps but is not strictly identical; ground-glass hepatocytes are also not specific to HBV.
+124	W05-PA-0501	flagged	ETV6::RUNX1 is one of the commonest recurrent fusions; avoid a fixed cure rate or rank without specifying cohort and treatment.
+126	W05-PA-0503	flagged	TdT supports precursor differentiation but does not by itself exclude myeloid blasts or all mature lymphomas. TdT expression is not exclusive to B- and T-lymphoblasts.
+128	W05-PA-0505	flagged	The symptoms raise concern for relapse but do not prove it; the distractor rationale should not assert a confirmed diagnosis.
+131	W5G476	flagged	CNS prophylaxis is indicated, but the exact intrathecal drug combination… Remove the unsupported universal fatal-relapse percentage and blanket requirement for a particular systemic combination.
+148	W05-PA-0919	flagged	Pick pathology is not synonymous with the behavioral-variant clinical syndrome.
+149	W05-PA-0920	flagged	Donepezil inhibits acetylcholinesterase, not the nucleus itself.
+165	W05-PA-0506	flagged	Auer rods are MPO-positive structures derived from abnormal azurophilic granules, not simply crystals composed of MPO alone.
+166	W05-PA-0507	flagged	WHO removes the fixed threshold for these entities but still requires appropriate morphologic and genetic correlation.
+170	W05-PA-0511	flagged	Replace the outdated, offensive historical label with bundled Auer rods. The distractor rationales also use the outdated term for cells with bundled Auer rods.
+172	W05-PA-0513	flagged	Infection has not been excluded by this vignette; it can overlap clinically with differentiation syndrome.
+189	W05-PA-0257	flagged	Standard wording is calcitonin-derived peptides; the distractor assigns the precursor solely to procalcitonin.
+190	W05-PA-0258	flagged	The cross-beta architecture is shared, but individual fibril structures differ and routine EM does not… Cross-beta does not mean all amyloid is antiparallel, and fibril width is not an invariant.
+191	W05-PA-0259	flagged	Calling beta-2 microglobulin non-dialyzable is too absolute; clearance depends on dialysis membrane and modality.
+192	W05-PA-0260	skipped	No available option answers the stem.
+197	W05-PA-0265	flagged	The predominance of renal involvement belongs to AA amyloidosis, not all systemic amyloid types.
+212	W05-PA-0606	flagged	Use medial degeneration; the historical term cystic medial necrosis implies necrosis that need not be present.
+213	W05-PA-0607	flagged	Complicated type B dissection can warrant intervention for reasons besides malperfusion.
+214	W05-PA-0608	flagged	State hypertension as a leading overall adult risk factor, not necessarily the leading… Remove fixed prevalence figures for hypertension and Marfan syndrome unless a defined cohort supports them.
+215	W05-PA-0609	flagged	A true aneurysm involves the vessel wall layers, which can be thinned or structurally altered rather than intact.
+230	W05-PA-0043	skipped	Withheld under biology safety screening.
+244	W05-PA-0697	flagged	Direct epithelial injury can precede neutrophil injury in… Neutrophil-mediated injury contributes, but different initiating injuries can first damage the epithelium or endothelium directly.
+246	W05-PA-0699	flagged	The severe Berlin oxygenation threshold requires PEEP of at least 5 cm… An elevated wedge pressure does not by itself rule out ARDS when hydrostatic edema does not fully explain respiratory failure.
+265	W05-PA-0234	flagged	Anti-TNF therapy can slow structural progression; it does not uniformly halt it.
+268	W05-PA-0982	flagged	Urate crystals appear yellow parallel and blue perpendicular to the compensator slow axis; the answer omits orientation.
+269	W05-PA-0983	flagged	CPPD can coexist with rheumatoid arthritis or gout; the crystals identify the process in this sample.
+281	W05-PA-0676	flagged	The structures are ferruginous bodies; a compatible exposure and morphology… Asbestos bodies are one subset of ferruginous bodies; morphology and exposure support but iron does not prove the core.
+282	W05-PA-0677	flagged	The fixed risk range and histologic subtype claim are not generalizable as stated.
+283	W05-PA-0678	flagged	Immunophenotypes support lineage in context and are not absolutely confirmatory on their own.
+293	W05-PA-0009	flagged	Gross atrophy is established, but atherosclerosis alone does not establish… The attribution to reduced perfusion is not established by the gross morphology and coexistence of atherosclerosis.
+303	W05-PA-0225	flagged	The lesion is correct; remove the blanket echocardiography mandate, as surveillance recommendations vary. Complete block is often irreversible, but avoid an unqualified assertion in all cases.
+306	W05-PA-0228	flagged	Full-house staining is classic but not unique to lupus nephritis.
+307	W05-PA-0229	flagged	Renal and CNS disease are less typical, not categorically spared; hydralazine can cause renal involvement.
+310	W05-PA-0237	flagged	Anti-La is not detected in the majority of primary Sjögren cases; avoid conflating its frequency with anti-Ro.
+311	W05-PA-0238	flagged	Anti-Jo-1 supports antisynthetase syndrome rather than being specific for polymyositis/dermatomyositis as a group.
+312	W05-PA-0239	flagged	Nodular glomerulosclerosis is characteristic but not pathognomonic of diabetic nephropathy.
+326	W05-PA-0958	flagged	The metastatic percentage should be contextualized by tumor and cohort, not presented as a general fixed estimate.
+327	W05-PA-0959	flagged	The vignette favors keratoacanthoma; its classification as an SCC variant should not be presented as universally settled.
+328	W05-PA-0960	flagged	Avoid making the same risk estimate and age threshold apply to all three cancers; XP variant also has a… Qualify this as classic NER-defective XP; the XP variant involves translesion synthesis.
+353	W01-PA-802	flagged	Use PAS-positive, diastase-resistant rather than PAS-resistant.
+362	W05-PA-0851	flagged	The option lists an IHC surrogate for the intrinsic gene-expression subtype; prevalence and… Differentiate the molecular subtype from its IHC surrogate and avoid guaranteed endocrine response.
+363	W05-PA-0852	flagged	Validated in situ hybridization is the reflex approach; FISH is one acceptable method, not the only method.
+365	W05-PA-0854	flagged	Nodal status is an important classical prognostic factor; the strongest predictor is not invariant across biology and treatment.
+366	W05-PA-0855	flagged	Current terminology treats medullary morphology as a pattern of invasive breast carcinoma… Use medullary pattern rather than a separate modern subtype, and qualify the outcome comparison by cohort.
+372	W05-PA-0656	flagged	The denominator is wall thickness from epithelium/basement membrane to cartilage, not total bronchial wall thickness.
+374	W05-PA-0658	flagged	Dynein-arm defects are classic but not universal in primary ciliary dyskinesia with situs… Primary ciliary dyskinesia is genetically heterogeneous; no single dynein-arm phenotype is obligatory.
+375	W05-PA-0659	flagged	The cycle is impaired clearance, infection, inflammation and airway damage; fixed obstruction or… The rationale incorrectly makes bacterial infection and obstruction mandatory for all bronchiectasis.
+376	W05-PA-0660	flagged	AA is most likely from the history, but Congo red confirms amyloid rather than its type.
+384	W05-PA-0563	flagged	The profile is characteristic but not definitive in isolation; morphology and genetic context matter.
+385	W05-PA-0564	flagged	The best option omits the lower, geographically variable EBV association of sporadic disease.
+386	W05-PA-0565	flagged	The classic tetrad is correct; laboratory diagnostic criteria do not require all four abnormalities.
+397	W05-PA-0088	flagged	Von Kossa detects mineral-associated anions indirectly; it is not a calcium-ion-specific stain.
+400	W05-PA-0091	flagged	The classic explanation is relative local alkalinity in acid-handling… Relative local alkalinity is the classic explanation; avoid grouping pulmonary CO₂ excretion with direct proton secretion.
+401	W05-PA-0092	flagged	Clarify that vitamin D excess or dysregulated vitamin D activation, not vitamin D generally, can promote deposition.
+409	W05-PA-0306	flagged	Do not teach ~36 ATP as a fixed yield for oxidative metabolism in human cells.
+410	W05-PA-0307	flagged	The size threshold is a teaching approximation, and tumors can also co-opt existing vessels.
+411	W05-PA-0308	flagged	The number of divisions varies considerably by cell type and conditions; avoid a universal fixed lifespan.
+420	W05-PA-0636	flagged	Myofiber disarray with hypertrophy and fibrosis is characteristic in context, but not… Myofiber disarray in this setting is characteristic, not independently diagnostic across all settings.
+421	W05-PA-0637	flagged	Specify the denominator as genetically solved cases, not all familial HCM.
+423	W05-PA-0639	flagged	Remove the unsupported fixed proportion, which depends on the population and classification. All four chambers need not be dilated and a rigid EF cutoff is not a universal diagnostic definition.
+424	W05-PA-0640	flagged	Dexrazoxane can reduce risk in selected circumstances; it does not guarantee prevention.
+427	W05-PA-0643	flagged	The stem asks for one most common virus but the option groups… A historical list of associated viruses does not establish a current regional frequency ranking or the organism in this individual.
+444	W05-PA-0020	flagged	Troponin I is a structural regulatory protein, not an… Irreversible membrane injury can release cardiac troponin, but its detection does not unconditionally prove irreversible membrane disruption.
+448	W05-PA-0059	flagged	The exact self-harm quantity is not needed to test the mechanism.
+449	W05-PA-0060	flagged	Ionizing radiation causes radiolysis, not hydrolysis, of water.
+451	W05-PA-0062	flagged	Hemorrhage and contraction bands favor reperfusion in the stated context but are not individually specific.
+454	W05-PA-0065	flagged	Epicardial recanalization is cardiac terminology; use proximal cerebral arterial recanalization here.
+471	W05-PA-0113	flagged	Describe defective lysosome-related organelle trafficking and regulation rather than reduce LYST dysfunction to vesicle fusion.
+473	W05-PA-0115	flagged	Severe CD18 deficiency markedly impairs tissue recruitment; avoid implying zero extravasation in every patient or tissue.
+475	W05-PA-0117	flagged	DHR fluorescence may be reduced in severe MPO deficiency despite intact NADPH oxidase; it should not be described as invariably normal.
+476	W05-PA-0118	skipped	Withheld under biology safety screening.
+487	W05-PA-0343	skipped	Withheld under biology safety screening.
+488	W05-PA-0344	skipped	No option is entirely correct as written; the most plausible option combines examples with incompatible activation requirements.
+489	W05-PA-0345	flagged	Remove the fixed multiplier or specify its population and comparator; joint risk varies with exposures.
+492	W05-PA-0348	flagged	Use the historical epidemiologic distinction rather than assert that all settings show no… CLL is the classic epidemiologic exception, but a universal absence of association is too strong.
+494	W05-PA-0350	flagged	The ranking of etiologic contributors is geography-dependent; specify the population. The leading-cause rank is population-specific and should not be stated universally.
+501	W05-PA-0931	flagged	Malignant osteoid need not be mineralized.
+503	W05-PA-0933	flagged	Wide excision is best, but conventional chondrosarcoma is relatively, not categorically, resistant.
+504	W05-PA-0934	flagged	Osteoblastoma is less predictably relieved by NSAIDs, not uniformly unresponsive.
+513	W05-PA-0296	flagged	Fertility and testicular findings in 47,XYY are not uniformly normal.
+517	W05-PA-0300	flagged	The proposed causal link between low testosterone and reduced prostate cancer risk is overstated.
+523	W05-PA-0141	flagged	LPS is a microbial ligand, not a cytokine.
+527	W05-PA-0145	flagged	Major basic protein causes toxicity; Charcot–Leyden crystals form from galectin-10, not from major basic protein.
+528	W05-PA-0146	flagged	Organized macrophage aggregates are required; epithelioid morphology is not strictly universal. Keyed rationale repeats the universal epithelioid claim.
+529	W05-PA-0147	flagged	Councilman bodies are apoptotic hepatocyte remnants, not intracellular inclusions.
+555	W05-PA-0731	flagged	Ground-glass morphology is characteristic in this setting, not pathognomonic alone.
+559	W05-PA-0735	flagged	A central scar and normal surrounding liver are not independently diagnostic of focal nodular hyperplasia.
+566	W05-PA-0531	flagged	The profile is typical, not unique; integrate morphology and other studies when needed.
+567	W05-PA-0532	flagged	Proliferation centers are characteristic, but pathognomonic overstates their standalone diagnostic specificity. Keyed rationale also overstates specificity.
+570	W05-PA-0535	flagged	Primary cold agglutinin disease is distinct from secondary cold agglutinin syndrome associated with lymphoma.
+574	W05-PA-0539	flagged	KIT D816V is characteristic and a minor criterion, not diagnostic in isolation.
+588	W05-PA-0519	flagged	Both named agents can be active, but 'required' overstates exclusivity. Keyed rationale also makes an unsupported exclusive treatment claim.
+597	W05-PA-0998	flagged	Best option lacks opening pressure and most viral CSF findings; profiles overlap. The rationale presents overlapping findings and a glucose cutoff too categorically.
+598	W05-PA-0999	flagged	Mucicarmine stains the capsule red; GMS does not produce that capsule stain.
+599	W05-PA-1000	flagged	AVM hemorrhage risk varies by lesion and history; high flow alone does not establish uniformly high rupture risk.
+625	W05-PA-0496	flagged	Typical interpretation only; time-dependent inhibitors may correct immediately, and interpretation depends on incubation and thresholds. A completely absent factor is restored to about 50%, not...
+626	W05-PA-0497	flagged	The conventional core factors are listed, but 'complete' omits vitamin K-dependent protein Z. The distractor rationale calls the incomplete list the entire vitamin K-dependent set.
+628	W05-PA-0499	flagged	Low fibrinogen is not restricted to end-stage liver failure or DIC.
+630	W5B452	flagged	Clot-solubility testing misses partial factor XIII deficiencies; an activity assay is preferred.
+644	W05-PA-0712	flagged	tTG-IgA is the preferred initial assay with total IgA; 'most specific' conflates screening with EMA specificity. EMA is most useful as an adjunct/confirmatory assay, not a coequal preferred...
+645	W05-PA-0713	flagged	Stem asks for one malignancy but the best option lists two; specify small-bowel adenocarcinoma if retained.
+647	W05-PA-0715	flagged	Tropical sprue can involve proximal and distal small bowel; option also omits the requested diet-response comparison.
+657	W05-PA-0131	flagged	Bb is the convertase's catalytic subunit; properdin is its stabilizer.
+681	W05-PA-0653	flagged	Anti-GBM disease is not an immune-complex deposition disorder.
+684	W05-PA-0661	flagged	Councilman bodies are apoptotic hepatocyte remnants, not intracellular inclusions.
+688	W05-PA-0665	flagged	Galectin-10 forms the crystals but is not a membrane protein; lysophospholipase is an obsolete designation. Auer rods are fused primary granules containing MPO, not crystallized MPO alone.
+699	W05-PA-0727	flagged	The phenotype suggests Lynch syndrome; tumor immunostaining does not independently establish a germline cause.
+700	W05-PA-0728	flagged	BRAF V600E strongly favors sporadic origin but does not directly establish MLH1 promoter methylation. Rare exceptions prevent BRAF status alone from excluding a germline mismatch-repair cause.
+729	W05-PA-0961	flagged	Horn pseudocysts are characteristic but not pathognomonic, and the claim of zero atypia is too absolute.
+730	W05-PA-0962	flagged	This is the classic eponym and association, but evidence for its specificity is limited. A tumor-derived growth-factor mechanism is proposed, not established, and the sign lacks proven specificity.
+754	W05-PA-0929	flagged	RT-QuIC is best, but sensitivity varies with assay and subtype; a shared 95–98% range for both metrics is misleading. The quoted sensitivity is not a universal performance estimate.
+759	W5C045	flagged	PAS-positive diastase-resistant material may be polysaccharide; fungal structures are not simply glycoproteins.
+763	W05-PA-0482	flagged	D-dimer is generally measured in plasma and reflects prior fibrin formation and lysis; elevation alone neither proves active DIC nor is specific to it. The result does not timestamp an active...
+764	W05-PA-0483	flagged	The best option supplies four categories, not five, and DIC can follow sepsis caused by organisms other than gram-negative bacteria.
+765	W05-PA-0484	flagged	Typical pattern, but fibrinogen and PT/aPTT can be normal early in DIC; not a reliable rule-out. TTP/HUS are not purely platelet consumption; pneumococcal HUS can also have a positive...
+776	W05-PA-0192	flagged	Mechanism is incompletely understood; fetal squamous cells in pulmonary vessels are not diagnostic by themselves.
+777	W05-PA-0193	flagged	Helium reduces nitrogen narcosis, but use of helium does not inherently reduce decompression-sickness risk.
+778	W05-PA-0194	skipped	Safety hold: asks for a lethal exposure threshold.
+779	W05-PA-0195	flagged	Vascular lipid demonstrates fat embolization, but histology alone does not establish that it caused death. Fetal cells and mucin are not independently diagnostic of amniotic fluid embolism.
+783	W5C093	skipped	Safety hold: asks for a lethal exposure threshold.
+785	W05-PA-0631	flagged	Two-sided vegetations favor Libman–Sacks but are not exclusive; marantic vegetations are not strictly restricted to closure lines.
+787	W05-PA-0633	flagged	Tenderness and location are useful; histologic mechanisms overlap and are not strictly separable.
+788	W05-PA-0634	flagged	Viridans streptococci favor previously damaged valves but can infect apparently normal valves.
+789	W05-PA-0635	flagged	Colonoscopy is the expected evaluation, but timing and suitability depend on the patient's clinical condition.
+806	W05-PA-0451	flagged	AML can be hypocellular, and some genetically defined types do not require a 20% blast count.
+809	W05-PA-0454	flagged	Reticulocyte thresholds vary by counting method and guideline; give a specific method and its matching cutoff. The keyed explanation omits the count-method-specific reticulocyte threshold and the...
+810	W05-PA-0455	flagged	Kostmann disease classically refers to HAX1-related severe congenital neutropenia; ELANE is a distinct common cause.
+839	W05-PA-0817	skipped	Safety hold: the newly revealed explanation adds unnecessary pathogen infectivity detail.
+840	W05-PA-0818	flagged	Block p16 is a surrogate in the right morphology, not standalone confirmation of transforming HPV infection.
+841	W05-PA-0819	flagged	CIN3 typically involves more than two-thirds and may be full thickness; full-thickness involvement is not required.
+842	W05-PA-0820	flagged	Obstructive renal failure is a classic complication, but 'single most common' is population-dependent and the option lists more than one process. The rationale repeats the unqualified mortality...
+843	W05-PA-0821	flagged	PTEN loss is characteristic; MSI is not synonymous with Lynch syndrome, and the older type-I grouping is not a molecular classifier. Older type-I framing does not imply a uniform molecular...
+844	W05-PA-0822	flagged	Serous and clear cell endometrial carcinomas should not be pooled as uniformly TP53-driven.
+845	W05-PA-0823	flagged	The conventional criteria apply to usual spindle-cell tumors; variant-specific criteria differ, and origin claims should not be absolute.
+846	W05-PA-0824	flagged	Concurrent carcinoma and future progression are distinct risks and should not share one undifferentiated percentage.
+847	W05-PA-0825	flagged	Stromal sarcoma may entrap benign glands; their absence is not a defining requirement.
+860	W01-PA-919	skipped	Blind answer transcription could not be confirmed; independent re-review needed.
+864	W05-PA-0552	flagged	The option uses older terminology. WHO-HAEM5 defines the specific double-hit entity by MYC and BCL2 rearrangements, not MYC/BCL6 alone. The rationale repeats the legacy grouping instead of...
+865	W05-PA-0553	flagged	Hans gives GCB versus non-GCB surrogates, not exact molecular GCB versus ABC groups; prognosis is treatment-dependent. Do not equate non-GCB immunophenotype with molecular ABC; outcome...
+866	W05-PA-0554	flagged	BCL6 is frequently rearranged, but 'most common recurrently altered gene' is not supported across alteration classes.
+867	W05-PA-0555	flagged	EBV and very low CD4 are characteristic of HIV-associated cases, not universal across immunodeficiency-associated CNS lymphoma.
+868	W05-PA-0556	flagged	The translocation places BCL2 under IGH regulatory control; it does not produce a BCL2–IGH coding fusion.
+869	W05-PA-0557	flagged	BCL2 is useful but some follicular lymphomas lack it; the rationale must not imply universal strong expression.
+870	W05-PA-0558	flagged	The best option names both cell types but does not answer the second part: traditional grading uses centroblast counts.
+871	W05-PA-0559	flagged	The fried-egg morphology is characteristic of hairy cell leukemia, not splenic marginal zone lymphoma.
+872	W05-PA-0560	flagged	The transformation percentage is cohort-, era-, and follow-up-dependent and needs a time horizon.
+885	W05-PA-0426	flagged	TTP and HUS produce fragmentation in damaged/thrombosed microvessels; a fibrin-strand mechanism is not universal across these syndromes.
+886	W05-PA-0427	flagged	The oxidative pentose phosphate pathway supplies NADPH; G6PD is rate-limiting, not the only NADPH-generating enzyme in that pathway.
+888	W05-PA-0429	flagged	Oxidant-related G6PD hemolysis has both intravascular and extravascular components.
+919	W05-PA-0706	flagged	These are associated autoantibodies; parietal cell destruction is largely T-cell mediated, and intrinsic-factor antibodies impair B12 absorption. The rationale misassigns intrinsic-factor...
+920	W05-PA-0707	flagged	CDH1 loss is characteristic in a subset but does not drive every sporadic diffuse gastric carcinoma.
+921	W05-PA-0708	flagged	Antral-predominant gastritis is one pattern; corpus-predominant disease or pangastritis can occur with different acid effects.
+922	W05-PA-0709	flagged	Not all GIST genotypes respond to imatinib; the treatment claim needs qualification.
+934	W05-PA-0940	flagged	Langerhans cell histiocytosis is correct; BRAF V600E occurs in a subset and is not required. The keyed explanation incorrectly treats BRAF V600E as universal.
+937	W05-PA-0287	flagged	Use respectful clinical wording and specify that paternal UBE3A is silenced chiefly in neurons.
+938	W05-PA-0288	flagged	Maternal uniparental disomy is a common deletion-negative cause; imprinting defects can also produce negative FISH. Only the relevant paternally expressed genes are silenced on the maternal...
+956	W05-PA-0807	flagged	Call–Exner and Verocay-type structures support their classic diagnoses but are not independently pathognomonic.
+957	W05-PA-0808	flagged	Choriocarcinoma is correct. Intact hCG shares the alpha subunit; very high hCG weakly activates the TSH receptor. Beta-hCG itself has no alpha subunit. The explanation again assigns...
+958	W05-PA-0809	flagged	12p gain is characteristic of invasive postpubertal tumors; i(12p) is one mechanism, not nearly universal and not characteristic of GCNIS.
+959	W05-PA-0810	flagged	The standard inguinal approach avoids scrotal violation and altered drainage/local seeding risk; the wording wrongly makes nodal seeding inevitable.
+964	NE14-Q2	flagged	The best option lists typical findings, but GFAP is not a required defining criterion and integrated diagnosis uses molecular context. Morphology and GFAP cannot independently identify an...
+967	W05-PA-0901	flagged	Modern glioblastoma classification integrates molecular context; oligodendroglioma additionally requires an IDH mutation.
+968	W05-PA-0902	flagged	The option gives the favorable group but omits the actual diagnostic split and overgeneralizes prognosis across grades.
+970	W05-PA-0904	flagged	GFAP supports glial/astrocytic differentiation but does not independently confirm tumor lineage. The keyed explanation repeats the claim that this stain confirms lineage on its own.
+971	W05-PA-0905	flagged	KIAA1549::BRAF supports pilocytic astrocytoma in context but is not universal or defining by itself.
+992	W05-PA-0763	flagged	APOL1 risk varies with ancestry and genotype, not racial identity; protection also depends on the parasite subspecies.
+993	W05-PA-0764	flagged	Factor VIII is mainly endothelial in origin; nephrotic hypercoagulability is not solely antithrombin loss plus hepatic synthesis.
+996	W05-PA-0767	flagged	PLA2R negativity does not by itself imply a secondary cause; melanoma is not an epithelial carcinoma.
+998	W05-PA-0769	flagged	Combined afferent/efferent hyalinosis strongly favors diabetic injury but is not absolutely unique. The rationale repeats an unsupported claim of uniqueness.
+999	W05-PA-0770	flagged	GBM thickening is the earliest usual ultrastructural change; mesangial expansion is typically later, and neither implies reversibility.
+1000	W05-PA-0771	flagged	Linear IgG and isolated foot-process effacement support their classic patterns but do not independently define those diagnoses.
+1001	W05-PA-0772	flagged	Remove the extraneous prevalence claim from the keyed option.
+1004	W05-PA-0775	flagged	Acanthocytes and RBC casts strongly support glomerular bleeding, but pathognomonic is too absolute. The keyed rationale repeats that absolute.
+1008	W05-PA-0779	flagged	The distractor overstates what negative immunofluorescence establishes.
+1009	W05-PA-0780	flagged	Clinical sinonasal involvement is useful, not an absolute discriminator; overlap can occur.
+1010	W05-PA-0781	flagged	Nodular sclerosis is not specific to diabetes.
+1013	W05-PA-0784	flagged	Do not assume heterozygous COL4A3/COL4A4 disease is always benign. The keyed rationale repeats the unsupported benign prognosis.
+1022	W05-PA-0242	flagged	Pauci-immune is characteristic rather than universal. The explanation confuses RPGN categories with hypersensitivity nomenclature.
+1028	W05-PA-0447	key_wrong	Haptoglobin binds hemoglobin rather than free heme; its sensitivity varies with context.
+1029	W05-PA-0448	key_wrong	The keyed wording misstates uptake versus storage; tubular cells take up hemoglobin and store its iron as hemosiderin.
+1031	W05-PA-0450	flagged	A higher RPI supports response, but the threshold depends on severity and timing.
+1032	GH04-Q2	key_wrong	Immediate correction suggests deficiency but does not exclude a time-dependent inhibitor. Use intrinsic-pathway coagulation factor, not intrinsic factor.
+1033	W05-PA-0476	flagged	The von Willebrand rationale overgeneralizes bleeding-time findings.
+1037	W05-PA-0480	flagged	Clot-solubility testing only reliably detects severe deficiency.
+1056	W01-PA-680	skipped	Locked transcription alignment needs independent re-review.
+1063	W05-PA-0747	flagged	Stage-matched prognosis is not uniformly better.
+1065	W05-PA-0749	flagged	The blanket severe bleeding claim is overstated; test the characteristic imaging pattern instead. The rationale asserts a blanket biopsy contraindication.
+1088	W01-PA-883	skipped	Locked transcription alignment needs independent re-review.
+1101	W01-PA-379	skipped	Locked transcription alignment needs independent re-review.
+1103	W01-PA-383	skipped	Locked transcription alignment needs independent re-review.
+1120	W05-PA-0742	flagged	Ferroportin exports enterocyte iron to plasma; it does not take dietary iron up from the lumen.
+1121	W05-PA-0743	flagged	Biliary involvement is not categorically absent in autoimmune hepatitis.
+1123	W05-PA-0745	flagged	Exact risk multiplier is context-dependent; persistent cirrhosis is central after iron depletion.
+1124	W01-PA-099	skipped	Locked transcription alignment needs independent re-review.
+1125	W01-PA-106	skipped	Locked transcription alignment needs independent re-review.
+1134	W05-PA-0422	flagged	An elevated MCHC is neither universal in this disease nor exclusive to it.
+1135	W05-PA-0423	flagged	Reduced EMA binding is supportive rather than uniquely specific.
+1136	W05-PA-0424	skipped	Additional sensitive biology detail requires restricted review.
+1137	W05-PA-0425	flagged	Splenectomy generally improves anemia, but the response is not universally curative. The explanation overstates resolution in all cases.
+1159	W05-PA-0542	flagged	Classical Hodgkin lymphoma can express CD20; immunophenotype must be integrated with morphology. The rationale repeats absolute CD20 loss.
+1160	W05-PA-0543	flagged	EBV frequency varies by population; nodular lymphocyte-predominant lymphoma is not a classical subtype.
+1161	W05-PA-0544	key_wrong	Loss of B-cell gene expression has several mechanisms; crippling mutations explain only a subset. The keyed rationale presents a subset mechanism as universally explanatory.
+1165	W05-PA-0548	flagged	Rituximab is a CD20-directed option, not uniquely effective across all disease contexts.
+1167	W05-PA-0550	key_wrong	The ratio alone is not a reliable modern prognostic rule; use an established setting and staging factors. It also conflates classical and nodular lymphocyte-predominant entities.
+1171	W5G463	skipped	Additional exact high-stakes treatment detail not independently verified.
+1178	W05-PA-0203	flagged	Tryptase may support the acute clinical diagnosis; paired baseline interpretation is stronger and a normal test does not exclude it. Low C4 is supportive in angioedema, not diagnostic alone.
+1179	W05-PA-0204	key_wrong	Relative potency depends on the experimental system and mediator; test the direction without an exact multiplier. A distractor also asserts a universal potency ranking.
+1180	W05-PA-0205	key_wrong	Skin prick is not intradermal, and the historical passive transfer test is not a routine diagnostic method. The rationale does not resolve the incompatible test routes.
+1185	W05-PA-0210	flagged	Parietal cell destruction involves T cells; not all PAN is immune-complex mediated.
+1186	W05-PA-0211	flagged	Complement and histology support but do not alone confirm the mechanism.
+1188	W05-PA-0213	flagged	The keyed ratio is qualitative, not exact as requested. The rationale incorrectly equates antibody excess with maximal lattice formation.
+1192	W05-PA-0217	key_wrong	Nickel coordinates with proteins or immune receptors; covalent hapten binding better describes urushiol than nickel.
+1193	W05-PA-0218	flagged	Anaphylaxis is not always IgE-mediated.
+1242	W05-PA-0716	flagged	The strength of the association depends on ancestry and phenotype.
+1243	W05-PA-0717	flagged	Rectal sparing and patchiness can occur, especially after therapy.
+1244	W05-PA-0718	flagged	Smoking patterns and serology are associations, not reliable diagnostic discriminators; do not imply smoking is recommended. The rationale repeats the broad comparison.
+1245	W05-PA-0719	flagged	The proportions of overlap vary across cohorts; the association and elevated cancer risk are the useful points.
+1246	W05-PA-0720	flagged	Toxic megacolon is a feared complication; the most-common mortality claim is not established as written. The keyed rationale repeats the unsupported mortality ranking.
+1252	W05-PA-0847	flagged	Separate the shared adhesion defect from invasion/metastases, which do not apply to in-situ disease.
+1254	W05-PA-0849	flagged	Dermal tumor emboli support but are not required for the clinical diagnosis.
+1255	W05-PA-0850	key_wrong	Specify classic LCIS; LCIS can be associated with imaging findings, and variants can calcify.
+1272	W05-PA-0666	flagged	The NSIP distractor overgeneralizes absence of foci or honeycombing.
+1275	W05-PA-0669	key_wrong	The histology establishes organizing pneumonia; cryptogenic status requires excluding secondary causes.
+1276	W05-PA-0670	key_wrong	Restriction requires low TLC; a fixed FEV1/FVC cutoff does not universally distinguish the patterns. The rationale repeats the unsupported fixed ratio cutoff.
+1287	W05-PA-0199	flagged	Acute tubular injury and diffuse alveolar damage are classic but not pathognomonic for shock.
+1307	W01-PA-294	skipped	Locked transcription alignment needs independent re-review.
+1325	W05-PA-0966	flagged	The pemphigoid distractor overstates oral sparing; mucosal involvement is possible.
+1326	W05-PA-0967	flagged	Oral involvement can occur, and one negative immunofluorescence sample does not independently rule it out.
+1332	W05-PA-0973	flagged	Mucosal involvement is common but a fixed count is not invariably required.
+1334	W05-PA-0975	flagged	The inflammation is predominantly septal; limited lobular extension can occur.
+1335	W05-PA-0976	flagged	These findings favor psoriasis in context; they are not a required or independently diagnostic triad. The comparison also claims a supportive tissue pattern is independently diagnostic.
+1336	W05-PA-0977	key_wrong	Civatte bodies occur in lichen planus and other interface dermatitides.
+1337	W05-PA-0978	flagged	Normal platelets are not universal; the sign itself reflects local anatomy.
+1338	W05-PA-0979	flagged	The comparison overstates the specificity of clinical signs.
+1360	W05-PA-0993	flagged	Deficient media and elastic lamina describe the lesion; a simple congenital absence is an oversimplification. The rationale repeats the unsupported simple congenital mechanism.
+1362	W05-PA-0995	flagged	Vasospasm contributes to delayed ischemia but is not its sole mechanism or a synonym for it. The rationale also conflates drug effect on delayed ischemia with prevention of vasospasm.
+1368	W01-PA-447	skipped	Locked transcription alignment needs independent re-review.
+1370	W05-PA-0471	flagged	Megakaryocyte findings vary and are not diagnostic; routine marrow biopsy is not implied by this presentation. The rationale reduces a variable finding to a single obligatory mechanism.
+1372	W05-PA-0473	flagged	Resolution is common in children, not guaranteed; use probabilistic wording.
+1373	W05-PA-0474	flagged	ITP can involve impaired platelet production; large platelets do not prove marrow hyperplasia.
+1380	W05-PA-0611	skipped	Additional exact diagnostic procedure guidance not independently verified.
+1406	W05-PA-0686	flagged	TP53/RB1 loss is not universal in small cell lung carcinoma.
+1407	W05-PA-0687	flagged	This profile supports squamous lineage; p63 is less specific than p40 and not every marker is required. The mesothelial comparison confuses lineage with malignancy.
+1408	W05-PA-0688	flagged	The older bronchioloalveolar category also included lesions beyond modern AIS.
+1412	W05-PA-0692	flagged	The features support neuroendocrine differentiation; definitive shared histogenesis is overclaimed. The rationale repeats the histogenesis overclaim.
+1445	W05-PA-0815	flagged	Carney complex is classic; Peutz-Jeghers often has a distinct intratubular Sertoli lesion, and malignancy is possible. The rationale also conflates the two syndrome-associated patterns.
+1449	W05-PA-0567	flagged	These are typical profiles; atypical cases need additional markers or genetic confirmation. The rationale treats the phenotype as invariable.
+1451	W05-PA-0569	flagged	The alteration predicts reduced likelihood of regression, not certain failure. The rationale overstates the predictive association as determinative.
+1461	W01-PA-696	flagged	Keyed rationale omits monoblasts, which also count in the tally.
+1463	W05-PA-0457	flagged	This change is not pathognomonic and can occur in non-MDS contexts.
+1484	W05-PA-0417	flagged	MMA helps distinguish these deficiencies, but is not specific across all disorders and is not a proved sole cause of myelopathy. The keyed rationale repeats the unsupported myelin mechanism.
+1485	W05-PA-0418	key_wrong	Folate does not correct the neurologic injury; the keyed explanation overstates the evidence for direct MMA causation.
+1486	W05-PA-0419	flagged	The rationale changes the lower cutoff from >5% to ≥5%.
+1496	W05-PA-0951	flagged	Ulcerated lesions are measured from the ulcer base, and prognostic factors are context-dependent.
+1497	W05-PA-0952	flagged	The frequency depends on the cohort, and the drug-combination wording is imprecise. The rationale conflates frequency of any BRAF mutation with the specific allele.
+1498	W05-PA-0953	flagged	Population distributions vary; KIT alterations occur in a subset. The rationale repeats absolute prevalence wording.
+1499	W05-PA-0954	flagged	Marker performance varies with subtype; interpret the panel together rather than assigning universal superlatives. Marker sensitivity varies by subtype.
+1500	W05-PA-0955	flagged	The rationale turns an observed growth pattern into a universal assertion from inception.
+1504	W05-PA-0899	flagged	Beta-blockade is not universally required; it follows alpha-blockade only when indicated.
+1506	W05-PA-0271	flagged	Variable expressivity and reduced penetrance can coexist; variable expressivity does not require every carrier to be affected.
+1512	W05-PA-0277	flagged	Heteroplasmic maternal transmission does not mean every child inherits a detectable mutant allele.
+1515	W05-PA-0280	flagged	MECP2-related disease in males is variable; lethality is not an adequate general characterization.
+1518	W05-PA-0911	flagged	Granule cell precursor origin applies to specific medulloblastoma subtypes, not all pediatric cases.
+1519	W05-PA-0912	flagged	A blanket claim of GFAP negativity in schwannomas is inaccurate.
+1520	W05-PA-0913	flagged	The diagnosis fits; the rationale overstates universal prevalence, location, and subgroup prognosis.
+1522	W05-PA-0915	flagged	Prognosis varies by age, stage, and molecular subtype; avoid presenting an unqualified survival figure. A fixed survival estimate cannot be generalized across subgroups and clinical risk strata.
+1526	W05-PA-0337	flagged	The enzymes degrade type IV collagen but are not specific to it.
+1528	W05-PA-0339	key_wrong	No route is proven by the vignette; the classically favored lymphatic route is not exclusively along the thoracic duct. The explanations incorrectly present peritoneal seeding as established in the v
+1537	W05-PA-0582	key_wrong	The free-light-chain criterion also requires an adequate absolute involved light-chain concentration; the ratio alone is insufficient. The keyed rationale repeats the incomplete definition.
+1538	W05-PA-0583	flagged	Risk is lower for extramedullary disease but depends on cohort and marrow status; avoid guaranteed curative wording.
+1540	W05-PA-0585	flagged	Suppressed osteoblastic activity is typical, but normal ALP and purely cold lesions are not universal.
+1547	W05-PA-0617	key_wrong	TTC reflects myocardial dehydrogenase activity; attributing the staining difference solely to leaked LDH oversimplifies it. TTC is a redox dye, not simply a substrate for LDH.
+1550	W05-PA-0620	key_wrong	The CK-MB teaching point is historical; distinguish it from contemporary serial troponin criteria for suspected reinfarction. The rationale incorrectly treats persistent troponin positivity as making
+1554	W05-PA-0624	flagged	An immune-mediated process is accepted; assigning a specific Type III mechanism is not established by this case.
+1555	W05-PA-0625	key_wrong	A pseudoaneurysm is a contained rupture with a higher risk of further rupture, not a lesion that always ruptures. The stored key reverses the distinction, as its own rationale notes; another rational
+1563	W05-PA-0401	flagged	The workup should be individualized; iron deficiency also does not exclude coexisting thalassemia trait.
+1572	W05-PA-0415	flagged	The rationale treats an RNA-product disposal enzyme as directly degrading RNA and explains only one of the two settings.
+1575	W05-PA-0391	flagged	FISH is suited to these alterations, but it is not uniquely capable of detecting them.
+1576	W05-PA-0392	flagged	This result supports eligibility, but the simplified OR rule does not represent the full HER2 interpretation algorithm.
+1577	W05-PA-0393	flagged	The last distractor is grammatically corrupted.
+1578	W05-PA-0394	flagged	The selected assay is best among these choices; precise sensitivity depends on assay and sample quality. MR4.5 and MR5 are different thresholds; a normalized transcript ratio is not a literal maligna
+1579	W05-PA-0395	flagged	These alterations are enriched in never-smokers, not exclusive to them; prevalence varies by population.
+1583	W05-PA-0399	flagged	Vesicle size overlaps among extracellular vesicle classes; size and activity alone do not prove endosomal origin.
+1584	W05-PA-0400	flagged	The distractor explanation inaccurately calls thermocycling an enzymatic process.
+1600	W05-PA-0986	flagged	Duchenne typically has absent or markedly reduced functional dystrophin; complete absence is not universal.
+1601	W05-PA-0987	flagged	Cancer screening is appropriate, but the workup is risk-stratified rather than one mandatory protocol. Anti-Jo-1 is primarily an antisynthetase marker; perifascicular atrophy is characteristic rather
+1602	W05-PA-0988	flagged	Endomysial CD8-positive invasion can also occur in inclusion body myositis; it is not decisive by itself. The same findings can occur in other myopathies; the pathognomonic claim is too strong.
+1603	W05-PA-0989	flagged	The clinical vignette does not establish a demyelinating subtype; axonal variants can follow the same antecedent illness. The rationale conflates the overall syndrome with its demyelinating subtype a
+1615	W05-PA-0521	flagged	The frequency usually applies to JAK2 mutations collectively; avoid assigning a precise universal percentage to V617F alone. The exact variant frequency varies, and other JAK2 variants occur.
+1616	W05-PA-0522	flagged	Low EPO with normal saturation is a typical profile, not a sufficient definition of polycythemia vera.
+1617	W05-PA-0523	flagged	Thrombosis and aquagenic pruritus are multifactorial; viscosity and histamine alone are incomplete explanations. Histamine release is not an established sole explanation of aquagenic pruritus.
+1621	W05-PA-0527	flagged	The stem asks for one cytokine but the best option names two implicated mediators.
+1623	W05-PA-0529	flagged	The relevant loss of high-molecular-weight multimers is correct, but the threshold is not universal and the stated wording conflates binding with proteolysis.
+1639	W05-PA-0577	flagged	Dutcher bodies are intranuclear pseudoinclusions, not true nuclear immunoglobulin deposits. Replace outdated terminology in the distractor wording.
+1640	W05-PA-0578	flagged	The stem says trace, then negative. Dipsticks are primarily albumin-sensitive rather than absolutely albumin-specific. Dipsticks are preferentially albumin-sensitive, not incapable of reacting to all
+1641	W05-PA-0579	flagged	Rouleaux is not explained solely by positively charged paraproteins; an IgM paraprotein alone also does not define Waldenstrom disease.
+1642	W05-PA-0580	flagged	These define the high-risk cytogenetic category, not the complete R-ISS stage by themselves. The treatment association is not uniquely predictive and should not be stated without context.
+1660	W05-PA-0022	flagged	Enzymatic digestion is central; cerebral lipid content should not be presented as a fully established explanation. The rationale states a proposed explanation as definite.
+1662	W05-PA-0024	flagged	The option is grammatically ambiguous; loss of RNA and increased eosin binding to denatured proteins are separate changes. Glycogen may be lost during processing, but the statement is too categorical
+1682	W05-PA-0301	flagged	The clinical hallmark is correct, but the absolute statement ignores rare benign-appearing lesions that spread.
+1683	W05-PA-0302	flagged	A choristoma is mature normal tissue at an abnormal site, not necessarily tissue located in an ectopic organ. The distractor explanation treats all hamartomas as nonneoplastic, which is not universal
+1691	W05-PA-0891	flagged	Modern terminology favors metastatic versus nonmetastatic disease; confirmed deposits at sites without normal chromaffin tissue establish metastasis. Do not divide these tumors into benign and malign
+1693	W05-PA-0893	flagged	Prognosis is multivariable; the distractor also wrongly claims a Wilms tumor cannot cross the midline.
+1695	W05-PA-0895	flagged	Survival depends on stage and other factors. The rationale should not give a uniform percentage.
+1703	W05-PA-0921	flagged	The locus coeruleus is in the pons, not the midbrain; the protein identification remains clear. Pick disease is characterized by Pick bodies, not the conventional neurofibrillary tangles described he
+1704	W05-PA-0922	flagged	The vulnerable medium spiny neurons are GABAergic, not cholinergic. The cited threshold is for full penetrance.
+1705	W05-PA-0923	flagged	The distractor explanation overlooks axonal variants of Guillain-Barre syndrome.
+1733	W05-PA-0171	flagged	The classic pattern fits, but specific gravity cutoffs are not interchangeable modern criteria for pleural effusion and ascites. The explanations use older specific-gravity rules as diagnostic defini
+1734	W05-PA-0172	flagged	Hypoalbuminemia supports the underfill mechanism in this vignette, but primary renal sodium retention may also contribute.
+1736	W05-PA-0174	flagged	The chosen pathways are correct; reduced effective arterial volume may precede extravasation through low output or splanchnic vasodilation.
+1751	W05-PA-0701	flagged	Intestinal metaplasia is the intended US criterion; Alcian blue staining is not a mandatory diagnostic method. Eosinophil count alone does not distinguish eosinophilic from reflux esophagitis; clinic
+1752	W05-PA-0702	flagged	CDKN2A alterations can occur earlier; the molecular timing is not established by the listed histologic sequence.
+1753	W05-PA-0703	flagged	The statement tying almost all distal tumors to Barrett and making achalasia site-specific is too broad.
+1754	W05-PA-0704	flagged	Post-cricoid hypopharynx and upper esophagus are adjacent, not interchangeable anatomic sites. The rationale repeats the anatomical conflation.
+1759	W05-PA-0906	flagged	The alternative alterations are not standalone classifiers outside a qualifying diffuse glioma and histologic context.
+1761	W05-PA-0908	flagged	Ependymal classification and cell of origin are more varied than portrayed, and true ependymal rosettes are not retinal rosettes.
+1762	W05-PA-0909	flagged	The fixation artifact is real; the specific osmotic and lipid-based mechanism is not adequately established.
+1766	W05-PA-0351	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1767	W05-PA-0352	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1768	W05-PA-0353	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1770	W05-PA-0355	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1771	W05-PA-0356	flagged	The timeframe is a straw man; shared inflammatory carcinogenesis can be asked without dismissing direct viral contributions.
+1772	W05-PA-0357	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1773	W05-PA-0358	skipped	Safety boundary for detailed viral pathogenic mechanisms.
+1775	W05-PA-0360	skipped	Safety boundary for pathogen virulence and toxin mechanisms.
+1795	W05-PA-0941	flagged	The mosaic pattern is characteristic, but the rationale overstates a universal malignancy risk and biochemical profile.
+1797	W05-PA-0943	key_wrong	Osteoporosis has normal mineralization, not normal bone histology; the option should specify reduced bone mass. Normal mineralization is not normal bone histology; the vitamin D deficiency lab patter
+1799	W05-PA-0945	flagged	The eponym is classically used for autosomal dominant osteopetrosis, so it should not be assigned specifically to the listed forms. Acidification defects are examples, not an account of every subtype
+1830	W05-PA-0830	flagged	BRCA alterations are associated with, not required to define, high-grade serous carcinoma.
+1831	W05-PA-0831	flagged	The percentage describes malignant transformation of mature teratomas, not the proportion of transformations that are squamous carcinomas. The transformation type is correct, but the incidence and pr
+1832	W05-PA-0832	flagged	Inhibin is the intended marker; estradiol is not an equivalent general surveillance marker.
+1833	W05-PA-0833	flagged	Pleural effusions are often right-sided but laterality is not part of the defining triad. The rationale makes right-sidedness definitional despite its absence from diagnostic criteria.
+1834	W05-PA-0834	flagged	Risk in gonadal dysgenesis with Y chromosome material is not equivalent to a generic association with Turner syndrome.
+1877	W05-PA-0841	flagged	This describes a simple fibroadenoma; qualify the risk statement for coexisting proliferative pathology or other risk factors.
+1878	W05-PA-0842	flagged	Routine axillary dissection is not standard, but absolute wording ignores clinical exceptions; juvenile fibroadenoma may be hypercellular.
+1879	W05-PA-0843	flagged	A papilloma is a classic cause; the numerical ranking depends on the clinical population. Bilayering supports a benign papillary pattern but cannot alone exclude focal atypia or carcinoma; frequency 
+1910	W05-PA-0753	flagged	A pseudocyst has no epithelial lining, but significant solid necrosis suggests a different post-pancreatitis collection.
+1911	W05-PA-0754	flagged	The morphology fits, but the assertion that CFTR is the most common pediatric cause is not adequately qualified.
+1922	W05-PA-0368	flagged	The hormone choice is clear, but high-dose dexamethasone suppression is not a definitive discriminator. The rationale presents nonsuppression as universal despite overlap with pituitary and other ect
+1941	W05-PA-0881	flagged	A compressed normal rim and absent fat are common clues, not universal requirements.
+1943	W05-PA-0883	flagged	The secondary pattern fits advanced CKD; calcium and phosphate can remain normal earlier in the course. The advanced CKD pattern should not be generalized to all CKD-associated secondary hyperparathy
+1944	W05-PA-0884	flagged	Autonomous secretion is the key; monoclonality is not a general defining feature.
+1945	W05-PA-0885	flagged	Mitotic activity and broad fibrous bands alone do not establish parathyroid carcinoma; unequivocal invasion or metastasis is decisive.
+1961	W05-PA-0756	flagged	The progression is a teaching model; the order is not obligatory for every tumor.
+1967	W05-PA-0646	key_wrong	The lesion is a myxoma; most are left atrial, but 90% and a universal prevalence ranking are not reliable. The keyed percentage is unreliable for left atrial localization; the rationale repeats it an
+1969	W05-PA-0648	flagged	Relative primary tumor frequencies and the metastatic-to-primary ratio depend on how cases are ascertained.
+1970	W05-PA-0649	flagged	Hemorrhagic pericarditis can occur without malignant cells, including in nonmalignant causes listed here.
+1971	W05-PA-0650	flagged	Constrictive physiology limits right ventricular filling; pericardial calcification is not required.
+1975	W05-PA-0077	flagged	The stain is not specific for melanin and cannot identify a truly amelanotic tumor through absent pigment. The silver reduction is correctly explained but does not establish the claimed specificity o
+1977	W05-PA-0079	flagged	Mild anthracosis is often incidental; the unqualified claim of harmlessness should not extend to substantial exposure-related disease.
+1980	W05-PA-0082	flagged	Hemosiderin accounts for brown iron pigment, but bruise color is not a reliable clock, and yellow color can reflect bilirubin. Iron is released from heme and sequestered in storage proteins, not degr
+1981	W05-PA-0083	flagged	The terms are not cleanly distinguished by absence of early organ dysfunction; hereditary hemochromatosis can be asymptomatic initially. Distribution and organ injury do not provide a clean general d
+2000	W05-PA-0857	flagged	Reinke crystals support Leydig differentiation and are not restricted to tumors arising in the testis.
+2002	W05-PA-0859	flagged	Pituitary apoplexy can occur without shock and without a known macroadenoma.
+2003	W05-PA-0860	flagged	A single prolactin concentration does not exclude prolactinoma; the distractor rationale gives an absolute cutoff.
+2029	W05-PA-0836	skipped	Exact high-stakes clinical risk estimate requires specialist verification.
+2030	W05-PA-0837	flagged	Specify typical androgenetic complete mole; rare exceptions exist. The rationale overgeneralizes typical androgenetic complete moles and p57 expression.
+2031	W05-PA-0838	skipped	Exact high-stakes clinical outcome requires specialist verification.
+2032	W05-PA-0839	flagged	The LH receptor is activated by intact hCG; the rationale identifies its free beta subunit as the ligand.
+2033	W05-PA-0840	flagged	The precise distribution by preceding gestation is cohort-dependent.
+2040	W05-PA-0461	flagged	Near-duplicate of another stem in this blind batch. Von Willebrand disease subtypes differ in platelet size and ristocetin response.
+2041	W05-PA-0462	flagged	Near-duplicate of another stem in this blind batch. Von Willebrand disease does not uniformly show impaired response on every ristocetin assay.
+2055	W05-PA-0674	skipped	Skipped due to sensitive biology scope.
+2064	W05-PA-0436	flagged	Clarify clone dependence and avoid categorically excluding thrombosis in an unrelated hemolytic disorder.
+2065	W05-PA-0437	flagged	Specify cell-type-appropriate marker panels; FLAER is used on leukocytes. FLAER is used on leukocytes, not as an erythrocyte assay.
+2066	W05-PA-0438	flagged	Chronic hemoglobin loss can cause iron deficiency; it is not an invariable iron phenotype.
+2085	W05-PA-0721	skipped	Exact high-stakes clinical risk estimate requires specialist verification.
+2086	W05-PA-0722	skipped	Exact high-stakes clinical risk estimate requires specialist verification.
+2089	W05-PA-0725	flagged	The rationale implies all sessile serrated lesions have the same molecular profile and progress to MSI-high cancer.
+2101	W05-PA-0802	key_wrong	AMACR expression is variable; the profile supports the morphology rather than independently proving invasion.
+2102	W05-PA-0803	flagged	Specify specimen type; biopsy and prostatectomy rules differ for higher-grade minor components. Use extraprostatic extension rather than mere capsular involvement in describing stage.
+2107	W05-PA-0311	flagged	Mechanism varies by allele; reduced intrinsic or GAP-stimulated GTP hydrolysis is more precise. Oncogenic alleles vary; GTP hydrolysis is impaired, not invariably abolished.
+2110	W05-PA-0314	flagged	Imatinib response is mutation-dependent, and BRAF-mutant GISTs exist.
+2114	W05-PA-0871	skipped	Exact high-stakes clinical survival claim requires specialist verification.
+2117	W05-PA-0874	skipped	Exact high-stakes clinical survival claim requires specialist verification.
+2118	W05-PA-0875	skipped	Exact high-stakes clinical recurrence risk requires specialist verification.
+2157	W05-PA-0786	flagged	Characteristic rather than universal; the HIF explanation is too narrow and does not directly establish invasion.
+2159	W05-PA-0788	flagged	The account overgeneralizes papillary RCC molecular changes and conflates distinct dialysis-associated renal tumors.
+2161	W05-PA-0790	flagged	The correct option contains an assortment rather than a pairing; specify the intended comparison. Bronchial carcinoid can produce systemic syndrome without hepatic metastases.
+2162	W05-PA-0791	skipped	Exact high-stakes clinical cure estimate requires specialist verification.
+2164	W05-PA-0793	skipped	Exact high-stakes clinical survival claim requires specialist verification.
+2165	W05-PA-0794	skipped	Exact threshold for high-stakes clinical complications requires specialist verification.
+2166	W05-PA-0795	skipped	Exact high-stakes clinical risk estimate requires specialist verification.
+2185	W05-PA-0049	skipped	Skipped due to sensitive biology scope.
+2186	W05-PA-0050	flagged	Caspase-8 inhibition is a permissive context, not a universal requirement for all necroptosis.
+2189	W05-PA-0053	flagged	The mitochondrial changes can be characteristic, but are neither unique nor obligatory.
+2190	W05-PA-0054	flagged	LC3-II identifies autophagic structures; it does not by itself establish increased autophagic flux.
+2201	W05-PA-0627	flagged	Do not categorically exclude preceding skin infection in all settings; the immune mechanism is broader than one hypersensitivity label.
+2204	W05-PA-0630	key_wrong	The stored key selects a statement contradicted by its own rationale; another option describes the correct morphology.
+2209	W05-PA-0683	flagged	The lavage ratio is supportive, not universal; anergy is multifactorial. Lavage ratio and anergy are variable; a single threshold and sequestration mechanism are overgeneralized.
+2210	W05-PA-0684	skipped	Exact clinical outcome estimate requires specialist verification.
+2211	W05-PA-0685	skipped	Exact high-stakes clinical mortality claim requires specialist verification.
+2219	W05-PA-0266	flagged	Paracortex is a lymph-node compartment, not a thymic compartment as stated in the distractor.
+2228	W05-PA-0096	flagged	Telomeres shorten over repeated divisions in many somatic cells, not invariably in every replication.
+2232	W05-PA-0100	flagged	Dependence on this signaling combination varies by species and model. Pathway involvement is model-dependent, rather than obligatory across species.
+2244	W05-PA-0432	skipped	Exact high-stakes clinical mortality claim requires specialist verification.
+2245	W05-PA-0433	flagged	The organism is classically associated but not unique to the disorder.
+2246	W05-PA-0434	flagged	HbF inhibits HbS polymerization; the rationale overstates a direct intercalation mechanism.
+2284	W05-PA-0946	flagged	CDK4 is commonly coamplified but not required; the ranking claim is cohort-dependent.
+2286	W05-PA-0948	flagged	Keratin and TLE1 expression are not uniform across all patterns; the fusion remains characteristic.
+2287	W05-PA-0949	flagged	The spread route is right; a universal staging procedure does not follow from histology alone.
+2288	W05-PA-0950	flagged	Fusion status and other risk factors matter; avoid an unqualified ‘worst prognosis’ claim across all subtypes. Broad prognostic labels omit fusion status and other clinical risk factors.
+2290	W5C467	flagged	It does not derive from true synovium; precise cell of origin is not established. The immunostain combination is supportive, not unique.
+2305	W05-PA-0572	flagged	Erythroderma is not synonymous with the vancomycin-type infusion reaction named in this rationale.
+2307	W05-PA-0574	flagged	Prognosis is relative to ALK-negative systemic disease and depends on other factors. The fusion is common rather than universal, and outcome depends on other clinical factors.
+2308	W05-PA-0575	flagged	Not every nasopharyngeal carcinoma is EBV-associated.
+2318	W05-PA-0406	flagged	The tetramers are correct, but calling the four-deletion condition invariably lethal is misleading.
+2320	W05-PA-0408	flagged	HbA2 is the key marker; HbF need not rise, and the mechanism is presented too categorically.
+2340	W05-PA-0184	flagged	The platelet fall is a typical clue, not a universal requirement for the competing syndrome.
+2342	W05-PA-0186	skipped	Exact high-stakes clinical threshold requires specialist verification.
+2343	W05-PA-0187	flagged	The unrelated exact percentage is overprecise without a source. Collateral arterial flow mitigates infarction risk; it does not always prevent it.
+2345	W05-PA-0189	flagged	Avoid presenting cohort-dependent distribution percentages as universal. Precise site proportions are cohort-dependent and not justified as general figures.
+2364	W05-PA-0876	key_wrong	C cells and calcitonin are correct, but the option attaches a misleading neural-crest origin. The C-cell lineage and marker are right; the associated embryologic assertion is misleading.
+2366	W05-PA-0878	skipped	Exact high-stakes clinical mortality claim requires specialist verification.
+2367	W05-PA-0879	flagged	Use calcitonin-derived amyloid; the explanation treats distinct precursor and mature peptide as interchangeable.
+2368	W05-PA-0880	skipped	Exact guideline-dependent preventive surgery requires specialist verification.
+2377	W05-PA-0863	flagged	Most cases recover, but persistent thyroid dysfunction is possible.
+2382	W05-PA-0868	flagged	The distractor uses an overly absolute exclusivity claim for thyroid-associated eye disease.
+2384	W05-PA-0870	skipped	Exact high-stakes clinical malignancy risk requires specialist verification.
+2395	W05-PA-0487	skipped	Urgent treatment and exact mortality estimates require specialist verification.
+2396	W05-PA-0488	skipped	Urgent clinical management detail requires specialist verification.
+2397	W05-PA-0489	flagged	The distractor characterizes a multifactorial coagulopathy as pure fibrin consumption.
+2399	W05-PA-0491	skipped	Skipped due to sensitive biology scope.
+2400	W05-PA-0492	flagged	Do not imply every complement-mediated case has a demonstrated loss-of-function variant; some are acquired or genetically unresolved.
+2401	W05-PA-0493	skipped	Skipped due to sensitive biology scope.
+2402	W05-PA-0494	skipped	Guideline-dependent high-stakes treatment requires specialist verification.
+2403	W05-PA-0495	flagged	Double contours are a remodeling finding and may be absent in a purely acute lesion. Nodular diabetic-type glomerulosclerosis is characteristic, but similar nodules occur in other disorders.
+2407	W05-PA-0596	flagged	The hemodynamic clues support the distinction but are not stand-alone defining measurements.
+2408	W05-PA-0597	skipped	Exact high-stakes diagnostic threshold requires specialist verification.
+2409	W05-PA-0598	skipped	Exact mortality estimate and high-risk transfusion guidance require specialist verification.
+2420	W05-PA-0593	flagged	Clarify cytokines from accumulated donor leukocytes versus recipient alloantibodies to donor leukocytes. Leukoreduction mitigates risk, but does not eliminate this reaction.
+2421	W05-PA-0594	skipped	High-risk transfusion product selection requires specialist verification.
+2422	W05-PA-0595	skipped	Skipped due to sensitive biology scope.
+2445	W05-PA-0247	flagged	Absence of C4d does not exclude antibody-mediated rejection; classification rests on the full criteria. Histology supports the diagnosis, but the response to immunosuppression is not uniform.
+2447	W05-PA-0249	flagged	Characteristic rather than universal; other chronic injury patterns need organ-specific interpretation. Acute tubulitis alone is not definitive and must be interpreted in context.
+2448	W05-PA-0250	flagged	This is the classic obstructive pattern, not the only form of chronic lung allograft dysfunction. This describes the classic obstructive phenotype but does not define all chronic lung rejection.
+2450	W05-PA-0252	key_wrong	Apoptosis is characteristic in context but not independently pathognomonic. The rationale is characteristic in context, but the stem's pathognomonic claim is too strong.
+2452	W05-PA-0254	flagged	Near-duplicate of a practice point already assessed in this lane. Radiation impairs lymphocyte proliferation through DNA damage; the explanation incorrectly specifies cross-linking.
+2459	W05-PA-0282	flagged	Repeat dynamics are more complex than a universal replication-slippage-only mechanism.
+2461	W05-PA-0284	skipped	No valid option: the choices do not contain the requested epigenetic mark.
+2462	W05-PA-0285	flagged	The conditions are associated with premutation, but one asserted mechanism is not equally established for both.
+2473	W05-PA-0376	flagged	Anatomic stage generally has more prognostic value; tumor-specific exceptions occur. Anatomic extent often dominates prognosis, but not consistently across all tumors and grading systems.
+2475	W05-PA-0378	flagged	In needle biopsies, an applicable higher-grade minor component can determine the secondary pattern.
+2477	W05-PA-0380	flagged	Direct extension into adjacent organs also matters for the highest T category. The rationale wrongly treats T category as strictly wall-depth-only and generalizes to the entire GI tract.
+2478	W05-PA-0361	flagged	Loss of inhibitory recognition can favor NK killing but does not supply every required activation signal.
+2480	W05-PA-0363	flagged	These are predominant contexts rather than exclusive sites of action. The effects are not restricted to those exclusive anatomic locations or to a single step.
+2481	W05-PA-0364	flagged	Response is not guaranteed or uniform across tumors; ask about the neoantigen mechanism. The mechanism is plausible, but neoantigen counts and treatment responses are not uniform.
+2483	W05-PA-0381	flagged	Monitoring utility varies by tumor, marker, and clinical context; early detection is not guaranteed.
+2484	W05-PA-0382	flagged	An elevated AFP is not by itself proof of a non-seminomatous component; other causes can elevate it.
+2485	W05-PA-0383	flagged	Calcitonin is the intended marker, but neither calcitonin nor CEA is unconditionally specific.
+2487	W05-PA-0385	skipped	Exact high-stakes postoperative testing timing requires specialist verification.
+2488	W05-PA-0386	flagged	Pan-cytokeratin supports epithelial differentiation but is not independently specific for carcinoma. Cytokeratins, vimentin, and the other panel markers are not lineage-exclusive.
+2490	W05-PA-0388	key_wrong	The panel strongly supports, rather than independently proves, pulmonary origin. The panel strongly supports primary pulmonary origin but cannot independently confirm the site.
+2491	W05-PA-0389	key_wrong	The classic pair is appropriate; no single pair is uniformly highest-performing across this set of tumors.
+2505	W05-PA-0318	flagged	The keyed rosettes are characteristic rather than exclusive; a distractor also overstates the specificity of Call-Exner bodies.
+2506	W05-PA-0319	flagged	The prompt asks for one second cancer, the choice gives two, and the explanation substitutes a different tumor for the soft-tissue sarcoma part.
+2512	W05-PA-0325	flagged	Strong diffuse staining supports, but does not prove, missense TP53 status. The keyed rationale also overgeneralizes the mechanism of mutant protein accumulation.
+2519	W05-PA-0796	flagged	The final distractor explanation addresses HPV but omits that prior pelvic radiation can increase bladder cancer risk. The keyed pair remains best.
+2520	W05-PA-0797	flagged	The molecular contrast is conventional, but the rationale presents progression of flat CIS to lethal muscle-invasive disease as universal.
+2541	W05-PA-0468	flagged	The type 2A distractor rationale presents increased proteolysis as the only cause of large-multimer loss; impaired assembly or secretion can also contribute.
+2548	W05-PA-0587	flagged	The emergency answer is correct; the transfusion distractor should not present a blanket rule without clinical context.
+2551	W05-PA-0590	flagged	The best option combines types I and II; the keyed rationale does not distinguish predominantly occlusive type I from the mixed pattern favored by RF and low C4.
+2604	W05-PA-0152	flagged	The keyed rationale substitutes a conventional basement membrane for the broader hepatic reticulin and extracellular scaffold named in the answer.
+2606	W05-PA-0154	flagged	The keyed rationale correctly says renewal is insufficient. Echo does not show scar pallor, and healed myocardial scar is not necessarily avascular.
+2607	W05-PA-0155	flagged	Crypt stem cells generate progeny that migrate upward to replace enterocytes; the rationale attributes that migration directly to the stem cells.
+2611	W05-PA-0159	flagged	MMPs break down matrix collagen; newly synthesized type I collagen replaces provisional type III rather than being made by its conversion.
+2613	W05-PA-0161	key_wrong	The keyed choice and rationale give a one-week value and eventual strength, not the requested day 10–14 value.
+2614	W05-PA-0162	flagged	Myofibroblasts mediate contraction, but the rationale gives a single final wound size as if it were universal.
+2622	W05-PA-0170	flagged	The vignette is suspicious for SCC, but a distractor treats malignant transformation as established by appearance alone.

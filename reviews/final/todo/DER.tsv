@@ -1,0 +1,414 @@
+line	id	why	r1_note
+2	W03-DE-0202	flagged	DFSP is classically driven by PDGFB/PDGFR-beta, not PDGFR-alpha.
+3	W03-DE-0203	flagged	Best option, but pigmentation can include basal-layer melanin; the question conflates typical histology with cause of color.
+9	W03-DE-0708	flagged	'Excision by secondary intent' conflates excision with subsequent healing by secondary intention.
+10	W03-DE-0001	flagged	Inflammation can already be present very early; do not imply it always follows microcomedone formation.
+11	W03-DE-0002	flagged	Mandatory follow-up testing is overstated; frequency and need are individualized.
+15	W03-DE-0206	flagged	ALP can support zinc deficiency but does not fall reliably in all cases.
+16	W03-DE-0207	flagged	Remove or clinically verify infant dose and proposed bypass mechanism; zinc replacement is appropriate.
+17	W03-DE-0208	flagged	Maternal defect is the best offered answer; prematurity itself can cause deficiency, and milk zinc was not reported.
+20	W03-DE-0885	flagged	Upper aerodigestive SCC is the classic association, not almost exclusive.
+22	W03-DE-0887	flagged	Improvement after tumor control is common but not guaranteed or exclusive.
+25	W03-DE-0370	flagged	Lower-layer atypia fits classic AK but extent can vary; avoid making one finding an absolute boundary.
+28	W03-DE-0441	flagged	Infectious folliculitis may include fever; use morphology and distribution as the distinction.
+29	W03-DE-0442	flagged	AGEP may occur in patients with psoriasis; trigger latency depends on the culprit.
+30	W03-DE-0443	flagged	DRESS taper length is individualized; a 12-week taper is not universally required.
+31	W03-DE-0444	flagged	EuroSCAR scoring does not grade the implicated drug group; the question confuses scoring with epidemiology.
+33	W03-DE-0210	flagged	The major allergen class is sesquiterpene lactones, with parthenin characteristic of Parthenium hysterophorus.
+34	W03-DE-0211	flagged	Best offered timing; a later day-7 reading can detect reactions missed by the listed schedule.
+35	W03-DE-0212	flagged	Submental sparing is more typical of photodistribution, whereas eyelids and retroauricular sites favor airborne disease.
+38	W03-DE-0113	flagged	Exclamation mark hairs strongly support active alopecia areata but are not strictly pathognomonic.
+41	W03-DE-0116	flagged	Lichen planopilaris targets the follicular epithelial interface, not simply the interfollicular junction.
+44	W03-DE-0630	flagged	Club hairs support a telogen shedding pattern; they do not by themselves diagnose telogen effluvium.
+48	W03-DE-0154	flagged	Ludwig is valid generally, but the specific Christmas-tree description is commonly classified with Olsen.
+54	W03-DE-0980	flagged	Recurrence is common but an unconditional >40% after excision is not well specified; rate depends on series and technique. A single unconditional recurrence percentage is not justified.
+57	W03-DE-0835	flagged	Pulsed dye laser is a reasonable cosmetic option; 'most effective' and guaranteed lack of scarring overstate evidence.
+58	W03-DE-0836	flagged	Incomplete blanching can be observed, but the specific claimed mechanism needs support. The mechanistic explanation asserts stasis without support.
+65	W03-DE-0595	flagged	Investigate clinically relevant causes and ensure age-appropriate screening; automatic occult malignancy workup is not established.
+69	W03-DE-0135	flagged	Inhibits the shared IL-4 receptor alpha subunit; clarify nomenclature and remove the cue from the answer options.
+70	W03-DE-0136	flagged	Relative moisture is a proposed explanation for relative diaper sparing, not an absolute causal rule.
+75	W03-DE-0516	flagged	Cat fleas spread B. henselae among cats; avoid implying established direct spread to people. Andean bartonellosis vectors are New World sandflies.
+79	W03-DE-0120	flagged	Imatinib targets PDGFR in DFSP; BCR-ABL and KIT are not the rationale for its activity there.
+90	W03-DE-0525	flagged	Direct mucosal contact is a classic route; wording presents shared utensils as equally established. Direct nonsexual contact is established; indirect contact through utensils is usually described ...
+93	W03-DE-0528	flagged	Benzathine penicillin is classic; do not imply azithromycin equivalence for this disease without support.
+95	W03-DE-0694	flagged	Hybrid oncocytic-chromophobe histology is characteristic, not unique to Birt-Hogg-Dube. Hybrid tumors are characteristic but not exclusive; sporadic chromophobe tumors occur.
+96	W03-DE-0695	flagged	Travel advice depends on circumstances and pneumothorax history; routine commercial air travel is not universally restricted.
+97	W03-DE-0696	flagged	The option omits histological confirmation of at least one qualifying lesion, required in the cited criteria.
+114	W03-DE-0763	flagged	Off-label use is common, but evidence is uncertain and 'first-line' overstates clinical consensus. Sodium thiosulfate mechanism and benefits are uncertain; related management must be individualized.
+115	W03-DE-0764	flagged	Asks for a triad but the best option names only two components; often includes intimal hyperplasia.
+116	W03-DE-0413	skipped	Uncertain answer.
+117	W03-DE-0414	flagged	Drainage and staphylococcal coverage are intended, but an oral-only treatment choice is not safely determined by the scenario. Rationale appropriately says systemic coverage, while keyed option pr...
+118	W03-DE-0415	flagged	Spread is through communicating facial/ophthalmic veins; the third explanation does not address its own distractor.
+119	W03-DE-0416	flagged	The statement on cephalexin resistance is too categorical; prophylaxis is inappropriate for this MRSA scenario.
+125	W03-DE-0141	flagged	Near-exact clinical and answer duplication of CS08-Q2.
+126	W03-DE-0142	flagged	Classic microscopy description is not a reliable stand-alone diagnostic test.
+128	W03-DE-0144	flagged	Needle aspiration is reasonable, but I&D is also accepted and can require fewer repeat procedures; 'preferred' is context-dependent.
+135	W03-DE-0946	flagged	Pressure offloading is appropriate; the numerical success claim needs context or evidence.
+140	W03-DE-0823	flagged	Stem says it was already excised but leaves completeness and histologic margins unspecified. Complete excision reduces rather than guarantees absence of recurrence.
+141	W03-DE-0824	flagged	Malignant tumors tend to be larger; 3 cm is not an invariant threshold.
+145	W03-DE-0284	flagged	Itraconazole is a standard choice; duration should follow clinical and mycologic response, not be taken as fixed.
+149	W03-DE-0736	flagged	Comparative evidence is limited for newer options; photosensitizers may worsen disease but not invariably or severely.
+152	W03-DE-0619	flagged	PADI3 modifies hair-shaft proteins; avoid implying a direct lipid-modification function or uniform inheritance.
+153	W03-DE-0620	flagged	Answer does not contain counseling; trigger reduction and gentle hair-care changes should be included.
+155	W03-DE-0062	skipped	Pregnancy-specific procedural treatment needs qualified clinical review.
+156	W03-DE-0063	flagged	Giant condyloma and verrucous carcinoma terminology overlaps; mention the need to assess for invasive SCC. Giant condyloma is locally aggressive, but equating every case with verrucous carcinoma i...
+159	W03-DE-0958	flagged	Published antifungal responses exist; do not say all systemic azoles are categorically ineffective.
+163	W03-DE-0746	flagged	Uroporphyrinogen I forms by spontaneous cyclization; coproporphyrinogen I is downstream, not a direct product of the same step.
+164	W03-DE-0747	flagged	Hemolysis refers to erythrocyte destruction; 'bone marrow hemolysis' is imprecise.
+167	W03-DE-0302	flagged	A population prevalence estimate does not distinguish the two diagnoses in an individual; denominator and setting need clarification. Contact-site confinement is typical, not strict; epidemiologic...
+173	W03-DE-0691	flagged	Cancer associations are valid, but surveillance recommendations vary by cancer; not all support intensive screening. Medulloblastoma risk is especially marked in SUFU-related disease, not uniforml...
+176	W03-DE-0846	flagged	Keratin-derived is the pertinent answer; the unexplained galectin parenthesis conflates distinct terms.
+180	W03-DE-0418	skipped	Skipped for biosafety review.
+181	W03-DE-0419	flagged	Best listed choice for selected localized cases; actual management requires specialist/public-health guidance. Treatment duration depends on exposure and syndrome; historical blanket durations and...
+182	W03-DE-0420	skipped	Skipped for biosafety review.
+184	W03-DE-0566	flagged	Small intracellular fungi suggest Histoplasma but overlap with other pathogens and need appropriate confirmation.
+188	W03-DE-0198	flagged	Chronic paronychia is mainly irritant/inflammatory; Candida is frequently secondary colonization rather than the primary cause. State that secondary Candida colonization can occur but is not the p...
+192	W03-DE-0562	flagged	Antigen testing is supportive and can cross-react; tissue already shows fungal forms, so 'confirmatory' is too strong. Performance varies by assay, and antigen cross-reactivity precludes calling i...
+195	W03-DE-0213	flagged	The specific barrier-enzyme explanation is oversimplified; note that these animal larvae do not mature in humans.
+198	W03-DE-0216	flagged	Inability to complete the life cycle is established; the proposed single-enzyme explanation should not be presented as proven.
+203	W03-DE-0056	flagged	Best offered local option, but appropriate therapy depends on species, location, lesion criteria, and regional guidance. Antimonial choice is region/species/lesion dependent; it is not a universal...
+208	W03-DE-0273	flagged	Lupus pernio is characteristic, not by itself pathognomonic; association does not guarantee upper-airway disease.
+209	W03-DE-0274	flagged	Lupus vulgaris can have little or no caseation, unlike the blanket TB description.
+213	W03-DE-0862	flagged	Tendon xanthomas also occur in other disorders and do not specifically establish an LDLR mutation.
+214	W03-DE-0863	flagged	Strongly associated with type III dysbetalipoproteinemia, but 'virtually pathognomonic' overstates specificity. The phenotype is characteristic, not pathognomonic; APOE genotypes are not limited t...
+218	W03-DE-0655	flagged	Pulmonary disease and vascular tortuosity are prominent in different gene-specific forms; differentiate them. State genotype-dependent pulmonary versus arterial manifestation rather than treating ...
+219	W03-DE-0656	skipped	Clinical vignette supports acquired cutis laxa; comparative population frequency is unclear and is not established by the stem.
+220	W03-DE-0829	flagged	Replace the stigmatizing adjective; coalescent turban-like scalp nodules adequately describe the morphology.
+225	W03-DE-0166	flagged	The combination is characteristic; the word 'pathognomonic' is too absolute.
+226	W03-DE-0167	flagged	Corps ronds are not confined to granular layer; they often occur in the upper spinous/granular epidermis.
+228	W03-DE-0585	flagged	Elevated density supports the clinical diagnosis; threshold depends on method and does not define disease in isolation. Density cutoff supports the clinical diagnosis and is not independently conf...
+230	W03-DE-0587	flagged	Best offered option, but comparative superiority is not shown and withdrawal of the offending steroid is relevant. Ivermectin can improve disease; 'eradicates' is not guaranteed.
+234	W03-DE-0087	flagged	Pulmonary embolism does not invariably lower PaO2; rely on the medication exposure and saturation-gap pattern.
+242	W03-DE-0801	flagged	Near-duplicate inverse of W03-DE-0390; markers support the morphologic diagnosis and are not absolute. Desmoplastic melanoma often lacks HMB-45; CK20 dot-like staining supports but does not alone ...
+244	W03-DE-0803	flagged	Mohs or other margin-controlled surgery is the core answer; CD34 staining is an adjunct, not universally necessary. Recurrence percentages vary with study and technique; do not present approximate...
+248	W03-DE-0071	flagged	Best option, but adult dermatomyositis can require risk-stratified screening beyond routine age-based tests. Dermatomyositis is associated with malignancy, not always paraneoplastic; use risk-stra...
+252	W03-DE-0967	flagged	Skin removal itself is not allergenic, but anaphylaxis to procedural agents is possible; avoid an absolute.
+253	W03-DE-0968	flagged	The dermatofibroma pattern is characteristic, not pathognomonic.
+254	W03-DE-0825	flagged	Morpheaform BCC often appears scar-like and need not ulcerate; markers and horn cysts are not absolute.
+255	W03-DE-0826	flagged	CK20-positive Merkel cells support the diagnosis, but a variable marker panel cannot replace morphology and sampling. These stains support DTE but are variable; confidence should also rely on morp...
+256	W03-DE-0827	flagged	Near-duplicate inversion of the histology in W03-DE-0825.
+257	W03-DE-0828	flagged	Best offered margin-controlled option; uncertainty on a small biopsy may warrant dermatopathology review or further sampling first. Mohs does not replace establishing the diagnosis; discuss diagno...
+259	W03-DE-0714	flagged	Oral isotretinoin is commonly used; comparative evidence for 'most effective' is limited. Isotretinoin can work, but relapse after cessation is common and dose/duration are individualized.
+264	W03-DE-0147	flagged	Azithromycin is valid, but regimen should explicitly state the minimum treatment duration as well as complete healing.
+266	W5E162	flagged	Repeats the diagnostic clues and smear/organism association already given in W03-DE-0145.
+267	W5J316	flagged	Near-exact duplicate of W03-DE-0145; pseudobuboes are subcutaneous lesions, not another term for absent nodes.
+268	W03-DE-0217	flagged	AGEP onset is often rapid but may be later depending on drug; avoid a universal 1–3-day window.
+269	W03-DE-0218	flagged	HHV-6 reactivation is an association and not required for DRESS; avoid implying a defining cause.
+271	W03-DE-0220	flagged	Slow taper reduces relapse risk; it does not reliably prevent relapse and timing is individualized. Taper length should be individualized. Suspected serious infection can require empiric treatment...
+275	W03-DE-0355	flagged	Negative KOH supports but does not independently exclude dermatophyte infection.
+279	W03-DE-0307	flagged	The quoted SCC risk is subtype- and age-dependent; do not generalize it to all RDEB.
+283	W03-DE-0406	flagged	Cultures may be collected promptly, but a biopsy should not delay empiric therapy in febrile neutropenia. Urgent IV therapy is correct; selection and adjunctive coverage depend on shock and resist...
+286	W03-DE-0437	flagged	HSV-1 is most common, but HSV-2 may cause eczema herpeticum too.
+287	W03-DE-0438	flagged	Extensive febrile disease in a child favors IV treatment; 'IV or oral' is too broad for the vignette. Urge IV treatment for the described severe child; early treatment reduces, not eliminates, ocu...
+288	W03-DE-0439	flagged	UV can precipitate HSV in some patients, not as a universal effect.
+289	W03-DE-0440	flagged	Stem asks for one disorder, while the option contains two; also overlaps the Darier complication item.
+292	W03-DE-0651	flagged	Nikolsky sign tests skin shearing and is not restricted to intraepidermal acantholysis.
+295	W03-DE-0858	flagged	Full-thickness biopsy is the classic diagnostic specimen; characteristic MRI can sometimes support diagnosis or guide sampling.
+296	W03-DE-0859	flagged	Glucocorticoids are the usual first line; methotrexate is a steroid-sparing adjunct often added for severe or refractory cases. Glucocorticoid is the first-line foundation; methotrexate is often a...
+303	W03-DE-0810	flagged	Use steroid only when infection is reasonably excluded; excision timing follows clinical resolution, not a universal fixed interval.
+305	W03-DE-0812	flagged	Usually follicular infundibular, but can also arise by epidermal implantation; the key distinction is keratin, not sebum.
+306	W03-DE-0937	flagged	Sturge-Weber risk tracks forehead/upper-eyelid capillary malformation rather than exact V1 boundaries.
+307	W03-DE-0938	flagged	CHILD syndrome is usually unilateral, but crossing midline or bilateral lesions can occur.
+308	W03-DE-0939	flagged	Rickets is a recognized association, not necessarily high-probability.
+309	W03-DE-0940	flagged	Replace 'papilloma' with 'papillomatosis' to name the microscopic change.
+311	W03-DE-0270	flagged	Repeats the inverse salt-split distinction in W03-DE-0083; dermal binding is not specific across all pemphigoid disorders.
+317	W03-DE-0484	flagged	Best offered measures; antiperspirants are optional and tolerability varies. Drainage is for control of existing tense blisters, not prevention of new blister frequency; irritant treatments should...
+319	W03-DE-0402	flagged	Milian sign favors erysipelas; pinna involvement does not absolutely exclude cellulitis or other infection.
+320	W03-DE-0403	flagged	Both border descriptors distinguish the diseases in opposite directions; ask which finding favors cellulitis.
+321	W03-DE-0404	flagged	Toe-web fissures supply a portal; lymphedema is a predisposing condition, not itself a portal.
+324	W03-DE-0511	skipped	Skipped for biosafety review.
+325	W03-DE-0512	flagged	Oral beta-lactam therapy is reasonable; certainty on duration/rapid resolution and prevention of spread should be qualified.
+329	W03-DE-0460	flagged	UV is not standard therapy; claiming it worsens elastotic atypia specifically needs support.
+331	W03-DE-0454	flagged	Perivascular cuffing is characteristic, but the especially tight coat-sleeve pattern is often more marked in the deep variant.
+333	W03-DE-0456	flagged	Use the actual expansion of PEACE: paraneoplastic erythema annulare centrifugum eruption. PEACE may improve with tumor treatment; clearance is not guaranteed or necessary for the association.
+335	W03-DE-0970	flagged	G6PD screening is not the only baseline safety assessment before systemic dapsone.
+337	W03-DE-0972	flagged	Reported association, not a validated diagnostic marker; a negative test does not exclude the diagnosis. Reported IgA ANCA is neither sufficiently established nor validated as a diagnostic marker.
+338	W03-DE-0881	flagged	Not obligate: some patients lack malignancy; association frequency depends on the reviewed series.
+339	W03-DE-0882	flagged	Repeats the hallmark speed explicitly supplied in W03-DE-0881.
+340	W03-DE-0883	flagged	Often improves with tumor control; speed and completeness are variable. Response speed is variable, and cross-reactivity is a proposed mechanism, not established.
+343	W03-DE-0750	flagged	Vasculitis can occur in erythema induratum but is not universally present. Distinguish typical, not mandatory, vasculitis and ulceration patterns.
+347	W03-DE-0538	flagged	Typically past the contagious period once rash appears in otherwise healthy children; avoid an absolute guarantee. Usually no longer contagious at rash onset for a typical immunocompetent child; d...
+348	W03-DE-0539	flagged	The clinical mechanism is transient erythroid arrest; the single-receptor account is incomplete.
+350	W03-DE-0109	flagged	HSV is the leading recognized infectious trigger, but share varies; EBV can rarely be an alternative trigger.
+352	W03-DE-0111	flagged	Continuous antivirals can reduce recurrences; they do not guarantee prevention or have one fixed treatment duration.
+353	W03-DE-0112	flagged	Pneumonia with prominent mucositis may fit RIME/MIRM better than classic EM; describe the skin eruption or ask for RIME. The mucositis/pneumonia phenotype is better framed as RIME/MIRM; the overal...
+357	W03-DE-0223	flagged	A common trigger, but claims of worldwide predominance vary with population and regional TB burden. Avoid unqualified geographic predominance.
+361	W03-DE-0309	flagged	Classic exam model, but ENL mechanisms are not reducible to immune complex vasculitis alone. The immune-complex model is incomplete; dapsone hemolysis is usually oxidative, not classic type II.
+362	W03-DE-0310	flagged	Avoid 'uniquely' and sex-based shorthand; strict pregnancy-prevention restrictions and indication-specific treatment apply. Rapid benefit is possible, not guaranteed; reproductive-risk precautions...
+363	W03-DE-0311	flagged	Repeated management point from CS08-Q1.
+364	W03-DE-0312	flagged	Clofazimine is an adjunct with delayed action; differentiated reproductive and specialist considerations should be stated. Avoid a universal high-dose schedule; dose and reproductive consideration...
+367	W03-DE-0313	flagged	Tzanck multinucleated giant cells do not specifically identify neonatal HSV.
+368	W03-DE-0314	flagged	Decisions about empiric neonatal HSV treatment should not depend on being ill-appearing or awaiting a positive test.
+369	W03-DE-0315	flagged	Asks for a differentiating criterion but all options are diagnostic labels.
+373	W03-DE-0226	flagged	Fluorophores vary; Malassezia fluorescence should not be ascribed generically to pteridines.
+377	W03-DE-0285	flagged	Many definitions use ≥90%; the stem says 'at least' but the option uses strictly >90%. The 10%-BSA distractor explanation reverses the comparison; avoid confounding detachment with erythema.
+378	W03-DE-0286	flagged	Congenital ichthyosis can persist into adulthood; the relevant distinction is adult onset.
+380	W03-DE-0288	flagged	35.4 C is low but above the usual <35 C hypothermia threshold; mechanism is valid.
+382	W03-DE-0774	flagged	The association is valid, but aspirin use depends on bleeding risk and hematologic evaluation; avoid 'immediately' prescribing. Aspirin benefit and dose depend on the MPN and bleeding risk; do not...
+386	W03-DE-0742	flagged	Specify fractionated erythrocyte protoporphyrin, especially the metal-free fraction, rather than simply 'blood'.
+390	W03-DE-0990	flagged	Colonoscopy is especially relevant perianally; additional screening should be site-directed. The quoted prevalence is variable. Baseline cancer screening should be tailored to anatomic subtype and...
+391	W03-DE-0991	flagged	Immunostaining profiles may overlap; CDX2/SATB2 and clinical workup can help identify colorectal origin.
+396	W03-DE-0920	flagged	ERT can reduce deposits and slow some organ outcomes, not ensure complete Gb3 clearance.
+397	W03-DE-0229	flagged	The stem says solitary but lists two separate sites.
+398	W03-DE-0230	flagged	Lesional patch testing may support causality, but negative results do not exclude it and sensitivity is drug-dependent. Total IgE is not a diagnostic marker of either urticaria or anaphylaxis.
+399	W03-DE-0231	flagged	Mucosal involvement and severe outcomes can occur in generalized bullous FDE; avoid promising a better prognosis.
+403	W03-DE-0710	flagged	S. aureus is often isolated, but causal wording exceeds evidence for a multifactorial disorder. Superantigen hypersensitivity is a proposed mechanism, not established universally.
+404	W03-DE-0711	flagged	A classic combination but not universally first-line; choose with antimicrobial stewardship and consider other first-line options. This is a classic regimen, not a universal first-line recommendat...
+405	W03-DE-0712	flagged	Repeats polytrichia explicitly described in W03-DE-0709.
+406	W03-DE-0701	flagged	Acne starts with follicular plugging, not primary occlusion of the sebaceous gland.
+407	W03-DE-0702	flagged	Often improves during pregnancy or after menopause, but response is variable; the option names two distinct events.
+408	W03-DE-0703	flagged	The option lists alternatives, not a combination; evidence does not establish a single standard first-line regimen. Topical regimens lack comparative first-line certainty; potent steroids in axill...
+409	W03-DE-0704	flagged	Repetition of W03-DE-0703 histologic findings, and 'dermal hallmark' is misleading for infundibular plugging.
+411	W03-DE-0614	flagged	Vellus-follicle inflammation can occur, but facial papules can show other changes, including sebaceous prominence.
+414	W03-DE-0685	flagged	Near-complete cancer penetrance refers to untreated classic FAP.
+416	W03-DE-0687	flagged	Keloids can extend beyond the original wound margins, even though they do not invade mesentery.
+418	W03-DE-0545	flagged	EBV is a common reported contemporary trigger, but geographic and vaccination context make the worldwide ranking uncertain. The quoted global ranking is not secure; state EBV is common in studied ...
+424	W03-DE-0903	flagged	Glomuvenous malformations are characteristically firm and incompletely compressible, unlike ordinary venous malformations. Glomuvenous lesions frequently hurt on pressure; comparative tenderness i...
+425	W03-DE-0904	flagged	Excision usually relieves pain, but time to relief and recurrence depend on completeness and care.
+426	W03-DE-0681	flagged	Duplicates the presenting features and PTCH1 objective of W03-DE-0118.
+427	W03-DE-0682	flagged	Radiation-field BCC risk is elevated; avoid claiming uniform extreme radiosensitivity or numbers/aggressiveness.
+429	W03-DE-0684	flagged	Substantially overlaps the Smoothened-targeting objective of W03-DE-0120.
+431	W03-DE-0178	flagged	The prompt asks for a triad, but the option omits degenerated/necrobioitic collagen. Cutaneous TB can show little or no caseation depending on subtype.
+432	W03-DE-0179	flagged	Diabetes is a reported association; the strength and subgroup specificity vary across studies.
+434	W03-DE-0973	flagged	Not all cutaneous B-cell lymphomas form monomorphous follicles.
+435	W03-DE-0974	flagged	The distinguishing histology largely repeats the findings supplied in W03-DE-0973.
+436	W03-DE-0975	flagged	Grenz zone is explicitly named in W03-DE-0973 in this same cluster.
+439	W03-DE-0266	flagged	Acantholysis is widespread but usually spares the basal layer; 'full thickness' is misleading. Classically suprabasal with relative basal sparing, not invariably full-thickness.
+441	W03-DE-0268	flagged	Assess and treat secondary infection when present; antimicrobials are not required for every flare. Distinguish microbial colonization from secondary infection; reserve targeted antimicrobials for...
+442	W03-DE-0433	flagged	A16 is a classic cause; circulating predominant serotypes, including A6, vary across outbreaks.
+443	W03-DE-0434	flagged	Temporary arrest usually resolves; avoid absolute predictions for every case.
+444	W03-DE-0435	flagged	EV-A71 is strongly associated with neurologic disease but is not the only neurotropic HFMD agent.
+447	W03-DE-0658	flagged	Multidisciplinary NICU support is central; retinoids are specialist-selected and evidence for survival is observational. Evidence for early retinoids is observational; avoid unqualified survival a...
+449	W03-DE-0660	flagged	Sepsis and ventilatory restriction are important; the pooled 'majority' claim is unsupported and not a single complication.
+451	W03-DE-0534	flagged	Posterior lesions favor herpangina; swollen anterior gingiva favors HSV, so both options express valid contrast if direction is unspecified.
+453	W03-DE-0536	flagged	Almost repeats the EV-A71 neurologic complication objective in W03-DE-0435.
+454	W03-DE-0017	flagged	Multinucleated giant cells are most characteristic, but other cytopathic keratinocyte changes can appear; PCR is preferred.
+457	W03-DE-0020	flagged	Near-duplicate of W03-DE-0437, with diagnosis rather than pathogen as the requested label. Eczema coxsackium can favor eczematous skin and mimic eczema herpeticum.
+458	W03-DE-0233	flagged	Keratitis is ocular, not intraocular; the sign raises risk but does not determine whether complications occur.
+460	W03-DE-0235	flagged	Valacyclovir treats acute zoster; reduction in postherpetic-neuralgia incidence is not firmly established, and duration is omitted. Rationale does not establish PHN prevention; do not generalize a...
+461	W03-DE-0236	flagged	Repeats the Tzanck finding already tested in W03-DE-0017; it cannot distinguish HSV and VZV.
+465	W03-DE-0123	flagged	Adalimumab is a valid listed choice; avoid implying it is the only approved or universally first-line biologic.
+470	W03-DE-0319	flagged	Antipseudomonal activity is susceptibility-dependent; significant systemic features warrant reassessment rather than assumed outpatient oral therapy. Susceptibility and severity matter; an oral ag...
+475	W03-DE-0047	flagged	The granular layer in X-linked ichthyosis can be normal or thickened, rather than uniformly prominent.
+480	W03-DE-0788	flagged	Reduced melanocytes can support IGH, but findings are variable and early vitiligo may retain some melanocytes. Melanocyte density can vary by lesion and method in both disorders; avoid an all-or-n...
+482	W03-DE-0450	flagged	Intussusception is the vignette diagnosis and classically ileoileal; 'most common life-threatening' need not be asserted.
+483	W03-DE-0451	flagged	Serial urine and BP checks are appropriate; avoid implying that three months invariably suffices.
+484	W03-DE-0452	flagged	ITP need not produce severe thrombocytopenia; CBC supports rather than independently defines the differential.
+486	W03-DE-0238	flagged	Name exfoliative-toxin cleavage of desmoglein 1 clearly instead of the shorthand 'vs Dsg-1'. Desmoglein-1 cleavage is correct; the historical phage-group restriction is too categorical.
+487	W03-DE-0239	flagged	Best offered agent; 'daily' is ambiguous and may imply an incorrect once-daily regimen.
+488	W03-DE-0240	flagged	Antibiotics treat impetigo; evidence is insufficient to say they prevent PSGN, not simply that prevention is rare. Skin GAS may contribute to rheumatic-fever risk in some settings; avoid excluding...
+492	W03-DE-0191	flagged	Urgent retinal evaluation is correct, but treatment depends on retinal findings; detachment is not inevitable without laser.
+494	W03-DE-0837	flagged	Visual risk needs urgent specialist management; prematurity and corrected age affect safe propranolol initiation and monitoring.
+496	W03-DE-0839	flagged	Avoid defining Sturge-Weber risk by a strict V1 dermatome.
+497	W03-DE-0840	flagged	Explain explicitly that abdominal ultrasound is the indicated screening test.
+498	W03-DE-0661	flagged	Modern nomenclature is generalized severe junctional EB; Herlitz is historical.
+499	W03-DE-0662	flagged	Repeats the lamina lucida plane explicitly given in W03-DE-0661.
+500	W03-DE-0663	flagged	Pyloric atresia classically causes nonbilious vomiting; the stem's bilious vomiting conflicts with the level of obstruction. The rationale must reconcile the nonbilious presentation and recognize ...
+503	W03-DE-0870	flagged	Touton giant cells are characteristic, not pathognomonic in isolation.
+504	W03-DE-0871	flagged	Incremental JMML risk from JXG within NF1 is uncertain. Overstates the evidence for incremental leukemia risk in NF1 with multiple JXG; NF1 itself predisposes to JMML.
+508	W03-DE-0279	flagged	CK20 dot staining is characteristic but not independently diagnostic.
+510	W03-DE-0393	flagged	Myofibroblast staining is not specific for hypertrophic scars.
+511	W03-DE-0394	flagged	Myofibroblasts can occur in keloids.
+512	W03-DE-0395	flagged	Failure of topical hydrocortisone is not proven by a categorical inability to penetrate.
+513	W03-DE-0396	flagged	Rare sites are not necessarily entirely spared.
+519	W03-DE-0890	flagged	Filaggrin variants are an association, not a shared necessary cause of all three conditions.
+523	W03-DE-0698	flagged	Lymphatic changes are not an absolute discriminator.
+527	W03-DE-0490	flagged	Salicylate toxicity and skin trauma may be severe, but fatal outcomes are not inevitable.
+531	W03-DE-0874	flagged	Birbeck granules identify Langerhans lineage, not LCH alone.
+534	CM12-Q2	flagged	The one-nerve boundary is outdated or ambiguous; the two-nerve case still classifies MB. The PB nerve threshold may be outdated; confirm the cited NLEP version.
+542	W5J311	flagged	The defect is cell-mediated anergy, not Th2 anergy; ENL is multifactorial.
+546	W03-DE-0322	flagged	Permanent nerve loss is a risk, not inevitable; avoid absolute efficacy statements.
+551	W03-DE-0447	flagged	Use a newer lesion for DIF and a distinct, evolved lesion for H&E rather than conflating optimal timing. H&E and DIF optimally use separate lesions at different stages; the shared time window...
+559	W03-DE-0611	flagged	Intralesional steroid is not a systemic option, and treatment evidence is not equivalent across choices. The paired option treats hydroxychloroquine and doxycycline as equivalent despite...
+565	W03-DE-0075	flagged	The categorical claim that basal cell carcinoma cannot arise in oral mucosa overstates a rare/disputed possibility. Cancer risk warrants regular clinical surveillance and biopsy of suspicious...
+566	W03-DE-0076	flagged	Basal vacuolar change contributes to Max-Joseph spaces, but is not itself the cause of saw-toothed rete architecture.
+574	W03-DE-0350	flagged	Vertical fibrosis is characteristic, not independently pathognomonic.
+575	W03-DE-0351	flagged	Intralesional steroid is not an occlusion technique; sedating antihistamines are optional, not required. Untreated lichen simplex does not inevitably persist indefinitely or progress to prurigo...
+576	W03-DE-0352	flagged	Prurigo nodularis is a distinct neuroimmune disorder, not merely the nodular counterpart of lichen simplex.
+586	W03-DE-0754	flagged	Fibrinolytics and steroids are not categorically needed; the uncomplicated distinction is venous rather than infectious.
+588	W03-DE-0756	flagged	Adipocyte clefts are characteristic, not pathognomonic; avoid assuming cholesterol or triglyceride composition on routine histology.
+589	W03-DE-0765	flagged	Venous ulcers can be painful and can coexist with atrophie blanche.
+591	W03-DE-0767	flagged	Pentoxifylline and IVIG should not be grouped as directly antithrombotic; treatment roles and evidence differ.
+595	W03-DE-0575	flagged	Drug-specific risk thresholds differ, and management requires specialist oversight. Drug-specific risk thresholds and regimens differ; the shared numerical cutoff is misleading.
+597	W03-DE-0241	flagged	Apple-jelly color on diascopy is characteristic but not diagnostic of lupus vulgaris in isolation.
+598	W03-DE-0242	flagged	Paucibacillary granulomas favor lupus vulgaris but do not by themselves distinguish it from all scrofuloderma.
+600	W03-DE-0244	flagged	Clofazimine may be used in drug-resistant TB; it is not standard for drug-susceptible cutaneous TB. Specify an initial four-drug phase followed by a continuation phase; the option can imply four...
+603	W03-DE-0842	flagged	The hypopyon sign is characteristic, but pathognomonic is stronger than the evidence supports.
+604	W03-DE-0843	flagged	Residual deep cisterns increase recurrence risk; recurrence is not inevitable.
+611	W03-DE-0138	flagged	Subtype distributions are population-dependent rather than mutually exclusive by complexion.
+617	W03-DE-0149	flagged	Wood lamp and treatment response do not reliably classify melasma depth. Wood lamp findings are not reliable tests of dermal pigment depth. Wood lamp accentuation classically suggests...
+621	W03-DE-0381	flagged	The mechanism conflates distinct viral oncoprotein functions; virus prevalence also varies by geography.
+622	W03-DE-0382	flagged	The immunoprofile is characteristic, not universal for either tumor.
+623	W03-DE-0383	flagged	Spontaneous Merkel cell carcinoma regression is rare but documented.
+629	W03-DE-0589	flagged	Neonatal HSV may present without obvious systemic toxicity; do not use its absence to exclude it. Morphology favors miliaria, but a febrile neonate with vesicles still requires urgent...
+634	W03-DE-0126	flagged	Brick-shaped describes the virion, not the DNA genome.
+640	W03-DE-0498	flagged	Documentation supports differentiation, but does not guarantee no erroneous diagnosis. Classic patches often fade, but not uniformly by the stated age. Documentation can help distinguish a...
+641	W03-DE-0499	flagged	The proposed melanocyte migration pathway is not an established explanation in every associated storage disorder.
+648	W03-DE-0474	flagged	The association is recognized but the exact malignancy estimate varies across cohorts and assay definitions.
+650	W03-DE-0476	flagged	Wickham striae support lichen planus but are not an exclusive finding; oral hairy leukoplakia is not HIV-specific.
+652	W03-DE-0194	key_wrong	Keyed option is too vague to answer why the fungal and bacterial forms need different therapy. No adequately specific answer; the intended option only says 'drugs' and does not contrast...
+654	W03-DE-0196	flagged	The sign is strongly suggestive of mycetoma, not conclusive in every imaging context. Dot-in-circle is characteristic; MRI alone does not prove a fungal rather than bacterial etiology.
+656	W03-DE-0326	flagged	Limited detachment and multisite mucositis are not sufficient to distinguish it from SJS; add evidence of the respiratory trigger.
+660	W03-DE-0245	flagged	Max-Joseph clefts reflect interface injury rather than being merely artifactual.
+662	W03-DE-0247	flagged	Sézary syndrome is a distinct CTCL rather than simply leukemic mycosis fungoides.
+675	W03-DE-0879	flagged	Supplementation is adjunctive and neither rapid nor complete clearing is guaranteed. Octreotide is the relevant drug; nutritional support is adjunctive and skin clearance is not guaranteed or...
+678	W03-DE-0410	flagged	Aeromonas infections are classically associated with fresh or brackish water; do not group the exposure as uniformly marine.
+679	W03-DE-0411	flagged	The Eagle effect refers to reduced beta-lactam activity in high-inoculum settings, not toxin suppression itself. Avoid 'must' and treating linezolid as a routine add-on to vancomycin;...
+682	W03-DE-0050	flagged	Intertriginous freckling can occur in Legius syndrome and is not individually specific for NF1.
+687	W03-DE-0783	flagged	Vitiligo often shows profound melanocyte depletion, not necessarily complete absence in every lesion.
+691	W03-DE-0779	flagged	NB-UVB is not a treatment for this lesion; inevitable darkening is unsupported.
+694	W03-DE-0934	flagged	Trichoblastoma is common, but frequency rankings differ by series. Trichoblastoma is a leading secondary tumor, but the most frequent benign subtype varies by study.
+699	W03-DE-0955	flagged	Macular amyloidosis can coexist after rubbing, but 'frequently' is not established. Papillary amyloid supports macular amyloidosis, which may coexist with chronic rubbing; it does not establish...
+700	W03-DE-0956	flagged	These interventions may help; efficacy varies, and analgesic or antipruritic effects are not a cure. Capsaicin and gabapentin are options, not a universal first-line standard, and target...
+704	W03-DE-0360	flagged	Colonization alone does not warrant antibiotics; route and need depend on extent and systemic signs.
+707	W03-DE-0667	flagged	SCC is a major preventable cause of morbidity and mortality, but relative cancer frequencies vary by cohort.
+708	W03-DE-0668	flagged	Many OCA subtypes retain some melanin synthesis; pigment reduction is not uniformly complete. Vitiligo does not invariably show total melanocyte loss in every lesion.
+711	W03-DE-0571	flagged	Ivermectin also has a serious safety caveat in heavy Loa loa coinfection.
+712	W03-DE-0572	flagged	Doxycycline targets Wolbachia; 'improves long-term cure' is imprecise and obscures variable treatment eligibility and endpoints.
+713	W03-DE-0633	flagged	Species frequencies vary; avoid 'vast majority' as a universal global claim. Candida can secondarily colonize chronic irritant paronychia; do not present it as the primary cause.
+714	W03-DE-0634	flagged	Proximal fungal involvement can occur without cellular immunodeficiency. Proximal subungual disease raises concern for immunosuppression, including HIV; the universal immediate-testing language...
+715	W03-DE-0635	flagged	Three great toenails is anatomically inconsistent; use three toenails including one great toenail.
+717	W03-DE-0529	flagged	Mpox can present with localized lesions and no systemic prodrome.
+720	W03-DE-0532	flagged	Cytoplasmic inclusions suggest parapoxvirus in context; light microscopy alone is not definitive.
+726	W03-DE-0386	flagged	This panel supports the diagnosis; HER2 expression is not universal and staining is interpreted with morphology.
+728	W03-DE-0388	flagged	Laterality, sparing, and steroid response are clues, not absolute; nipple destruction is not required for Paget disease.
+732	W03-DE-0480	flagged	Paraneoplastic pemphigus can have a negative DIF because the test has limited sensitivity. Combined intercellular and junctional staining is characteristic when present, but DIF sensitivity is...
+734	W03-DE-0638	flagged	Candida can secondarily colonize affected folds, but it is not required for irritant chronic paronychia.
+736	W03-DE-0640	flagged	The option should specify protease inhibitors rather than the vague phrase 'protease drugs.'
+737	W03-DE-0021	flagged	The pigment is thought to reflect bite-associated blood pigment changes; avoid assigning a definitive specific salivary mechanism.
+739	W03-DE-0023	skipped	Safety boundary; skipped.
+740	W03-DE-0024	flagged	Permethrin is an option; use age-appropriate product labeling and local resistance guidance rather than a universal first-line claim. Permethrin is an established option, but first-line choices...
+746	W03-DE-0294	flagged	Delivery timing for cholestasis is individualized by bile acids and obstetric factors, not invariably early.
+747	W03-DE-0295	flagged	Elevated IgE is neither required nor diagnostic for atopic eruption of pregnancy.
+755	W03-DE-0077	flagged	Hailey-Hailey acantholysis is usually suprabasal and incomplete, not literal full-thickness separation.
+757	W03-DE-0079	flagged	TPMT is the listed test, but NUDT15 also matters and testing does not replace blood-count monitoring.
+762	W03-DE-0366	flagged	Resolution is usual, but not guaranteed to be complete or scar-free. A rebound flare is possible; timing and duration vary.
+766	W03-DE-0770	flagged	Trials are mixed; a preventive benefit is not established. Nifedipine is the classic option, but trial results are mixed and preventive efficacy is not established.
+767	W03-DE-0771	flagged	Acrocutaneous lupus may occur with or without systemic lupus. Chilblain lupus is a cutaneous lupus subtype and can occur with or without systemic lupus; do not equate the two.
+768	W03-DE-0772	flagged	Sneddon-Wilkinson pustules are typically sterile; cocci point toward impetigo.
+771	W03-DE-0679	flagged	Some listed gonadal tumors are benign; distinguish tumor associations from malignancy risk.
+776	W03-DE-0560	flagged	Fontana-Masson is not an exclusive fungal classifier; some other fungi can also stain. Fontana-Masson highlights melanin, but staining is not entirely specific to dematiaceous fungi.
+778	W03-DE-0738	flagged	Morphology supports phytophotodermatitis, but lime exposure is not given and the lesion pattern alone does not exclude abuse.
+782	W03-DE-0670	flagged	Waardenburg subtypes do not all show dystopia canthorum or hearing loss. Normal hearing and canthal distance favor piebaldism but do not exclude all Waardenburg subtypes.
+784	W03-DE-0672	flagged	Grafting can provide durable repigmentation, not guaranteed permanent or uniform results.
+787	W03-DE-0555	flagged	Evidence for conservative treatment is limited; a fixed dose and duration should not imply universal clearance. The option gives alternatives rather than a topical-plus-systemic regimen;...
+791	W03-DE-0815	flagged	The stated invasion and atypia should prompt explicit evaluation for a malignant proliferating trichilemmal tumor.
+792	W03-DE-0816	flagged	Do not present cutaneous cylindroma as definitively of apocrine secretory origin.
+794	W03-DE-0806	flagged	Mutation frequency varies by study; avoid unqualified >75% prevalence.
+796	W03-DE-0808	flagged	Spontaneous resolution is not expected, but never and precise recurrence language are unnecessarily absolute. Avoid claiming spontaneous regression is categorically impossible.
+801	W03-DE-0501	flagged	Kytococcus is a classic cause; several organisms cause this syndrome, and a universal most-common ranking is not established.
+805	W03-DE-0345	flagged	Sensory change in indeterminate leprosy can be subtle or absent early.
+811	W03-DE-0599	flagged	Management is urgent and individualized; the diagnosis does not dictate a single universal immunosuppression strategy.
+812	W03-DE-0600	flagged	The listed modalities are used, but comparative evidence is limited and there is no uniform treatment sequence. These are commonly used options; comparative evidence is limited and choice...
+816	W03-DE-0103	flagged	A negative KOH mount does not reliably rule out tinea corporis. Syphilis serology is indicated, but testing algorithms differ and a reactive RPR or VDRL alone is not confirmatory.
+817	W03-DE-0104	flagged	Avoid presenting an established viral cause of pityriasis rosea.
+820	W03-DE-0162	flagged	Munro collections are supportive in context, not independently diagnostic.
+822	W03-DE-0164	flagged	Many cases resolve within roughly three years, but the course is variable.
+823	SS08-Q3	flagged	Microscopy supports Malassezia-associated versicolor but cannot identify M. furfur specifically.
+825	W03-DE-0250	flagged	Azelaic acid is a proposed contributor, not a conclusively established sole or primary mechanism. Azelaic acid is a proposed mechanism; the claim that it is conclusively the primary cause...
+831	W03-DE-0298	flagged	Negative DIF is not decisive in isolation; clinical findings and sampling quality matter. Negative DIF supports exclusion of pemphigoid gestationis; it does not independently confirm polymorphic...
+832	W03-DE-0299	flagged	PEP usually resolves around or after delivery and has a reassuring fetal prognosis, but can substantially affect maternal comfort.
+837	W03-DE-0728	flagged	Photohardening can reduce flares; it is not guaranteed to prevent them.
+839	W03-DE-0942	flagged	Cornoid lamella is characteristic but can occur in other lesions; correlate with clinical and biopsy architecture.
+844	W03-DE-0067	flagged	Red fluorescence can indicate porphyrins but does not specifically confirm uroporphyrin excess or diagnose PCT; use quantitative fractionation.
+847	W03-DE-0466	flagged	Thyroid dermopathy is strongly associated with Graves disease but not absolutely specific to it.
+850	W03-DE-0949	flagged	Sparing of unreachable skin supports scratching, but does not independently confirm causation.
+851	W03-DE-0950	flagged	Consider systemic contributors; prurigo nodularis does not necessarily reflect an identified systemic cause.
+852	W03-DE-0951	flagged	Ask for two signaling pathways; the option names three cytokines and both drugs act at their respective receptor targets.
+856	W03-DE-0719	flagged	Avoiding close shaving helps active lesions and recurrence; 'cures' is too absolute.
+857	W03-DE-0720	flagged	Longer wavelength reduces epidermal melanin absorption but does not bypass it or eliminate burn risk.
+859	W03-DE-0646	flagged	Breaks in Bruch membrane explain the streaks; secondary macular neovascularization is a principal cause of vision loss.
+861	W03-DE-0648	flagged	Avoid unsupported PXE-specific calcium restriction; bleeding-risk medications require individualized advice. Sports and bleeding-risk medication advice is individualized, especially when...
+870	W03-DE-0130	flagged	Nikolsky positivity in TEN reflects necrosis, not acantholysis.
+871	W03-DE-0131	flagged	Ciclosporin is often an alternative first-line agent rather than a routine add-on; biologics are selected case by case.
+875	W03-DE-0398	flagged	Oral Kaposi sarcoma is not confined to severely immunocompromised patients with HIV.
+878	W03-DE-0789	flagged	A positive allergen patch test can be incidental or coexist with melasma; correlate with actual exposure.
+887	W03-DE-0542	flagged	HHV-6 is a recognized cause of febrile seizures, but avoid an unqualified epidemiological ranking.
+891	W03-DE-0097	flagged	Blue-white veil is concerning but not specific to invasive melanoma.
+892	W03-DE-0098	flagged	Guidance generally cites limited safety data below 15 kg, not a demonstrated universal blood-brain barrier contraindication.
+893	W03-DE-0099	flagged	Combination therapy is central; keratolytics are an adjunct, not required in every regimen.
+894	W03-DE-0100	flagged	Post-scabetic itch can last longer than four weeks; ongoing or new lesions warrant reassessment.
+898	W03-DE-0253	flagged	Type VII collagen is an autoimmune target in EBA; dystrophic EB is caused by COL7A1 variants.
+899	W03-DE-0254	flagged	The historical phage group restriction is not a universal description of toxigenic strains.
+903	W03-DE-0849	flagged	Anti-Scl-70 is not universal in systemic sclerosis.
+905	W03-DE-0851	flagged	Paraprotein testing is appropriate; hematology surveillance depends on results and clinical course.
+906	W03-DE-0852	flagged	Lack of fibroblast proliferation is useful; inflammatory infiltrate may be sparse rather than wholly absent.
+907	W03-DE-0853	flagged	The overall gammopathy frequency is not the exact frequency of IgG lambda. Monoclonal gammopathy is common and IgG lambda predominates; do not equate overall gammopathy prevalence with that...
+908	W03-DE-0854	flagged	Published urgent treatments vary; the rare diagnosis does not establish a universal regimen.
+909	W03-DE-0855	flagged	Pretibial thyroid dermopathy can occur in euthyroid patients.
+910	W03-DE-0856	flagged	Raynaud can occur in scleromyxedema; waxy papules are the useful discriminator. Waxy linear papules favor scleromyxedema; Raynaud or nailfold findings are not an absolute discriminator.
+912	W03-DE-0422	flagged	Scrofuloderma is relatively more bacillary; AFB staining may still be negative.
+913	W03-DE-0423	flagged	Clofazimine can be used for selected drug-resistant TB regimens; distinguish drug-susceptible disease.
+916	W03-DE-0930	flagged	The stated prevalence estimate is cohort-dependent.
+918	W03-DE-0932	flagged	Androgen-related sebaceous activity does not establish a solely maternal mechanism. Transient neonatal sebaceous activity is androgen-related, but the specific maternal source is not established...
+920	W03-DE-0026	flagged	Malassezia is a contributor, but seborrheic dermatitis is multifactorial.
+924	W03-DE-0330	flagged	The reported cancer association is debated; do not claim a definitive strongest link. The paraneoplastic association is debated, and reported tumor frequencies do not establish a universal...
+925	W03-DE-0331	flagged	Distinguish true horn cysts from pseudohorn invaginations rather than using two names for the same structure.
+929	W03-DE-0994	flagged	Update to absolute aberrant T-cell counts and relevant clonality criteria; the listed percentages are historical/supportive. These proportional markers are supportive, not sufficient;...
+930	W03-DE-0995	flagged	Infections are major causes of death, but a single leading organism is not established by this vignette.
+934	W03-DE-0094	flagged	Use HLA-B*15:02 notation and describe risk at the allele level rather than generalizing to all Asian populations. Avoid implying an established HLA-B*15:02 association for valproate. Use current...
+940	W03-DE-0730	flagged	Photoprotection is tailored to the individual action spectrum; ordinary zinc oxide is not automatically effective against visible light.
+942	W03-DE-0732	flagged	Action spectra can include UVB; wavelength testing is not categorically limited to UVA and visible light.
+946	W03-DE-0912	flagged	A changing spider angioma count alone does not establish hepatic failure. Spider angiomas can correlate with liver disease severity but do not by themselves establish progression in an individual.
+948	W03-DE-0333	skipped	Safety boundary; skipped.
+951	W03-DE-0336	skipped	Safety boundary; skipped.
+954	W03-DE-0042	flagged	Not all actinic keratosis subtypes have atypia confined to lower layers; bowenoid change can approach full thickness.
+959	W03-DE-0363	flagged	Cellulitis may be afebrile; chronicity and bilateral stasis findings are the main clues here.
+960	W03-DE-0364	flagged	Perfusion assessment is appropriate; exact ABI cutoffs vary, and ABI may be unreliable with calcified vessels.
+966	W03-DE-0494	flagged	The giant panda MRI sign is in the midbrain, not the basal ganglia.
+967	W03-DE-0495	flagged	The stated frequency should not be assigned jointly to glaucoma and choroidal hemangioma. Ophthalmic follow-up is indicated; the exact risk estimate depends on phenotype and cohort.
+969	W03-DE-0469	flagged	Hypopyon pustules are characteristic but not pathognomonic in isolation.
+970	W03-DE-0470	flagged	Dapsone is first-line but requires individualized dosing and blood monitoring beyond G6PD testing. Dapsone is the intended drug, but the exact starting dose and speed of response are not universal.
+972	W03-DE-0472	flagged	DIF shows the IgA distribution; it does not identify desmocollin-1 specificity by itself.
+974	W03-DE-0758	flagged	Needle-shaped clefts are characteristic but not independently pathognomonic.
+975	W03-DE-0759	flagged	SCFN often follows significant perinatal illness or therapeutic cooling; affected term infants are not necessarily otherwise well. Focal plaques in term infants favor fat necrosis, but affected...
+976	W03-DE-0760	key_wrong	No appropriate initial-only option; the keyed choice includes routine furosemide. Routine furosemide is not safe default initial management for severe neonatal hypercalcemia. IV hydration is the...
+978	W03-DE-0914	flagged	Frequency varies and trauma is a hypothesis, not an established explanation. Thumb and hallux are common sites, but the exact combined percentage varies across cohorts.
+984	W03-DE-0176	flagged	Systemic corticosteroids classically yield a rapid response, but a fixed response window is not guaranteed.
+987	W03-DE-0011	flagged	Specify early-stage syphilis and note that pregnancy-specific guidance may advise an additional dose; a single dose is not universal for all stages.
+988	W03-DE-0012	flagged	Absence of isolated classic features does not categorically exclude anaphylaxis; assess overall timing and clinical findings.
+991	W03-DE-0819	flagged	Tadpole ducts are characteristic but can overlap with other adnexal tumors; evaluate the entire lesion and clinical features.
+993	W03-DE-0181	flagged	Anticentromere antibodies strongly associate with limited disease but are not exclusive to it.
+996	W03-DE-0184	flagged	A dihydropyridine is first-line for Raynaud symptoms; active digital ulcers may require separate urgent ischemia assessment and treatment.
+998	W03-DE-0158	flagged	An elevated telogen fraction is supportive, not sufficient by itself to diagnose active telogen effluvium.
+1000	W03-DE-0160	flagged	Ferritin and TSH help identify reversible contributors; a universal ranking of causes is unsupported.
+1002	W03-DE-0962	flagged	Retention hyperkeratosis/delayed desquamation is a proposed mechanism, not a confirmed cause.
+1007	W03-DE-0106	flagged	Kerion is inflammatory but not inherently sterile; fungal infection persists and bacterial coinfection is possible. Avoid universal claims about dermatophyte tissue confinement.
+1013	W03-DE-0549	flagged	Fixed drug eruption need not blister; acral melanoma may lack a parallel-ridge pattern, so its absence does not exclude melanoma.
+1016	W03-DE-0552	flagged	Talon noir is intracorneal hemorrhage; the explanation conflates it with dermal hemosiderin deposition.
+1018	W03-DE-0626	flagged	Hair casts suggest active traction but do not guarantee all affected follicles are nonscarred or reversible.
+1019	W03-DE-0627	flagged	State finasteride's pregnancy-specific fetal risk rather than calling it teratogenic in all women of childbearing age.
+1022	W03-DE-0506	flagged	Permethrin treats lice but does not reliably eradicate unhatched eggs; distinguish treatment from complete nit killing.
+1023	W03-DE-0507	flagged	KOH shows the bacterial concretions; Gram-positive staining requires a Gram stain, not KOH.
+1027	W03-DE-0623	flagged	Rapunzel syndrome is not invariably a surgical emergency; acuity depends on obstruction or other complications.
+1028	W03-DE-0624	key_wrong	Habit reversal is first-line; the combination is not the best-established initial therapy, and claiming NAC is the best pharmacologic option overstates the evidence.
+1032	W03-DE-0428	key_wrong	Keyed text incorrectly calls the dermal granulomas pseudoepitheliomatous. The rationale correctly distinguishes epidermal hyperplasia from dermal granulomas.
+1033	W03-DE-0257	flagged	Hypomelanotic macules are the earliest common skin sign; do not attach a precise greater-than-90% birth/early-infancy prevalence without age-specific evidence.
+1035	W03-DE-0259	flagged	Plexiform neurofibroma is a major feature of NF1 but not exclusive to constitutional NF1; avoid calling it pathognomonic.
+1036	W03-DE-0260	flagged	Topical sirolimus targets mTORC1 and limits systemic exposure, but the text should not promise absence of systemic immunosuppressive risk.
+1039	W03-DE-0578	skipped	Clinical claim needs independent verification.
+1040	W03-DE-0579	flagged	The acral melanoma distractor treats characteristic dermoscopic patterns as universal. A parallel-ridge pattern is not required.
+1041	W03-DE-0580	flagged	Cat fleas mainly transmit B. henselae among cats; human acquisition usually involves cats, not direct flea transmission. The diphtheria option specifies pharyngitis, not skin disease.
+1047	W03-DE-0338	flagged	Keyed rationale correctly specifies adults, but the stem should not imply D816V predominates across all ages and cutaneous subtypes.
+1049	W03-DE-0340	skipped	Clinical claim needs independent verification.
+1058	W03-DE-0091	flagged	Monobenzone is used selectively for extensive vitiligo; it is not reserved exclusively for already universal vitiligo.
+1059	W03-DE-0092	flagged	Specify autoimmune thyroid disease as a common autoimmune association; Graves disease is not usually termed autoimmune thyroiditis.
+1063	W03-DE-0899	skipped	Clinical claim needs independent verification.
+1064	W03-DE-0900	flagged	Describe honeycomb-pattern palmoplantar keratoderma, not palmar pits; the pattern is characteristic rather than pathognomonic or uniquely present.
+1068	W03-DE-0676	flagged	The placode distractor mislabels the neural-crest-derived cells in enteric ganglia as melanocytes; they are enteric neurons and glia.
+1069	W03-DE-0981	flagged	Eosinophil-rich flame figures support Wells syndrome in context but do not define it; arthropod-bite reactions can share this histology.
+1071	W03-DE-0983	flagged	Systemic corticosteroids are used for extensive flares; avoid presenting a fixed weight-based dose and one-month taper as a universal standard.
+1072	W03-DE-0984	flagged	Flame figures do not confirm lymphoma, but eosinophil degranulation is not necessarily benign and does not exclude neoplasia.
+1074	W03-DE-0486	key_wrong	A two-finding option cannot answer a triad, and maternal prolonged labor does not fix that. Kayser-Fleischer rings are not exclusive to Wilson disease.
+1075	W03-DE-0487	flagged	Ask which feature favors X-linked disease; both C and D distinguish opposite sides. The ichthyosis vulgaris explanation overstates absolute flexural sparing.
+1077	W03-DE-0865	flagged	A lipid panel is the lab test. Separate cardiovascular risk assessment from it rather than making an unspecified cardiac evaluation essential.
+1078	W03-DE-0866	flagged	The first explanation incorrectly implies half of all normolipemic adults have xanthelasma; half of people with xanthelasma may have normal measured lipids.
+1081	W03-DE-0185	flagged	NER deficiency is classic XP; qualify the generalization because XP variant involves POLH/translesion synthesis with intact NER.
+1082	W03-DE-0186	skipped	Clinical claim needs independent verification.
+1084	W03-DE-0188	skipped	Clinical claim needs independent verification.
+1086	W03-DE-0342	skipped	Clinical claim needs independent verification.
+1087	W03-DE-0343	key_wrong	Routine tests cannot distinguish yaws and syphilis; avoid absolute CNS/cardiac/fetal exclusion and universal dual reactivity across all stages.
+1088	W03-DE-0344	flagged	State that congenital transmission is not an established clinical stage of yaws rather than asserting it is impossible.
+1091	W03-DE-0642	flagged	Lymphatic dysfunction and lipofuscin deposition are proposed contributors, not settled causes. Coexisting fungal disease can still occur.
+1092	W03-DE-0643	flagged	Vitamin E has largely anecdotal support. Avoid giving a high-dose regimen or implying that adding pulse itraconazole reliably improves nail growth.
+1093	W03-DE-0644	flagged	Two findings may support diagnosis after excluding mimics, not automatically establish it. Lymphatic etiology is proposed, and fungal coinfection is possible.

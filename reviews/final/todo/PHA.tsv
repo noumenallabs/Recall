@@ -1,0 +1,501 @@
+line	id	why	r1_note
+6	W05-PH-0222	flagged	The hemodynamic mechanism is most likely, but a distractor calls it purely hemodynamic without acknowledging that other causes of AKI can coexist.
+8	W05-PH-0224	flagged	The mechanism is clear; avoid presenting IV epinephrine as routine in the comparison with histamine-mediated disease.
+9	W05-PH-0225	flagged	The mechanism is sound, but first-line use is not universal for normotensive patients with low-grade albuminuria.
+33	W05-PH-0278	skipped	The exact emergency regimen and timing are not adequately specified by the clinical context.
+35	W05-PH-0280	flagged	Rapid clearance is the reason, but the route wording is unnecessarily absolute and clearance reflects cellular uptake and metabolism.
+38	W05-PH-0546	flagged	The transporter distinction is right, but amphetamine redistributes vesicular monoamines rather than displacing vesicles.
+53	W05-PH-0903	flagged	A drug-associated antidiuretic state is right; enhanced renal water reabsorption need not involve increased circulating ADH.
+54	W05-PH-0904	flagged	Brain penetration explains selection but does not make these drugs uniquely effective across all primary CNS cancers.
+55	W05-PH-0905	flagged	The question asks for organ toxicities but the choice combines them with an acute neurologic adverse event.
+65	W05-PH-0152	flagged	Low bedtime dosing reduces rather than eliminates syncope risk, and the phentolamine explanation conflates receptor effects.
+92	W05-PH-0737	flagged	The PK/PD principles are right; saturation limits fractional renal uptake but does not mean peaks can never affect accumulation.
+94	W05-PH-0739	skipped	The acute reversal regimen is not adequately specified for the emergency clinical scenario.
+102	W05-PH-0271	flagged	The toxicity list is relevant but does not establish the routine serial pulmonary and ocular testing asserted in the option.
+105	W05-PH-0274	flagged	The contraindications remain correct; the explanation conflates mortality endpoints in the cited trials and omits relevant symptomatic decompensation context.
+116	W05-PH-0819	flagged	The keyed explanation is sound; a distractor wrongly presents QT prolongation as universal across azoles.
+117	W05-PH-0820	flagged	Saline can be useful, but a fixed preload volume is not appropriate across different volume and cardiac states.
+125	W05-PH-0882	flagged	The mechanism is right; the distractor should not imply combination antiparasitic therapy for every patient with more than one lesion.
+127	W05-PH-0884	skipped	The comparative treatment claim in pregnancy is not adequately specified by the clinical context and guideline.
+141	W05-PH-0801	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+149	W05-PH-0809	flagged	The explanation applies the same mechanistic evidence across the two agents without distinguishing their established activity.
+150	W05-PH-0810	flagged	The association and adjunct are correct, but the rationale overstates a particular vitamin-depletion mechanism as established.
+165	W05-PH-0263	skipped	The question asks for a toxicity syndrome but all options answer a different electrophysiology question.
+166	W05-PH-0264	flagged	The findings are not a triad, and the correct syndrome is bundled with separate adverse effects.
+167	W05-PH-0265	flagged	The late sodium current mechanism is right; the beta-agonist distractor overgeneralizes a genotype- and trigger-dependent risk.
+178	W05-PH-0787	flagged	The classic preference does not constitute an absolute requirement in every named clinical category.
+181	W05-PH-0790	flagged	A precise definition requires suppression after finite exposure and removal, not simply after concentration falls below the MIC.
+187	W05-PH-0109	flagged	The additional muscarinic signs support cholinergic excess, but the rationale treats a nondefinitive challenge as proof and implies routine use.
+188	W05-PH-0110	skipped	None of the options provides the requested structural modification.
+191	W05-PH-0516	flagged	Persistence of active metabolite lowers the discontinuation risk; a distractor says it prevents withdrawal outright.
+192	W05-PH-0517	skipped	The exact washout must be tied to the specific agents and governing label rather than generalized.
+193	W05-PH-0518	flagged	The warning for citalopram is right, but the paroxetine rationale treats a comparative pregnancy risk as definitively highest.
+194	W05-PH-0519	flagged	The pharmacokinetic interaction is clear; a distractor states the downstream cancer-outcome effect as proven for all patients.
+196	W05-PH-0521	flagged	The contraindication is sound, but the rationale makes a zero-risk sexual side-effect claim.
+198	W05-PH-0523	flagged	The drug is right; the rationale does not justify equal transporter inhibition and understates the warning in chronic liver disease.
+225	W05-PH-0861	flagged	The explanation correctly uses heme-to-hemozoin polymerization rather than asserting a discrete polymerase.
+226	W05-PH-0862	flagged	Artesunate is first-line; the quantified mortality benefit is context-dependent, and lower hypoglycemia risk does not mean absence of risk.
+228	W05-PH-0864	flagged	The complementary clearance rationale is right but overstates prevention of resistance and treats one effect size as universal.
+229	W05-PH-0865	flagged	The contraindication stands; the rationale conflates the boxed warning with separate seizure contraindications and adverse-effect information.
+230	W05-PH-0866	flagged	The drugs are relevant for this vivax case; the explanation generalizes eligibility across species and regimens.
+232	W05-PH-0868	flagged	The fixed amount applies to the relevant adult regimen; age, local labeling and quantitative testing still matter.
+235	W05-PH-0891	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+237	W05-PH-0893	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+238	W05-PH-0894	skipped	Not adjudicated because the answer pairs an operational selection concept with a specific pathogen resistance mechanism.
+239	W05-PH-0895	flagged	Complementary targets are consistent with improved efficacy; the question does not establish pharmacologic synergy.
+267	W05-PH-0791	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+268	W05-PH-0792	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+270	W05-PH-0794	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+271	W05-PH-0795	skipped	Not adjudicated because it asks for a specific pathogen drug-resistance mechanism.
+272	W05-PH-0796	flagged	The side-chain rationale is valid; distractors turn negligible cross-reactivity into a guarantee and conflate distinct severe allergy histories.
+275	W05-PH-0799	skipped	Management after a severe delayed drug reaction requires specialist context that the absolute rule does not address.
+277	PH06-Q1	flagged	Inhaled delivery minimizes exposure; the explanation downplays narrow-angle caution and does not distinguish inhaler delivery from nebulization.
+281	W05-PH-0116	skipped	The exact resuscitation dose depends on the governing guideline, which is not specified.
+282	W05-PH-0117	flagged	The explanation states one proposed presynaptic receptor mechanism as definitively proved.
+292	W05-PH-0469	flagged	The recognized skin effect is selected; one explanation again overstates the specificity as pathognomonic.
+299	W05-PH-0873	skipped	The preferred treatment in early pregnancy depends on clinical severity and the guideline used.
+301	W05-PH-0875	flagged	Low absorption lowers systemic toxicity risk; the explanation presents that risk as absent.
+306	W05-PH-0880	flagged	The option correctly specifies non-severe CNS disease, but the explanation drops that limit and implies use across all late-stage disease.
+313	W05-PH-0637	flagged	The first-trimester preference is sound, but the subsequent switch should not be presented as mandatory for every patient.
+315	W05-PH-0639	flagged	The stated sequence is taught in a common protocol but is not universal across guideline frameworks.
+325	W05-PH-0227	flagged	The keyed rationale describes the natriuretic peptides but does not address adrenomedullin included in the chosen answer.
+326	W05-PH-0228	flagged	The marker is right; the rationale confuses the effect of neprilysin itself with the effect of its inhibition on BNP.
+335	W05-PH-0669	flagged	The adverse effect categories are correct, but the explanation presents osteoporosis and fractures as immediate and inevitable.
+351	W05-PH-0566	flagged	The key mechanism is good; the distractor equates receptor-bound IgE crosslinking with invariably fatal immediate anaphylaxis.
+354	W05-PH-0569	flagged	The target and broader indication are correct; the rationale treats effects in all rigorously defined low-type-2 subgroups as equally demonstrated.
+355	W05-PH-0570	flagged	The boxed risk is right, but delayed anaphylaxis is not limited to the first 24 hours.
+363	W05-PH-0507	flagged	It generally has lower prolactin and metabolic liability, not an absence of those risks.
+365	W05-PH-0509	flagged	The explanation asserts a single established receptor mechanism and presents an off-label local option without qualification.
+385	W05-PH-0822	flagged	Separate early visual symptoms from increased long-term phototoxic skin malignancy risk.
+386	W05-PH-0823	flagged	The two clinically supported agents are correct; the rationale overstates lack of any activity in every organism for the comparators.
+394	W05-PH-0426	flagged	Drug-induced pathway induction precipitates the attack; the distractor wrongly presents the induced enzyme as the underlying inherited defect.
+405	W05-PH-0417	flagged	The group shares a disposition feature, but that does not make all three suitable for severe withdrawal.
+407	W05-PH-0419	flagged	The rationale does not establish the ester hydrolysis mechanism that distinguishes this short-acting agent.
+416	W05-PH-0554	flagged	The rationale does not distinguish asthma from COPD product indications or the need for an ICS-containing asthma regimen.
+437	W05-PH-0176	flagged	The antidotal mechanism is right, but severe shock management is not determined by a single universally first-line antidote.
+440	W05-PH-0179	flagged	The proposed peripheral mechanism is right; contraindication language must distinguish the two clinical settings.
+446	W05-PH-0995	flagged	The mechanism and initial drug are right; adjunct pacing, chronotropy and dialysis are conditional rather than a combined routine intervention.
+461	W05-PH-0703	flagged	The syndrome is clear, but endotoxin surge incorrectly describes its inflammatory trigger.
+462	W05-PH-0704	flagged	The renal secretion mechanism is right, but probenecid acts on multiple organic anion transporters, not specifically OAT3 alone.
+477	W05-PH-0006	skipped	Two options both state the mechanism correctly, so there is no unique answer.
+480	W05-PH-0009	flagged	AUC and peak concentration are the standard primary pair; the rationale improperly adds Tmax to the generic requirement.
+486	W05-PH-0541	flagged	The maintenance role is correct; lack of demonstrated efficacy in acute mania is not explained solely by slow titration.
+487	W05-PH-0542	flagged	Four examples are offered despite a request for three, and trial or label populations should be specified.
+488	W05-PH-0543	flagged	Lithium is the best established candidate, but the randomized estimates are imprecise and do not establish the stated universal effect.
+489	W05-PH-0544	flagged	Divalproex is plausible in mixed mania; the rationale overstates rapid-cycling evidence and another option frames severe rash as inevitable.
+490	W05-PH-0545	flagged	The combination does not guarantee prevention of switch; its documented efficacy in bipolar depression is omitted.
+503	W05-PH-0949	key_wrong	Clarify the common CYP3A mechanism; the rationale groups inhibitors of unequal strength and does not establish shared P-gp inhibition.
+511	W05-PH-0232	flagged	Stem overstates prevention of vasospasm; specify reduction in delayed cerebral ischemia or improved outcomes.
+513	W05-PH-0234	flagged	Distractor 3 makes an unnecessary class-wide assertion about hyperkalemia; it is not the expected immediate-release nifedipine effect.
+530	W05-PH-0431	flagged	Shared exposure to phenytoin supports shared teratogenic concern, but does not prove quantitatively identical risk.
+531	W05-PH-0432	flagged	Data support SIAD-like water retention, not necessarily excess ADH secretion; full SIAD diagnosis requires exclusion of other causes.
+543	W05-PH-0719	key_wrong	Correct option restates the interaction rather than explaining the mechanism, and its precise percentage range is not universal.
+544	W05-PH-0720	flagged	MDR status alone cannot justify meropenem for empiric use without local susceptibility context; ask about relative seizure risk for susceptible isolates.
+551	W05-PH-0217	flagged	Separate pulmonary edema from anuria; cardiovascular contraindication does not require concurrent anuric heart failure.
+554	W05-PH-0220	flagged	A distractor explanation equates nimodipine outcome benefit with guaranteed prevention of vasospasm.
+567	W02-PH-415	flagged	Clarify that belzutifan decreases transcription of HIF-2α target genes, not transcription of the HIF-2α gene itself.
+589	W05-PH-0712	flagged	Age-based blanket claim is overbroad; specify hyperbilirubinemia or actual/anticipated IV calcium exposure.
+590	W05-PH-0713	flagged	Iron uptake is well supported; the rationale should not claim universal circumvention of efflux-mediated resistance.
+592	W05-PH-0715	flagged	Add the usual-dose/isolated impairment qualification to the no-adjustment claim. Qualify the no-adjustment statement in the rationale by dose, labeling and whether hepatic impairment is also present.
+597	W05-PH-0936	flagged	Distinguish treating CRS from treating isolated ICANS; tocilizumab does not reliably treat isolated neurotoxicity.
+599	W05-PH-0938	key_wrong	Neither anthracycline irreversibility nor trastuzumab reversibility is categorical; update the rationale as well as the incomplete options.
+600	W05-PH-0939	flagged	Infliximab escalation is not a blanket approach across irAEs, especially hepatitis or cardiac dysfunction; confine the rationale to colitis.
+601	W05-PH-0940	flagged	The rationale should distinguish screening everyone from prophylaxis or monitoring based on serostatus and clinical risk.
+617	W05-PH-0751	key_wrong	Do not promise immediate suppression or universal susceptibility; the latter is not essential to the mechanism.
+618	W05-PH-0752	flagged	A positive test identifies inducible resistance and risk of treatment failure; it does not predict inevitable rapid failure.
+620	W05-PH-0754	flagged	Spores germinate; vegetative organisms proliferate and produce toxins. Correct this stage distinction.
+621	W05-PH-0755	flagged	Established CNS infection efficacy in combination does not establish good clindamycin CSF penetration.
+649	W05-PH-0996	key_wrong	Clarify the truncated option and distinguish the valid mechanism from a universal pregnancy referral cutoff or promised outcome.
+650	W05-PH-0997	flagged	Avoid a universal pressure cutoff or a guarantee of swelling reversal; diagnosis and surgery depend on the complete clinical situation.
+651	W05-PH-0998	flagged	Qualify the keyed rationale as predominant patterns rather than a universal receptor profile, response, or complete irreversible nerve-terminal destruction.
+652	W05-PH-0999	flagged	Antivenom dose does not scale by patient weight because it neutralizes venom; an identical quantity injected in all bites is not established.
+653	W05-PH-1000	key_wrong	Neither pallidal injury in CO exposure nor mammillary body hemorrhage in Wernicke encephalopathy is individually pathognomonic.
+657	W05-PH-0386	flagged	Keyed option grammar is incomplete; specify inhibition of neutrophil migration or activation.
+659	W05-PH-0388	flagged	Anakinra blocks IL-1 receptor signaling, not IL-1β ligand directly; canakinumab neutralizes the ligand.
+661	W05-PH-0390	flagged	Suspected overdose warrants urgent evaluation; discontinuation alone is not adequate.
+669	W05-PH-0591	flagged	The boxed warning describes potentially irreversible tardive dyskinesia, not a risk arising only beyond 12 weeks.
+671	W05-PH-0593	flagged	Avoid calling them 'two' drugs when three are named; the comparison is between classes.
+672	W05-PH-0594	flagged	Avoid implying oral administration is the usual rapid pre-endoscopy approach; ask about the shared motilin mechanism.
+673	W05-PH-0595	key_wrong	Limited BBB penetration lowers EPS risk but does not exclude it. Both receptor explanations overstate exclusion from CNS and elimination of EPS or Parkinson motor worsening.
+679	W05-PH-0396	flagged	The evidence supports reduced selected toxicities, not assured prevention or every listed endpoint, particularly marrow suppression.
+683	W05-PH-0400	flagged	Cholestyramine is one accelerated regimen; activated charcoal is an alternative and drug-level verification is needed when planning pregnancy.
+689	W05-PH-0642	flagged	Specify tumor-associated vasogenic cerebral edema, not all causes of cerebral edema.
+691	W05-PH-0644	flagged	Complete the keyed option by naming the active metabolite prednisolone.
+693	W05-PH-0646	flagged	Avoid a rigid dose-duration threshold implying severe bone loss uniformly occurs.
+706	W05-PH-0767	flagged	Stable cystatin C and BUN support, but do not independently confirm, preserved filtration.
+707	W05-PH-0768	key_wrong	The adjunct steroid rule needs room-air or A–a gradient qualification. Do not imply treatment-strength TMP-SMX is used for prophylaxis.
+708	W05-PH-0769	flagged	Do not present albumin displacement as established or necessary for the sustained interaction; it is primarily CYP2C9 inhibition.
+709	W05-PH-0770	flagged	Bilirubin displacement is a concern, not certain bilirubin encephalopathy in every neonate.
+717	W05-PH-0038	flagged	Use 'often faster' rather than uniformly immediate; mechanism-based or accumulating inhibition may develop over time.
+719	W05-PH-0040	flagged	Duplicate phenobarbital distractors. The rationale for the duplicate phenobarbital distractor describes St John's wort, not its actual option text.
+735	W05-PH-0814	flagged	Continue MDT during uncomplicated reactions, but avoid 'never' when serious drug toxicity or other reasons require interruption.
+736	W05-PH-0815	flagged	Correct the organism classification and separate the drug's antimicrobial folate inhibition from G6PD hemolysis risk.
+738	MI02-Q1	flagged	Ceftaroline has in-vitro MRSA activity, but clinical MRSA pneumonia efficacy should not be presented as equivalent or established for every setting.
+743	W05-PH-0727	flagged	Interpret surfactant-related inhibition in alveolar pneumonia, not complete abolition of activity in every lung compartment.
+744	W05-PH-0728	key_wrong	The key states statins should always be held; the rationale correctly makes it conditional, while another explanation calls weekly monitoring universally sufficient.
+746	W05-PH-0730	key_wrong	Use agent-specific terminal and effective half-lives; the same >90% protein binding claim does not apply to both agents.
+760	W05-PH-0256	flagged	Include ARB when ARNI/ACE inhibitor are not feasible.
+762	W05-PH-0258	flagged	Distinguish direct sGC stimulation from nitrate activation of sGC through nitric oxide.
+764	W05-PH-0260	flagged	Treat 'stone heart' as historical concern rather than established clinical harm from calcium.
+765	W05-PH-0976	flagged	A rapid response is possible but not assured within 30 minutes; avoid universal treatment thresholds in this explanation.
+766	W05-PH-0977	flagged	Explain hyperkalemia by impaired cellular K+ uptake, not by asserting that pump arrest directly causes cellular efflux.
+767	W05-PH-0978	flagged	Do not mandate a uniform 50% dose reduction for different interacting agents; use individual label, levels and clinical monitoring.
+768	W05-PH-0979	flagged	The timeline of complex clearance varies, particularly with renal impairment; no fixed 15–20-hour excretion window.
+769	W05-PH-0980	flagged	A scooped ST segment alone is consistent with digoxin effect; it does not categorically exclude coincident toxicity.
+780	W05-PH-0248	flagged	A-HeFT predates ARNI and SGLT2 inhibitors; do not imply that trial directly tested addition to this contemporary four-drug regimen.
+782	W05-PH-0250	flagged	Specify especially oral minoxidil; the need for a loop diuretic and beta-blocker is not identical across all hydralazine use.
+790	W05-PH-0316	key_wrong	The active drug dabigatran inhibits factor IIa; dabigatran etexilate is the oral prodrug.
+791	W05-PH-0317	flagged	A smaller renal fraction does not prove that one anticoagulant is safest in all advanced CKD settings.
+793	W05-PH-0319	flagged	Describe the prespecified MACE effect separately from nominal mortality findings and avoid implying an established mortality reduction.
+794	W05-PH-0320	key_wrong	Tartaric acid is associated with dyspepsia; do not attribute lower GI bleeding specifically to the acid core.
+796	W05-PH-0322	flagged	Specify the relevant jurisdiction and setting rather than implying a worldwide withdrawal or universal choice.
+799	W05-PH-0325	flagged	The degree of INR interference is reagent- and dose-dependent; avoid a universal transition threshold.
+806	W05-PH-0456	flagged	The distractor explanation incorrectly identifies sleep attacks as a proven or predictably reversible D3 effect.
+807	W05-PH-0457	flagged	Do not make a blanket domperidone recommendation; it requires local availability and assessment of cardiac risk with apomorphine.
+808	W05-PH-0458	key_wrong	Separate general ergot-associated fibrotic risks from stronger evidence linking 5-HT2B agonism specifically to valvulopathy.
+814	W05-PH-0056	flagged	Keyed rationale must account for receptor reserve before predicting reduced Emax.
+815	W05-PH-0057	flagged	A noncompetitive mechanism may change potency as well as Emax; avoid asserting unchanged EC50 as the general signature.
+818	W05-PH-0060	flagged	Unity supports simple competitive antagonism under its assumptions; it is not standalone proof of a single binding site.
+820	W5D015	flagged	The rationale also omits receptor reserve; specify adequate receptor inactivation before asserting Emax loss.
+825	W05-PH-0081	flagged	A fixed sample-size range and seeking MTD do not define all Phase I trials of non-oncology drugs.
+826	W05-PH-0082	flagged	Distinguish formal phase IV trials from routine spontaneous reporting and other postmarketing surveillance.
+827	W05-PH-0083	skipped	Two options both state the required Investigational New Drug submission; no unique best answer.
+828	W05-PH-0084	skipped	Two options give the same ethical reason for enrolling cancer patients; no unique best answer.
+837	RE14-Q2	flagged	The stem supplies the correct pairings; present two unpaired lists.
+896	W05-PH-0068	key_wrong	Ask about nitrate tolerance; sulfhydryl depletion is not a sufficient or universally established explanation.
+898	W05-PH-0070	flagged	Receptor regulation is context-dependent; do not make universal antagonist-upregulation and agonist-downregulation claims.
+902	W05-PH-0829	flagged	Fatty food may improve absorption; it is not universally required for absorption, particularly across formulations.
+903	W05-PH-0830	flagged	Specify fluconazole-susceptible isolate and complete the keyed option with 'low active urinary levels.'
+947	W02-PH-362	flagged	The case documents changes in sensation, not directly measured loss and return of epidermal nerve fibers.
+996	W05-PH-0442	flagged	Do not apply adult field-loss estimates to all patients, particularly infants in whom visual field measurement is limited.
+999	W05-PH-0445	flagged	Specify rare but severe, elevated risks; 'high rates' can misrepresent the absolute incidence.
+1002	W05-PH-0291	flagged	Solely hepatic overstates tissue specificity; absence of activating enzyme in skeletal muscle is the relevant point.
+1004	W05-PH-0293	flagged	Uniquely is too strong; dietary management and other agents may also reduce plant sterols.; Colesevelam is not an established pruritus substitute for cholestyramine.
+1005	W05-PH-0294	flagged	Give the labeled 4–6 hour window after the resin and note drug-specific spacing, especially for levothyroxine.; Four hours afterward is not a universal guarantee of preventing malabsorption.
+1011	W05-PH-0296	flagged	The interaction is real, but a universal ~10-fold estimate is unsupported.
+1013	W05-PH-0298	flagged	Do not localize both PGD₂ and PGE₂ production only to Langerhans cells.
+1022	W5D376	flagged	The word NEVER overgeneralizes; specify cryptococcal induction and omit misleading 'alone' qualifiers.; The keyed rationale omits why monotherapy is avoided.
+1029	W05-PH-0757	flagged	Prefer inadequate urinary concentrations; 'completely' and clearance wording overstate the contrast.; Do not imply nearly complete hepatobiliary clearance or negligible urinary excretion.
+1031	W05-PH-0759	flagged	Sucralfate is an aluminum-containing drug, not a polyvalent cation itself.
+1033	W05-PH-0761	flagged	Present the tenocyte/MMP pathway as proposed, not as the established single mechanism.
+1034	W05-PH-0762	flagged	Mechanism is not established, and the distractor rationale incorrectly calls the aortic warning boxed.
+1037	W05-PH-0765	flagged	Specify 'among the listed agents'; the stem asserts an unrestricted class-wide ranking.; Keyed explanation retains the unrestricted class ranking.
+1044	W05-PH-0918	flagged	Separate allopurinol dose reduction from febuxostat, for which this coadministration is contraindicated.
+1051	W05-PH-0346	skipped	Needs independent safety or clinical review
+1052	W05-PH-0347	flagged	Bone pain is typical, but loratadine relief is not established and is unnecessary to identify it.; Antihistamine relief is not established and should not be presented alongside NSAID evidence with...
+1053	W05-PH-0348	flagged	Both activate TPO receptors, but aplastic-anemia approvals differ by drug and jurisdiction.
+1054	W05-PH-0349	key_wrong	State the asymmetric spacing: at least 2 hours before or 4 hours after polyvalent cations.; A generic 2–4-hour separation is not the labeled asymmetric instruction; the rationale omits that distin...
+1058	W05-PH-0832	flagged	Use adequate hydration and renal-adjusted dosing; 'vigorous' hydration is not appropriate for every patient.
+1060	W05-PH-0834	skipped	Needs independent safety or clinical review
+1066	W05-PH-0187	flagged	Kernicterus is classically associated with certain sulfonamide antibacterials; the acetazolamide attribution needs support.
+1071	W05-PH-0192	skipped	Needs independent safety or clinical review
+1072	W05-PH-0193	flagged	Specify primary pupillary-block angle closure; secondary causes such as topiramate-related effusion require different management.
+1074	W05-PH-0195	flagged	Risk applies to susceptible untreated angles; 'strictly contraindicated' is too broad without context.
+1080	W05-PH-0621	flagged	The option omits reduced appetite/increased satiety, a key mechanism for weight loss.
+1083	W05-PH-0624	flagged	The categorical claim about suppression of both gastrin and acid is unnecessary and not well supported.
+1090	W05-PH-0332	flagged	Cilostazol's warning is based on the PDE3 inhibitor class in heart failure; avoid implying its own mortality trial.
+1092	W05-PH-0334	key_wrong	Stem asks for an agent, but intended option names the test modality; perfusion contrast is relative, not necessarily literal steal.; No option gives the requested drug; the explanation of dipyrida...
+1093	W05-PH-0335	skipped	Needs independent safety or clinical review
+1095	W05-PH-0581	flagged	Eradication varies by adherence, regimen, and setting; do not promise a fixed rate or make the threshold universal.
+1096	W05-PH-0582	flagged	Avoid 'EVERY' and specify standard regimens; acid suppression also enhances activity of pH-dependent antibiotics.; A higher pH can favor replication and antibiotic activity; 'forces' and unqualifi...
+1098	W05-PH-0584	flagged	Distinguish dual vonoprazan–amoxicillin from triple therapy that adds clarithromycin.; Explain the approved component combinations rather than asserting uniform pH >6 or efficacy in resistant infe...
+1099	W05-PH-0585	key_wrong	Absence of prior exposure alone does not establish suitability: levofloxacin salvage generally requires documented susceptibility.; The key and rationale both omit the susceptibility requirement f...
+1101	W05-PH-0351	flagged	Low sedation is not a guarantee of unimpaired flight performance; omit occupational clearance implication.
+1102	W05-PH-0352	flagged	Differentiate vestibular H1/M1 effects from striatal antimuscarinic effects in acute dystonia.
+1103	W05-PH-0353	skipped	Needs independent safety or clinical review
+1104	W05-PH-0354	flagged	The stem gives both the juices and mechanism; specify intestinal uptake without treating OATP1A2 as uniquely established.; Intestinal uptake inhibition is supported; the exclusive assignment to OA...
+1109	W05-PH-0576	flagged	Cimetidine can inhibit multiple CYP enzymes, but their inhibition is not uniformly potent.
+1110	W05-PH-0577	flagged	Acid-dependent local action is the point. Avoid an unsupported blanket rule grouping all acid suppressants with antacids.; Local interactions are not strictly confined to the gastric lumen.
+1113	W05-PH-0580	flagged	Include that true melena remains possible; bismuth-related discoloration is not a rule-out.; A benign drug effect cannot exclude concurrent bleeding; avoid 'completely benign' as a blanket claim.
+1123	W05-PH-0029	flagged	Four to five half-lives is approximate near-washout, not complete elimination.
+1125	W5D006	flagged	Specify matched sampling within repeated dosing cycles; 90% is crossed at about 3.32 half-lives in an exponential model.; Four to five half-lives is a near-plateau convention, not the mathematical...
+1128	W05-PH-0956	flagged	Intended principle is risk of lead redistribution to the CNS with CaNa2EDTA alone, not proven bone-to-brain transfer.; Frame mobilization as a potential CNS redistribution risk, not a proven direc...
+1129	W05-PH-0957	flagged	Do not claim that succimer has no effect on essential trace-metal excretion.
+1130	W05-PH-0958	skipped	Needs independent safety or clinical review
+1131	W05-PH-0959	skipped	Needs independent safety or clinical review
+1135	W05-PH-0301	flagged	Avoid asserting platelet transfusion always worsens thrombosis; bleeding or high bleeding risk may justify it.
+1136	W05-PH-0302	flagged	Explain that bridging is for thrombin; antithrombin conformational activation accounts for Xa inhibition.
+1137	W05-PH-0303	flagged	Mention less reliance on renal clearance; UFH clearance is not exclusively reticuloendothelial.
+1138	W05-PH-0304	flagged	Protamine must be based on residual/recent UFH and timing, not the full cumulative dose.
+1139	W05-PH-0305	flagged	Heparin-associated hyperkalemia can arise earlier; the >1 month qualifier fits neither adverse effect as a fixed threshold.
+1142	W05-PH-0308	flagged	About 60% refers to residual anti-Xa neutralization limits, not a quantified reversal of active bleeding.
+1144	W05-PH-0310	flagged	PF4 binding is not categorically absent; clinically relevant cross-reactivity is low.
+1148	W05-PH-0841	skipped	Needs independent safety or clinical review
+1149	W05-PH-0842	flagged	Bradycardia is a warning/interaction, not itself a boxed warning.
+1151	W05-PH-0844	flagged	HBsAg-positive HBV is not occult HBV; retain the reactivation mechanism and correct the case description.; Reactivation is established; do not assert one viral-interference mechanism as definitive...
+1158	W05-PH-0672	flagged	The threshold is age 35 or older, not over 35; smoking-related arterial cardiovascular risk is the main rationale.; Use age ≥35 and emphasize MI/stroke risk in heavier smokers.
+1160	W05-PH-0674	flagged	Rifampin reduces efficacy; avoid describing contraceptive failure as inevitable.; The mechanism raises pregnancy risk, not inevitable pregnancy.
+1163	W05-PH-0677	flagged	State that up to 120 hours is the window after intercourse, not the duration of ovulation delay.; Levonorgestrel can still be used after 72 hours in some guidance, although efficacy is lower than ...
+1166	W05-PH-0680	flagged	DMPA is a repeat injectable, not conventionally grouped with implant/IUD LARCs; bone density generally recovers rather than always.; Describe bone recovery as common, not uniform or guaranteed.
+1172	W05-PH-0241	skipped	Needs independent safety or clinical review
+1173	W05-PH-0242	flagged	HR <60 is not the modern universal target; prioritize anti-impulse therapy and individualized perfusion targets.
+1174	W05-PH-0243	flagged	Frame as a general target for selected hypertensive emergencies without a compelling condition, not an exhaustive exception list.
+1176	W05-PH-0245	skipped	Needs independent safety or clinical review
+1178	W05-PH-0597	flagged	First-pass metabolism reduces systemic effects but does not guarantee that the HPA axis is spared.
+1179	W05-PH-0598	key_wrong	Do not promise zero PML risk or assert a universal lowest-systemic-risk ranking; gut-selective trafficking is the tested feature.; The target is correct, but no option satisfies the literal zero-r...
+1180	W05-PH-0599	flagged	Ask for both TPMT and NUDT15 status rather than one enzyme assay; testing does not replace blood-count monitoring.; NUDT15 normally hydrolyzes active thioguanine triphosphates; it is not the same ...
+1223	W05-PH-0838	flagged	Different co-medications require distinct management; strong CYP3A inhibition explains the risk, not a uniform contraindication.; Exposure can increase; do not imply uniform toxic surges or identi...
+1225	W05-PH-0840	skipped	Needs independent safety or clinical review
+1230	W05-PH-0402	flagged	Sevoflurane is less irritating, not guaranteed never to provoke coughing or laryngospasm.; Sevoflurane is less irritating, not categorically non-irritating.
+1231	W05-PH-0403	key_wrong	The ~35-fold comparison refers to blood solubility versus nitrogen, not a fixed diffusion-rate ratio.; The 35-fold value is a blood-solubility ratio, not a universal diffusion-rate ratio.
+1232	W05-PH-0404	flagged	Halothane immune hepatitis is linked to sensitization/re-exposure, not necessarily prolonged administration.; Vitamin B12 inactivation can cause megaloblastic anemia and neurologic dysfunction; 'm...
+1236	W05-PH-0556	flagged	A spacer is used with a compatible pressurized metered-dose inhaler, not with all ICS devices.
+1239	W05-PH-0559	flagged	Local esterase activation is the distinguishing feature; avoid overstating reductions in fungal or systemic effects.; Reduced oropharyngeal exposure is plausible, but lower HPA suppression or thru...
+1240	W05-PH-0560	flagged	Frame as the likely explanation after assessment; do not presume a new fixed pupil is benign.; The distractor rationales must not rule out aneurysm/herniation from alertness and mask exposure alone.
+1244	W05-PH-0601	flagged	The answer describes reduced self-association, not a structural modification as asked; rephrase the question.; These analogues reduce self-association rather than wholly preventing hexamers, and s...
+1245	W05-PH-0602	flagged	Continuous IV insulin is standard for DKA; routine emergency hyperkalemia treatment is not necessarily a continuous infusion.
+1246	W05-PH-0603	flagged	Specify current NPH use and focus on documented nocturnal hypoglycemia; avoid implying the morning rise proves rebound.; Do not portray Somogyi rebound as the established cause of the high fasting...
+1247	W05-PH-0604	flagged	Inhaled insulin duration is dose-dependent; it is not universally under three hours.
+1251	W05-PH-0407	flagged	Remove 'uniquely' and avoid promising pressure support in catecholamine-depleted shock.; Propofol is primarily a positive allosteric GABA-A modulator; avoid a blanket receptor-agonist description.
+1253	W05-PH-0409	flagged	Redistribution is the point; recovery time varies with dose, co-agents, and patient factors.; Remifentanil is hydrolyzed by nonspecific blood and tissue esterases, not specifically erythrocyte est...
+1259	W05-PH-0004	flagged	Use a hypothetical ion-trapping model; urinary acidification is not recommended for amphetamine poisoning.; Ionization reduces passive reabsorption; add that urinary acidification is not clinical ...
+1273	W05-PH-0453	flagged	Large neutral amino acid competition is right; identify LAT1 at the BBB without assuming that specific carrier at both sites.; Do not ascribe all intestinal transport to LAT1 or claim a meal sched...
+1275	W05-PH-0455	flagged	Specify recommended doses and monitoring for adjunct selective MAO-B inhibitors; avoid promising universal safety.
+1278	W05-PH-0463	flagged	Standard-dose MAO-B selectivity preserves most gut MAO-A activity; unusually high tyramine intake and loss of selectivity still matter.
+1280	W05-PH-0465	flagged	Urine discoloration is the classic counseling point; omit sweat and do not use color alone to rule out hematuria.; Port-wine urine and pain can suggest porphyria but are not diagnostic.
+1295	W05-PH-0731	key_wrong	The initiation-complex mechanism is clear; do not claim cross-resistance is impossible.; The initiation rationale is appropriate, but the supplied binding-site wording is too specific and the cros...
+1296	W05-PH-0732	flagged	Coexposure can precipitate serotonin syndrome, not inevitably.
+1297	W05-PH-0733	flagged	Toxicity risk rises with duration, but cytopenias can occur earlier than two weeks.
+1299	W05-PH-0735	flagged	Prolonged treatment increases risk; do not suggest neurologic or mitochondrial toxicity starts only after 28 days.
+1307	W05-PH-0536	flagged	The classes can increase lithium exposure; toxicity is not inevitable.
+1309	W05-PH-0538	flagged	These are proposed molecular actions; the mechanisms behind clinical mood stabilization and suicide-risk effects are not established.; Treat both pathways as mechanistic hypotheses, not establishe...
+1311	W05-PH-0540	flagged	Mild neutrophilia can be drug-related, but it cannot rule out infection in a symptomatic patient.; Do not use the stated WBC interval to identify benign lithium-associated leukocytosis or exclude ...
+1323	W05-PH-0031	flagged	This is correct only under the stipulated unchanged volume; real CKD can alter digoxin volume of distribution.
+1327	W05-PH-0035	flagged	Frame this as a simplified PK inference; AKI requires monitored maintenance exposure, not just a fixed interval adjustment.; At lower clearance either maintenance dose or interval can change; the ...
+1330	W05-PH-0411	flagged	Lipid rescue has several proposed mechanisms, not proven restoration of myocardial fatty-acid metabolism.
+1331	W05-PH-0412	flagged	Acidity reduces rather than completely blocks the fraction available for nerve penetration.; A lower pH shifts the equilibrium and reduces penetration; it does not eliminate all membrane crossing.
+1332	W05-PH-0413	flagged	Ask which of the listed agents is classically associated with refractory cardiotoxicity rather than asserting an unrestricted ranking.
+1333	W05-PH-0414	skipped	Needs independent safety or clinical review
+1334	W05-PH-0415	flagged	The name mnemonic in the last rationale is imprecise; use established ester versus amide chemistry.
+1335	W05-PH-0981	flagged	The keyed weight-based numbers are one ASRA branch, not a complete protocol for all weights; keep focus on 20% lipid rescue.
+1337	W05-PH-0983	skipped	Needs independent safety or clinical review
+1338	W05-PH-0984	flagged	State that reduced epinephrine is the initial strategy; procainamide is an antiarrhythmic, not a routine local anesthetic.
+1339	W05-PH-0985	flagged	Drug-label dose limits are formulation- and patient-dependent and have total caps; avoid implying the quoted maxima are always safe.; An abrupt heart-rate response can warn of intravascular placem...
+1344	W05-PH-0201	flagged	Stevens–Johnson syndrome is not anaphylaxis; specify the culprit and reaction instead of conflating them.
+1345	W05-PH-0202	flagged	NKCC2 inhibition reduces the voltage-generating contribution of potassium recycling; 'eliminates back-diffusion' overstates it.
+1347	W05-PH-0204	flagged	Account explicitly for renal Mg²⁺ loss; the key's explanation covers only two components.
+1348	W05-PH-0205	flagged	The common combination ratio is correct, but tense ascites should not be presented as routine diuretic initiation without other management.; The ratio may limit potassium imbalance but does not en...
+1358	W05-PH-0746	flagged	Say minimal clinically relevant CYP3A4 inhibition and lower risk, rather than no statin interaction.; Distinguish CYP3A4 statin interactions from P-gp-mediated digoxin and multifactorial warfarin ...
+1361	W05-PH-0749	flagged	Still monitor for infantile hypertrophic pyloric stenosis; azithromycin is not risk-free.; Azithromycin can also cause IHPS; do not treat motilin as a proven sole mechanism or relative risk as set...
+1362	W05-PH-0750	flagged	Use long tissue persistence rather than promising therapeutic levels for every pathogen for over a week.; Tissue-to-plasma ratios vary by sampled tissue and timing, not a fixed 50–100-fold range.
+1369	W05-PH-0531	flagged	Only phentolamine blocks α receptors; the parenthetical alternatives lower pressure via different pathways.
+1370	W05-PH-0532	flagged	Replacement of inactivated MAO is correct; mitochondrial location does not mean mitochondrial protein synthesis.
+1371	W05-PH-0533	key_wrong	Linezolid is a reversible MAO inhibitor but is commonly described as weak; do not claim both agents equally potent.; Linezolid is not a potent MAO-A inhibitor in the same sense as methylene blue; ...
+1373	W05-PH-0535	flagged	Historical efficacy in atypical depression is not proof of a unique or uniformly superior response.
+1381	W05-PH-0606	flagged	Reduced hepatic glucose output is established; AMPK is a proposed contributor, not a settled sole mechanism.; The complex I–AMPK sequence is a proposed mechanism, not the established sole pathway ...
+1382	W05-PH-0607	flagged	Separate metformin accumulation from impaired lactate handling and possible concurrent hypoperfusion.
+1383	W05-PH-0608	flagged	Ileal calcium-dependent uptake impairment is a proposed explanation, not proven to account for all metformin-associated B12 deficiency.
+1385	W05-PH-0610	flagged	Name the governing contrast guidance and specify restarting only after renal function is reassessed and stable.; AKI can cause metformin accumulation; metformin itself is not known to increase con...
+1386	W5G109	flagged	For moderate CKD, give the applicable dose cap or monitoring guidance instead of a universal '50% max' rule.
+1390	W05-PH-0972	skipped	Needs independent safety or clinical review
+1391	W05-PH-0973	flagged	Ascorbate has slow, variable onset and is not a guaranteed sole rescue for severe symptomatic cases.; Ascorbate is slow and regimen-dependent; severe symptoms may require other urgent treatment an...
+1404	W05-PH-0912	skipped	Needs independent safety or clinical review
+1405	W05-PH-0913	flagged	Separate additive antifolate effects from the variable drug-specific effects on binding and renal elimination.
+1406	W05-PH-0914	flagged	Untruncate 'efficacy'; make clear folate reduces routine adverse effects and does not prevent or treat accidental daily dosing toxicity.
+1407	W05-PH-0915	flagged	Specify the pH interval for a solubility multiplier; alkalinization reduces risk rather than guaranteeing prevention.
+1414	W05-PH-0771	flagged	Say susceptible anaerobes use reductive activation; 'bactericidal' cannot describe protozoa and oxygen tolerance is not absolute.
+1416	W05-PH-0773	flagged	Reversal is common, not guaranteed, and the MRI distribution is characteristic rather than pathognomonic.
+1417	W05-PH-0774	flagged	Describe this as traditional label counseling; evidence for a reproducible disulfiram-like interaction is limited.; Specify applicable product labeling; the recommended interval and evidence are n...
+1418	W05-PH-0775	flagged	The comparison regimen varies by indication and population; focus on longer half-life enabling single-dose tinidazole.
+1425	W05-PH-0922	flagged	R-CHOP is not an ALL induction regimen; select one clinical setting rather than combining them.
+1426	W05-PH-0923	flagged	Premedication reduces risk; it does not guarantee prevention or justify routine rechallenge after a severe reaction.; Premedication lowers risk, and some prior-reactor patients can need premedicat...
+1427	W05-PH-0924	flagged	Dexamethasone reduces frequency/severity of fluid retention; it does not reliably prevent every case.
+1428	W05-PH-0925	flagged	A minibag reduces wrong-route risk; avoid guaranteeing that connection is physically impossible.
+1435	W05-PH-0361	flagged	Gepants are nonvasoconstrictive alternatives, not universally safe; retain patient-specific assessment.
+1438	W05-PH-0364	flagged	Separate a minimum 8-hour driving restriction from a claim that measured impairment lasts at least eight hours in every patient.
+1439	W05-PH-0365	flagged	A 48-hour attack does not meet the usual >72-hour definition of status migrainosus.
+1442	W05-PH-0368	flagged	Identify the guideline and year for the level-of-evidence claim; first-line choices vary with reproductive and other risks.; Name and date the grading framework; amitriptyline and CGRP drugs do no...
+1443	W05-PH-0369	flagged	If retaining the receptor explanation, attribute 5-HT2B agonism chiefly to the active metabolite.
+1444	W05-PH-0370	flagged	Amitriptyline can help both headache patterns and can be sedating; it does not guarantee benefit or normal sleep.
+1452	W05-PH-0562	flagged	Avoid fixed concentration cutoffs and implying every interacting drug reliably causes severe toxicity.
+1455	W05-PH-0565	flagged	Do not present HDAC2 activation as a direct, established consequence of PDE inhibition or adenosine blockade as the sole toxic pathway.
+1470	W05-PH-0101	flagged	Test drug identification rather than claiming bethanechol is routinely preferred postoperative retention treatment.; Bethanechol is muscarinic-preferring, not selective for the M3 subtype alone.
+1474	W05-PH-0105	flagged	Distinguish carbamate-mediated hydrolysis resistance from β-methyl-mediated muscarinic preference; avoid absolutes.; β-methyl substitution favors muscarinic effects; 'removes nicotinic affinity' i...
+1480	W05-PH-0511	flagged	These are sometimes used for severe NMS; do not imply both are routinely required or replace intensive supportive care.
+1481	W05-PH-0512	flagged	This is an NMS-like syndrome triggered by withdrawal, not identical to drug-induced NMS.
+1482	W05-PH-0513	flagged	The stem asks for one medication; list metoclopramide alone or make the question plural.
+1483	W05-PH-0514	flagged	Leukocytosis is common but not a rhabdomyolysis severity marker; elevated CK is the relevant finding for muscle injury.; CK can vary widely; leukocytosis is supportive, not itself a marker of myog...
+1505	W05-PH-0255	flagged	Keyed rationale makes cardiovascular collapse categorical
+1514	W05-PH-0123	flagged	Distractor overgeneralizes neostigmine reversal of phase II block
+1517	W05-PH-0126	flagged	Overstates organ independence as complete
+1521	W05-PH-0130	flagged	Conflates an electrolyte change with an acid-base change
+1522	W05-PH-0131	flagged	Emergency scenario overstates reversal as sufficient in failed oxygenation
+1525	W05-PH-0134	skipped	uncertain exact clinical parameter
+1544	W05-PH-0161	flagged	Describes the catecholamine crisis as inevitably lethal rather than a risk
+1548	W05-PH-0165	key_wrong	Option describes blocking enzyme synthesis rather than blocking enzyme activity; Rationale correctly describes catalytic inhibition, unlike the literal key text
+1552	W05-PH-0848	flagged	Distractor generalizes triphosphorylation to nucleotide as well as nucleoside analogs
+1554	W05-PH-0850	flagged	Zidovudine is phosphorylated by thymidine kinase, and macrocytosis is not necessarily megaloblastic
+1563	W05-PH-0380	flagged	Advises ibuprofen without qualification in a varicella vignette
+1574	W05-PH-0197	flagged	Contraindication versus not recommended depends on jurisdiction
+1575	W05-PH-0198	key_wrong	M3 selectivity alone does not establish lower cognitive risk for both drugs; No valid pair with the claimed demonstrated cognitive advantage
+1584	W05-PH-0471	flagged	Stem asks for one metabolite but symptoms and answer use two; Adds an unqualified opioid substitution recommendation in advanced kidney disease
+1590	W05-PH-0477	flagged	Conflates the established serotonergic interaction with the less-specific seizure mechanism
+1592	W05-PH-0479	key_wrong	Presents specific kappa-2 antishivering mechanism as settled; Specific receptor mediation of antishivering is not established
+1593	W05-PH-0480	key_wrong	Conflates mechanisms limiting central exposure for both drugs; Keyed explanation does not substantiate the shared mechanism stated in the question
+1594	W05-PH-0481	flagged	Ceiling phrasing risks implying serious respiratory depression cannot occur
+1596	W05-PH-0483	flagged	Keyed explanation omits the asked mu-receptor activity
+1597	W05-PH-0484	flagged	Distractor implies a generally beneficial role for morphine in LV failure
+1599	W05-PH-0491	key_wrong	Overstates low sublingual bioavailability as inactivity and injection deterrence as absolute; Low bioavailability is not inactivity; deterrence is not a guaranteed pharmacological outcome
+1600	W05-PH-0492	flagged	QT prolongation and torsades are not unique to methadone; ECG monitoring claim is universal rather than risk and protocol dependent
+1601	W05-PH-0493	flagged	Overstates proven clinical benefit of NMDA antagonism in neuropathic cancer pain and tolerance; Mechanistic activity does not establish the claimed clinical analgesic benefit
+1603	W05-PH-0495	flagged	Conventional induction described as universal and threshold is not generalizable; An option rationale incorrectly treats timing as strictly pharmacodynamic
+1612	W05-PH-0486	flagged	Recurrence of fatal apnea is a risk, not an inevitable result
+1613	W05-PH-0487	key_wrong	Combines methylnaltrexone with naloxegol although naloxegol is not quaternary; Incorrectly includes a nonquaternary agent and implies a guaranteed absence of CNS effects
+1614	W05-PH-0488	flagged	Two distractors are effectively identical; Second distractor's explanation does not correspond to its actual text
+1615	W05-PH-0489	flagged	Hepatic contraindication wording depends on formulation and labeling; Presents a uniform abstinence interval regardless of preceding opioid
+1625	W05-PH-0627	flagged	Overgeneralizes symptomatic-HF contraindication and treats ENaC mechanism as established; Fluid retention is established; the specific ENaC mechanism is not settled
+1626	W05-PH-0628	flagged	Requires framing bladder cancer as a possible risk, not established causation
+1627	W05-PH-0629	flagged	Honey is not equivalent to a measured dose of glucose
+1637	W05-PH-0114	flagged	Overgeneralizes pralidoxime contraindication to all carbamates
+1646	W05-PH-0653	flagged	Distractor uses obsolete boxed-warning framing for teriparatide
+1648	W05-PH-0655	flagged	Distinguish zoledronate contraindication from alendronate not recommended language; Rationale incorrectly generalizes contraindication language and uses an imprecise alendronate cutoff
+1649	W05-PH-0656	flagged	Eight months after last six-monthly dose cannot represent two missed doses
+1651	W05-PH-0658	flagged	Avoid-use warning is not identical to a formal contraindication; Distractor rationales conflate avoidance precautions with formal contraindications
+1657	W05-PH-0851	flagged	Not a uniform INSTI class effect; Grouped transporter attribution and rule-out claim are too categorical
+1663	W05-PH-0857	flagged	One rationale implies a proven abrupt loss of efficacy after the initiation cutoff
+1664	W05-PH-0858	flagged	Delayed initiation reduces risk; it does not guarantee prevention of fatal CNS IRIS; Overstates causation and treats all early ART excess mortality as solely attributable to IRIS
+1666	W05-PH-0860	skipped	no valid choice
+1680	W05-PH-0329	flagged	Adenosine explanation is proposed, not established as the sole mechanism; States a proposed mechanism as causal and labels dyspnea benign without qualification
+1681	W05-PH-0330	flagged	Presents the labeling restriction and post-hoc signal as settled causation; Post hoc subgroup signal is not a randomized comparison of aspirin doses; boxed-warning framing is outdated
+1689	W05-PH-0381	key_wrong	Answer gives the proposed thrombotic mechanism but not the asked GI comparison; Key and rationale omit the GI mechanism and overstate isoform exclusivity
+1691	W05-PH-0383	key_wrong	States the peroxide hypothesis as the settled mechanism; Key and explanations present the peroxide hypothesis as definitive
+1692	W05-PH-0384	flagged	Structure and label warning do not establish immunologic cross-reactivity
+1693	W05-PH-0385	flagged	Overstates a universal quantitative threshold change from chronic alcohol use
+1695	W05-PH-0962	skipped	uncertain exact clinical parameter
+1697	W05-PH-0964	key_wrong	Isoniazid interaction varies with timing and dose, and the premise minimizes repeated supratherapeutic exposure; Isoniazid can have timing-dependent effects, not uniformly amplify bioactivation
+1707	W05-PH-0287	flagged	Every-six-month dosing applies to maintenance, not initiation
+1709	W05-PH-0289	flagged	Lipids are affected downstream, not the drugs' direct molecular targets
+1743	W02-PH-179	flagged	One rationale calls the measured active species parent, although the administered species is cefuroxime axetil
+1781	W02-PH-457	flagged	Calls administered remdesivir the pharmacologically active species despite intracellular activation
+1797	W02-PH-611	flagged	Select exactly two can be misread as choosing two displayed answer options
+1802	W02-PH-621	flagged	Keyed explanation does not explain impaired peptide clearance or resulting angioedema risk
+1855	W02-PH-983	flagged	Both products are oral; administered versus metabolically formed is the relevant distinction
+1858	W05-PH-0017	flagged	It is the unbound concentration that determines toxicity, not the fraction alone
+1859	W05-PH-0018	flagged	One rationale conflates higher clearance calculated on total concentration with unbound clearance
+1861	W05-PH-0020	flagged	Keyed explanation gives the fraction change but omits the requested distribution change
+1866	W05-PH-0045	flagged	Microsomal localization does not itself explain enzyme inducibility
+1868	W05-PH-0047	flagged	Uses an atypical neurosyphilis regimen; standard probenecid combination uses IM procaine penicillin
+1872	W05-PH-0091	flagged	Ultrarapid metabolism increases risk rather than making overdose inevitable
+1873	W05-PH-0092	flagged	Loss of function impairs active metabolite formation without proving total absence
+1886	W05-PH-0906	skipped	no valid choice
+1887	W05-PH-0907	flagged	A distractor confuses pharyngolaryngeal dysesthesia with true laryngospasm
+1888	W05-PH-0908	key_wrong	Best option is truncated and does not clearly state a mechanism; Explanation treats proposed molecular mechanism as definitive
+1889	W05-PH-0909	flagged	A distractor overstates inadequate metoclopramide monotherapy as complete lack of benefit
+1890	W05-PH-0910	flagged	Best option ends in an incomplete phrase
+1897	W05-PH-0783	key_wrong	The idiosyncratic aplastic anemia can be fatal, but is not uniformly fatal; Presents a serum cutoff too rigidly and aplastic anemia as invariably fatal
+1898	W05-PH-0784	flagged	Overstates a direct mitochondrial electron-transport block rather than impaired mitochondrial protein synthesis
+1899	W05-PH-0785	skipped	not assessed
+1904	W05-PH-0211	flagged	Overstates lower antiandrogenic risk as eliminating symptoms
+1908	W05-PH-0215	flagged	A distractor treats a potential fetal antiandrogenic effect as established human teratogenicity
+1914	W05-PH-0051	flagged	The stated loop doses are commonly compared for equivalence, not as universal maximal natriuretic doses
+1915	W05-PH-0052	flagged	Dose axis calls for ED50 terminology unless actual concentration is measured
+1916	W05-PH-0053	flagged	One rationale treats protein binding as irrelevant to apparent potency
+1917	W05-PH-0054	flagged	A steep assay concentration response does not automatically establish the clinical dose response; Conflates assay concentration with patient dose and assumes an extreme response change
+1921	W05-PH-0073	key_wrong	Routine concentration monitoring is not uniformly indicated for every listed drug and context; No group supports the claimed blanket routine monitoring requirement
+1922	W05-PH-0074	flagged	Numeric ranges are context dependent and do not define an absolute toxicity boundary
+1923	W05-PH-0075	skipped	no valid choice for both examples
+1925	W5D017	flagged	A distractor calls an amount in mg a concentration
+1931	W05-PH-0571	flagged	Timing varies across formulations and is relative to a meal, not universally the first meal
+1933	W05-PH-0573	flagged	TRPM6/7 involvement is proposed, not a fully established sole mechanism; Rationale presents a proposed uptake pathway as the definitive mechanism
+1934	W05-PH-0574	flagged	Keyed rationale omits pneumonia, which is part of the keyed constellation
+1935	W05-PH-0575	flagged	Overstates the expected frequency, severity, and duration of rebound
+1946	W05-PH-0373	flagged	One distractor rationale gives unqualified safety and bronchodilator claims for misoprostol
+1947	W05-PH-0374	flagged	Epoprostenol is synthetic prostacyclin itself, and inhibition of platelet aggregation is more precise than blocking clots
+1948	W05-PH-0375	flagged	GRIPHON showed an effect on the composite, not a separately established mortality reduction
+1955	W05-PH-0184	flagged	Keyed explanation omits the episcleral venous pressure mechanism asked in the stem
+1963	W02-PH-004	flagged	Select exactly two can be misread as choosing two displayed answer options
+1980	W02-PH-131	flagged	Select exactly two can be misread as choosing two displayed answer options
+2028	W02-PH-365	flagged	Slower extracellular clearance alone does not localize the effect to transport rather than metabolism; use the established pharmacology.
+2209	W02-PH-963	flagged	Replace the unexplained strain-specific wording with the limits of routine blood counts in predicting later aplastic anemia.
+2219	W05-PH-0076	flagged	IP3 is inositol trisphosphate, not triphosphate.; Adenylyl cyclase makes cAMP; cAMP activates existing PKA rather than generating it.
+2221	W05-PH-0078	skipped	Unable to judge
+2222	W05-PH-0079	flagged	The insulin receptor is a preassembled dimer rather than dimerizing upon ligand binding.
+2245	W02-PH-824	flagged	The stem does not identify the inhaler whose product safety data are invoked.; The option-specific label claim cannot be supported without identifying the product.
+2259	W05-PH-0662	flagged	Lower endoxifen exposure is established; the size or existence of an independent loss of clinical efficacy is not established by the mechanism alone.
+2261	W05-PH-0664	flagged	The estrogen-alone distractor should not claim a universal increase in breast cancer risk.
+2263	W05-PH-0941	flagged	The keyed tissue pattern does not address the vascular risk also asked for.; Do not assume bone preservation in this premenopausal scenario; the skeletal effect can differ by menopausal status.
+2264	W05-PH-0942	flagged	Separate reduced endoxifen formation from less certain relapse evidence and avoid calling every co-use a formal contraindication.
+2265	W05-PH-0943	flagged	Compensatory gonadotropin signaling can maintain ovarian estrogen production; a massive surge or aromatase increase is not required.
+2266	W05-PH-0944	flagged	An androgen receptor antagonist can blunt clinical flare, not the LH/testosterone surge. The rationale needs to explain this distinction.
+2267	W05-PH-0945	flagged	The option is truncated; specify mitigation of mineralocorticoid excess and avoid universal dosing wording.
+2277	W05-PH-0356	flagged	Cyproheptadine is an optional enteral adjunct, not a definitive antidote. Severe hyperthermia requires emergency supportive care.
+2279	W05-PH-0358	flagged	Buspirone can cause drowsiness; avoid absolute claims and implying alcohol co-use is safe.; Lower sedative liability is not absence of drowsiness.
+2293	W05-PH-0692	flagged	Bicalutamide blunts downstream androgen effects without preventing the LH/testosterone surge. The keyed rationale omits the antagonist mechanism.
+2295	W05-PH-0694	flagged	Refer to Category X as historical rather than current FDA pregnancy labeling.; Describe potential fetal genital abnormalities without asserting a guaranteed outcome or using obsolete terminology.
+2315	W05-PH-0951	flagged	Explain absence of calcineurin-mediated arteriolar effects without guaranteeing renal safety.
+2316	W05-PH-0952	flagged	Distinguish mechanisms of impaired repair from separate hyperlipidemia and hepatic artery thrombosis risks.
+2317	W05-PH-0953	flagged	Lymphocytes rely more heavily on de novo synthesis; they do not literally lack all purine salvage.; The keyed explanation inaccurately says that lymphocytes rely exclusively on de novo synthesis.
+2318	W05-PH-0954	flagged	Pregnancy risk warrants changing MMF, but do not universalize registry risks, conflate REMS with labeling, or assume azathioprine is always required or risk-free.
+2322	W05-PH-0497	skipped	Unable to judge
+2325	W05-PH-0500	skipped	Unable to judge
+2332	W05-PH-0284	flagged	Do not present rosuvastatin as interchangeable with pravastatin for all ritonavir regimens; transporter interactions can still matter.
+2337	W05-PH-0446	flagged	Express 4 mg explicitly as the maximum per dose, not as a second fixed dose.
+2338	W05-PH-0447	flagged	The rationale attributes the treatment comparison to the wrong study; Magpie tested prevention against placebo.
+2340	W05-PH-0449	flagged	Similar observed composite response rates are not formal proof of equivalence.; No detected difference in ESETT is not formal proof of equal efficacy.
+2341	W05-PH-0450	skipped	Unable to judge
+2354	W05-PH-0099	flagged	The Doppler findings suggest premature ductal constriction; they do not demonstrate complete closure.
+2357	W05-PH-0897	flagged	Separate plausible folate and bilirubin mechanisms from proven clinical outcomes. Do not imply a universal contraindication or demonstrated neonatal kernicterus.
+2358	W05-PH-0898	flagged	Avoid making maternal and neonatal vitamin K a universal rifampin-specific rule.
+2360	W05-PH-0900	flagged	Reassuring pregnancy safety data do not establish zero teratogenic risk for every agent in these classes.
+2367	W05-PH-0741	flagged	Doxycycline can be excreted in urine; specify preserved elimination through nonrenal routes in severe impairment.
+2369	W05-PH-0743	flagged	Avoid implying that ordinary milk and concentrated mineral supplements have identical absorption effects for all doxycycline products.
+2381	W05-PH-0206	flagged	Thiazides reliably lower calciuria; the rationale needs to distinguish this from less certain evidence of reduced stone recurrence.
+2401	W05-PH-0339	skipped	Unable to judge
+2402	W05-PH-0340	flagged	Distinguish efficacy loss from neutralization and the separately increased risk of hypersensitivity.; Distinguish neutralization and reduced efficacy from immunologic hypersensitivity risk.
+2412	W5E093	flagged	Identify these suffixes as legacy naming conventions, not the current universal scheme.
+2420	W05-PH-0690	flagged	The stem asks for a trio but the best option lists four effects; specify pulmonary edema if intended.
+2424	W05-PH-0926	flagged	Distinguish prevention from treatment of established or necessarily irreversible cardiomyopathy; iron chelation alone does not explain dexrazoxane protection.
+2425	W05-PH-0927	flagged	Separate cooling and dexrazoxane administration; avoid promising that the combination prevents all tissue necrosis.
+2426	W05-PH-0928	flagged	Spell out loperamide. Direct AChE inhibition is not established; severe delayed diarrhea requires assessment and supportive care, not loperamide alone.
+2432	W05-PH-0966	flagged	Distinguish alcohol dehydrogenase oxidation to formaldehyde from subsequent aldehyde dehydrogenase oxidation to formate.
+2435	W05-PH-0969	flagged	The case supports dialysis; avoid an imprecise strict less-than threshold for the cited acidemia criterion.
+2436	W05-PH-0970	flagged	Say less sedation and hypoglycemia than ethanol rather than promising an absence of CNS or metabolic effects.
+2439	W05-PH-0341	flagged	Clarify that the CRASH-2 loading dose was administered as a short infusion, not a rapid IV push.
+2440	W05-PH-0342	flagged	Anchor the clock to injury for trauma and birth for postpartum hemorrhage, not generic bleeding onset.; The rationale needs the correct origin of the three-hour interval for each indication.
+2441	W05-PH-0343	flagged	VWF is released from Weibel-Palade bodies, while circulating FVIII rises; do not assume both share the same direct release mechanism.
+2443	W05-PH-0345	flagged	V2 is a receptor, not a water channel; AQP2 is the downstream channel.
+2455	W05-PH-0526	flagged	Elevated seizure risk is a reason to avoid flumazenil here; it does not invariably trigger fatal status.
+2457	W05-PH-0528	flagged	Do not infer general superiority over SSRIs from serotonergic potency or historical trials.
+2458	W05-PH-0529	flagged	These are risk markers rather than guarantees of imminent events; seizure and arrhythmia risk should not be assigned the same QRS threshold.
+2459	W05-PH-0530	flagged	The stem asks for four systems but the option lists five. Separate ion channels from receptor targets; direct GABA-A blockade is not a complete explanation.
+2460	W05-PH-0986	flagged	Mitochondrial uncoupling contributes to organic acid generation but does not generate salicylate itself.
+2463	W05-PH-0989	flagged	The case warrants dialysis, but the bundled EXTRIP rationale misstates renal impairment as a stand-alone absolute criterion.
+2464	W05-PH-0990	flagged	Benzodiazepines are correct; do not present direct GABA-A antagonism as the established sole seizure mechanism.
+2465	W05-PH-0501	flagged	Distinguish adjustment of the offending drug and established adjuncts from a blanket first-line benzodiazepine recommendation.
+2471	W05-PH-0931	flagged	Imatinib sensitivity depends on GIST genotype. In dermatofibrosarcoma, a PDGFB fusion drives signaling rather than a PDGFR mutation.
+2472	W05-PH-0932	flagged	Separate the ATP-competitive third-generation ponatinib from the allosteric inhibitor asciminib.
+2473	W05-PH-0933	flagged	Avoid applying first-line conclusions for common sensitizing mutations to every EGFR variant.
+2475	W05-PH-0935	flagged	The rash can correlate with outcome at a group level without predicting individual benefit. Management depends on severity.
+2485	W05-PH-0776	flagged	Urinary concentrations are high and relevant tissue concentrations inadequate; neither drug is present solely in bladder urine.
+2486	W05-PH-0777	flagged	Retain the MurA question without implying that single-dose treatment reliably eradicates all ESBL E. coli or VRE cystitis.
+2489	W05-PH-0780	skipped	Unable to judge
+2497	W05-PH-0685	flagged	Misoprostol softens the cervix and stimulates uterine contractions; it does not soften the uterus as the option states.
+2505	W05-PH-0436	flagged	The key should distinguish neural tube defects from neurodevelopmental harm; the absolute comparison is poorly specified. Avoid describing valproate as universally most effective or alternative thera
+2507	W05-PH-0438	flagged	A shared target is right, but the two drugs do not share one universally predominant adverse effect.
+2508	W05-PH-0439	flagged	Carnitine can help, but the pathway and clearance are not guaranteed; do not imply all hyperammonemia is corrected.
+2509	W05-PH-0440	flagged	The rationale conflates elevated hepatotoxicity risk in infants with contraindications specific to suspected mitochondrial disease.
+2516	W05-PH-0721	skipped	Withheld for biology safety review.
+2517	W05-PH-0722	key_wrong	Histamine-mediated reaction fits, but stop the symptomatic infusion and reassess before considering a slower restart. Fixed restart-duration rule is not universal; anaphylaxis may lack wheeze or hypo
+2518	W05-PH-0723	flagged	Systemic oral absorption can increase with severe colitis or renal dysfunction.
+2519	W05-PH-0724	flagged	Qualify observed creatinine-defined AKI associations rather than asserting uniform causal nephrotoxicity.
+2520	W05-PH-0725	skipped	Precise current treatment-monitoring threshold needs guideline verification.
+2528	W05-PH-0697	flagged	Octreotide is a first-line vasoactive adjunct in some settings, not sufficient first-line treatment by itself.
+2529	W05-PH-0698	flagged	Tolvaptan does not necessarily worsen complete central DI, where endogenous vasopressin signaling is already low.
+2531	W05-PH-0700	key_wrong	Pegvisomant prevents GH receptor activation; blocking receptor dimerization is an oversimplified mechanism. The rationale correctly describes blockade of signaling; the literal answer incorrectly ide
+2541	W05-PH-0136	flagged	Phentolamine is a nonselective alpha-adrenergic antagonist, not a selective alpha-1 blocker.
+2542	W05-PH-0137	key_wrong	Norepinephrine is first-line, but heart-rate response in septic shock is variable. The septic shock heart-rate response is context dependent, and phenylephrine is not a routine second-line pressor.
+2543	W05-PH-0138	skipped	Exact emergency dosing needs guideline verification.
+2547	W05-PH-0142	flagged	Classic receptor effects overlap; fixed infusion-rate brackets do not guarantee a receptor-specific response. Present dose effects as overlapping tendencies, not definitive dose thresholds.
+2548	W05-PH-0143	flagged	D1-mediated renal vasodilation/natriuresis does not guarantee maintained renal perfusion during treatment.
+2550	W05-PH-0145	skipped	No option separates stress-test reversal from management of adverse effects during inotropic support.
+2564	W05-PH-0014	flagged	Third-spacing increases Vd; the specific loading dose also depends on individualized clinical factors. Gentamicin poorly partitions into fat; 'cannot' overstates limited distribution.
+2570	W02-PH-563	flagged	Warfarin impairs vitamin K-dependent gamma-carboxylation of newly made proteins, not protein synthesis itself.
+2577	W05-PH-0315	key_wrong	Separate evidence in mechanical valves from rheumatic mitral stenosis with AF; the trial claims do not apply equally to both. RE-ALIGN and INVICTUS studied different groups and agents; excess valve t
+2585	W05-PH-0392	flagged	'Safe in moderate CKD' is not a dosing instruction; separate renal dosing from cardiovascular risk. Distinguish the CKD dosing range from blanket safety or a hard lower limit on use.
+2587	W05-PH-0394	flagged	Clinical suitability is context dependent; do not characterize every listed factor as an absolute contraindication.
+2599	W05-PH-0421	flagged	Separate withdrawal/proconvulsant seizure risk from the pre-existing direct cardiac sodium-channel effect of the TCA.
+2600	W05-PH-0422	key_wrong	Z-drugs differ in subunit preference; pharmacologic antagonism does not establish clinical safety of reversal in all overdoses. Z-drug subtype selectivity is not uniform, and antagonism by flumazenil
+2602	W05-PH-0424	flagged	The drug pairing is clear; distinguish lack of GABA-A activity from a blanket claim of no dependence.
+2603	W05-PH-0425	flagged	Complex sleep behaviors may have amnesia, but complete amnesia is not required by the warning.
+2607	W05-PH-0021	key_wrong	Saturable metabolism explains the rise; exact reaction order at these concentrations is not established by the stem. Saturable Michaelis–Menten metabolism is right; the supplied option asserts strict
+2608	W05-PH-0022	flagged	Zero-order half-life depends on starting concentration; 'rising' is ambiguous without specifying that comparison.
