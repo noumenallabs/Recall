@@ -1,0 +1,500 @@
+{"id":"W01-CM-395","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-396","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-397","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0189","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0190","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0191","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0192","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0973","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"START first checks ability to walk; the stem does not state ambulatory status."}
+{"id":"W04-CM-0974","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"15 L/person/day is the planning benchmark, not an invariant first-24-hour minimum in all acute settings."}
+{"id":"W04-CM-0975","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0976","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0893","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0894","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0895","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0896","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM17-Q1","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Free residual chlorine supports disinfection, not guaranteed microbial safety. The stated 2.0 mg/L is not a universal outbreak or pool standard."}
+{"id":"CM17-Q2","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"E. coli is the preferred fecal indicator, but environmental persistence limits precise timing; C. perfringens spores do not exclude recent pollution."}
+{"id":"W01-CM-159","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-160","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-161","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-162","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-163","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-164","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-165","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-166","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-167","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-168","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-169","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-170","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-171","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-172","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-173","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-174","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-187","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-714","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-715","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-716","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-723","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J173","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J174","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Distinguish treatment-contact targets from delivery residual; OTA is a historical method, not the current standard."}
+{"id":"W5J175","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A visible biofilm can start forming quickly, but functional filter maturation and bacterial removal vary by design, temperature and operation."}
+{"id":"W5J176","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J177","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"E. coli is a preferred fecal indicator, not exclusively fecal in all environments. Persistent spores can reflect past or continuing pollution."}
+{"id":"W04-CM-0961","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The named layer is correct; bacterial removal includes retention and biological processes, not uniform destruction of >99% by this layer alone."}
+{"id":"W04-CM-0962","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Backwashing frequency depends on filter conditions and criteria, rather than always occurring every 24\u201348 hours."}
+{"id":"W04-CM-0963","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Removal percentages are textbook estimates and vary with design and operation; no fixed efficiencies can be assumed."}
+{"id":"W04-CM-0964","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0889","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"Barriers and cr\u00e8ches fit ages 1\u20134, but WHO's basic swimming/water safety recommendation targets children aged 6+."}
+{"id":"W04-CM-0890","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Avoid asserting an undated nationwide mortality rank or that industrial male burns dominate in high-income countries."}
+{"id":"W04-CM-0891","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Ice and contaminated topical substances can worsen burns; the explanations overstate frostbite and severe infection as inevitable."}
+{"id":"W04-CM-0892","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Use the full programme title, National Programme for Prevention and Management of Burn Injuries."}
+{"id":"W01-CM-021","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-729","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0253","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0254","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0255","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"The between-state versus within-state reversal is compatible with contextual or aggregate confounding, but does not establish it or demonstrate individual-level confounding."}
+{"id":"W04-CM-0256","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Individual follow-up alone does not define a prospective cohort; retrospective cohorts and randomized trials can also follow individuals."}
+{"id":"W5J011","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM04-Q2","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The stratified RRs support effect modification on the RR scale; they do not establish biological synergy."}
+{"id":"W01-CM-106","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-569","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-570","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-571","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J015","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Effect modification on a statistical scale does not itself establish true biological interaction or rule out bias."}
+{"id":"W04-CM-0673","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Extended high-dose estrogen is not EC and poses thromboembolic risk, but severe toxicity is not inevitable."}
+{"id":"W04-CM-0674","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The Yuzpe method is less effective, but some guidelines allow use up to 120 hours; the 72-hour statement is too categorical."}
+{"id":"W04-CM-0675","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Fertility can return in the same cycle after ovulation resumes; do not imply contraception lasts until the next cycle."}
+{"id":"W04-CM-0676","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0637","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0638","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0639","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0640","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Neonatal Hb >18 g/dL can be normal and does not itself establish polycythemia."}
+{"id":"W04-CM-0453","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0454","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0455","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0456","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0785","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Person-time denominators give an incidence rate ratio and attributable fraction on the rate scale, not an exact cumulative risk ratio."}
+{"id":"W04-CM-0786","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0787","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0788","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0789","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0790","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Incidence density needs events and person-time at risk, but can be estimated from registries or dynamic/recurrent-event data, not only an initially disease-free cohort."}
+{"id":"W04-CM-0791","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0792","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0593","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0594","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0595","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Interrupting a causal link can reduce incidence; the magnitude and time course are not guaranteed and depend on the contribution of that pathway."}
+{"id":"W04-CM-0596","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0597","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Propagated peaks need not increase in height; inter-peak spacing reflects successive transmission generations, not necessarily incubation time."}
+{"id":"W04-CM-0598","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Successive waves suggest propagation, but the serial interval and incubation period are distinct epidemiological measures."}
+{"id":"W04-CM-0599","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A broad plateau is typical, but the earliest and latest onsets follow a distribution of incubation periods, not exactly one period after each exposure boundary."}
+{"id":"W04-CM-0600","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The backward calculations estimate a probable exposure window; they do not pinpoint the exact exposure time."}
+{"id":"W01-CM-587","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0257","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0258","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Neutral wrist posture and breaks can reduce strain and may reduce risk; workstation changes do not guarantee carpal tunnel prevention."}
+{"id":"W04-CM-0259","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0260","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J172","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0905","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0906","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0907","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0908","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"90% applies while qualifying temporary disablement lasts, not necessarily to full recovery. Proportionate loss of capacity pertains to permanent partial disablement."}
+{"id":"W01-CM-654","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-655","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-656","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-657","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-658","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-659","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-660","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-661","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J171","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-608","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-609","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-610","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-611","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-612","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-613","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-618","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-619","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-620","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-621","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-622","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-623","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-625","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-626","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-627","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-628","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-629","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0661","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Delaying clamping can improve iron status and reduce anaemia risk; exact 30% loss and the alleged complications of a fixed 2 h delay are overstated."}
+{"id":"W04-CM-0662","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Severe hypersensitivity is an IV phytonadione risk; haemolysis is not a routine modern K1 warning, and historically relates to synthetic menadione."}
+{"id":"W04-CM-0663","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0664","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-653","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-858","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0129","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0130","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0131","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Breastfeeding restrictions after radiopharmaceuticals are agent- and dose-specific. Mastitis guidance does not require extra feeding or emptying the affected breast."}
+{"id":"W04-CM-0132","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5I321","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0665","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0666","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0667","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Distinguish invasive ventilation from CPAP/noninvasive support. Not every Level III NICU delivers on-site paediatric surgery."}
+{"id":"W04-CM-0668","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0149","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0150","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The 48-hour/9-hour routine limits are correct. The claim of a blanket 60 overtime hours per quarter does not match the Act's exemption provisions."}
+{"id":"W04-CM-0151","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The standard thresholds are correct; the canteen rule is made by state government and the safety officer provision also depends on state direction/notification."}
+{"id":"W04-CM-0152","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"The Act distinguishes pre-Act factories (9.9 m\u00b3/worker) from factories built after commencement (14.2 m\u00b3/worker); specify which."}
+{"id":"W5J170","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Cr\u00e8che/welfare thresholds are correct, but the added 1,000-worker safety officer rule requires state direction and may also apply in hazardous factories."}
+{"id":"W04-CM-0709","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"240 versus 100 is a 2.4-fold difference, not a tenfold decimal error."}
+{"id":"W04-CM-0710","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0711","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0712","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"If age-specific fertility rates are stated per 1,000 women, 5 \u00d7 their sum also needs division by 1,000 for births per woman."}
+{"id":"W04-CM-0005","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0006","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0007","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0008","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J134","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0133","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"BIS acceptable fluoride limit is 1.0 mg/L and WHO guideline value is 1.5 mg/L. A universal joint optimum of 0.5\u20130.8 is not established."}
+{"id":"W04-CM-0134","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0135","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"These findings are characteristic in context, not standalone confirmation. Subperiosteal resorption is not uniquely pathognomonic of hyperparathyroidism."}
+{"id":"W04-CM-0136","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5A500","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J178","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use locally relevant fluoride targets; distinguish BIS acceptable 1.0 mg/L from permissible 1.5 mg/L. Fluorosis risk is dose- and duration-dependent."}
+{"id":"W04-CM-0617","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0618","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"4 mg fits some recurrence-prevention protocols; other major guidelines use 5 mg. Name the dosing guideline."}
+{"id":"W04-CM-0619","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0620","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Do not compare the upper limit for synthetic folic acid directly with amounts of naturally occurring dietary folate."}
+{"id":"W04-CM-0537","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0538","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0539","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Capillary injury and leakage are characteristic, but a single pyruvate oxidation pathway should not be labeled the exact mechanism."}
+{"id":"W04-CM-0540","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0533","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The named nutrients are right for rice sold/provided as fortified. FSSAI fortification standards do not by themselves mandate fortifying all rice."}
+{"id":"W04-CM-0534","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0535","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0536","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-078","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-079","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-080","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0261","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"This pattern suggests possible publication bias or another small-study effect. A symmetric plot does not establish that publication bias is absent."}
+{"id":"W04-CM-0262","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The upper apex is near the central pooled/typical effect under the model, not a known true effect. Outliers may also arise by chance."}
+{"id":"W04-CM-0263","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0264","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Prospective registration makes trials discoverable and helps detect selective nonpublication; registry listing does not guarantee disclosure of results."}
+{"id":"W5J071","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Funnel plots can reveal small-study effects; neither symmetry nor asymmetry diagnoses publication bias by itself."}
+{"id":"W01-CM-624","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0265","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Use the actual acronym expansion: growth monitoring, oral rehydration therapy, breastfeeding, immunization."}
+{"id":"W04-CM-0266","answer":3,"well_formed":true,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"The keyed option calls the third F 'Food aid'; the rationale gives the conventional term 'Food supplementation'."}
+{"id":"W04-CM-0267","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Serial weight-for-age can flag faltering, but does not directly diagnose wasting or guarantee detection before severe malnutrition."}
+{"id":"W04-CM-0268","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J200","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-071","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0269","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"6\u201312 is a common group-size recommendation, not an invariant optimum; discussion can also work with fewer participants or larger breakout formats."}
+{"id":"W04-CM-0270","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0271","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0272","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J192","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0645","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Serial trajectory matters, but upward weight alone is not always reassuring if growth is slower than expected or crosses centiles."}
+{"id":"W04-CM-0646","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0647","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use normal at z \u2265 \u22122; moderate underweight at \u22123 \u2264 z < \u22122 and severe at z < \u22123."}
+{"id":"W04-CM-0648","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0805","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0806","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0807","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0808","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-720","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-721","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-722","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5E049","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Soap and water removes spores, but blanket 'mandatory' depends on guidance and circumstances (e.g., outbreaks, visible soiling)."}
+{"id":"W5E486","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The Five Moments apply regardless of visibility; alcohol rub is generally preferred, not mandatory at all moments regardless of circumstances."}
+{"id":"W04-CM-0721","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The approach is interactive dialogue; its relative effect on behavior depends on implementation and cannot be claimed categorically."}
+{"id":"W04-CM-0722","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0723","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Mass media's scalable reach is correct; neither mass media nor interpersonal counseling necessarily produces lasting behavior change."}
+{"id":"W04-CM-0724","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM20-Q2","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-139","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-189","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-190","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-191","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-192","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-193","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-194","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-195","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-196","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-197","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-198","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-199","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-200","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-201","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-202","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-203","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-204","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-205","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-206","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-207","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J189","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0921","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0922","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0923","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"CBA monetizes outcomes, but which direct and indirect costs it includes depends on the analytic perspective and scope."}
+{"id":"W04-CM-0924","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0725","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0726","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0727","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0728","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-208","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-353","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-354","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-355","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-356","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-357","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-358","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-359","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-360","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-361","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-362","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-363","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-364","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-365","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-366","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-367","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-670","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-671","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-748","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-749","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-750","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-751","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-752","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-753","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-754","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-755","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-756","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-757","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-758","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-759","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-019","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-465","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-466","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-467","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-468","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-469","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-470","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-471","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-472","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-473","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-474","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-475","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-476","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-736","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-737","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-738","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-739","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-740","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-741","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-742","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-743","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-744","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-745","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-746","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-747","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0929","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0930","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0931","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0932","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"PM-JAY covers eligible secondary as well as tertiary hospitalization; the contrast should not imply tertiary-only cover."}
+{"id":"W01-CM-592","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-593","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0273","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0274","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"An internal comparison can reduce the healthy hire effect but does not ensure identical selection or eliminate survivor bias."}
+{"id":"W04-CM-0275","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0276","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The survivor mechanism is correct, but the resulting bias can vary in direction; it is not always toward the null."}
+{"id":"W5J046","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"MG06-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Vaccine plus HBIG within 12 h is correct; do not promise >90\u201395% protection independent of maternal viral load and preventive therapy."}
+{"id":"W04-CM-0069","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"For a known HBsAg-positive mother, give both vaccine and HBIG as soon as possible, within 12 h. Don't imply it is preferable to wait 12\u201324 h."}
+{"id":"W04-CM-0070","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Low anti-HBs management differs by vaccine history. Unvaccinated workers start the series, and documented two-series nonresponders generally get HBIG without a booster."}
+{"id":"W04-CM-0071","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0072","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5E096","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use separate sites to limit potential interference; same-site administration is not established to inevitably neutralize the vaccine antigen."}
+{"id":"W5E323","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The usual vaccine-response threshold is \u226510 mIU/mL. Isolated anti-HBc IgM can suggest the window period but is not an infallible classification."}
+{"id":"W5I120","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The combined regimen is indicated, but its protection is not uniformly >90%, particularly with high maternal viral load."}
+{"id":"W04-CM-0489","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0490","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0491","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0492","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Prior infection does not guarantee protection against reinfection; avoid claiming all persistent HCV antibodies are non-neutralizing."}
+{"id":"CM11-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM11-Q2","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-495","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-496","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J044","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J045","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Tetanus is not transmitted person-to-person and the farmer gets no protection from others' vaccination. The broader 'only' claim overgeneralizes indirect protection."}
+{"id":"W01-CM-077","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-084","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-155","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-156","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-157","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J070","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"High I\u00b2 describes inconsistency but does not itself justify selecting a random-effects model."}
+{"id":"W04-CM-0277","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"For this mixed-age household, specify the 600 mg/day maximum with 20 mg/kg/day for contacts aged \u22651 month."}
+{"id":"W04-CM-0278","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"No vulnerable household child is described. The immunocompromised-contact criterion generally specifies a child/adolescent, not any immunocompromised contact."}
+{"id":"W04-CM-0279","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0280","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5E247","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-088","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0281","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0282","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0283","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0284","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J076","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM13-Q2","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0101","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0102","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Prompt treatment regardless of CD4 is standard for this case. Certain opportunistic infections modify initiation timing, and TLD is not appropriate for every patient."}
+{"id":"W04-CM-0103","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0104","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J113","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Strategy III is correctly described, but Strategy I donor screening also covers organ/tissue safety, not strictly blood banks."}
+{"id":"W5J116","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J317","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0477","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Start immediately and by 72 h under standard recommendations; evidence is insufficient beyond 72 h, not proof that benefit is impossible."}
+{"id":"W04-CM-0478","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The urgent-start approach is correct. Use reliable source testing and consider suspected acute HIV rather than relying on a blanket negative-test stop rule."}
+{"id":"W04-CM-0479","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0480","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The ~0.3% HIV risk is the classic estimate. Modern occupational HCV estimates are nearer 0.2%; 1.8\u20133% is historical."}
+{"id":"W04-CM-0193","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0194","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"These signs warrant urgent referral; delaying referral raises risk but does not invariably lead to rapid death."}
+{"id":"W04-CM-0195","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The measurement tools are correct. The rationale should not present gentian violet or cotrimoxazole as standard ASHA kit contents without dated local guidance."}
+{"id":"W04-CM-0196","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"HBNC continues through day 42, but the neonatal period ends at 28 completed days."}
+{"id":"W04-CM-0737","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0738","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Both are yellow, but discarded blood bags require pretreatment before final disposal; incineration is not the only authorized route for all circumstances."}
+{"id":"W04-CM-0739","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0740","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The rule lists specified untreated waste. Beyond 48 h, safeguards and informing the prescribed authority with reasons are required; prior authorization is not the stated rule."}
+{"id":"W04-CM-0561","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0562","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0563","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Window area and combined door-plus-window area have different conventional thresholds (1/5 vs 2/5); the stem conflates them."}
+{"id":"W04-CM-0564","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Ventilation targets depend on occupancy, use, code and edition; ordinary workrooms and hospital wards should not be pooled into one minimum."}
+{"id":"W04-CM-0029","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"The option omits the age 35 and 45 high-performance screening targets and the separate treatment/management targets; stem asks for exact targets."}
+{"id":"W04-CM-0030","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0031","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"HPV vaccine is non-live and recommended for eligible people with HIV, but 'completely safe' is an absolute claim and ignores ordinary contraindications and adverse effects."}
+{"id":"W04-CM-0032","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"HPV 16/18 cause about 70% of invasive cervical cancers; don't apply that same percentage to the broader high-grade precancer category."}
+{"id":"W5E348","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5I243","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Separate WHO target ages from CDC's routine start at 11\u201312 (can start at 9), and attribute the catch-up recommendation to the correct guideline."}
+{"id":"W04-CM-0285","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0286","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0287","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0288","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J034","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0841","answer":1,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":false,"issues":"The question requests five IHCI pillars, but the intended option lists four and omits patient-centred decentralised care."}
+{"id":"W04-CM-0842","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"12.5% follows the textbook Rule of Halves; it is not a universal estimate for every community without an organized programme."}
+{"id":"W04-CM-0843","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0844","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Local refills reduce travel and time costs; they do not necessarily eliminate wage loss or guarantee retention and control."}
+{"id":"W01-CM-795","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-796","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-797","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-798","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-799","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-800","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-801","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-802","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-806","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J161","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM01-Q2","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Rabies encephalitis is by definition clinical; do not infer nearly 100% of exposures or infections progress to overt encephalitis."}
+{"id":"W01-CM-731","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-732","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0289","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0290","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"The intended option lists three diseases despite the singular stem and mixes symptomatic disease with infection; it does not establish the claimed near-universal progression."}
+{"id":"W04-CM-0291","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0292","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The iceberg distinction is apparent versus inapparent disease. Diagnosis and symptoms are not identical; undiagnosed symptomatic disease can occur."}
+{"id":"W5J029","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Clinical rabies is usually fatal, but this criterion is not the same as asserting all infections or exposures are clinically apparent."}
+{"id":"W04-CM-0633","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0634","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Don't equate added with all free sugars or call 5% the WHO main ceiling; WHO recommends <10% free sugars with <5% conditional for further benefit."}
+{"id":"W04-CM-0635","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"The intended option gives the cereal limit only, not the requested pulses/eggs/flesh-food energy share; additive risk alone is incomplete."}
+{"id":"W04-CM-0636","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The keyed reference weights are correct; the previous male and female values should be stated consistently, and body weight alone does not establish overweight."}
+{"id":"CM15-Q1","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-373","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-642","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-643","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-644","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-645","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-646","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-647","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-648","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-649","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-650","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-651","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-652","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-951","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-952","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-953","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-954","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-955","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-956","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-957","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-958","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-959","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-960","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-961","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-962","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0669","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0670","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The age bands overlap as written at 12 months; specify 2 to <12 months and 12 to <60 months."}
+{"id":"W04-CM-0671","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0672","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Fast breathing and indrawing support syndromic pneumonia; they do not conclusively establish bacterial etiology."}
+{"id":"CM19-Q2","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0153","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0154","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The committee is right, but the original proposal was about 3,000\u20133,500 people per sub-centre, not the later 5,000 plain-area norm."}
+{"id":"W04-CM-0155","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0156","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J188","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0953","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0954","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0955","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0956","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-038","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-039","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0293","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The IMR computation is correct. The neonatal category is <28 completed days, not 0 through 28 completed days inclusive."}
+{"id":"W04-CM-0294","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0295","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0296","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Correct the 28-day boundary and describe causal patterns rather than absolutes. Vaccines prevent some major pathogens, not all post-neonatal pneumonia."}
+{"id":"W5J087","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J089","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CM02-Q3","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"ITT preserves randomized assignment; it does not eliminate bias from missing outcomes or necessarily bias treatment estimates toward the null."}
+{"id":"W01-CM-043","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-044","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-094","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-1000","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-1001","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-305","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-560","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-987","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-988","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-989","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-990","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-991","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-992","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-993","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-994","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-995","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-996","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-997","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-998","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-999","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J017","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"ITT preserves randomized assignment despite crossover, but does not cure attrition bias or guarantee a conservative estimate."}
+{"id":"W04-CM-0769","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"UNICEF is a UN fund, not a UN specialized agency. Use 'UN organizations' in the stem."}
+{"id":"W04-CM-0770","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0771","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0772","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0773","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0774","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0775","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The WHO Director-General makes the determination. Countries notify through the National IHR Focal Point, not necessarily through the health minister personally."}
+{"id":"W04-CM-0776","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Yellow fever is designated in Annex 7; the entry requirement is country/itinerary-specific and temporary measures can also require polio documentation."}
+{"id":"W04-CM-0733","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0734","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0735","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"FEFO appropriately prioritizes X. FIFO could increase the risk of X expiring; it would not inevitably cause X to expire unused."}
+{"id":"W04-CM-0736","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-377","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-378","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-379","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0121","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"30 ppm at production is used to allow for anticipated losses, not to guarantee that every household sample retains \u226515 ppm."}
+{"id":"W04-CM-0122","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The intended test is median urinary iodine; the threshold in the option lacks units (\u00b5g/L)."}
+{"id":"W04-CM-0123","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W04-CM-0124","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Blue/violet suggests iodine; use the kit's reference colour and confirm where needed. No colour does not prove exactly zero iodine."}
+{"id":"W5J163","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The fortification thresholds are correct; 10 g/day is a historical arithmetic assumption, not a recommended salt intake or guarantee of adequate iodine."}
+{"id":"W01-CM-272","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-273","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-274","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-368","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-369","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-370","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W01-CM-371","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
