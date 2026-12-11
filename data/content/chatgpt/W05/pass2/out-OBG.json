@@ -1,0 +1,833 @@
+{
+  "subject": "Obstetrics & Gynaecology",
+  "concepts": [
+    {
+      "conceptId": "OBG-genital-ulcer-diseases",
+      "title": "Genital ulcer diseases",
+      "aliases": [
+        "genital ulcer",
+        "chancroid",
+        "donovanosis",
+        "lgv"
+      ],
+      "mergedFrom": [
+        "Genital Ulcer Diseases Differential"
+      ]
+    },
+    {
+      "conceptId": "OBG-sti-syndromic-kits",
+      "title": "STI syndromic management kits",
+      "aliases": [
+        "sti syndromic kits",
+        "naco color kits",
+        "vaginal discharge kit"
+      ],
+      "mergedFrom": [
+        "STI Syndromic Management Kits"
+      ]
+    },
+    {
+      "conceptId": "OBG-female-genital-tuberculosis",
+      "title": "Female genital tuberculosis (FGTB)",
+      "aliases": [
+        "genital tuberculosis",
+        "tb endometritis",
+        "fgtb infertility"
+      ],
+      "mergedFrom": [
+        "Female Genital Tuberculosis"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "First-Trimester Combined Screening",
+      "conceptId": "OBG-first-trimester-aneuploidy-screening"
+    },
+    {
+      "concept": "Second-Trimester Quadruple Screening",
+      "conceptId": "OBG-down-syndrome"
+    },
+    {
+      "concept": "Cell-Free DNA NIPT Principles",
+      "conceptId": "OBG-first-trimester-aneuploidy-screening"
+    },
+    {
+      "concept": "Chorionic Villus Sampling Nuances",
+      "conceptId": "OBG-invasive-prenatal-testing"
+    },
+    {
+      "concept": "Amniocentesis & Genetic Microarray",
+      "conceptId": "OBG-invasive-prenatal-testing"
+    },
+    {
+      "concept": "Umbilical Artery Doppler Staging",
+      "conceptId": "OBG-fetal-doppler-velocimetry-in-fgr"
+    },
+    {
+      "concept": "MCA Doppler & Brain Sparing",
+      "conceptId": "OBG-fetal-doppler-velocimetry-in-fgr"
+    },
+    {
+      "concept": "Ductus Venosus Doppler & TRUFFLE",
+      "conceptId": "OBG-fetal-doppler-velocimetry-in-fgr"
+    },
+    {
+      "concept": "Early vs Late FGR Consensus Criteria",
+      "conceptId": "OBG-fetal-growth-restriction-types"
+    },
+    {
+      "concept": "Uterine Artery Doppler & Aspirin",
+      "conceptId": "OBG-preeclampsia-aspirin-and-sflt-1-plgf"
+    },
+    {
+      "concept": "Oligohydramnios Diagnostic Thresholds",
+      "conceptId": "OBG-amniotic-fluid"
+    },
+    {
+      "concept": "Polyhydramnios Etiology & Management",
+      "conceptId": "OBG-amniotic-fluid"
+    },
+    {
+      "concept": "Rh Alloimmunization Critical Titre",
+      "conceptId": "OBG-rh-alloimmunisation"
+    },
+    {
+      "concept": "MCA-PSV & Intrauterine Transfusion",
+      "conceptId": "OBG-rh-alloimmunisation-mca-doppler-care"
+    },
+    {
+      "concept": "Anti-D Prophylaxis & Kleihauer-Betke",
+      "conceptId": "OBG-rh-alloimmunisation"
+    },
+    {
+      "concept": "Non-Immune Hydrops Fetalis Workup",
+      "conceptId": "OBG-non-immune-hydrops-fetalis-workup"
+    },
+    {
+      "concept": "Fetal Biophysical Profile & Modified BPP",
+      "conceptId": "OBG-biophysical-profile-and-manning-score"
+    },
+    {
+      "concept": "Fetal Cardiac Anomalies & Screening",
+      "conceptId": "OBG-fetal-surveillance-and-antenatal-imaging"
+    },
+    {
+      "concept": "Neural Tube Defects & Prenatal Surgery",
+      "conceptId": "OBG-neural-tube-defects"
+    },
+    {
+      "concept": "Parvovirus B19 & Fetal Anaemia",
+      "conceptId": "OBG-parvovirus-b19-and-fetal-anaemia"
+    },
+    {
+      "concept": "Recurrent Pregnancy Loss Workup",
+      "conceptId": "OBG-recurrent-pregnancy-loss-and-aps"
+    },
+    {
+      "concept": "Antiphospholipid Syndrome in Pregnancy",
+      "conceptId": "OBG-recurrent-pregnancy-loss-and-aps"
+    },
+    {
+      "concept": "Cervical Insufficiency Diagnosis",
+      "conceptId": "OBG-cervical-insufficiency-and-cerclage"
+    },
+    {
+      "concept": "Cervical Cerclage Techniques & Care",
+      "conceptId": "OBG-cervical-insufficiency-and-cerclage"
+    },
+    {
+      "concept": "Subchorionic Hematoma & Miscarriage",
+      "conceptId": "OBG-miscarriage"
+    },
+    {
+      "concept": "Ectopic Pregnancy Diagnostic Thresholds",
+      "conceptId": "OBG-ectopic-pregnancy"
+    },
+    {
+      "concept": "Methotrexate Protocols for Ectopic",
+      "conceptId": "OBG-ectopic-pregnancy-methotrexate-criteria"
+    },
+    {
+      "concept": "Surgical Management of Tubal Ectopic",
+      "conceptId": "OBG-ectopic-pregnancy"
+    },
+    {
+      "concept": "Caesarean Scar & Heterotopic Pregnancy",
+      "conceptId": "OBG-ectopic-pregnancy"
+    },
+    {
+      "concept": "Pregnancy of Unknown Location (PUL)",
+      "conceptId": "OBG-ectopic-pregnancy"
+    },
+    {
+      "concept": "Complete vs Partial Hydatidiform Mole",
+      "conceptId": "OBG-hydatidiform-mole-complete-vs-partial"
+    },
+    {
+      "concept": "Molar Evacuation & Post-Molar Care",
+      "conceptId": "OBG-hydatidiform-mole"
+    },
+    {
+      "concept": "GTN FIGO Diagnostic Criteria",
+      "conceptId": "OBG-gtn"
+    },
+    {
+      "concept": "FIGO Anatomic Staging & WHO Scoring",
+      "conceptId": "OBG-gtn-figo-scoring-and-chemotherapy"
+    },
+    {
+      "concept": "Low-Risk GTN Chemotherapy Regimens",
+      "conceptId": "OBG-gtn-figo-scoring-and-chemotherapy"
+    },
+    {
+      "concept": "High-Risk GTN & EMA-CO Protocol",
+      "conceptId": "OBG-gtn-figo-scoring-and-chemotherapy"
+    },
+    {
+      "concept": "PSTT & ETT Trophoblastic Tumours",
+      "conceptId": "OBG-placental-site-trophoblastic-tumour"
+    },
+    {
+      "concept": "Hyperemesis Gravidarum Management",
+      "conceptId": "OBG-hyperemesis-gravidarum"
+    },
+    {
+      "concept": "Septic Abortion & Post-Abortion Care",
+      "conceptId": "OBG-miscarriage"
+    },
+    {
+      "concept": "Medical Termination of Pregnancy (MTP)",
+      "conceptId": "OBG-medical-termination-of-pregnancy"
+    },
+    {
+      "concept": "Pre-Eclampsia With Severe Features",
+      "conceptId": "OBG-pre-eclampsia"
+    },
+    {
+      "concept": "Acute Severe Hypertension Control",
+      "conceptId": "OBG-hypertension-in-pregnancy"
+    },
+    {
+      "concept": "Eclampsia & MgSO4 Regimens",
+      "conceptId": "OBG-eclampsia-mgso4-pritchard-and-zuspan"
+    },
+    {
+      "concept": "Magnesium Sulphate Toxicity & Rescue",
+      "conceptId": "OBG-magnesium-sulfate"
+    },
+    {
+      "concept": "HELLP Syndrome Diagnosis & Care",
+      "conceptId": "OBG-hellp-syndrome-diagnosis-and-care"
+    },
+    {
+      "concept": "Chronic & Superimposed Hypertension",
+      "conceptId": "OBG-hypertensive-disorders-of-pregnancy"
+    },
+    {
+      "concept": "GDM Screening: DIPSI vs IADPSG",
+      "conceptId": "OBG-gestational-diabetes-screening-and-care"
+    },
+    {
+      "concept": "GDM Glycaemic Targets & Therapy",
+      "conceptId": "OBG-gestational-diabetes"
+    },
+    {
+      "concept": "Pregestational Diabetes & Embryopathy",
+      "conceptId": "OBG-gestational-diabetes"
+    },
+    {
+      "concept": "Cardiac Disease & Valvular Lesions",
+      "conceptId": "OBG-maternal-heart-disease-and-mwho-risk"
+    },
+    {
+      "concept": "Peripartum Cardiomyopathy (PPCM)",
+      "conceptId": "OBG-peripartum-cardiomyopathy"
+    },
+    {
+      "concept": "Anaemia in Pregnancy & IV Iron",
+      "conceptId": "OBG-anaemia-in-pregnancy"
+    },
+    {
+      "concept": "Hypothyroidism in Pregnancy",
+      "conceptId": "OBG-thyroid-in-pregnancy"
+    },
+    {
+      "concept": "Hyperthyroidism & Thyroid Storm",
+      "conceptId": "OBG-thyroid-disorders-in-pregnancy"
+    },
+    {
+      "concept": "Intrahepatic Cholestasis of Pregnancy",
+      "conceptId": "OBG-intrahepatic-cholestasis-of-pregnancy"
+    },
+    {
+      "concept": "Acute Fatty Liver of Pregnancy (AFLP)",
+      "conceptId": "OBG-aflp"
+    },
+    {
+      "concept": "HIV in Pregnancy & PPTCT Regimen",
+      "conceptId": "OBG-hiv-in-pregnancy"
+    },
+    {
+      "concept": "Hepatitis B & Vertical Transmission",
+      "conceptId": "OBG-viral-hepatitis-b-and-c-in-pregnancy"
+    },
+    {
+      "concept": "Syphilis in Pregnancy & Penicillin Care",
+      "conceptId": "OBG-maternal-and-congenital-syphilis-care"
+    },
+    {
+      "concept": "TORCH: CMV & Toxoplasmosis in Pregnancy",
+      "conceptId": "OBG-torch-infections"
+    },
+    {
+      "concept": "Placenta Praevia Classification & Care",
+      "conceptId": "OBG-placenta-praevia-types-and-delivery"
+    },
+    {
+      "concept": "Placenta Accreta Spectrum (PAS)",
+      "conceptId": "OBG-placenta-accreta"
+    },
+    {
+      "concept": "Placental Abruption & Couvelaire Uterus",
+      "conceptId": "OBG-placental-abruption-grading-and-dic"
+    },
+    {
+      "concept": "Vasa Praevia Diagnosis & Emergency",
+      "conceptId": "OBG-vasa-praevia"
+    },
+    {
+      "concept": "Chorionicity & Zygosity in Twins",
+      "conceptId": "OBG-multiple-gestation-chorionicity-signs"
+    },
+    {
+      "concept": "Twin-Twin Transfusion Syndrome (TTTS)",
+      "conceptId": "OBG-ttts"
+    },
+    {
+      "concept": "TAPS, TRAP Sequence & sFGR in Twins",
+      "conceptId": "OBG-monochorionic-twins-taps-and-trap"
+    },
+    {
+      "concept": "Single Twin Demise & MCMA Twins",
+      "conceptId": "OBG-multiple-pregnancy-and-complications"
+    },
+    {
+      "concept": "Preterm Labour Diagnosis & Tocolytics",
+      "conceptId": "OBG-preterm-labour-tocolytics-and-mgso4"
+    },
+    {
+      "concept": "Antenatal Steroids & Neuroprotection",
+      "conceptId": "OBG-antenatal-corticosteroids"
+    },
+    {
+      "concept": "PPROM Diagnosis & Latency Antibiotics",
+      "conceptId": "OBG-pprom-latency-antibiotics-and-timing"
+    },
+    {
+      "concept": "Clinical Chorioamnionitis (Triple I)",
+      "conceptId": "OBG-chorioamnionitis"
+    },
+    {
+      "concept": "Group B Streptococcus (GBS) Prophylaxis",
+      "conceptId": "OBG-gbs"
+    },
+    {
+      "concept": "Preterm Birth Prevention & Progesterone",
+      "conceptId": "OBG-short-cervix-and-vaginal-progesterone"
+    },
+    {
+      "concept": "Twin Delivery Mode & Second-Twin Care",
+      "conceptId": "OBG-twin-delivery-locked-twins-and-b-mode"
+    },
+    {
+      "concept": "Placental Anomalies: Battledore & More",
+      "conceptId": "OBG-velamentous-cord-insertion-and-risks"
+    },
+    {
+      "concept": "Post-Term Pregnancy & Surveillance",
+      "conceptId": "OBG-post-term-pregnancy"
+    },
+    {
+      "concept": "Antepartum Haemorrhage Triage & Shock",
+      "conceptId": "OBG-antepartum-haemorrhage"
+    },
+    {
+      "concept": "Fetal Fibronectin & Cervical Biomarkers",
+      "conceptId": "OBG-preterm-labour"
+    },
+    {
+      "concept": "Intrauterine Fetal Demise (IUFD) Care",
+      "conceptId": "OBG-intrauterine-fetal-demise"
+    },
+    {
+      "concept": "WHO Labour Care Guide & Active Phase",
+      "conceptId": "OBG-normal-labour-stages-and-partograph"
+    },
+    {
+      "concept": "Labour Arrest & Protraction Disorders",
+      "conceptId": "OBG-partograph-labour-arrest"
+    },
+    {
+      "concept": "Bishop Score & Cervical Ripening",
+      "conceptId": "OBG-bishop-score-and-cervical-ripening"
+    },
+    {
+      "concept": "Oxytocin Augmentation & Hyperstimulation",
+      "conceptId": "OBG-uterine-tachysystole-and-management"
+    },
+    {
+      "concept": "CTG Nomenclature & Baseline Variability",
+      "conceptId": "OBG-intrapartum-ctg-and-nichd-categories"
+    },
+    {
+      "concept": "CTG Category I, II & III Management",
+      "conceptId": "OBG-intrapartum-ctg-and-nichd-categories"
+    },
+    {
+      "concept": "Occiput Posterior & Transverse Arrest",
+      "conceptId": "OBG-occipitoposterior-position-in-labour"
+    },
+    {
+      "concept": "Breech: ECV & Vaginal Breech Delivery",
+      "conceptId": "OBG-breech-presentation-and-ecv"
+    },
+    {
+      "concept": "Face, Brow & Transverse Lie Delivery",
+      "conceptId": "OBG-face-and-brow-malpresentations"
+    },
+    {
+      "concept": "Shoulder Dystocia & HELPERR Protocol",
+      "conceptId": "OBG-shoulder-dystocia-manoeuvres-and-risks"
+    },
+    {
+      "concept": "Operative Vaginal Delivery: Forceps",
+      "conceptId": "OBG-operative-vaginal-delivery"
+    },
+    {
+      "concept": "Vacuum Extraction: Technique & Risks",
+      "conceptId": "OBG-operative-vaginal-delivery"
+    },
+    {
+      "concept": "VBAC & TOLAC Eligibility Criteria",
+      "conceptId": "OBG-tolac-uterine-rupture"
+    },
+    {
+      "concept": "Uterine Rupture: Recognition & Care",
+      "conceptId": "OBG-tolac-uterine-rupture"
+    },
+    {
+      "concept": "Umbilical Cord Prolapse Emergency",
+      "conceptId": "OBG-cord-prolapse"
+    },
+    {
+      "concept": "Anal Sphincter Injuries (OASIS) Repair",
+      "conceptId": "OBG-episiotomy-and-perineal-tears"
+    },
+    {
+      "concept": "Caesarean Techniques & Robson Classes",
+      "conceptId": "OBG-caesarean-section-technique-and-risks"
+    },
+    {
+      "concept": "Labour Analgesia: Neuraxial & Systemic",
+      "conceptId": "OBG-pudendal-nerve-block-in-second-stage"
+    },
+    {
+      "concept": "Maternal Pelvimetry & Labour Mechanism",
+      "conceptId": "OBG-maternal-pelvic-anatomy-and-diameters"
+    },
+    {
+      "concept": "Intrapartum Fetal Surveillance Adjuncts",
+      "conceptId": "OBG-fetal-monitoring"
+    },
+    {
+      "concept": "Primary PPH & AMTSL Prevention",
+      "conceptId": "OBG-who-2025-pph-e-motive-bundle-care"
+    },
+    {
+      "concept": "Uterotonic Drugs & Contraindications",
+      "conceptId": "OBG-uterotonic-drugs"
+    },
+    {
+      "concept": "Tranexamic Acid (WOMAN) & Fibrinogen",
+      "conceptId": "OBG-postpartum-haemorrhage"
+    },
+    {
+      "concept": "Uterine Tamponade & Compression Sutures",
+      "conceptId": "OBG-pph-surgical-and-tamponade-therapy"
+    },
+    {
+      "concept": "Pelvic Devascularisation & Hysterectomy",
+      "conceptId": "OBG-pph-surgical-and-tamponade-therapy"
+    },
+    {
+      "concept": "Retained Placenta & Secondary PPH",
+      "conceptId": "OBG-retained-placenta-and-manual-removal"
+    },
+    {
+      "concept": "Acute Puerperal Uterine Inversion",
+      "conceptId": "OBG-acute-uterine-inversion"
+    },
+    {
+      "concept": "Amniotic Fluid Embolism (AFE)",
+      "conceptId": "OBG-amniotic-fluid-embolism"
+    },
+    {
+      "concept": "Postpartum Endometritis & Pelvic SPT",
+      "conceptId": "OBG-puerperal-sepsis"
+    },
+    {
+      "concept": "Group A Strep & Necrotising Fasciitis",
+      "conceptId": "OBG-puerperal-sepsis"
+    },
+    {
+      "concept": "Lactational Mastitis & Breast Abscess",
+      "conceptId": "OBG-lactational-mastitis-and-breast-abscess"
+    },
+    {
+      "concept": "Postpartum VTE & Anticoagulation",
+      "conceptId": "OBG-vte-in-pregnancy"
+    },
+    {
+      "concept": "Postpartum Blues, PPD & Psychosis",
+      "conceptId": "OBG-perinatal-depression-screening-and-care"
+    },
+    {
+      "concept": "Normal Puerperium & Lochia Physiology",
+      "conceptId": "OBG-puerperium"
+    },
+    {
+      "concept": "Lactation Endocrinology & LAM Criteria",
+      "conceptId": "OBG-lactation"
+    },
+    {
+      "concept": "Drugs & Safety in Breastfeeding",
+      "conceptId": "OBG-lactation"
+    },
+    {
+      "concept": "Peripartum Maternal Cardiac Arrest",
+      "conceptId": "OBG-perimortem-cesarean"
+    },
+    {
+      "concept": "Postpartum Hypertension & Late Eclampsia",
+      "conceptId": "OBG-hypertensive-disorders-of-pregnancy"
+    },
+    {
+      "concept": "Sheehan Syndrome & Postpartum Pituitary",
+      "conceptId": "OBG-sheehan-syndrome"
+    },
+    {
+      "concept": "Postpartum Trauma, Haematomas & Fistula",
+      "conceptId": "OBG-vulval-swellings"
+    },
+    {
+      "concept": "Primary Amenorrhoea Diagnostic Workup",
+      "conceptId": "OBG-primary-amenorrhoea"
+    },
+    {
+      "concept": "Secondary Amenorrhoea & Workup Tests",
+      "conceptId": "OBG-secondary-amenorrhoea-diagnostic-workup"
+    },
+    {
+      "concept": "Mullerian Agenesis: MRKH vs CAIS",
+      "conceptId": "OBG-mullerian-anomalies"
+    },
+    {
+      "concept": "Congenital Uterine Anomalies (ASRM)",
+      "conceptId": "OBG-mullerian-anomalies"
+    },
+    {
+      "concept": "Asherman Syndrome & Synechiae Care",
+      "conceptId": "OBG-asherman"
+    },
+    {
+      "concept": "PCOS Diagnosis (2023) & Metabolic Care",
+      "conceptId": "OBG-pcos-2023-rotterdam-and-metabolic-care"
+    },
+    {
+      "concept": "PCOS Ovulation Induction: Letrozole/CC",
+      "conceptId": "OBG-ovulation-induction-agents-and-protocols"
+    },
+    {
+      "concept": "Primary Ovarian Insufficiency (POI)",
+      "conceptId": "OBG-premature-ovarian-insufficiency"
+    },
+    {
+      "concept": "Hyperprolactinaemia & Prolactinoma Care",
+      "conceptId": "OBG-hyperprolactinaemia-and-amenorrhoea"
+    },
+    {
+      "concept": "Hirsutism, NCCAH & Androgen Excess",
+      "conceptId": "OBG-hirsutism-and-hyperandrogenism-workup"
+    },
+    {
+      "concept": "Female Infertility & Ovarian Reserve",
+      "conceptId": "OBG-ovarian-reserve-amh-and-afc-testing"
+    },
+    {
+      "concept": "Tubal Factor Infertility & Hydrosalpinx",
+      "conceptId": "OBG-tubal-factor-infertility"
+    },
+    {
+      "concept": "Male Infertility & WHO 2021 Semen Norms",
+      "conceptId": "OBG-male-infertility-and-semen-analysis"
+    },
+    {
+      "concept": "Unexplained Infertility & IUI Protocols",
+      "conceptId": "OBG-unexplained-infertility-and-iui-vs-ivf"
+    },
+    {
+      "concept": "Controlled Ovarian Stimulation & IVF",
+      "conceptId": "OBG-assisted-reproduction"
+    },
+    {
+      "concept": "Ovarian Hyperstimulation Syndrome (OHSS)",
+      "conceptId": "OBG-assisted-reproduction"
+    },
+    {
+      "concept": "Fertility Preservation & Oncofertility",
+      "conceptId": "OBG-fertility-preservation-in-cancer-care"
+    },
+    {
+      "concept": "Menstrual Cycle & Luteal Physiology",
+      "conceptId": "OBG-menstrual-cycle-hpo-axis-physiology"
+    },
+    {
+      "concept": "Precocious Puberty & Pubertal Disorders",
+      "conceptId": "OBG-precocious-puberty-central-vs-peripheral"
+    },
+    {
+      "concept": "Menopause, MHT & Non-Hormonal Care",
+      "conceptId": "OBG-menopause-physiology-and-hrt-regimens"
+    },
+    {
+      "concept": "AUB & PALM-COEIN Classification",
+      "conceptId": "OBG-palm-coein-abnormal-uterine-bleeding"
+    },
+    {
+      "concept": "Acute Heavy AUB Management",
+      "conceptId": "OBG-acute-heavy-uterine-bleeding-therapy"
+    },
+    {
+      "concept": "FIGO Fibroid Classification",
+      "conceptId": "OBG-fibroids-figo-classification-and-uae"
+    },
+    {
+      "concept": "Fibroid UAE, Medical & Surgery",
+      "conceptId": "OBG-uterine-fibroids"
+    },
+    {
+      "concept": "Adenomyosis Imaging & Therapy",
+      "conceptId": "OBG-adenomyosis-imaging-and-medical-care"
+    },
+    {
+      "concept": "POP-Q Staging & Compartments",
+      "conceptId": "OBG-pelvic-organ-prolapse-pop-q-staging"
+    },
+    {
+      "concept": "Prolapse Surgical & Pessary Care",
+      "conceptId": "OBG-vaginal-pessaries-for-pelvic-prolapse"
+    },
+    {
+      "concept": "Stress vs Urge Incontinence",
+      "conceptId": "OBG-urinary-incontinence"
+    },
+    {
+      "concept": "Vesicovaginal & Rectovaginal",
+      "conceptId": "OBG-vesicovaginal-fistula-workup-and-repair"
+    },
+    {
+      "concept": "Chronic Pelvic Pain & Dysmen",
+      "conceptId": "OBG-primary-dysmenorrhoea"
+    },
+    {
+      "concept": "Endometriosis Pathogenesis & rASRM",
+      "conceptId": "OBG-endometriosis"
+    },
+    {
+      "concept": "Deep Infiltrating Endometriosis",
+      "conceptId": "OBG-endometrioma-and-deep-endometriosis"
+    },
+    {
+      "concept": "Endometriosis Medical & Fertility",
+      "conceptId": "OBG-endometriosis"
+    },
+    {
+      "concept": "Chronic Pelvic Pain & Dysmenorrhoea",
+      "conceptId": "OBG-chronic-pelvic-pain-myofascial-and-cbt"
+    },
+    {
+      "concept": "WHO MEC Combined Hormonal Pills",
+      "conceptId": "OBG-combined-oral-contraceptives-who-mec"
+    },
+    {
+      "concept": "Progestin-Only Contraception",
+      "conceptId": "OBG-subdermal-implant-and-dmpa-injectables"
+    },
+    {
+      "concept": "Copper IUD Mechanisms & Risks",
+      "conceptId": "OBG-copper-and-levonorgestrel-iud-care"
+    },
+    {
+      "concept": "Levonorgestrel IUS Clinical Uses",
+      "conceptId": "OBG-copper-and-levonorgestrel-iud-care"
+    },
+    {
+      "concept": "Emergency Contraception Protocols",
+      "conceptId": "OBG-emergency-contraception-regimens"
+    },
+    {
+      "concept": "Tubal Sterilisation & Vasectomy",
+      "conceptId": "OBG-sterilisation"
+    },
+    {
+      "concept": "Pelvic Inflammatory Disease CDC",
+      "conceptId": "OBG-pelvic-inflammatory-disease"
+    },
+    {
+      "concept": "Fitz-Hugh-Curtis & TOA Management",
+      "conceptId": "OBG-pelvic-inflammatory-disease"
+    },
+    {
+      "concept": "Bacterial Vaginosis & Amsel Criteria",
+      "conceptId": "OBG-bacterial-vaginosis-and-amsel-criteria"
+    },
+    {
+      "concept": "Vulvovaginal Candidiasis Regimens",
+      "conceptId": "OBG-vulvovaginal-candidiasis-and-recurrent"
+    },
+    {
+      "concept": "Trichomoniasis Diagnosis & Therapy",
+      "conceptId": "OBG-trichomoniasis-diagnosis-and-partner"
+    },
+    {
+      "concept": "HPV Vaccination & Serotypes",
+      "conceptId": "OBG-hpv-vaccination-9-valent-schedules"
+    },
+    {
+      "concept": "Cervical Screening Cytology & hrHPV",
+      "conceptId": "OBG-cervical-screening-cin"
+    },
+    {
+      "concept": "Colposcopy & Swede Score",
+      "conceptId": "OBG-cervical-screening-cin"
+    },
+    {
+      "concept": "LEEP & Cold-Knife Conisation",
+      "conceptId": "OBG-cervical-intraepithelial-neoplasia"
+    },
+    {
+      "concept": "CIN 1, 2 & 3 Management Guidelines",
+      "conceptId": "OBG-cervical-intraepithelial-neoplasia"
+    },
+    {
+      "concept": "Cervical Adenocarcinoma In Situ",
+      "conceptId": "OBG-cervical-intraepithelial-neoplasia"
+    },
+    {
+      "concept": "Vulvar & Vaginal Intraepithelial",
+      "conceptId": "OBG-vulvar-intraepithelial-neoplasia"
+    },
+    {
+      "concept": "Endometrial Hyperplasia Non-Atypical",
+      "conceptId": "OBG-endometrial-hyperplasia-and-ein"
+    },
+    {
+      "concept": "Atypical Endometrial Hyperplasia EIN",
+      "conceptId": "OBG-endometrial-hyperplasia-and-ein"
+    },
+    {
+      "concept": "Vulvar Lichen Sclerosus Management",
+      "conceptId": "OBG-lichen-sclerosus-and-vulvar-dermatoses"
+    },
+    {
+      "concept": "Vulvar Paget & Lichen Planus",
+      "conceptId": "OBG-lichen-sclerosus-and-vulvar-dermatoses"
+    },
+    {
+      "concept": "Cervicitis & Postcoital Bleeding",
+      "conceptId": "OBG-infectious-cervicitis-chlamydia-and-gc"
+    },
+    {
+      "concept": "Cervical Cancer FIGO 2018 Staging",
+      "conceptId": "OBG-cervical-cancer-figo-staging-and-care"
+    },
+    {
+      "concept": "Early Cervical Cancer Surgery",
+      "conceptId": "OBG-radical-hysterectomy-wertheim-meigs"
+    },
+    {
+      "concept": "Locally Advanced Cervical Therapy",
+      "conceptId": "OBG-cervical-cancer"
+    },
+    {
+      "concept": "Endometrial Cancer Staging Surgery",
+      "conceptId": "OBG-endometrial-carcinoma-2023-figo-staging"
+    },
+    {
+      "concept": "Endometrial Molecular Classification",
+      "conceptId": "OBG-endometrial-carcinoma-2023-figo-staging"
+    },
+    {
+      "concept": "Epithelial Ovarian Cancer Staging",
+      "conceptId": "OBG-ovarian-cancer-staging-and-cytoreduction"
+    },
+    {
+      "concept": "BRCA HRD & PARP Inhibitors",
+      "conceptId": "OBG-ovarian-cancer-brca-and-parp-therapy"
+    },
+    {
+      "concept": "Ovarian Germ Cell Tumors",
+      "conceptId": "OBG-ovarian-germ-cell-tumours"
+    },
+    {
+      "concept": "Ovarian Sex Cord-Stromal Tumors",
+      "conceptId": "OBG-granulosa-cell-tumour"
+    },
+    {
+      "concept": "RMI IOTA Rules & Adnexal Masses",
+      "conceptId": "OBG-ovarian-cysts"
+    },
+    {
+      "concept": "Adnexal Torsion Diagnosis Surgery",
+      "conceptId": "OBG-ovarian-torsion"
+    },
+    {
+      "concept": "Vulvar Carcinoma Staging Surgery",
+      "conceptId": "OBG-vulvar-carcinoma-staging-and-groin-nodes"
+    },
+    {
+      "concept": "Primary Vaginal Carcinoma",
+      "conceptId": "OBG-vaginal-carcinoma-and-des-exposure"
+    },
+    {
+      "concept": "Hysterectomy Routes & Complications",
+      "conceptId": "OBG-vaginal-vs-abdominal-hysterectomy-choice"
+    },
+    {
+      "concept": "Intraoperative Ureteric Injury",
+      "conceptId": "OBG-urinary-tract-injury"
+    },
+    {
+      "concept": "Laparoscopy Entry & Pneumoperitoneum",
+      "conceptId": "OBG-laparoscopic-hysterectomy-trocar-setup"
+    },
+    {
+      "concept": "Laparoscopic Electrosurgery Safety",
+      "conceptId": "OBG-robotic-hysterectomy-and-energy-devices"
+    },
+    {
+      "concept": "Hysteroscopy Distension & Overload",
+      "conceptId": "OBG-hysteroscopy-distension-media-toxicity"
+    },
+    {
+      "concept": "Postmenopausal Bleeding Evaluation",
+      "conceptId": "OBG-postmenopausal-bleeding"
+    },
+    {
+      "concept": "Menopausal Hormone Therapy HRT",
+      "conceptId": "OBG-menopause"
+    }
+  ],
+  "wrongSubject": []
+}
