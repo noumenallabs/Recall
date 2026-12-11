@@ -1,0 +1,8 @@
+line	id	flags	flag_note
+806	W5E469	multi_key	Keyed option names two flukes with 'or' for a single-answer question.
+860	W5E059	multi_key	Keyed option lists C1q, C2 or C4 deficiency for a singular question.
+1245	W5E453	multi_key	Keyed option lists two drugs with 'or' for a single-answer question.
+1373	W5E477	multi_key	Keyed option names two drugs with 'or' for a single-answer question.
+1971	W5E032	multi_key	Keyed option names Pseudomonas aeruginosa and Burkholderia cepacia for a singular question.
+2385	W5E026	multi_key	Keyed option names selenite F or tetrathionate broth for a singular question.
+2405	W5E461	multi_key	Keyed option names two drugs with 'or'; title mentions Duffy antigen, which the stem does not.

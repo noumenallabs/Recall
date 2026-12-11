@@ -1,0 +1,9 @@
+line	id	flags	flag_note
+346	W01-CM-322	image_ref	
+381	W01-CM-507	image_ref	
+419	W01-CM-899	image_ref	
+915	W01-CM-650	key_doubtful	Rice+wheat count as one grains group; breast milk not counted in MDD, so 4 groups not 5; verify
+997	W01-CM-368	key_doubtful	Key depends on 2026 AMB guidance not in the item; group list cannot be verified from the text.
+998	W01-CM-369	key_doubtful	Key's three dimension labels are not stated in the item; cannot verify against the 2026 guidance text.
+1086	W5E500	multi_key	Key names two control measures with 'and' for a single-answer question.
+2167	CM12-Q1	key_doubtful	NTEP continuation phase for drug-sensitive TB is 4HR (no E); key B says HRE daily. Key kept; verify.

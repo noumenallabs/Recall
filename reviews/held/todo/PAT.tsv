@@ -1,0 +1,11 @@
+line	id	flags	flag_note
+129	W5C255	multi_key	Key names hyperdiploidy or t(12;21); stem asks for one finding.
+430	W5C317	multi_key	Key names MYH7 or MYBPC3; stem asks for one protein.
+591	W5D418	multi_key	Key option names ponatinib or asciminib
+592	W5G454	multi_key	Keyed option names ponatinib or asciminib for a singular question.
+633	W5C228	multi_key	Key names factor XII or HMWK; stem asks for one factor deficiency.
+1321	W01-PA-564	image_ref	
+1628	W5C260	multi_key	Key names CALR followed by MPL; stem asks for one gene.
+1652	W5G478	multi_key	Keyed option names acyclovir or valacyclovir for a singular question.
+1687	W5C151	multi_key	Key joins metastasis or capsular/vascular invasion as one answer; stem asks for a single feature.
+1934	W5C185	multi_key	Key names TNF-alpha with IL-6 and PIF; stem asks for a single cytokine.
