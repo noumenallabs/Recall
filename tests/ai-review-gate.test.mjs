@@ -361,7 +361,7 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
  const sonnet = await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
  const haikuNoAuth = await member({role: 'ai_reviewer', model: 'claude-haiku-5-5', authRow: false});
 
- const entries = [question('H-1', 2), question('H-2', 1), question('H-3', 0), question('H-4', 3), question('H-5', 2), question('H-TA', 1, 'A')];
+ const entries = [question('H-1', 2), question('H-2', 1), question('H-3', 0), question('H-4', 3), question('H-5', 2), question('H-6', 1), question('H-TA', 1, 'A')];
  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['ai-hardening-1', JSON.stringify(entries)]);
  const rows = (await db.query('select record_key, item_id, version_id from gate.draft_packet_entries')).rows;
  const itemIds = Object.fromEntries(rows.map(r => [r.record_key, r.item_id]));
@@ -448,6 +448,23 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
   await submitTo(opus, revised, 'approve', 2);
   await submitTo(sonnet, revised, 'approve', 2);
   assert.deepEqual(await statusOf('H-5'), {status: 'approved', basis: 'ai'});
+ });
+
+ await t.test('an admin may correct an item still in review; the correction starts with no reviews', async () => {
+  await submit(opus, 'H-6', 'approve', 1);
+  const body = (await db.query('select body from gate.versions where id = $1', [versionIds['H-6']])).rows[0].body;
+  await assert.rejects(as(opus, 'recall_ai_reviewer', 'select study_api.revise_in_review($1, $2, $3::jsonb, $4)',
+   [itemIds['H-6'], versionIds['H-6'], JSON.stringify(body), 'AI attempt']), DENIED);
+  const revised = (await as(admin, 'recall_lead', 'select study_api.revise_in_review($1, $2, $3::jsonb, $4) as r',
+   [itemIds['H-6'], versionIds['H-6'], JSON.stringify({...body, title: 'Corrected fixture'}), 'Editor fix'])).rows[0].r;
+  assert.equal((await db.query('select current_version_id from gate.items where id = $1', [itemIds['H-6']])).rows[0].current_version_id, revised);
+  assert.equal((await db.query('select count(*)::int n from gate.reviews where version_id = $1', [revised])).rows[0].n, 0);
+  assert.equal((await db.query('select reason from gate.revision_log where version_id = $1', [revised])).rows[0].reason, 'Editor fix');
+  // Only the exact current version of an in-review item.
+  await assert.rejects(as(admin, 'recall_lead', 'select study_api.revise_in_review($1, $2, $3::jsonb, $4)',
+   [itemIds['H-6'], versionIds['H-6'], JSON.stringify(body), 'Stale'], ), {code: '55000'});
+  await assert.rejects(as(admin, 'recall_lead', 'select study_api.revise_in_review($1, $2, $3::jsonb, $4)',
+   [itemIds['H-5'], versionIds['H-5'], JSON.stringify(body), 'Rejected item'], ), {code: '55000'});
  });
 });
 

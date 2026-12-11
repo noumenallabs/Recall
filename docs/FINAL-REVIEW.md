@@ -55,7 +55,14 @@ drop: {"conceptId": "...", "decision": "drop", "note": "why"}
 ## What Claude does with the results
 
 - **keep:** approved as External reviewer 1, as long as the question is unchanged since the list was made.
-- **fix:** the edit goes into the bank file. Re-importing creates a new version, and that new version is approved.
-- **drop:** rejected, which is final, so the item never reaches students.
+- **fix:** the admin writes the corrected text as a new version (`study_api.revise_in_review`, logged with the note), and External reviewer 1 approves that version. The same edit goes into the bank file.
+- **drop:** the item is quarantined, so it never reaches students. Quarantine is reversible, and no answer is invented for it. In the bank the question gets the flag `held_editorial`.
 
-All results are checked with a dry run before anything goes live.
+Items with a release flag (for example `chatgpt_clinical_gate`) get the fix but stay in review: the database refuses AI approval for them until a clinician clears the flag.
+
+All results are checked with a dry run before anything goes live:
+
+```bash
+node ops/apply-final-review.mjs --reviewer <external reviewer 1> --admin <admin> --dir reviews/final --dry-run
+node ops/apply-final-review.mjs --write-bank --dir reviews/final
+```
