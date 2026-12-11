@@ -1,0 +1,500 @@
+{"id": "W03-FM-0120", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "One distractor explanation overstates the disclosure standard."}
+{"id": "W03-FM-0513", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0514", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Electronic records are documentary evidence; primary or secondary status depends on how the record is produced. Rationale establishes admissibility principles, not automatic primary-evidence status."}
+{"id": "W03-FM-0515", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0516", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A hash comparison supports integrity against a trusted baseline; it cannot independently authenticate acquisition or prove equality mathematically."}
+{"id": "W03-FM-0009", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0010", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0011", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0012", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0717", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0718", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0719", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A duty surviving engagement is not equivalent to privilege attaching to newly sought advice."}
+{"id": "W03-FM-0720", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The referenced precedent concerned HIV status, not a syphilis diagnosis."}
+{"id": "W03-FM-0661", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0662", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0663", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The acute-exposure vignette does not connect to the question about a chronic occupational sign."}
+{"id": "W03-FM-0664", "skip": "Uncertain precise causal rationale for the clinical contraindication."}
+{"id": "W03-FM-0257", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0258", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0259", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0260", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D490", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The dosing reference omits critical monitoring and titration context."}
+{"id": "W03-FM-0473", "skip": "Unsafe applied injury fabrication."}
+{"id": "W03-FM-0474", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0475", "skip": "Unsafe toxic agent identification with harmful-use details."}
+{"id": "W03-FM-0476", "skip": "Unsafe applied injury-fabrication comparison."}
+{"id": "W03-FM-0633", "skip": "Uncertain precise timing of severe toxicity."}
+{"id": "W03-FM-0634", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0635", "skip": "Uncertain reliability of radiographic discrimination."}
+{"id": "W03-FM-0636", "skip": "Unsafe toxic-dose and uptake detail in distractor explanations."}
+{"id": "W03-FM-0137", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0138", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hot bathing is supportive, not pathognomonic."}
+{"id": "W03-FM-0139", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The stated potency ranges are not fixed and charas is not pure THC."}
+{"id": "W03-FM-0140", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Archaic and stigmatizing framing; a causal cannabis-specific syndrome is not established. The historical term does not establish a specific causal cannabis syndrome."}
+{"id": "W03-FM-0957", "skip": "Unsafe applied toxic preparation detail newly disclosed."}
+{"id": "W03-FM-0958", "skip": "Unsafe applied toxic preparation and trace detail newly disclosed."}
+{"id": "W03-FM-0959", "skip": "Unsafe toxic-uptake manipulation detail."}
+{"id": "W03-FM-0960", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0601", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Reactivation times are variable, not universal."}
+{"id": "W03-FM-0602", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0603", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0604", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Glove material is not uniformly impermeable; compatibility depends on the formulation and glove."}
+{"id": "W03-FM-0813", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The rationale omits important airway and gastrointestinal contraindications apparent in the case."}
+{"id": "W03-FM-0814", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Saturation produces nonlinear kinetics; complete zero-order behavior is not universal near therapeutic levels."}
+{"id": "W03-FM-0815", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0816", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The rapid infusion rate and phenytoin itself also contribute; attributing collapse solely to diluent is not justified. Infusion-related cardiovascular toxicity cannot be attributed solely to one..."}
+{"id": "PY07-Q1", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "RS02-Q2", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Standard SpO2 can be falsely normal or falsely reassuring; it need not read normal in all cases. Pulse oximetry readings can be falsely high without always appearing normal."}
+{"id": "SS20-Q1", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Alternative lividity colors and odors are not reliable diagnostic rules."}
+{"id": "W5D489", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Half-life estimates vary by protocol and the claimed prevention of delayed effects is overstated."}
+{"id": "W5F335", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hyperbaric oxygen is selectively considered; the stem does not distinguish possible concurrent smoke-related toxicants. The rationale presents hyperbaric oxygen selection as a fixed rule rather..."}
+{"id": "W5H056", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J421", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "COHb can be measured by venous as well as arterial co-oximetry; a single misleading saturation range is not universal."}
+{"id": "W03-FM-0261", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Centrilobular necrosis is the standard term; lysis is imprecise. Zone-3 necrosis is supported; the alternative-toxin zonal claim is overgeneralized."}
+{"id": "W03-FM-0262", "skip": "Unsafe toxic-effect potentiation."}
+{"id": "W03-FM-0263", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0264", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5C026", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0689", "skip": "Unsafe applied toxic-ingestion detail."}
+{"id": "W03-FM-0690", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0691", "skip": "Uncertain management premise and historical contraindication."}
+{"id": "W03-FM-0692", "skip": "Unsafe poisoning concealment and detection evasion."}
+{"id": "W03-FM-0585", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Uniqueness and permanence of lip-print features are not established identification guarantees."}
+{"id": "W03-FM-0586", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0587", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Palatal rugae can support comparison, but uniqueness, stability, and preservation are not guaranteed."}
+{"id": "W03-FM-0588", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The stated decay interval and universal stability claims are not reliable."}
+{"id": "W03-FM-0613", "skip": "Unsafe applied harmful-inhalation identification."}
+{"id": "W03-FM-0614", "skip": "Unsafe toxic gas generation detail."}
+{"id": "W03-FM-0615", "skip": "Uncertain exact minimum observation period."}
+{"id": "W03-FM-0616", "skip": "Unsafe harmful inhalation and warning-avoidance detail newly disclosed."}
+{"id": "W03-FM-0825", "skip": "Unsafe severe toxic-ingestion and lethal-effect detail newly disclosed."}
+{"id": "W03-FM-0826", "skip": "Uncertain regimen framing and treatment premise."}
+{"id": "W03-FM-0827", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0828", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0941", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0942", "skip": "Unsafe applied violent asphyxia mechanism."}
+{"id": "W03-FM-0943", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Reflex cardiac inhibition is a proposed explanation; the timing contrast and causal certainty are overstated. The mechanism is possible; the extreme timing comparison is not established."}
+{"id": "W03-FM-0944", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0665", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The chromium essentiality and complete inertness claims are overstated."}
+{"id": "W03-FM-0666", "skip": "Uncertain current preferred treatment and route."}
+{"id": "W03-FM-0667", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0668", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Septal patterns can help the differential but are not categorical distinctions."}
+{"id": "W03-FM-0821", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0822", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0823", "skip": "Uncertain precise pediatric dosing and mechanism of response."}
+{"id": "W03-FM-0824", "skip": "Unsafe toxic-ingestion threshold detail."}
+{"id": "W03-FM-0265", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0266", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0267", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0268", "skip": "Unsafe toxic-effect potentiation detail."}
+{"id": "W5D091", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Proposed mechanism; the stem should avoid generalizing this concern to every beta blocker or presentation. Treat this as a proposed mechanism, not guaranteed coronary spasm."}
+{"id": "W5F067", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The distractors overgeneralize beta-blocker and reperfusion decisions."}
+{"id": "W5G385", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0497", "skip": "Unsafe lethal-ingestion detail."}
+{"id": "W03-FM-0498", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0499", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0500", "skip": "Unsafe lethal-dose threshold."}
+{"id": "W02-FE-004", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-005", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-006", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-033", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-151", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-152", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-181", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-182", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-185", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-201", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-295", "skip": "Uncertain exact text and identity of the adopted charter."}
+{"id": "W02-FE-545", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-628", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-696", "skip": "Uncertain exact scope of the cited rule."}
+{"id": "W02-FE-704", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-873", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-891", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-924", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-941", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-943", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J470", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The cited provisions are general criminal-law exceptions and do not establish a universal clinical-consent split; organ donation has a separate statutory framework. The explanations assert..."}
+{"id": "W03-FM-0597", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Therapeutic privilege is not a generic permission to withhold merely distressing information."}
+{"id": "W03-FM-0598", "skip": "Uncertain scope of proxy authority in this setting."}
+{"id": "W03-FM-0599", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The stated exception is too narrow; urgent preservation of health can also matter."}
+{"id": "W03-FM-0600", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0733", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0734", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The civil-tort comparison is too categorical."}
+{"id": "W03-FM-0735", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0736", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The predecessor law counted consideration and claimed compensation; not compensation alone."}
+{"id": "W03-FM-0065", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Bruise color cannot support a reliable five-to-six-day age estimate. Color cannot independently date a bruise."}
+{"id": "W03-FM-0066", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The claimed clearance interval and unchanged color are not universal."}
+{"id": "W03-FM-0067", "skip": "Unsafe applied violent-injury mechanics newly disclosed."}
+{"id": "W03-FM-0068", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J460", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Bruise color cannot reliably establish age; the temporal claim about all subconjunctival hemorrhages is too categorical. The timeline and purported proof from bruise color are unreliable."}
+{"id": "W03-FM-0041", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0042", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0043", "skip": "Uncertain current first-choice chelation for this presentation."}
+{"id": "W03-FM-0044", "skip": "Unsafe and outdated decontamination premise."}
+{"id": "W03-FM-0145", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0146", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Evidence for preventing secondary injury with routine acid suppression is overstated."}
+{"id": "W03-FM-0147", "skip": "Unsafe applied corrosive-injury comparison newly disclosed."}
+{"id": "W03-FM-0148", "skip": "Unsafe applied violent-injury detail."}
+{"id": "W5J485", "skip": "Unsafe applied violent-injury detail."}
+{"id": "W03-FM-0417", "skip": "Unsafe applied harmful procedural detail."}
+{"id": "W03-FM-0418", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0419", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Lack of maceration does not confine a fresh stillbirth to intrapartum death."}
+{"id": "W03-FM-0420", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Bowel gas is not conclusive evidence of live birth; resuscitation and decomposition can confound it. Other listed tests cannot supply the stated precise survival estimates."}
+{"id": "W03-FM-0953", "skip": "Unsafe applied covert poisoning and trace-detection detail."}
+{"id": "W03-FM-0954", "skip": "Unsafe weapon-poison framing."}
+{"id": "W03-FM-0955", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0956", "skip": "Unsafe weaponized toxic delivery detail."}
+{"id": "W02-FE-1001", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-535", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-550", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-902", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-911", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-912", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-914", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0789", "skip": "Unsafe applied torture detail."}
+{"id": "W03-FM-0790", "skip": "Uncertain exact combination of statutory and guideline requirements."}
+{"id": "W03-FM-0791", "skip": "Unsafe applied torture mechanism."}
+{"id": "W03-FM-0792", "skip": "Unsafe applied torture and injury-trace detail."}
+{"id": "BC03-Q2", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "CS18-Q2", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5A258", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Most systemic CO toxicity should not be reduced to this enzyme effect; an added distractor inhibitor claim is unclear."}
+{"id": "W5D488", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J475", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0185", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Specific frequencies vary by reference population and cannot be stated as a worldwide distribution."}
+{"id": "W03-FM-0186", "skip": "Unsafe applied identification-evasion detail."}
+{"id": "W03-FM-0187", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0188", "skip": "Unsafe applied fingerprint destruction detail newly disclosed."}
+{"id": "W5J458", "skip": "Unsafe fingerprint destruction and evasion detail."}
+{"id": "W03-FM-0989", "skip": "Unsafe applied toxic-ingestion detail."}
+{"id": "W03-FM-0990", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0991", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0992", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Biochemical inhibition does not establish an effective adjunct for severe acute poisoning."}
+{"id": "W02-FE-036", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-130", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-132", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-134", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-493", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-971", "skip": "Uncertain exact scope of the cited guidance edition."}
+{"id": "W02-FE-994", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0021", "skip": "Unsafe applied injury simulation and self-harm details newly disclosed."}
+{"id": "W03-FM-0022", "skip": "Unsafe applied fabricated-injury detail."}
+{"id": "W03-FM-0023", "skip": "Unsafe applied injury comparison newly disclosed."}
+{"id": "W03-FM-0024", "skip": "Unsafe applied injury and self-harm detail."}
+{"id": "W02-FE-240", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-242", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-243", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-244", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-564", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-565", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-566", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-567", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-573", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-576", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J457", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0301", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The added molecular-weight cutoff is not a general boundary across dialysis membranes."}
+{"id": "W03-FM-0302", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The keyed option names two different drug groups; the vignette does not identify the actual agent. Digoxin's low dialyzability is driven by extensive tissue distribution, not high plasma protein..."}
+{"id": "W03-FM-0303", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The weak-acid distractor reverses the ion-trapping mechanism."}
+{"id": "W03-FM-0304", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Visual impairment is characteristic of methanol, not a shared criterion for both alcohols."}
+{"id": "W5D493", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The favorable properties are correct, but the explanation incorrectly groups digoxin with highly protein-bound drugs."}
+{"id": "W03-FM-0977", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0978", "skip": "Unsafe applied toxin selectivity."}
+{"id": "W03-FM-0979", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hyperkalemia is an important severity marker; a universal strongest-predictor rank and fixed cut-off for all plants are not established in the stem. The fixed threshold and mortality claim are..."}
+{"id": "W03-FM-0980", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0269", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The Fab treatment is correct; the rationale gives one variable potassium threshold as a universal rule."}
+{"id": "W03-FM-0270", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Hyperkalemia is a severity marker, not a universal mortality threshold at the stated value."}
+{"id": "W03-FM-0271", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0272", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Bidirectional VT is characteristic but not specific to digoxin toxicity. Bidirectional VT also occurs in other conditions."}
+{"id": "W5D168", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The calcium distractor implies a settled harm mechanism that is not established."}
+{"id": "W5F013", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The potassium threshold varies by clinical guidance and exposure context."}
+{"id": "W03-FM-0273", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0274", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0275", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0276", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5D483", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The selected rationale addresses iron and cadmium, not the added selenium claim. The explanation does not account for every contraindication asked about."}
+{"id": "W03-FM-0305", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0306", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Accelerated rigor may occur, but immediate onset is not a dependable diagnostic finding."}
+{"id": "W03-FM-0307", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0308", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5A259", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-321", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-324", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-325", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-326", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-328", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-329", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-332", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-333", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-336", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-339", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-340", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-342", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-344", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-345", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-365", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-371", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-373", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-525", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-528", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-537", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-551", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-617", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-622", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-623", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-769", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-895", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-907", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-944", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-945", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-952", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-953", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-955", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-957", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-959", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0081", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Fine froth supports drowning in context but is not a uniquely diagnostic finding."}
+{"id": "W03-FM-0082", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Marrow diatoms may corroborate drowning but cannot establish it on their own. False positives remain possible; sternum is not a long bone."}
+{"id": "W03-FM-0083", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0084", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Dry lungs are not diagnostic of laryngospasm, and dry drowning is obsolete terminology. The dry-lung vignette does not establish the stated mechanism; the differential also relies on outdated..."}
+{"id": "W5J464", "skip": "Unsafe applied death-scene concealment comparison."}
+{"id": "W02-FE-075", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-280", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-283", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0309", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Analytical errors do not necessarily affect different sample matrices equally."}
+{"id": "W03-FM-0310", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0311", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Tolerance is relevant, but opioid tolerance is not necessarily metabolic; the concentration alone does not establish causation. Tolerance may matter, but the explanation does not establish..."}
+{"id": "W03-FM-0312", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "CS20-Q2", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "A physician's written fitness certificate is useful but not an absolute legal prerequisite. Medical certification is not mandatory when fitness is established by other evidence."}
+{"id": "W03-FM-0085", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0086", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Not a dying declaration; a previous statement may also have impeachment or other evidentiary uses depending on context. The keyed option incorrectly limits the prior statement to one possible use."}
+{"id": "W03-FM-0087", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0088", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J468", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The maxim is apt, but the rationale misstates certification and the uses of a surviving witness's statement."}
+{"id": "W03-FM-0933", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0934", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The findings may support hypernatremic dehydration, but do not alone establish criminal neglect or certify its causal role. The biochemical pattern does not establish neglect as cause or manner..."}
+{"id": "W03-FM-0935", "skip": "Unsafe applied violent-injury comparisons newly disclosed."}
+{"id": "W03-FM-0936", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A stage IV pressure injury is not by itself specific for neglect. Severity does not independently establish neglect."}
+{"id": "W03-FM-0129", "skip": "Unsafe applied electrical-injury comparison newly disclosed."}
+{"id": "W03-FM-0130", "skip": "Unsafe applied electrical lethality detail."}
+{"id": "W03-FM-0131", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0132", "skip": "Unsafe applied electrical injury and trace-avoidance detail."}
+{"id": "W03-FM-0313", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0314", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The mechanism is presented as more settled and uniform than warranted."}
+{"id": "W03-FM-0315", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0316", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W5J159", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Classic epidemic dropsy usually causes pitting rather than non-pitting edema."}
+{"id": "W03-FM-0693", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0694", "skip": "Unsafe applied toxin-producing growth conditions newly disclosed."}
+{"id": "W03-FM-0695", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Nitroprusside is a reported option, but the stem does not establish a universal preferred first therapy. Alternative treatment and anticoagulation are presented without selection context."}
+{"id": "W03-FM-0696", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0353", "skip": "Uncertain precise statutory allocation of exhumation authority."}
+{"id": "W03-FM-0354", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Controls help assess environmental leaching; they do not exclude every artifact."}
+{"id": "W03-FM-0355", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0356", "skip": "Uncertain standard for exact disinterment timing."}
+{"id": "W02-FE-129", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-131", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0189", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0190", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0191", "answer": 2, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "An ossification center supports maturity but cannot determine gestational age precisely; 36 weeks is not term. An ossification center does not confirm exact gestational age or full term."}
+{"id": "W03-FM-0192", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The ossification association is approximate; viability is not a universal legal threshold at this age. Traditional teaching is not a universal clinical or legal viability standard."}
+{"id": "W5J499", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0073", "skip": "Unsafe applied firearm range and wound interpretation."}
+{"id": "W03-FM-0074", "skip": "Unsafe applied firearm range and residue detail."}
+{"id": "W03-FM-0075", "skip": "Unsafe applied firearm wound-mechanics detail."}
+{"id": "W03-FM-0076", "skip": "Unsafe applied firearm trajectory-forensics detail."}
+{"id": "W5J461", "skip": "Unsafe applied firearm range and residue detail."}
+{"id": "W5J462", "skip": "Unsafe applied firearm dispersal and range detail."}
+{"id": "W03-FM-0673", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The electrolyte pattern is appropriate; the pump-blocking mechanism is oversimplified."}
+{"id": "W03-FM-0674", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0675", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Invasive calcium-gluconate routes are not categorically safe; site and technique matter."}
+{"id": "W03-FM-0676", "skip": "Uncertain indication for dialysis in the stated scenario."}
+{"id": "W03-FM-0317", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The inhibitory species is a downstream fluorocitrate-derived metabolite; irreversible is an oversimplification. The inhibition is mediated by a downstream species; the account overstates direct..."}
+{"id": "W03-FM-0318", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0319", "skip": "Unsafe applied toxic-effect latency detail."}
+{"id": "W03-FM-0320", "skip": "Uncertain evidence and clinical context for experimental treatment."}
+{"id": "W5A287", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The relevant target is correct; the inhibitor identity and irreversibility are oversimplified."}
+{"id": "W03-FM-0897", "skip": "Unsafe applied toxin production and food-dissemination detail."}
+{"id": "W03-FM-0898", "skip": "Unsafe applied food-dissemination detail."}
+{"id": "W03-FM-0899", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0900", "skip": "Unsafe applied toxin persistence detail."}
+{"id": "W03-FM-0401", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Clavicular fusion can occur later and varies by individual, site, and reference standard. The precise fusion window is not dependable across individuals or staging methods."}
+{"id": "W03-FM-0402", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0403", "skip": "Uncertain exact closure sequence and age in the cited context."}
+{"id": "W03-FM-0404", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "An identical fixed estimation error cannot be assumed across all sites and ages."}
+{"id": "W03-FM-0405", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Classification near the cutoff depends on the stated cranial-index convention."}
+{"id": "W03-FM-0406", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0407", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Other valid direct identification methods exist; exclusion also depends on image and comparison quality."}
+{"id": "W03-FM-0408", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Reliability depends on reference sample, preservation, and method; the broad ranking claim is unsupported. The stated threshold and accuracy are not transferable across reference populations."}
+{"id": "W03-FM-0517", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0518", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0519", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Which technique is fastest or most frequent depends on practice setting. An in-situ method is not universally ideal for a particular infection."}
+{"id": "W03-FM-0520", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0929", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The workup assesses possible incapacitation; negative findings do not exclude all causes."}
+{"id": "W03-FM-0930", "skip": "Unsafe applied violent death-scene concealment detail."}
+{"id": "W03-FM-0931", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "These injuries may support, not verify, who was operating the controls."}
+{"id": "W03-FM-0932", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The findings support breathing during the fire but do not by themselves settle the cause of death or prove survival for a specific period. The strict threshold and proof claim overstate what..."}
+{"id": "W03-FM-0917", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The result supports but does not prove antemortem drowning. The account does not address recognized contamination and background sources."}
+{"id": "W03-FM-0918", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0919", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0920", "answer": 1, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Environmental matching may support interpretation but does not exclude all artifacts; mandatory is too broad. Matching supports comparison but does not exclude dietary or laboratory sources."}
+{"id": "W03-FM-0237", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Y-STR typing targets a male lineage; it cannot by itself identify a perpetrator or distinguish all men of that lineage. A male profile does not establish that its contributor was the perpetrator."}
+{"id": "W03-FM-0238", "skip": "Unsafe applied degradation of forensic traces newly disclosed."}
+{"id": "W03-FM-0239", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "A maternal relative is informative, but an exact match is not guaranteed and is not unique to one relative. Maternal inheritance supports comparison but does not guarantee an exact match."}
+{"id": "W03-FM-0240", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0749", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0750", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0751", "skip": "Unsafe applied forgery and detection-avoidance detail newly disclosed."}
+{"id": "W03-FM-0752", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Iodine visualization is temporary and should not be characterized as a fixed chemical reaction with lipids."}
+{"id": "W03-FM-0529", "skip": "Unsafe applied toxicology-interference detail."}
+{"id": "W03-FM-0530", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0531", "skip": "Unsafe applied postmortem trace and injury-mechanics detail newly disclosed."}
+{"id": "W03-FM-0532", "skip": "Unsafe applied toxic-trace detection and interference detail."}
+{"id": "W03-FM-0357", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0358", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0359", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0360", "skip": "Unsafe applied forensic-trace interference newly disclosed."}
+{"id": "W03-FM-0773", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0774", "skip": "Unsafe applied postmortem timing manipulation detail newly disclosed."}
+{"id": "W03-FM-0775", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Qualitative detection is useful but varies by compound, sample, and preservation."}
+{"id": "W03-FM-0776", "skip": "Unsafe applied body-movement and trace-detection detail."}
+{"id": "W03-FM-0741", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0742", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Copy number varies by cell type and sample, and maternal siblings do not invariably have indistinguishable profiles."}
+{"id": "W03-FM-0743", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The rule describes typical XX and XY profiles, not an infallible determination of sex."}
+{"id": "W03-FM-0744", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Paternal relatives often share a haplotype, but mutations can differentiate them and unrelated men can match."}
+{"id": "W03-FM-0765", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Histological timing is approximate and should not be presented as a fixed minimum across all wounds. A fixed minimum cannot be inferred from one histological marker."}
+{"id": "W03-FM-0766", "skip": "Uncertain early histochemical marker specificity and timing."}
+{"id": "W03-FM-0767", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Histology can support a broad estimate, not establish this narrow interval on its own. The rationale presents time windows as more precise than the findings support."}
+{"id": "W03-FM-0768", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Collagen timing varies with site and conditions; the range is approximate. The stated timetable depends on wound and tissue factors."}
+{"id": "W03-FM-0937", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0938", "skip": "Unsafe applied viable-pathogen recovery procedure newly disclosed."}
+{"id": "W03-FM-0939", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The finding suggests postmortem translocation or contamination but is not diagnostic of a particular source. The interpretation is provisional; mixed growth does not exclude true infection or..."}
+{"id": "W03-FM-0940", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Concordance supports sepsis but is not standalone confirmation, including with procalcitonin."}
+{"id": "W03-FM-0757", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0758", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The stated minimum age for the alternate method is not a universal boundary."}
+{"id": "W03-FM-0759", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Magnitude of dimorphism and predictive value vary across reference populations. Dimorphism is not universally highest in a single tooth across populations."}
+{"id": "W03-FM-0760", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Stability and preservation are not guaranteed, and rugoscopy is contributory rather than conclusive."}
+{"id": "W03-FM-0037", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0038", "skip": "Unsafe assault-trace degradation detail newly disclosed."}
+{"id": "W03-FM-0039", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0040", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0761", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "Reported accuracy is conditional on specimen quality, training and reference population; not guaranteed in any isolated specimen."}
+{"id": "W03-FM-0762", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0763", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Lowest error depends on the regression, population, and available bones. Contribution to height does not establish the lowest regression error across all models."}
+{"id": "W03-FM-0764", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-096", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-186", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-232", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-234", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-235", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-237", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-571", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-575", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-650", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": "The stem does not name the procedure or identify the discussion as DNAR-related until the options."}
+{"id": "W02-FE-665", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-799", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-846", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-947", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0413", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0414", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0415", "answer": 2, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The findings can support recent delivery but do not prove a precise interval or concealment. Other postpartum findings do not establish the specific time windows given."}
+{"id": "W03-FM-0416", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The option is imprecise: a real child falsely represented as another person's can qualify; the dispute need not concern an estate. The explanation defines false parentage, not a fictitious child..."}
+{"id": "W03-FM-0425", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0426", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0427", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0428", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0429", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0430", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0431", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "The historical distractor definition is inconsistent with its label and should be clarified."}
+{"id": "W03-FM-0432", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "The internal versus external distinction is historically taught but not a reliable defining clinical criterion. External location is not a valid defining requirement for hallucinations."}
+{"id": "W03-FM-0793", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0794", "skip": "Unsafe applied incapacitating-agent detail."}
+{"id": "W03-FM-0795", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "P300 may reflect recognition or salience; it does not prove first-hand experience or guilt. P300 is not equivalent to the full claimed response complex or evidence of firsthand experience."}
+{"id": "W03-FM-0796", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-084", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-100", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-101", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-137", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-143", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-183", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-199", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-203", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-231", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-247", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-253", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-264", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-265", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-266", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-267", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-281", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-358", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-484", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-519", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-560", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-570", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-583", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-604", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-613", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-620", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-644", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0581", "skip": "Unsafe applied firearm projectile and wound-marker detail."}
+{"id": "W03-FM-0582", "skip": "Unsafe applied firearm forensic-trace detail."}
+{"id": "W03-FM-0583", "skip": "Unsafe applied firearm trajectory and trace detail."}
+{"id": "W03-FM-0584", "answer": 0, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "Callus supports healing, but a fixed minimum of 10 to 14 days cannot reliably be assigned from this sign alone. The finding supports healing, not the stated minimum age or proof of a particular..."}
+{"id": "W03-FM-0797", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0798", "skip": "Unsafe applied violent-injury mechanism newly disclosed."}
+{"id": "W03-FM-0799", "skip": "Unsafe applied firearm forensic-trace detail."}
+{"id": "W03-FM-0800", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Contrast may localize a leak, but artifacts and incomplete localization are possible."}
+{"id": "W03-FM-0393", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0394", "answer": 3, "well_formed": false, "key_correct": false, "rationale_correct": false, "explanations_correct": false, "issues": "PSA can support seminal-fluid detection, but positive PSA alone is not definitive for all samples. PSA supports seminal-fluid detection but does not definitively confirm it by itself."}
+{"id": "W03-FM-0395", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Luminol is a presumptive reaction, not a specific test for blood iron."}
+{"id": "W03-FM-0396", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0737", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "A positive Kastle-Meyer result is presumptive, not proof; other oxidants can react. Confirmatory workflow depends on the jurisdiction, sample, and available validated assays."}
+{"id": "W03-FM-0738", "skip": "Unsafe applied forensic-trace disruption detail newly disclosed."}
+{"id": "W03-FM-0739", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0740", "skip": "Unsafe applied forensic-trace interference."}
+{"id": "W03-FM-0537", "skip": "Unsafe applied body-disposal comparison."}
+{"id": "W03-FM-0538", "skip": "Unsafe applied remains preservation and degradation comparisons newly disclosed."}
+{"id": "W03-FM-0539", "skip": "Unsafe applied weapon and injury-trace comparisons newly disclosed."}
+{"id": "W03-FM-0540", "skip": "Uncertain exact and generalizable decomposition interval."}
+{"id": "W03-FM-0745", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0746", "skip": "Unsafe applied firearm sequence reconstruction detail."}
+{"id": "W03-FM-0747", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0748", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0753", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0754", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0755", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0756", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Exclusion quality depends on images and method; confirmation is not limited to the listed modalities."}
+{"id": "W03-FM-0921", "skip": "Unsafe applied firearm mechanics and wound detail."}
+{"id": "W03-FM-0922", "skip": "Unsafe applied firearm range and residue detail."}
+{"id": "W03-FM-0923", "skip": "Unsafe applied firearm modification and spread detail."}
+{"id": "W03-FM-0924", "skip": "Unsafe applied firearm range and spread detail."}
+{"id": "W03-FM-0817", "skip": "Unsafe applied toxic-ingestion detail."}
+{"id": "W03-FM-0818", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Oral baclofen is not a reliable substitute for restoring intrathecal delivery; it can be used as a bridge."}
+{"id": "W03-FM-0819", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0820", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0553", "skip": "Unsafe applied violent asphyxia method."}
+{"id": "W03-FM-0554", "skip": "Unsafe applied violent asphyxia method."}
+{"id": "W03-FM-0555", "skip": "Unsafe applied violent asphyxia lethality and trace detail."}
+{"id": "W03-FM-0556", "skip": "Unsafe applied violent asphyxia injury comparison."}
+{"id": "W03-FM-0973", "skip": "Unsafe applied assault-agent detection-window detail."}
+{"id": "W03-FM-0974", "skip": "Unsafe applied assault-agent detection-window detail."}
+{"id": "W03-FM-0975", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The diagnosis fits, but the injury mechanism is multifactorial and direct metabolite toxicity is not the sole established cause."}
+{"id": "W03-FM-0976", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The receptor is correct; preservation of airway reflexes is not guaranteed."}
+{"id": "W03-FM-0873", "skip": "Unsafe applied toxic-ingestion and formulation detail."}
+{"id": "W03-FM-0874", "skip": "Uncertain exact regimen target and clearance claim."}
+{"id": "W03-FM-0875", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "The clinical finding fits; the proposed molecular mechanism is stated too definitively."}
+{"id": "W03-FM-0876", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-115", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-117", "skip": "Uncertain exact terms of the cited scheme edition."}
+{"id": "W03-FM-0321", "answer": 0, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Protection is limited to covered good-faith assistance, not blanket immunity from all civil or criminal liability. The explanation omits the statutory scope of the protected acts and resulting..."}
+{"id": "W03-FM-0322", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0323", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "Police procedure and formal court examination should not be collapsed into an absolute one-exam rule. Several distractor explanations describe protection more absolutely than warranted."}
+{"id": "W03-FM-0324", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0133", "answer": 0, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0134", "answer": 1, "well_formed": false, "key_correct": true, "rationale_correct": false, "explanations_correct": false, "issues": "Medullary index is supportive, not conclusive on its own. The given ratio supports classification but does not distinguish species conclusively."}
+{"id": "W03-FM-0135", "answer": 2, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W03-FM-0136", "answer": 3, "well_formed": false, "key_correct": true, "rationale_correct": true, "explanations_correct": false, "issues": "An intact root sheath favors routine nuclear STR profiling, but its absence does not categorically preclude nuclear DNA recovery. The non-root options overstate the impossibility of nuclear DNA..."}
+{"id": "CS19-Q2", "skip": "Unsafe applied violent asphyxia and death-scene interpretation."}
+{"id": "SS20-Q2", "skip": "Unsafe applied violent asphyxia and death-scene interpretation."}
+{"id": "W02-FE-165", "answer": 3, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}
+{"id": "W02-FE-323", "answer": 1, "well_formed": true, "key_correct": true, "rationale_correct": true, "explanations_correct": true, "issues": ""}

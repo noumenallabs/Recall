@@ -1,0 +1,500 @@
+{"id":"W03-DE-0201","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0202","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"DFSP is classically driven by PDGFB/PDGFR-beta, not PDGFR-alpha."}
+{"id":"W03-DE-0203","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best option, but pigmentation can include basal-layer melanin; the question conflates typical histology with cause of color."}
+{"id":"W03-DE-0204","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J336","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Near-duplicate of W03-DE-0201; keyed option explicitly gives away the association. Distractor rationales for seminoma and thyroid cancer merely repeat gastric cancer statistics."}
+{"id":"W03-DE-0705","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0706","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0707","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0708","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"'Excision by secondary intent' conflates excision with subsequent healing by secondary intention."}
+{"id":"W03-DE-0001","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Inflammation can already be present very early; do not imply it always follows microcomedone formation."}
+{"id":"W03-DE-0002","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Mandatory follow-up testing is overstated; frequency and need are individualized."}
+{"id":"W03-DE-0003","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0004","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0205","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0206","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"ALP can support zinc deficiency but does not fall reliably in all cases."}
+{"id":"W03-DE-0207","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Remove or clinically verify infant dose and proposed bypass mechanism; zinc replacement is appropriate."}
+{"id":"W03-DE-0208","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Maternal defect is the best offered answer; prematurity itself can cause deficiency, and milk zinc was not reported."}
+{"id":"W5I327","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J345","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-duplicate of W5I327 and W03-DE-0205. The specific attribution to milk picolinate is not established."}
+{"id":"W03-DE-0885","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Upper aerodigestive SCC is the classic association, not almost exclusive."}
+{"id":"W03-DE-0886","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0887","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Improvement after tumor control is common but not guaranteed or exclusive."}
+{"id":"W03-DE-0888","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0369","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0370","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Lower-layer atypia fits classic AK but extent can vary; avoid making one finding an absolute boundary."}
+{"id":"W03-DE-0371","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0372","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0441","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Infectious folliculitis may include fever; use morphology and distribution as the distinction."}
+{"id":"W03-DE-0442","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"AGEP may occur in patients with psoriasis; trigger latency depends on the culprit."}
+{"id":"W03-DE-0443","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"DRESS taper length is individualized; a 12-week taper is not universally required."}
+{"id":"W03-DE-0444","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"EuroSCAR scoring does not grade the implicated drug group; the question confuses scoring with epidemiology."}
+{"id":"W03-DE-0209","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0210","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The major allergen class is sesquiterpene lactones, with parthenin characteristic of Parthenium hysterophorus."}
+{"id":"W03-DE-0211","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Best offered timing; a later day-7 reading can detect reactions missed by the listed schedule."}
+{"id":"W03-DE-0212","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Submental sparing is more typical of photodistribution, whereas eyelids and retroauricular sites favor airborne disease."}
+{"id":"W5J324","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate of W03-DE-0210 with overlapping chromate/patch-testing objective."}
+{"id":"W5J325","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Pellagra causes photosensitive dermatitis; 'phototoxic niacin deficiency' is imprecise."}
+{"id":"W03-DE-0113","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Exclamation mark hairs strongly support active alopecia areata but are not strictly pathognomonic."}
+{"id":"W03-DE-0114","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0115","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"'Highest localized regrowth' is stronger than supported; intralesional steroid is a standard option."}
+{"id":"W03-DE-0116","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Lichen planopilaris targets the follicular epithelial interface, not simply the interfollicular junction."}
+{"id":"W5J328","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate of W03-DE-0115; diagnosis is also supplied in the keyed option."}
+{"id":"W03-DE-0629","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0630","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Club hairs support a telogen shedding pattern; they do not by themselves diagnose telogen effluvium."}
+{"id":"W03-DE-0631","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The stem explicitly names the exposure being asked for. Avoid generalizing a shared direct antimitotic mechanism to every listed toxic exposure."}
+{"id":"W03-DE-0632","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0153","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0154","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Ludwig is valid generally, but the specific Christmas-tree description is commonly classified with Olsen."}
+{"id":"W03-DE-0155","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0156","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0977","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0978","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0979","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0980","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Recurrence is common but an unconditional >40% after excision is not well specified; rate depends on series and technique. A single unconditional recurrence percentage is not justified."}
+{"id":"W03-DE-0833","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0834","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0835","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Pulsed dye laser is a reasonable cosmetic option; 'most effective' and guaranteed lack of scarring overstate evidence."}
+{"id":"W03-DE-0836","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Incomplete blanching can be observed, but the specific claimed mechanism needs support. The mechanistic explanation asserts stasis without support."}
+{"id":"W03-DE-0997","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0998","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0999","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-1000","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0593","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0594","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0595","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Investigate clinically relevant causes and ensure age-appropriate screening; automatic occult malignancy workup is not established."}
+{"id":"W03-DE-0596","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0133","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0134","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0135","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Inhibits the shared IL-4 receptor alpha subunit; clarify nomenclature and remove the cue from the answer options."}
+{"id":"W03-DE-0136","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Relative moisture is a proposed explanation for relative diaper sparing, not an absolute causal rule."}
+{"id":"W5J326","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the genetic association in W03-DE-0134 nearly verbatim."}
+{"id":"W03-DE-0513","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0514","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0515","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0516","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Cat fleas spread B. henselae among cats; avoid implying established direct spread to people. Andean bartonellosis vectors are New World sandflies."}
+{"id":"W03-DE-0117","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0118","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0119","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0120","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Imatinib targets PDGFR in DFSP; BCR-ABL and KIT are not the rationale for its activity there."}
+{"id":"W5C457","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Use pathway-specific reasoning for the Wnt/APC distractor; the lip location is not diagnostic."}
+{"id":"W5J339","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Arbitrary facial line is not a dependable diagnostic discriminator; lesion morphology is sufficient. The Ohngren line is not an accepted BCC diagnostic boundary."}
+{"id":"W03-DE-0793","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0794","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0795","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0796","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0169","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0170","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0171","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0172","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0525","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Direct mucosal contact is a classic route; wording presents shared utensils as equally established. Direct nonsexual contact is established; indirect contact through utensils is usually described ..."}
+{"id":"W03-DE-0526","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0527","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0528","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Benzathine penicillin is classic; do not imply azithromycin equivalence for this disease without support."}
+{"id":"W03-DE-0693","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0694","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Hybrid oncocytic-chromophobe histology is characteristic, not unique to Birt-Hogg-Dube. Hybrid tumors are characteristic but not exclusive; sporadic chromophobe tumors occur."}
+{"id":"W03-DE-0695","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Travel advice depends on circumstances and pneumothorax history; routine commercial air travel is not universally restricted."}
+{"id":"W03-DE-0696","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The option omits histological confirmation of at least one qualifying lesion, required in the cited criteria."}
+{"id":"W03-DE-0797","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0798","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0799","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0800","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0373","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0374","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0375","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0376","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0081","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0082","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0083","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0084","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5C452","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Near-duplicate of W03-DE-0081 with the same autoantigen objective. Inherited dystrophic EB results from COL7A1 variants, not anti-collagen VII autoantibodies."}
+{"id":"W5J306","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate clinical presentation of W03-DE-0081; biopsy objective only partly distinct."}
+{"id":"W03-DE-0761","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0762","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0763","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Off-label use is common, but evidence is uncertain and 'first-line' overstates clinical consensus. Sodium thiosulfate mechanism and benefits are uncertain; related management must be individualized."}
+{"id":"W03-DE-0764","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Asks for a triad but the best option names only two components; often includes intimal hyperplasia."}
+{"id":"W03-DE-0413","skip":"Uncertain answer."}
+{"id":"W03-DE-0414","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Drainage and staphylococcal coverage are intended, but an oral-only treatment choice is not safely determined by the scenario. Rationale appropriately says systemic coverage, while keyed option pr..."}
+{"id":"W03-DE-0415","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Spread is through communicating facial/ophthalmic veins; the third explanation does not address its own distractor."}
+{"id":"W03-DE-0416","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The statement on cephalexin resistance is too categorical; prophylaxis is inappropriate for this MRSA scenario."}
+{"id":"W03-DE-0517","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0518","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0519","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0520","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CS08-Q2","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0141","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-exact clinical and answer duplication of CS08-Q2."}
+{"id":"W03-DE-0142","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Classic microscopy description is not a reliable stand-alone diagnostic test."}
+{"id":"W03-DE-0143","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0144","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Needle aspiration is reasonable, but I&D is also accepted and can require fewer repeat procedures; 'preferred' is context-dependent."}
+{"id":"W5E211","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Substantially repeats the neighboring chancroid cases and the immediately preceding smear cue."}
+{"id":"W03-DE-0905","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0906","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0907","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0908","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0945","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0946","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pressure offloading is appropriate; the numerical success claim needs context or evidence."}
+{"id":"W03-DE-0947","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0948","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0821","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0822","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0823","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Stem says it was already excised but leaves completeness and histologic margins unspecified. Complete excision reduces rather than guarantees absence of recurrence."}
+{"id":"W03-DE-0824","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Malignant tumors tend to be larger; 3 cm is not an invariant threshold."}
+{"id":"W03-DE-0281","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0282","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0283","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0284","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Itraconazole is a standard choice; duration should follow clinical and mycologic response, not be taken as fixed."}
+{"id":"W03-DE-0733","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0734","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0735","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0736","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Comparative evidence is limited for newer options; photosensitizers may worsen disease but not invariably or severely."}
+{"id":"W03-DE-0617","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0618","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0619","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"PADI3 modifies hair-shaft proteins; avoid implying a direct lipid-modification function or uniform inheritance."}
+{"id":"W03-DE-0620","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Answer does not contain counseling; trigger reduction and gentle hair-care changes should be included."}
+{"id":"W03-DE-0061","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0062","skip":"Pregnancy-specific procedural treatment needs qualified clinical review."}
+{"id":"W03-DE-0063","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Giant condyloma and verrucous carcinoma terminology overlaps; mention the need to assess for invasive SCC. Giant condyloma is locally aggressive, but equating every case with verrucous carcinoma i..."}
+{"id":"W03-DE-0064","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0957","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0958","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Published antifungal responses exist; do not say all systemic azoles are categorically ineffective."}
+{"id":"W03-DE-0959","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0960","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0745","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0746","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Uroporphyrinogen I forms by spontaneous cyclization; coproporphyrinogen I is downstream, not a direct product of the same step."}
+{"id":"W03-DE-0747","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Hemolysis refers to erythrocyte destruction; 'bone marrow hemolysis' is imprecise."}
+{"id":"W03-DE-0748","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0301","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0302","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A population prevalence estimate does not distinguish the two diagnoses in an individual; denominator and setting need clarification. Contact-site confinement is typical, not strict; epidemiologic..."}
+{"id":"W03-DE-0303","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0304","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5C105","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Mechanism is oversimplified: metal ions may coordinate with peptide/MHC/TCR and activate innate pathways. Nickel primarily coordinates with proteins/peptide-MHC or TCR, unlike electrophilic allerg..."}
+{"id":"W03-DE-0689","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0690","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0691","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Cancer associations are valid, but surveillance recommendations vary by cancer; not all support intensive screening. Medulloblastoma risk is especially marked in SUFU-related disease, not uniforml..."}
+{"id":"W03-DE-0692","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0845","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0846","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Keratin-derived is the pertinent answer; the unexplained galectin parenthesis conflates distinct terms."}
+{"id":"W03-DE-0847","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0848","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0417","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0418","skip":"Skipped for biosafety review."}
+{"id":"W03-DE-0419","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best listed choice for selected localized cases; actual management requires specialist/public-health guidance. Treatment duration depends on exposure and syndrome; historical blanket durations and..."}
+{"id":"W03-DE-0420","skip":"Skipped for biosafety review."}
+{"id":"W03-DE-0565","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0566","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Small intracellular fungi suggest Histoplasma but overlap with other pathogens and need appropriate confirmation."}
+{"id":"W03-DE-0567","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0568","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0197","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0198","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Chronic paronychia is mainly irritant/inflammatory; Candida is frequently secondary colonization rather than the primary cause. State that secondary Candida colonization can occur but is not the p..."}
+{"id":"W03-DE-0199","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0200","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0561","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0562","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Antigen testing is supportive and can cross-react; tissue already shows fungal forms, so 'confirmatory' is too strong. Performance varies by assay, and antigen cross-reactivity precludes calling i..."}
+{"id":"W03-DE-0563","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0564","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0213","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The specific barrier-enzyme explanation is oversimplified; note that these animal larvae do not mature in humans."}
+{"id":"W03-DE-0214","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0215","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0216","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Inability to complete the life cycle is established; the proposed single-enzyme explanation should not be presented as proven."}
+{"id":"W5J334","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Combines the same organism and first-line treatment already tested in W03-DE-0213 and W03-DE-0214."}
+{"id":"W03-DE-0053","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0054","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0055","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0056","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best offered local option, but appropriate therapy depends on species, location, lesion criteria, and regional guidance. Antimonial choice is region/species/lesion dependent; it is not a universal..."}
+{"id":"W03-DE-0057","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0058","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0059","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0060","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0273","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Lupus pernio is characteristic, not by itself pathognomonic; association does not guarantee upper-airway disease."}
+{"id":"W03-DE-0274","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Lupus vulgaris can have little or no caseation, unlike the blanket TB description."}
+{"id":"W03-DE-0275","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0276","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0861","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0862","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Tendon xanthomas also occur in other disorders and do not specifically establish an LDLR mutation."}
+{"id":"W03-DE-0863","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Strongly associated with type III dysbetalipoproteinemia, but 'virtually pathognomonic' overstates specificity. The phenotype is characteristic, not pathognomonic; APOE genotypes are not limited t..."}
+{"id":"W03-DE-0864","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0653","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0654","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0655","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pulmonary disease and vascular tortuosity are prominent in different gene-specific forms; differentiate them. State genotype-dependent pulmonary versus arterial manifestation rather than treating ..."}
+{"id":"W03-DE-0656","skip":"Clinical vignette supports acquired cutis laxa; comparative population frequency is unclear and is not established by the stem."}
+{"id":"W03-DE-0829","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Replace the stigmatizing adjective; coalescent turban-like scalp nodules adequately describe the morphology."}
+{"id":"W03-DE-0830","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0831","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0832","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0165","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0166","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The combination is characteristic; the word 'pathognomonic' is too absolute."}
+{"id":"W03-DE-0167","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Corps ronds are not confined to granular layer; they often occur in the upper spinous/granular epidermis."}
+{"id":"W03-DE-0168","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0585","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Elevated density supports the clinical diagnosis; threshold depends on method and does not define disease in isolation. Density cutoff supports the clinical diagnosis and is not independently conf..."}
+{"id":"W03-DE-0586","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0587","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best offered option, but comparative superiority is not shown and withdrawal of the offending steroid is relevant. Ivermectin can improve disease; 'eradicates' is not guaranteed."}
+{"id":"W03-DE-0588","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0085","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0086","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0087","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Pulmonary embolism does not invariably lower PaO2; rely on the medication exposure and saturation-gap pattern."}
+{"id":"W03-DE-0088","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5G230","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"G6PD assessment is not the sole baseline safety check before systemic dapsone. G6PD testing reduces risk; it cannot prevent all dapsone-associated hemolysis."}
+{"id":"W5J307","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-exact duplicate of W5G230 on the same treatment. The skin autoantigen is TG3; tTG typically denotes tissue transglutaminase TG2."}
+{"id":"W03-DE-0389","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0390","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0391","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0392","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0801","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Near-duplicate inverse of W03-DE-0390; markers support the morphologic diagnosis and are not absolute. Desmoplastic melanoma often lacks HMB-45; CK20 dot-like staining supports but does not alone ..."}
+{"id":"W03-DE-0802","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0803","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Mohs or other margin-controlled surgery is the core answer; CD34 staining is an adjunct, not universally necessary. Recurrence percentages vary with study and technique; do not present approximate..."}
+{"id":"W03-DE-0804","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0069","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0070","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0071","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best option, but adult dermatomyositis can require risk-stratified screening beyond routine age-based tests. Dermatomyositis is associated with malignancy, not always paraneoplastic; use risk-stra..."}
+{"id":"W03-DE-0072","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0965","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0966","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0967","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Skin removal itself is not allergenic, but anaphylaxis to procedural agents is possible; avoid an absolute."}
+{"id":"W03-DE-0968","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The dermatofibroma pattern is characteristic, not pathognomonic."}
+{"id":"W03-DE-0825","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Morpheaform BCC often appears scar-like and need not ulcerate; markers and horn cysts are not absolute."}
+{"id":"W03-DE-0826","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"CK20-positive Merkel cells support the diagnosis, but a variable marker panel cannot replace morphology and sampling. These stains support DTE but are variable; confidence should also rely on morp..."}
+{"id":"W03-DE-0827","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate inversion of the histology in W03-DE-0825."}
+{"id":"W03-DE-0828","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best offered margin-controlled option; uncertainty on a small biopsy may warrant dermatopathology review or further sampling first. Mohs does not replace establishing the diagnosis; discuss diagno..."}
+{"id":"W03-DE-0713","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0714","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Oral isotretinoin is commonly used; comparative evidence for 'most effective' is limited. Isotretinoin can work, but relapse after cessation is common and dose/duration are individualized."}
+{"id":"W03-DE-0715","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0716","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0145","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0146","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0147","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Azithromycin is valid, but regimen should explicitly state the minimum treatment duration as well as complete healing."}
+{"id":"W03-DE-0148","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5E162","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the diagnostic clues and smear/organism association already given in W03-DE-0145."}
+{"id":"W5J316","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-exact duplicate of W03-DE-0145; pseudobuboes are subcutaneous lesions, not another term for absent nodes."}
+{"id":"W03-DE-0217","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"AGEP onset is often rapid but may be later depending on drug; avoid a universal 1–3-day window."}
+{"id":"W03-DE-0218","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"HHV-6 reactivation is an association and not required for DRESS; avoid implying a defining cause."}
+{"id":"W03-DE-0219","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0220","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Slow taper reduces relapse risk; it does not reliably prevent relapse and timing is individualized. Taper length should be individualized. Suspected serious infection can require empiric treatment..."}
+{"id":"W5J310","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the DRESS diagnosis of W03-DE-0217 and almost the same allopurinol vignette as W03-DE-0219."}
+{"id":"W03-DE-0353","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0354","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0355","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Negative KOH supports but does not independently exclude dermatophyte infection."}
+{"id":"W03-DE-0356","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0305","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0306","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0307","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The quoted SCC risk is subtype- and age-dependent; do not generalize it to all RDEB."}
+{"id":"W03-DE-0308","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5A498","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the COL7A1 objective of W03-DE-0305 and discloses the cleavage-plane answer from W03-DE-0306."}
+{"id":"W03-DE-0405","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0406","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Cultures may be collected promptly, but a biopsy should not delay empiric therapy in febrile neutropenia. Urgent IV therapy is correct; selection and adjunctive coverage depend on shock and resist..."}
+{"id":"W03-DE-0407","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0408","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0437","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"HSV-1 is most common, but HSV-2 may cause eczema herpeticum too."}
+{"id":"W03-DE-0438","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Extensive febrile disease in a child favors IV treatment; 'IV or oral' is too broad for the vignette. Urge IV treatment for the described severe child; early treatment reduces, not eliminates, ocu..."}
+{"id":"W03-DE-0439","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"UV can precipitate HSV in some patients, not as a universal effect."}
+{"id":"W03-DE-0440","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Stem asks for one disorder, while the option contains two; also overlaps the Darier complication item."}
+{"id":"W03-DE-0649","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0650","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0651","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Nikolsky sign tests skin shearing and is not restricted to intraepidermal acantholysis."}
+{"id":"W03-DE-0652","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0857","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0858","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Full-thickness biopsy is the classic diagnostic specimen; characteristic MRI can sometimes support diagnosis or guide sampling."}
+{"id":"W03-DE-0859","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Glucocorticoids are the usual first line; methotrexate is a steroid-sparing adjunct often added for severe or refractory cases. Glucocorticoid is the first-line foundation; methotrexate is often a..."}
+{"id":"W03-DE-0860","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0721","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0722","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0723","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0724","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0809","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0810","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use steroid only when infection is reasonably excluded; excision timing follows clinical resolution, not a universal fixed interval."}
+{"id":"W03-DE-0811","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Residual lining increases, but does not guarantee, recurrence or a specific timeline."}
+{"id":"W03-DE-0812","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Usually follicular infundibular, but can also arise by epidermal implantation; the key distinction is keratin, not sebum."}
+{"id":"W03-DE-0937","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Sturge-Weber risk tracks forehead/upper-eyelid capillary malformation rather than exact V1 boundaries."}
+{"id":"W03-DE-0938","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"CHILD syndrome is usually unilateral, but crossing midline or bilateral lesions can occur."}
+{"id":"W03-DE-0939","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Rickets is a recognized association, not necessarily high-probability."}
+{"id":"W03-DE-0940","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Replace 'papilloma' with 'papillomatosis' to name the microscopic change."}
+{"id":"W03-DE-0269","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0270","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the inverse salt-split distinction in W03-DE-0083; dermal binding is not specific across all pemphigoid disorders."}
+{"id":"W03-DE-0271","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0272","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0481","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0482","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0483","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0484","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Best offered measures; antiperspirants are optional and tolerability varies. Drainage is for control of existing tense blisters, not prevention of new blister frequency; irritant treatments should..."}
+{"id":"W03-DE-0401","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0402","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Milian sign favors erysipelas; pinna involvement does not absolutely exclude cellulitis or other infection."}
+{"id":"W03-DE-0403","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Both border descriptors distinguish the diseases in opposite directions; ask which finding favors cellulitis."}
+{"id":"W03-DE-0404","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Toe-web fissures supply a portal; lymphedema is a predisposing condition, not itself a portal."}
+{"id":"W03-DE-0509","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0510","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0511","skip":"Skipped for biosafety review."}
+{"id":"W03-DE-0512","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Oral beta-lactam therapy is reasonable; certainty on duration/rapid resolution and prevention of spread should be qualified."}
+{"id":"W03-DE-0457","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0458","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0459","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0460","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"UV is not standard therapy; claiming it worsens elastotic atypia specifically needs support."}
+{"id":"W03-DE-0453","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0454","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Perivascular cuffing is characteristic, but the especially tight coat-sleeve pattern is often more marked in the deep variant."}
+{"id":"W03-DE-0455","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0456","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use the actual expansion of PEACE: paraneoplastic erythema annulare centrifugum eruption. PEACE may improve with tumor treatment; clearance is not guaranteed or necessary for the association."}
+{"id":"W03-DE-0969","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0970","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"G6PD screening is not the only baseline safety assessment before systemic dapsone."}
+{"id":"W03-DE-0971","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0972","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Reported association, not a validated diagnostic marker; a negative test does not exclude the diagnosis. Reported IgA ANCA is neither sufficiently established nor validated as a diagnostic marker."}
+{"id":"W03-DE-0881","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Not obligate: some patients lack malignancy; association frequency depends on the reviewed series."}
+{"id":"W03-DE-0882","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the hallmark speed explicitly supplied in W03-DE-0881."}
+{"id":"W03-DE-0883","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Often improves with tumor control; speed and completeness are variable. Response speed is variable, and cross-reactivity is a proposed mechanism, not established."}
+{"id":"W03-DE-0884","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0749","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0750","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Vasculitis can occur in erythema induratum but is not universally present. Distinguish typical, not mandatory, vasculitis and ulceration patterns."}
+{"id":"W03-DE-0751","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0752","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0537","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0538","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Typically past the contagious period once rash appears in otherwise healthy children; avoid an absolute guarantee. Usually no longer contagious at rash onset for a typical immunocompetent child; d..."}
+{"id":"W03-DE-0539","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The clinical mechanism is transient erythroid arrest; the single-receptor account is incomplete."}
+{"id":"W03-DE-0540","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0109","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"HSV is the leading recognized infectious trigger, but share varies; EBV can rarely be an alternative trigger."}
+{"id":"W03-DE-0110","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0111","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Continuous antivirals can reduce recurrences; they do not guarantee prevention or have one fixed treatment duration."}
+{"id":"W03-DE-0112","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pneumonia with prominent mucositis may fit RIME/MIRM better than classic EM; describe the skin eruption or ask for RIME. The mucositis/pneumonia phenotype is better framed as RIME/MIRM; the overal..."}
+{"id":"W5J350","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Repeats the HSV trigger tested in W03-DE-0109 and largely supplies it with the preceding cold sore. The stated pathogen proportions and exclusion of shorter typical lesions are overcertain."}
+{"id":"W03-DE-0221","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0222","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0223","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A common trigger, but claims of worldwide predominance vary with population and regional TB burden. Avoid unqualified geographic predominance."}
+{"id":"W03-DE-0224","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J335","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Repeats W03-DE-0223, and mixes the infectious answer with noninfectious associations in a single option. The rationale never explains the requested infectious association."}
+{"id":"CS08-Q1","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Antileprosy therapy is normally continued; acute iridocyclitis also requires urgent ophthalmic management. Clofazimine does not act rapidly; continue MDT for ENL unless another contraindication is..."}
+{"id":"W03-DE-0309","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Classic exam model, but ENL mechanisms are not reducible to immune complex vasculitis alone. The immune-complex model is incomplete; dapsone hemolysis is usually oxidative, not classic type II."}
+{"id":"W03-DE-0310","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Avoid 'uniquely' and sex-based shorthand; strict pregnancy-prevention restrictions and indication-specific treatment apply. Rapid benefit is possible, not guaranteed; reproductive-risk precautions..."}
+{"id":"W03-DE-0311","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeated management point from CS08-Q1."}
+{"id":"W03-DE-0312","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Clofazimine is an adjunct with delayed action; differentiated reproductive and specialist considerations should be stated. Avoid a universal high-dose schedule; dose and reproductive consideration..."}
+{"id":"W5E267","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Repeats W03-DE-0309/0310 with interchangeable drugs despite organ-threatening features requiring tailored therapy. Use organ-specific therapy, not interchangeable drugs, and avoid 'never' if other..."}
+{"id":"W5J312","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-duplicate of W5E267; acute eye/nerve involvement needs urgent specialist treatment. Qualify the simplistic mechanism and separate urgent eye/nerve management from specialist adjuncts."}
+{"id":"W03-DE-0313","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Tzanck multinucleated giant cells do not specifically identify neonatal HSV."}
+{"id":"W03-DE-0314","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Decisions about empiric neonatal HSV treatment should not depend on being ill-appearing or awaiting a positive test."}
+{"id":"W03-DE-0315","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Asks for a differentiating criterion but all options are diagnostic labels."}
+{"id":"W03-DE-0316","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5I290","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Combines the diagnosis and management of W03-DE-0314 after disclosing the eosinophils tested in W03-DE-0313. SSSS bullae are generally sterile due to circulating toxin; neutrophils/bacteria are no..."}
+{"id":"W03-DE-0225","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0226","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Fluorophores vary; Malassezia fluorescence should not be ascribed generically to pteridines."}
+{"id":"W03-DE-0227","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0228","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J322","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate combination of the erythrasma diagnosis and treatment in W03-DE-0225/0228."}
+{"id":"W03-DE-0285","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Many definitions use ≥90%; the stem says 'at least' but the option uses strictly >90%. The 10%-BSA distractor explanation reverses the comparison; avoid confounding detachment with erythema."}
+{"id":"W03-DE-0286","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Congenital ichthyosis can persist into adulthood; the relevant distinction is adult onset."}
+{"id":"W03-DE-0287","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0288","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"35.4 C is low but above the usual <35 C hypothermia threshold; mechanism is valid."}
+{"id":"W03-DE-0773","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0774","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The association is valid, but aspirin use depends on bleeding risk and hematologic evaluation; avoid 'immediately' prescribing. Aspirin benefit and dose depend on the MPN and bleeding risk; do not..."}
+{"id":"W03-DE-0775","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0776","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0741","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0742","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Specify fractionated erythrocyte protoporphyrin, especially the metal-free fraction, rather than simply 'blood'."}
+{"id":"W03-DE-0743","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0744","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0989","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0990","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Colonoscopy is especially relevant perianally; additional screening should be site-directed. The quoted prevalence is variable. Baseline cancer screening should be tailored to anatomic subtype and..."}
+{"id":"W03-DE-0991","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Immunostaining profiles may overlap; CDX2/SATB2 and clinical workup can help identify colorectal origin."}
+{"id":"W03-DE-0992","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0917","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0918","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0919","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0920","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"ERT can reduce deposits and slow some organ outcomes, not ensure complete Gb3 clearance."}
+{"id":"W03-DE-0229","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The stem says solitary but lists two separate sites."}
+{"id":"W03-DE-0230","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Lesional patch testing may support causality, but negative results do not exclude it and sensitivity is drug-dependent. Total IgE is not a diagnostic marker of either urticaria or anaphylaxis."}
+{"id":"W03-DE-0231","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Mucosal involvement and severe outcomes can occur in generalized bullous FDE; avoid promising a better prognosis."}
+{"id":"W03-DE-0232","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J337","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Overlaps the recurrent same-site cotrimoxazole case W03-DE-0229; the option also supplies the answer to that item's objective."}
+{"id":"W03-DE-0709","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0710","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"S. aureus is often isolated, but causal wording exceeds evidence for a multifactorial disorder. Superantigen hypersensitivity is a proposed mechanism, not established universally."}
+{"id":"W03-DE-0711","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"A classic combination but not universally first-line; choose with antimicrobial stewardship and consider other first-line options. This is a classic regimen, not a universal first-line recommendat..."}
+{"id":"W03-DE-0712","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats polytrichia explicitly described in W03-DE-0709."}
+{"id":"W03-DE-0701","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Acne starts with follicular plugging, not primary occlusion of the sebaceous gland."}
+{"id":"W03-DE-0702","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Often improves during pregnancy or after menopause, but response is variable; the option names two distinct events."}
+{"id":"W03-DE-0703","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The option lists alternatives, not a combination; evidence does not establish a single standard first-line regimen. Topical regimens lack comparative first-line certainty; potent steroids in axill..."}
+{"id":"W03-DE-0704","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repetition of W03-DE-0703 histologic findings, and 'dermal hallmark' is misleading for infundibular plugging."}
+{"id":"W03-DE-0613","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0614","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Vellus-follicle inflammation can occur, but facial papules can show other changes, including sebaceous prominence."}
+{"id":"W03-DE-0615","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0616","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0685","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-complete cancer penetrance refers to untreated classic FAP."}
+{"id":"W03-DE-0686","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0687","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Keloids can extend beyond the original wound margins, even though they do not invade mesentery."}
+{"id":"W03-DE-0688","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0545","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"EBV is a common reported contemporary trigger, but geographic and vaccination context make the worldwide ranking uncertain. The quoted global ranking is not secure; state EBV is common in studied ..."}
+{"id":"W03-DE-0546","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0547","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0548","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0901","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0902","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0903","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Glomuvenous malformations are characteristically firm and incompletely compressible, unlike ordinary venous malformations. Glomuvenous lesions frequently hurt on pressure; comparative tenderness i..."}
+{"id":"W03-DE-0904","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Excision usually relieves pain, but time to relief and recurrence depend on completeness and care."}
+{"id":"W03-DE-0681","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Duplicates the presenting features and PTCH1 objective of W03-DE-0118."}
+{"id":"W03-DE-0682","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Radiation-field BCC risk is elevated; avoid claiming uniform extreme radiosensitivity or numbers/aggressiveness."}
+{"id":"W03-DE-0683","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0684","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Substantially overlaps the Smoothened-targeting objective of W03-DE-0120."}
+{"id":"W03-DE-0177","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0178","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The prompt asks for a triad, but the option omits degenerated/necrobioitic collagen. Cutaneous TB can show little or no caseation depending on subtype."}
+{"id":"W03-DE-0179","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Diabetes is a reported association; the strength and subgroup specificity vary across studies."}
+{"id":"W03-DE-0180","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0973","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Not all cutaneous B-cell lymphomas form monomorphous follicles."}
+{"id":"W03-DE-0974","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The distinguishing histology largely repeats the findings supplied in W03-DE-0973."}
+{"id":"W03-DE-0975","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Grenz zone is explicitly named in W03-DE-0973 in this same cluster."}
+{"id":"W03-DE-0976","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0265","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0266","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Acantholysis is widespread but usually spares the basal layer; 'full thickness' is misleading. Classically suprabasal with relative basal sparing, not invariably full-thickness."}
+{"id":"W03-DE-0267","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0268","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Assess and treat secondary infection when present; antimicrobials are not required for every flare. Distinguish microbial colonization from secondary infection; reserve targeted antimicrobials for..."}
+{"id":"W03-DE-0433","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"A16 is a classic cause; circulating predominant serotypes, including A6, vary across outbreaks."}
+{"id":"W03-DE-0434","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Temporary arrest usually resolves; avoid absolute predictions for every case."}
+{"id":"W03-DE-0435","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"EV-A71 is strongly associated with neurologic disease but is not the only neurotropic HFMD agent."}
+{"id":"W03-DE-0436","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0657","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0658","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Multidisciplinary NICU support is central; retinoids are specialist-selected and evidence for survival is observational. Evidence for early retinoids is observational; avoid unqualified survival a..."}
+{"id":"W03-DE-0659","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0660","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Sepsis and ventilatory restriction are important; the pooled 'majority' claim is unsupported and not a single complication."}
+{"id":"W03-DE-0533","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0534","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Posterior lesions favor herpangina; swollen anterior gingiva favors HSV, so both options express valid contrast if direction is unspecified."}
+{"id":"W03-DE-0535","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0536","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Almost repeats the EV-A71 neurologic complication objective in W03-DE-0435."}
+{"id":"W03-DE-0017","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Multinucleated giant cells are most characteristic, but other cytopathic keratinocyte changes can appear; PCR is preferred."}
+{"id":"W03-DE-0018","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0019","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0020","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Near-duplicate of W03-DE-0437, with diagnosis rather than pathogen as the requested label. Eczema coxsackium can favor eczematous skin and mimic eczema herpeticum."}
+{"id":"W03-DE-0233","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Keratitis is ocular, not intraocular; the sign raises risk but does not determine whether complications occur."}
+{"id":"W03-DE-0234","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0235","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Valacyclovir treats acute zoster; reduction in postherpetic-neuralgia incidence is not firmly established, and duration is omitted. Rationale does not establish PHN prevention; do not generalize a..."}
+{"id":"W03-DE-0236","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the Tzanck finding already tested in W03-DE-0017; it cannot distinguish HSV and VZV."}
+{"id":"W5J331","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-exact duplication of W03-DE-0233 including the Hutchinson-sign vignette and ocular-risk objective. Early antivirals are preferred, but the 72-hour window must not imply denying treatment to l..."}
+{"id":"W03-DE-0121","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0122","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0123","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Adalimumab is a valid listed choice; avoid implying it is the only approved or universally first-line biologic."}
+{"id":"W03-DE-0124","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J348","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Near-exact duplicate of W03-DE-0121. IgA deposition in dermatitis herpetiformis is classically in papillary dermis, not eccrine ducts."}
+{"id":"W03-DE-0317","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0318","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0319","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Antipseudomonal activity is susceptibility-dependent; significant systemic features warrant reassessment rather than assumed outpatient oral therapy. Susceptibility and severity matter; an oral ag..."}
+{"id":"W03-DE-0320","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5E243","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Combines the same causal and treatment objectives of W03-DE-0317 and W03-DE-0318."}
+{"id":"W03-DE-0045","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0046","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0047","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The granular layer in X-linked ichthyosis can be normal or thickened, rather than uniformly prominent."}
+{"id":"W03-DE-0048","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0785","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0786","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0787","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0788","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Reduced melanocytes can support IGH, but findings are variable and early vitiligo may retain some melanocytes. Melanocyte density can vary by lesion and method in both disorders; avoid an all-or-n..."}
+{"id":"W03-DE-0449","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0450","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Intussusception is the vignette diagnosis and classically ileoileal; 'most common life-threatening' need not be asserted."}
+{"id":"W03-DE-0451","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Serial urine and BP checks are appropriate; avoid implying that three months invariably suffices."}
+{"id":"W03-DE-0452","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"ITP need not produce severe thrombocytopenia; CBC supports rather than independently defines the differential."}
+{"id":"W03-DE-0237","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0238","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Name exfoliative-toxin cleavage of desmoglein 1 clearly instead of the shorthand 'vs Dsg-1'. Desmoglein-1 cleavage is correct; the historical phage-group restriction is too categorical."}
+{"id":"W03-DE-0239","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Best offered agent; 'daily' is ambiguous and may imply an incorrect once-daily regimen."}
+{"id":"W03-DE-0240","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Antibiotics treat impetigo; evidence is insufficient to say they prevent PSGN, not simply that prevention is rare. Skin GAS may contribute to rheumatic-fever risk in some settings; avoid excluding..."}
+{"id":"W5J346","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate combining the organism and topical treatment of W03-DE-0237/0239."}
+{"id":"W03-DE-0189","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0190","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0191","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Urgent retinal evaluation is correct, but treatment depends on retinal findings; detachment is not inevitable without laser."}
+{"id":"W03-DE-0192","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0837","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Visual risk needs urgent specialist management; prematurity and corrected age affect safe propranolol initiation and monitoring."}
+{"id":"W03-DE-0838","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-DE-0839","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Avoid defining Sturge-Weber risk by a strict V1 dermatome."}
+{"id":"W03-DE-0840","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Explain explicitly that abdominal ultrasound is the indicated screening test."}
+{"id":"W03-DE-0661","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Modern nomenclature is generalized severe junctional EB; Herlitz is historical."}
+{"id":"W03-DE-0662","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Repeats the lamina lucida plane explicitly given in W03-DE-0661."}
+{"id":"W03-DE-0663","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Pyloric atresia classically causes nonbilious vomiting; the stem's bilious vomiting conflicts with the level of obstruction. The rationale must reconcile the nonbilious presentation and recognize ..."}

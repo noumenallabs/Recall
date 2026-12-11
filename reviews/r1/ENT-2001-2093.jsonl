@@ -1,0 +1,93 @@
+{"id":"W02-EN-384","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-431","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-514","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-534","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-549","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-591","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-678","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-689","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-696","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-698","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-699","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-701","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-708","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-709","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-773","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-782","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-869","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-870","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-871","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-873","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-874","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-875","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-876","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Distractor feedback calls valid observations incorrect; explain that they are formal criteria, not complementary findings."}
+{"id":"W02-EN-882","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-883","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-961","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0357","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Definite Meniere requires fluctuating aural symptoms, not aural fullness specifically; wording overstates what excludes it."}
+{"id":"W03-EN-0358","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Weeks alone do not meet PPPD duration (at least 3 months), and recurrent seconds-long vestibular migraine bursts can aggregate."}
+{"id":"W03-EN-0359","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Attack feature is photophobia AND phonophobia or visual aura; one light/sound symptom alone is insufficient, and at least half of episodes must qualify."}
+{"id":"W03-EN-0360","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"These are preventive alternatives, not a regimen or universal first line. Remove unsupported claim that gentamicin worsens migraine dizziness."}
+{"id":"W03-EN-0069","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Recent viral illness and no hearing loss support but do not define neuritis; compatible peripheral signs and exclusion of mimics matter."}
+{"id":"W03-EN-0070","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Key omits direction-fixed horizontal nystagmus, which its rationale adds. Abnormal HIT and no skew alone are not a reassuring HINTS pattern."}
+{"id":"W03-EN-0071","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Superior division is usual, but a viral mechanism and the proposed edema susceptibility should be framed as hypotheses."}
+{"id":"W03-EN-0072","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0349","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":true,"explanations_correct":true,"issues":"Rightward HIT supports a rightward VOR deficit; it does not establish peripheral localization by itself in acute continuous vertigo."}
+{"id":"W03-EN-0350","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"vHIT estimates VOR gain and detects covert saccades; its gain measurement is not exact and depends on technical quality."}
+{"id":"W03-EN-0351","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0352","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0797","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"No facial motor fibers is correct, but only autonomic fibers omits palatal taste afferents; clarify whether reported dry-eye rates measure lasting symptoms."}
+{"id":"W03-EN-0798","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Chorda tympani is a CN VII branch that joins the V3 lingual nerve, not itself a V3 branch."}
+{"id":"W03-EN-0799","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0800","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0057","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Classic ANUG has fusobacteria and oral spirochetes; Borrelia spp. is outdated wording and specific taxa alone do not explain this polymicrobial disease."}
+{"id":"W03-EN-0058","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0059","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Confuses necrotising ulcerative gingivitis with Vincent angina (ulcerative tonsillitis). Clarify why systemic antibiotic is warranted."}
+{"id":"W03-EN-0060","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Remove Vincent angina synonym: the precursor described is necrotizing periodontal disease, not ulcerative tonsillitis."}
+{"id":"W5E293","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Near-duplicate of W03-EN-0057; conflates ANUG with ulcerative tonsillitis and treats a historical named pair as the full etiology."}
+{"id":"W03-EN-0117","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0118","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The superficial lamina propria is loose and relatively paucicellular, not acellular."}
+{"id":"W03-EN-0119","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Phonosurgery is definitive when needed, but some polyps regress or improve with conservative management; surgery is not obligatory."}
+{"id":"W03-EN-0120","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"There is one anterior commissure; avoid opposing raw mucosal surfaces. Flap preservation also protects the vibratory cover."}
+{"id":"W03-EN-0805","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Histologic sampling is warranted; excisional biopsy is not universally mandatory. Rationale supports biopsy generally but not mandatory excision."}
+{"id":"W03-EN-0806","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Specify a lesion appropriate for microflap excision. Sampling must be deep enough to assess invasion; superficial removal alone may not suffice."}
+{"id":"W03-EN-0807","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"An irregular perpendicular vascular pattern raises concern but is not a histologic diagnosis of high-grade dysplasia or SCC."}
+{"id":"W03-EN-0808","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0605","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0606","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Coverage from skull base through aortic arch is appropriate; avoid calling contrast CT uniquely mandatory because appropriate MRI may be used."}
+{"id":"W03-EN-0607","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0608","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Temporary injection may reduce aspiration while recovery is possible; it does not invariably prevent aspiration or last the whole recovery window."}
+{"id":"W03-EN-0413","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0414","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0415","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0416","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Complete cyst-wall removal reduces recurrence risk. Intact removal is preferred, not essential or a guarantee, and needle-puncture recurrence is overstated."}
+{"id":"W02-EN-100","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-102","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate of W03-EN-0414: both discriminate cyst versus polyp using marked local reduction of mucosal wave."}
+{"id":"W02-EN-103","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-172","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Substantial overlap with W03-EN-0117 and W03-EN-0118, reusing the Reinke edema diagnosis and superficial lamina propria discriminator."}
+{"id":"W02-EN-173","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate of W03-EN-0413: both use a longitudinal vocal-fold furrow to diagnose sulcus vocalis."}
+{"id":"W5J233","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0633","answer":2,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"TEP uniquely uses pulmonary air, but the fastest acquisition claim is unsupported; avoid promising the best voice or assuming all prostheses prevent leakage."}
+{"id":"W03-EN-0634","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0635","answer":3,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Central leakage may reflect debris or mixed biofilm; assess/clean before replacing if appropriate. Antifungal hygiene is not routinely needed or a guarantee."}
+{"id":"W03-EN-0636","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0533","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0534","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0535","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0536","answer":0,"well_formed":false,"key_correct":false,"rationale_correct":false,"explanations_correct":false,"issues":"Early implantation may yield comparable outcomes, not uniformly excellent speech. Normal MRI does not establish preserved spiral ganglion function."}
+{"id":"W03-EN-0097","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0098","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0099","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0100","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-175","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-570","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-675","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-936","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-EN-938","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5A175","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5H202","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Near-duplicate of W5A175 and W5J237: classic Zenker vignette and the same Killian space/inferior constrictor boundaries."}
+{"id":"W5J237","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Near-duplicate of W5H202. Abnormal opening or reduced compliance is more accurate than attributing Zenker formation to proven cricopharyngeal spasm."}
+{"id":"W03-EN-0397","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0398","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-EN-0399","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Use zygomaticomaxillary articulation rather than the ambiguous abbreviation ZMC, and ask for articulations rather than buttresses."}
+{"id":"W03-EN-0400","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"A documented preoperative ocular assessment is important; whether formal ophthalmology consultation is mandatory depends on findings and local protocol."}

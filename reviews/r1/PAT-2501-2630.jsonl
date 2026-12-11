@@ -1,0 +1,130 @@
+{"id":"W01-PA-212","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-213","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0316","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0317","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0318","answer":3,"well_formed":false,"issues":"The keyed rosettes are characteristic rather than exclusive; a distractor also overstates the specificity of Call-Exner bodies.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0319","answer":1,"well_formed":false,"issues":"The prompt asks for one second cancer, the choice gives two, and the explanation substitutes a different tumor for the soft-tissue sarcoma part.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0320","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0321","answer":3,"well_formed":true,"issues":"The universal >50% prevalence claim is unnecessary and varies by tumor type and dataset.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0322","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0323","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0324","answer":0,"well_formed":true,"issues":"Specify well-differentiated and dedifferentiated liposarcoma rather than the entire tumor family.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0325","answer":0,"well_formed":false,"issues":"Strong diffuse staining supports, but does not prove, missense TP53 status. The keyed rationale also overgeneralizes the mechanism of mutant protein accumulation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5A441","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A445","answer":0,"well_formed":true,"issues":"Functional inactivation of both alleles is meant; physical loss is not required.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C154","answer":3,"well_formed":true,"issues":"Biallelic RB1 inactivation is correct; the explanation implies LOH specifically rather than allowing other somatic second hits.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E189","answer":2,"well_formed":true,"issues":"Distal ileum is correct; the lesions perforate through ulcerated necrotic Peyer patches rather than from hyperplasia alone.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-319","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-320","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0796","answer":2,"well_formed":true,"issues":"The final distractor explanation addresses HPV but omits that prior pelvic radiation can increase bladder cancer risk. The keyed pair remains best.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0797","answer":0,"well_formed":true,"issues":"The molecular contrast is conventional, but the rationale presents progression of flat CIS to lethal muscle-invasive disease as universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0798","answer":1,"well_formed":true,"issues":"Date and source the Egypt percentage or leave it out; the association is classically described.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0799","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0800","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C169","answer":2,"well_formed":true,"issues":"One distractor incorrectly calls compounds that need metabolic activation direct procarcinogens.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C390","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG15-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-092","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-384","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-562","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-581","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-582","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-677","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C170","answer":3,"well_formed":true,"issues":"Focal nodular hyperplasia is a hyperplastic hepatocyte response associated with altered blood flow, not itself a vascular malformation.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C345","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C346","answer":1,"well_formed":true,"issues":"The distractor rationale misleadingly labels angiosarcoma as HHV-8-associated; that association characterizes Kaposi sarcoma.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"GH04-Q1","skip":"The stem does not establish the clinical prerequisites for one first-line treatment."}
+{"id":"PG05-Q3","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SP06-Q2","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0466","answer":0,"well_formed":true,"issues":"The normal-plasma correction clue belongs to a ristocetin-induced platelet agglutination mixing study, not a routine cofactor result.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0467","answer":3,"well_formed":true,"issues":"The subtype is unambiguous; desmopressin response is typical, not universal.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0468","answer":3,"well_formed":true,"issues":"The type 2A distractor rationale presents increased proteolysis as the only cause of large-multimer loss; impaired assembly or secretion can also contribute.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0469","answer":2,"well_formed":true,"issues":"The option gives storage sites; vWF is synthesized by endothelial cells and megakaryocytes, not by platelet granules.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0470","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C077","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C233","answer":0,"well_formed":true,"issues":"The last distractor overstates the predictability of treatment response in type 1; the keyed type 2B explanation is sound.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5G413","skip":"The treatment choice depends on procedure and clinical context not given in the stem."}
+{"id":"W05-PA-0586","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0587","answer":2,"well_formed":true,"issues":"The emergency answer is correct; the transfusion distractor should not present a blanket rule without clinical context.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0588","answer":3,"well_formed":true,"issues":"The bone findings describe the typical contrast rather than making osseous disease impossible.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0589","answer":0,"well_formed":true,"issues":"Dutcher bodies are pseudoinclusions: cytoplasmic immunoglobulin invaginations that appear intranuclear.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0590","answer":2,"well_formed":false,"issues":"The best option combines types I and II; the keyed rationale does not distinguish predominantly occlusive type I from the mixed pattern favored by RF and low C4.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-122","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-395","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-396","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-397","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-460","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-794","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-795","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-796","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B061","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-259","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-260","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-261","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-262","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-263","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-264","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-273","answer":1,"well_formed":true,"issues":"The keyed rationale could explicitly link the mucin pool to duct disruption as asked.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-274","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-275","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-276","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-871","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-872","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-873","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-874","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-875","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-876","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-877","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-878","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C392","answer":1,"well_formed":true,"issues":"The diagnostic morphology is right, but the keyed rationale overstates restriction to older male smokers.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PG18-Q1","answer":0,"well_formed":true,"issues":"Hyper-IgM syndromes can have normal or elevated IgM; other immunoglobulin classes are reduced, not invariably absent.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PA-159","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-710","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-711","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-712","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-713","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-715","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-716","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C125","answer":0,"well_formed":true,"issues":"The Bruton distractor overstates the immunoglobulin finding as total absence of every class rather than markedly reduced levels.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C126","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG08-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG08-Q2","answer":2,"well_formed":true,"issues":"Matrix metalloproteinases degrade matrix; fibroblasts synthesize replacement collagen.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PG08-Q3","answer":1,"well_formed":true,"issues":"The strength range is an approximation. Neither final remodeling nor suture removal has a universal timetable.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG11-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG11-Q2","answer":2,"well_formed":true,"issues":"MMPs degrade provisional collagen; they do not convert it into type I collagen, which fibroblasts synthesize.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PA-027","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-028","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-029","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-629","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-630","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-631","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-632","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PA-633","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0151","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0152","answer":0,"well_formed":true,"issues":"The keyed rationale substitutes a conventional basement membrane for the broader hepatic reticulin and extracellular scaffold named in the answer.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0153","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0154","answer":1,"well_formed":true,"issues":"The keyed rationale correctly says renewal is insufficient. Echo does not show scar pallor, and healed myocardial scar is not necessarily avascular.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PA-0155","answer":2,"well_formed":true,"issues":"Crypt stem cells generate progeny that migrate upward to replace enterocytes; the rationale attributes that migration directly to the stem cells.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0156","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0157","answer":3,"well_formed":true,"issues":"HIF-1 is upstream in hypoxic VEGF-A expression; VEGFR-2 mediates VEGF-A endothelial signaling.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0158","answer":3,"well_formed":true,"issues":"Distinguish Ang1/Tie2 endothelial stabilization from PDGFB-mediated pericyte recruitment.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0159","answer":2,"well_formed":true,"issues":"MMPs break down matrix collagen; newly synthesized type I collagen replaces provisional type III rather than being made by its conversion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0160","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0161","answer":0,"well_formed":false,"issues":"The keyed choice and rationale give a one-week value and eventual strength, not the requested day 10–14 value.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0162","answer":3,"well_formed":true,"issues":"Myofibroblasts mediate contraction, but the rationale gives a single final wound size as if it were universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PA-0163","answer":1,"well_formed":true,"issues":"Retain the local surgical context when calling local infection a common cause of delayed healing.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0164","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0165","answer":3,"well_formed":true,"issues":"The correct option combines two early processes; use neutrophil recruitment alone if asking which cellular event comes first.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0166","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0167","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0168","answer":0,"well_formed":true,"issues":"Keloids are benign; say they extend beyond the original wound margins rather than calling them invasive.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0169","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PA-0170","answer":1,"well_formed":true,"issues":"The vignette is suspicious for SCC, but a distractor treats malignant transformation as established by appearance alone.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C067","answer":0,"well_formed":true,"issues":"The keyed rationale separates priming from mitogenic stimulation; a distractor overstates limited adult cardiomyocyte renewal as no division.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C068","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C069","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C070","answer":3,"well_formed":true,"issues":"A distractor links a precise scar-strength range to vitamin C deficiency without adequate support; the mature scar approximation is sound.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5C072","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5C100","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H070","answer":3,"well_formed":true,"issues":"Use replaced by newly synthesized type I rather than remodeled into to avoid suggesting biochemical conversion.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H071","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}

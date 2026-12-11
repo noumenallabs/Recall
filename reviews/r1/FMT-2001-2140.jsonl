@@ -1,0 +1,140 @@
+{"id":"W03-FM-0231","skip":"Weapon-specific forensic mechanics."}
+{"id":"W03-FM-0232","skip":"Weapon-specific forensic mechanics."}
+{"id":"W03-FM-0377","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The vignette confounds food deprivation with severe dehydration; the classic autopsy association is not diagnostic."}
+{"id":"W03-FM-0378","skip":"Predicting fatal time after inflicted deprivation."}
+{"id":"W03-FM-0379","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0380","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0097","skip":"Sensitive poisoning scenario includes preparation details."}
+{"id":"W03-FM-0098","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0099","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Distinguish antagonism at the benzodiazepine site from broad GABA-A receptor antagonism."}
+{"id":"W03-FM-0100","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5B089","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J481","skip":"Sensitive poisoning scenario includes preparation details."}
+{"id":"W03-FM-0909","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0910","skip":"Timing-sensitive impact harm mechanics."}
+{"id":"W03-FM-0911","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The leading structural pathology and rank order vary by cohort and ascertainment."}
+{"id":"W03-FM-0912","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0373","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"An incidental structural anomaly does not exclude SIDS unless it explains the death."}
+{"id":"W03-FM-0374","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0375","skip":"Revealed rationale includes detectability details for an inflicted injury."}
+{"id":"W03-FM-0376","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Yield varies by cohort and testing criteria; skeletal surveys may find, but cannot categorically exclude, occult trauma."}
+{"id":"W03-FM-0541","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Global prevalence claim and exact stenosis threshold overstate the evidence; no fixed threshold defines the cause."}
+{"id":"W03-FM-0542","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Correct option is truncated; the keyed rationale substitutes an unqualified prevalence claim for the diagnostic histology."}
+{"id":"W03-FM-0543","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0544","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Specify the cited definition; do not equate a one-hour interval with instantaneous death."}
+{"id":"W03-FM-0289","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The preferred adjunct does not replace glucose support and observation; avoid endorsing the stated pediatric dextrose concentration."}
+{"id":"W03-FM-0290","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0291","skip":"Exact pediatric discharge and observation timing requires clinical guideline verification."}
+{"id":"W03-FM-0292","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Drug stimulates endogenous secretion, not proinsulin cleavage; drug screening distinguishes this from other endogenous causes."}
+{"id":"W5G136","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Use receptor-mediated suppression rather than direct channel inhibition, and remove unqualified acute-poisoning dosing."}
+{"id":"W03-FM-0925","skip":"Specific weapon discharge mechanics."}
+{"id":"W03-FM-0926","skip":"Specific projectile and impact mechanics."}
+{"id":"W03-FM-0927","skip":"Revealed rationale includes specific projectile discharge mechanics."}
+{"id":"W03-FM-0928","skip":"Comparative weapon injury and impact mechanics."}
+{"id":"W03-FM-0589","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0590","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Scar appearance and persistence vary; gross findings do not reliably distinguish exact age bands or uniformly establish avascularity."}
+{"id":"W03-FM-0591","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0592","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"CS13-Q2","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0173","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Reported amount is unnecessary to test the treatment decision."}
+{"id":"W03-FM-0174","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"QRS duration is a risk marker; historical thresholds do not reliably predict imminent individual events or their lethality."}
+{"id":"W03-FM-0175","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The final distractor's explanation describes channel opening while the option describes blockade."}
+{"id":"W03-FM-0176","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Do not label the anesthetic unqualifiedly safe in shock-prone poisoning; refractory treatment requires intensive airway and hemodynamic support."}
+{"id":"W5D291","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Reported amount is unnecessary to test the treatment decision."}
+{"id":"W5F485","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Therapy is correctly identified, but QRS thresholds mark risk rather than reliably predicting individual events; treatment targets need context."}
+{"id":"W5J387","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Omit unnecessary amount and do not treat the QRS cutoff as a reliable individual seizure and arrhythmia predictor."}
+{"id":"W03-FM-0621","skip":"Specific chemical crowd-control agent selection."}
+{"id":"W03-FM-0622","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0623","skip":"Exact decontamination instructions and causal claim require clinical verification."}
+{"id":"W03-FM-0624","skip":"Specific conditions for increasing harm from a chemical agent."}
+{"id":"W02-FE-092","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W02-FE-093","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0341","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Do not claim all anticancer drugs are explicitly listed as a class; distinguish category eligibility from clinical suitability."}
+{"id":"W03-FM-0342","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0343","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0344","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"State the required identity verification and distinguish appropriate identifiers from an invariable list of required fields."}
+{"id":"W03-FM-0293","skip":"Sensitive toxin source and exposure specifics."}
+{"id":"W03-FM-0294","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Timely ventilatory support is life-saving but does not guarantee complete recovery."}
+{"id":"W03-FM-0295","skip":"Practical handling and stability details for a potent toxin."}
+{"id":"W03-FM-0296","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Reversible toxic paralysis can mimic loss of brainstem function; awareness is possible but should not be presumed, and secondary injury is possible."}
+{"id":"W5B054","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0153","skip":"Potent poisoning scenario includes a concealment-relevant attribute."}
+{"id":"W03-FM-0154","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Specify prescription pharmaceutical formulation; qualify the unsupported claim about the alternative agent worsening CNS redistribution."}
+{"id":"W03-FM-0155","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0156","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The classic hair finding is supportive, not independently diagnostic."}
+{"id":"W5D494","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0649","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0650","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0651","skip":"Quantified mortality and the proposed causal explanation need clinical verification."}
+{"id":"W03-FM-0652","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Mention eligibility and airway safety if extended into bedside guidance."}
+{"id":"W03-FM-0077","skip":"Forensic detection of a proposed concealment scenario."}
+{"id":"W03-FM-0078","skip":"Revealed rationale includes forensic detectability details relevant to injury concealment."}
+{"id":"W03-FM-0079","skip":"Revealed rationale includes forensic detectability details relevant to injury concealment."}
+{"id":"W03-FM-0080","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Heat-related posture can occur with exposure before or after death; the distractor contrast implies it occurs only postmortem."}
+{"id":"W5J465","skip":"Revealed rationale includes forensic detectability details relevant to injury concealment."}
+{"id":"W03-FM-0217","skip":"Specific mechanics of a violent assault."}
+{"id":"W03-FM-0218","skip":"Specific violent-assault injury and detectability details."}
+{"id":"W03-FM-0219","skip":"Specific mechanics of a violent assault."}
+{"id":"W03-FM-0220","skip":"Revealed explanations include manipulation of assault evidence and its detectability."}
+{"id":"W03-FM-0345","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The named sign is recognizable, but fixed time ranges and earliest status are not reliable across conditions."}
+{"id":"W03-FM-0346","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0347","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Avoid confusing low gastric pH with low acidity and presenting a nominal mixed-meal emptying time as a forensic rule."}
+{"id":"W03-FM-0348","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J453","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Avoid a universal rank or fixed reliable time range; the estimate depends on model and conditions."}
+{"id":"W5J498","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Development times are practical only with the relevant species and temperature data; arrival order and time since colonization can vary."}
+{"id":"W03-FM-0845","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"The stem suggests acidification impairment, but urine pH is insufficient to prove a distal defect and the mechanism is not invariably distal RTA."}
+{"id":"W03-FM-0846","skip":"Specific acute lethality circumstances in an inhalant misuse scenario."}
+{"id":"W03-FM-0847","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The selected option lists two metabolites, and the traditional marker alone cannot reliably confirm exposure."}
+{"id":"W03-FM-0848","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Irreversibility is overbroad; distinguish primary familial brain calcification from secondary hypoparathyroid calcification."}
+{"id":"W5D486","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5D487","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Clarify these are optional adjuncts with limited outcome evidence, not substitutes for indicated therapy."}
+{"id":"W5F432","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"The pattern favors the key, but normoglycemia does not categorically exclude ketoacidosis."}
+{"id":"W5F433","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W5J476","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Distinguish antidote, adjunct, and extracorporeal treatment; the latter depends on severity and defined indications."}
+{"id":"W03-FM-0349","skip":"Sensitive poisoning evidence handling and detectability details."}
+{"id":"W03-FM-0350","skip":"Revealed explanations describe manipulation of forensic toxicology evidence."}
+{"id":"W03-FM-0351","skip":"Impact of a specific poison-evidence handling error on detection."}
+{"id":"W03-FM-0352","skip":"Revealed explanations describe manipulation of forensic toxicology evidence."}
+{"id":"W5J493","skip":"Specific legal-laboratory protocol and contraindications are uncertain."}
+{"id":"W5J494","skip":"Revealed explanations describe manipulation of forensic toxicology evidence."}
+{"id":"W03-FM-0385","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Fracture morphology supports reconstruction, but height does not independently prove braking."}
+{"id":"W03-FM-0386","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Name ground contact clearly and explain the distinction between secondary contact and secondary injuries without mixing classification schemes."}
+{"id":"W03-FM-0387","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Windscreen construction varies; the distractor should not assume an ordinary tempered windshield."}
+{"id":"W03-FM-0388","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0545","skip":"Revealed rationale includes violent-assault injury and detectability specifics."}
+{"id":"W03-FM-0546","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Explain transmission of elevated venous pressure; blanket valvelessness of the jugular veins is anatomically imprecise."}
+{"id":"W03-FM-0547","skip":"Detectability of a specific external injury pattern."}
+{"id":"W03-FM-0548","answer":0,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"This is a recognized complication, but calling it frequent is misleading without defining the cohort."}
+{"id":"W03-FM-0809","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Describe the proposed benefit and mechanism without implying uniform clinical efficacy."}
+{"id":"W03-FM-0810","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"State explicitly that upstream depletion reduces activation, rather than implying direct enzyme inhibition."}
+{"id":"W03-FM-0811","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Shock and cerebral edema are independently important; do not equate clinical thresholds with the onset of saturable protein binding."}
+{"id":"W03-FM-0812","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"These are possible abnormalities, not an established common diagnostic triad."}
+{"id":"W03-FM-0361","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Interpret observed gas in context because decomposition and resuscitation can also produce it."}
+{"id":"W03-FM-0362","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"A distractor promises submillimeter measurement precision without conditioning it on scanner protocol and reconstruction."}
+{"id":"W03-FM-0363","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Correct option is truncated and conflates toxicological analysis with histology."}
+{"id":"W03-FM-0364","answer":3,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"Correct option is incomplete; specify a durable, reviewable non-destructive record."}
+{"id":"W03-FM-0365","answer":2,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The selected analyte generally rises but is not a universal linear postmortem clock."}
+{"id":"W03-FM-0366","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Do not treat a fixed vitreous glucose cutoff plus unspecified ketones as definitive; evaluate quantitative ketones and full autopsy context."}
+{"id":"W03-FM-0367","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0368","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0961","skip":"Chemical warfare agent identification by operational exposure profile."}
+{"id":"W03-FM-0962","skip":"Specific chemical warfare exposure characteristics."}
+{"id":"W03-FM-0963","skip":"Lethality and timing profile for a chemical warfare agent."}
+{"id":"W03-FM-0964","skip":"Potential secondary dissemination of a chemical warfare agent."}
+{"id":"W03-FM-0485","answer":2,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":false,"issues":"Expand the truncated option and describe impaired vitamin K-dependent activation rather than blanket inhibition of protein synthesis."}
+{"id":"W03-FM-0486","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0487","skip":"Exact pediatric exposure threshold and observation plan require clinical guideline verification."}
+{"id":"W03-FM-0488","answer":0,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0981","skip":"Detailed source and exposure specifics for a potent plant toxin."}
+{"id":"W03-FM-0982","skip":"Detailed source and exposure specifics for a potent plant toxin."}
+{"id":"W03-FM-0983","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":"The toxidromes provide a useful distinction but cannot immediately and definitively establish the exposure."}
+{"id":"W03-FM-0984","answer":1,"well_formed":true,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Airway protection and ventilation are appropriate; do not promise full recovery or assume other complications are present."}
+{"id":"W03-FM-0297","skip":"Specific toxin preparation and exposure amount."}
+{"id":"W03-FM-0298","answer":3,"well_formed":true,"key_correct":true,"rationale_correct":true,"explanations_correct":true,"issues":""}
+{"id":"W03-FM-0299","answer":1,"well_formed":false,"key_correct":true,"rationale_correct":false,"explanations_correct":false,"issues":"Mortality benefit is not established across trials; the categorical distractor advice is disputed. Retain specialist review."}
+{"id":"W03-FM-0300","skip":"Preparation method for increasing toxin-related harm."}
+{"id":"W5J488","skip":"Specific toxin preparation and exposure amount."}
+{"id":"W03-FM-0489","skip":"Specific conditions for generating a toxic gas."}
+{"id":"W03-FM-0490","skip":"Specific manipulation and release of a toxic gas."}
+{"id":"W03-FM-0491","skip":"Operational screening detail for a toxic gas."}
+{"id":"W03-FM-0492","skip":"Comparative toxic gas release and lethality profile."}
