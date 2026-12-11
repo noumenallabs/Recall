@@ -1,105 +1,309 @@
-# Obstetrics & Gynaecology: 104 concepts already in Recall (id | title | questions)
+# Obstetrics & Gynaecology: 308 concepts already in Recall (id | title | questions)
 OBG-abnormal-uterine-bleeding | Abnormal uterine bleeding (AUB) | 7
-OBG-aflp | Acute fatty liver of pregnancy (AFLP) | 6
+OBG-aflp | Acute fatty liver of pregnancy (AFLP) | 10
+OBG-acute-heavy-uterine-bleeding-therapy | Acute heavy uterine bleeding therapy | 4
+OBG-acute-uterine-inversion | Acute uterine inversion | 4
 OBG-adenomyosis | Adenomyosis | 7
-OBG-amniotic-fluid | Amniotic fluid disorders | 4
-OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE) | 5
-OBG-anaemia-in-pregnancy | Anaemia in pregnancy | 4
-OBG-cais | Androgen insensitivity (CAIS) | 4
-OBG-antenatal-corticosteroids | Antenatal corticosteroids | 3
-OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH) | 3
-OBG-asherman | Asherman syndrome | 3
-OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS) | 3
+OBG-adenomyosis-imaging-and-medical-care | Adenomyosis imaging and medical care | 4
+OBG-adnexal-mass-management-in-pregnancy | Adnexal mass management in pregnancy | 4
+OBG-age-related-fertility-decline-and-dor | Age-related fertility decline and DOR | 4
+OBG-amniotic-fluid | Amniotic fluid disorders | 8
+OBG-amniotic-fluid-embolism | Amniotic fluid embolism (AFE) | 9
+OBG-anaemia-in-pregnancy | Anaemia in pregnancy | 8
+OBG-cais | Androgen insensitivity (CAIS) | 8
+OBG-antenatal-corticosteroids | Antenatal corticosteroids | 7
+OBG-antepartum-bacterial-and-viral-sepsis | Antepartum bacterial and viral sepsis | 4
+OBG-antepartum-haemorrhage | Antepartum haemorrhage (APH) | 7
+OBG-antepartum-radiation-fetal-dose-limits | Antepartum radiation fetal dose limits | 4
+OBG-anterior-and-posterior-compartment-pop | Anterior and posterior compartment POP | 4
+OBG-anticoagulants-and-lithium-in-pregnancy | Anticoagulants and lithium in pregnancy | 4
+OBG-antiepileptic-and-folate-teratogenesis | Antiepileptic and folate teratogenesis | 4
+OBG-antimicrobial-safety-during-pregnancy | Antimicrobial safety during pregnancy | 4
+OBG-apgar-score-and-neonatal-resuscitation | Apgar score and neonatal resuscitation | 4
+OBG-asherman | Asherman syndrome | 7
+OBG-assisted-reproduction | Assisted reproduction (IVF, OHSS) | 7
+OBG-asthma-management-during-pregnancy | Asthma management during pregnancy | 4
+OBG-bacterial-vaginosis-and-amsel-criteria | Bacterial vaginosis and Amsel criteria | 4
+OBG-barrier-contraception-and-spermicides | Barrier contraception and spermicides | 4
 OBG-benign-uterine-and-pelvic-disorders | Benign uterine and pelvic disorders | 247
+OBG-biophysical-profile-and-manning-score | Biophysical profile and Manning score | 4
+OBG-bishop-score-and-cervical-ripening | Bishop score and cervical ripening | 4
+OBG-blunt-trauma-in-pregnancy-management | Blunt trauma in pregnancy management | 4
+OBG-borderline-ovarian-tumours-and-fertility | Borderline ovarian tumours and fertility | 4
+OBG-breech-presentation-and-ecv | Breech presentation and ECV | 4
+OBG-brenner-tumour-of-ovary | Brenner tumour of ovary | 4
+OBG-caesarean-section-technique-and-risks | Caesarean section technique and risks | 4
 OBG-cardiac-disease-in-pregnancy | Cardiac disease in pregnancy | 6
+OBG-cardinal-movements-of-vertex-labour | Cardinal movements of vertex labour | 4
 OBG-cervical-cancer | Cervical cancer | 18
+OBG-cervical-cancer-figo-staging-and-care | Cervical cancer FIGO staging and care | 4
+OBG-cervical-cancer-in-pregnancy-management | Cervical cancer in pregnancy management | 4
+OBG-cervical-insufficiency-and-cerclage | Cervical insufficiency and cerclage | 4
+OBG-cervical-intraepithelial-neoplasia | Cervical intraepithelial neoplasia (CIN) | 4
 OBG-cervical-screening-cin | Cervical screening & CIN | 5
+OBG-cervical-stenosis-and-haematometra | Cervical stenosis and haematometra | 4
 OBG-cholestasis-of-pregnancy | Cholestasis of pregnancy (ICP) | 5
+OBG-chorioamnionitis | Chorioamnionitis (intraamniotic) | 4
+OBG-chronic-pelvic-pain-myofascial-and-cbt | Chronic pelvic pain myofascial and CBT | 4
+OBG-clear-cell-and-endometrioid-ovarian-ca | Clear cell and endometrioid ovarian ca | 4
 OBG-combined-oral-contraceptives | Combined oral contraceptives (COC) | 7
-OBG-torch-infections | Congenital infections (TORCH) | 2
+OBG-combined-oral-contraceptives-who-mec | Combined oral contraceptives WHO MEC | 4
+OBG-condylomata-acuminata-genital-warts | Condylomata acuminata genital warts | 4
+OBG-congenital-adrenal-hyperplasia-21-oh | Congenital adrenal hyperplasia 21-OH | 4
+OBG-congenital-diaphragmatic-hernia-prenatal | Congenital diaphragmatic hernia prenatal | 4
+OBG-torch-infections | Congenital infections (TORCH) | 6
+OBG-congenital-syphilis-clinical-stigmata | Congenital syphilis clinical stigmata | 4
 OBG-contraception-and-family-planning | Contraception and family planning | 28
+OBG-copper-and-levonorgestrel-iud-care | Copper and levonorgestrel IUD care | 4
+OBG-dermatoses-of-pregnancy-puppp-and-aep | Dermatoses of pregnancy PUPPP and AEP | 4
 OBG-gestational-diabetes | Diabetes in pregnancy (GDM) | 12
-OBG-pregnancy-dating | Diagnosis & dating of pregnancy | 4
+OBG-pregnancy-dating | Diagnosis & dating of pregnancy | 8
+OBG-diagnostic-and-operative-hysteroscopy | Diagnostic and operative hysteroscopy | 4
 OBG-down-syndrome | Down syndrome (trisomy 21) | 9
 OBG-early-pregnancy-complications-and-gtd | Early pregnancy complications and GTD | 29
+OBG-eclampsia-mgso4-pritchard-and-zuspan | Eclampsia MgSO4 Pritchard and Zuspan | 4
 OBG-ectopic-pregnancy | Ectopic pregnancy | 16
+OBG-ectopic-pregnancy-methotrexate-criteria | Ectopic pregnancy methotrexate criteria | 4
 OBG-emergency-contraception | Emergency contraception | 5
+OBG-emergency-contraception-regimens | Emergency contraception regimens | 4
 OBG-endometrial-cancer | Endometrial cancer | 9
+OBG-endometrial-carcinoma-2023-figo-staging | Endometrial carcinoma 2023 FIGO staging | 4
+OBG-endometrial-hyperplasia-and-ein | Endometrial hyperplasia and EIN | 4
+OBG-endometrioma-and-deep-endometriosis | Endometrioma and deep endometriosis | 4
 OBG-endometriosis | Endometriosis | 35
+OBG-episiotomy-and-perineal-tears | Episiotomy and perineal tears | 4
 OBG-epithelial-ovarian-cancer | Epithelial ovarian cancer | 7
+OBG-face-and-brow-malpresentations | Face and brow malpresentations | 4
+OBG-female-infertility-tubal-and-ovarian | Female infertility tubal and ovarian | 4
+OBG-fertility-awareness-and-withdrawal | Fertility awareness and withdrawal | 4
+OBG-fertility-preservation-in-cancer-care | Fertility preservation in cancer care | 4
+OBG-fetal-circulation-and-postnatal-shunts | Fetal circulation and postnatal shunts | 4
+OBG-fetal-doppler-velocimetry-in-fgr | Fetal Doppler velocimetry in FGR | 4
+OBG-fetal-ductus-arteriosus-and-pge1 | Fetal ductus arteriosus and PGE1 | 4
 OBG-fgr | Fetal growth restriction (FGR) | 5
+OBG-fetal-growth-restriction-types | Fetal growth restriction (FGR) types | 4
+OBG-fetal-haemoglobin-and-oxygen-transfer | Fetal haemoglobin and oxygen transfer | 4
 OBG-fetal-monitoring | Fetal monitoring (CTG, NST, BPP) | 9
+OBG-fetal-skull-diameters-and-moulding | Fetal skull diameters and moulding | 4
 OBG-fetal-surveillance-and-antenatal-imaging | Fetal surveillance and antenatal imaging | 212
-OBG-granulosa-cell-tumour | Granulosa cell tumour | 4
-OBG-gbs | Group B streptococcus (GBS) | 2
+OBG-fetal-ventriculomegaly-and-hydrocephalus | Fetal ventriculomegaly and hydrocephalus | 4
+OBG-fibroids-figo-classification-and-uae | Fibroids FIGO classification and UAE | 4
+OBG-first-trimester-aneuploidy-screening | First-trimester aneuploidy screening | 4
+OBG-fourth-trimester-postpartum-visit-care | Fourth trimester postpartum visit care | 4
+OBG-functional-hypothalamic-amenorrhoea | Functional hypothalamic amenorrhoea | 4
+OBG-functional-ovarian-and-luteal-cysts | Functional ovarian and luteal cysts | 4
+OBG-gastroschisis-vs-omphalocele-prenatal | Gastroschisis vs omphalocele prenatal | 4
+OBG-genitourinary-syndrome-of-menopause | Genitourinary syndrome of menopause | 4
+OBG-gestational-choriocarcinoma-metastases | Gestational choriocarcinoma metastases | 4
+OBG-gestational-diabetes-screening-and-care | Gestational diabetes screening and care | 4
+OBG-gestational-thrombocytopenia | Gestational thrombocytopenia | 4
+OBG-granulosa-cell-tumour | Granulosa cell tumour | 8
+OBG-gbs | Group B streptococcus (GBS) | 6
+OBG-gtn-figo-scoring-and-chemotherapy | GTN FIGO scoring and chemotherapy | 4
 OBG-gynaecologic-oncology-and-imaging | Gynaecologic oncology and imaging | 66
 OBG-gynaecological-infections-and-anomalies | Gynaecological infections and anomalies | 8
 OBG-hellp-syndrome | HELLP syndrome | 5
-OBG-hiv-in-pregnancy | HIV in pregnancy | 1
+OBG-hellp-syndrome-diagnosis-and-care | HELLP syndrome diagnosis and care | 4
+OBG-hepatitis-e-fulminant-failure-pregnancy | Hepatitis E fulminant failure pregnancy | 4
+OBG-hirsutism-and-hyperandrogenism-workup | Hirsutism and hyperandrogenism workup | 4
+OBG-hiv-in-pregnancy | HIV in pregnancy | 5
 OBG-hormones-of-pregnancy | Hormones of pregnancy | 7
+OBG-hpv-vaccination-9-valent-schedules | HPV vaccination 9-valent schedules | 4
 OBG-hydatidiform-mole | Hydatidiform mole | 8
-OBG-hyperemesis-gravidarum | Hyperemesis gravidarum (NVP) | 2
-OBG-hypertension-in-pregnancy | Hypertension in pregnancy | 3
+OBG-hydatidiform-mole-complete-vs-partial | Hydatidiform mole complete vs partial | 4
+OBG-hyperemesis-gravidarum | Hyperemesis gravidarum (NVP) | 6
+OBG-hyperprolactinaemia-and-amenorrhoea | Hyperprolactinaemia and amenorrhoea | 4
+OBG-hypertension-in-pregnancy | Hypertension in pregnancy | 7
 OBG-hypertensive-disorders-of-pregnancy | Hypertensive disorders of pregnancy | 6
-OBG-induction-of-labour | Induction of labour | 3
+OBG-hysteroscopic-septum-and-polyp-resection | Hysteroscopic septum and polyp resection | 4
+OBG-hysteroscopy-distension-media-toxicity | Hysteroscopy distension media toxicity | 4
+OBG-immature-ovarian-teratoma-and-grading | Immature ovarian teratoma and grading | 4
+OBG-imperforate-hymen-and-haematocolpos | Imperforate hymen and haematocolpos | 4
+OBG-induction-of-labour | Induction of labour | 7
+OBG-infectious-cervicitis-chlamydia-and-gc | Infectious cervicitis chlamydia and GC | 4
 OBG-infertility-and-assisted-reproduction | Infertility and assisted reproduction | 29
 OBG-infertility-work-up | Infertility work-up | 6
+OBG-interstitial-cystitis-bladder-pain-care | Interstitial cystitis bladder pain care | 4
+OBG-intrahepatic-cholestasis-of-pregnancy | Intrahepatic cholestasis of pregnancy | 4
+OBG-intrapartum-ctg-and-nichd-categories | Intrapartum CTG and NICHD categories | 4
+OBG-intrapartum-intermittent-auscultation | Intrapartum intermittent auscultation | 4
+OBG-intrauterine-fetal-demise | Intrauterine fetal demise (stillbirth) | 4
+OBG-invasive-prenatal-testing | Invasive prenatal testing (CVS/amnio) | 4
+OBG-krukenberg-tumour | Krukenberg tumour | 4
+OBG-labial-adhesions-in-prepubertal-girls | Labial adhesions in prepubertal girls | 4
 OBG-labour-delivery-and-puerperium | Labour, delivery and puerperium | 70
 OBG-lactation | Lactation physiology | 5
+OBG-lactational-mastitis-and-breast-abscess | Lactational mastitis and breast abscess | 4
+OBG-laparoscopic-hysterectomy-trocar-setup | Laparoscopic hysterectomy trocar setup | 4
 OBG-lichen-sclerosus | Lichen sclerosus & vulvar cancer | 6
+OBG-lichen-sclerosus-and-vulvar-dermatoses | Lichen sclerosus and vulvar dermatoses | 4
 OBG-larc | Long-acting contraception (LARC) | 6
+OBG-lower-genitourinary-trauma-and-fgm | Lower genitourinary trauma and FGM | 4
 OBG-magnesium-sulfate | Magnesium sulfate (MgSO4) | 6
+OBG-malaria-in-pregnancy-and-artemisinin | Malaria in pregnancy and artemisinin | 4
+OBG-male-infertility-and-semen-analysis | Male infertility and semen analysis | 4
 OBG-malpresentation | Malpresentation (breech, face) | 6
-OBG-maternal-pku | Maternal phenylketonuria | 1
+OBG-maternal-and-congenital-syphilis-care | Maternal and congenital syphilis care | 4
+OBG-maternal-heart-disease-and-mwho-risk | Maternal heart disease and mWHO risk | 4
+OBG-maternal-pelvic-anatomy-and-diameters | Maternal pelvic anatomy and diameters | 4
+OBG-maternal-pku | Maternal phenylketonuria | 5
+OBG-maternal-vaccination-tdap-and-influenza | Maternal vaccination Tdap and influenza | 4
+OBG-mature-cystic-teratoma-and-struma-ovarii | Mature cystic teratoma and struma ovarii | 4
 OBG-mechanism-of-labour | Mechanism of labour | 5
 OBG-medical-disorders-in-pregnancy | Medical disorders in pregnancy | 36
+OBG-medical-termination-of-pregnancy | Medical termination of pregnancy (MTP) | 4
 OBG-meigs-syndrome | Meigs syndrome | 5
+OBG-meigs-syndrome-and-pseudo-meigs-triad | Meigs syndrome and pseudo-Meigs triad | 4
 OBG-menopause | Menopause & hormone therapy | 5
-OBG-miscarriage | Miscarriage & septic abortion | 4
-OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate) | 3
+OBG-menopause-physiology-and-hrt-regimens | Menopause physiology and HRT regimens | 4
+OBG-menstrual-cycle-hpo-axis-physiology | Menstrual cycle HPO axis physiology | 4
+OBG-mifepristone-pharmacology-and-cautions | Mifepristone pharmacology and cautions | 4
+OBG-miscarriage | Miscarriage & septic abortion | 8
+OBG-missed-oral-pills-and-drug-interactions | Missed oral pills and drug interactions | 4
+OBG-mitral-stenosis-in-pregnancy-and-labour | Mitral stenosis in pregnancy and labour | 4
+OBG-monochorionic-twins-taps-and-trap | Monochorionic twins TAPS and TRAP | 4
+OBG-mucinous-ovarian-tumours-and-appendix | Mucinous ovarian tumours and appendix | 4
+OBG-mullerian-anomalies | Mullerian anomalies (MRKH, septate) | 7
+OBG-multiple-gestation-chorionicity-signs | Multiple gestation chorionicity signs | 4
 OBG-multiple-pregnancy-and-complications | Multiple pregnancy and complications | 18
-OBG-neural-tube-defects | Neural tube defects (NTD) | 2
-OBG-operative-vaginal-delivery | Operative vaginal delivery | 2
-OBG-ovarian-cysts | Ovarian cysts & adnexal mass | 3
+OBG-mycoplasma-genitalium-and-sti-cervicitis | Mycoplasma genitalium and STI cervicitis | 4
+OBG-neoadjuvant-chemotherapy-ovarian-cancer | Neoadjuvant chemotherapy ovarian cancer | 4
+OBG-neonatal-abstinence-syndrome | Neonatal abstinence syndrome (NAS) | 4
+OBG-neural-tube-defects | Neural tube defects (NTD) | 6
+OBG-non-classic-cah-and-pregnancy-steroids | Non-classic CAH and pregnancy steroids | 4
+OBG-non-immune-hydrops-fetalis-workup | Non-immune hydrops fetalis workup | 4
+OBG-non-obstetric-surgery-and-anaesthesia | Non-obstetric surgery and anaesthesia | 4
+OBG-normal-labour-stages-and-partograph | Normal labour stages and partograph | 4
+OBG-obesity-in-pregnancy-and-gwg-targets | Obesity in pregnancy and GWG targets | 4
+OBG-obstructed-labour-and-bandl-ring | Obstructed labour and Bandl ring | 4
+OBG-occipitoposterior-position-in-labour | Occipitoposterior position in labour | 4
+OBG-operative-vaginal-delivery | Operative vaginal delivery | 6
+OBG-ovarian-cancer-brca-and-parp-therapy | Ovarian cancer BRCA and PARP therapy | 4
+OBG-ovarian-cancer-staging-and-cytoreduction | Ovarian cancer staging and cytoreduction | 4
+OBG-ovarian-cysts | Ovarian cysts & adnexal mass | 7
+OBG-ovarian-dysgerminoma-diagnosis-and-care | Ovarian dysgerminoma diagnosis and care | 4
 OBG-ovarian-germ-cell-tumours | Ovarian germ cell tumours | 5
+OBG-ovarian-reserve-amh-and-afc-testing | Ovarian reserve AMH and AFC testing | 4
+OBG-ovarian-torsion | Ovarian torsion | 4
+OBG-ovarian-yolk-sac-tumour-and-afp-care | Ovarian yolk sac tumour and AFP care | 4
+OBG-overactive-bladder-and-antimuscarinics | Overactive bladder and antimuscarinics | 4
+OBG-ovulation-induction-agents-and-protocols | Ovulation induction agents and protocols | 4
+OBG-paediatric-vulvovaginitis-evaluation | Paediatric vulvovaginitis evaluation | 4
+OBG-palm-coein-abnormal-uterine-bleeding | PALM-COEIN abnormal uterine bleeding | 4
 OBG-partograph-labour-arrest | Partograph & arrest of labour | 7
-OBG-pelvic-inflammatory-disease | Pelvic inflammatory disease (PID) | 3
+OBG-parvovirus-b19-and-fetal-anaemia | Parvovirus B19 and fetal anaemia | 4
+OBG-pcos-2023-rotterdam-and-metabolic-care | PCOS 2023 Rotterdam and metabolic care | 4
+OBG-pelvic-congestion-syndrome-embolisation | Pelvic congestion syndrome embolisation | 4
+OBG-pelvic-floor-hypertonicity-dysfunction | Pelvic floor hypertonicity dysfunction | 4
+OBG-pelvic-inflammatory-disease | Pelvic inflammatory disease (PID) | 7
 OBG-pelvic-organ-prolapse | Pelvic organ prolapse (POP) | 6
-OBG-perimortem-cesarean | Perimortem caesarean delivery | 1
-OBG-physiological-changes | Physiological changes in pregnancy | 10
-OBG-placenta-accreta | Placenta accreta spectrum (PAS) | 7
+OBG-pelvic-organ-prolapse-pop-q-staging | Pelvic organ prolapse POP-Q staging | 4
+OBG-pemphigoid-gestationis-bullous-rash | Pemphigoid gestationis bullous rash | 4
+OBG-perimortem-cesarean | Perimortem caesarean delivery | 5
+OBG-perinatal-depression-screening-and-care | Perinatal depression screening and care | 4
+OBG-peripartum-cardiomyopathy | Peripartum cardiomyopathy | 4
+OBG-physiological-changes | Physiological changes in pregnancy | 14
+OBG-placenta-accreta | Placenta accreta spectrum (PAS) | 11
 OBG-placenta-praevia | Placenta praevia | 8
+OBG-placenta-praevia-types-and-delivery | Placenta praevia types and delivery | 4
 OBG-placental-abruption | Placental abruption | 5
+OBG-placental-abruption-grading-and-dic | Placental abruption grading and DIC | 4
 OBG-placental-disorders-and-haemorrhage | Placental disorders and haemorrhage | 22
+OBG-placental-physiology-and-transfer | Placental physiology and transfer | 4
+OBG-placental-site-trophoblastic-tumour | Placental site trophoblastic tumour | 4
 OBG-pcos | Polycystic ovary syndrome (PCOS) | 7
-OBG-postmenopausal-bleeding | Postmenopausal bleeding | 3
+OBG-post-sterilisation-reversal-vs-ivf | Post-sterilisation reversal vs IVF | 4
+OBG-post-term-pregnancy | Post-term pregnancy | 4
+OBG-postmenopausal-bleeding | Postmenopausal bleeding | 7
+OBG-postmenopausal-osteoporosis | Postmenopausal osteoporosis | 4
+OBG-postpartum-contraception-and-who-mec | Postpartum contraception and WHO MEC | 4
+OBG-postpartum-diastasis-recti-and-pelvic | Postpartum diastasis recti and pelvic | 4
 OBG-postpartum-haemorrhage | Postpartum haemorrhage (PPH) | 19
+OBG-postpartum-psychosis-emergency-care | Postpartum psychosis emergency care | 4
+OBG-postpartum-thyroiditis-biphasic-course | Postpartum thyroiditis biphasic course | 4
+OBG-potter-sequence-and-renal-agenesis | Potter sequence and renal agenesis | 4
+OBG-pph-surgical-and-tamponade-therapy | PPH surgical and tamponade therapy | 4
 OBG-pprom | PPROM | 6
+OBG-pprom-latency-antibiotics-and-timing | PPROM latency antibiotics and timing | 4
 OBG-pre-eclampsia | Pre-eclampsia (PE) | 22
+OBG-precocious-puberty-central-vs-peripheral | Precocious puberty central vs peripheral | 4
+OBG-preeclampsia-aspirin-and-sflt-1-plgf | Preeclampsia aspirin and sFlt-1/PlGF | 4
+OBG-pregnancy-airway-and-trauma-physiology | Pregnancy airway and trauma physiology | 4
+OBG-pregnancy-cardiovascular-haemodynamics | Pregnancy cardiovascular haemodynamics | 4
+OBG-premature-ovarian-insufficiency | Premature ovarian insufficiency | 4
+OBG-premature-thelarche-and-adrenarche | Premature thelarche and adrenarche | 4
+OBG-premenstrual-dysphoric-disorder | Premenstrual dysphoric disorder (PMDD) | 4
 OBG-preterm-labour | Preterm labour | 6
-OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann) | 3
-OBG-primary-dysmenorrhoea | Primary dysmenorrhoea | 2
-OBG-puerperal-sepsis | Puerperal sepsis & mastitis | 4
-OBG-puerperium | Puerperium: lochia & blues | 3
+OBG-preterm-labour-tocolytics-and-mgso4 | Preterm labour tocolytics and MgSO4 | 4
+OBG-primary-amenorrhoea | Primary amenorrhoea (Turner, Kallmann) | 7
+OBG-primary-dysmenorrhoea | Primary dysmenorrhoea | 6
+OBG-pudendal-nerve-block-in-second-stage | Pudendal nerve block in second stage | 4
+OBG-puerperal-sepsis | Puerperal sepsis & mastitis | 8
+OBG-puerperium | Puerperium: lochia & blues | 7
+OBG-radical-hysterectomy-wertheim-meigs | Radical hysterectomy Wertheim-Meigs | 4
+OBG-rectovaginal-fistula-low-vs-high-repair | Rectovaginal fistula low vs high repair | 4
+OBG-recurrent-pregnancy-loss-and-aps | Recurrent pregnancy loss and APS | 4
+OBG-refractory-oab-botox-and-neuromodulation | Refractory OAB Botox and neuromodulation | 4
 OBG-reproductive-endocrinology-and-pcos | Reproductive endocrinology and PCOS | 45
+OBG-retained-placenta-and-manual-removal | Retained placenta and manual removal | 4
 OBG-rh-alloimmunisation | Rh alloimmunisation (anti-D) | 11
+OBG-rh-alloimmunisation-mca-doppler-care | Rh alloimmunisation MCA Doppler care | 4
+OBG-robotic-hysterectomy-and-energy-devices | Robotic hysterectomy and energy devices | 4
+OBG-secondary-amenorrhoea-diagnostic-workup | Secondary amenorrhoea diagnostic workup | 4
+OBG-secondary-postpartum-haemorrhage | Secondary postpartum haemorrhage | 4
+OBG-sertoli-leydig-cell-tumour | Sertoli-Leydig cell tumour | 4
+OBG-sexual-assault-acute-gynaecologic-care | Sexual assault acute gynaecologic care | 4
+OBG-sheehan-syndrome | Sheehan syndrome | 4
+OBG-short-cervix-and-vaginal-progesterone | Short cervix and vaginal progesterone | 4
 OBG-shoulder-dystocia | Shoulder dystocia | 5
-OBG-sle-in-pregnancy | SLE in pregnancy | 2
-OBG-sterilisation | Sterilisation (male & female) | 3
-OBG-third-stage-of-labour | Third stage of labour | 3
+OBG-shoulder-dystocia-manoeuvres-and-risks | Shoulder dystocia manoeuvres and risks | 4
+OBG-sickle-cell-disease-in-pregnancy | Sickle cell disease in pregnancy | 4
+OBG-sickle-cell-trait-and-thalassaemia | Sickle cell trait and thalassaemia | 4
+OBG-single-umbilical-artery-prenatal-workup | Single umbilical artery prenatal workup | 4
+OBG-sle-in-pregnancy | SLE in pregnancy | 6
+OBG-smoking-and-fetal-alcohol-spectrum | Smoking and fetal alcohol spectrum | 4
+OBG-sterilisation | Sterilisation (male & female) | 7
+OBG-subdermal-implant-and-dmpa-injectables | Subdermal implant and DMPA injectables | 4
+OBG-substance-use-and-oud-in-pregnancy | Substance use and OUD in pregnancy | 4
+OBG-tachyarrhythmias-and-scad-in-pregnancy | Tachyarrhythmias and SCAD in pregnancy | 4
+OBG-teratogenic-drugs-in-pregnancy | Teratogenic drugs in pregnancy | 4
+OBG-third-stage-of-labour | Third stage of labour | 7
 OBG-thyroid-in-pregnancy | Thyroid disease in pregnancy | 5
-OBG-tolac-uterine-rupture | TOLAC & uterine rupture | 4
+OBG-thyroid-disorders-in-pregnancy | Thyroid disorders in pregnancy | 4
+OBG-tolac-uterine-rupture | TOLAC & uterine rupture | 8
+OBG-transverse-lie-and-oblique-lie | Transverse lie and oblique lie | 4
+OBG-trichomoniasis-diagnosis-and-partner | Trichomoniasis diagnosis and partner | 4
 OBG-gtn | Trophoblastic neoplasia (GTN) | 6
-OBG-tubal-factor-infertility | Tubal factor infertility | 2
+OBG-tubal-factor-infertility | Tubal factor infertility | 6
+OBG-tuberculosis-in-pregnancy-and-neonate | Tuberculosis in pregnancy and neonate | 4
+OBG-turner-syndrome-and-swyer-dysgenesis | Turner syndrome and Swyer dysgenesis | 4
 OBG-twin-chorionicity | Twin chorionicity | 10
-OBG-ttts | Twin-twin transfusion syndrome (TTTS) | 6
-OBG-cord-prolapse | Umbilical cord prolapse | 3
-OBG-urinary-incontinence | Urinary incontinence | 3
-OBG-urinary-tract-injury | Urinary tract injury (VVF, ureter) | 2
+OBG-twin-delivery-locked-twins-and-b-mode | Twin delivery locked twins and B mode | 4
+OBG-ttts | Twin-twin transfusion syndrome (TTTS) | 10
+OBG-cord-prolapse | Umbilical cord prolapse | 7
+OBG-unexplained-infertility-and-iui-vs-ivf | Unexplained infertility and IUI vs IVF | 4
+OBG-urinary-incontinence | Urinary incontinence | 7
+OBG-urinary-tract-injury | Urinary tract injury (VVF, ureter) | 6
+OBG-urodynamic-testing-and-leak-point | Urodynamic testing and leak point | 4
 OBG-uterine-fibroids | Uterine fibroids (leiomyoma) | 7
-OBG-uterotonic-drugs | Uterotonic drugs | 2
-OBG-uti-in-pregnancy | UTI in pregnancy | 3
+OBG-uterine-physiology-and-endometrial-cycle | Uterine physiology and endometrial cycle | 4
+OBG-uterine-sarcoma-and-leiomyosarcoma | Uterine sarcoma and leiomyosarcoma | 4
+OBG-uterine-tachysystole-and-management | Uterine tachysystole and management | 4
+OBG-uterotonic-drugs | Uterotonic drugs | 6
+OBG-uti-in-pregnancy | UTI in pregnancy | 7
+OBG-vaginal-carcinoma-and-des-exposure | Vaginal carcinoma and DES exposure | 4
+OBG-vaginal-pessaries-for-pelvic-prolapse | Vaginal pessaries for pelvic prolapse | 4
+OBG-vaginal-vs-abdominal-hysterectomy-choice | Vaginal vs abdominal hysterectomy choice | 4
 OBG-vaginitis | Vaginitis (BV, VVC, trichomonas) | 8
-OBG-vasa-praevia | Vasa praevia | 3
-OBG-vte-in-pregnancy | VTE in pregnancy | 3
-OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma) | 4
+OBG-vasa-praevia | Vasa praevia | 7
+OBG-velamentous-cord-insertion-and-risks | Velamentous cord insertion and risks | 4
+OBG-vesicovaginal-fistula-workup-and-repair | Vesicovaginal fistula workup and repair | 4
+OBG-viral-hepatitis-b-and-c-in-pregnancy | Viral hepatitis B and C in pregnancy | 4
+OBG-vte-in-pregnancy | VTE in pregnancy | 7
+OBG-vulval-swellings | Vulval swellings (Bartholin, haematoma) | 8
+OBG-vulvar-carcinoma-staging-and-groin-nodes | Vulvar carcinoma staging and groin nodes | 4
+OBG-vulvar-intraepithelial-neoplasia | Vulvar intraepithelial neoplasia (VIN) | 4
+OBG-vulvodynia-and-vestibulodynia-therapy | Vulvodynia and vestibulodynia therapy | 4
+OBG-vulvovaginal-candidiasis-and-recurrent | Vulvovaginal candidiasis and recurrent | 4
+OBG-who-2025-pph-e-motive-bundle-care | WHO 2025 PPH E-MOTIVE bundle care | 4
+OBG-zika-virus-and-antepartum-hsv-care | Zika virus and antepartum HSV care | 4

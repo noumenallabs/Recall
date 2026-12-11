@@ -1,69 +1,301 @@
-# Ophthalmology: 68 concepts already in Recall (id | title | questions)
-OPH-acanthamoeba-keratitis | Acanthamoeba keratitis | 2
+# Ophthalmology: 300 concepts already in Recall (id | title | questions)
+OPH-a-pattern-and-v-pattern-strabismus | A-pattern and V-pattern strabismus | 4
+OPH-abducens-nerve-palsy | Abducens nerve (CN VI) palsy | 4
+OPH-acanthamoeba-keratitis | Acanthamoeba keratitis | 6
+OPH-accommodative-esotropia | Accommodative esotropia | 4
+OPH-acute-and-chronic-dacryocystitis | Acute and chronic dacryocystitis | 4
 OPH-aacg | Acute angle-closure glaucoma (AACG) | 7
+OPH-acute-retinal-necrosis | Acute retinal necrosis (ARN) | 4
+OPH-adenoid-cystic-carcinoma-lacrimal | Adenoid cystic carcinoma lacrimal | 4
+OPH-adie-tonic-pupil | Adie tonic pupil | 4
+OPH-adult-inclusion-conjunctivitis | Adult inclusion conjunctivitis | 4
 OPH-amd | Age-related macular degeneration (AMD) | 16
+OPH-allergic-fungal-sinusitis-proptosis | Allergic fungal sinusitis proptosis | 4
+OPH-alport-syndrome-ocular-manifestations | Alport syndrome ocular manifestations | 4
 OPH-amblyopia | Amblyopia | 5
+OPH-amblyopia-classification-and-therapy | Amblyopia classification and therapy | 4
+OPH-angioid-streaks-of-bruch-membrane | Angioid streaks of Bruch membrane | 4
+OPH-aniridia | Aniridia (PAX6 mutation) | 4
+OPH-anisometropia-and-aniseikonia | Anisometropia and aniseikonia | 4
 OPH-anterior-segment-anomalies | Anterior segment and iris anomalies | 34
 OPH-anterior-uveitis | Anterior uveitis (iridocyclitis) | 9
+OPH-aphakia-and-pseudophakia-optics | Aphakia and pseudophakia optics | 4
+OPH-aqueous-humor-dynamics-and-drainage | Aqueous humor dynamics and drainage | 4
 OPH-aqueous-humour | Aqueous humour | 11
-OPH-argyll-robertson-pupil | Argyll Robertson pupil | 3
+OPH-argyll-robertson-pupil | Argyll Robertson pupil | 7
+OPH-arteritic-aion | Arteritic AION (giant cell arteritis) | 4
+OPH-astigmatism-and-sturm-conoid | Astigmatism and Sturm conoid | 4
+OPH-atopic-keratoconjunctivitis | Atopic keratoconjunctivitis (AKC) | 4
+OPH-automated-perimetry | Automated perimetry (Humphrey VF) | 4
+OPH-avulsion-of-the-optic-nerve | Avulsion of the optic nerve | 4
+OPH-axenfeld-rieger-syndrome | Axenfeld-Rieger syndrome | 4
+OPH-bacterial-keratitis | Bacterial keratitis | 4
+OPH-band-keratopathy | Band keratopathy | 4
+OPH-bartonella-neuroretinitis | Bartonella neuroretinitis | 4
+OPH-basal-cell-carcinoma-of-the-eyelid | Basal cell carcinoma of the eyelid | 4
+OPH-behcet-uveitis | Behcet uveitis | 4
+OPH-best-vitelliform-macular-dystrophy | Best vitelliform macular dystrophy | 4
 OPH-binocular-vision | Binocular vision and stereopsis | 10
+OPH-birdshot-chorioretinopathy | Birdshot chorioretinopathy (HLA-A29) | 4
+OPH-blepharitis | Blepharitis | 4
+OPH-blepharophimosis-syndrome | Blepharophimosis syndrome (BPES) | 4
+OPH-blepharoptosis | Blepharoptosis (ptosis) | 4
+OPH-blunt-ocular-trauma-and-hyphema | Blunt ocular trauma and hyphema | 4
+OPH-branch-retinal-artery-occlusion | Branch retinal artery occlusion (BRAO) | 4
+OPH-branch-retinal-vein-occlusion | Branch retinal vein occlusion (BRVO) | 4
+OPH-brown-syndrome | Brown syndrome (superior oblique) | 4
+OPH-capillary-hemangioma-of-the-eyelid | Capillary hemangioma of the eyelid | 4
+OPH-carotid-cavernous-fistula | Carotid-cavernous fistula (CCF) | 4
 OPH-cataract-lens | Cataract and lens disorders | 43
 OPH-cataract-surgery-complications | Cataract surgery complications | 9
+OPH-cavernous-hemangioma-of-the-orbit | Cavernous hemangioma of the orbit | 4
+OPH-cavernous-sinus-syndrome | Cavernous sinus syndrome | 4
 OPH-crao | Central retinal artery occlusion (CRAO) | 8
-OPH-cscr | Central serous chorioretinopathy (CSCR) | 3
-OPH-chalazion | Chalazion | 2
-OPH-chemical-eye-burns | Chemical eye burns | 1
+OPH-central-retinal-vein-occlusion | Central retinal vein occlusion (CRVO) | 4
+OPH-cscr | Central serous chorioretinopathy (CSCR) | 7
+OPH-chalazion | Chalazion | 6
+OPH-chemical-eye-burns | Chemical eye burns | 5
+OPH-chiasmal-bitemporal-hemianopia | Chiasmal bitemporal hemianopia | 4
+OPH-chloroquine-and-hcq-maculopathy | Chloroquine and HCQ maculopathy | 4
+OPH-choroidal-metastasis | Choroidal metastasis (breast and lung) | 4
+OPH-choroidal-rupture-after-blunt-trauma | Choroidal rupture after blunt trauma | 4
+OPH-choroideremia | Choroideremia (X-linked CHM gene) | 4
+OPH-climatic-droplet-keratopathy | Climatic droplet keratopathy | 4
 OPH-clinical-optics-lenses | Clinical optics, prisms and lenses | 37
-OPH-congenital-glaucoma | Congenital glaucoma (buphthalmos) | 2
+OPH-coats-disease | Coats disease | 4
+OPH-cogan-microcystic-corneal-dystrophy | Cogan microcystic corneal dystrophy | 4
+OPH-commotio-retinae | Commotio retinae (Berlin edema) | 4
+OPH-congenital-and-pediatric-cataract | Congenital and pediatric cataract | 4
+OPH-congenital-color-vision-deficiency | Congenital color vision deficiency | 4
+OPH-congenital-glaucoma | Congenital glaucoma (buphthalmos) | 6
+OPH-congenital-hypertrophy-of-rpe | Congenital hypertrophy of RPE (CHRPE) | 4
+OPH-congenital-nasolacrimal-duct-obstruction | Congenital nasolacrimal duct obstruction | 4
 OPH-ocular-tumours | Conjunctival and intraocular tumours | 30
+OPH-conjunctival-melanoma-and-pam | Conjunctival melanoma and PAM | 4
 OPH-contact-lenses | Contact lens optics and fitting | 12
+OPH-contact-lens-types-and-complications | Contact lens types and complications | 4
+OPH-cornea-verticillata | Cornea verticillata (vortex keratopathy) | 4
 OPH-corneal-anatomy-surface | Corneal anatomy and ocular surface | 46
+OPH-corneal-arcus-and-lipid-keratopathy | Corneal arcus and lipid keratopathy | 4
+OPH-corneal-collagen-cross-linking | Corneal collagen cross-linking (CXL) | 4
 OPH-corneal-dystrophies-degenerations | Corneal dystrophies and degenerations | 33
 OPH-corneal-endothelium | Corneal endothelium | 10
-OPH-corneal-storage-media | Corneal storage media | 1
+OPH-corneal-graft-rejection | Corneal graft rejection (Khodadoust) | 4
+OPH-corneal-storage-media | Corneal storage media | 5
 OPH-corneal-topography-optics | Corneal topography and aberrometry | 18
+OPH-cover-uncover-and-prism-cover-tests | Cover-uncover and prism cover tests | 4
+OPH-cystoid-macular-edema | Cystoid macular edema (Irvine-Gass) | 4
+OPH-cytomegalovirus-retinitis | Cytomegalovirus (CMV) retinitis | 4
 OPH-diabetic-retinopathy | Diabetic retinopathy (DR) | 14
+OPH-diabetic-snowflake-cataract | Diabetic snowflake cataract | 4
+OPH-direct-vs-indirect-ophthalmoscopy | Direct vs indirect ophthalmoscopy | 4
+OPH-dissociated-vertical-deviation | Dissociated vertical deviation (DVD) | 4
+OPH-dry-eye-disease | Dry eye disease | 4
+OPH-duane-retraction-syndrome | Duane retraction syndrome | 4
+OPH-eales-disease | Eales disease | 4
+OPH-ectopia-lentis | Ectopia lentis (lens subluxation) | 4
 OPH-erg | Electroretinogram (ERG) | 22
+OPH-electroretinography-and-eog | Electroretinography (ERG) and EOG | 4
+OPH-endophthalmitis | Endophthalmitis | 4
+OPH-entropion-and-ectropion | Entropion and ectropion | 4
+OPH-epiblepharon-vs-congenital-entropion | Epiblepharon vs congenital entropion | 4
+OPH-epidemic-keratoconjunctivitis | Epidemic keratoconjunctivitis (EKC) | 4
+OPH-epiphora-and-jones-dye-tests | Epiphora and Jones dye tests | 4
+OPH-epiretinal-membrane | Epiretinal membrane | 4
+OPH-episcleritis | Episcleritis | 4
+OPH-essential-blepharospasm-and-hemifacial | Essential blepharospasm and hemifacial | 4
+OPH-ethambutol-optic-neuropathy | Ethambutol optic neuropathy | 4
+OPH-exposure-keratopathy | Exposure keratopathy (lagophthalmos) | 4
+OPH-exudative-vs-tractional-rd | Exudative vs tractional RD | 4
 OPH-eyelid-lacrimal-disorders | Eyelid and lacrimal gland disorders | 31
+OPH-familial-exudative-vitreoretinopathy | Familial exudative vitreoretinopathy | 4
+OPH-filamentary-keratitis | Filamentary keratitis | 4
+OPH-floppy-eyelid-syndrome | Floppy eyelid syndrome (FES) | 4
+OPH-foster-kennedy-syndrome | Foster Kennedy syndrome | 4
+OPH-fuchs-endothelial-corneal-dystrophy | Fuchs endothelial corneal dystrophy | 4
+OPH-fuchs-heterochromic-iridocyclitis | Fuchs heterochromic iridocyclitis | 4
+OPH-fundus-fluorescein-angiography | Fundus fluorescein angiography (FFA) | 4
 OPH-fungal-keratitis | Fungal keratitis | 5
+OPH-giant-papillary-conjunctivitis | Giant papillary conjunctivitis (GPC) | 4
+OPH-glaucoma-carbonic-anhydrase-alpha | Glaucoma carbonic anhydrase & alpha | 4
+OPH-glaucoma-drainage-devices | Glaucoma drainage devices (GDD) | 4
+OPH-gonioscopy-and-shaffer-angle-grading | Gonioscopy and Shaffer angle grading | 4
+OPH-granular-corneal-dystrophy | Granular corneal dystrophy (TGFBI) | 4
+OPH-gyrate-atrophy | Gyrate atrophy (ornithine excess) | 4
 OPH-hsv-keratitis | Herpes simplex keratitis (HSV) | 5
-OPH-herpes-zoster-ophthalmicus | Herpes zoster ophthalmicus (HZO) | 1
-OPH-horner-syndrome | Horner syndrome | 3
+OPH-herpes-zoster-ophthalmicus | Herpes zoster ophthalmicus (HZO) | 5
+OPH-homonymous-hemianopia-and-meyer-loop | Homonymous hemianopia and Meyer loop | 4
+OPH-hordeolum | Hordeolum (stye) | 4
+OPH-horner-syndrome | Horner syndrome | 7
 OPH-hypertensive-retinopathy | Hypertensive retinopathy | 6
+OPH-idiopathic-intracranial-hypertension | Idiopathic intracranial hypertension | 4
+OPH-idiopathic-orbital-inflammation | Idiopathic orbital inflammation | 4
+OPH-infantile-esotropia | Infantile (congenital) esotropia | 4
+OPH-infectious-vs-allergic-conjunctivitis | Infectious vs allergic conjunctivitis | 4
 OPH-inherited-retinal-dystrophies | Inherited retinal dystrophies | 35
+OPH-intermittent-exotropia | Intermittent exotropia (X(T)) | 4
+OPH-internuclear-ophthalmoplegia | Internuclear ophthalmoplegia (INO) | 4
+OPH-interstitial-keratitis | Interstitial keratitis | 4
+OPH-intraocular-foreign-body-and-siderosis | Intraocular foreign body and siderosis | 4
+OPH-intraocular-lens-power-biometry | Intraocular lens (IOL) power biometry | 4
+OPH-intravitreal-anti-vegf-pharmacology | Intravitreal anti-VEGF pharmacology | 4
+OPH-iridocorneal-endothelial-syndrome | Iridocorneal endothelial (ICE) syndrome | 4
+OPH-jia-associated-pediatric-uveitis | JIA-associated pediatric uveitis | 4
+OPH-kayser-fleischer-ring | Kayser-Fleischer ring (Wilson disease) | 4
 OPH-keratoconus | Keratoconus | 5
+OPH-keratoglobus | Keratoglobus | 4
+OPH-keratometry-and-corneal-topography | Keratometry and corneal topography | 4
+OPH-keratoplasty | Keratoplasty (PKP, DALK, DSAEK, DMEK) | 4
+OPH-lacrimal-gland-pleomorphic-adenoma | Lacrimal gland pleomorphic adenoma | 4
+OPH-laser-photocoagulation-in-ophthalmology | Laser photocoagulation in ophthalmology | 4
+OPH-lasik-and-prk-refractive-surgery | LASIK and PRK refractive surgery | 4
+OPH-lattice-corneal-dystrophy | Lattice corneal dystrophy (amyloid) | 4
+OPH-lattice-retinal-degeneration | Lattice retinal degeneration | 4
+OPH-leber-hereditary-optic-neuropathy | Leber hereditary optic neuropathy | 4
+OPH-limbal-stem-cell-deficiency | Limbal stem cell deficiency (LSCD) | 4
+OPH-loa-loa-subconjunctival-migration | Loa loa subconjunctival migration | 4
+OPH-low-vision-aids-and-kestenbaum-rule | Low vision aids and Kestenbaum rule | 4
 OPH-low-vision-rehabilitation | Low vision aids and rehabilitation | 6
-OPH-mydriatics-cycloplegics | Mydriatics and cycloplegics | 1
+OPH-macular-corneal-dystrophy | Macular corneal dystrophy (AR) | 4
+OPH-macular-hole | Macular hole | 4
+OPH-malignant-glaucoma | Malignant glaucoma (aqueous misdirect) | 4
+OPH-marcus-gunn-jaw-winking-ptosis | Marcus Gunn jaw-winking ptosis | 4
+OPH-megalocornea-versus-buphthalmos | Megalocornea versus buphthalmos | 4
+OPH-methanol-toxic-optic-neuropathy | Methanol toxic optic neuropathy | 4
+OPH-microsporidial-keratitis | Microsporidial keratitis | 4
+OPH-mooren-peripheral-ulcerative-keratitis | Mooren peripheral ulcerative keratitis | 4
+OPH-morning-glory-optic-disc-anomaly | Morning glory optic disc anomaly | 4
+OPH-multiple-evanescent-white-dot-syndrome | Multiple evanescent white dot syndrome | 4
+OPH-mydriatics-cycloplegics | Mydriatics and cycloplegics | 5
+OPH-myotonic-dystrophy-ocular-signs | Myotonic dystrophy ocular signs | 4
 OPH-cnldo | Nasolacrimal duct obstruction | 13
-OPH-neovascular-glaucoma | Neovascular glaucoma (NVG) | 2
+OPH-neovascular-glaucoma | Neovascular glaucoma (NVG) | 6
+OPH-neurotrophic-keratopathy | Neurotrophic keratopathy (CN V palsy) | 4
+OPH-non-arteritic-aion | Non-arteritic AION (NAION) | 4
+OPH-normal-tension-glaucoma | Normal-tension glaucoma (NTG) | 4
+OPH-nutritional-tobacco-alcohol-optic | Nutritional tobacco-alcohol optic | 4
 OPH-oct-retinal-imaging | OCT, OCTA and retinal imaging | 45
+OPH-ocular-albinism-and-oculocutaneous | Ocular albinism and oculocutaneous | 4
+OPH-ocular-cicatricial-pemphigoid | Ocular cicatricial pemphigoid | 4
+OPH-ocular-cysticercosis | Ocular cysticercosis (Taenia solium) | 4
+OPH-ocular-ischemic-syndrome | Ocular ischemic syndrome (OIS) | 4
+OPH-ocular-manifestations-of-systemic-sle | Ocular manifestations of systemic SLE | 4
 OPH-ocular-motility-nystagmus | Ocular motility, gaze and nystagmus | 48
+OPH-ocular-myasthenia-gravis | Ocular myasthenia gravis | 4
+OPH-ocular-onchocerciasis | Ocular onchocerciasis (river blindness) | 4
+OPH-ocular-sarcoidosis | Ocular sarcoidosis | 4
+OPH-ocular-surface-squamous-neoplasia | Ocular surface squamous neoplasia | 4
+OPH-ocular-syphilis | Ocular syphilis (placoid) | 4
+OPH-ocular-toxoplasmosis | Ocular toxoplasmosis | 4
 OPH-ocular-trauma-toxicity | Ocular trauma and drug toxicity | 7
-OPH-ophthalmia-neonatorum | Ophthalmia neonatorum | 3
+OPH-ocular-tuberculosis | Ocular tuberculosis | 4
+OPH-oculomotor-nerve-palsy | Oculomotor nerve (CN III) palsy | 4
+OPH-ophthalmia-neonatorum | Ophthalmia neonatorum | 7
+OPH-optic-disc-drusen | Optic disc drusen | 4
+OPH-optic-disc-pit-and-serous-maculopathy | Optic disc pit and serous maculopathy | 4
+OPH-optic-nerve-glioma | Optic nerve glioma (NF1) | 4
+OPH-optic-nerve-hypoplasia | Optic nerve hypoplasia (de Morsier) | 4
+OPH-optic-nerve-sheath-meningioma | Optic nerve sheath meningioma | 4
 OPH-optic-neuritis | Optic neuritis | 5
 OPH-optic-neuropathies | Optic neuropathies and disc anomalies | 21
+OPH-optical-coherence-tomography | Optical coherence tomography (OCT) | 4
 OPH-orbit-anatomy-pathology | Orbital anatomy and pathology | 30
-OPH-blowout-fracture | Orbital blowout fracture | 3
-OPH-orbital-cellulitis | Orbital cellulitis | 2
+OPH-blowout-fracture | Orbital blowout fracture | 7
+OPH-orbital-cellulitis | Orbital cellulitis | 6
+OPH-orbital-dermoid-cyst | Orbital dermoid cyst | 4
+OPH-orbital-lymphangioma | Orbital lymphangioma (venolymphatic) | 4
+OPH-orbital-mucormycosis | Orbital mucormycosis (rhino-orbital) | 4
+OPH-orbital-varix | Orbital varix (postural proptosis) | 4
 OPH-papilledema | Papilledema | 7
+OPH-parinaud-dorsal-midbrain-syndrome | Parinaud dorsal midbrain syndrome | 4
+OPH-pars-planitis | Pars planitis (intermediate uveitis) | 4
+OPH-pathologic-myopia-and-fuchs-spot | Pathologic myopia and Fuchs spot | 4
+OPH-pellucid-marginal-degeneration | Pellucid marginal degeneration (PMD) | 4
+OPH-persistent-fetal-vasculature | Persistent fetal vasculature (PFV) | 4
+OPH-peters-anomaly | Peters anomaly | 4
+OPH-phacoemulsification-cataract-surgery | Phacoemulsification cataract surgery | 4
+OPH-phacolytic-glaucoma | Phacolytic glaucoma | 4
+OPH-phacomorphic-glaucoma | Phacomorphic glaucoma | 4
+OPH-phlyctenular-keratoconjunctivitis | Phlyctenular keratoconjunctivitis | 4
+OPH-pigment-dispersion-glaucoma | Pigment dispersion glaucoma | 4
+OPH-pinguecula | Pinguecula | 4
+OPH-pinhole-test-and-stenopeic-slit | Pinhole test and stenopeic slit | 4
+OPH-plateau-iris-configuration-and-syndrome | Plateau iris configuration and syndrome | 4
+OPH-polypoidal-choroidal-vasculopathy | Polypoidal choroidal vasculopathy | 4
+OPH-posner-schlossman-syndrome | Posner-Schlossman syndrome | 4
+OPH-posterior-capsular-opacification | Posterior capsular opacification (PCO) | 4
+OPH-posterior-polar-cataract | Posterior polar cataract | 4
+OPH-posterior-polymorphous-corneal-dystrophy | Posterior polymorphous corneal dystrophy | 4
+OPH-posterior-vitreous-detachment | Posterior vitreous detachment (PVD) | 4
+OPH-presbyopia-and-accommodation | Presbyopia and accommodation | 4
+OPH-preseptal-versus-orbital-cellulitis | Preseptal versus orbital cellulitis | 4
+OPH-presumed-ocular-histoplasmosis | Presumed ocular histoplasmosis (POHS) | 4
 OPH-poag | Primary open-angle glaucoma (POAG) | 21
+OPH-primary-vitreoretinal-lymphoma | Primary vitreoretinal lymphoma | 4
+OPH-prostaglandin-analogs-in-glaucoma | Prostaglandin analogs in glaucoma | 4
+OPH-pseudoexfoliation-glaucoma | Pseudoexfoliation glaucoma (PXFG) | 4
+OPH-pterygium | Pterygium | 4
 OPH-pupillary-pathways | Pupillary pathways and anisocoria | 12
+OPH-purtscher-retinopathy | Purtscher retinopathy | 4
 OPH-refractive-errors | Refractive errors | 28
+OPH-reis-bucklers-corneal-dystrophy | Reis-Bucklers corneal dystrophy | 4
+OPH-relative-afferent-pupillary-defect | Relative afferent pupillary defect | 4
 OPH-retinal-anatomy-phototransduction | Retinal anatomy and phototransduction | 36
+OPH-retinal-arterial-macroaneurysm | Retinal arterial macroaneurysm | 4
+OPH-retinal-capillary-hemangioblastoma | Retinal capillary hemangioblastoma | 4
 OPH-retinal-detachment | Retinal detachment | 20
 OPH-retinal-vascular-disorders | Retinal vascular disorders | 31
 OPH-retinitis-pigmentosa | Retinitis pigmentosa | 11
 OPH-retinoblastoma | Retinoblastoma | 11
 OPH-rop | Retinopathy of prematurity (ROP) | 12
+OPH-retinoscopy-and-neutralization | Retinoscopy and neutralization | 4
+OPH-rhabdomyosarcoma-of-the-orbit | Rhabdomyosarcoma of the orbit | 4
+OPH-salzmann-nodular-corneal-degeneration | Salzmann nodular corneal degeneration | 4
+OPH-schnyder-corneal-dystrophy | Schnyder corneal dystrophy (UBIAD1) | 4
+OPH-scleral-buckling-and-retinopexy | Scleral buckling and retinopexy | 4
+OPH-scleritis | Scleritis | 4
+OPH-sebaceous-gland-carcinoma-of-eyelid | Sebaceous gland carcinoma of eyelid | 4
+OPH-serpiginous-choroiditis | Serpiginous choroiditis | 4
+OPH-sickle-cell-retinopathy | Sickle cell retinopathy (sea-fan) | 4
+OPH-sjogren-keratoconjunctivitis-sicca | Sjogren keratoconjunctivitis sicca | 4
+OPH-solar-and-laser-pointer-retinopathy | Solar and laser pointer retinopathy | 4
+OPH-squamous-cell-carcinoma-of-the-eyelid | Squamous cell carcinoma of the eyelid | 4
+OPH-stargardt-macular-dystrophy | Stargardt macular dystrophy | 4
+OPH-steroid-induced-glaucoma | Steroid-induced glaucoma | 4
+OPH-stevens-johnson-syndrome-ocular-sequelae | Stevens-Johnson syndrome ocular sequelae | 4
 OPH-strabismus | Strabismus (squint) | 32
-OPH-sympathetic-ophthalmia | Sympathetic ophthalmia | 4
-OPH-thyroid-eye-disease | Thyroid eye disease (TED) | 5
+OPH-sturge-weber-ocular-manifestations | Sturge-Weber ocular manifestations | 4
+OPH-superior-limbic-keratoconjunctivitis | Superior limbic keratoconjunctivitis | 4
+OPH-sympathetic-ophthalmia | Sympathetic ophthalmia | 8
+OPH-synoptophore-and-binocular-vision | Synoptophore and binocular vision | 4
+OPH-terrien-marginal-degeneration | Terrien marginal degeneration | 4
+OPH-terson-syndrome | Terson syndrome (SAH vitreous bleed) | 4
+OPH-thygeson-superficial-punctate-keratitis | Thygeson superficial punctate keratitis | 4
+OPH-thyroid-eye-disease | Thyroid eye disease (TED) | 9
 OPH-tonometry-gonioscopy | Tonometry and gonioscopy | 15
-OPH-trochlear-palsy | Trochlear nerve (CN IV) palsy | 5
+OPH-tonometry-methods-and-cct-errors | Tonometry methods and CCT errors | 4
+OPH-topical-ocular-drug-pharmacokinetics | Topical ocular drug pharmacokinetics | 4
+OPH-toxic-anterior-segment-syndrome | Toxic anterior segment syndrome (TASS) | 4
+OPH-toxocara-canis-ocular-larva-migrans | Toxocara canis ocular larva migrans | 4
+OPH-trabeculectomy-and-glaucoma-surgery | Trabeculectomy and glaucoma surgery | 4
+OPH-trachoma | Trachoma | 4
+OPH-traumatic-rosette-cataract | Traumatic rosette cataract | 4
+OPH-trichiasis-and-distichiasis | Trichiasis and distichiasis | 4
+OPH-trochlear-palsy | Trochlear nerve (CN IV) palsy | 9
+OPH-tuberous-sclerosis-ocular-hamartoma | Tuberous sclerosis ocular hamartoma | 4
+OPH-uveal-melanoma | Uveal (choroidal) melanoma | 4
+OPH-uveal-effusion-syndrome | Uveal effusion syndrome (nanophthalmos) | 4
 OPH-uveitis-scleritis-infections | Uveitis, scleritis and ocular infections | 28
-OPH-vkc | Vernal keratoconjunctivitis (VKC) | 5
+OPH-uveitis-glaucoma-hyphema-syndrome | Uveitis-glaucoma-hyphema (UGH) syndrome | 4
+OPH-valsalva-retinopathy | Valsalva retinopathy | 4
+OPH-vkc | Vernal keratoconjunctivitis (VKC) | 9
 OPH-visual-cortex-agnosias | Visual cortex and higher visual defects | 22
+OPH-visual-evoked-potential | Visual evoked potential (VEP) | 4
 OPH-visual-field-defects | Visual field defects | 29
 OPH-visual-psychophysics | Visual psychophysics and acuity | 64
+OPH-vitamin-a-deficiency-xerophthalmia | Vitamin A deficiency xerophthalmia | 4
 OPH-vitreous-macular-interface | Vitreous and vitreomacular disorders | 22
+OPH-vogt-koyanagi-harada-syndrome | Vogt-Koyanagi-Harada syndrome | 4
+OPH-who-blindness-classification-and-npcbvi | WHO blindness classification and NPCBVI | 4
+OPH-wyburn-mason-syndrome | Wyburn-Mason syndrome (racemose) | 4
+OPH-x-linked-juvenile-retinoschisis | X-linked juvenile retinoschisis (RS1) | 4

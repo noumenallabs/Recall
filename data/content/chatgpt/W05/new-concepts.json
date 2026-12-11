@@ -1,0 +1,2414 @@
+[
+ {
+  "conceptId": "MED-hap-vap-aspiration",
+  "subject": "Medicine",
+  "title": "HAP, VAP and aspiration pneumonia",
+  "aliases": [
+   "hap",
+   "vap",
+   "aspiration pneumonia"
+  ],
+  "questionIds": [
+   "W05-ME-0196",
+   "W05-ME-0197",
+   "W05-ME-0198",
+   "W05-ME-0199",
+   "W05-ME-0200"
+  ]
+ },
+ {
+  "conceptId": "MED-pneumothorax",
+  "subject": "Medicine",
+  "title": "Pneumothorax (spontaneous and tension)",
+  "aliases": [
+   "pneumothorax",
+   "tension pneumothorax",
+   "pleural air"
+  ],
+  "questionIds": [
+   "W05-ME-0211",
+   "W05-ME-0212",
+   "W05-ME-0213",
+   "W05-ME-0214",
+   "W05-ME-0215"
+  ]
+ },
+ {
+  "conceptId": "MED-high-anion-gap-acidosis",
+  "subject": "Medicine",
+  "title": "High anion gap metabolic acidosis",
+  "aliases": [
+   "hagma",
+   "lactic acidosis",
+   "ketoacidosis"
+  ],
+  "questionIds": [
+   "W05-ME-0271",
+   "W05-ME-0272",
+   "W05-ME-0273",
+   "W05-ME-0274",
+   "W05-ME-0275"
+  ]
+ },
+ {
+  "conceptId": "MED-respiratory-acid-base",
+  "subject": "Medicine",
+  "title": "Respiratory acidosis and alkalosis",
+  "aliases": [
+   "respiratory acidosis",
+   "respiratory alkalosis",
+   "a-a gradient"
+  ],
+  "questionIds": [
+   "W05-ME-0291",
+   "W05-ME-0292",
+   "W05-ME-0293",
+   "W05-ME-0294",
+   "W05-ME-0295"
+  ]
+ },
+ {
+  "conceptId": "MED-nephrolithiasis",
+  "subject": "Medicine",
+  "title": "Nephrolithiasis (renal stones)",
+  "aliases": [
+   "nephrolithiasis",
+   "calcium oxalate",
+   "struvite",
+   "cystinuria"
+  ],
+  "questionIds": [
+   "W05-ME-0381",
+   "W05-ME-0382",
+   "W05-ME-0383",
+   "W05-ME-0384",
+   "W05-ME-0385",
+   "W05-ME-0386",
+   "W05-ME-0387",
+   "W05-ME-0388",
+   "W05-ME-0389",
+   "W05-ME-0390"
+  ]
+ },
+ {
+  "conceptId": "MED-hepatitis-c",
+  "subject": "Medicine",
+  "title": "Hepatitis C (HCV)",
+  "aliases": [
+   "hepatitis c",
+   "daa",
+   "svr12"
+  ],
+  "questionIds": [
+   "W05-ME-0456",
+   "W05-ME-0457",
+   "W05-ME-0458",
+   "W05-ME-0459",
+   "W05-ME-0460"
+  ]
+ },
+ {
+  "conceptId": "MED-hyperosmolar-hyperglycaemic",
+  "subject": "Medicine",
+  "title": "Hyperosmolar hyperglycaemic state (HHS)",
+  "aliases": [
+   "hhs",
+   "hyperosmolar coma",
+   "corrected sodium"
+  ],
+  "questionIds": [
+   "W05-ME-0506",
+   "W05-ME-0507",
+   "W05-ME-0508",
+   "W05-ME-0509",
+   "W05-ME-0510"
+  ]
+ },
+ {
+  "conceptId": "MED-type-2-diabetes",
+  "subject": "Medicine",
+  "title": "Type 2 diabetes mellitus (T2DM)",
+  "aliases": [
+   "t2dm",
+   "sglt2 inhibitors",
+   "glp-1 agonists"
+  ],
+  "questionIds": [
+   "W05-ME-0511",
+   "W05-ME-0512",
+   "W05-ME-0513",
+   "W05-ME-0514",
+   "W05-ME-0515"
+  ]
+ },
+ {
+  "conceptId": "MED-primary-hyperparathyroidism",
+  "subject": "Medicine",
+  "title": "Primary hyperparathyroidism (PHPT)",
+  "aliases": [
+   "hyperparathyroidism",
+   "phpt",
+   "parathyroid adenoma"
+  ],
+  "questionIds": [
+   "W05-ME-0581",
+   "W05-ME-0582",
+   "W05-ME-0583",
+   "W05-ME-0584",
+   "W05-ME-0585"
+  ]
+ },
+ {
+  "conceptId": "MED-alzheimer-disease",
+  "subject": "Medicine",
+  "title": "Alzheimer disease",
+  "aliases": [
+   "alzheimer disease",
+   "donepezil",
+   "memantine"
+  ],
+  "questionIds": [
+   "W05-ME-0751",
+   "W05-ME-0752",
+   "W05-ME-0753",
+   "W05-ME-0754",
+   "W05-ME-0755"
+  ]
+ },
+ {
+  "conceptId": "MED-snakebite-envenomation",
+  "subject": "Medicine",
+  "title": "Snakebite envenomation",
+  "aliases": [
+   "snakebite",
+   "wbct20",
+   "polyvalent asv",
+   "viper"
+  ],
+  "questionIds": [
+   "W05-ME-0951",
+   "W05-ME-0952",
+   "W05-ME-0953",
+   "W05-ME-0954",
+   "W05-ME-0955"
+  ]
+ },
+ {
+  "conceptId": "MED-organophosphate-poisoning",
+  "subject": "Medicine",
+  "title": "Organophosphate poisoning",
+  "aliases": [
+   "organophosphate",
+   "atropinization",
+   "pralidoxime"
+  ],
+  "questionIds": [
+   "W05-ME-0956",
+   "W05-ME-0957",
+   "W05-ME-0958",
+   "W05-ME-0959",
+   "W05-ME-0960"
+  ]
+ },
+ {
+  "conceptId": "MED-paracetamol-overdose",
+  "subject": "Medicine",
+  "title": "Paracetamol (acetaminophen) overdose",
+  "aliases": [
+   "acetaminophen",
+   "paracetamol",
+   "rumack-matthew",
+   "nac"
+  ],
+  "questionIds": [
+   "W05-ME-0961",
+   "W05-ME-0962",
+   "W05-ME-0963",
+   "W05-ME-0964",
+   "W05-ME-0965"
+  ]
+ },
+ {
+  "conceptId": "MED-toxic-alcohol-poisoning",
+  "subject": "Medicine",
+  "title": "Toxic alcohol poisoning (methanol, EG)",
+  "aliases": [
+   "methanol poisoning",
+   "ethylene glycol",
+   "fomepizole"
+  ],
+  "questionIds": [
+   "W05-ME-0966",
+   "W05-ME-0967",
+   "W05-ME-0968",
+   "W05-ME-0969",
+   "W05-ME-0970"
+  ]
+ },
+ {
+  "conceptId": "MED-salicylate-toxicity",
+  "subject": "Medicine",
+  "title": "Salicylate toxicity",
+  "aliases": [
+   "salicylate toxicity",
+   "aspirin overdose",
+   "salicylism"
+  ],
+  "questionIds": [
+   "W05-ME-0971",
+   "W05-ME-0972",
+   "W05-ME-0973",
+   "W05-ME-0974",
+   "W05-ME-0975"
+  ]
+ },
+ {
+  "conceptId": "MED-tca-overdose",
+  "subject": "Medicine",
+  "title": "Tricyclic antidepressant (TCA) toxicity",
+  "aliases": [
+   "tca overdose",
+   "amitriptyline",
+   "qrs prolongation"
+  ],
+  "questionIds": [
+   "W05-ME-0976",
+   "W05-ME-0977",
+   "W05-ME-0978",
+   "W05-ME-0979",
+   "W05-ME-0980"
+  ]
+ },
+ {
+  "conceptId": "MED-co-cyanide-poisoning",
+  "subject": "Medicine",
+  "title": "Carbon monoxide and cyanide poisoning",
+  "aliases": [
+   "carbon monoxide",
+   "cyanide poisoning",
+   "hydroxocobalamin"
+  ],
+  "questionIds": [
+   "W05-ME-0981",
+   "W05-ME-0982",
+   "W05-ME-0983",
+   "W05-ME-0984",
+   "W05-ME-0985"
+  ]
+ },
+ {
+  "conceptId": "MED-opioid-sedative-stimulant-tox",
+  "subject": "Medicine",
+  "title": "Opioid, sedative and stimulant toxicity",
+  "aliases": [
+   "opioid overdose",
+   "naloxone",
+   "flumazenil",
+   "cocaine"
+  ],
+  "questionIds": [
+   "W05-ME-0986",
+   "W05-ME-0987",
+   "W05-ME-0988",
+   "W05-ME-0989",
+   "W05-ME-0990"
+  ]
+ },
+ {
+  "conceptId": "MED-beta-blocker-ccb-overdose",
+  "subject": "Medicine",
+  "title": "Beta-blocker and CCB overdose",
+  "aliases": [
+   "beta-blocker overdose",
+   "ccb overdose",
+   "glucagon"
+  ],
+  "questionIds": [
+   "W05-ME-0991",
+   "W05-ME-0992",
+   "W05-ME-0993",
+   "W05-ME-0994",
+   "W05-ME-0995"
+  ]
+ },
+ {
+  "conceptId": "MED-heavy-metal-iron-toxicity",
+  "subject": "Medicine",
+  "title": "Heavy metal and iron toxicity",
+  "aliases": [
+   "iron poisoning",
+   "deferoxamine",
+   "lead toxicity"
+  ],
+  "questionIds": [
+   "W05-ME-0996",
+   "W05-ME-0997",
+   "W05-ME-0998",
+   "W05-ME-0999",
+   "W05-ME-1000"
+  ]
+ },
+ {
+  "conceptId": "MIC-histoplasmosis",
+  "subject": "Microbiology",
+  "title": "Histoplasmosis (H. capsulatum)",
+  "aliases": [
+   "histoplasma",
+   "histoplasmosis",
+   "darling disease"
+  ],
+  "questionIds": [
+   "W05-MI-0001",
+   "W05-MI-0002",
+   "W05-MI-0003",
+   "W05-MI-0004",
+   "W05-MI-0005"
+  ]
+ },
+ {
+  "conceptId": "MIC-mucormycosis",
+  "subject": "Microbiology",
+  "title": "Mucormycosis (Mucorales)",
+  "aliases": [
+   "mucormycosis",
+   "zygomycosis",
+   "rhizopus",
+   "mucor"
+  ],
+  "questionIds": [
+   "W05-MI-0006",
+   "W05-MI-0007",
+   "W05-MI-0008",
+   "W05-MI-0009",
+   "W05-MI-0010"
+  ]
+ },
+ {
+  "conceptId": "MIC-sporotrichosis",
+  "subject": "Microbiology",
+  "title": "Sporotrichosis (S. schenckii)",
+  "aliases": [
+   "sporotrichosis",
+   "sporothrix",
+   "rose gardener disease"
+  ],
+  "questionIds": [
+   "W05-MI-0011",
+   "W05-MI-0012",
+   "W05-MI-0013",
+   "W05-MI-0014",
+   "W05-MI-0015"
+  ]
+ },
+ {
+  "conceptId": "MIC-leishmaniasis",
+  "subject": "Microbiology",
+  "title": "Leishmaniasis (kala-azar)",
+  "aliases": [
+   "leishmaniasis",
+   "kala-azar",
+   "leishmania donovani"
+  ],
+  "questionIds": [
+   "W05-MI-0016",
+   "W05-MI-0017",
+   "W05-MI-0018",
+   "W05-MI-0019",
+   "W05-MI-0020"
+  ]
+ },
+ {
+  "conceptId": "MIC-echinococcosis",
+  "subject": "Microbiology",
+  "title": "Echinococcosis (hydatid cyst)",
+  "aliases": [
+   "echinococcus",
+   "hydatid cyst",
+   "echinococcosis"
+  ],
+  "questionIds": [
+   "W05-MI-0021",
+   "W05-MI-0022",
+   "W05-MI-0023",
+   "W05-MI-0024",
+   "W05-MI-0025"
+  ]
+ },
+ {
+  "conceptId": "MIC-lymphatic-filariasis",
+  "subject": "Microbiology",
+  "title": "Lymphatic filariasis (W. bancrofti)",
+  "aliases": [
+   "filariasis",
+   "wuchereria bancrofti",
+   "elephantiasis"
+  ],
+  "questionIds": [
+   "W05-MI-0026",
+   "W05-MI-0027",
+   "W05-MI-0028",
+   "W05-MI-0029",
+   "W05-MI-0030"
+  ]
+ },
+ {
+  "conceptId": "MIC-scrub-typhus",
+  "subject": "Microbiology",
+  "title": "Scrub typhus (O. tsutsugamushi)",
+  "aliases": [
+   "scrub typhus",
+   "orientia tsutsugamushi",
+   "chigger typhus"
+  ],
+  "questionIds": [
+   "W05-MI-0031",
+   "W05-MI-0032",
+   "W05-MI-0033",
+   "W05-MI-0034",
+   "W05-MI-0035"
+  ]
+ },
+ {
+  "conceptId": "MIC-leptospirosis",
+  "subject": "Microbiology",
+  "title": "Leptospirosis (Weil disease)",
+  "aliases": [
+   "leptospirosis",
+   "leptospira",
+   "weil disease"
+  ],
+  "questionIds": [
+   "W05-MI-0036",
+   "W05-MI-0037",
+   "W05-MI-0038",
+   "W05-MI-0039",
+   "W05-MI-0040"
+  ]
+ },
+ {
+  "conceptId": "MIC-listeria-monocytogenes",
+  "subject": "Microbiology",
+  "title": "Listeria monocytogenes",
+  "aliases": [
+   "listeria",
+   "listeriosis",
+   "tumbling motility"
+  ],
+  "questionIds": [
+   "W05-MI-0041",
+   "W05-MI-0042",
+   "W05-MI-0043",
+   "W05-MI-0044",
+   "W05-MI-0045"
+  ]
+ },
+ {
+  "conceptId": "MIC-helicobacter-pylori",
+  "subject": "Microbiology",
+  "title": "Helicobacter pylori",
+  "aliases": [
+   "h pylori",
+   "helicobacter",
+   "urease breath test"
+  ],
+  "questionIds": [
+   "W05-MI-0046",
+   "W05-MI-0047",
+   "W05-MI-0048",
+   "W05-MI-0049",
+   "W05-MI-0050"
+  ]
+ },
+ {
+  "conceptId": "MIC-herpes-simplex-virus",
+  "subject": "Microbiology",
+  "title": "Herpes simplex virus (HSV)",
+  "aliases": [
+   "hsv",
+   "herpes simplex",
+   "tzanck smear",
+   "cowdry a"
+  ],
+  "questionIds": [
+   "W05-MI-0051",
+   "W05-MI-0052",
+   "W05-MI-0053",
+   "W05-MI-0054",
+   "W05-MI-0055"
+  ]
+ },
+ {
+  "conceptId": "MIC-varicella-zoster-virus",
+  "subject": "Microbiology",
+  "title": "Varicella-zoster virus (VZV)",
+  "aliases": [
+   "vzv",
+   "chickenpox",
+   "herpes zoster",
+   "shingles"
+  ],
+  "questionIds": [
+   "W05-MI-0056",
+   "W05-MI-0057",
+   "W05-MI-0058",
+   "W05-MI-0059",
+   "W05-MI-0060"
+  ]
+ },
+ {
+  "conceptId": "MIC-poliovirus",
+  "subject": "Microbiology",
+  "title": "Poliovirus (poliomyelitis)",
+  "aliases": [
+   "polio",
+   "poliovirus",
+   "poliomyelitis",
+   "sabin salk"
+  ],
+  "questionIds": [
+   "W05-MI-0061",
+   "W05-MI-0062",
+   "W05-MI-0063",
+   "W05-MI-0064",
+   "W05-MI-0065"
+  ]
+ },
+ {
+  "conceptId": "MIC-respiratory-syncytial-virus",
+  "subject": "Microbiology",
+  "title": "Respiratory syncytial virus (RSV)",
+  "aliases": [
+   "rsv",
+   "bronchiolitis",
+   "palivizumab",
+   "syncytia"
+  ],
+  "questionIds": [
+   "W05-MI-0066",
+   "W05-MI-0067",
+   "W05-MI-0068",
+   "W05-MI-0069",
+   "W05-MI-0070"
+  ]
+ },
+ {
+  "conceptId": "MIC-clostridium-tetani",
+  "subject": "Microbiology",
+  "title": "Clostridium tetani (tetanus)",
+  "aliases": [
+   "tetanus",
+   "clostridium tetani",
+   "tetanospasmin"
+  ],
+  "questionIds": [
+   "W05-MI-0071",
+   "W05-MI-0072",
+   "W05-MI-0073",
+   "W05-MI-0074",
+   "W05-MI-0075"
+  ]
+ },
+ {
+  "conceptId": "MIC-chancroid",
+  "subject": "Microbiology",
+  "title": "Chancroid (Haemophilus ducreyi)",
+  "aliases": [
+   "chancroid",
+   "haemophilus ducreyi",
+   "school of fish"
+  ],
+  "questionIds": [
+   "W05-MI-0076",
+   "W05-MI-0077",
+   "W05-MI-0078",
+   "W05-MI-0079",
+   "W05-MI-0080"
+  ]
+ },
+ {
+  "conceptId": "MIC-lyme-disease",
+  "subject": "Microbiology",
+  "title": "Lyme disease (B. burgdorferi)",
+  "aliases": [
+   "lyme disease",
+   "borrelia burgdorferi",
+   "erythema migrans"
+  ],
+  "questionIds": [
+   "W05-MI-0081",
+   "W05-MI-0082",
+   "W05-MI-0083",
+   "W05-MI-0084",
+   "W05-MI-0085"
+  ]
+ },
+ {
+  "conceptId": "MIC-cryptosporidium-parvum",
+  "subject": "Microbiology",
+  "title": "Cryptosporidium parvum",
+  "aliases": [
+   "cryptosporidium",
+   "cryptosporidiosis",
+   "modified acid fast"
+  ],
+  "questionIds": [
+   "W05-MI-0086",
+   "W05-MI-0087",
+   "W05-MI-0088",
+   "W05-MI-0089",
+   "W05-MI-0090"
+  ]
+ },
+ {
+  "conceptId": "MIC-trypanosoma-cruzi",
+  "subject": "Microbiology",
+  "title": "Trypanosoma cruzi (Chagas)",
+  "aliases": [
+   "chagas disease",
+   "trypanosoma cruzi",
+   "romana sign"
+  ],
+  "questionIds": [
+   "W05-MI-0091",
+   "W05-MI-0092",
+   "W05-MI-0093",
+   "W05-MI-0094",
+   "W05-MI-0095"
+  ]
+ },
+ {
+  "conceptId": "MIC-japanese-encephalitis-virus",
+  "subject": "Microbiology",
+  "title": "Japanese encephalitis virus (JEV)",
+  "aliases": [
+   "japanese encephalitis",
+   "jev",
+   "culex"
+  ],
+  "questionIds": [
+   "W05-MI-0396",
+   "W05-MI-0397",
+   "W05-MI-0398",
+   "W05-MI-0399",
+   "W05-MI-0400"
+  ]
+ },
+ {
+  "conceptId": "MIC-pityriasis-versicolor",
+  "subject": "Microbiology",
+  "title": "Pityriasis versicolor (Malassezia)",
+  "aliases": [
+   "pityriasis versicolor",
+   "tinea versicolor",
+   "malassezia furfur"
+  ],
+  "questionIds": [
+   "W05-MI-0446",
+   "W05-MI-0447",
+   "W05-MI-0448",
+   "W05-MI-0449",
+   "W05-MI-0450"
+  ]
+ },
+ {
+  "conceptId": "MIC-babesia-microti",
+  "subject": "Microbiology",
+  "title": "Babesia microti (babesiosis)",
+  "aliases": [
+   "babesia microti",
+   "babesiosis",
+   "maltese cross"
+  ],
+  "questionIds": [
+   "W05-MI-0586",
+   "W05-MI-0587",
+   "W05-MI-0588",
+   "W05-MI-0589",
+   "W05-MI-0590"
+  ]
+ },
+ {
+  "conceptId": "MIC-paragonimus-westermani",
+  "subject": "Microbiology",
+  "title": "Paragonimus westermani (lung fluke)",
+  "aliases": [
+   "paragonimus westermani",
+   "lung fluke",
+   "paragonimiasis"
+  ],
+  "questionIds": [
+   "W05-MI-0591",
+   "W05-MI-0592",
+   "W05-MI-0593",
+   "W05-MI-0594",
+   "W05-MI-0595"
+  ]
+ },
+ {
+  "conceptId": "MIC-hymenolepis-nana",
+  "subject": "Microbiology",
+  "title": "Hymenolepis nana (dwarf tapeworm)",
+  "aliases": [
+   "hymenolepis nana",
+   "dwarf tapeworm",
+   "hymenolepiasis"
+  ],
+  "questionIds": [
+   "W05-MI-0596",
+   "W05-MI-0597",
+   "W05-MI-0598",
+   "W05-MI-0599",
+   "W05-MI-0600"
+  ]
+ },
+ {
+  "conceptId": "MIC-gardnerella-vaginalis",
+  "subject": "Microbiology",
+  "title": "Gardnerella vaginalis (BV)",
+  "aliases": [
+   "bacterial vaginosis",
+   "clue cells",
+   "amsel criteria",
+   "nugent score"
+  ],
+  "questionIds": [
+   "W05-MI-0781",
+   "W05-MI-0782",
+   "W05-MI-0783",
+   "W05-MI-0784",
+   "W05-MI-0785"
+  ]
+ },
+ {
+  "conceptId": "MIC-donovanosis",
+  "subject": "Microbiology",
+  "title": "Donovanosis (K. granulomatis)",
+  "aliases": [
+   "granuloma inguinale",
+   "klebsiella granulomatis",
+   "donovan bodies",
+   "pseudobubo"
+  ],
+  "questionIds": [
+   "W05-MI-0786",
+   "W05-MI-0787",
+   "W05-MI-0788",
+   "W05-MI-0789",
+   "W05-MI-0790"
+  ]
+ },
+ {
+  "conceptId": "MIC-streptococcus-gallolyticus",
+  "subject": "Microbiology",
+  "title": "Streptococcus gallolyticus",
+  "aliases": [
+   "streptococcus bovis",
+   "colon cancer endocarditis",
+   "group d streptococcus"
+  ],
+  "questionIds": [
+   "W05-MI-0796",
+   "W05-MI-0797",
+   "W05-MI-0798",
+   "W05-MI-0799",
+   "W05-MI-0800"
+  ]
+ },
+ {
+  "conceptId": "MIC-african-trypanosomiasis",
+  "subject": "Microbiology",
+  "title": "African trypanosomiasis",
+  "aliases": [
+   "sleeping sickness",
+   "tsetse fly",
+   "trypanosoma brucei",
+   "winterbottom sign"
+  ],
+  "questionIds": [
+   "W05-MI-0961",
+   "W05-MI-0962",
+   "W05-MI-0963",
+   "W05-MI-0964",
+   "W05-MI-0965"
+  ]
+ },
+ {
+  "conceptId": "MIC-onchocerca-volvulus",
+  "subject": "Microbiology",
+  "title": "Onchocerca volvulus",
+  "aliases": [
+   "river blindness",
+   "simulium blackfly",
+   "skin snip",
+   "ivermectin"
+  ],
+  "questionIds": [
+   "W05-MI-0966",
+   "W05-MI-0967",
+   "W05-MI-0968",
+   "W05-MI-0969",
+   "W05-MI-0970"
+  ]
+ },
+ {
+  "conceptId": "MIC-loa-loa",
+  "subject": "Microbiology",
+  "title": "Loa loa (African eye worm)",
+  "aliases": [
+   "loiasis",
+   "calabar swelling",
+   "chrysops deerfly",
+   "diurnal periodicity"
+  ],
+  "questionIds": [
+   "W05-MI-0971",
+   "W05-MI-0972",
+   "W05-MI-0973",
+   "W05-MI-0974",
+   "W05-MI-0975"
+  ]
+ },
+ {
+  "conceptId": "MIC-cyclospora-and-cystoisospora",
+  "subject": "Microbiology",
+  "title": "Cyclospora and Cystoisospora",
+  "aliases": [
+   "cyclospora cayetanensis",
+   "cystoisospora belli",
+   "acid fast oocyst",
+   "tmp smx"
+  ],
+  "questionIds": [
+   "W05-MI-0976",
+   "W05-MI-0977",
+   "W05-MI-0978",
+   "W05-MI-0979",
+   "W05-MI-0980"
+  ]
+ },
+ {
+  "conceptId": "MIC-bacterial-conjugation-plasmids",
+  "subject": "Microbiology",
+  "title": "Bacterial conjugation and plasmids",
+  "aliases": [
+   "f plasmid",
+   "hfr strain",
+   "r plasmid",
+   "sex pilus"
+  ],
+  "questionIds": [
+   "W05-MI-0981",
+   "W05-MI-0982",
+   "W05-MI-0983",
+   "W05-MI-0984",
+   "W05-MI-0985"
+  ]
+ },
+ {
+  "conceptId": "MIC-bacteriophages-transduction",
+  "subject": "Microbiology",
+  "title": "Bacteriophages and transduction",
+  "aliases": [
+   "lysogenic conversion",
+   "generalised transduction",
+   "specialised transduction",
+   "phage"
+  ],
+  "questionIds": [
+   "W05-MI-0986",
+   "W05-MI-0987",
+   "W05-MI-0988",
+   "W05-MI-0989",
+   "W05-MI-0990"
+  ]
+ },
+ {
+  "conceptId": "MIC-digeorge-syndrome",
+  "subject": "Microbiology",
+  "title": "DiGeorge syndrome (22q11.2)",
+  "aliases": [
+   "22q11.2 deletion",
+   "thymic aplasia",
+   "catch 22",
+   "digeorge"
+  ],
+  "questionIds": [
+   "W05-MI-0996",
+   "W05-MI-0997",
+   "W05-MI-0998",
+   "W05-MI-0999",
+   "W05-MI-1000"
+  ]
+ },
+ {
+  "conceptId": "OBG-genital-ulcer-diseases",
+  "subject": "Obstetrics & Gynaecology",
+  "title": "Genital ulcer diseases",
+  "aliases": [
+   "genital ulcer",
+   "chancroid",
+   "donovanosis",
+   "lgv"
+  ],
+  "questionIds": [
+   "W05-OG-0826",
+   "W05-OG-0827",
+   "W05-OG-0828",
+   "W05-OG-0829",
+   "W05-OG-0830"
+  ]
+ },
+ {
+  "conceptId": "OBG-sti-syndromic-kits",
+  "subject": "Obstetrics & Gynaecology",
+  "title": "STI syndromic management kits",
+  "aliases": [
+   "sti syndromic kits",
+   "naco color kits",
+   "vaginal discharge kit"
+  ],
+  "questionIds": [
+   "W05-OG-0831",
+   "W05-OG-0832",
+   "W05-OG-0833",
+   "W05-OG-0834",
+   "W05-OG-0835"
+  ]
+ },
+ {
+  "conceptId": "OBG-female-genital-tuberculosis",
+  "subject": "Obstetrics & Gynaecology",
+  "title": "Female genital tuberculosis (FGTB)",
+  "aliases": [
+   "genital tuberculosis",
+   "tb endometritis",
+   "fgtb infertility"
+  ],
+  "questionIds": [
+   "W05-OG-0836",
+   "W05-OG-0837",
+   "W05-OG-0838",
+   "W05-OG-0839",
+   "W05-OG-0840"
+  ]
+ },
+ {
+  "conceptId": "PAT-intracellular-accumulations",
+  "subject": "Pathology",
+  "title": "Intracellular protein accumulations",
+  "aliases": [
+   "mallory-denk bodies",
+   "russell bodies",
+   "hyaline droplets"
+  ],
+  "questionIds": [
+   "W05-PA-0071",
+   "W05-PA-0072",
+   "W05-PA-0073",
+   "W05-PA-0074",
+   "W05-PA-0075"
+  ]
+ },
+ {
+  "conceptId": "PAT-mendelian-inheritance",
+  "subject": "Pathology",
+  "title": "Mendelian inheritance patterns",
+  "aliases": [
+   "autosomal dominant",
+   "autosomal recessive",
+   "x-linked",
+   "mitochondrial"
+  ],
+  "questionIds": [
+   "W05-PA-0271",
+   "W05-PA-0272",
+   "W05-PA-0273",
+   "W05-PA-0274",
+   "W05-PA-0275",
+   "W05-PA-0276",
+   "W05-PA-0277",
+   "W05-PA-0278",
+   "W05-PA-0279",
+   "W05-PA-0280"
+  ]
+ },
+ {
+  "conceptId": "PAT-trinucleotide-repeats",
+  "subject": "Pathology",
+  "title": "Trinucleotide repeat disorders",
+  "aliases": [
+   "trinucleotide repeat",
+   "fragile x",
+   "huntington disease"
+  ],
+  "questionIds": [
+   "W05-PA-0281",
+   "W05-PA-0282",
+   "W05-PA-0283",
+   "W05-PA-0284",
+   "W05-PA-0285"
+  ]
+ },
+ {
+  "conceptId": "PAT-genomic-imprinting",
+  "subject": "Pathology",
+  "title": "Genomic imprinting disorders",
+  "aliases": [
+   "genomic imprinting",
+   "prader-willi",
+   "angelman syndrome"
+  ],
+  "questionIds": [
+   "W05-PA-0286",
+   "W05-PA-0287",
+   "W05-PA-0288",
+   "W05-PA-0289",
+   "W05-PA-0290"
+  ]
+ },
+ {
+  "conceptId": "PAT-chromosomal-aneuploidies",
+  "subject": "Pathology",
+  "title": "Chromosomal aneuploidies",
+  "aliases": [
+   "down syndrome",
+   "klinefelter syndrome",
+   "turner syndrome",
+   "trisomy"
+  ],
+  "questionIds": [
+   "W05-PA-0291",
+   "W05-PA-0292",
+   "W05-PA-0293",
+   "W05-PA-0294",
+   "W05-PA-0295",
+   "W05-PA-0296",
+   "W05-PA-0297",
+   "W05-PA-0298",
+   "W05-PA-0299",
+   "W05-PA-0300"
+  ]
+ },
+ {
+  "conceptId": "PAT-proto-oncogenes",
+  "subject": "Pathology",
+  "title": "Proto-oncogenes and driver mutations",
+  "aliases": [
+   "proto-oncogenes",
+   "ras myc abl",
+   "driver mutations"
+  ],
+  "questionIds": [
+   "W05-PA-0311",
+   "W05-PA-0312",
+   "W05-PA-0313",
+   "W05-PA-0314",
+   "W05-PA-0315"
+  ]
+ },
+ {
+  "conceptId": "PAT-dna-repair-syndromes",
+  "subject": "Pathology",
+  "title": "BRCA and DNA repair syndromes",
+  "aliases": [
+   "brca1 brca2",
+   "dna repair syndromes",
+   "xeroderma pigmentosum"
+  ],
+  "questionIds": [
+   "W05-PA-0331",
+   "W05-PA-0332",
+   "W05-PA-0333",
+   "W05-PA-0334",
+   "W05-PA-0335"
+  ]
+ },
+ {
+  "conceptId": "PAT-tumour-immunity",
+  "subject": "Pathology",
+  "title": "Tumour immunity and checkpoints",
+  "aliases": [
+   "tumor immunity",
+   "pd-1 pd-l1 ctla-4",
+   "immune evasion"
+  ],
+  "questionIds": [
+   "W05-PA-0361",
+   "W05-PA-0362",
+   "W05-PA-0363",
+   "W05-PA-0364",
+   "W05-PA-0365"
+  ]
+ },
+ {
+  "conceptId": "PAT-tumour-grading-staging",
+  "subject": "Pathology",
+  "title": "Tumour grading and TNM staging",
+  "aliases": [
+   "tumor grading",
+   "tnm staging",
+   "prognostic value"
+  ],
+  "questionIds": [
+   "W05-PA-0376",
+   "W05-PA-0377",
+   "W05-PA-0378",
+   "W05-PA-0379",
+   "W05-PA-0380"
+  ]
+ },
+ {
+  "conceptId": "PAT-molecular-diagnostics",
+  "subject": "Pathology",
+  "title": "Molecular pathology and liquid biopsy",
+  "aliases": [
+   "fish",
+   "pcr ngs oncology",
+   "liquid biopsy",
+   "ctdna"
+  ],
+  "questionIds": [
+   "W05-PA-0391",
+   "W05-PA-0392",
+   "W05-PA-0393",
+   "W05-PA-0394",
+   "W05-PA-0395",
+   "W05-PA-0396",
+   "W05-PA-0397",
+   "W05-PA-0398",
+   "W05-PA-0399",
+   "W05-PA-0400"
+  ]
+ },
+ {
+  "conceptId": "PAT-haemolysis-patterns",
+  "subject": "Pathology",
+  "title": "Intravascular vs extravascular lysis",
+  "aliases": [
+   "intravascular hemolysis",
+   "extravascular hemolysis",
+   "haptoglobin"
+  ],
+  "questionIds": [
+   "W05-PA-0446",
+   "W05-PA-0447",
+   "W05-PA-0448",
+   "W05-PA-0449",
+   "W05-PA-0450"
+  ]
+ },
+ {
+  "conceptId": "PAT-dic",
+  "subject": "Pathology",
+  "title": "Disseminated intravascular coagulation",
+  "aliases": [
+   "dic",
+   "consumptive coagulopathy",
+   "d-dimer schistocytes"
+  ],
+  "questionIds": [
+   "W05-PA-0481",
+   "W05-PA-0482",
+   "W05-PA-0483",
+   "W05-PA-0484",
+   "W05-PA-0485"
+  ]
+ },
+ {
+  "conceptId": "PAT-waldenstrom",
+  "subject": "Pathology",
+  "title": "Waldenstrom macroglobulinaemia",
+  "aliases": [
+   "myd88 l265p",
+   "igm paraprotein",
+   "hyperviscosity",
+   "dutcher bodies"
+  ],
+  "questionIds": [
+   "W05-PA-0586",
+   "W05-PA-0587",
+   "W05-PA-0588",
+   "W05-PA-0589",
+   "W05-PA-0590"
+  ]
+ },
+ {
+  "conceptId": "PAT-sarcoidosis",
+  "subject": "Pathology",
+  "title": "Pulmonary sarcoidosis",
+  "aliases": [
+   "sarcoidosis",
+   "schaumann bodies",
+   "asteroid bodies",
+   "noncaseating granuloma"
+  ],
+  "questionIds": [
+   "W05-PA-0681",
+   "W05-PA-0682",
+   "W05-PA-0683",
+   "W05-PA-0684",
+   "W05-PA-0685"
+  ]
+ },
+ {
+  "conceptId": "PAT-men-syndromes",
+  "subject": "Pathology",
+  "title": "Multiple endocrine neoplasia (MEN)",
+  "aliases": [
+   "men1 menin",
+   "men2a sipple",
+   "men2b mucosal neuromas",
+   "carney complex"
+  ],
+  "questionIds": [
+   "W05-PA-0896",
+   "W05-PA-0897",
+   "W05-PA-0898",
+   "W05-PA-0899",
+   "W05-PA-0900"
+  ]
+ },
+ {
+  "conceptId": "PAT-neurodegenerative-movement",
+  "subject": "Pathology",
+  "title": "Parkinson, Huntington and ALS",
+  "aliases": [
+   "lewy bodies synuclein",
+   "huntington cag",
+   "als tdp-43",
+   "substantia nigra"
+  ],
+  "questionIds": [
+   "W05-PA-0921",
+   "W05-PA-0922",
+   "W05-PA-0923",
+   "W05-PA-0924",
+   "W05-PA-0925"
+  ]
+ },
+ {
+  "conceptId": "PAT-cns-infections-vascular",
+  "subject": "Pathology",
+  "title": "CNS infections and vascular lesions",
+  "aliases": [
+   "rabies negri bodies",
+   "hsv temporal lobe",
+   "csf meningitis",
+   "cerebral avm"
+  ],
+  "questionIds": [
+   "W05-PA-0996",
+   "W05-PA-0997",
+   "W05-PA-0998",
+   "W05-PA-0999",
+   "W05-PA-1000"
+  ]
+ },
+ {
+  "conceptId": "PED-congenital-neonatal-pneumonia",
+  "subject": "Pediatrics",
+  "title": "Congenital neonatal pneumonia",
+  "aliases": [
+   "congenital pneumonia",
+   "neonatal pneumonia",
+   "gbs pneumonia"
+  ],
+  "questionIds": [
+   "W05-PE-0071",
+   "W05-PE-0072",
+   "W05-PE-0073",
+   "W05-PE-0074",
+   "W05-PE-0075"
+  ]
+ },
+ {
+  "conceptId": "PED-neonatal-air-leaks",
+  "subject": "Pediatrics",
+  "title": "Neonatal pneumothorax and air leaks",
+  "aliases": [
+   "neonatal pneumothorax",
+   "neonatal pie",
+   "transillumination"
+  ],
+  "questionIds": [
+   "W05-PE-0076",
+   "W05-PE-0077",
+   "W05-PE-0078",
+   "W05-PE-0079",
+   "W05-PE-0080"
+  ]
+ },
+ {
+  "conceptId": "PED-preterm-oxygen-targets",
+  "subject": "Pediatrics",
+  "title": "Preterm oxygen saturation targets",
+  "aliases": [
+   "spo2 targets preterm",
+   "support trial",
+   "boost ii trial"
+  ],
+  "questionIds": [
+   "W05-PE-0081",
+   "W05-PE-0082",
+   "W05-PE-0083",
+   "W05-PE-0084",
+   "W05-PE-0085"
+  ]
+ },
+ {
+  "conceptId": "PED-umbilical-catheterisation",
+  "subject": "Pediatrics",
+  "title": "Umbilical venous catheterisation",
+  "aliases": [
+   "uvc",
+   "umbilical vein catheter",
+   "shukla formula"
+  ],
+  "questionIds": [
+   "W05-PE-0086",
+   "W05-PE-0087",
+   "W05-PE-0088",
+   "W05-PE-0089",
+   "W05-PE-0090"
+  ]
+ },
+ {
+  "conceptId": "PED-delayed-cord-clamping",
+  "subject": "Pediatrics",
+  "title": "Delayed cord clamping",
+  "aliases": [
+   "delayed cord clamping",
+   "dcc",
+   "placental transfusion"
+  ],
+  "questionIds": [
+   "W05-PE-0091",
+   "W05-PE-0092",
+   "W05-PE-0093",
+   "W05-PE-0094",
+   "W05-PE-0095"
+  ]
+ },
+ {
+  "conceptId": "PED-preterm-nutrition",
+  "subject": "Pediatrics",
+  "title": "Neonatal feeding and preterm nutrition",
+  "aliases": [
+   "preterm nutrition",
+   "trophic feeds",
+   "human milk fortifier"
+  ],
+  "questionIds": [
+   "W05-PE-0191",
+   "W05-PE-0192",
+   "W05-PE-0193",
+   "W05-PE-0194",
+   "W05-PE-0195"
+  ]
+ },
+ {
+  "conceptId": "PED-newborn-screening-cchd",
+  "subject": "Pediatrics",
+  "title": "Newborn screening and CCHD oximetry",
+  "aliases": [
+   "cchd screening",
+   "newborn pulse oximetry",
+   "newborn screening"
+  ],
+  "questionIds": [
+   "W05-PE-0196",
+   "W05-PE-0197",
+   "W05-PE-0198",
+   "W05-PE-0199",
+   "W05-PE-0200"
+  ]
+ },
+ {
+  "conceptId": "PED-je-rabies-vaccines",
+  "subject": "Pediatrics",
+  "title": "JE vaccine and paediatric rabies PEP",
+  "aliases": [
+   "je vaccine india",
+   "rabies pep children",
+   "essen regimen"
+  ],
+  "questionIds": [
+   "W05-PE-0296",
+   "W05-PE-0297",
+   "W05-PE-0298",
+   "W05-PE-0299",
+   "W05-PE-0300"
+  ]
+ },
+ {
+  "conceptId": "PED-pericarditis-tamponade",
+  "subject": "Pediatrics",
+  "title": "Paediatric pericarditis and tamponade",
+  "aliases": [
+   "purulent pericarditis",
+   "cardiac tamponade",
+   "pulsus paradoxus"
+  ],
+  "questionIds": [
+   "W05-PE-0381",
+   "W05-PE-0382",
+   "W05-PE-0383",
+   "W05-PE-0384",
+   "W05-PE-0385"
+  ]
+ },
+ {
+  "conceptId": "PED-fetal-circulation-transition",
+  "subject": "Pediatrics",
+  "title": "Fetal circulation and ductal transition",
+  "aliases": [
+   "fetal circulation",
+   "ductus venosus",
+   "foramen ovale"
+  ],
+  "questionIds": [
+   "W05-PE-0391",
+   "W05-PE-0392",
+   "W05-PE-0393",
+   "W05-PE-0394",
+   "W05-PE-0395"
+  ]
+ },
+ {
+  "conceptId": "PED-viral-encephalitis",
+  "subject": "Pediatrics",
+  "title": "HSV, JE and viral encephalitis",
+  "aliases": [
+   "hsv encephalitis",
+   "japanese encephalitis",
+   "viral encephalitis"
+  ],
+  "questionIds": [
+   "W05-PE-0636",
+   "W05-PE-0637",
+   "W05-PE-0638",
+   "W05-PE-0639",
+   "W05-PE-0640"
+  ]
+ },
+ {
+  "conceptId": "PED-acute-flaccid-paralysis",
+  "subject": "Pediatrics",
+  "title": "Acute flaccid paralysis (polio vs ATM)",
+  "aliases": [
+   "acute flaccid paralysis",
+   "transverse myelitis",
+   "afp surveillance"
+  ],
+  "questionIds": [
+   "W05-PE-0661",
+   "W05-PE-0662",
+   "W05-PE-0663",
+   "W05-PE-0664",
+   "W05-PE-0665"
+  ]
+ },
+ {
+  "conceptId": "PHA-anticholinesterases",
+  "subject": "Pharmacology",
+  "title": "Reversible anticholinesterases",
+  "aliases": [
+   "neostigmine",
+   "physostigmine",
+   "pyridostigmine"
+  ],
+  "questionIds": [
+   "W05-PH-0106",
+   "W05-PH-0107",
+   "W05-PH-0108",
+   "W05-PH-0109",
+   "W05-PH-0110"
+  ]
+ },
+ {
+  "conceptId": "PHA-organophosphates-oximes",
+  "subject": "Pharmacology",
+  "title": "Organophosphate poisoning and oximes",
+  "aliases": [
+   "organophosphates",
+   "pralidoxime",
+   "cholinergic crisis"
+  ],
+  "questionIds": [
+   "W05-PH-0111",
+   "W05-PH-0112",
+   "W05-PH-0113",
+   "W05-PH-0114",
+   "W05-PH-0115"
+  ]
+ },
+ {
+  "conceptId": "PHA-nonselective-alpha-blockers",
+  "subject": "Pharmacology",
+  "title": "Nonselective alpha blockers",
+  "aliases": [
+   "phenoxybenzamine",
+   "phentolamine",
+   "pheochromocytoma"
+  ],
+  "questionIds": [
+   "W05-PH-0161",
+   "W05-PH-0162",
+   "W05-PH-0163",
+   "W05-PH-0164",
+   "W05-PH-0165"
+  ]
+ },
+ {
+  "conceptId": "PHA-glaucoma-drugs",
+  "subject": "Pharmacology",
+  "title": "Glaucoma pharmacotherapy",
+  "aliases": [
+   "angle-closure",
+   "timolol",
+   "brimonidine",
+   "acetazolamide"
+  ],
+  "questionIds": [
+   "W05-PH-0186",
+   "W05-PH-0187",
+   "W05-PH-0188",
+   "W05-PH-0189",
+   "W05-PH-0190",
+   "W05-PH-0191",
+   "W05-PH-0192",
+   "W05-PH-0193",
+   "W05-PH-0194",
+   "W05-PH-0195"
+  ]
+ },
+ {
+  "conceptId": "PHA-ocular-bladder-autonomic",
+  "subject": "Pharmacology",
+  "title": "Autonomic ocular and bladder drugs",
+  "aliases": [
+   "mirabegron",
+   "oxybutynin",
+   "mydriatics"
+  ],
+  "questionIds": [
+   "W05-PH-0196",
+   "W05-PH-0197",
+   "W05-PH-0198",
+   "W05-PH-0199",
+   "W05-PH-0200"
+  ]
+ },
+ {
+  "conceptId": "PHA-hypertensive-emergency-drugs",
+  "subject": "Pharmacology",
+  "title": "Hypertensive emergency drugs",
+  "aliases": [
+   "nitroprusside",
+   "labetalol",
+   "clevidipine"
+  ],
+  "questionIds": [
+   "W05-PH-0241",
+   "W05-PH-0242",
+   "W05-PH-0243",
+   "W05-PH-0244",
+   "W05-PH-0245"
+  ]
+ },
+ {
+  "conceptId": "PHA-prostaglandin-analogues",
+  "subject": "Pharmacology",
+  "title": "Prostaglandin analogues",
+  "aliases": [
+   "misoprostol",
+   "alprostadil",
+   "epoprostenol"
+  ],
+  "questionIds": [
+   "W05-PH-0371",
+   "W05-PH-0372",
+   "W05-PH-0373",
+   "W05-PH-0374",
+   "W05-PH-0375"
+  ]
+ },
+ {
+  "conceptId": "PHA-intravenous-anaesthetics",
+  "subject": "Pharmacology",
+  "title": "Intravenous anaesthetics",
+  "aliases": [
+   "propofol",
+   "ketamine",
+   "etomidate"
+  ],
+  "questionIds": [
+   "W05-PH-0406",
+   "W05-PH-0407",
+   "W05-PH-0408",
+   "W05-PH-0409",
+   "W05-PH-0410"
+  ]
+ },
+ {
+  "conceptId": "PHA-barbiturates",
+  "subject": "Pharmacology",
+  "title": "Barbiturates",
+  "aliases": [
+   "phenobarbital",
+   "thiopental",
+   "porphyria"
+  ],
+  "questionIds": [
+   "W05-PH-0426",
+   "W05-PH-0427",
+   "W05-PH-0428",
+   "W05-PH-0429",
+   "W05-PH-0430"
+  ]
+ },
+ {
+  "conceptId": "PHA-status-epilepticus-drugs",
+  "subject": "Pharmacology",
+  "title": "Status epilepticus and eclampsia drugs",
+  "aliases": [
+   "status epilepticus",
+   "magnesium sulfate",
+   "lorazepam iv"
+  ],
+  "questionIds": [
+   "W05-PH-0446",
+   "W05-PH-0447",
+   "W05-PH-0448",
+   "W05-PH-0449",
+   "W05-PH-0450"
+  ]
+ },
+ {
+  "conceptId": "PHA-antiparkinson-anticholinergics",
+  "subject": "Pharmacology",
+  "title": "Amantadine and central M-blockers",
+  "aliases": [
+   "amantadine",
+   "trihexyphenidyl",
+   "benztropine"
+  ],
+  "questionIds": [
+   "W05-PH-0466",
+   "W05-PH-0467",
+   "W05-PH-0468",
+   "W05-PH-0469",
+   "W05-PH-0470"
+  ]
+ },
+ {
+  "conceptId": "PHA-skeletal-muscle-relaxants",
+  "subject": "Pharmacology",
+  "title": "Skeletal muscle relaxants",
+  "aliases": [
+   "baclofen",
+   "tizanidine",
+   "dantrolene"
+  ],
+  "questionIds": [
+   "W05-PH-0496",
+   "W05-PH-0497",
+   "W05-PH-0498",
+   "W05-PH-0499",
+   "W05-PH-0500"
+  ]
+ },
+ {
+  "conceptId": "PHA-neuroleptic-malignant-syndrome",
+  "subject": "Pharmacology",
+  "title": "Neuroleptic malignant syndrome",
+  "aliases": [
+   "nms",
+   "bromocriptine",
+   "lead-pipe rigidity"
+  ],
+  "questionIds": [
+   "W05-PH-0511",
+   "W05-PH-0512",
+   "W05-PH-0513",
+   "W05-PH-0514",
+   "W05-PH-0515"
+  ]
+ },
+ {
+  "conceptId": "PHA-tricyclic-antidepressants",
+  "subject": "Pharmacology",
+  "title": "Tricyclic antidepressants (TCAs)",
+  "aliases": [
+   "amitriptyline",
+   "tca overdose",
+   "qrs bicarbonate"
+  ],
+  "questionIds": [
+   "W05-PH-0526",
+   "W05-PH-0527",
+   "W05-PH-0528",
+   "W05-PH-0529",
+   "W05-PH-0530",
+   "W05-PH-0986",
+   "W05-PH-0987",
+   "W05-PH-0988",
+   "W05-PH-0989",
+   "W05-PH-0990"
+  ]
+ },
+ {
+  "conceptId": "PHA-bipolar-mood-stabilisers",
+  "subject": "Pharmacology",
+  "title": "Bipolar mood stabilisers",
+  "aliases": [
+   "lamotrigine bipolar",
+   "valproate mania",
+   "quetiapine"
+  ],
+  "questionIds": [
+   "W05-PH-0541",
+   "W05-PH-0542",
+   "W05-PH-0543",
+   "W05-PH-0544",
+   "W05-PH-0545"
+  ]
+ },
+ {
+  "conceptId": "PHA-adhd-drugs",
+  "subject": "Pharmacology",
+  "title": "ADHD stimulants and non-stimulants",
+  "aliases": [
+   "methylphenidate",
+   "atomoxetine",
+   "guanfacine"
+  ],
+  "questionIds": [
+   "W05-PH-0546",
+   "W05-PH-0547",
+   "W05-PH-0548",
+   "W05-PH-0549",
+   "W05-PH-0550"
+  ]
+ },
+ {
+  "conceptId": "PHA-h-pylori-regimens",
+  "subject": "Pharmacology",
+  "title": "Helicobacter pylori eradication",
+  "aliases": [
+   "h pylori",
+   "quadruple therapy",
+   "clarithromycin"
+  ],
+  "questionIds": [
+   "W05-PH-0581",
+   "W05-PH-0582",
+   "W05-PH-0583",
+   "W05-PH-0584",
+   "W05-PH-0585"
+  ]
+ },
+ {
+  "conceptId": "PHA-uterotonics",
+  "subject": "Pharmacology",
+  "title": "Oxytocin and uterotonics",
+  "aliases": [
+   "oxytocin",
+   "uterotonics",
+   "methylergonovine",
+   "carboprost"
+  ],
+  "questionIds": [
+   "W05-PH-0681",
+   "W05-PH-0682",
+   "W05-PH-0683",
+   "W05-PH-0684",
+   "W05-PH-0685"
+  ]
+ },
+ {
+  "conceptId": "PHA-metronidazole",
+  "subject": "Pharmacology",
+  "title": "Metronidazole and nitroimidazoles",
+  "aliases": [
+   "metronidazole",
+   "tinidazole",
+   "disulfiram reaction"
+  ],
+  "questionIds": [
+   "W05-PH-0771",
+   "W05-PH-0772",
+   "W05-PH-0773",
+   "W05-PH-0774",
+   "W05-PH-0775"
+  ]
+ },
+ {
+  "conceptId": "PHA-heavy-metal-chelators",
+  "subject": "Pharmacology",
+  "title": "Heavy metal chelators",
+  "aliases": [
+   "dimercaprol bal",
+   "succimer dmsa",
+   "deferoxamine iron"
+  ],
+  "questionIds": [
+   "W05-PH-0956",
+   "W05-PH-0957",
+   "W05-PH-0958",
+   "W05-PH-0959",
+   "W05-PH-0960"
+  ]
+ },
+ {
+  "conceptId": "PHA-toxic-alcohols-fomepizole",
+  "subject": "Pharmacology",
+  "title": "Toxic alcohols and fomepizole",
+  "aliases": [
+   "methanol toxicity",
+   "ethylene glycol",
+   "fomepizole adh"
+  ],
+  "questionIds": [
+   "W05-PH-0966",
+   "W05-PH-0967",
+   "W05-PH-0968",
+   "W05-PH-0969",
+   "W05-PH-0970"
+  ]
+ },
+ {
+  "conceptId": "PHA-co-snakebite-antidotes",
+  "subject": "Pharmacology",
+  "title": "Carbon monoxide and snakebite antidotes",
+  "aliases": [
+   "carbon monoxide hbo",
+   "snakebite antivenom",
+   "neostigmine cobra"
+  ],
+  "questionIds": [
+   "W05-PH-0996",
+   "W05-PH-0997",
+   "W05-PH-0998",
+   "W05-PH-0999",
+   "W05-PH-1000"
+  ]
+ },
+ {
+  "conceptId": "PHY-sarcomere-length-tension",
+  "subject": "Physiology",
+  "title": "Sarcomere and length-tension",
+  "aliases": [
+   "sarcomere",
+   "length tension curve",
+   "titin",
+   "force velocity"
+  ],
+  "questionIds": [
+   "W05-PY-0026",
+   "W05-PY-0027",
+   "W05-PY-0028",
+   "W05-PY-0029",
+   "W05-PY-0030"
+  ]
+ },
+ {
+  "conceptId": "PHY-sensory-receptors",
+  "subject": "Physiology",
+  "title": "Sensory receptors and transduction",
+  "aliases": [
+   "sensory receptors",
+   "pacinian corpuscle",
+   "weber fechner",
+   "mechanoreceptors"
+  ],
+  "questionIds": [
+   "W05-PY-0061",
+   "W05-PY-0062",
+   "W05-PY-0063",
+   "W05-PY-0064",
+   "W05-PY-0065"
+  ]
+ },
+ {
+  "conceptId": "PHY-ecg-physiology",
+  "subject": "Physiology",
+  "title": "Electrocardiogram (ECG)",
+  "aliases": [
+   "ecg intervals",
+   "einthoven triangle",
+   "mean electrical axis",
+   "pr qt interval"
+  ],
+  "questionIds": [
+   "W05-PY-0131",
+   "W05-PY-0132",
+   "W05-PY-0133",
+   "W05-PY-0134",
+   "W05-PY-0135"
+  ]
+ },
+ {
+  "conceptId": "PHY-distal-tubule-collecting-duct",
+  "subject": "Physiology",
+  "title": "Distal tubule and collecting duct",
+  "aliases": [
+   "distal tubule",
+   "principal cells",
+   "intercalated cells",
+   "enac romk"
+  ],
+  "questionIds": [
+   "W05-PY-0226",
+   "W05-PY-0227",
+   "W05-PY-0228",
+   "W05-PY-0229",
+   "W05-PY-0230"
+  ]
+ },
+ {
+  "conceptId": "PHY-colonic-motility-defecation",
+  "subject": "Physiology",
+  "title": "Colonic motility and defecation",
+  "aliases": [
+   "defecation reflex",
+   "gastrocolic reflex",
+   "anal sphincter",
+   "mass movements"
+  ],
+  "questionIds": [
+   "W05-PY-0291",
+   "W05-PY-0292",
+   "W05-PY-0293",
+   "W05-PY-0294",
+   "W05-PY-0295"
+  ]
+ },
+ {
+  "conceptId": "PHY-placental-endocrinology",
+  "subject": "Physiology",
+  "title": "Placental endocrinology",
+  "aliases": [
+   "placental hormones",
+   "hpl",
+   "estriol fetoplacental",
+   "luteal placental shift"
+  ],
+  "questionIds": [
+   "W05-PY-0386",
+   "W05-PY-0387",
+   "W05-PY-0388",
+   "W05-PY-0389",
+   "W05-PY-0390"
+  ]
+ },
+ {
+  "conceptId": "PHY-puberty-sexual-differentiation",
+  "subject": "Physiology",
+  "title": "Puberty and sexual differentiation",
+  "aliases": [
+   "sexual differentiation",
+   "sry gene",
+   "wolffian mullerian",
+   "puberty kisspeptin"
+  ],
+  "questionIds": [
+   "W05-PY-0396",
+   "W05-PY-0397",
+   "W05-PY-0398",
+   "W05-PY-0399",
+   "W05-PY-0400"
+  ]
+ },
+ {
+  "conceptId": "PHY-decerebrate-decorticate",
+  "subject": "Physiology",
+  "title": "Decerebrate and decorticate posture",
+  "aliases": [
+   "decerebrate rigidity",
+   "decorticate posturing",
+   "red nucleus"
+  ],
+  "questionIds": [
+   "W05-PY-0421",
+   "W05-PY-0422",
+   "W05-PY-0423",
+   "W05-PY-0424",
+   "W05-PY-0425"
+  ]
+ },
+ {
+  "conceptId": "PHY-limbic-system-papez",
+  "subject": "Physiology",
+  "title": "Limbic system and Papez circuit",
+  "aliases": [
+   "limbic system",
+   "papez circuit",
+   "kluver bucy"
+  ],
+  "questionIds": [
+   "W05-PY-0431",
+   "W05-PY-0432",
+   "W05-PY-0433",
+   "W05-PY-0434",
+   "W05-PY-0435"
+  ]
+ },
+ {
+  "conceptId": "PHY-spinal-cord-syndromes",
+  "subject": "Physiology",
+  "title": "Spinal cord tracts and syndromes",
+  "aliases": [
+   "brown sequard",
+   "spinal cord",
+   "cord syndromes"
+  ],
+  "questionIds": [
+   "W05-PY-0461",
+   "W05-PY-0462",
+   "W05-PY-0463",
+   "W05-PY-0464",
+   "W05-PY-0465"
+  ]
+ },
+ {
+  "conceptId": "PHY-central-neurotransmitters",
+  "subject": "Physiology",
+  "title": "Central neurotransmitter systems",
+  "aliases": [
+   "neurotransmitters",
+   "dopamine pathways",
+   "serotonin"
+  ],
+  "questionIds": [
+   "W05-PY-0476",
+   "W05-PY-0477",
+   "W05-PY-0478",
+   "W05-PY-0479",
+   "W05-PY-0480"
+  ]
+ },
+ {
+  "conceptId": "PHY-reticular-activating-system",
+  "subject": "Physiology",
+  "title": "Reticular activating system",
+  "aliases": [
+   "ras",
+   "reticular formation",
+   "arousal"
+  ],
+  "questionIds": [
+   "W05-PY-0481",
+   "W05-PY-0482",
+   "W05-PY-0483",
+   "W05-PY-0484",
+   "W05-PY-0485"
+  ]
+ },
+ {
+  "conceptId": "PHY-visual-pathway",
+  "subject": "Physiology",
+  "title": "Visual pathway and field defects",
+  "aliases": [
+   "visual pathway",
+   "hemianopia",
+   "optic chiasm"
+  ],
+  "questionIds": [
+   "W05-PY-0511",
+   "W05-PY-0512",
+   "W05-PY-0513",
+   "W05-PY-0514",
+   "W05-PY-0515"
+  ]
+ },
+ {
+  "conceptId": "PHY-aqueous-humour-iop",
+  "subject": "Physiology",
+  "title": "Aqueous humour and IOP",
+  "aliases": [
+   "aqueous humor",
+   "intraocular pressure",
+   "glaucoma"
+  ],
+  "questionIds": [
+   "W05-PY-0526",
+   "W05-PY-0527",
+   "W05-PY-0528",
+   "W05-PY-0529",
+   "W05-PY-0530"
+  ]
+ },
+ {
+  "conceptId": "PHY-tear-film-corneal-reflex",
+  "subject": "Physiology",
+  "title": "Tear film and corneal reflex",
+  "aliases": [
+   "corneal reflex",
+   "tear film",
+   "lacrimation"
+  ],
+  "questionIds": [
+   "W05-PY-0566",
+   "W05-PY-0567",
+   "W05-PY-0568",
+   "W05-PY-0569",
+   "W05-PY-0570"
+  ]
+ },
+ {
+  "conceptId": "PHY-extraocular-muscles",
+  "subject": "Physiology",
+  "title": "Extraocular muscle actions",
+  "aliases": [
+   "extraocular muscles",
+   "cranial nerves",
+   "diplopia"
+  ],
+  "questionIds": [
+   "W05-PY-0571",
+   "W05-PY-0572",
+   "W05-PY-0573",
+   "W05-PY-0574",
+   "W05-PY-0575"
+  ]
+ },
+ {
+  "conceptId": "PHY-binocular-vision-stereopsis",
+  "subject": "Physiology",
+  "title": "Binocular vision and stereopsis",
+  "aliases": [
+   "stereopsis",
+   "binocular vision",
+   "amblyopia"
+  ],
+  "questionIds": [
+   "W05-PY-0576",
+   "W05-PY-0577",
+   "W05-PY-0578",
+   "W05-PY-0579",
+   "W05-PY-0580"
+  ]
+ },
+ {
+  "conceptId": "PHY-iron-metabolism-hepcidin",
+  "subject": "Physiology",
+  "title": "Iron absorption and hepcidin",
+  "aliases": [
+   "iron absorption",
+   "hepcidin",
+   "ferroportin"
+  ],
+  "questionIds": [
+   "W05-PY-0611",
+   "W05-PY-0612",
+   "W05-PY-0613",
+   "W05-PY-0614",
+   "W05-PY-0615"
+  ]
+ },
+ {
+  "conceptId": "PHY-haem-catabolism-bilirubin",
+  "subject": "Physiology",
+  "title": "Haem catabolism and bilirubin",
+  "aliases": [
+   "bilirubin",
+   "heme oxygenase",
+   "jaundice"
+  ],
+  "questionIds": [
+   "W05-PY-0621",
+   "W05-PY-0622",
+   "W05-PY-0623",
+   "W05-PY-0624",
+   "W05-PY-0625"
+  ]
+ },
+ {
+  "conceptId": "PHY-neutrophil-function",
+  "subject": "Physiology",
+  "title": "Neutrophil chemotaxis and burst",
+  "aliases": [
+   "neutrophils",
+   "respiratory burst",
+   "chemotaxis"
+  ],
+  "questionIds": [
+   "W05-PY-0651",
+   "W05-PY-0652",
+   "W05-PY-0653",
+   "W05-PY-0654",
+   "W05-PY-0655"
+  ]
+ },
+ {
+  "conceptId": "PHY-lymphocyte-immunity",
+  "subject": "Physiology",
+  "title": "Lymphocyte immunity and tolerance",
+  "aliases": [
+   "lymphocytes",
+   "t cells",
+   "b cells"
+  ],
+  "questionIds": [
+   "W05-PY-0656",
+   "W05-PY-0657",
+   "W05-PY-0658",
+   "W05-PY-0659",
+   "W05-PY-0660"
+  ]
+ },
+ {
+  "conceptId": "PHY-eosinophils-basophils-mast",
+  "subject": "Physiology",
+  "title": "Eosinophils, basophils and mast cells",
+  "aliases": [
+   "eosinophils",
+   "mast cells",
+   "histamine"
+  ],
+  "questionIds": [
+   "W05-PY-0661",
+   "W05-PY-0662",
+   "W05-PY-0663",
+   "W05-PY-0664",
+   "W05-PY-0665"
+  ]
+ },
+ {
+  "conceptId": "PHY-splenic-filtration",
+  "subject": "Physiology",
+  "title": "Splenic filtration and sequestration",
+  "aliases": [
+   "spleen",
+   "howell jolly",
+   "extravascular hemolysis"
+  ],
+  "questionIds": [
+   "W05-PY-0671",
+   "W05-PY-0672",
+   "W05-PY-0673",
+   "W05-PY-0674",
+   "W05-PY-0675"
+  ]
+ },
+ {
+  "conceptId": "PHY-haemolysis-mechanisms",
+  "subject": "Physiology",
+  "title": "Intravascular vs extravascular lysis",
+  "aliases": [
+   "hemolysis",
+   "haptoglobin",
+   "reticulocytosis"
+  ],
+  "questionIds": [
+   "W05-PY-0681",
+   "W05-PY-0682",
+   "W05-PY-0683",
+   "W05-PY-0684",
+   "W05-PY-0685"
+  ]
+ },
+ {
+  "conceptId": "PHY-complement-acute-phase",
+  "subject": "Physiology",
+  "title": "Complement and acute phase proteins",
+  "aliases": [
+   "complement",
+   "acute phase",
+   "opsonization"
+  ],
+  "questionIds": [
+   "W05-PY-0696",
+   "W05-PY-0697",
+   "W05-PY-0698",
+   "W05-PY-0699",
+   "W05-PY-0700"
+  ]
+ },
+ {
+  "conceptId": "PHY-renal-tubulopathies",
+  "subject": "Physiology",
+  "title": "Bartter, Gitelman and Liddle syndromes",
+  "aliases": [
+   "bartter syndrome",
+   "gitelman syndrome",
+   "liddle syndrome"
+  ],
+  "questionIds": [
+   "W05-PY-0856",
+   "W05-PY-0857",
+   "W05-PY-0858",
+   "W05-PY-0859",
+   "W05-PY-0860"
+  ]
+ },
+ {
+  "conceptId": "PHY-prerenal-vs-atn",
+  "subject": "Physiology",
+  "title": "Prerenal vs intrinsic ATN indices",
+  "aliases": [
+   "prerenal aki",
+   "atn",
+   "fena"
+  ],
+  "questionIds": [
+   "W05-PY-0886",
+   "W05-PY-0887",
+   "W05-PY-0888",
+   "W05-PY-0889",
+   "W05-PY-0890"
+  ]
+ },
+ {
+  "conceptId": "PHY-hepatic-ammonia",
+  "subject": "Physiology",
+  "title": "Hepatic ammonia and encephalopathy",
+  "aliases": [
+   "hepatic encephalopathy",
+   "ammonia",
+   "urea cycle"
+  ],
+  "questionIds": [
+   "W05-PY-0906",
+   "W05-PY-0907",
+   "W05-PY-0908",
+   "W05-PY-0909",
+   "W05-PY-0910"
+  ]
+ },
+ {
+  "conceptId": "PHY-brainstem-syndromes",
+  "subject": "Physiology",
+  "title": "Brainstem alternating syndromes",
+  "aliases": [
+   "wallenberg syndrome",
+   "weber syndrome",
+   "brainstem stroke"
+  ],
+  "questionIds": [
+   "W05-PY-0956",
+   "W05-PY-0957",
+   "W05-PY-0958",
+   "W05-PY-0959",
+   "W05-PY-0960"
+  ]
+ },
+ {
+  "conceptId": "PHY-brain-herniation",
+  "subject": "Physiology",
+  "title": "Herniation syndromes and brain death",
+  "aliases": [
+   "brain herniation",
+   "uncal herniation",
+   "brain death"
+  ],
+  "questionIds": [
+   "W05-PY-0996",
+   "W05-PY-0997",
+   "W05-PY-0998",
+   "W05-PY-0999",
+   "W05-PY-1000"
+  ]
+ }
+]

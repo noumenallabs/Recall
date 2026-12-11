@@ -1,181 +1,338 @@
-# Community Medicine: 180 concepts already in Recall (id | title | questions)
+# Community Medicine: 337 concepts already in Recall (id | title | questions)
 COM-abc-ved-analysis | ABC-VED analysis | 5
-COM-adult-vaccination-schedule | Adult vaccination schedule | 3
-COM-aedes-aegypti | Aedes aegypti | 2
+COM-acute-flaccid-paralysis-surveillance | Acute Flaccid Paralysis Surveillance | 4
+COM-adult-vaccination-schedule | Adult vaccination schedule | 7
+COM-aedes-aegypti | Aedes aegypti | 6
 COM-aefi-vaccine-safety | AEFI and vaccine safety surveillance | 9
+COM-aflatoxicosis-and-endemic-ascites | Aflatoxicosis and Endemic Ascites | 4
 COM-air-pollution-indicators | Air pollution indicators | 20
-COM-annual-parasite-incidence-api | Annual parasite incidence (API) | 2
+COM-ambient-air-quality-index | Ambient Air Quality Index (NAQI) | 4
+COM-anemia-mukt-bharat | Anemia Mukt Bharat (AMB) | 4
+COM-annual-parasite-incidence-api | Annual parasite incidence (API) | 6
 COM-anova-one-way-and-repeated | ANOVA (one-way and repeated) | 6
-COM-asha-worker | ASHA worker | 2
+COM-antimicrobial-stewardship | Antimicrobial Stewardship (NAP-AMR) | 4
+COM-arthropod-vectors-and-insecticides | Arthropod Vectors and Insecticides | 4
+COM-asha-worker | ASHA worker | 6
 COM-attributable-risk-ar-and-par | Attributable risk (AR and PAR) | 9
+COM-ayushman-arogya-mandir | Ayushman Arogya Mandir (HWC) | 4
 COM-ayushman-bharat-pm-jay | Ayushman Bharat PM-JAY | 14
-COM-bagassosis | Bagassosis | 1
-COM-bcg-vaccine | BCG vaccine | 3
+COM-bagassosis | Bagassosis | 5
+COM-bcg-vaccine | BCG vaccine | 7
 COM-berkson-bias | Berkson bias | 7
-COM-biochemical-oxygen-demand-bod | Biochemical oxygen demand (BOD) | 1
+COM-biochemical-oxygen-demand-bod | Biochemical oxygen demand (BOD) | 5
 COM-biomedical-waste-segregation-bmw | Biomedical waste segregation (BMW) | 23
-COM-blinding-in-clinical-trials | Blinding in clinical trials | 1
-COM-blindness-npcbvi | Blindness (NPCBVI) | 4
-COM-blindness-definition | Blindness definition (NPCB&VI) | 1
-COM-box-and-whisker-plot | Box-and-whisker plot | 1
+COM-biostatistics-chi-square-and-yates | Biostatistics: Chi-Square and Yates | 4
+COM-biostatistics-forest-plots-and-meta | Biostatistics: Forest Plots and Meta | 4
+COM-biostatistics-linear-regression-r2 | Biostatistics: Linear Regression R2 | 4
+COM-biostatistics-paired-t-and-wilcoxon | Biostatistics: Paired t and Wilcoxon | 4
+COM-biostatistics-sample-size-determinants | Biostatistics: Sample Size Determinants | 4
+COM-biostatistics-sampling-techniques | Biostatistics: Sampling Techniques | 4
+COM-biostatistics-skewness-and-outliers | Biostatistics: Skewness and Outliers | 4
+COM-biostatistics-survival-hazard-ratio | Biostatistics: Survival & Hazard Ratio | 4
+COM-blinding-in-clinical-trials | Blinding in clinical trials | 5
+COM-blindness-npcbvi | Blindness (NPCBVI) | 8
+COM-blindness-definition | Blindness definition (NPCB&VI) | 5
+COM-blood-safety-and-haemovigilance-india | Blood Safety and Haemovigilance India | 4
+COM-box-and-whisker-plot | Box-and-whisker plot | 5
 COM-bradford-hill-criteria | Bradford Hill criteria | 5
-COM-byssinosis-monday-fever | Byssinosis (Monday fever) | 2
-COM-case-fatality-rate-cfr | Case fatality rate (CFR) | 2
+COM-breast-cancer-cbe-screening-protocol | Breast Cancer CBE Screening Protocol | 4
+COM-breast-milk-composition-and-colostrum | Breast Milk Composition and Colostrum | 4
+COM-byssinosis-monday-fever | Byssinosis (Monday fever) | 6
+COM-case-fatality-rate-cfr | Case fatality rate (CFR) | 6
 COM-case-control-study | Case-control study | 9
-COM-case-crossover-study | Case-crossover study | 1
-COM-cataract | Cataract | 1
-COM-catheter-associated-uti-cauti | Catheter-associated UTI (CAUTI) | 1
+COM-case-crossover-study | Case-crossover study | 5
+COM-cataract | Cataract | 5
+COM-catastrophic-health-expenditure | Catastrophic Health Expenditure (CHE) | 4
+COM-catheter-associated-uti-cauti | Catheter-associated UTI (CAUTI) | 5
+COM-census-of-india-methodology | Census of India Methodology | 4
+COM-centchroman-non-steroidal | Centchroman (Chhaya) Non-Steroidal | 4
+COM-cervical-cancer-via-screening-in-india | Cervical Cancer VIA Screening in India | 4
 COM-chi-square-and-fisher-exact-tests | Chi-square and Fisher exact tests | 5
+COM-chikungunya-epidemiology-and-control | Chikungunya Epidemiology and Control | 4
+COM-child-rights-pocso-and-child-labour | Child Rights, POCSO, and Child Labour | 4
+COM-chronic-kidney-disease-india | Chronic Kidney Disease (PMNDP) India | 4
+COM-climate-change-and-npcchh-india | Climate Change and NPCCHH India | 4
 COM-climate-sanitation-wash | Climate, health and sanitation (WASH) | 10
+COM-clinical-establishments-act-2010 | Clinical Establishments Act 2010 | 4
 COM-clinical-prediction-models | Clinical prediction model validation | 7
-COM-clinical-trial-phases | Clinical trial phases | 1
+COM-clinical-trial-phases | Clinical trial phases | 5
 COM-cluster-sampling-who-30x7 | Cluster sampling (WHO 30x7) | 5
-COM-coefficient-of-variation-cv | Coefficient of variation (CV) | 1
+COM-coefficient-of-variation-cv | Coefficient of variation (CV) | 5
 COM-cohen-kappa-inter-rater-agreement | Cohen kappa (inter-rater agreement) | 11
-COM-confidence-interval-ci | Confidence interval (CI) | 4
+COM-confidence-interval-ci | Confidence interval (CI) | 8
 COM-confounding | Confounding | 7
+COM-consumer-protection-act-and-healthcare | Consumer Protection Act and Healthcare | 4
 COM-couple-protection-rate-cpr | Couple protection rate (CPR) | 13
+COM-covid-19-surveillance-and-variants | COVID-19 Surveillance and Variants | 4
+COM-crimean-congo-haemorrhagic-fever | Crimean-Congo Haemorrhagic Fever (CCHF) | 4
 COM-critical-path-method-cpm | Critical path method (CPM) | 8
-COM-crossover-randomised-trial | Crossover randomised trial | 2
+COM-crossover-randomised-trial | Crossover randomised trial | 6
 COM-daly-disability-adjusted-life-year | DALY (disability-adjusted life year) | 12
+COM-demographic-cycle-five-stages | Demographic Cycle Five Stages | 4
 COM-demographic-transition-theory | Demographic transition theory | 10
-COM-dependency-ratio | Dependency ratio | 2
+COM-dengue-case-management-and-surveillance | Dengue Case Management and Surveillance | 4
+COM-dependency-ratio | Dependency ratio | 6
+COM-diabetes-screening-and-np-ncd-targets | Diabetes Screening and NP-NCD Targets | 4
+COM-diagnostic-roc-curve-and-auc | Diagnostic ROC Curve and AUC | 4
+COM-diagnostic-test-accuracy-metrics | Diagnostic Test Accuracy Metrics | 4
+COM-diet-surveys-and-24-hour-recall | Diet Surveys and 24-Hour Recall | 4
 COM-digital-health-abdm | Digital health, ABDM and telemedicine | 22
+COM-diphtheria-and-pertussis-prophylaxis | Diphtheria and Pertussis Prophylaxis | 4
 COM-disability-icf-cbr | Disability, ICF and CBR | 16
+COM-disaster-management-cycle-and-ndma | Disaster Management Cycle and NDMA | 4
+COM-disaster-triage-and-rapid-assessment | Disaster Triage and Rapid Assessment | 4
+COM-domestic-violence-and-one-stop-centres | Domestic Violence and One Stop Centres | 4
 COM-drinking-water-quality-and-purification | Drinking water quality and purification | 28
-COM-ecological-fallacy | Ecological fallacy | 3
+COM-drinking-water-slow-vs-rapid-sand | Drinking Water: Slow vs Rapid Sand | 4
+COM-drowning-and-burn-injury-prevention | Drowning and Burn Injury Prevention | 4
+COM-ecological-fallacy | Ecological fallacy | 7
 COM-effect-modification | Effect modification | 6
-COM-ergonomics | Ergonomics | 2
+COM-emergency-contraception-india | Emergency Contraception (ECP) India | 4
+COM-endemic-goitre-and-cretinism-survey | Endemic Goitre and Cretinism Survey | 4
+COM-epidemic-cholera-and-ors-guidelines | Epidemic Cholera and ORS Guidelines | 4
+COM-epidemiology-cohort-study-measures | Epidemiology: Cohort Study Measures | 4
+COM-epidemiology-cross-sectional-surveys | Epidemiology: Cross-Sectional Surveys | 4
+COM-epidemiology-natural-history-and-web | Epidemiology: Natural History and Web | 4
+COM-epidemiology-outbreak-epidemic-curves | Epidemiology: Outbreak Epidemic Curves | 4
+COM-ergonomics | Ergonomics | 6
+COM-esi-act-1948-medical-disablement | ESI Act 1948: Medical & Disablement | 4
 COM-esi-sickness-benefit | ESI sickness benefit | 9
 COM-essential-medicines-ihr | Essential medicines and global health | 17
-COM-exclusive-breastfeeding | Exclusive breastfeeding | 3
-COM-factories-act-1948 | Factories Act 1948 | 1
-COM-first-referral-unit-fru | First referral unit (FRU) | 1
-COM-fluorosis-fluoride-excess | Fluorosis (fluoride excess) | 2
-COM-funnel-plot-and-publication-bias | Funnel plot and publication bias | 4
-COM-gobi-fff-unicef | GOBI-FFF (UNICEF) | 2
-COM-group-discussion-health-education | Group discussion (health education) | 2
+COM-essential-newborn-care-and-navjaat | Essential Newborn Care and Navjaat | 4
+COM-exclusive-breastfeeding | Exclusive breastfeeding | 7
+COM-facility-based-newborn-care | Facility-Based Newborn Care (SNCU) | 4
+COM-factories-act-1948 | Factories Act 1948 | 5
+COM-fertility-indicators-cbr-gfr-grr | Fertility Indicators: CBR, GFR, GRR | 4
+COM-first-referral-unit-fru | First referral unit (FRU) | 5
+COM-fluorosis-fluoride-excess | Fluorosis (fluoride excess) | 6
+COM-folate-and-neural-tube-defect-control | Folate and Neural Tube Defect Control | 4
+COM-food-adulteration-and-epidemic-dropsy | Food Adulteration and Epidemic Dropsy | 4
+COM-food-fortification-and-fssai | Food Fortification and FSSAI (+F) | 4
+COM-funnel-plot-and-publication-bias | Funnel plot and publication bias | 8
+COM-gobi-fff-unicef | GOBI-FFF (UNICEF) | 6
+COM-group-discussion-health-education | Group discussion (health education) | 6
+COM-growth-charts-and-road-to-health | Growth Charts and Road to Health | 4
+COM-guinea-worm-eradication | Guinea Worm (Dracunculiasis) Eradication | 4
 COM-hand-hygiene | Hand hygiene | 5
+COM-health-communication-and-mass-media | Health Communication and Mass Media | 4
 COM-health-economic-evaluation-cua | Health economic evaluation (CUA) | 22
+COM-health-economics-cost-benefit-vs-cea | Health Economics: Cost-Benefit vs CEA | 4
+COM-health-education-spikes-and-models | Health Education: Spikes and Models | 4
 COM-health-financing-accounts | Health financing and health accounts | 30
 COM-health-promotion-behaviour | Health promotion and behaviour models | 25
-COM-healthy-worker-effect | Healthy worker effect | 3
-COM-hepatitis-b-hbv | Hepatitis B (HBV) | 4
+COM-health-systems-beveridge-vs-bismarck | Health Systems: Beveridge vs Bismarck | 4
+COM-healthy-worker-effect | Healthy worker effect | 7
+COM-hepatitis-b-hbv | Hepatitis B (HBV) | 8
+COM-hepatitis-c-control | Hepatitis C Control (NVHCP) | 4
 COM-herd-immunity | Herd immunity | 6
 COM-heterogeneity-i-in-meta-analysis | Heterogeneity (I²) in meta-analysis | 6
-COM-hib-chemoprophylaxis | Hib chemoprophylaxis | 1
-COM-histogram | Histogram | 2
-COM-hiv-aids-programme-nacp | HIV/AIDS programme (NACP) | 4
-COM-hpv-vaccine | HPV vaccine (nonavalent) | 2
-COM-human-development-index-hdi | Human Development Index (HDI) | 1
+COM-hib-chemoprophylaxis | Hib chemoprophylaxis | 5
+COM-histogram | Histogram | 6
+COM-hiv-post-exposure-prophylaxis | HIV Post-Exposure Prophylaxis (NACO) | 4
+COM-hiv-aids-programme-nacp | HIV/AIDS programme (NACP) | 8
+COM-home-based-newborn-care | Home-Based Newborn Care (HBNC) | 4
+COM-hospital-waste-colour-coded-bins | Hospital Waste: Colour-Coded Bins | 4
+COM-housing-ventilation-and-kata-thermometer | Housing Ventilation and Kata Thermometer | 4
+COM-hpv-vaccine | HPV vaccine (nonavalent) | 6
+COM-human-development-index-hdi | Human Development Index (HDI) | 5
+COM-hypertension-control-initiative | Hypertension Control Initiative (IHCI) | 4
 COM-icds-supplementary-nutrition | ICDS supplementary nutrition | 10
-COM-iceberg-phenomenon | Iceberg phenomenon | 4
+COM-iceberg-phenomenon | Iceberg phenomenon | 8
+COM-icmr-nin-balanced-diet-and-my-plate | ICMR-NIN Balanced Diet and My Plate | 4
 COM-icmr-nin-rda-2020 | ICMR-NIN RDA (2020) | 25
-COM-indian-health-committees | Indian health committees | 2
-COM-infant-mortality-rate-imr | Infant mortality rate (IMR) | 4
+COM-imnci-colour-coded-triage-system | IMNCI Colour-Coded Triage System | 4
+COM-indian-health-committees | Indian health committees | 6
+COM-indoor-air-pollution-and-pmuy-ujjwala | Indoor Air Pollution and PMUY Ujjwala | 4
+COM-infant-mortality-rate-imr | Infant mortality rate (IMR) | 8
 COM-intention-to-treat-analysis | Intention-to-treat analysis | 22
-COM-iodised-salt-niddcp | Iodised salt (NIDDCP) | 4
+COM-international-health-agencies-unicef | International Health Agencies: UNICEF | 4
+COM-international-health-regulations-2005 | International Health Regulations 2005 | 4
+COM-inventory-control-ved-and-eoq | Inventory Control: VED and EOQ | 4
+COM-iodised-salt-niddcp | Iodised salt (NIDDCP) | 8
 COM-iron-folic-acid-ifa-prophylaxis | Iron-folic acid (IFA) prophylaxis | 14
-COM-japanese-encephalitis-je | Japanese encephalitis (JE) | 3
+COM-janani-suraksha-yojana | Janani Suraksha Yojana (JSY) | 4
+COM-japanese-encephalitis-je | Japanese encephalitis (JE) | 7
 COM-jssk-free-maternal-services | JSSK (free maternal services) | 8
+COM-kala-azar-elimination-and-rk39 | Kala-Azar Elimination and rK39 | 4
+COM-kangaroo-mother-care-protocol | Kangaroo Mother Care (KMC) Protocol | 4
 COM-kaplan-meier-survival-analysis | Kaplan-Meier survival analysis | 15
 COM-kuppuswamy-scale-ses | Kuppuswamy scale (SES) | 6
-COM-larval-control-mosquito | Larval control (mosquito) | 2
+COM-kyasanur-forest-disease | Kyasanur Forest Disease (KFD) | 4
+COM-laqshya-and-suman-initiatives | LaQshya and SUMAN Initiatives | 4
+COM-larval-control-mosquito | Larval control (mosquito) | 6
+COM-lead-poisoning-prevention | Lead Poisoning (Plumbism) Prevention | 4
 COM-lead-time-and-length-time-bias | Lead-time and length-time bias | 8
-COM-legionnaires-disease | Legionnaires' disease | 1
-COM-leptospirosis-prophylaxis | Leptospirosis prophylaxis | 1
+COM-legionnaires-disease | Legionnaires' disease | 5
+COM-leptospirosis-prophylaxis | Leptospirosis prophylaxis | 5
 COM-levels-of-prevention | Levels of prevention | 12
 COM-life-tables-expectancy | Life tables and life expectancy | 6
-COM-likelihood-ratios | Likelihood ratios | 4
-COM-live-vaccine-contraindications | Live vaccine contraindications | 4
-COM-logistic-regression | Logistic regression | 1
-COM-lymphatic-filariasis-lf | Lymphatic filariasis (LF) | 2
-COM-mann-whitney-u-test | Mann-Whitney U test | 2
+COM-likelihood-ratios | Likelihood ratios | 8
+COM-liquid-biomedical-waste-and-etp | Liquid Biomedical Waste and ETP | 4
+COM-live-vaccine-contraindications | Live vaccine contraindications | 8
+COM-logistic-regression | Logistic regression | 5
+COM-lymphatic-filariasis-lf | Lymphatic filariasis (LF) | 6
+COM-malaria-chemoprophylaxis-and-act | Malaria Chemoprophylaxis and ACT | 4
+COM-malaria-vector-ecology-and-irs | Malaria Vector Ecology and IRS | 4
+COM-management-techniques-pert-and-ppbs | Management Techniques: PERT and PPBS | 4
+COM-mann-whitney-u-test | Mann-Whitney U test | 6
 COM-maternal-mortality-ratio-mmr | Maternal mortality ratio (MMR) | 20
+COM-maternal-near-miss-and-mdr-audit | Maternal Near-Miss and MDR Audit | 4
+COM-maternity-benefit-act-2017-india | Maternity Benefit Act 2017 India | 4
 COM-mcnemar-test | McNemar test | 6
-COM-measurement-scales | Measurement scales | 2
+COM-measles-rubella-elimination | Measles-Rubella Elimination (MR) | 4
+COM-measurement-scales | Measurement scales | 6
 COM-measures-of-central-tendency | Measures of central tendency | 6
-COM-meningococcal-disease | Meningococcal disease | 3
+COM-medical-sociology-and-family-types | Medical Sociology and Family Types | 4
+COM-medical-termination-of-pregnancy-act | Medical Termination of Pregnancy Act | 4
+COM-meningococcal-disease | Meningococcal disease | 7
+COM-mental-health-care-act-2017-india | Mental Health Care Act 2017 India | 4
 COM-mental-health-programmes | Mental health programmes (DMHP/mhGAP) | 12
+COM-milk-pasteurization-and-quality-tests | Milk Pasteurization and Quality Tests | 4
+COM-mission-indradhanush-and-u-win | Mission Indradhanush and U-WIN | 4
+COM-monkeypox-outbreak-surveillance | Monkeypox (Mpox) Outbreak Surveillance | 4
+COM-mumps-and-varicella-outbreak-control | Mumps and Varicella Outbreak Control | 4
+COM-national-deworming-day | National Deworming Day (NDD) | 4
 COM-national-immunisation-schedule-nis | National immunisation schedule (NIS) | 12
-COM-net-reproduction-rate-nrr | Net reproduction rate (NRR) | 2
-COM-neurolathyrism-lathyrus-sativus | Neurolathyrism (Lathyrus sativus) | 1
-COM-neyman-bias | Neyman bias | 2
+COM-national-leprosy-eradication | National Leprosy Eradication (NLEP) | 4
+COM-national-organ-transplant | National Organ Transplant (NOTTO) | 4
+COM-national-programme-for-elderly | National Programme for Elderly (NPHCE) | 4
+COM-national-rural-and-urban-health-mission | National Rural and Urban Health Mission | 4
+COM-national-viral-hepatitis-control | National Viral Hepatitis Control | 4
+COM-net-reproduction-rate-nrr | Net reproduction rate (NRR) | 6
+COM-neurolathyrism-lathyrus-sativus | Neurolathyrism (Lathyrus sativus) | 5
+COM-neyman-bias | Neyman bias | 6
 COM-nhm-national-surveys | NHM and national health surveys | 45
+COM-niacin-and-pellagra-prevention | Niacin (B3) and Pellagra Prevention | 4
+COM-nipah-virus-outbreak-preparedness | Nipah Virus Outbreak Preparedness | 4
 COM-noise-exposure-limit | Noise exposure limit | 6
-COM-normal-distribution | Normal distribution | 2
+COM-normal-distribution | Normal distribution | 6
 COM-np-ncd-screening | NP-NCD screening | 8
+COM-ntep-drug-resistant-tb-regimens | NTEP Drug-Resistant TB Regimens | 4
 COM-number-needed-to-treat-nnt | Number needed to treat (NNT) | 7
+COM-nutritional-anthropometry-in-adults | Nutritional Anthropometry in Adults | 4
 COM-observational-causal-designs | Observational and quasi-experimental | 26
+COM-occupational-cancers-and-carcinogens | Occupational Cancers and Carcinogens | 4
+COM-occupational-dermatitis-prevention | Occupational Dermatitis Prevention | 4
 COM-occupational-health-osh | Occupational health and OSH Code | 18
-COM-occupational-needlestick-exposure | Occupational needlestick exposure | 1
+COM-occupational-needlestick-exposure | Occupational needlestick exposure | 5
 COM-odds-ratio | Odds ratio | 6
-COM-open-vial-policy-ovp | Open vial policy (OVP) | 4
+COM-one-health-approach-in-zoonoses | One Health Approach in Zoonoses | 4
+COM-open-vial-policy-ovp | Open vial policy (OVP) | 8
+COM-oral-cancer-screening-and-tobacco | Oral Cancer Screening and Tobacco | 4
 COM-oral-health-epidemiology | Oral health epidemiology and NOHP | 12
 COM-outbreak-investigation | Outbreak investigation | 14
 COM-overcrowding-housing | Overcrowding (housing) | 5
-COM-p-value | P-value | 3
-COM-pearl-index | Pearl index | 2
-COM-pentavalent-vaccine | Pentavalent vaccine | 1
-COM-perinatal-mortality-rate-pmr | Perinatal mortality rate (PMR) | 1
-COM-pm-poshan-mid-day-meal | PM POSHAN (mid-day meal) | 3
-COM-pneumococcal-vaccines | Pneumococcal vaccines | 2
+COM-p-value | P-value | 7
+COM-partograph-and-obstructed-labour | Partograph and Obstructed Labour | 4
+COM-patient-safety-who-surgical-checklist | Patient Safety & WHO Surgical Checklist | 4
+COM-pcpndt-act-and-female-foeticide | PCPNDT Act and Female Foeticide | 4
+COM-pearl-index | Pearl index | 6
+COM-pentavalent-vaccine | Pentavalent vaccine | 5
+COM-perinatal-mortality-rate-pmr | Perinatal mortality rate (PMR) | 5
+COM-plague-surveillance-and-flea-indices | Plague Surveillance and Flea Indices | 4
+COM-pm-poshan-mid-day-meal | PM POSHAN (mid-day meal) | 7
+COM-pneumococcal-vaccines | Pneumococcal vaccines | 6
+COM-pneumoconiosis-asbestosis-and-coal | Pneumoconiosis: Asbestosis and Coal | 4
 COM-poliomyelitis | Poliomyelitis | 7
-COM-population-doubling-time | Population doubling time | 1
+COM-population-doubling-time | Population doubling time | 5
+COM-population-pyramids-and-age-sex | Population Pyramids and Age-Sex | 4
 COM-positive-predictive-value-ppv | Positive predictive value (PPV) | 6
+COM-postpartum-iucd-and-antara-injectable | Postpartum IUCD and Antara Injectable | 4
+COM-pradhan-mantri-surakshit-matritva | Pradhan Mantri Surakshit Matritva | 4
 COM-prevalence-and-incidence | Prevalence and incidence | 9
+COM-prevention-of-parent-to-child-hiv | Prevention of Parent to Child HIV | 4
 COM-primary-health-care-alma-ata | Primary health care (Alma-Ata) | 23
 COM-primary-health-centre-phc | Primary health centre (PHC) | 20
 COM-programme-planning-qi | Programme evaluation and QI | 41
-COM-protein-quality-and-complementation | Protein quality and complementation | 2
-COM-protein-energy-malnutrition-pem | Protein-energy malnutrition (PEM) | 4
+COM-protein-quality-and-complementation | Protein quality and complementation | 6
+COM-protein-energy-malnutrition-pem | Protein-energy malnutrition (PEM) | 8
+COM-public-health-acts-epidemic-diseases | Public Health Acts: Epidemic Diseases | 4
 COM-qualitative-mixed-methods | Qualitative and mixed methods | 14
-COM-quarantine-and-isolation | Quarantine and isolation | 1
-COM-rabies | Rabies | 3
+COM-quality-of-care-donabedian-triad | Quality of Care: Donabedian Triad | 4
+COM-quarantine-and-isolation | Quarantine and isolation | 5
+COM-rabies | Rabies | 7
+COM-radiation-hazards-and-alara-rules | Radiation Hazards and ALARA Rules | 4
 COM-randomisation-rct | Randomisation (RCT) | 18
+COM-rashtriya-kishor-swasthya-karyakram | Rashtriya Kishor Swasthya Karyakram | 4
 COM-rbsk-4-ds | RBSK (4 Ds) | 8
-COM-recall-bias | Recall bias | 4
+COM-recall-bias | Recall bias | 8
+COM-registration-of-births-and-deaths-act | Registration of Births and Deaths Act | 4
 COM-relative-risk-rr | Relative risk (RR) | 6
 COM-reliability-vs-validity | Reliability vs validity | 21
 COM-research-ethics-governance | Research ethics and trial governance | 21
-COM-respirable-dust-particles | Respirable dust particles | 1
+COM-research-ethics-icmr-and-belmont | Research Ethics: ICMR and Belmont | 4
+COM-respirable-dust-particles | Respirable dust particles | 5
+COM-rheumatic-heart-disease-prevention | Rheumatic Heart Disease Prevention | 4
+COM-rmncah-n-continuum-of-care | RMNCAH+N Continuum of Care | 4
 COM-road-safety-injuries | Road traffic injury epidemiology | 12
 COM-roc-curve | ROC curve | 8
-COM-rotavirus-vaccine | Rotavirus vaccine | 1
-COM-rubella | Rubella | 2
-COM-safe-strategy | SAFE strategy (trachoma) | 3
+COM-rotavirus-vaccine | Rotavirus vaccine | 5
+COM-rubella | Rubella | 6
+COM-safe-strategy | SAFE strategy (trachoma) | 7
 COM-sample-registration-system-srs | Sample Registration System (SRS) | 19
-COM-screening-criteria-wilson-jungner | Screening criteria (Wilson-Jungner) | 2
-COM-secondary-attack-rate | Secondary attack rate | 1
+COM-screening-criteria-wilson-jungner | Screening criteria (Wilson-Jungner) | 6
+COM-screening-validity-vs-screening-yield | Screening Validity vs Screening Yield | 4
+COM-scrub-typhus-surveillance-and-control | Scrub Typhus Surveillance and Control | 4
+COM-seasonal-influenza-and-avian-h5n1 | Seasonal Influenza and Avian H5N1 | 4
+COM-secondary-attack-rate | Secondary attack rate | 5
 COM-sentinel-surveillance-and-idsp | Sentinel surveillance and IDSP | 20
-COM-serial-interval | Serial interval | 1
+COM-serial-interval | Serial interval | 5
 COM-serial-vs-parallel-testing | Serial vs parallel testing | 5
-COM-sex-ratio | Sex ratio | 2
-COM-silicosis | Silicosis | 4
+COM-sewage-treatment-and-oxidation-ponds | Sewage Treatment and Oxidation Ponds | 4
+COM-sex-ratio | Sex ratio | 6
+COM-sickle-cell-anaemia-elimination-2047 | Sickle Cell Anaemia Elimination 2047 | 4
+COM-sickness-absenteeism-in-industry | Sickness Absenteeism in Industry | 4
+COM-silicosis | Silicosis | 8
 COM-smallpox-eradication | Smallpox eradication | 9
+COM-snakebite-envenoming-control | Snakebite Envenoming Control (NAPSE) | 4
 COM-social-determinants-equity | Social determinants and health equity | 15
-COM-spearman-rank-correlation | Spearman rank correlation | 1
-COM-standard-error-of-the-mean-sem | Standard error of the mean (SEM) | 3
+COM-soil-transmitted-helminth-epidemiology | Soil-Transmitted Helminth Epidemiology | 4
+COM-solid-waste-disposal-methods | Solid Waste Disposal Methods | 4
+COM-spearman-rank-correlation | Spearman rank correlation | 5
+COM-sputum-microscopy-and-led-fm | Sputum Microscopy and LED-FM | 4
+COM-standard-error-of-the-mean-sem | Standard error of the mean (SEM) | 7
 COM-standardisation-direct-and-indirect | Standardisation (direct and indirect) | 6
-COM-statistical-power | Statistical power | 2
+COM-statistical-power | Statistical power | 6
 COM-stratified-random-sampling | Stratified random sampling | 16
-COM-sullivan-index | Sullivan index | 3
+COM-stroke-prevention-and-fast-triage | Stroke Prevention and FAST Triage | 4
+COM-substance-use-and-nasha-mukt-bharat | Substance Use and Nasha Mukt Bharat | 4
+COM-sullivan-index | Sullivan index | 7
+COM-sustainable-development-goals | Sustainable Development Goals (SDG 3) | 4
+COM-syndromic-management-of-stis | Syndromic Management of STIs (NACP) | 4
 COM-systematic-reviews-grade | Systematic reviews and GRADE | 7
+COM-tb-preventive-treatment | TB Preventive Treatment (TPT) | 4
 COM-tetanus-wound-and-neonatal | Tetanus (wound and neonatal) | 8
+COM-thalassaemia-prevention-and-hplc | Thalassaemia Prevention and HPLC | 4
+COM-thiamine-and-beriberi-control | Thiamine (B1) and Beriberi Control | 4
 COM-tobacco-control-cotpa | Tobacco control (COTPA and NTCP) | 17
 COM-total-fertility-rate-tfr | Total fertility rate (TFR) | 5
-COM-transmission-based-precautions | Transmission-based precautions | 1
+COM-trachoma-elimination-in-india | Trachoma Elimination in India (2024) | 4
+COM-transmission-based-precautions | Transmission-based precautions | 5
 COM-triage-start-protocol | Triage (START protocol) | 21
 COM-tuberculosis-tb | Tuberculosis (TB) | 16
-COM-type-i-and-type-ii-errors | Type I and Type II errors | 2
+COM-type-i-and-type-ii-errors | Type I and Type II errors | 6
+COM-typhoid-fever-and-vi-conjugate-vaccine | Typhoid Fever and Vi Conjugate Vaccine | 4
 COM-unpaired-student-t-test | Unpaired Student t-test | 5
+COM-urban-slums-and-health-challenges | Urban Slums and Health Challenges | 4
 COM-vaccine-cold-chain-ilr | Vaccine cold chain (ILR) | 7
-COM-vaccine-vial-monitor-vvm | Vaccine vial monitor (VVM) | 3
-COM-ventilator-associated-pneumonia-vap | Ventilator-associated pneumonia (VAP) | 2
+COM-vaccine-efficacy-vs-effectiveness | Vaccine Efficacy vs Effectiveness | 4
+COM-vaccine-hesitancy-and-who-3cs-model | Vaccine Hesitancy and WHO 3Cs Model | 4
+COM-vaccine-vial-monitor-vvm | Vaccine vial monitor (VVM) | 7
+COM-ventilator-associated-pneumonia-vap | Ventilator-associated pneumonia (VAP) | 6
+COM-viral-hepatitis-a-and-e-outbreaks | Viral Hepatitis A and E Outbreaks | 4
 COM-visceral-leishmaniasis-kala-azar | Visceral leishmaniasis (kala-azar) | 8
-COM-vitamin-a-prophylaxis | Vitamin A prophylaxis | 2
-COM-wet-bulb-globe-temperature-wbgt | Wet bulb globe temperature (WBGT) | 4
-COM-who-growth-standards | WHO growth standards | 4
-COM-who-regional-offices | WHO regional offices | 1
-COM-yellow-fever-vaccination | Yellow fever vaccination | 1
-COM-z-score | Z-score | 1
+COM-vitamin-a-prophylaxis | Vitamin A prophylaxis | 6
+COM-vitamin-c-and-scurvy-epidemiology | Vitamin C and Scurvy Epidemiology | 4
+COM-vitamin-d-and-rickets-prevention | Vitamin D and Rickets Prevention | 4
+COM-water-chlorination-and-horrocks-test | Water Chlorination and Horrocks Test | 4
+COM-water-hardness-and-removal-methods | Water Hardness and Removal Methods | 4
+COM-water-quality-mpn-and-e-coli-index | Water Quality: MPN and E. coli Index | 4
+COM-wet-bulb-globe-temperature-wbgt | Wet bulb globe temperature (WBGT) | 8
+COM-who-growth-standards | WHO growth standards | 8
+COM-who-regional-offices | WHO regional offices | 5
+COM-yaws-eradication-in-india | Yaws Eradication in India (WHO 2016) | 4
+COM-yellow-fever-vaccination | Yellow fever vaccination | 5
+COM-z-score | Z-score | 5
+COM-zika-virus-and-congenital-microcephaly | Zika Virus and Congenital Microcephaly | 4
+COM-zinc-deficiency-and-acrodermatitis | Zinc Deficiency and Acrodermatitis | 4
+COM-zoonotic-anthrax-and-brucellosis | Zoonotic Anthrax and Brucellosis | 4
