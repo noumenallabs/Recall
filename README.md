@@ -60,6 +60,8 @@ Never enable `LOCAL_FIXTURE_PREVIEW=1` on a shared or hosted deployment. It show
 ## Documentation
 
 - [DESIGN.md](DESIGN.md): the design system for the student app and review desk.
+- [docs/UX-ROADMAP-2027-2028.md](docs/UX-ROADMAP-2027-2028.md): UX audit and the 24-month UX roadmap.
+- [docs/COMPETITOR-TEARDOWN.md](docs/COMPETITOR-TEARDOWN.md): Marrow, PrepLadder, DAMS and newer apps compared.
 - [docs/OPERATOR-RUNBOOK.md](docs/OPERATOR-RUNBOOK.md): running a pilot, step by step.
 - [docs/04_ARCHITECTURE.md](docs/04_ARCHITECTURE.md): schema, roles and RPCs.
 - [docs/STAGING.md](docs/STAGING.md): private staging checklist.

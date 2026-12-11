@@ -1,3 +1,6 @@
+'use client';
+
+import {useEffect, useRef} from 'react';
 import {ConfidenceStrip, OptionButton} from '../ui';
 import type {Confidence, OptionState} from '../ui';
 import type {Graded} from '../../lib/traps';
@@ -45,6 +48,21 @@ export function QuestionView({
   reveal,
 }: QuestionViewProps) {
   const showConfidence = askConfidence && selected !== null && reveal === null;
+  const confidenceRef = useRef<HTMLDivElement>(null);
+
+  // Picking an option reveals the confidence row under the options. On a phone it can land under
+  // the sticky Check bar, which then looks dead. Bring the row into view above the bar.
+  useEffect(() => {
+    if (!showConfidence) return;
+    const row = confidenceRef.current;
+    if (!row) return;
+    const barTop = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
+    if (row.getBoundingClientRect().bottom > barTop - 8) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({block: 'end', behavior: smooth ? 'smooth' : 'auto'});
+    }
+  }, [showConfidence, selected]);
+
   return (
     <div className="student-question">
       <p className="student-stem">{stem}</p>
@@ -64,14 +82,22 @@ export function QuestionView({
       </div>
 
       {showConfidence ? (
-        <ConfidenceStrip label="How sure were you?" value={confidence} onChange={onConfidence} />
+        <div ref={confidenceRef} className="student-confidence">
+          <ConfidenceStrip label="How sure were you?" value={confidence} onChange={onConfidence} />
+        </div>
       ) : null}
 
       {reveal ? (
         <div className="student-reveal">
           <p className="student-reveal__verdict" data-correct={reveal.correct} tabIndex={-1}>
-            {reveal.correct ? '✓ Right.' : '✗ Not this one.'}
+            <span aria-hidden="true">{reveal.correct ? '✓ ' : '✗ '}</span>
+            {reveal.correct ? 'Right.' : 'Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
+            <span className="sr-only">
+              {reveal.correct
+                ? ` Correct answer: ${letter(reveal.answerIndex)}.`
+                : ` Your answer: ${selected !== null ? letter(selected) : 'none'}. Correct answer: ${letter(reveal.answerIndex)}.`}
+            </span>
           </p>
           <section className="student-rationale" aria-label="Rationale">
             <p>

@@ -2264,23 +2264,29 @@ h1, h2, h3, .ui-heading, .ui-title, .student-h1, .student-h2 {
 /* Questions read like a printed paper. */
 .student-stem { font-family: var(--font-serif); font-weight: 500; font-size: 19px; line-height: 30px; }
 .student-reveal__verdict { font-family: var(--font-hand); font-weight: 700; font-size: 28px; line-height: 32px; color: var(--pen); }
-.student-reveal__verdict[data-correct="true"] { color: var(--ink-blue); }
+.student-reveal__verdict[data-correct="true"] { color: var(--ok); }
 .student-rationale { background: none; border-left: 2px solid var(--pen); border-radius: 0; padding: var(--space-1) 0 var(--space-1) var(--space-4); }
 
-/* Options: answer-sheet bubbles. Your choice is filled in blue ink; the examiner rings the key in red. */
-.ui-option { border-color: var(--line); border-radius: var(--radius-s); font-family: var(--font-serif); font-size: 17px; line-height: 25px; align-items: center; }
+/* Options: answer-sheet bubbles. Your choice is filled in blue ink.
+   After the check, colour has one meaning each: green with a tick is the correct answer,
+   red pen with a cross and a strike-through is your wrong pick. Never colour alone. */
+.ui-option { border-color: var(--line); border-radius: var(--radius-s); font-family: var(--font-serif); font-size: 17px; line-height: 25px; align-items: center; scroll-margin-bottom: 112px; }
 .ui-option[data-state="idle"]:hover { border-color: var(--ink-blue-soft); }
 .ui-option__letter { border-radius: 50%; width: 28px; height: 28px; background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink-2); font-family: var(--font-ui); font-size: 13px; }
 .ui-option[data-state="selected"] { background: var(--accent-soft); border-color: var(--ink-blue); box-shadow: none; }
 .ui-option[data-state="selected"] .ui-option__letter { background: var(--ink-blue); border-color: var(--ink-blue); color: var(--accent-ink); }
-.ui-option[data-state="correct"] { background: var(--surface); border-color: var(--pen); }
-.ui-option[data-state="correct"] .ui-option__letter { border-color: var(--surface); color: var(--ink); box-shadow: 0 0 0 2px var(--pen); }
-.ui-option[data-state="correct"] .ui-option__mark,
+.ui-option[data-state="correct"] { background: var(--ok-soft); border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.ui-option[data-state="correct"] .ui-option__letter { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.ui-option[data-state="correct"] .ui-option__mark { color: var(--ok); }
+.ui-option[data-state="wrong"] { background: var(--trap-soft); border-color: var(--pen); }
+.ui-option[data-state="wrong"] .ui-option__letter { background: var(--surface); border-color: var(--pen); color: var(--pen); }
 .ui-option[data-state="wrong"] .ui-option__mark { color: var(--pen); }
-.ui-option[data-state="wrong"] { background: var(--surface); border-color: var(--line); }
-.ui-option[data-state="wrong"] .ui-option__letter { background: var(--ink-blue); border-color: var(--ink-blue); color: var(--accent-ink); }
 .ui-option[data-state="wrong"] .ui-option__text { text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 1.5px; }
 .ui-option[data-state="dimmed"] { background: var(--surface); }
+
+/* The confidence row and the verdict must clear the sticky Check / Next bar (WCAG 2.4.11). */
+.student-confidence { scroll-margin-bottom: 112px; }
+html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 
 .student-sticky { background: var(--bg); }
 
