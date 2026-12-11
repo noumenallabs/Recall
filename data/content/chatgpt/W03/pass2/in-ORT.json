@@ -1,0 +1,2053 @@
+{
+"subject": "Orthopaedics",
+"code": "ORT",
+"proposed": [
+{
+"concept": "Galeazzi fracture-dislocation",
+"count": 4,
+"aliases": [
+"galeazzi",
+"galeazzi fracture",
+"piedmont fracture"
+],
+"sampleTopics": [
+"Galeazzi fracture-dislocation",
+"Galeazzi fracture-dislocation",
+"Galeazzi fracture-dislocation"
+]
+},
+{
+"concept": "Smith fracture",
+"count": 4,
+"aliases": [
+"smith fracture",
+"reverse colles",
+"volar radius fracture"
+],
+"sampleTopics": [
+"Smith fracture",
+"Smith fracture",
+"Smith fracture"
+]
+},
+{
+"concept": "Volkmann ischaemic contracture (VIC)",
+"count": 4,
+"aliases": [
+"volkmann contracture",
+"vic",
+"ischaemic contracture"
+],
+"sampleTopics": [
+"Volkmann ischaemic contracture (VIC)",
+"Volkmann ischaemic contracture (VIC)",
+"Volkmann ischaemic contracture (VIC)"
+]
+},
+{
+"concept": "Osteogenesis imperfecta (OI)",
+"count": 4,
+"aliases": [
+"osteogenesis imperfecta",
+"brittle bone disease",
+"oi"
+],
+"sampleTopics": [
+"Osteogenesis imperfecta (OI)",
+"Osteogenesis imperfecta (OI)",
+"Osteogenesis imperfecta (OI)"
+]
+},
+{
+"concept": "Rickets and osteomalacia",
+"count": 4,
+"aliases": [
+"rickets",
+"osteomalacia",
+"vitamin d deficiency"
+],
+"sampleTopics": [
+"Rickets and osteomalacia",
+"Rickets and osteomalacia",
+"Rickets and osteomalacia"
+]
+},
+{
+"concept": "Paget disease of bone",
+"count": 4,
+"aliases": [
+"paget disease",
+"osteitis deformans",
+"paget bone"
+],
+"sampleTopics": [
+"Paget disease of bone",
+"Paget disease of bone",
+"Paget disease of bone"
+]
+},
+{
+"concept": "Ankylosing spondylitis (AS)",
+"count": 4,
+"aliases": [
+"ankylosing spondylitis",
+"marie strumpell",
+"bamboo spine"
+],
+"sampleTopics": [
+"Ankylosing spondylitis (AS)",
+"Ankylosing spondylitis (AS)",
+"Ankylosing spondylitis (AS)"
+]
+},
+{
+"concept": "Rheumatoid hand deformities",
+"count": 4,
+"aliases": [
+"rheumatoid hand",
+"swan neck",
+"boutonniere"
+],
+"sampleTopics": [
+"Rheumatoid hand deformities",
+"Rheumatoid hand deformities",
+"Rheumatoid hand deformities"
+]
+},
+{
+"concept": "Subacromial impingement syndrome",
+"count": 4,
+"aliases": [
+"impingement syndrome",
+"shoulder impingement",
+"painful arc"
+],
+"sampleTopics": [
+"Subacromial impingement syndrome",
+"Subacromial impingement syndrome",
+"Subacromial impingement syndrome"
+]
+},
+{
+"concept": "Osteoarthritis of knee",
+"count": 4,
+"aliases": [
+"knee osteoarthritis",
+"oa knee",
+"degenerative knee"
+],
+"sampleTopics": [
+"Osteoarthritis of knee",
+"Osteoarthritis of knee",
+"Osteoarthritis of knee"
+]
+},
+{
+"concept": "Femoroacetabular impingement (FAI)",
+"count": 4,
+"aliases": [
+"fai",
+"cam impingement",
+"pincer impingement"
+],
+"sampleTopics": [
+"Femoroacetabular impingement (FAI)",
+"Femoroacetabular impingement (FAI)",
+"Femoroacetabular impingement (FAI)"
+]
+},
+{
+"concept": "Fibrous dysplasia of bone",
+"count": 4,
+"aliases": [
+"fibrous dysplasia",
+"mccune albright",
+"shepherd crook"
+],
+"sampleTopics": [
+"Fibrous dysplasia of bone",
+"Fibrous dysplasia of bone",
+"Fibrous dysplasia of bone"
+]
+},
+{
+"concept": "Osteoporosis and fragility fracture",
+"count": 4,
+"aliases": [
+"osteoporosis",
+"dexa t-score",
+"fragility fracture"
+],
+"sampleTopics": [
+"Osteoporosis and fragility fracture",
+"Osteoporosis and fragility fracture",
+"Osteoporosis and fragility fracture"
+]
+},
+{
+"concept": "Acromioclavicular joint injury",
+"count": 4,
+"aliases": [
+"ac joint dislocation",
+"rockwood classification",
+"shoulder separation"
+],
+"sampleTopics": [
+"Acromioclavicular joint injury",
+"Acromioclavicular joint injury",
+"Acromioclavicular joint injury"
+]
+},
+{
+"concept": "Humeral shaft fracture",
+"count": 4,
+"aliases": [
+"humeral shaft fracture",
+"holstein lewis",
+"sarmiento brace"
+],
+"sampleTopics": [
+"Humeral shaft fracture",
+"Humeral shaft fracture",
+"Humeral shaft fracture"
+]
+},
+{
+"concept": "Kienbock disease (lunate AVN)",
+"count": 4,
+"aliases": [
+"kienbock disease",
+"lunate avn",
+"lichtman staging"
+],
+"sampleTopics": [
+"Kienbock disease (lunate AVN)",
+"Kienbock disease (lunate AVN)",
+"Kienbock disease (lunate AVN)"
+]
+},
+{
+"concept": "Subtrochanteric femur fracture",
+"count": 4,
+"aliases": [
+"subtrochanteric fracture",
+"proximal femur",
+"cephalomedullary nail"
+],
+"sampleTopics": [
+"Subtrochanteric femur fracture",
+"Subtrochanteric femur fracture",
+"Subtrochanteric femur fracture"
+]
+},
+{
+"concept": "Scurvy bone manifestations",
+"count": 4,
+"aliases": [
+"scurvy",
+"vitamin c deficiency",
+"frankel line"
+],
+"sampleTopics": [
+"Scurvy bone manifestations",
+"Scurvy bone manifestations",
+"Scurvy bone manifestations"
+]
+},
+{
+"concept": "DISH (Forestier disease)",
+"count": 4,
+"aliases": [
+"dish",
+"forestier disease",
+"flowing ossification"
+],
+"sampleTopics": [
+"DISH (Forestier disease)",
+"DISH (Forestier disease)",
+"DISH (Forestier disease)"
+]
+},
+{
+"concept": "Ganglion cyst of wrist",
+"count": 4,
+"aliases": [
+"ganglion cyst",
+"wrist ganglion",
+"mucous cyst"
+],
+"sampleTopics": [
+"Ganglion cyst of wrist",
+"Ganglion cyst of wrist",
+"Ganglion cyst of wrist"
+]
+},
+{
+"concept": "Chondromalacia patellae",
+"count": 4,
+"aliases": [
+"chondromalacia patellae",
+"patellofemoral pain",
+"clarke test"
+],
+"sampleTopics": [
+"Chondromalacia patellae",
+"Chondromalacia patellae",
+"Chondromalacia patellae"
+]
+},
+{
+"concept": "Barton fracture",
+"count": 4,
+"aliases": [
+"barton fracture",
+"volar barton",
+"dorsal barton"
+],
+"sampleTopics": [
+"Barton fracture",
+"Barton fracture",
+"Barton fracture"
+]
+},
+{
+"concept": "Rolando fracture",
+"count": 4,
+"aliases": [
+"rolando fracture",
+"thumb base fracture",
+"y-shaped metacarpal"
+],
+"sampleTopics": [
+"Rolando fracture",
+"Rolando fracture",
+"Rolando fracture"
+]
+},
+{
+"concept": "Boxer fracture",
+"count": 4,
+"aliases": [
+"boxer fracture",
+"fifth metacarpal neck",
+"ulnar gutter splint"
+],
+"sampleTopics": [
+"Boxer fracture",
+"Boxer fracture",
+"Boxer fracture"
+]
+},
+{
+"concept": "Tibial plafond (pilon) fracture",
+"count": 4,
+"aliases": [
+"pilon fracture",
+"tibial plafond",
+"staged fixation"
+],
+"sampleTopics": [
+"Tibial plafond (pilon) fracture",
+"Tibial plafond (pilon) fracture",
+"Tibial plafond (pilon) fracture"
+]
+},
+{
+"concept": "Acetabular fracture",
+"count": 4,
+"aliases": [
+"acetabular fracture",
+"letournel judet",
+"judet views"
+],
+"sampleTopics": [
+"Acetabular fracture",
+"Acetabular fracture",
+"Acetabular fracture"
+]
+},
+{
+"concept": "Alkaptonuria (ochronotic) arthritis",
+"count": 4,
+"aliases": [
+"alkaptonuria",
+"ochronosis",
+"homogentisic acid"
+],
+"sampleTopics": [
+"Alkaptonuria (ochronotic) arthritis",
+"Alkaptonuria (ochronotic) arthritis",
+"Alkaptonuria (ochronotic) arthritis"
+]
+},
+{
+"concept": "Renal osteodystrophy",
+"count": 4,
+"aliases": [
+"renal osteodystrophy",
+"rugger jersey spine",
+"ckd-mbd"
+],
+"sampleTopics": [
+"Renal osteodystrophy",
+"Renal osteodystrophy",
+"Renal osteodystrophy"
+]
+},
+{
+"concept": "Spondylodiscitis (pyogenic)",
+"count": 4,
+"aliases": [
+"spondylodiscitis",
+"vertebral osteomyelitis",
+"pyogenic spine"
+],
+"sampleTopics": [
+"Spondylodiscitis (pyogenic)",
+"Spondylodiscitis (pyogenic)",
+"Spondylodiscitis (pyogenic)"
+]
+},
+{
+"concept": "Meralgia paraesthetica",
+"count": 4,
+"aliases": [
+"meralgia paraesthetica",
+"lfcn entrapment",
+"bernhardt roth"
+],
+"sampleTopics": [
+"Meralgia paraesthetica",
+"Meralgia paraesthetica",
+"Meralgia paraesthetica"
+]
+},
+{
+"concept": "Olecranon fracture",
+"count": 4,
+"aliases": [
+"mayo classification",
+"elbow extensor loss",
+"olecranon tbw"
+],
+"sampleTopics": [
+"Olecranon fracture",
+"Olecranon fracture",
+"Olecranon fracture"
+]
+},
+{
+"concept": "Medial epicondylitis (golfer elbow)",
+"count": 4,
+"aliases": [
+"golfer elbow",
+"flexor tendinosis",
+"medial elbow pain"
+],
+"sampleTopics": [
+"Medial epicondylitis (golfer elbow)",
+"Medial epicondylitis (golfer elbow)",
+"Medial epicondylitis (golfer elbow)"
+]
+},
+{
+"concept": "Cubital tunnel syndrome",
+"count": 4,
+"aliases": [
+"ulnar neuropathy elbow",
+"osborne ligament",
+"tardy ulnar palsy"
+],
+"sampleTopics": [
+"Cubital tunnel syndrome",
+"Cubital tunnel syndrome",
+"Cubital tunnel syndrome"
+]
+},
+{
+"concept": "Boutonniere deformity",
+"count": 4,
+"aliases": [
+"central slip injury",
+"elsohn test",
+"pip flexion deformity"
+],
+"sampleTopics": [
+"Boutonniere deformity",
+"Boutonniere deformity",
+"Boutonniere deformity"
+]
+},
+{
+"concept": "Proximal humerus fracture",
+"count": 4,
+"aliases": [
+"neer four-part fracture",
+"surgical neck humerus",
+"humeral head avn"
+],
+"sampleTopics": [
+"Proximal humerus fracture",
+"Proximal humerus fracture",
+"Proximal humerus fracture"
+]
+},
+{
+"concept": "Posterior interosseous nerve palsy",
+"count": 4,
+"aliases": [
+"pin syndrome",
+"arcade of frohse",
+"finger drop"
+],
+"sampleTopics": [
+"Posterior interosseous nerve palsy",
+"Posterior interosseous nerve palsy",
+"Posterior interosseous nerve palsy"
+]
+},
+{
+"concept": "Anterior interosseous nerve palsy",
+"count": 4,
+"aliases": [
+"kiloh-nevin syndrome",
+"ok sign palsy",
+"ain palsy"
+],
+"sampleTopics": [
+"Anterior interosseous nerve palsy",
+"Anterior interosseous nerve palsy",
+"Anterior interosseous nerve palsy"
+]
+},
+{
+"concept": "Guyon canal syndrome",
+"count": 4,
+"aliases": [
+"ulnar tunnel syndrome",
+"handlebar palsy",
+"guyon canal"
+],
+"sampleTopics": [
+"Guyon canal syndrome",
+"Guyon canal syndrome",
+"Guyon canal syndrome"
+]
+},
+{
+"concept": "Klumpke palsy (lower brachial plexus)",
+"count": 4,
+"aliases": [
+"klumpke palsy",
+"c8 t1 palsy",
+"lower plexus injury"
+],
+"sampleTopics": [
+"Klumpke palsy (lower brachial plexus)",
+"Klumpke palsy (lower brachial plexus)",
+"Klumpke palsy (lower brachial plexus)"
+]
+},
+{
+"concept": "Sever disease (calcaneal apophysitis)",
+"count": 4,
+"aliases": [
+"sever disease",
+"calcaneal apophysitis",
+"pediatric heel pain"
+],
+"sampleTopics": [
+"Sever disease (calcaneal apophysitis)",
+"Sever disease (calcaneal apophysitis)",
+"Sever disease (calcaneal apophysitis)"
+]
+},
+{
+"concept": "Transient synovitis of hip",
+"count": 4,
+"aliases": [
+"toxic synovitis",
+"irritable hip",
+"transient hip synovitis"
+],
+"sampleTopics": [
+"Transient synovitis of hip",
+"Transient synovitis of hip",
+"Transient synovitis of hip"
+]
+},
+{
+"concept": "Sprengel deformity of scapula",
+"count": 4,
+"aliases": [
+"sprengel shoulder",
+"congenital high scapula",
+"undescended scapula"
+],
+"sampleTopics": [
+"Sprengel deformity of scapula",
+"Sprengel deformity of scapula",
+"Sprengel deformity of scapula"
+]
+},
+{
+"concept": "Congenital vertical talus",
+"count": 4,
+"aliases": [
+"rocker-bottom foot",
+"convex pes valgus",
+"vertical talus"
+],
+"sampleTopics": [
+"Congenital vertical talus",
+"Congenital vertical talus",
+"Congenital vertical talus"
+]
+},
+{
+"concept": "Tarsal coalition",
+"count": 4,
+"aliases": [
+"peroneal spastic flatfoot",
+"calcaneonavicular bar",
+"talocalcaneal coalition"
+],
+"sampleTopics": [
+"Tarsal coalition",
+"Tarsal coalition",
+"Tarsal coalition"
+]
+},
+{
+"concept": "Freiberg infraction",
+"count": 4,
+"aliases": [
+"freiberg disease",
+"metatarsal head avn",
+"second metatarsal avn"
+],
+"sampleTopics": [
+"Freiberg infraction",
+"Freiberg infraction",
+"Freiberg infraction"
+]
+},
+{
+"concept": "Kohler disease (navicular AVN)",
+"count": 4,
+"aliases": [
+"kohler disease",
+"navicular osteochondrosis",
+"tarsal navicular avn"
+],
+"sampleTopics": [
+"Kohler disease (navicular AVN)",
+"Kohler disease (navicular AVN)",
+"Kohler disease (navicular AVN)"
+]
+},
+{
+"concept": "Scheuermann kyphosis",
+"count": 4,
+"aliases": [
+"scheuermann disease",
+"juvenile kyphosis",
+"adolescent roundback"
+],
+"sampleTopics": [
+"Scheuermann kyphosis",
+"Scheuermann kyphosis",
+"Scheuermann kyphosis"
+]
+},
+{
+"concept": "Panner disease (capitellum)",
+"count": 4,
+"aliases": [
+"panner disease",
+"capitellum avn"
+],
+"sampleTopics": [
+"Panner disease (capitellum)",
+"Panner disease (capitellum)",
+"Panner disease (capitellum)"
+]
+},
+{
+"concept": "Little leaguer elbow",
+"count": 4,
+"aliases": [
+"medial elbow apophysitis",
+"thrower elbow pediatric",
+"medial apophysitis"
+],
+"sampleTopics": [
+"Little leaguer elbow",
+"Little leaguer elbow",
+"Little leaguer elbow"
+]
+},
+{
+"concept": "SLAP lesion of shoulder",
+"count": 4,
+"aliases": [
+"slap tear",
+"superior labral tear",
+"biceps anchor tear"
+],
+"sampleTopics": [
+"SLAP lesion of shoulder",
+"SLAP lesion of shoulder",
+"SLAP lesion of shoulder"
+]
+},
+{
+"concept": "Bankart lesion of shoulder",
+"count": 4,
+"aliases": [
+"bankart tear",
+"anterior labral tear",
+"bony bankart"
+],
+"sampleTopics": [
+"Bankart lesion of shoulder",
+"Bankart lesion of shoulder",
+"Bankart lesion of shoulder"
+]
+},
+{
+"concept": "Hill-Sachs lesion",
+"count": 4,
+"aliases": [
+"hill-sachs defect",
+"humeral head impaction",
+"engaging hill-sachs"
+],
+"sampleTopics": [
+"Hill-Sachs lesion",
+"Hill-Sachs lesion",
+"Hill-Sachs lesion"
+]
+},
+{
+"concept": "Sternoclavicular dislocation",
+"count": 4,
+"aliases": [
+"sc joint dislocation",
+"posterior sc dislocation",
+"sternoclavicular injury"
+],
+"sampleTopics": [
+"Sternoclavicular dislocation",
+"Sternoclavicular dislocation",
+"Sternoclavicular dislocation"
+]
+},
+{
+"concept": "Scapular winging (long thoracic)",
+"count": 4,
+"aliases": [
+"winging of scapula",
+"long thoracic palsy",
+"serratus anterior palsy"
+],
+"sampleTopics": [
+"Scapular winging (long thoracic)",
+"Scapular winging (long thoracic)",
+"Scapular winging (long thoracic)"
+]
+},
+{
+"concept": "Thoracic outlet syndrome",
+"count": 4,
+"aliases": [
+"tos",
+"neurogenic tos",
+"cervical rib syndrome"
+],
+"sampleTopics": [
+"Thoracic outlet syndrome",
+"Thoracic outlet syndrome",
+"Thoracic outlet syndrome"
+]
+},
+{
+"concept": "Pronator teres syndrome",
+"count": 4,
+"aliases": [
+"pronator syndrome",
+"proximal median palsy",
+"median nerve forearm"
+],
+"sampleTopics": [
+"Pronator teres syndrome",
+"Pronator teres syndrome",
+"Pronator teres syndrome"
+]
+},
+{
+"concept": "Wartenberg syndrome (radial)",
+"count": 4,
+"aliases": [
+"cheiralgia paresthetica",
+"wartenberg syndrome",
+"radial sensory palsy"
+],
+"sampleTopics": [
+"Wartenberg syndrome (radial)",
+"Wartenberg syndrome (radial)",
+"Wartenberg syndrome (radial)"
+]
+},
+{
+"concept": "Ulnar impaction and TFCC tear",
+"count": 4,
+"aliases": [
+"tfcc tear",
+"ulnocarpal abutment",
+"ulnar impaction syndrome"
+],
+"sampleTopics": [
+"Ulnar impaction and TFCC tear",
+"Ulnar impaction and TFCC tear",
+"Ulnar impaction and TFCC tear"
+]
+},
+{
+"concept": "Enchondroma of hand",
+"count": 4,
+"aliases": [
+"hand enchondroma",
+"solitary enchondroma",
+"phalangeal enchondroma"
+],
+"sampleTopics": [
+"Enchondroma of hand",
+"Enchondroma of hand",
+"Enchondroma of hand"
+]
+},
+{
+"concept": "Multiple myeloma bone disease",
+"count": 4,
+"aliases": [
+"myeloma bone lesions",
+"punched-out lytic lesions",
+"plasmacytoma"
+],
+"sampleTopics": [
+"Multiple myeloma bone disease",
+"Multiple myeloma bone disease",
+"Multiple myeloma bone disease"
+]
+},
+{
+"concept": "Adamantinoma of tibia",
+"count": 4,
+"aliases": [
+"tibial adamantinoma",
+"soap-bubble tibia tumor",
+"long bone adamantinoma"
+],
+"sampleTopics": [
+"Adamantinoma of tibia",
+"Adamantinoma of tibia",
+"Adamantinoma of tibia"
+]
+},
+{
+"concept": "Osteoblastoma of spine",
+"count": 4,
+"aliases": [
+"spinal osteoblastoma",
+"giant osteoid osteoma",
+"posterior element tumor"
+],
+"sampleTopics": [
+"Osteoblastoma of spine",
+"Osteoblastoma of spine",
+"Osteoblastoma of spine"
+]
+},
+{
+"concept": "Synovial chondromatosis",
+"count": 4,
+"aliases": [
+"synovial chondroma",
+"reichel syndrome",
+"multiple loose bodies"
+],
+"sampleTopics": [
+"Synovial chondromatosis",
+"Synovial chondromatosis",
+"Synovial chondromatosis"
+]
+},
+{
+"concept": "Terrible triad of elbow",
+"count": 4,
+"aliases": [
+"elbow terrible triad",
+"posterolateral elbow",
+"coronoid radial head"
+],
+"sampleTopics": [
+"Terrible triad of elbow",
+"Terrible triad of elbow",
+"Terrible triad of elbow"
+]
+},
+{
+"concept": "Essex-Lopresti injury",
+"count": 4,
+"aliases": [
+"essex-lopresti lesion",
+"forearm longitudinal tear",
+"iom disruption"
+],
+"sampleTopics": [
+"Essex-Lopresti injury",
+"Essex-Lopresti injury",
+"Essex-Lopresti injury"
+]
+},
+{
+"concept": "Capitellum fracture",
+"count": 4,
+"aliases": [
+"capitellar fracture",
+"hahn-steinthal fracture",
+"kocher-lorenz fracture"
+],
+"sampleTopics": [
+"Capitellum fracture",
+"Capitellum fracture",
+"Capitellum fracture"
+]
+},
+{
+"concept": "Holstein-Lewis humeral fracture",
+"count": 4,
+"aliases": [
+"holstein-lewis fracture",
+"distal third humerus",
+"spiral humerus radial"
+],
+"sampleTopics": [
+"Holstein-Lewis humeral fracture",
+"Holstein-Lewis humeral fracture",
+"Holstein-Lewis humeral fracture"
+]
+},
+{
+"concept": "Chauffeur fracture (radial styloid)",
+"count": 4,
+"aliases": [
+"chauffeur fracture",
+"hutchinson fracture",
+"radial styloid fracture"
+],
+"sampleTopics": [
+"Chauffeur fracture (radial styloid)",
+"Chauffeur fracture (radial styloid)",
+"Chauffeur fracture (radial styloid)"
+]
+},
+{
+"concept": "Scapholunate dissociation",
+"count": 4,
+"aliases": [
+"slac wrist",
+"terry thomas sign",
+"scapholunate tear"
+],
+"sampleTopics": [
+"Scapholunate dissociation",
+"Scapholunate dissociation",
+"Scapholunate dissociation"
+]
+},
+{
+"concept": "Perilunate dislocation",
+"count": 4,
+"aliases": [
+"perilunate injury",
+"mayfield stages",
+"trans-scaphoid perilunate"
+],
+"sampleTopics": [
+"Perilunate dislocation",
+"Perilunate dislocation",
+"Perilunate dislocation"
+]
+},
+{
+"concept": "Swan-neck deformity of finger",
+"count": 4,
+"aliases": [
+"swan-neck finger",
+"pip hyperextension",
+"nalebuff swan-neck"
+],
+"sampleTopics": [
+"Swan-neck deformity of finger",
+"Swan-neck deformity of finger",
+"Swan-neck deformity of finger"
+]
+},
+{
+"concept": "Flexor tendon zones (Verdan)",
+"count": 4,
+"aliases": [
+"verdan flexor zones",
+"no mans land hand",
+"flexor tendon injury"
+],
+"sampleTopics": [
+"Flexor tendon zones (Verdan)",
+"Flexor tendon zones (Verdan)",
+"Flexor tendon zones (Verdan)"
+]
+},
+{
+"concept": "Fight bite (clenched-fist injury)",
+"count": 4,
+"aliases": [
+"fight bite",
+"clenched-fist injury",
+"eikenella hand bite"
+],
+"sampleTopics": [
+"Fight bite (clenched-fist injury)",
+"Fight bite (clenched-fist injury)",
+"Fight bite (clenched-fist injury)"
+]
+},
+{
+"concept": "Felon of fingertip",
+"count": 4,
+"aliases": [
+"felon abscess",
+"pulp space infection",
+"fingertip abscess"
+],
+"sampleTopics": [
+"Felon of fingertip",
+"Felon of fingertip",
+"Felon of fingertip"
+]
+},
+{
+"concept": "Glomus tumor of digit",
+"count": 4,
+"aliases": [
+"subungual glomus tumor",
+"glomus body tumor",
+"nail bed glomus"
+],
+"sampleTopics": [
+"Glomus tumor of digit",
+"Glomus tumor of digit",
+"Glomus tumor of digit"
+]
+},
+{
+"concept": "Clay-shoveler fracture",
+"count": 4,
+"aliases": [
+"clay-shoveler fracture",
+"spinous process avulsion",
+"c7 spinous avulsion"
+],
+"sampleTopics": [
+"Clay-shoveler fracture",
+"Clay-shoveler fracture",
+"Clay-shoveler fracture"
+]
+},
+{
+"concept": "Chance flexion-distraction fracture",
+"count": 4,
+"aliases": [
+"chance fracture",
+"seatbelt spine fracture",
+"flexion-distraction spine"
+],
+"sampleTopics": [
+"Chance flexion-distraction fracture",
+"Chance flexion-distraction fracture",
+"Chance flexion-distraction fracture"
+]
+},
+{
+"concept": "Spinal epidural abscess",
+"count": 4,
+"aliases": [
+"epidural abscess spine",
+"spinal abscess",
+"sea spine infection"
+],
+"sampleTopics": [
+"Spinal epidural abscess",
+"Spinal epidural abscess",
+"Spinal epidural abscess"
+]
+},
+{
+"concept": "Greater trochanteric pain syndrome",
+"count": 4,
+"aliases": [
+"gtps",
+"trochanteric bursitis",
+"gluteal tendinopathy"
+],
+"sampleTopics": [
+"Greater trochanteric pain syndrome",
+"Greater trochanteric pain syndrome",
+"Greater trochanteric pain syndrome"
+]
+},
+{
+"concept": "Snapping hip syndrome",
+"count": 4,
+"aliases": [
+"coxa saltans",
+"snapping hip",
+"iliopsoas snap"
+],
+"sampleTopics": [
+"Snapping hip syndrome",
+"Snapping hip syndrome",
+"Snapping hip syndrome"
+]
+},
+{
+"concept": "Quadriceps tendon rupture",
+"count": 4,
+"aliases": [
+"quad tendon tear",
+"extensor mechanism tear",
+"patella baja rupture"
+],
+"sampleTopics": [
+"Quadriceps tendon rupture",
+"Quadriceps tendon rupture",
+"Quadriceps tendon rupture"
+]
+},
+{
+"concept": "Patellar tendon rupture",
+"count": 4,
+"aliases": [
+"patellar ligament tear",
+"patella alta rupture",
+"infrapatellar tendon tear"
+],
+"sampleTopics": [
+"Patellar tendon rupture",
+"Patellar tendon rupture",
+"Patellar tendon rupture"
+]
+},
+{
+"concept": "Sinding-Larsen-Johansson syndrome",
+"count": 4,
+"aliases": [
+"sinding-larsen-johansson",
+"patella pole apophysitis",
+"pediatric jumper knee"
+],
+"sampleTopics": [
+"Sinding-Larsen-Johansson syndrome",
+"Sinding-Larsen-Johansson syndrome",
+"Sinding-Larsen-Johansson syndrome"
+]
+},
+{
+"concept": "Iliotibial band syndrome",
+"count": 4,
+"aliases": [
+"itb syndrome",
+"runner lateral knee",
+"it band friction"
+],
+"sampleTopics": [
+"Iliotibial band syndrome",
+"Iliotibial band syndrome",
+"Iliotibial band syndrome"
+]
+},
+{
+"concept": "Pes anserine bursitis",
+"count": 4,
+"aliases": [
+"pes anserinus bursitis",
+"goose foot bursitis",
+"medial tibial bursitis"
+],
+"sampleTopics": [
+"Pes anserine bursitis",
+"Pes anserine bursitis",
+"Pes anserine bursitis"
+]
+},
+{
+"concept": "Medial collateral ligament tear",
+"count": 4,
+"aliases": [
+"mcl knee tear",
+"valgus knee injury",
+"medial collateral sprain"
+],
+"sampleTopics": [
+"Medial collateral ligament tear",
+"Medial collateral ligament tear",
+"Medial collateral ligament tear"
+]
+},
+{
+"concept": "Posterolateral corner knee injury",
+"count": 4,
+"aliases": [
+"plc knee injury",
+"dial test knee",
+"plc knee instability"
+],
+"sampleTopics": [
+"Posterolateral corner knee injury",
+"Posterolateral corner knee injury",
+"Posterolateral corner knee injury"
+]
+},
+{
+"concept": "Maisonneuve fracture",
+"count": 4,
+"aliases": [
+"maisonneuve injury",
+"proximal fibula ankle",
+"high fibula syndesmosis"
+],
+"sampleTopics": [
+"Maisonneuve fracture",
+"Maisonneuve fracture",
+"Maisonneuve fracture"
+]
+},
+{
+"concept": "Turf toe (first MTP sprain)",
+"count": 4,
+"aliases": [
+"turf toe",
+"first mtp sprain",
+"plantar plate tear"
+],
+"sampleTopics": [
+"Turf toe (first MTP sprain)",
+"Turf toe (first MTP sprain)",
+"Turf toe (first MTP sprain)"
+]
+},
+{
+"concept": "Hallux rigidus",
+"count": 4,
+"aliases": [
+"stiff great toe",
+"first mtp osteoarthritis",
+"hallux limitus"
+],
+"sampleTopics": [
+"Hallux rigidus",
+"Hallux rigidus",
+"Hallux rigidus"
+]
+},
+{
+"concept": "Achilles tendinopathy",
+"count": 4,
+"aliases": [
+"achilles tendinosis",
+"achilles tendinitis",
+"midportion achilles"
+],
+"sampleTopics": [
+"Achilles tendinopathy",
+"Achilles tendinopathy",
+"Achilles tendinopathy"
+]
+},
+{
+"concept": "Peroneal tendon subluxation",
+"count": 4,
+"aliases": [
+"peroneal instability",
+"peroneal split tear",
+"spr tear ankle"
+],
+"sampleTopics": [
+"Peroneal tendon subluxation",
+"Peroneal tendon subluxation",
+"Peroneal tendon subluxation"
+]
+},
+{
+"concept": "Haglund deformity",
+"count": 4,
+"aliases": [
+"pump bump heel",
+"haglund syndrome",
+"calcaneal exostosis"
+],
+"sampleTopics": [
+"Haglund deformity",
+"Haglund deformity",
+"Haglund deformity"
+]
+},
+{
+"concept": "Medial tibial stress syndrome",
+"count": 4,
+"aliases": [
+"shin splints",
+"mtss tibia",
+"tibial periostitis"
+],
+"sampleTopics": [
+"Medial tibial stress syndrome",
+"Medial tibial stress syndrome",
+"Medial tibial stress syndrome"
+]
+},
+{
+"concept": "Stress fracture of femoral neck",
+"count": 4,
+"aliases": [
+"femoral neck stress",
+"tension stress fracture",
+"compression neck fracture"
+],
+"sampleTopics": [
+"Stress fracture of femoral neck",
+"Stress fracture of femoral neck",
+"Stress fracture of femoral neck"
+]
+},
+{
+"concept": "Pellegrini-Stieda lesion",
+"count": 4,
+"aliases": [
+"pellegrini-stieda disease",
+"mcl calcification knee",
+"medial knee ossification"
+],
+"sampleTopics": [
+"Pellegrini-Stieda lesion",
+"Pellegrini-Stieda lesion",
+"Pellegrini-Stieda lesion"
+]
+},
+{
+"concept": "Segond fracture",
+"count": 4,
+"aliases": [
+"segond avulsion",
+"lateral capsular sign",
+"acl avulsion tibia"
+],
+"sampleTopics": [
+"Segond fracture",
+"Segond fracture",
+"Segond fracture"
+]
+},
+{
+"concept": "Tibial eminence (spine) fracture",
+"count": 4,
+"aliases": [
+"tibial spine avulsion",
+"meyers mckeever fracture",
+"pediatric acl avulsion"
+],
+"sampleTopics": [
+"Tibial eminence (spine) fracture",
+"Tibial eminence (spine) fracture",
+"Tibial eminence (spine) fracture"
+]
+},
+{
+"concept": "Floating knee injury",
+"count": 4,
+"aliases": [
+"flail knee injury",
+"ipsilateral femur tibia",
+"fraser floating knee"
+],
+"sampleTopics": [
+"Floating knee injury",
+"Floating knee injury",
+"Floating knee injury"
+]
+},
+{
+"concept": "Distal femur fracture",
+"count": 4,
+"aliases": [
+"distal femoral shaft",
+"hoffa coronal fracture",
+"distal femoral fracture"
+],
+"sampleTopics": [
+"Distal femur fracture",
+"Distal femur fracture",
+"Distal femur fracture"
+]
+},
+{
+"concept": "Tibial shaft fracture",
+"count": 4,
+"aliases": [
+"tibia diaphysis fracture",
+"tibia shaft fracture",
+"im nailing tibia"
+],
+"sampleTopics": [
+"Tibial shaft fracture",
+"Tibial shaft fracture",
+"Tibial shaft fracture"
+]
+},
+{
+"concept": "Periprosthetic femur fracture",
+"count": 4,
+"aliases": [
+"vancouver fracture",
+"tha periprosthetic",
+"tka periprosthetic"
+],
+"sampleTopics": [
+"Periprosthetic femur fracture",
+"Periprosthetic femur fracture",
+"Periprosthetic femur fracture"
+]
+},
+{
+"concept": "Heterotopic ossification",
+"count": 4,
+"aliases": [
+"ectopic bone formation",
+"brooker classification",
+"myositis heterotopic"
+],
+"sampleTopics": [
+"Heterotopic ossification",
+"Heterotopic ossification",
+"Heterotopic ossification"
+]
+},
+{
+"concept": "Congenital pseudarthrosis of tibia",
+"count": 4,
+"aliases": [
+"tibial pseudarthrosis",
+"cpt neurofibromatosis",
+"anterolateral tibia bow"
+],
+"sampleTopics": [
+"Congenital pseudarthrosis of tibia",
+"Congenital pseudarthrosis of tibia",
+"Congenital pseudarthrosis of tibia"
+]
+},
+{
+"concept": "Radial clubhand (radial deficiency)",
+"count": 4,
+"aliases": [
+"radial club hand",
+"radial ray deficiency",
+"radial dysplasia"
+],
+"sampleTopics": [
+"Radial clubhand (radial deficiency)",
+"Radial clubhand (radial deficiency)",
+"Radial clubhand (radial deficiency)"
+]
+},
+{
+"concept": "Polydactyly and syndactyly",
+"count": 4,
+"aliases": [
+"webbed fingers",
+"supernumerary digit",
+"wassel polydactyly"
+],
+"sampleTopics": [
+"Polydactyly and syndactyly",
+"Polydactyly and syndactyly",
+"Polydactyly and syndactyly"
+]
+},
+{
+"concept": "Cleidocranial dysplasia",
+"count": 4,
+"aliases": [
+"cleidocranial dysostosis",
+"runx2 dysplasia",
+"absent clavicles"
+],
+"sampleTopics": [
+"Cleidocranial dysplasia",
+"Cleidocranial dysplasia",
+"Cleidocranial dysplasia"
+]
+},
+{
+"concept": "Marfan skeletal manifestations",
+"count": 4,
+"aliases": [
+"marfan orthopaedics",
+"arachnodactyly signs",
+"marfan protrusio hip"
+],
+"sampleTopics": [
+"Marfan skeletal manifestations",
+"Marfan skeletal manifestations",
+"Marfan skeletal manifestations"
+]
+},
+{
+"concept": "Ehlers-Danlos joint hypermobility",
+"count": 4,
+"aliases": [
+"beighton score",
+"ehlers-danlos joints",
+"hypermobility syndrome"
+],
+"sampleTopics": [
+"Ehlers-Danlos joint hypermobility",
+"Ehlers-Danlos joint hypermobility",
+"Ehlers-Danlos joint hypermobility"
+]
+},
+{
+"concept": "Gouty arthropathy",
+"count": 4,
+"aliases": [
+"gout joint disease",
+"podagra arthritis",
+"tophaceous gout"
+],
+"sampleTopics": [
+"Gouty arthropathy",
+"Gouty arthropathy",
+"Gouty arthropathy"
+]
+},
+{
+"concept": "Pseudogout (CPPD arthropathy)",
+"count": 4,
+"aliases": [
+"cppd arthritis",
+"pseudogout knee",
+"chondrocalcinosis"
+],
+"sampleTopics": [
+"Pseudogout (CPPD arthropathy)",
+"Pseudogout (CPPD arthropathy)",
+"Pseudogout (CPPD arthropathy)"
+]
+},
+{
+"concept": "Hemophilic arthropathy",
+"count": 4,
+"aliases": [
+"hemophilia joint disease",
+"target joint hemarthrosis",
+"hemophilia target joint"
+],
+"sampleTopics": [
+"Hemophilic arthropathy",
+"Hemophilic arthropathy",
+"Hemophilic arthropathy"
+]
+},
+{
+"concept": "Osteitis fibrosa cystica (brown tumor)",
+"count": 4,
+"aliases": [
+"brown tumor bone",
+"osteitis fibrosa cystica",
+"hyperparathyroidism bone"
+],
+"sampleTopics": [
+"Osteitis fibrosa cystica (brown tumor)",
+"Osteitis fibrosa cystica (brown tumor)",
+"Osteitis fibrosa cystica (brown tumor)"
+]
+},
+{
+"concept": "Calcific tendinitis of shoulder",
+"count": 4,
+"aliases": [
+"calcific tendinitis",
+"cuff hydroxyapatite",
+"hydroxyapatite tendinitis"
+],
+"sampleTopics": [
+"Calcific tendinitis of shoulder",
+"Calcific tendinitis of shoulder",
+"Calcific tendinitis of shoulder"
+]
+},
+{
+"concept": "Pectoralis major tendon rupture",
+"count": 4,
+"aliases": [
+"pectoralis major tear",
+"pec major rupture",
+"bench press tear"
+],
+"sampleTopics": [
+"Pectoralis major tendon rupture",
+"Pectoralis major tendon rupture",
+"Pectoralis major tendon rupture"
+]
+},
+{
+"concept": "Scapular fracture",
+"count": 4,
+"aliases": [
+"scapula fracture",
+"floating shoulder",
+"glenopolar angle"
+],
+"sampleTopics": [
+"Scapular fracture",
+"Scapular fracture",
+"Scapular fracture"
+]
+},
+{
+"concept": "Cubitus varus (gunstock deformity)",
+"count": 4,
+"aliases": [
+"cubitus varus",
+"gunstock deformity",
+"malunited supracondylar"
+],
+"sampleTopics": [
+"Cubitus varus (gunstock deformity)",
+"Cubitus varus (gunstock deformity)",
+"Cubitus varus (gunstock deformity)"
+]
+},
+{
+"concept": "Ulnar collateral ligament elbow",
+"count": 4,
+"aliases": [
+"ulnar collateral ligament",
+"tommy john injury",
+"elbow ucl tear"
+],
+"sampleTopics": [
+"Ulnar collateral ligament elbow",
+"Ulnar collateral ligament elbow",
+"Ulnar collateral ligament elbow"
+]
+},
+{
+"concept": "Radial tunnel syndrome",
+"count": 4,
+"aliases": [
+"radial tunnel syndrome",
+"arcade of frohse",
+"resistant tennis elbow"
+],
+"sampleTopics": [
+"Radial tunnel syndrome",
+"Radial tunnel syndrome",
+"Radial tunnel syndrome"
+]
+},
+{
+"concept": "Intersection syndrome of wrist",
+"count": 4,
+"aliases": [
+"intersection syndrome",
+"oarsman wrist",
+"squeaker wrist"
+],
+"sampleTopics": [
+"Intersection syndrome of wrist",
+"Intersection syndrome of wrist",
+"Intersection syndrome of wrist"
+]
+},
+{
+"concept": "Extensor tendon zones (Verdan)",
+"count": 4,
+"aliases": [
+"verdan zones",
+"extensor tendon zones",
+"central slip injury"
+],
+"sampleTopics": [
+"Extensor tendon zones (Verdan)",
+"Extensor tendon zones (Verdan)",
+"Extensor tendon zones (Verdan)"
+]
+},
+{
+"concept": "Thumb CMC osteoarthritis",
+"count": 4,
+"aliases": [
+"thumb cmc arthritis",
+"basal joint arthritis",
+"eaton littler staging"
+],
+"sampleTopics": [
+"Thumb CMC osteoarthritis",
+"Thumb CMC osteoarthritis",
+"Thumb CMC osteoarthritis"
+]
+},
+{
+"concept": "Rheumatoid atlantoaxial instability",
+"count": 4,
+"aliases": [
+"atlantoaxial subluxation",
+"rheumatoid cervical spine",
+"atlantodental interval"
+],
+"sampleTopics": [
+"Rheumatoid atlantoaxial instability",
+"Rheumatoid atlantoaxial instability",
+"Rheumatoid atlantoaxial instability"
+]
+},
+{
+"concept": "Ossification of PLL (OPLL)",
+"count": 4,
+"aliases": [
+"opll",
+"cervical pll ossification",
+"cervical myelopathy opll"
+],
+"sampleTopics": [
+"Ossification of PLL (OPLL)",
+"Ossification of PLL (OPLL)",
+"Ossification of PLL (OPLL)"
+]
+},
+{
+"concept": "Sacral insufficiency fracture",
+"count": 4,
+"aliases": [
+"sacral insufficiency",
+"honda sign sacrum",
+"denis sacral zones"
+],
+"sampleTopics": [
+"Sacral insufficiency fracture",
+"Sacral insufficiency fracture",
+"Sacral insufficiency fracture"
+]
+},
+{
+"concept": "Pelvic apophyseal avulsion",
+"count": 4,
+"aliases": [
+"pelvic avulsion fracture",
+"ischial avulsion fracture",
+"asis aiis avulsion"
+],
+"sampleTopics": [
+"Pelvic apophyseal avulsion",
+"Pelvic apophyseal avulsion",
+"Pelvic apophyseal avulsion"
+]
+},
+{
+"concept": "Femoral head fracture (Pipkin)",
+"count": 4,
+"aliases": [
+"pipkin fracture",
+"femoral head fracture",
+"hip dislocation pipkin"
+],
+"sampleTopics": [
+"Femoral head fracture (Pipkin)",
+"Femoral head fracture (Pipkin)",
+"Femoral head fracture (Pipkin)"
+]
+},
+{
+"concept": "Bipartite patella",
+"count": 4,
+"aliases": [
+"bipartite patella",
+"saupe classification",
+"patella bipartite variant"
+],
+"sampleTopics": [
+"Bipartite patella",
+"Bipartite patella",
+"Bipartite patella"
+]
+},
+{
+"concept": "Discoid lateral meniscus",
+"count": 4,
+"aliases": [
+"discoid meniscus",
+"watanabe classification",
+"popping knee syndrome"
+],
+"sampleTopics": [
+"Discoid lateral meniscus",
+"Discoid lateral meniscus",
+"Discoid lateral meniscus"
+]
+},
+{
+"concept": "Chronic exertional compartment",
+"count": 4,
+"aliases": [
+"exertional compartment",
+"cecs leg",
+"pedowitz criteria"
+],
+"sampleTopics": [
+"Chronic exertional compartment",
+"Chronic exertional compartment",
+"Chronic exertional compartment"
+]
+},
+{
+"concept": "Tillaux and triplane ankle fracture",
+"count": 4,
+"aliases": [
+"tillaux fracture",
+"triplane ankle fracture",
+"transitional ankle"
+],
+"sampleTopics": [
+"Tillaux and triplane ankle fracture",
+"Tillaux and triplane ankle fracture",
+"Tillaux and triplane ankle fracture"
+]
+},
+{
+"concept": "Os trigonum syndrome",
+"count": 4,
+"aliases": [
+"os trigonum syndrome",
+"posterior impingement",
+"nutcracker ankle"
+],
+"sampleTopics": [
+"Os trigonum syndrome",
+"Os trigonum syndrome",
+"Os trigonum syndrome"
+]
+},
+{
+"concept": "Accessory navicular syndrome",
+"count": 4,
+"aliases": [
+"accessory navicular",
+"os tibiale externum",
+"kidner procedure"
+],
+"sampleTopics": [
+"Accessory navicular syndrome",
+"Accessory navicular syndrome",
+"Accessory navicular syndrome"
+]
+},
+{
+"concept": "Cavovarus foot and Coleman test",
+"count": 4,
+"aliases": [
+"pes cavus",
+"cavovarus foot",
+"coleman block test"
+],
+"sampleTopics": [
+"Cavovarus foot and Coleman test",
+"Cavovarus foot and Coleman test",
+"Cavovarus foot and Coleman test"
+]
+},
+{
+"concept": "Skeletal bone metastases",
+"count": 4,
+"aliases": [
+"bone metastasis",
+"mirels score",
+"pathologic bone fracture"
+],
+"sampleTopics": [
+"Skeletal bone metastases",
+"Skeletal bone metastases",
+"Skeletal bone metastases"
+]
+},
+{
+"concept": "Fibrodysplasia ossificans (FOP)",
+"count": 4,
+"aliases": [
+"fop",
+"stoneman syndrome",
+"acvr1 heterotopic bone"
+],
+"sampleTopics": [
+"Fibrodysplasia ossificans (FOP)",
+"Fibrodysplasia ossificans (FOP)",
+"Fibrodysplasia ossificans (FOP)"
+]
+},
+{
+"concept": "Hereditary multiple exostoses",
+"count": 4,
+"aliases": [
+"multiple exostoses",
+"diaphyseal aclasis",
+"multiple osteochondromas"
+],
+"sampleTopics": [
+"Hereditary multiple exostoses",
+"Hereditary multiple exostoses",
+"Hereditary multiple exostoses"
+]
+},
+{
+"concept": "Giant cell tumor of tendon sheath",
+"count": 4,
+"aliases": [
+"gct of tendon sheath",
+"tenosynovial giant cell",
+"localized pvns digit"
+],
+"sampleTopics": [
+"Giant cell tumor of tendon sheath",
+"Giant cell tumor of tendon sheath",
+"Giant cell tumor of tendon sheath"
+]
+}
+],
+"existing": [
+"ORT-achilles-tendon-rupture | Achilles tendon rupture",
+"ORT-achondroplasia | Achondroplasia",
+"ORT-acute-compartment-syndrome | Acute compartment syndrome (ACS)",
+"ORT-acute-hematogenous-osteomyelitis | Acute hematogenous osteomyelitis",
+"ORT-adhesive-capsulitis | Adhesive capsulitis (frozen shoulder)",
+"ORT-adolescent-idiopathic-scoliosis | Adolescent idiopathic scoliosis (AIS)",
+"ORT-adult-flatfoot | Adult flatfoot (PTT dysfunction)",
+"ORT-ankle-fracture | Ankle fracture (Weber, Maisonneuve)",
+"ORT-acl | Anterior cruciate ligament (ACL)",
+"ORT-anterior-shoulder-dislocation | Anterior shoulder dislocation",
+"ORT-atypical-femoral-fracture | Atypical femoral fracture",
+"ORT-avascular-necrosis-femoral-head | Avascular necrosis of femoral head",
+"ORT-baker-cyst | Baker cyst (popliteal cyst)",
+"ORT-bennett-fracture | Bennett fracture",
+"ORT-biceps-tendon-rupture | Biceps tendon rupture",
+"ORT-blount-disease | Blount disease (tibia vara)",
+"ORT-bone-cysts | Bone cysts (simple and aneurysmal)",
+"ORT-bone-tumour-epicentres | Bone tumour epicentres",
+"ORT-brachial-plexus-palsy | Brachial plexus: Erb's palsy",
+"ORT-bucket-handle-meniscal-tear | Bucket-handle meniscal tear",
+"ORT-c1-c2-injuries | C1-C2 injuries and instability",
+"ORT-calcaneus-fracture | Calcaneus fracture",
+"ORT-carpal-tunnel | Carpal tunnel syndrome",
+"ORT-cauda-equina | Cauda equina syndrome",
+"ORT-csm | Cervical spondylotic myelopathy",
+"ORT-charcot-neuroarthropathy | Charcot neuroarthropathy",
+"ORT-chondroblastoma | Chondroblastoma",
+"ORT-chondrosarcoma | Chondrosarcoma",
+"ORT-chordoma | Chordoma",
+"ORT-chronic-osteomyelitis | Chronic osteomyelitis (Brodie abscess)",
+"ORT-clavicle-fracture | Clavicle fracture",
+"ORT-clubfoot-ctev | Clubfoot (CTEV)",
+"ORT-colles-fracture | Colles fracture",
+"ORT-common-peroneal-palsy | Common peroneal nerve palsy",
+"ORT-crps | Complex regional pain syndrome (CRPS)",
+"ORT-congenital-torticollis | Congenital muscular torticollis",
+"ORT-de-quervain | De Quervain tenosynovitis",
+"ORT-ddh | Developmental dysplasia of hip (DDH)",
+"ORT-dupuytren | Dupuytren contracture",
+"ORT-ewing-sarcoma | Ewing sarcoma",
+"ORT-fat-embolism-syndrome | Fat embolism syndrome",
+"ORT-femoral-neck-fracture | Femoral neck fracture",
+"ORT-femoral-shaft-fracture | Femoral shaft fracture",
+"ORT-fifth-metatarsal-fracture | Fifth metatarsal base fracture (Jones)",
+"ORT-finger-tendon-avulsions | Finger tendon avulsions (mallet, jersey)",
+"ORT-fracture-healing | Fracture healing (primary vs secondary)",
+"ORT-giant-cell-tumour | Giant cell tumour (GCT)",
+"ORT-hallux-valgus | Hallux valgus",
+"ORT-hook-of-hamate | Hook of hamate fracture",
+"ORT-prepatellar-bursitis | Housemaid's knee (prepatellar)",
+"ORT-impending-pathologic-fracture | Impending pathologic fracture",
+"ORT-intertrochanteric-fracture | Intertrochanteric fracture",
+"ORT-klippel-feil | Klippel-Feil syndrome",
+"ORT-knee-dislocation | Knee dislocation",
+"ORT-lateral-ankle-sprain | Lateral ankle sprain",
+"ORT-lateral-epicondylitis | Lateral epicondylitis",
+"ORT-lateral-humeral-condyle-fracture | Lateral humeral condyle fracture",
+"ORT-legg-calve-perthes | Legg-Calve-Perthes disease",
+"ORT-lisfranc-injury | Lisfranc injury",
+"ORT-lumbar-disc-herniation | Lumbar disc herniation (L5-S1)",
+"ORT-lumbar-spinal-stenosis | Lumbar spinal stenosis",
+"ORT-lunate-dislocation | Lunate dislocation",
+"ORT-madelung-deformity | Madelung deformity",
+"ORT-melorheostosis | Melorheostosis",
+"ORT-monteggia-fracture-dislocation | Monteggia fracture-dislocation",
+"ORT-morton-neuroma | Morton neuroma",
+"ORT-myositis-ossificans | Myositis ossificans",
+"ORT-non-ossifying-fibroma | Non-ossifying fibroma",
+"ORT-nonunion-bone-grafting | Nonunion and bone grafting",
+"ORT-nursemaid-elbow | Nursemaid elbow (pulled elbow)",
+"ORT-olecranon-bursitis | Olecranon bursitis",
+"ORT-ollier-maffucci | Ollier and Maffucci syndromes",
+"ORT-open-fracture | Open fracture management",
+"ORT-osgood-schlatter | Osgood-Schlatter disease",
+"ORT-osteochondritis-dissecans | Osteochondritis dissecans",
+"ORT-osteochondroma | Osteochondroma",
+"ORT-osteoid-osteoma | Osteoid osteoma",
+"ORT-osteopetrosis | Osteopetrosis",
+"ORT-osteosarcoma | Osteosarcoma",
+"ORT-patella-fracture | Patella fracture",
+"ORT-patellar-dislocation | Patellar dislocation (lateral)",
+"ORT-pelvic-ring-fracture | Pelvic ring fracture (Young-Burgess)",
+"ORT-peripheral-nerve-injury | Peripheral nerve injury (Seddon)",
+"ORT-pvns | Pigmented villonodular synovitis (PVNS)",
+"ORT-piriformis-syndrome | Piriformis syndrome",
+"ORT-plantar-fasciitis | Plantar fasciitis",
+"ORT-pcl | Posterior cruciate ligament (PCL)",
+"ORT-posterior-hip-dislocation | Posterior hip dislocation",
+"ORT-posterior-shoulder-dislocation | Posterior shoulder dislocation",
+"ORT-prosthetic-joint-infection | Prosthetic joint infection",
+"ORT-pyogenic-flexor-tenosynovitis | Pyogenic flexor tenosynovitis",
+"ORT-radial-head-fracture | Radial head fracture",
+"ORT-radial-nerve-palsy | Radial nerve palsy",
+"ORT-rotator-cuff-tear | Rotator cuff tear",
+"ORT-salter-harris | Salter-Harris fractures",
+"ORT-scaphoid-fracture | Scaphoid fracture",
+"ORT-septic-arthritis | Septic arthritis",
+"ORT-skeletal-tuberculosis | Skeletal tuberculosis (Pott spine)",
+"ORT-skiers-thumb | Skier's thumb (UCL injury)",
+"ORT-scfe | Slipped capital femoral epiphysis (SCFE)",
+"ORT-soft-tissue-sarcoma | Soft tissue sarcoma (synovial sarcoma)",
+"ORT-spinal-cord-injury-syndromes | Spinal cord injury syndromes",
+"ORT-spondylolisthesis | Spondylolysis and spondylolisthesis",
+"ORT-supracondylar-humerus-fracture | Supracondylar humerus fracture",
+"ORT-talus-neck-fracture | Talus neck fracture",
+"ORT-tarsal-tunnel | Tarsal tunnel syndrome",
+"ORT-thoracolumbar-fracture | Thoracolumbar fracture (Denis)",
+"ORT-tibial-plateau-fracture | Tibial plateau fracture",
+"ORT-toddlers-fracture | Toddler's fracture",
+"ORT-tha-dislocation | Total hip arthroplasty dislocation",
+"ORT-trendelenburg-gait | Trendelenburg gait",
+"ORT-trigger-finger | Trigger finger",
+"ORT-ulnar-nerve-palsy | Ulnar nerve palsy",
+"ORT-unhappy-triad | Unhappy triad (O'Donoghue)"
+]
+}

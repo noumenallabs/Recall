@@ -1,0 +1,3399 @@
+{
+"subject": "Anaesthesia",
+"code": "ANE",
+"proposed": [
+{
+"concept": "Pulse oximetry",
+"count": 4,
+"aliases": [
+"spo2",
+"oximeter",
+"beer-lambert",
+"methaemoglobinaemia"
+],
+"sampleTopics": [
+"Pulse oximetry",
+"Pulse oximetry",
+"Pulse oximetry"
+]
+},
+{
+"concept": "Brachial plexus blocks",
+"count": 4,
+"aliases": [
+"interscalene",
+"supraclavicular",
+"axillary block",
+"upper limb block"
+],
+"sampleTopics": [
+"Brachial plexus blocks",
+"Brachial plexus blocks",
+"Brachial plexus blocks"
+]
+},
+{
+"concept": "Rapid sequence intubation (RSI)",
+"count": 4,
+"aliases": [
+"rsi",
+"cricoid pressure",
+"sellick manoeuvre",
+"aspiration"
+],
+"sampleTopics": [
+"Rapid sequence intubation (RSI)",
+"Rapid sequence intubation (RSI)",
+"Rapid sequence intubation (RSI)"
+]
+},
+{
+"concept": "Post-dural puncture headache (PDPH)",
+"count": 4,
+"aliases": [
+"pdph",
+"spinal headache",
+"epidural blood patch",
+"dural puncture"
+],
+"sampleTopics": [
+"Post-dural puncture headache (PDPH)",
+"Post-dural puncture headache (PDPH)",
+"Post-dural puncture headache (PDPH)"
+]
+},
+{
+"concept": "Supraglottic airway devices (LMA)",
+"count": 4,
+"aliases": [
+"lma",
+"laryngeal mask",
+"i-gel",
+"proseal lma"
+],
+"sampleTopics": [
+"Supraglottic airway devices (LMA)",
+"Supraglottic airway devices (LMA)",
+"Supraglottic airway devices (LMA)"
+]
+},
+{
+"concept": "Mechanical ventilation modes",
+"count": 4,
+"aliases": [
+"ventilator modes",
+"peep",
+"pressure support",
+"ards ventilation"
+],
+"sampleTopics": [
+"Mechanical ventilation modes",
+"Mechanical ventilation modes",
+"Mechanical ventilation modes"
+]
+},
+{
+"concept": "Postoperative nausea and vomiting (PONV)",
+"count": 4,
+"aliases": [
+"ponv",
+"apfel score",
+"ondansetron",
+"antiemetic"
+],
+"sampleTopics": [
+"Postoperative nausea and vomiting (PONV)",
+"Postoperative nausea and vomiting (PONV)",
+"Postoperative nausea and vomiting (PONV)"
+]
+},
+{
+"concept": "Neuromuscular monitoring (TOF)",
+"count": 4,
+"aliases": [
+"train of four",
+"tof",
+"nerve stimulator",
+"residual blockade"
+],
+"sampleTopics": [
+"Neuromuscular monitoring (TOF)",
+"Neuromuscular monitoring (TOF)",
+"Neuromuscular monitoring (TOF)"
+]
+},
+{
+"concept": "Intravenous regional anaesthesia (IVRA)",
+"count": 4,
+"aliases": [
+"bier block",
+"ivra",
+"double tourniquet",
+"prilocaine"
+],
+"sampleTopics": [
+"Intravenous regional anaesthesia (IVRA)",
+"Intravenous regional anaesthesia (IVRA)",
+"Intravenous regional anaesthesia (IVRA)"
+]
+},
+{
+"concept": "Anaesthesia machine safety",
+"count": 4,
+"aliases": [
+"pin index",
+"hypoxic guard",
+"flowmeter",
+"oxygen flush"
+],
+"sampleTopics": [
+"Anaesthesia machine safety",
+"Anaesthesia machine safety",
+"Anaesthesia machine safety"
+]
+},
+{
+"concept": "Total intravenous anaesthesia (TIVA)",
+"count": 4,
+"aliases": [
+"tiva",
+"propofol infusion",
+"csht",
+"remifentanil"
+],
+"sampleTopics": [
+"Total intravenous anaesthesia (TIVA)",
+"Total intravenous anaesthesia (TIVA)",
+"Total intravenous anaesthesia (TIVA)"
+]
+},
+{
+"concept": "Central venous cannulation (CVC)",
+"count": 4,
+"aliases": [
+"central line",
+"cvc",
+"internal jugular",
+"seldinger"
+],
+"sampleTopics": [
+"Central venous cannulation (CVC)",
+"Central venous cannulation (CVC)",
+"Central venous cannulation (CVC)"
+]
+},
+{
+"concept": "Endotracheal intubation",
+"count": 4,
+"aliases": [
+"ett",
+"laryngoscopy",
+"cuff pressure",
+"macintosh blade"
+],
+"sampleTopics": [
+"Endotracheal intubation",
+"Endotracheal intubation",
+"Endotracheal intubation"
+]
+},
+{
+"concept": "Perioperative hypothermia",
+"count": 4,
+"aliases": [
+"hypothermia",
+"redistribution",
+"forced-air warming",
+"osborn wave"
+],
+"sampleTopics": [
+"Perioperative hypothermia",
+"Perioperative hypothermia",
+"Perioperative hypothermia"
+]
+},
+{
+"concept": "Caudal epidural block",
+"count": 4,
+"aliases": [
+"caudal block",
+"sacral hiatus",
+"sacrococcygeal ligament",
+"paediatric caudal"
+],
+"sampleTopics": [
+"Caudal epidural block",
+"Caudal epidural block",
+"Caudal epidural block"
+]
+},
+{
+"concept": "Local anaesthetics pharmacology",
+"count": 4,
+"aliases": [
+"local anaesthetics",
+"pka",
+"differential block",
+"ester amide"
+],
+"sampleTopics": [
+"Local anaesthetics pharmacology",
+"Local anaesthetics pharmacology",
+"Local anaesthetics pharmacology"
+]
+},
+{
+"concept": "Depth of anaesthesia monitoring (BIS)",
+"count": 4,
+"aliases": [
+"bispectral index",
+"bis",
+"awareness",
+"eeg monitoring"
+],
+"sampleTopics": [
+"Depth of anaesthesia monitoring (BIS)",
+"Depth of anaesthesia monitoring (BIS)",
+"Depth of anaesthesia monitoring (BIS)"
+]
+},
+{
+"concept": "Laryngospasm",
+"count": 4,
+"aliases": [
+"laryngospasm",
+"larson notch",
+"nppe",
+"glottic spasm"
+],
+"sampleTopics": [
+"Laryngospasm",
+"Laryngospasm",
+"Laryngospasm"
+]
+},
+{
+"concept": "Minimum alveolar concentration (MAC)",
+"count": 4,
+"aliases": [
+"mac",
+"mac-awake",
+"mac-bar",
+"volatile potency"
+],
+"sampleTopics": [
+"Minimum alveolar concentration (MAC)",
+"Minimum alveolar concentration (MAC)",
+"Minimum alveolar concentration (MAC)"
+]
+},
+{
+"concept": "Inhalational anaesthetic uptake",
+"count": 4,
+"aliases": [
+"blood-gas partition",
+"second gas effect",
+"diffusion hypoxia",
+"meyer-overton"
+],
+"sampleTopics": [
+"Inhalational anaesthetic uptake",
+"Inhalational anaesthetic uptake",
+"Inhalational anaesthetic uptake"
+]
+},
+{
+"concept": "Arterial line monitoring",
+"count": 4,
+"aliases": [
+"arterial line",
+"allen test",
+"damping",
+"ibp waveform"
+],
+"sampleTopics": [
+"Arterial line monitoring",
+"Arterial line monitoring",
+"Arterial line monitoring"
+]
+},
+{
+"concept": "Premedication and anxiolysis",
+"count": 4,
+"aliases": [
+"premedication",
+"midazolam",
+"sodium citrate",
+"aspiration prophylaxis"
+],
+"sampleTopics": [
+"Premedication and anxiolysis",
+"Premedication and anxiolysis",
+"Premedication and anxiolysis"
+]
+},
+{
+"concept": "Paediatric airway anatomy",
+"count": 4,
+"aliases": [
+"paediatric airway",
+"cricoid ring",
+"ett formula",
+"omega epiglottis"
+],
+"sampleTopics": [
+"Paediatric airway anatomy",
+"Paediatric airway anatomy",
+"Paediatric airway anatomy"
+]
+},
+{
+"concept": "Obstetric anaesthesia physiology",
+"count": 4,
+"aliases": [
+"aortocaval compression",
+"left uterine tilt",
+"obstetric anaesthesia",
+"supine hypotension"
+],
+"sampleTopics": [
+"Obstetric anaesthesia physiology",
+"Obstetric anaesthesia physiology",
+"Obstetric anaesthesia physiology"
+]
+},
+{
+"concept": "Perioperative anaphylaxis",
+"count": 4,
+"aliases": [
+"anaphylaxis",
+"serum tryptase",
+"epinephrine",
+"rocuronium allergy"
+],
+"sampleTopics": [
+"Perioperative anaphylaxis",
+"Perioperative anaphylaxis",
+"Perioperative anaphylaxis"
+]
+},
+{
+"concept": "Post-anaesthesia care unit (PACU)",
+"count": 4,
+"aliases": [
+"pacu",
+"aldrete score",
+"postop shivering",
+"emergence"
+],
+"sampleTopics": [
+"Post-anaesthesia care unit (PACU)",
+"Post-anaesthesia care unit (PACU)",
+"Post-anaesthesia care unit (PACU)"
+]
+},
+{
+"concept": "One-lung ventilation (OLV)",
+"count": 4,
+"aliases": [
+"one-lung ventilation",
+"double-lumen tube",
+"hpv",
+"thoracic anaesthesia"
+],
+"sampleTopics": [
+"One-lung ventilation (OLV)",
+"One-lung ventilation (OLV)",
+"One-lung ventilation (OLV)"
+]
+},
+{
+"concept": "Perioperative fluid therapy",
+"count": 4,
+"aliases": [
+"ringer lactate",
+"holliday-segar",
+"crystalloids",
+"hyperchloraemic acidosis"
+],
+"sampleTopics": [
+"Perioperative fluid therapy",
+"Perioperative fluid therapy",
+"Perioperative fluid therapy"
+]
+},
+{
+"concept": "Transversus abdominis plane (TAP) block",
+"count": 4,
+"aliases": [
+"tap block",
+"abdominal wall block",
+"petit triangle",
+"subcostal tap"
+],
+"sampleTopics": [
+"Transversus abdominis plane (TAP) block",
+"Transversus abdominis plane (TAP) block",
+"Transversus abdominis plane (TAP) block"
+]
+},
+{
+"concept": "Femoral and adductor canal blocks",
+"count": 4,
+"aliases": [
+"femoral block",
+"adductor canal",
+"saphenous nerve",
+"fascia iliaca"
+],
+"sampleTopics": [
+"Femoral and adductor canal blocks",
+"Femoral and adductor canal blocks",
+"Femoral and adductor canal blocks"
+]
+},
+{
+"concept": "Neuroanaesthesia and ICP control",
+"count": 4,
+"aliases": [
+"icp",
+"cpp",
+"hyperventilation",
+"neuroanaesthesia"
+],
+"sampleTopics": [
+"Neuroanaesthesia and ICP control",
+"Neuroanaesthesia and ICP control",
+"Neuroanaesthesia and ICP control"
+]
+},
+{
+"concept": "Laparoscopic pneumoperitoneum",
+"count": 4,
+"aliases": [
+"pneumoperitoneum",
+"co2 insufflation",
+"laparoscopy",
+"subcutaneous emphysema"
+],
+"sampleTopics": [
+"Laparoscopic pneumoperitoneum",
+"Laparoscopic pneumoperitoneum",
+"Laparoscopic pneumoperitoneum"
+]
+},
+{
+"concept": "Chronic pain and sympathetic blocks",
+"count": 4,
+"aliases": [
+"stellate ganglion",
+"coeliac plexus",
+"crps",
+"cancer pain"
+],
+"sampleTopics": [
+"Chronic pain and sympathetic blocks",
+"Chronic pain and sympathetic blocks",
+"Chronic pain and sympathetic blocks"
+]
+},
+{
+"concept": "Airway fire in operating theatre",
+"count": 4,
+"aliases": [
+"airway fire",
+"fire triad",
+"laser ett",
+"surgical fire"
+],
+"sampleTopics": [
+"Airway fire in operating theatre",
+"Airway fire in operating theatre",
+"Airway fire in operating theatre"
+]
+},
+{
+"concept": "Spinal epidural haematoma",
+"count": 4,
+"aliases": [
+"epidural haematoma",
+"asra guidelines",
+"neuraxial bleeding",
+"lmwh interval"
+],
+"sampleTopics": [
+"Spinal epidural haematoma",
+"Spinal epidural haematoma",
+"Spinal epidural haematoma"
+]
+},
+{
+"concept": "Combined spinal-epidural (CSE)",
+"count": 4,
+"aliases": [
+"cse",
+"needle-through-needle",
+"walking epidural",
+"labour analgesia"
+],
+"sampleTopics": [
+"Combined spinal-epidural (CSE)",
+"Combined spinal-epidural (CSE)",
+"Combined spinal-epidural (CSE)"
+]
+},
+{
+"concept": "Erector spinae plane (ESP) block",
+"count": 4,
+"aliases": [
+"esp block",
+"erector spinae",
+"fascial plane block",
+"transverse process"
+],
+"sampleTopics": [
+"Erector spinae plane (ESP) block",
+"Erector spinae plane (ESP) block",
+"Erector spinae plane (ESP) block"
+]
+},
+{
+"concept": "Sciatic and popliteal blocks",
+"count": 4,
+"aliases": [
+"sciatic block",
+"popliteal block",
+"vloka sheath",
+"foot surgery block"
+],
+"sampleTopics": [
+"Sciatic and popliteal blocks",
+"Sciatic and popliteal blocks",
+"Sciatic and popliteal blocks"
+]
+},
+{
+"concept": "Ankle block",
+"count": 4,
+"aliases": [
+"ankle block",
+"sural nerve",
+"tibial nerve",
+"forefoot block"
+],
+"sampleTopics": [
+"Ankle block",
+"Ankle block",
+"Ankle block"
+]
+},
+{
+"concept": "Thoracic paravertebral block (PVB)",
+"count": 4,
+"aliases": [
+"paravertebral block",
+"pvb",
+"thoracic analgesia",
+"costotransverse"
+],
+"sampleTopics": [
+"Thoracic paravertebral block (PVB)",
+"Thoracic paravertebral block (PVB)",
+"Thoracic paravertebral block (PVB)"
+]
+},
+{
+"concept": "Awake fibreoptic intubation (AFOI)",
+"count": 4,
+"aliases": [
+"afoi",
+"awake intubation",
+"transtracheal block",
+"fibreoptic"
+],
+"sampleTopics": [
+"Awake fibreoptic intubation (AFOI)",
+"Awake fibreoptic intubation (AFOI)",
+"Awake fibreoptic intubation (AFOI)"
+]
+},
+{
+"concept": "Video laryngoscopy",
+"count": 4,
+"aliases": [
+"video laryngoscope",
+"glidescope",
+"hyperangulated blade",
+"rigid stylet"
+],
+"sampleTopics": [
+"Video laryngoscopy",
+"Video laryngoscopy",
+"Video laryngoscopy"
+]
+},
+{
+"concept": "High-flow nasal cannula (HFNC)",
+"count": 4,
+"aliases": [
+"hfnc",
+"thrive",
+"apnoeic oxygenation",
+"humidified oxygen"
+],
+"sampleTopics": [
+"High-flow nasal cannula (HFNC)",
+"High-flow nasal cannula (HFNC)",
+"High-flow nasal cannula (HFNC)"
+]
+},
+{
+"concept": "Non-invasive ventilation (NIV)",
+"count": 4,
+"aliases": [
+"niv",
+"bipap",
+"cpap",
+"copd exacerbation"
+],
+"sampleTopics": [
+"Non-invasive ventilation (NIV)",
+"Non-invasive ventilation (NIV)",
+"Non-invasive ventilation (NIV)"
+]
+},
+{
+"concept": "PaCO2-ETCO2 gradient",
+"count": 4,
+"aliases": [
+"etco2 gradient",
+"alveolar dead space",
+"bohr equation",
+"dead space"
+],
+"sampleTopics": [
+"PaCO2-ETCO2 gradient",
+"PaCO2-ETCO2 gradient",
+"PaCO2-ETCO2 gradient"
+]
+},
+{
+"concept": "Pulmonary artery catheter (PAC)",
+"count": 4,
+"aliases": [
+"swan-ganz",
+"pcwp",
+"thermodilution",
+"pa catheter"
+],
+"sampleTopics": [
+"Pulmonary artery catheter (PAC)",
+"Pulmonary artery catheter (PAC)",
+"Pulmonary artery catheter (PAC)"
+]
+},
+{
+"concept": "CVP waveform interpretation",
+"count": 4,
+"aliases": [
+"cvp waveform",
+"cannon a wave",
+"giant v wave",
+"jvp waves"
+],
+"sampleTopics": [
+"CVP waveform interpretation",
+"CVP waveform interpretation",
+"CVP waveform interpretation"
+]
+},
+{
+"concept": "Preoperative cardiac risk (RCRI)",
+"count": 4,
+"aliases": [
+"rcri",
+"lee index",
+"mets",
+"cardiac clearance"
+],
+"sampleTopics": [
+"Preoperative cardiac risk (RCRI)",
+"Preoperative cardiac risk (RCRI)",
+"Preoperative cardiac risk (RCRI)"
+]
+},
+{
+"concept": "Preoperative pulmonary risk",
+"count": 4,
+"aliases": [
+"stop-bang",
+"smoking cessation",
+"atelectasis",
+"pulmonary risk"
+],
+"sampleTopics": [
+"Preoperative pulmonary risk",
+"Preoperative pulmonary risk",
+"Preoperative pulmonary risk"
+]
+},
+{
+"concept": "Massive transfusion protocol (MTP)",
+"count": 4,
+"aliases": [
+"massive transfusion",
+"mtp",
+"citrate toxicity",
+"trali taco"
+],
+"sampleTopics": [
+"Massive transfusion protocol (MTP)",
+"Massive transfusion protocol (MTP)",
+"Massive transfusion protocol (MTP)"
+]
+},
+{
+"concept": "Viscoelastic testing (TEG/ROTEM)",
+"count": 4,
+"aliases": [
+"teg",
+"rotem",
+"r time",
+"ly30"
+],
+"sampleTopics": [
+"Viscoelastic testing (TEG/ROTEM)",
+"Viscoelastic testing (TEG/ROTEM)",
+"Viscoelastic testing (TEG/ROTEM)"
+]
+},
+{
+"concept": "Perioperative glycaemic control",
+"count": 4,
+"aliases": [
+"sglt2 inhibitor",
+"euglycaemic dka",
+"perioperative diabetes",
+"glucose target"
+],
+"sampleTopics": [
+"Perioperative glycaemic control",
+"Perioperative glycaemic control",
+"Perioperative glycaemic control"
+]
+},
+{
+"concept": "Anaesthesia in myasthenia gravis",
+"count": 4,
+"aliases": [
+"myasthenia gravis",
+"pyridostigmine",
+"leventhal score",
+"mg anaesthesia"
+],
+"sampleTopics": [
+"Anaesthesia in myasthenia gravis",
+"Anaesthesia in myasthenia gravis",
+"Anaesthesia in myasthenia gravis"
+]
+},
+{
+"concept": "Anaesthesia in phaeochromocytoma",
+"count": 4,
+"aliases": [
+"phaeochromocytoma",
+"phenoxybenzamine",
+"roizen criteria",
+"alpha blockade"
+],
+"sampleTopics": [
+"Anaesthesia in phaeochromocytoma",
+"Anaesthesia in phaeochromocytoma",
+"Anaesthesia in phaeochromocytoma"
+]
+},
+{
+"concept": "Anaesthesia in renal failure",
+"count": 4,
+"aliases": [
+"ckd anaesthesia",
+"esrd anaesthesia",
+"renal failure",
+"dialysis"
+],
+"sampleTopics": [
+"Anaesthesia in renal failure",
+"Anaesthesia in renal failure",
+"Anaesthesia in renal failure"
+]
+},
+{
+"concept": "Anaesthesia in liver disease",
+"count": 4,
+"aliases": [
+"cirrhosis anaesthesia",
+"child-pugh",
+"liver failure",
+"hepatic flow"
+],
+"sampleTopics": [
+"Anaesthesia in liver disease",
+"Anaesthesia in liver disease",
+"Anaesthesia in liver disease"
+]
+},
+{
+"concept": "Anaesthesia in morbid obesity",
+"count": 4,
+"aliases": [
+"morbid obesity",
+"ramped position",
+"help position",
+"bariatric"
+],
+"sampleTopics": [
+"Anaesthesia in morbid obesity",
+"Anaesthesia in morbid obesity",
+"Anaesthesia in morbid obesity"
+]
+},
+{
+"concept": "Anaesthesia for ECT",
+"count": 4,
+"aliases": [
+"ect anaesthesia",
+"methohexital",
+"modified ect",
+"seizure duration"
+],
+"sampleTopics": [
+"Anaesthesia for ECT",
+"Anaesthesia for ECT",
+"Anaesthesia for ECT"
+]
+},
+{
+"concept": "TURP syndrome",
+"count": 4,
+"aliases": [
+"turp syndrome",
+"glycine toxicity",
+"hyponatraemia",
+"monopolar turp"
+],
+"sampleTopics": [
+"TURP syndrome",
+"TURP syndrome",
+"TURP syndrome"
+]
+},
+{
+"concept": "Anaesthesia for aortic stenosis",
+"count": 4,
+"aliases": [
+"aortic stenosis",
+"severe as",
+"valvular stenosis"
+],
+"sampleTopics": [
+"Anaesthesia for aortic stenosis",
+"Anaesthesia for aortic stenosis",
+"Anaesthesia for aortic stenosis"
+]
+},
+{
+"concept": "Anaesthesia for mitral stenosis",
+"count": 4,
+"aliases": [
+"mitral stenosis",
+"rheumatic ms",
+"la enlargement"
+],
+"sampleTopics": [
+"Anaesthesia for mitral stenosis",
+"Anaesthesia for mitral stenosis",
+"Anaesthesia for mitral stenosis"
+]
+},
+{
+"concept": "Anaesthesia for HOCM",
+"count": 4,
+"aliases": [
+"hocm",
+"hcm",
+"lvot obstruction",
+"hypertrophic cm"
+],
+"sampleTopics": [
+"Anaesthesia for HOCM",
+"Anaesthesia for HOCM",
+"Anaesthesia for HOCM"
+]
+},
+{
+"concept": "Cardiopulmonary bypass (CPB)",
+"count": 4,
+"aliases": [
+"cpb",
+"heart lung machine",
+"heparin protamine"
+],
+"sampleTopics": [
+"Cardiopulmonary bypass (CPB)",
+"Cardiopulmonary bypass (CPB)",
+"Cardiopulmonary bypass (CPB)"
+]
+},
+{
+"concept": "Intraoperative TEE monitoring",
+"count": 4,
+"aliases": [
+"tee",
+"transoesophageal echo",
+"transesophageal echo"
+],
+"sampleTopics": [
+"Intraoperative TEE monitoring",
+"Intraoperative TEE monitoring",
+"Intraoperative TEE monitoring"
+]
+},
+{
+"concept": "Cardioversion and defibrillation",
+"count": 4,
+"aliases": [
+"defibrillation",
+"cardioversion",
+"biphasic shock"
+],
+"sampleTopics": [
+"Cardioversion and defibrillation",
+"Cardioversion and defibrillation",
+"Cardioversion and defibrillation"
+]
+},
+{
+"concept": "Perioperative pacemaker and ICD",
+"count": 4,
+"aliases": [
+"pacemaker",
+"icd",
+"magnet application",
+"cied"
+],
+"sampleTopics": [
+"Perioperative pacemaker and ICD",
+"Perioperative pacemaker and ICD",
+"Perioperative pacemaker and ICD"
+]
+},
+{
+"concept": "Anaesthesia in burns patients",
+"count": 4,
+"aliases": [
+"burns anaesthesia",
+"parkland formula",
+"inhalation injury"
+],
+"sampleTopics": [
+"Anaesthesia in burns patients",
+"Anaesthesia in burns patients",
+"Anaesthesia in burns patients"
+]
+},
+{
+"concept": "Anaesthesia in trauma and shock",
+"count": 4,
+"aliases": [
+"trauma anaesthesia",
+"haemorrhagic shock",
+"damage control"
+],
+"sampleTopics": [
+"Anaesthesia in trauma and shock",
+"Anaesthesia in trauma and shock",
+"Anaesthesia in trauma and shock"
+]
+},
+{
+"concept": "Anaesthesia in elderly patients",
+"count": 4,
+"aliases": [
+"geriatric anaesthesia",
+"elderly physiology",
+"postop delirium"
+],
+"sampleTopics": [
+"Anaesthesia in elderly patients",
+"Anaesthesia in elderly patients",
+"Anaesthesia in elderly patients"
+]
+},
+{
+"concept": "Anaesthesia in neonates",
+"count": 4,
+"aliases": [
+"neonatal anaesthesia",
+"neonate physiology",
+"premature infant"
+],
+"sampleTopics": [
+"Anaesthesia in neonates",
+"Anaesthesia in neonates",
+"Anaesthesia in neonates"
+]
+},
+{
+"concept": "Anaesthesia for ophthalmic surgery",
+"count": 4,
+"aliases": [
+"oculocardiac reflex",
+"ophthalmic anaesthesia",
+"intraocular pressure"
+],
+"sampleTopics": [
+"Anaesthesia for ophthalmic surgery",
+"Anaesthesia for ophthalmic surgery",
+"Anaesthesia for ophthalmic surgery"
+]
+},
+{
+"concept": "Anaesthesia for thyroid surgery",
+"count": 4,
+"aliases": [
+"thyroid surgery",
+"thyroid storm",
+"rln injury",
+"neck haematoma"
+],
+"sampleTopics": [
+"Anaesthesia for thyroid surgery",
+"Anaesthesia for thyroid surgery",
+"Anaesthesia for thyroid surgery"
+]
+},
+{
+"concept": "Anaesthesia for carotid surgery",
+"count": 4,
+"aliases": [
+"carotid endarterectomy",
+"cea anaesthesia",
+"cerebral perfusion"
+],
+"sampleTopics": [
+"Anaesthesia for carotid surgery",
+"Anaesthesia for carotid surgery",
+"Anaesthesia for carotid surgery"
+]
+},
+{
+"concept": "Anaesthesia in sickle cell disease",
+"count": 4,
+"aliases": [
+"sickle cell",
+"scd anaesthesia",
+"hbss",
+"sickle crisis"
+],
+"sampleTopics": [
+"Anaesthesia in sickle cell disease",
+"Anaesthesia in sickle cell disease",
+"Anaesthesia in sickle cell disease"
+]
+},
+{
+"concept": "Anaesthesia in asthma and COPD",
+"count": 4,
+"aliases": [
+"asthma anaesthesia",
+"copd anaesthesia",
+"bronchospasm",
+"auto-peep"
+],
+"sampleTopics": [
+"Anaesthesia in asthma and COPD",
+"Anaesthesia in asthma and COPD",
+"Anaesthesia in asthma and COPD"
+]
+},
+{
+"concept": "Anaesthesia in pulmonary hypertension",
+"count": 4,
+"aliases": [
+"pulmonary hypertension",
+"phtn",
+"rv failure",
+"pvr"
+],
+"sampleTopics": [
+"Anaesthesia in pulmonary hypertension",
+"Anaesthesia in pulmonary hypertension",
+"Anaesthesia in pulmonary hypertension"
+]
+},
+{
+"concept": "Anaesthesia in spinal cord injury",
+"count": 4,
+"aliases": [
+"autonomic dysreflexia",
+"spinal cord injury",
+"sci anaesthesia"
+],
+"sampleTopics": [
+"Anaesthesia in spinal cord injury",
+"Anaesthesia in spinal cord injury",
+"Anaesthesia in spinal cord injury"
+]
+},
+{
+"concept": "Anaesthesia in neuromuscular diseases",
+"count": 4,
+"aliases": [
+"duchenne",
+"muscular dystrophy",
+"guillain barre",
+"myotonia"
+],
+"sampleTopics": [
+"Anaesthesia in neuromuscular diseases",
+"Anaesthesia in neuromuscular diseases",
+"Anaesthesia in neuromuscular diseases"
+]
+},
+{
+"concept": "Anaesthesia in porphyria",
+"count": 4,
+"aliases": [
+"porphyria",
+"acute porphyria",
+"aip anaesthesia"
+],
+"sampleTopics": [
+"Anaesthesia in porphyria",
+"Anaesthesia in porphyria",
+"Anaesthesia in porphyria"
+]
+},
+{
+"concept": "Anaesthesia in carcinoid syndrome",
+"count": 4,
+"aliases": [
+"carcinoid syndrome",
+"carcinoid crisis",
+"octreotide"
+],
+"sampleTopics": [
+"Anaesthesia in carcinoid syndrome",
+"Anaesthesia in carcinoid syndrome",
+"Anaesthesia in carcinoid syndrome"
+]
+},
+{
+"concept": "Anaesthesia in preeclampsia",
+"count": 4,
+"aliases": [
+"preeclampsia",
+"eclampsia",
+"magnesium toxicity",
+"hellp"
+],
+"sampleTopics": [
+"Anaesthesia in preeclampsia",
+"Anaesthesia in preeclampsia",
+"Anaesthesia in preeclampsia"
+]
+},
+{
+"concept": "Postpartum haemorrhage anaesthesia",
+"count": 4,
+"aliases": [
+"pph",
+"postpartum haemorrhage",
+"uterotonics",
+"oxytocin"
+],
+"sampleTopics": [
+"Postpartum haemorrhage anaesthesia",
+"Postpartum haemorrhage anaesthesia",
+"Postpartum haemorrhage anaesthesia"
+]
+},
+{
+"concept": "Anaesthesia in congenital heart disease",
+"count": 4,
+"aliases": [
+"tetralogy of fallot",
+"tof",
+"tet spell",
+"congenital heart"
+],
+"sampleTopics": [
+"Anaesthesia in congenital heart disease",
+"Anaesthesia in congenital heart disease",
+"Anaesthesia in congenital heart disease"
+]
+},
+{
+"concept": "Awake craniotomy anaesthesia",
+"count": 4,
+"aliases": [
+"awake craniotomy",
+"scalp block",
+"cortical mapping"
+],
+"sampleTopics": [
+"Awake craniotomy anaesthesia",
+"Awake craniotomy anaesthesia",
+"Awake craniotomy anaesthesia"
+]
+},
+{
+"concept": "Cervical plexus block",
+"count": 4,
+"aliases": [
+"cervical plexus",
+"superficial cervical",
+"deep cervical block"
+],
+"sampleTopics": [
+"Cervical plexus block",
+"Cervical plexus block",
+"Cervical plexus block"
+]
+},
+{
+"concept": "Intercostal nerve block",
+"count": 4,
+"aliases": [
+"intercostal block",
+"rib fracture block",
+"van neurovascular"
+],
+"sampleTopics": [
+"Intercostal nerve block",
+"Intercostal nerve block",
+"Intercostal nerve block"
+]
+},
+{
+"concept": "Lumbar plexus block",
+"count": 4,
+"aliases": [
+"lumbar plexus",
+"psoas compartment",
+"hip analgesia"
+],
+"sampleTopics": [
+"Lumbar plexus block",
+"Lumbar plexus block",
+"Lumbar plexus block"
+]
+},
+{
+"concept": "PECS and serratus plane blocks",
+"count": 4,
+"aliases": [
+"pecs block",
+"pecs ii",
+"serratus anterior plane"
+],
+"sampleTopics": [
+"PECS and serratus plane blocks",
+"PECS and serratus plane blocks",
+"PECS and serratus plane blocks"
+]
+},
+{
+"concept": "Quadratus lumborum (QL) block",
+"count": 4,
+"aliases": [
+"ql block",
+"quadratus lumborum",
+"abdominal block"
+],
+"sampleTopics": [
+"Quadratus lumborum (QL) block",
+"Quadratus lumborum (QL) block",
+"Quadratus lumborum (QL) block"
+]
+},
+{
+"concept": "Intravenous lidocaine infusion",
+"count": 4,
+"aliases": [
+"iv lidocaine",
+"lidocaine infusion",
+"eras analgesia"
+],
+"sampleTopics": [
+"Intravenous lidocaine infusion",
+"Intravenous lidocaine infusion",
+"Intravenous lidocaine infusion"
+]
+},
+{
+"concept": "Patient-controlled analgesia (PCA)",
+"count": 4,
+"aliases": [
+"pca",
+"lockout interval",
+"opioid pca"
+],
+"sampleTopics": [
+"Patient-controlled analgesia (PCA)",
+"Patient-controlled analgesia (PCA)",
+"Patient-controlled analgesia (PCA)"
+]
+},
+{
+"concept": "Multimodal analgesia and ERAS",
+"count": 4,
+"aliases": [
+"eras",
+"multimodal analgesia",
+"opioid sparing"
+],
+"sampleTopics": [
+"Multimodal analgesia and ERAS",
+"Multimodal analgesia and ERAS",
+"Multimodal analgesia and ERAS"
+]
+},
+{
+"concept": "Ketamine pharmacology and uses",
+"count": 4,
+"aliases": [
+"ketamine",
+"nmda antagonist",
+"dissociative anaesthesia"
+],
+"sampleTopics": [
+"Ketamine pharmacology and uses",
+"Ketamine pharmacology and uses",
+"Ketamine pharmacology and uses"
+]
+},
+{
+"concept": "Nitrous oxide contraindications",
+"count": 4,
+"aliases": [
+"nitrous oxide",
+"n2o",
+"methionine synthase",
+"closed air space"
+],
+"sampleTopics": [
+"Nitrous oxide contraindications",
+"Nitrous oxide contraindications",
+"Nitrous oxide contraindications"
+]
+},
+{
+"concept": "Desflurane and vaporizer physics",
+"count": 4,
+"aliases": [
+"desflurane",
+"tec 6 vaporizer",
+"saturated vapour pressure"
+],
+"sampleTopics": [
+"Desflurane and vaporizer physics",
+"Desflurane and vaporizer physics",
+"Desflurane and vaporizer physics"
+]
+},
+{
+"concept": "Anaesthesia vaporizer safety",
+"count": 4,
+"aliases": [
+"vaporizer safety",
+"interlock",
+"pumping effect",
+"tilting"
+],
+"sampleTopics": [
+"Anaesthesia vaporizer safety",
+"Anaesthesia vaporizer safety",
+"Anaesthesia vaporizer safety"
+]
+},
+{
+"concept": "Oxygen failure safety devices",
+"count": 4,
+"aliases": [
+"oxygen failure",
+"hypoxic guard",
+"link-25",
+"pin index"
+],
+"sampleTopics": [
+"Oxygen failure safety devices",
+"Oxygen failure safety devices",
+"Oxygen failure safety devices"
+]
+},
+{
+"concept": "Waste gas scavenging systems",
+"count": 4,
+"aliases": [
+"scavenging",
+"waste anaesthetic gas",
+"wag",
+"apl valve"
+],
+"sampleTopics": [
+"Waste gas scavenging systems",
+"Waste gas scavenging systems",
+"Waste gas scavenging systems"
+]
+},
+{
+"concept": "Electrical safety in OT",
+"count": 4,
+"aliases": [
+"electrical safety",
+"microshock",
+"line isolation",
+"macroshock"
+],
+"sampleTopics": [
+"Electrical safety in OT",
+"Electrical safety in OT",
+"Electrical safety in OT"
+]
+},
+{
+"concept": "Perioperative positioning injuries",
+"count": 4,
+"aliases": [
+"positioning injury",
+"ulnar nerve",
+"common peroneal",
+"povl"
+],
+"sampleTopics": [
+"Perioperative positioning injuries",
+"Perioperative positioning injuries",
+"Perioperative positioning injuries"
+]
+},
+{
+"concept": "Perioperative VTE prophylaxis",
+"count": 4,
+"aliases": [
+"vte prophylaxis",
+"dvt",
+"pulmonary embolism",
+"caprini"
+],
+"sampleTopics": [
+"Perioperative VTE prophylaxis",
+"Perioperative VTE prophylaxis",
+"Perioperative VTE prophylaxis"
+]
+},
+{
+"concept": "Acid-base interpretation (ABG)",
+"count": 4,
+"aliases": [
+"abg",
+"acid-base",
+"winter formula",
+"anion gap"
+],
+"sampleTopics": [
+"Acid-base interpretation (ABG)",
+"Acid-base interpretation (ABG)",
+"Acid-base interpretation (ABG)"
+]
+},
+{
+"concept": "Perioperative hyperkalaemia",
+"count": 4,
+"aliases": [
+"hyperkalaemia",
+"peaked t waves",
+"calcium gluconate"
+],
+"sampleTopics": [
+"Perioperative hyperkalaemia",
+"Perioperative hyperkalaemia",
+"Perioperative hyperkalaemia"
+]
+},
+{
+"concept": "Perioperative sodium disorders",
+"count": 4,
+"aliases": [
+"hyponatraemia",
+"hypernatraemia",
+"ods",
+"osmotic demyelination"
+],
+"sampleTopics": [
+"Perioperative sodium disorders",
+"Perioperative sodium disorders",
+"Perioperative sodium disorders"
+]
+},
+{
+"concept": "Sepsis and septic shock ICU",
+"count": 4,
+"aliases": [
+"septic shock",
+"sepsis bundle",
+"noradrenaline",
+"surviving sepsis"
+],
+"sampleTopics": [
+"Sepsis and septic shock ICU",
+"Sepsis and septic shock ICU",
+"Sepsis and septic shock ICU"
+]
+},
+{
+"concept": "Brain death and donor management",
+"count": 4,
+"aliases": [
+"brain death",
+"apnoea test",
+"brainstem reflexes"
+],
+"sampleTopics": [
+"Brain death and donor management",
+"Brain death and donor management",
+"Brain death and donor management"
+]
+},
+{
+"concept": "ICU sedation and delirium",
+"count": 4,
+"aliases": [
+"icu delirium",
+"rass",
+"cam-icu",
+"sedation"
+],
+"sampleTopics": [
+"ICU sedation and delirium",
+"ICU sedation and delirium",
+"ICU sedation and delirium"
+]
+},
+{
+"concept": "Weaning from mechanical ventilation",
+"count": 4,
+"aliases": [
+"ventilator weaning",
+"rsbi",
+"sbt",
+"cuff leak test"
+],
+"sampleTopics": [
+"Weaning from mechanical ventilation",
+"Weaning from mechanical ventilation",
+"Weaning from mechanical ventilation"
+]
+},
+{
+"concept": "Emergency surgical airway (eFONA)",
+"count": 4,
+"aliases": [
+"efona",
+"cricothyroidotomy",
+"cico",
+"scalpel bougie"
+],
+"sampleTopics": [
+"Emergency surgical airway (eFONA)",
+"Emergency surgical airway (eFONA)",
+"Emergency surgical airway (eFONA)"
+]
+},
+{
+"concept": "Anaesthesia for mitral regurgitation",
+"count": 4,
+"aliases": [
+"mitral regurgitation",
+"severe mr",
+"regurgitant fraction"
+],
+"sampleTopics": [
+"Anaesthesia for mitral regurgitation",
+"Anaesthesia for mitral regurgitation",
+"Anaesthesia for mitral regurgitation"
+]
+},
+{
+"concept": "Anaesthesia for aortic regurgitation",
+"count": 4,
+"aliases": [
+"aortic regurgitation",
+"aortic insufficiency",
+"severe ar"
+],
+"sampleTopics": [
+"Anaesthesia for aortic regurgitation",
+"Anaesthesia for aortic regurgitation",
+"Anaesthesia for aortic regurgitation"
+]
+},
+{
+"concept": "Cardiac tamponade anaesthesia",
+"count": 4,
+"aliases": [
+"cardiac tamponade",
+"beck triad",
+"pericardiocentesis"
+],
+"sampleTopics": [
+"Cardiac tamponade anaesthesia",
+"Cardiac tamponade anaesthesia",
+"Cardiac tamponade anaesthesia"
+]
+},
+{
+"concept": "Abdominal aortic aneurysm repair",
+"count": 4,
+"aliases": [
+"aaa repair",
+"aortic cross-clamp",
+"unclamping hypotension"
+],
+"sampleTopics": [
+"Abdominal aortic aneurysm repair",
+"Abdominal aortic aneurysm repair",
+"Abdominal aortic aneurysm repair"
+]
+},
+{
+"concept": "Thoracic aortic dissection anaesthesia",
+"count": 4,
+"aliases": [
+"aortic dissection",
+"stanford type a",
+"impulse control"
+],
+"sampleTopics": [
+"Thoracic aortic dissection anaesthesia",
+"Thoracic aortic dissection anaesthesia",
+"Thoracic aortic dissection anaesthesia"
+]
+},
+{
+"concept": "Anaesthesia for mediastinal mass",
+"count": 4,
+"aliases": [
+"mediastinal mass",
+"anterior mediastinal",
+"airway collapse"
+],
+"sampleTopics": [
+"Anaesthesia for mediastinal mass",
+"Anaesthesia for mediastinal mass",
+"Anaesthesia for mediastinal mass"
+]
+},
+{
+"concept": "Anaesthesia for bronchoscopy",
+"count": 4,
+"aliases": [
+"bronchoscopy",
+"rigid bronchoscopy",
+"jet ventilation"
+],
+"sampleTopics": [
+"Anaesthesia for bronchoscopy",
+"Anaesthesia for bronchoscopy",
+"Anaesthesia for bronchoscopy"
+]
+},
+{
+"concept": "Anaesthesia for tracheostomy",
+"count": 4,
+"aliases": [
+"tracheostomy",
+"tracheotomy",
+"innominate fistula"
+],
+"sampleTopics": [
+"Anaesthesia for tracheostomy",
+"Anaesthesia for tracheostomy",
+"Anaesthesia for tracheostomy"
+]
+},
+{
+"concept": "Anaesthesia for liver transplant",
+"count": 4,
+"aliases": [
+"liver transplant",
+"reperfusion syndrome",
+"anhepatic phase"
+],
+"sampleTopics": [
+"Anaesthesia for liver transplant",
+"Anaesthesia for liver transplant",
+"Anaesthesia for liver transplant"
+]
+},
+{
+"concept": "Anaesthesia for renal transplant",
+"count": 4,
+"aliases": [
+"renal transplant",
+"kidney transplant",
+"graft perfusion"
+],
+"sampleTopics": [
+"Anaesthesia for renal transplant",
+"Anaesthesia for renal transplant",
+"Anaesthesia for renal transplant"
+]
+},
+{
+"concept": "Anaesthesia for cerebral aneurysm",
+"count": 4,
+"aliases": [
+"cerebral aneurysm",
+"sah clipping",
+"transmural pressure"
+],
+"sampleTopics": [
+"Anaesthesia for cerebral aneurysm",
+"Anaesthesia for cerebral aneurysm",
+"Anaesthesia for cerebral aneurysm"
+]
+},
+{
+"concept": "Sitting craniotomy anaesthesia",
+"count": 4,
+"aliases": [
+"sitting craniotomy",
+"posterior fossa",
+"mill-wheel murmur"
+],
+"sampleTopics": [
+"Sitting craniotomy anaesthesia",
+"Sitting craniotomy anaesthesia",
+"Sitting craniotomy anaesthesia"
+]
+},
+{
+"concept": "Spinal cord monitoring (SSEP/MEP)",
+"count": 4,
+"aliases": [
+"ionm",
+"ssep",
+"mep",
+"evoked potentials"
+],
+"sampleTopics": [
+"Spinal cord monitoring (SSEP/MEP)",
+"Spinal cord monitoring (SSEP/MEP)",
+"Spinal cord monitoring (SSEP/MEP)"
+]
+},
+{
+"concept": "Anaesthesia for scoliosis surgery",
+"count": 4,
+"aliases": [
+"scoliosis",
+"cobb angle",
+"stagnara wake-up"
+],
+"sampleTopics": [
+"Anaesthesia for scoliosis surgery",
+"Anaesthesia for scoliosis surgery",
+"Anaesthesia for scoliosis surgery"
+]
+},
+{
+"concept": "Hip fracture and BCIS",
+"count": 4,
+"aliases": [
+"bcis",
+"bone cement",
+"hip hemiarthroplasty"
+],
+"sampleTopics": [
+"Hip fracture and BCIS",
+"Hip fracture and BCIS",
+"Hip fracture and BCIS"
+]
+},
+{
+"concept": "Tourniquet physiology and hazards",
+"count": 4,
+"aliases": [
+"tourniquet",
+"tourniquet pain",
+"reperfusion acidosis"
+],
+"sampleTopics": [
+"Tourniquet physiology and hazards",
+"Tourniquet physiology and hazards",
+"Tourniquet physiology and hazards"
+]
+},
+{
+"concept": "Fat embolism syndrome",
+"count": 4,
+"aliases": [
+"fat embolism",
+"fes",
+"gurd criteria",
+"petechial rash"
+],
+"sampleTopics": [
+"Fat embolism syndrome",
+"Fat embolism syndrome",
+"Fat embolism syndrome"
+]
+},
+{
+"concept": "Anaesthesia in OSA patients",
+"count": 4,
+"aliases": [
+"osa",
+"stop-bang",
+"sleep apnoea",
+"cpap"
+],
+"sampleTopics": [
+"Anaesthesia in OSA patients",
+"Anaesthesia in OSA patients",
+"Anaesthesia in OSA patients"
+]
+},
+{
+"concept": "Anaesthesia for bariatric surgery",
+"count": 4,
+"aliases": [
+"bariatric surgery",
+"ramped position",
+"lean body weight"
+],
+"sampleTopics": [
+"Anaesthesia for bariatric surgery",
+"Anaesthesia for bariatric surgery",
+"Anaesthesia for bariatric surgery"
+]
+},
+{
+"concept": "Anaesthesia in Addison disease",
+"count": 4,
+"aliases": [
+"addison disease",
+"adrenal crisis",
+"stress-dose steroids"
+],
+"sampleTopics": [
+"Anaesthesia in Addison disease",
+"Anaesthesia in Addison disease",
+"Anaesthesia in Addison disease"
+]
+},
+{
+"concept": "Anaesthesia in acromegaly",
+"count": 4,
+"aliases": [
+"acromegaly",
+"macroglossia",
+"pituitary adenoma"
+],
+"sampleTopics": [
+"Anaesthesia in acromegaly",
+"Anaesthesia in acromegaly",
+"Anaesthesia in acromegaly"
+]
+},
+{
+"concept": "Anaesthesia in Down syndrome",
+"count": 4,
+"aliases": [
+"down syndrome",
+"trisomy 21",
+"atlantoaxial instability"
+],
+"sampleTopics": [
+"Anaesthesia in Down syndrome",
+"Anaesthesia in Down syndrome",
+"Anaesthesia in Down syndrome"
+]
+},
+{
+"concept": "Anaesthesia in rheumatoid arthritis",
+"count": 4,
+"aliases": [
+"rheumatoid arthritis",
+"cricoarytenoid",
+"atlantoaxial subluxation"
+],
+"sampleTopics": [
+"Anaesthesia in rheumatoid arthritis",
+"Anaesthesia in rheumatoid arthritis",
+"Anaesthesia in rheumatoid arthritis"
+]
+},
+{
+"concept": "Anaesthesia in ankylosing spondylitis",
+"count": 4,
+"aliases": [
+"ankylosing spondylitis",
+"bamboo spine",
+"paramedian spinal"
+],
+"sampleTopics": [
+"Anaesthesia in ankylosing spondylitis",
+"Anaesthesia in ankylosing spondylitis",
+"Anaesthesia in ankylosing spondylitis"
+]
+},
+{
+"concept": "Anaesthesia in Marfan syndrome",
+"count": 4,
+"aliases": [
+"marfan syndrome",
+"aortic root dilation",
+"dural ectasia"
+],
+"sampleTopics": [
+"Anaesthesia in Marfan syndrome",
+"Anaesthesia in Marfan syndrome",
+"Anaesthesia in Marfan syndrome"
+]
+},
+{
+"concept": "Fascia iliaca compartment block",
+"count": 4,
+"aliases": [
+"fascia iliaca",
+"ficb",
+"hip fracture block"
+],
+"sampleTopics": [
+"Fascia iliaca compartment block",
+"Fascia iliaca compartment block",
+"Fascia iliaca compartment block"
+]
+},
+{
+"concept": "Rectus sheath block",
+"count": 4,
+"aliases": [
+"rectus sheath",
+"rsb",
+"umbilical hernia block"
+],
+"sampleTopics": [
+"Rectus sheath block",
+"Rectus sheath block",
+"Rectus sheath block"
+]
+},
+{
+"concept": "PENG block for hip analgesia",
+"count": 4,
+"aliases": [
+"peng block",
+"pericapsular nerve",
+"hip capsule block"
+],
+"sampleTopics": [
+"PENG block for hip analgesia",
+"PENG block for hip analgesia",
+"PENG block for hip analgesia"
+]
+},
+{
+"concept": "Stellate ganglion block",
+"count": 4,
+"aliases": [
+"stellate ganglion",
+"chassaignac tubercle",
+"horner syndrome"
+],
+"sampleTopics": [
+"Stellate ganglion block",
+"Stellate ganglion block",
+"Stellate ganglion block"
+]
+},
+{
+"concept": "Coeliac plexus block",
+"count": 4,
+"aliases": [
+"coeliac plexus",
+"celiac plexus",
+"pancreatic cancer pain"
+],
+"sampleTopics": [
+"Coeliac plexus block",
+"Coeliac plexus block",
+"Coeliac plexus block"
+]
+},
+{
+"concept": "Superior laryngeal nerve block",
+"count": 4,
+"aliases": [
+"superior laryngeal",
+"airway blocks",
+"translaryngeal block"
+],
+"sampleTopics": [
+"Superior laryngeal nerve block",
+"Superior laryngeal nerve block",
+"Superior laryngeal nerve block"
+]
+},
+{
+"concept": "Retrobulbar and peribulbar blocks",
+"count": 4,
+"aliases": [
+"retrobulbar block",
+"peribulbar block",
+"brainstem anaesthesia"
+],
+"sampleTopics": [
+"Retrobulbar and peribulbar blocks",
+"Retrobulbar and peribulbar blocks",
+"Retrobulbar and peribulbar blocks"
+]
+},
+{
+"concept": "Etomidate pharmacology and adrenal",
+"count": 4,
+"aliases": [
+"etomidate",
+"11-beta-hydroxylase",
+"myoclonus"
+],
+"sampleTopics": [
+"Etomidate pharmacology and adrenal",
+"Etomidate pharmacology and adrenal",
+"Etomidate pharmacology and adrenal"
+]
+},
+{
+"concept": "Thiopentone pharmacology",
+"count": 4,
+"aliases": [
+"thiopentone",
+"thiopental",
+"intra-arterial injection"
+],
+"sampleTopics": [
+"Thiopentone pharmacology",
+"Thiopentone pharmacology",
+"Thiopentone pharmacology"
+]
+},
+{
+"concept": "Sugammadex pharmacology",
+"count": 4,
+"aliases": [
+"sugammadex",
+"cyclodextrin",
+"rocuronium reversal"
+],
+"sampleTopics": [
+"Sugammadex pharmacology",
+"Sugammadex pharmacology",
+"Sugammadex pharmacology"
+]
+},
+{
+"concept": "Neostigmine and anticholinesterases",
+"count": 4,
+"aliases": [
+"neostigmine",
+"edrophonium",
+"glycopyrrolate",
+"ceiling effect"
+],
+"sampleTopics": [
+"Neostigmine and anticholinesterases",
+"Neostigmine and anticholinesterases",
+"Neostigmine and anticholinesterases"
+]
+},
+{
+"concept": "Remifentanil and context-sensitive T1/2",
+"count": 4,
+"aliases": [
+"remifentanil",
+"context-sensitive",
+"esterase metabolism"
+],
+"sampleTopics": [
+"Remifentanil and context-sensitive T1/2",
+"Remifentanil and context-sensitive T1/2",
+"Remifentanil and context-sensitive T1/2"
+]
+},
+{
+"concept": "Local anaesthetic adjuvants",
+"count": 4,
+"aliases": [
+"la adjuvants",
+"adrenaline adjuvant",
+"dexamethasone block"
+],
+"sampleTopics": [
+"Local anaesthetic adjuvants",
+"Local anaesthetic adjuvants",
+"Local anaesthetic adjuvants"
+]
+},
+{
+"concept": "Carbon dioxide absorbents",
+"count": 4,
+"aliases": [
+"soda lime",
+"amsorb",
+"compound a",
+"co2 absorbent"
+],
+"sampleTopics": [
+"Carbon dioxide absorbents",
+"Carbon dioxide absorbents",
+"Carbon dioxide absorbents"
+]
+},
+{
+"concept": "Oxygen-haemoglobin dissociation curve",
+"count": 4,
+"aliases": [
+"oxyhaemoglobin curve",
+"p50",
+"bohr effect",
+"2,3-dpg"
+],
+"sampleTopics": [
+"Oxygen-haemoglobin dissociation curve",
+"Oxygen-haemoglobin dissociation curve",
+"Oxygen-haemoglobin dissociation curve"
+]
+},
+{
+"concept": "Hypoxic pulmonary vasoconstriction",
+"count": 4,
+"aliases": [
+"hpv",
+"pulmonary spasm",
+"shunt fraction"
+],
+"sampleTopics": [
+"Hypoxic pulmonary vasoconstriction",
+"Hypoxic pulmonary vasoconstriction",
+"Hypoxic pulmonary vasoconstriction"
+]
+},
+{
+"concept": "ARDS lung-protective ventilation",
+"count": 4,
+"aliases": [
+"ards ventilation",
+"ardsnet",
+"driving pressure",
+"plateau pressure"
+],
+"sampleTopics": [
+"ARDS lung-protective ventilation",
+"ARDS lung-protective ventilation",
+"ARDS lung-protective ventilation"
+]
+},
+{
+"concept": "Prone positioning in ARDS",
+"count": 4,
+"aliases": [
+"prone ards",
+"proseva",
+"dorsal recruitment"
+],
+"sampleTopics": [
+"Prone positioning in ARDS",
+"Prone positioning in ARDS",
+"Prone positioning in ARDS"
+]
+},
+{
+"concept": "ECMO principles in ICU",
+"count": 4,
+"aliases": [
+"ecmo",
+"vv-ecmo",
+"va-ecmo",
+"harlequin syndrome"
+],
+"sampleTopics": [
+"ECMO principles in ICU",
+"ECMO principles in ICU",
+"ECMO principles in ICU"
+]
+},
+{
+"concept": "Targeted temperature management",
+"count": 4,
+"aliases": [
+"ttm",
+"therapeutic hypothermia",
+"post-arrest care"
+],
+"sampleTopics": [
+"Targeted temperature management",
+"Targeted temperature management",
+"Targeted temperature management"
+]
+},
+{
+"concept": "Perioperative blood salvage",
+"count": 4,
+"aliases": [
+"cell saver",
+"blood salvage",
+"autologous transfusion"
+],
+"sampleTopics": [
+"Perioperative blood salvage",
+"Perioperative blood salvage",
+"Perioperative blood salvage"
+]
+},
+{
+"concept": "Perioperative anticoagulation bridging",
+"count": 4,
+"aliases": [
+"anticoagulation bridging",
+"bridge trial",
+"warfarin hold",
+"doac hold"
+],
+"sampleTopics": [
+"Perioperative anticoagulation bridging",
+"Perioperative anticoagulation bridging",
+"Perioperative anticoagulation bridging"
+]
+},
+{
+"concept": "Non-operating room anaesthesia (NORA)",
+"count": 4,
+"aliases": [
+"nora",
+"mri anaesthesia",
+"mri safety",
+"zone iv"
+],
+"sampleTopics": [
+"Non-operating room anaesthesia (NORA)",
+"Non-operating room anaesthesia (NORA)",
+"Non-operating room anaesthesia (NORA)"
+]
+},
+{
+"concept": "Ambulatory day-care anaesthesia",
+"count": 4,
+"aliases": [
+"ambulatory anaesthesia",
+"day-care surgery",
+"padss",
+"discharge criteria"
+],
+"sampleTopics": [
+"Ambulatory day-care anaesthesia",
+"Ambulatory day-care anaesthesia",
+"Ambulatory day-care anaesthesia"
+]
+},
+{
+"concept": "Intraoperative awareness (AAGA)",
+"count": 4,
+"aliases": [
+"awareness",
+"aaga",
+"nap5",
+"isolated forearm"
+],
+"sampleTopics": [
+"Intraoperative awareness (AAGA)",
+"Intraoperative awareness (AAGA)",
+"Intraoperative awareness (AAGA)"
+]
+},
+{
+"concept": "Congenital diaphragmatic hernia",
+"count": 4,
+"aliases": [
+"cdh",
+"bochdalek hernia",
+"neonatal hernia"
+],
+"sampleTopics": [
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia"
+]
+},
+{
+"concept": "Tracheoesophageal fistula repair",
+"count": 4,
+"aliases": [
+"tef",
+"oesophageal atresia",
+"neonatal airway"
+],
+"sampleTopics": [
+"Tracheoesophageal fistula repair",
+"Tracheoesophageal fistula repair",
+"Tracheoesophageal fistula repair"
+]
+},
+{
+"concept": "Pyloric stenosis anaesthesia",
+"count": 4,
+"aliases": [
+"pyloric stenosis",
+"pyloromyotomy",
+"metabolic alkalosis"
+],
+"sampleTopics": [
+"Pyloric stenosis anaesthesia",
+"Pyloric stenosis anaesthesia",
+"Pyloric stenosis anaesthesia"
+]
+},
+{
+"concept": "Paediatric croup and epiglottitis",
+"count": 4,
+"aliases": [
+"epiglottitis",
+"croup",
+"paediatric stridor"
+],
+"sampleTopics": [
+"Paediatric croup and epiglottitis",
+"Paediatric croup and epiglottitis",
+"Paediatric croup and epiglottitis"
+]
+},
+{
+"concept": "Paediatric fluid and fasting rules",
+"count": 4,
+"aliases": [
+"paediatric fluids",
+"holliday-segar",
+"4-2-1 rule"
+],
+"sampleTopics": [
+"Paediatric fluid and fasting rules",
+"Paediatric fluid and fasting rules",
+"Paediatric fluid and fasting rules"
+]
+},
+{
+"concept": "Amniotic fluid embolism",
+"count": 4,
+"aliases": [
+"afe",
+"amniotic embolism",
+"anaphylactoid pregnancy"
+],
+"sampleTopics": [
+"Amniotic fluid embolism",
+"Amniotic fluid embolism",
+"Amniotic fluid embolism"
+]
+},
+{
+"concept": "Obstetric aspiration (Mendelson)",
+"count": 4,
+"aliases": [
+"mendelson syndrome",
+"aspiration pneumonitis",
+"sodium citrate"
+],
+"sampleTopics": [
+"Obstetric aspiration (Mendelson)",
+"Obstetric aspiration (Mendelson)",
+"Obstetric aspiration (Mendelson)"
+]
+},
+{
+"concept": "Non-obstetric surgery in pregnancy",
+"count": 4,
+"aliases": [
+"pregnancy surgery",
+"non-obstetric",
+"aortocaval compression"
+],
+"sampleTopics": [
+"Non-obstetric surgery in pregnancy",
+"Non-obstetric surgery in pregnancy",
+"Non-obstetric surgery in pregnancy"
+]
+},
+{
+"concept": "Intra-aortic balloon pump (IABP)",
+"count": 4,
+"aliases": [
+"iabp",
+"counterpulsation",
+"dicrotic notch"
+],
+"sampleTopics": [
+"Intra-aortic balloon pump (IABP)",
+"Intra-aortic balloon pump (IABP)",
+"Intra-aortic balloon pump (IABP)"
+]
+},
+{
+"concept": "Heart transplant recipient anaesthesia",
+"count": 4,
+"aliases": [
+"heart transplant",
+"denervated heart",
+"direct sympathomimetics"
+],
+"sampleTopics": [
+"Heart transplant recipient anaesthesia",
+"Heart transplant recipient anaesthesia",
+"Heart transplant recipient anaesthesia"
+]
+},
+{
+"concept": "Ventricular assist devices (LVAD)",
+"count": 4,
+"aliases": [
+"lvad",
+"continuous-flow pump",
+"doppler map"
+],
+"sampleTopics": [
+"Ventricular assist devices (LVAD)",
+"Ventricular assist devices (LVAD)",
+"Ventricular assist devices (LVAD)"
+]
+},
+{
+"concept": "Cardiac catheterisation lab NORA",
+"count": 4,
+"aliases": [
+"cath lab",
+"tavr anaesthesia",
+"radiation safety"
+],
+"sampleTopics": [
+"Cardiac catheterisation lab NORA",
+"Cardiac catheterisation lab NORA",
+"Cardiac catheterisation lab NORA"
+]
+},
+{
+"concept": "Laser airway surgery safety",
+"count": 4,
+"aliases": [
+"laser airway",
+"co2 laser",
+"laser-resistant ett"
+],
+"sampleTopics": [
+"Laser airway surgery safety",
+"Laser airway surgery safety",
+"Laser airway surgery safety"
+]
+},
+{
+"concept": "Anaesthesia for tonsillectomy",
+"count": 4,
+"aliases": [
+"tonsillectomy",
+"post-tonsillectomy bleed",
+"rae tube"
+],
+"sampleTopics": [
+"Anaesthesia for tonsillectomy",
+"Anaesthesia for tonsillectomy",
+"Anaesthesia for tonsillectomy"
+]
+},
+{
+"concept": "Anaesthesia for cleft lip/palate",
+"count": 4,
+"aliases": [
+"cleft palate",
+"pierre robin",
+"rule of tens"
+],
+"sampleTopics": [
+"Anaesthesia for cleft lip/palate",
+"Anaesthesia for cleft lip/palate",
+"Anaesthesia for cleft lip/palate"
+]
+},
+{
+"concept": "Anaesthesia in Parkinson disease",
+"count": 4,
+"aliases": [
+"parkinson disease",
+"levodopa",
+"dopamine antagonists"
+],
+"sampleTopics": [
+"Anaesthesia in Parkinson disease",
+"Anaesthesia in Parkinson disease",
+"Anaesthesia in Parkinson disease"
+]
+},
+{
+"concept": "Anaesthesia in epilepsy patients",
+"count": 4,
+"aliases": [
+"epilepsy anaesthesia",
+"status epilepticus",
+"seizure threshold"
+],
+"sampleTopics": [
+"Anaesthesia in epilepsy patients",
+"Anaesthesia in epilepsy patients",
+"Anaesthesia in epilepsy patients"
+]
+},
+{
+"concept": "Anaesthesia in multiple sclerosis",
+"count": 4,
+"aliases": [
+"multiple sclerosis",
+"uhthoff phenomenon",
+"demyelination"
+],
+"sampleTopics": [
+"Anaesthesia in multiple sclerosis",
+"Anaesthesia in multiple sclerosis",
+"Anaesthesia in multiple sclerosis"
+]
+},
+{
+"concept": "Anaesthesia in Guillain-Barre",
+"count": 4,
+"aliases": [
+"guillain-barre",
+"gbs",
+"ascending paralysis"
+],
+"sampleTopics": [
+"Anaesthesia in Guillain-Barre",
+"Anaesthesia in Guillain-Barre",
+"Anaesthesia in Guillain-Barre"
+]
+},
+{
+"concept": "Anaesthesia in Cushing syndrome",
+"count": 4,
+"aliases": [
+"cushing syndrome",
+"hypercortisolism",
+"hypokalaemic alkalosis"
+],
+"sampleTopics": [
+"Anaesthesia in Cushing syndrome",
+"Anaesthesia in Cushing syndrome",
+"Anaesthesia in Cushing syndrome"
+]
+},
+{
+"concept": "Anaesthesia in hyperparathyroidism",
+"count": 4,
+"aliases": [
+"hyperparathyroidism",
+"hypercalcaemia",
+"hungry bone"
+],
+"sampleTopics": [
+"Anaesthesia in hyperparathyroidism",
+"Anaesthesia in hyperparathyroidism",
+"Anaesthesia in hyperparathyroidism"
+]
+},
+{
+"concept": "Anaesthesia in haemophilia",
+"count": 4,
+"aliases": [
+"haemophilia a",
+"factor viii",
+"bleeding disorder"
+],
+"sampleTopics": [
+"Anaesthesia in haemophilia",
+"Anaesthesia in haemophilia",
+"Anaesthesia in haemophilia"
+]
+},
+{
+"concept": "Anaesthesia in von Willebrand",
+"count": 4,
+"aliases": [
+"von willebrand",
+"vwd",
+"desmopressin ddavp"
+],
+"sampleTopics": [
+"Anaesthesia in von Willebrand",
+"Anaesthesia in von Willebrand",
+"Anaesthesia in von Willebrand"
+]
+},
+{
+"concept": "Anaesthesia in G6PD deficiency",
+"count": 4,
+"aliases": [
+"g6pd deficiency",
+"oxidative haemolysis",
+"methylene blue"
+],
+"sampleTopics": [
+"Anaesthesia in G6PD deficiency",
+"Anaesthesia in G6PD deficiency",
+"Anaesthesia in G6PD deficiency"
+]
+},
+{
+"concept": "Anaesthesia in mastocytosis",
+"count": 4,
+"aliases": [
+"mastocytosis",
+"mast cell",
+"histamine release"
+],
+"sampleTopics": [
+"Anaesthesia in mastocytosis",
+"Anaesthesia in mastocytosis",
+"Anaesthesia in mastocytosis"
+]
+},
+{
+"concept": "Ilioinguinal-iliohypogastric block",
+"count": 4,
+"aliases": [
+"ilioinguinal block",
+"iliohypogastric",
+"hernia block"
+],
+"sampleTopics": [
+"Ilioinguinal-iliohypogastric block",
+"Ilioinguinal-iliohypogastric block",
+"Ilioinguinal-iliohypogastric block"
+]
+},
+{
+"concept": "Dorsal penile nerve block",
+"count": 4,
+"aliases": [
+"penile block",
+"dorsal penile nerve",
+"circumcision block"
+],
+"sampleTopics": [
+"Dorsal penile nerve block",
+"Dorsal penile nerve block",
+"Dorsal penile nerve block"
+]
+},
+{
+"concept": "Wrist block (radial, median, ulnar)",
+"count": 4,
+"aliases": [
+"wrist block",
+"median nerve wrist",
+"ulnar nerve wrist"
+],
+"sampleTopics": [
+"Wrist block (radial, median, ulnar)",
+"Wrist block (radial, median, ulnar)",
+"Wrist block (radial, median, ulnar)"
+]
+},
+{
+"concept": "Digital nerve ring block",
+"count": 4,
+"aliases": [
+"digital nerve block",
+"ring block",
+"transthecal block"
+],
+"sampleTopics": [
+"Digital nerve ring block",
+"Digital nerve ring block",
+"Digital nerve ring block"
+]
+},
+{
+"concept": "Superior hypogastric plexus block",
+"count": 4,
+"aliases": [
+"superior hypogastric",
+"pelvic cancer pain",
+"l5-s1 block"
+],
+"sampleTopics": [
+"Superior hypogastric plexus block",
+"Superior hypogastric plexus block",
+"Superior hypogastric plexus block"
+]
+},
+{
+"concept": "Ganglion impar block",
+"count": 4,
+"aliases": [
+"ganglion impar",
+"walther ganglion",
+"coccygodynia block"
+],
+"sampleTopics": [
+"Ganglion impar block",
+"Ganglion impar block",
+"Ganglion impar block"
+]
+},
+{
+"concept": "Lumbar sympathetic block",
+"count": 4,
+"aliases": [
+"lumbar sympathetic",
+"lower limb crps",
+"l2-l3 sympathetic"
+],
+"sampleTopics": [
+"Lumbar sympathetic block",
+"Lumbar sympathetic block",
+"Lumbar sympathetic block"
+]
+},
+{
+"concept": "Epidural blood patch technique",
+"count": 4,
+"aliases": [
+"epidural blood patch",
+"ebp",
+"pdph blood patch"
+],
+"sampleTopics": [
+"Epidural blood patch technique",
+"Epidural blood patch technique",
+"Epidural blood patch technique"
+]
+},
+{
+"concept": "Intrathecal opioids pharmacology",
+"count": 4,
+"aliases": [
+"intrathecal opioids",
+"intrathecal morphine",
+"neuraxial opioids"
+],
+"sampleTopics": [
+"Intrathecal opioids pharmacology",
+"Intrathecal opioids pharmacology",
+"Intrathecal opioids pharmacology"
+]
+},
+{
+"concept": "Midazolam and flumazenil",
+"count": 4,
+"aliases": [
+"midazolam",
+"flumazenil",
+"benzodiazepine reversal"
+],
+"sampleTopics": [
+"Midazolam and flumazenil",
+"Midazolam and flumazenil",
+"Midazolam and flumazenil"
+]
+},
+{
+"concept": "Clonidine in anaesthesia",
+"count": 4,
+"aliases": [
+"clonidine",
+"alpha-2 agonist",
+"rebound hypertension"
+],
+"sampleTopics": [
+"Clonidine in anaesthesia",
+"Clonidine in anaesthesia",
+"Clonidine in anaesthesia"
+]
+},
+{
+"concept": "Halothane hepatitis and toxicity",
+"count": 4,
+"aliases": [
+"halothane hepatitis",
+"halothane arrhythmia",
+"tfa hepatotoxicity"
+],
+"sampleTopics": [
+"Halothane hepatitis and toxicity",
+"Halothane hepatitis and toxicity",
+"Halothane hepatitis and toxicity"
+]
+},
+{
+"concept": "Isoflurane pharmacology",
+"count": 4,
+"aliases": [
+"isoflurane",
+"coronary steal",
+"volatile isoflurane"
+],
+"sampleTopics": [
+"Isoflurane pharmacology",
+"Isoflurane pharmacology",
+"Isoflurane pharmacology"
+]
+},
+{
+"concept": "Methaemoglobinaemia and benzocaine",
+"count": 4,
+"aliases": [
+"methaemoglobinaemia",
+"benzocaine",
+"chocolate blood"
+],
+"sampleTopics": [
+"Methaemoglobinaemia and benzocaine",
+"Methaemoglobinaemia and benzocaine",
+"Methaemoglobinaemia and benzocaine"
+]
+},
+{
+"concept": "Propofol infusion syndrome (PRIS)",
+"count": 4,
+"aliases": [
+"pris",
+"propofol syndrome",
+"propofol toxicity"
+],
+"sampleTopics": [
+"Propofol infusion syndrome (PRIS)",
+"Propofol infusion syndrome (PRIS)",
+"Propofol infusion syndrome (PRIS)"
+]
+},
+{
+"concept": "Serotonin syndrome in anaesthesia",
+"count": 4,
+"aliases": [
+"serotonin syndrome",
+"hunter criteria",
+"methylene blue ssri"
+],
+"sampleTopics": [
+"Serotonin syndrome in anaesthesia",
+"Serotonin syndrome in anaesthesia",
+"Serotonin syndrome in anaesthesia"
+]
+},
+{
+"concept": "Neuroleptic malignant syndrome",
+"count": 4,
+"aliases": [
+"neuroleptic malignant",
+"nms",
+"dopamine antagonist"
+],
+"sampleTopics": [
+"Neuroleptic malignant syndrome",
+"Neuroleptic malignant syndrome",
+"Neuroleptic malignant syndrome"
+]
+},
+{
+"concept": "Opioid-induced hyperalgesia",
+"count": 4,
+"aliases": [
+"opioid hyperalgesia",
+"oih",
+"remifentanil hyperalgesia"
+],
+"sampleTopics": [
+"Opioid-induced hyperalgesia",
+"Opioid-induced hyperalgesia",
+"Opioid-induced hyperalgesia"
+]
+},
+{
+"concept": "Fluid responsiveness and PPV",
+"count": 4,
+"aliases": [
+"pulse pressure variation",
+"ppv",
+"fluid responsiveness"
+],
+"sampleTopics": [
+"Fluid responsiveness and PPV",
+"Fluid responsiveness and PPV",
+"Fluid responsiveness and PPV"
+]
+},
+{
+"concept": "Negative-pressure pulmonary oedema",
+"count": 4,
+"aliases": [
+"nppo",
+"post-obstructive oedema",
+"laryngospasm oedema"
+],
+"sampleTopics": [
+"Negative-pressure pulmonary oedema",
+"Negative-pressure pulmonary oedema",
+"Negative-pressure pulmonary oedema"
+]
+},
+{
+"concept": "Ventilator-associated pneumonia",
+"count": 4,
+"aliases": [
+"vap",
+"ventilator pneumonia",
+"vap bundle"
+],
+"sampleTopics": [
+"Ventilator-associated pneumonia",
+"Ventilator-associated pneumonia",
+"Ventilator-associated pneumonia"
+]
+},
+{
+"concept": "Refeeding syndrome in ICU",
+"count": 4,
+"aliases": [
+"refeeding syndrome",
+"hypophosphataemia icu",
+"thiamine refeeding"
+],
+"sampleTopics": [
+"Refeeding syndrome in ICU",
+"Refeeding syndrome in ICU",
+"Refeeding syndrome in ICU"
+]
+},
+{
+"concept": "Acute compartment syndrome & blocks",
+"count": 4,
+"aliases": [
+"compartment syndrome",
+"regional block masking",
+"tibial fracture block"
+],
+"sampleTopics": [
+"Acute compartment syndrome & blocks",
+"Acute compartment syndrome & blocks",
+"Acute compartment syndrome & blocks"
+]
+},
+{
+"concept": "Carbon monoxide poisoning in ICU",
+"count": 4,
+"aliases": [
+"carbon monoxide",
+"carboxyhaemoglobin",
+"hyperbaric oxygen"
+],
+"sampleTopics": [
+"Carbon monoxide poisoning in ICU",
+"Carbon monoxide poisoning in ICU",
+"Carbon monoxide poisoning in ICU"
+]
+},
+{
+"concept": "Rhabdomyolysis in perioperative ICU",
+"count": 4,
+"aliases": [
+"rhabdomyolysis",
+"myoglobinuria",
+"crush syndrome icu"
+],
+"sampleTopics": [
+"Rhabdomyolysis in perioperative ICU",
+"Rhabdomyolysis in perioperative ICU",
+"Rhabdomyolysis in perioperative ICU"
+]
+},
+{
+"concept": "Remimazolam pharmacology",
+"count": 4,
+"aliases": [
+"remimazolam",
+"tissue esterase benzo",
+"ultra-short benzo"
+],
+"sampleTopics": [
+"Remimazolam pharmacology",
+"Remimazolam pharmacology",
+"Remimazolam pharmacology"
+]
+},
+{
+"concept": "Xenon inhalational anaesthesia",
+"count": 4,
+"aliases": [
+"xenon anaesthesia",
+"noble gas anaesthetic",
+"xenon mac"
+],
+"sampleTopics": [
+"Xenon inhalational anaesthesia",
+"Xenon inhalational anaesthesia",
+"Xenon inhalational anaesthesia"
+]
+},
+{
+"concept": "Gabapentinoids in perioperative pain",
+"count": 4,
+"aliases": [
+"gabapentin",
+"pregabalin",
+"alpha-2-delta"
+],
+"sampleTopics": [
+"Gabapentinoids in perioperative pain",
+"Gabapentinoids in perioperative pain",
+"Gabapentinoids in perioperative pain"
+]
+},
+{
+"concept": "Magnesium sulphate in anaesthesia",
+"count": 4,
+"aliases": [
+"magnesium sulphate",
+"mgso4 anaesthesia",
+"hypermagnesaemia"
+],
+"sampleTopics": [
+"Magnesium sulphate in anaesthesia",
+"Magnesium sulphate in anaesthesia",
+"Magnesium sulphate in anaesthesia"
+]
+},
+{
+"concept": "Dexamethasone in anaesthesia",
+"count": 4,
+"aliases": [
+"dexamethasone",
+"steroid ponv",
+"perineural steroid"
+],
+"sampleTopics": [
+"Dexamethasone in anaesthesia",
+"Dexamethasone in anaesthesia",
+"Dexamethasone in anaesthesia"
+]
+},
+{
+"concept": "Tranexamic acid in surgery",
+"count": 4,
+"aliases": [
+"tranexamic acid",
+"txa",
+"antifibrinolytic"
+],
+"sampleTopics": [
+"Tranexamic acid in surgery",
+"Tranexamic acid in surgery",
+"Tranexamic acid in surgery"
+]
+},
+{
+"concept": "Esmolol and labetalol in OT",
+"count": 4,
+"aliases": [
+"esmolol",
+"labetalol",
+"perioperative beta block"
+],
+"sampleTopics": [
+"Esmolol and labetalol in OT",
+"Esmolol and labetalol in OT",
+"Esmolol and labetalol in OT"
+]
+},
+{
+"concept": "Nitroglycerin and nitroprusside",
+"count": 4,
+"aliases": [
+"sodium nitroprusside",
+"nitroglycerin",
+"cyanide toxicity"
+],
+"sampleTopics": [
+"Nitroglycerin and nitroprusside",
+"Nitroglycerin and nitroprusside",
+"Nitroglycerin and nitroprusside"
+]
+},
+{
+"concept": "Vasopressin in perioperative shock",
+"count": 4,
+"aliases": [
+"vasopressin",
+"v1 receptor",
+"catecholamine refractory"
+],
+"sampleTopics": [
+"Vasopressin in perioperative shock",
+"Vasopressin in perioperative shock",
+"Vasopressin in perioperative shock"
+]
+},
+{
+"concept": "Inotropes: dobutamine and milrinone",
+"count": 4,
+"aliases": [
+"dobutamine",
+"milrinone",
+"inodilator"
+],
+"sampleTopics": [
+"Inotropes: dobutamine and milrinone",
+"Inotropes: dobutamine and milrinone",
+"Inotropes: dobutamine and milrinone"
+]
+},
+{
+"concept": "Glossopharyngeal nerve block",
+"count": 4,
+"aliases": [
+"glossopharyngeal block",
+"gag reflex block",
+"cn ix block"
+],
+"sampleTopics": [
+"Glossopharyngeal nerve block",
+"Glossopharyngeal nerve block",
+"Glossopharyngeal nerve block"
+]
+},
+{
+"concept": "Translaryngeal airway block",
+"count": 4,
+"aliases": [
+"translaryngeal block",
+"transtracheal block",
+"cricothyroid block"
+],
+"sampleTopics": [
+"Translaryngeal airway block",
+"Translaryngeal airway block",
+"Translaryngeal airway block"
+]
+},
+{
+"concept": "Scalp nerve block for craniotomy",
+"count": 4,
+"aliases": [
+"scalp block",
+"craniotomy block",
+"mayfield pins"
+],
+"sampleTopics": [
+"Scalp nerve block for craniotomy",
+"Scalp nerve block for craniotomy",
+"Scalp nerve block for craniotomy"
+]
+},
+{
+"concept": "iPACK block for knee analgesia",
+"count": 4,
+"aliases": [
+"ipack block",
+"posterior knee block",
+"motor sparing knee"
+],
+"sampleTopics": [
+"iPACK block for knee analgesia",
+"iPACK block for knee analgesia",
+"iPACK block for knee analgesia"
+]
+},
+{
+"concept": "Suprascapular nerve block",
+"count": 4,
+"aliases": [
+"suprascapular block",
+"shoulder block",
+"diaphragm sparing"
+],
+"sampleTopics": [
+"Suprascapular nerve block",
+"Suprascapular nerve block",
+"Suprascapular nerve block"
+]
+},
+{
+"concept": "Saddle block (low spinal)",
+"count": 4,
+"aliases": [
+"saddle block",
+"low spinal",
+"perineal spinal"
+],
+"sampleTopics": [
+"Saddle block (low spinal)",
+"Saddle block (low spinal)",
+"Saddle block (low spinal)"
+]
+},
+{
+"concept": "Unilateral spinal anaesthesia",
+"count": 4,
+"aliases": [
+"unilateral spinal",
+"lateral spinal",
+"hyperbaric lateral"
+],
+"sampleTopics": [
+"Unilateral spinal anaesthesia",
+"Unilateral spinal anaesthesia",
+"Unilateral spinal anaesthesia"
+]
+},
+{
+"concept": "Epidural test dose (lidocaine-epi)",
+"count": 4,
+"aliases": [
+"epidural test dose",
+"intravascular catheter",
+"lidocaine epinephrine"
+],
+"sampleTopics": [
+"Epidural test dose (lidocaine-epi)",
+"Epidural test dose (lidocaine-epi)",
+"Epidural test dose (lidocaine-epi)"
+]
+},
+{
+"concept": "Subdural block complication",
+"count": 4,
+"aliases": [
+"subdural block",
+"accidental subdural",
+"patchy high block"
+],
+"sampleTopics": [
+"Subdural block complication",
+"Subdural block complication",
+"Subdural block complication"
+]
+},
+{
+"concept": "Anaesthesia in myotonic dystrophy",
+"count": 4,
+"aliases": [
+"myotonic dystrophy",
+"steinert disease",
+"myotonia triggers"
+],
+"sampleTopics": [
+"Anaesthesia in myotonic dystrophy",
+"Anaesthesia in myotonic dystrophy",
+"Anaesthesia in myotonic dystrophy"
+]
+},
+{
+"concept": "Anaesthesia in Duchenne dystrophy",
+"count": 4,
+"aliases": [
+"duchenne dystrophy",
+"dmd anaesthesia",
+"air rhabdomyolysis"
+],
+"sampleTopics": [
+"Anaesthesia in Duchenne dystrophy",
+"Anaesthesia in Duchenne dystrophy",
+"Anaesthesia in Duchenne dystrophy"
+]
+},
+{
+"concept": "Anaesthesia in osteogenesis imperfecta",
+"count": 4,
+"aliases": [
+"osteogenesis imperfecta",
+"brittle bone",
+"oi anaesthesia"
+],
+"sampleTopics": [
+"Anaesthesia in osteogenesis imperfecta",
+"Anaesthesia in osteogenesis imperfecta",
+"Anaesthesia in osteogenesis imperfecta"
+]
+},
+{
+"concept": "Anaesthesia in epidermolysis bullosa",
+"count": 4,
+"aliases": [
+"epidermolysis bullosa",
+"eb anaesthesia",
+"shearing blisters"
+],
+"sampleTopics": [
+"Anaesthesia in epidermolysis bullosa",
+"Anaesthesia in epidermolysis bullosa",
+"Anaesthesia in epidermolysis bullosa"
+]
+},
+{
+"concept": "Anaesthesia in hereditary angioedema",
+"count": 4,
+"aliases": [
+"hereditary angioedema",
+"c1 inhibitor",
+"bradykinin oedema"
+],
+"sampleTopics": [
+"Anaesthesia in hereditary angioedema",
+"Anaesthesia in hereditary angioedema",
+"Anaesthesia in hereditary angioedema"
+]
+},
+{
+"concept": "CLABSI and central line care",
+"count": 4,
+"aliases": [
+"clabsi",
+"central line sepsis",
+"line bundle icu"
+],
+"sampleTopics": [
+"CLABSI and central line care",
+"CLABSI and central line care",
+"CLABSI and central line care"
+]
+}
+],
+"existing": [
+"ANE-asa-classification | ASA physical status classification",
+"ANE-air-embolism | Air embolism",
+"ANE-antisialagogues | Antisialagogues (glycopyrrolate)",
+"ANE-breathing-circuits | Breathing circuits and soda lime",
+"ANE-capnography | Capnography (ETCO2)",
+"ANE-cardiac-arrest | Cardiac arrest and CPR",
+"ANE-dexmedetomidine | Dexmedetomidine",
+"ANE-difficult-airway | Difficult airway",
+"ANE-iv-induction-agents | IV induction agents",
+"ANE-inhalational-agents | Inhalational agents and N2O",
+"ANE-local-anaesthetic-toxicity | Local anaesthetic toxicity (LAST)",
+"ANE-malignant-hyperthermia | Malignant hyperthermia (MH)",
+"ANE-neuraxial-block | Neuraxial block (spinal and epidural)",
+"ANE-non-depolarising-nmbs | Non-depolarising NMBs and sugammadex",
+"ANE-opioids | Opioids (fentanyl, WHO ladder)",
+"ANE-oxygen-delivery-cylinders | Oxygen delivery and cylinders",
+"ANE-preoperative-fasting | Preoperative fasting (NPO)",
+"ANE-pudendal-nerve-block | Pudendal nerve block",
+"ANE-succinylcholine | Succinylcholine (suxamethonium)",
+"ANE-vasoplegic-shock | Vasoplegic shock",
+"ANE-ventilator-high-pressure-alarm | Ventilator high-pressure alarm"
+]
+}

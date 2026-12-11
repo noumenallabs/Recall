@@ -7,6 +7,11 @@ B = sys.argv[1]; P = os.path.join(bd(B), 'pass1')
 inp = {}; order = []
 for f in sorted(glob.glob(os.path.join(P, 'in-*.jsonl'))):
     for r in jl(f): inp[r['id']] = r; order.append(r['id'])
+# recall-bank/2 batches tag themselves: out-auto.jsonl is both the input list and the output.
+AUTO = os.path.join(P, 'out-auto.jsonl')
+if os.path.exists(AUTO):
+    for r in jl(AUTO):
+        if r['id'] not in inp: inp[r['id']] = r; order.append(r['id'])
 known = {}
 for f in glob.glob(os.path.join(P, 'concepts-*.txt')):
     for l in open(f):
@@ -49,7 +54,6 @@ def fixrec(r):
     return r
 good = {}
 for f in sorted(glob.glob(os.path.join(P, 'out-*.jsonl'))):
-    if 'auto' in f: continue
     for r in records(f):
         g = fixrec(r)
         if g: good[g['id']] = g

@@ -1,0 +1,3039 @@
+{
+ "subject": "Radiology",
+ "concepts": [
+  {
+   "conceptId": "RAD-x-ray-production-and-tube-physics",
+   "title": "X-ray production and tube physics",
+   "aliases": [
+    "x-ray tube",
+    "bremsstrahlung",
+    "kvp and mas",
+    "anode heel effect"
+   ],
+   "mergedFrom": [
+    "X-ray production and tube physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-ct-physics-and-artifacts",
+   "title": "CT physics and artifacts",
+   "aliases": [
+    "ct artifacts",
+    "beam hardening",
+    "partial volume",
+    "ct pitch"
+   ],
+   "mergedFrom": [
+    "CT physics and artifacts"
+   ]
+  },
+  {
+   "conceptId": "RAD-doppler-ultrasound-physics",
+   "title": "Doppler ultrasound physics",
+   "aliases": [
+    "doppler shift",
+    "nyquist limit",
+    "aliasing",
+    "power doppler"
+   ],
+   "mergedFrom": [
+    "Doppler ultrasound physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-mri-sequences",
+   "title": "MRI sequences (DWI and FLAIR)",
+   "aliases": [
+    "dwi mri",
+    "flair sequence",
+    "restricted diffusion",
+    "adc map"
+   ],
+   "mergedFrom": [
+    "MRI sequences (DWI and FLAIR)"
+   ]
+  },
+  {
+   "conceptId": "RAD-iodinated-contrast-media-reactions",
+   "title": "Iodinated contrast media reactions",
+   "aliases": [
+    "contrast reaction",
+    "cin",
+    "iodinated contrast",
+    "contrast allergy"
+   ],
+   "mergedFrom": [
+    "Iodinated contrast media reactions"
+   ]
+  },
+  {
+   "conceptId": "RAD-mammography-and-bi-rads",
+   "title": "Mammography and BI-RADS",
+   "aliases": [
+    "birads",
+    "mammogram",
+    "breast density",
+    "microcalcifications"
+   ],
+   "mergedFrom": [
+    "Mammography and BI-RADS"
+   ]
+  },
+  {
+   "conceptId": "RAD-chest-x-ray-silhouette-sign",
+   "title": "Chest X-ray silhouette sign",
+   "aliases": [
+    "silhouette sign",
+    "felson sign",
+    "cxr localization",
+    "heart border"
+   ],
+   "mergedFrom": [
+    "Chest X-ray silhouette sign"
+   ]
+  },
+  {
+   "conceptId": "RAD-pneumothorax-and-tension-signs",
+   "title": "Pneumothorax and tension signs",
+   "aliases": [
+    "tension pneumothorax",
+    "deep sulcus sign",
+    "barcode sign",
+    "lung point"
+   ],
+   "mergedFrom": [
+    "Pneumothorax and tension signs"
+   ]
+  },
+  {
+   "conceptId": "RAD-subarachnoid-haemorrhage-ct",
+   "title": "Subarachnoid haemorrhage CT",
+   "aliases": [
+    "sah ct",
+    "subarachnoid hemorrhage",
+    "xanthochromia",
+    "star sign"
+   ],
+   "mergedFrom": [
+    "Subarachnoid haemorrhage CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-ischaemic-stroke-imaging",
+   "title": "Acute ischaemic stroke imaging",
+   "aliases": [
+    "aspects score",
+    "hyperdense mca",
+    "stroke ct",
+    "dwi flair mismatch"
+   ],
+   "mergedFrom": [
+    "Acute ischaemic stroke imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-nuclear-medicine",
+   "title": "Nuclear medicine (PET and SPECT)",
+   "aliases": [
+    "fdg pet",
+    "spect",
+    "tc-99m",
+    "nuclear scintigraphy"
+   ],
+   "mergedFrom": [
+    "Nuclear medicine (PET and SPECT)"
+   ]
+  },
+  {
+   "conceptId": "RAD-brachytherapy-and-radiotherapy",
+   "title": "Brachytherapy and radiotherapy",
+   "aliases": [
+    "brachytherapy",
+    "teletherapy",
+    "linac",
+    "cervical brachytherapy"
+   ],
+   "mergedFrom": [
+    "Brachytherapy and radiotherapy"
+   ]
+  },
+  {
+   "conceptId": "RAD-fast-exam-in-trauma",
+   "title": "FAST exam in trauma",
+   "aliases": [
+    "efast",
+    "morison pouch",
+    "trauma ultrasound",
+    "free fluid fast"
+   ],
+   "mergedFrom": [
+    "FAST exam in trauma"
+   ]
+  },
+  {
+   "conceptId": "RAD-barium-studies-gi-signs",
+   "title": "Barium studies GI signs",
+   "aliases": [
+    "barium swallow",
+    "bird beak sign",
+    "corkscrew esophagus",
+    "barium enema"
+   ],
+   "mergedFrom": [
+    "Barium studies GI signs"
+   ]
+  },
+  {
+   "conceptId": "RAD-mri-safety-and-contraindications",
+   "title": "MRI safety and contraindications",
+   "aliases": [
+    "mri safety",
+    "mri zones",
+    "sar heating",
+    "ferromagnetic implant"
+   ],
+   "mergedFrom": [
+    "MRI safety and contraindications"
+   ]
+  },
+  {
+   "conceptId": "RAD-aortic-dissection-imaging",
+   "title": "Aortic dissection imaging",
+   "aliases": [
+    "aortic dissection ct",
+    "intimal flap",
+    "stanford type a",
+    "mercedes benz sign"
+   ],
+   "mergedFrom": [
+    "Aortic dissection imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-ct-pulmonary-angiography",
+   "title": "CT pulmonary angiography (CTPA)",
+   "aliases": [
+    "ctpa",
+    "pulmonary embolism ct",
+    "polo mint sign",
+    "rv strain ct"
+   ],
+   "mergedFrom": [
+    "CT pulmonary angiography (CTPA)"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-intussusception-imaging",
+   "title": "Paediatric intussusception imaging",
+   "aliases": [
+    "intussusception usg",
+    "target sign",
+    "pseudokidney sign",
+    "pneumatic reduction"
+   ],
+   "mergedFrom": [
+    "Paediatric intussusception imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-appendicitis-imaging",
+   "title": "Acute appendicitis imaging",
+   "aliases": [
+    "appendicitis usg",
+    "appendicitis ct",
+    "appendicolith",
+    "non-compressible appendix"
+   ],
+   "mergedFrom": [
+    "Acute appendicitis imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-hysterosalpingography",
+   "title": "Hysterosalpingography (HSG)",
+   "aliases": [
+    "hsg",
+    "tubal patency",
+    "salpingitis isthmica",
+    "beaded fallopian tube"
+   ],
+   "mergedFrom": [
+    "Hysterosalpingography (HSG)"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-cholecystitis-and-hida-scan",
+   "title": "Acute cholecystitis and HIDA scan",
+   "aliases": [
+    "hida scan",
+    "sonographic murphy",
+    "cholecystitis usg",
+    "cystic duct block"
+   ],
+   "mergedFrom": [
+    "Acute cholecystitis and HIDA scan"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-pancreatitis-ct-severity",
+   "title": "Acute pancreatitis CT severity",
+   "aliases": [
+    "balthazar score",
+    "ctsi pancreatitis",
+    "necrotizing pancreatitis",
+    "walled-off necrosis"
+   ],
+   "mergedFrom": [
+    "Acute pancreatitis CT severity"
+   ]
+  },
+  {
+   "conceptId": "RAD-renal-calculi-and-ct-kub",
+   "title": "Renal calculi and CT KUB",
+   "aliases": [
+    "ct kub",
+    "nephrolithiasis ct",
+    "twinkling artifact",
+    "soft tissue rim sign"
+   ],
+   "mergedFrom": [
+    "Renal calculi and CT KUB"
+   ]
+  },
+  {
+   "conceptId": "RAD-vesicoureteral-reflux-and-mcu",
+   "title": "Vesicoureteral reflux and MCU",
+   "aliases": [
+    "vcug",
+    "mcu",
+    "vur grading",
+    "posterior urethral valve"
+   ],
+   "mergedFrom": [
+    "Vesicoureteral reflux and MCU"
+   ]
+  },
+  {
+   "conceptId": "RAD-hypertrophic-pyloric-stenosis-usg",
+   "title": "Hypertrophic pyloric stenosis USG",
+   "aliases": [
+    "pyloric stenosis usg",
+    "cervix sign",
+    "double track sign",
+    "string sign pylorus"
+   ],
+   "mergedFrom": [
+    "Hypertrophic pyloric stenosis USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-intestinal-obstruction-radiography",
+   "title": "Intestinal obstruction radiography",
+   "aliases": [
+    "small bowel obstruction",
+    "valvulae conniventes",
+    "string of pearls",
+    "haustra colon"
+   ],
+   "mergedFrom": [
+    "Intestinal obstruction radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-sigmoid-and-caecal-volvulus",
+   "title": "Sigmoid and caecal volvulus",
+   "aliases": [
+    "coffee bean sign",
+    "sigmoid volvulus",
+    "caecal volvulus",
+    "whirlpool sign"
+   ],
+   "mergedFrom": [
+    "Sigmoid and caecal volvulus"
+   ]
+  },
+  {
+   "conceptId": "RAD-brain-tumour-mri-features",
+   "title": "Brain tumour MRI features",
+   "aliases": [
+    "meningioma dural tail",
+    "glioblastoma butterfly",
+    "extra-axial mri",
+    "csf cleft sign"
+   ],
+   "mergedFrom": [
+    "Brain tumour MRI features"
+   ]
+  },
+  {
+   "conceptId": "RAD-cerebral-venous-sinus-thrombosis",
+   "title": "Cerebral venous sinus thrombosis",
+   "aliases": [
+    "cvst",
+    "empty delta sign",
+    "cord sign",
+    "mr venography"
+   ],
+   "mergedFrom": [
+    "Cerebral venous sinus thrombosis"
+   ]
+  },
+  {
+   "conceptId": "RAD-diffuse-axonal-injury",
+   "title": "Diffuse axonal injury (DAI)",
+   "aliases": [
+    "dai mri",
+    "shear injury",
+    "swi microhaemorrhage",
+    "corpus callosum dai"
+   ],
+   "mergedFrom": [
+    "Diffuse axonal injury (DAI)"
+   ]
+  },
+  {
+   "conceptId": "RAD-hrct-interstitial-lung-disease",
+   "title": "HRCT interstitial lung disease",
+   "aliases": [
+    "uip hrct",
+    "honeycombing",
+    "traction bronchiectasis",
+    "ground glass opacity"
+   ],
+   "mergedFrom": [
+    "HRCT interstitial lung disease"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-tuberculosis-imaging",
+   "title": "Pulmonary tuberculosis imaging",
+   "aliases": [
+    "tb chest x-ray",
+    "tree in bud",
+    "miliary tb",
+    "ghon complex"
+   ],
+   "mergedFrom": [
+    "Pulmonary tuberculosis imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-solitary-pulmonary-nodule",
+   "title": "Solitary pulmonary nodule (SPN)",
+   "aliases": [
+    "spn",
+    "fleischner guidelines",
+    "popcorn calcification",
+    "spiculated nodule"
+   ],
+   "mergedFrom": [
+    "Solitary pulmonary nodule (SPN)"
+   ]
+  },
+  {
+   "conceptId": "RAD-thyroid-ultrasound-and-ti-rads",
+   "title": "Thyroid ultrasound and TI-RADS",
+   "aliases": [
+    "tirads",
+    "thyroid nodule usg",
+    "microcalcifications",
+    "taller than wide"
+   ],
+   "mergedFrom": [
+    "Thyroid ultrasound and TI-RADS"
+   ]
+  },
+  {
+   "conceptId": "RAD-liver-lesion-multiphase-ct",
+   "title": "Liver lesion multiphase CT",
+   "aliases": [
+    "lirads",
+    "hcc washout",
+    "hepatic haemangioma",
+    "fnh central scar"
+   ],
+   "mergedFrom": [
+    "Liver lesion multiphase CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-testicular-torsion-doppler",
+   "title": "Testicular torsion Doppler",
+   "aliases": [
+    "testicular torsion usg",
+    "scrotal doppler",
+    "whirlpool cord sign",
+    "appendix testis"
+   ],
+   "mergedFrom": [
+    "Testicular torsion Doppler"
+   ]
+  },
+  {
+   "conceptId": "RAD-ectopic-pregnancy-ultrasound",
+   "title": "Ectopic pregnancy ultrasound",
+   "aliases": [
+    "ectopic usg",
+    "ring of fire",
+    "adnexal mass",
+    "free fluid pelvis"
+   ],
+   "mergedFrom": [
+    "Ectopic pregnancy ultrasound"
+   ]
+  },
+  {
+   "conceptId": "RAD-obstetric-ultrasound-biometry",
+   "title": "Obstetric ultrasound biometry",
+   "aliases": [
+    "crown rump length",
+    "crl dating",
+    "biparietal diameter",
+    "nuchal translucency"
+   ],
+   "mergedFrom": [
+    "Obstetric ultrasound biometry"
+   ]
+  },
+  {
+   "conceptId": "RAD-dexa-scan-and-osteoporosis",
+   "title": "DEXA scan and osteoporosis",
+   "aliases": [
+    "dexa t-score",
+    "bone mineral density",
+    "z-score dexa",
+    "osteopenia who"
+   ],
+   "mergedFrom": [
+    "DEXA scan and osteoporosis"
+   ]
+  },
+  {
+   "conceptId": "RAD-pleural-effusion-and-haemothorax",
+   "title": "Pleural effusion and haemothorax",
+   "aliases": [
+    "pleural effusion",
+    "haemothorax",
+    "meniscus sign",
+    "spine sign"
+   ],
+   "mergedFrom": [
+    "Pleural effusion and haemothorax"
+   ]
+  },
+  {
+   "conceptId": "RAD-bronchiectasis-hrct-imaging",
+   "title": "Bronchiectasis HRCT imaging",
+   "aliases": [
+    "bronchiectasis",
+    "signet ring sign",
+    "tram track",
+    "hrct"
+   ],
+   "mergedFrom": [
+    "Bronchiectasis HRCT imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-oedema-radiography",
+   "title": "Pulmonary oedema radiography",
+   "aliases": [
+    "pulmonary oedema",
+    "kerley b lines",
+    "bat wing",
+    "chf cxr"
+   ],
+   "mergedFrom": [
+    "Pulmonary oedema radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-pneumomediastinum-and-mediastinal-masses",
+   "title": "Pneumomediastinum and mediastinal masses",
+   "aliases": [
+    "pneumomediastinum",
+    "mediastinal mass",
+    "continuous diaphragm",
+    "thymic sail"
+   ],
+   "mergedFrom": [
+    "Pneumomediastinum and mediastinal masses"
+   ]
+  },
+  {
+   "conceptId": "RAD-congenital-heart-disease-cxr",
+   "title": "Congenital heart disease CXR",
+   "aliases": [
+    "congenital heart",
+    "tetralogy of fallot",
+    "boot shaped heart",
+    "chd cxr"
+   ],
+   "mergedFrom": [
+    "Congenital heart disease CXR"
+   ]
+  },
+  {
+   "conceptId": "RAD-pericardial-effusion-and-tamponade",
+   "title": "Pericardial effusion and tamponade",
+   "aliases": [
+    "pericardial effusion",
+    "tamponade",
+    "water bottle heart",
+    "oreo cookie"
+   ],
+   "mergedFrom": [
+    "Pericardial effusion and tamponade"
+   ]
+  },
+  {
+   "conceptId": "RAD-cervical-spine-trauma-imaging",
+   "title": "Cervical spine trauma imaging",
+   "aliases": [
+    "cervical spine",
+    "jefferson fracture",
+    "hangman fracture",
+    "c-spine ct"
+   ],
+   "mergedFrom": [
+    "Cervical spine trauma imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-skull-and-facial-fracture-ct",
+   "title": "Skull and facial fracture CT",
+   "aliases": [
+    "le fort fracture",
+    "blowout fracture",
+    "facial ct",
+    "skull fracture"
+   ],
+   "mergedFrom": [
+    "Skull and facial fracture CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-bone-tumour-radiography",
+   "title": "Bone tumour radiography",
+   "aliases": [
+    "bone tumour",
+    "osteosarcoma",
+    "ewing sarcoma",
+    "periosteal reaction"
+   ],
+   "mergedFrom": [
+    "Bone tumour radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-avascular-necrosis-mri",
+   "title": "Avascular necrosis MRI",
+   "aliases": [
+    "avascular necrosis",
+    "avn hip",
+    "double line sign",
+    "crescent sign"
+   ],
+   "mergedFrom": [
+    "Avascular necrosis MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-metabolic-bone-disease-x-ray",
+   "title": "Metabolic bone disease X-ray",
+   "aliases": [
+    "hyperparathyroidism",
+    "rugger jersey",
+    "brown tumor",
+    "looser zones"
+   ],
+   "mergedFrom": [
+    "Metabolic bone disease X-ray"
+   ]
+  },
+  {
+   "conceptId": "RAD-renal-mass-and-bosniak-cysts",
+   "title": "Renal mass and Bosniak cysts",
+   "aliases": [
+    "renal cell carcinoma",
+    "bosniak cyst",
+    "angiomyolipoma",
+    "renal ct"
+   ],
+   "mergedFrom": [
+    "Renal mass and Bosniak cysts"
+   ]
+  },
+  {
+   "conceptId": "RAD-mrcp-and-biliary-tract-imaging",
+   "title": "MRCP and biliary tract imaging",
+   "aliases": [
+    "mrcp",
+    "choledocholithiasis",
+    "biliary imaging",
+    "caroli disease"
+   ],
+   "mergedFrom": [
+    "MRCP and biliary tract imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-adenomyosis-and-fibroid-mri",
+   "title": "Adenomyosis and fibroid MRI",
+   "aliases": [
+    "adenomyosis",
+    "uterine fibroid",
+    "junctional zone",
+    "pelvic mri"
+   ],
+   "mergedFrom": [
+    "Adenomyosis and fibroid MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-ovarian-torsion-and-dermoid-usg",
+   "title": "Ovarian torsion and dermoid USG",
+   "aliases": [
+    "ovarian torsion",
+    "dermoid cyst",
+    "whirlpool sign",
+    "rokitansky nodule"
+   ],
+   "mergedFrom": [
+    "Ovarian torsion and dermoid USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-neonatal-chest-x-ray",
+   "title": "Paediatric neonatal chest X-ray",
+   "aliases": [
+    "neonatal cxr",
+    "neonatal rds",
+    "ttn",
+    "meconium aspiration"
+   ],
+   "mergedFrom": [
+    "Paediatric neonatal chest X-ray"
+   ]
+  },
+  {
+   "conceptId": "RAD-multiple-sclerosis-mri-criteria",
+   "title": "Multiple sclerosis MRI criteria",
+   "aliases": [
+    "multiple sclerosis",
+    "dawson fingers",
+    "mcdonald criteria",
+    "ms mri"
+   ],
+   "mergedFrom": [
+    "Multiple sclerosis MRI criteria"
+   ]
+  },
+  {
+   "conceptId": "RAD-cns-infections-neuroimaging",
+   "title": "CNS infections neuroimaging",
+   "aliases": [
+    "cns infections",
+    "neurocysticercosis",
+    "hsv encephalitis",
+    "cns tuberculosis"
+   ],
+   "mergedFrom": [
+    "CNS infections neuroimaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-pituitary-and-sellar-mri",
+   "title": "Pituitary and sellar MRI",
+   "aliases": [
+    "pituitary adenoma",
+    "craniopharyngioma",
+    "sellar mri",
+    "snowman sign"
+   ],
+   "mergedFrom": [
+    "Pituitary and sellar MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-hydrocephalus-and-nph-imaging",
+   "title": "Hydrocephalus and NPH imaging",
+   "aliases": [
+    "hydrocephalus",
+    "nph",
+    "evans index",
+    "callosal angle"
+   ],
+   "mergedFrom": [
+    "Hydrocephalus and NPH imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-dsa-and-interventional-radiology",
+   "title": "DSA and interventional radiology",
+   "aliases": [
+    "dsa",
+    "interventional radiology",
+    "angiography",
+    "embolization"
+   ],
+   "mergedFrom": [
+    "DSA and interventional radiology"
+   ]
+  },
+  {
+   "conceptId": "RAD-breast-mri-and-implant-rupture",
+   "title": "Breast MRI and implant rupture",
+   "aliases": [
+    "breast mri",
+    "implant rupture",
+    "linguine sign",
+    "kinetic curve"
+   ],
+   "mergedFrom": [
+    "Breast MRI and implant rupture"
+   ]
+  },
+  {
+   "conceptId": "RAD-radiation-protection-and-alara",
+   "title": "Radiation protection and ALARA",
+   "aliases": [
+    "alara",
+    "inverse square law",
+    "half value layer",
+    "radiation safety"
+   ],
+   "mergedFrom": [
+    "Radiation protection and ALARA"
+   ]
+  },
+  {
+   "conceptId": "RAD-proton-therapy-and-bragg-peak",
+   "title": "Proton therapy and Bragg peak",
+   "aliases": [
+    "proton therapy",
+    "bragg peak",
+    "radiotherapy physics",
+    "external beam"
+   ],
+   "mergedFrom": [
+    "Proton therapy and Bragg peak"
+   ]
+  },
+  {
+   "conceptId": "RAD-chest-x-ray-collapse-and-atelectasis",
+   "title": "Chest X-ray collapse and atelectasis",
+   "aliases": [
+    "atelectasis",
+    "lung collapse",
+    "golden s sign",
+    "luftsichel sign"
+   ],
+   "mergedFrom": [
+    "Chest X-ray collapse and atelectasis"
+   ]
+  },
+  {
+   "conceptId": "RAD-abdominal-aortic-aneurysm-imaging",
+   "title": "Abdominal aortic aneurysm imaging",
+   "aliases": [
+    "aaa ultrasound",
+    "aortic aneurysm",
+    "crescent sign",
+    "draped aorta"
+   ],
+   "mergedFrom": [
+    "Abdominal aortic aneurysm imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-mesenteric-ischaemia-ct-angiography",
+   "title": "Mesenteric ischaemia CT angiography",
+   "aliases": [
+    "mesenteric ischaemia",
+    "pneumatosis",
+    "portal venous gas",
+    "sma cta"
+   ],
+   "mergedFrom": [
+    "Mesenteric ischaemia CT angiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-diverticulitis-ct-grading",
+   "title": "Acute diverticulitis CT grading",
+   "aliases": [
+    "diverticulitis ct",
+    "hinchey grade",
+    "pericolonic abscess",
+    "colonic ct"
+   ],
+   "mergedFrom": [
+    "Acute diverticulitis CT grading"
+   ]
+  },
+  {
+   "conceptId": "RAD-inflammatory-bowel-disease-imaging",
+   "title": "Inflammatory bowel disease imaging",
+   "aliases": [
+    "crohn disease",
+    "comb sign",
+    "mr enterography",
+    "lead pipe colon"
+   ],
+   "mergedFrom": [
+    "Inflammatory bowel disease imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-cirrhosis-and-portal-hypertension-usg",
+   "title": "Cirrhosis and portal hypertension USG",
+   "aliases": [
+    "portal hypertension",
+    "hepatofugal flow",
+    "cirrhosis usg",
+    "tips"
+   ],
+   "mergedFrom": [
+    "Cirrhosis and portal hypertension USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-splenic-and-hepatic-trauma-ct",
+   "title": "Splenic and hepatic trauma CT",
+   "aliases": [
+    "splenic trauma",
+    "aast grading",
+    "contrast blush",
+    "liver trauma ct"
+   ],
+   "mergedFrom": [
+    "Splenic and hepatic trauma CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-adrenal-mass-ct-and-mri",
+   "title": "Adrenal mass CT and MRI",
+   "aliases": [
+    "adrenal adenoma",
+    "adrenal washout",
+    "chemical shift mri",
+    "phaeochromocytoma"
+   ],
+   "mergedFrom": [
+    "Adrenal mass CT and MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-prostate-mri-and-pi-rads",
+   "title": "Prostate MRI and PI-RADS",
+   "aliases": [
+    "prostate mri",
+    "pi-rads",
+    "peripheral zone",
+    "mp-mri"
+   ],
+   "mergedFrom": [
+    "Prostate MRI and PI-RADS"
+   ]
+  },
+  {
+   "conceptId": "RAD-scrotal-ultrasound-beyond-torsion",
+   "title": "Scrotal ultrasound beyond torsion",
+   "aliases": [
+    "varicocele",
+    "epididymitis",
+    "scrotal ultrasound",
+    "pampiniform plexus"
+   ],
+   "mergedFrom": [
+    "Scrotal ultrasound beyond torsion"
+   ]
+  },
+  {
+   "conceptId": "RAD-salivary-gland-and-neck-usg-ct",
+   "title": "Salivary gland and neck USG/CT",
+   "aliases": [
+    "sialolithiasis",
+    "salivary gland",
+    "parotid tumour",
+    "neck ct"
+   ],
+   "mergedFrom": [
+    "Salivary gland and neck USG/CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-paranasal-sinus-ct-anatomy",
+   "title": "Paranasal sinus CT anatomy",
+   "aliases": [
+    "sinus ct",
+    "ostiomeatal complex",
+    "haller cell",
+    "onodi cell"
+   ],
+   "mergedFrom": [
+    "Paranasal sinus CT anatomy"
+   ]
+  },
+  {
+   "conceptId": "RAD-temporal-bone-ct-and-cholesteatoma",
+   "title": "Temporal bone CT and cholesteatoma",
+   "aliases": [
+    "cholesteatoma",
+    "temporal bone ct",
+    "scutum erosion",
+    "prussak space"
+   ],
+   "mergedFrom": [
+    "Temporal bone CT and cholesteatoma"
+   ]
+  },
+  {
+   "conceptId": "RAD-carotid-doppler-stenosis-criteria",
+   "title": "Carotid Doppler stenosis criteria",
+   "aliases": [
+    "carotid doppler",
+    "carotid stenosis",
+    "psv criteria",
+    "subclavian steal"
+   ],
+   "mergedFrom": [
+    "Carotid Doppler stenosis criteria"
+   ]
+  },
+  {
+   "conceptId": "RAD-deep-vein-thrombosis-compression-usg",
+   "title": "Deep vein thrombosis compression USG",
+   "aliases": [
+    "dvt ultrasound",
+    "compression usg",
+    "venous doppler",
+    "may-thurner"
+   ],
+   "mergedFrom": [
+    "Deep vein thrombosis compression USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-peripheral-arterial-disease-imaging",
+   "title": "Peripheral arterial disease imaging",
+   "aliases": [
+    "peripheral arterial",
+    "abi doppler",
+    "triphasic waveform",
+    "leriche syndrome"
+   ],
+   "mergedFrom": [
+    "Peripheral arterial disease imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-rotator-cuff-and-shoulder-mri",
+   "title": "Rotator cuff and shoulder MRI",
+   "aliases": [
+    "rotator cuff mri",
+    "supraspinatus tear",
+    "bankart lesion",
+    "hill-sachs"
+   ],
+   "mergedFrom": [
+    "Rotator cuff and shoulder MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-knee-mri-meniscal-and-acl-tears",
+   "title": "Knee MRI meniscal and ACL tears",
+   "aliases": [
+    "knee mri",
+    "double pcl sign",
+    "acl tear",
+    "segond fracture"
+   ],
+   "mergedFrom": [
+    "Knee MRI meniscal and ACL tears"
+   ]
+  },
+  {
+   "conceptId": "RAD-spine-disc-herniation-and-spondylolysis",
+   "title": "Spine disc herniation and spondylolysis",
+   "aliases": [
+    "spondylolysis",
+    "scottie dog sign",
+    "modic changes",
+    "cauda equina"
+   ],
+   "mergedFrom": [
+    "Spine disc herniation and spondylolysis"
+   ]
+  },
+  {
+   "conceptId": "RAD-arthritis-radiography-patterns",
+   "title": "Arthritis radiography patterns",
+   "aliases": [
+    "ankylosing spondylitis",
+    "sacroiliitis",
+    "gout x-ray",
+    "arthritis imaging"
+   ],
+   "mergedFrom": [
+    "Arthritis radiography patterns"
+   ]
+  },
+  {
+   "conceptId": "RAD-osteomyelitis-and-septic-arthritis",
+   "title": "Osteomyelitis and septic arthritis",
+   "aliases": [
+    "osteomyelitis",
+    "sequestrum",
+    "involucrum",
+    "3-phase bone scan"
+   ],
+   "mergedFrom": [
+    "Osteomyelitis and septic arthritis"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-hip-and-ddh-ultrasound",
+   "title": "Paediatric hip and DDH ultrasound",
+   "aliases": [
+    "ddh ultrasound",
+    "graf angle",
+    "perthes disease",
+    "scfe klein line"
+   ],
+   "mergedFrom": [
+    "Paediatric hip and DDH ultrasound"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-bone-fractures-and-nai",
+   "title": "Paediatric bone fractures and NAI",
+   "aliases": [
+    "salter harris",
+    "thurston holland",
+    "non accidental injury",
+    "corner fracture"
+   ],
+   "mergedFrom": [
+    "Paediatric bone fractures and NAI"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-abdominal-tumours-imaging",
+   "title": "Paediatric abdominal tumours imaging",
+   "aliases": [
+    "wilms tumor",
+    "neuroblastoma",
+    "claw sign",
+    "paediatric abdominal mass"
+   ],
+   "mergedFrom": [
+    "Paediatric abdominal tumours imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-bowel-atresia-and-malrotation",
+   "title": "Paediatric bowel atresia and malrotation",
+   "aliases": [
+    "duodenal atresia",
+    "double bubble",
+    "malrotation",
+    "midgut volvulus"
+   ],
+   "mergedFrom": [
+    "Paediatric bowel atresia and malrotation"
+   ]
+  },
+  {
+   "conceptId": "RAD-spinal-dysraphism-and-chiari-mri",
+   "title": "Spinal dysraphism and Chiari MRI",
+   "aliases": [
+    "chiari malformation",
+    "tonsillar ectopia",
+    "syringomyelia",
+    "tethered cord"
+   ],
+   "mergedFrom": [
+    "Spinal dysraphism and Chiari MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-intracranial-aneurysms-and-avm",
+   "title": "Intracranial aneurysms and AVM",
+   "aliases": [
+    "cerebral aneurysm",
+    "avm mri",
+    "cavernoma",
+    "berry aneurysm"
+   ],
+   "mergedFrom": [
+    "Intracranial aneurysms and AVM"
+   ]
+  },
+  {
+   "conceptId": "RAD-brain-herniation-syndromes-ct",
+   "title": "Brain herniation syndromes CT",
+   "aliases": [
+    "brain herniation",
+    "uncal herniation",
+    "subfalcine",
+    "duret haemorrhage"
+   ],
+   "mergedFrom": [
+    "Brain herniation syndromes CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-cns-white-matter-and-metabolic-mri",
+   "title": "CNS white matter and metabolic MRI",
+   "aliases": [
+    "osmotic demyelination",
+    "wernicke mri",
+    "wilson disease",
+    "metabolic mri"
+   ],
+   "mergedFrom": [
+    "CNS white matter and metabolic MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-dementia-and-neurodegeneration-mri",
+   "title": "Dementia and neurodegeneration MRI",
+   "aliases": [
+    "creutzfeldt-jakob",
+    "alzheimer mri",
+    "hockey stick sign",
+    "dementia mri"
+   ],
+   "mergedFrom": [
+    "Dementia and neurodegeneration MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-spine-intradural-and-extradural-tumours",
+   "title": "Spine intradural and extradural tumours",
+   "aliases": [
+    "spinal cord tumour",
+    "ependymoma",
+    "spinal meningioma",
+    "schwannoma"
+   ],
+   "mergedFrom": [
+    "Spine intradural and extradural tumours"
+   ]
+  },
+  {
+   "conceptId": "RAD-lung-cancer-staging-ct-and-pet",
+   "title": "Lung cancer staging CT and PET",
+   "aliases": [
+    "lung cancer staging",
+    "pet-ct lung",
+    "pancoast mri",
+    "tnm lung"
+   ],
+   "mergedFrom": [
+    "Lung cancer staging CT and PET"
+   ]
+  },
+  {
+   "conceptId": "RAD-occupational-lung-disease-radiology",
+   "title": "Occupational lung disease radiology",
+   "aliases": [
+    "silicosis",
+    "asbestosis",
+    "eggshell calcification",
+    "pleural plaques"
+   ],
+   "mergedFrom": [
+    "Occupational lung disease radiology"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-infections-and-cavities",
+   "title": "Pulmonary infections and cavities",
+   "aliases": [
+    "aspergilloma",
+    "air crescent sign",
+    "halo sign",
+    "water lily sign"
+   ],
+   "mergedFrom": [
+    "Pulmonary infections and cavities"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-hypertension-imaging",
+   "title": "Pulmonary hypertension imaging",
+   "aliases": [
+    "pulmonary hypertension",
+    "cteph",
+    "pa diameter",
+    "mosaic attenuation"
+   ],
+   "mergedFrom": [
+    "Pulmonary hypertension imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-cardiac-ct-and-coronary-calcium",
+   "title": "Cardiac CT and coronary calcium",
+   "aliases": [
+    "coronary calcium",
+    "agatston score",
+    "cardiac ct",
+    "ccta"
+   ],
+   "mergedFrom": [
+    "Cardiac CT and coronary calcium"
+   ]
+  },
+  {
+   "conceptId": "RAD-oesophageal-motility-and-tumour-imaging",
+   "title": "Oesophageal motility and tumour imaging",
+   "aliases": [
+    "achalasia barium",
+    "bird beak sign",
+    "corkscrew oesophagus",
+    "zenker"
+   ],
+   "mergedFrom": [
+    "Oesophageal motility and tumour imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-gastric-and-duodenal-ulcer-radiology",
+   "title": "Gastric and duodenal ulcer radiology",
+   "aliases": [
+    "gastric ulcer",
+    "hampton line",
+    "carman meniscus",
+    "linitis plastica"
+   ],
+   "mergedFrom": [
+    "Gastric and duodenal ulcer radiology"
+   ]
+  },
+  {
+   "conceptId": "RAD-pancreatic-neoplasms-ct-and-mri",
+   "title": "Pancreatic neoplasms CT and MRI",
+   "aliases": [
+    "pancreatic cancer",
+    "serous cystadenoma",
+    "ipmn mri",
+    "pancreas ct"
+   ],
+   "mergedFrom": [
+    "Pancreatic neoplasms CT and MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-spleen-and-retroperitoneal-imaging",
+   "title": "Spleen and retroperitoneal imaging",
+   "aliases": [
+    "retroperitoneal fibrosis",
+    "splenic infarct",
+    "psoas abscess",
+    "retroperitoneum"
+   ],
+   "mergedFrom": [
+    "Spleen and retroperitoneal imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-urinary-tract-trauma-and-bladder-ct",
+   "title": "Urinary tract trauma and bladder CT",
+   "aliases": [
+    "bladder rupture",
+    "ct cystography",
+    "molar tooth sign",
+    "urethrography"
+   ],
+   "mergedFrom": [
+    "Urinary tract trauma and bladder CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-congenital-renal-anomalies-imaging",
+   "title": "Congenital renal anomalies imaging",
+   "aliases": [
+    "horseshoe kidney",
+    "duplex kidney",
+    "drooping lily",
+    "cobra head sign"
+   ],
+   "mergedFrom": [
+    "Congenital renal anomalies imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-placental-and-obstetric-mri-usg",
+   "title": "Placental and obstetric MRI/USG",
+   "aliases": [
+    "placenta accreta",
+    "placenta previa",
+    "vasa previa",
+    "obstetric mri"
+   ],
+   "mergedFrom": [
+    "Placental and obstetric MRI/USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-gynaecological-malignancy-staging-mri",
+   "title": "Gynaecological malignancy staging MRI",
+   "aliases": [
+    "cervical cancer mri",
+    "endometrial mri",
+    "parametrial invasion",
+    "o-rads"
+   ],
+   "mergedFrom": [
+    "Gynaecological malignancy staging MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-thyroid-and-parathyroid-nuclear-imaging",
+   "title": "Thyroid and parathyroid nuclear imaging",
+   "aliases": [
+    "sestamibi scan",
+    "parathyroid adenoma",
+    "radioiodine scan",
+    "4d-ct parathyroid"
+   ],
+   "mergedFrom": [
+    "Thyroid and parathyroid nuclear imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-bone-scintigraphy-and-superscan",
+   "title": "Bone scintigraphy and superscan",
+   "aliases": [
+    "bone scan",
+    "superscan",
+    "tc-99m mdp",
+    "skeletal scintigraphy"
+   ],
+   "mergedFrom": [
+    "Bone scintigraphy and superscan"
+   ]
+  },
+  {
+   "conceptId": "RAD-v-q-scan-and-cardiac-nuclear-imaging",
+   "title": "V/Q scan and cardiac nuclear imaging",
+   "aliases": [
+    "vq scan",
+    "myocardial perfusion",
+    "tc-99m maa",
+    "nuclear cardiology"
+   ],
+   "mergedFrom": [
+    "V/Q scan and cardiac nuclear imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-ultrasound-artifacts-physics",
+   "title": "Ultrasound artifacts physics",
+   "aliases": [
+    "ultrasound artifacts",
+    "acoustic shadowing",
+    "reverberation",
+    "mirror artifact"
+   ],
+   "mergedFrom": [
+    "Ultrasound artifacts physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-mri-artifacts-physics",
+   "title": "MRI artifacts physics",
+   "aliases": [
+    "mri artifacts",
+    "chemical shift",
+    "aliasing wrap",
+    "susceptibility"
+   ],
+   "mergedFrom": [
+    "MRI artifacts physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-fluoroscopy-and-mammography-physics",
+   "title": "Fluoroscopy and mammography physics",
+   "aliases": [
+    "mammography physics",
+    "molybdenum target",
+    "breast compression",
+    "k-edge"
+   ],
+   "mergedFrom": [
+    "Fluoroscopy and mammography physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-radiobiology-and-linear-quadratic-model",
+   "title": "Radiobiology and linear quadratic model",
+   "aliases": [
+    "radiobiology",
+    "four rs",
+    "alpha beta ratio",
+    "fractionation"
+   ],
+   "mergedFrom": [
+    "Radiobiology and linear quadratic model"
+   ]
+  },
+  {
+   "conceptId": "RAD-wrist-and-carpal-trauma-radiography",
+   "title": "Wrist and carpal trauma radiography",
+   "aliases": [
+    "scaphoid fracture",
+    "perilunate dislocation",
+    "carpal trauma"
+   ],
+   "mergedFrom": [
+    "Wrist and carpal trauma radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-elbow-trauma-radiography",
+   "title": "Paediatric elbow trauma radiography",
+   "aliases": [
+    "supracondylar fracture",
+    "fat pad sign",
+    "critoe ossification"
+   ],
+   "mergedFrom": [
+    "Paediatric elbow trauma radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-calcaneal-and-lisfranc-foot-imaging",
+   "title": "Calcaneal and Lisfranc foot imaging",
+   "aliases": [
+    "calcaneus fracture",
+    "bohler angle",
+    "lisfranc injury"
+   ],
+   "mergedFrom": [
+    "Calcaneal and Lisfranc foot imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-pelvic-ring-fracture-classification-ct",
+   "title": "Pelvic ring fracture classification CT",
+   "aliases": [
+    "pelvic fracture",
+    "young-burgess",
+    "open book pelvis"
+   ],
+   "mergedFrom": [
+    "Pelvic ring fracture classification CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-myositis-ossificans-and-heterotopic-bone",
+   "title": "Myositis ossificans and heterotopic bone",
+   "aliases": [
+    "myositis ossificans",
+    "heterotopic ossification",
+    "zoning phenomenon"
+   ],
+   "mergedFrom": [
+    "Myositis ossificans and heterotopic bone"
+   ]
+  },
+  {
+   "conceptId": "RAD-rickets-and-osteomalacia-radiography",
+   "title": "Rickets and osteomalacia radiography",
+   "aliases": [
+    "rickets",
+    "osteomalacia",
+    "looser zones"
+   ],
+   "mergedFrom": [
+    "Rickets and osteomalacia radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-sickle-cell-disease-skeletal-imaging",
+   "title": "Sickle cell disease skeletal imaging",
+   "aliases": [
+    "sickle cell bone",
+    "h-shaped vertebra",
+    "marrow hyperplasia"
+   ],
+   "mergedFrom": [
+    "Sickle cell disease skeletal imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-paget-disease-of-bone-imaging",
+   "title": "Paget disease of bone imaging",
+   "aliases": [
+    "paget disease",
+    "osteitis deformans",
+    "picture frame vertebra"
+   ],
+   "mergedFrom": [
+    "Paget disease of bone imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-traumatic-thoracic-aortic-injury-cta",
+   "title": "Traumatic thoracic aortic injury CTA",
+   "aliases": [
+    "aortic injury",
+    "blunt aortic trauma",
+    "aortic isthmus"
+   ],
+   "mergedFrom": [
+    "Traumatic thoracic aortic injury CTA"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-sequestration-and-scimitar",
+   "title": "Pulmonary sequestration and scimitar",
+   "aliases": [
+    "pulmonary sequestration",
+    "scimitar syndrome",
+    "venolobar syndrome"
+   ],
+   "mergedFrom": [
+    "Pulmonary sequestration and scimitar"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-upper-airway-radiography",
+   "title": "Paediatric upper airway radiography",
+   "aliases": [
+    "croup steeple sign",
+    "epiglottitis thumb sign",
+    "airway foreign body"
+   ],
+   "mergedFrom": [
+    "Paediatric upper airway radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-cystic-lung-disease-hrct-patterns",
+   "title": "Cystic lung disease HRCT patterns",
+   "aliases": [
+    "lam hrct",
+    "cystic lung disease",
+    "langerhans histiocytosis"
+   ],
+   "mergedFrom": [
+    "Cystic lung disease HRCT patterns"
+   ]
+  },
+  {
+   "conceptId": "RAD-thoracic-sarcoidosis-staging-imaging",
+   "title": "Thoracic sarcoidosis staging imaging",
+   "aliases": [
+    "sarcoidosis chest",
+    "scadding staging",
+    "perilymphatic nodules"
+   ],
+   "mergedFrom": [
+    "Thoracic sarcoidosis staging imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-malignant-pleural-mesothelioma-ct",
+   "title": "Malignant pleural mesothelioma CT",
+   "aliases": [
+    "pleural mesothelioma",
+    "asbestos pleura",
+    "rind thickening"
+   ],
+   "mergedFrom": [
+    "Malignant pleural mesothelioma CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-focal-nodular-hyperplasia-mri-liver",
+   "title": "Focal nodular hyperplasia MRI liver",
+   "aliases": [
+    "fnh liver",
+    "central scar",
+    "hepatobiliary mri"
+   ],
+   "mergedFrom": [
+    "Focal nodular hyperplasia MRI liver"
+   ]
+  },
+  {
+   "conceptId": "RAD-gallbladder-adenomyomatosis-and-wall",
+   "title": "Gallbladder adenomyomatosis and wall",
+   "aliases": [
+    "adenomyomatosis",
+    "porcelain gallbladder",
+    "rokitansky-aschoff"
+   ],
+   "mergedFrom": [
+    "Gallbladder adenomyomatosis and wall"
+   ]
+  },
+  {
+   "conceptId": "RAD-femoral-and-internal-hernia-ct",
+   "title": "Femoral and internal hernia CT",
+   "aliases": [
+    "femoral hernia",
+    "inguinal hernia",
+    "internal hernia"
+   ],
+   "mergedFrom": [
+    "Femoral and internal hernia CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-ischaemic-and-pseudomembranous-colitis",
+   "title": "Ischaemic and pseudomembranous colitis",
+   "aliases": [
+    "ischaemic colitis",
+    "pseudomembranous colitis",
+    "accordion sign"
+   ],
+   "mergedFrom": [
+    "Ischaemic and pseudomembranous colitis"
+   ]
+  },
+  {
+   "conceptId": "RAD-emphysematous-pyelonephritis-ct",
+   "title": "Emphysematous pyelonephritis CT",
+   "aliases": [
+    "emphysematous uti",
+    "renal gas ct",
+    "necrotizing uti"
+   ],
+   "mergedFrom": [
+    "Emphysematous pyelonephritis CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-xanthogranulomatous-pyelonephritis-ct",
+   "title": "Xanthogranulomatous pyelonephritis CT",
+   "aliases": [
+    "xgp kidney",
+    "bear paw sign",
+    "staghorn calculus"
+   ],
+   "mergedFrom": [
+    "Xanthogranulomatous pyelonephritis CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-fournier-gangrene-and-scrotal-trauma",
+   "title": "Fournier gangrene and scrotal trauma",
+   "aliases": [
+    "fournier gangrene",
+    "perineal gas ct",
+    "necrotizing fasciitis"
+   ],
+   "mergedFrom": [
+    "Fournier gangrene and scrotal trauma"
+   ]
+  },
+  {
+   "conceptId": "RAD-mullerian-duct-anomalies-pelvic-mri",
+   "title": "Mullerian duct anomalies pelvic MRI",
+   "aliases": [
+    "mullerian anomalies",
+    "septate uterus",
+    "bicornuate uterus"
+   ],
+   "mergedFrom": [
+    "Mullerian duct anomalies pelvic MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-endometriosis-transvaginal-usg-and-mri",
+   "title": "Endometriosis transvaginal USG and MRI",
+   "aliases": [
+    "endometrioma mri",
+    "t2 shading",
+    "ground glass cyst"
+   ],
+   "mergedFrom": [
+    "Endometriosis transvaginal USG and MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-first-trimester-pregnancy-failure-usg",
+   "title": "First-trimester pregnancy failure USG",
+   "aliases": [
+    "early pregnancy loss",
+    "crl 7 mm",
+    "msd 25 mm"
+   ],
+   "mergedFrom": [
+    "First-trimester pregnancy failure USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-retinoblastoma-and-orbital-imaging",
+   "title": "Retinoblastoma and orbital imaging",
+   "aliases": [
+    "retinoblastoma",
+    "leukocoria imaging",
+    "trilateral rb"
+   ],
+   "mergedFrom": [
+    "Retinoblastoma and orbital imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-cerebral-amyloid-angiopathy-mri",
+   "title": "Cerebral amyloid angiopathy MRI",
+   "aliases": [
+    "amyloid angiopathy",
+    "lobar haemorrhage",
+    "boston criteria"
+   ],
+   "mergedFrom": [
+    "Cerebral amyloid angiopathy MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-posterior-reversible-encephalopathy-mri",
+   "title": "Posterior reversible encephalopathy MRI",
+   "aliases": [
+    "pres mri",
+    "vasogenic oedema",
+    "hypertensive pres"
+   ],
+   "mergedFrom": [
+    "Posterior reversible encephalopathy MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-brain-abscess-dwi-and-mrs-imaging",
+   "title": "Brain abscess DWI and MRS imaging",
+   "aliases": [
+    "brain abscess mri",
+    "dual rim sign",
+    "abscess mrs"
+   ],
+   "mergedFrom": [
+    "Brain abscess DWI and MRS imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-phakomatoses-neurocutaneous-mri",
+   "title": "Phakomatoses neurocutaneous MRI",
+   "aliases": [
+    "sturge-weber",
+    "tuberous sclerosis",
+    "neurofibromatosis"
+   ],
+   "mergedFrom": [
+    "Phakomatoses neurocutaneous MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-cerebellopontine-angle-tumour-mri",
+   "title": "Cerebellopontine angle tumour MRI",
+   "aliases": [
+    "vestibular schwannoma",
+    "cpa mass mri",
+    "ice cream cone sign"
+   ],
+   "mergedFrom": [
+    "Cerebellopontine angle tumour MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-deep-neck-space-infections-ct",
+   "title": "Deep neck space infections CT",
+   "aliases": [
+    "retropharyngeal abscess",
+    "lemierre syndrome",
+    "deep neck ct"
+   ],
+   "mergedFrom": [
+    "Deep neck space infections CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-head-and-neck-cancer-staging-ct-mri",
+   "title": "Head and neck cancer staging CT/MRI",
+   "aliases": [
+    "nasopharyngeal cancer",
+    "laryngeal cancer",
+    "head neck staging"
+   ],
+   "mergedFrom": [
+    "Head and neck cancer staging CT/MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-spinal-dural-avf-and-cord-infarct-mri",
+   "title": "Spinal dural AVF and cord infarct MRI",
+   "aliases": [
+    "spinal dural avf",
+    "cord infarction",
+    "owl eyes sign"
+   ],
+   "mergedFrom": [
+    "Spinal dural AVF and cord infarct MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-brachial-plexus-mr-neurography",
+   "title": "Brachial plexus MR neurography",
+   "aliases": [
+    "brachial plexus mri",
+    "root avulsion",
+    "pseudomeningocele"
+   ],
+   "mergedFrom": [
+    "Brachial plexus MR neurography"
+   ]
+  },
+  {
+   "conceptId": "RAD-constrictive-pericarditis-and-hcm-mri",
+   "title": "Constrictive pericarditis and HCM MRI",
+   "aliases": [
+    "constrictive pericarditis",
+    "hcm cardiac mri",
+    "cardiac mri"
+   ],
+   "mergedFrom": [
+    "Constrictive pericarditis and HCM MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-aortic-arch-anomalies-and-vascular-rings",
+   "title": "Aortic arch anomalies and vascular rings",
+   "aliases": [
+    "double aortic arch",
+    "vascular ring",
+    "dysphagia lusoria"
+   ],
+   "mergedFrom": [
+    "Aortic arch anomalies and vascular rings"
+   ]
+  },
+  {
+   "conceptId": "RAD-svc-syndrome-and-ivc-thrombosis-ct",
+   "title": "SVC syndrome and IVC thrombosis CT",
+   "aliases": [
+    "svc syndrome",
+    "ivc filter",
+    "hot quadrate lobe"
+   ],
+   "mergedFrom": [
+    "SVC syndrome and IVC thrombosis CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-liver-locoregional-tace-and-tare-ir",
+   "title": "Liver locoregional TACE and TARE IR",
+   "aliases": [
+    "tace hcc",
+    "radiofrequency ablation",
+    "y90 radioembolization"
+   ],
+   "mergedFrom": [
+    "Liver locoregional TACE and TARE IR"
+   ]
+  },
+  {
+   "conceptId": "RAD-percutaneous-nephrostomy-and-biliary-ir",
+   "title": "Percutaneous nephrostomy and biliary IR",
+   "aliases": [
+    "percutaneous nephrostomy",
+    "ptbd biliary",
+    "brodel avascular line"
+   ],
+   "mergedFrom": [
+    "Percutaneous nephrostomy and biliary IR"
+   ]
+  },
+  {
+   "conceptId": "RAD-renal-angiomyolipoma-and-embolization",
+   "title": "Renal angiomyolipoma and embolization",
+   "aliases": [
+    "renal angiomyolipoma",
+    "wunderlich syndrome",
+    "aml embolization"
+   ],
+   "mergedFrom": [
+    "Renal angiomyolipoma and embolization"
+   ]
+  },
+  {
+   "conceptId": "RAD-necrotizing-enterocolitis-radiography",
+   "title": "Necrotizing enterocolitis radiography",
+   "aliases": [
+    "necrotizing enterocolitis",
+    "pneumatosis intestinalis",
+    "rigler sign"
+   ],
+   "mergedFrom": [
+    "Necrotizing enterocolitis radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-posterior-urethral-valves-and-vcug",
+   "title": "Posterior urethral valves and VCUG",
+   "aliases": [
+    "posterior urethral valves",
+    "keyhole sign",
+    "vcug paediatric"
+   ],
+   "mergedFrom": [
+    "Posterior urethral valves and VCUG"
+   ]
+  },
+  {
+   "conceptId": "RAD-paediatric-nuclear-medicine-meckel-dmsa",
+   "title": "Paediatric nuclear medicine Meckel DMSA",
+   "aliases": [
+    "meckel scan",
+    "dmsa renal scan",
+    "mag3 renogram"
+   ],
+   "mergedFrom": [
+    "Paediatric nuclear medicine Meckel DMSA"
+   ]
+  },
+  {
+   "conceptId": "RAD-psma-and-dotatate-theranostic-pet",
+   "title": "PSMA and DOTATATE theranostic PET",
+   "aliases": [
+    "ga68 dotatate",
+    "psma pet",
+    "lu177 theranostics"
+   ],
+   "mergedFrom": [
+    "PSMA and DOTATATE theranostic PET"
+   ]
+  },
+  {
+   "conceptId": "RAD-ct-radiation-dose-and-effective-dose",
+   "title": "CT radiation dose and effective dose",
+   "aliases": [
+    "ct radiation dose",
+    "effective dose msv",
+    "fetal radiation"
+   ],
+   "mergedFrom": [
+    "CT radiation dose and effective dose"
+   ]
+  },
+  {
+   "conceptId": "RAD-mri-hardware-coils-and-swi-physics",
+   "title": "MRI hardware coils and SWI physics",
+   "aliases": [
+    "mri gradient coils",
+    "faraday shield",
+    "swi physics"
+   ],
+   "mergedFrom": [
+    "MRI hardware coils and SWI physics"
+   ]
+  },
+  {
+   "conceptId": "RAD-imrt-and-sbrt-radiation-oncology",
+   "title": "IMRT and SBRT radiation oncology",
+   "aliases": [
+    "imrt radiotherapy",
+    "sbrt lung cancer",
+    "fractionation 4rs"
+   ],
+   "mergedFrom": [
+    "IMRT and SBRT radiation oncology"
+   ]
+  },
+  {
+   "conceptId": "RAD-stereotactic-radiosurgery-gamma-knife",
+   "title": "Stereotactic radiosurgery Gamma Knife",
+   "aliases": [
+    "gamma knife",
+    "stereotactic radiosurgery",
+    "radiation necrosis"
+   ],
+   "mergedFrom": [
+    "Stereotactic radiosurgery Gamma Knife"
+   ]
+  },
+  {
+   "conceptId": "RAD-contrast-induced-aki-and-metformin",
+   "title": "Contrast-induced AKI and metformin",
+   "aliases": [
+    "contrast nephropathy",
+    "metformin contrast",
+    "low osmolar contrast"
+   ],
+   "mergedFrom": [
+    "Contrast-induced AKI and metformin"
+   ]
+  },
+  {
+   "conceptId": "RAD-acute-radiation-syndrome-and-triage",
+   "title": "Acute radiation syndrome and triage",
+   "aliases": [
+    "acute radiation syndrome",
+    "ars subsyndromes",
+    "lymphocyte depletion"
+   ],
+   "mergedFrom": [
+    "Acute radiation syndrome and triage"
+   ]
+  },
+  {
+   "conceptId": "RAD-thyroglossal-and-branchial-cleft-cysts",
+   "title": "Thyroglossal and branchial cleft cysts",
+   "aliases": [
+    "thyroglossal cyst",
+    "branchial cleft cyst",
+    "neck cyst ct"
+   ],
+   "mergedFrom": [
+    "Thyroglossal and branchial cleft cysts"
+   ]
+  },
+  {
+   "conceptId": "RAD-orbital-blowout-fracture-and-globe-ct",
+   "title": "Orbital blowout fracture and globe CT",
+   "aliases": [
+    "orbital blowout",
+    "globe rupture ct",
+    "teardrop sign"
+   ],
+   "mergedFrom": [
+    "Orbital blowout fracture and globe CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-carotid-cavernous-fistula-and-ted",
+   "title": "Carotid-cavernous fistula and TED",
+   "aliases": [
+    "carotid cavernous fistula",
+    "thyroid eye disease",
+    "orbital pseudotumour"
+   ],
+   "mergedFrom": [
+    "Carotid-cavernous fistula and TED"
+   ]
+  },
+  {
+   "conceptId": "RAD-spinal-tuberculosis-pott-spine-mri",
+   "title": "Spinal tuberculosis Pott spine MRI",
+   "aliases": [
+    "pott spine mri",
+    "spinal tuberculosis",
+    "gibbus deformity"
+   ],
+   "mergedFrom": [
+    "Spinal tuberculosis Pott spine MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-achilles-tendon-rupture-usg-and-mri",
+   "title": "Achilles tendon rupture USG and MRI",
+   "aliases": [
+    "achilles rupture",
+    "kager fat pad",
+    "tendon ultrasound"
+   ],
+   "mergedFrom": [
+    "Achilles tendon rupture USG and MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-femoroacetabular-impingement-hip-mri",
+   "title": "Femoroacetabular impingement hip MRI",
+   "aliases": [
+    "fai hip mri",
+    "cam deformity",
+    "pincer impingement"
+   ],
+   "mergedFrom": [
+    "Femoroacetabular impingement hip MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-subclavian-steal-syndrome-doppler",
+   "title": "Subclavian steal syndrome Doppler",
+   "aliases": [
+    "subclavian steal",
+    "vertebral reversal",
+    "doppler stenosis"
+   ],
+   "mergedFrom": [
+    "Subclavian steal syndrome Doppler"
+   ]
+  },
+  {
+   "conceptId": "RAD-renal-artery-stenosis-doppler-and-cta",
+   "title": "Renal artery stenosis Doppler and CTA",
+   "aliases": [
+    "renal artery stenosis",
+    "tardus parvus",
+    "renal doppler"
+   ],
+   "mergedFrom": [
+    "Renal artery stenosis Doppler and CTA"
+   ]
+  },
+  {
+   "conceptId": "RAD-thoracic-outlet-syndrome-imaging",
+   "title": "Thoracic outlet syndrome imaging",
+   "aliases": [
+    "thoracic outlet",
+    "cervical rib",
+    "paget-schroetter"
+   ],
+   "mergedFrom": [
+    "Thoracic outlet syndrome imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-cardiac-myxoma-and-tumour-imaging",
+   "title": "Cardiac myxoma and tumour imaging",
+   "aliases": [
+    "atrial myxoma",
+    "cardiac tumour mri",
+    "fossa ovalis"
+   ],
+   "mergedFrom": [
+    "Cardiac myxoma and tumour imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-traumatic-diaphragmatic-rupture-ct",
+   "title": "Traumatic diaphragmatic rupture CT",
+   "aliases": [
+    "diaphragmatic rupture",
+    "collar sign ct",
+    "dependent viscera"
+   ],
+   "mergedFrom": [
+    "Traumatic diaphragmatic rupture CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-choledochal-cyst-and-caroli-mrcp",
+   "title": "Choledochal cyst and Caroli MRCP",
+   "aliases": [
+    "choledochal cyst",
+    "caroli disease",
+    "central dot sign"
+   ],
+   "mergedFrom": [
+    "Choledochal cyst and Caroli MRCP"
+   ]
+  },
+  {
+   "conceptId": "RAD-budd-chiari-syndrome-hepatic-doppler",
+   "title": "Budd-Chiari syndrome hepatic Doppler",
+   "aliases": [
+    "budd-chiari",
+    "hepatic doppler",
+    "caudate hypertrophy"
+   ],
+   "mergedFrom": [
+    "Budd-Chiari syndrome hepatic Doppler"
+   ]
+  },
+  {
+   "conceptId": "RAD-hepatic-hydatid-cyst-usg-and-ct",
+   "title": "Hepatic hydatid cyst USG and CT",
+   "aliases": [
+    "hydatid cyst",
+    "water lily sign",
+    "echinococcus liver"
+   ],
+   "mergedFrom": [
+    "Hepatic hydatid cyst USG and CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-pyogenic-and-amoebic-liver-abscess-ct",
+   "title": "Pyogenic and amoebic liver abscess CT",
+   "aliases": [
+    "liver abscess ct",
+    "double target sign",
+    "amoebic abscess"
+   ],
+   "mergedFrom": [
+    "Pyogenic and amoebic liver abscess CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-gi-neuroendocrine-tumour-ct",
+   "title": "GI neuroendocrine tumour CT",
+   "aliases": [
+    "gi carcinoid ct",
+    "desmoplastic reaction",
+    "gi net imaging"
+   ],
+   "mergedFrom": [
+    "GI neuroendocrine tumour CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-urethral-stricture-and-rgu-fluoroscopy",
+   "title": "Urethral stricture and RGU fluoroscopy",
+   "aliases": [
+    "urethral stricture",
+    "retrograde urethrogram",
+    "rgu mcu"
+   ],
+   "mergedFrom": [
+    "Urethral stricture and RGU fluoroscopy"
+   ]
+  },
+  {
+   "conceptId": "RAD-osteoid-osteoma-and-osteoblastoma-ct",
+   "title": "Osteoid osteoma and osteoblastoma CT",
+   "aliases": [
+    "osteoid osteoma",
+    "cortical nidus",
+    "rfa ablation"
+   ],
+   "mergedFrom": [
+    "Osteoid osteoma and osteoblastoma CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-fibrous-dysplasia-and-giant-cell-tumour",
+   "title": "Fibrous dysplasia and giant cell tumour",
+   "aliases": [
+    "fibrous dysplasia",
+    "ground glass bone",
+    "shepherd crook"
+   ],
+   "mergedFrom": [
+    "Fibrous dysplasia and giant cell tumour"
+   ]
+  },
+  {
+   "conceptId": "RAD-takayasu-arteritis-ct-and-mr-angiography",
+   "title": "Takayasu arteritis CT and MR angiography",
+   "aliases": [
+    "takayasu arteritis",
+    "macaroni sign",
+    "large vessel vasculitis"
+   ],
+   "mergedFrom": [
+    "Takayasu arteritis CT and MR angiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-gout-and-cppd-crystal-arthropathy",
+   "title": "Gout and CPPD crystal arthropathy",
+   "aliases": [
+    "cppd chondrocalcinosis",
+    "gout radiology",
+    "crystal arthritis"
+   ],
+   "mergedFrom": [
+    "Gout and CPPD crystal arthropathy"
+   ]
+  },
+  {
+   "conceptId": "RAD-ankylosing-spondylitis-sacroiliitis-mri",
+   "title": "Ankylosing spondylitis sacroiliitis MRI",
+   "aliases": [
+    "ankylosing spondylitis",
+    "sacroiliitis mri",
+    "bamboo spine"
+   ],
+   "mergedFrom": [
+    "Ankylosing spondylitis sacroiliitis MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-osteochondritis-dissecans-knee-mri",
+   "title": "Osteochondritis dissecans knee MRI",
+   "aliases": [
+    "osteochondritis dissecans",
+    "knee ocd mri",
+    "femoral condyle"
+   ],
+   "mergedFrom": [
+    "Osteochondritis dissecans knee MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-avm-and-hht-imaging",
+   "title": "Pulmonary AVM and HHT imaging",
+   "aliases": [
+    "pulmonary avm",
+    "hht osler-weber-rendu",
+    "paradoxical emboli"
+   ],
+   "mergedFrom": [
+    "Pulmonary AVM and HHT imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-tips-shunt-and-doppler-imaging",
+   "title": "TIPS shunt and Doppler imaging",
+   "aliases": [
+    "tips shunt",
+    "portal hypertension ir",
+    "tips doppler"
+   ],
+   "mergedFrom": [
+    "TIPS shunt and Doppler imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-moyamoya-disease-angiography-and-mri",
+   "title": "Moyamoya disease angiography and MRI",
+   "aliases": [
+    "moyamoya disease",
+    "ivy sign flair",
+    "puff of smoke",
+    "suzuki staging"
+   ],
+   "mergedFrom": [
+    "Moyamoya disease angiography and MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-cerebral-cavernous-malformation-mri",
+   "title": "Cerebral cavernous malformation MRI",
+   "aliases": [
+    "cavernoma mri",
+    "popcorn lesion",
+    "zabramski classification",
+    "haemosiderin rim"
+   ],
+   "mergedFrom": [
+    "Cerebral cavernous malformation MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-spontaneous-intracranial-hypotension",
+   "title": "Spontaneous intracranial hypotension",
+   "aliases": [
+    "intracranial hypotension",
+    "dural enhancement",
+    "brain sag",
+    "csf leak"
+   ],
+   "mergedFrom": [
+    "Spontaneous intracranial hypotension"
+   ]
+  },
+  {
+   "conceptId": "RAD-wernicke-encephalopathy-mri-findings",
+   "title": "Wernicke encephalopathy MRI findings",
+   "aliases": [
+    "wernicke encephalopathy",
+    "mammillary bodies",
+    "medial thalami",
+    "thiamine deficiency"
+   ],
+   "mergedFrom": [
+    "Wernicke encephalopathy MRI findings"
+   ]
+  },
+  {
+   "conceptId": "RAD-carbon-monoxide-toxic-brain-mri",
+   "title": "Carbon monoxide toxic brain MRI",
+   "aliases": [
+    "carbon monoxide mri",
+    "globus pallidus",
+    "delayed hypoxia mri",
+    "toxic brain"
+   ],
+   "mergedFrom": [
+    "Carbon monoxide toxic brain MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-herpes-encephalitis-and-cjd-mri",
+   "title": "Herpes encephalitis and CJD MRI",
+   "aliases": [
+    "herpes encephalitis",
+    "cjd mri",
+    "cortical ribboning",
+    "pulvinar sign"
+   ],
+   "mergedFrom": [
+    "Herpes encephalitis and CJD MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-dandy-walker-malformation-imaging",
+   "title": "Dandy-Walker malformation imaging",
+   "aliases": [
+    "dandy-walker",
+    "vermian hypoplasia",
+    "torcular-lambdoid",
+    "posterior fossa cyst"
+   ],
+   "mergedFrom": [
+    "Dandy-Walker malformation imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-alveolar-proteinosis-hrct",
+   "title": "Pulmonary alveolar proteinosis HRCT",
+   "aliases": [
+    "alveolar proteinosis",
+    "crazy-paving pattern",
+    "hrct chest",
+    "surfactant"
+   ],
+   "mergedFrom": [
+    "Pulmonary alveolar proteinosis HRCT"
+   ]
+  },
+  {
+   "conceptId": "RAD-allergic-bronchopulmonary-aspergillosis",
+   "title": "Allergic bronchopulmonary aspergillosis",
+   "aliases": [
+    "abpa ct",
+    "finger-in-glove",
+    "central bronchiectasis",
+    "high-attenuation mucus"
+   ],
+   "mergedFrom": [
+    "Allergic bronchopulmonary aspergillosis"
+   ]
+  },
+  {
+   "conceptId": "RAD-hypersensitivity-pneumonitis-and-cop",
+   "title": "Hypersensitivity pneumonitis and COP",
+   "aliases": [
+    "hp hrct chest",
+    "headcheese sign",
+    "cop hrct",
+    "reverse halo"
+   ],
+   "mergedFrom": [
+    "Hypersensitivity pneumonitis and COP"
+   ]
+  },
+  {
+   "conceptId": "RAD-pulmonary-hamartoma-and-carcinoid-ct",
+   "title": "Pulmonary hamartoma and carcinoid CT",
+   "aliases": [
+    "pulmonary hamartoma",
+    "popcorn calcification",
+    "bronchial carcinoid",
+    "spn fat"
+   ],
+   "mergedFrom": [
+    "Pulmonary hamartoma and carcinoid CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-boerhaave-syndrome-oesophageal-rupture",
+   "title": "Boerhaave syndrome oesophageal rupture",
+   "aliases": [
+    "boerhaave syndrome",
+    "oesophageal rupture",
+    "naclerio v sign",
+    "pneumomediastinum"
+   ],
+   "mergedFrom": [
+    "Boerhaave syndrome oesophageal rupture"
+   ]
+  },
+  {
+   "conceptId": "RAD-gastric-volvulus-imaging-signs",
+   "title": "Gastric volvulus imaging signs",
+   "aliases": [
+    "gastric volvulus",
+    "organoaxial",
+    "mesenteroaxial",
+    "borchardt triad"
+   ],
+   "mergedFrom": [
+    "Gastric volvulus imaging signs"
+   ]
+  },
+  {
+   "conceptId": "RAD-gallstone-ileus-and-bouveret-syndrome",
+   "title": "Gallstone ileus and Bouveret syndrome",
+   "aliases": [
+    "gallstone ileus",
+    "rigler triad",
+    "bouveret syndrome",
+    "pneumobilia"
+   ],
+   "mergedFrom": [
+    "Gallstone ileus and Bouveret syndrome"
+   ]
+  },
+  {
+   "conceptId": "RAD-epiploic-appendagitis-acute-abdomen-ct",
+   "title": "Epiploic appendagitis acute abdomen CT",
+   "aliases": [
+    "epiploic appendagitis",
+    "central dot sign",
+    "hyperattenuating ring",
+    "diverticulitis mimic"
+   ],
+   "mergedFrom": [
+    "Epiploic appendagitis acute abdomen CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-primary-sclerosing-cholangitis-and-aip",
+   "title": "Primary sclerosing cholangitis and AIP",
+   "aliases": [
+    "sclerosing cholangitis",
+    "mrcp beaded ducts",
+    "autoimmune pancreatitis",
+    "sausage pancreas"
+   ],
+   "mergedFrom": [
+    "Primary sclerosing cholangitis and AIP"
+   ]
+  },
+  {
+   "conceptId": "RAD-retroperitoneal-fibrosis-ct-imaging",
+   "title": "Retroperitoneal fibrosis CT imaging",
+   "aliases": [
+    "retroperitoneal fibrosis",
+    "ormond disease",
+    "medial ureteric deviation",
+    "aortic encasement"
+   ],
+   "mergedFrom": [
+    "Retroperitoneal fibrosis CT imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-nutcracker-and-may-thurner-syndromes",
+   "title": "Nutcracker and May-Thurner syndromes",
+   "aliases": [
+    "nutcracker syndrome",
+    "may-thurner",
+    "left renal vein",
+    "iliac vein compression"
+   ],
+   "mergedFrom": [
+    "Nutcracker and May-Thurner syndromes"
+   ]
+  },
+  {
+   "conceptId": "RAD-medullary-sponge-kidney-and-calcinosis",
+   "title": "Medullary sponge kidney and calcinosis",
+   "aliases": [
+    "medullary sponge kidney",
+    "paintbrush papillae",
+    "nephrocalcinosis",
+    "bouquet of flowers"
+   ],
+   "mergedFrom": [
+    "Medullary sponge kidney and calcinosis"
+   ]
+  },
+  {
+   "conceptId": "RAD-urachal-anomalies-and-carcinoma-ct",
+   "title": "Urachal anomalies and carcinoma CT",
+   "aliases": [
+    "urachal anomaly",
+    "urachal cyst",
+    "urachal carcinoma",
+    "patent urachus"
+   ],
+   "mergedFrom": [
+    "Urachal anomalies and carcinoma CT"
+   ]
+  },
+  {
+   "conceptId": "RAD-penile-fracture-and-priapism-doppler",
+   "title": "Penile fracture and priapism Doppler",
+   "aliases": [
+    "penile fracture",
+    "tunica albuginea",
+    "priapism doppler",
+    "high-flow priapism"
+   ],
+   "mergedFrom": [
+    "Penile fracture and priapism Doppler"
+   ]
+  },
+  {
+   "conceptId": "RAD-uterine-artery-embolization-imaging",
+   "title": "Uterine artery embolization imaging",
+   "aliases": [
+    "uae fibroid",
+    "ufe fibroid",
+    "ovarian collateral",
+    "post-embolization"
+   ],
+   "mergedFrom": [
+    "Uterine artery embolization imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-carpal-tunnel-and-morton-neuroma-usg",
+   "title": "Carpal tunnel and Morton neuroma USG",
+   "aliases": [
+    "carpal tunnel usg",
+    "median nerve csa",
+    "morton neuroma",
+    "mulder click"
+   ],
+   "mergedFrom": [
+    "Carpal tunnel and Morton neuroma USG"
+   ]
+  },
+  {
+   "conceptId": "RAD-diffuse-idiopathic-skeletal-hyperostosis",
+   "title": "Diffuse idiopathic skeletal hyperostosis",
+   "aliases": [
+    "dish spine",
+    "forestier disease",
+    "flowing ossification",
+    "resnick criteria"
+   ],
+   "mergedFrom": [
+    "Diffuse idiopathic skeletal hyperostosis"
+   ]
+  },
+  {
+   "conceptId": "RAD-elastography-and-ceus-ultrasound",
+   "title": "Elastography and CEUS ultrasound",
+   "aliases": [
+    "elastography",
+    "ceus microbubbles",
+    "liver stiffness",
+    "mr elastography"
+   ],
+   "mergedFrom": [
+    "Elastography and CEUS ultrasound"
+   ]
+  },
+  {
+   "conceptId": "RAD-holoprosencephaly-neuroimaging",
+   "title": "Holoprosencephaly neuroimaging",
+   "aliases": [
+    "holoprosencephaly",
+    "monoventricle",
+    "alobar hpe",
+    "butterfly sign"
+   ],
+   "mergedFrom": [
+    "Holoprosencephaly neuroimaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-corpus-callosum-agenesis-mri",
+   "title": "Corpus callosum agenesis MRI",
+   "aliases": [
+    "callosal agenesis",
+    "colpocephaly",
+    "probst bundles",
+    "racing car sign"
+   ],
+   "mergedFrom": [
+    "Corpus callosum agenesis MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-craniopharyngioma-and-rathke-cyst-mri",
+   "title": "Craniopharyngioma and Rathke cyst MRI",
+   "aliases": [
+    "craniopharyngioma",
+    "rathke cleft cyst",
+    "suprasellar mass",
+    "machinery oil"
+   ],
+   "mergedFrom": [
+    "Craniopharyngioma and Rathke cyst MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-chordoma-skull-base-and-sacral-mri",
+   "title": "Chordoma skull base and sacral MRI",
+   "aliases": [
+    "chordoma mri",
+    "clivus mass",
+    "notochord",
+    "sacrococcygeal"
+   ],
+   "mergedFrom": [
+    "Chordoma skull base and sacral MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-juvenile-nasopharyngeal-angiofibroma",
+   "title": "Juvenile nasopharyngeal angiofibroma",
+   "aliases": [
+    "jna ct",
+    "holman-miller sign",
+    "angiofibroma",
+    "sphenopalatine"
+   ],
+   "mergedFrom": [
+    "Juvenile nasopharyngeal angiofibroma"
+   ]
+  },
+  {
+   "conceptId": "RAD-glomus-jugulare-and-paraganglioma",
+   "title": "Glomus jugulare and paraganglioma",
+   "aliases": [
+    "glomus jugulare",
+    "carotid body tumour",
+    "lyre sign",
+    "salt and pepper"
+   ],
+   "mergedFrom": [
+    "Glomus jugulare and paraganglioma"
+   ]
+  },
+  {
+   "conceptId": "RAD-pneumocystis-jirovecii-pneumonia-hrct",
+   "title": "Pneumocystis jirovecii pneumonia HRCT",
+   "aliases": [
+    "pcp hrct",
+    "pneumocystis",
+    "ground glass hiv",
+    "pneumatoceles"
+   ],
+   "mergedFrom": [
+    "Pneumocystis jirovecii pneumonia HRCT"
+   ]
+  },
+  {
+   "conceptId": "RAD-chronic-thromboembolic-ph",
+   "title": "Chronic thromboembolic PH (CTEPH)",
+   "aliases": [
+    "cteph imaging",
+    "v/q scan cteph",
+    "mosaic attenuation",
+    "pulmonary webs"
+   ],
+   "mergedFrom": [
+    "Chronic thromboembolic PH (CTEPH)"
+   ]
+  },
+  {
+   "conceptId": "RAD-congenital-diaphragmatic-hernia",
+   "title": "Congenital diaphragmatic hernia",
+   "aliases": [
+    "bochdalek hernia",
+    "morgagni hernia",
+    "congenital hernia",
+    "cdh radiograph"
+   ],
+   "mergedFrom": [
+    "Congenital diaphragmatic hernia"
+   ]
+  },
+  {
+   "conceptId": "RAD-superior-mesenteric-artery-syndrome",
+   "title": "Superior mesenteric artery syndrome",
+   "aliases": [
+    "sma syndrome",
+    "wilkie syndrome",
+    "aortomesenteric angle",
+    "duodenal compression"
+   ],
+   "mergedFrom": [
+    "Superior mesenteric artery syndrome"
+   ]
+  },
+  {
+   "conceptId": "RAD-median-arcuate-ligament-syndrome",
+   "title": "Median arcuate ligament syndrome",
+   "aliases": [
+    "mals cta",
+    "dunbar syndrome",
+    "coeliac compression",
+    "j-hook sign"
+   ],
+   "mergedFrom": [
+    "Median arcuate ligament syndrome"
+   ]
+  },
+  {
+   "conceptId": "RAD-biliary-atresia-ultrasound-and-hida",
+   "title": "Biliary atresia ultrasound and HIDA",
+   "aliases": [
+    "biliary atresia",
+    "triangular cord sign",
+    "hida neonatal",
+    "kasai scan"
+   ],
+   "mergedFrom": [
+    "Biliary atresia ultrasound and HIDA"
+   ]
+  },
+  {
+   "conceptId": "RAD-ipmn-and-mucinous-pancreatic-cysts",
+   "title": "IPMN and mucinous pancreatic cysts",
+   "aliases": [
+    "ipmn pancreas",
+    "mcn cyst",
+    "fish-mouth papilla",
+    "pancreatic cyst mri"
+   ],
+   "mergedFrom": [
+    "IPMN and mucinous pancreatic cysts"
+   ]
+  },
+  {
+   "conceptId": "RAD-splenic-artery-aneurysm-cta-and-ir",
+   "title": "Splenic artery aneurysm CTA and IR",
+   "aliases": [
+    "splenic aneurysm",
+    "visceral aneurysm",
+    "signet ring calcium",
+    "coil embolization"
+   ],
+   "mergedFrom": [
+    "Splenic artery aneurysm CTA and IR"
+   ]
+  },
+  {
+   "conceptId": "RAD-renal-papillary-necrosis-imaging",
+   "title": "Renal papillary necrosis imaging",
+   "aliases": [
+    "papillary necrosis",
+    "ball-on-tee sign",
+    "lobster claw sign",
+    "ring shadow ivu"
+   ],
+   "mergedFrom": [
+    "Renal papillary necrosis imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-tubo-ovarian-abscess-and-pid-imaging",
+   "title": "Tubo-ovarian abscess and PID imaging",
+   "aliases": [
+    "tubo-ovarian abscess",
+    "cogwheel sign",
+    "pyosalpinx usg",
+    "pid ultrasound"
+   ],
+   "mergedFrom": [
+    "Tubo-ovarian abscess and PID imaging"
+   ]
+  },
+  {
+   "conceptId": "RAD-polycystic-ovary-syndrome-ultrasound",
+   "title": "Polycystic ovary syndrome ultrasound",
+   "aliases": [
+    "pcos ultrasound",
+    "string of pearls",
+    "pcom criteria",
+    "fnpo follicles"
+   ],
+   "mergedFrom": [
+    "Polycystic ovary syndrome ultrasound"
+   ]
+  },
+  {
+   "conceptId": "RAD-legg-calve-perthes-disease-hip-x-ray",
+   "title": "Legg-Calve-Perthes disease hip X-ray",
+   "aliases": [
+    "perthes disease",
+    "crescent sign hip",
+    "coxa plana",
+    "lateral pillar"
+   ],
+   "mergedFrom": [
+    "Legg-Calve-Perthes disease hip X-ray"
+   ]
+  },
+  {
+   "conceptId": "RAD-charcot-neuropathic-arthropathy-x-ray",
+   "title": "Charcot neuropathic arthropathy X-ray",
+   "aliases": [
+    "charcot foot",
+    "rocker-bottom foot",
+    "eichenholtz stages",
+    "six ds charcot"
+   ],
+   "mergedFrom": [
+    "Charcot neuropathic arthropathy X-ray"
+   ]
+  },
+  {
+   "conceptId": "RAD-multiple-myeloma-skeletal-mri-and-pet",
+   "title": "Multiple myeloma skeletal MRI and PET",
+   "aliases": [
+    "multiple myeloma",
+    "raindrop skull",
+    "slim crab mri",
+    "cold bone scan"
+   ],
+   "mergedFrom": [
+    "Multiple myeloma skeletal MRI and PET"
+   ]
+  },
+  {
+   "conceptId": "RAD-osteopetrosis-marble-bone-radiography",
+   "title": "Osteopetrosis marble bone radiography",
+   "aliases": [
+    "osteopetrosis",
+    "marble bone",
+    "bone-within-bone",
+    "sandwich vertebra"
+   ],
+   "mergedFrom": [
+    "Osteopetrosis marble bone radiography"
+   ]
+  },
+  {
+   "conceptId": "RAD-pectus-excavatum-and-poland-syndrome",
+   "title": "Pectus excavatum and Poland syndrome",
+   "aliases": [
+    "pectus excavatum",
+    "haller index",
+    "poland syndrome",
+    "chest wall ct"
+   ],
+   "mergedFrom": [
+    "Pectus excavatum and Poland syndrome"
+   ]
+  },
+  {
+   "conceptId": "RAD-bronchial-artery-embolization-cta",
+   "title": "Bronchial artery embolization CTA",
+   "aliases": [
+    "bronchial embolization",
+    "massive haemoptysis",
+    "adamkiewicz artery",
+    "bronchial cta"
+   ],
+   "mergedFrom": [
+    "Bronchial artery embolization CTA"
+   ]
+  },
+  {
+   "conceptId": "RAD-schizencephaly-and-migration-mri",
+   "title": "Schizencephaly and migration MRI",
+   "aliases": [
+    "schizencephaly",
+    "open-lip cleft",
+    "closed-lip cleft",
+    "migration anomaly"
+   ],
+   "mergedFrom": [
+    "Schizencephaly and migration MRI"
+   ]
+  },
+  {
+   "conceptId": "RAD-pineal-region-tumours-and-parinaud-mri",
+   "title": "Pineal region tumours and Parinaud MRI",
+   "aliases": [
+    "pineal tumour",
+    "germinoma mri",
+    "parinaud syndrome",
+    "pineoblastoma"
+   ],
+   "mergedFrom": [
+    "Pineal region tumours and Parinaud MRI"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

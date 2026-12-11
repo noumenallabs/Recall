@@ -1,0 +1,2821 @@
+{
+ "subject": "ENT",
+ "concepts": [
+  {
+   "conceptId": "ENT-otitis-media-with-effusion",
+   "title": "Otitis media with effusion (OME)",
+   "aliases": [
+    "ome",
+    "glue ear",
+    "serous otitis media",
+    "secretory otitis media"
+   ],
+   "mergedFrom": [
+    "Otitis media with effusion (OME)"
+   ]
+  },
+  {
+   "conceptId": "ENT-acute-mastoiditis",
+   "title": "Acute mastoiditis",
+   "aliases": [
+    "mastoiditis",
+    "coalescent mastoiditis",
+    "bezold abscess"
+   ],
+   "mergedFrom": [
+    "Acute mastoiditis"
+   ]
+  },
+  {
+   "conceptId": "ENT-vestibular-neuritis",
+   "title": "Vestibular neuritis",
+   "aliases": [
+    "vestibular neuronitis",
+    "acute vestibulopathy",
+    "hints exam"
+   ],
+   "mergedFrom": [
+    "Vestibular neuritis"
+   ]
+  },
+  {
+   "conceptId": "ENT-superior-canal-dehiscence",
+   "title": "Superior canal dehiscence (SSCD)",
+   "aliases": [
+    "sscd",
+    "minor syndrome",
+    "third window syndrome"
+   ],
+   "mergedFrom": [
+    "Superior canal dehiscence (SSCD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-allergic-fungal-rhinosinusitis",
+   "title": "Allergic fungal rhinosinusitis (AFRS)",
+   "aliases": [
+    "afrs",
+    "fungal sinusitis",
+    "bent-kuhn criteria"
+   ],
+   "mergedFrom": [
+    "Allergic fungal rhinosinusitis (AFRS)"
+   ]
+  },
+  {
+   "conceptId": "ENT-deviated-nasal-septum",
+   "title": "Deviated nasal septum (DNS)",
+   "aliases": [
+    "dns",
+    "septal deviation",
+    "septoplasty",
+    "cottle test"
+   ],
+   "mergedFrom": [
+    "Deviated nasal septum (DNS)"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-septal-perforation",
+   "title": "Nasal septal perforation",
+   "aliases": [
+    "septal perforation",
+    "septal button",
+    "whistling nose"
+   ],
+   "mergedFrom": [
+    "Nasal septal perforation"
+   ]
+  },
+  {
+   "conceptId": "ENT-parapharyngeal-space-abscess",
+   "title": "Parapharyngeal space abscess",
+   "aliases": [
+    "parapharyngeal abscess",
+    "lateral pharyngeal space",
+    "deep neck abscess"
+   ],
+   "mergedFrom": [
+    "Parapharyngeal space abscess"
+   ]
+  },
+  {
+   "conceptId": "ENT-subglottic-stenosis",
+   "title": "Subglottic stenosis",
+   "aliases": [
+    "cotton-myer grading",
+    "post-intubation stenosis",
+    "cricoid stenosis"
+   ],
+   "mergedFrom": [
+    "Subglottic stenosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-warthin-tumour",
+   "title": "Warthin tumour",
+   "aliases": [
+    "warthin tumor",
+    "adenolymphoma",
+    "papillary cystadenoma"
+   ],
+   "mergedFrom": [
+    "Warthin tumour"
+   ]
+  },
+  {
+   "conceptId": "ENT-labyrinthitis",
+   "title": "Labyrinthitis",
+   "aliases": [
+    "suppurative labyrinthitis",
+    "serous labyrinthitis",
+    "fistula test"
+   ],
+   "mergedFrom": [
+    "Labyrinthitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-bone-fracture",
+   "title": "Nasal bone fracture",
+   "aliases": [
+    "nasal fracture",
+    "walsham forceps",
+    "asch forceps"
+   ],
+   "mergedFrom": [
+    "Nasal bone fracture"
+   ]
+  },
+  {
+   "conceptId": "ENT-adenoids-and-adenoidectomy",
+   "title": "Adenoids and adenoidectomy",
+   "aliases": [
+    "adenoid hypertrophy",
+    "adenoid facies",
+    "nasopharyngeal tonsil"
+   ],
+   "mergedFrom": [
+    "Adenoids and adenoidectomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-vocal-cord-polyp-and-reinke-oedema",
+   "title": "Vocal cord polyp and Reinke oedema",
+   "aliases": [
+    "reinke edema",
+    "vocal fold polyp",
+    "polypoid corditis"
+   ],
+   "mergedFrom": [
+    "Vocal cord polyp and Reinke oedema"
+   ]
+  },
+  {
+   "conceptId": "ENT-foreign-body-bronchus",
+   "title": "Foreign body bronchus",
+   "aliases": [
+    "airway foreign body",
+    "bronchial aspiration",
+    "rigid bronchoscopy"
+   ],
+   "mergedFrom": [
+    "Foreign body bronchus"
+   ]
+  },
+  {
+   "conceptId": "ENT-foreign-body-oesophagus",
+   "title": "Foreign body oesophagus",
+   "aliases": [
+    "esophageal foreign body",
+    "coin ingestion",
+    "button battery"
+   ],
+   "mergedFrom": [
+    "Foreign body oesophagus"
+   ]
+  },
+  {
+   "conceptId": "ENT-oesophageal-caustic-injury",
+   "title": "Oesophageal caustic injury",
+   "aliases": [
+    "caustic ingestion",
+    "corrosive oesophagitis",
+    "zargar grading"
+   ],
+   "mergedFrom": [
+    "Oesophageal caustic injury"
+   ]
+  },
+  {
+   "conceptId": "ENT-submandibular-sialolithiasis",
+   "title": "Submandibular sialolithiasis",
+   "aliases": [
+    "sialolithiasis",
+    "wharton duct stone",
+    "salivary calculus"
+   ],
+   "mergedFrom": [
+    "Submandibular sialolithiasis"
+   ]
+  },
+  {
+   "conceptId": "ENT-ranula",
+   "title": "Ranula (floor of mouth)",
+   "aliases": [
+    "ranula",
+    "plunging ranula",
+    "sublingual mucocele"
+   ],
+   "mergedFrom": [
+    "Ranula (floor of mouth)"
+   ]
+  },
+  {
+   "conceptId": "ENT-branchial-cleft-cyst",
+   "title": "Branchial cleft cyst",
+   "aliases": [
+    "second branchial cyst",
+    "branchial fistula",
+    "bailey classification"
+   ],
+   "mergedFrom": [
+    "Branchial cleft cyst"
+   ]
+  },
+  {
+   "conceptId": "ENT-thyroglossal-duct-cyst",
+   "title": "Thyroglossal duct cyst",
+   "aliases": [
+    "thyroglossal cyst",
+    "sistrunk operation",
+    "foramen caecum"
+   ],
+   "mergedFrom": [
+    "Thyroglossal duct cyst"
+   ]
+  },
+  {
+   "conceptId": "ENT-ramsay-hunt-syndrome",
+   "title": "Ramsay Hunt syndrome",
+   "aliases": [
+    "herpes zoster oticus",
+    "geniculate ganglion",
+    "vzv facial palsy"
+   ],
+   "mergedFrom": [
+    "Ramsay Hunt syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-temporal-bone-fractures",
+   "title": "Temporal bone fractures",
+   "aliases": [
+    "longitudinal fracture",
+    "transverse fracture",
+    "battle sign"
+   ],
+   "mergedFrom": [
+    "Temporal bone fractures"
+   ]
+  },
+  {
+   "conceptId": "ENT-perilymphatic-fistula",
+   "title": "Perilymphatic fistula",
+   "aliases": [
+    "perilymph fistula",
+    "round window rupture",
+    "hennebert sign"
+   ],
+   "mergedFrom": [
+    "Perilymphatic fistula"
+   ]
+  },
+  {
+   "conceptId": "ENT-presbycusis",
+   "title": "Presbycusis (age hearing loss)",
+   "aliases": [
+    "presbycusis",
+    "age-related hearing loss",
+    "schuknecht types"
+   ],
+   "mergedFrom": [
+    "Presbycusis (age hearing loss)"
+   ]
+  },
+  {
+   "conceptId": "ENT-noise-induced-hearing-loss",
+   "title": "Noise-induced hearing loss (NIHL)",
+   "aliases": [
+    "nihl",
+    "4 khz notch",
+    "boilermaker notch"
+   ],
+   "mergedFrom": [
+    "Noise-induced hearing loss (NIHL)"
+   ]
+  },
+  {
+   "conceptId": "ENT-choanal-atresia",
+   "title": "Choanal atresia",
+   "aliases": [
+    "choanal atresia",
+    "charge syndrome",
+    "cyclic cyanosis"
+   ],
+   "mergedFrom": [
+    "Choanal atresia"
+   ]
+  },
+  {
+   "conceptId": "ENT-rhinosporidiosis",
+   "title": "Rhinosporidiosis",
+   "aliases": [
+    "rhinosporidium seeberi",
+    "strawberry polyp",
+    "sporangia"
+   ],
+   "mergedFrom": [
+    "Rhinosporidiosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-allergic-rhinitis",
+   "title": "Allergic rhinitis (ARIA)",
+   "aliases": [
+    "allergic rhinitis",
+    "aria classification",
+    "allergic salute"
+   ],
+   "mergedFrom": [
+    "Allergic rhinitis (ARIA)"
+   ]
+  },
+  {
+   "conceptId": "ENT-ethmoidal-nasal-polyps",
+   "title": "Ethmoidal nasal polyps",
+   "aliases": [
+    "ethmoidal polyps",
+    "samter triad",
+    "crswnp"
+   ],
+   "mergedFrom": [
+    "Ethmoidal nasal polyps"
+   ]
+  },
+  {
+   "conceptId": "ENT-acute-invasive-fungal-sinusitis",
+   "title": "Acute invasive fungal sinusitis",
+   "aliases": [
+    "mucormycosis",
+    "black eschar",
+    "rhinocerebral mucor"
+   ],
+   "mergedFrom": [
+    "Acute invasive fungal sinusitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-tympanic-membrane-perforation",
+   "title": "Tympanic membrane perforation",
+   "aliases": [
+    "tm perforation",
+    "traumatic perforation",
+    "myringoplasty"
+   ],
+   "mergedFrom": [
+    "Tympanic membrane perforation"
+   ]
+  },
+  {
+   "conceptId": "ENT-croup",
+   "title": "Croup (laryngotracheobronchitis)",
+   "aliases": [
+    "croup",
+    "steeple sign",
+    "westley score"
+   ],
+   "mergedFrom": [
+    "Croup (laryngotracheobronchitis)"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngocele",
+   "title": "Laryngocele",
+   "aliases": [
+    "laryngocele",
+    "saccule of ventricle",
+    "bryce sign"
+   ],
+   "mergedFrom": [
+    "Laryngocele"
+   ]
+  },
+  {
+   "conceptId": "ENT-ototoxicity",
+   "title": "Ototoxicity (drug-induced)",
+   "aliases": [
+    "ototoxicity",
+    "aminoglycoside deafness",
+    "cisplatin ototoxicity"
+   ],
+   "mergedFrom": [
+    "Ototoxicity (drug-induced)"
+   ]
+  },
+  {
+   "conceptId": "ENT-otic-barotrauma",
+   "title": "Otic barotrauma",
+   "aliases": [
+    "ear barotrauma",
+    "aerotitis media",
+    "teed classification"
+   ],
+   "mergedFrom": [
+    "Otic barotrauma"
+   ]
+  },
+  {
+   "conceptId": "ENT-keratosis-obturans",
+   "title": "Keratosis obturans",
+   "aliases": [
+    "keratosis obturans",
+    "ear canal keratin plug",
+    "canal widening"
+   ],
+   "mergedFrom": [
+    "Keratosis obturans"
+   ]
+  },
+  {
+   "conceptId": "ENT-exostosis-and-osteoma-of-eac",
+   "title": "Exostosis and osteoma of EAC",
+   "aliases": [
+    "surfer ear",
+    "eac exostosis",
+    "eac osteoma"
+   ],
+   "mergedFrom": [
+    "Exostosis and osteoma of EAC"
+   ]
+  },
+  {
+   "conceptId": "ENT-patulous-eustachian-tube",
+   "title": "Patulous Eustachian tube",
+   "aliases": [
+    "patulous et",
+    "autophony breathing",
+    "weight loss ear"
+   ],
+   "mergedFrom": [
+    "Patulous Eustachian tube"
+   ]
+  },
+  {
+   "conceptId": "ENT-tympanosclerosis",
+   "title": "Tympanosclerosis",
+   "aliases": [
+    "myringosclerosis",
+    "chalky drum plaque",
+    "hyalinisation"
+   ],
+   "mergedFrom": [
+    "Tympanosclerosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-microtia-and-aural-atresia",
+   "title": "Microtia and aural atresia",
+   "aliases": [
+    "microtia",
+    "aural atresia",
+    "jahrsdoerfer score"
+   ],
+   "mergedFrom": [
+    "Microtia and aural atresia"
+   ]
+  },
+  {
+   "conceptId": "ENT-preauricular-sinus",
+   "title": "Preauricular sinus",
+   "aliases": [
+    "preauricular pit",
+    "hillocks of his",
+    "supra-auricular excision"
+   ],
+   "mergedFrom": [
+    "Preauricular sinus"
+   ]
+  },
+  {
+   "conceptId": "ENT-lateral-sinus-thrombophlebitis",
+   "title": "Lateral sinus thrombophlebitis",
+   "aliases": [
+    "sigmoid sinus thrombosis",
+    "griesinger sign",
+    "picket-fence fever"
+   ],
+   "mergedFrom": [
+    "Lateral sinus thrombophlebitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-otogenic-brain-abscess",
+   "title": "Otogenic brain abscess",
+   "aliases": [
+    "temporal lobe abscess",
+    "cerebellar abscess",
+    "otogenic abscess"
+   ],
+   "mergedFrom": [
+    "Otogenic brain abscess"
+   ]
+  },
+  {
+   "conceptId": "ENT-rhinitis-medicamentosa",
+   "title": "Rhinitis medicamentosa",
+   "aliases": [
+    "rebound congestion",
+    "oxymetazoline rhinitis",
+    "nasal spray abuse"
+   ],
+   "mergedFrom": [
+    "Rhinitis medicamentosa"
+   ]
+  },
+  {
+   "conceptId": "ENT-vasomotor-rhinitis",
+   "title": "Vasomotor rhinitis",
+   "aliases": [
+    "nonallergic rhinitis",
+    "autonomic rhinitis",
+    "vidian neurectomy"
+   ],
+   "mergedFrom": [
+    "Vasomotor rhinitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-vestibulitis-and-furuncle",
+   "title": "Nasal vestibulitis and furuncle",
+   "aliases": [
+    "nasal furuncle",
+    "danger area of face",
+    "cavernous sinus risk"
+   ],
+   "mergedFrom": [
+    "Nasal vestibulitis and furuncle"
+   ]
+  },
+  {
+   "conceptId": "ENT-mucocele-of-paranasal-sinus",
+   "title": "Mucocele of paranasal sinus",
+   "aliases": [
+    "frontal mucocele",
+    "sinus mucocele",
+    "pyocele"
+   ],
+   "mergedFrom": [
+    "Mucocele of paranasal sinus"
+   ]
+  },
+  {
+   "conceptId": "ENT-blowout-fracture-of-orbit",
+   "title": "Blowout fracture of orbit",
+   "aliases": [
+    "orbital floor fracture",
+    "teardrop sign",
+    "white-eyed blowout"
+   ],
+   "mergedFrom": [
+    "Blowout fracture of orbit"
+   ]
+  },
+  {
+   "conceptId": "ENT-oroantral-fistula",
+   "title": "Oroantral fistula",
+   "aliases": [
+    "oroantral communication",
+    "molar extraction fistula",
+    "buccal fat flap"
+   ],
+   "mergedFrom": [
+    "Oroantral fistula"
+   ]
+  },
+  {
+   "conceptId": "ENT-maxillary-sinus-carcinoma",
+   "title": "Maxillary sinus carcinoma",
+   "aliases": [
+    "ohngren line",
+    "sinonasal scc",
+    "maxillary cancer"
+   ],
+   "mergedFrom": [
+    "Maxillary sinus carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-acute-bacterial-rhinosinusitis",
+   "title": "Acute bacterial rhinosinusitis",
+   "aliases": [
+    "abrs",
+    "chandler staging",
+    "double sickening"
+   ],
+   "mergedFrom": [
+    "Acute bacterial rhinosinusitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-pott-puffy-tumour",
+   "title": "Pott puffy tumour",
+   "aliases": [
+    "pott puffy tumor",
+    "frontal osteomyelitis",
+    "subperiosteal abscess"
+   ],
+   "mergedFrom": [
+    "Pott puffy tumour"
+   ]
+  },
+  {
+   "conceptId": "ENT-thornwaldt-cyst",
+   "title": "Thornwaldt cyst",
+   "aliases": [
+    "tornwaldt cyst",
+    "nasopharyngeal bursa",
+    "notochord remnant"
+   ],
+   "mergedFrom": [
+    "Thornwaldt cyst"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngopharyngeal-reflux",
+   "title": "Laryngopharyngeal reflux (LPR)",
+   "aliases": [
+    "lpr",
+    "silent reflux",
+    "pachydermia laryngis"
+   ],
+   "mergedFrom": [
+    "Laryngopharyngeal reflux (LPR)"
+   ]
+  },
+  {
+   "conceptId": "ENT-contact-granuloma-of-larynx",
+   "title": "Contact granuloma of larynx",
+   "aliases": [
+    "vocal process granuloma",
+    "intubation granuloma",
+    "contact ulcer"
+   ],
+   "mergedFrom": [
+    "Contact granuloma of larynx"
+   ]
+  },
+  {
+   "conceptId": "ENT-spasmodic-dysphonia",
+   "title": "Spasmodic dysphonia",
+   "aliases": [
+    "laryngeal dystonia",
+    "adductor dysphonia",
+    "abductor dysphonia"
+   ],
+   "mergedFrom": [
+    "Spasmodic dysphonia"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-trauma-and-fracture",
+   "title": "Laryngeal trauma and fracture",
+   "aliases": [
+    "laryngeal fracture",
+    "schaefer-fuhrman",
+    "clothesline injury"
+   ],
+   "mergedFrom": [
+    "Laryngeal trauma and fracture"
+   ]
+  },
+  {
+   "conceptId": "ENT-carotid-body-tumour",
+   "title": "Carotid body tumour",
+   "aliases": [
+    "carotid paraganglioma",
+    "lyre sign",
+    "fontaine sign"
+   ],
+   "mergedFrom": [
+    "Carotid body tumour"
+   ]
+  },
+  {
+   "conceptId": "ENT-auricular-haematoma",
+   "title": "Auricular haematoma (cauliflower ear)",
+   "aliases": [
+    "auricular hematoma",
+    "cauliflower ear",
+    "boxer ear",
+    "pinna hematoma"
+   ],
+   "mergedFrom": [
+    "Auricular haematoma (cauliflower ear)"
+   ]
+  },
+  {
+   "conceptId": "ENT-auricular-perichondritis",
+   "title": "Auricular perichondritis",
+   "aliases": [
+    "pinna perichondritis",
+    "auricular chondritis",
+    "ear piercing infection"
+   ],
+   "mergedFrom": [
+    "Auricular perichondritis"
+   ]
+  },
+  {
+   "conceptId": "ENT-bullous-myringitis",
+   "title": "Bullous myringitis",
+   "aliases": [
+    "myringitis bullosa",
+    "hemorrhagic myringitis",
+    "tympanic bullae"
+   ],
+   "mergedFrom": [
+    "Bullous myringitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-glomus-jugulare-tumour",
+   "title": "Glomus jugulare tumour",
+   "aliases": [
+    "glomus jugulare",
+    "jugular paraganglioma",
+    "jugular chemodectoma"
+   ],
+   "mergedFrom": [
+    "Glomus jugulare tumour"
+   ]
+  },
+  {
+   "conceptId": "ENT-petrous-apicitis",
+   "title": "Petrous apicitis (Gradenigo)",
+   "aliases": [
+    "petrous apicitis",
+    "gradenigo syndrome",
+    "dorello canal"
+   ],
+   "mergedFrom": [
+    "Petrous apicitis (Gradenigo)"
+   ]
+  },
+  {
+   "conceptId": "ENT-tympanoplasty",
+   "title": "Tympanoplasty (Wullstein types)",
+   "aliases": [
+    "tympanoplasty",
+    "wullstein classification",
+    "myringoplasty"
+   ],
+   "mergedFrom": [
+    "Tympanoplasty (Wullstein types)"
+   ]
+  },
+  {
+   "conceptId": "ENT-stapedectomy-and-stapedotomy",
+   "title": "Stapedectomy and stapedotomy",
+   "aliases": [
+    "stapedotomy",
+    "stapedectomy",
+    "teflon piston",
+    "otosclerosis surgery"
+   ],
+   "mergedFrom": [
+    "Stapedectomy and stapedotomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-mastoidectomy",
+   "title": "Mastoidectomy (CWU vs CWD)",
+   "aliases": [
+    "mastoidectomy",
+    "canal wall down",
+    "canal wall up",
+    "cortical mastoidectomy"
+   ],
+   "mergedFrom": [
+    "Mastoidectomy (CWU vs CWD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-ossiculoplasty",
+   "title": "Ossiculoplasty (PORP and TORP)",
+   "aliases": [
+    "ossiculoplasty",
+    "porp",
+    "torp",
+    "ossicular dislocation"
+   ],
+   "mergedFrom": [
+    "Ossiculoplasty (PORP and TORP)"
+   ]
+  },
+  {
+   "conceptId": "ENT-auditory-neuropathy",
+   "title": "Auditory neuropathy (ANSD)",
+   "aliases": [
+    "auditory neuropathy",
+    "ansd",
+    "auditory dyssynchrony"
+   ],
+   "mergedFrom": [
+    "Auditory neuropathy (ANSD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-caloric-vestibular-testing",
+   "title": "Caloric vestibular testing",
+   "aliases": [
+    "caloric test",
+    "cows mnemonic",
+    "fitzgerald hallpike"
+   ],
+   "mergedFrom": [
+    "Caloric vestibular testing"
+   ]
+  },
+  {
+   "conceptId": "ENT-otosyphilis",
+   "title": "Otosyphilis",
+   "aliases": [
+    "otosyphilis",
+    "syphilitic labyrinthitis",
+    "hennebert sign"
+   ],
+   "mergedFrom": [
+    "Otosyphilis"
+   ]
+  },
+  {
+   "conceptId": "ENT-video-head-impulse-test",
+   "title": "Video head impulse test (vHIT)",
+   "aliases": [
+    "vhit",
+    "head impulse test",
+    "vor gain",
+    "catch-up saccade"
+   ],
+   "mergedFrom": [
+    "Video head impulse test (vHIT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-mal-de-debarquement-syndrome",
+   "title": "Mal de debarquement syndrome",
+   "aliases": [
+    "mdds",
+    "mal de debarquement",
+    "disembarkment syndrome"
+   ],
+   "mergedFrom": [
+    "Mal de debarquement syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-vestibular-migraine",
+   "title": "Vestibular migraine",
+   "aliases": [
+    "vestibular migraine",
+    "migrainous vertigo"
+   ],
+   "mergedFrom": [
+    "Vestibular migraine"
+   ]
+  },
+  {
+   "conceptId": "ENT-functional-endoscopic-sinus-surgery",
+   "title": "Functional endoscopic sinus surgery",
+   "aliases": [
+    "fess",
+    "endoscopic sinus surgery",
+    "messerklinger"
+   ],
+   "mergedFrom": [
+    "Functional endoscopic sinus surgery"
+   ]
+  },
+  {
+   "conceptId": "ENT-caldwell-luc-antrostomy",
+   "title": "Caldwell-Luc antrostomy",
+   "aliases": [
+    "caldwell luc",
+    "sublabial antrostomy",
+    "canine fossa"
+   ],
+   "mergedFrom": [
+    "Caldwell-Luc antrostomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-maxillary-fungal-ball",
+   "title": "Maxillary fungal ball (mycetoma)",
+   "aliases": [
+    "fungal ball",
+    "sinus mycetoma",
+    "aspergilloma sinus"
+   ],
+   "mergedFrom": [
+    "Maxillary fungal ball (mycetoma)"
+   ]
+  },
+  {
+   "conceptId": "ENT-chronic-rhinosinusitis",
+   "title": "Chronic rhinosinusitis (CRS)",
+   "aliases": [
+    "chronic rhinosinusitis",
+    "chronic sinusitis",
+    "crs"
+   ],
+   "mergedFrom": [
+    "Chronic rhinosinusitis (CRS)"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-myiasis",
+   "title": "Nasal myiasis (maggots)",
+   "aliases": [
+    "nasal myiasis",
+    "nasal maggots",
+    "chrysomya bezziana"
+   ],
+   "mergedFrom": [
+    "Nasal myiasis (maggots)"
+   ]
+  },
+  {
+   "conceptId": "ENT-rhinolith",
+   "title": "Rhinolith (nasal calculus)",
+   "aliases": [
+    "rhinolith",
+    "nasal stone",
+    "nasal calculus"
+   ],
+   "mergedFrom": [
+    "Rhinolith (nasal calculus)"
+   ]
+  },
+  {
+   "conceptId": "ENT-esthesioneuroblastoma",
+   "title": "Esthesioneuroblastoma",
+   "aliases": [
+    "esthesioneuroblastoma",
+    "olfactory neuroblastoma",
+    "kadish staging"
+   ],
+   "mergedFrom": [
+    "Esthesioneuroblastoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-sinonasal-lymphoma",
+   "title": "Sinonasal lymphoma (NK/T-cell)",
+   "aliases": [
+    "nk t cell lymphoma",
+    "lethal midline granuloma",
+    "enktl"
+   ],
+   "mergedFrom": [
+    "Sinonasal lymphoma (NK/T-cell)"
+   ]
+  },
+  {
+   "conceptId": "ENT-le-fort-midfacial-fractures",
+   "title": "Le Fort midfacial fractures",
+   "aliases": [
+    "le fort fracture",
+    "midface fracture",
+    "guerin fracture"
+   ],
+   "mergedFrom": [
+    "Le Fort midfacial fractures"
+   ]
+  },
+  {
+   "conceptId": "ENT-zygomaticomaxillary-complex-fracture",
+   "title": "Zygomaticomaxillary complex fracture",
+   "aliases": [
+    "zmc fracture",
+    "tripod fracture",
+    "gillies approach"
+   ],
+   "mergedFrom": [
+    "Zygomaticomaxillary complex fracture"
+   ]
+  },
+  {
+   "conceptId": "ENT-cricothyroidotomy",
+   "title": "Cricothyroidotomy (emergency)",
+   "aliases": [
+    "cricothyroidotomy",
+    "cricothyrotomy",
+    "surgical airway"
+   ],
+   "mergedFrom": [
+    "Cricothyroidotomy (emergency)"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-web",
+   "title": "Laryngeal web (congenital)",
+   "aliases": [
+    "laryngeal web",
+    "glottic web",
+    "digeorge laryngeal web"
+   ],
+   "mergedFrom": [
+    "Laryngeal web (congenital)"
+   ]
+  },
+  {
+   "conceptId": "ENT-subglottic-haemangioma",
+   "title": "Subglottic haemangioma",
+   "aliases": [
+    "subglottic hemangioma",
+    "infantile hemangioma",
+    "beard hemangioma"
+   ],
+   "mergedFrom": [
+    "Subglottic haemangioma"
+   ]
+  },
+  {
+   "conceptId": "ENT-vocal-fold-sulcus-and-cyst",
+   "title": "Vocal fold sulcus and cyst",
+   "aliases": [
+    "sulcus vocalis",
+    "vocal fold cyst",
+    "videostroboscopy"
+   ],
+   "mergedFrom": [
+    "Vocal fold sulcus and cyst"
+   ]
+  },
+  {
+   "conceptId": "ENT-muscle-tension-dysphonia",
+   "title": "Muscle tension dysphonia (MTD)",
+   "aliases": [
+    "muscle tension dysphonia",
+    "functional dysphonia",
+    "ventricular phonation"
+   ],
+   "mergedFrom": [
+    "Muscle tension dysphonia (MTD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-puberphonia",
+   "title": "Puberphonia (mutational falsetto)",
+   "aliases": [
+    "puberphonia",
+    "mutational falsetto",
+    "gutzmann test"
+   ],
+   "mergedFrom": [
+    "Puberphonia (mutational falsetto)"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-tuberculosis",
+   "title": "Laryngeal tuberculosis",
+   "aliases": [
+    "laryngeal tb",
+    "turban epiglottis",
+    "tuberculous laryngitis"
+   ],
+   "mergedFrom": [
+    "Laryngeal tuberculosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-acute-bacterial-tracheitis",
+   "title": "Acute bacterial tracheitis",
+   "aliases": [
+    "bacterial tracheitis",
+    "membranous croup",
+    "pseudomembranous croup"
+   ],
+   "mergedFrom": [
+    "Acute bacterial tracheitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-post-tonsillectomy-haemorrhage",
+   "title": "Post-tonsillectomy haemorrhage",
+   "aliases": [
+    "tonsillectomy bleed",
+    "reactionary bleed",
+    "secondary bleed"
+   ],
+   "mergedFrom": [
+    "Post-tonsillectomy haemorrhage"
+   ]
+  },
+  {
+   "conceptId": "ENT-faucial-diphtheria",
+   "title": "Faucial diphtheria (ENT)",
+   "aliases": [
+    "faucial diphtheria",
+    "bull neck",
+    "diphtheria membrane"
+   ],
+   "mergedFrom": [
+    "Faucial diphtheria (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-lingual-thyroid",
+   "title": "Lingual thyroid (ectopic)",
+   "aliases": [
+    "lingual thyroid",
+    "ectopic thyroid",
+    "foramen caecum"
+   ],
+   "mergedFrom": [
+    "Lingual thyroid (ectopic)"
+   ]
+  },
+  {
+   "conceptId": "ENT-cystic-hygroma",
+   "title": "Cystic hygroma (lymphangioma)",
+   "aliases": [
+    "cystic hygroma",
+    "lymphangioma",
+    "lymphatic malformation"
+   ],
+   "mergedFrom": [
+    "Cystic hygroma (lymphangioma)"
+   ]
+  },
+  {
+   "conceptId": "ENT-neck-dissection-classification",
+   "title": "Neck dissection classification",
+   "aliases": [
+    "neck dissection",
+    "radical neck dissection",
+    "modified radical neck"
+   ],
+   "mergedFrom": [
+    "Neck dissection classification"
+   ]
+  },
+  {
+   "conceptId": "ENT-deep-neck-space-anatomy",
+   "title": "Deep neck space anatomy",
+   "aliases": [
+    "danger space",
+    "deep cervical fascia",
+    "deep neck spaces"
+   ],
+   "mergedFrom": [
+    "Deep neck space anatomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-cricopharyngeal-spasm-and-bar",
+   "title": "Cricopharyngeal spasm and bar",
+   "aliases": [
+    "cricopharyngeal bar",
+    "cricopharyngeal spasm",
+    "ues dysfunction"
+   ],
+   "mergedFrom": [
+    "Cricopharyngeal spasm and bar"
+   ]
+  },
+  {
+   "conceptId": "ENT-achalasia-cardia",
+   "title": "Achalasia cardia (ENT view)",
+   "aliases": [
+    "achalasia cardia",
+    "bird beak sign",
+    "heller myotomy"
+   ],
+   "mergedFrom": [
+    "Achalasia cardia (ENT view)"
+   ]
+  },
+  {
+   "conceptId": "ENT-oral-submucous-fibrosis",
+   "title": "Oral submucous fibrosis (OSMF)",
+   "aliases": [
+    "osmf",
+    "oral submucous fibrosis",
+    "areca nut trismus"
+   ],
+   "mergedFrom": [
+    "Oral submucous fibrosis (OSMF)"
+   ]
+  },
+  {
+   "conceptId": "ENT-oral-leukoplakia-and-erythroplakia",
+   "title": "Oral leukoplakia and erythroplakia",
+   "aliases": [
+    "oral leukoplakia",
+    "erythroplakia",
+    "oral premalignancy"
+   ],
+   "mergedFrom": [
+    "Oral leukoplakia and erythroplakia"
+   ]
+  },
+  {
+   "conceptId": "ENT-mucoepidermoid-carcinoma",
+   "title": "Mucoepidermoid carcinoma",
+   "aliases": [
+    "mucoepidermoid carcinoma",
+    "salivary malignancy",
+    "parotid cancer"
+   ],
+   "mergedFrom": [
+    "Mucoepidermoid carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-adenoid-cystic-carcinoma",
+   "title": "Adenoid cystic carcinoma",
+   "aliases": [
+    "adenoid cystic carcinoma",
+    "cylindroma",
+    "perineural invasion"
+   ],
+   "mergedFrom": [
+    "Adenoid cystic carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-acute-suppurative-parotitis",
+   "title": "Acute suppurative parotitis",
+   "aliases": [
+    "suppurative parotitis",
+    "bacterial parotitis",
+    "stensen duct pus"
+   ],
+   "mergedFrom": [
+    "Acute suppurative parotitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-sjogren-syndrome",
+   "title": "Sjogren syndrome (salivary ENT)",
+   "aliases": [
+    "sjogren syndrome",
+    "sicca syndrome",
+    "malt lymphoma parotid"
+   ],
+   "mergedFrom": [
+    "Sjogren syndrome (salivary ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-mandibular-fractures",
+   "title": "Mandibular fractures",
+   "aliases": [
+    "mandible fracture",
+    "condylar fracture",
+    "tongue blade test"
+   ],
+   "mergedFrom": [
+    "Mandibular fractures"
+   ]
+  },
+  {
+   "conceptId": "ENT-hypopharyngeal-carcinoma",
+   "title": "Hypopharyngeal carcinoma",
+   "aliases": [
+    "hypopharyngeal cancer",
+    "pyriform sinus cancer",
+    "postcricoid cancer"
+   ],
+   "mergedFrom": [
+    "Hypopharyngeal carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-oropharyngeal-hpv-carcinoma",
+   "title": "Oropharyngeal HPV carcinoma",
+   "aliases": [
+    "hpv oropharyngeal cancer",
+    "p16 positive opscc",
+    "tonsil cancer"
+   ],
+   "mergedFrom": [
+    "Oropharyngeal HPV carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-vemp-vestibular-testing",
+   "title": "VEMP vestibular testing",
+   "aliases": [
+    "cvemp",
+    "ovemp",
+    "vemp test"
+   ],
+   "mergedFrom": [
+    "VEMP vestibular testing"
+   ]
+  },
+  {
+   "conceptId": "ENT-electrocochleography",
+   "title": "Electrocochleography (ECoG)",
+   "aliases": [
+    "ecochg",
+    "ecog",
+    "sp ap ratio"
+   ],
+   "mergedFrom": [
+    "Electrocochleography (ECoG)"
+   ]
+  },
+  {
+   "conceptId": "ENT-bilateral-vestibulopathy",
+   "title": "Bilateral vestibulopathy",
+   "aliases": [
+    "bilateral vestibulopathy",
+    "dandy syndrome",
+    "oscillopsia"
+   ],
+   "mergedFrom": [
+    "Bilateral vestibulopathy"
+   ]
+  },
+  {
+   "conceptId": "ENT-persistent-postural-dizziness",
+   "title": "Persistent postural dizziness (PPPD)",
+   "aliases": [
+    "pppd",
+    "functional dizziness",
+    "subjective dizziness"
+   ],
+   "mergedFrom": [
+    "Persistent postural dizziness (PPPD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-congenital-cholesteatoma",
+   "title": "Congenital cholesteatoma",
+   "aliases": [
+    "congenital cholesteatoma",
+    "levenson criteria",
+    "white mass intact drum"
+   ],
+   "mergedFrom": [
+    "Congenital cholesteatoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-cholesterol-granuloma",
+   "title": "Cholesterol granuloma (petrous)",
+   "aliases": [
+    "cholesterol granuloma",
+    "petrous apex cyst",
+    "blue eardrum"
+   ],
+   "mergedFrom": [
+    "Cholesterol granuloma (petrous)"
+   ]
+  },
+  {
+   "conceptId": "ENT-cochlear-nerve-aplasia",
+   "title": "Cochlear nerve aplasia",
+   "aliases": [
+    "cochlear nerve aplasia",
+    "iac stenosis",
+    "cochlear nerve deficiency"
+   ],
+   "mergedFrom": [
+    "Cochlear nerve aplasia"
+   ]
+  },
+  {
+   "conceptId": "ENT-enlarged-vestibular-aqueduct",
+   "title": "Enlarged vestibular aqueduct (EVA)",
+   "aliases": [
+    "eva inner ear",
+    "pendred syndrome",
+    "slc26a4"
+   ],
+   "mergedFrom": [
+    "Enlarged vestibular aqueduct (EVA)"
+   ]
+  },
+  {
+   "conceptId": "ENT-waardenburg-syndrome",
+   "title": "Waardenburg syndrome (ENT)",
+   "aliases": [
+    "waardenburg syndrome",
+    "dystopia canthorum",
+    "white forelock"
+   ],
+   "mergedFrom": [
+    "Waardenburg syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-usher-syndrome",
+   "title": "Usher syndrome (ENT)",
+   "aliases": [
+    "usher syndrome",
+    "retinitis pigmentosa",
+    "deaf blindness"
+   ],
+   "mergedFrom": [
+    "Usher syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-alport-syndrome",
+   "title": "Alport syndrome (ENT)",
+   "aliases": [
+    "alport syndrome",
+    "anterior lenticonus",
+    "col4a5"
+   ],
+   "mergedFrom": [
+    "Alport syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-treacher-collins-syndrome",
+   "title": "Treacher Collins syndrome",
+   "aliases": [
+    "treacher collins",
+    "tc syndrome",
+    "tcof1"
+   ],
+   "mergedFrom": [
+    "Treacher Collins syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-osteoradionecrosis-of-temporal-bone",
+   "title": "Osteoradionecrosis of temporal bone",
+   "aliases": [
+    "temporal bone orn",
+    "ear osteoradionecrosis",
+    "radiation ear necrosis"
+   ],
+   "mergedFrom": [
+    "Osteoradionecrosis of temporal bone"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-valve-collapse",
+   "title": "Nasal valve collapse",
+   "aliases": [
+    "nasal valve collapse",
+    "internal nasal valve",
+    "cottle manoeuvre"
+   ],
+   "mergedFrom": [
+    "Nasal valve collapse"
+   ]
+  },
+  {
+   "conceptId": "ENT-empty-nose-syndrome",
+   "title": "Empty nose syndrome",
+   "aliases": [
+    "empty nose syndrome",
+    "paradoxical obstruction",
+    "turbinectomy complication"
+   ],
+   "mergedFrom": [
+    "Empty nose syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-dermoid-cyst",
+   "title": "Nasal dermoid cyst",
+   "aliases": [
+    "nasal dermoid",
+    "midline nasal pit",
+    "nasal sinus tract"
+   ],
+   "mergedFrom": [
+    "Nasal dermoid cyst"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-glioma-and-encephalocele",
+   "title": "Nasal glioma and encephalocele",
+   "aliases": [
+    "nasal encephalocele",
+    "nasal glioma",
+    "furstenberg test"
+   ],
+   "mergedFrom": [
+    "Nasal glioma and encephalocele"
+   ]
+  },
+  {
+   "conceptId": "ENT-hereditary-haemorrhagic-telangiectasia",
+   "title": "Hereditary haemorrhagic telangiectasia",
+   "aliases": [
+    "hht",
+    "osler weber rendu",
+    "curacao criteria"
+   ],
+   "mergedFrom": [
+    "Hereditary haemorrhagic telangiectasia"
+   ]
+  },
+  {
+   "conceptId": "ENT-granulomatosis-with-polyangiitis-ent",
+   "title": "Granulomatosis with polyangiitis ENT",
+   "aliases": [
+    "gpa ent",
+    "wegener granulomatosis",
+    "c-anca saddle nose"
+   ],
+   "mergedFrom": [
+    "Granulomatosis with polyangiitis ENT"
+   ]
+  },
+  {
+   "conceptId": "ENT-sarcoidosis-of-head-and-neck",
+   "title": "Sarcoidosis of head and neck",
+   "aliases": [
+    "heerfordt syndrome",
+    "uveoparotid fever",
+    "head neck sarcoidosis"
+   ],
+   "mergedFrom": [
+    "Sarcoidosis of head and neck"
+   ]
+  },
+  {
+   "conceptId": "ENT-naso-orbito-ethmoid-fracture",
+   "title": "Naso-orbito-ethmoid (NOE) fracture",
+   "aliases": [
+    "noe fracture",
+    "traumatic telecanthus",
+    "markowitz classification"
+   ],
+   "mergedFrom": [
+    "Naso-orbito-ethmoid (NOE) fracture"
+   ]
+  },
+  {
+   "conceptId": "ENT-frontal-sinus-fracture",
+   "title": "Frontal sinus fracture",
+   "aliases": [
+    "frontal sinus fracture",
+    "frontal cranialization",
+    "nasofrontal outflow"
+   ],
+   "mergedFrom": [
+    "Frontal sinus fracture"
+   ]
+  },
+  {
+   "conceptId": "ENT-dacryocystorhinostomy",
+   "title": "Dacryocystorhinostomy (endoscopic)",
+   "aliases": [
+    "endoscopic dcr",
+    "dacryocystorhinostomy",
+    "hasner valve"
+   ],
+   "mergedFrom": [
+    "Dacryocystorhinostomy (endoscopic)"
+   ]
+  },
+  {
+   "conceptId": "ENT-sphenoid-sinusitis",
+   "title": "Sphenoid sinusitis (isolated)",
+   "aliases": [
+    "sphenoid sinusitis",
+    "vertex headache",
+    "onodi cell"
+   ],
+   "mergedFrom": [
+    "Sphenoid sinusitis (isolated)"
+   ]
+  },
+  {
+   "conceptId": "ENT-sinonasal-mucosal-melanoma",
+   "title": "Sinonasal mucosal melanoma",
+   "aliases": [
+    "sinonasal melanoma",
+    "mucosal melanoma",
+    "hmb45 nasal tumour"
+   ],
+   "mergedFrom": [
+    "Sinonasal mucosal melanoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-presbylaryngis",
+   "title": "Presbylaryngis (vocal fold atrophy)",
+   "aliases": [
+    "presbylaryngis",
+    "presbyphonia",
+    "vocal fold atrophy"
+   ],
+   "mergedFrom": [
+    "Presbylaryngis (vocal fold atrophy)"
+   ]
+  },
+  {
+   "conceptId": "ENT-vocal-fold-paresis-and-paralysis",
+   "title": "Vocal fold paresis and paralysis",
+   "aliases": [
+    "vocal fold paralysis",
+    "laryngeal emg",
+    "type 1 thyroplasty"
+   ],
+   "mergedFrom": [
+    "Vocal fold paresis and paralysis"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-amyloidosis",
+   "title": "Laryngeal amyloidosis",
+   "aliases": [
+    "laryngeal amyloidosis",
+    "congo red larynx",
+    "apple green larynx"
+   ],
+   "mergedFrom": [
+    "Laryngeal amyloidosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-chondrosarcoma",
+   "title": "Laryngeal chondrosarcoma",
+   "aliases": [
+    "laryngeal chondrosarcoma",
+    "cricoid chondrosarcoma",
+    "popcorn calcification"
+   ],
+   "mergedFrom": [
+    "Laryngeal chondrosarcoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-chondroradionecrosis-of-larynx",
+   "title": "Chondroradionecrosis of larynx",
+   "aliases": [
+    "laryngeal radionecrosis",
+    "chandler grading",
+    "chondroradionecrosis"
+   ],
+   "mergedFrom": [
+    "Chondroradionecrosis of larynx"
+   ]
+  },
+  {
+   "conceptId": "ENT-tracheomalacia",
+   "title": "Tracheomalacia",
+   "aliases": [
+    "tracheomalacia",
+    "expiratory stridor",
+    "dynamic bronchoscopy"
+   ],
+   "mergedFrom": [
+    "Tracheomalacia"
+   ]
+  },
+  {
+   "conceptId": "ENT-tracheo-innominate-artery-fistula",
+   "title": "Tracheo-innominate artery fistula",
+   "aliases": [
+    "tracheoinnominate fistula",
+    "tif sentinel bleed",
+    "utley manoeuvre"
+   ],
+   "mergedFrom": [
+    "Tracheo-innominate artery fistula"
+   ]
+  },
+  {
+   "conceptId": "ENT-tracheoesophageal-fistula",
+   "title": "Tracheoesophageal fistula (acquired)",
+   "aliases": [
+    "acquired tef",
+    "ono sign",
+    "cuff erosion fistula"
+   ],
+   "mergedFrom": [
+    "Tracheoesophageal fistula (acquired)"
+   ]
+  },
+  {
+   "conceptId": "ENT-voice-rehabilitation-post-laryngectomy",
+   "title": "Voice rehabilitation post-laryngectomy",
+   "aliases": [
+    "te puncture prosthesis",
+    "blom singer valve",
+    "alaryngeal speech"
+   ],
+   "mergedFrom": [
+    "Voice rehabilitation post-laryngectomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-parapharyngeal-space-tumours",
+   "title": "Parapharyngeal space tumours",
+   "aliases": [
+    "parapharyngeal tumor",
+    "prestyloid tumor",
+    "poststyloid tumor"
+   ],
+   "mergedFrom": [
+    "Parapharyngeal space tumours"
+   ]
+  },
+  {
+   "conceptId": "ENT-vagal-schwannoma-and-paraganglioma",
+   "title": "Vagal schwannoma and paraganglioma",
+   "aliases": [
+    "vagal schwannoma",
+    "glomus vagale",
+    "carotid space tumor"
+   ],
+   "mergedFrom": [
+    "Vagal schwannoma and paraganglioma"
+   ]
+  },
+  {
+   "conceptId": "ENT-first-bite-syndrome",
+   "title": "First-bite syndrome",
+   "aliases": [
+    "first bite syndrome",
+    "parotid first bite",
+    "sympathetic denervation"
+   ],
+   "mergedFrom": [
+    "First-bite syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-sialendoscopy",
+   "title": "Sialendoscopy (salivary endoscopy)",
+   "aliases": [
+    "sialendoscopy",
+    "salivary endoscopy",
+    "sialolith basket"
+   ],
+   "mergedFrom": [
+    "Sialendoscopy (salivary endoscopy)"
+   ]
+  },
+  {
+   "conceptId": "ENT-sialosis",
+   "title": "Sialosis (sialadenosis)",
+   "aliases": [
+    "sialosis",
+    "sialadenosis",
+    "parotid hypertrophy"
+   ],
+   "mergedFrom": [
+    "Sialosis (sialadenosis)"
+   ]
+  },
+  {
+   "conceptId": "ENT-necrotizing-sialometaplasia",
+   "title": "Necrotizing sialometaplasia",
+   "aliases": [
+    "palatal sialometaplasia",
+    "palatal ulcer mimic",
+    "salivary infarction"
+   ],
+   "mergedFrom": [
+    "Necrotizing sialometaplasia"
+   ]
+  },
+  {
+   "conceptId": "ENT-carcinoma-ex-pleomorphic-adenoma",
+   "title": "Carcinoma ex pleomorphic adenoma",
+   "aliases": [
+    "carcinoma ex pa",
+    "malignant mixed tumor",
+    "parotid transformation"
+   ],
+   "mergedFrom": [
+    "Carcinoma ex pleomorphic adenoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-acinic-cell-carcinoma",
+   "title": "Acinic cell carcinoma",
+   "aliases": [
+    "acinic cell carcinoma",
+    "zymogen granules",
+    "parotid serous cancer"
+   ],
+   "mergedFrom": [
+    "Acinic cell carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-oral-cavity-squamous-carcinoma",
+   "title": "Oral cavity squamous carcinoma",
+   "aliases": [
+    "oral tongue cancer",
+    "depth of invasion",
+    "oral scc"
+   ],
+   "mergedFrom": [
+    "Oral cavity squamous carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-osteoradionecrosis-of-mandible",
+   "title": "Osteoradionecrosis of mandible",
+   "aliases": [
+    "mandible orn",
+    "osteoradionecrosis jaw",
+    "pentoclo protocol"
+   ],
+   "mergedFrom": [
+    "Osteoradionecrosis of mandible"
+   ]
+  },
+  {
+   "conceptId": "ENT-ameloblastoma",
+   "title": "Ameloblastoma (ENT maxillofacial)",
+   "aliases": [
+    "ameloblastoma",
+    "soap bubble jaw",
+    "vickers gorlin"
+   ],
+   "mergedFrom": [
+    "Ameloblastoma (ENT maxillofacial)"
+   ]
+  },
+  {
+   "conceptId": "ENT-thyroidectomy-nerve-and-parathyroid",
+   "title": "Thyroidectomy nerve and parathyroid",
+   "aliases": [
+    "berry ligament rln",
+    "joll triangle",
+    "thyroidectomy nerves"
+   ],
+   "mergedFrom": [
+    "Thyroidectomy nerve and parathyroid"
+   ]
+  },
+  {
+   "conceptId": "ENT-parathyroid-adenoma",
+   "title": "Parathyroid adenoma (ENT surgery)",
+   "aliases": [
+    "parathyroid adenoma",
+    "miami criterion",
+    "sestamibi scan"
+   ],
+   "mergedFrom": [
+    "Parathyroid adenoma (ENT surgery)"
+   ]
+  },
+  {
+   "conceptId": "ENT-branchial-pouch-anomalies",
+   "title": "Branchial pouch anomalies (3rd/4th)",
+   "aliases": [
+    "fourth branchial pouch",
+    "pyriform sinus fistula",
+    "suppurative thyroiditis"
+   ],
+   "mergedFrom": [
+    "Branchial pouch anomalies (3rd/4th)"
+   ]
+  },
+  {
+   "conceptId": "ENT-boerhaave-oesophageal-perforation",
+   "title": "Boerhaave oesophageal perforation",
+   "aliases": [
+    "boerhaave syndrome",
+    "mackler triad",
+    "oesophageal rupture"
+   ],
+   "mergedFrom": [
+    "Boerhaave oesophageal perforation"
+   ]
+  },
+  {
+   "conceptId": "ENT-eosinophilic-oesophagitis",
+   "title": "Eosinophilic oesophagitis (ENT)",
+   "aliases": [
+    "eosinophilic esophagitis",
+    "feline esophagus",
+    "food impaction eoe"
+   ],
+   "mergedFrom": [
+    "Eosinophilic oesophagitis (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-pendred-syndrome",
+   "title": "Pendred syndrome (ENT)",
+   "aliases": [
+    "pendred syndrome",
+    "slc26a4 deafness",
+    "pendrin goitre"
+   ],
+   "mergedFrom": [
+    "Pendred syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-jervell-and-lange-nielsen-syndrome",
+   "title": "Jervell and Lange-Nielsen syndrome",
+   "aliases": [
+    "jervell lange-nielsen",
+    "jlns deafness",
+    "long qt deafness"
+   ],
+   "mergedFrom": [
+    "Jervell and Lange-Nielsen syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-branchio-oto-renal-syndrome",
+   "title": "Branchio-oto-renal (BOR) syndrome",
+   "aliases": [
+    "bor syndrome",
+    "eya1 syndrome",
+    "branchiootorenal"
+   ],
+   "mergedFrom": [
+    "Branchio-oto-renal (BOR) syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-charge-syndrome",
+   "title": "CHARGE syndrome (ENT)",
+   "aliases": [
+    "charge syndrome",
+    "chd7 syndrome",
+    "choanal atresia ear"
+   ],
+   "mergedFrom": [
+    "CHARGE syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-goldenhar-syndrome",
+   "title": "Goldenhar syndrome (OAVS)",
+   "aliases": [
+    "goldenhar syndrome",
+    "oavs hemifacial",
+    "epibulbar dermoid"
+   ],
+   "mergedFrom": [
+    "Goldenhar syndrome (OAVS)"
+   ]
+  },
+  {
+   "conceptId": "ENT-cogan-syndrome",
+   "title": "Cogan syndrome (ENT)",
+   "aliases": [
+    "cogan syndrome",
+    "cogan keratitis snhl",
+    "autoimmune keratitis"
+   ],
+   "mergedFrom": [
+    "Cogan syndrome (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-autoimmune-inner-ear-disease",
+   "title": "Autoimmune inner ear disease (AIED)",
+   "aliases": [
+    "aied",
+    "immune mediated snhl",
+    "steroid responsive snhl"
+   ],
+   "mergedFrom": [
+    "Autoimmune inner ear disease (AIED)"
+   ]
+  },
+  {
+   "conceptId": "ENT-tuberculous-otitis-media",
+   "title": "Tuberculous otitis media",
+   "aliases": [
+    "tuberculous otitis media",
+    "tb ear",
+    "multiple tm perforations"
+   ],
+   "mergedFrom": [
+    "Tuberculous otitis media"
+   ]
+  },
+  {
+   "conceptId": "ENT-otogenic-meningitis",
+   "title": "Otogenic meningitis",
+   "aliases": [
+    "otogenic meningitis",
+    "ear meningitis",
+    "aom meningitis"
+   ],
+   "mergedFrom": [
+    "Otogenic meningitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-otitic-hydrocephalus",
+   "title": "Otitic hydrocephalus",
+   "aliases": [
+    "otitic hydrocephalus",
+    "otogenic raised icp",
+    "csom papilloedema"
+   ],
+   "mergedFrom": [
+    "Otitic hydrocephalus"
+   ]
+  },
+  {
+   "conceptId": "ENT-bezold-and-citelli-mastoid-abscesses",
+   "title": "Bezold and Citelli mastoid abscesses",
+   "aliases": [
+    "bezold abscess",
+    "citelli abscess",
+    "mastoid neck abscess"
+   ],
+   "mergedFrom": [
+    "Bezold and Citelli mastoid abscesses"
+   ]
+  },
+  {
+   "conceptId": "ENT-myringoplasty-and-graft-materials",
+   "title": "Myringoplasty and graft materials",
+   "aliases": [
+    "myringoplasty",
+    "temporalis fascia graft",
+    "underlay tympanoplasty"
+   ],
+   "mergedFrom": [
+    "Myringoplasty and graft materials"
+   ]
+  },
+  {
+   "conceptId": "ENT-bone-anchored-hearing-aid",
+   "title": "Bone-anchored hearing aid (BAHA)",
+   "aliases": [
+    "baha implant",
+    "osseointegrated hearing",
+    "bone conduction aid"
+   ],
+   "mergedFrom": [
+    "Bone-anchored hearing aid (BAHA)"
+   ]
+  },
+  {
+   "conceptId": "ENT-auditory-brainstem-implant",
+   "title": "Auditory brainstem implant (ABI)",
+   "aliases": [
+    "abi brainstem implant",
+    "abi nf2",
+    "cochlear nucleus implant"
+   ],
+   "mergedFrom": [
+    "Auditory brainstem implant (ABI)"
+   ]
+  },
+  {
+   "conceptId": "ENT-superior-orbital-fissure-syndrome",
+   "title": "Superior orbital fissure syndrome",
+   "aliases": [
+    "superior orbital fissure",
+    "orbital apex syndrome",
+    "rochon-duvigneaud"
+   ],
+   "mergedFrom": [
+    "Superior orbital fissure syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-cavernous-sinus-thrombosis",
+   "title": "Cavernous sinus thrombosis (sinogenic)",
+   "aliases": [
+    "cavernous thrombosis",
+    "septic cst",
+    "sinogenic cst"
+   ],
+   "mergedFrom": [
+    "Cavernous sinus thrombosis (sinogenic)"
+   ]
+  },
+  {
+   "conceptId": "ENT-orbital-cellulitis",
+   "title": "Orbital cellulitis (Chandler stages)",
+   "aliases": [
+    "chandler classification",
+    "orbital cellulitis",
+    "subperiosteal abscess"
+   ],
+   "mergedFrom": [
+    "Orbital cellulitis (Chandler stages)"
+   ]
+  },
+  {
+   "conceptId": "ENT-silent-sinus-syndrome",
+   "title": "Silent sinus syndrome",
+   "aliases": [
+    "silent sinus syndrome",
+    "maxillary atelectasis",
+    "painless enophthalmos"
+   ],
+   "mergedFrom": [
+    "Silent sinus syndrome"
+   ]
+  },
+  {
+   "conceptId": "ENT-concha-bullosa-and-haller-cells",
+   "title": "Concha bullosa and Haller cells",
+   "aliases": [
+    "concha bullosa",
+    "haller cell",
+    "onodi cell"
+   ],
+   "mergedFrom": [
+    "Concha bullosa and Haller cells"
+   ]
+  },
+  {
+   "conceptId": "ENT-samter-triad",
+   "title": "Samter triad (AERD)",
+   "aliases": [
+    "samter triad",
+    "aerd nasal polyps",
+    "aspirin exacerbated"
+   ],
+   "mergedFrom": [
+    "Samter triad (AERD)"
+   ]
+  },
+  {
+   "conceptId": "ENT-kartagener-and-young-syndromes",
+   "title": "Kartagener and Young syndromes",
+   "aliases": [
+    "kartagener syndrome",
+    "young syndrome",
+    "dynein arm pcd"
+   ],
+   "mergedFrom": [
+    "Kartagener and Young syndromes"
+   ]
+  },
+  {
+   "conceptId": "ENT-sinonasal-osteoma",
+   "title": "Sinonasal osteoma (Gardner)",
+   "aliases": [
+    "sinonasal osteoma",
+    "frontal sinus osteoma",
+    "gardner syndrome"
+   ],
+   "mergedFrom": [
+    "Sinonasal osteoma (Gardner)"
+   ]
+  },
+  {
+   "conceptId": "ENT-fibrous-dysplasia-of-skull-base",
+   "title": "Fibrous dysplasia of skull base",
+   "aliases": [
+    "fibrous dysplasia",
+    "ground glass ct",
+    "mccune albright ent"
+   ],
+   "mergedFrom": [
+    "Fibrous dysplasia of skull base"
+   ]
+  },
+  {
+   "conceptId": "ENT-juvenile-ossifying-fibroma",
+   "title": "Juvenile ossifying fibroma (sinonasal)",
+   "aliases": [
+    "ossifying fibroma",
+    "psammomatoid fibroma",
+    "sinonasal jof"
+   ],
+   "mergedFrom": [
+    "Juvenile ossifying fibroma (sinonasal)"
+   ]
+  },
+  {
+   "conceptId": "ENT-vidian-neurectomy-and-posterior-nasal",
+   "title": "Vidian neurectomy and posterior nasal",
+   "aliases": [
+    "vidian neurectomy",
+    "vidian nerve",
+    "posterior nasal nerve"
+   ],
+   "mergedFrom": [
+    "Vidian neurectomy and posterior nasal"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-cleft",
+   "title": "Laryngeal cleft (congenital)",
+   "aliases": [
+    "laryngeal cleft",
+    "benjamin inglis",
+    "interarytenoid cleft"
+   ],
+   "mergedFrom": [
+    "Laryngeal cleft (congenital)"
+   ]
+  },
+  {
+   "conceptId": "ENT-vocal-fold-leukoplakia-and-dysplasia",
+   "title": "Vocal fold leukoplakia and dysplasia",
+   "aliases": [
+    "vocal fold leukoplakia",
+    "laryngeal dysplasia",
+    "glottic keratosis"
+   ],
+   "mergedFrom": [
+    "Vocal fold leukoplakia and dysplasia"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-framework-thyroplasty",
+   "title": "Laryngeal framework thyroplasty",
+   "aliases": [
+    "isshiki thyroplasty",
+    "medialization surgery",
+    "type 1 thyroplasty"
+   ],
+   "mergedFrom": [
+    "Laryngeal framework thyroplasty"
+   ]
+  },
+  {
+   "conceptId": "ENT-posterior-glottic-stenosis",
+   "title": "Posterior glottic stenosis",
+   "aliases": [
+    "posterior glottic scar",
+    "bogdasarian types",
+    "cricoarytenoid fixation"
+   ],
+   "mergedFrom": [
+    "Posterior glottic stenosis"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngotracheal-stenosis",
+   "title": "Laryngotracheal stenosis (Myer-Cotton)",
+   "aliases": [
+    "myer cotton grading",
+    "laryngotracheal stenosis",
+    "cricotracheal resection"
+   ],
+   "mergedFrom": [
+    "Laryngotracheal stenosis (Myer-Cotton)"
+   ]
+  },
+  {
+   "conceptId": "ENT-tracheal-stenosis",
+   "title": "Tracheal stenosis (post-intubation)",
+   "aliases": [
+    "tracheal stenosis",
+    "post intubation stenosis",
+    "cuff ischaemia"
+   ],
+   "mergedFrom": [
+    "Tracheal stenosis (post-intubation)"
+   ]
+  },
+  {
+   "conceptId": "ENT-subglottic-carcinoma",
+   "title": "Subglottic carcinoma (laryngeal)",
+   "aliases": [
+    "subglottic carcinoma",
+    "delphian node",
+    "subglottic cancer"
+   ],
+   "mergedFrom": [
+    "Subglottic carcinoma (laryngeal)"
+   ]
+  },
+  {
+   "conceptId": "ENT-supraglottic-vs-glottic-carcinoma",
+   "title": "Supraglottic vs glottic carcinoma",
+   "aliases": [
+    "supraglottic cancer",
+    "glottic cancer tnm",
+    "laryngeal subsites"
+   ],
+   "mergedFrom": [
+    "Supraglottic vs glottic carcinoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-verrucous-carcinoma-of-larynx",
+   "title": "Verrucous carcinoma of larynx",
+   "aliases": [
+    "verrucous carcinoma",
+    "ackerman tumour",
+    "warty glottic tumour"
+   ],
+   "mergedFrom": [
+    "Verrucous carcinoma of larynx"
+   ]
+  },
+  {
+   "conceptId": "ENT-parotid-duct-injury",
+   "title": "Parotid duct injury (Stensen)",
+   "aliases": [
+    "stensen duct injury",
+    "parotid sialocele",
+    "salivary fistula"
+   ],
+   "mergedFrom": [
+    "Parotid duct injury (Stensen)"
+   ]
+  },
+  {
+   "conceptId": "ENT-juvenile-recurrent-parotitis",
+   "title": "Juvenile recurrent parotitis",
+   "aliases": [
+    "juvenile parotitis",
+    "jrp children",
+    "recurrent parotid child"
+   ],
+   "mergedFrom": [
+    "Juvenile recurrent parotitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-mikulicz-and-kuttner-tumour",
+   "title": "Mikulicz and Kuttner tumour (IgG4)",
+   "aliases": [
+    "kuttner tumour",
+    "mikulicz disease",
+    "igg4 sialadenitis"
+   ],
+   "mergedFrom": [
+    "Mikulicz and Kuttner tumour (IgG4)"
+   ]
+  },
+  {
+   "conceptId": "ENT-sublingual-gland-tumours",
+   "title": "Sublingual gland tumours",
+   "aliases": [
+    "sublingual tumour",
+    "sublingual malignancy",
+    "floor of mouth gland"
+   ],
+   "mergedFrom": [
+    "Sublingual gland tumours"
+   ]
+  },
+  {
+   "conceptId": "ENT-minor-salivary-gland-tumours",
+   "title": "Minor salivary gland tumours",
+   "aliases": [
+    "minor salivary tumour",
+    "palatal salivary cancer",
+    "polymorphous adeno"
+   ],
+   "mergedFrom": [
+    "Minor salivary gland tumours"
+   ]
+  },
+  {
+   "conceptId": "ENT-torus-palatinus-and-torus-mandibularis",
+   "title": "Torus palatinus and torus mandibularis",
+   "aliases": [
+    "torus palatinus",
+    "torus mandibularis",
+    "palatal exostosis"
+   ],
+   "mergedFrom": [
+    "Torus palatinus and torus mandibularis"
+   ]
+  },
+  {
+   "conceptId": "ENT-mucocele-and-fordyce-spots",
+   "title": "Mucocele and Fordyce spots (oral)",
+   "aliases": [
+    "oral mucocele",
+    "lower lip mucocele",
+    "extravasation cyst"
+   ],
+   "mergedFrom": [
+    "Mucocele and Fordyce spots (oral)"
+   ]
+  },
+  {
+   "conceptId": "ENT-pemphigus-vulgaris-vs-pemphigoid-ent",
+   "title": "Pemphigus vulgaris vs pemphigoid ENT",
+   "aliases": [
+    "pemphigus vulgaris",
+    "oral pemphigoid",
+    "nikolsky oral bullae"
+   ],
+   "mergedFrom": [
+    "Pemphigus vulgaris vs pemphigoid ENT"
+   ]
+  },
+  {
+   "conceptId": "ENT-oral-lichen-planus",
+   "title": "Oral lichen planus (ENT)",
+   "aliases": [
+    "oral lichen planus",
+    "wickham striae",
+    "erosive lichen planus"
+   ],
+   "mergedFrom": [
+    "Oral lichen planus (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-oral-candidiasis",
+   "title": "Oral candidiasis (thrush and types)",
+   "aliases": [
+    "oral candidiasis",
+    "oral thrush",
+    "hyperplastic candidiasis"
+   ],
+   "mergedFrom": [
+    "Oral candidiasis (thrush and types)"
+   ]
+  },
+  {
+   "conceptId": "ENT-masticator-and-buccal-space-infection",
+   "title": "Masticator and buccal space infection",
+   "aliases": [
+    "masticator space abscess",
+    "odontogenic trismus",
+    "buccal space infection"
+   ],
+   "mergedFrom": [
+    "Masticator and buccal space infection"
+   ]
+  },
+  {
+   "conceptId": "ENT-cervical-tuberculous-lymphadenitis",
+   "title": "Cervical tuberculous lymphadenitis",
+   "aliases": [
+    "scrofula",
+    "tb lymphadenitis",
+    "collar stud abscess"
+   ],
+   "mergedFrom": [
+    "Cervical tuberculous lymphadenitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-kikuchi-fujimoto-disease",
+   "title": "Kikuchi-Fujimoto disease (ENT)",
+   "aliases": [
+    "kikuchi fujimoto",
+    "necrotizing lymphadenitis",
+    "kikuchi cervical node"
+   ],
+   "mergedFrom": [
+    "Kikuchi-Fujimoto disease (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-castleman-disease",
+   "title": "Castleman disease (cervical ENT)",
+   "aliases": [
+    "castleman disease",
+    "hyaline vascular node",
+    "lollipop lesion ent"
+   ],
+   "mergedFrom": [
+    "Castleman disease (cervical ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-oesophageal-stricture",
+   "title": "Oesophageal stricture (benign peptic)",
+   "aliases": [
+    "peptic stricture",
+    "oesophageal stricture",
+    "bougie dilation"
+   ],
+   "mergedFrom": [
+    "Oesophageal stricture (benign peptic)"
+   ]
+  },
+  {
+   "conceptId": "ENT-schatzki-ring-and-oesophageal-webs",
+   "title": "Schatzki ring and oesophageal webs",
+   "aliases": [
+    "schatzki ring",
+    "lower oesophageal ring",
+    "steakhouse syndrome"
+   ],
+   "mergedFrom": [
+    "Schatzki ring and oesophageal webs"
+   ]
+  },
+  {
+   "conceptId": "ENT-endolymphatic-sac-tumour",
+   "title": "Endolymphatic sac tumour (VHL)",
+   "aliases": [
+    "endolymphatic sac tumour",
+    "vhl temporal tumour",
+    "elst ear"
+   ],
+   "mergedFrom": [
+    "Endolymphatic sac tumour (VHL)"
+   ]
+  },
+  {
+   "conceptId": "ENT-cerebellopontine-angle-epidermoid",
+   "title": "Cerebellopontine angle epidermoid",
+   "aliases": [
+    "cpa epidermoid",
+    "pearly tumour cpa",
+    "dwi bright cpa"
+   ],
+   "mergedFrom": [
+    "Cerebellopontine angle epidermoid"
+   ]
+  },
+  {
+   "conceptId": "ENT-facial-nerve-schwannoma",
+   "title": "Facial nerve schwannoma",
+   "aliases": [
+    "facial nerve schwannoma",
+    "geniculate schwannoma",
+    "cn7 neuroma"
+   ],
+   "mergedFrom": [
+    "Facial nerve schwannoma"
+   ]
+  },
+  {
+   "conceptId": "ENT-hemifacial-spasm",
+   "title": "Hemifacial spasm (neurovascular)",
+   "aliases": [
+    "hemifacial spasm",
+    "aica compression",
+    "jannetta decompression"
+   ],
+   "mergedFrom": [
+    "Hemifacial spasm (neurovascular)"
+   ]
+  },
+  {
+   "conceptId": "ENT-persistent-stapedial-artery",
+   "title": "Persistent stapedial artery",
+   "aliases": [
+    "persistent stapedial",
+    "absent foramen spinosum",
+    "stapedial artery ear"
+   ],
+   "mergedFrom": [
+    "Persistent stapedial artery"
+   ]
+  },
+  {
+   "conceptId": "ENT-aberrant-internal-carotid-artery",
+   "title": "Aberrant internal carotid artery",
+   "aliases": [
+    "aberrant carotid ear",
+    "retrotympanic red mass",
+    "middle ear ica"
+   ],
+   "mergedFrom": [
+    "Aberrant internal carotid artery"
+   ]
+  },
+  {
+   "conceptId": "ENT-high-riding-jugular-bulb",
+   "title": "High-riding jugular bulb",
+   "aliases": [
+    "high jugular bulb",
+    "dehiscent jugular bulb",
+    "bluish retrotympanic"
+   ],
+   "mergedFrom": [
+    "High-riding jugular bulb"
+   ]
+  },
+  {
+   "conceptId": "ENT-malignant-external-auditory-canal-scc",
+   "title": "Malignant external auditory canal SCC",
+   "aliases": [
+    "eac squamous carcinoma",
+    "pittsburgh staging ear",
+    "temporal bone cancer"
+   ],
+   "mergedFrom": [
+    "Malignant external auditory canal SCC"
+   ]
+  },
+  {
+   "conceptId": "ENT-relapsing-polychondritis",
+   "title": "Relapsing polychondritis (ENT)",
+   "aliases": [
+    "relapsing polychondritis",
+    "lobule sparing ear",
+    "autoimmune chondritis"
+   ],
+   "mergedFrom": [
+    "Relapsing polychondritis (ENT)"
+   ]
+  },
+  {
+   "conceptId": "ENT-chondrodermatitis-nodularis-helicis",
+   "title": "Chondrodermatitis nodularis helicis",
+   "aliases": [
+    "cnh ear nodule",
+    "winkler disease ear",
+    "painful helix nodule"
+   ],
+   "mergedFrom": [
+    "Chondrodermatitis nodularis helicis"
+   ]
+  },
+  {
+   "conceptId": "ENT-allergic-vs-non-allergic-rhinitis-test",
+   "title": "Allergic vs non-allergic rhinitis test",
+   "aliases": [
+    "nares rhinitis",
+    "nonallergic rhinitis",
+    "pregnancy rhinitis"
+   ],
+   "mergedFrom": [
+    "Allergic vs non-allergic rhinitis test"
+   ]
+  },
+  {
+   "conceptId": "ENT-septoplasty-vs-smr",
+   "title": "Septoplasty vs SMR (submucous)",
+   "aliases": [
+    "septoplasty",
+    "smr surgery",
+    "l strut septum"
+   ],
+   "mergedFrom": [
+    "Septoplasty vs SMR (submucous)"
+   ]
+  },
+  {
+   "conceptId": "ENT-rhinoplasty-osteotomy-and-grafts",
+   "title": "Rhinoplasty osteotomy and grafts",
+   "aliases": [
+    "rhinoplasty grafts",
+    "spreader graft",
+    "pollybeak deformity"
+   ],
+   "mergedFrom": [
+    "Rhinoplasty osteotomy and grafts"
+   ]
+  },
+  {
+   "conceptId": "ENT-csf-leak-repair",
+   "title": "CSF leak repair (Hadad-Bassagasteguy)",
+   "aliases": [
+    "hadad bassagasteguy",
+    "nasoseptal flap",
+    "skull base csf flap"
+   ],
+   "mergedFrom": [
+    "CSF leak repair (Hadad-Bassagasteguy)"
+   ]
+  },
+  {
+   "conceptId": "ENT-odontogenic-sinusitis",
+   "title": "Odontogenic sinusitis",
+   "aliases": [
+    "odontogenic sinusitis",
+    "dental maxillary sinus",
+    "unilateral foul sinus"
+   ],
+   "mergedFrom": [
+    "Odontogenic sinusitis"
+   ]
+  },
+  {
+   "conceptId": "ENT-nasal-foreign-body-in-children",
+   "title": "Nasal foreign body in children",
+   "aliases": [
+    "nasal foreign body",
+    "button battery nose",
+    "unilateral foul child"
+   ],
+   "mergedFrom": [
+    "Nasal foreign body in children"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-foreign-body-and-heimlich",
+   "title": "Laryngeal foreign body and Heimlich",
+   "aliases": [
+    "choking heimlich",
+    "airway foreign body",
+    "laryngeal choking"
+   ],
+   "mergedFrom": [
+    "Laryngeal foreign body and Heimlich"
+   ]
+  },
+  {
+   "conceptId": "ENT-cricoarytenoid-joint-arthritis",
+   "title": "Cricoarytenoid joint arthritis (RA)",
+   "aliases": [
+    "cricoarytenoid arthritis",
+    "rheumatoid larynx",
+    "bamboo nodes vocal"
+   ],
+   "mergedFrom": [
+    "Cricoarytenoid joint arthritis (RA)"
+   ]
+  },
+  {
+   "conceptId": "ENT-laryngeal-myasthenia-gravis",
+   "title": "Laryngeal myasthenia gravis",
+   "aliases": [
+    "laryngeal myasthenia",
+    "fatigable dysphonia",
+    "bulbar myasthenia ent"
+   ],
+   "mergedFrom": [
+    "Laryngeal myasthenia gravis"
+   ]
+  },
+  {
+   "conceptId": "ENT-recurrent-laryngeal-nerve-anatomy",
+   "title": "Recurrent laryngeal nerve anatomy",
+   "aliases": [
+    "nonrecurrent laryngeal",
+    "rln anatomy",
+    "aberrant subclavian rln"
+   ],
+   "mergedFrom": [
+    "Recurrent laryngeal nerve anatomy"
+   ]
+  },
+  {
+   "conceptId": "ENT-external-branch-of-sln",
+   "title": "External branch of SLN (Cernea)",
+   "aliases": [
+    "external laryngeal nerve",
+    "cernea classification",
+    "cricothyroid nerve"
+   ],
+   "mergedFrom": [
+    "External branch of SLN (Cernea)"
+   ]
+  },
+  {
+   "conceptId": "ENT-lingual-tonsil-hypertrophy",
+   "title": "Lingual tonsil hypertrophy",
+   "aliases": [
+    "lingual tonsil",
+    "base of tongue lymphoid",
+    "waldeyer lingual"
+   ],
+   "mergedFrom": [
+    "Lingual tonsil hypertrophy"
+   ]
+  },
+  {
+   "conceptId": "ENT-parapharyngeal-carotid-pseudoaneurysm",
+   "title": "Parapharyngeal carotid pseudoaneurysm",
+   "aliases": [
+    "carotid pseudoaneurysm",
+    "pulsatile tonsil mass",
+    "quinsy mimic bleed"
+   ],
+   "mergedFrom": [
+    "Parapharyngeal carotid pseudoaneurysm"
+   ]
+  },
+  {
+   "conceptId": "ENT-glossopharyngeal-neuralgia",
+   "title": "Glossopharyngeal neuralgia",
+   "aliases": [
+    "cn ix neuralgia",
+    "cn9 neuralgia",
+    "vagoglossopharyngeal"
+   ],
+   "mergedFrom": [
+    "Glossopharyngeal neuralgia"
+   ]
+  },
+  {
+   "conceptId": "ENT-pharyngocutaneous-fistula",
+   "title": "Pharyngocutaneous fistula (laryngectomy)",
+   "aliases": [
+    "pharyngocutaneous fistula",
+    "laryngectomy leak",
+    "salvage fistula"
+   ],
+   "mergedFrom": [
+    "Pharyngocutaneous fistula (laryngectomy)"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

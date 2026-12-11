@@ -1,0 +1,2909 @@
+{
+ "subject": "Anaesthesia",
+ "concepts": [
+  {
+   "conceptId": "ANE-pulse-oximetry",
+   "title": "Pulse oximetry",
+   "aliases": [
+    "spo2",
+    "oximeter",
+    "beer-lambert",
+    "methaemoglobinaemia"
+   ],
+   "mergedFrom": [
+    "Pulse oximetry"
+   ]
+  },
+  {
+   "conceptId": "ANE-brachial-plexus-blocks",
+   "title": "Brachial plexus blocks",
+   "aliases": [
+    "interscalene",
+    "supraclavicular",
+    "axillary block",
+    "upper limb block"
+   ],
+   "mergedFrom": [
+    "Brachial plexus blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-rapid-sequence-intubation",
+   "title": "Rapid sequence intubation (RSI)",
+   "aliases": [
+    "rsi",
+    "cricoid pressure",
+    "sellick manoeuvre",
+    "aspiration"
+   ],
+   "mergedFrom": [
+    "Rapid sequence intubation (RSI)"
+   ]
+  },
+  {
+   "conceptId": "ANE-post-dural-puncture-headache",
+   "title": "Post-dural puncture headache (PDPH)",
+   "aliases": [
+    "pdph",
+    "spinal headache",
+    "epidural blood patch",
+    "dural puncture"
+   ],
+   "mergedFrom": [
+    "Post-dural puncture headache (PDPH)"
+   ]
+  },
+  {
+   "conceptId": "ANE-supraglottic-airway-devices",
+   "title": "Supraglottic airway devices (LMA)",
+   "aliases": [
+    "lma",
+    "laryngeal mask",
+    "i-gel",
+    "proseal lma"
+   ],
+   "mergedFrom": [
+    "Supraglottic airway devices (LMA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-mechanical-ventilation-modes",
+   "title": "Mechanical ventilation modes",
+   "aliases": [
+    "ventilator modes",
+    "peep",
+    "pressure support",
+    "ards ventilation"
+   ],
+   "mergedFrom": [
+    "Mechanical ventilation modes"
+   ]
+  },
+  {
+   "conceptId": "ANE-postoperative-nausea-and-vomiting",
+   "title": "Postoperative nausea and vomiting (PONV)",
+   "aliases": [
+    "ponv",
+    "apfel score",
+    "ondansetron",
+    "antiemetic"
+   ],
+   "mergedFrom": [
+    "Postoperative nausea and vomiting (PONV)"
+   ]
+  },
+  {
+   "conceptId": "ANE-neuromuscular-monitoring",
+   "title": "Neuromuscular monitoring (TOF)",
+   "aliases": [
+    "train of four",
+    "tof",
+    "nerve stimulator",
+    "residual blockade"
+   ],
+   "mergedFrom": [
+    "Neuromuscular monitoring (TOF)"
+   ]
+  },
+  {
+   "conceptId": "ANE-intravenous-regional-anaesthesia",
+   "title": "Intravenous regional anaesthesia (IVRA)",
+   "aliases": [
+    "bier block",
+    "ivra",
+    "double tourniquet",
+    "prilocaine"
+   ],
+   "mergedFrom": [
+    "Intravenous regional anaesthesia (IVRA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-machine-safety",
+   "title": "Anaesthesia machine safety",
+   "aliases": [
+    "pin index",
+    "hypoxic guard",
+    "flowmeter",
+    "oxygen flush"
+   ],
+   "mergedFrom": [
+    "Anaesthesia machine safety"
+   ]
+  },
+  {
+   "conceptId": "ANE-total-intravenous-anaesthesia",
+   "title": "Total intravenous anaesthesia (TIVA)",
+   "aliases": [
+    "tiva",
+    "propofol infusion",
+    "csht",
+    "remifentanil"
+   ],
+   "mergedFrom": [
+    "Total intravenous anaesthesia (TIVA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-central-venous-cannulation",
+   "title": "Central venous cannulation (CVC)",
+   "aliases": [
+    "central line",
+    "cvc",
+    "internal jugular",
+    "seldinger"
+   ],
+   "mergedFrom": [
+    "Central venous cannulation (CVC)"
+   ]
+  },
+  {
+   "conceptId": "ANE-endotracheal-intubation",
+   "title": "Endotracheal intubation",
+   "aliases": [
+    "ett",
+    "laryngoscopy",
+    "cuff pressure",
+    "macintosh blade"
+   ],
+   "mergedFrom": [
+    "Endotracheal intubation"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-hypothermia",
+   "title": "Perioperative hypothermia",
+   "aliases": [
+    "hypothermia",
+    "redistribution",
+    "forced-air warming",
+    "osborn wave"
+   ],
+   "mergedFrom": [
+    "Perioperative hypothermia"
+   ]
+  },
+  {
+   "conceptId": "ANE-caudal-epidural-block",
+   "title": "Caudal epidural block",
+   "aliases": [
+    "caudal block",
+    "sacral hiatus",
+    "sacrococcygeal ligament",
+    "paediatric caudal"
+   ],
+   "mergedFrom": [
+    "Caudal epidural block"
+   ]
+  },
+  {
+   "conceptId": "ANE-local-anaesthetics-pharmacology",
+   "title": "Local anaesthetics pharmacology",
+   "aliases": [
+    "local anaesthetics",
+    "pka",
+    "differential block",
+    "ester amide"
+   ],
+   "mergedFrom": [
+    "Local anaesthetics pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-depth-of-anaesthesia-monitoring",
+   "title": "Depth of anaesthesia monitoring (BIS)",
+   "aliases": [
+    "bispectral index",
+    "bis",
+    "awareness",
+    "eeg monitoring"
+   ],
+   "mergedFrom": [
+    "Depth of anaesthesia monitoring (BIS)"
+   ]
+  },
+  {
+   "conceptId": "ANE-laryngospasm",
+   "title": "Laryngospasm",
+   "aliases": [
+    "laryngospasm",
+    "larson notch",
+    "nppe",
+    "glottic spasm"
+   ],
+   "mergedFrom": [
+    "Laryngospasm"
+   ]
+  },
+  {
+   "conceptId": "ANE-minimum-alveolar-concentration",
+   "title": "Minimum alveolar concentration (MAC)",
+   "aliases": [
+    "mac",
+    "mac-awake",
+    "mac-bar",
+    "volatile potency"
+   ],
+   "mergedFrom": [
+    "Minimum alveolar concentration (MAC)"
+   ]
+  },
+  {
+   "conceptId": "ANE-inhalational-anaesthetic-uptake",
+   "title": "Inhalational anaesthetic uptake",
+   "aliases": [
+    "blood-gas partition",
+    "second gas effect",
+    "diffusion hypoxia",
+    "meyer-overton"
+   ],
+   "mergedFrom": [
+    "Inhalational anaesthetic uptake"
+   ]
+  },
+  {
+   "conceptId": "ANE-arterial-line-monitoring",
+   "title": "Arterial line monitoring",
+   "aliases": [
+    "arterial line",
+    "allen test",
+    "damping",
+    "ibp waveform"
+   ],
+   "mergedFrom": [
+    "Arterial line monitoring"
+   ]
+  },
+  {
+   "conceptId": "ANE-premedication-and-anxiolysis",
+   "title": "Premedication and anxiolysis",
+   "aliases": [
+    "premedication",
+    "midazolam",
+    "sodium citrate",
+    "aspiration prophylaxis"
+   ],
+   "mergedFrom": [
+    "Premedication and anxiolysis"
+   ]
+  },
+  {
+   "conceptId": "ANE-paediatric-airway-anatomy",
+   "title": "Paediatric airway anatomy",
+   "aliases": [
+    "paediatric airway",
+    "cricoid ring",
+    "ett formula",
+    "omega epiglottis"
+   ],
+   "mergedFrom": [
+    "Paediatric airway anatomy"
+   ]
+  },
+  {
+   "conceptId": "ANE-obstetric-anaesthesia-physiology",
+   "title": "Obstetric anaesthesia physiology",
+   "aliases": [
+    "aortocaval compression",
+    "left uterine tilt",
+    "obstetric anaesthesia",
+    "supine hypotension"
+   ],
+   "mergedFrom": [
+    "Obstetric anaesthesia physiology"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-anaphylaxis",
+   "title": "Perioperative anaphylaxis",
+   "aliases": [
+    "anaphylaxis",
+    "serum tryptase",
+    "epinephrine",
+    "rocuronium allergy"
+   ],
+   "mergedFrom": [
+    "Perioperative anaphylaxis"
+   ]
+  },
+  {
+   "conceptId": "ANE-post-anaesthesia-care-unit",
+   "title": "Post-anaesthesia care unit (PACU)",
+   "aliases": [
+    "pacu",
+    "aldrete score",
+    "postop shivering",
+    "emergence"
+   ],
+   "mergedFrom": [
+    "Post-anaesthesia care unit (PACU)"
+   ]
+  },
+  {
+   "conceptId": "ANE-one-lung-ventilation",
+   "title": "One-lung ventilation (OLV)",
+   "aliases": [
+    "one-lung ventilation",
+    "double-lumen tube",
+    "hpv",
+    "thoracic anaesthesia"
+   ],
+   "mergedFrom": [
+    "One-lung ventilation (OLV)"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-fluid-therapy",
+   "title": "Perioperative fluid therapy",
+   "aliases": [
+    "ringer lactate",
+    "holliday-segar",
+    "crystalloids",
+    "hyperchloraemic acidosis"
+   ],
+   "mergedFrom": [
+    "Perioperative fluid therapy"
+   ]
+  },
+  {
+   "conceptId": "ANE-transversus-abdominis-plane-block",
+   "title": "Transversus abdominis plane (TAP) block",
+   "aliases": [
+    "tap block",
+    "abdominal wall block",
+    "petit triangle",
+    "subcostal tap"
+   ],
+   "mergedFrom": [
+    "Transversus abdominis plane (TAP) block"
+   ]
+  },
+  {
+   "conceptId": "ANE-femoral-and-adductor-canal-blocks",
+   "title": "Femoral and adductor canal blocks",
+   "aliases": [
+    "femoral block",
+    "adductor canal",
+    "saphenous nerve",
+    "fascia iliaca"
+   ],
+   "mergedFrom": [
+    "Femoral and adductor canal blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-neuroanaesthesia-and-icp-control",
+   "title": "Neuroanaesthesia and ICP control",
+   "aliases": [
+    "icp",
+    "cpp",
+    "hyperventilation",
+    "neuroanaesthesia"
+   ],
+   "mergedFrom": [
+    "Neuroanaesthesia and ICP control"
+   ]
+  },
+  {
+   "conceptId": "ANE-laparoscopic-pneumoperitoneum",
+   "title": "Laparoscopic pneumoperitoneum",
+   "aliases": [
+    "pneumoperitoneum",
+    "co2 insufflation",
+    "laparoscopy",
+    "subcutaneous emphysema"
+   ],
+   "mergedFrom": [
+    "Laparoscopic pneumoperitoneum"
+   ]
+  },
+  {
+   "conceptId": "ANE-chronic-pain-and-sympathetic-blocks",
+   "title": "Chronic pain and sympathetic blocks",
+   "aliases": [
+    "stellate ganglion",
+    "coeliac plexus",
+    "crps",
+    "cancer pain"
+   ],
+   "mergedFrom": [
+    "Chronic pain and sympathetic blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-airway-fire-in-operating-theatre",
+   "title": "Airway fire in operating theatre",
+   "aliases": [
+    "airway fire",
+    "fire triad",
+    "laser ett",
+    "surgical fire"
+   ],
+   "mergedFrom": [
+    "Airway fire in operating theatre"
+   ]
+  },
+  {
+   "conceptId": "ANE-spinal-epidural-haematoma",
+   "title": "Spinal epidural haematoma",
+   "aliases": [
+    "epidural haematoma",
+    "asra guidelines",
+    "neuraxial bleeding",
+    "lmwh interval"
+   ],
+   "mergedFrom": [
+    "Spinal epidural haematoma"
+   ]
+  },
+  {
+   "conceptId": "ANE-combined-spinal-epidural",
+   "title": "Combined spinal-epidural (CSE)",
+   "aliases": [
+    "cse",
+    "needle-through-needle",
+    "walking epidural",
+    "labour analgesia"
+   ],
+   "mergedFrom": [
+    "Combined spinal-epidural (CSE)"
+   ]
+  },
+  {
+   "conceptId": "ANE-erector-spinae-plane-block",
+   "title": "Erector spinae plane (ESP) block",
+   "aliases": [
+    "esp block",
+    "erector spinae",
+    "fascial plane block",
+    "transverse process"
+   ],
+   "mergedFrom": [
+    "Erector spinae plane (ESP) block"
+   ]
+  },
+  {
+   "conceptId": "ANE-sciatic-and-popliteal-blocks",
+   "title": "Sciatic and popliteal blocks",
+   "aliases": [
+    "sciatic block",
+    "popliteal block",
+    "vloka sheath",
+    "foot surgery block"
+   ],
+   "mergedFrom": [
+    "Sciatic and popliteal blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-ankle-block",
+   "title": "Ankle block",
+   "aliases": [
+    "ankle block",
+    "sural nerve",
+    "tibial nerve",
+    "forefoot block"
+   ],
+   "mergedFrom": [
+    "Ankle block"
+   ]
+  },
+  {
+   "conceptId": "ANE-thoracic-paravertebral-block",
+   "title": "Thoracic paravertebral block (PVB)",
+   "aliases": [
+    "paravertebral block",
+    "pvb",
+    "thoracic analgesia",
+    "costotransverse"
+   ],
+   "mergedFrom": [
+    "Thoracic paravertebral block (PVB)"
+   ]
+  },
+  {
+   "conceptId": "ANE-awake-fibreoptic-intubation",
+   "title": "Awake fibreoptic intubation (AFOI)",
+   "aliases": [
+    "afoi",
+    "awake intubation",
+    "transtracheal block",
+    "fibreoptic"
+   ],
+   "mergedFrom": [
+    "Awake fibreoptic intubation (AFOI)"
+   ]
+  },
+  {
+   "conceptId": "ANE-video-laryngoscopy",
+   "title": "Video laryngoscopy",
+   "aliases": [
+    "video laryngoscope",
+    "glidescope",
+    "hyperangulated blade",
+    "rigid stylet"
+   ],
+   "mergedFrom": [
+    "Video laryngoscopy"
+   ]
+  },
+  {
+   "conceptId": "ANE-high-flow-nasal-cannula",
+   "title": "High-flow nasal cannula (HFNC)",
+   "aliases": [
+    "hfnc",
+    "thrive",
+    "apnoeic oxygenation",
+    "humidified oxygen"
+   ],
+   "mergedFrom": [
+    "High-flow nasal cannula (HFNC)"
+   ]
+  },
+  {
+   "conceptId": "ANE-non-invasive-ventilation",
+   "title": "Non-invasive ventilation (NIV)",
+   "aliases": [
+    "niv",
+    "bipap",
+    "cpap",
+    "copd exacerbation"
+   ],
+   "mergedFrom": [
+    "Non-invasive ventilation (NIV)"
+   ]
+  },
+  {
+   "conceptId": "ANE-paco2-etco2-gradient",
+   "title": "PaCO2-ETCO2 gradient",
+   "aliases": [
+    "etco2 gradient",
+    "alveolar dead space",
+    "bohr equation",
+    "dead space"
+   ],
+   "mergedFrom": [
+    "PaCO2-ETCO2 gradient"
+   ]
+  },
+  {
+   "conceptId": "ANE-pulmonary-artery-catheter",
+   "title": "Pulmonary artery catheter (PAC)",
+   "aliases": [
+    "swan-ganz",
+    "pcwp",
+    "thermodilution",
+    "pa catheter"
+   ],
+   "mergedFrom": [
+    "Pulmonary artery catheter (PAC)"
+   ]
+  },
+  {
+   "conceptId": "ANE-cvp-waveform-interpretation",
+   "title": "CVP waveform interpretation",
+   "aliases": [
+    "cvp waveform",
+    "cannon a wave",
+    "giant v wave",
+    "jvp waves"
+   ],
+   "mergedFrom": [
+    "CVP waveform interpretation"
+   ]
+  },
+  {
+   "conceptId": "ANE-preoperative-cardiac-risk",
+   "title": "Preoperative cardiac risk (RCRI)",
+   "aliases": [
+    "rcri",
+    "lee index",
+    "mets",
+    "cardiac clearance"
+   ],
+   "mergedFrom": [
+    "Preoperative cardiac risk (RCRI)"
+   ]
+  },
+  {
+   "conceptId": "ANE-preoperative-pulmonary-risk",
+   "title": "Preoperative pulmonary risk",
+   "aliases": [
+    "stop-bang",
+    "smoking cessation",
+    "atelectasis",
+    "pulmonary risk"
+   ],
+   "mergedFrom": [
+    "Preoperative pulmonary risk"
+   ]
+  },
+  {
+   "conceptId": "ANE-massive-transfusion-protocol",
+   "title": "Massive transfusion protocol (MTP)",
+   "aliases": [
+    "massive transfusion",
+    "mtp",
+    "citrate toxicity",
+    "trali taco"
+   ],
+   "mergedFrom": [
+    "Massive transfusion protocol (MTP)"
+   ]
+  },
+  {
+   "conceptId": "ANE-viscoelastic-testing",
+   "title": "Viscoelastic testing (TEG/ROTEM)",
+   "aliases": [
+    "teg",
+    "rotem",
+    "r time",
+    "ly30"
+   ],
+   "mergedFrom": [
+    "Viscoelastic testing (TEG/ROTEM)"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-glycaemic-control",
+   "title": "Perioperative glycaemic control",
+   "aliases": [
+    "sglt2 inhibitor",
+    "euglycaemic dka",
+    "perioperative diabetes",
+    "glucose target"
+   ],
+   "mergedFrom": [
+    "Perioperative glycaemic control"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-myasthenia-gravis",
+   "title": "Anaesthesia in myasthenia gravis",
+   "aliases": [
+    "myasthenia gravis",
+    "pyridostigmine",
+    "leventhal score",
+    "mg anaesthesia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in myasthenia gravis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-phaeochromocytoma",
+   "title": "Anaesthesia in phaeochromocytoma",
+   "aliases": [
+    "phaeochromocytoma",
+    "phenoxybenzamine",
+    "roizen criteria",
+    "alpha blockade"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in phaeochromocytoma"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-renal-failure",
+   "title": "Anaesthesia in renal failure",
+   "aliases": [
+    "ckd anaesthesia",
+    "esrd anaesthesia",
+    "renal failure",
+    "dialysis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in renal failure"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-liver-disease",
+   "title": "Anaesthesia in liver disease",
+   "aliases": [
+    "cirrhosis anaesthesia",
+    "child-pugh",
+    "liver failure",
+    "hepatic flow"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in liver disease"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-morbid-obesity",
+   "title": "Anaesthesia in morbid obesity",
+   "aliases": [
+    "morbid obesity",
+    "ramped position",
+    "help position",
+    "bariatric"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in morbid obesity"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-ect",
+   "title": "Anaesthesia for ECT",
+   "aliases": [
+    "ect anaesthesia",
+    "methohexital",
+    "modified ect",
+    "seizure duration"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for ECT"
+   ]
+  },
+  {
+   "conceptId": "ANE-turp-syndrome",
+   "title": "TURP syndrome",
+   "aliases": [
+    "turp syndrome",
+    "glycine toxicity",
+    "hyponatraemia",
+    "monopolar turp"
+   ],
+   "mergedFrom": [
+    "TURP syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-aortic-stenosis",
+   "title": "Anaesthesia for aortic stenosis",
+   "aliases": [
+    "aortic stenosis",
+    "severe as",
+    "valvular stenosis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for aortic stenosis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-mitral-stenosis",
+   "title": "Anaesthesia for mitral stenosis",
+   "aliases": [
+    "mitral stenosis",
+    "rheumatic ms",
+    "la enlargement"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for mitral stenosis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-hocm",
+   "title": "Anaesthesia for HOCM",
+   "aliases": [
+    "hocm",
+    "hcm",
+    "lvot obstruction",
+    "hypertrophic cm"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for HOCM"
+   ]
+  },
+  {
+   "conceptId": "ANE-cardiopulmonary-bypass",
+   "title": "Cardiopulmonary bypass (CPB)",
+   "aliases": [
+    "cpb",
+    "heart lung machine",
+    "heparin protamine"
+   ],
+   "mergedFrom": [
+    "Cardiopulmonary bypass (CPB)"
+   ]
+  },
+  {
+   "conceptId": "ANE-intraoperative-tee-monitoring",
+   "title": "Intraoperative TEE monitoring",
+   "aliases": [
+    "tee",
+    "transoesophageal echo",
+    "transesophageal echo"
+   ],
+   "mergedFrom": [
+    "Intraoperative TEE monitoring"
+   ]
+  },
+  {
+   "conceptId": "ANE-cardioversion-and-defibrillation",
+   "title": "Cardioversion and defibrillation",
+   "aliases": [
+    "defibrillation",
+    "cardioversion",
+    "biphasic shock"
+   ],
+   "mergedFrom": [
+    "Cardioversion and defibrillation"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-pacemaker-and-icd",
+   "title": "Perioperative pacemaker and ICD",
+   "aliases": [
+    "pacemaker",
+    "icd",
+    "magnet application",
+    "cied"
+   ],
+   "mergedFrom": [
+    "Perioperative pacemaker and ICD"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-burns-patients",
+   "title": "Anaesthesia in burns patients",
+   "aliases": [
+    "burns anaesthesia",
+    "parkland formula",
+    "inhalation injury"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in burns patients"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-trauma-and-shock",
+   "title": "Anaesthesia in trauma and shock",
+   "aliases": [
+    "trauma anaesthesia",
+    "haemorrhagic shock",
+    "damage control"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in trauma and shock"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-elderly-patients",
+   "title": "Anaesthesia in elderly patients",
+   "aliases": [
+    "geriatric anaesthesia",
+    "elderly physiology",
+    "postop delirium"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in elderly patients"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-neonates",
+   "title": "Anaesthesia in neonates",
+   "aliases": [
+    "neonatal anaesthesia",
+    "neonate physiology",
+    "premature infant"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in neonates"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-ophthalmic-surgery",
+   "title": "Anaesthesia for ophthalmic surgery",
+   "aliases": [
+    "oculocardiac reflex",
+    "ophthalmic anaesthesia",
+    "intraocular pressure"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for ophthalmic surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-thyroid-surgery",
+   "title": "Anaesthesia for thyroid surgery",
+   "aliases": [
+    "thyroid surgery",
+    "thyroid storm",
+    "rln injury",
+    "neck haematoma"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for thyroid surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-carotid-surgery",
+   "title": "Anaesthesia for carotid surgery",
+   "aliases": [
+    "carotid endarterectomy",
+    "cea anaesthesia",
+    "cerebral perfusion"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for carotid surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-sickle-cell-disease",
+   "title": "Anaesthesia in sickle cell disease",
+   "aliases": [
+    "sickle cell",
+    "scd anaesthesia",
+    "hbss",
+    "sickle crisis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in sickle cell disease"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-asthma-and-copd",
+   "title": "Anaesthesia in asthma and COPD",
+   "aliases": [
+    "asthma anaesthesia",
+    "copd anaesthesia",
+    "bronchospasm",
+    "auto-peep"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in asthma and COPD"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-pulmonary-hypertension",
+   "title": "Anaesthesia in pulmonary hypertension",
+   "aliases": [
+    "pulmonary hypertension",
+    "phtn",
+    "rv failure",
+    "pvr"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in pulmonary hypertension"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-spinal-cord-injury",
+   "title": "Anaesthesia in spinal cord injury",
+   "aliases": [
+    "autonomic dysreflexia",
+    "spinal cord injury",
+    "sci anaesthesia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in spinal cord injury"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-neuromuscular-diseases",
+   "title": "Anaesthesia in neuromuscular diseases",
+   "aliases": [
+    "duchenne",
+    "muscular dystrophy",
+    "guillain barre",
+    "myotonia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in neuromuscular diseases"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-porphyria",
+   "title": "Anaesthesia in porphyria",
+   "aliases": [
+    "porphyria",
+    "acute porphyria",
+    "aip anaesthesia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in porphyria"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-carcinoid-syndrome",
+   "title": "Anaesthesia in carcinoid syndrome",
+   "aliases": [
+    "carcinoid syndrome",
+    "carcinoid crisis",
+    "octreotide"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in carcinoid syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-preeclampsia",
+   "title": "Anaesthesia in preeclampsia",
+   "aliases": [
+    "preeclampsia",
+    "eclampsia",
+    "magnesium toxicity",
+    "hellp"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in preeclampsia"
+   ]
+  },
+  {
+   "conceptId": "ANE-postpartum-haemorrhage-anaesthesia",
+   "title": "Postpartum haemorrhage anaesthesia",
+   "aliases": [
+    "pph",
+    "postpartum haemorrhage",
+    "uterotonics",
+    "oxytocin"
+   ],
+   "mergedFrom": [
+    "Postpartum haemorrhage anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-congenital-heart-disease",
+   "title": "Anaesthesia in congenital heart disease",
+   "aliases": [
+    "tetralogy of fallot",
+    "tof",
+    "tet spell",
+    "congenital heart"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in congenital heart disease"
+   ]
+  },
+  {
+   "conceptId": "ANE-awake-craniotomy-anaesthesia",
+   "title": "Awake craniotomy anaesthesia",
+   "aliases": [
+    "awake craniotomy",
+    "scalp block",
+    "cortical mapping"
+   ],
+   "mergedFrom": [
+    "Awake craniotomy anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-cervical-plexus-block",
+   "title": "Cervical plexus block",
+   "aliases": [
+    "cervical plexus",
+    "superficial cervical",
+    "deep cervical block"
+   ],
+   "mergedFrom": [
+    "Cervical plexus block"
+   ]
+  },
+  {
+   "conceptId": "ANE-intercostal-nerve-block",
+   "title": "Intercostal nerve block",
+   "aliases": [
+    "intercostal block",
+    "rib fracture block",
+    "van neurovascular"
+   ],
+   "mergedFrom": [
+    "Intercostal nerve block"
+   ]
+  },
+  {
+   "conceptId": "ANE-lumbar-plexus-block",
+   "title": "Lumbar plexus block",
+   "aliases": [
+    "lumbar plexus",
+    "psoas compartment",
+    "hip analgesia"
+   ],
+   "mergedFrom": [
+    "Lumbar plexus block"
+   ]
+  },
+  {
+   "conceptId": "ANE-pecs-and-serratus-plane-blocks",
+   "title": "PECS and serratus plane blocks",
+   "aliases": [
+    "pecs block",
+    "pecs ii",
+    "serratus anterior plane"
+   ],
+   "mergedFrom": [
+    "PECS and serratus plane blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-quadratus-lumborum-block",
+   "title": "Quadratus lumborum (QL) block",
+   "aliases": [
+    "ql block",
+    "quadratus lumborum",
+    "abdominal block"
+   ],
+   "mergedFrom": [
+    "Quadratus lumborum (QL) block"
+   ]
+  },
+  {
+   "conceptId": "ANE-intravenous-lidocaine-infusion",
+   "title": "Intravenous lidocaine infusion",
+   "aliases": [
+    "iv lidocaine",
+    "lidocaine infusion",
+    "eras analgesia"
+   ],
+   "mergedFrom": [
+    "Intravenous lidocaine infusion"
+   ]
+  },
+  {
+   "conceptId": "ANE-patient-controlled-analgesia",
+   "title": "Patient-controlled analgesia (PCA)",
+   "aliases": [
+    "pca",
+    "lockout interval",
+    "opioid pca"
+   ],
+   "mergedFrom": [
+    "Patient-controlled analgesia (PCA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-multimodal-analgesia-and-eras",
+   "title": "Multimodal analgesia and ERAS",
+   "aliases": [
+    "eras",
+    "multimodal analgesia",
+    "opioid sparing"
+   ],
+   "mergedFrom": [
+    "Multimodal analgesia and ERAS"
+   ]
+  },
+  {
+   "conceptId": "ANE-ketamine-pharmacology-and-uses",
+   "title": "Ketamine pharmacology and uses",
+   "aliases": [
+    "ketamine",
+    "nmda antagonist",
+    "dissociative anaesthesia"
+   ],
+   "mergedFrom": [
+    "Ketamine pharmacology and uses"
+   ]
+  },
+  {
+   "conceptId": "ANE-nitrous-oxide-contraindications",
+   "title": "Nitrous oxide contraindications",
+   "aliases": [
+    "nitrous oxide",
+    "n2o",
+    "methionine synthase",
+    "closed air space"
+   ],
+   "mergedFrom": [
+    "Nitrous oxide contraindications"
+   ]
+  },
+  {
+   "conceptId": "ANE-desflurane-and-vaporizer-physics",
+   "title": "Desflurane and vaporizer physics",
+   "aliases": [
+    "desflurane",
+    "tec 6 vaporizer",
+    "saturated vapour pressure"
+   ],
+   "mergedFrom": [
+    "Desflurane and vaporizer physics"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-vaporizer-safety",
+   "title": "Anaesthesia vaporizer safety",
+   "aliases": [
+    "vaporizer safety",
+    "interlock",
+    "pumping effect",
+    "tilting"
+   ],
+   "mergedFrom": [
+    "Anaesthesia vaporizer safety"
+   ]
+  },
+  {
+   "conceptId": "ANE-oxygen-failure-safety-devices",
+   "title": "Oxygen failure safety devices",
+   "aliases": [
+    "oxygen failure",
+    "hypoxic guard",
+    "link-25",
+    "pin index"
+   ],
+   "mergedFrom": [
+    "Oxygen failure safety devices"
+   ]
+  },
+  {
+   "conceptId": "ANE-waste-gas-scavenging-systems",
+   "title": "Waste gas scavenging systems",
+   "aliases": [
+    "scavenging",
+    "waste anaesthetic gas",
+    "wag",
+    "apl valve"
+   ],
+   "mergedFrom": [
+    "Waste gas scavenging systems"
+   ]
+  },
+  {
+   "conceptId": "ANE-electrical-safety-in-ot",
+   "title": "Electrical safety in OT",
+   "aliases": [
+    "electrical safety",
+    "microshock",
+    "line isolation",
+    "macroshock"
+   ],
+   "mergedFrom": [
+    "Electrical safety in OT"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-positioning-injuries",
+   "title": "Perioperative positioning injuries",
+   "aliases": [
+    "positioning injury",
+    "ulnar nerve",
+    "common peroneal",
+    "povl"
+   ],
+   "mergedFrom": [
+    "Perioperative positioning injuries"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-vte-prophylaxis",
+   "title": "Perioperative VTE prophylaxis",
+   "aliases": [
+    "vte prophylaxis",
+    "dvt",
+    "pulmonary embolism",
+    "caprini"
+   ],
+   "mergedFrom": [
+    "Perioperative VTE prophylaxis"
+   ]
+  },
+  {
+   "conceptId": "ANE-acid-base-interpretation",
+   "title": "Acid-base interpretation (ABG)",
+   "aliases": [
+    "abg",
+    "acid-base",
+    "winter formula",
+    "anion gap"
+   ],
+   "mergedFrom": [
+    "Acid-base interpretation (ABG)"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-hyperkalaemia",
+   "title": "Perioperative hyperkalaemia",
+   "aliases": [
+    "hyperkalaemia",
+    "peaked t waves",
+    "calcium gluconate"
+   ],
+   "mergedFrom": [
+    "Perioperative hyperkalaemia"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-sodium-disorders",
+   "title": "Perioperative sodium disorders",
+   "aliases": [
+    "hyponatraemia",
+    "hypernatraemia",
+    "ods",
+    "osmotic demyelination"
+   ],
+   "mergedFrom": [
+    "Perioperative sodium disorders"
+   ]
+  },
+  {
+   "conceptId": "ANE-sepsis-and-septic-shock-icu",
+   "title": "Sepsis and septic shock ICU",
+   "aliases": [
+    "septic shock",
+    "sepsis bundle",
+    "noradrenaline",
+    "surviving sepsis"
+   ],
+   "mergedFrom": [
+    "Sepsis and septic shock ICU"
+   ]
+  },
+  {
+   "conceptId": "ANE-brain-death-and-donor-management",
+   "title": "Brain death and donor management",
+   "aliases": [
+    "brain death",
+    "apnoea test",
+    "brainstem reflexes"
+   ],
+   "mergedFrom": [
+    "Brain death and donor management"
+   ]
+  },
+  {
+   "conceptId": "ANE-icu-sedation-and-delirium",
+   "title": "ICU sedation and delirium",
+   "aliases": [
+    "icu delirium",
+    "rass",
+    "cam-icu",
+    "sedation"
+   ],
+   "mergedFrom": [
+    "ICU sedation and delirium"
+   ]
+  },
+  {
+   "conceptId": "ANE-weaning-from-mechanical-ventilation",
+   "title": "Weaning from mechanical ventilation",
+   "aliases": [
+    "ventilator weaning",
+    "rsbi",
+    "sbt",
+    "cuff leak test"
+   ],
+   "mergedFrom": [
+    "Weaning from mechanical ventilation"
+   ]
+  },
+  {
+   "conceptId": "ANE-emergency-surgical-airway",
+   "title": "Emergency surgical airway (eFONA)",
+   "aliases": [
+    "efona",
+    "cricothyroidotomy",
+    "cico",
+    "scalpel bougie"
+   ],
+   "mergedFrom": [
+    "Emergency surgical airway (eFONA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-mitral-regurgitation",
+   "title": "Anaesthesia for mitral regurgitation",
+   "aliases": [
+    "mitral regurgitation",
+    "severe mr",
+    "regurgitant fraction"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for mitral regurgitation"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-aortic-regurgitation",
+   "title": "Anaesthesia for aortic regurgitation",
+   "aliases": [
+    "aortic regurgitation",
+    "aortic insufficiency",
+    "severe ar"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for aortic regurgitation"
+   ]
+  },
+  {
+   "conceptId": "ANE-cardiac-tamponade-anaesthesia",
+   "title": "Cardiac tamponade anaesthesia",
+   "aliases": [
+    "cardiac tamponade",
+    "beck triad",
+    "pericardiocentesis"
+   ],
+   "mergedFrom": [
+    "Cardiac tamponade anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-abdominal-aortic-aneurysm-repair",
+   "title": "Abdominal aortic aneurysm repair",
+   "aliases": [
+    "aaa repair",
+    "aortic cross-clamp",
+    "unclamping hypotension"
+   ],
+   "mergedFrom": [
+    "Abdominal aortic aneurysm repair"
+   ]
+  },
+  {
+   "conceptId": "ANE-thoracic-aortic-dissection-anaesthesia",
+   "title": "Thoracic aortic dissection anaesthesia",
+   "aliases": [
+    "aortic dissection",
+    "stanford type a",
+    "impulse control"
+   ],
+   "mergedFrom": [
+    "Thoracic aortic dissection anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-mediastinal-mass",
+   "title": "Anaesthesia for mediastinal mass",
+   "aliases": [
+    "mediastinal mass",
+    "anterior mediastinal",
+    "airway collapse"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for mediastinal mass"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-bronchoscopy",
+   "title": "Anaesthesia for bronchoscopy",
+   "aliases": [
+    "bronchoscopy",
+    "rigid bronchoscopy",
+    "jet ventilation"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for bronchoscopy"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-tracheostomy",
+   "title": "Anaesthesia for tracheostomy",
+   "aliases": [
+    "tracheostomy",
+    "tracheotomy",
+    "innominate fistula"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for tracheostomy"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-liver-transplant",
+   "title": "Anaesthesia for liver transplant",
+   "aliases": [
+    "liver transplant",
+    "reperfusion syndrome",
+    "anhepatic phase"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for liver transplant"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-renal-transplant",
+   "title": "Anaesthesia for renal transplant",
+   "aliases": [
+    "renal transplant",
+    "kidney transplant",
+    "graft perfusion"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for renal transplant"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-cerebral-aneurysm",
+   "title": "Anaesthesia for cerebral aneurysm",
+   "aliases": [
+    "cerebral aneurysm",
+    "sah clipping",
+    "transmural pressure"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for cerebral aneurysm"
+   ]
+  },
+  {
+   "conceptId": "ANE-sitting-craniotomy-anaesthesia",
+   "title": "Sitting craniotomy anaesthesia",
+   "aliases": [
+    "sitting craniotomy",
+    "posterior fossa",
+    "mill-wheel murmur"
+   ],
+   "mergedFrom": [
+    "Sitting craniotomy anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-spinal-cord-monitoring",
+   "title": "Spinal cord monitoring (SSEP/MEP)",
+   "aliases": [
+    "ionm",
+    "ssep",
+    "mep",
+    "evoked potentials"
+   ],
+   "mergedFrom": [
+    "Spinal cord monitoring (SSEP/MEP)"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-scoliosis-surgery",
+   "title": "Anaesthesia for scoliosis surgery",
+   "aliases": [
+    "scoliosis",
+    "cobb angle",
+    "stagnara wake-up"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for scoliosis surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-hip-fracture-and-bcis",
+   "title": "Hip fracture and BCIS",
+   "aliases": [
+    "bcis",
+    "bone cement",
+    "hip hemiarthroplasty"
+   ],
+   "mergedFrom": [
+    "Hip fracture and BCIS"
+   ]
+  },
+  {
+   "conceptId": "ANE-tourniquet-physiology-and-hazards",
+   "title": "Tourniquet physiology and hazards",
+   "aliases": [
+    "tourniquet",
+    "tourniquet pain",
+    "reperfusion acidosis"
+   ],
+   "mergedFrom": [
+    "Tourniquet physiology and hazards"
+   ]
+  },
+  {
+   "conceptId": "ANE-fat-embolism-syndrome",
+   "title": "Fat embolism syndrome",
+   "aliases": [
+    "fat embolism",
+    "fes",
+    "gurd criteria",
+    "petechial rash"
+   ],
+   "mergedFrom": [
+    "Fat embolism syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-osa-patients",
+   "title": "Anaesthesia in OSA patients",
+   "aliases": [
+    "osa",
+    "stop-bang",
+    "sleep apnoea",
+    "cpap"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in OSA patients"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-bariatric-surgery",
+   "title": "Anaesthesia for bariatric surgery",
+   "aliases": [
+    "bariatric surgery",
+    "ramped position",
+    "lean body weight"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for bariatric surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-addison-disease",
+   "title": "Anaesthesia in Addison disease",
+   "aliases": [
+    "addison disease",
+    "adrenal crisis",
+    "stress-dose steroids"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Addison disease"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-acromegaly",
+   "title": "Anaesthesia in acromegaly",
+   "aliases": [
+    "acromegaly",
+    "macroglossia",
+    "pituitary adenoma"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in acromegaly"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-down-syndrome",
+   "title": "Anaesthesia in Down syndrome",
+   "aliases": [
+    "down syndrome",
+    "trisomy 21",
+    "atlantoaxial instability"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Down syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-rheumatoid-arthritis",
+   "title": "Anaesthesia in rheumatoid arthritis",
+   "aliases": [
+    "rheumatoid arthritis",
+    "cricoarytenoid",
+    "atlantoaxial subluxation"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in rheumatoid arthritis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-ankylosing-spondylitis",
+   "title": "Anaesthesia in ankylosing spondylitis",
+   "aliases": [
+    "ankylosing spondylitis",
+    "bamboo spine",
+    "paramedian spinal"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in ankylosing spondylitis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-marfan-syndrome",
+   "title": "Anaesthesia in Marfan syndrome",
+   "aliases": [
+    "marfan syndrome",
+    "aortic root dilation",
+    "dural ectasia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Marfan syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-fascia-iliaca-compartment-block",
+   "title": "Fascia iliaca compartment block",
+   "aliases": [
+    "fascia iliaca",
+    "ficb",
+    "hip fracture block"
+   ],
+   "mergedFrom": [
+    "Fascia iliaca compartment block"
+   ]
+  },
+  {
+   "conceptId": "ANE-rectus-sheath-block",
+   "title": "Rectus sheath block",
+   "aliases": [
+    "rectus sheath",
+    "rsb",
+    "umbilical hernia block"
+   ],
+   "mergedFrom": [
+    "Rectus sheath block"
+   ]
+  },
+  {
+   "conceptId": "ANE-peng-block-for-hip-analgesia",
+   "title": "PENG block for hip analgesia",
+   "aliases": [
+    "peng block",
+    "pericapsular nerve",
+    "hip capsule block"
+   ],
+   "mergedFrom": [
+    "PENG block for hip analgesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-stellate-ganglion-block",
+   "title": "Stellate ganglion block",
+   "aliases": [
+    "stellate ganglion",
+    "chassaignac tubercle",
+    "horner syndrome"
+   ],
+   "mergedFrom": [
+    "Stellate ganglion block"
+   ]
+  },
+  {
+   "conceptId": "ANE-coeliac-plexus-block",
+   "title": "Coeliac plexus block",
+   "aliases": [
+    "coeliac plexus",
+    "celiac plexus",
+    "pancreatic cancer pain"
+   ],
+   "mergedFrom": [
+    "Coeliac plexus block"
+   ]
+  },
+  {
+   "conceptId": "ANE-superior-laryngeal-nerve-block",
+   "title": "Superior laryngeal nerve block",
+   "aliases": [
+    "superior laryngeal",
+    "airway blocks",
+    "translaryngeal block"
+   ],
+   "mergedFrom": [
+    "Superior laryngeal nerve block"
+   ]
+  },
+  {
+   "conceptId": "ANE-retrobulbar-and-peribulbar-blocks",
+   "title": "Retrobulbar and peribulbar blocks",
+   "aliases": [
+    "retrobulbar block",
+    "peribulbar block",
+    "brainstem anaesthesia"
+   ],
+   "mergedFrom": [
+    "Retrobulbar and peribulbar blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-etomidate-pharmacology-and-adrenal",
+   "title": "Etomidate pharmacology and adrenal",
+   "aliases": [
+    "etomidate",
+    "11-beta-hydroxylase",
+    "myoclonus"
+   ],
+   "mergedFrom": [
+    "Etomidate pharmacology and adrenal"
+   ]
+  },
+  {
+   "conceptId": "ANE-thiopentone-pharmacology",
+   "title": "Thiopentone pharmacology",
+   "aliases": [
+    "thiopentone",
+    "thiopental",
+    "intra-arterial injection"
+   ],
+   "mergedFrom": [
+    "Thiopentone pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-sugammadex-pharmacology",
+   "title": "Sugammadex pharmacology",
+   "aliases": [
+    "sugammadex",
+    "cyclodextrin",
+    "rocuronium reversal"
+   ],
+   "mergedFrom": [
+    "Sugammadex pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-neostigmine-and-anticholinesterases",
+   "title": "Neostigmine and anticholinesterases",
+   "aliases": [
+    "neostigmine",
+    "edrophonium",
+    "glycopyrrolate",
+    "ceiling effect"
+   ],
+   "mergedFrom": [
+    "Neostigmine and anticholinesterases"
+   ]
+  },
+  {
+   "conceptId": "ANE-remifentanil-and-context-sensitive-t1-2",
+   "title": "Remifentanil and context-sensitive T1/2",
+   "aliases": [
+    "remifentanil",
+    "context-sensitive",
+    "esterase metabolism"
+   ],
+   "mergedFrom": [
+    "Remifentanil and context-sensitive T1/2"
+   ]
+  },
+  {
+   "conceptId": "ANE-local-anaesthetic-adjuvants",
+   "title": "Local anaesthetic adjuvants",
+   "aliases": [
+    "la adjuvants",
+    "adrenaline adjuvant",
+    "dexamethasone block"
+   ],
+   "mergedFrom": [
+    "Local anaesthetic adjuvants"
+   ]
+  },
+  {
+   "conceptId": "ANE-carbon-dioxide-absorbents",
+   "title": "Carbon dioxide absorbents",
+   "aliases": [
+    "soda lime",
+    "amsorb",
+    "compound a",
+    "co2 absorbent"
+   ],
+   "mergedFrom": [
+    "Carbon dioxide absorbents"
+   ]
+  },
+  {
+   "conceptId": "ANE-oxygen-haemoglobin-dissociation-curve",
+   "title": "Oxygen-haemoglobin dissociation curve",
+   "aliases": [
+    "oxyhaemoglobin curve",
+    "p50",
+    "bohr effect",
+    "2,3-dpg"
+   ],
+   "mergedFrom": [
+    "Oxygen-haemoglobin dissociation curve"
+   ]
+  },
+  {
+   "conceptId": "ANE-hypoxic-pulmonary-vasoconstriction",
+   "title": "Hypoxic pulmonary vasoconstriction",
+   "aliases": [
+    "hpv",
+    "pulmonary spasm",
+    "shunt fraction"
+   ],
+   "mergedFrom": [
+    "Hypoxic pulmonary vasoconstriction"
+   ]
+  },
+  {
+   "conceptId": "ANE-ards-lung-protective-ventilation",
+   "title": "ARDS lung-protective ventilation",
+   "aliases": [
+    "ards ventilation",
+    "ardsnet",
+    "driving pressure",
+    "plateau pressure"
+   ],
+   "mergedFrom": [
+    "ARDS lung-protective ventilation"
+   ]
+  },
+  {
+   "conceptId": "ANE-prone-positioning-in-ards",
+   "title": "Prone positioning in ARDS",
+   "aliases": [
+    "prone ards",
+    "proseva",
+    "dorsal recruitment"
+   ],
+   "mergedFrom": [
+    "Prone positioning in ARDS"
+   ]
+  },
+  {
+   "conceptId": "ANE-ecmo-principles-in-icu",
+   "title": "ECMO principles in ICU",
+   "aliases": [
+    "ecmo",
+    "vv-ecmo",
+    "va-ecmo",
+    "harlequin syndrome"
+   ],
+   "mergedFrom": [
+    "ECMO principles in ICU"
+   ]
+  },
+  {
+   "conceptId": "ANE-targeted-temperature-management",
+   "title": "Targeted temperature management",
+   "aliases": [
+    "ttm",
+    "therapeutic hypothermia",
+    "post-arrest care"
+   ],
+   "mergedFrom": [
+    "Targeted temperature management"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-blood-salvage",
+   "title": "Perioperative blood salvage",
+   "aliases": [
+    "cell saver",
+    "blood salvage",
+    "autologous transfusion"
+   ],
+   "mergedFrom": [
+    "Perioperative blood salvage"
+   ]
+  },
+  {
+   "conceptId": "ANE-perioperative-anticoagulation-bridging",
+   "title": "Perioperative anticoagulation bridging",
+   "aliases": [
+    "anticoagulation bridging",
+    "bridge trial",
+    "warfarin hold",
+    "doac hold"
+   ],
+   "mergedFrom": [
+    "Perioperative anticoagulation bridging"
+   ]
+  },
+  {
+   "conceptId": "ANE-non-operating-room-anaesthesia",
+   "title": "Non-operating room anaesthesia (NORA)",
+   "aliases": [
+    "nora",
+    "mri anaesthesia",
+    "mri safety",
+    "zone iv"
+   ],
+   "mergedFrom": [
+    "Non-operating room anaesthesia (NORA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-ambulatory-day-care-anaesthesia",
+   "title": "Ambulatory day-care anaesthesia",
+   "aliases": [
+    "ambulatory anaesthesia",
+    "day-care surgery",
+    "padss",
+    "discharge criteria"
+   ],
+   "mergedFrom": [
+    "Ambulatory day-care anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-intraoperative-awareness",
+   "title": "Intraoperative awareness (AAGA)",
+   "aliases": [
+    "awareness",
+    "aaga",
+    "nap5",
+    "isolated forearm"
+   ],
+   "mergedFrom": [
+    "Intraoperative awareness (AAGA)"
+   ]
+  },
+  {
+   "conceptId": "ANE-congenital-diaphragmatic-hernia",
+   "title": "Congenital diaphragmatic hernia",
+   "aliases": [
+    "cdh",
+    "bochdalek hernia",
+    "neonatal hernia"
+   ],
+   "mergedFrom": [
+    "Congenital diaphragmatic hernia"
+   ]
+  },
+  {
+   "conceptId": "ANE-tracheoesophageal-fistula-repair",
+   "title": "Tracheoesophageal fistula repair",
+   "aliases": [
+    "tef",
+    "oesophageal atresia",
+    "neonatal airway"
+   ],
+   "mergedFrom": [
+    "Tracheoesophageal fistula repair"
+   ]
+  },
+  {
+   "conceptId": "ANE-pyloric-stenosis-anaesthesia",
+   "title": "Pyloric stenosis anaesthesia",
+   "aliases": [
+    "pyloric stenosis",
+    "pyloromyotomy",
+    "metabolic alkalosis"
+   ],
+   "mergedFrom": [
+    "Pyloric stenosis anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-paediatric-croup-and-epiglottitis",
+   "title": "Paediatric croup and epiglottitis",
+   "aliases": [
+    "epiglottitis",
+    "croup",
+    "paediatric stridor"
+   ],
+   "mergedFrom": [
+    "Paediatric croup and epiglottitis"
+   ]
+  },
+  {
+   "conceptId": "ANE-paediatric-fluid-and-fasting-rules",
+   "title": "Paediatric fluid and fasting rules",
+   "aliases": [
+    "paediatric fluids",
+    "holliday-segar",
+    "4-2-1 rule"
+   ],
+   "mergedFrom": [
+    "Paediatric fluid and fasting rules"
+   ]
+  },
+  {
+   "conceptId": "ANE-amniotic-fluid-embolism",
+   "title": "Amniotic fluid embolism",
+   "aliases": [
+    "afe",
+    "amniotic embolism",
+    "anaphylactoid pregnancy"
+   ],
+   "mergedFrom": [
+    "Amniotic fluid embolism"
+   ]
+  },
+  {
+   "conceptId": "ANE-obstetric-aspiration",
+   "title": "Obstetric aspiration (Mendelson)",
+   "aliases": [
+    "mendelson syndrome",
+    "aspiration pneumonitis",
+    "sodium citrate"
+   ],
+   "mergedFrom": [
+    "Obstetric aspiration (Mendelson)"
+   ]
+  },
+  {
+   "conceptId": "ANE-non-obstetric-surgery-in-pregnancy",
+   "title": "Non-obstetric surgery in pregnancy",
+   "aliases": [
+    "pregnancy surgery",
+    "non-obstetric",
+    "aortocaval compression"
+   ],
+   "mergedFrom": [
+    "Non-obstetric surgery in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "ANE-intra-aortic-balloon-pump",
+   "title": "Intra-aortic balloon pump (IABP)",
+   "aliases": [
+    "iabp",
+    "counterpulsation",
+    "dicrotic notch"
+   ],
+   "mergedFrom": [
+    "Intra-aortic balloon pump (IABP)"
+   ]
+  },
+  {
+   "conceptId": "ANE-heart-transplant-recipient-anaesthesia",
+   "title": "Heart transplant recipient anaesthesia",
+   "aliases": [
+    "heart transplant",
+    "denervated heart",
+    "direct sympathomimetics"
+   ],
+   "mergedFrom": [
+    "Heart transplant recipient anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-ventricular-assist-devices",
+   "title": "Ventricular assist devices (LVAD)",
+   "aliases": [
+    "lvad",
+    "continuous-flow pump",
+    "doppler map"
+   ],
+   "mergedFrom": [
+    "Ventricular assist devices (LVAD)"
+   ]
+  },
+  {
+   "conceptId": "ANE-cardiac-catheterisation-lab-nora",
+   "title": "Cardiac catheterisation lab NORA",
+   "aliases": [
+    "cath lab",
+    "tavr anaesthesia",
+    "radiation safety"
+   ],
+   "mergedFrom": [
+    "Cardiac catheterisation lab NORA"
+   ]
+  },
+  {
+   "conceptId": "ANE-laser-airway-surgery-safety",
+   "title": "Laser airway surgery safety",
+   "aliases": [
+    "laser airway",
+    "co2 laser",
+    "laser-resistant ett"
+   ],
+   "mergedFrom": [
+    "Laser airway surgery safety"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-tonsillectomy",
+   "title": "Anaesthesia for tonsillectomy",
+   "aliases": [
+    "tonsillectomy",
+    "post-tonsillectomy bleed",
+    "rae tube"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for tonsillectomy"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-for-cleft-lip-palate",
+   "title": "Anaesthesia for cleft lip/palate",
+   "aliases": [
+    "cleft palate",
+    "pierre robin",
+    "rule of tens"
+   ],
+   "mergedFrom": [
+    "Anaesthesia for cleft lip/palate"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-parkinson-disease",
+   "title": "Anaesthesia in Parkinson disease",
+   "aliases": [
+    "parkinson disease",
+    "levodopa",
+    "dopamine antagonists"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Parkinson disease"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-epilepsy-patients",
+   "title": "Anaesthesia in epilepsy patients",
+   "aliases": [
+    "epilepsy anaesthesia",
+    "status epilepticus",
+    "seizure threshold"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in epilepsy patients"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-multiple-sclerosis",
+   "title": "Anaesthesia in multiple sclerosis",
+   "aliases": [
+    "multiple sclerosis",
+    "uhthoff phenomenon",
+    "demyelination"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in multiple sclerosis"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-guillain-barre",
+   "title": "Anaesthesia in Guillain-Barre",
+   "aliases": [
+    "guillain-barre",
+    "gbs",
+    "ascending paralysis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Guillain-Barre"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-cushing-syndrome",
+   "title": "Anaesthesia in Cushing syndrome",
+   "aliases": [
+    "cushing syndrome",
+    "hypercortisolism",
+    "hypokalaemic alkalosis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Cushing syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-hyperparathyroidism",
+   "title": "Anaesthesia in hyperparathyroidism",
+   "aliases": [
+    "hyperparathyroidism",
+    "hypercalcaemia",
+    "hungry bone"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in hyperparathyroidism"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-haemophilia",
+   "title": "Anaesthesia in haemophilia",
+   "aliases": [
+    "haemophilia a",
+    "factor viii",
+    "bleeding disorder"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in haemophilia"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-von-willebrand",
+   "title": "Anaesthesia in von Willebrand",
+   "aliases": [
+    "von willebrand",
+    "vwd",
+    "desmopressin ddavp"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in von Willebrand"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-g6pd-deficiency",
+   "title": "Anaesthesia in G6PD deficiency",
+   "aliases": [
+    "g6pd deficiency",
+    "oxidative haemolysis",
+    "methylene blue"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in G6PD deficiency"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-mastocytosis",
+   "title": "Anaesthesia in mastocytosis",
+   "aliases": [
+    "mastocytosis",
+    "mast cell",
+    "histamine release"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in mastocytosis"
+   ]
+  },
+  {
+   "conceptId": "ANE-ilioinguinal-iliohypogastric-block",
+   "title": "Ilioinguinal-iliohypogastric block",
+   "aliases": [
+    "ilioinguinal block",
+    "iliohypogastric",
+    "hernia block"
+   ],
+   "mergedFrom": [
+    "Ilioinguinal-iliohypogastric block"
+   ]
+  },
+  {
+   "conceptId": "ANE-dorsal-penile-nerve-block",
+   "title": "Dorsal penile nerve block",
+   "aliases": [
+    "penile block",
+    "dorsal penile nerve",
+    "circumcision block"
+   ],
+   "mergedFrom": [
+    "Dorsal penile nerve block"
+   ]
+  },
+  {
+   "conceptId": "ANE-wrist-block",
+   "title": "Wrist block (radial, median, ulnar)",
+   "aliases": [
+    "wrist block",
+    "median nerve wrist",
+    "ulnar nerve wrist"
+   ],
+   "mergedFrom": [
+    "Wrist block (radial, median, ulnar)"
+   ]
+  },
+  {
+   "conceptId": "ANE-digital-nerve-ring-block",
+   "title": "Digital nerve ring block",
+   "aliases": [
+    "digital nerve block",
+    "ring block",
+    "transthecal block"
+   ],
+   "mergedFrom": [
+    "Digital nerve ring block"
+   ]
+  },
+  {
+   "conceptId": "ANE-superior-hypogastric-plexus-block",
+   "title": "Superior hypogastric plexus block",
+   "aliases": [
+    "superior hypogastric",
+    "pelvic cancer pain",
+    "l5-s1 block"
+   ],
+   "mergedFrom": [
+    "Superior hypogastric plexus block"
+   ]
+  },
+  {
+   "conceptId": "ANE-ganglion-impar-block",
+   "title": "Ganglion impar block",
+   "aliases": [
+    "ganglion impar",
+    "walther ganglion",
+    "coccygodynia block"
+   ],
+   "mergedFrom": [
+    "Ganglion impar block"
+   ]
+  },
+  {
+   "conceptId": "ANE-lumbar-sympathetic-block",
+   "title": "Lumbar sympathetic block",
+   "aliases": [
+    "lumbar sympathetic",
+    "lower limb crps",
+    "l2-l3 sympathetic"
+   ],
+   "mergedFrom": [
+    "Lumbar sympathetic block"
+   ]
+  },
+  {
+   "conceptId": "ANE-epidural-blood-patch-technique",
+   "title": "Epidural blood patch technique",
+   "aliases": [
+    "epidural blood patch",
+    "ebp",
+    "pdph blood patch"
+   ],
+   "mergedFrom": [
+    "Epidural blood patch technique"
+   ]
+  },
+  {
+   "conceptId": "ANE-intrathecal-opioids-pharmacology",
+   "title": "Intrathecal opioids pharmacology",
+   "aliases": [
+    "intrathecal opioids",
+    "intrathecal morphine",
+    "neuraxial opioids"
+   ],
+   "mergedFrom": [
+    "Intrathecal opioids pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-midazolam-and-flumazenil",
+   "title": "Midazolam and flumazenil",
+   "aliases": [
+    "midazolam",
+    "flumazenil",
+    "benzodiazepine reversal"
+   ],
+   "mergedFrom": [
+    "Midazolam and flumazenil"
+   ]
+  },
+  {
+   "conceptId": "ANE-clonidine-in-anaesthesia",
+   "title": "Clonidine in anaesthesia",
+   "aliases": [
+    "clonidine",
+    "alpha-2 agonist",
+    "rebound hypertension"
+   ],
+   "mergedFrom": [
+    "Clonidine in anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-halothane-hepatitis-and-toxicity",
+   "title": "Halothane hepatitis and toxicity",
+   "aliases": [
+    "halothane hepatitis",
+    "halothane arrhythmia",
+    "tfa hepatotoxicity"
+   ],
+   "mergedFrom": [
+    "Halothane hepatitis and toxicity"
+   ]
+  },
+  {
+   "conceptId": "ANE-isoflurane-pharmacology",
+   "title": "Isoflurane pharmacology",
+   "aliases": [
+    "isoflurane",
+    "coronary steal",
+    "volatile isoflurane"
+   ],
+   "mergedFrom": [
+    "Isoflurane pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-methaemoglobinaemia-and-benzocaine",
+   "title": "Methaemoglobinaemia and benzocaine",
+   "aliases": [
+    "methaemoglobinaemia",
+    "benzocaine",
+    "chocolate blood"
+   ],
+   "mergedFrom": [
+    "Methaemoglobinaemia and benzocaine"
+   ]
+  },
+  {
+   "conceptId": "ANE-propofol-infusion-syndrome",
+   "title": "Propofol infusion syndrome (PRIS)",
+   "aliases": [
+    "pris",
+    "propofol syndrome",
+    "propofol toxicity"
+   ],
+   "mergedFrom": [
+    "Propofol infusion syndrome (PRIS)"
+   ]
+  },
+  {
+   "conceptId": "ANE-serotonin-syndrome-in-anaesthesia",
+   "title": "Serotonin syndrome in anaesthesia",
+   "aliases": [
+    "serotonin syndrome",
+    "hunter criteria",
+    "methylene blue ssri"
+   ],
+   "mergedFrom": [
+    "Serotonin syndrome in anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-neuroleptic-malignant-syndrome",
+   "title": "Neuroleptic malignant syndrome",
+   "aliases": [
+    "neuroleptic malignant",
+    "nms",
+    "dopamine antagonist"
+   ],
+   "mergedFrom": [
+    "Neuroleptic malignant syndrome"
+   ]
+  },
+  {
+   "conceptId": "ANE-opioid-induced-hyperalgesia",
+   "title": "Opioid-induced hyperalgesia",
+   "aliases": [
+    "opioid hyperalgesia",
+    "oih",
+    "remifentanil hyperalgesia"
+   ],
+   "mergedFrom": [
+    "Opioid-induced hyperalgesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-fluid-responsiveness-and-ppv",
+   "title": "Fluid responsiveness and PPV",
+   "aliases": [
+    "pulse pressure variation",
+    "ppv",
+    "fluid responsiveness"
+   ],
+   "mergedFrom": [
+    "Fluid responsiveness and PPV"
+   ]
+  },
+  {
+   "conceptId": "ANE-negative-pressure-pulmonary-oedema",
+   "title": "Negative-pressure pulmonary oedema",
+   "aliases": [
+    "nppo",
+    "post-obstructive oedema",
+    "laryngospasm oedema"
+   ],
+   "mergedFrom": [
+    "Negative-pressure pulmonary oedema"
+   ]
+  },
+  {
+   "conceptId": "ANE-ventilator-associated-pneumonia",
+   "title": "Ventilator-associated pneumonia",
+   "aliases": [
+    "vap",
+    "ventilator pneumonia",
+    "vap bundle"
+   ],
+   "mergedFrom": [
+    "Ventilator-associated pneumonia"
+   ]
+  },
+  {
+   "conceptId": "ANE-refeeding-syndrome-in-icu",
+   "title": "Refeeding syndrome in ICU",
+   "aliases": [
+    "refeeding syndrome",
+    "hypophosphataemia icu",
+    "thiamine refeeding"
+   ],
+   "mergedFrom": [
+    "Refeeding syndrome in ICU"
+   ]
+  },
+  {
+   "conceptId": "ANE-acute-compartment-syndrome-blocks",
+   "title": "Acute compartment syndrome & blocks",
+   "aliases": [
+    "compartment syndrome",
+    "regional block masking",
+    "tibial fracture block"
+   ],
+   "mergedFrom": [
+    "Acute compartment syndrome & blocks"
+   ]
+  },
+  {
+   "conceptId": "ANE-carbon-monoxide-poisoning-in-icu",
+   "title": "Carbon monoxide poisoning in ICU",
+   "aliases": [
+    "carbon monoxide",
+    "carboxyhaemoglobin",
+    "hyperbaric oxygen"
+   ],
+   "mergedFrom": [
+    "Carbon monoxide poisoning in ICU"
+   ]
+  },
+  {
+   "conceptId": "ANE-rhabdomyolysis-in-perioperative-icu",
+   "title": "Rhabdomyolysis in perioperative ICU",
+   "aliases": [
+    "rhabdomyolysis",
+    "myoglobinuria",
+    "crush syndrome icu"
+   ],
+   "mergedFrom": [
+    "Rhabdomyolysis in perioperative ICU"
+   ]
+  },
+  {
+   "conceptId": "ANE-remimazolam-pharmacology",
+   "title": "Remimazolam pharmacology",
+   "aliases": [
+    "remimazolam",
+    "tissue esterase benzo",
+    "ultra-short benzo"
+   ],
+   "mergedFrom": [
+    "Remimazolam pharmacology"
+   ]
+  },
+  {
+   "conceptId": "ANE-xenon-inhalational-anaesthesia",
+   "title": "Xenon inhalational anaesthesia",
+   "aliases": [
+    "xenon anaesthesia",
+    "noble gas anaesthetic",
+    "xenon mac"
+   ],
+   "mergedFrom": [
+    "Xenon inhalational anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-gabapentinoids-in-perioperative-pain",
+   "title": "Gabapentinoids in perioperative pain",
+   "aliases": [
+    "gabapentin",
+    "pregabalin",
+    "alpha-2-delta"
+   ],
+   "mergedFrom": [
+    "Gabapentinoids in perioperative pain"
+   ]
+  },
+  {
+   "conceptId": "ANE-magnesium-sulphate-in-anaesthesia",
+   "title": "Magnesium sulphate in anaesthesia",
+   "aliases": [
+    "magnesium sulphate",
+    "mgso4 anaesthesia",
+    "hypermagnesaemia"
+   ],
+   "mergedFrom": [
+    "Magnesium sulphate in anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-dexamethasone-in-anaesthesia",
+   "title": "Dexamethasone in anaesthesia",
+   "aliases": [
+    "dexamethasone",
+    "steroid ponv",
+    "perineural steroid"
+   ],
+   "mergedFrom": [
+    "Dexamethasone in anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-tranexamic-acid-in-surgery",
+   "title": "Tranexamic acid in surgery",
+   "aliases": [
+    "tranexamic acid",
+    "txa",
+    "antifibrinolytic"
+   ],
+   "mergedFrom": [
+    "Tranexamic acid in surgery"
+   ]
+  },
+  {
+   "conceptId": "ANE-esmolol-and-labetalol-in-ot",
+   "title": "Esmolol and labetalol in OT",
+   "aliases": [
+    "esmolol",
+    "labetalol",
+    "perioperative beta block"
+   ],
+   "mergedFrom": [
+    "Esmolol and labetalol in OT"
+   ]
+  },
+  {
+   "conceptId": "ANE-nitroglycerin-and-nitroprusside",
+   "title": "Nitroglycerin and nitroprusside",
+   "aliases": [
+    "sodium nitroprusside",
+    "nitroglycerin",
+    "cyanide toxicity"
+   ],
+   "mergedFrom": [
+    "Nitroglycerin and nitroprusside"
+   ]
+  },
+  {
+   "conceptId": "ANE-vasopressin-in-perioperative-shock",
+   "title": "Vasopressin in perioperative shock",
+   "aliases": [
+    "vasopressin",
+    "v1 receptor",
+    "catecholamine refractory"
+   ],
+   "mergedFrom": [
+    "Vasopressin in perioperative shock"
+   ]
+  },
+  {
+   "conceptId": "ANE-inotropes-dobutamine-and-milrinone",
+   "title": "Inotropes: dobutamine and milrinone",
+   "aliases": [
+    "dobutamine",
+    "milrinone",
+    "inodilator"
+   ],
+   "mergedFrom": [
+    "Inotropes: dobutamine and milrinone"
+   ]
+  },
+  {
+   "conceptId": "ANE-glossopharyngeal-nerve-block",
+   "title": "Glossopharyngeal nerve block",
+   "aliases": [
+    "glossopharyngeal block",
+    "gag reflex block",
+    "cn ix block"
+   ],
+   "mergedFrom": [
+    "Glossopharyngeal nerve block"
+   ]
+  },
+  {
+   "conceptId": "ANE-translaryngeal-airway-block",
+   "title": "Translaryngeal airway block",
+   "aliases": [
+    "translaryngeal block",
+    "transtracheal block",
+    "cricothyroid block"
+   ],
+   "mergedFrom": [
+    "Translaryngeal airway block"
+   ]
+  },
+  {
+   "conceptId": "ANE-scalp-nerve-block-for-craniotomy",
+   "title": "Scalp nerve block for craniotomy",
+   "aliases": [
+    "scalp block",
+    "craniotomy block",
+    "mayfield pins"
+   ],
+   "mergedFrom": [
+    "Scalp nerve block for craniotomy"
+   ]
+  },
+  {
+   "conceptId": "ANE-ipack-block-for-knee-analgesia",
+   "title": "iPACK block for knee analgesia",
+   "aliases": [
+    "ipack block",
+    "posterior knee block",
+    "motor sparing knee"
+   ],
+   "mergedFrom": [
+    "iPACK block for knee analgesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-suprascapular-nerve-block",
+   "title": "Suprascapular nerve block",
+   "aliases": [
+    "suprascapular block",
+    "shoulder block",
+    "diaphragm sparing"
+   ],
+   "mergedFrom": [
+    "Suprascapular nerve block"
+   ]
+  },
+  {
+   "conceptId": "ANE-saddle-block",
+   "title": "Saddle block (low spinal)",
+   "aliases": [
+    "saddle block",
+    "low spinal",
+    "perineal spinal"
+   ],
+   "mergedFrom": [
+    "Saddle block (low spinal)"
+   ]
+  },
+  {
+   "conceptId": "ANE-unilateral-spinal-anaesthesia",
+   "title": "Unilateral spinal anaesthesia",
+   "aliases": [
+    "unilateral spinal",
+    "lateral spinal",
+    "hyperbaric lateral"
+   ],
+   "mergedFrom": [
+    "Unilateral spinal anaesthesia"
+   ]
+  },
+  {
+   "conceptId": "ANE-epidural-test-dose",
+   "title": "Epidural test dose (lidocaine-epi)",
+   "aliases": [
+    "epidural test dose",
+    "intravascular catheter",
+    "lidocaine epinephrine"
+   ],
+   "mergedFrom": [
+    "Epidural test dose (lidocaine-epi)"
+   ]
+  },
+  {
+   "conceptId": "ANE-subdural-block-complication",
+   "title": "Subdural block complication",
+   "aliases": [
+    "subdural block",
+    "accidental subdural",
+    "patchy high block"
+   ],
+   "mergedFrom": [
+    "Subdural block complication"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-myotonic-dystrophy",
+   "title": "Anaesthesia in myotonic dystrophy",
+   "aliases": [
+    "myotonic dystrophy",
+    "steinert disease",
+    "myotonia triggers"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in myotonic dystrophy"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-duchenne-dystrophy",
+   "title": "Anaesthesia in Duchenne dystrophy",
+   "aliases": [
+    "duchenne dystrophy",
+    "dmd anaesthesia",
+    "air rhabdomyolysis"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in Duchenne dystrophy"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-osteogenesis-imperfecta",
+   "title": "Anaesthesia in osteogenesis imperfecta",
+   "aliases": [
+    "osteogenesis imperfecta",
+    "brittle bone",
+    "oi anaesthesia"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in osteogenesis imperfecta"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-epidermolysis-bullosa",
+   "title": "Anaesthesia in epidermolysis bullosa",
+   "aliases": [
+    "epidermolysis bullosa",
+    "eb anaesthesia",
+    "shearing blisters"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in epidermolysis bullosa"
+   ]
+  },
+  {
+   "conceptId": "ANE-anaesthesia-in-hereditary-angioedema",
+   "title": "Anaesthesia in hereditary angioedema",
+   "aliases": [
+    "hereditary angioedema",
+    "c1 inhibitor",
+    "bradykinin oedema"
+   ],
+   "mergedFrom": [
+    "Anaesthesia in hereditary angioedema"
+   ]
+  },
+  {
+   "conceptId": "ANE-clabsi-and-central-line-care",
+   "title": "CLABSI and central line care",
+   "aliases": [
+    "clabsi",
+    "central line sepsis",
+    "line bundle icu"
+   ],
+   "mergedFrom": [
+    "CLABSI and central line care"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}
