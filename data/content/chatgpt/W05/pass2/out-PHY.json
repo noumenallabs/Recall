@@ -1,0 +1,1055 @@
+{
+  "subject": "Physiology",
+  "concepts": [
+    {
+      "conceptId": "PHY-sarcomere-length-tension",
+      "title": "Sarcomere and length-tension",
+      "aliases": [
+        "sarcomere",
+        "length tension curve",
+        "titin",
+        "force velocity"
+      ],
+      "mergedFrom": [
+        "Sarcomere & length-tension relation"
+      ]
+    },
+    {
+      "conceptId": "PHY-sensory-receptors",
+      "title": "Sensory receptors and transduction",
+      "aliases": [
+        "sensory receptors",
+        "pacinian corpuscle",
+        "weber fechner",
+        "mechanoreceptors"
+      ],
+      "mergedFrom": [
+        "Sensory receptors & transduction"
+      ]
+    },
+    {
+      "conceptId": "PHY-ecg-physiology",
+      "title": "Electrocardiogram (ECG)",
+      "aliases": [
+        "ecg intervals",
+        "einthoven triangle",
+        "mean electrical axis",
+        "pr qt interval"
+      ],
+      "mergedFrom": [
+        "Electrocardiogram (ECG) physiology"
+      ]
+    },
+    {
+      "conceptId": "PHY-distal-tubule-collecting-duct",
+      "title": "Distal tubule and collecting duct",
+      "aliases": [
+        "distal tubule",
+        "principal cells",
+        "intercalated cells",
+        "enac romk"
+      ],
+      "mergedFrom": [
+        "Distal tubule & collecting duct"
+      ]
+    },
+    {
+      "conceptId": "PHY-colonic-motility-defecation",
+      "title": "Colonic motility and defecation",
+      "aliases": [
+        "defecation reflex",
+        "gastrocolic reflex",
+        "anal sphincter",
+        "mass movements"
+      ],
+      "mergedFrom": [
+        "Colonic motility & defecation reflex"
+      ]
+    },
+    {
+      "conceptId": "PHY-placental-endocrinology",
+      "title": "Placental endocrinology",
+      "aliases": [
+        "placental hormones",
+        "hpl",
+        "estriol fetoplacental",
+        "luteal placental shift"
+      ],
+      "mergedFrom": [
+        "Placental endocrinology & hPL"
+      ]
+    },
+    {
+      "conceptId": "PHY-puberty-sexual-differentiation",
+      "title": "Puberty and sexual differentiation",
+      "aliases": [
+        "sexual differentiation",
+        "sry gene",
+        "wolffian mullerian",
+        "puberty kisspeptin"
+      ],
+      "mergedFrom": [
+        "Puberty & sexual differentiation"
+      ]
+    },
+    {
+      "conceptId": "PHY-decerebrate-decorticate",
+      "title": "Decerebrate and decorticate posture",
+      "aliases": [
+        "decerebrate rigidity",
+        "decorticate posturing",
+        "red nucleus"
+      ],
+      "mergedFrom": [
+        "Decerebrate & decorticate posture"
+      ]
+    },
+    {
+      "conceptId": "PHY-limbic-system-papez",
+      "title": "Limbic system and Papez circuit",
+      "aliases": [
+        "limbic system",
+        "papez circuit",
+        "kluver bucy"
+      ],
+      "mergedFrom": [
+        "Limbic system & Papez circuit"
+      ]
+    },
+    {
+      "conceptId": "PHY-spinal-cord-syndromes",
+      "title": "Spinal cord tracts and syndromes",
+      "aliases": [
+        "brown sequard",
+        "spinal cord",
+        "cord syndromes"
+      ],
+      "mergedFrom": [
+        "Spinal Cord Tracts & Syndromes"
+      ]
+    },
+    {
+      "conceptId": "PHY-central-neurotransmitters",
+      "title": "Central neurotransmitter systems",
+      "aliases": [
+        "neurotransmitters",
+        "dopamine pathways",
+        "serotonin"
+      ],
+      "mergedFrom": [
+        "Central Neurotransmitter Systems"
+      ]
+    },
+    {
+      "conceptId": "PHY-reticular-activating-system",
+      "title": "Reticular activating system",
+      "aliases": [
+        "ras",
+        "reticular formation",
+        "arousal"
+      ],
+      "mergedFrom": [
+        "Reticular Activating System"
+      ]
+    },
+    {
+      "conceptId": "PHY-visual-pathway",
+      "title": "Visual pathway and field defects",
+      "aliases": [
+        "visual pathway",
+        "hemianopia",
+        "optic chiasm"
+      ],
+      "mergedFrom": [
+        "Visual Pathway & Field Defects"
+      ]
+    },
+    {
+      "conceptId": "PHY-aqueous-humour-iop",
+      "title": "Aqueous humour and IOP",
+      "aliases": [
+        "aqueous humor",
+        "intraocular pressure",
+        "glaucoma"
+      ],
+      "mergedFrom": [
+        "Aqueous Humor & IOP Dynamics"
+      ]
+    },
+    {
+      "conceptId": "PHY-tear-film-corneal-reflex",
+      "title": "Tear film and corneal reflex",
+      "aliases": [
+        "corneal reflex",
+        "tear film",
+        "lacrimation"
+      ],
+      "mergedFrom": [
+        "Tear Film & Corneal Reflex"
+      ]
+    },
+    {
+      "conceptId": "PHY-extraocular-muscles",
+      "title": "Extraocular muscle actions",
+      "aliases": [
+        "extraocular muscles",
+        "cranial nerves",
+        "diplopia"
+      ],
+      "mergedFrom": [
+        "Extraocular Muscle Actions"
+      ]
+    },
+    {
+      "conceptId": "PHY-binocular-vision-stereopsis",
+      "title": "Binocular vision and stereopsis",
+      "aliases": [
+        "stereopsis",
+        "binocular vision",
+        "amblyopia"
+      ],
+      "mergedFrom": [
+        "Binocular Vision & Stereopsis"
+      ]
+    },
+    {
+      "conceptId": "PHY-iron-metabolism-hepcidin",
+      "title": "Iron absorption and hepcidin",
+      "aliases": [
+        "iron absorption",
+        "hepcidin",
+        "ferroportin"
+      ],
+      "mergedFrom": [
+        "Iron Absorption & Hepcidin Axis"
+      ]
+    },
+    {
+      "conceptId": "PHY-haem-catabolism-bilirubin",
+      "title": "Haem catabolism and bilirubin",
+      "aliases": [
+        "bilirubin",
+        "heme oxygenase",
+        "jaundice"
+      ],
+      "mergedFrom": [
+        "Heme Catabolism & Bilirubin"
+      ]
+    },
+    {
+      "conceptId": "PHY-neutrophil-function",
+      "title": "Neutrophil chemotaxis and burst",
+      "aliases": [
+        "neutrophils",
+        "respiratory burst",
+        "chemotaxis"
+      ],
+      "mergedFrom": [
+        "Neutrophil Chemotaxis & Burst"
+      ]
+    },
+    {
+      "conceptId": "PHY-lymphocyte-immunity",
+      "title": "Lymphocyte immunity and tolerance",
+      "aliases": [
+        "lymphocytes",
+        "t cells",
+        "b cells"
+      ],
+      "mergedFrom": [
+        "Lymphocyte Immunity & Tolerance"
+      ]
+    },
+    {
+      "conceptId": "PHY-eosinophils-basophils-mast",
+      "title": "Eosinophils, basophils and mast cells",
+      "aliases": [
+        "eosinophils",
+        "mast cells",
+        "histamine"
+      ],
+      "mergedFrom": [
+        "Eosinophils, Basophils & Mast"
+      ]
+    },
+    {
+      "conceptId": "PHY-splenic-filtration",
+      "title": "Splenic filtration and sequestration",
+      "aliases": [
+        "spleen",
+        "howell jolly",
+        "extravascular hemolysis"
+      ],
+      "mergedFrom": [
+        "Splenic Filtration & Sequestration"
+      ]
+    },
+    {
+      "conceptId": "PHY-haemolysis-mechanisms",
+      "title": "Intravascular vs extravascular lysis",
+      "aliases": [
+        "hemolysis",
+        "haptoglobin",
+        "reticulocytosis"
+      ],
+      "mergedFrom": [
+        "Intravascular vs Extravascular"
+      ]
+    },
+    {
+      "conceptId": "PHY-complement-acute-phase",
+      "title": "Complement and acute phase proteins",
+      "aliases": [
+        "complement",
+        "acute phase",
+        "opsonization"
+      ],
+      "mergedFrom": [
+        "Complement & Acute Phase Proteins"
+      ]
+    },
+    {
+      "conceptId": "PHY-renal-tubulopathies",
+      "title": "Bartter, Gitelman and Liddle syndromes",
+      "aliases": [
+        "bartter syndrome",
+        "gitelman syndrome",
+        "liddle syndrome"
+      ],
+      "mergedFrom": [
+        "Bartter, Gitelman & Liddle"
+      ]
+    },
+    {
+      "conceptId": "PHY-prerenal-vs-atn",
+      "title": "Prerenal vs intrinsic ATN indices",
+      "aliases": [
+        "prerenal aki",
+        "atn",
+        "fena"
+      ],
+      "mergedFrom": [
+        "Prerenal vs Intrinsic ATN Indices"
+      ]
+    },
+    {
+      "conceptId": "PHY-hepatic-ammonia",
+      "title": "Hepatic ammonia and encephalopathy",
+      "aliases": [
+        "hepatic encephalopathy",
+        "ammonia",
+        "urea cycle"
+      ],
+      "mergedFrom": [
+        "Hepatic Ammonia & Encephalopathy"
+      ]
+    },
+    {
+      "conceptId": "PHY-brainstem-syndromes",
+      "title": "Brainstem alternating syndromes",
+      "aliases": [
+        "wallenberg syndrome",
+        "weber syndrome",
+        "brainstem stroke"
+      ],
+      "mergedFrom": [
+        "Brainstem Alternating Syndromes"
+      ]
+    },
+    {
+      "conceptId": "PHY-brain-herniation",
+      "title": "Herniation syndromes and brain death",
+      "aliases": [
+        "brain herniation",
+        "uncal herniation",
+        "brain death"
+      ],
+      "mergedFrom": [
+        "Herniation Syndromes & Brain Death"
+      ]
+    }
+  ],
+  "toExisting": [
+    {
+      "concept": "Resting membrane potential",
+      "conceptId": "PHY-membrane-potential"
+    },
+    {
+      "concept": "Neuronal action potential",
+      "conceptId": "PHY-nerve-action-potential"
+    },
+    {
+      "concept": "Saltatory conduction & myelination",
+      "conceptId": "PHY-nerve-conduction"
+    },
+    {
+      "concept": "Neuromuscular junction (NMJ)",
+      "conceptId": "PHY-neuromuscular-junction"
+    },
+    {
+      "concept": "Skeletal muscle excitation-contraction",
+      "conceptId": "PHY-skeletal-muscle-contraction"
+    },
+    {
+      "concept": "Smooth muscle physiology",
+      "conceptId": "PHY-smooth-muscle"
+    },
+    {
+      "concept": "Membrane transport mechanisms",
+      "conceptId": "PHY-membrane-transport"
+    },
+    {
+      "concept": "Body fluid compartments & osmosis",
+      "conceptId": "PHY-body-fluid-compartments"
+    },
+    {
+      "concept": "Homeostasis & feedback loops",
+      "conceptId": "PHY-feedback-control"
+    },
+    {
+      "concept": "Autonomic nervous system (ANS)",
+      "conceptId": "PHY-autonomic-nervous-system"
+    },
+    {
+      "concept": "Synaptic transmission & IPSP/EPSP",
+      "conceptId": "PHY-synapse"
+    },
+    {
+      "concept": "Muscle spindle & stretch reflex",
+      "conceptId": "PHY-spindle-gto"
+    },
+    {
+      "concept": "Golgi tendon organ & inverse stretch",
+      "conceptId": "PHY-spindle-gto"
+    },
+    {
+      "concept": "Pain pathways & gate control theory",
+      "conceptId": "PHY-pain"
+    },
+    {
+      "concept": "Cardiac pacemaker & funny current",
+      "conceptId": "PHY-cardiac-conduction"
+    },
+    {
+      "concept": "Ventricular myocyte action potential",
+      "conceptId": "PHY-cardiac-action-potential"
+    },
+    {
+      "concept": "Cardiac cycle & Wiggers diagram",
+      "conceptId": "PHY-cardiac-cycle"
+    },
+    {
+      "concept": "Frank-Starling & PV loops",
+      "conceptId": "PHY-frank-starling"
+    },
+    {
+      "concept": "Haemodynamics & Poiseuille law",
+      "conceptId": "PHY-blood-pressure-resistance"
+    },
+    {
+      "concept": "Arterial blood pressure & Windkessel",
+      "conceptId": "PHY-arterial-compliance"
+    },
+    {
+      "concept": "Baroreceptor & chemoreceptor reflexes",
+      "conceptId": "PHY-cardiovascular-reflexes"
+    },
+    {
+      "concept": "Microcirculation & Starling forces",
+      "conceptId": "PHY-starling-forces"
+    },
+    {
+      "concept": "Venous return & Guyton curves",
+      "conceptId": "PHY-cardiac-output"
+    },
+    {
+      "concept": "Coronary & cerebral circulation",
+      "conceptId": "PHY-regional-circulation"
+    },
+    {
+      "concept": "Fetal & neonatal circulation",
+      "conceptId": "PHY-fetal-circulation"
+    },
+    {
+      "concept": "Cardiovascular response to haemorrhage",
+      "conceptId": "PHY-shock-tamponade"
+    },
+    {
+      "concept": "Pulmonary mechanics & compliance",
+      "conceptId": "PHY-lung-volumes-compliance"
+    },
+    {
+      "concept": "Spirometry & lung volumes",
+      "conceptId": "PHY-spirometry"
+    },
+    {
+      "concept": "Dead space & alveolar ventilation",
+      "conceptId": "PHY-alveolar-ventilation"
+    },
+    {
+      "concept": "Pulmonary circulation & West zones",
+      "conceptId": "PHY-pulmonary-circulation"
+    },
+    {
+      "concept": "Ventilation-perfusion (V/Q) matching",
+      "conceptId": "PHY-vq-mismatch-shunt"
+    },
+    {
+      "concept": "Alveolar-capillary gas diffusion",
+      "conceptId": "PHY-gas-diffusion"
+    },
+    {
+      "concept": "Oxygen transport & Hb-O2 curve",
+      "conceptId": "PHY-oxygen-hb-dissociation"
+    },
+    {
+      "concept": "Carbon dioxide transport & Haldane",
+      "conceptId": "PHY-co2-transport"
+    },
+    {
+      "concept": "Neural control of breathing",
+      "conceptId": "PHY-respiratory-control"
+    },
+    {
+      "concept": "Chemical control of ventilation",
+      "conceptId": "PHY-respiratory-control"
+    },
+    {
+      "concept": "High-altitude & diving physiology",
+      "conceptId": "PHY-high-altitude"
+    },
+    {
+      "concept": "Glomerular filtration & Starling GFR",
+      "conceptId": "PHY-glomerular-filtration"
+    },
+    {
+      "concept": "Renal clearance & PAH/inulin",
+      "conceptId": "PHY-renal-clearance"
+    },
+    {
+      "concept": "Renal autoregulation & TGF",
+      "conceptId": "PHY-renal-autoregulation"
+    },
+    {
+      "concept": "Proximal tubule reabsorption & Tm",
+      "conceptId": "PHY-proximal-tubule"
+    },
+    {
+      "concept": "Loop of Henle & countercurrent",
+      "conceptId": "PHY-countercurrent"
+    },
+    {
+      "concept": "ADH & free-water clearance",
+      "conceptId": "PHY-vasopressin"
+    },
+    {
+      "concept": "RAAS & aldosterone physiology",
+      "conceptId": "PHY-raas"
+    },
+    {
+      "concept": "Renal potassium & calcium handling",
+      "conceptId": "PHY-potassium-homeostasis"
+    },
+    {
+      "concept": "Acid-base balance & renal buffers",
+      "conceptId": "PHY-renal-acid-base"
+    },
+    {
+      "concept": "Micturition reflex & bladder",
+      "conceptId": "PHY-micturition"
+    },
+    {
+      "concept": "Enteric nervous system & GI hormones",
+      "conceptId": "PHY-enteric-reflexes"
+    },
+    {
+      "concept": "Salivary secretion & swallowing",
+      "conceptId": "PHY-swallowing-saliva"
+    },
+    {
+      "concept": "Gastric acid secretion & mucosal barrier",
+      "conceptId": "PHY-gastric-acid"
+    },
+    {
+      "concept": "Gastric motility & emptying",
+      "conceptId": "PHY-gastric-motility"
+    },
+    {
+      "concept": "Exocrine pancreas secretion",
+      "conceptId": "PHY-pancreatic-duodenal"
+    },
+    {
+      "concept": "Bile secretion & enterohepatic cycle",
+      "conceptId": "PHY-bile-fat-digestion"
+    },
+    {
+      "concept": "Small intestinal digestion & absorption",
+      "conceptId": "PHY-intestinal-absorption"
+    },
+    {
+      "concept": "GI slow waves & smooth muscle BER",
+      "conceptId": "PHY-small-bowel-motility"
+    },
+    {
+      "concept": "Hormone signalling & receptors",
+      "conceptId": "PHY-signalling"
+    },
+    {
+      "concept": "Hypothalamic-pituitary axis",
+      "conceptId": "PHY-hypothalamus-pituitary"
+    },
+    {
+      "concept": "Growth hormone & IGF-1 axis",
+      "conceptId": "PHY-growth-hormone"
+    },
+    {
+      "concept": "Prolactin & oxytocin physiology",
+      "conceptId": "PHY-lactation-physiology"
+    },
+    {
+      "concept": "Thyroid hormone synthesis & actions",
+      "conceptId": "PHY-thyroid-hormones"
+    },
+    {
+      "concept": "Calcium homeostasis & PTH",
+      "conceptId": "PHY-calcium-phosphate"
+    },
+    {
+      "concept": "Vitamin D & calcitonin physiology",
+      "conceptId": "PHY-calcium-phosphate"
+    },
+    {
+      "concept": "Adrenal cortex & cortisol axis",
+      "conceptId": "PHY-cortisol-androgens"
+    },
+    {
+      "concept": "Adrenal medulla & catecholamines",
+      "conceptId": "PHY-catecholamines"
+    },
+    {
+      "concept": "Endocrine pancreas & insulin",
+      "conceptId": "PHY-insulin-secretion"
+    },
+    {
+      "concept": "Glucagon & counter-regulatory hormones",
+      "conceptId": "PHY-glucagon"
+    },
+    {
+      "concept": "Pineal gland & circadian rhythm",
+      "conceptId": "PHY-circadian-melatonin"
+    },
+    {
+      "concept": "Adipokines & appetite regulation",
+      "conceptId": "PHY-appetite-hormones"
+    },
+    {
+      "concept": "Male reproductive & spermatogenesis",
+      "conceptId": "PHY-spermatogenesis"
+    },
+    {
+      "concept": "Female menstrual cycle & ovulation",
+      "conceptId": "PHY-menstrual-cycle"
+    },
+    {
+      "concept": "Oestrogen & progesterone physiology",
+      "conceptId": "PHY-ovarian-steroids"
+    },
+    {
+      "concept": "Fertilisation & implantation",
+      "conceptId": "PHY-oogenesis-fertilisation"
+    },
+    {
+      "concept": "Pregnancy physiological adaptations",
+      "conceptId": "PHY-pregnancy-parturition"
+    },
+    {
+      "concept": "Dorsal column & STT pathways",
+      "conceptId": "PHY-somatosensory"
+    },
+    {
+      "concept": "Primary motor cortex & CST",
+      "conceptId": "PHY-cortical-areas"
+    },
+    {
+      "concept": "Basal ganglia motor circuits",
+      "conceptId": "PHY-basal-ganglia"
+    },
+    {
+      "concept": "Cerebellar circuitry & ataxia",
+      "conceptId": "PHY-cerebellum-motor-learning"
+    },
+    {
+      "concept": "Hypothalamus & thermoregulation",
+      "conceptId": "PHY-thermoregulation"
+    },
+    {
+      "concept": "Sleep stages & EEG rhythms",
+      "conceptId": "PHY-sleep"
+    },
+    {
+      "concept": "Language areas & aphasia",
+      "conceptId": "PHY-cortical-areas"
+    },
+    {
+      "concept": "Memory & synaptic LTP",
+      "conceptId": "PHY-hippocampus-ltp"
+    },
+    {
+      "concept": "CSF Formation & Circulation",
+      "conceptId": "PHY-blood-brain-barrier-csf"
+    },
+    {
+      "concept": "Blood-Brain Barrier Transport",
+      "conceptId": "PHY-blood-brain-barrier-csf"
+    },
+    {
+      "concept": "Vestibulo-Ocular Reflex Control",
+      "conceptId": "PHY-vestibular"
+    },
+    {
+      "concept": "Polysynaptic Spinal Reflexes",
+      "conceptId": "PHY-spinal-reflexes"
+    },
+    {
+      "concept": "Brainstem Autonomic Centers",
+      "conceptId": "PHY-cardiovascular-reflexes"
+    },
+    {
+      "concept": "Referred & Visceral Pain Pathways",
+      "conceptId": "PHY-pain"
+    },
+    {
+      "concept": "Cerebral Blood Flow & ICP",
+      "conceptId": "PHY-regional-circulation"
+    },
+    {
+      "concept": "Ocular Optics & Accommodation",
+      "conceptId": "PHY-accommodation-reflex"
+    },
+    {
+      "concept": "Retinal Phototransduction",
+      "conceptId": "PHY-retinal-phototransduction"
+    },
+    {
+      "concept": "Color Vision & Dark Adaptation",
+      "conceptId": "PHY-retinal-phototransduction"
+    },
+    {
+      "concept": "Pupillary Light & Near Reflexes",
+      "conceptId": "PHY-accommodation-reflex"
+    },
+    {
+      "concept": "Middle Ear Impedance Matching",
+      "conceptId": "PHY-auditory-pathway"
+    },
+    {
+      "concept": "Cochlear Mechanics & Tonotopy",
+      "conceptId": "PHY-cochlea"
+    },
+    {
+      "concept": "Hair Cell Mechanotransduction",
+      "conceptId": "PHY-cochlea"
+    },
+    {
+      "concept": "Auditory Pathway & Tuning Forks",
+      "conceptId": "PHY-auditory-pathway"
+    },
+    {
+      "concept": "Vestibular Canals & Otoliths",
+      "conceptId": "PHY-vestibular"
+    },
+    {
+      "concept": "Olfactory Transduction Pathway",
+      "conceptId": "PHY-taste-smell"
+    },
+    {
+      "concept": "Gustatory Taste Transduction",
+      "conceptId": "PHY-taste-smell"
+    },
+    {
+      "concept": "Otoacoustic Emissions & Presbycusis",
+      "conceptId": "PHY-cochlea"
+    },
+    {
+      "concept": "Physiologic & Pathologic Nystagmus",
+      "conceptId": "PHY-vestibular"
+    },
+    {
+      "concept": "Cutaneous Thermoreceptors & TRP",
+      "conceptId": "PHY-thermoregulation"
+    },
+    {
+      "concept": "Proprioception & Kinesthesia",
+      "conceptId": "PHY-somatosensory"
+    },
+    {
+      "concept": "Erythropoiesis & EPO Regulation",
+      "conceptId": "PHY-haematopoiesis"
+    },
+    {
+      "concept": "Hemoglobin Structure & Variants",
+      "conceptId": "PHY-erythrocyte-physiology"
+    },
+    {
+      "concept": "RBC Membrane & Osmotic Fragility",
+      "conceptId": "PHY-erythrocyte-physiology"
+    },
+    {
+      "concept": "ABO & Rh Blood Group Physiology",
+      "conceptId": "PHY-blood-groups-transfusion"
+    },
+    {
+      "concept": "Primary Hemostasis & Platelets",
+      "conceptId": "PHY-platelets-haemostasis"
+    },
+    {
+      "concept": "Coagulation Cascade Pathways",
+      "conceptId": "PHY-coagulation-cascade"
+    },
+    {
+      "concept": "Natural Anticoagulant Systems",
+      "conceptId": "PHY-coagulation-cascade"
+    },
+    {
+      "concept": "Fibrinolysis & Clot Dissolution",
+      "conceptId": "PHY-fibrinolysis"
+    },
+    {
+      "concept": "Plasma Albumin & Oncotic Force",
+      "conceptId": "PHY-starling-forces"
+    },
+    {
+      "concept": "Vitamin B12 & Folate Maturation",
+      "conceptId": "PHY-haematopoiesis"
+    },
+    {
+      "concept": "Blood Viscosity & Hematocrit",
+      "conceptId": "PHY-blood-pressure-resistance"
+    },
+    {
+      "concept": "Transfusion Physiology & Storage",
+      "conceptId": "PHY-blood-groups-transfusion"
+    },
+    {
+      "concept": "Dynamic vs Isometric Exercise",
+      "conceptId": "PHY-exercise-physiology"
+    },
+    {
+      "concept": "VO2 Max & Fick Determinants",
+      "conceptId": "PHY-exercise-physiology"
+    },
+    {
+      "concept": "Skeletal Muscle Energetics",
+      "conceptId": "PHY-energy-metabolism"
+    },
+    {
+      "concept": "Heat Acclimatization & Sweating",
+      "conceptId": "PHY-thermoregulation"
+    },
+    {
+      "concept": "Cold Defense & Brown Adipose",
+      "conceptId": "PHY-thermoregulation"
+    },
+    {
+      "concept": "High-Altitude Acclimatization",
+      "conceptId": "PHY-high-altitude"
+    },
+    {
+      "concept": "HAPE, HACE & Altitude Illness",
+      "conceptId": "PHY-high-altitude"
+    },
+    {
+      "concept": "Hyperbaric & Diving Physiology",
+      "conceptId": "PHY-diving-hyperbaric"
+    },
+    {
+      "concept": "Microgravity & G-Force Stress",
+      "conceptId": "PHY-aerospace"
+    },
+    {
+      "concept": "Physiology of Normal Aging",
+      "conceptId": "PHY-ageing"
+    },
+    {
+      "concept": "Neonatal Circulatory Transition",
+      "conceptId": "PHY-fetal-circulation"
+    },
+    {
+      "concept": "Starvation & Fuel Partitioning",
+      "conceptId": "PHY-energy-metabolism"
+    },
+    {
+      "concept": "HPA Axis & Stress Physiology",
+      "conceptId": "PHY-cortisol-androgens"
+    },
+    {
+      "concept": "Obesity, Leptin & Energy Balance",
+      "conceptId": "PHY-appetite-hormones"
+    },
+    {
+      "concept": "Mixed Acid-Base & Winters Rule",
+      "conceptId": "PHY-acid-base-disorders"
+    },
+    {
+      "concept": "Anion Gap & Delta-Delta Ratio",
+      "conceptId": "PHY-acid-base-disorders"
+    },
+    {
+      "concept": "Exercise Ventilation & Lactate",
+      "conceptId": "PHY-exercise-physiology"
+    },
+    {
+      "concept": "Endurance Cardiovascular Remodel",
+      "conceptId": "PHY-exercise-physiology"
+    },
+    {
+      "concept": "Hemorrhagic Shock Compensation",
+      "conceptId": "PHY-shock-tamponade"
+    },
+    {
+      "concept": "Circadian Rhythm & Suprachiasmatic",
+      "conceptId": "PHY-circadian-melatonin"
+    },
+    {
+      "concept": "Valsalva Maneuver 4 Phases",
+      "conceptId": "PHY-cardiovascular-reflexes"
+    },
+    {
+      "concept": "Dynamic Murmur Auscultation",
+      "conceptId": "PHY-heart-sounds"
+    },
+    {
+      "concept": "Fick Cardiac Output & Shunts",
+      "conceptId": "PHY-cardiac-output"
+    },
+    {
+      "concept": "Pressure-Volume Loop Pathology",
+      "conceptId": "PHY-frank-starling"
+    },
+    {
+      "concept": "Flow-Volume Loop Obstruction",
+      "conceptId": "PHY-spirometry"
+    },
+    {
+      "concept": "PEEP & Positive Pressure Vent",
+      "conceptId": "PHY-pulmonary-circulation"
+    },
+    {
+      "concept": "Carbon Monoxide & Methemoglobin",
+      "conceptId": "PHY-oxygen-content"
+    },
+    {
+      "concept": "A-a Gradient & Hypoxemia Causes",
+      "conceptId": "PHY-alveolar-gas-equation"
+    },
+    {
+      "concept": "Pulmonary Edema Starling Forces",
+      "conceptId": "PHY-starling-forces"
+    },
+    {
+      "concept": "Cardiac Tamponade & Pulsus",
+      "conceptId": "PHY-shock-tamponade"
+    },
+    {
+      "concept": "Clearance, PAH & Filtration",
+      "conceptId": "PHY-renal-clearance"
+    },
+    {
+      "concept": "Renal Tubular Acidosis Types",
+      "conceptId": "PHY-renal-acid-base"
+    },
+    {
+      "concept": "Loop & Thiazide Diuretic Sites",
+      "conceptId": "PHY-thick-ascending-limb"
+    },
+    {
+      "concept": "Hyponatremia & Osmotic Myelin",
+      "conceptId": "PHY-tonicity-osmolality"
+    },
+    {
+      "concept": "Hyperkalemia & Cardiac Membrane",
+      "conceptId": "PHY-potassium-homeostasis"
+    },
+    {
+      "concept": "Nephrotic vs Nephritic Starling",
+      "conceptId": "PHY-glomerular-filtration"
+    },
+    {
+      "concept": "Free Water Clearance Dynamics",
+      "conceptId": "PHY-vasopressin"
+    },
+    {
+      "concept": "Renal Calcium & Phosphate Loop",
+      "conceptId": "PHY-calcium-phosphate"
+    },
+    {
+      "concept": "Portal Hypertension & HVPG",
+      "conceptId": "PHY-liver-blood-flow"
+    },
+    {
+      "concept": "Cholesterol & Pigment Gallstones",
+      "conceptId": "PHY-bile-fat-digestion"
+    },
+    {
+      "concept": "Zollinger-Ellison & Acid Control",
+      "conceptId": "PHY-gastric-acid"
+    },
+    {
+      "concept": "Malabsorption & Steatorrhea Tests",
+      "conceptId": "PHY-intestinal-absorption"
+    },
+    {
+      "concept": "SIADH & Euvolemic Hyponatremia",
+      "conceptId": "PHY-vasopressin"
+    },
+    {
+      "concept": "Cushing Syndrome & Dexamethasone",
+      "conceptId": "PHY-cortisol-androgens"
+    },
+    {
+      "concept": "Congenital Adrenal Hyperplasia",
+      "conceptId": "PHY-cortisol-androgens"
+    },
+    {
+      "concept": "Bone Remodeling & RANKL Axis",
+      "conceptId": "PHY-bone-cartilage-physiology"
+    },
+    {
+      "concept": "Pheochromocytoma & Catechols",
+      "conceptId": "PHY-catecholamines"
+    },
+    {
+      "concept": "Stroke Vascular Territories",
+      "conceptId": "PHY-cortical-areas"
+    },
+    {
+      "concept": "Parkinson Direct-Indirect Loops",
+      "conceptId": "PHY-basal-ganglia"
+    },
+    {
+      "concept": "Huntington & Hemiballismus Loops",
+      "conceptId": "PHY-basal-ganglia"
+    },
+    {
+      "concept": "Myasthenia Gravis & Lambert-Eaton",
+      "conceptId": "PHY-neuromuscular-junction"
+    },
+    {
+      "concept": "Neuromuscular Channelopathies",
+      "conceptId": "PHY-electromyography"
+    },
+    {
+      "concept": "UMN vs LMN & Denervation EMG",
+      "conceptId": "PHY-electromyography"
+    },
+    {
+      "concept": "Demyelinating vs Axonal Conduction",
+      "conceptId": "PHY-nerve-conduction"
+    },
+    {
+      "concept": "Autonomic Neuropathy & Dysreflexia",
+      "conceptId": "PHY-autonomic-nervous-system"
+    }
+  ],
+  "wrongSubject": []
+}
