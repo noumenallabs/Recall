@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {bankSubjects, requireStudent} from '../../../lib/traps';
-import {EmptyState, LinkButton, Progress} from '../../../components/ui';
+import {activity, bankSubjects, requireStudent} from '../../../lib/traps';
+import {EmptyState, LinkButton} from '../../../components/ui';
+import {ActivityChart} from '../../../components/student/charts/ActivityChart';
+import {ChartTip} from '../../../components/student/charts/ChartTip';
+import {CoverageBar, CoverageLegend} from '../../../components/student/charts/CoverageBar';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +13,7 @@ const n = (x: number) => x.toLocaleString('en-IN');
 /** All questions: every released question, by subject. No cap, no cool-down. */
 export default async function BankPage() {
   await requireStudent();
-  const subjects = await bankSubjects();
+  const [subjects, days] = await Promise.all([bankSubjects(), activity(14)]);
   if (!subjects) redirect('/');
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
@@ -30,6 +33,10 @@ export default async function BankPage() {
               {n(total)} questions across {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'}. You have answered {n(answered)}. Practise as many as you like, by
               subject or by concept.
             </p>
+            {days ? <ActivityChart days={days} /> : null}
+            <h2 className="student-h2">Subjects</h2>
+            <CoverageLegend />
+            <ChartTip>
             <ul className="student-list">
               {subjects.map((s) => (
                 <li key={s.subject}>
@@ -40,12 +47,13 @@ export default async function BankPage() {
                         {n(s.answered)} of {n(s.total)} answered
                         {s.wrong > 0 ? ` · ${n(s.wrong)} to fix` : ''} · {n(s.concepts)} {s.concepts === 1 ? 'concept' : 'concepts'}
                       </p>
-                      <Progress label={`${s.subject} answered`} value={s.answered} max={s.total} />
+                      <CoverageBar right={s.correct} wrong={s.wrong} total={s.total} label={s.subject} />
                     </div>
                   </Link>
                 </li>
               ))}
             </ul>
+            </ChartTip>
           </>
         )}
       </div>

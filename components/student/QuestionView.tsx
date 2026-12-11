@@ -69,7 +69,7 @@ export function QuestionView({
 
       {reveal ? (
         <div className="student-reveal">
-          <p className="student-reveal__verdict" data-correct={reveal.correct}>
+          <p className="student-reveal__verdict" data-correct={reveal.correct} tabIndex={-1}>
             {reveal.correct ? '✓ Right.' : '✗ Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
           </p>
