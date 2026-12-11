@@ -1,0 +1,500 @@
+{"id":"RE02-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RE13-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-1001","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-857","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0221","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0222","answer":1,"well_formed":true,"issues":"The hemodynamic mechanism is most likely, but a distractor calls it purely hemodynamic without acknowledging that other causes of AKI can coexist.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0223","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0224","answer":3,"well_formed":false,"issues":"The mechanism is clear; avoid presenting IV epinephrine as routine in the comparison with histamine-mediated disease.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0225","answer":0,"well_formed":false,"issues":"The mechanism is sound, but first-line use is not universal for normotensive patients with low-grade albuminuria.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D139","answer":1,"well_formed":true,"issues":"The antagonist is used for hereditary angioedema; the rationale blurs this with the ACE-inhibitor phenotype and implies undifferentiated benefit.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D151","answer":0,"well_formed":false,"issues":"An ARB is the usual alternative; the rationale overstates that another ACE inhibitor invariably perpetuates the cough.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5D152","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F194","answer":2,"well_formed":false,"issues":"The question asks for one peptide but the option combines two; bradykinin is the strongest link to both symptoms.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-079","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-511","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-860","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D240","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D478","answer":1,"well_formed":true,"issues":"Receptor antagonism and IGF-1 monitoring are right; the explanation inaccurately treats lack of physical dimerization as the mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-452","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D365","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D366","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E303","skip":"Not adjudicated because the question asks for a specific viral drug-resistance mechanism."}
+{"id":"W5F446","answer":2,"well_formed":false,"issues":"The listed prevention measures do not constitute complete treatment of established AKI; hold or reassess the drug and individualize fluid support.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-032","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-122","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-147","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-567","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-640","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-931","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-996","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0276","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0277","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0278","skip":"The exact emergency regimen and timing are not adequately specified by the clinical context."}
+{"id":"W05-PH-0279","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0280","answer":3,"well_formed":false,"issues":"Rapid clearance is the reason, but the route wording is unnecessarily absolute and clearance reflects cellular uptake and metabolism.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D176","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D177","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0546","answer":1,"well_formed":true,"issues":"The transporter distinction is right, but amphetamine redistributes vesicular monoamines rather than displacing vesicles.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0547","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0548","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0549","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0550","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0086","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0087","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0088","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0089","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0090","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D029","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-197","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-808","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0901","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0902","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0903","answer":0,"well_formed":true,"issues":"A drug-associated antidiuretic state is right; enhanced renal water reabsorption need not involve increased circulating ADH.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0904","answer":3,"well_formed":false,"issues":"Brain penetration explains selection but does not make these drugs uniquely effective across all primary CNS cancers.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0905","answer":1,"well_formed":false,"issues":"The question asks for organ toxicities but the choice combines them with an acute neurologic adverse event.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D401","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D440","answer":0,"well_formed":false,"issues":"It is the MGMT promoter that is unmethylated, not the repair enzyme.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D441","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D442","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D444","answer":0,"well_formed":false,"issues":"Selective uptake is a classical model, but the explanation presents it as established across human tumor cells and overstates selectivity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PH08-Q3","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-029","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-263","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0151","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0152","answer":3,"well_formed":true,"issues":"Low bedtime dosing reduces rather than eliminates syncope risk, and the phentolamine explanation conflates receptor effects.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0153","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0154","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0155","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D070","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D100","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"CS01-Q3","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-027","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-028","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-262","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-523","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-741","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0156","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0157","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0158","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0159","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0160","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B463","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D067","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D068","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D083","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I088","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PH16-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-164","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-641","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-642","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0736","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0737","answer":0,"well_formed":true,"issues":"The PK/PD principles are right; saturation limits fractional renal uptake but does not mean peaks can never affect accumulation.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0738","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0739","skip":"The acute reversal regimen is not adequately specified for the emergency clinical scenario."}
+{"id":"W05-PH-0740","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D317","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D318","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D319","answer":1,"well_formed":true,"issues":"The dosing logic is right, but renal uptake saturates during peaks; lower troughs do not themselves make uptake pathways clear.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D320","answer":2,"well_formed":true,"issues":"Cholinesterase inhibition can increase acetylcholine; it does not invariably cause cholinergic crisis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-PH-105","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-596","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0271","answer":1,"well_formed":false,"issues":"The toxicity list is relevant but does not establish the routine serial pulmonary and ocular testing asserted in the option.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0272","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0273","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0274","answer":2,"well_formed":true,"issues":"The contraindications remain correct; the explanation conflates mortality endpoints in the cited trials and omits relevant symptomatic decompensation context.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0275","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D173","answer":2,"well_formed":false,"issues":"The listed toxicities are real, but clinical skin and ocular surveillance are not the same as universal routine testing.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D174","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F022","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F266","answer":3,"well_formed":true,"issues":"Withdrawal and glucocorticoids can be right in symptomatic toxicity; a distractor should not suggest withholding clinically necessary oxygen.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-PH-441","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-442","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0816","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0817","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0818","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0819","answer":2,"well_formed":true,"issues":"The keyed explanation is sound; a distractor wrongly presents QT prolongation as universal across azoles.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0820","answer":3,"well_formed":true,"issues":"Saline can be useful, but a fixed preload volume is not appropriate across different volume and cardiac states.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D375","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E430","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-693","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D231","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-792","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-794","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0881","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0882","answer":2,"well_formed":true,"issues":"The mechanism is right; the distractor should not imply combination antiparasitic therapy for every patient with more than one lesion.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0883","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0884","skip":"The comparative treatment claim in pregnancy is not adequately specified by the clinical context and guideline."}
+{"id":"W05-PH-0885","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0886","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0887","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0888","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0889","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0890","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D392","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D393","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D394","answer":3,"well_formed":true,"issues":"The drug target is correct, but the explanation labels the resulting paralysis as tonic rather than flaccid.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D395","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-381","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D420","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G482","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0801","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0802","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0803","answer":2,"well_formed":true,"issues":"Recognize the optic toxicity early; the rationale inaccurately presents it as uniformly reversible.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0804","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0805","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0806","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0807","answer":2,"well_formed":true,"issues":"The four drug names are right; regimen eligibility and dosing are not interchangeable across all resistant cases.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0808","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0809","answer":0,"well_formed":false,"issues":"The explanation applies the same mechanistic evidence across the two agents without distinguishing their established activity.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0810","answer":1,"well_formed":true,"issues":"The association and adjunct are correct, but the rationale overstates a particular vitamin-depletion mechanism as established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D346","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W5D353","answer":2,"well_formed":true,"issues":"The drug and adverse effect are right; the rationale overstates a single acidic-pH requirement and dormant-cell mechanism.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D354","answer":3,"well_formed":true,"issues":"The drug and target are correct, but the explanation overstates the binary bacteriostatic distinction across the standard regimen.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D355","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5E253","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W5E290","answer":1,"well_formed":false,"issues":"The molecular target is recognizable; the regimen vignette is incompatible with the resistance classification as stated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-185","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D422","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D423","answer":3,"well_formed":true,"issues":"Qualify the result to activating RAS variants rather than implying every RAS change produces unvarying resistance.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"CV35-INI1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-049","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-106","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0261","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0262","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0263","skip":"The question asks for a toxicity syndrome but all options answer a different electrophysiology question."}
+{"id":"W05-PH-0264","answer":3,"well_formed":false,"issues":"The findings are not a triad, and the correct syndrome is bundled with separate adverse effects.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0265","answer":0,"well_formed":true,"issues":"The late sodium current mechanism is right; the beta-agonist distractor overgeneralizes a genotype- and trigger-dependent risk.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0266","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0267","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0268","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0269","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0270","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D171","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D172","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D175","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F021","answer":0,"well_formed":true,"issues":"The contraindication in this post-MI patient is right, but the rationale names a different Class IC drug than the one tested alongside flecainide in CAST.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0786","answer":2,"well_formed":true,"issues":"The keyed time-above-MIC rationale is right; the daptomycin distractor presents peak alone as the controlling index.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0787","answer":1,"well_formed":false,"issues":"The classic preference does not constitute an absolute requirement in every named clinical category.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0788","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0789","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0790","answer":2,"well_formed":false,"issues":"A precise definition requires suppression after finite exposure and removal, not simply after concentration falls below the MIC.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D344","answer":2,"well_formed":true,"issues":"The listed sites are classic examples, but the explanation extends an absolute requirement to broader infection categories.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D345","answer":3,"well_formed":true,"issues":"Target time that free drug exceeds MIC; the daptomycin contrast makes the primary peak-only claim too broadly.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0106","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0107","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0108","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0109","answer":0,"well_formed":false,"issues":"The additional muscarinic signs support cholinergic excess, but the rationale treats a nondefinitive challenge as proof and implies routine use.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0110","skip":"None of the options provides the requested structural modification."}
+{"id":"W02-PH-473","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-874","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0516","answer":3,"well_formed":true,"issues":"Persistence of active metabolite lowers the discontinuation risk; a distractor says it prevents withdrawal outright.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0517","skip":"The exact washout must be tied to the specific agents and governing label rather than generalized."}
+{"id":"W05-PH-0518","answer":1,"well_formed":false,"issues":"The warning for citalopram is right, but the paroxetine rationale treats a comparative pregnancy risk as definitively highest.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0519","answer":2,"well_formed":true,"issues":"The pharmacokinetic interaction is clear; a distractor states the downstream cancer-outcome effect as proven for all patients.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0520","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0521","answer":0,"well_formed":true,"issues":"The contraindication is sound, but the rationale makes a zero-risk sexual side-effect claim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0522","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0523","answer":2,"well_formed":false,"issues":"The drug is right; the rationale does not justify equal transporter inhibition and understates the warning in chronic liver disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0524","answer":3,"well_formed":true,"issues":"Use neutral clinical language and name impaired detumescence rather than the slang term in the rationale.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0525","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D287","answer":2,"well_formed":false,"issues":"The long-lived metabolite explains the difference, but other agents do not all share a universal comparison interval.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D288","answer":3,"well_formed":true,"issues":"The contraindication is correct; a distractor falsely guarantees absence of sexual effects and serotonin toxicity.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5D289","answer":0,"well_formed":true,"issues":"Increased monoamine signaling is explained by alpha-2 blockade; the rationale overstates freedom from sexual adverse effects.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D290","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-219","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-516","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-972","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D241","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D245","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D246","answer":2,"well_formed":true,"issues":"The antisecretory mechanism is correct; unchanged measured transit does not guarantee an absence of constipation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-209","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-210","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0586","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0587","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0588","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0589","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0590","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D232","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D233","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D234","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D235","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"MR02-Q3","answer":3,"well_formed":false,"issues":"Retinal screening is right; baseline and annual timing depend on risk, and treatment can be contraindicated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-781","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-784","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0861","answer":0,"well_formed":false,"issues":"The explanation correctly uses heme-to-hemozoin polymerization rather than asserting a discrete polymerase.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0862","answer":2,"well_formed":true,"issues":"Artesunate is first-line; the quantified mortality benefit is context-dependent, and lower hypoglycemia risk does not mean absence of risk.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0863","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0864","answer":3,"well_formed":true,"issues":"The complementary clearance rationale is right but overstates prevention of resistance and treats one effect size as universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0865","answer":0,"well_formed":true,"issues":"The contraindication stands; the rationale conflates the boxed warning with separate seizure contraindications and adverse-effect information.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0866","answer":2,"well_formed":true,"issues":"The drugs are relevant for this vivax case; the explanation generalizes eligibility across species and regimens.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0867","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0868","answer":3,"well_formed":false,"issues":"The fixed amount applies to the relevant adult regimen; age, local labeling and quantitative testing still matter.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0869","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0870","answer":2,"well_formed":true,"issues":"The intended effect is to reduce onward transmission, not guarantee that individual transmission stops.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0891","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0892","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0893","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0894","skip":"Not adjudicated because the answer pairs an operational selection concept with a specific pathogen resistance mechanism."}
+{"id":"W05-PH-0895","answer":1,"well_formed":false,"issues":"Complementary targets are consistent with improved efficacy; the question does not establish pharmacologic synergy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D130","answer":0,"well_formed":true,"issues":"Screening is meant to detect early retinopathy rather than waiting for visible bull's-eye maculopathy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D385","answer":2,"well_formed":true,"issues":"The long-lived partner clears residual parasites and lowers recurrence and selection risk; the explanation guarantees both outcomes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D387","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W5D388","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D389","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-168","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-169","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-170","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-257","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-303","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-406","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-445","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-447","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-448","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-449","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-508","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-519","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-570","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-616","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-632","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-679","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-709","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-791","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-797","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-862","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-938","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-992","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0791","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0792","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0793","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0794","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0795","skip":"Not adjudicated because it asks for a specific pathogen drug-resistance mechanism."}
+{"id":"W05-PH-0796","answer":3,"well_formed":false,"issues":"The side-chain rationale is valid; distractors turn negligible cross-reactivity into a guarantee and conflate distinct severe allergy histories.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0797","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0798","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0799","skip":"Management after a severe delayed drug reaction requires specialist context that the absolute rule does not address."}
+{"id":"W05-PH-0800","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PH06-Q1","answer":0,"well_formed":true,"issues":"Inhaled delivery minimizes exposure; the explanation downplays narrow-angle caution and does not distinguish inhaler delivery from nebulization.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-502","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-526","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-626","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0116","skip":"The exact resuscitation dose depends on the governing guideline, which is not specified."}
+{"id":"W05-PH-0117","answer":0,"well_formed":false,"issues":"The explanation states one proposed presynaptic receptor mechanism as definitively proved.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0118","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0119","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0120","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B446","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D058","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D217","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0466","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0467","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0468","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0469","answer":0,"well_formed":false,"issues":"The recognized skin effect is selected; one explanation again overstates the specificity as pathognomonic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0470","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-655","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-656","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-795","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0871","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0872","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0873","skip":"The preferred treatment in early pregnancy depends on clinical severity and the guideline used."}
+{"id":"W05-PH-0874","answer":2,"well_formed":true,"issues":"Optic and peripheral neurotoxicity are recognized; avoid conflating them with the better-established historical syndrome of a related compound.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0875","answer":1,"well_formed":true,"issues":"Low absorption lowers systemic toxicity risk; the explanation presents that risk as absent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0876","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0877","answer":0,"well_formed":true,"issues":"The drug and pregnancy restriction are right; therapeutic performance varies by organism, indication and region.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0878","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0879","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0880","answer":3,"well_formed":true,"issues":"The option correctly specifies non-severe CNS disease, but the explanation drops that limit and implies use across all late-stage disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D334","answer":0,"well_formed":true,"issues":"The reductive activation principle is right; the rationale overstates that these electron transfer proteins occur only in obligate anaerobes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D335","answer":1,"well_formed":true,"issues":"The neurological effects are characteristic; the rationale treats the alcohol interaction as mechanistically settled and reversibility as guaranteed.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D397","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D398","answer":3,"well_formed":true,"issues":"Beta-cell injury explains the sequence, but the later insulin deficiency is not invariably permanent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-379","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0636","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0637","answer":0,"well_formed":true,"issues":"The first-trimester preference is sound, but the subsequent switch should not be presented as mandatory for every patient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0638","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0639","answer":2,"well_formed":false,"issues":"The stated sequence is taught in a common protocol but is not universal across guideline frameworks.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0640","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B309","answer":1,"well_formed":true,"issues":"The key mechanism is right; the methimazole distractor confuses inhibition of enzyme activity with inhibition of enzyme synthesis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5D461","answer":0,"well_formed":true,"issues":"The risks explain the usual preference; the rationale wrongly limits PTU to trimester one or thyroid storm with no exceptions.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G119","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-127","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D222","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"CV32-INI1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-274","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0226","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0227","answer":2,"well_formed":true,"issues":"The keyed rationale describes the natriuretic peptides but does not address adrenomedullin included in the chosen answer.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0228","answer":3,"well_formed":true,"issues":"The marker is right; the rationale confuses the effect of neprilysin itself with the effect of its inhibition on BNP.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0229","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0230","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D153","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5G320","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-282","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0666","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0667","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0668","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0669","answer":0,"well_formed":true,"issues":"The adverse effect categories are correct, but the explanation presents osteoporosis and fractures as immediate and inevitable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0670","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D427","skip":"The only plausible option makes a literal zero-risk claim; no option states the correct comparative risk."}
+{"id":"W02-PH-194","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D415","answer":3,"well_formed":true,"issues":"Depletion of circulating asparagine is right; variable asparagine synthetase expression should not be described as complete absence in every blast.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-375","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-897","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-999","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B247","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B493","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D039","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D110","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D119","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-011","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-013","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-760","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0566","answer":2,"well_formed":true,"issues":"The key mechanism is good; the distractor equates receptor-bound IgE crosslinking with invariably fatal immediate anaphylaxis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0567","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0568","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0569","answer":0,"well_formed":false,"issues":"The target and broader indication are correct; the rationale treats effects in all rigorously defined low-type-2 subgroups as equally demonstrated.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0570","answer":2,"well_formed":true,"issues":"The boxed risk is right, but delayed anaphylaxis is not limited to the first 24 hours.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D142","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D221","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D248","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-464","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-467","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-480","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0506","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0507","answer":2,"well_formed":true,"issues":"It generally has lower prolactin and metabolic liability, not an absence of those risks.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0508","answer":3,"well_formed":true,"issues":"Include both schizophrenia and schizoaffective disorder in the rationale's approved suicidality indication.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0509","answer":0,"well_formed":false,"issues":"The explanation asserts a single established receptor mechanism and presents an off-label local option without qualification.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0510","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D284","answer":3,"well_formed":false,"issues":"Dopamine partial agonism helps explain lower prolactin, but not the entire difference in metabolic liability.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J390","answer":3,"well_formed":true,"issues":"The comparison is directionally right; the mechanism rationale equates lower metabolic risk with weight neutrality.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-024","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-025","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-026","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-031","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-059","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-088","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-178","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-236","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-754","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-838","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-892","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-927","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-934","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-444","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-446","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0821","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0822","answer":1,"well_formed":false,"issues":"Separate early visual symptoms from increased long-term phototoxic skin malignancy risk.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0823","answer":2,"well_formed":true,"issues":"The two clinically supported agents are correct; the rationale overstates lack of any activity in every organism for the comparators.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0824","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0825","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D377","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D378","answer":3,"well_formed":false,"issues":"Transient visual symptoms are characteristic; photosensitivity is distinct and not necessarily transient.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D379","skip":"A newly revealed explanation names a specific pathogen drug-resistance mechanism."}
+{"id":"W5D381","answer":2,"well_formed":true,"issues":"The step-down choices are right, but zero activity across all organisms is broader than lack of reliable clinical coverage.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5E432","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0426","answer":1,"well_formed":true,"issues":"Drug-induced pathway induction precipitates the attack; the distractor wrongly presents the induced enzyme as the underlying inherited defect.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0427","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0428","answer":3,"well_formed":true,"issues":"The principle is urinary ion trapping; this is not a claim that alkalinization is preferred over current supportive and elimination strategies.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0429","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0430","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PH03-Q1","answer":1,"well_formed":true,"issues":"Lorazepam is relatively preferable pharmacokinetically, but glucuronidation is not assured to be intact in severe decompensation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PH13-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-431","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-437","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-439","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0416","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0417","answer":0,"well_formed":false,"issues":"The group shares a disposition feature, but that does not make all three suitable for severe withdrawal.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0418","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0419","answer":2,"well_formed":true,"issues":"The rationale does not establish the ester hydrolysis mechanism that distinguishes this short-acting agent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0420","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D041","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D251","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D252","answer":3,"well_formed":false,"issues":"Phase II handling can lessen accumulation but does not prevent it in advanced liver failure or make the agents equivalent for withdrawal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-021","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0551","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0552","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0553","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0554","answer":2,"well_formed":false,"issues":"The rationale does not distinguish asthma from COPD product indications or the need for an ICS-containing asthma regimen.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0555","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5B197","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D061","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D213","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D214","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D215","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5F217","answer":3,"well_formed":true,"issues":"The increased mortality risk is established; the cited safety trials did not prove the asserted masking mechanism directly.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5F235","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-623","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-935","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0166","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0167","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0168","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0169","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0170","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0171","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0172","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0173","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0174","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0175","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0176","answer":3,"well_formed":false,"issues":"The antidotal mechanism is right, but severe shock management is not determined by a single universally first-line antidote.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0177","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0178","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0179","answer":1,"well_formed":false,"issues":"The proposed peripheral mechanism is right; contraindication language must distinguish the two clinical settings.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0180","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0991","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0992","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0993","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0994","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0995","answer":0,"well_formed":true,"issues":"The mechanism and initial drug are right; adjunct pacing, chronotropy and dialysis are conditional rather than a combined routine intervention.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D022","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D073","answer":0,"well_formed":true,"issues":"The selected agents are comparatively beta-1 selective, not free of bronchospasm risk.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D074","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D075","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D076","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D077","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D078","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D080","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I089","answer":0,"well_formed":true,"issues":"Fetal growth restriction is the clinical association; avoid treating one proposed placental mechanism as proved.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PH15-Q1","answer":1,"well_formed":false,"issues":"Negligible penicillin cross-reactivity is not a guarantee of zero risk; the rationale repeats the absolute wording.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-177","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-991","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0701","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0702","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0703","answer":2,"well_formed":false,"issues":"The syndrome is clear, but endotoxin surge incorrectly describes its inflammatory trigger.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0704","answer":3,"well_formed":true,"issues":"The renal secretion mechanism is right, but probenecid acts on multiple organic anion transporters, not specifically OAT3 alone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0705","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0706","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0707","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0708","answer":3,"well_formed":true,"issues":"The combination rationale is sound; its activity depends on co-produced enzymes and susceptibility rather than unique universal effectiveness.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0709","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0710","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D301","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D304","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D312","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D340","skip":"A newly revealed explanation names a transferable pathogen drug-resistance mechanism."}
+{"id":"W02-PH-044","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-067","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-086","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-307","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0006","skip":"Two options both state the mechanism correctly, so there is no unique answer."}
+{"id":"W05-PH-0007","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0008","answer":0,"well_formed":true,"issues":"The supplied key points to chelation, while its own pharmacologically correct explanation describes the hepatic extraction option.","key_correct":false,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PH-0009","answer":0,"well_formed":true,"issues":"AUC and peak concentration are the standard primary pair; the rationale improperly adds Tmax to the generic requirement.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0010","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D001","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D008","answer":0,"well_formed":true,"issues":"The route bypasses hepatic first pass; venous drainage reaches the central veins through tributaries rather than entering directly.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D045","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D048","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0541","answer":0,"well_formed":true,"issues":"The maintenance role is correct; lack of demonstrated efficacy in acute mania is not explained solely by slow titration.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0542","answer":1,"well_formed":false,"issues":"Four examples are offered despite a request for three, and trial or label populations should be specified.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0543","answer":2,"well_formed":false,"issues":"Lithium is the best established candidate, but the randomized estimates are imprecise and do not establish the stated universal effect.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0544","answer":3,"well_formed":true,"issues":"Divalproex is plausible in mixed mania; the rationale overstates rapid-cycling evidence and another option frames severe rash as inevitable.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PH-0545","answer":0,"well_formed":false,"issues":"The combination does not guarantee prevention of switch; its documented efficacy in bipolar depression is omitted.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5D090","skip":"Not adjudicated because it asks for a specific molecular mechanism of a highly potent toxin."}
+{"id":"W02-PH-125","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-843","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-870","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J388","answer":2,"well_formed":false,"issues":"The favorable relative adverse-effect profile is right; the explanation again guarantees avoidance rather than lower risk.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PH20-Q2","answer":2,"well_formed":true,"issues":"The pattern favors cyclosporine, but gingival overgrowth is not absolutely excluded with tacrolimus.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-PH-388","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-680","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-PH-965","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PH-0946","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
