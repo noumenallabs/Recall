@@ -1,0 +1,401 @@
+{"id":"W02-SU-968","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-971","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-973","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-982","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-987","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-993","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-999","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-007","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-009","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-396","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5D305","answer":3,"well_formed":true,"issues":"Ceftazidime can treat other susceptible gram-negative infections; it is not reserved exclusively for Pseudomonas.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5E485","answer":0,"well_formed":false,"issues":"Hair should normally remain in place; use clippers only if removal is necessary.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H066","answer":0,"well_formed":true,"issues":"Class IV traumatic wound language centers on retained devitalized tissue or established infection, not a universal four-hour cutoff.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5H067","answer":0,"well_formed":true,"issues":"Specify the cefazolin/metronidazole example or a named timing standard; WHO's overall prophylaxis window is not universally 60 minutes.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H068","answer":2,"well_formed":true,"issues":"Do not use a fixed postoperative-fever mnemonic as a validated timing rule or infer atelectasis causes fever.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H097","answer":2,"well_formed":false,"issues":"Specify the trial population and comparator rather than claiming universal superiority over all antiseptic preparations.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-097","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-485","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-490","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A122","answer":1,"well_formed":false,"issues":"Right-sided drainage particularly includes interaortocaval and paracaval retroperitoneal nodes; use the broader retroperitoneal terminology.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H316","answer":0,"well_formed":false,"issues":"Describe scrotal violation as increasing risk rather than guaranteeing tumor seeding; do not erase selected inguinal testis-sparing exceptions.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H317","answer":0,"well_formed":false,"issues":"AFP must be interpreted in context; an unexplained marked elevation supports NSGCT management, not automatically any above-reference result.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"OS14-Q2","answer":2,"well_formed":false,"issues":"Delay lowers salvage probability, but a fixed interval does not mean infarction in every case.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"SG09-Q1","answer":1,"well_formed":false,"issues":"Operate as soon as possible and fix the affected testis if viable; do not imply a guaranteed fate or universal salvage percentage at a given time.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SG09-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG09-Q3","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H315","answer":1,"well_formed":false,"issues":"Operate urgently and fix the affected testis only if viable; timing alters probability rather than proving irreversible damage.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0933","answer":3,"well_formed":false,"issues":"The rationale omits sustained qualifying growth and individualized thresholds; state the separate growth indication accurately.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0934","answer":0,"well_formed":false,"issues":"Root replacement threshold is relevant, but valve-sparing candidacy depends on valve anatomy and center expertise.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0935","answer":1,"well_formed":false,"issues":"The pattern localizes to anterior spinal ischemia without proving an exact feeder or obligatory origin levels; prioritize restoring perfusion.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0936","answer":0,"well_formed":false,"issues":"Separate evidence for slowing Marfan-related enlargement from blood-pressure control in sporadic TAA and avoid presenting mechanisms as fully established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0465","answer":1,"well_formed":false,"issues":"The exact neurogenic percentage depends on diagnostic definitions and population.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0466","answer":2,"well_formed":false,"issues":"State that anticoagulation is standard and selection for thrombolysis or decompression is individualized.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0467","answer":1,"well_formed":true,"issues":"The maneuver is EAST, but most-sensitive status across all neurogenic and vascular subtypes is unsupported.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0468","answer":3,"well_formed":false,"issues":"The question asks for two structures, but the keyed option names three categories; align the stem and option.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0237","answer":3,"well_formed":true,"issues":"Movement with swallowing and tongue protrusion strongly supports a thyroglossal duct cyst, but is not pathognomonic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0238","answer":3,"well_formed":false,"issues":"Standard Sistrunk includes a suprahyoid tissue core toward the tongue base rather than necessarily dissecting a visible entire tract to the foramen.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0239","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0240","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H177","answer":3,"well_formed":true,"issues":"A sole ectopic thyroid is reason to preserve thyroid tissue when possible, not an indication for total thyroidectomy; malignancy decisions are individualized.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0833","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0834","answer":0,"well_formed":false,"issues":"Spell out taller than wide and punctate echogenic foci rather than abbreviated or conflated sonographic terms.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0835","answer":2,"well_formed":true,"issues":"Molecular testing can refine risk or avoid surgery in selected patients, but does not directly demonstrate capsular or vascular invasion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0836","answer":1,"well_formed":false,"issues":"Do not give a universal malignancy percentage or categorical no-FNA rule irrespective of imaging concordance or suspicious features.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0577","answer":2,"well_formed":true,"issues":"PTU inhibits peripheral conversion; avoid promising a fixed percent fall in T3 within 24 hours.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0578","answer":3,"well_formed":false,"issues":"Specify the traditional protocol or named guideline; not every guideline mandates the same interval. State the conventional sequence conditionally rather than claiming every guideline mandates it.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0579","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0580","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0545","answer":1,"well_formed":true,"issues":"Specify the required combination of systemic findings if naming the Jalan criteria; any isolated sign with dilation is not sufficient.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0546","answer":2,"well_formed":false,"issues":"Specify full colonoscopy and avoid saying that the interventions invariably precipitate perforation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0547","answer":1,"well_formed":true,"issues":"UC can be limited to part of the colon; the stated toxic pancolitis, not universal whole-colon involvement, justifies the operation.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0548","answer":0,"well_formed":true,"issues":"Test promptly for C. difficile; do not impose a universal delay in appropriate severe-colitis treatment until infection is completely excluded.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0813","answer":0,"well_formed":true,"issues":"The findings strongly support major bronchial disruption but do not by themselves prove complete transection.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0814","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0815","answer":3,"well_formed":false,"issues":"The distribution and proposed side predominance vary across series; avoid a fixed percentage and unproven anatomical explanation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0816","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0789","answer":3,"well_formed":false,"issues":"Placement varies with surgical approach and anatomy; avoid presenting the two levels as universally interchangeable.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0790","answer":2,"well_formed":false,"issues":"Specify cuff hyperinflation as emergency temporization, not definitive treatment or a reason to delay immediate surgical help.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0791","answer":0,"well_formed":false,"issues":"Include immediate oxygenation and airway expertise, with oral intubation contingent on upper airway patency and original tracheostomy indication.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0792","answer":2,"well_formed":false,"issues":"A range is needed to balance seal and mucosal perfusion; a pressure range cannot guarantee prevention of aspiration.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-SU-037","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-038","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-039","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-040","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-041","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-977","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-324","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-355","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-561","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-702","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-819","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-869","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0285","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0286","answer":1,"well_formed":false,"issues":"A fixed higher interspace is not always appropriate; base access on anatomy and a safe site, with ultrasound when feasible.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0287","answer":0,"well_formed":false,"issues":"The labs are concerning relative to pregnancy norms; they do not independently prove DIC, respiratory failure, or an abruption.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0288","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H040","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-064","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-101","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-103","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-107","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-108","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-146","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-147","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-150","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-153","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-156","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-158","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-159","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-358","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-362","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-363","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-471","skip":"Requires verification of the exact 2025 edition-specific renal injury criterion before release."}
+{"id":"W02-SU-472","skip":"Requires verification of the exact 2025 edition-specific renal injury thresholds before release."}
+{"id":"W02-SU-473","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-474","skip":"Requires verification of the specific bilateral grading rule in the stated edition before release."}
+{"id":"W02-SU-475","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-476","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-481","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-482","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-539","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-599","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-603","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-610","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-696","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-795","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-810","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-821","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-827","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-847","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0681","answer":2,"well_formed":false,"issues":"Mesh reduces recurrence, but the exact absolute rates vary by technique, defect size, cohort and follow-up.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0682","answer":0,"well_formed":false,"issues":"Separate resuscitation, surgical assessment and ascites control from patient-specific TIPS candidacy or fixed mortality estimates.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0683","answer":0,"well_formed":false,"issues":"Most close spontaneously, not all by age 3–4; give the usual observation and reassessment range rather than a guarantee.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0684","answer":3,"well_formed":false,"issues":"Diastasis alone lacks a fascial defect and strangulation risk, but a true hernia may coexist.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0177","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0178","answer":0,"well_formed":false,"issues":"Laparoscopy localizes a nonpalpable testis; subsequent management depends on its presence, location and viability.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0179","answer":3,"well_formed":true,"issues":"Annual monitoring matters because secondary ascent is clinically meaningful and not uniformly rare across cohorts.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0180","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H324","answer":2,"well_formed":true,"issues":"Delayed repair increases risk of impaired fertility, not inevitable infertility; the rationale should avoid claiming guaranteed fertility preservation.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0769","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0770","answer":2,"well_formed":true,"issues":"Remove the fixed 30% recurrence claim unless tied to a particular cohort; staged management is reasonable in this case.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0771","answer":1,"well_formed":true,"issues":"Adenocarcinoma predominates, but not every adenocarcinoma is mucin-producing; avoid applying the adenocarcinoma proportion to the mucinous subtype.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0772","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"OB19-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-088","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-483","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-565","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0377","answer":1,"well_formed":false,"issues":"Ureteral reimplantation is preferred; a psoas hitch is added only if needed for a tension-free repair.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0378","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0379","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0380","answer":0,"well_formed":false,"issues":"CT urography is the usual initial test; if asking for definitive localization, distinguish retrograde pyelography when available.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0421","answer":0,"well_formed":true,"issues":"The keyhole sign is usually a dilated posterior urethra and bladder neck, not the thick bladder wall itself.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0422","answer":0,"well_formed":false,"issues":"The keyed option answers only the upper-pole portion; add lateral/superior insertion and reflux for the lower-pole ureter.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0423","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0424","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5J441","answer":3,"well_formed":true,"issues":"The cobra-head sign is characteristic, not universally pathognomonic; the unrelated CT stone claim is also too categorical.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"OS14-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG14-Q1","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG14-Q2","answer":2,"well_formed":false,"issues":"Catheter drainage applies to uncomplicated extraperitoneal rupture; typical traumatic intraperitoneal repair need not always be open.","key_correct":false,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5A123","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H016","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H017","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H018","answer":2,"well_formed":false,"issues":"Specify an uncomplicated injury and follow-up cystographic confirmation; duration varies with guideline and healing.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0733","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0734","answer":2,"well_formed":false,"issues":"Do not assert nearly 100% recurrence for every repeat dilation; effectiveness depends on stricture details and prior interventions.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0735","answer":3,"well_formed":false,"issues":"Transecting EPA is most suitable for selected short traumatic strictures; durable patency is not uniform across all short bulbar disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0736","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RE11-Q2","answer":0,"well_formed":false,"issues":"The correct pairings are already supplied in the stem; use two separate lists. The listed crystal shapes are characteristic but do not invariably occur or prove composition of an individual stone.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"SG15-Q1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG15-Q2","answer":1,"well_formed":false,"issues":"The stated CT sensitivity is too absolute, and indinavir stones are not the only possible low-attenuation exception.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A134","answer":1,"well_formed":false,"issues":"Label the three sites traditional rather than the proven three narrowest or most frequent impaction locations.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H311","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H312","answer":1,"well_formed":true,"issues":"Definitive manipulation during sepsis is unsafe, but it does not invariably trigger fatal shock.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5H313","answer":3,"well_formed":false,"issues":"CT attenuation overlaps compositions; neither <500 HU nor a single universal dissolution pH threshold is definitive.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5H314","answer":2,"well_formed":false,"issues":"Proteus is the classic example; avoid presenting all listed organisms, especially Pseudomonas, as reliably urease-producing.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-SU-087","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-089","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-090","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-091","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-092","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-094","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-095","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-096","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-098","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-100","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-1000","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-1001","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-1002","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-1005","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-126","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-134","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-138","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-157","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-184","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-185","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-187","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-188","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-189","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-190","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-199","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-283","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-285","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-286","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-288","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-292","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-294","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-295","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-296","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-297","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-299","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-302","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-303","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-304","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-306","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-307","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-308","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-310","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-312","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-316","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-317","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-318","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-341","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-342","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-343","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-344","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-345","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-359","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-360","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-361","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-364","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-367","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-401","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-402","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-403","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-404","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-413","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-414","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-415","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-457","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-460","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-463","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-464","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-466","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-467","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-468","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-477","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-478","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-479","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-480","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-484","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-486","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-487","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-488","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-489","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-564","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-643","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-645","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-705","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-738","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-739","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-744","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-822","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-852","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-857","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-876","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-891","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-892","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-893","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-894","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-897","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-899","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-900","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-902","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-907","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-909","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-910","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-916","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-924","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-961","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-970","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-994","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-995","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-997","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-998","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG16-Q1","answer":1,"well_formed":false,"issues":"Do not imply every left varicocele warrants oncologic imaging; the sudden, persistent nonreducing change is the concern.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0381","answer":2,"well_formed":false,"issues":"The higher prevalence of venous-valve incompetence on the left is not established as stated; several mechanisms may contribute.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0382","answer":2,"well_formed":false,"issues":"Consider abdominal/retroperitoneal pathology based on atypical features; exact initial imaging modality is context dependent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0383","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0384","answer":0,"well_formed":false,"issues":"Specify persistent asymmetry on serial measurements rather than one isolated volume measurement.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A135","answer":2,"well_formed":false,"issues":"The drainage angle is a classic explanation, not a complete account; venous pressure and left renal vein compression can contribute.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0145","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0146","answer":2,"well_formed":false,"issues":"ABI does not exclude disease when arteries are incompressible, and the rationale conflates different compression thresholds.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0147","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0148","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H081","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H308","answer":2,"well_formed":false,"issues":"Deep-vein ligation is inappropriate here, but not every such ligation inevitably produces venous gangrene.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-SU-0941","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0942","answer":0,"well_formed":true,"issues":"The pattern raises urgent strong suspicion rather than proving a fistula without direct imaging or operative evidence.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0943","answer":1,"well_formed":false,"issues":"Present the organism contrast as a historical teaching association, not a reliable prediction or definitive basis for empiric therapy.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0944","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-032","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-034","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-109","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-110","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-111","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-112","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-113","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-114","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-115","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-122","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-133","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-208","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-219","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-221","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-222","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-223","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-224","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-225","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-227","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-229","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-234","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-235","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-287","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-298","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-462","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-528","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-532","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-535","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-543","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-547","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-551","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-553","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-554","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-555","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-556","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-558","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-559","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-562","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-567","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-568","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-569","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-570","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-683","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-691","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-692","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-693","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-694","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-695","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-710","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-711","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-712","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-714","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-716","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-717","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-718","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-719","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-720","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-726","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-727","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-728","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-788","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-796","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-812","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-815","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-816","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-817","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-818","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-820","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-823","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-824","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-880","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-932","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-933","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-935","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-936","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-938","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-939","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-940","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-944","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-948","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-949","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-963","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-965","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0725","answer":1,"well_formed":false,"issues":"Do not equate an ABI cutoff with guaranteed compression safety; consider reliability, clinical ischemia and appropriate additional arterial testing.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0726","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0727","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0728","answer":2,"well_formed":false,"issues":"Distinguish time to first recurrence from event rate during follow-up; EVRA did not restrict treatment to thermal ablation.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W02-SU-033","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W02-SU-715","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0429","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0430","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0431","answer":0,"well_formed":false,"issues":"Exact resolution rates are cohort-dependent; prophylaxis or observation is selected by age and recurrence risk.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0432","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H344","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0797","answer":3,"well_formed":false,"issues":"The keyed option names phases but omits their requested timing: before anesthesia, before incision, and before leaving the operating room.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0798","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0799","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0800","answer":0,"well_formed":false,"issues":"Pause and follow the discrepancy protocol; radiography is needed if unresolved after systematic recount and search, not in every instance.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0457","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0458","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0459","answer":0,"well_formed":false,"issues":"The historical R denotes intellectual disability; use current language without inventing 'range' as the expansion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0460","answer":1,"well_formed":false,"issues":"Do not require a TP53 mutation to classify diffuse anaplasia, or infer a uniform cure rate from favorable morphology alone.","key_correct":false,"rationale_correct":true,"explanations_correct":false}
+{"id":"W02-SU-140","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0113","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0114","answer":1,"well_formed":false,"issues":"Keyed text is incomplete; specify moist sterile coverage and urgent operative management, with concurrent resuscitation as indicated.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0115","answer":3,"well_formed":false,"issues":"Distinguish the supported lower incisional-hernia rate from an asserted significant reduction in early fascial dehiscence.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0116","answer":3,"well_formed":false,"issues":"A fixed final percentage depends on tissue, closure, timing and study; avoid treating a teaching approximation as a universal maximum.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H039","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H069","answer":1,"well_formed":true,"issues":"This drainage is a classic warning, not pathognomonic; confirm fascial integrity urgently.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0929","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0930","answer":0,"well_formed":false,"issues":"The cell type is correct, but onset is approximate rather than a fixed interval in all wounds.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0931","answer":1,"well_formed":false,"issues":"Differentiate vitamin A formulations and limited evidence from a fixed high-dose retinoic acid recommendation.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0932","answer":0,"well_formed":false,"issues":"Myofibroblast contraction begins in the proliferative phase and is not unique to remodeling.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0181","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0182","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0183","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0184","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0877","answer":3,"well_formed":false,"issues":"Spell out all three landmarks; the quoted fraction is approximate and varies by setting.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0878","answer":0,"well_formed":false,"issues":"Include units and define the common cutoff as a rise of at least 120 pg/mL; test interpretation also depends on acid status and medication exposure.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-SU-0879","answer":1,"well_formed":false,"issues":"Remove the already-confirmed 'sporadic/no MEN1' premise before asking which syndrome to screen for.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-SU-0880","answer":2,"well_formed":true,"issues":"Sensitivity varies with size, site and SSTR expression rather than exceeding 90% for every small primary or metastasis.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
