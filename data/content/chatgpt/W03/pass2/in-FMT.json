@@ -1,0 +1,2842 @@
+{
+"subject": "Forensic Medicine",
+"code": "FMT",
+"proposed": [
+{
+"concept": "BNS 2023 hurt and grievous hurt",
+"count": 4,
+"aliases": [
+"bns hurt",
+"grievous hurt",
+"bns section 116",
+"bns section 124"
+],
+"sampleTopics": [
+"BNS 2023 hurt and grievous hurt",
+"BNS 2023 hurt and grievous hurt",
+"BNS 2023 hurt and grievous hurt"
+]
+},
+{
+"concept": "BNSS 2023 inquest and autopsy",
+"count": 4,
+"aliases": [
+"bnss inquest",
+"bnss section 194",
+"bnss section 196",
+"forensic autopsy"
+],
+"sampleTopics": [
+"BNSS 2023 inquest and autopsy",
+"BNSS 2023 inquest and autopsy",
+"BNSS 2023 inquest and autopsy"
+]
+},
+{
+"concept": "BSA 2023 expert evidence",
+"count": 4,
+"aliases": [
+"bsa section 39",
+"expert witness",
+"medical evidence",
+"bsa 2023"
+],
+"sampleTopics": [
+"BSA 2023 expert evidence",
+"BSA 2023 expert evidence",
+"BSA 2023 expert evidence"
+]
+},
+{
+"concept": "Sexual offences under BNS 2023",
+"count": 4,
+"aliases": [
+"bns rape",
+"bns section 63",
+"bns section 70",
+"bnss section 184"
+],
+"sampleTopics": [
+"Sexual offences under BNS 2023",
+"Sexual offences under BNS 2023",
+"Sexual offences under BNS 2023"
+]
+},
+{
+"concept": "Abrasion and incised wounds",
+"count": 4,
+"aliases": [
+"abrasion",
+"incised wound",
+"sharp force injury",
+"cut wound"
+],
+"sampleTopics": [
+"Abrasion and incised wounds",
+"Abrasion and incised wounds",
+"Abrasion and incised wounds"
+]
+},
+{
+"concept": "Defence and fabricated wounds",
+"count": 4,
+"aliases": [
+"defence wounds",
+"fabricated wounds",
+"self-inflicted wounds",
+"hesitation cuts"
+],
+"sampleTopics": [
+"Defence and fabricated wounds",
+"Defence and fabricated wounds",
+"Defence and fabricated wounds"
+]
+},
+{
+"concept": "Algor mortis (postmortem cooling)",
+"count": 4,
+"aliases": [
+"algor mortis",
+"postmortem cooling",
+"henssge nomogram",
+"thanatometer"
+],
+"sampleTopics": [
+"Algor mortis (postmortem cooling)",
+"Algor mortis (postmortem cooling)",
+"Algor mortis (postmortem cooling)"
+]
+},
+{
+"concept": "Mummification (postmortem)",
+"count": 4,
+"aliases": [
+"mummification",
+"postmortem drying",
+"desiccation",
+"late postmortem"
+],
+"sampleTopics": [
+"Mummification (postmortem)",
+"Mummification (postmortem)",
+"Mummification (postmortem)"
+]
+},
+{
+"concept": "Skeletal sex and stature",
+"count": 4,
+"aliases": [
+"skeletal sex",
+"stature estimation",
+"pelvis sexing",
+"forensic osteology"
+],
+"sampleTopics": [
+"Skeletal sex and stature",
+"Skeletal sex and stature",
+"Skeletal sex and stature"
+]
+},
+{
+"concept": "Forensic odontology and bites",
+"count": 4,
+"aliases": [
+"forensic odontology",
+"bite marks",
+"dental identification",
+"tooth dna"
+],
+"sampleTopics": [
+"Forensic odontology and bites",
+"Forensic odontology and bites",
+"Forensic odontology and bites"
+]
+},
+{
+"concept": "Copper sulphate poisoning",
+"count": 4,
+"aliases": [
+"copper sulphate",
+"copper toxicity",
+"blue vitriol",
+"cupric sulphate"
+],
+"sampleTopics": [
+"Copper sulphate poisoning",
+"Copper sulphate poisoning",
+"Copper sulphate poisoning"
+]
+},
+{
+"concept": "Phosphorus poisoning",
+"count": 4,
+"aliases": [
+"phosphorus toxicity",
+"white phosphorus",
+"phossy jaw",
+"garlicky odour"
+],
+"sampleTopics": [
+"Phosphorus poisoning",
+"Phosphorus poisoning",
+"Phosphorus poisoning"
+]
+},
+{
+"concept": "BNS 2023 criminal responsibility",
+"count": 4,
+"aliases": [
+"bns section 20",
+"bns section 21",
+"doli incapax",
+"bns intoxication"
+],
+"sampleTopics": [
+"BNS 2023 criminal responsibility",
+"BNS 2023 criminal responsibility",
+"BNS 2023 criminal responsibility"
+]
+},
+{
+"concept": "BNS 2023 medical negligence",
+"count": 4,
+"aliases": [
+"bns section 106",
+"medical negligence",
+"bns section 125",
+"criminal negligence"
+],
+"sampleTopics": [
+"BNS 2023 medical negligence",
+"BNS 2023 medical negligence",
+"BNS 2023 medical negligence"
+]
+},
+{
+"concept": "BNS 2023 perjury and certificates",
+"count": 4,
+"aliases": [
+"bns section 227",
+"bns section 234",
+"perjury",
+"false certificate"
+],
+"sampleTopics": [
+"BNS 2023 perjury and certificates",
+"BNS 2023 perjury and certificates",
+"BNS 2023 perjury and certificates"
+]
+},
+{
+"concept": "BNSS 2023 summons and reports",
+"count": 4,
+"aliases": [
+"bnss section 63",
+"bnss section 94",
+"bnss section 329",
+"subpoena"
+],
+"sampleTopics": [
+"BNSS 2023 summons and reports",
+"BNSS 2023 summons and reports",
+"BNSS 2023 summons and reports"
+]
+},
+{
+"concept": "BSA 2023 court testimony rules",
+"count": 4,
+"aliases": [
+"bsa section 146",
+"bsa section 157",
+"bsa section 162",
+"hostile witness"
+],
+"sampleTopics": [
+"BSA 2023 court testimony rules",
+"BSA 2023 court testimony rules",
+"BSA 2023 court testimony rules"
+]
+},
+{
+"concept": "BNS 2023 dowry and miscarriage",
+"count": 4,
+"aliases": [
+"bns section 80",
+"dowry death",
+"bns section 88",
+"illegal miscarriage"
+],
+"sampleTopics": [
+"BNS 2023 dowry and miscarriage",
+"BNS 2023 dowry and miscarriage",
+"BNS 2023 dowry and miscarriage"
+]
+},
+{
+"concept": "BNS 2023 consent exceptions",
+"count": 4,
+"aliases": [
+"bns section 25",
+"bns section 26",
+"bns section 27",
+"bns section 30"
+],
+"sampleTopics": [
+"BNS 2023 consent exceptions",
+"BNS 2023 consent exceptions",
+"BNS 2023 consent exceptions"
+]
+},
+{
+"concept": "Electrical injuries (forensic)",
+"count": 4,
+"aliases": [
+"electrocution",
+"joule burn",
+"current mark",
+"electrical death"
+],
+"sampleTopics": [
+"Electrical injuries (forensic)",
+"Electrical injuries (forensic)",
+"Electrical injuries (forensic)"
+]
+},
+{
+"concept": "Hair and bloodstain forensics",
+"count": 4,
+"aliases": [
+"bloodstain tests",
+"takayama test",
+"hair medulla",
+"medullary index"
+],
+"sampleTopics": [
+"Hair and bloodstain forensics",
+"Hair and bloodstain forensics",
+"Hair and bloodstain forensics"
+]
+},
+{
+"concept": "Cannabis and hallucinogen toxicity",
+"count": 4,
+"aliases": [
+"cannabis toxicity",
+"thc-cooh",
+"run amok",
+"cannabinoid"
+],
+"sampleTopics": [
+"Cannabis and hallucinogen toxicity",
+"Cannabis and hallucinogen toxicity",
+"Cannabis and hallucinogen toxicity"
+]
+},
+{
+"concept": "BNS 2023 homicide and murder",
+"count": 4,
+"aliases": [
+"bns section 100",
+"bns section 101",
+"bns section 103",
+"culpable homicide"
+],
+"sampleTopics": [
+"BNS 2023 homicide and murder",
+"BNS 2023 homicide and murder",
+"BNS 2023 homicide and murder"
+]
+},
+{
+"concept": "BNS 2023 suicide and abetment",
+"count": 4,
+"aliases": [
+"bns section 107",
+"bns section 108",
+"bns section 226",
+"suicide law"
+],
+"sampleTopics": [
+"BNS 2023 suicide and abetment",
+"BNS 2023 suicide and abetment",
+"BNS 2023 suicide and abetment"
+]
+},
+{
+"concept": "BNS 2023 poisoning and food",
+"count": 4,
+"aliases": [
+"bns section 123",
+"poisoning hurt",
+"stupefying drug",
+"unnatural omission"
+],
+"sampleTopics": [
+"BNS 2023 poisoning and food",
+"BNS 2023 poisoning and food",
+"BNS 2023 poisoning and food"
+]
+},
+{
+"concept": "Mechanical asphyxia (suffocation)",
+"count": 4,
+"aliases": [
+"smothering",
+"choking",
+"cafe coronary",
+"traumatic asphyxia"
+],
+"sampleTopics": [
+"Mechanical asphyxia (suffocation)",
+"Mechanical asphyxia (suffocation)",
+"Mechanical asphyxia (suffocation)"
+]
+},
+{
+"concept": "Throttling and manual strangulation",
+"count": 4,
+"aliases": [
+"throttling",
+"manual strangulation",
+"hyoid fracture",
+"bansdola"
+],
+"sampleTopics": [
+"Throttling and manual strangulation",
+"Throttling and manual strangulation",
+"Throttling and manual strangulation"
+]
+},
+{
+"concept": "Hypothermia and cold death",
+"count": 4,
+"aliases": [
+"hypothermia",
+"paradoxical undressing",
+"wischnewsky spots",
+"hide and die"
+],
+"sampleTopics": [
+"Hypothermia and cold death",
+"Hypothermia and cold death",
+"Hypothermia and cold death"
+]
+},
+{
+"concept": "Heat stroke and hyperthermia",
+"count": 4,
+"aliases": [
+"heat stroke",
+"hyperthermia",
+"heat cramps",
+"heat exhaustion"
+],
+"sampleTopics": [
+"Heat stroke and hyperthermia",
+"Heat stroke and hyperthermia",
+"Heat stroke and hyperthermia"
+]
+},
+{
+"concept": "Stab and chop wounds",
+"count": 4,
+"aliases": [
+"stab wound",
+"chop wound",
+"punctured wound",
+"hilt mark"
+],
+"sampleTopics": [
+"Stab and chop wounds",
+"Stab and chop wounds",
+"Stab and chop wounds"
+]
+},
+{
+"concept": "Regional injuries (neck and spine)",
+"count": 4,
+"aliases": [
+"whiplash injury",
+"hangman fracture",
+"jefferson fracture",
+"motorcyclist fracture"
+],
+"sampleTopics": [
+"Regional injuries (neck and spine)",
+"Regional injuries (neck and spine)",
+"Regional injuries (neck and spine)"
+]
+},
+{
+"concept": "Forensic DNA profiling (STR)",
+"count": 4,
+"aliases": [
+"dna fingerprinting",
+"str profiling",
+"mitochondrial dna",
+"y-str"
+],
+"sampleTopics": [
+"Forensic DNA profiling (STR)",
+"Forensic DNA profiling (STR)",
+"Forensic DNA profiling (STR)"
+]
+},
+{
+"concept": "Exhumation and skeletal autopsy",
+"count": 4,
+"aliases": [
+"exhumation",
+"bnss 196 exhumation",
+"skeletal autopsy"
+],
+"sampleTopics": [
+"Exhumation and skeletal autopsy",
+"Exhumation and skeletal autopsy",
+"Exhumation and skeletal autopsy"
+]
+},
+{
+"concept": "Forensic entomology and PMI",
+"count": 4,
+"aliases": [
+"forensic entomology",
+"blowfly larvae",
+"calliphoridae"
+],
+"sampleTopics": [
+"Forensic entomology and PMI",
+"Forensic entomology and PMI",
+"Forensic entomology and PMI"
+]
+},
+{
+"concept": "Virtual autopsy (virtopsy)",
+"count": 4,
+"aliases": [
+"virtopsy",
+"postmortem ct",
+"pmct angiography"
+],
+"sampleTopics": [
+"Virtual autopsy (virtopsy)",
+"Virtual autopsy (virtopsy)",
+"Virtual autopsy (virtopsy)"
+]
+},
+{
+"concept": "Vitreous humour biochemistry",
+"count": 4,
+"aliases": [
+"vitreous potassium",
+"sturner formula",
+"vitreous glucose"
+],
+"sampleTopics": [
+"Vitreous humour biochemistry",
+"Vitreous humour biochemistry",
+"Vitreous humour biochemistry"
+]
+},
+{
+"concept": "Battered baby syndrome (Caffey)",
+"count": 4,
+"aliases": [
+"battered baby",
+"shaken baby",
+"abusive head trauma"
+],
+"sampleTopics": [
+"Battered baby syndrome (Caffey)",
+"Battered baby syndrome (Caffey)",
+"Battered baby syndrome (Caffey)"
+]
+},
+{
+"concept": "Sudden infant death syndrome (SIDS)",
+"count": 4,
+"aliases": [
+"sids",
+"cot death",
+"crib death"
+],
+"sampleTopics": [
+"Sudden infant death syndrome (SIDS)",
+"Sudden infant death syndrome (SIDS)",
+"Sudden infant death syndrome (SIDS)"
+]
+},
+{
+"concept": "Starvation and neglect deaths",
+"count": 4,
+"aliases": [
+"starvation death",
+"dry starvation",
+"marasmus neglect"
+],
+"sampleTopics": [
+"Starvation and neglect deaths",
+"Starvation and neglect deaths",
+"Starvation and neglect deaths"
+]
+},
+{
+"concept": "Blast and explosion injuries",
+"count": 4,
+"aliases": [
+"blast injury",
+"primary blast lung",
+"marshall triad"
+],
+"sampleTopics": [
+"Blast and explosion injuries",
+"Blast and explosion injuries",
+"Blast and explosion injuries"
+]
+},
+{
+"concept": "Traffic and pedestrian injuries",
+"count": 4,
+"aliases": [
+"bumper fracture",
+"pedestrian trauma",
+"run over injury"
+],
+"sampleTopics": [
+"Traffic and pedestrian injuries",
+"Traffic and pedestrian injuries",
+"Traffic and pedestrian injuries"
+]
+},
+{
+"concept": "Ballistics and firearm mechanics",
+"count": 4,
+"aliases": [
+"rifling",
+"tandem bullet",
+"choke bore"
+],
+"sampleTopics": [
+"Ballistics and firearm mechanics",
+"Ballistics and firearm mechanics",
+"Ballistics and firearm mechanics"
+]
+},
+{
+"concept": "Forensic seminal stain testing",
+"count": 4,
+"aliases": [
+"acid phosphatase",
+"barberio test",
+"florence test"
+],
+"sampleTopics": [
+"Forensic seminal stain testing",
+"Forensic seminal stain testing",
+"Forensic seminal stain testing"
+]
+},
+{
+"concept": "Bloodstain pattern analysis",
+"count": 4,
+"aliases": [
+"blood spatter",
+"cast off stain",
+"impact angle"
+],
+"sampleTopics": [
+"Bloodstain pattern analysis",
+"Bloodstain pattern analysis",
+"Bloodstain pattern analysis"
+]
+},
+{
+"concept": "Forensic age estimation (ossification)",
+"count": 4,
+"aliases": [
+"epiphyseal union",
+"bone age",
+"medial clavicle"
+],
+"sampleTopics": [
+"Forensic age estimation (ossification)",
+"Forensic age estimation (ossification)",
+"Forensic age estimation (ossification)"
+]
+},
+{
+"concept": "Forensic anthropology (race & skull)",
+"count": 4,
+"aliases": [
+"cephalic index",
+"nasal index",
+"skull anthropometry"
+],
+"sampleTopics": [
+"Forensic anthropology (race & skull)",
+"Forensic anthropology (race & skull)",
+"Forensic anthropology (race & skull)"
+]
+},
+{
+"concept": "Impotence, sterility, and nullity",
+"count": 4,
+"aliases": [
+"legal impotence",
+"quoad hanc",
+"sterility law"
+],
+"sampleTopics": [
+"Impotence, sterility, and nullity",
+"Impotence, sterility, and nullity",
+"Impotence, sterility, and nullity"
+]
+},
+{
+"concept": "Forensic pregnancy and delivery",
+"count": 4,
+"aliases": [
+"superfecundation",
+"superfetation",
+"pseudocyesis"
+],
+"sampleTopics": [
+"Forensic pregnancy and delivery",
+"Forensic pregnancy and delivery",
+"Forensic pregnancy and delivery"
+]
+},
+{
+"concept": "Criminal abortion and infanticide",
+"count": 4,
+"aliases": [
+"bns 88 miscarriage",
+"infanticide",
+"stillborn deadborn"
+],
+"sampleTopics": [
+"Criminal abortion and infanticide",
+"Criminal abortion and infanticide",
+"Criminal abortion and infanticide"
+]
+},
+{
+"concept": "Sexual perversions (paraphilias)",
+"count": 4,
+"aliases": [
+"paraphilias",
+"sadism masochism",
+"necrophilia"
+],
+"sampleTopics": [
+"Sexual perversions (paraphilias)",
+"Sexual perversions (paraphilias)",
+"Sexual perversions (paraphilias)"
+]
+},
+{
+"concept": "Forensic psychiatry (civil law)",
+"count": 4,
+"aliases": [
+"testamentary capacity",
+"lucid interval",
+"civil insanity"
+],
+"sampleTopics": [
+"Forensic psychiatry (civil law)",
+"Forensic psychiatry (civil law)",
+"Forensic psychiatry (civil law)"
+]
+},
+{
+"concept": "Forensic psychiatry (delusions)",
+"count": 4,
+"aliases": [
+"delusion illusion",
+"hallucination",
+"impulse control"
+],
+"sampleTopics": [
+"Forensic psychiatry (delusions)",
+"Forensic psychiatry (delusions)",
+"Forensic psychiatry (delusions)"
+]
+},
+{
+"concept": "Alcohol intoxication and breathalyser",
+"count": 4,
+"aliases": [
+"widmark formula",
+"macewen sign",
+"breathalyser"
+],
+"sampleTopics": [
+"Alcohol intoxication and breathalyser",
+"Alcohol intoxication and breathalyser",
+"Alcohol intoxication and breathalyser"
+]
+},
+{
+"concept": "Barbiturate overdose and coma",
+"count": 4,
+"aliases": [
+"barbiturate blisters",
+"automatism",
+"phenobarbital"
+],
+"sampleTopics": [
+"Barbiturate overdose and coma",
+"Barbiturate overdose and coma",
+"Barbiturate overdose and coma"
+]
+},
+{
+"concept": "Amphetamine and MDMA toxicity",
+"count": 4,
+"aliases": [
+"ecstasy mdma",
+"amphetamine",
+"siadh hyponatremia"
+],
+"sampleTopics": [
+"Amphetamine and MDMA toxicity",
+"Amphetamine and MDMA toxicity",
+"Amphetamine and MDMA toxicity"
+]
+},
+{
+"concept": "Hydrocarbon aspiration toxicity",
+"count": 4,
+"aliases": [
+"kerosene poisoning",
+"chemical pneumonitis",
+"hydrocarbon"
+],
+"sampleTopics": [
+"Hydrocarbon aspiration toxicity",
+"Hydrocarbon aspiration toxicity",
+"Hydrocarbon aspiration toxicity"
+]
+},
+{
+"concept": "Methemoglobinemia toxicology",
+"count": 4,
+"aliases": [
+"methemoglobinemia",
+"methylene blue",
+"chocolate blood"
+],
+"sampleTopics": [
+"Methemoglobinemia toxicology",
+"Methemoglobinemia toxicology",
+"Methemoglobinemia toxicology"
+]
+},
+{
+"concept": "Hydrogen sulphide (sewer gas)",
+"count": 4,
+"aliases": [
+"hydrogen sulfide",
+"sewer gas",
+"olfactory fatigue"
+],
+"sampleTopics": [
+"Hydrogen sulphide (sewer gas)",
+"Hydrogen sulphide (sewer gas)",
+"Hydrogen sulphide (sewer gas)"
+]
+},
+{
+"concept": "Alkali corrosive poisoning",
+"count": 4,
+"aliases": [
+"lye ingestion",
+"liquefactive necrosis",
+"caustic alkali"
+],
+"sampleTopics": [
+"Alkali corrosive poisoning",
+"Alkali corrosive poisoning",
+"Alkali corrosive poisoning"
+]
+},
+{
+"concept": "Oxalic acid poisoning",
+"count": 4,
+"aliases": [
+"oxalic acid",
+"calcium oxalate",
+"hypocalcaemic tetany"
+],
+"sampleTopics": [
+"Oxalic acid poisoning",
+"Oxalic acid poisoning",
+"Oxalic acid poisoning"
+]
+},
+{
+"concept": "Aconite (meetha zahar) poisoning",
+"count": 4,
+"aliases": [
+"aconite",
+"meetha zahar",
+"monkshood"
+],
+"sampleTopics": [
+"Aconite (meetha zahar) poisoning",
+"Aconite (meetha zahar) poisoning",
+"Aconite (meetha zahar) poisoning"
+]
+},
+{
+"concept": "Nux vomica and brucine toxicity",
+"count": 4,
+"aliases": [
+"nux vomica",
+"kuchila seed",
+"brucine"
+],
+"sampleTopics": [
+"Nux vomica and brucine toxicity",
+"Nux vomica and brucine toxicity",
+"Nux vomica and brucine toxicity"
+]
+},
+{
+"concept": "Calotropis and croton toxicity",
+"count": 4,
+"aliases": [
+"calotropis madar",
+"croton tiglium",
+"irritant plants"
+],
+"sampleTopics": [
+"Calotropis and croton toxicity",
+"Calotropis and croton toxicity",
+"Calotropis and croton toxicity"
+]
+},
+{
+"concept": "Ricinus communis (castor) toxicity",
+"count": 4,
+"aliases": [
+"ricin",
+"castor bean",
+"toxalbumin"
+],
+"sampleTopics": [
+"Ricinus communis (castor) toxicity",
+"Ricinus communis (castor) toxicity",
+"Ricinus communis (castor) toxicity"
+]
+},
+{
+"concept": "Nicotine and tobacco poisoning",
+"count": 4,
+"aliases": [
+"nicotine poisoning",
+"green tobacco",
+"e-liquid toxicity"
+],
+"sampleTopics": [
+"Nicotine and tobacco poisoning",
+"Nicotine and tobacco poisoning",
+"Nicotine and tobacco poisoning"
+]
+},
+{
+"concept": "Warfarin and superwarfarin toxicity",
+"count": 4,
+"aliases": [
+"superwarfarin",
+"brodifacoum",
+"warfarin toxicity"
+],
+"sampleTopics": [
+"Warfarin and superwarfarin toxicity",
+"Warfarin and superwarfarin toxicity",
+"Warfarin and superwarfarin toxicity"
+]
+},
+{
+"concept": "Zinc phosphide rodenticide toxicity",
+"count": 4,
+"aliases": [
+"zinc phosphide",
+"rat poison",
+"phosphine gas"
+],
+"sampleTopics": [
+"Zinc phosphide rodenticide toxicity",
+"Zinc phosphide rodenticide toxicity",
+"Zinc phosphide rodenticide toxicity"
+]
+},
+{
+"concept": "Lithium toxicity (forensic)",
+"count": 4,
+"aliases": [
+"lithium overdose",
+"silent syndrome",
+"lithium dialysis"
+],
+"sampleTopics": [
+"Lithium toxicity (forensic)",
+"Lithium toxicity (forensic)",
+"Lithium toxicity (forensic)"
+]
+},
+{
+"concept": "Colchicine and podophyllin toxicity",
+"count": 4,
+"aliases": [
+"colchicine overdose",
+"microtubule toxin",
+"podophyllin"
+],
+"sampleTopics": [
+"Colchicine and podophyllin toxicity",
+"Colchicine and podophyllin toxicity",
+"Colchicine and podophyllin toxicity"
+]
+},
+{
+"concept": "BNS 2023 sexual assault and stalking",
+"count": 4,
+"aliases": [
+"bns 74 modesty",
+"bns 77 voyeurism",
+"bns 78 stalking"
+],
+"sampleTopics": [
+"BNS 2023 sexual assault and stalking",
+"BNS 2023 sexual assault and stalking",
+"BNS 2023 sexual assault and stalking"
+]
+},
+{
+"concept": "BNS 2023 rash driving and acid attack",
+"count": 4,
+"aliases": [
+"bns 124 acid",
+"bns 281 driving",
+"bns 106 hit run"
+],
+"sampleTopics": [
+"BNS 2023 rash driving and acid attack",
+"BNS 2023 rash driving and acid attack",
+"BNS 2023 rash driving and acid attack"
+]
+},
+{
+"concept": "BNSS 2023 arrest and medical exam",
+"count": 4,
+"aliases": [
+"bnss 51 exam",
+"bnss 52 rape accused",
+"bnss 184 survivor"
+],
+"sampleTopics": [
+"BNSS 2023 arrest and medical exam",
+"BNSS 2023 arrest and medical exam",
+"BNSS 2023 arrest and medical exam"
+]
+},
+{
+"concept": "BSA 2023 electronic and DNA evidence",
+"count": 4,
+"aliases": [
+"bsa 63 electronic",
+"bsa 39 expert",
+"digital evidence"
+],
+"sampleTopics": [
+"BSA 2023 electronic and DNA evidence",
+"BSA 2023 electronic and DNA evidence",
+"BSA 2023 electronic and DNA evidence"
+]
+},
+{
+"concept": "Forensic autopsy incisions & methods",
+"count": 4,
+"aliases": [
+"virchow method",
+"letulle en masse",
+"y shaped incision"
+],
+"sampleTopics": [
+"Forensic autopsy incisions & methods",
+"Forensic autopsy incisions & methods",
+"Forensic autopsy incisions & methods"
+]
+},
+{
+"concept": "Negative and obscure autopsies",
+"count": 4,
+"aliases": [
+"negative autopsy",
+"obscure autopsy",
+"vagal inhibition"
+],
+"sampleTopics": [
+"Negative and obscure autopsies",
+"Negative and obscure autopsies",
+"Negative and obscure autopsies"
+]
+},
+{
+"concept": "Artefacts at forensic autopsy",
+"count": 4,
+"aliases": [
+"autopsy artefacts",
+"cpr rib fracture",
+"gastromalacia"
+],
+"sampleTopics": [
+"Artefacts at forensic autopsy",
+"Artefacts at forensic autopsy",
+"Artefacts at forensic autopsy"
+]
+},
+{
+"concept": "Forensic embalming and preservation",
+"count": 4,
+"aliases": [
+"embalming fluid",
+"arterial embalming",
+"cavity trocar"
+],
+"sampleTopics": [
+"Forensic embalming and preservation",
+"Forensic embalming and preservation",
+"Forensic embalming and preservation"
+]
+},
+{
+"concept": "Mass disaster victim identification",
+"count": 4,
+"aliases": [
+"interpol dvi",
+"primary identifiers",
+"mass disaster"
+],
+"sampleTopics": [
+"Mass disaster victim identification",
+"Mass disaster victim identification",
+"Mass disaster victim identification"
+]
+},
+{
+"concept": "Forensic taphonomy and skeletonizing",
+"count": 4,
+"aliases": [
+"casper dictum",
+"taphonomy",
+"skeletonization"
+],
+"sampleTopics": [
+"Forensic taphonomy and skeletonizing",
+"Forensic taphonomy and skeletonizing",
+"Forensic taphonomy and skeletonizing"
+]
+},
+{
+"concept": "Sudden natural death (cardiac/CNS)",
+"count": 4,
+"aliases": [
+"sudden cardiac death",
+"coronary atheroma",
+"berry aneurysm"
+],
+"sampleTopics": [
+"Sudden natural death (cardiac/CNS)",
+"Sudden natural death (cardiac/CNS)",
+"Sudden natural death (cardiac/CNS)"
+]
+},
+{
+"concept": "Traumatic asphyxia (Perthes syndrome)",
+"count": 4,
+"aliases": [
+"traumatic asphyxia",
+"perthes syndrome",
+"masque ecchymotique"
+],
+"sampleTopics": [
+"Traumatic asphyxia (Perthes syndrome)",
+"Traumatic asphyxia (Perthes syndrome)",
+"Traumatic asphyxia (Perthes syndrome)"
+]
+},
+{
+"concept": "Positional and burking asphyxia",
+"count": 4,
+"aliases": [
+"positional asphyxia",
+"burking",
+"cafe coronary"
+],
+"sampleTopics": [
+"Positional and burking asphyxia",
+"Positional and burking asphyxia",
+"Positional and burking asphyxia"
+]
+},
+{
+"concept": "Garrotting and mugging strangulation",
+"count": 4,
+"aliases": [
+"garrotting",
+"mugging chokehold",
+"spanish windlass"
+],
+"sampleTopics": [
+"Garrotting and mugging strangulation",
+"Garrotting and mugging strangulation",
+"Garrotting and mugging strangulation"
+]
+},
+{
+"concept": "Bansdola and traumatic neck holds",
+"count": 4,
+"aliases": [
+"bansdola",
+"carotid sleeper hold",
+"vertebral artery"
+],
+"sampleTopics": [
+"Bansdola and traumatic neck holds",
+"Bansdola and traumatic neck holds",
+"Bansdola and traumatic neck holds"
+]
+},
+{
+"concept": "Radiation and microwave injuries",
+"count": 4,
+"aliases": [
+"acute radiation",
+"ars syndrome",
+"ionizing radiation"
+],
+"sampleTopics": [
+"Radiation and microwave injuries",
+"Radiation and microwave injuries",
+"Radiation and microwave injuries"
+]
+},
+{
+"concept": "Barotrauma and decompression sickness",
+"count": 4,
+"aliases": [
+"decompression bends",
+"caisson disease",
+"arterial gas embolism"
+],
+"sampleTopics": [
+"Barotrauma and decompression sickness",
+"Barotrauma and decompression sickness",
+"Barotrauma and decompression sickness"
+]
+},
+{
+"concept": "Scalds and chemical splash burns",
+"count": 4,
+"aliases": [
+"moist scalds",
+"vitriolage burns",
+"trickling burns"
+],
+"sampleTopics": [
+"Scalds and chemical splash burns",
+"Scalds and chemical splash burns",
+"Scalds and chemical splash burns"
+]
+},
+{
+"concept": "Regional injuries (chest and heart)",
+"count": 4,
+"aliases": [
+"flail chest",
+"myocardial contusion",
+"diaphragm rupture"
+],
+"sampleTopics": [
+"Regional injuries (chest and heart)",
+"Regional injuries (chest and heart)",
+"Regional injuries (chest and heart)"
+]
+},
+{
+"concept": "Regional injuries (abdomen & pelvis)",
+"count": 4,
+"aliases": [
+"seatbelt chance",
+"delayed spleen tear",
+"pelvic bleed"
+],
+"sampleTopics": [
+"Regional injuries (abdomen & pelvis)",
+"Regional injuries (abdomen & pelvis)",
+"Regional injuries (abdomen & pelvis)"
+]
+},
+{
+"concept": "Forensic radiology and gunshot X-ray",
+"count": 4,
+"aliases": [
+"lead snowstorm",
+"forensic xray",
+"gunshot radiology"
+],
+"sampleTopics": [
+"Forensic radiology and gunshot X-ray",
+"Forensic radiology and gunshot X-ray",
+"Forensic radiology and gunshot X-ray"
+]
+},
+{
+"concept": "Cheiloscopy, poroscopy & rugoscopy",
+"count": 4,
+"aliases": [
+"cheiloscopy",
+"poroscopy",
+"palatal rugoscopy"
+],
+"sampleTopics": [
+"Cheiloscopy, poroscopy & rugoscopy",
+"Cheiloscopy, poroscopy & rugoscopy",
+"Cheiloscopy, poroscopy & rugoscopy"
+]
+},
+{
+"concept": "Tattoos, scars, and occupational marks",
+"count": 4,
+"aliases": [
+"tattoo lymph node",
+"scar dating",
+"occupational marks"
+],
+"sampleTopics": [
+"Tattoos, scars, and occupational marks",
+"Tattoos, scars, and occupational marks",
+"Tattoos, scars, and occupational marks"
+]
+},
+{
+"concept": "Medical jurisprudence: NMC & ethics",
+"count": 4,
+"aliases": [
+"nmc act 2019",
+"penal erasure",
+"dichotomy ethics"
+],
+"sampleTopics": [
+"Medical jurisprudence: NMC & ethics",
+"Medical jurisprudence: NMC & ethics",
+"Medical jurisprudence: NMC & ethics"
+]
+},
+{
+"concept": "Consent in surgery and clinical trials",
+"count": 4,
+"aliases": [
+"informed consent",
+"loco parentis",
+"therapeutic privilege"
+],
+"sampleTopics": [
+"Consent in surgery and clinical trials",
+"Consent in surgery and clinical trials",
+"Consent in surgery and clinical trials"
+]
+},
+{
+"concept": "Carbamate insecticide poisoning",
+"count": 4,
+"aliases": [
+"carbamate toxicity",
+"carbaryl propoxur",
+"reversible ache"
+],
+"sampleTopics": [
+"Carbamate insecticide poisoning",
+"Carbamate insecticide poisoning",
+"Carbamate insecticide poisoning"
+]
+},
+{
+"concept": "Organochlorine (DDT/lindane) toxicity",
+"count": 4,
+"aliases": [
+"organochlorine",
+"endosulfan lindane",
+"ddt toxicity"
+],
+"sampleTopics": [
+"Organochlorine (DDT/lindane) toxicity",
+"Organochlorine (DDT/lindane) toxicity",
+"Organochlorine (DDT/lindane) toxicity"
+]
+},
+{
+"concept": "Pyrethroid insecticide toxicity",
+"count": 4,
+"aliases": [
+"pyrethroid",
+"deltamethrin",
+"type ii choreoathetosis"
+],
+"sampleTopics": [
+"Pyrethroid insecticide toxicity",
+"Pyrethroid insecticide toxicity",
+"Pyrethroid insecticide toxicity"
+]
+},
+{
+"concept": "Chlorine and phosgene gas toxicity",
+"count": 4,
+"aliases": [
+"phosgene gas",
+"chlorine gas",
+"newly mown hay"
+],
+"sampleTopics": [
+"Chlorine and phosgene gas toxicity",
+"Chlorine and phosgene gas toxicity",
+"Chlorine and phosgene gas toxicity"
+]
+},
+{
+"concept": "Ammonia and sulphur dioxide toxicity",
+"count": 4,
+"aliases": [
+"ammonia gas",
+"sulphur dioxide",
+"irritant gas"
+],
+"sampleTopics": [
+"Ammonia and sulphur dioxide toxicity",
+"Ammonia and sulphur dioxide toxicity",
+"Ammonia and sulphur dioxide toxicity"
+]
+},
+{
+"concept": "Tear gas and riot control agents",
+"count": 4,
+"aliases": [
+"cs tear gas",
+"pepper spray",
+"capsaicin lacrimator"
+],
+"sampleTopics": [
+"Tear gas and riot control agents",
+"Tear gas and riot control agents",
+"Tear gas and riot control agents"
+]
+},
+{
+"concept": "Nerve agent (sarin/VX) toxicology",
+"count": 4,
+"aliases": [
+"sarin soman vx",
+"nerve agents",
+"soman rapid aging"
+],
+"sampleTopics": [
+"Nerve agent (sarin/VX) toxicology",
+"Nerve agent (sarin/VX) toxicology",
+"Nerve agent (sarin/VX) toxicology"
+]
+},
+{
+"concept": "Botulism neurotoxin (forensic)",
+"count": 4,
+"aliases": [
+"botulinum toxin",
+"snap-25 cleavage",
+"descending paralysis"
+],
+"sampleTopics": [
+"Botulism neurotoxin (forensic)",
+"Botulism neurotoxin (forensic)",
+"Botulism neurotoxin (forensic)"
+]
+},
+{
+"concept": "Camphor and naphthalene toxicity",
+"count": 4,
+"aliases": [
+"camphor seizures",
+"naphthalene g6pd",
+"mothball poisoning"
+],
+"sampleTopics": [
+"Camphor and naphthalene toxicity",
+"Camphor and naphthalene toxicity",
+"Camphor and naphthalene toxicity"
+]
+},
+{
+"concept": "Antihistamine and diphenhydramine",
+"count": 4,
+"aliases": [
+"diphenhydramine",
+"antihistamine qrs",
+"h1 overdose"
+],
+"sampleTopics": [
+"Antihistamine and diphenhydramine",
+"Antihistamine and diphenhydramine",
+"Antihistamine and diphenhydramine"
+]
+},
+{
+"concept": "Antipsychotic toxicity and NMS",
+"count": 4,
+"aliases": [
+"neuroleptic malignant",
+"lead pipe rigidity",
+"bromocriptine nms"
+],
+"sampleTopics": [
+"Antipsychotic toxicity and NMS",
+"Antipsychotic toxicity and NMS",
+"Antipsychotic toxicity and NMS"
+]
+},
+{
+"concept": "Serotonin syndrome toxicology",
+"count": 4,
+"aliases": [
+"serotonin syndrome",
+"hunter criteria",
+"cyproheptadine"
+],
+"sampleTopics": [
+"Serotonin syndrome toxicology",
+"Serotonin syndrome toxicology",
+"Serotonin syndrome toxicology"
+]
+},
+{
+"concept": "Theophylline and caffeine toxicity",
+"count": 4,
+"aliases": [
+"theophylline overdose",
+"methylxanthine",
+"adenosine block"
+],
+"sampleTopics": [
+"Theophylline and caffeine toxicity",
+"Theophylline and caffeine toxicity",
+"Theophylline and caffeine toxicity"
+]
+},
+{
+"concept": "Local anaesthetic systemic toxicity",
+"count": 4,
+"aliases": [
+"bupivacaine last",
+"lipid emulsion",
+"intralipid rescue"
+],
+"sampleTopics": [
+"Local anaesthetic systemic toxicity",
+"Local anaesthetic systemic toxicity",
+"Local anaesthetic systemic toxicity"
+]
+},
+{
+"concept": "Barium carbonate poisoning",
+"count": 4,
+"aliases": [
+"barium carbonate",
+"barium hypokalemia",
+"flaccid paralysis"
+],
+"sampleTopics": [
+"Barium carbonate poisoning",
+"Barium carbonate poisoning",
+"Barium carbonate poisoning"
+]
+},
+{
+"concept": "Cadmium and itai-itai toxicity",
+"count": 4,
+"aliases": [
+"itai itai disease",
+"cadmium renal",
+"beta2 microglobulin"
+],
+"sampleTopics": [
+"Cadmium and itai-itai toxicity",
+"Cadmium and itai-itai toxicity",
+"Cadmium and itai-itai toxicity"
+]
+},
+{
+"concept": "Chromium and nickel toxicology",
+"count": 4,
+"aliases": [
+"chrome holes",
+"nasal septum cr",
+"nickel carbonyl"
+],
+"sampleTopics": [
+"Chromium and nickel toxicology",
+"Chromium and nickel toxicology",
+"Chromium and nickel toxicology"
+]
+},
+{
+"concept": "Beryllium and cobalt toxicology",
+"count": 4,
+"aliases": [
+"berylliosis",
+"belpt test",
+"cobalt heart"
+],
+"sampleTopics": [
+"Beryllium and cobalt toxicology",
+"Beryllium and cobalt toxicology",
+"Beryllium and cobalt toxicology"
+]
+},
+{
+"concept": "Fluoride and hydrofluoric acid",
+"count": 4,
+"aliases": [
+"hydrofluoric acid",
+"hf burn calcium",
+"fluoride arrest"
+],
+"sampleTopics": [
+"Fluoride and hydrofluoric acid",
+"Fluoride and hydrofluoric acid",
+"Fluoride and hydrofluoric acid"
+]
+},
+{
+"concept": "Boron and boric acid toxicity",
+"count": 4,
+"aliases": [
+"boric acid",
+"boiled lobster",
+"boron toxicity"
+],
+"sampleTopics": [
+"Boron and boric acid toxicity",
+"Boron and boric acid toxicity",
+"Boron and boric acid toxicity"
+]
+},
+{
+"concept": "Marking nut (Semecarpus) toxicity",
+"count": 4,
+"aliases": [
+"semecarpus",
+"bhilawan nut",
+"artificial bruise"
+],
+"sampleTopics": [
+"Marking nut (Semecarpus) toxicity",
+"Marking nut (Semecarpus) toxicity",
+"Marking nut (Semecarpus) toxicity"
+]
+},
+{
+"concept": "Plumbago and Capsicum irritants",
+"count": 4,
+"aliases": [
+"plumbago chitra",
+"capsaicin torture",
+"irritant roots"
+],
+"sampleTopics": [
+"Plumbago and Capsicum irritants",
+"Plumbago and Capsicum irritants",
+"Plumbago and Capsicum irritants"
+]
+},
+{
+"concept": "Cerbera odollam (suicide tree)",
+"count": 4,
+"aliases": [
+"cerbera odollam",
+"othalanga tree",
+"cerberin glycoside"
+],
+"sampleTopics": [
+"Cerbera odollam (suicide tree)",
+"Cerbera odollam (suicide tree)",
+"Cerbera odollam (suicide tree)"
+]
+},
+{
+"concept": "Ergot and ergotamine toxicity",
+"count": 4,
+"aliases": [
+"ergotism",
+"st anthony fire",
+"ergot vasospasm"
+],
+"sampleTopics": [
+"Ergot and ergotamine toxicity",
+"Ergot and ergotamine toxicity",
+"Ergot and ergotamine toxicity"
+]
+},
+{
+"concept": "Marine toxins: ciguatera & scombroid",
+"count": 4,
+"aliases": [
+"ciguatera fish",
+"scombroid flush",
+"saxitoxin shellfish"
+],
+"sampleTopics": [
+"Marine toxins: ciguatera & scombroid",
+"Marine toxins: ciguatera & scombroid",
+"Marine toxins: ciguatera & scombroid"
+]
+},
+{
+"concept": "BNS 2023 kidnapping and trafficking",
+"count": 4,
+"aliases": [
+"bns 137 kidnapping",
+"bns 143 trafficking",
+"bns 138 abduction"
+],
+"sampleTopics": [
+"BNS 2023 kidnapping and trafficking",
+"BNS 2023 kidnapping and trafficking",
+"BNS 2023 kidnapping and trafficking"
+]
+},
+{
+"concept": "BNS 2023 wrongful restraint & assault",
+"count": 4,
+"aliases": [
+"bns 126 restraint",
+"bns 127 confinement",
+"bns 130 assault"
+],
+"sampleTopics": [
+"BNS 2023 wrongful restraint & assault",
+"BNS 2023 wrongful restraint & assault",
+"BNS 2023 wrongful restraint & assault"
+]
+},
+{
+"concept": "BNSS 2023 courts and sentencing powers",
+"count": 4,
+"aliases": [
+"bnss 22 sessions court",
+"bnss 23 magistrate",
+"bnss sentencing"
+],
+"sampleTopics": [
+"BNSS 2023 courts and sentencing powers",
+"BNSS 2023 courts and sentencing powers",
+"BNSS 2023 courts and sentencing powers"
+]
+},
+{
+"concept": "BNSS 2023 pregnancy and capital sentence",
+"count": 4,
+"aliases": [
+"bnss 456 pregnant convict",
+"pregnant capital convict",
+"commutation life"
+],
+"sampleTopics": [
+"BNSS 2023 pregnancy and capital sentence",
+"BNSS 2023 pregnancy and capital sentence",
+"BNSS 2023 pregnancy and capital sentence"
+]
+},
+{
+"concept": "BSA 2023 privileged communication",
+"count": 4,
+"aliases": [
+"bsa 132 privilege",
+"professional secrecy",
+"qualified privilege"
+],
+"sampleTopics": [
+"BSA 2023 privileged communication",
+"BSA 2023 privileged communication",
+"BSA 2023 privileged communication"
+]
+},
+{
+"concept": "NDPS Act 1985 forensic classification",
+"count": 4,
+"aliases": [
+"ndps small quantity",
+"ndps commercial quantity",
+"ndps section 64a"
+],
+"sampleTopics": [
+"NDPS Act 1985 forensic classification",
+"NDPS Act 1985 forensic classification",
+"NDPS Act 1985 forensic classification"
+]
+},
+{
+"concept": "PCPNDT Act 1994 sex selection law",
+"count": 4,
+"aliases": [
+"pcpndt form f",
+"sex determination law",
+"prenatal diagnostics"
+],
+"sampleTopics": [
+"PCPNDT Act 1994 sex selection law",
+"PCPNDT Act 1994 sex selection law",
+"PCPNDT Act 1994 sex selection law"
+]
+},
+{
+"concept": "Biomedical Waste Management Rules",
+"count": 4,
+"aliases": [
+"bmw 2016 rules",
+"color coding waste",
+"yellow red white blue"
+],
+"sampleTopics": [
+"Biomedical Waste Management Rules",
+"Biomedical Waste Management Rules",
+"Biomedical Waste Management Rules"
+]
+},
+{
+"concept": "Consumer Protection Act 2019 (medical)",
+"count": 4,
+"aliases": [
+"cpa 2019 medical",
+"pecuniary jurisdiction",
+"consumer commission"
+],
+"sampleTopics": [
+"Consumer Protection Act 2019 (medical)",
+"Consumer Protection Act 2019 (medical)",
+"Consumer Protection Act 2019 (medical)"
+]
+},
+{
+"concept": "Forensic serology: bloodstain tests",
+"count": 4,
+"aliases": [
+"takayama test",
+"teichmann crystals",
+"kastle-meyer test"
+],
+"sampleTopics": [
+"Forensic serology: bloodstain tests",
+"Forensic serology: bloodstain tests",
+"Forensic serology: bloodstain tests"
+]
+},
+{
+"concept": "Forensic genetics: Y-STR & paternity",
+"count": 4,
+"aliases": [
+"y-str profiling",
+"mtdna forensics",
+"amelogenin sex typing"
+],
+"sampleTopics": [
+"Forensic genetics: Y-STR & paternity",
+"Forensic genetics: Y-STR & paternity",
+"Forensic genetics: Y-STR & paternity"
+]
+},
+{
+"concept": "Forensic trace: glass, paint & soil",
+"count": 4,
+"aliases": [
+"glass fracture 3r rule",
+"becke line glass",
+"trace paint soil"
+],
+"sampleTopics": [
+"Forensic trace: glass, paint & soil",
+"Forensic trace: glass, paint & soil",
+"Forensic trace: glass, paint & soil"
+]
+},
+{
+"concept": "Forensic document & handwriting exam",
+"count": 4,
+"aliases": [
+"esda indented writing",
+"vsc ink analysis",
+"questioned documents"
+],
+"sampleTopics": [
+"Forensic document & handwriting exam",
+"Forensic document & handwriting exam",
+"Forensic document & handwriting exam"
+]
+},
+{
+"concept": "Forensic voice & gait biometrics",
+"count": 4,
+"aliases": [
+"cheiloscopy lip prints",
+"voiceprint spectrography",
+"forensic gait"
+],
+"sampleTopics": [
+"Forensic voice & gait biometrics",
+"Forensic voice & gait biometrics",
+"Forensic voice & gait biometrics"
+]
+},
+{
+"concept": "Forensic odontology: age & sex",
+"count": 4,
+"aliases": [
+"gustafson method",
+"demirjian dental age",
+"palatal rugoscopy"
+],
+"sampleTopics": [
+"Forensic odontology: age & sex",
+"Forensic odontology: age & sex",
+"Forensic odontology: age & sex"
+]
+},
+{
+"concept": "Forensic osteology: pelvis & femur",
+"count": 4,
+"aliases": [
+"phenice pubic traits",
+"sciatic notch sex",
+"trotter gleser stature"
+],
+"sampleTopics": [
+"Forensic osteology: pelvis & femur",
+"Forensic osteology: pelvis & femur",
+"Forensic osteology: pelvis & femur"
+]
+},
+{
+"concept": "Forensic histopathology: wound dating",
+"count": 4,
+"aliases": [
+"wound vitality histology",
+"hemosiderin wound age",
+"vital reaction"
+],
+"sampleTopics": [
+"Forensic histopathology: wound dating",
+"Forensic histopathology: wound dating",
+"Forensic histopathology: wound dating"
+]
+},
+{
+"concept": "Postmortem chemistry: CSF & pericardial",
+"count": 4,
+"aliases": [
+"postmortem biochemistry",
+"beta-hydroxybutyrate pm",
+"pericardial troponin"
+],
+"sampleTopics": [
+"Postmortem chemistry: CSF & pericardial",
+"Postmortem chemistry: CSF & pericardial",
+"Postmortem chemistry: CSF & pericardial"
+]
+},
+{
+"concept": "Forensic entomotoxicology & soil",
+"count": 4,
+"aliases": [
+"entomotoxicology larvae",
+"cadaver soil chemistry",
+"pmi drug effect"
+],
+"sampleTopics": [
+"Forensic entomotoxicology & soil",
+"Forensic entomotoxicology & soil",
+"Forensic entomotoxicology & soil"
+]
+},
+{
+"concept": "Judicial hanging vs suicidal autopsy",
+"count": 4,
+"aliases": [
+"judicial hanging",
+"hangman fracture c2",
+"amussat carotid sign"
+],
+"sampleTopics": [
+"Judicial hanging vs suicidal autopsy",
+"Judicial hanging vs suicidal autopsy",
+"Judicial hanging vs suicidal autopsy"
+]
+},
+{
+"concept": "Anaesthetic and surgical deaths",
+"count": 4,
+"aliases": [
+"anaesthetic death autopsy",
+"air embolism autopsy",
+"gossypiboma"
+],
+"sampleTopics": [
+"Anaesthetic and surgical deaths",
+"Anaesthetic and surgical deaths",
+"Anaesthetic and surgical deaths"
+]
+},
+{
+"concept": "Maternal mortality forensic autopsy",
+"count": 4,
+"aliases": [
+"amniotic fluid embolism",
+"septic abortion autopsy",
+"maternal death forensic"
+],
+"sampleTopics": [
+"Maternal mortality forensic autopsy",
+"Maternal mortality forensic autopsy",
+"Maternal mortality forensic autopsy"
+]
+},
+{
+"concept": "Custodial trauma: falanga & electric",
+"count": 4,
+"aliases": [
+"falanga bastinado",
+"custodial death bnss 196",
+"electrical torture"
+],
+"sampleTopics": [
+"Custodial trauma: falanga & electric",
+"Custodial trauma: falanga & electric",
+"Custodial trauma: falanga & electric"
+]
+},
+{
+"concept": "Forensic psychology: narco & polygraph",
+"count": 4,
+"aliases": [
+"selvi judgment 2010",
+"narcoanalysis thiopentone",
+"polygraph p300"
+],
+"sampleTopics": [
+"Forensic psychology: narco & polygraph",
+"Forensic psychology: narco & polygraph",
+"Forensic psychology: narco & polygraph"
+]
+},
+{
+"concept": "Forensic radiology & virtopsy",
+"count": 4,
+"aliases": [
+"virtopsy pmct",
+"corner metaphyseal break",
+"pmct angiography"
+],
+"sampleTopics": [
+"Forensic radiology & virtopsy",
+"Forensic radiology & virtopsy",
+"Forensic radiology & virtopsy"
+]
+},
+{
+"concept": "Malignant hyperthermia toxicology",
+"count": 4,
+"aliases": [
+"malignant hyperthermia",
+"ryr1 dantrolene",
+"succinylcholine trigger"
+],
+"sampleTopics": [
+"Malignant hyperthermia toxicology",
+"Malignant hyperthermia toxicology",
+"Malignant hyperthermia toxicology"
+]
+},
+{
+"concept": "Monoamine oxidase inhibitor toxicity",
+"count": 4,
+"aliases": [
+"maoi cheese reaction",
+"tyramine crisis",
+"maoi serotonin"
+],
+"sampleTopics": [
+"Monoamine oxidase inhibitor toxicity",
+"Monoamine oxidase inhibitor toxicity",
+"Monoamine oxidase inhibitor toxicity"
+]
+},
+{
+"concept": "Valproic acid overdose toxicology",
+"count": 4,
+"aliases": [
+"valproate hyperammonemia",
+"valproic acid l-carnitine",
+"vpa toxicity"
+],
+"sampleTopics": [
+"Valproic acid overdose toxicology",
+"Valproic acid overdose toxicology",
+"Valproic acid overdose toxicology"
+]
+},
+{
+"concept": "Carbamazepine and phenytoin toxicity",
+"count": 4,
+"aliases": [
+"carbamazepine mdac",
+"phenytoin zero order",
+"anticonvulsant overdose"
+],
+"sampleTopics": [
+"Carbamazepine and phenytoin toxicity",
+"Carbamazepine and phenytoin toxicity",
+"Carbamazepine and phenytoin toxicity"
+]
+},
+{
+"concept": "Gabapentin and baclofen overdose",
+"count": 4,
+"aliases": [
+"baclofen coma mimic",
+"baclofen withdrawal",
+"gabapentin toxicity"
+],
+"sampleTopics": [
+"Gabapentin and baclofen overdose",
+"Gabapentin and baclofen overdose",
+"Gabapentin and baclofen overdose"
+]
+},
+{
+"concept": "Clonidine and alpha-2 agonist toxicity",
+"count": 4,
+"aliases": [
+"clonidine child toxicity",
+"alpha-2 agonist toxicity",
+"imidazoline toxidrome"
+],
+"sampleTopics": [
+"Clonidine and alpha-2 agonist toxicity",
+"Clonidine and alpha-2 agonist toxicity",
+"Clonidine and alpha-2 agonist toxicity"
+]
+},
+{
+"concept": "Chloroquine and quinine poisoning",
+"count": 4,
+"aliases": [
+"chloroquine hypokalemia",
+"quinine cinchonism",
+"chloroquine diazepam"
+],
+"sampleTopics": [
+"Chloroquine and quinine poisoning",
+"Chloroquine and quinine poisoning",
+"Chloroquine and quinine poisoning"
+]
+},
+{
+"concept": "Metformin lactic acidosis (MALA)",
+"count": 4,
+"aliases": [
+"metformin lactic acidosis",
+"mala hemodialysis",
+"biguanide toxicity"
+],
+"sampleTopics": [
+"Metformin lactic acidosis (MALA)",
+"Metformin lactic acidosis (MALA)",
+"Metformin lactic acidosis (MALA)"
+]
+},
+{
+"concept": "Insulin overdose (forensic homicide)",
+"count": 4,
+"aliases": [
+"insulin homicide forensic",
+"insulin c-peptide ratio",
+"exogenous insulin"
+],
+"sampleTopics": [
+"Insulin overdose (forensic homicide)",
+"Insulin overdose (forensic homicide)",
+"Insulin overdose (forensic homicide)"
+]
+},
+{
+"concept": "Alcoholic fasting hypoglycaemia",
+"count": 4,
+"aliases": [
+"alcoholic hypoglycemia",
+"nadh gluconeogenesis",
+"ethanol pediatric"
+],
+"sampleTopics": [
+"Alcoholic fasting hypoglycaemia",
+"Alcoholic fasting hypoglycaemia",
+"Alcoholic fasting hypoglycaemia"
+]
+},
+{
+"concept": "Isopropyl alcohol (rubbing) toxicity",
+"count": 4,
+"aliases": [
+"isopropanol toxicity",
+"acetone ketosis",
+"rubbing alcohol poisoning"
+],
+"sampleTopics": [
+"Isopropyl alcohol (rubbing) toxicity",
+"Isopropyl alcohol (rubbing) toxicity",
+"Isopropyl alcohol (rubbing) toxicity"
+]
+},
+{
+"concept": "Toluene and inhalant glue sniffing",
+"count": 4,
+"aliases": [
+"toluene glue sniffing",
+"sudden sniffing death",
+"distal rta toluene"
+],
+"sampleTopics": [
+"Toluene and inhalant glue sniffing",
+"Toluene and inhalant glue sniffing",
+"Toluene and inhalant glue sniffing"
+]
+},
+{
+"concept": "Benzene and industrial solvents",
+"count": 4,
+"aliases": [
+"benzene aplastic anemia",
+"muconic acid biomarker",
+"n-hexane neuropathy"
+],
+"sampleTopics": [
+"Benzene and industrial solvents",
+"Benzene and industrial solvents",
+"Benzene and industrial solvents"
+]
+},
+{
+"concept": "Manganese and manganism toxicology",
+"count": 4,
+"aliases": [
+"manganism welders",
+"globus pallidus t1",
+"cock-walk gait"
+],
+"sampleTopics": [
+"Manganese and manganism toxicology",
+"Manganese and manganism toxicology",
+"Manganese and manganism toxicology"
+]
+},
+{
+"concept": "Selenium and selenosis toxicity",
+"count": 4,
+"aliases": [
+"selenosis garlic breath",
+"selenious acid gun bluing",
+"selenium toxicity"
+],
+"sampleTopics": [
+"Selenium and selenosis toxicity",
+"Selenium and selenosis toxicity",
+"Selenium and selenosis toxicity"
+]
+},
+{
+"concept": "Silver (argyria) and gold toxicology",
+"count": 4,
+"aliases": [
+"argyria colloidal silver",
+"chrysiasis gold",
+"silver skin biopsy"
+],
+"sampleTopics": [
+"Silver (argyria) and gold toxicology",
+"Silver (argyria) and gold toxicology",
+"Silver (argyria) and gold toxicology"
+]
+},
+{
+"concept": "Acute zinc oxide metal fume fever",
+"count": 4,
+"aliases": [
+"metal fume fever",
+"zinc oxide welding",
+"monday morning fever"
+],
+"sampleTopics": [
+"Acute zinc oxide metal fume fever",
+"Acute zinc oxide metal fume fever",
+"Acute zinc oxide metal fume fever"
+]
+},
+{
+"concept": "Phenolphthalein and laxative abuse",
+"count": 4,
+"aliases": [
+"phenolphthalein laxative",
+"melanosis coli",
+"factitious diarrhea"
+],
+"sampleTopics": [
+"Phenolphthalein and laxative abuse",
+"Phenolphthalein and laxative abuse",
+"Phenolphthalein and laxative abuse"
+]
+},
+{
+"concept": "Glyphosate and chlorophenoxy herbicides",
+"count": 4,
+"aliases": [
+"glyphosate surfactant",
+"2 4-d herbicide",
+"chlorophenoxy toxicity"
+],
+"sampleTopics": [
+"Glyphosate and chlorophenoxy herbicides",
+"Glyphosate and chlorophenoxy herbicides",
+"Glyphosate and chlorophenoxy herbicides"
+]
+},
+{
+"concept": "Magnesium phosphide rodenticide toxicity",
+"count": 4,
+"aliases": [
+"magnesium phosphide",
+"phosphine gas toxicity",
+"phosphide shock"
+],
+"sampleTopics": [
+"Magnesium phosphide rodenticide toxicity",
+"Magnesium phosphide rodenticide toxicity",
+"Magnesium phosphide rodenticide toxicity"
+]
+},
+{
+"concept": "Spider envenoming: widow and recluse",
+"count": 4,
+"aliases": [
+"latrodectus widow spider",
+"loxosceles brown recluse",
+"spider envenoming"
+],
+"sampleTopics": [
+"Spider envenoming: widow and recluse",
+"Spider envenoming: widow and recluse",
+"Spider envenoming: widow and recluse"
+]
+},
+{
+"concept": "Hymenoptera (bee and wasp) envenoming",
+"count": 4,
+"aliases": [
+"hymenoptera sting",
+"kounis syndrome bee",
+"mass bee envenoming"
+],
+"sampleTopics": [
+"Hymenoptera (bee and wasp) envenoming",
+"Hymenoptera (bee and wasp) envenoming",
+"Hymenoptera (bee and wasp) envenoming"
+]
+},
+{
+"concept": "Jellyfish and venomous marine stings",
+"count": 4,
+"aliases": [
+"box jellyfish vinegar",
+"stonefish hot water",
+"marine envenoming"
+],
+"sampleTopics": [
+"Jellyfish and venomous marine stings",
+"Jellyfish and venomous marine stings",
+"Jellyfish and venomous marine stings"
+]
+},
+{
+"concept": "Mycotoxins: aflatoxin and ochratoxin",
+"count": 4,
+"aliases": [
+"aflatoxin b1 tp53",
+"aspergillus flavus",
+"ochratoxin nephropathy"
+],
+"sampleTopics": [
+"Mycotoxins: aflatoxin and ochratoxin",
+"Mycotoxins: aflatoxin and ochratoxin",
+"Mycotoxins: aflatoxin and ochratoxin"
+]
+},
+{
+"concept": "Food poisoning: staph and B. cereus",
+"count": 4,
+"aliases": [
+"bacillus cereus cereulide",
+"staph enterotoxin",
+"reheated fried rice"
+],
+"sampleTopics": [
+"Food poisoning: staph and B. cereus",
+"Food poisoning: staph and B. cereus",
+"Food poisoning: staph and B. cereus"
+]
+},
+{
+"concept": "ART and Surrogacy Regulation Acts 2021",
+"count": 4,
+"aliases": [
+"surrogacy act 2021",
+"altruistic surrogacy",
+"art regulation act"
+],
+"sampleTopics": [
+"ART and Surrogacy Regulation Acts 2021",
+"ART and Surrogacy Regulation Acts 2021",
+"ART and Surrogacy Regulation Acts 2021"
+]
+},
+{
+"concept": "Munchausen syndrome by proxy (MSBP)",
+"count": 4,
+"aliases": [
+"munchausen by proxy",
+"factitious child abuse",
+"msbp separation test"
+],
+"sampleTopics": [
+"Munchausen syndrome by proxy (MSBP)",
+"Munchausen syndrome by proxy (MSBP)",
+"Munchausen syndrome by proxy (MSBP)"
+]
+},
+{
+"concept": "Sudden death in epilepsy & sports",
+"count": 4,
+"aliases": [
+"sudep forensic death",
+"commotio cordis",
+"athlete sudden death"
+],
+"sampleTopics": [
+"Sudden death in epilepsy & sports",
+"Sudden death in epilepsy & sports",
+"Sudden death in epilepsy & sports"
+]
+},
+{
+"concept": "Postmortem drug redistribution (PMR)",
+"count": 4,
+"aliases": [
+"postmortem redistribution",
+"femoral blood toxicology",
+"cardiac peripheral ratio"
+],
+"sampleTopics": [
+"Postmortem drug redistribution (PMR)",
+"Postmortem drug redistribution (PMR)",
+"Postmortem drug redistribution (PMR)"
+]
+},
+{
+"concept": "Forensic botany, pollen & diatoms",
+"count": 4,
+"aliases": [
+"forensic palynology",
+"diatom test drowning",
+"acid digestion diatoms"
+],
+"sampleTopics": [
+"Forensic botany, pollen & diatoms",
+"Forensic botany, pollen & diatoms",
+"Forensic botany, pollen & diatoms"
+]
+},
+{
+"concept": "Forensic wound ballistics: shotgun",
+"count": 4,
+"aliases": [
+"shotgun billiard ball",
+"rat-hole shotgun wound",
+"shotgun choke range"
+],
+"sampleTopics": [
+"Forensic wound ballistics: shotgun",
+"Forensic wound ballistics: shotgun",
+"Forensic wound ballistics: shotgun"
+]
+},
+{
+"concept": "Tandem, ricochet & dum-dum bullets",
+"count": 4,
+"aliases": [
+"tandem bullet wound",
+"ricochet keyhole wound",
+"dum-dum expanding bullet"
+],
+"sampleTopics": [
+"Tandem, ricochet & dum-dum bullets",
+"Tandem, ricochet & dum-dum bullets",
+"Tandem, ricochet & dum-dum bullets"
+]
+},
+{
+"concept": "Forensic aviation & railway deaths",
+"count": 4,
+"aliases": [
+"aviation crash autopsy",
+"railway decapitation",
+"pilot incapacitation"
+],
+"sampleTopics": [
+"Forensic aviation & railway deaths",
+"Forensic aviation & railway deaths",
+"Forensic aviation & railway deaths"
+]
+},
+{
+"concept": "Elder abuse and forensic geriatrics",
+"count": 4,
+"aliases": [
+"elder abuse forensics",
+"senile purpura vs bruise",
+"geriatric neglect"
+],
+"sampleTopics": [
+"Elder abuse and forensic geriatrics",
+"Elder abuse and forensic geriatrics",
+"Elder abuse and forensic geriatrics"
+]
+},
+{
+"concept": "Forensic microbiology & autopsy sepsis",
+"count": 4,
+"aliases": [
+"postmortem microbiology",
+"waterhouse friderichsen",
+"bacterial translocation"
+],
+"sampleTopics": [
+"Forensic microbiology & autopsy sepsis",
+"Forensic microbiology & autopsy sepsis",
+"Forensic microbiology & autopsy sepsis"
+]
+},
+{
+"concept": "Choking, cafe coronary & gagging",
+"count": 4,
+"aliases": [
+"cafe coronary choking",
+"gagging asphyxia",
+"bolus airway death"
+],
+"sampleTopics": [
+"Choking, cafe coronary & gagging",
+"Choking, cafe coronary & gagging",
+"Choking, cafe coronary & gagging"
+]
+},
+{
+"concept": "Autoerotic asphyxia (forensic death)",
+"count": 4,
+"aliases": [
+"autoerotic asphyxia",
+"hypoxyphilia death",
+"accidental hanging props"
+],
+"sampleTopics": [
+"Autoerotic asphyxia (forensic death)",
+"Autoerotic asphyxia (forensic death)",
+"Autoerotic asphyxia (forensic death)"
+]
+},
+{
+"concept": "Body packing and body stuffing",
+"count": 4,
+"aliases": [
+"body packer cocaine",
+"body stuffer",
+"whole bowel irrigation"
+],
+"sampleTopics": [
+"Body packing and body stuffing",
+"Body packing and body stuffing",
+"Body packing and body stuffing"
+]
+},
+{
+"concept": "Curare and succinylcholine forensic",
+"count": 4,
+"aliases": [
+"succinylcholine homicide",
+"curare tubocurarine",
+"succinylmonocholine"
+],
+"sampleTopics": [
+"Curare and succinylcholine forensic",
+"Curare and succinylcholine forensic",
+"Curare and succinylcholine forensic"
+]
+},
+{
+"concept": "Cantharides (Spanish fly) poisoning",
+"count": 4,
+"aliases": [
+"cantharidin spanish fly",
+"blister beetle poison",
+"cantharides priapism"
+],
+"sampleTopics": [
+"Cantharides (Spanish fly) poisoning",
+"Cantharides (Spanish fly) poisoning",
+"Cantharides (Spanish fly) poisoning"
+]
+},
+{
+"concept": "Warfare blistering agents (mustard)",
+"count": 4,
+"aliases": [
+"sulfur mustard vesicant",
+"lewisite bal antidote",
+"blister warfare agent"
+],
+"sampleTopics": [
+"Warfare blistering agents (mustard)",
+"Warfare blistering agents (mustard)",
+"Warfare blistering agents (mustard)"
+]
+},
+{
+"concept": "Biological warfare toxins: anthrax & T2",
+"count": 4,
+"aliases": [
+"inhalational anthrax",
+"t-2 trichothecene",
+"biological warfare"
+],
+"sampleTopics": [
+"Biological warfare toxins: anthrax & T2",
+"Biological warfare toxins: anthrax & T2",
+"Biological warfare toxins: anthrax & T2"
+]
+},
+{
+"concept": "Khat, cathinones & synthetic cannabis",
+"count": 4,
+"aliases": [
+"bath salts cathinones",
+"synthetic cannabinoids k2",
+"khat cathinone"
+],
+"sampleTopics": [
+"Khat, cathinones & synthetic cannabis",
+"Khat, cathinones & synthetic cannabis",
+"Khat, cathinones & synthetic cannabis"
+]
+},
+{
+"concept": "GHB and ketamine date-rape toxicology",
+"count": 4,
+"aliases": [
+"ghb date rape",
+"ketamine dfsa",
+"drug facilitated assault"
+],
+"sampleTopics": [
+"GHB and ketamine date-rape toxicology",
+"GHB and ketamine date-rape toxicology",
+"GHB and ketamine date-rape toxicology"
+]
+},
+{
+"concept": "Digitalis purpurea & squill plants",
+"count": 4,
+"aliases": [
+"digitalis foxglove",
+"red squill scilliroside",
+"cardiac glycoside plant"
+],
+"sampleTopics": [
+"Digitalis purpurea & squill plants",
+"Digitalis purpurea & squill plants",
+"Digitalis purpurea & squill plants"
+]
+},
+{
+"concept": "Water hemlock (Cicuta) & poison hemlock",
+"count": 4,
+"aliases": [
+"water hemlock cicutoxin",
+"poison hemlock coniine",
+"socrates hemlock"
+],
+"sampleTopics": [
+"Water hemlock (Cicuta) & poison hemlock",
+"Water hemlock (Cicuta) & poison hemlock",
+"Water hemlock (Cicuta) & poison hemlock"
+]
+},
+{
+"concept": "Nutmeg, kava & herbal hepatotoxins",
+"count": 4,
+"aliases": [
+"nutmeg myristicin",
+"pyrrolizidine liver vod",
+"aristolochic nephropathy"
+],
+"sampleTopics": [
+"Nutmeg, kava & herbal hepatotoxins",
+"Nutmeg, kava & herbal hepatotoxins",
+"Nutmeg, kava & herbal hepatotoxins"
+]
+},
+{
+"concept": "Dapsone and sulfonamide toxicology",
+"count": 4,
+"aliases": [
+"dapsone methemoglobin",
+"dapsone mdac",
+"heinz body hemolysis"
+],
+"sampleTopics": [
+"Dapsone and sulfonamide toxicology",
+"Dapsone and sulfonamide toxicology",
+"Dapsone and sulfonamide toxicology"
+]
+},
+{
+"concept": "Methotrexate and vincristine overdose",
+"count": 4,
+"aliases": [
+"methotrexate leucovorin",
+"intrathecal vincristine",
+"glucarpidase rescue"
+],
+"sampleTopics": [
+"Methotrexate and vincristine overdose",
+"Methotrexate and vincristine overdose",
+"Methotrexate and vincristine overdose"
+]
+},
+{
+"concept": "Bromide (bromism) and iodine toxicity",
+"count": 4,
+"aliases": [
+"bromism high chloride",
+"iodine starch vomitus",
+"sodium thiosulfate iodine"
+],
+"sampleTopics": [
+"Bromide (bromism) and iodine toxicity",
+"Bromide (bromism) and iodine toxicity",
+"Bromide (bromism) and iodine toxicity"
+]
+}
+],
+"existing": [
+"FMT-abrin-poisoning | Abrin (Abrus precatorius) poisoning",
+"FMT-activated-charcoal | Activated charcoal",
+"FMT-adipocere | Adipocere (saponification)",
+"FMT-consent-age-treatment | Age of consent for treatment",
+"FMT-aluminium-phosphide-poisoning | Aluminium phosphide poisoning",
+"FMT-amanita-poisoning | Amanita (alpha-amanitin) poisoning",
+"FMT-anticholinergic-poisoning | Anticholinergic poisoning (datura)",
+"FMT-arsenic-poisoning | Arsenic poisoning",
+"FMT-benzodiazepine-overdose | Benzodiazepine overdose (flumazenil)",
+"FMT-beta-blocker-poisoning | Beta-blocker poisoning",
+"FMT-biomedical-research-ethics-and-trials | Biomedical research ethics and trials",
+"FMT-brainstem-death | Brainstem death (THOA)",
+"FMT-thermal-burns | Burns: antemortem vs postmortem",
+"FMT-calcium-channel-blocker-overdose | Calcium channel blocker overdose",
+"FMT-carbon-monoxide-poisoning | Carbon monoxide poisoning (CO)",
+"FMT-carbon-tetrachloride-toxicity | Carbon tetrachloride toxicity",
+"FMT-cocaine-toxicity | Cocaine toxicity",
+"FMT-contusion-dating | Contusion (bruise) dating",
+"FMT-corrosive-acid-poisoning | Corrosive acid poisoning",
+"FMT-custodial-deaths-and-torture | Custodial deaths and torture",
+"FMT-cyanide-poisoning | Cyanide poisoning",
+"FMT-dactylography | Dactylography (fingerprints)",
+"FMT-death-certification-and-registration | Death certification and registration",
+"FMT-dental-age-estimation | Dental age estimation (Gustafson)",
+"FMT-dialysable-toxins | Dialysable toxins (I STUMBLE)",
+"FMT-digoxin-toxicity | Digoxin toxicity",
+"FMT-dimercaprol-bal | Dimercaprol (BAL)",
+"FMT-dinitrophenol-poisoning | Dinitrophenol poisoning",
+"FMT-disability-law-rpwd-act | Disability law (RPwD Act)",
+"FMT-drowning | Drowning (antemortem)",
+"FMT-drug-safety-and-forensic-pharmacology | Drug safety and forensic pharmacology",
+"FMT-dying-declaration | Dying declaration",
+"FMT-epidemic-dropsy | Epidemic dropsy (argemone oil)",
+"FMT-fetal-age-haase | Fetal age estimation (Haase)",
+"FMT-firearm-wounds | Firearm wounds: range of fire",
+"FMT-fluoroacetate-poisoning | Fluoroacetate poisoning",
+"FMT-forensic-personal-identification | Forensic personal identification",
+"FMT-forensic-quality-control-and-probability | Forensic quality control and probability",
+"FMT-good-samaritan-and-accident-law | Good Samaritan and accident law",
+"FMT-hanging | Hanging and ligature strangulation",
+"FMT-head-injury | Head injury: skull and brain",
+"FMT-hospital-governance-and-patient-rights | Hospital governance and patient rights",
+"FMT-hydrostatic-test-lungs | Hydrostatic test (lungs)",
+"FMT-indian-criminal-and-medical-statutes | Indian criminal and medical statutes",
+"FMT-inquest | Inquest (Indian criminal procedure)",
+"FMT-iron-poisoning | Iron poisoning",
+"FMT-isoniazid-toxicity | Isoniazid toxicity",
+"FMT-jamaican-vomiting-sickness | Jamaican vomiting sickness",
+"FMT-lacerated-wounds | Lacerated wounds",
+"FMT-lathyrism | Lathyrism (kesari dal)",
+"FMT-lead-poisoning | Lead poisoning (plumbism)",
+"FMT-lightning-injury | Lightning injury",
+"FMT-livor-mortis | Livor mortis (postmortem lividity)",
+"FMT-mcnaughton-rule | McNaughton rule (insanity)",
+"FMT-medical-certificates-and-records | Medical certificates and records",
+"FMT-medical-confidentiality | Medical confidentiality",
+"FMT-medical-ethics-and-professional-duties | Medical ethics and professional duties",
+"FMT-mtp-act | Medical termination of pregnancy (MTP)",
+"FMT-medicolegal-documentation-and-evidence | Medicolegal documentation and evidence",
+"FMT-mental-healthcare-act-2017 | Mental Healthcare Act 2017",
+"FMT-mercury-poisoning | Mercury poisoning",
+"FMT-opioid-overdose-naloxone | Opioid overdose and naloxone",
+"FMT-organophosphate-poisoning | Organophosphate poisoning",
+"FMT-pocso-act | POCSO Act (child sexual abuse)",
+"FMT-paracetamol-poisoning | Paracetamol (acetaminophen) poisoning",
+"FMT-paraquat-poisoning | Paraquat poisoning",
+"FMT-patient-safety-and-clinical-governance | Patient safety and clinical governance",
+"FMT-phenol-poisoning | Phenol (carbolic acid) poisoning",
+"FMT-poisoning-antidotes-general | Poisoning antidotes (general)",
+"FMT-professional-misconduct | Professional misconduct",
+"FMT-putrefaction | Putrefaction (postmortem)",
+"FMT-res-ipsa-loquitur | Res ipsa loquitur",
+"FMT-rigor-mortis | Rigor mortis and cadaveric spasm",
+"FMT-salicylate-poisoning | Salicylate poisoning",
+"FMT-scorpion-sting | Scorpion sting",
+"FMT-snakebite-envenoming | Snakebite envenoming",
+"FMT-strychnine-poisoning | Strychnine poisoning",
+"FMT-sulfonylurea-toxicity | Sulfonylurea toxicity",
+"FMT-telemedicine-practice-guidelines | Telemedicine practice guidelines",
+"FMT-tetrodotoxin | Tetrodotoxin (TTX)",
+"FMT-thallium-poisoning | Thallium poisoning",
+"FMT-time-since-death | Time since death (PMI)",
+"FMT-toxic-alcohols | Toxic alcohols (methanol, EG)",
+"FMT-toxicology-sample-preservation | Toxicology sample preservation",
+"FMT-tca-overdose | Tricyclic antidepressant (TCA) overdose",
+"FMT-yellow-oleander-poisoning | Yellow oleander poisoning"
+]
+}

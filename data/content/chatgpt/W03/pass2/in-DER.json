@@ -1,0 +1,2968 @@
+{
+"subject": "Dermatology",
+"code": "DER",
+"proposed": [
+{
+"concept": "Acne vulgaris",
+"count": 4,
+"aliases": [
+"acne",
+"comedones",
+"isotretinoin",
+"cutibacterium acnes"
+],
+"sampleTopics": [
+"Acne vulgaris",
+"Acne vulgaris",
+"Acne vulgaris"
+]
+},
+{
+"concept": "Rosacea",
+"count": 4,
+"aliases": [
+"rosacea",
+"rhinophyma",
+"ocular rosacea",
+"demodex"
+],
+"sampleTopics": [
+"Rosacea",
+"Rosacea",
+"Rosacea"
+]
+},
+{
+"concept": "Syphilis",
+"count": 4,
+"aliases": [
+"syphilis",
+"treponema pallidum",
+"chancre",
+"vdrl"
+],
+"sampleTopics": [
+"Syphilis",
+"Syphilis",
+"Syphilis"
+]
+},
+{
+"concept": "Lymphogranuloma venereum (LGV)",
+"count": 4,
+"aliases": [
+"lgv",
+"chlamydia trachomatis",
+"groove sign",
+"esthiomene"
+],
+"sampleTopics": [
+"Lymphogranuloma venereum (LGV)",
+"Lymphogranuloma venereum (LGV)",
+"Lymphogranuloma venereum (LGV)"
+]
+},
+{
+"concept": "Herpes simplex virus (HSV)",
+"count": 4,
+"aliases": [
+"hsv",
+"herpes genitalis",
+"tzanck smear",
+"acyclovir"
+],
+"sampleTopics": [
+"Herpes simplex virus (HSV)",
+"Herpes simplex virus (HSV)",
+"Herpes simplex virus (HSV)"
+]
+},
+{
+"concept": "Pediculosis",
+"count": 4,
+"aliases": [
+"pediculosis",
+"head lice",
+"phthirus pubis",
+"maculae ceruleae"
+],
+"sampleTopics": [
+"Pediculosis",
+"Pediculosis",
+"Pediculosis"
+]
+},
+{
+"concept": "Seborrheic dermatitis",
+"count": 4,
+"aliases": [
+"seborrheic dermatitis",
+"cradle cap",
+"malassezia",
+"dandruff"
+],
+"sampleTopics": [
+"Seborrheic dermatitis",
+"Seborrheic dermatitis",
+"Seborrheic dermatitis"
+]
+},
+{
+"concept": "Urticaria and angioedema",
+"count": 4,
+"aliases": [
+"urticaria",
+"angioedema",
+"wheals",
+"dermographism"
+],
+"sampleTopics": [
+"Urticaria and angioedema",
+"Urticaria and angioedema",
+"Urticaria and angioedema"
+]
+},
+{
+"concept": "Pemphigus foliaceus",
+"count": 4,
+"aliases": [
+"pemphigus foliaceus",
+"desmoglein 1",
+"fogo selvagem"
+],
+"sampleTopics": [
+"Pemphigus foliaceus",
+"Pemphigus foliaceus",
+"Pemphigus foliaceus"
+]
+},
+{
+"concept": "Linear IgA bullous dermatosis",
+"count": 4,
+"aliases": [
+"linear iga",
+"cbdc",
+"string of pearls",
+"dapsone"
+],
+"sampleTopics": [
+"Linear IgA bullous dermatosis",
+"Linear IgA bullous dermatosis",
+"Linear IgA bullous dermatosis"
+]
+},
+{
+"concept": "Squamous cell carcinoma (SCC)",
+"count": 4,
+"aliases": [
+"cutaneous scc",
+"marjolin ulcer",
+"bowen disease",
+"keratin pearls"
+],
+"sampleTopics": [
+"Squamous cell carcinoma (SCC)",
+"Squamous cell carcinoma (SCC)",
+"Squamous cell carcinoma (SCC)"
+]
+},
+{
+"concept": "Ichthyosis vulgaris",
+"count": 4,
+"aliases": [
+"ichthyosis vulgaris",
+"filaggrin",
+"ichthyosis",
+"xerosis"
+],
+"sampleTopics": [
+"Ichthyosis vulgaris",
+"Ichthyosis vulgaris",
+"Ichthyosis vulgaris"
+]
+},
+{
+"concept": "Neurofibromatosis type 1 (NF1)",
+"count": 4,
+"aliases": [
+"nf1",
+"von recklinghausen",
+"cafe au lait",
+"lisch nodules"
+],
+"sampleTopics": [
+"Neurofibromatosis type 1 (NF1)",
+"Neurofibromatosis type 1 (NF1)",
+"Neurofibromatosis type 1 (NF1)"
+]
+},
+{
+"concept": "Cutaneous leishmaniasis",
+"count": 4,
+"aliases": [
+"cutaneous leishmaniasis",
+"oriental sore",
+"ld bodies",
+"pkdl"
+],
+"sampleTopics": [
+"Cutaneous leishmaniasis",
+"Cutaneous leishmaniasis",
+"Cutaneous leishmaniasis"
+]
+},
+{
+"concept": "Cutaneous lupus erythematosus",
+"count": 4,
+"aliases": [
+"dle",
+"scle",
+"malar rash",
+"lupus band test"
+],
+"sampleTopics": [
+"Cutaneous lupus erythematosus",
+"Cutaneous lupus erythematosus",
+"Cutaneous lupus erythematosus"
+]
+},
+{
+"concept": "Condyloma acuminata",
+"count": 4,
+"aliases": [
+"genital warts",
+"hpv",
+"condyloma acuminata",
+"podophyllin"
+],
+"sampleTopics": [
+"Condyloma acuminata",
+"Condyloma acuminata",
+"Condyloma acuminata"
+]
+},
+{
+"concept": "Porphyria cutanea tarda (PCT)",
+"count": 4,
+"aliases": [
+"pct",
+"uroporphyrinogen",
+"porphyria",
+"coral red urine"
+],
+"sampleTopics": [
+"Porphyria cutanea tarda (PCT)",
+"Porphyria cutanea tarda (PCT)",
+"Porphyria cutanea tarda (PCT)"
+]
+},
+{
+"concept": "Dermatomyositis",
+"count": 4,
+"aliases": [
+"dermatomyositis",
+"gottron papules",
+"heliotrope rash"
+],
+"sampleTopics": [
+"Dermatomyositis",
+"Dermatomyositis",
+"Dermatomyositis"
+]
+},
+{
+"concept": "Melasma",
+"count": 4,
+"aliases": [
+"melasma",
+"chloasma",
+"kligman formula",
+"hyperpigmentation"
+],
+"sampleTopics": [
+"Melasma",
+"Melasma",
+"Melasma"
+]
+},
+{
+"concept": "Androgenetic alopecia",
+"count": 4,
+"aliases": [
+"male pattern baldness",
+"minoxidil",
+"finasteride",
+"aga"
+],
+"sampleTopics": [
+"Androgenetic alopecia",
+"Androgenetic alopecia",
+"Androgenetic alopecia"
+]
+},
+{
+"concept": "Telogen effluvium",
+"count": 4,
+"aliases": [
+"telogen effluvium",
+"hair shedding",
+"club hairs"
+],
+"sampleTopics": [
+"Telogen effluvium",
+"Telogen effluvium",
+"Telogen effluvium"
+]
+},
+{
+"concept": "Pityriasis rubra pilaris (PRP)",
+"count": 4,
+"aliases": [
+"prp",
+"islands of sparing",
+"waxy keratoderma"
+],
+"sampleTopics": [
+"Pityriasis rubra pilaris (PRP)",
+"Pityriasis rubra pilaris (PRP)",
+"Pityriasis rubra pilaris (PRP)"
+]
+},
+{
+"concept": "Darier disease",
+"count": 4,
+"aliases": [
+"darier disease",
+"keratosis follicularis",
+"corps ronds",
+"atp2a2"
+],
+"sampleTopics": [
+"Darier disease",
+"Darier disease",
+"Darier disease"
+]
+},
+{
+"concept": "Behcet disease",
+"count": 4,
+"aliases": [
+"behcet disease",
+"pathergy test",
+"oral aphthae",
+"hla-b51"
+],
+"sampleTopics": [
+"Behcet disease",
+"Behcet disease",
+"Behcet disease"
+]
+},
+{
+"concept": "Sweet syndrome",
+"count": 4,
+"aliases": [
+"sweet syndrome",
+"neutrophilic dermatosis",
+"febrile plaques"
+],
+"sampleTopics": [
+"Sweet syndrome",
+"Sweet syndrome",
+"Sweet syndrome"
+]
+},
+{
+"concept": "Granuloma annulare",
+"count": 4,
+"aliases": [
+"granuloma annulare",
+"necrobiotic granuloma",
+"annular plaque"
+],
+"sampleTopics": [
+"Granuloma annulare",
+"Granuloma annulare",
+"Granuloma annulare"
+]
+},
+{
+"concept": "Systemic sclerosis (scleroderma)",
+"count": 4,
+"aliases": [
+"scleroderma",
+"crest syndrome",
+"sclerodactyly",
+"salt and pepper"
+],
+"sampleTopics": [
+"Systemic sclerosis (scleroderma)",
+"Systemic sclerosis (scleroderma)",
+"Systemic sclerosis (scleroderma)"
+]
+},
+{
+"concept": "Xeroderma pigmentosum (XP)",
+"count": 4,
+"aliases": [
+"xeroderma pigmentosum",
+"nucleotide excision",
+"photosensitivity"
+],
+"sampleTopics": [
+"Xeroderma pigmentosum (XP)",
+"Xeroderma pigmentosum (XP)",
+"Xeroderma pigmentosum (XP)"
+]
+},
+{
+"concept": "Incontinentia pigmenti",
+"count": 4,
+"aliases": [
+"incontinentia pigmenti",
+"bloch sulzberger",
+"blaschko lines",
+"ikbkg"
+],
+"sampleTopics": [
+"Incontinentia pigmenti",
+"Incontinentia pigmenti",
+"Incontinentia pigmenti"
+]
+},
+{
+"concept": "Mycetoma (Madura foot)",
+"count": 4,
+"aliases": [
+"mycetoma",
+"madura foot",
+"eumycetoma",
+"actinomycetoma"
+],
+"sampleTopics": [
+"Mycetoma (Madura foot)",
+"Mycetoma (Madura foot)",
+"Mycetoma (Madura foot)"
+]
+},
+{
+"concept": "Cutaneous candidiasis",
+"count": 4,
+"aliases": [
+"candidiasis",
+"intertrigo",
+"satellite pustules",
+"paronychia"
+],
+"sampleTopics": [
+"Cutaneous candidiasis",
+"Cutaneous candidiasis",
+"Cutaneous candidiasis"
+]
+},
+{
+"concept": "Lichen sclerosus",
+"count": 4,
+"aliases": [
+"lichen sclerosus",
+"bxo",
+"porcelain white plaque"
+],
+"sampleTopics": [
+"Lichen sclerosus",
+"Lichen sclerosus",
+"Lichen sclerosus"
+]
+},
+{
+"concept": "Hailey-Hailey disease",
+"count": 4,
+"aliases": [
+"hailey-hailey disease",
+"familial benign pemphigus",
+"atp2c1"
+],
+"sampleTopics": [
+"Hailey-Hailey disease",
+"Hailey-Hailey disease",
+"Hailey-Hailey disease"
+]
+},
+{
+"concept": "Epidermolysis bullosa acquisita (EBA)",
+"count": 4,
+"aliases": [
+"eba",
+"type vii collagen",
+"u-serrated dif"
+],
+"sampleTopics": [
+"Epidermolysis bullosa acquisita (EBA)",
+"Epidermolysis bullosa acquisita (EBA)",
+"Epidermolysis bullosa acquisita (EBA)"
+]
+},
+{
+"concept": "Cutaneous sarcoidosis",
+"count": 4,
+"aliases": [
+"cutaneous sarcoidosis",
+"lupus pernio",
+"naked granuloma"
+],
+"sampleTopics": [
+"Cutaneous sarcoidosis",
+"Cutaneous sarcoidosis",
+"Cutaneous sarcoidosis"
+]
+},
+{
+"concept": "Kaposi sarcoma",
+"count": 4,
+"aliases": [
+"kaposi sarcoma",
+"hhv-8",
+"vascular neoplasm"
+],
+"sampleTopics": [
+"Kaposi sarcoma",
+"Kaposi sarcoma",
+"Kaposi sarcoma"
+]
+},
+{
+"concept": "Chromoblastomycosis",
+"count": 4,
+"aliases": [
+"chromoblastomycosis",
+"medlar bodies",
+"copper penny bodies"
+],
+"sampleTopics": [
+"Chromoblastomycosis",
+"Chromoblastomycosis",
+"Chromoblastomycosis"
+]
+},
+{
+"concept": "Erythroderma (exfoliative dermatitis)",
+"count": 4,
+"aliases": [
+"erythroderma",
+"exfoliative dermatitis",
+"red man syndrome"
+],
+"sampleTopics": [
+"Erythroderma (exfoliative dermatitis)",
+"Erythroderma (exfoliative dermatitis)",
+"Erythroderma (exfoliative dermatitis)"
+]
+},
+{
+"concept": "Pellagra (niacin deficiency)",
+"count": 4,
+"aliases": [
+"pellagra",
+"niacin deficiency",
+"casal necklace"
+],
+"sampleTopics": [
+"Pellagra (niacin deficiency)",
+"Pellagra (niacin deficiency)",
+"Pellagra (niacin deficiency)"
+]
+},
+{
+"concept": "Pemphigoid gestationis",
+"count": 4,
+"aliases": [
+"pemphigoid gestationis",
+"herpes gestationis",
+"bp180 pregnancy"
+],
+"sampleTopics": [
+"Pemphigoid gestationis",
+"Pemphigoid gestationis",
+"Pemphigoid gestationis"
+]
+},
+{
+"concept": "Polymorphic eruption of pregnancy (PEP)",
+"count": 4,
+"aliases": [
+"puppp",
+"pep",
+"pregnancy urticaria"
+],
+"sampleTopics": [
+"Polymorphic eruption of pregnancy (PEP)",
+"Polymorphic eruption of pregnancy (PEP)",
+"Polymorphic eruption of pregnancy (PEP)"
+]
+},
+{
+"concept": "Pityriasis alba",
+"count": 4,
+"aliases": [
+"pityriasis alba",
+"facial hypopigmentation",
+"atopic minor criterion"
+],
+"sampleTopics": [
+"Pityriasis alba",
+"Pityriasis alba",
+"Pityriasis alba"
+]
+},
+{
+"concept": "Lichen simplex chronicus",
+"count": 4,
+"aliases": [
+"lichen simplex chronicus",
+"neurodermatitis",
+"itch scratch cycle"
+],
+"sampleTopics": [
+"Lichen simplex chronicus",
+"Lichen simplex chronicus",
+"Lichen simplex chronicus"
+]
+},
+{
+"concept": "Dyshidrotic eczema (pompholyx)",
+"count": 4,
+"aliases": [
+"dyshidrotic eczema",
+"pompholyx",
+"tapioca vesicles"
+],
+"sampleTopics": [
+"Dyshidrotic eczema (pompholyx)",
+"Dyshidrotic eczema (pompholyx)",
+"Dyshidrotic eczema (pompholyx)"
+]
+},
+{
+"concept": "Nummular eczema",
+"count": 4,
+"aliases": [
+"nummular eczema",
+"discoid eczema",
+"coin-shaped plaques"
+],
+"sampleTopics": [
+"Nummular eczema",
+"Nummular eczema",
+"Nummular eczema"
+]
+},
+{
+"concept": "Stasis dermatitis",
+"count": 4,
+"aliases": [
+"stasis dermatitis",
+"venous eczema",
+"lipodermatosclerosis"
+],
+"sampleTopics": [
+"Stasis dermatitis",
+"Stasis dermatitis",
+"Stasis dermatitis"
+]
+},
+{
+"concept": "Perioral dermatitis",
+"count": 4,
+"aliases": [
+"perioral dermatitis",
+"periorificial dermatitis",
+"steroid-induced rash"
+],
+"sampleTopics": [
+"Perioral dermatitis",
+"Perioral dermatitis",
+"Perioral dermatitis"
+]
+},
+{
+"concept": "Actinic keratosis",
+"count": 4,
+"aliases": [
+"actinic keratosis",
+"solar keratosis",
+"field cancerization"
+],
+"sampleTopics": [
+"Actinic keratosis",
+"Actinic keratosis",
+"Actinic keratosis"
+]
+},
+{
+"concept": "Bowen disease (SCC in situ)",
+"count": 4,
+"aliases": [
+"bowen disease",
+"scc in situ",
+"erythroplasia of queyrat"
+],
+"sampleTopics": [
+"Bowen disease (SCC in situ)",
+"Bowen disease (SCC in situ)",
+"Bowen disease (SCC in situ)"
+]
+},
+{
+"concept": "Keratoacanthoma",
+"count": 4,
+"aliases": [
+"keratoacanthoma",
+"crateriform nodule",
+"central keratin plug"
+],
+"sampleTopics": [
+"Keratoacanthoma",
+"Keratoacanthoma",
+"Keratoacanthoma"
+]
+},
+{
+"concept": "Merkel cell carcinoma",
+"count": 4,
+"aliases": [
+"merkel cell carcinoma",
+"mcpyv",
+"ck20 perinuclear dot"
+],
+"sampleTopics": [
+"Merkel cell carcinoma",
+"Merkel cell carcinoma",
+"Merkel cell carcinoma"
+]
+},
+{
+"concept": "Paget disease of the breast",
+"count": 4,
+"aliases": [
+"mammary paget disease",
+"nipple eczema cancer",
+"paget cells"
+],
+"sampleTopics": [
+"Paget disease of the breast",
+"Paget disease of the breast",
+"Paget disease of the breast"
+]
+},
+{
+"concept": "Dermatofibroma",
+"count": 4,
+"aliases": [
+"dermatofibroma",
+"fibrous histiocytoma",
+"dimple sign"
+],
+"sampleTopics": [
+"Dermatofibroma",
+"Dermatofibroma",
+"Dermatofibroma"
+]
+},
+{
+"concept": "Keloid and hypertrophic scar",
+"count": 4,
+"aliases": [
+"keloid",
+"hypertrophic scar",
+"keloidal collagen"
+],
+"sampleTopics": [
+"Keloid and hypertrophic scar",
+"Keloid and hypertrophic scar",
+"Keloid and hypertrophic scar"
+]
+},
+{
+"concept": "Pyogenic granuloma",
+"count": 4,
+"aliases": [
+"pyogenic granuloma",
+"lobular hemangioma",
+"epulis gravidarum"
+],
+"sampleTopics": [
+"Pyogenic granuloma",
+"Pyogenic granuloma",
+"Pyogenic granuloma"
+]
+},
+{
+"concept": "Erysipelas and cellulitis",
+"count": 4,
+"aliases": [
+"erysipelas",
+"cellulitis",
+"st anthony fire"
+],
+"sampleTopics": [
+"Erysipelas and cellulitis",
+"Erysipelas and cellulitis",
+"Erysipelas and cellulitis"
+]
+},
+{
+"concept": "Ecthyma and ecthyma gangrenosum",
+"count": 4,
+"aliases": [
+"ecthyma gangrenosum",
+"ecthyma",
+"pseudomonas eschar"
+],
+"sampleTopics": [
+"Ecthyma and ecthyma gangrenosum",
+"Ecthyma and ecthyma gangrenosum",
+"Ecthyma and ecthyma gangrenosum"
+]
+},
+{
+"concept": "Necrotizing fasciitis",
+"count": 4,
+"aliases": [
+"necrotizing fasciitis",
+"fournier gangrene",
+"surgical debridement"
+],
+"sampleTopics": [
+"Necrotizing fasciitis",
+"Necrotizing fasciitis",
+"Necrotizing fasciitis"
+]
+},
+{
+"concept": "Carbuncle and furuncle",
+"count": 4,
+"aliases": [
+"carbuncle",
+"furuncle",
+"staphylococcal boil"
+],
+"sampleTopics": [
+"Carbuncle and furuncle",
+"Carbuncle and furuncle",
+"Carbuncle and furuncle"
+]
+},
+{
+"concept": "Cutaneous anthrax",
+"count": 4,
+"aliases": [
+"cutaneous anthrax",
+"malignant pustule",
+"bacillus anthracis"
+],
+"sampleTopics": [
+"Cutaneous anthrax",
+"Cutaneous anthrax",
+"Cutaneous anthrax"
+]
+},
+{
+"concept": "Scrofuloderma",
+"count": 4,
+"aliases": [
+"scrofuloderma",
+"tuberculosis colliquativa",
+"cold abscess sinus"
+],
+"sampleTopics": [
+"Scrofuloderma",
+"Scrofuloderma",
+"Scrofuloderma"
+]
+},
+{
+"concept": "Tuberculosis verrucosa cutis",
+"count": 4,
+"aliases": [
+"tbvc",
+"prosector wart",
+"warty cutaneous tb"
+],
+"sampleTopics": [
+"Tuberculosis verrucosa cutis",
+"Tuberculosis verrucosa cutis",
+"Tuberculosis verrucosa cutis"
+]
+},
+{
+"concept": "Verruca vulgaris (viral warts)",
+"count": 4,
+"aliases": [
+"verruca vulgaris",
+"common warts",
+"plantar warts"
+],
+"sampleTopics": [
+"Verruca vulgaris (viral warts)",
+"Verruca vulgaris (viral warts)",
+"Verruca vulgaris (viral warts)"
+]
+},
+{
+"concept": "Hand-foot-and-mouth disease",
+"count": 4,
+"aliases": [
+"hfmd",
+"coxsackievirus a16",
+"onychomadesis"
+],
+"sampleTopics": [
+"Hand-foot-and-mouth disease",
+"Hand-foot-and-mouth disease",
+"Hand-foot-and-mouth disease"
+]
+},
+{
+"concept": "Eczema herpeticum",
+"count": 4,
+"aliases": [
+"eczema herpeticum",
+"kaposi varicelliform",
+"punched out erosions"
+],
+"sampleTopics": [
+"Eczema herpeticum",
+"Eczema herpeticum",
+"Eczema herpeticum"
+]
+},
+{
+"concept": "AGEP (acute pustular drug eruption)",
+"count": 4,
+"aliases": [
+"agep",
+"exanthematous pustulosis",
+"pinpoint pustules"
+],
+"sampleTopics": [
+"AGEP (acute pustular drug eruption)",
+"AGEP (acute pustular drug eruption)",
+"AGEP (acute pustular drug eruption)"
+]
+},
+{
+"concept": "Leukocytoclastic vasculitis",
+"count": 4,
+"aliases": [
+"lcv",
+"palpable purpura",
+"fibrinoid necrosis"
+],
+"sampleTopics": [
+"Leukocytoclastic vasculitis",
+"Leukocytoclastic vasculitis",
+"Leukocytoclastic vasculitis"
+]
+},
+{
+"concept": "IgA vasculitis (Henoch-Schonlein)",
+"count": 4,
+"aliases": [
+"iga vasculitis",
+"hsp",
+"henoch schonlein"
+],
+"sampleTopics": [
+"IgA vasculitis (Henoch-Schonlein)",
+"IgA vasculitis (Henoch-Schonlein)",
+"IgA vasculitis (Henoch-Schonlein)"
+]
+},
+{
+"concept": "Erythema annulare centrifugum",
+"count": 4,
+"aliases": [
+"erythema annulare",
+"eac",
+"trailing scale"
+],
+"sampleTopics": [
+"Erythema annulare centrifugum",
+"Erythema annulare centrifugum",
+"Erythema annulare centrifugum"
+]
+},
+{
+"concept": "Erythema ab igne",
+"count": 4,
+"aliases": [
+"erythema ab igne",
+"toasted skin",
+"kangri cancer"
+],
+"sampleTopics": [
+"Erythema ab igne",
+"Erythema ab igne",
+"Erythema ab igne"
+]
+},
+{
+"concept": "Necrobiosis lipoidica",
+"count": 4,
+"aliases": [
+"necrobiosis lipoidica",
+"shin diabetic plaque",
+"layered granuloma"
+],
+"sampleTopics": [
+"Necrobiosis lipoidica",
+"Necrobiosis lipoidica",
+"Necrobiosis lipoidica"
+]
+},
+{
+"concept": "Pretibial myxedema",
+"count": 4,
+"aliases": [
+"pretibial myxedema",
+"thyroid dermopathy",
+"graves shin plaque"
+],
+"sampleTopics": [
+"Pretibial myxedema",
+"Pretibial myxedema",
+"Pretibial myxedema"
+]
+},
+{
+"concept": "Subcorneal pustular dermatosis",
+"count": 4,
+"aliases": [
+"sneddon wilkinson",
+"hypopyon pustule",
+"subcorneal pustulosis"
+],
+"sampleTopics": [
+"Subcorneal pustular dermatosis",
+"Subcorneal pustular dermatosis",
+"Subcorneal pustular dermatosis"
+]
+},
+{
+"concept": "Mucous membrane pemphigoid",
+"count": 4,
+"aliases": [
+"cicatricial pemphigoid",
+"ocular pemphigoid",
+"symblepharon"
+],
+"sampleTopics": [
+"Mucous membrane pemphigoid",
+"Mucous membrane pemphigoid",
+"Mucous membrane pemphigoid"
+]
+},
+{
+"concept": "Paraneoplastic pemphigus",
+"count": 4,
+"aliases": [
+"paraneoplastic pemphigus",
+"rat bladder iif",
+"castleman pemphigus"
+],
+"sampleTopics": [
+"Paraneoplastic pemphigus",
+"Paraneoplastic pemphigus",
+"Paraneoplastic pemphigus"
+]
+},
+{
+"concept": "Epidermolysis bullosa simplex",
+"count": 4,
+"aliases": [
+"eb simplex",
+"krt5 krt14",
+"weber cockayne"
+],
+"sampleTopics": [
+"Epidermolysis bullosa simplex",
+"Epidermolysis bullosa simplex",
+"Epidermolysis bullosa simplex"
+]
+},
+{
+"concept": "X-linked ichthyosis",
+"count": 4,
+"aliases": [
+"x-linked ichthyosis",
+"steroid sulfatase",
+"corneal opacities"
+],
+"sampleTopics": [
+"X-linked ichthyosis",
+"X-linked ichthyosis",
+"X-linked ichthyosis"
+]
+},
+{
+"concept": "Lamellar ichthyosis",
+"count": 4,
+"aliases": [
+"lamellar ichthyosis",
+"collodion baby",
+"tgm1 mutation"
+],
+"sampleTopics": [
+"Lamellar ichthyosis",
+"Lamellar ichthyosis",
+"Lamellar ichthyosis"
+]
+},
+{
+"concept": "Sturge-Weber syndrome",
+"count": 4,
+"aliases": [
+"sturge-weber syndrome",
+"port-wine stain",
+"gnaq mutation"
+],
+"sampleTopics": [
+"Sturge-Weber syndrome",
+"Sturge-Weber syndrome",
+"Sturge-Weber syndrome"
+]
+},
+{
+"concept": "Mongolian spot (dermal melanocytosis)",
+"count": 4,
+"aliases": [
+"mongolian spot",
+"dermal melanocytosis",
+"tyndall effect"
+],
+"sampleTopics": [
+"Mongolian spot (dermal melanocytosis)",
+"Mongolian spot (dermal melanocytosis)",
+"Mongolian spot (dermal melanocytosis)"
+]
+},
+{
+"concept": "Pitted keratolysis",
+"count": 4,
+"aliases": [
+"keratolysis plantare",
+"pitted plantar skin",
+"corynebacterial foot"
+],
+"sampleTopics": [
+"Pitted keratolysis",
+"Pitted keratolysis",
+"Pitted keratolysis"
+]
+},
+{
+"concept": "Trichomycosis axillaris",
+"count": 4,
+"aliases": [
+"trichobacteriosis",
+"axillary hair concretions",
+"corynebacterium tenuis"
+],
+"sampleTopics": [
+"Trichomycosis axillaris",
+"Trichomycosis axillaris",
+"Trichomycosis axillaris"
+]
+},
+{
+"concept": "Erysipeloid",
+"count": 4,
+"aliases": [
+"erysipeloid of rosenbach",
+"erysipelothrix infection",
+"fish handler disease"
+],
+"sampleTopics": [
+"Erysipeloid",
+"Erysipeloid",
+"Erysipeloid"
+]
+},
+{
+"concept": "Bacillary angiomatosis",
+"count": 4,
+"aliases": [
+"bartonella henselae",
+"epithelioid angiomatosis",
+"hiv vascular papules"
+],
+"sampleTopics": [
+"Bacillary angiomatosis",
+"Bacillary angiomatosis",
+"Bacillary angiomatosis"
+]
+},
+{
+"concept": "Cat-scratch disease (cutaneous)",
+"count": 4,
+"aliases": [
+"cat scratch disease",
+"parinaud oculoglandular",
+"bartonella lymphadenitis"
+],
+"sampleTopics": [
+"Cat-scratch disease (cutaneous)",
+"Cat-scratch disease (cutaneous)",
+"Cat-scratch disease (cutaneous)"
+]
+},
+{
+"concept": "Pinta (Treponema carateum)",
+"count": 4,
+"aliases": [
+"pinta treponematosis",
+"treponema carateum",
+"endemic treponematosis"
+],
+"sampleTopics": [
+"Pinta (Treponema carateum)",
+"Pinta (Treponema carateum)",
+"Pinta (Treponema carateum)"
+]
+},
+{
+"concept": "Bejel (endemic syphilis)",
+"count": 4,
+"aliases": [
+"bejel",
+"endemic syphilis",
+"treponema endemicum"
+],
+"sampleTopics": [
+"Bejel (endemic syphilis)",
+"Bejel (endemic syphilis)",
+"Bejel (endemic syphilis)"
+]
+},
+{
+"concept": "Orf and milker's nodule",
+"count": 4,
+"aliases": [
+"orf virus",
+"ecthyma contagiosum",
+"milkers nodule",
+"parapoxvirus"
+],
+"sampleTopics": [
+"Orf and milker's nodule",
+"Orf and milker's nodule",
+"Orf and milker's nodule"
+]
+},
+{
+"concept": "Herpangina",
+"count": 4,
+"aliases": [
+"coxsackie pharyngitis",
+"posterior oral vesicles",
+"enteroviral herpangina"
+],
+"sampleTopics": [
+"Herpangina",
+"Herpangina",
+"Herpangina"
+]
+},
+{
+"concept": "Erythema infectiosum (fifth disease)",
+"count": 4,
+"aliases": [
+"fifth disease",
+"slapped cheek rash",
+"parvovirus b19 rash"
+],
+"sampleTopics": [
+"Erythema infectiosum (fifth disease)",
+"Erythema infectiosum (fifth disease)",
+"Erythema infectiosum (fifth disease)"
+]
+},
+{
+"concept": "Roseola infantum (exanthem subitum)",
+"count": 4,
+"aliases": [
+"roseola infantum",
+"exanthem subitum",
+"sixth disease",
+"hhv-6 rash"
+],
+"sampleTopics": [
+"Roseola infantum (exanthem subitum)",
+"Roseola infantum (exanthem subitum)",
+"Roseola infantum (exanthem subitum)"
+]
+},
+{
+"concept": "Gianotti-Crosti syndrome",
+"count": 4,
+"aliases": [
+"papular acrodermatitis",
+"gianotti crosti",
+"acrodermatitis childhood"
+],
+"sampleTopics": [
+"Gianotti-Crosti syndrome",
+"Gianotti-Crosti syndrome",
+"Gianotti-Crosti syndrome"
+]
+},
+{
+"concept": "Tinea nigra",
+"count": 4,
+"aliases": [
+"hortaea werneckii",
+"palmar black macule",
+"phaeohyphomycosis palm"
+],
+"sampleTopics": [
+"Tinea nigra",
+"Tinea nigra",
+"Tinea nigra"
+]
+},
+{
+"concept": "Piedra (black and white)",
+"count": 4,
+"aliases": [
+"black piedra",
+"white piedra",
+"piedraia hortae",
+"trichosporonosis"
+],
+"sampleTopics": [
+"Piedra (black and white)",
+"Piedra (black and white)",
+"Piedra (black and white)"
+]
+},
+{
+"concept": "Phaeohyphomycosis",
+"count": 4,
+"aliases": [
+"dematiaceous fungus",
+"phaeomycotic cyst",
+"exophiala jeanselmei"
+],
+"sampleTopics": [
+"Phaeohyphomycosis",
+"Phaeohyphomycosis",
+"Phaeohyphomycosis"
+]
+},
+{
+"concept": "Cutaneous histoplasmosis",
+"count": 4,
+"aliases": [
+"histoplasma capsulatum",
+"molluscum-like papules",
+"hiv histoplasmosis"
+],
+"sampleTopics": [
+"Cutaneous histoplasmosis",
+"Cutaneous histoplasmosis",
+"Cutaneous histoplasmosis"
+]
+},
+{
+"concept": "Cutaneous blastomycosis",
+"count": 4,
+"aliases": [
+"blastomyces dermatitidis",
+"verrucous blastomycosis",
+"broad-based budding yeast"
+],
+"sampleTopics": [
+"Cutaneous blastomycosis",
+"Cutaneous blastomycosis",
+"Cutaneous blastomycosis"
+]
+},
+{
+"concept": "Onchocerciasis (river blindness)",
+"count": 4,
+"aliases": [
+"onchocerciasis",
+"onchocerca volvulus",
+"leopard skin",
+"sowda"
+],
+"sampleTopics": [
+"Onchocerciasis (river blindness)",
+"Onchocerciasis (river blindness)",
+"Onchocerciasis (river blindness)"
+]
+},
+{
+"concept": "Loiasis (Calabar swellings)",
+"count": 4,
+"aliases": [
+"loiasis",
+"loa loa",
+"calabar swellings",
+"african eye worm"
+],
+"sampleTopics": [
+"Loiasis (Calabar swellings)",
+"Loiasis (Calabar swellings)",
+"Loiasis (Calabar swellings)"
+]
+},
+{
+"concept": "Tungiasis (sand flea)",
+"count": 4,
+"aliases": [
+"tungiasis",
+"tunga penetrans",
+"jigger flea",
+"sand flea"
+],
+"sampleTopics": [
+"Tungiasis (sand flea)",
+"Tungiasis (sand flea)",
+"Tungiasis (sand flea)"
+]
+},
+{
+"concept": "Myiasis (cutaneous)",
+"count": 4,
+"aliases": [
+"cutaneous myiasis",
+"furuncular myiasis",
+"dermatobia hominis",
+"botfly larva"
+],
+"sampleTopics": [
+"Myiasis (cutaneous)",
+"Myiasis (cutaneous)",
+"Myiasis (cutaneous)"
+]
+},
+{
+"concept": "Demodicosis",
+"count": 4,
+"aliases": [
+"demodex folliculorum",
+"demodex folliculitis",
+"pityriasis folliculorum",
+"demodex blepharitis"
+],
+"sampleTopics": [
+"Demodicosis",
+"Demodicosis",
+"Demodicosis"
+]
+},
+{
+"concept": "Miliaria (prickly heat)",
+"count": 4,
+"aliases": [
+"miliaria crystallina",
+"miliaria rubra",
+"miliaria profunda",
+"prickly heat"
+],
+"sampleTopics": [
+"Miliaria (prickly heat)",
+"Miliaria (prickly heat)",
+"Miliaria (prickly heat)"
+]
+},
+{
+"concept": "Asteatotic eczema (eczema craquele)",
+"count": 4,
+"aliases": [
+"asteatotic eczema",
+"eczema craquele",
+"xerotic eczema",
+"winter itch"
+],
+"sampleTopics": [
+"Asteatotic eczema (eczema craquele)",
+"Asteatotic eczema (eczema craquele)",
+"Asteatotic eczema (eczema craquele)"
+]
+},
+{
+"concept": "Pityriasis lichenoides (PLEVA / PLC)",
+"count": 4,
+"aliases": [
+"pleva",
+"pityriasis lichenoides",
+"mucha-habermann",
+"plc chronica"
+],
+"sampleTopics": [
+"Pityriasis lichenoides (PLEVA / PLC)",
+"Pityriasis lichenoides (PLEVA / PLC)",
+"Pityriasis lichenoides (PLEVA / PLC)"
+]
+},
+{
+"concept": "Lichen nitidus",
+"count": 4,
+"aliases": [
+"lichen nitidus",
+"claw clutching a ball",
+"pinpoint shiny papules"
+],
+"sampleTopics": [
+"Lichen nitidus",
+"Lichen nitidus",
+"Lichen nitidus"
+]
+},
+{
+"concept": "Lichen striatus",
+"count": 4,
+"aliases": [
+"lichen striatus",
+"blaschkoid dermatitis",
+"linear blaschko papules"
+],
+"sampleTopics": [
+"Lichen striatus",
+"Lichen striatus",
+"Lichen striatus"
+]
+},
+{
+"concept": "Lichen planopilaris",
+"count": 4,
+"aliases": [
+"lichen planopilaris",
+"graham-little syndrome",
+"scarring follicular lp"
+],
+"sampleTopics": [
+"Lichen planopilaris",
+"Lichen planopilaris",
+"Lichen planopilaris"
+]
+},
+{
+"concept": "Frontal fibrosing alopecia",
+"count": 4,
+"aliases": [
+"frontal fibrosing",
+"band-like hairline loss",
+"lonely hair sign"
+],
+"sampleTopics": [
+"Frontal fibrosing alopecia",
+"Frontal fibrosing alopecia",
+"Frontal fibrosing alopecia"
+]
+},
+{
+"concept": "Cicatricial alopecia (CCCA)",
+"count": 4,
+"aliases": [
+"ccca alopecia",
+"hot comb alopecia",
+"vertex scarring alopecia"
+],
+"sampleTopics": [
+"Cicatricial alopecia (CCCA)",
+"Cicatricial alopecia (CCCA)",
+"Cicatricial alopecia (CCCA)"
+]
+},
+{
+"concept": "Trichotillomania",
+"count": 4,
+"aliases": [
+"trichotillomania",
+"hair-pulling disorder",
+"trichomalacia",
+"rapunzel syndrome"
+],
+"sampleTopics": [
+"Trichotillomania",
+"Trichotillomania",
+"Trichotillomania"
+]
+},
+{
+"concept": "Traction alopecia",
+"count": 4,
+"aliases": [
+"traction alopecia",
+"fringe sign alopecia",
+"hair casts alopecia"
+],
+"sampleTopics": [
+"Traction alopecia",
+"Traction alopecia",
+"Traction alopecia"
+]
+},
+{
+"concept": "Anagen effluvium",
+"count": 4,
+"aliases": [
+"anagen effluvium",
+"chemotherapy alopecia",
+"pohl-pinkus constrictions"
+],
+"sampleTopics": [
+"Anagen effluvium",
+"Anagen effluvium",
+"Anagen effluvium"
+]
+},
+{
+"concept": "Onychomycosis (nail fungus)",
+"count": 4,
+"aliases": [
+"onychomycosis",
+"tinea unguium",
+"dlso nail fungus",
+"proximal subungual"
+],
+"sampleTopics": [
+"Onychomycosis (nail fungus)",
+"Onychomycosis (nail fungus)",
+"Onychomycosis (nail fungus)"
+]
+},
+{
+"concept": "Paronychia (acute and chronic)",
+"count": 4,
+"aliases": [
+"acute paronychia",
+"chronic paronychia",
+"nail fold infection"
+],
+"sampleTopics": [
+"Paronychia (acute and chronic)",
+"Paronychia (acute and chronic)",
+"Paronychia (acute and chronic)"
+]
+},
+{
+"concept": "Yellow nail syndrome",
+"count": 4,
+"aliases": [
+"yellow nail syndrome",
+"xanthonychia triad",
+"lymphedema pleural nails"
+],
+"sampleTopics": [
+"Yellow nail syndrome",
+"Yellow nail syndrome",
+"Yellow nail syndrome"
+]
+},
+{
+"concept": "Pseudoxanthoma elasticum (PXE)",
+"count": 4,
+"aliases": [
+"pseudoxanthoma elasticum",
+"pxe abcc6",
+"plucked chicken skin",
+"angioid streaks"
+],
+"sampleTopics": [
+"Pseudoxanthoma elasticum (PXE)",
+"Pseudoxanthoma elasticum (PXE)",
+"Pseudoxanthoma elasticum (PXE)"
+]
+},
+{
+"concept": "Ehlers-Danlos syndrome (cutaneous)",
+"count": 4,
+"aliases": [
+"ehlers-danlos syndrome",
+"cigarette paper scars",
+"hyperextensible skin"
+],
+"sampleTopics": [
+"Ehlers-Danlos syndrome (cutaneous)",
+"Ehlers-Danlos syndrome (cutaneous)",
+"Ehlers-Danlos syndrome (cutaneous)"
+]
+},
+{
+"concept": "Cutis laxa",
+"count": 4,
+"aliases": [
+"cutis laxa",
+"elastolysis",
+"pendulous inelastic skin"
+],
+"sampleTopics": [
+"Cutis laxa",
+"Cutis laxa",
+"Cutis laxa"
+]
+},
+{
+"concept": "Harlequin ichthyosis",
+"count": 4,
+"aliases": [
+"harlequin ichthyosis",
+"ichthyosis fetalis",
+"abca12 mutation"
+],
+"sampleTopics": [
+"Harlequin ichthyosis",
+"Harlequin ichthyosis",
+"Harlequin ichthyosis"
+]
+},
+{
+"concept": "Junctional epidermolysis bullosa",
+"count": 4,
+"aliases": [
+"junctional eb",
+"herlitz jeb",
+"laminin 332 defect",
+"lamina lucida blister"
+],
+"sampleTopics": [
+"Junctional epidermolysis bullosa",
+"Junctional epidermolysis bullosa",
+"Junctional epidermolysis bullosa"
+]
+},
+{
+"concept": "Oculocutaneous albinism",
+"count": 4,
+"aliases": [
+"albinism",
+"oca1 tyrosinase",
+"hermansky-pudlak",
+"chediak-higashi"
+],
+"sampleTopics": [
+"Oculocutaneous albinism",
+"Oculocutaneous albinism",
+"Oculocutaneous albinism"
+]
+},
+{
+"concept": "Piebaldism",
+"count": 4,
+"aliases": [
+"piebaldism",
+"white forelock kit",
+"congenital leukoderma"
+],
+"sampleTopics": [
+"Piebaldism",
+"Piebaldism",
+"Piebaldism"
+]
+},
+{
+"concept": "Waardenburg syndrome",
+"count": 4,
+"aliases": [
+"waardenburg syndrome",
+"dystopia canthorum",
+"pax3 mitf deafness"
+],
+"sampleTopics": [
+"Waardenburg syndrome",
+"Waardenburg syndrome",
+"Waardenburg syndrome"
+]
+},
+{
+"concept": "Peutz-Jeghers syndrome",
+"count": 4,
+"aliases": [
+"peutz-jeghers syndrome",
+"stk11 lkb1",
+"mucocutaneous lentigines"
+],
+"sampleTopics": [
+"Peutz-Jeghers syndrome",
+"Peutz-Jeghers syndrome",
+"Peutz-Jeghers syndrome"
+]
+},
+{
+"concept": "Gorlin syndrome (nevoid BCC)",
+"count": 4,
+"aliases": [
+"gorlin syndrome",
+"gorlin-goltz",
+"ptch1 palmar pits",
+"nevoid bcc syndrome"
+],
+"sampleTopics": [
+"Gorlin syndrome (nevoid BCC)",
+"Gorlin syndrome (nevoid BCC)",
+"Gorlin syndrome (nevoid BCC)"
+]
+},
+{
+"concept": "Gardner syndrome",
+"count": 4,
+"aliases": [
+"gardner syndrome",
+"apc osteomas cysts",
+"fap epidermoid cysts"
+],
+"sampleTopics": [
+"Gardner syndrome",
+"Gardner syndrome",
+"Gardner syndrome"
+]
+},
+{
+"concept": "Cowden syndrome (PTEN)",
+"count": 4,
+"aliases": [
+"cowden syndrome",
+"pten hamartoma",
+"trichilemmomas",
+"lhermitte-duclos"
+],
+"sampleTopics": [
+"Cowden syndrome (PTEN)",
+"Cowden syndrome (PTEN)",
+"Cowden syndrome (PTEN)"
+]
+},
+{
+"concept": "Birt-Hogg-Dube syndrome",
+"count": 4,
+"aliases": [
+"birt-hogg-dube",
+"flcn folliculin",
+"fibrofolliculomas"
+],
+"sampleTopics": [
+"Birt-Hogg-Dube syndrome",
+"Birt-Hogg-Dube syndrome",
+"Birt-Hogg-Dube syndrome"
+]
+},
+{
+"concept": "Klippel-Trenaunay syndrome",
+"count": 4,
+"aliases": [
+"klippel-trenaunay",
+"clvm vascular triad",
+"port-wine leg overgrowth"
+],
+"sampleTopics": [
+"Klippel-Trenaunay syndrome",
+"Klippel-Trenaunay syndrome",
+"Klippel-Trenaunay syndrome"
+]
+},
+{
+"concept": "Fox-Fordyce disease",
+"count": 4,
+"aliases": [
+"fox-fordyce disease",
+"apocrine miliaria",
+"axillary pruritic papules"
+],
+"sampleTopics": [
+"Fox-Fordyce disease",
+"Fox-Fordyce disease",
+"Fox-Fordyce disease"
+]
+},
+{
+"concept": "Acne keloidalis nuchae",
+"count": 4,
+"aliases": [
+"acne keloidalis nuchae",
+"nuchal keloidal papules",
+"occipital folliculitis"
+],
+"sampleTopics": [
+"Acne keloidalis nuchae",
+"Acne keloidalis nuchae",
+"Acne keloidalis nuchae"
+]
+},
+{
+"concept": "Folliculitis decalvans",
+"count": 4,
+"aliases": [
+"folliculitis decalvans",
+"tufted hair folliculitis",
+"polytrichia scarring"
+],
+"sampleTopics": [
+"Folliculitis decalvans",
+"Folliculitis decalvans",
+"Folliculitis decalvans"
+]
+},
+{
+"concept": "Dissecting cellulitis of scalp",
+"count": 4,
+"aliases": [
+"dissecting cellulitis",
+"hoffman disease scalp",
+"perifolliculitis capitis"
+],
+"sampleTopics": [
+"Dissecting cellulitis of scalp",
+"Dissecting cellulitis of scalp",
+"Dissecting cellulitis of scalp"
+]
+},
+{
+"concept": "Pseudofolliculitis barbae",
+"count": 4,
+"aliases": [
+"pseudofolliculitis",
+"razor bumps",
+"ingrown beard hairs"
+],
+"sampleTopics": [
+"Pseudofolliculitis barbae",
+"Pseudofolliculitis barbae",
+"Pseudofolliculitis barbae"
+]
+},
+{
+"concept": "Eosinophilic pustular folliculitis",
+"count": 4,
+"aliases": [
+"ofuji disease",
+"eosinophilic folliculitis",
+"hiv pruritic folliculitis"
+],
+"sampleTopics": [
+"Eosinophilic pustular folliculitis",
+"Eosinophilic pustular folliculitis",
+"Eosinophilic pustular folliculitis"
+]
+},
+{
+"concept": "Polymorphous light eruption",
+"count": 4,
+"aliases": [
+"pmle",
+"polymorphic light",
+"photohardening rash"
+],
+"sampleTopics": [
+"Polymorphous light eruption",
+"Polymorphous light eruption",
+"Polymorphous light eruption"
+]
+},
+{
+"concept": "Solar urticaria",
+"count": 4,
+"aliases": [
+"solar urticaria",
+"sunlight wheals",
+"immediate uv hives"
+],
+"sampleTopics": [
+"Solar urticaria",
+"Solar urticaria",
+"Solar urticaria"
+]
+},
+{
+"concept": "Chronic actinic dermatitis",
+"count": 4,
+"aliases": [
+"chronic actinic rash",
+"actinic reticuloid",
+"persistent light reaction"
+],
+"sampleTopics": [
+"Chronic actinic dermatitis",
+"Chronic actinic dermatitis",
+"Chronic actinic dermatitis"
+]
+},
+{
+"concept": "Phytophotodermatitis",
+"count": 4,
+"aliases": [
+"phytophotodermatitis",
+"margarita dermatitis",
+"furocoumarin psoralen"
+],
+"sampleTopics": [
+"Phytophotodermatitis",
+"Phytophotodermatitis",
+"Phytophotodermatitis"
+]
+},
+{
+"concept": "Erythropoietic protoporphyria",
+"count": 4,
+"aliases": [
+"epp protoporphyria",
+"ferrochelatase defect",
+"nonblistering porphyria"
+],
+"sampleTopics": [
+"Erythropoietic protoporphyria",
+"Erythropoietic protoporphyria",
+"Erythropoietic protoporphyria"
+]
+},
+{
+"concept": "Congenital erythropoietic porphyria",
+"count": 4,
+"aliases": [
+"gunther disease",
+"cep uros defect",
+"erythrodontia porphyria"
+],
+"sampleTopics": [
+"Congenital erythropoietic porphyria",
+"Congenital erythropoietic porphyria",
+"Congenital erythropoietic porphyria"
+]
+},
+{
+"concept": "Erythema induratum of Bazin",
+"count": 4,
+"aliases": [
+"erythema induratum",
+"bazin disease",
+"nodular vasculitis"
+],
+"sampleTopics": [
+"Erythema induratum of Bazin",
+"Erythema induratum of Bazin",
+"Erythema induratum of Bazin"
+]
+},
+{
+"concept": "Lipodermatosclerosis",
+"count": 4,
+"aliases": [
+"lipodermatosclerosis",
+"inverted champagne leg",
+"sclerosing panniculitis"
+],
+"sampleTopics": [
+"Lipodermatosclerosis",
+"Lipodermatosclerosis",
+"Lipodermatosclerosis"
+]
+},
+{
+"concept": "Subcutaneous fat necrosis newborn",
+"count": 4,
+"aliases": [
+"scfn newborn",
+"neonatal fat necrosis",
+"needle-shaped clefts"
+],
+"sampleTopics": [
+"Subcutaneous fat necrosis newborn",
+"Subcutaneous fat necrosis newborn",
+"Subcutaneous fat necrosis newborn"
+]
+},
+{
+"concept": "Calciphylaxis (uremic arteriolopathy)",
+"count": 4,
+"aliases": [
+"calciphylaxis",
+"calcific arteriolopathy",
+"uremic retiform purpura"
+],
+"sampleTopics": [
+"Calciphylaxis (uremic arteriolopathy)",
+"Calciphylaxis (uremic arteriolopathy)",
+"Calciphylaxis (uremic arteriolopathy)"
+]
+},
+{
+"concept": "Livedoid vasculopathy",
+"count": 4,
+"aliases": [
+"livedoid vasculopathy",
+"atrophie blanche",
+"occlusive vasculopathy"
+],
+"sampleTopics": [
+"Livedoid vasculopathy",
+"Livedoid vasculopathy",
+"Livedoid vasculopathy"
+]
+},
+{
+"concept": "Pernio (chilblains)",
+"count": 4,
+"aliases": [
+"pernio",
+"chilblains",
+"cold acral papules"
+],
+"sampleTopics": [
+"Pernio (chilblains)",
+"Pernio (chilblains)",
+"Pernio (chilblains)"
+]
+},
+{
+"concept": "Erythromelalgia",
+"count": 4,
+"aliases": [
+"erythromelalgia",
+"mitchell disease",
+"burning feet erythema"
+],
+"sampleTopics": [
+"Erythromelalgia",
+"Erythromelalgia",
+"Erythromelalgia"
+]
+},
+{
+"concept": "Nevus of Ota and Ito",
+"count": 4,
+"aliases": [
+"nevus of ota",
+"nevus of ito",
+"oculodermal melanocytosis"
+],
+"sampleTopics": [
+"Nevus of Ota and Ito",
+"Nevus of Ota and Ito",
+"Nevus of Ota and Ito"
+]
+},
+{
+"concept": "Nevus depigmentosus",
+"count": 4,
+"aliases": [
+"nevus depigmentosus",
+"nevus achromicus",
+"congenital hypopigmented"
+],
+"sampleTopics": [
+"Nevus depigmentosus",
+"Nevus depigmentosus",
+"Nevus depigmentosus"
+]
+},
+{
+"concept": "Idiopathic guttate hypomelanosis",
+"count": 4,
+"aliases": [
+"igh hypomelanosis",
+"guttate hypomelanosis",
+"porcelain white macules"
+],
+"sampleTopics": [
+"Idiopathic guttate hypomelanosis",
+"Idiopathic guttate hypomelanosis",
+"Idiopathic guttate hypomelanosis"
+]
+},
+{
+"concept": "Riehl melanosis and ashy dermatosis",
+"count": 4,
+"aliases": [
+"riehl melanosis",
+"ashy dermatosis",
+"erythema dyschromicum"
+],
+"sampleTopics": [
+"Riehl melanosis and ashy dermatosis",
+"Riehl melanosis and ashy dermatosis",
+"Riehl melanosis and ashy dermatosis"
+]
+},
+{
+"concept": "Becker nevus (Becker melanosis)",
+"count": 4,
+"aliases": [
+"becker nevus",
+"becker melanosis",
+"hairy shoulder patch"
+],
+"sampleTopics": [
+"Becker nevus (Becker melanosis)",
+"Becker nevus (Becker melanosis)",
+"Becker nevus (Becker melanosis)"
+]
+},
+{
+"concept": "Blue nevus",
+"count": 4,
+"aliases": [
+"blue nevus",
+"dermal melanocytoma",
+"tyndall effect nevus"
+],
+"sampleTopics": [
+"Blue nevus",
+"Blue nevus",
+"Blue nevus"
+]
+},
+{
+"concept": "Dermatofibrosarcoma protuberans",
+"count": 4,
+"aliases": [
+"dfsp sarcoma",
+"col1a1-pdgfb",
+"cd34 storiform tumor"
+],
+"sampleTopics": [
+"Dermatofibrosarcoma protuberans",
+"Dermatofibrosarcoma protuberans",
+"Dermatofibrosarcoma protuberans"
+]
+},
+{
+"concept": "Pilomatricoma (Malherbe epithelioma)",
+"count": 4,
+"aliases": [
+"pilomatricoma",
+"pilomatrixoma",
+"ghost shadow cells",
+"tent sign nodule"
+],
+"sampleTopics": [
+"Pilomatricoma (Malherbe epithelioma)",
+"Pilomatricoma (Malherbe epithelioma)",
+"Pilomatricoma (Malherbe epithelioma)"
+]
+},
+{
+"concept": "Epidermal inclusion cyst",
+"count": 4,
+"aliases": [
+"epidermoid cyst",
+"epidermal inclusion cyst",
+"central punctum cyst"
+],
+"sampleTopics": [
+"Epidermal inclusion cyst",
+"Epidermal inclusion cyst",
+"Epidermal inclusion cyst"
+]
+},
+{
+"concept": "Pilar (trichilemmal) cyst",
+"count": 4,
+"aliases": [
+"pilar cyst",
+"trichilemmal cyst",
+"scalp keratin cyst"
+],
+"sampleTopics": [
+"Pilar (trichilemmal) cyst",
+"Pilar (trichilemmal) cyst",
+"Pilar (trichilemmal) cyst"
+]
+},
+{
+"concept": "Syringoma",
+"count": 4,
+"aliases": [
+"syringoma",
+"eyelid eccrine papules",
+"tadpole duct histology"
+],
+"sampleTopics": [
+"Syringoma",
+"Syringoma",
+"Syringoma"
+]
+},
+{
+"concept": "Chondroid syringoma (mixed tumor)",
+"count": 4,
+"aliases": [
+"chondroid syringoma",
+"mixed tumor of skin",
+"cutaneous mixed tumor"
+],
+"sampleTopics": [
+"Chondroid syringoma (mixed tumor)",
+"Chondroid syringoma (mixed tumor)",
+"Chondroid syringoma (mixed tumor)"
+]
+},
+{
+"concept": "Desmoplastic trichoepithelioma",
+"count": 4,
+"aliases": [
+"trichoepithelioma",
+"desmoplastic dte",
+"follicular benign tumor"
+],
+"sampleTopics": [
+"Desmoplastic trichoepithelioma",
+"Desmoplastic trichoepithelioma",
+"Desmoplastic trichoepithelioma"
+]
+},
+{
+"concept": "Cylindroma (turban tumor)",
+"count": 4,
+"aliases": [
+"cylindroma",
+"turban tumor",
+"brooke-spiegler cyld"
+],
+"sampleTopics": [
+"Cylindroma (turban tumor)",
+"Cylindroma (turban tumor)",
+"Cylindroma (turban tumor)"
+]
+},
+{
+"concept": "Angioma serpiginosum",
+"count": 4,
+"aliases": [
+"angioma serpiginosum",
+"serpiginous red lagoons",
+"non-blanching ectasia"
+],
+"sampleTopics": [
+"Angioma serpiginosum",
+"Angioma serpiginosum",
+"Angioma serpiginosum"
+]
+},
+{
+"concept": "Infantile hemangioma",
+"count": 4,
+"aliases": [
+"infantile hemangioma",
+"strawberry mark glut1",
+"phaces syndrome"
+],
+"sampleTopics": [
+"Infantile hemangioma",
+"Infantile hemangioma",
+"Infantile hemangioma"
+]
+},
+{
+"concept": "Lymphangioma circumscriptum",
+"count": 4,
+"aliases": [
+"lymphangioma",
+"frog spawn vesicles",
+"hypopyon dermoscopy"
+],
+"sampleTopics": [
+"Lymphangioma circumscriptum",
+"Lymphangioma circumscriptum",
+"Lymphangioma circumscriptum"
+]
+},
+{
+"concept": "Cutaneous amyloidosis (macular/lichen)",
+"count": 4,
+"aliases": [
+"lichen amyloidosus",
+"macular amyloidosis",
+"rippled brown back"
+],
+"sampleTopics": [
+"Cutaneous amyloidosis (macular/lichen)",
+"Cutaneous amyloidosis (macular/lichen)",
+"Cutaneous amyloidosis (macular/lichen)"
+]
+},
+{
+"concept": "Scleredema of Buschke",
+"count": 4,
+"aliases": [
+"scleredema buschke",
+"scleredema diabeticorum",
+"woody upper back"
+],
+"sampleTopics": [
+"Scleredema of Buschke",
+"Scleredema of Buschke",
+"Scleredema of Buschke"
+]
+},
+{
+"concept": "Scleromyxedema",
+"count": 4,
+"aliases": [
+"scleromyxedema",
+"lichen myxedematosus",
+"igg lambda mucinosis"
+],
+"sampleTopics": [
+"Scleromyxedema",
+"Scleromyxedema",
+"Scleromyxedema"
+]
+},
+{
+"concept": "Eosinophilic fasciitis",
+"count": 4,
+"aliases": [
+"eosinophilic fasciitis",
+"shulman disease",
+"groove sign fascia"
+],
+"sampleTopics": [
+"Eosinophilic fasciitis",
+"Eosinophilic fasciitis",
+"Eosinophilic fasciitis"
+]
+},
+{
+"concept": "Cutaneous xanthomas",
+"count": 4,
+"aliases": [
+"eruptive xanthoma",
+"tuberous xanthoma",
+"tendinous xanthoma"
+],
+"sampleTopics": [
+"Cutaneous xanthomas",
+"Cutaneous xanthomas",
+"Cutaneous xanthomas"
+]
+},
+{
+"concept": "Xanthelasma palpebrarum",
+"count": 4,
+"aliases": [
+"xanthelasma",
+"eyelid cholesterol plaque",
+"planar eyelid xanthoma"
+],
+"sampleTopics": [
+"Xanthelasma palpebrarum",
+"Xanthelasma palpebrarum",
+"Xanthelasma palpebrarum"
+]
+},
+{
+"concept": "Juvenile xanthogranuloma",
+"count": 4,
+"aliases": [
+"juvenile xanthogranuloma",
+"jxg touton giant cell",
+"non-lch histiocytosis"
+],
+"sampleTopics": [
+"Juvenile xanthogranuloma",
+"Juvenile xanthogranuloma",
+"Juvenile xanthogranuloma"
+]
+},
+{
+"concept": "Langerhans cell histiocytosis (skin)",
+"count": 4,
+"aliases": [
+"langerhans histiocytosis",
+"birbeck granules cd1a",
+"letterer-siwe skin"
+],
+"sampleTopics": [
+"Langerhans cell histiocytosis (skin)",
+"Langerhans cell histiocytosis (skin)",
+"Langerhans cell histiocytosis (skin)"
+]
+},
+{
+"concept": "Necrolytic migratory erythema",
+"count": 4,
+"aliases": [
+"necrolytic erythema",
+"glucagonoma rash",
+"nme paraneoplastic"
+],
+"sampleTopics": [
+"Necrolytic migratory erythema",
+"Necrolytic migratory erythema",
+"Necrolytic migratory erythema"
+]
+},
+{
+"concept": "Erythema gyratum repens",
+"count": 4,
+"aliases": [
+"erythema gyratum repens",
+"wood-grain rash",
+"paraneoplastic erythema"
+],
+"sampleTopics": [
+"Erythema gyratum repens",
+"Erythema gyratum repens",
+"Erythema gyratum repens"
+]
+},
+{
+"concept": "Acrokeratosis paraneoplastica (Bazex)",
+"count": 4,
+"aliases": [
+"bazex syndrome",
+"acrokeratosis bazex",
+"violaceous acral scale"
+],
+"sampleTopics": [
+"Acrokeratosis paraneoplastica (Bazex)",
+"Acrokeratosis paraneoplastica (Bazex)",
+"Acrokeratosis paraneoplastica (Bazex)"
+]
+},
+{
+"concept": "Keratosis pilaris",
+"count": 4,
+"aliases": [
+"keratosis pilaris",
+"chicken skin arms",
+"follicular keratin plugs"
+],
+"sampleTopics": [
+"Keratosis pilaris",
+"Keratosis pilaris",
+"Keratosis pilaris"
+]
+},
+{
+"concept": "Pachyonychia congenita",
+"count": 4,
+"aliases": [
+"pachyonychia congenita",
+"pincer thick nails",
+"krt6a krt16 mutation"
+],
+"sampleTopics": [
+"Pachyonychia congenita",
+"Pachyonychia congenita",
+"Pachyonychia congenita"
+]
+},
+{
+"concept": "Vohwinkel syndrome (mutilating PPK)",
+"count": 4,
+"aliases": [
+"vohwinkel syndrome",
+"pseudoainhum ppk",
+"starfish keratoderma"
+],
+"sampleTopics": [
+"Vohwinkel syndrome (mutilating PPK)",
+"Vohwinkel syndrome (mutilating PPK)",
+"Vohwinkel syndrome (mutilating PPK)"
+]
+},
+{
+"concept": "Glomangioma and glomus tumor",
+"count": 4,
+"aliases": [
+"glomus tumor",
+"glomangioma",
+"glomuvenous malformation"
+],
+"sampleTopics": [
+"Glomangioma and glomus tumor",
+"Glomangioma and glomus tumor",
+"Glomangioma and glomus tumor"
+]
+},
+{
+"concept": "Cherry angioma (Campbell de Morgan)",
+"count": 4,
+"aliases": [
+"cherry angioma",
+"cherry hemangioma",
+"campbell de morgan"
+],
+"sampleTopics": [
+"Cherry angioma (Campbell de Morgan)",
+"Cherry angioma (Campbell de Morgan)",
+"Cherry angioma (Campbell de Morgan)"
+]
+},
+{
+"concept": "Spider angioma (nevus araneus)",
+"count": 4,
+"aliases": [
+"spider angioma",
+"spider nevus",
+"nevus araneus"
+],
+"sampleTopics": [
+"Spider angioma (nevus araneus)",
+"Spider angioma (nevus araneus)",
+"Spider angioma (nevus araneus)"
+]
+},
+{
+"concept": "Subungual melanoma",
+"count": 4,
+"aliases": [
+"subungual melanoma",
+"acral melanoma",
+"hutchinson sign"
+],
+"sampleTopics": [
+"Subungual melanoma",
+"Subungual melanoma",
+"Subungual melanoma"
+]
+},
+{
+"concept": "Fabry disease (angiokeratoma)",
+"count": 4,
+"aliases": [
+"fabry disease",
+"angiokeratoma diffusum",
+"alpha-galactosidase"
+],
+"sampleTopics": [
+"Fabry disease (angiokeratoma)",
+"Fabry disease (angiokeratoma)",
+"Fabry disease (angiokeratoma)"
+]
+},
+{
+"concept": "Steatocystoma multiplex",
+"count": 4,
+"aliases": [
+"steatocystoma multiplex",
+"sebaceous cyst",
+"krt17"
+],
+"sampleTopics": [
+"Steatocystoma multiplex",
+"Steatocystoma multiplex",
+"Steatocystoma multiplex"
+]
+},
+{
+"concept": "Milia (primary and secondary)",
+"count": 4,
+"aliases": [
+"milia",
+"epstein pearls",
+"bohn nodules"
+],
+"sampleTopics": [
+"Milia (primary and secondary)",
+"Milia (primary and secondary)",
+"Milia (primary and secondary)"
+]
+},
+{
+"concept": "Sebaceous hyperplasia",
+"count": 4,
+"aliases": [
+"sebaceous hyperplasia",
+"crown vessels",
+"muir-torre"
+],
+"sampleTopics": [
+"Sebaceous hyperplasia",
+"Sebaceous hyperplasia",
+"Sebaceous hyperplasia"
+]
+},
+{
+"concept": "Nevus sebaceus of Jadassohn",
+"count": 4,
+"aliases": [
+"nevus sebaceus",
+"jadassohn nevus",
+"organoid nevus"
+],
+"sampleTopics": [
+"Nevus sebaceus of Jadassohn",
+"Nevus sebaceus of Jadassohn",
+"Nevus sebaceus of Jadassohn"
+]
+},
+{
+"concept": "Epidermal nevus syndromes",
+"count": 4,
+"aliases": [
+"epidermal nevus",
+"schimmelpenning",
+"child syndrome"
+],
+"sampleTopics": [
+"Epidermal nevus syndromes",
+"Epidermal nevus syndromes",
+"Epidermal nevus syndromes"
+]
+},
+{
+"concept": "Porokeratosis (Mibelli and DSAP)",
+"count": 4,
+"aliases": [
+"porokeratosis",
+"cornoid lamella",
+"dsap"
+],
+"sampleTopics": [
+"Porokeratosis (Mibelli and DSAP)",
+"Porokeratosis (Mibelli and DSAP)",
+"Porokeratosis (Mibelli and DSAP)"
+]
+},
+{
+"concept": "Chondrodermatitis nodularis helicis",
+"count": 4,
+"aliases": [
+"ear helix nodule",
+"winkler disease",
+"cnh"
+],
+"sampleTopics": [
+"Chondrodermatitis nodularis helicis",
+"Chondrodermatitis nodularis helicis",
+"Chondrodermatitis nodularis helicis"
+]
+},
+{
+"concept": "Prurigo nodularis",
+"count": 4,
+"aliases": [
+"prurigo nodularis",
+"butterfly sign",
+"chronic prurigo"
+],
+"sampleTopics": [
+"Prurigo nodularis",
+"Prurigo nodularis",
+"Prurigo nodularis"
+]
+},
+{
+"concept": "Notalgia paresthetica",
+"count": 4,
+"aliases": [
+"notalgia paresthetica",
+"scapular pruritus",
+"neuropathic itch"
+],
+"sampleTopics": [
+"Notalgia paresthetica",
+"Notalgia paresthetica",
+"Notalgia paresthetica"
+]
+},
+{
+"concept": "Confluent reticulated papillomatosis",
+"count": 4,
+"aliases": [
+"carp",
+"gougerot-carteaud",
+"papillomatosis"
+],
+"sampleTopics": [
+"Confluent reticulated papillomatosis",
+"Confluent reticulated papillomatosis",
+"Confluent reticulated papillomatosis"
+]
+},
+{
+"concept": "Terra firma-forme dermatosis",
+"count": 4,
+"aliases": [
+"terra firma-forme",
+"duncan dirty dermatosis",
+"alcohol swab"
+],
+"sampleTopics": [
+"Terra firma-forme dermatosis",
+"Terra firma-forme dermatosis",
+"Terra firma-forme dermatosis"
+]
+},
+{
+"concept": "Dermatosis papulosa nigra (DPN)",
+"count": 4,
+"aliases": [
+"dermatosis papulosa nigra",
+"dpn",
+"castellani"
+],
+"sampleTopics": [
+"Dermatosis papulosa nigra (DPN)",
+"Dermatosis papulosa nigra (DPN)",
+"Dermatosis papulosa nigra (DPN)"
+]
+},
+{
+"concept": "Erythema elevatum diutinum",
+"count": 4,
+"aliases": [
+"elevatum diutinum",
+"eed",
+"chronic vasculitis"
+],
+"sampleTopics": [
+"Erythema elevatum diutinum",
+"Erythema elevatum diutinum",
+"Erythema elevatum diutinum"
+]
+},
+{
+"concept": "Granuloma faciale",
+"count": 4,
+"aliases": [
+"granuloma faciale",
+"grenz zone",
+"facial vasculitis"
+],
+"sampleTopics": [
+"Granuloma faciale",
+"Granuloma faciale",
+"Granuloma faciale"
+]
+},
+{
+"concept": "Angiolymphoid hyperplasia (ALHE)",
+"count": 4,
+"aliases": [
+"alhe",
+"epithelioid hemangioma",
+"kimura differential"
+],
+"sampleTopics": [
+"Angiolymphoid hyperplasia (ALHE)",
+"Angiolymphoid hyperplasia (ALHE)",
+"Angiolymphoid hyperplasia (ALHE)"
+]
+},
+{
+"concept": "Wells syndrome (eosinophilic cellulitis)",
+"count": 4,
+"aliases": [
+"wells syndrome",
+"eosinophilic cellulitis",
+"flame figures"
+],
+"sampleTopics": [
+"Wells syndrome (eosinophilic cellulitis)",
+"Wells syndrome (eosinophilic cellulitis)",
+"Wells syndrome (eosinophilic cellulitis)"
+]
+},
+{
+"concept": "Morphea (localized scleroderma)",
+"count": 4,
+"aliases": [
+"morphea",
+"localized scleroderma",
+"en coup de sabre"
+],
+"sampleTopics": [
+"Morphea (localized scleroderma)",
+"Morphea (localized scleroderma)",
+"Morphea (localized scleroderma)"
+]
+},
+{
+"concept": "Extramammary Paget disease (EMPD)",
+"count": 4,
+"aliases": [
+"extramammary paget",
+"empd",
+"vulvar paget"
+],
+"sampleTopics": [
+"Extramammary Paget disease (EMPD)",
+"Extramammary Paget disease (EMPD)",
+"Extramammary Paget disease (EMPD)"
+]
+},
+{
+"concept": "Sezary syndrome",
+"count": 4,
+"aliases": [
+"sezary syndrome",
+"cutaneous t-cell lymphoma",
+"leukemic ctcl"
+],
+"sampleTopics": [
+"Sezary syndrome",
+"Sezary syndrome",
+"Sezary syndrome"
+]
+},
+{
+"concept": "Aplasia cutis congenita",
+"count": 4,
+"aliases": [
+"aplasia cutis congenita",
+"hair collar sign",
+"adams-oliver"
+],
+"sampleTopics": [
+"Aplasia cutis congenita",
+"Aplasia cutis congenita",
+"Aplasia cutis congenita"
+]
+}
+],
+"existing": [
+"DER-acanthosis-nigricans | Acanthosis nigricans",
+"DER-acrodermatitis-enteropathica | Acrodermatitis enteropathica",
+"DER-allergic-contact-dermatitis | Allergic contact dermatitis",
+"DER-alopecia-areata | Alopecia areata",
+"DER-atopic-dermatitis | Atopic dermatitis",
+"DER-basal-cell-carcinoma | Basal cell carcinoma (BCC)",
+"DER-bullous-pemphigoid | Bullous pemphigoid",
+"DER-chancroid | Chancroid",
+"DER-contact-dermatitis | Contact dermatitis",
+"DER-cutaneous-larva-migrans | Cutaneous larva migrans",
+"DER-dress-syndrome | DRESS syndrome",
+"DER-dermatitis-herpetiformis | Dermatitis herpetiformis",
+"DER-donovanosis | Donovanosis (granuloma inguinale)",
+"DER-dystrophic-epidermolysis-bullosa | Dystrophic epidermolysis bullosa",
+"DER-erythema-multiforme | Erythema multiforme",
+"DER-erythema-nodosum-en | Erythema nodosum (EN)",
+"DER-erythema-nodosum-leprosum | Erythema nodosum leprosum (ENL)",
+"DER-erythema-toxicum-neonatorum | Erythema toxicum neonatorum",
+"DER-erythrasma | Erythrasma",
+"DER-fixed-drug-eruption | Fixed drug eruption",
+"DER-herpes-zoster | Herpes zoster",
+"DER-hidradenitis-suppurativa | Hidradenitis suppurativa",
+"DER-hot-tub-folliculitis | Hot-tub folliculitis",
+"DER-impetigo | Impetigo",
+"DER-leprosy-hansen-disease | Leprosy (Hansen disease)",
+"DER-leprosy-reactions | Leprosy reactions (type 1 and 2)",
+"DER-lichen-planus | Lichen planus",
+"DER-lupus-vulgaris | Lupus vulgaris",
+"DER-malignant-melanoma | Malignant melanoma",
+"DER-molluscum-contagiosum | Molluscum contagiosum",
+"DER-mycoplasma-induced-rash-mirm | Mycoplasma-induced rash (MIRM)",
+"DER-mycosis-fungoides | Mycosis fungoides",
+"DER-pemphigus-vulgaris | Pemphigus vulgaris",
+"DER-pityriasis-rosea | Pityriasis rosea",
+"DER-pityriasis-versicolor | Pityriasis versicolor",
+"DER-psoriasis | Psoriasis",
+"DER-pyoderma-gangrenosum | Pyoderma gangrenosum",
+"DER-sjs-ten | SJS and toxic epidermal necrolysis",
+"DER-scabies | Scabies",
+"DER-scalded-skin-syndrome-ssss | Scalded skin syndrome (SSSS)",
+"DER-seborrheic-keratosis | Seborrheic keratosis",
+"DER-sporotrichosis | Sporotrichosis",
+"DER-tinea-dermatophytosis | Tinea (dermatophytosis)",
+"DER-tuberous-sclerosis-tsc | Tuberous sclerosis (TSC)",
+"DER-urticaria-pigmentosa-mastocytosis | Urticaria pigmentosa (mastocytosis)",
+"DER-vitiligo | Vitiligo",
+"DER-yaws-endemic-treponematoses | Yaws (endemic treponematoses)"
+]
+}

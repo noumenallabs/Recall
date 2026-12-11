@@ -1,22 +1,256 @@
-# Anaesthesia: 21 concepts already in Recall (id | title | questions)
-ANE-air-embolism | Air embolism | 2
-ANE-antisialagogues | Antisialagogues (glycopyrrolate) | 1
-ANE-asa-classification | ASA physical status classification | 1
-ANE-breathing-circuits | Breathing circuits and soda lime | 2
-ANE-capnography | Capnography (ETCO2) | 2
-ANE-cardiac-arrest | Cardiac arrest and CPR | 3
-ANE-dexmedetomidine | Dexmedetomidine | 1
-ANE-difficult-airway | Difficult airway | 3
+# Anaesthesia: 255 concepts already in Recall (id | title | questions)
+ANE-abdominal-aortic-aneurysm-repair | Abdominal aortic aneurysm repair | 4
+ANE-acid-base-interpretation | Acid-base interpretation (ABG) | 4
+ANE-acute-compartment-syndrome-blocks | Acute compartment syndrome & blocks | 4
+ANE-air-embolism | Air embolism | 6
+ANE-airway-fire-in-operating-theatre | Airway fire in operating theatre | 4
+ANE-ambulatory-day-care-anaesthesia | Ambulatory day-care anaesthesia | 4
+ANE-amniotic-fluid-embolism | Amniotic fluid embolism | 4
+ANE-anaesthesia-for-aortic-regurgitation | Anaesthesia for aortic regurgitation | 4
+ANE-anaesthesia-for-aortic-stenosis | Anaesthesia for aortic stenosis | 4
+ANE-anaesthesia-for-bariatric-surgery | Anaesthesia for bariatric surgery | 4
+ANE-anaesthesia-for-bronchoscopy | Anaesthesia for bronchoscopy | 4
+ANE-anaesthesia-for-carotid-surgery | Anaesthesia for carotid surgery | 4
+ANE-anaesthesia-for-cerebral-aneurysm | Anaesthesia for cerebral aneurysm | 4
+ANE-anaesthesia-for-cleft-lip-palate | Anaesthesia for cleft lip/palate | 4
+ANE-anaesthesia-for-ect | Anaesthesia for ECT | 4
+ANE-anaesthesia-for-hocm | Anaesthesia for HOCM | 4
+ANE-anaesthesia-for-liver-transplant | Anaesthesia for liver transplant | 4
+ANE-anaesthesia-for-mediastinal-mass | Anaesthesia for mediastinal mass | 4
+ANE-anaesthesia-for-mitral-regurgitation | Anaesthesia for mitral regurgitation | 4
+ANE-anaesthesia-for-mitral-stenosis | Anaesthesia for mitral stenosis | 4
+ANE-anaesthesia-for-ophthalmic-surgery | Anaesthesia for ophthalmic surgery | 4
+ANE-anaesthesia-for-renal-transplant | Anaesthesia for renal transplant | 4
+ANE-anaesthesia-for-scoliosis-surgery | Anaesthesia for scoliosis surgery | 4
+ANE-anaesthesia-for-thyroid-surgery | Anaesthesia for thyroid surgery | 4
+ANE-anaesthesia-for-tonsillectomy | Anaesthesia for tonsillectomy | 4
+ANE-anaesthesia-for-tracheostomy | Anaesthesia for tracheostomy | 4
+ANE-anaesthesia-in-acromegaly | Anaesthesia in acromegaly | 4
+ANE-anaesthesia-in-addison-disease | Anaesthesia in Addison disease | 4
+ANE-anaesthesia-in-ankylosing-spondylitis | Anaesthesia in ankylosing spondylitis | 4
+ANE-anaesthesia-in-asthma-and-copd | Anaesthesia in asthma and COPD | 4
+ANE-anaesthesia-in-burns-patients | Anaesthesia in burns patients | 4
+ANE-anaesthesia-in-carcinoid-syndrome | Anaesthesia in carcinoid syndrome | 4
+ANE-anaesthesia-in-congenital-heart-disease | Anaesthesia in congenital heart disease | 4
+ANE-anaesthesia-in-cushing-syndrome | Anaesthesia in Cushing syndrome | 4
+ANE-anaesthesia-in-down-syndrome | Anaesthesia in Down syndrome | 4
+ANE-anaesthesia-in-duchenne-dystrophy | Anaesthesia in Duchenne dystrophy | 4
+ANE-anaesthesia-in-elderly-patients | Anaesthesia in elderly patients | 4
+ANE-anaesthesia-in-epidermolysis-bullosa | Anaesthesia in epidermolysis bullosa | 4
+ANE-anaesthesia-in-epilepsy-patients | Anaesthesia in epilepsy patients | 4
+ANE-anaesthesia-in-g6pd-deficiency | Anaesthesia in G6PD deficiency | 4
+ANE-anaesthesia-in-guillain-barre | Anaesthesia in Guillain-Barre | 4
+ANE-anaesthesia-in-haemophilia | Anaesthesia in haemophilia | 4
+ANE-anaesthesia-in-hereditary-angioedema | Anaesthesia in hereditary angioedema | 4
+ANE-anaesthesia-in-hyperparathyroidism | Anaesthesia in hyperparathyroidism | 4
+ANE-anaesthesia-in-liver-disease | Anaesthesia in liver disease | 4
+ANE-anaesthesia-in-marfan-syndrome | Anaesthesia in Marfan syndrome | 4
+ANE-anaesthesia-in-mastocytosis | Anaesthesia in mastocytosis | 4
+ANE-anaesthesia-in-morbid-obesity | Anaesthesia in morbid obesity | 4
+ANE-anaesthesia-in-multiple-sclerosis | Anaesthesia in multiple sclerosis | 4
+ANE-anaesthesia-in-myasthenia-gravis | Anaesthesia in myasthenia gravis | 4
+ANE-anaesthesia-in-myotonic-dystrophy | Anaesthesia in myotonic dystrophy | 4
+ANE-anaesthesia-in-neonates | Anaesthesia in neonates | 4
+ANE-anaesthesia-in-neuromuscular-diseases | Anaesthesia in neuromuscular diseases | 4
+ANE-anaesthesia-in-osa-patients | Anaesthesia in OSA patients | 4
+ANE-anaesthesia-in-osteogenesis-imperfecta | Anaesthesia in osteogenesis imperfecta | 4
+ANE-anaesthesia-in-parkinson-disease | Anaesthesia in Parkinson disease | 4
+ANE-anaesthesia-in-phaeochromocytoma | Anaesthesia in phaeochromocytoma | 4
+ANE-anaesthesia-in-porphyria | Anaesthesia in porphyria | 4
+ANE-anaesthesia-in-preeclampsia | Anaesthesia in preeclampsia | 4
+ANE-anaesthesia-in-pulmonary-hypertension | Anaesthesia in pulmonary hypertension | 4
+ANE-anaesthesia-in-renal-failure | Anaesthesia in renal failure | 4
+ANE-anaesthesia-in-rheumatoid-arthritis | Anaesthesia in rheumatoid arthritis | 4
+ANE-anaesthesia-in-sickle-cell-disease | Anaesthesia in sickle cell disease | 4
+ANE-anaesthesia-in-spinal-cord-injury | Anaesthesia in spinal cord injury | 4
+ANE-anaesthesia-in-trauma-and-shock | Anaesthesia in trauma and shock | 4
+ANE-anaesthesia-in-von-willebrand | Anaesthesia in von Willebrand | 4
+ANE-anaesthesia-machine-safety | Anaesthesia machine safety | 4
+ANE-anaesthesia-vaporizer-safety | Anaesthesia vaporizer safety | 4
+ANE-ankle-block | Ankle block | 4
+ANE-antisialagogues | Antisialagogues (glycopyrrolate) | 5
+ANE-ards-lung-protective-ventilation | ARDS lung-protective ventilation | 4
+ANE-arterial-line-monitoring | Arterial line monitoring | 4
+ANE-asa-classification | ASA physical status classification | 5
+ANE-awake-craniotomy-anaesthesia | Awake craniotomy anaesthesia | 4
+ANE-awake-fibreoptic-intubation | Awake fibreoptic intubation (AFOI) | 4
+ANE-brachial-plexus-blocks | Brachial plexus blocks | 4
+ANE-brain-death-and-donor-management | Brain death and donor management | 4
+ANE-breathing-circuits | Breathing circuits and soda lime | 6
+ANE-capnography | Capnography (ETCO2) | 6
+ANE-carbon-dioxide-absorbents | Carbon dioxide absorbents | 4
+ANE-carbon-monoxide-poisoning-in-icu | Carbon monoxide poisoning in ICU | 4
+ANE-cardiac-arrest | Cardiac arrest and CPR | 7
+ANE-cardiac-catheterisation-lab-nora | Cardiac catheterisation lab NORA | 4
+ANE-cardiac-tamponade-anaesthesia | Cardiac tamponade anaesthesia | 4
+ANE-cardiopulmonary-bypass | Cardiopulmonary bypass (CPB) | 4
+ANE-cardioversion-and-defibrillation | Cardioversion and defibrillation | 4
+ANE-caudal-epidural-block | Caudal epidural block | 4
+ANE-central-venous-cannulation | Central venous cannulation (CVC) | 4
+ANE-cervical-plexus-block | Cervical plexus block | 4
+ANE-chronic-pain-and-sympathetic-blocks | Chronic pain and sympathetic blocks | 4
+ANE-clabsi-and-central-line-care | CLABSI and central line care | 4
+ANE-clonidine-in-anaesthesia | Clonidine in anaesthesia | 4
+ANE-coeliac-plexus-block | Coeliac plexus block | 4
+ANE-combined-spinal-epidural | Combined spinal-epidural (CSE) | 4
+ANE-congenital-diaphragmatic-hernia | Congenital diaphragmatic hernia | 4
+ANE-cvp-waveform-interpretation | CVP waveform interpretation | 4
+ANE-depth-of-anaesthesia-monitoring | Depth of anaesthesia monitoring (BIS) | 4
+ANE-desflurane-and-vaporizer-physics | Desflurane and vaporizer physics | 4
+ANE-dexamethasone-in-anaesthesia | Dexamethasone in anaesthesia | 4
+ANE-dexmedetomidine | Dexmedetomidine | 5
+ANE-difficult-airway | Difficult airway | 7
+ANE-digital-nerve-ring-block | Digital nerve ring block | 4
+ANE-dorsal-penile-nerve-block | Dorsal penile nerve block | 4
+ANE-ecmo-principles-in-icu | ECMO principles in ICU | 4
+ANE-electrical-safety-in-ot | Electrical safety in OT | 4
+ANE-emergency-surgical-airway | Emergency surgical airway (eFONA) | 4
+ANE-endotracheal-intubation | Endotracheal intubation | 4
+ANE-epidural-blood-patch-technique | Epidural blood patch technique | 4
+ANE-epidural-test-dose | Epidural test dose (lidocaine-epi) | 4
+ANE-erector-spinae-plane-block | Erector spinae plane (ESP) block | 4
+ANE-esmolol-and-labetalol-in-ot | Esmolol and labetalol in OT | 4
+ANE-etomidate-pharmacology-and-adrenal | Etomidate pharmacology and adrenal | 4
+ANE-fascia-iliaca-compartment-block | Fascia iliaca compartment block | 4
+ANE-fat-embolism-syndrome | Fat embolism syndrome | 4
+ANE-femoral-and-adductor-canal-blocks | Femoral and adductor canal blocks | 4
+ANE-fluid-responsiveness-and-ppv | Fluid responsiveness and PPV | 4
+ANE-gabapentinoids-in-perioperative-pain | Gabapentinoids in perioperative pain | 4
+ANE-ganglion-impar-block | Ganglion impar block | 4
+ANE-glossopharyngeal-nerve-block | Glossopharyngeal nerve block | 4
+ANE-halothane-hepatitis-and-toxicity | Halothane hepatitis and toxicity | 4
+ANE-heart-transplant-recipient-anaesthesia | Heart transplant recipient anaesthesia | 4
+ANE-high-flow-nasal-cannula | High-flow nasal cannula (HFNC) | 4
+ANE-hip-fracture-and-bcis | Hip fracture and BCIS | 4
+ANE-hypoxic-pulmonary-vasoconstriction | Hypoxic pulmonary vasoconstriction | 4
+ANE-icu-sedation-and-delirium | ICU sedation and delirium | 4
+ANE-ilioinguinal-iliohypogastric-block | Ilioinguinal-iliohypogastric block | 4
 ANE-inhalational-agents | Inhalational agents and N2O | 5
+ANE-inhalational-anaesthetic-uptake | Inhalational anaesthetic uptake | 4
+ANE-inotropes-dobutamine-and-milrinone | Inotropes: dobutamine and milrinone | 4
+ANE-intercostal-nerve-block | Intercostal nerve block | 4
+ANE-intra-aortic-balloon-pump | Intra-aortic balloon pump (IABP) | 4
+ANE-intraoperative-awareness | Intraoperative awareness (AAGA) | 4
+ANE-intraoperative-tee-monitoring | Intraoperative TEE monitoring | 4
+ANE-intrathecal-opioids-pharmacology | Intrathecal opioids pharmacology | 4
+ANE-intravenous-lidocaine-infusion | Intravenous lidocaine infusion | 4
+ANE-intravenous-regional-anaesthesia | Intravenous regional anaesthesia (IVRA) | 4
+ANE-ipack-block-for-knee-analgesia | iPACK block for knee analgesia | 4
+ANE-isoflurane-pharmacology | Isoflurane pharmacology | 4
 ANE-iv-induction-agents | IV induction agents | 6
+ANE-ketamine-pharmacology-and-uses | Ketamine pharmacology and uses | 4
+ANE-laparoscopic-pneumoperitoneum | Laparoscopic pneumoperitoneum | 4
+ANE-laryngospasm | Laryngospasm | 4
+ANE-laser-airway-surgery-safety | Laser airway surgery safety | 4
+ANE-local-anaesthetic-adjuvants | Local anaesthetic adjuvants | 4
 ANE-local-anaesthetic-toxicity | Local anaesthetic toxicity (LAST) | 5
+ANE-local-anaesthetics-pharmacology | Local anaesthetics pharmacology | 4
+ANE-lumbar-plexus-block | Lumbar plexus block | 4
+ANE-lumbar-sympathetic-block | Lumbar sympathetic block | 4
+ANE-magnesium-sulphate-in-anaesthesia | Magnesium sulphate in anaesthesia | 4
 ANE-malignant-hyperthermia | Malignant hyperthermia (MH) | 8
-ANE-neuraxial-block | Neuraxial block (spinal and epidural) | 4
-ANE-non-depolarising-nmbs | Non-depolarising NMBs and sugammadex | 4
-ANE-opioids | Opioids (fentanyl, WHO ladder) | 2
-ANE-oxygen-delivery-cylinders | Oxygen delivery and cylinders | 2
-ANE-preoperative-fasting | Preoperative fasting (NPO) | 1
-ANE-pudendal-nerve-block | Pudendal nerve block | 2
+ANE-massive-transfusion-protocol | Massive transfusion protocol (MTP) | 4
+ANE-mechanical-ventilation-modes | Mechanical ventilation modes | 4
+ANE-methaemoglobinaemia-and-benzocaine | Methaemoglobinaemia and benzocaine | 4
+ANE-midazolam-and-flumazenil | Midazolam and flumazenil | 4
+ANE-minimum-alveolar-concentration | Minimum alveolar concentration (MAC) | 4
+ANE-multimodal-analgesia-and-eras | Multimodal analgesia and ERAS | 4
+ANE-negative-pressure-pulmonary-oedema | Negative-pressure pulmonary oedema | 4
+ANE-neostigmine-and-anticholinesterases | Neostigmine and anticholinesterases | 4
+ANE-neuraxial-block | Neuraxial block (spinal and epidural) | 8
+ANE-neuroanaesthesia-and-icp-control | Neuroanaesthesia and ICP control | 4
+ANE-neuroleptic-malignant-syndrome | Neuroleptic malignant syndrome | 4
+ANE-neuromuscular-monitoring | Neuromuscular monitoring (TOF) | 4
+ANE-nitroglycerin-and-nitroprusside | Nitroglycerin and nitroprusside | 4
+ANE-nitrous-oxide-contraindications | Nitrous oxide contraindications | 4
+ANE-non-depolarising-nmbs | Non-depolarising NMBs and sugammadex | 8
+ANE-non-invasive-ventilation | Non-invasive ventilation (NIV) | 4
+ANE-non-obstetric-surgery-in-pregnancy | Non-obstetric surgery in pregnancy | 4
+ANE-non-operating-room-anaesthesia | Non-operating room anaesthesia (NORA) | 4
+ANE-obstetric-anaesthesia-physiology | Obstetric anaesthesia physiology | 4
+ANE-obstetric-aspiration | Obstetric aspiration (Mendelson) | 4
+ANE-one-lung-ventilation | One-lung ventilation (OLV) | 4
+ANE-opioid-induced-hyperalgesia | Opioid-induced hyperalgesia | 4
+ANE-opioids | Opioids (fentanyl, WHO ladder) | 6
+ANE-oxygen-delivery-cylinders | Oxygen delivery and cylinders | 6
+ANE-oxygen-failure-safety-devices | Oxygen failure safety devices | 4
+ANE-oxygen-haemoglobin-dissociation-curve | Oxygen-haemoglobin dissociation curve | 4
+ANE-paco2-etco2-gradient | PaCO2-ETCO2 gradient | 4
+ANE-paediatric-airway-anatomy | Paediatric airway anatomy | 4
+ANE-paediatric-croup-and-epiglottitis | Paediatric croup and epiglottitis | 4
+ANE-paediatric-fluid-and-fasting-rules | Paediatric fluid and fasting rules | 4
+ANE-patient-controlled-analgesia | Patient-controlled analgesia (PCA) | 4
+ANE-pecs-and-serratus-plane-blocks | PECS and serratus plane blocks | 4
+ANE-peng-block-for-hip-analgesia | PENG block for hip analgesia | 4
+ANE-perioperative-anaphylaxis | Perioperative anaphylaxis | 4
+ANE-perioperative-anticoagulation-bridging | Perioperative anticoagulation bridging | 4
+ANE-perioperative-blood-salvage | Perioperative blood salvage | 4
+ANE-perioperative-fluid-therapy | Perioperative fluid therapy | 4
+ANE-perioperative-glycaemic-control | Perioperative glycaemic control | 4
+ANE-perioperative-hyperkalaemia | Perioperative hyperkalaemia | 4
+ANE-perioperative-hypothermia | Perioperative hypothermia | 4
+ANE-perioperative-pacemaker-and-icd | Perioperative pacemaker and ICD | 4
+ANE-perioperative-positioning-injuries | Perioperative positioning injuries | 4
+ANE-perioperative-sodium-disorders | Perioperative sodium disorders | 4
+ANE-perioperative-vte-prophylaxis | Perioperative VTE prophylaxis | 4
+ANE-post-anaesthesia-care-unit | Post-anaesthesia care unit (PACU) | 4
+ANE-post-dural-puncture-headache | Post-dural puncture headache (PDPH) | 4
+ANE-postoperative-nausea-and-vomiting | Postoperative nausea and vomiting (PONV) | 4
+ANE-postpartum-haemorrhage-anaesthesia | Postpartum haemorrhage anaesthesia | 4
+ANE-premedication-and-anxiolysis | Premedication and anxiolysis | 4
+ANE-preoperative-cardiac-risk | Preoperative cardiac risk (RCRI) | 4
+ANE-preoperative-fasting | Preoperative fasting (NPO) | 5
+ANE-preoperative-pulmonary-risk | Preoperative pulmonary risk | 4
+ANE-prone-positioning-in-ards | Prone positioning in ARDS | 4
+ANE-propofol-infusion-syndrome | Propofol infusion syndrome (PRIS) | 4
+ANE-pudendal-nerve-block | Pudendal nerve block | 6
+ANE-pulmonary-artery-catheter | Pulmonary artery catheter (PAC) | 4
+ANE-pulse-oximetry | Pulse oximetry | 4
+ANE-pyloric-stenosis-anaesthesia | Pyloric stenosis anaesthesia | 4
+ANE-quadratus-lumborum-block | Quadratus lumborum (QL) block | 4
+ANE-rapid-sequence-intubation | Rapid sequence intubation (RSI) | 4
+ANE-rectus-sheath-block | Rectus sheath block | 4
+ANE-refeeding-syndrome-in-icu | Refeeding syndrome in ICU | 4
+ANE-remifentanil-and-context-sensitive-t1-2 | Remifentanil and context-sensitive T1/2 | 4
+ANE-remimazolam-pharmacology | Remimazolam pharmacology | 4
+ANE-retrobulbar-and-peribulbar-blocks | Retrobulbar and peribulbar blocks | 4
+ANE-rhabdomyolysis-in-perioperative-icu | Rhabdomyolysis in perioperative ICU | 4
+ANE-saddle-block | Saddle block (low spinal) | 4
+ANE-scalp-nerve-block-for-craniotomy | Scalp nerve block for craniotomy | 4
+ANE-sciatic-and-popliteal-blocks | Sciatic and popliteal blocks | 4
+ANE-sepsis-and-septic-shock-icu | Sepsis and septic shock ICU | 4
+ANE-serotonin-syndrome-in-anaesthesia | Serotonin syndrome in anaesthesia | 4
+ANE-sitting-craniotomy-anaesthesia | Sitting craniotomy anaesthesia | 4
+ANE-spinal-cord-monitoring | Spinal cord monitoring (SSEP/MEP) | 4
+ANE-spinal-epidural-haematoma | Spinal epidural haematoma | 4
+ANE-stellate-ganglion-block | Stellate ganglion block | 4
+ANE-subdural-block-complication | Subdural block complication | 4
 ANE-succinylcholine | Succinylcholine (suxamethonium) | 5
-ANE-vasoplegic-shock | Vasoplegic shock | 1
-ANE-ventilator-high-pressure-alarm | Ventilator high-pressure alarm | 1
+ANE-sugammadex-pharmacology | Sugammadex pharmacology | 4
+ANE-superior-hypogastric-plexus-block | Superior hypogastric plexus block | 4
+ANE-superior-laryngeal-nerve-block | Superior laryngeal nerve block | 4
+ANE-supraglottic-airway-devices | Supraglottic airway devices (LMA) | 4
+ANE-suprascapular-nerve-block | Suprascapular nerve block | 4
+ANE-targeted-temperature-management | Targeted temperature management | 4
+ANE-thiopentone-pharmacology | Thiopentone pharmacology | 4
+ANE-thoracic-aortic-dissection-anaesthesia | Thoracic aortic dissection anaesthesia | 4
+ANE-thoracic-paravertebral-block | Thoracic paravertebral block (PVB) | 4
+ANE-total-intravenous-anaesthesia | Total intravenous anaesthesia (TIVA) | 4
+ANE-tourniquet-physiology-and-hazards | Tourniquet physiology and hazards | 4
+ANE-tracheoesophageal-fistula-repair | Tracheoesophageal fistula repair | 4
+ANE-tranexamic-acid-in-surgery | Tranexamic acid in surgery | 4
+ANE-translaryngeal-airway-block | Translaryngeal airway block | 4
+ANE-transversus-abdominis-plane-block | Transversus abdominis plane (TAP) block | 4
+ANE-turp-syndrome | TURP syndrome | 4
+ANE-unilateral-spinal-anaesthesia | Unilateral spinal anaesthesia | 4
+ANE-vasoplegic-shock | Vasoplegic shock | 5
+ANE-vasopressin-in-perioperative-shock | Vasopressin in perioperative shock | 4
+ANE-ventilator-high-pressure-alarm | Ventilator high-pressure alarm | 5
+ANE-ventilator-associated-pneumonia | Ventilator-associated pneumonia | 4
+ANE-ventricular-assist-devices | Ventricular assist devices (LVAD) | 4
+ANE-video-laryngoscopy | Video laryngoscopy | 4
+ANE-viscoelastic-testing | Viscoelastic testing (TEG/ROTEM) | 4
+ANE-waste-gas-scavenging-systems | Waste gas scavenging systems | 4
+ANE-weaning-from-mechanical-ventilation | Weaning from mechanical ventilation | 4
+ANE-wrist-block | Wrist block (radial, median, ulnar) | 4
+ANE-xenon-inhalational-anaesthesia | Xenon inhalational anaesthesia | 4

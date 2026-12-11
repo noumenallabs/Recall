@@ -24,7 +24,16 @@ Save the zip as `data/content/chatgpt/W02/raw.zip`, then:
 python3 -I convert.py W02
 python3 -I prep1.py W02
 ```
-`W02/intake.json` shows checksum failures, the format mix, flags and repeats. Batches made with prompt 5 (`recall-bank/2`) tag themselves, so pass 1 is already filled in; go to step 3.
+`W02/intake.json` shows checksum failures, the format mix, flags and repeats. Batches made with prompt 5 (`recall-bank/2`) tag themselves, so pass 1 is already filled in; no agent is needed until pass 3:
+```bash
+python3 -I salvage1.py W03   # takes pass 1 from the batch's own tags
+python3 -I prep2.py W03
+python3 -I auto2.py W03      # pass 2 by script: the writer already linked existing concepts by id
+for c in ANE DER ENT FMT ORT PSY RAD; do python3 -I val2.py W03 $c; done
+python3 -I merge.py W03
+python3 -I prep3.py W03
+```
+Then go to step 4 (cards).
 
 ## 2. Pass 1: tagging (agent)
 ```bash

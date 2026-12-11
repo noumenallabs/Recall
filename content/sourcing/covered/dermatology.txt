@@ -1,48 +1,253 @@
-# Dermatology: 47 concepts already in Recall (id | title | questions)
-DER-acanthosis-nigricans | Acanthosis nigricans | 1
-DER-acrodermatitis-enteropathica | Acrodermatitis enteropathica | 2
-DER-allergic-contact-dermatitis | Allergic contact dermatitis | 2
-DER-alopecia-areata | Alopecia areata | 1
-DER-atopic-dermatitis | Atopic dermatitis | 1
-DER-basal-cell-carcinoma | Basal cell carcinoma (BCC) | 2
-DER-bullous-pemphigoid | Bullous pemphigoid | 2
-DER-chancroid | Chancroid | 2
-DER-contact-dermatitis | Contact dermatitis | 1
-DER-cutaneous-larva-migrans | Cutaneous larva migrans | 1
-DER-dermatitis-herpetiformis | Dermatitis herpetiformis | 2
-DER-donovanosis | Donovanosis (granuloma inguinale) | 2
-DER-dress-syndrome | DRESS syndrome | 1
-DER-dystrophic-epidermolysis-bullosa | Dystrophic epidermolysis bullosa | 1
-DER-erythema-multiforme | Erythema multiforme | 1
-DER-erythema-nodosum-en | Erythema nodosum (EN) | 1
-DER-erythema-nodosum-leprosum | Erythema nodosum leprosum (ENL) | 3
-DER-erythema-toxicum-neonatorum | Erythema toxicum neonatorum | 1
-DER-erythrasma | Erythrasma | 1
-DER-fixed-drug-eruption | Fixed drug eruption | 1
-DER-herpes-zoster | Herpes zoster | 1
-DER-hidradenitis-suppurativa | Hidradenitis suppurativa | 1
-DER-hot-tub-folliculitis | Hot-tub folliculitis | 1
-DER-impetigo | Impetigo | 1
+# Dermatology: 252 concepts already in Recall (id | title | questions)
+DER-acanthosis-nigricans | Acanthosis nigricans | 5
+DER-acne-keloidalis-nuchae | Acne keloidalis nuchae | 4
+DER-acne-vulgaris | Acne vulgaris | 4
+DER-acrodermatitis-enteropathica | Acrodermatitis enteropathica | 6
+DER-acrokeratosis-paraneoplastica | Acrokeratosis paraneoplastica (Bazex) | 4
+DER-actinic-keratosis | Actinic keratosis | 4
+DER-agep | AGEP (acute pustular drug eruption) | 4
+DER-allergic-contact-dermatitis | Allergic contact dermatitis | 6
+DER-alopecia-areata | Alopecia areata | 5
+DER-anagen-effluvium | Anagen effluvium | 4
+DER-androgenetic-alopecia | Androgenetic alopecia | 4
+DER-angiolymphoid-hyperplasia | Angiolymphoid hyperplasia (ALHE) | 4
+DER-angioma-serpiginosum | Angioma serpiginosum | 4
+DER-aplasia-cutis-congenita | Aplasia cutis congenita | 4
+DER-asteatotic-eczema | Asteatotic eczema (eczema craquele) | 4
+DER-atopic-dermatitis | Atopic dermatitis | 5
+DER-bacillary-angiomatosis | Bacillary angiomatosis | 4
+DER-basal-cell-carcinoma | Basal cell carcinoma (BCC) | 6
+DER-becker-nevus | Becker nevus (Becker melanosis) | 4
+DER-behcet-disease | Behcet disease | 4
+DER-bejel | Bejel (endemic syphilis) | 4
+DER-birt-hogg-dube-syndrome | Birt-Hogg-Dube syndrome | 4
+DER-blue-nevus | Blue nevus | 4
+DER-bowen-disease | Bowen disease (SCC in situ) | 4
+DER-bullous-pemphigoid | Bullous pemphigoid | 6
+DER-calciphylaxis | Calciphylaxis (uremic arteriolopathy) | 4
+DER-carbuncle-and-furuncle | Carbuncle and furuncle | 4
+DER-cat-scratch-disease | Cat-scratch disease (cutaneous) | 4
+DER-chancroid | Chancroid | 6
+DER-cherry-angioma | Cherry angioma (Campbell de Morgan) | 4
+DER-chondrodermatitis-nodularis-helicis | Chondrodermatitis nodularis helicis | 4
+DER-chondroid-syringoma | Chondroid syringoma (mixed tumor) | 4
+DER-chromoblastomycosis | Chromoblastomycosis | 4
+DER-chronic-actinic-dermatitis | Chronic actinic dermatitis | 4
+DER-cicatricial-alopecia | Cicatricial alopecia (CCCA) | 4
+DER-condyloma-acuminata | Condyloma acuminata | 4
+DER-confluent-reticulated-papillomatosis | Confluent reticulated papillomatosis | 4
+DER-congenital-erythropoietic-porphyria | Congenital erythropoietic porphyria | 4
+DER-contact-dermatitis | Contact dermatitis | 5
+DER-cowden-syndrome | Cowden syndrome (PTEN) | 4
+DER-cutaneous-amyloidosis | Cutaneous amyloidosis (macular/lichen) | 4
+DER-cutaneous-anthrax | Cutaneous anthrax | 4
+DER-cutaneous-blastomycosis | Cutaneous blastomycosis | 4
+DER-cutaneous-candidiasis | Cutaneous candidiasis | 4
+DER-cutaneous-histoplasmosis | Cutaneous histoplasmosis | 4
+DER-cutaneous-larva-migrans | Cutaneous larva migrans | 5
+DER-cutaneous-leishmaniasis | Cutaneous leishmaniasis | 4
+DER-cutaneous-lupus-erythematosus | Cutaneous lupus erythematosus | 4
+DER-cutaneous-sarcoidosis | Cutaneous sarcoidosis | 4
+DER-cutaneous-xanthomas | Cutaneous xanthomas | 4
+DER-cutis-laxa | Cutis laxa | 4
+DER-cylindroma | Cylindroma (turban tumor) | 4
+DER-darier-disease | Darier disease | 4
+DER-demodicosis | Demodicosis | 4
+DER-dermatitis-herpetiformis | Dermatitis herpetiformis | 6
+DER-dermatofibroma | Dermatofibroma | 4
+DER-dermatofibrosarcoma-protuberans | Dermatofibrosarcoma protuberans | 4
+DER-dermatomyositis | Dermatomyositis | 4
+DER-dermatosis-papulosa-nigra | Dermatosis papulosa nigra (DPN) | 4
+DER-desmoplastic-trichoepithelioma | Desmoplastic trichoepithelioma | 4
+DER-dissecting-cellulitis-of-scalp | Dissecting cellulitis of scalp | 4
+DER-donovanosis | Donovanosis (granuloma inguinale) | 6
+DER-dress-syndrome | DRESS syndrome | 5
+DER-dyshidrotic-eczema | Dyshidrotic eczema (pompholyx) | 4
+DER-dystrophic-epidermolysis-bullosa | Dystrophic epidermolysis bullosa | 5
+DER-ecthyma-and-ecthyma-gangrenosum | Ecthyma and ecthyma gangrenosum | 4
+DER-eczema-herpeticum | Eczema herpeticum | 4
+DER-ehlers-danlos-syndrome | Ehlers-Danlos syndrome (cutaneous) | 4
+DER-eosinophilic-fasciitis | Eosinophilic fasciitis | 4
+DER-eosinophilic-pustular-folliculitis | Eosinophilic pustular folliculitis | 4
+DER-epidermal-inclusion-cyst | Epidermal inclusion cyst | 4
+DER-epidermal-nevus-syndromes | Epidermal nevus syndromes | 4
+DER-epidermolysis-bullosa-acquisita | Epidermolysis bullosa acquisita (EBA) | 4
+DER-epidermolysis-bullosa-simplex | Epidermolysis bullosa simplex | 4
+DER-erysipelas-and-cellulitis | Erysipelas and cellulitis | 4
+DER-erysipeloid | Erysipeloid | 4
+DER-erythema-ab-igne | Erythema ab igne | 4
+DER-erythema-annulare-centrifugum | Erythema annulare centrifugum | 4
+DER-erythema-elevatum-diutinum | Erythema elevatum diutinum | 4
+DER-erythema-gyratum-repens | Erythema gyratum repens | 4
+DER-erythema-induratum-of-bazin | Erythema induratum of Bazin | 4
+DER-erythema-infectiosum | Erythema infectiosum (fifth disease) | 4
+DER-erythema-multiforme | Erythema multiforme | 5
+DER-erythema-nodosum-en | Erythema nodosum (EN) | 5
+DER-erythema-nodosum-leprosum | Erythema nodosum leprosum (ENL) | 7
+DER-erythema-toxicum-neonatorum | Erythema toxicum neonatorum | 5
+DER-erythrasma | Erythrasma | 5
+DER-erythroderma | Erythroderma (exfoliative dermatitis) | 4
+DER-erythromelalgia | Erythromelalgia | 4
+DER-erythropoietic-protoporphyria | Erythropoietic protoporphyria | 4
+DER-extramammary-paget-disease | Extramammary Paget disease (EMPD) | 4
+DER-fabry-disease | Fabry disease (angiokeratoma) | 4
+DER-fixed-drug-eruption | Fixed drug eruption | 5
+DER-folliculitis-decalvans | Folliculitis decalvans | 4
+DER-fox-fordyce-disease | Fox-Fordyce disease | 4
+DER-frontal-fibrosing-alopecia | Frontal fibrosing alopecia | 4
+DER-gardner-syndrome | Gardner syndrome | 4
+DER-gianotti-crosti-syndrome | Gianotti-Crosti syndrome | 4
+DER-glomangioma-and-glomus-tumor | Glomangioma and glomus tumor | 4
+DER-gorlin-syndrome | Gorlin syndrome (nevoid BCC) | 4
+DER-granuloma-annulare | Granuloma annulare | 4
+DER-granuloma-faciale | Granuloma faciale | 4
+DER-hailey-hailey-disease | Hailey-Hailey disease | 4
+DER-hand-foot-and-mouth-disease | Hand-foot-and-mouth disease | 4
+DER-harlequin-ichthyosis | Harlequin ichthyosis | 4
+DER-herpangina | Herpangina | 4
+DER-herpes-simplex-virus | Herpes simplex virus (HSV) | 4
+DER-herpes-zoster | Herpes zoster | 5
+DER-hidradenitis-suppurativa | Hidradenitis suppurativa | 5
+DER-hot-tub-folliculitis | Hot-tub folliculitis | 5
+DER-ichthyosis-vulgaris | Ichthyosis vulgaris | 4
+DER-idiopathic-guttate-hypomelanosis | Idiopathic guttate hypomelanosis | 4
+DER-iga-vasculitis | IgA vasculitis (Henoch-Schonlein) | 4
+DER-impetigo | Impetigo | 5
+DER-incontinentia-pigmenti | Incontinentia pigmenti | 4
+DER-infantile-hemangioma | Infantile hemangioma | 4
+DER-junctional-epidermolysis-bullosa | Junctional epidermolysis bullosa | 4
+DER-juvenile-xanthogranuloma | Juvenile xanthogranuloma | 4
+DER-kaposi-sarcoma | Kaposi sarcoma | 4
+DER-keloid-and-hypertrophic-scar | Keloid and hypertrophic scar | 4
+DER-keratoacanthoma | Keratoacanthoma | 4
+DER-keratosis-pilaris | Keratosis pilaris | 4
+DER-klippel-trenaunay-syndrome | Klippel-Trenaunay syndrome | 4
+DER-lamellar-ichthyosis | Lamellar ichthyosis | 4
+DER-langerhans-cell-histiocytosis | Langerhans cell histiocytosis (skin) | 4
 DER-leprosy-hansen-disease | Leprosy (Hansen disease) | 10
-DER-leprosy-reactions | Leprosy reactions (type 1 and 2) | 1
-DER-lichen-planus | Lichen planus | 4
-DER-lupus-vulgaris | Lupus vulgaris | 1
-DER-malignant-melanoma | Malignant melanoma | 3
-DER-molluscum-contagiosum | Molluscum contagiosum | 2
-DER-mycoplasma-induced-rash-mirm | Mycoplasma-induced rash (MIRM) | 1
-DER-mycosis-fungoides | Mycosis fungoides | 1
-DER-pemphigus-vulgaris | Pemphigus vulgaris | 4
-DER-pityriasis-rosea | Pityriasis rosea | 2
-DER-pityriasis-versicolor | Pityriasis versicolor | 3
+DER-leprosy-reactions | Leprosy reactions (type 1 and 2) | 5
+DER-leukocytoclastic-vasculitis | Leukocytoclastic vasculitis | 4
+DER-lichen-nitidus | Lichen nitidus | 4
+DER-lichen-planopilaris | Lichen planopilaris | 4
+DER-lichen-planus | Lichen planus | 8
+DER-lichen-sclerosus | Lichen sclerosus | 4
+DER-lichen-simplex-chronicus | Lichen simplex chronicus | 4
+DER-lichen-striatus | Lichen striatus | 4
+DER-linear-iga-bullous-dermatosis | Linear IgA bullous dermatosis | 4
+DER-lipodermatosclerosis | Lipodermatosclerosis | 4
+DER-livedoid-vasculopathy | Livedoid vasculopathy | 4
+DER-loiasis | Loiasis (Calabar swellings) | 4
+DER-lupus-vulgaris | Lupus vulgaris | 5
+DER-lymphangioma-circumscriptum | Lymphangioma circumscriptum | 4
+DER-lymphogranuloma-venereum | Lymphogranuloma venereum (LGV) | 4
+DER-malignant-melanoma | Malignant melanoma | 7
+DER-melasma | Melasma | 4
+DER-merkel-cell-carcinoma | Merkel cell carcinoma | 4
+DER-milia | Milia (primary and secondary) | 4
+DER-miliaria | Miliaria (prickly heat) | 4
+DER-molluscum-contagiosum | Molluscum contagiosum | 6
+DER-mongolian-spot | Mongolian spot (dermal melanocytosis) | 4
+DER-morphea | Morphea (localized scleroderma) | 4
+DER-mucous-membrane-pemphigoid | Mucous membrane pemphigoid | 4
+DER-mycetoma | Mycetoma (Madura foot) | 4
+DER-mycoplasma-induced-rash-mirm | Mycoplasma-induced rash (MIRM) | 5
+DER-mycosis-fungoides | Mycosis fungoides | 5
+DER-myiasis | Myiasis (cutaneous) | 4
+DER-necrobiosis-lipoidica | Necrobiosis lipoidica | 4
+DER-necrolytic-migratory-erythema | Necrolytic migratory erythema | 4
+DER-necrotizing-fasciitis | Necrotizing fasciitis | 4
+DER-neurofibromatosis-type-1 | Neurofibromatosis type 1 (NF1) | 4
+DER-nevus-depigmentosus | Nevus depigmentosus | 4
+DER-nevus-of-ota-and-ito | Nevus of Ota and Ito | 4
+DER-nevus-sebaceus-of-jadassohn | Nevus sebaceus of Jadassohn | 4
+DER-notalgia-paresthetica | Notalgia paresthetica | 4
+DER-nummular-eczema | Nummular eczema | 4
+DER-oculocutaneous-albinism | Oculocutaneous albinism | 4
+DER-onchocerciasis | Onchocerciasis (river blindness) | 4
+DER-onychomycosis | Onychomycosis (nail fungus) | 4
+DER-orf-and-milker-s-nodule | Orf and milker's nodule | 4
+DER-pachyonychia-congenita | Pachyonychia congenita | 4
+DER-paget-disease-of-the-breast | Paget disease of the breast | 4
+DER-paraneoplastic-pemphigus | Paraneoplastic pemphigus | 4
+DER-paronychia | Paronychia (acute and chronic) | 4
+DER-pediculosis | Pediculosis | 4
+DER-pellagra | Pellagra (niacin deficiency) | 4
+DER-pemphigoid-gestationis | Pemphigoid gestationis | 4
+DER-pemphigus-foliaceus | Pemphigus foliaceus | 4
+DER-pemphigus-vulgaris | Pemphigus vulgaris | 8
+DER-perioral-dermatitis | Perioral dermatitis | 4
+DER-pernio | Pernio (chilblains) | 4
+DER-peutz-jeghers-syndrome | Peutz-Jeghers syndrome | 4
+DER-phaeohyphomycosis | Phaeohyphomycosis | 4
+DER-phytophotodermatitis | Phytophotodermatitis | 4
+DER-piebaldism | Piebaldism | 4
+DER-piedra | Piedra (black and white) | 4
+DER-pilar-cyst | Pilar (trichilemmal) cyst | 4
+DER-pilomatricoma | Pilomatricoma (Malherbe epithelioma) | 4
+DER-pinta | Pinta (Treponema carateum) | 4
+DER-pitted-keratolysis | Pitted keratolysis | 4
+DER-pityriasis-alba | Pityriasis alba | 4
+DER-pityriasis-lichenoides | Pityriasis lichenoides (PLEVA / PLC) | 4
+DER-pityriasis-rosea | Pityriasis rosea | 6
+DER-pityriasis-rubra-pilaris | Pityriasis rubra pilaris (PRP) | 4
+DER-pityriasis-versicolor | Pityriasis versicolor | 7
+DER-polymorphic-eruption-of-pregnancy | Polymorphic eruption of pregnancy (PEP) | 4
+DER-polymorphous-light-eruption | Polymorphous light eruption | 4
+DER-porokeratosis | Porokeratosis (Mibelli and DSAP) | 4
+DER-porphyria-cutanea-tarda | Porphyria cutanea tarda (PCT) | 4
+DER-pretibial-myxedema | Pretibial myxedema | 4
+DER-prurigo-nodularis | Prurigo nodularis | 4
+DER-pseudofolliculitis-barbae | Pseudofolliculitis barbae | 4
+DER-pseudoxanthoma-elasticum | Pseudoxanthoma elasticum (PXE) | 4
 DER-psoriasis | Psoriasis | 7
-DER-pyoderma-gangrenosum | Pyoderma gangrenosum | 1
-DER-scabies | Scabies | 4
-DER-scalded-skin-syndrome-ssss | Scalded skin syndrome (SSSS) | 1
-DER-seborrheic-keratosis | Seborrheic keratosis | 1
-DER-sjs-ten | SJS and toxic epidermal necrolysis | 3
-DER-sporotrichosis | Sporotrichosis | 2
-DER-tinea-dermatophytosis | Tinea (dermatophytosis) | 4
-DER-tuberous-sclerosis-tsc | Tuberous sclerosis (TSC) | 1
-DER-urticaria-pigmentosa-mastocytosis | Urticaria pigmentosa (mastocytosis) | 1
-DER-vitiligo | Vitiligo | 2
-DER-yaws-endemic-treponematoses | Yaws (endemic treponematoses) | 1
+DER-pyoderma-gangrenosum | Pyoderma gangrenosum | 5
+DER-pyogenic-granuloma | Pyogenic granuloma | 4
+DER-riehl-melanosis-and-ashy-dermatosis | Riehl melanosis and ashy dermatosis | 4
+DER-rosacea | Rosacea | 4
+DER-roseola-infantum | Roseola infantum (exanthem subitum) | 4
+DER-scabies | Scabies | 8
+DER-scalded-skin-syndrome-ssss | Scalded skin syndrome (SSSS) | 5
+DER-scleredema-of-buschke | Scleredema of Buschke | 4
+DER-scleromyxedema | Scleromyxedema | 4
+DER-scrofuloderma | Scrofuloderma | 4
+DER-sebaceous-hyperplasia | Sebaceous hyperplasia | 4
+DER-seborrheic-dermatitis | Seborrheic dermatitis | 4
+DER-seborrheic-keratosis | Seborrheic keratosis | 5
+DER-sezary-syndrome | Sezary syndrome | 4
+DER-sjs-ten | SJS and toxic epidermal necrolysis | 7
+DER-solar-urticaria | Solar urticaria | 4
+DER-spider-angioma | Spider angioma (nevus araneus) | 4
+DER-sporotrichosis | Sporotrichosis | 6
+DER-squamous-cell-carcinoma | Squamous cell carcinoma (SCC) | 4
+DER-stasis-dermatitis | Stasis dermatitis | 4
+DER-steatocystoma-multiplex | Steatocystoma multiplex | 4
+DER-sturge-weber-syndrome | Sturge-Weber syndrome | 4
+DER-subcorneal-pustular-dermatosis | Subcorneal pustular dermatosis | 4
+DER-subcutaneous-fat-necrosis-newborn | Subcutaneous fat necrosis newborn | 4
+DER-subungual-melanoma | Subungual melanoma | 4
+DER-sweet-syndrome | Sweet syndrome | 4
+DER-syphilis | Syphilis | 4
+DER-syringoma | Syringoma | 4
+DER-systemic-sclerosis | Systemic sclerosis (scleroderma) | 4
+DER-telogen-effluvium | Telogen effluvium | 4
+DER-terra-firma-forme-dermatosis | Terra firma-forme dermatosis | 4
+DER-tinea-dermatophytosis | Tinea (dermatophytosis) | 8
+DER-tinea-nigra | Tinea nigra | 4
+DER-traction-alopecia | Traction alopecia | 4
+DER-trichomycosis-axillaris | Trichomycosis axillaris | 4
+DER-trichotillomania | Trichotillomania | 4
+DER-tuberculosis-verrucosa-cutis | Tuberculosis verrucosa cutis | 4
+DER-tuberous-sclerosis-tsc | Tuberous sclerosis (TSC) | 5
+DER-tungiasis | Tungiasis (sand flea) | 4
+DER-urticaria-and-angioedema | Urticaria and angioedema | 4
+DER-urticaria-pigmentosa-mastocytosis | Urticaria pigmentosa (mastocytosis) | 5
+DER-verruca-vulgaris | Verruca vulgaris (viral warts) | 4
+DER-vitiligo | Vitiligo | 6
+DER-vohwinkel-syndrome | Vohwinkel syndrome (mutilating PPK) | 4
+DER-waardenburg-syndrome | Waardenburg syndrome | 4
+DER-wells-syndrome | Wells syndrome (eosinophilic cellulitis) | 4
+DER-x-linked-ichthyosis | X-linked ichthyosis | 4
+DER-xanthelasma-palpebrarum | Xanthelasma palpebrarum | 4
+DER-xeroderma-pigmentosum | Xeroderma pigmentosum (XP) | 4
+DER-yaws-endemic-treponematoses | Yaws (endemic treponematoses) | 5
+DER-yellow-nail-syndrome | Yellow nail syndrome | 4

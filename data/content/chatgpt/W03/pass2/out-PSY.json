@@ -1,0 +1,2684 @@
+{
+ "subject": "Psychiatry",
+ "concepts": [
+  {
+   "conceptId": "PSY-lithium-therapy-and-toxicity",
+   "title": "Lithium therapy and toxicity",
+   "aliases": [
+    "lithium",
+    "lithium toxicity",
+    "mood stabiliser"
+   ],
+   "mergedFrom": [
+    "Lithium therapy and toxicity"
+   ]
+  },
+  {
+   "conceptId": "PSY-clozapine",
+   "title": "Clozapine",
+   "aliases": [
+    "clozapine",
+    "agranulocytosis",
+    "refractory schizophrenia"
+   ],
+   "mergedFrom": [
+    "Clozapine"
+   ]
+  },
+  {
+   "conceptId": "PSY-serotonin-syndrome",
+   "title": "Serotonin syndrome",
+   "aliases": [
+    "serotonin syndrome",
+    "serotonin toxicity",
+    "hunter criteria"
+   ],
+   "mergedFrom": [
+    "Serotonin syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-generalized-anxiety-disorder",
+   "title": "Generalized anxiety disorder (GAD)",
+   "aliases": [
+    "gad",
+    "generalized anxiety",
+    "chronic worry"
+   ],
+   "mergedFrom": [
+    "Generalized anxiety disorder (GAD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-specific-phobia",
+   "title": "Specific phobia",
+   "aliases": [
+    "specific phobia",
+    "phobia",
+    "exposure therapy"
+   ],
+   "mergedFrom": [
+    "Specific phobia"
+   ]
+  },
+  {
+   "conceptId": "PSY-social-anxiety-disorder",
+   "title": "Social anxiety disorder (SAD)",
+   "aliases": [
+    "social anxiety",
+    "social phobia",
+    "performance anxiety"
+   ],
+   "mergedFrom": [
+    "Social anxiety disorder (SAD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-somatic-symptom-disorder",
+   "title": "Somatic symptom disorder",
+   "aliases": [
+    "somatic symptom disorder",
+    "somatisation",
+    "somatic distress"
+   ],
+   "mergedFrom": [
+    "Somatic symptom disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-conversion-disorder",
+   "title": "Conversion disorder (FND)",
+   "aliases": [
+    "conversion disorder",
+    "functional neurological",
+    "la belle indifference"
+   ],
+   "mergedFrom": [
+    "Conversion disorder (FND)"
+   ]
+  },
+  {
+   "conceptId": "PSY-narcolepsy",
+   "title": "Narcolepsy",
+   "aliases": [
+    "narcolepsy",
+    "cataplexy",
+    "orexin",
+    "hypocretin"
+   ],
+   "mergedFrom": [
+    "Narcolepsy"
+   ]
+  },
+  {
+   "conceptId": "PSY-opioid-use-disorder",
+   "title": "Opioid use disorder (OUD)",
+   "aliases": [
+    "opioid use disorder",
+    "opioid withdrawal",
+    "buprenorphine",
+    "methadone"
+   ],
+   "mergedFrom": [
+    "Opioid use disorder (OUD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-antisocial-personality-disorder",
+   "title": "Antisocial personality disorder (ASPD)",
+   "aliases": [
+    "antisocial personality",
+    "aspd",
+    "cluster b"
+   ],
+   "mergedFrom": [
+    "Antisocial personality disorder (ASPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-delusional-disorder",
+   "title": "Delusional disorder",
+   "aliases": [
+    "delusional disorder",
+    "erotomania",
+    "othello syndrome"
+   ],
+   "mergedFrom": [
+    "Delusional disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-schizoaffective-disorder",
+   "title": "Schizoaffective disorder",
+   "aliases": [
+    "schizoaffective",
+    "psychotic mood disorder"
+   ],
+   "mergedFrom": [
+    "Schizoaffective disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-wernicke-korsakoff-syndrome",
+   "title": "Wernicke-Korsakoff syndrome",
+   "aliases": [
+    "wernicke encephalopathy",
+    "korsakoff syndrome",
+    "thiamine deficiency"
+   ],
+   "mergedFrom": [
+    "Wernicke-Korsakoff syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-ssris-and-discontinuation",
+   "title": "SSRIs and discontinuation",
+   "aliases": [
+    "ssri",
+    "ssri discontinuation",
+    "antidepressant withdrawal"
+   ],
+   "mergedFrom": [
+    "SSRIs and discontinuation"
+   ]
+  },
+  {
+   "conceptId": "PSY-illness-anxiety-disorder",
+   "title": "Illness anxiety disorder",
+   "aliases": [
+    "illness anxiety",
+    "hypochondriasis",
+    "health anxiety"
+   ],
+   "mergedFrom": [
+    "Illness anxiety disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-tricyclic-antidepressants",
+   "title": "Tricyclic antidepressants (TCAs)",
+   "aliases": [
+    "tca",
+    "tricyclic antidepressants",
+    "amitriptyline"
+   ],
+   "mergedFrom": [
+    "Tricyclic antidepressants (TCAs)"
+   ]
+  },
+  {
+   "conceptId": "PSY-mao-inhibitors",
+   "title": "MAO inhibitors (MAOIs)",
+   "aliases": [
+    "maoi",
+    "tyramine reaction",
+    "cheese reaction"
+   ],
+   "mergedFrom": [
+    "MAO inhibitors (MAOIs)"
+   ]
+  },
+  {
+   "conceptId": "PSY-acute-stress-disorder",
+   "title": "Acute stress disorder",
+   "aliases": [
+    "acute stress disorder",
+    "trauma reaction",
+    "acute trauma"
+   ],
+   "mergedFrom": [
+    "Acute stress disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-separation-anxiety-disorder",
+   "title": "Separation anxiety disorder",
+   "aliases": [
+    "separation anxiety",
+    "school refusal",
+    "childhood anxiety"
+   ],
+   "mergedFrom": [
+    "Separation anxiety disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-alzheimer-disease",
+   "title": "Alzheimer disease",
+   "aliases": [
+    "alzheimer disease",
+    "alzheimer dementia",
+    "donepezil"
+   ],
+   "mergedFrom": [
+    "Alzheimer disease"
+   ]
+  },
+  {
+   "conceptId": "PSY-lewy-body-dementia",
+   "title": "Lewy body dementia (DLB)",
+   "aliases": [
+    "lewy body dementia",
+    "dlb",
+    "visual hallucinations"
+   ],
+   "mergedFrom": [
+    "Lewy body dementia (DLB)"
+   ]
+  },
+  {
+   "conceptId": "PSY-frontotemporal-dementia",
+   "title": "Frontotemporal dementia (FTD)",
+   "aliases": [
+    "frontotemporal dementia",
+    "pick disease",
+    "ftd"
+   ],
+   "mergedFrom": [
+    "Frontotemporal dementia (FTD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-vascular-dementia",
+   "title": "Vascular dementia",
+   "aliases": [
+    "vascular dementia",
+    "multi-infarct dementia",
+    "stepwise decline"
+   ],
+   "mergedFrom": [
+    "Vascular dementia"
+   ]
+  },
+  {
+   "conceptId": "PSY-binge-eating-disorder",
+   "title": "Binge-eating disorder",
+   "aliases": [
+    "binge eating",
+    "bed",
+    "lisdexamfetamine"
+   ],
+   "mergedFrom": [
+    "Binge-eating disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-body-dysmorphic-disorder",
+   "title": "Body dysmorphic disorder (BDD)",
+   "aliases": [
+    "body dysmorphic",
+    "bdd",
+    "perceived flaw"
+   ],
+   "mergedFrom": [
+    "Body dysmorphic disorder (BDD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-hoarding-disorder",
+   "title": "Hoarding disorder",
+   "aliases": [
+    "hoarding disorder",
+    "hoarding",
+    "clutter"
+   ],
+   "mergedFrom": [
+    "Hoarding disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-trichotillomania",
+   "title": "Trichotillomania",
+   "aliases": [
+    "trichotillomania",
+    "hair pulling",
+    "trichobezoar"
+   ],
+   "mergedFrom": [
+    "Trichotillomania"
+   ]
+  },
+  {
+   "conceptId": "PSY-oppositional-defiant-disorder",
+   "title": "Oppositional defiant disorder (ODD)",
+   "aliases": [
+    "oppositional defiant",
+    "odd",
+    "defiance"
+   ],
+   "mergedFrom": [
+    "Oppositional defiant disorder (ODD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-insomnia-disorder",
+   "title": "Insomnia disorder",
+   "aliases": [
+    "insomnia",
+    "cbt-i",
+    "sleep latency"
+   ],
+   "mergedFrom": [
+    "Insomnia disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-rem-sleep-behavior-disorder",
+   "title": "REM sleep behavior disorder (RBD)",
+   "aliases": [
+    "rem sleep behavior",
+    "rbd",
+    "dream enactment"
+   ],
+   "mergedFrom": [
+    "REM sleep behavior disorder (RBD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-obsessive-compulsive-personality",
+   "title": "Obsessive-compulsive personality (OCPD)",
+   "aliases": [
+    "ocpd",
+    "anankastic",
+    "ego-syntonic"
+   ],
+   "mergedFrom": [
+    "Obsessive-compulsive personality (OCPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-agoraphobia",
+   "title": "Agoraphobia",
+   "aliases": [
+    "agoraphobia",
+    "escape fear",
+    "open spaces"
+   ],
+   "mergedFrom": [
+    "Agoraphobia"
+   ]
+  },
+  {
+   "conceptId": "PSY-persistent-depressive-disorder",
+   "title": "Persistent depressive disorder (PDD)",
+   "aliases": [
+    "dysthymia",
+    "pdd",
+    "double depression"
+   ],
+   "mergedFrom": [
+    "Persistent depressive disorder (PDD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-cyclothymic-disorder",
+   "title": "Cyclothymic disorder",
+   "aliases": [
+    "cyclothymia",
+    "cyclothymic",
+    "mood swings"
+   ],
+   "mergedFrom": [
+    "Cyclothymic disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-brief-psychotic-disorder",
+   "title": "Brief psychotic disorder",
+   "aliases": [
+    "brief psychosis",
+    "reactive psychosis"
+   ],
+   "mergedFrom": [
+    "Brief psychotic disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-schizophreniform-disorder",
+   "title": "Schizophreniform disorder",
+   "aliases": [
+    "schizophreniform",
+    "acute psychosis"
+   ],
+   "mergedFrom": [
+    "Schizophreniform disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-adjustment-disorder",
+   "title": "Adjustment disorder",
+   "aliases": [
+    "adjustment disorder",
+    "stressor reaction"
+   ],
+   "mergedFrom": [
+    "Adjustment disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-dissociative-identity-disorder",
+   "title": "Dissociative identity disorder (DID)",
+   "aliases": [
+    "did",
+    "multiple personality",
+    "dissociation"
+   ],
+   "mergedFrom": [
+    "Dissociative identity disorder (DID)"
+   ]
+  },
+  {
+   "conceptId": "PSY-depersonalization-derealization",
+   "title": "Depersonalization-derealization",
+   "aliases": [
+    "depersonalization",
+    "derealization",
+    "dissociation"
+   ],
+   "mergedFrom": [
+    "Depersonalization-derealization"
+   ]
+  },
+  {
+   "conceptId": "PSY-narcissistic-personality-disorder",
+   "title": "Narcissistic personality disorder (NPD)",
+   "aliases": [
+    "narcissistic",
+    "npd",
+    "grandiosity"
+   ],
+   "mergedFrom": [
+    "Narcissistic personality disorder (NPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-histrionic-personality-disorder",
+   "title": "Histrionic personality disorder (HPD)",
+   "aliases": [
+    "histrionic",
+    "hpd",
+    "attention seeking"
+   ],
+   "mergedFrom": [
+    "Histrionic personality disorder (HPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-paranoid-personality-disorder",
+   "title": "Paranoid personality disorder (PPD)",
+   "aliases": [
+    "paranoid personality",
+    "ppd",
+    "cluster a"
+   ],
+   "mergedFrom": [
+    "Paranoid personality disorder (PPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-schizoid-personality-disorder",
+   "title": "Schizoid personality disorder",
+   "aliases": [
+    "schizoid",
+    "social detachment",
+    "cluster a"
+   ],
+   "mergedFrom": [
+    "Schizoid personality disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-schizotypal-personality-disorder",
+   "title": "Schizotypal personality disorder",
+   "aliases": [
+    "schizotypal",
+    "magical thinking",
+    "cluster a"
+   ],
+   "mergedFrom": [
+    "Schizotypal personality disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-avoidant-personality-disorder",
+   "title": "Avoidant personality disorder (AvPD)",
+   "aliases": [
+    "avoidant personality",
+    "avpd",
+    "cluster c"
+   ],
+   "mergedFrom": [
+    "Avoidant personality disorder (AvPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-dependent-personality-disorder",
+   "title": "Dependent personality disorder (DPD)",
+   "aliases": [
+    "dependent personality",
+    "dpd",
+    "cluster c"
+   ],
+   "mergedFrom": [
+    "Dependent personality disorder (DPD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-fregoli-delusion",
+   "title": "Fregoli delusion",
+   "aliases": [
+    "fregoli syndrome",
+    "hyperidentification",
+    "fregoli delusion",
+    "disguised persecutor"
+   ],
+   "mergedFrom": [
+    "Fregoli delusion"
+   ]
+  },
+  {
+   "conceptId": "PSY-cotard-delusion",
+   "title": "Cotard delusion",
+   "aliases": [
+    "cotard syndrome",
+    "nihilistic delusion",
+    "walking corpse syndrome",
+    "delire de negation"
+   ],
+   "mergedFrom": [
+    "Cotard delusion"
+   ]
+  },
+  {
+   "conceptId": "PSY-erotomania",
+   "title": "Erotomania (De Clerambault)",
+   "aliases": [
+    "erotomania",
+    "de clerambault syndrome",
+    "psychose passionelle",
+    "erotomanic delusion"
+   ],
+   "mergedFrom": [
+    "Erotomania (De Clerambault)"
+   ]
+  },
+  {
+   "conceptId": "PSY-folie-a-deux",
+   "title": "Folie a deux (shared psychosis)",
+   "aliases": [
+    "folie a deux",
+    "shared psychotic disorder",
+    "induced delusion",
+    "folie imposee"
+   ],
+   "mergedFrom": [
+    "Folie a deux (shared psychosis)"
+   ]
+  },
+  {
+   "conceptId": "PSY-hallucinations-and-subtypes",
+   "title": "Hallucinations and subtypes",
+   "aliases": [
+    "hallucinations",
+    "hypnagogic",
+    "formication",
+    "extracampine",
+    "reflex hallucination"
+   ],
+   "mergedFrom": [
+    "Hallucinations and subtypes"
+   ]
+  },
+  {
+   "conceptId": "PSY-formal-thought-disorders",
+   "title": "Formal thought disorders",
+   "aliases": [
+    "formal thought disorder",
+    "clang associations",
+    "thought block",
+    "neologism",
+    "flight of ideas"
+   ],
+   "mergedFrom": [
+    "Formal thought disorders"
+   ]
+  },
+  {
+   "conceptId": "PSY-benzodiazepine-withdrawal",
+   "title": "Benzodiazepine withdrawal",
+   "aliases": [
+    "benzodiazepine withdrawal",
+    "sedative withdrawal",
+    "flumazenil risk",
+    "bzd taper"
+   ],
+   "mergedFrom": [
+    "Benzodiazepine withdrawal"
+   ]
+  },
+  {
+   "conceptId": "PSY-cocaine-intoxication-and-toxicity",
+   "title": "Cocaine intoxication and toxicity",
+   "aliases": [
+    "cocaine toxicity",
+    "cocaine intoxication",
+    "sympathomimetic toxidrome",
+    "benzoylecgonine"
+   ],
+   "mergedFrom": [
+    "Cocaine intoxication and toxicity"
+   ]
+  },
+  {
+   "conceptId": "PSY-amphetamine-and-stimulant-use",
+   "title": "Amphetamine and stimulant use",
+   "aliases": [
+    "amphetamine toxicity",
+    "methamphetamine",
+    "stimulant psychosis",
+    "stimulant withdrawal"
+   ],
+   "mergedFrom": [
+    "Amphetamine and stimulant use"
+   ]
+  },
+  {
+   "conceptId": "PSY-hallucinogen-intoxication",
+   "title": "Hallucinogen intoxication (LSD)",
+   "aliases": [
+    "lsd toxicity",
+    "hallucinogen intoxication",
+    "hppd",
+    "synesthesia"
+   ],
+   "mergedFrom": [
+    "Hallucinogen intoxication (LSD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-phencyclidine-toxicity",
+   "title": "Phencyclidine (PCP) toxicity",
+   "aliases": [
+    "pcp toxicity",
+    "angel dust",
+    "rotary nystagmus",
+    "nmda antagonist toxicity"
+   ],
+   "mergedFrom": [
+    "Phencyclidine (PCP) toxicity"
+   ]
+  },
+  {
+   "conceptId": "PSY-nicotine-dependence-and-cessation",
+   "title": "Nicotine dependence and cessation",
+   "aliases": [
+    "nicotine dependence",
+    "smoking cessation",
+    "varenicline",
+    "nicotine replacement"
+   ],
+   "mergedFrom": [
+    "Nicotine dependence and cessation"
+   ]
+  },
+  {
+   "conceptId": "PSY-inhalant-use-disorder",
+   "title": "Inhalant use disorder",
+   "aliases": [
+    "inhalant abuse",
+    "toluene toxicity",
+    "glue sniffing",
+    "sudden sniffing death"
+   ],
+   "mergedFrom": [
+    "Inhalant use disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-cognitive-behavioral-therapy",
+   "title": "Cognitive behavioral therapy (CBT)",
+   "aliases": [
+    "cbt",
+    "cognitive therapy",
+    "behavioral activation",
+    "socratic questioning"
+   ],
+   "mergedFrom": [
+    "Cognitive behavioral therapy (CBT)"
+   ]
+  },
+  {
+   "conceptId": "PSY-dialectical-behavior-therapy",
+   "title": "Dialectical behavior therapy (DBT)",
+   "aliases": [
+    "dbt",
+    "linehan therapy",
+    "distress tolerance",
+    "emotion regulation"
+   ],
+   "mergedFrom": [
+    "Dialectical behavior therapy (DBT)"
+   ]
+  },
+  {
+   "conceptId": "PSY-motivational-interviewing",
+   "title": "Motivational interviewing (MI)",
+   "aliases": [
+    "motivational interviewing",
+    "stages of change",
+    "transtheoretical model",
+    "oars technique"
+   ],
+   "mergedFrom": [
+    "Motivational interviewing (MI)"
+   ]
+  },
+  {
+   "conceptId": "PSY-classical-and-operant-conditioning",
+   "title": "Classical and operant conditioning",
+   "aliases": [
+    "operant conditioning",
+    "classical conditioning",
+    "reinforcement schedules",
+    "negative reinforcement"
+   ],
+   "mergedFrom": [
+    "Classical and operant conditioning"
+   ]
+  },
+  {
+   "conceptId": "PSY-nightmare-disorder",
+   "title": "Nightmare disorder",
+   "aliases": [
+    "nightmare disorder",
+    "rem parasomnia",
+    "prazosin nightmares",
+    "imagery rehearsal"
+   ],
+   "mergedFrom": [
+    "Nightmare disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-restless-legs-syndrome",
+   "title": "Restless legs syndrome (RLS)",
+   "aliases": [
+    "restless legs syndrome",
+    "willis-ekbom disease",
+    "rls",
+    "augmentation"
+   ],
+   "mergedFrom": [
+    "Restless legs syndrome (RLS)"
+   ]
+  },
+  {
+   "conceptId": "PSY-obstructive-sleep-apnea",
+   "title": "Obstructive sleep apnea (OSA)",
+   "aliases": [
+    "obstructive sleep apnea",
+    "osa",
+    "cpap therapy",
+    "polysomnography"
+   ],
+   "mergedFrom": [
+    "Obstructive sleep apnea (OSA)"
+   ]
+  },
+  {
+   "conceptId": "PSY-valproate-in-psychiatry",
+   "title": "Valproate in psychiatry",
+   "aliases": [
+    "valproic acid",
+    "divalproex",
+    "valproate mania",
+    "valproate toxicity"
+   ],
+   "mergedFrom": [
+    "Valproate in psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-carbamazepine-in-psychiatry",
+   "title": "Carbamazepine in psychiatry",
+   "aliases": [
+    "carbamazepine",
+    "hla-b*1502",
+    "autoinduction",
+    "carbamazepine siadh"
+   ],
+   "mergedFrom": [
+    "Carbamazepine in psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-lamotrigine-in-psychiatry",
+   "title": "Lamotrigine in psychiatry",
+   "aliases": [
+    "lamotrigine",
+    "bipolar depression drug",
+    "lamotrigine rash",
+    "sjs titration"
+   ],
+   "mergedFrom": [
+    "Lamotrigine in psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-bupropion-pharmacology",
+   "title": "Bupropion pharmacology",
+   "aliases": [
+    "bupropion",
+    "ndri antidepressant",
+    "bupropion seizure",
+    "wellbutrin"
+   ],
+   "mergedFrom": [
+    "Bupropion pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-snris",
+   "title": "SNRIs (venlafaxine, duloxetine)",
+   "aliases": [
+    "snri",
+    "venlafaxine",
+    "duloxetine",
+    "snri hypertension"
+   ],
+   "mergedFrom": [
+    "SNRIs (venlafaxine, duloxetine)"
+   ]
+  },
+  {
+   "conceptId": "PSY-trazodone-pharmacology",
+   "title": "Trazodone pharmacology",
+   "aliases": [
+    "trazodone",
+    "sari antidepressant",
+    "trazodone priapism",
+    "alpha-1 blockade"
+   ],
+   "mergedFrom": [
+    "Trazodone pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-buspirone-pharmacology",
+   "title": "Buspirone pharmacology",
+   "aliases": [
+    "buspirone",
+    "5-ht1a partial agonist",
+    "non-sedating anxiolytic",
+    "gad anxiolytic"
+   ],
+   "mergedFrom": [
+    "Buspirone pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-aripiprazole-and-partial-agonists",
+   "title": "Aripiprazole and partial agonists",
+   "aliases": [
+    "aripiprazole",
+    "d2 partial agonist",
+    "aripiprazole akathisia",
+    "dopamine stabilizer"
+   ],
+   "mergedFrom": [
+    "Aripiprazole and partial agonists"
+   ]
+  },
+  {
+   "conceptId": "PSY-antipsychotic-hyperprolactinemia",
+   "title": "Antipsychotic hyperprolactinemia",
+   "aliases": [
+    "hyperprolactinemia",
+    "tuberoinfundibular",
+    "risperidone prolactin",
+    "galactorrhea"
+   ],
+   "mergedFrom": [
+    "Antipsychotic hyperprolactinemia"
+   ]
+  },
+  {
+   "conceptId": "PSY-antipsychotic-metabolic-syndrome",
+   "title": "Antipsychotic metabolic syndrome",
+   "aliases": [
+    "metabolic syndrome",
+    "olanzapine weight gain",
+    "antipsychotic diabetes",
+    "sga monitoring"
+   ],
+   "mergedFrom": [
+    "Antipsychotic metabolic syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-selective-mutism",
+   "title": "Selective mutism",
+   "aliases": [
+    "selective mutism",
+    "elective mutism",
+    "childhood anxiety",
+    "school mutism"
+   ],
+   "mergedFrom": [
+    "Selective mutism"
+   ]
+  },
+  {
+   "conceptId": "PSY-reactive-attachment-disorder",
+   "title": "Reactive attachment disorder",
+   "aliases": [
+    "reactive attachment",
+    "rad",
+    "disinhibited social",
+    "severe neglect"
+   ],
+   "mergedFrom": [
+    "Reactive attachment disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-intellectual-developmental-disorder",
+   "title": "Intellectual developmental disorder",
+   "aliases": [
+    "intellectual disability",
+    "adaptive functioning",
+    "fragile x",
+    "global delay"
+   ],
+   "mergedFrom": [
+    "Intellectual developmental disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-specific-learning-disorder",
+   "title": "Specific learning disorder",
+   "aliases": [
+    "learning disorder",
+    "dyslexia",
+    "dyscalculia",
+    "phonological deficit"
+   ],
+   "mergedFrom": [
+    "Specific learning disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-enuresis",
+   "title": "Enuresis (nocturnal)",
+   "aliases": [
+    "enuresis",
+    "nocturnal enuresis",
+    "bedwetting",
+    "desmopressin",
+    "bell and pad"
+   ],
+   "mergedFrom": [
+    "Enuresis (nocturnal)"
+   ]
+  },
+  {
+   "conceptId": "PSY-encopresis",
+   "title": "Encopresis",
+   "aliases": [
+    "encopresis",
+    "fecal soiling",
+    "overflow incontinence",
+    "retentive encopresis"
+   ],
+   "mergedFrom": [
+    "Encopresis"
+   ]
+  },
+  {
+   "conceptId": "PSY-postpartum-blues-vs-depression",
+   "title": "Postpartum blues vs depression",
+   "aliases": [
+    "postpartum depression",
+    "baby blues",
+    "epds",
+    "zuranolone"
+   ],
+   "mergedFrom": [
+    "Postpartum blues vs depression"
+   ]
+  },
+  {
+   "conceptId": "PSY-premenstrual-dysphoric-disorder",
+   "title": "Premenstrual dysphoric disorder",
+   "aliases": [
+    "pmdd",
+    "premenstrual dysphoric",
+    "luteal phase mood",
+    "luteal ssri"
+   ],
+   "mergedFrom": [
+    "Premenstrual dysphoric disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-suicide-risk-assessment",
+   "title": "Suicide risk assessment",
+   "aliases": [
+    "suicide risk",
+    "suicidal ideation",
+    "lethal means",
+    "anti-suicidal drugs"
+   ],
+   "mergedFrom": [
+    "Suicide risk assessment"
+   ]
+  },
+  {
+   "conceptId": "PSY-mental-healthcare-act-2017",
+   "title": "Mental Healthcare Act 2017 (India)",
+   "aliases": [
+    "mhca 2017",
+    "section 115",
+    "advance directive",
+    "nominated representative"
+   ],
+   "mergedFrom": [
+    "Mental Healthcare Act 2017 (India)"
+   ]
+  },
+  {
+   "conceptId": "PSY-gambling-disorder",
+   "title": "Gambling disorder",
+   "aliases": [
+    "gambling disorder",
+    "pathological gambling",
+    "behavioral addiction",
+    "chasing losses"
+   ],
+   "mergedFrom": [
+    "Gambling disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-excoriation-disorder",
+   "title": "Excoriation (skin-picking) disorder",
+   "aliases": [
+    "excoriation disorder",
+    "skin picking",
+    "dermatillomania",
+    "habit reversal"
+   ],
+   "mergedFrom": [
+    "Excoriation (skin-picking) disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-kleine-levin-syndrome",
+   "title": "Kleine-Levin syndrome",
+   "aliases": [
+    "kleine-levin syndrome",
+    "sleeping beauty",
+    "recurrent hypersomnia",
+    "hyperphagia"
+   ],
+   "mergedFrom": [
+    "Kleine-Levin syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-dhat-syndrome",
+   "title": "Dhat syndrome",
+   "aliases": [
+    "dhat syndrome",
+    "culture-bound",
+    "semen loss anxiety",
+    "south asian neurosis"
+   ],
+   "mergedFrom": [
+    "Dhat syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-gender-dysphoria",
+   "title": "Gender dysphoria",
+   "aliases": [
+    "gender dysphoria",
+    "gender incongruence",
+    "transgender care",
+    "dsm-5 gender"
+   ],
+   "mergedFrom": [
+    "Gender dysphoria"
+   ]
+  },
+  {
+   "conceptId": "PSY-tardive-dyskinesia-management",
+   "title": "Tardive dyskinesia management",
+   "aliases": [
+    "tardive dyskinesia",
+    "vmat2 inhibitor",
+    "valbenazine",
+    "aims scale"
+   ],
+   "mergedFrom": [
+    "Tardive dyskinesia management"
+   ]
+  },
+  {
+   "conceptId": "PSY-ketamine-and-esketamine-therapy",
+   "title": "Ketamine and esketamine therapy",
+   "aliases": [
+    "esketamine",
+    "ketamine depression",
+    "nmda antidepressant",
+    "spravato"
+   ],
+   "mergedFrom": [
+    "Ketamine and esketamine therapy"
+   ]
+  },
+  {
+   "conceptId": "PSY-transcranial-magnetic-stimulation",
+   "title": "Transcranial magnetic stimulation",
+   "aliases": [
+    "rtms",
+    "tms therapy",
+    "left dlpfc",
+    "neuromodulation"
+   ],
+   "mergedFrom": [
+    "Transcranial magnetic stimulation"
+   ]
+  },
+  {
+   "conceptId": "PSY-haloperidol-and-high-potency-fgas",
+   "title": "Haloperidol and high-potency FGAs",
+   "aliases": [
+    "haloperidol",
+    "butyrophenone",
+    "high-potency fga",
+    "haloperidol qt"
+   ],
+   "mergedFrom": [
+    "Haloperidol and high-potency FGAs"
+   ]
+  },
+  {
+   "conceptId": "PSY-chlorpromazine-and-low-potency-fgas",
+   "title": "Chlorpromazine and low-potency FGAs",
+   "aliases": [
+    "chlorpromazine",
+    "phenothiazine",
+    "low-potency fga",
+    "thioridazine"
+   ],
+   "mergedFrom": [
+    "Chlorpromazine and low-potency FGAs"
+   ]
+  },
+  {
+   "conceptId": "PSY-quetiapine-pharmacology",
+   "title": "Quetiapine pharmacology",
+   "aliases": [
+    "quetiapine",
+    "seroquel",
+    "bipolar depression sga",
+    "quetiapine sedation"
+   ],
+   "mergedFrom": [
+    "Quetiapine pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-risperidone-and-paliperidone",
+   "title": "Risperidone and paliperidone",
+   "aliases": [
+    "risperidone",
+    "paliperidone",
+    "9-hydroxyrisperidone",
+    "autism irritability"
+   ],
+   "mergedFrom": [
+    "Risperidone and paliperidone"
+   ]
+  },
+  {
+   "conceptId": "PSY-ziprasidone-and-lurasidone",
+   "title": "Ziprasidone and lurasidone",
+   "aliases": [
+    "ziprasidone",
+    "lurasidone",
+    "food absorption sga",
+    "ziprasidone qt"
+   ],
+   "mergedFrom": [
+    "Ziprasidone and lurasidone"
+   ]
+  },
+  {
+   "conceptId": "PSY-vortioxetine-and-vilazodone",
+   "title": "Vortioxetine and vilazodone",
+   "aliases": [
+    "vortioxetine",
+    "vilazodone",
+    "serotonin modulator",
+    "cognitive depression"
+   ],
+   "mergedFrom": [
+    "Vortioxetine and vilazodone"
+   ]
+  },
+  {
+   "conceptId": "PSY-z-drugs",
+   "title": "Z-drugs (zolpidem, zaleplon)",
+   "aliases": [
+    "zolpidem",
+    "zaleplon",
+    "eszopiclone",
+    "z-drugs",
+    "sleep driving"
+   ],
+   "mergedFrom": [
+    "Z-drugs (zolpidem, zaleplon)"
+   ]
+  },
+  {
+   "conceptId": "PSY-orexin-antagonists",
+   "title": "Orexin antagonists (suvorexant)",
+   "aliases": [
+    "suvorexant",
+    "lemborexant",
+    "daridorexant",
+    "orexin antagonist"
+   ],
+   "mergedFrom": [
+    "Orexin antagonists (suvorexant)"
+   ]
+  },
+  {
+   "conceptId": "PSY-ramelteon-and-melatonin",
+   "title": "Ramelteon and melatonin",
+   "aliases": [
+    "ramelteon",
+    "melatonin agonist",
+    "mt1 mt2 receptor",
+    "tasimelteon"
+   ],
+   "mergedFrom": [
+    "Ramelteon and melatonin"
+   ]
+  },
+  {
+   "conceptId": "PSY-stimulants",
+   "title": "Stimulants (methylphenidate)",
+   "aliases": [
+    "methylphenidate",
+    "adhd stimulants",
+    "lisdexamfetamine",
+    "stimulant monitoring"
+   ],
+   "mergedFrom": [
+    "Stimulants (methylphenidate)"
+   ]
+  },
+  {
+   "conceptId": "PSY-non-stimulant-adhd-drugs",
+   "title": "Non-stimulant ADHD drugs",
+   "aliases": [
+    "atomoxetine",
+    "guanfacine",
+    "clonidine adhd",
+    "non-stimulant adhd"
+   ],
+   "mergedFrom": [
+    "Non-stimulant ADHD drugs"
+   ]
+  },
+  {
+   "conceptId": "PSY-cholinesterase-inhibitors",
+   "title": "Cholinesterase inhibitors",
+   "aliases": [
+    "donepezil",
+    "rivastigmine",
+    "galantamine",
+    "alzheimer drugs"
+   ],
+   "mergedFrom": [
+    "Cholinesterase inhibitors"
+   ]
+  },
+  {
+   "conceptId": "PSY-memantine-pharmacology",
+   "title": "Memantine pharmacology",
+   "aliases": [
+    "memantine",
+    "nmda dementia drug",
+    "excitotoxicity",
+    "moderate severe alzheimer"
+   ],
+   "mergedFrom": [
+    "Memantine pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-disulfiram-and-aversive-therapy",
+   "title": "Disulfiram and aversive therapy",
+   "aliases": [
+    "disulfiram",
+    "aldehyde dehydrogenase",
+    "acetaldehyde reaction",
+    "antabuse"
+   ],
+   "mergedFrom": [
+    "Disulfiram and aversive therapy"
+   ]
+  },
+  {
+   "conceptId": "PSY-naltrexone-and-acamprosate",
+   "title": "Naltrexone and acamprosate",
+   "aliases": [
+    "naltrexone",
+    "acamprosate",
+    "aud pharmacotherapy",
+    "anti-craving drugs"
+   ],
+   "mergedFrom": [
+    "Naltrexone and acamprosate"
+   ]
+  },
+  {
+   "conceptId": "PSY-buprenorphine-and-methadone",
+   "title": "Buprenorphine and methadone",
+   "aliases": [
+    "buprenorphine",
+    "methadone",
+    "oud medication",
+    "precipitated withdrawal"
+   ],
+   "mergedFrom": [
+    "Buprenorphine and methadone"
+   ]
+  },
+  {
+   "conceptId": "PSY-anti-nmda-receptor-encephalitis",
+   "title": "Anti-NMDA receptor encephalitis",
+   "aliases": [
+    "anti-nmda encephalitis",
+    "autoimmune psychosis",
+    "ovarian teratoma",
+    "limbic encephalitis"
+   ],
+   "mergedFrom": [
+    "Anti-NMDA receptor encephalitis"
+   ]
+  },
+  {
+   "conceptId": "PSY-normal-pressure-hydrocephalus",
+   "title": "Normal pressure hydrocephalus",
+   "aliases": [
+    "nph syndrome",
+    "nph",
+    "hakim triad",
+    "reversible dementia"
+   ],
+   "mergedFrom": [
+    "Normal pressure hydrocephalus"
+   ]
+  },
+  {
+   "conceptId": "PSY-huntington-disease-psychiatry",
+   "title": "Huntington disease psychiatry",
+   "aliases": [
+    "huntington disease",
+    "cag repeat",
+    "caudate atrophy",
+    "tetrabenazine"
+   ],
+   "mergedFrom": [
+    "Huntington disease psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-hiv-associated-neurocognitive",
+   "title": "HIV-associated neurocognitive",
+   "aliases": [
+    "hand",
+    "hiv dementia",
+    "subcortical dementia",
+    "multinucleated giant"
+   ],
+   "mergedFrom": [
+    "HIV-associated neurocognitive"
+   ]
+  },
+  {
+   "conceptId": "PSY-pseudodementia-vs-dementia",
+   "title": "Pseudodementia vs dementia",
+   "aliases": [
+    "pseudodementia",
+    "depressive cognitive",
+    "reversible dementia",
+    "kiloh syndrome"
+   ],
+   "mergedFrom": [
+    "Pseudodementia vs dementia"
+   ]
+  },
+  {
+   "conceptId": "PSY-ganser-syndrome",
+   "title": "Ganser syndrome",
+   "aliases": [
+    "ganser syndrome",
+    "approximate answers",
+    "vorbeireden",
+    "prison psychosis"
+   ],
+   "mergedFrom": [
+    "Ganser syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-malingering-vs-factitious",
+   "title": "Malingering vs factitious",
+   "aliases": [
+    "malingering",
+    "factitious disorder",
+    "munchausen syndrome"
+   ],
+   "mergedFrom": [
+    "Malingering vs factitious"
+   ]
+  },
+  {
+   "conceptId": "PSY-interpersonal-psychotherapy",
+   "title": "Interpersonal psychotherapy (IPT)",
+   "aliases": [
+    "interpersonal therapy",
+    "ipt",
+    "klerman weissman"
+   ],
+   "mergedFrom": [
+    "Interpersonal psychotherapy (IPT)"
+   ]
+  },
+  {
+   "conceptId": "PSY-psychoanalytic-concepts",
+   "title": "Psychoanalytic concepts",
+   "aliases": [
+    "transference",
+    "countertransference",
+    "free association"
+   ],
+   "mergedFrom": [
+    "Psychoanalytic concepts"
+   ]
+  },
+  {
+   "conceptId": "PSY-erikson-psychosocial-stages",
+   "title": "Erikson psychosocial stages",
+   "aliases": [
+    "erikson stages",
+    "psychosocial development",
+    "erikson identity crisis"
+   ],
+   "mergedFrom": [
+    "Erikson psychosocial stages"
+   ]
+  },
+  {
+   "conceptId": "PSY-piaget-cognitive-development",
+   "title": "Piaget cognitive development",
+   "aliases": [
+    "piaget stages",
+    "object permanence",
+    "conservation piaget"
+   ],
+   "mergedFrom": [
+    "Piaget cognitive development"
+   ]
+  },
+  {
+   "conceptId": "PSY-psychological-testing",
+   "title": "Psychological testing (projective)",
+   "aliases": [
+    "mmpi-2",
+    "rorschach test",
+    "thematic apperception"
+   ],
+   "mergedFrom": [
+    "Psychological testing (projective)"
+   ]
+  },
+  {
+   "conceptId": "PSY-neuropsychological-testing",
+   "title": "Neuropsychological testing",
+   "aliases": [
+    "wisconsin card sorting",
+    "moca vs mmse",
+    "trail making test"
+   ],
+   "mergedFrom": [
+    "Neuropsychological testing"
+   ]
+  },
+  {
+   "conceptId": "PSY-pica-and-rumination-disorder",
+   "title": "Pica and rumination disorder",
+   "aliases": [
+    "pica",
+    "geophagia",
+    "rumination disorder"
+   ],
+   "mergedFrom": [
+    "Pica and rumination disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-arfid",
+   "title": "ARFID (avoidant food intake)",
+   "aliases": [
+    "arfid",
+    "avoidant food intake",
+    "selective eating"
+   ],
+   "mergedFrom": [
+    "ARFID (avoidant food intake)"
+   ]
+  },
+  {
+   "conceptId": "PSY-disruptive-mood-dysregulation",
+   "title": "Disruptive mood dysregulation",
+   "aliases": [
+    "dmdd",
+    "chronic irritability",
+    "severe temper outbursts"
+   ],
+   "mergedFrom": [
+    "Disruptive mood dysregulation"
+   ]
+  },
+  {
+   "conceptId": "PSY-intermittent-explosive-disorder",
+   "title": "Intermittent explosive disorder",
+   "aliases": [
+    "ied",
+    "impulsive aggression",
+    "explosive outbursts"
+   ],
+   "mergedFrom": [
+    "Intermittent explosive disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-pyromania-and-kleptomania",
+   "title": "Pyromania and kleptomania",
+   "aliases": [
+    "pyromania",
+    "kleptomania",
+    "impulse control disorders"
+   ],
+   "mergedFrom": [
+    "Pyromania and kleptomania"
+   ]
+  },
+  {
+   "conceptId": "PSY-circadian-rhythm-sleep-disorders",
+   "title": "Circadian rhythm sleep disorders",
+   "aliases": [
+    "delayed sleep phase",
+    "advanced sleep phase",
+    "shift work disorder"
+   ],
+   "mergedFrom": [
+    "Circadian rhythm sleep disorders"
+   ]
+  },
+  {
+   "conceptId": "PSY-sleepwalking",
+   "title": "Sleepwalking (somnambulism)",
+   "aliases": [
+    "sleepwalking",
+    "somnambulism",
+    "nrem parasomnia"
+   ],
+   "mergedFrom": [
+    "Sleepwalking (somnambulism)"
+   ]
+  },
+  {
+   "conceptId": "PSY-sexual-dysfunction-disorders",
+   "title": "Sexual dysfunction disorders",
+   "aliases": [
+    "erectile disorder",
+    "premature ejaculation",
+    "sensate focus"
+   ],
+   "mergedFrom": [
+    "Sexual dysfunction disorders"
+   ]
+  },
+  {
+   "conceptId": "PSY-paraphilic-disorders",
+   "title": "Paraphilic disorders",
+   "aliases": [
+    "paraphilia",
+    "voyeuristic disorder",
+    "exhibitionistic disorder"
+   ],
+   "mergedFrom": [
+    "Paraphilic disorders"
+   ]
+  },
+  {
+   "conceptId": "PSY-caffeine-intoxication-withdrawal",
+   "title": "Caffeine intoxication & withdrawal",
+   "aliases": [
+    "caffeine withdrawal",
+    "caffeine intoxication",
+    "adenosine antagonist"
+   ],
+   "mergedFrom": [
+    "Caffeine intoxication & withdrawal"
+   ]
+  },
+  {
+   "conceptId": "PSY-koro-and-culture-bound-syndromes",
+   "title": "Koro and culture-bound syndromes",
+   "aliases": [
+    "koro",
+    "dhat syndrome",
+    "ataque de nervios"
+   ],
+   "mergedFrom": [
+    "Koro and culture-bound syndromes"
+   ]
+  },
+  {
+   "conceptId": "PSY-prolonged-grief-disorder",
+   "title": "Prolonged grief disorder",
+   "aliases": [
+    "prolonged grief",
+    "complicated grief",
+    "persistent bereavement"
+   ],
+   "mergedFrom": [
+    "Prolonged grief disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-seasonal-affective-disorder",
+   "title": "Seasonal affective disorder",
+   "aliases": [
+    "seasonal affective",
+    "winter depression",
+    "bright light therapy"
+   ],
+   "mergedFrom": [
+    "Seasonal affective disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-atypical-depression",
+   "title": "Atypical depression",
+   "aliases": [
+    "atypical features",
+    "mood reactivity",
+    "leaden paralysis"
+   ],
+   "mergedFrom": [
+    "Atypical depression"
+   ]
+  },
+  {
+   "conceptId": "PSY-melancholic-depression",
+   "title": "Melancholic depression",
+   "aliases": [
+    "melancholic features",
+    "early morning awakening",
+    "diurnal mood variation"
+   ],
+   "mergedFrom": [
+    "Melancholic depression"
+   ]
+  },
+  {
+   "conceptId": "PSY-forensic-psychiatry-capacity",
+   "title": "Forensic psychiatry & capacity",
+   "aliases": [
+    "decision making capacity",
+    "competency vs capacity",
+    "applebaum criteria"
+   ],
+   "mergedFrom": [
+    "Forensic psychiatry & capacity"
+   ]
+  },
+  {
+   "conceptId": "PSY-insanity-defense",
+   "title": "Insanity defense (McNaughten)",
+   "aliases": [
+    "mcnaughten rule",
+    "section 84 ipc",
+    "criminal responsibility"
+   ],
+   "mergedFrom": [
+    "Insanity defense (McNaughten)"
+   ]
+  },
+  {
+   "conceptId": "PSY-sleep-architecture-eeg-waves",
+   "title": "Sleep architecture & EEG waves",
+   "aliases": [
+    "sleep spindles",
+    "k complexes",
+    "rem sleep eeg"
+   ],
+   "mergedFrom": [
+    "Sleep architecture & EEG waves"
+   ]
+  },
+  {
+   "conceptId": "PSY-olanzapine-pharmacology",
+   "title": "Olanzapine pharmacology",
+   "aliases": [
+    "olanzapine",
+    "zyprexa",
+    "olanzapine pamoate"
+   ],
+   "mergedFrom": [
+    "Olanzapine pharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-oxcarbazepine-and-topiramate",
+   "title": "Oxcarbazepine and topiramate",
+   "aliases": [
+    "oxcarbazepine",
+    "topiramate",
+    "anticonvulsant mood"
+   ],
+   "mergedFrom": [
+    "Oxcarbazepine and topiramate"
+   ]
+  },
+  {
+   "conceptId": "PSY-hydroxyzine-and-beta-blockers",
+   "title": "Hydroxyzine and beta-blockers",
+   "aliases": [
+    "propranolol anxiety",
+    "hydroxyzine",
+    "performance anxiety"
+   ],
+   "mergedFrom": [
+    "Hydroxyzine and beta-blockers"
+   ]
+  },
+  {
+   "conceptId": "PSY-prazosin-in-ptsd-nightmares",
+   "title": "Prazosin in PTSD nightmares",
+   "aliases": [
+    "prazosin",
+    "ptsd nightmares",
+    "alpha-1 antagonist"
+   ],
+   "mergedFrom": [
+    "Prazosin in PTSD nightmares"
+   ]
+  },
+  {
+   "conceptId": "PSY-gabapentin-and-pregabalin",
+   "title": "Gabapentin and pregabalin",
+   "aliases": [
+    "gabapentin",
+    "pregabalin",
+    "gabapentinoids"
+   ],
+   "mergedFrom": [
+    "Gabapentin and pregabalin"
+   ]
+  },
+  {
+   "conceptId": "PSY-flumazenil-and-naloxone",
+   "title": "Flumazenil and naloxone",
+   "aliases": [
+    "flumazenil",
+    "naloxone",
+    "overdose antidotes"
+   ],
+   "mergedFrom": [
+    "Flumazenil and naloxone"
+   ]
+  },
+  {
+   "conceptId": "PSY-anticholinergic-toxicity",
+   "title": "Anticholinergic toxicity",
+   "aliases": [
+    "anticholinergic delirium",
+    "physostigmine",
+    "antimuscarinic toxidrome"
+   ],
+   "mergedFrom": [
+    "Anticholinergic toxicity"
+   ]
+  },
+  {
+   "conceptId": "PSY-mdma-toxicity",
+   "title": "MDMA (ecstasy) toxicity",
+   "aliases": [
+    "mdma toxicity",
+    "ecstasy overdose",
+    "molly hyponatremia"
+   ],
+   "mergedFrom": [
+    "MDMA (ecstasy) toxicity"
+   ]
+  },
+  {
+   "conceptId": "PSY-synthetic-cannabinoids",
+   "title": "Synthetic cannabinoids (K2/Spice)",
+   "aliases": [
+    "synthetic cannabinoids",
+    "k2 spice",
+    "cb1 full agonist"
+   ],
+   "mergedFrom": [
+    "Synthetic cannabinoids (K2/Spice)"
+   ]
+  },
+  {
+   "conceptId": "PSY-synthetic-cathinones",
+   "title": "Synthetic cathinones (bath salts)",
+   "aliases": [
+    "bath salts",
+    "synthetic cathinones",
+    "flakka mdpv"
+   ],
+   "mergedFrom": [
+    "Synthetic cathinones (bath salts)"
+   ]
+  },
+  {
+   "conceptId": "PSY-ghb-intoxication-and-withdrawal",
+   "title": "GHB intoxication and withdrawal",
+   "aliases": [
+    "ghb toxicity",
+    "gamma hydroxybutyrate",
+    "sodium oxybate"
+   ],
+   "mergedFrom": [
+    "GHB intoxication and withdrawal"
+   ]
+  },
+  {
+   "conceptId": "PSY-kratom-and-emerging-opioids",
+   "title": "Kratom and emerging opioids",
+   "aliases": [
+    "kratom",
+    "mitragynine",
+    "7-hydroxymitragynine"
+   ],
+   "mergedFrom": [
+    "Kratom and emerging opioids"
+   ]
+  },
+  {
+   "conceptId": "PSY-tobacco-cyp1a2-interactions",
+   "title": "Tobacco & CYP1A2 interactions",
+   "aliases": [
+    "smoking cyp1a2",
+    "clozapine smoking",
+    "pah enzyme induction"
+   ],
+   "mergedFrom": [
+    "Tobacco & CYP1A2 interactions"
+   ]
+  },
+  {
+   "conceptId": "PSY-disinhibited-social-engagement",
+   "title": "Disinhibited social engagement",
+   "aliases": [
+    "dsed",
+    "stranger friendliness",
+    "disinhibited attachment"
+   ],
+   "mergedFrom": [
+    "Disinhibited social engagement"
+   ]
+  },
+  {
+   "conceptId": "PSY-rett-syndrome-neuropsychiatry",
+   "title": "Rett syndrome neuropsychiatry",
+   "aliases": [
+    "rett syndrome",
+    "mecp2 mutation",
+    "hand wringing"
+   ],
+   "mergedFrom": [
+    "Rett syndrome neuropsychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-fragile-x-syndrome-psychiatry",
+   "title": "Fragile X syndrome psychiatry",
+   "aliases": [
+    "fragile x",
+    "fmr1 cgg repeat",
+    "martin-bell syndrome"
+   ],
+   "mergedFrom": [
+    "Fragile X syndrome psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-down-syndrome-neuropsychiatry",
+   "title": "Down syndrome neuropsychiatry",
+   "aliases": [
+    "down syndrome",
+    "trisomy 21 dementia",
+    "app gene chr 21"
+   ],
+   "mergedFrom": [
+    "Down syndrome neuropsychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-22q11-2-deletion",
+   "title": "22q11.2 deletion (DiGeorge)",
+   "aliases": [
+    "22q11.2 deletion",
+    "digeorge syndrome",
+    "velocardiofacial"
+   ],
+   "mergedFrom": [
+    "22q11.2 deletion (DiGeorge)"
+   ]
+  },
+  {
+   "conceptId": "PSY-wilson-disease-psychiatry",
+   "title": "Wilson disease psychiatry",
+   "aliases": [
+    "wilson disease",
+    "kayser-fleischer ring",
+    "atp7b copper"
+   ],
+   "mergedFrom": [
+    "Wilson disease psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-acute-intermittent-porphyria",
+   "title": "Acute intermittent porphyria",
+   "aliases": [
+    "porphyria",
+    "porphobilinogen",
+    "hemin therapy"
+   ],
+   "mergedFrom": [
+    "Acute intermittent porphyria"
+   ]
+  },
+  {
+   "conceptId": "PSY-creutzfeldt-jakob-disease",
+   "title": "Creutzfeldt-Jakob disease (CJD)",
+   "aliases": [
+    "creutzfeldt-jakob",
+    "prion dementia",
+    "startle myoclonus"
+   ],
+   "mergedFrom": [
+    "Creutzfeldt-Jakob disease (CJD)"
+   ]
+  },
+  {
+   "conceptId": "PSY-neurosyphilis",
+   "title": "Neurosyphilis (general paresis)",
+   "aliases": [
+    "neurosyphilis",
+    "general paresis",
+    "argyll robertson pupil"
+   ],
+   "mergedFrom": [
+    "Neurosyphilis (general paresis)"
+   ]
+  },
+  {
+   "conceptId": "PSY-steroid-induced-psychosis",
+   "title": "Steroid-induced psychosis",
+   "aliases": [
+    "steroid psychosis",
+    "corticosteroid mania",
+    "prednisone mood"
+   ],
+   "mergedFrom": [
+    "Steroid-induced psychosis"
+   ]
+  },
+  {
+   "conceptId": "PSY-thyroid-disorders-in-psychiatry",
+   "title": "Thyroid disorders in psychiatry",
+   "aliases": [
+    "hypothyroidism depression",
+    "myxedema madness",
+    "hyperthyroidism anxiety"
+   ],
+   "mergedFrom": [
+    "Thyroid disorders in psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-cushing-syndrome-neuropsychiatry",
+   "title": "Cushing syndrome neuropsychiatry",
+   "aliases": [
+    "cushing syndrome",
+    "hypercortisolism",
+    "cushing depression"
+   ],
+   "mergedFrom": [
+    "Cushing syndrome neuropsychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-othello-syndrome",
+   "title": "Othello syndrome (morbid jealousy)",
+   "aliases": [
+    "othello syndrome",
+    "delusional jealousy",
+    "morbid jealousy"
+   ],
+   "mergedFrom": [
+    "Othello syndrome (morbid jealousy)"
+   ]
+  },
+  {
+   "conceptId": "PSY-ekbom-syndrome",
+   "title": "Ekbom syndrome (parasitosis)",
+   "aliases": [
+    "ekbom syndrome",
+    "delusional parasitosis",
+    "matchbox sign"
+   ],
+   "mergedFrom": [
+    "Ekbom syndrome (parasitosis)"
+   ]
+  },
+  {
+   "conceptId": "PSY-charles-bonnet-syndrome",
+   "title": "Charles Bonnet syndrome",
+   "aliases": [
+    "charles bonnet",
+    "visual release visions",
+    "phantom vision"
+   ],
+   "mergedFrom": [
+    "Charles Bonnet syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-alice-in-wonderland-syndrome",
+   "title": "Alice in Wonderland syndrome",
+   "aliases": [
+    "alice in wonderland",
+    "aiws",
+    "metamorphopsia micropsia"
+   ],
+   "mergedFrom": [
+    "Alice in Wonderland syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-kluver-bucy-syndrome",
+   "title": "Kluver-Bucy syndrome",
+   "aliases": [
+    "kluver-bucy",
+    "bilateral amygdala lesion",
+    "hyperorality placidity"
+   ],
+   "mergedFrom": [
+    "Kluver-Bucy syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-gerstmann-syndrome",
+   "title": "Gerstmann syndrome",
+   "aliases": [
+    "gerstmann syndrome",
+    "angular gyrus",
+    "finger agnosia"
+   ],
+   "mergedFrom": [
+    "Gerstmann syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-anton-babinski-syndrome",
+   "title": "Anton-Babinski syndrome",
+   "aliases": [
+    "anton syndrome",
+    "cortical blindness denial",
+    "visual anosognosia"
+   ],
+   "mergedFrom": [
+    "Anton-Babinski syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-wernicke-vs-broca-aphasia",
+   "title": "Wernicke vs Broca aphasia",
+   "aliases": [
+    "wernicke aphasia",
+    "broca aphasia",
+    "conduction aphasia"
+   ],
+   "mergedFrom": [
+    "Wernicke vs Broca aphasia"
+   ]
+  },
+  {
+   "conceptId": "PSY-mental-status-examination",
+   "title": "Mental status examination (MSE)",
+   "aliases": [
+    "mental status exam",
+    "mood vs affect",
+    "thought process mse"
+   ],
+   "mergedFrom": [
+    "Mental status examination (MSE)"
+   ]
+  },
+  {
+   "conceptId": "PSY-schneider-first-rank-symptoms",
+   "title": "Schneider first-rank symptoms",
+   "aliases": [
+    "schneider first rank",
+    "thought broadcasting",
+    "passivity phenomena"
+   ],
+   "mergedFrom": [
+    "Schneider first-rank symptoms"
+   ]
+  },
+  {
+   "conceptId": "PSY-thought-content-perception-signs",
+   "title": "Thought content & perception signs",
+   "aliases": [
+    "ideas of reference",
+    "overvalued idea",
+    "neologism clang"
+   ],
+   "mergedFrom": [
+    "Thought content & perception signs"
+   ]
+  },
+  {
+   "conceptId": "PSY-psychiatric-rating-scales",
+   "title": "Psychiatric rating scales",
+   "aliases": [
+    "panss scale",
+    "ham-d phq-9",
+    "y-bocs ymrs"
+   ],
+   "mergedFrom": [
+    "Psychiatric rating scales"
+   ]
+  },
+  {
+   "conceptId": "PSY-kohlberg-moral-development",
+   "title": "Kohlberg moral development",
+   "aliases": [
+    "kohlberg stages",
+    "moral development",
+    "heinz dilemma"
+   ],
+   "mergedFrom": [
+    "Kohlberg moral development"
+   ]
+  },
+  {
+   "conceptId": "PSY-bowlby-ainsworth-attachment",
+   "title": "Bowlby & Ainsworth attachment",
+   "aliases": [
+    "strange situation",
+    "secure attachment",
+    "disorganized attachment"
+   ],
+   "mergedFrom": [
+    "Bowlby & Ainsworth attachment"
+   ]
+  },
+  {
+   "conceptId": "PSY-exposure-response-prevention",
+   "title": "Exposure & response prevention",
+   "aliases": [
+    "erp therapy",
+    "ocd exposure",
+    "response prevention"
+   ],
+   "mergedFrom": [
+    "Exposure & response prevention"
+   ]
+  },
+  {
+   "conceptId": "PSY-acceptance-commitment-therapy",
+   "title": "Acceptance & commitment therapy",
+   "aliases": [
+    "act therapy",
+    "psychological flexibility",
+    "cognitive defusion"
+   ],
+   "mergedFrom": [
+    "Acceptance & commitment therapy"
+   ]
+  },
+  {
+   "conceptId": "PSY-family-group-therapy-concepts",
+   "title": "Family & group therapy concepts",
+   "aliases": [
+    "expressed emotion",
+    "yalom group factors",
+    "family triangulation"
+   ],
+   "mergedFrom": [
+    "Family & group therapy concepts"
+   ]
+  },
+  {
+   "conceptId": "PSY-biofeedback-relaxation-therapy",
+   "title": "Biofeedback & relaxation therapy",
+   "aliases": [
+    "biofeedback",
+    "progressive relaxation",
+    "hrv biofeedback"
+   ],
+   "mergedFrom": [
+    "Biofeedback & relaxation therapy"
+   ]
+  },
+  {
+   "conceptId": "PSY-deep-brain-stimulation-vns",
+   "title": "Deep brain stimulation & VNS",
+   "aliases": [
+    "vagus nerve stimulation",
+    "deep brain stimulation",
+    "neuromodulation therapy"
+   ],
+   "mergedFrom": [
+    "Deep brain stimulation & VNS"
+   ]
+  },
+  {
+   "conceptId": "PSY-perinatal-psychopharmacology",
+   "title": "Perinatal psychopharmacology",
+   "aliases": [
+    "lithium pregnancy",
+    "valproate teratogen",
+    "ssri pregnancy"
+   ],
+   "mergedFrom": [
+    "Perinatal psychopharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-geriatric-psychopharmacology",
+   "title": "Geriatric psychopharmacology",
+   "aliases": [
+    "beers criteria",
+    "anticholinergic burden",
+    "dementia boxed warning"
+   ],
+   "mergedFrom": [
+    "Geriatric psychopharmacology"
+   ]
+  },
+  {
+   "conceptId": "PSY-consultation-liaison-psychiatry",
+   "title": "Consultation-liaison psychiatry",
+   "aliases": [
+    "consultation liaison",
+    "demoralization oncology",
+    "psychosomatic medicine"
+   ],
+   "mergedFrom": [
+    "Consultation-liaison psychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-substance-use-in-pregnancy",
+   "title": "Substance use in pregnancy",
+   "aliases": [
+    "neonatal abstinence",
+    "fetal alcohol syndrome",
+    "opioid pregnancy"
+   ],
+   "mergedFrom": [
+    "Substance use in pregnancy"
+   ]
+  },
+  {
+   "conceptId": "PSY-bipolar-depression-management",
+   "title": "Bipolar depression management",
+   "aliases": [
+    "bipolar depression",
+    "lurasidone bipolar",
+    "quetiapine bipolar"
+   ],
+   "mergedFrom": [
+    "Bipolar depression management"
+   ]
+  },
+  {
+   "conceptId": "PSY-treatment-resistant-depression",
+   "title": "Treatment-resistant depression",
+   "aliases": [
+    "trd",
+    "star*d trial",
+    "depression augmentation"
+   ],
+   "mergedFrom": [
+    "Treatment-resistant depression"
+   ]
+  },
+  {
+   "conceptId": "PSY-cariprazine-and-brexpiprazole",
+   "title": "Cariprazine and brexpiprazole",
+   "aliases": [
+    "cariprazine",
+    "brexpiprazole",
+    "d3 partial agonist"
+   ],
+   "mergedFrom": [
+    "Cariprazine and brexpiprazole"
+   ]
+  },
+  {
+   "conceptId": "PSY-lumateperone-and-xanomeline",
+   "title": "Lumateperone and xanomeline",
+   "aliases": [
+    "lumateperone",
+    "xanomeline",
+    "cobenfy",
+    "muscarinic agonist"
+   ],
+   "mergedFrom": [
+    "Lumateperone and xanomeline"
+   ]
+  },
+  {
+   "conceptId": "PSY-asenapine-and-iloperidone",
+   "title": "Asenapine and iloperidone",
+   "aliases": [
+    "asenapine",
+    "iloperidone",
+    "sublingual antipsychotic"
+   ],
+   "mergedFrom": [
+    "Asenapine and iloperidone"
+   ]
+  },
+  {
+   "conceptId": "PSY-pimozide-and-fluphenazine",
+   "title": "Pimozide and fluphenazine",
+   "aliases": [
+    "pimozide",
+    "fluphenazine",
+    "delusional parasitosis"
+   ],
+   "mergedFrom": [
+    "Pimozide and fluphenazine"
+   ]
+  },
+  {
+   "conceptId": "PSY-amisulpride-and-sulpiride",
+   "title": "Amisulpride and sulpiride",
+   "aliases": [
+    "amisulpride",
+    "sulpiride",
+    "substituted benzamide"
+   ],
+   "mergedFrom": [
+    "Amisulpride and sulpiride"
+   ]
+  },
+  {
+   "conceptId": "PSY-agomelatine-and-reboxetine",
+   "title": "Agomelatine and reboxetine",
+   "aliases": [
+    "agomelatine",
+    "reboxetine",
+    "melatonergic drug"
+   ],
+   "mergedFrom": [
+    "Agomelatine and reboxetine"
+   ]
+  },
+  {
+   "conceptId": "PSY-lithium-induced-diabetes-insipidus",
+   "title": "Lithium-induced diabetes insipidus",
+   "aliases": [
+    "lithium nephrogenic di",
+    "enac lithium",
+    "aquaporin 2 lithium"
+   ],
+   "mergedFrom": [
+    "Lithium-induced diabetes insipidus"
+   ]
+  },
+  {
+   "conceptId": "PSY-rapid-cycling-bipolar-disorder",
+   "title": "Rapid cycling bipolar disorder",
+   "aliases": [
+    "rapid cycling bipolar",
+    "rapid cycling specifier",
+    "four mood episodes"
+   ],
+   "mergedFrom": [
+    "Rapid cycling bipolar disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-childhood-onset-schizophrenia",
+   "title": "Childhood-onset schizophrenia",
+   "aliases": [
+    "childhood schizophrenia",
+    "very early onset",
+    "cos psychiatry"
+   ],
+   "mergedFrom": [
+    "Childhood-onset schizophrenia"
+   ]
+  },
+  {
+   "conceptId": "PSY-lesch-nyhan-syndrome",
+   "title": "Lesch-Nyhan syndrome",
+   "aliases": [
+    "lesch nyhan",
+    "hgprt deficiency",
+    "self mutilation gout"
+   ],
+   "mergedFrom": [
+    "Lesch-Nyhan syndrome"
+   ]
+  },
+  {
+   "conceptId": "PSY-pellagra",
+   "title": "Pellagra (niacin deficiency)",
+   "aliases": [
+    "pellagra",
+    "niacin deficiency",
+    "vitamin b3 dementia"
+   ],
+   "mergedFrom": [
+    "Pellagra (niacin deficiency)"
+   ]
+  },
+  {
+   "conceptId": "PSY-vitamin-b12-neuropsychiatry",
+   "title": "Vitamin B12 neuropsychiatry",
+   "aliases": [
+    "b12 deficiency psychosis",
+    "megaloblastic madness",
+    "cobalamin dementia"
+   ],
+   "mergedFrom": [
+    "Vitamin B12 neuropsychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-hepatic-encephalopathy",
+   "title": "Hepatic encephalopathy",
+   "aliases": [
+    "hepatic encephalopathy",
+    "asterixis delirium",
+    "west haven criteria"
+   ],
+   "mergedFrom": [
+    "Hepatic encephalopathy"
+   ]
+  },
+  {
+   "conceptId": "PSY-post-stroke-depression",
+   "title": "Post-stroke depression",
+   "aliases": [
+    "post stroke depression",
+    "psd psychiatry",
+    "vascular stroke mood"
+   ],
+   "mergedFrom": [
+    "Post-stroke depression"
+   ]
+  },
+  {
+   "conceptId": "PSY-parkinson-disease-neuropsychiatry",
+   "title": "Parkinson disease neuropsychiatry",
+   "aliases": [
+    "parkinson psychosis",
+    "pimavanserin",
+    "dopamine agonist icd"
+   ],
+   "mergedFrom": [
+    "Parkinson disease neuropsychiatry"
+   ]
+  },
+  {
+   "conceptId": "PSY-epilepsy-and-interictal-psychosis",
+   "title": "Epilepsy and interictal psychosis",
+   "aliases": [
+    "epilepsy psychosis",
+    "forced normalization",
+    "landolt phenomenon"
+   ],
+   "mergedFrom": [
+    "Epilepsy and interictal psychosis"
+   ]
+  },
+  {
+   "conceptId": "PSY-emergency-psychiatric-agitation",
+   "title": "Emergency psychiatric agitation",
+   "aliases": [
+    "acute agitation er",
+    "rapid tranquilization",
+    "verbal deescalation"
+   ],
+   "mergedFrom": [
+    "Emergency psychiatric agitation"
+   ]
+  },
+  {
+   "conceptId": "PSY-pediatric-bipolar-disorder",
+   "title": "Pediatric bipolar disorder",
+   "aliases": [
+    "pediatric bipolar",
+    "adolescent mania",
+    "youth bipolar disorder"
+   ],
+   "mergedFrom": [
+    "Pediatric bipolar disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-pediatric-depression-black-box",
+   "title": "Pediatric depression & black box",
+   "aliases": [
+    "pediatric depression",
+    "ssri black box",
+    "adolescent mdd"
+   ],
+   "mergedFrom": [
+    "Pediatric depression & black box"
+   ]
+  },
+  {
+   "conceptId": "PSY-pediatric-ocd-and-pandas",
+   "title": "Pediatric OCD and PANDAS",
+   "aliases": [
+    "pandas ocd",
+    "pediatric ocd",
+    "streptococcal tics"
+   ],
+   "mergedFrom": [
+    "Pediatric OCD and PANDAS"
+   ]
+  },
+  {
+   "conceptId": "PSY-stereotypic-movement-disorder",
+   "title": "Stereotypic movement disorder",
+   "aliases": [
+    "stereotypic movement",
+    "motor stereotypies",
+    "hand flapping"
+   ],
+   "mergedFrom": [
+    "Stereotypic movement disorder"
+   ]
+  },
+  {
+   "conceptId": "PSY-communication-disorders",
+   "title": "Communication disorders (stuttering)",
+   "aliases": [
+    "stuttering",
+    "fluency disorder",
+    "social communication"
+   ],
+   "mergedFrom": [
+    "Communication disorders (stuttering)"
+   ]
+  },
+  {
+   "conceptId": "PSY-prader-willi-angelman-syndromes",
+   "title": "Prader-Willi & Angelman syndromes",
+   "aliases": [
+    "prader willi",
+    "angelman syndrome",
+    "genomic imprinting 15q"
+   ],
+   "mergedFrom": [
+    "Prader-Willi & Angelman syndromes"
+   ]
+  },
+  {
+   "conceptId": "PSY-traumatic-brain-injury",
+   "title": "Traumatic brain injury (TBI)",
+   "aliases": [
+    "traumatic brain injury",
+    "postconcussion syndrome",
+    "tbi neuropsychiatry"
+   ],
+   "mergedFrom": [
+    "Traumatic brain injury (TBI)"
+   ]
+  },
+  {
+   "conceptId": "PSY-chronic-traumatic-encephalopathy",
+   "title": "Chronic traumatic encephalopathy",
+   "aliases": [
+    "cte",
+    "dementia pugilistica",
+    "punch drunk syndrome"
+   ],
+   "mergedFrom": [
+    "Chronic traumatic encephalopathy"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

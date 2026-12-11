@@ -1,0 +1,29 @@
+{
+ "batch": "W03",
+ "files": 10,
+ "checksumFailures": [],
+ "questions": 7000,
+ "converted": 7000,
+ "problems": [],
+ "byFormat": {
+  "single_best": 1928,
+  "clinical-vignette": 5042,
+  "multi_statement": 30
+ },
+ "bySubject": {
+  "Anaesthesia": 1000,
+  "Dermatology": 1000,
+  "ENT": 1000,
+  "Forensic Medicine": 1000,
+  "Orthopaedics": 1000,
+  "Psychiatry": 1000,
+  "Radiology": 1000
+ },
+ "flags": {
+  "long_stem": 903,
+  "absolute_word_cue": 143,
+  "negative_stem": 24
+ },
+ "duplicates": 0,
+ "duplicateSample": []
+}

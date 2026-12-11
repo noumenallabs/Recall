@@ -1,0 +1,2510 @@
+{
+ "subject": "Dermatology",
+ "concepts": [
+  {
+   "conceptId": "DER-acne-vulgaris",
+   "title": "Acne vulgaris",
+   "aliases": [
+    "acne",
+    "comedones",
+    "isotretinoin",
+    "cutibacterium acnes"
+   ],
+   "mergedFrom": [
+    "Acne vulgaris"
+   ]
+  },
+  {
+   "conceptId": "DER-rosacea",
+   "title": "Rosacea",
+   "aliases": [
+    "rosacea",
+    "rhinophyma",
+    "ocular rosacea",
+    "demodex"
+   ],
+   "mergedFrom": [
+    "Rosacea"
+   ]
+  },
+  {
+   "conceptId": "DER-syphilis",
+   "title": "Syphilis",
+   "aliases": [
+    "syphilis",
+    "treponema pallidum",
+    "chancre",
+    "vdrl"
+   ],
+   "mergedFrom": [
+    "Syphilis"
+   ]
+  },
+  {
+   "conceptId": "DER-lymphogranuloma-venereum",
+   "title": "Lymphogranuloma venereum (LGV)",
+   "aliases": [
+    "lgv",
+    "chlamydia trachomatis",
+    "groove sign",
+    "esthiomene"
+   ],
+   "mergedFrom": [
+    "Lymphogranuloma venereum (LGV)"
+   ]
+  },
+  {
+   "conceptId": "DER-herpes-simplex-virus",
+   "title": "Herpes simplex virus (HSV)",
+   "aliases": [
+    "hsv",
+    "herpes genitalis",
+    "tzanck smear",
+    "acyclovir"
+   ],
+   "mergedFrom": [
+    "Herpes simplex virus (HSV)"
+   ]
+  },
+  {
+   "conceptId": "DER-pediculosis",
+   "title": "Pediculosis",
+   "aliases": [
+    "pediculosis",
+    "head lice",
+    "phthirus pubis",
+    "maculae ceruleae"
+   ],
+   "mergedFrom": [
+    "Pediculosis"
+   ]
+  },
+  {
+   "conceptId": "DER-seborrheic-dermatitis",
+   "title": "Seborrheic dermatitis",
+   "aliases": [
+    "seborrheic dermatitis",
+    "cradle cap",
+    "malassezia",
+    "dandruff"
+   ],
+   "mergedFrom": [
+    "Seborrheic dermatitis"
+   ]
+  },
+  {
+   "conceptId": "DER-urticaria-and-angioedema",
+   "title": "Urticaria and angioedema",
+   "aliases": [
+    "urticaria",
+    "angioedema",
+    "wheals",
+    "dermographism"
+   ],
+   "mergedFrom": [
+    "Urticaria and angioedema"
+   ]
+  },
+  {
+   "conceptId": "DER-pemphigus-foliaceus",
+   "title": "Pemphigus foliaceus",
+   "aliases": [
+    "pemphigus foliaceus",
+    "desmoglein 1",
+    "fogo selvagem"
+   ],
+   "mergedFrom": [
+    "Pemphigus foliaceus"
+   ]
+  },
+  {
+   "conceptId": "DER-linear-iga-bullous-dermatosis",
+   "title": "Linear IgA bullous dermatosis",
+   "aliases": [
+    "linear iga",
+    "cbdc",
+    "string of pearls",
+    "dapsone"
+   ],
+   "mergedFrom": [
+    "Linear IgA bullous dermatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-squamous-cell-carcinoma",
+   "title": "Squamous cell carcinoma (SCC)",
+   "aliases": [
+    "cutaneous scc",
+    "marjolin ulcer",
+    "bowen disease",
+    "keratin pearls"
+   ],
+   "mergedFrom": [
+    "Squamous cell carcinoma (SCC)"
+   ]
+  },
+  {
+   "conceptId": "DER-ichthyosis-vulgaris",
+   "title": "Ichthyosis vulgaris",
+   "aliases": [
+    "ichthyosis vulgaris",
+    "filaggrin",
+    "ichthyosis",
+    "xerosis"
+   ],
+   "mergedFrom": [
+    "Ichthyosis vulgaris"
+   ]
+  },
+  {
+   "conceptId": "DER-neurofibromatosis-type-1",
+   "title": "Neurofibromatosis type 1 (NF1)",
+   "aliases": [
+    "nf1",
+    "von recklinghausen",
+    "cafe au lait",
+    "lisch nodules"
+   ],
+   "mergedFrom": [
+    "Neurofibromatosis type 1 (NF1)"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-leishmaniasis",
+   "title": "Cutaneous leishmaniasis",
+   "aliases": [
+    "cutaneous leishmaniasis",
+    "oriental sore",
+    "ld bodies",
+    "pkdl"
+   ],
+   "mergedFrom": [
+    "Cutaneous leishmaniasis"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-lupus-erythematosus",
+   "title": "Cutaneous lupus erythematosus",
+   "aliases": [
+    "dle",
+    "scle",
+    "malar rash",
+    "lupus band test"
+   ],
+   "mergedFrom": [
+    "Cutaneous lupus erythematosus"
+   ]
+  },
+  {
+   "conceptId": "DER-condyloma-acuminata",
+   "title": "Condyloma acuminata",
+   "aliases": [
+    "genital warts",
+    "hpv",
+    "condyloma acuminata",
+    "podophyllin"
+   ],
+   "mergedFrom": [
+    "Condyloma acuminata"
+   ]
+  },
+  {
+   "conceptId": "DER-porphyria-cutanea-tarda",
+   "title": "Porphyria cutanea tarda (PCT)",
+   "aliases": [
+    "pct",
+    "uroporphyrinogen",
+    "porphyria",
+    "coral red urine"
+   ],
+   "mergedFrom": [
+    "Porphyria cutanea tarda (PCT)"
+   ]
+  },
+  {
+   "conceptId": "DER-dermatomyositis",
+   "title": "Dermatomyositis",
+   "aliases": [
+    "dermatomyositis",
+    "gottron papules",
+    "heliotrope rash"
+   ],
+   "mergedFrom": [
+    "Dermatomyositis"
+   ]
+  },
+  {
+   "conceptId": "DER-melasma",
+   "title": "Melasma",
+   "aliases": [
+    "melasma",
+    "chloasma",
+    "kligman formula",
+    "hyperpigmentation"
+   ],
+   "mergedFrom": [
+    "Melasma"
+   ]
+  },
+  {
+   "conceptId": "DER-androgenetic-alopecia",
+   "title": "Androgenetic alopecia",
+   "aliases": [
+    "male pattern baldness",
+    "minoxidil",
+    "finasteride",
+    "aga"
+   ],
+   "mergedFrom": [
+    "Androgenetic alopecia"
+   ]
+  },
+  {
+   "conceptId": "DER-telogen-effluvium",
+   "title": "Telogen effluvium",
+   "aliases": [
+    "telogen effluvium",
+    "hair shedding",
+    "club hairs"
+   ],
+   "mergedFrom": [
+    "Telogen effluvium"
+   ]
+  },
+  {
+   "conceptId": "DER-pityriasis-rubra-pilaris",
+   "title": "Pityriasis rubra pilaris (PRP)",
+   "aliases": [
+    "prp",
+    "islands of sparing",
+    "waxy keratoderma"
+   ],
+   "mergedFrom": [
+    "Pityriasis rubra pilaris (PRP)"
+   ]
+  },
+  {
+   "conceptId": "DER-darier-disease",
+   "title": "Darier disease",
+   "aliases": [
+    "darier disease",
+    "keratosis follicularis",
+    "corps ronds",
+    "atp2a2"
+   ],
+   "mergedFrom": [
+    "Darier disease"
+   ]
+  },
+  {
+   "conceptId": "DER-behcet-disease",
+   "title": "Behcet disease",
+   "aliases": [
+    "behcet disease",
+    "pathergy test",
+    "oral aphthae",
+    "hla-b51"
+   ],
+   "mergedFrom": [
+    "Behcet disease"
+   ]
+  },
+  {
+   "conceptId": "DER-sweet-syndrome",
+   "title": "Sweet syndrome",
+   "aliases": [
+    "sweet syndrome",
+    "neutrophilic dermatosis",
+    "febrile plaques"
+   ],
+   "mergedFrom": [
+    "Sweet syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-granuloma-annulare",
+   "title": "Granuloma annulare",
+   "aliases": [
+    "granuloma annulare",
+    "necrobiotic granuloma",
+    "annular plaque"
+   ],
+   "mergedFrom": [
+    "Granuloma annulare"
+   ]
+  },
+  {
+   "conceptId": "DER-systemic-sclerosis",
+   "title": "Systemic sclerosis (scleroderma)",
+   "aliases": [
+    "scleroderma",
+    "crest syndrome",
+    "sclerodactyly",
+    "salt and pepper"
+   ],
+   "mergedFrom": [
+    "Systemic sclerosis (scleroderma)"
+   ]
+  },
+  {
+   "conceptId": "DER-xeroderma-pigmentosum",
+   "title": "Xeroderma pigmentosum (XP)",
+   "aliases": [
+    "xeroderma pigmentosum",
+    "nucleotide excision",
+    "photosensitivity"
+   ],
+   "mergedFrom": [
+    "Xeroderma pigmentosum (XP)"
+   ]
+  },
+  {
+   "conceptId": "DER-incontinentia-pigmenti",
+   "title": "Incontinentia pigmenti",
+   "aliases": [
+    "incontinentia pigmenti",
+    "bloch sulzberger",
+    "blaschko lines",
+    "ikbkg"
+   ],
+   "mergedFrom": [
+    "Incontinentia pigmenti"
+   ]
+  },
+  {
+   "conceptId": "DER-mycetoma",
+   "title": "Mycetoma (Madura foot)",
+   "aliases": [
+    "mycetoma",
+    "madura foot",
+    "eumycetoma",
+    "actinomycetoma"
+   ],
+   "mergedFrom": [
+    "Mycetoma (Madura foot)"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-candidiasis",
+   "title": "Cutaneous candidiasis",
+   "aliases": [
+    "candidiasis",
+    "intertrigo",
+    "satellite pustules",
+    "paronychia"
+   ],
+   "mergedFrom": [
+    "Cutaneous candidiasis"
+   ]
+  },
+  {
+   "conceptId": "DER-lichen-sclerosus",
+   "title": "Lichen sclerosus",
+   "aliases": [
+    "lichen sclerosus",
+    "bxo",
+    "porcelain white plaque"
+   ],
+   "mergedFrom": [
+    "Lichen sclerosus"
+   ]
+  },
+  {
+   "conceptId": "DER-hailey-hailey-disease",
+   "title": "Hailey-Hailey disease",
+   "aliases": [
+    "hailey-hailey disease",
+    "familial benign pemphigus",
+    "atp2c1"
+   ],
+   "mergedFrom": [
+    "Hailey-Hailey disease"
+   ]
+  },
+  {
+   "conceptId": "DER-epidermolysis-bullosa-acquisita",
+   "title": "Epidermolysis bullosa acquisita (EBA)",
+   "aliases": [
+    "eba",
+    "type vii collagen",
+    "u-serrated dif"
+   ],
+   "mergedFrom": [
+    "Epidermolysis bullosa acquisita (EBA)"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-sarcoidosis",
+   "title": "Cutaneous sarcoidosis",
+   "aliases": [
+    "cutaneous sarcoidosis",
+    "lupus pernio",
+    "naked granuloma"
+   ],
+   "mergedFrom": [
+    "Cutaneous sarcoidosis"
+   ]
+  },
+  {
+   "conceptId": "DER-kaposi-sarcoma",
+   "title": "Kaposi sarcoma",
+   "aliases": [
+    "kaposi sarcoma",
+    "hhv-8",
+    "vascular neoplasm"
+   ],
+   "mergedFrom": [
+    "Kaposi sarcoma"
+   ]
+  },
+  {
+   "conceptId": "DER-chromoblastomycosis",
+   "title": "Chromoblastomycosis",
+   "aliases": [
+    "chromoblastomycosis",
+    "medlar bodies",
+    "copper penny bodies"
+   ],
+   "mergedFrom": [
+    "Chromoblastomycosis"
+   ]
+  },
+  {
+   "conceptId": "DER-erythroderma",
+   "title": "Erythroderma (exfoliative dermatitis)",
+   "aliases": [
+    "erythroderma",
+    "exfoliative dermatitis",
+    "red man syndrome"
+   ],
+   "mergedFrom": [
+    "Erythroderma (exfoliative dermatitis)"
+   ]
+  },
+  {
+   "conceptId": "DER-pellagra",
+   "title": "Pellagra (niacin deficiency)",
+   "aliases": [
+    "pellagra",
+    "niacin deficiency",
+    "casal necklace"
+   ],
+   "mergedFrom": [
+    "Pellagra (niacin deficiency)"
+   ]
+  },
+  {
+   "conceptId": "DER-pemphigoid-gestationis",
+   "title": "Pemphigoid gestationis",
+   "aliases": [
+    "pemphigoid gestationis",
+    "herpes gestationis",
+    "bp180 pregnancy"
+   ],
+   "mergedFrom": [
+    "Pemphigoid gestationis"
+   ]
+  },
+  {
+   "conceptId": "DER-polymorphic-eruption-of-pregnancy",
+   "title": "Polymorphic eruption of pregnancy (PEP)",
+   "aliases": [
+    "puppp",
+    "pep",
+    "pregnancy urticaria"
+   ],
+   "mergedFrom": [
+    "Polymorphic eruption of pregnancy (PEP)"
+   ]
+  },
+  {
+   "conceptId": "DER-pityriasis-alba",
+   "title": "Pityriasis alba",
+   "aliases": [
+    "pityriasis alba",
+    "facial hypopigmentation",
+    "atopic minor criterion"
+   ],
+   "mergedFrom": [
+    "Pityriasis alba"
+   ]
+  },
+  {
+   "conceptId": "DER-lichen-simplex-chronicus",
+   "title": "Lichen simplex chronicus",
+   "aliases": [
+    "lichen simplex chronicus",
+    "neurodermatitis",
+    "itch scratch cycle"
+   ],
+   "mergedFrom": [
+    "Lichen simplex chronicus"
+   ]
+  },
+  {
+   "conceptId": "DER-dyshidrotic-eczema",
+   "title": "Dyshidrotic eczema (pompholyx)",
+   "aliases": [
+    "dyshidrotic eczema",
+    "pompholyx",
+    "tapioca vesicles"
+   ],
+   "mergedFrom": [
+    "Dyshidrotic eczema (pompholyx)"
+   ]
+  },
+  {
+   "conceptId": "DER-nummular-eczema",
+   "title": "Nummular eczema",
+   "aliases": [
+    "nummular eczema",
+    "discoid eczema",
+    "coin-shaped plaques"
+   ],
+   "mergedFrom": [
+    "Nummular eczema"
+   ]
+  },
+  {
+   "conceptId": "DER-stasis-dermatitis",
+   "title": "Stasis dermatitis",
+   "aliases": [
+    "stasis dermatitis",
+    "venous eczema",
+    "lipodermatosclerosis"
+   ],
+   "mergedFrom": [
+    "Stasis dermatitis"
+   ]
+  },
+  {
+   "conceptId": "DER-perioral-dermatitis",
+   "title": "Perioral dermatitis",
+   "aliases": [
+    "perioral dermatitis",
+    "periorificial dermatitis",
+    "steroid-induced rash"
+   ],
+   "mergedFrom": [
+    "Perioral dermatitis"
+   ]
+  },
+  {
+   "conceptId": "DER-actinic-keratosis",
+   "title": "Actinic keratosis",
+   "aliases": [
+    "actinic keratosis",
+    "solar keratosis",
+    "field cancerization"
+   ],
+   "mergedFrom": [
+    "Actinic keratosis"
+   ]
+  },
+  {
+   "conceptId": "DER-bowen-disease",
+   "title": "Bowen disease (SCC in situ)",
+   "aliases": [
+    "bowen disease",
+    "scc in situ",
+    "erythroplasia of queyrat"
+   ],
+   "mergedFrom": [
+    "Bowen disease (SCC in situ)"
+   ]
+  },
+  {
+   "conceptId": "DER-keratoacanthoma",
+   "title": "Keratoacanthoma",
+   "aliases": [
+    "keratoacanthoma",
+    "crateriform nodule",
+    "central keratin plug"
+   ],
+   "mergedFrom": [
+    "Keratoacanthoma"
+   ]
+  },
+  {
+   "conceptId": "DER-merkel-cell-carcinoma",
+   "title": "Merkel cell carcinoma",
+   "aliases": [
+    "merkel cell carcinoma",
+    "mcpyv",
+    "ck20 perinuclear dot"
+   ],
+   "mergedFrom": [
+    "Merkel cell carcinoma"
+   ]
+  },
+  {
+   "conceptId": "DER-paget-disease-of-the-breast",
+   "title": "Paget disease of the breast",
+   "aliases": [
+    "mammary paget disease",
+    "nipple eczema cancer",
+    "paget cells"
+   ],
+   "mergedFrom": [
+    "Paget disease of the breast"
+   ]
+  },
+  {
+   "conceptId": "DER-dermatofibroma",
+   "title": "Dermatofibroma",
+   "aliases": [
+    "dermatofibroma",
+    "fibrous histiocytoma",
+    "dimple sign"
+   ],
+   "mergedFrom": [
+    "Dermatofibroma"
+   ]
+  },
+  {
+   "conceptId": "DER-keloid-and-hypertrophic-scar",
+   "title": "Keloid and hypertrophic scar",
+   "aliases": [
+    "keloid",
+    "hypertrophic scar",
+    "keloidal collagen"
+   ],
+   "mergedFrom": [
+    "Keloid and hypertrophic scar"
+   ]
+  },
+  {
+   "conceptId": "DER-pyogenic-granuloma",
+   "title": "Pyogenic granuloma",
+   "aliases": [
+    "pyogenic granuloma",
+    "lobular hemangioma",
+    "epulis gravidarum"
+   ],
+   "mergedFrom": [
+    "Pyogenic granuloma"
+   ]
+  },
+  {
+   "conceptId": "DER-erysipelas-and-cellulitis",
+   "title": "Erysipelas and cellulitis",
+   "aliases": [
+    "erysipelas",
+    "cellulitis",
+    "st anthony fire"
+   ],
+   "mergedFrom": [
+    "Erysipelas and cellulitis"
+   ]
+  },
+  {
+   "conceptId": "DER-ecthyma-and-ecthyma-gangrenosum",
+   "title": "Ecthyma and ecthyma gangrenosum",
+   "aliases": [
+    "ecthyma gangrenosum",
+    "ecthyma",
+    "pseudomonas eschar"
+   ],
+   "mergedFrom": [
+    "Ecthyma and ecthyma gangrenosum"
+   ]
+  },
+  {
+   "conceptId": "DER-necrotizing-fasciitis",
+   "title": "Necrotizing fasciitis",
+   "aliases": [
+    "necrotizing fasciitis",
+    "fournier gangrene",
+    "surgical debridement"
+   ],
+   "mergedFrom": [
+    "Necrotizing fasciitis"
+   ]
+  },
+  {
+   "conceptId": "DER-carbuncle-and-furuncle",
+   "title": "Carbuncle and furuncle",
+   "aliases": [
+    "carbuncle",
+    "furuncle",
+    "staphylococcal boil"
+   ],
+   "mergedFrom": [
+    "Carbuncle and furuncle"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-anthrax",
+   "title": "Cutaneous anthrax",
+   "aliases": [
+    "cutaneous anthrax",
+    "malignant pustule",
+    "bacillus anthracis"
+   ],
+   "mergedFrom": [
+    "Cutaneous anthrax"
+   ]
+  },
+  {
+   "conceptId": "DER-scrofuloderma",
+   "title": "Scrofuloderma",
+   "aliases": [
+    "scrofuloderma",
+    "tuberculosis colliquativa",
+    "cold abscess sinus"
+   ],
+   "mergedFrom": [
+    "Scrofuloderma"
+   ]
+  },
+  {
+   "conceptId": "DER-tuberculosis-verrucosa-cutis",
+   "title": "Tuberculosis verrucosa cutis",
+   "aliases": [
+    "tbvc",
+    "prosector wart",
+    "warty cutaneous tb"
+   ],
+   "mergedFrom": [
+    "Tuberculosis verrucosa cutis"
+   ]
+  },
+  {
+   "conceptId": "DER-verruca-vulgaris",
+   "title": "Verruca vulgaris (viral warts)",
+   "aliases": [
+    "verruca vulgaris",
+    "common warts",
+    "plantar warts"
+   ],
+   "mergedFrom": [
+    "Verruca vulgaris (viral warts)"
+   ]
+  },
+  {
+   "conceptId": "DER-hand-foot-and-mouth-disease",
+   "title": "Hand-foot-and-mouth disease",
+   "aliases": [
+    "hfmd",
+    "coxsackievirus a16",
+    "onychomadesis"
+   ],
+   "mergedFrom": [
+    "Hand-foot-and-mouth disease"
+   ]
+  },
+  {
+   "conceptId": "DER-eczema-herpeticum",
+   "title": "Eczema herpeticum",
+   "aliases": [
+    "eczema herpeticum",
+    "kaposi varicelliform",
+    "punched out erosions"
+   ],
+   "mergedFrom": [
+    "Eczema herpeticum"
+   ]
+  },
+  {
+   "conceptId": "DER-agep",
+   "title": "AGEP (acute pustular drug eruption)",
+   "aliases": [
+    "agep",
+    "exanthematous pustulosis",
+    "pinpoint pustules"
+   ],
+   "mergedFrom": [
+    "AGEP (acute pustular drug eruption)"
+   ]
+  },
+  {
+   "conceptId": "DER-leukocytoclastic-vasculitis",
+   "title": "Leukocytoclastic vasculitis",
+   "aliases": [
+    "lcv",
+    "palpable purpura",
+    "fibrinoid necrosis"
+   ],
+   "mergedFrom": [
+    "Leukocytoclastic vasculitis"
+   ]
+  },
+  {
+   "conceptId": "DER-iga-vasculitis",
+   "title": "IgA vasculitis (Henoch-Schonlein)",
+   "aliases": [
+    "iga vasculitis",
+    "hsp",
+    "henoch schonlein"
+   ],
+   "mergedFrom": [
+    "IgA vasculitis (Henoch-Schonlein)"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-annulare-centrifugum",
+   "title": "Erythema annulare centrifugum",
+   "aliases": [
+    "erythema annulare",
+    "eac",
+    "trailing scale"
+   ],
+   "mergedFrom": [
+    "Erythema annulare centrifugum"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-ab-igne",
+   "title": "Erythema ab igne",
+   "aliases": [
+    "erythema ab igne",
+    "toasted skin",
+    "kangri cancer"
+   ],
+   "mergedFrom": [
+    "Erythema ab igne"
+   ]
+  },
+  {
+   "conceptId": "DER-necrobiosis-lipoidica",
+   "title": "Necrobiosis lipoidica",
+   "aliases": [
+    "necrobiosis lipoidica",
+    "shin diabetic plaque",
+    "layered granuloma"
+   ],
+   "mergedFrom": [
+    "Necrobiosis lipoidica"
+   ]
+  },
+  {
+   "conceptId": "DER-pretibial-myxedema",
+   "title": "Pretibial myxedema",
+   "aliases": [
+    "pretibial myxedema",
+    "thyroid dermopathy",
+    "graves shin plaque"
+   ],
+   "mergedFrom": [
+    "Pretibial myxedema"
+   ]
+  },
+  {
+   "conceptId": "DER-subcorneal-pustular-dermatosis",
+   "title": "Subcorneal pustular dermatosis",
+   "aliases": [
+    "sneddon wilkinson",
+    "hypopyon pustule",
+    "subcorneal pustulosis"
+   ],
+   "mergedFrom": [
+    "Subcorneal pustular dermatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-mucous-membrane-pemphigoid",
+   "title": "Mucous membrane pemphigoid",
+   "aliases": [
+    "cicatricial pemphigoid",
+    "ocular pemphigoid",
+    "symblepharon"
+   ],
+   "mergedFrom": [
+    "Mucous membrane pemphigoid"
+   ]
+  },
+  {
+   "conceptId": "DER-paraneoplastic-pemphigus",
+   "title": "Paraneoplastic pemphigus",
+   "aliases": [
+    "paraneoplastic pemphigus",
+    "rat bladder iif",
+    "castleman pemphigus"
+   ],
+   "mergedFrom": [
+    "Paraneoplastic pemphigus"
+   ]
+  },
+  {
+   "conceptId": "DER-epidermolysis-bullosa-simplex",
+   "title": "Epidermolysis bullosa simplex",
+   "aliases": [
+    "eb simplex",
+    "krt5 krt14",
+    "weber cockayne"
+   ],
+   "mergedFrom": [
+    "Epidermolysis bullosa simplex"
+   ]
+  },
+  {
+   "conceptId": "DER-x-linked-ichthyosis",
+   "title": "X-linked ichthyosis",
+   "aliases": [
+    "x-linked ichthyosis",
+    "steroid sulfatase",
+    "corneal opacities"
+   ],
+   "mergedFrom": [
+    "X-linked ichthyosis"
+   ]
+  },
+  {
+   "conceptId": "DER-lamellar-ichthyosis",
+   "title": "Lamellar ichthyosis",
+   "aliases": [
+    "lamellar ichthyosis",
+    "collodion baby",
+    "tgm1 mutation"
+   ],
+   "mergedFrom": [
+    "Lamellar ichthyosis"
+   ]
+  },
+  {
+   "conceptId": "DER-sturge-weber-syndrome",
+   "title": "Sturge-Weber syndrome",
+   "aliases": [
+    "sturge-weber syndrome",
+    "port-wine stain",
+    "gnaq mutation"
+   ],
+   "mergedFrom": [
+    "Sturge-Weber syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-mongolian-spot",
+   "title": "Mongolian spot (dermal melanocytosis)",
+   "aliases": [
+    "mongolian spot",
+    "dermal melanocytosis",
+    "tyndall effect"
+   ],
+   "mergedFrom": [
+    "Mongolian spot (dermal melanocytosis)"
+   ]
+  },
+  {
+   "conceptId": "DER-pitted-keratolysis",
+   "title": "Pitted keratolysis",
+   "aliases": [
+    "keratolysis plantare",
+    "pitted plantar skin",
+    "corynebacterial foot"
+   ],
+   "mergedFrom": [
+    "Pitted keratolysis"
+   ]
+  },
+  {
+   "conceptId": "DER-trichomycosis-axillaris",
+   "title": "Trichomycosis axillaris",
+   "aliases": [
+    "trichobacteriosis",
+    "axillary hair concretions",
+    "corynebacterium tenuis"
+   ],
+   "mergedFrom": [
+    "Trichomycosis axillaris"
+   ]
+  },
+  {
+   "conceptId": "DER-erysipeloid",
+   "title": "Erysipeloid",
+   "aliases": [
+    "erysipeloid of rosenbach",
+    "erysipelothrix infection",
+    "fish handler disease"
+   ],
+   "mergedFrom": [
+    "Erysipeloid"
+   ]
+  },
+  {
+   "conceptId": "DER-bacillary-angiomatosis",
+   "title": "Bacillary angiomatosis",
+   "aliases": [
+    "bartonella henselae",
+    "epithelioid angiomatosis",
+    "hiv vascular papules"
+   ],
+   "mergedFrom": [
+    "Bacillary angiomatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-cat-scratch-disease",
+   "title": "Cat-scratch disease (cutaneous)",
+   "aliases": [
+    "cat scratch disease",
+    "parinaud oculoglandular",
+    "bartonella lymphadenitis"
+   ],
+   "mergedFrom": [
+    "Cat-scratch disease (cutaneous)"
+   ]
+  },
+  {
+   "conceptId": "DER-pinta",
+   "title": "Pinta (Treponema carateum)",
+   "aliases": [
+    "pinta treponematosis",
+    "treponema carateum",
+    "endemic treponematosis"
+   ],
+   "mergedFrom": [
+    "Pinta (Treponema carateum)"
+   ]
+  },
+  {
+   "conceptId": "DER-bejel",
+   "title": "Bejel (endemic syphilis)",
+   "aliases": [
+    "bejel",
+    "endemic syphilis",
+    "treponema endemicum"
+   ],
+   "mergedFrom": [
+    "Bejel (endemic syphilis)"
+   ]
+  },
+  {
+   "conceptId": "DER-orf-and-milker-s-nodule",
+   "title": "Orf and milker's nodule",
+   "aliases": [
+    "orf virus",
+    "ecthyma contagiosum",
+    "milkers nodule",
+    "parapoxvirus"
+   ],
+   "mergedFrom": [
+    "Orf and milker's nodule"
+   ]
+  },
+  {
+   "conceptId": "DER-herpangina",
+   "title": "Herpangina",
+   "aliases": [
+    "coxsackie pharyngitis",
+    "posterior oral vesicles",
+    "enteroviral herpangina"
+   ],
+   "mergedFrom": [
+    "Herpangina"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-infectiosum",
+   "title": "Erythema infectiosum (fifth disease)",
+   "aliases": [
+    "fifth disease",
+    "slapped cheek rash",
+    "parvovirus b19 rash"
+   ],
+   "mergedFrom": [
+    "Erythema infectiosum (fifth disease)"
+   ]
+  },
+  {
+   "conceptId": "DER-roseola-infantum",
+   "title": "Roseola infantum (exanthem subitum)",
+   "aliases": [
+    "roseola infantum",
+    "exanthem subitum",
+    "sixth disease",
+    "hhv-6 rash"
+   ],
+   "mergedFrom": [
+    "Roseola infantum (exanthem subitum)"
+   ]
+  },
+  {
+   "conceptId": "DER-gianotti-crosti-syndrome",
+   "title": "Gianotti-Crosti syndrome",
+   "aliases": [
+    "papular acrodermatitis",
+    "gianotti crosti",
+    "acrodermatitis childhood"
+   ],
+   "mergedFrom": [
+    "Gianotti-Crosti syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-tinea-nigra",
+   "title": "Tinea nigra",
+   "aliases": [
+    "hortaea werneckii",
+    "palmar black macule",
+    "phaeohyphomycosis palm"
+   ],
+   "mergedFrom": [
+    "Tinea nigra"
+   ]
+  },
+  {
+   "conceptId": "DER-piedra",
+   "title": "Piedra (black and white)",
+   "aliases": [
+    "black piedra",
+    "white piedra",
+    "piedraia hortae",
+    "trichosporonosis"
+   ],
+   "mergedFrom": [
+    "Piedra (black and white)"
+   ]
+  },
+  {
+   "conceptId": "DER-phaeohyphomycosis",
+   "title": "Phaeohyphomycosis",
+   "aliases": [
+    "dematiaceous fungus",
+    "phaeomycotic cyst",
+    "exophiala jeanselmei"
+   ],
+   "mergedFrom": [
+    "Phaeohyphomycosis"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-histoplasmosis",
+   "title": "Cutaneous histoplasmosis",
+   "aliases": [
+    "histoplasma capsulatum",
+    "molluscum-like papules",
+    "hiv histoplasmosis"
+   ],
+   "mergedFrom": [
+    "Cutaneous histoplasmosis"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-blastomycosis",
+   "title": "Cutaneous blastomycosis",
+   "aliases": [
+    "blastomyces dermatitidis",
+    "verrucous blastomycosis",
+    "broad-based budding yeast"
+   ],
+   "mergedFrom": [
+    "Cutaneous blastomycosis"
+   ]
+  },
+  {
+   "conceptId": "DER-onchocerciasis",
+   "title": "Onchocerciasis (river blindness)",
+   "aliases": [
+    "onchocerciasis",
+    "onchocerca volvulus",
+    "leopard skin",
+    "sowda"
+   ],
+   "mergedFrom": [
+    "Onchocerciasis (river blindness)"
+   ]
+  },
+  {
+   "conceptId": "DER-loiasis",
+   "title": "Loiasis (Calabar swellings)",
+   "aliases": [
+    "loiasis",
+    "loa loa",
+    "calabar swellings",
+    "african eye worm"
+   ],
+   "mergedFrom": [
+    "Loiasis (Calabar swellings)"
+   ]
+  },
+  {
+   "conceptId": "DER-tungiasis",
+   "title": "Tungiasis (sand flea)",
+   "aliases": [
+    "tungiasis",
+    "tunga penetrans",
+    "jigger flea",
+    "sand flea"
+   ],
+   "mergedFrom": [
+    "Tungiasis (sand flea)"
+   ]
+  },
+  {
+   "conceptId": "DER-myiasis",
+   "title": "Myiasis (cutaneous)",
+   "aliases": [
+    "cutaneous myiasis",
+    "furuncular myiasis",
+    "dermatobia hominis",
+    "botfly larva"
+   ],
+   "mergedFrom": [
+    "Myiasis (cutaneous)"
+   ]
+  },
+  {
+   "conceptId": "DER-demodicosis",
+   "title": "Demodicosis",
+   "aliases": [
+    "demodex folliculorum",
+    "demodex folliculitis",
+    "pityriasis folliculorum",
+    "demodex blepharitis"
+   ],
+   "mergedFrom": [
+    "Demodicosis"
+   ]
+  },
+  {
+   "conceptId": "DER-miliaria",
+   "title": "Miliaria (prickly heat)",
+   "aliases": [
+    "miliaria crystallina",
+    "miliaria rubra",
+    "miliaria profunda",
+    "prickly heat"
+   ],
+   "mergedFrom": [
+    "Miliaria (prickly heat)"
+   ]
+  },
+  {
+   "conceptId": "DER-asteatotic-eczema",
+   "title": "Asteatotic eczema (eczema craquele)",
+   "aliases": [
+    "asteatotic eczema",
+    "eczema craquele",
+    "xerotic eczema",
+    "winter itch"
+   ],
+   "mergedFrom": [
+    "Asteatotic eczema (eczema craquele)"
+   ]
+  },
+  {
+   "conceptId": "DER-pityriasis-lichenoides",
+   "title": "Pityriasis lichenoides (PLEVA / PLC)",
+   "aliases": [
+    "pleva",
+    "pityriasis lichenoides",
+    "mucha-habermann",
+    "plc chronica"
+   ],
+   "mergedFrom": [
+    "Pityriasis lichenoides (PLEVA / PLC)"
+   ]
+  },
+  {
+   "conceptId": "DER-lichen-nitidus",
+   "title": "Lichen nitidus",
+   "aliases": [
+    "lichen nitidus",
+    "claw clutching a ball",
+    "pinpoint shiny papules"
+   ],
+   "mergedFrom": [
+    "Lichen nitidus"
+   ]
+  },
+  {
+   "conceptId": "DER-lichen-striatus",
+   "title": "Lichen striatus",
+   "aliases": [
+    "lichen striatus",
+    "blaschkoid dermatitis",
+    "linear blaschko papules"
+   ],
+   "mergedFrom": [
+    "Lichen striatus"
+   ]
+  },
+  {
+   "conceptId": "DER-lichen-planopilaris",
+   "title": "Lichen planopilaris",
+   "aliases": [
+    "lichen planopilaris",
+    "graham-little syndrome",
+    "scarring follicular lp"
+   ],
+   "mergedFrom": [
+    "Lichen planopilaris"
+   ]
+  },
+  {
+   "conceptId": "DER-frontal-fibrosing-alopecia",
+   "title": "Frontal fibrosing alopecia",
+   "aliases": [
+    "frontal fibrosing",
+    "band-like hairline loss",
+    "lonely hair sign"
+   ],
+   "mergedFrom": [
+    "Frontal fibrosing alopecia"
+   ]
+  },
+  {
+   "conceptId": "DER-cicatricial-alopecia",
+   "title": "Cicatricial alopecia (CCCA)",
+   "aliases": [
+    "ccca alopecia",
+    "hot comb alopecia",
+    "vertex scarring alopecia"
+   ],
+   "mergedFrom": [
+    "Cicatricial alopecia (CCCA)"
+   ]
+  },
+  {
+   "conceptId": "DER-trichotillomania",
+   "title": "Trichotillomania",
+   "aliases": [
+    "trichotillomania",
+    "hair-pulling disorder",
+    "trichomalacia",
+    "rapunzel syndrome"
+   ],
+   "mergedFrom": [
+    "Trichotillomania"
+   ]
+  },
+  {
+   "conceptId": "DER-traction-alopecia",
+   "title": "Traction alopecia",
+   "aliases": [
+    "traction alopecia",
+    "fringe sign alopecia",
+    "hair casts alopecia"
+   ],
+   "mergedFrom": [
+    "Traction alopecia"
+   ]
+  },
+  {
+   "conceptId": "DER-anagen-effluvium",
+   "title": "Anagen effluvium",
+   "aliases": [
+    "anagen effluvium",
+    "chemotherapy alopecia",
+    "pohl-pinkus constrictions"
+   ],
+   "mergedFrom": [
+    "Anagen effluvium"
+   ]
+  },
+  {
+   "conceptId": "DER-onychomycosis",
+   "title": "Onychomycosis (nail fungus)",
+   "aliases": [
+    "onychomycosis",
+    "tinea unguium",
+    "dlso nail fungus",
+    "proximal subungual"
+   ],
+   "mergedFrom": [
+    "Onychomycosis (nail fungus)"
+   ]
+  },
+  {
+   "conceptId": "DER-paronychia",
+   "title": "Paronychia (acute and chronic)",
+   "aliases": [
+    "acute paronychia",
+    "chronic paronychia",
+    "nail fold infection"
+   ],
+   "mergedFrom": [
+    "Paronychia (acute and chronic)"
+   ]
+  },
+  {
+   "conceptId": "DER-yellow-nail-syndrome",
+   "title": "Yellow nail syndrome",
+   "aliases": [
+    "yellow nail syndrome",
+    "xanthonychia triad",
+    "lymphedema pleural nails"
+   ],
+   "mergedFrom": [
+    "Yellow nail syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-pseudoxanthoma-elasticum",
+   "title": "Pseudoxanthoma elasticum (PXE)",
+   "aliases": [
+    "pseudoxanthoma elasticum",
+    "pxe abcc6",
+    "plucked chicken skin",
+    "angioid streaks"
+   ],
+   "mergedFrom": [
+    "Pseudoxanthoma elasticum (PXE)"
+   ]
+  },
+  {
+   "conceptId": "DER-ehlers-danlos-syndrome",
+   "title": "Ehlers-Danlos syndrome (cutaneous)",
+   "aliases": [
+    "ehlers-danlos syndrome",
+    "cigarette paper scars",
+    "hyperextensible skin"
+   ],
+   "mergedFrom": [
+    "Ehlers-Danlos syndrome (cutaneous)"
+   ]
+  },
+  {
+   "conceptId": "DER-cutis-laxa",
+   "title": "Cutis laxa",
+   "aliases": [
+    "cutis laxa",
+    "elastolysis",
+    "pendulous inelastic skin"
+   ],
+   "mergedFrom": [
+    "Cutis laxa"
+   ]
+  },
+  {
+   "conceptId": "DER-harlequin-ichthyosis",
+   "title": "Harlequin ichthyosis",
+   "aliases": [
+    "harlequin ichthyosis",
+    "ichthyosis fetalis",
+    "abca12 mutation"
+   ],
+   "mergedFrom": [
+    "Harlequin ichthyosis"
+   ]
+  },
+  {
+   "conceptId": "DER-junctional-epidermolysis-bullosa",
+   "title": "Junctional epidermolysis bullosa",
+   "aliases": [
+    "junctional eb",
+    "herlitz jeb",
+    "laminin 332 defect",
+    "lamina lucida blister"
+   ],
+   "mergedFrom": [
+    "Junctional epidermolysis bullosa"
+   ]
+  },
+  {
+   "conceptId": "DER-oculocutaneous-albinism",
+   "title": "Oculocutaneous albinism",
+   "aliases": [
+    "albinism",
+    "oca1 tyrosinase",
+    "hermansky-pudlak",
+    "chediak-higashi"
+   ],
+   "mergedFrom": [
+    "Oculocutaneous albinism"
+   ]
+  },
+  {
+   "conceptId": "DER-piebaldism",
+   "title": "Piebaldism",
+   "aliases": [
+    "piebaldism",
+    "white forelock kit",
+    "congenital leukoderma"
+   ],
+   "mergedFrom": [
+    "Piebaldism"
+   ]
+  },
+  {
+   "conceptId": "DER-waardenburg-syndrome",
+   "title": "Waardenburg syndrome",
+   "aliases": [
+    "waardenburg syndrome",
+    "dystopia canthorum",
+    "pax3 mitf deafness"
+   ],
+   "mergedFrom": [
+    "Waardenburg syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-peutz-jeghers-syndrome",
+   "title": "Peutz-Jeghers syndrome",
+   "aliases": [
+    "peutz-jeghers syndrome",
+    "stk11 lkb1",
+    "mucocutaneous lentigines"
+   ],
+   "mergedFrom": [
+    "Peutz-Jeghers syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-gorlin-syndrome",
+   "title": "Gorlin syndrome (nevoid BCC)",
+   "aliases": [
+    "gorlin syndrome",
+    "gorlin-goltz",
+    "ptch1 palmar pits",
+    "nevoid bcc syndrome"
+   ],
+   "mergedFrom": [
+    "Gorlin syndrome (nevoid BCC)"
+   ]
+  },
+  {
+   "conceptId": "DER-gardner-syndrome",
+   "title": "Gardner syndrome",
+   "aliases": [
+    "gardner syndrome",
+    "apc osteomas cysts",
+    "fap epidermoid cysts"
+   ],
+   "mergedFrom": [
+    "Gardner syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-cowden-syndrome",
+   "title": "Cowden syndrome (PTEN)",
+   "aliases": [
+    "cowden syndrome",
+    "pten hamartoma",
+    "trichilemmomas",
+    "lhermitte-duclos"
+   ],
+   "mergedFrom": [
+    "Cowden syndrome (PTEN)"
+   ]
+  },
+  {
+   "conceptId": "DER-birt-hogg-dube-syndrome",
+   "title": "Birt-Hogg-Dube syndrome",
+   "aliases": [
+    "birt-hogg-dube",
+    "flcn folliculin",
+    "fibrofolliculomas"
+   ],
+   "mergedFrom": [
+    "Birt-Hogg-Dube syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-klippel-trenaunay-syndrome",
+   "title": "Klippel-Trenaunay syndrome",
+   "aliases": [
+    "klippel-trenaunay",
+    "clvm vascular triad",
+    "port-wine leg overgrowth"
+   ],
+   "mergedFrom": [
+    "Klippel-Trenaunay syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-fox-fordyce-disease",
+   "title": "Fox-Fordyce disease",
+   "aliases": [
+    "fox-fordyce disease",
+    "apocrine miliaria",
+    "axillary pruritic papules"
+   ],
+   "mergedFrom": [
+    "Fox-Fordyce disease"
+   ]
+  },
+  {
+   "conceptId": "DER-acne-keloidalis-nuchae",
+   "title": "Acne keloidalis nuchae",
+   "aliases": [
+    "acne keloidalis nuchae",
+    "nuchal keloidal papules",
+    "occipital folliculitis"
+   ],
+   "mergedFrom": [
+    "Acne keloidalis nuchae"
+   ]
+  },
+  {
+   "conceptId": "DER-folliculitis-decalvans",
+   "title": "Folliculitis decalvans",
+   "aliases": [
+    "folliculitis decalvans",
+    "tufted hair folliculitis",
+    "polytrichia scarring"
+   ],
+   "mergedFrom": [
+    "Folliculitis decalvans"
+   ]
+  },
+  {
+   "conceptId": "DER-dissecting-cellulitis-of-scalp",
+   "title": "Dissecting cellulitis of scalp",
+   "aliases": [
+    "dissecting cellulitis",
+    "hoffman disease scalp",
+    "perifolliculitis capitis"
+   ],
+   "mergedFrom": [
+    "Dissecting cellulitis of scalp"
+   ]
+  },
+  {
+   "conceptId": "DER-pseudofolliculitis-barbae",
+   "title": "Pseudofolliculitis barbae",
+   "aliases": [
+    "pseudofolliculitis",
+    "razor bumps",
+    "ingrown beard hairs"
+   ],
+   "mergedFrom": [
+    "Pseudofolliculitis barbae"
+   ]
+  },
+  {
+   "conceptId": "DER-eosinophilic-pustular-folliculitis",
+   "title": "Eosinophilic pustular folliculitis",
+   "aliases": [
+    "ofuji disease",
+    "eosinophilic folliculitis",
+    "hiv pruritic folliculitis"
+   ],
+   "mergedFrom": [
+    "Eosinophilic pustular folliculitis"
+   ]
+  },
+  {
+   "conceptId": "DER-polymorphous-light-eruption",
+   "title": "Polymorphous light eruption",
+   "aliases": [
+    "pmle",
+    "polymorphic light",
+    "photohardening rash"
+   ],
+   "mergedFrom": [
+    "Polymorphous light eruption"
+   ]
+  },
+  {
+   "conceptId": "DER-solar-urticaria",
+   "title": "Solar urticaria",
+   "aliases": [
+    "solar urticaria",
+    "sunlight wheals",
+    "immediate uv hives"
+   ],
+   "mergedFrom": [
+    "Solar urticaria"
+   ]
+  },
+  {
+   "conceptId": "DER-chronic-actinic-dermatitis",
+   "title": "Chronic actinic dermatitis",
+   "aliases": [
+    "chronic actinic rash",
+    "actinic reticuloid",
+    "persistent light reaction"
+   ],
+   "mergedFrom": [
+    "Chronic actinic dermatitis"
+   ]
+  },
+  {
+   "conceptId": "DER-phytophotodermatitis",
+   "title": "Phytophotodermatitis",
+   "aliases": [
+    "phytophotodermatitis",
+    "margarita dermatitis",
+    "furocoumarin psoralen"
+   ],
+   "mergedFrom": [
+    "Phytophotodermatitis"
+   ]
+  },
+  {
+   "conceptId": "DER-erythropoietic-protoporphyria",
+   "title": "Erythropoietic protoporphyria",
+   "aliases": [
+    "epp protoporphyria",
+    "ferrochelatase defect",
+    "nonblistering porphyria"
+   ],
+   "mergedFrom": [
+    "Erythropoietic protoporphyria"
+   ]
+  },
+  {
+   "conceptId": "DER-congenital-erythropoietic-porphyria",
+   "title": "Congenital erythropoietic porphyria",
+   "aliases": [
+    "gunther disease",
+    "cep uros defect",
+    "erythrodontia porphyria"
+   ],
+   "mergedFrom": [
+    "Congenital erythropoietic porphyria"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-induratum-of-bazin",
+   "title": "Erythema induratum of Bazin",
+   "aliases": [
+    "erythema induratum",
+    "bazin disease",
+    "nodular vasculitis"
+   ],
+   "mergedFrom": [
+    "Erythema induratum of Bazin"
+   ]
+  },
+  {
+   "conceptId": "DER-lipodermatosclerosis",
+   "title": "Lipodermatosclerosis",
+   "aliases": [
+    "lipodermatosclerosis",
+    "inverted champagne leg",
+    "sclerosing panniculitis"
+   ],
+   "mergedFrom": [
+    "Lipodermatosclerosis"
+   ]
+  },
+  {
+   "conceptId": "DER-subcutaneous-fat-necrosis-newborn",
+   "title": "Subcutaneous fat necrosis newborn",
+   "aliases": [
+    "scfn newborn",
+    "neonatal fat necrosis",
+    "needle-shaped clefts"
+   ],
+   "mergedFrom": [
+    "Subcutaneous fat necrosis newborn"
+   ]
+  },
+  {
+   "conceptId": "DER-calciphylaxis",
+   "title": "Calciphylaxis (uremic arteriolopathy)",
+   "aliases": [
+    "calciphylaxis",
+    "calcific arteriolopathy",
+    "uremic retiform purpura"
+   ],
+   "mergedFrom": [
+    "Calciphylaxis (uremic arteriolopathy)"
+   ]
+  },
+  {
+   "conceptId": "DER-livedoid-vasculopathy",
+   "title": "Livedoid vasculopathy",
+   "aliases": [
+    "livedoid vasculopathy",
+    "atrophie blanche",
+    "occlusive vasculopathy"
+   ],
+   "mergedFrom": [
+    "Livedoid vasculopathy"
+   ]
+  },
+  {
+   "conceptId": "DER-pernio",
+   "title": "Pernio (chilblains)",
+   "aliases": [
+    "pernio",
+    "chilblains",
+    "cold acral papules"
+   ],
+   "mergedFrom": [
+    "Pernio (chilblains)"
+   ]
+  },
+  {
+   "conceptId": "DER-erythromelalgia",
+   "title": "Erythromelalgia",
+   "aliases": [
+    "erythromelalgia",
+    "mitchell disease",
+    "burning feet erythema"
+   ],
+   "mergedFrom": [
+    "Erythromelalgia"
+   ]
+  },
+  {
+   "conceptId": "DER-nevus-of-ota-and-ito",
+   "title": "Nevus of Ota and Ito",
+   "aliases": [
+    "nevus of ota",
+    "nevus of ito",
+    "oculodermal melanocytosis"
+   ],
+   "mergedFrom": [
+    "Nevus of Ota and Ito"
+   ]
+  },
+  {
+   "conceptId": "DER-nevus-depigmentosus",
+   "title": "Nevus depigmentosus",
+   "aliases": [
+    "nevus depigmentosus",
+    "nevus achromicus",
+    "congenital hypopigmented"
+   ],
+   "mergedFrom": [
+    "Nevus depigmentosus"
+   ]
+  },
+  {
+   "conceptId": "DER-idiopathic-guttate-hypomelanosis",
+   "title": "Idiopathic guttate hypomelanosis",
+   "aliases": [
+    "igh hypomelanosis",
+    "guttate hypomelanosis",
+    "porcelain white macules"
+   ],
+   "mergedFrom": [
+    "Idiopathic guttate hypomelanosis"
+   ]
+  },
+  {
+   "conceptId": "DER-riehl-melanosis-and-ashy-dermatosis",
+   "title": "Riehl melanosis and ashy dermatosis",
+   "aliases": [
+    "riehl melanosis",
+    "ashy dermatosis",
+    "erythema dyschromicum"
+   ],
+   "mergedFrom": [
+    "Riehl melanosis and ashy dermatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-becker-nevus",
+   "title": "Becker nevus (Becker melanosis)",
+   "aliases": [
+    "becker nevus",
+    "becker melanosis",
+    "hairy shoulder patch"
+   ],
+   "mergedFrom": [
+    "Becker nevus (Becker melanosis)"
+   ]
+  },
+  {
+   "conceptId": "DER-blue-nevus",
+   "title": "Blue nevus",
+   "aliases": [
+    "blue nevus",
+    "dermal melanocytoma",
+    "tyndall effect nevus"
+   ],
+   "mergedFrom": [
+    "Blue nevus"
+   ]
+  },
+  {
+   "conceptId": "DER-dermatofibrosarcoma-protuberans",
+   "title": "Dermatofibrosarcoma protuberans",
+   "aliases": [
+    "dfsp sarcoma",
+    "col1a1-pdgfb",
+    "cd34 storiform tumor"
+   ],
+   "mergedFrom": [
+    "Dermatofibrosarcoma protuberans"
+   ]
+  },
+  {
+   "conceptId": "DER-pilomatricoma",
+   "title": "Pilomatricoma (Malherbe epithelioma)",
+   "aliases": [
+    "pilomatricoma",
+    "pilomatrixoma",
+    "ghost shadow cells",
+    "tent sign nodule"
+   ],
+   "mergedFrom": [
+    "Pilomatricoma (Malherbe epithelioma)"
+   ]
+  },
+  {
+   "conceptId": "DER-epidermal-inclusion-cyst",
+   "title": "Epidermal inclusion cyst",
+   "aliases": [
+    "epidermoid cyst",
+    "epidermal inclusion cyst",
+    "central punctum cyst"
+   ],
+   "mergedFrom": [
+    "Epidermal inclusion cyst"
+   ]
+  },
+  {
+   "conceptId": "DER-pilar-cyst",
+   "title": "Pilar (trichilemmal) cyst",
+   "aliases": [
+    "pilar cyst",
+    "trichilemmal cyst",
+    "scalp keratin cyst"
+   ],
+   "mergedFrom": [
+    "Pilar (trichilemmal) cyst"
+   ]
+  },
+  {
+   "conceptId": "DER-syringoma",
+   "title": "Syringoma",
+   "aliases": [
+    "syringoma",
+    "eyelid eccrine papules",
+    "tadpole duct histology"
+   ],
+   "mergedFrom": [
+    "Syringoma"
+   ]
+  },
+  {
+   "conceptId": "DER-chondroid-syringoma",
+   "title": "Chondroid syringoma (mixed tumor)",
+   "aliases": [
+    "chondroid syringoma",
+    "mixed tumor of skin",
+    "cutaneous mixed tumor"
+   ],
+   "mergedFrom": [
+    "Chondroid syringoma (mixed tumor)"
+   ]
+  },
+  {
+   "conceptId": "DER-desmoplastic-trichoepithelioma",
+   "title": "Desmoplastic trichoepithelioma",
+   "aliases": [
+    "trichoepithelioma",
+    "desmoplastic dte",
+    "follicular benign tumor"
+   ],
+   "mergedFrom": [
+    "Desmoplastic trichoepithelioma"
+   ]
+  },
+  {
+   "conceptId": "DER-cylindroma",
+   "title": "Cylindroma (turban tumor)",
+   "aliases": [
+    "cylindroma",
+    "turban tumor",
+    "brooke-spiegler cyld"
+   ],
+   "mergedFrom": [
+    "Cylindroma (turban tumor)"
+   ]
+  },
+  {
+   "conceptId": "DER-angioma-serpiginosum",
+   "title": "Angioma serpiginosum",
+   "aliases": [
+    "angioma serpiginosum",
+    "serpiginous red lagoons",
+    "non-blanching ectasia"
+   ],
+   "mergedFrom": [
+    "Angioma serpiginosum"
+   ]
+  },
+  {
+   "conceptId": "DER-infantile-hemangioma",
+   "title": "Infantile hemangioma",
+   "aliases": [
+    "infantile hemangioma",
+    "strawberry mark glut1",
+    "phaces syndrome"
+   ],
+   "mergedFrom": [
+    "Infantile hemangioma"
+   ]
+  },
+  {
+   "conceptId": "DER-lymphangioma-circumscriptum",
+   "title": "Lymphangioma circumscriptum",
+   "aliases": [
+    "lymphangioma",
+    "frog spawn vesicles",
+    "hypopyon dermoscopy"
+   ],
+   "mergedFrom": [
+    "Lymphangioma circumscriptum"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-amyloidosis",
+   "title": "Cutaneous amyloidosis (macular/lichen)",
+   "aliases": [
+    "lichen amyloidosus",
+    "macular amyloidosis",
+    "rippled brown back"
+   ],
+   "mergedFrom": [
+    "Cutaneous amyloidosis (macular/lichen)"
+   ]
+  },
+  {
+   "conceptId": "DER-scleredema-of-buschke",
+   "title": "Scleredema of Buschke",
+   "aliases": [
+    "scleredema buschke",
+    "scleredema diabeticorum",
+    "woody upper back"
+   ],
+   "mergedFrom": [
+    "Scleredema of Buschke"
+   ]
+  },
+  {
+   "conceptId": "DER-scleromyxedema",
+   "title": "Scleromyxedema",
+   "aliases": [
+    "scleromyxedema",
+    "lichen myxedematosus",
+    "igg lambda mucinosis"
+   ],
+   "mergedFrom": [
+    "Scleromyxedema"
+   ]
+  },
+  {
+   "conceptId": "DER-eosinophilic-fasciitis",
+   "title": "Eosinophilic fasciitis",
+   "aliases": [
+    "eosinophilic fasciitis",
+    "shulman disease",
+    "groove sign fascia"
+   ],
+   "mergedFrom": [
+    "Eosinophilic fasciitis"
+   ]
+  },
+  {
+   "conceptId": "DER-cutaneous-xanthomas",
+   "title": "Cutaneous xanthomas",
+   "aliases": [
+    "eruptive xanthoma",
+    "tuberous xanthoma",
+    "tendinous xanthoma"
+   ],
+   "mergedFrom": [
+    "Cutaneous xanthomas"
+   ]
+  },
+  {
+   "conceptId": "DER-xanthelasma-palpebrarum",
+   "title": "Xanthelasma palpebrarum",
+   "aliases": [
+    "xanthelasma",
+    "eyelid cholesterol plaque",
+    "planar eyelid xanthoma"
+   ],
+   "mergedFrom": [
+    "Xanthelasma palpebrarum"
+   ]
+  },
+  {
+   "conceptId": "DER-juvenile-xanthogranuloma",
+   "title": "Juvenile xanthogranuloma",
+   "aliases": [
+    "juvenile xanthogranuloma",
+    "jxg touton giant cell",
+    "non-lch histiocytosis"
+   ],
+   "mergedFrom": [
+    "Juvenile xanthogranuloma"
+   ]
+  },
+  {
+   "conceptId": "DER-langerhans-cell-histiocytosis",
+   "title": "Langerhans cell histiocytosis (skin)",
+   "aliases": [
+    "langerhans histiocytosis",
+    "birbeck granules cd1a",
+    "letterer-siwe skin"
+   ],
+   "mergedFrom": [
+    "Langerhans cell histiocytosis (skin)"
+   ]
+  },
+  {
+   "conceptId": "DER-necrolytic-migratory-erythema",
+   "title": "Necrolytic migratory erythema",
+   "aliases": [
+    "necrolytic erythema",
+    "glucagonoma rash",
+    "nme paraneoplastic"
+   ],
+   "mergedFrom": [
+    "Necrolytic migratory erythema"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-gyratum-repens",
+   "title": "Erythema gyratum repens",
+   "aliases": [
+    "erythema gyratum repens",
+    "wood-grain rash",
+    "paraneoplastic erythema"
+   ],
+   "mergedFrom": [
+    "Erythema gyratum repens"
+   ]
+  },
+  {
+   "conceptId": "DER-acrokeratosis-paraneoplastica",
+   "title": "Acrokeratosis paraneoplastica (Bazex)",
+   "aliases": [
+    "bazex syndrome",
+    "acrokeratosis bazex",
+    "violaceous acral scale"
+   ],
+   "mergedFrom": [
+    "Acrokeratosis paraneoplastica (Bazex)"
+   ]
+  },
+  {
+   "conceptId": "DER-keratosis-pilaris",
+   "title": "Keratosis pilaris",
+   "aliases": [
+    "keratosis pilaris",
+    "chicken skin arms",
+    "follicular keratin plugs"
+   ],
+   "mergedFrom": [
+    "Keratosis pilaris"
+   ]
+  },
+  {
+   "conceptId": "DER-pachyonychia-congenita",
+   "title": "Pachyonychia congenita",
+   "aliases": [
+    "pachyonychia congenita",
+    "pincer thick nails",
+    "krt6a krt16 mutation"
+   ],
+   "mergedFrom": [
+    "Pachyonychia congenita"
+   ]
+  },
+  {
+   "conceptId": "DER-vohwinkel-syndrome",
+   "title": "Vohwinkel syndrome (mutilating PPK)",
+   "aliases": [
+    "vohwinkel syndrome",
+    "pseudoainhum ppk",
+    "starfish keratoderma"
+   ],
+   "mergedFrom": [
+    "Vohwinkel syndrome (mutilating PPK)"
+   ]
+  },
+  {
+   "conceptId": "DER-glomangioma-and-glomus-tumor",
+   "title": "Glomangioma and glomus tumor",
+   "aliases": [
+    "glomus tumor",
+    "glomangioma",
+    "glomuvenous malformation"
+   ],
+   "mergedFrom": [
+    "Glomangioma and glomus tumor"
+   ]
+  },
+  {
+   "conceptId": "DER-cherry-angioma",
+   "title": "Cherry angioma (Campbell de Morgan)",
+   "aliases": [
+    "cherry angioma",
+    "cherry hemangioma",
+    "campbell de morgan"
+   ],
+   "mergedFrom": [
+    "Cherry angioma (Campbell de Morgan)"
+   ]
+  },
+  {
+   "conceptId": "DER-spider-angioma",
+   "title": "Spider angioma (nevus araneus)",
+   "aliases": [
+    "spider angioma",
+    "spider nevus",
+    "nevus araneus"
+   ],
+   "mergedFrom": [
+    "Spider angioma (nevus araneus)"
+   ]
+  },
+  {
+   "conceptId": "DER-subungual-melanoma",
+   "title": "Subungual melanoma",
+   "aliases": [
+    "subungual melanoma",
+    "acral melanoma",
+    "hutchinson sign"
+   ],
+   "mergedFrom": [
+    "Subungual melanoma"
+   ]
+  },
+  {
+   "conceptId": "DER-fabry-disease",
+   "title": "Fabry disease (angiokeratoma)",
+   "aliases": [
+    "fabry disease",
+    "angiokeratoma diffusum",
+    "alpha-galactosidase"
+   ],
+   "mergedFrom": [
+    "Fabry disease (angiokeratoma)"
+   ]
+  },
+  {
+   "conceptId": "DER-steatocystoma-multiplex",
+   "title": "Steatocystoma multiplex",
+   "aliases": [
+    "steatocystoma multiplex",
+    "sebaceous cyst",
+    "krt17"
+   ],
+   "mergedFrom": [
+    "Steatocystoma multiplex"
+   ]
+  },
+  {
+   "conceptId": "DER-milia",
+   "title": "Milia (primary and secondary)",
+   "aliases": [
+    "milia",
+    "epstein pearls",
+    "bohn nodules"
+   ],
+   "mergedFrom": [
+    "Milia (primary and secondary)"
+   ]
+  },
+  {
+   "conceptId": "DER-sebaceous-hyperplasia",
+   "title": "Sebaceous hyperplasia",
+   "aliases": [
+    "sebaceous hyperplasia",
+    "crown vessels",
+    "muir-torre"
+   ],
+   "mergedFrom": [
+    "Sebaceous hyperplasia"
+   ]
+  },
+  {
+   "conceptId": "DER-nevus-sebaceus-of-jadassohn",
+   "title": "Nevus sebaceus of Jadassohn",
+   "aliases": [
+    "nevus sebaceus",
+    "jadassohn nevus",
+    "organoid nevus"
+   ],
+   "mergedFrom": [
+    "Nevus sebaceus of Jadassohn"
+   ]
+  },
+  {
+   "conceptId": "DER-epidermal-nevus-syndromes",
+   "title": "Epidermal nevus syndromes",
+   "aliases": [
+    "epidermal nevus",
+    "schimmelpenning",
+    "child syndrome"
+   ],
+   "mergedFrom": [
+    "Epidermal nevus syndromes"
+   ]
+  },
+  {
+   "conceptId": "DER-porokeratosis",
+   "title": "Porokeratosis (Mibelli and DSAP)",
+   "aliases": [
+    "porokeratosis",
+    "cornoid lamella",
+    "dsap"
+   ],
+   "mergedFrom": [
+    "Porokeratosis (Mibelli and DSAP)"
+   ]
+  },
+  {
+   "conceptId": "DER-chondrodermatitis-nodularis-helicis",
+   "title": "Chondrodermatitis nodularis helicis",
+   "aliases": [
+    "ear helix nodule",
+    "winkler disease",
+    "cnh"
+   ],
+   "mergedFrom": [
+    "Chondrodermatitis nodularis helicis"
+   ]
+  },
+  {
+   "conceptId": "DER-prurigo-nodularis",
+   "title": "Prurigo nodularis",
+   "aliases": [
+    "prurigo nodularis",
+    "butterfly sign",
+    "chronic prurigo"
+   ],
+   "mergedFrom": [
+    "Prurigo nodularis"
+   ]
+  },
+  {
+   "conceptId": "DER-notalgia-paresthetica",
+   "title": "Notalgia paresthetica",
+   "aliases": [
+    "notalgia paresthetica",
+    "scapular pruritus",
+    "neuropathic itch"
+   ],
+   "mergedFrom": [
+    "Notalgia paresthetica"
+   ]
+  },
+  {
+   "conceptId": "DER-confluent-reticulated-papillomatosis",
+   "title": "Confluent reticulated papillomatosis",
+   "aliases": [
+    "carp",
+    "gougerot-carteaud",
+    "papillomatosis"
+   ],
+   "mergedFrom": [
+    "Confluent reticulated papillomatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-terra-firma-forme-dermatosis",
+   "title": "Terra firma-forme dermatosis",
+   "aliases": [
+    "terra firma-forme",
+    "duncan dirty dermatosis",
+    "alcohol swab"
+   ],
+   "mergedFrom": [
+    "Terra firma-forme dermatosis"
+   ]
+  },
+  {
+   "conceptId": "DER-dermatosis-papulosa-nigra",
+   "title": "Dermatosis papulosa nigra (DPN)",
+   "aliases": [
+    "dermatosis papulosa nigra",
+    "dpn",
+    "castellani"
+   ],
+   "mergedFrom": [
+    "Dermatosis papulosa nigra (DPN)"
+   ]
+  },
+  {
+   "conceptId": "DER-erythema-elevatum-diutinum",
+   "title": "Erythema elevatum diutinum",
+   "aliases": [
+    "elevatum diutinum",
+    "eed",
+    "chronic vasculitis"
+   ],
+   "mergedFrom": [
+    "Erythema elevatum diutinum"
+   ]
+  },
+  {
+   "conceptId": "DER-granuloma-faciale",
+   "title": "Granuloma faciale",
+   "aliases": [
+    "granuloma faciale",
+    "grenz zone",
+    "facial vasculitis"
+   ],
+   "mergedFrom": [
+    "Granuloma faciale"
+   ]
+  },
+  {
+   "conceptId": "DER-angiolymphoid-hyperplasia",
+   "title": "Angiolymphoid hyperplasia (ALHE)",
+   "aliases": [
+    "alhe",
+    "epithelioid hemangioma",
+    "kimura differential"
+   ],
+   "mergedFrom": [
+    "Angiolymphoid hyperplasia (ALHE)"
+   ]
+  },
+  {
+   "conceptId": "DER-wells-syndrome",
+   "title": "Wells syndrome (eosinophilic cellulitis)",
+   "aliases": [
+    "wells syndrome",
+    "eosinophilic cellulitis",
+    "flame figures"
+   ],
+   "mergedFrom": [
+    "Wells syndrome (eosinophilic cellulitis)"
+   ]
+  },
+  {
+   "conceptId": "DER-morphea",
+   "title": "Morphea (localized scleroderma)",
+   "aliases": [
+    "morphea",
+    "localized scleroderma",
+    "en coup de sabre"
+   ],
+   "mergedFrom": [
+    "Morphea (localized scleroderma)"
+   ]
+  },
+  {
+   "conceptId": "DER-extramammary-paget-disease",
+   "title": "Extramammary Paget disease (EMPD)",
+   "aliases": [
+    "extramammary paget",
+    "empd",
+    "vulvar paget"
+   ],
+   "mergedFrom": [
+    "Extramammary Paget disease (EMPD)"
+   ]
+  },
+  {
+   "conceptId": "DER-sezary-syndrome",
+   "title": "Sezary syndrome",
+   "aliases": [
+    "sezary syndrome",
+    "cutaneous t-cell lymphoma",
+    "leukemic ctcl"
+   ],
+   "mergedFrom": [
+    "Sezary syndrome"
+   ]
+  },
+  {
+   "conceptId": "DER-aplasia-cutis-congenita",
+   "title": "Aplasia cutis congenita",
+   "aliases": [
+    "aplasia cutis congenita",
+    "hair collar sign",
+    "adams-oliver"
+   ],
+   "mergedFrom": [
+    "Aplasia cutis congenita"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

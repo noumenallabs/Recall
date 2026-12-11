@@ -1,0 +1,2339 @@
+{
+ "subject": "Forensic Medicine",
+ "concepts": [
+  {
+   "conceptId": "FMT-bns-2023-hurt-and-grievous-hurt",
+   "title": "BNS 2023 hurt and grievous hurt",
+   "aliases": [
+    "bns hurt",
+    "grievous hurt",
+    "bns section 116",
+    "bns section 124"
+   ],
+   "mergedFrom": [
+    "BNS 2023 hurt and grievous hurt"
+   ]
+  },
+  {
+   "conceptId": "FMT-bnss-2023-inquest-and-autopsy",
+   "title": "BNSS 2023 inquest and autopsy",
+   "aliases": [
+    "bnss inquest",
+    "bnss section 194",
+    "bnss section 196",
+    "forensic autopsy"
+   ],
+   "mergedFrom": [
+    "BNSS 2023 inquest and autopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-bsa-2023-expert-evidence",
+   "title": "BSA 2023 expert evidence",
+   "aliases": [
+    "bsa section 39",
+    "expert witness",
+    "medical evidence",
+    "bsa 2023"
+   ],
+   "mergedFrom": [
+    "BSA 2023 expert evidence"
+   ]
+  },
+  {
+   "conceptId": "FMT-sexual-offences-under-bns-2023",
+   "title": "Sexual offences under BNS 2023",
+   "aliases": [
+    "bns rape",
+    "bns section 63",
+    "bns section 70",
+    "bnss section 184"
+   ],
+   "mergedFrom": [
+    "Sexual offences under BNS 2023"
+   ]
+  },
+  {
+   "conceptId": "FMT-abrasion-and-incised-wounds",
+   "title": "Abrasion and incised wounds",
+   "aliases": [
+    "abrasion",
+    "incised wound",
+    "sharp force injury",
+    "cut wound"
+   ],
+   "mergedFrom": [
+    "Abrasion and incised wounds"
+   ]
+  },
+  {
+   "conceptId": "FMT-defence-and-fabricated-wounds",
+   "title": "Defence and fabricated wounds",
+   "aliases": [
+    "defence wounds",
+    "fabricated wounds",
+    "self-inflicted wounds",
+    "hesitation cuts"
+   ],
+   "mergedFrom": [
+    "Defence and fabricated wounds"
+   ]
+  },
+  {
+   "conceptId": "FMT-algor-mortis",
+   "title": "Algor mortis (postmortem cooling)",
+   "aliases": [
+    "algor mortis",
+    "postmortem cooling",
+    "henssge nomogram",
+    "thanatometer"
+   ],
+   "mergedFrom": [
+    "Algor mortis (postmortem cooling)"
+   ]
+  },
+  {
+   "conceptId": "FMT-mummification",
+   "title": "Mummification (postmortem)",
+   "aliases": [
+    "mummification",
+    "postmortem drying",
+    "desiccation",
+    "late postmortem"
+   ],
+   "mergedFrom": [
+    "Mummification (postmortem)"
+   ]
+  },
+  {
+   "conceptId": "FMT-skeletal-sex-and-stature",
+   "title": "Skeletal sex and stature",
+   "aliases": [
+    "skeletal sex",
+    "stature estimation",
+    "pelvis sexing",
+    "forensic osteology"
+   ],
+   "mergedFrom": [
+    "Skeletal sex and stature"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-odontology-and-bites",
+   "title": "Forensic odontology and bites",
+   "aliases": [
+    "forensic odontology",
+    "bite marks",
+    "dental identification",
+    "tooth dna"
+   ],
+   "mergedFrom": [
+    "Forensic odontology and bites"
+   ]
+  },
+  {
+   "conceptId": "FMT-copper-sulphate-poisoning",
+   "title": "Copper sulphate poisoning",
+   "aliases": [
+    "copper sulphate",
+    "copper toxicity",
+    "blue vitriol",
+    "cupric sulphate"
+   ],
+   "mergedFrom": [
+    "Copper sulphate poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-phosphorus-poisoning",
+   "title": "Phosphorus poisoning",
+   "aliases": [
+    "phosphorus toxicity",
+    "white phosphorus",
+    "phossy jaw",
+    "garlicky odour"
+   ],
+   "mergedFrom": [
+    "Phosphorus poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-criminal-responsibility",
+   "title": "BNS 2023 criminal responsibility",
+   "aliases": [
+    "bns section 20",
+    "bns section 21",
+    "doli incapax",
+    "bns intoxication"
+   ],
+   "mergedFrom": [
+    "BNS 2023 criminal responsibility"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-medical-negligence",
+   "title": "BNS 2023 medical negligence",
+   "aliases": [
+    "bns section 106",
+    "medical negligence",
+    "bns section 125",
+    "criminal negligence"
+   ],
+   "mergedFrom": [
+    "BNS 2023 medical negligence"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-perjury-and-certificates",
+   "title": "BNS 2023 perjury and certificates",
+   "aliases": [
+    "bns section 227",
+    "bns section 234",
+    "perjury",
+    "false certificate"
+   ],
+   "mergedFrom": [
+    "BNS 2023 perjury and certificates"
+   ]
+  },
+  {
+   "conceptId": "FMT-bnss-2023-summons-and-reports",
+   "title": "BNSS 2023 summons and reports",
+   "aliases": [
+    "bnss section 63",
+    "bnss section 94",
+    "bnss section 329",
+    "subpoena"
+   ],
+   "mergedFrom": [
+    "BNSS 2023 summons and reports"
+   ]
+  },
+  {
+   "conceptId": "FMT-bsa-2023-court-testimony-rules",
+   "title": "BSA 2023 court testimony rules",
+   "aliases": [
+    "bsa section 146",
+    "bsa section 157",
+    "bsa section 162",
+    "hostile witness"
+   ],
+   "mergedFrom": [
+    "BSA 2023 court testimony rules"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-dowry-and-miscarriage",
+   "title": "BNS 2023 dowry and miscarriage",
+   "aliases": [
+    "bns section 80",
+    "dowry death",
+    "bns section 88",
+    "illegal miscarriage"
+   ],
+   "mergedFrom": [
+    "BNS 2023 dowry and miscarriage"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-consent-exceptions",
+   "title": "BNS 2023 consent exceptions",
+   "aliases": [
+    "bns section 25",
+    "bns section 26",
+    "bns section 27",
+    "bns section 30"
+   ],
+   "mergedFrom": [
+    "BNS 2023 consent exceptions"
+   ]
+  },
+  {
+   "conceptId": "FMT-electrical-injuries",
+   "title": "Electrical injuries (forensic)",
+   "aliases": [
+    "electrocution",
+    "joule burn",
+    "current mark",
+    "electrical death"
+   ],
+   "mergedFrom": [
+    "Electrical injuries (forensic)"
+   ]
+  },
+  {
+   "conceptId": "FMT-hair-and-bloodstain-forensics",
+   "title": "Hair and bloodstain forensics",
+   "aliases": [
+    "bloodstain tests",
+    "takayama test",
+    "hair medulla",
+    "medullary index"
+   ],
+   "mergedFrom": [
+    "Hair and bloodstain forensics"
+   ]
+  },
+  {
+   "conceptId": "FMT-cannabis-and-hallucinogen-toxicity",
+   "title": "Cannabis and hallucinogen toxicity",
+   "aliases": [
+    "cannabis toxicity",
+    "thc-cooh",
+    "run amok",
+    "cannabinoid"
+   ],
+   "mergedFrom": [
+    "Cannabis and hallucinogen toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-homicide-and-murder",
+   "title": "BNS 2023 homicide and murder",
+   "aliases": [
+    "bns section 100",
+    "bns section 101",
+    "bns section 103",
+    "culpable homicide"
+   ],
+   "mergedFrom": [
+    "BNS 2023 homicide and murder"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-suicide-and-abetment",
+   "title": "BNS 2023 suicide and abetment",
+   "aliases": [
+    "bns section 107",
+    "bns section 108",
+    "bns section 226",
+    "suicide law"
+   ],
+   "mergedFrom": [
+    "BNS 2023 suicide and abetment"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-poisoning-and-food",
+   "title": "BNS 2023 poisoning and food",
+   "aliases": [
+    "bns section 123",
+    "poisoning hurt",
+    "stupefying drug",
+    "unnatural omission"
+   ],
+   "mergedFrom": [
+    "BNS 2023 poisoning and food"
+   ]
+  },
+  {
+   "conceptId": "FMT-mechanical-asphyxia",
+   "title": "Mechanical asphyxia (suffocation)",
+   "aliases": [
+    "smothering",
+    "choking",
+    "cafe coronary",
+    "traumatic asphyxia"
+   ],
+   "mergedFrom": [
+    "Mechanical asphyxia (suffocation)"
+   ]
+  },
+  {
+   "conceptId": "FMT-throttling-and-manual-strangulation",
+   "title": "Throttling and manual strangulation",
+   "aliases": [
+    "throttling",
+    "manual strangulation",
+    "hyoid fracture",
+    "bansdola"
+   ],
+   "mergedFrom": [
+    "Throttling and manual strangulation"
+   ]
+  },
+  {
+   "conceptId": "FMT-hypothermia-and-cold-death",
+   "title": "Hypothermia and cold death",
+   "aliases": [
+    "hypothermia",
+    "paradoxical undressing",
+    "wischnewsky spots",
+    "hide and die"
+   ],
+   "mergedFrom": [
+    "Hypothermia and cold death"
+   ]
+  },
+  {
+   "conceptId": "FMT-heat-stroke-and-hyperthermia",
+   "title": "Heat stroke and hyperthermia",
+   "aliases": [
+    "heat stroke",
+    "hyperthermia",
+    "heat cramps",
+    "heat exhaustion"
+   ],
+   "mergedFrom": [
+    "Heat stroke and hyperthermia"
+   ]
+  },
+  {
+   "conceptId": "FMT-stab-and-chop-wounds",
+   "title": "Stab and chop wounds",
+   "aliases": [
+    "stab wound",
+    "chop wound",
+    "punctured wound",
+    "hilt mark"
+   ],
+   "mergedFrom": [
+    "Stab and chop wounds"
+   ]
+  },
+  {
+   "conceptId": "FMT-regional-injuries",
+   "title": "Regional injuries (neck and spine)",
+   "aliases": [
+    "whiplash injury",
+    "hangman fracture",
+    "jefferson fracture",
+    "motorcyclist fracture",
+    "flail chest",
+    "myocardial contusion"
+   ],
+   "mergedFrom": [
+    "Regional injuries (neck and spine)",
+    "Regional injuries (chest and heart)",
+    "Regional injuries (abdomen & pelvis)"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-dna-profiling",
+   "title": "Forensic DNA profiling (STR)",
+   "aliases": [
+    "dna fingerprinting",
+    "str profiling",
+    "mitochondrial dna",
+    "y-str"
+   ],
+   "mergedFrom": [
+    "Forensic DNA profiling (STR)"
+   ]
+  },
+  {
+   "conceptId": "FMT-exhumation-and-skeletal-autopsy",
+   "title": "Exhumation and skeletal autopsy",
+   "aliases": [
+    "exhumation",
+    "bnss 196 exhumation",
+    "skeletal autopsy"
+   ],
+   "mergedFrom": [
+    "Exhumation and skeletal autopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-entomology-and-pmi",
+   "title": "Forensic entomology and PMI",
+   "aliases": [
+    "forensic entomology",
+    "blowfly larvae",
+    "calliphoridae"
+   ],
+   "mergedFrom": [
+    "Forensic entomology and PMI"
+   ]
+  },
+  {
+   "conceptId": "FMT-virtual-autopsy",
+   "title": "Virtual autopsy (virtopsy)",
+   "aliases": [
+    "virtopsy",
+    "postmortem ct",
+    "pmct angiography"
+   ],
+   "mergedFrom": [
+    "Virtual autopsy (virtopsy)"
+   ]
+  },
+  {
+   "conceptId": "FMT-vitreous-humour-biochemistry",
+   "title": "Vitreous humour biochemistry",
+   "aliases": [
+    "vitreous potassium",
+    "sturner formula",
+    "vitreous glucose"
+   ],
+   "mergedFrom": [
+    "Vitreous humour biochemistry"
+   ]
+  },
+  {
+   "conceptId": "FMT-battered-baby-syndrome",
+   "title": "Battered baby syndrome (Caffey)",
+   "aliases": [
+    "battered baby",
+    "shaken baby",
+    "abusive head trauma"
+   ],
+   "mergedFrom": [
+    "Battered baby syndrome (Caffey)"
+   ]
+  },
+  {
+   "conceptId": "FMT-sudden-infant-death-syndrome",
+   "title": "Sudden infant death syndrome (SIDS)",
+   "aliases": [
+    "sids",
+    "cot death",
+    "crib death"
+   ],
+   "mergedFrom": [
+    "Sudden infant death syndrome (SIDS)"
+   ]
+  },
+  {
+   "conceptId": "FMT-starvation-and-neglect-deaths",
+   "title": "Starvation and neglect deaths",
+   "aliases": [
+    "starvation death",
+    "dry starvation",
+    "marasmus neglect"
+   ],
+   "mergedFrom": [
+    "Starvation and neglect deaths"
+   ]
+  },
+  {
+   "conceptId": "FMT-blast-and-explosion-injuries",
+   "title": "Blast and explosion injuries",
+   "aliases": [
+    "blast injury",
+    "primary blast lung",
+    "marshall triad"
+   ],
+   "mergedFrom": [
+    "Blast and explosion injuries"
+   ]
+  },
+  {
+   "conceptId": "FMT-traffic-and-pedestrian-injuries",
+   "title": "Traffic and pedestrian injuries",
+   "aliases": [
+    "bumper fracture",
+    "pedestrian trauma",
+    "run over injury"
+   ],
+   "mergedFrom": [
+    "Traffic and pedestrian injuries"
+   ]
+  },
+  {
+   "conceptId": "FMT-ballistics-and-firearm-mechanics",
+   "title": "Ballistics and firearm mechanics",
+   "aliases": [
+    "rifling",
+    "tandem bullet",
+    "choke bore"
+   ],
+   "mergedFrom": [
+    "Ballistics and firearm mechanics"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-seminal-stain-testing",
+   "title": "Forensic seminal stain testing",
+   "aliases": [
+    "acid phosphatase",
+    "barberio test",
+    "florence test"
+   ],
+   "mergedFrom": [
+    "Forensic seminal stain testing"
+   ]
+  },
+  {
+   "conceptId": "FMT-bloodstain-pattern-analysis",
+   "title": "Bloodstain pattern analysis",
+   "aliases": [
+    "blood spatter",
+    "cast off stain",
+    "impact angle"
+   ],
+   "mergedFrom": [
+    "Bloodstain pattern analysis"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-age-estimation",
+   "title": "Forensic age estimation (ossification)",
+   "aliases": [
+    "epiphyseal union",
+    "bone age",
+    "medial clavicle"
+   ],
+   "mergedFrom": [
+    "Forensic age estimation (ossification)"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-anthropology",
+   "title": "Forensic anthropology (race & skull)",
+   "aliases": [
+    "cephalic index",
+    "nasal index",
+    "skull anthropometry"
+   ],
+   "mergedFrom": [
+    "Forensic anthropology (race & skull)"
+   ]
+  },
+  {
+   "conceptId": "FMT-impotence-sterility-and-nullity",
+   "title": "Impotence, sterility, and nullity",
+   "aliases": [
+    "legal impotence",
+    "quoad hanc",
+    "sterility law"
+   ],
+   "mergedFrom": [
+    "Impotence, sterility, and nullity"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-pregnancy-and-delivery",
+   "title": "Forensic pregnancy and delivery",
+   "aliases": [
+    "superfecundation",
+    "superfetation",
+    "pseudocyesis"
+   ],
+   "mergedFrom": [
+    "Forensic pregnancy and delivery"
+   ]
+  },
+  {
+   "conceptId": "FMT-criminal-abortion-and-infanticide",
+   "title": "Criminal abortion and infanticide",
+   "aliases": [
+    "bns 88 miscarriage",
+    "infanticide",
+    "stillborn deadborn"
+   ],
+   "mergedFrom": [
+    "Criminal abortion and infanticide"
+   ]
+  },
+  {
+   "conceptId": "FMT-sexual-perversions",
+   "title": "Sexual perversions (paraphilias)",
+   "aliases": [
+    "paraphilias",
+    "sadism masochism",
+    "necrophilia"
+   ],
+   "mergedFrom": [
+    "Sexual perversions (paraphilias)"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-psychiatry",
+   "title": "Forensic psychiatry (civil law)",
+   "aliases": [
+    "testamentary capacity",
+    "lucid interval",
+    "civil insanity",
+    "delusion illusion",
+    "hallucination",
+    "impulse control"
+   ],
+   "mergedFrom": [
+    "Forensic psychiatry (civil law)",
+    "Forensic psychiatry (delusions)"
+   ]
+  },
+  {
+   "conceptId": "FMT-alcohol-intoxication-and-breathalyser",
+   "title": "Alcohol intoxication and breathalyser",
+   "aliases": [
+    "widmark formula",
+    "macewen sign",
+    "breathalyser"
+   ],
+   "mergedFrom": [
+    "Alcohol intoxication and breathalyser"
+   ]
+  },
+  {
+   "conceptId": "FMT-barbiturate-overdose-and-coma",
+   "title": "Barbiturate overdose and coma",
+   "aliases": [
+    "barbiturate blisters",
+    "automatism",
+    "phenobarbital"
+   ],
+   "mergedFrom": [
+    "Barbiturate overdose and coma"
+   ]
+  },
+  {
+   "conceptId": "FMT-amphetamine-and-mdma-toxicity",
+   "title": "Amphetamine and MDMA toxicity",
+   "aliases": [
+    "ecstasy mdma",
+    "amphetamine",
+    "siadh hyponatremia"
+   ],
+   "mergedFrom": [
+    "Amphetamine and MDMA toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-hydrocarbon-aspiration-toxicity",
+   "title": "Hydrocarbon aspiration toxicity",
+   "aliases": [
+    "kerosene poisoning",
+    "chemical pneumonitis",
+    "hydrocarbon"
+   ],
+   "mergedFrom": [
+    "Hydrocarbon aspiration toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-methemoglobinemia-toxicology",
+   "title": "Methemoglobinemia toxicology",
+   "aliases": [
+    "methemoglobinemia",
+    "methylene blue",
+    "chocolate blood"
+   ],
+   "mergedFrom": [
+    "Methemoglobinemia toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-hydrogen-sulphide",
+   "title": "Hydrogen sulphide (sewer gas)",
+   "aliases": [
+    "hydrogen sulfide",
+    "sewer gas",
+    "olfactory fatigue"
+   ],
+   "mergedFrom": [
+    "Hydrogen sulphide (sewer gas)"
+   ]
+  },
+  {
+   "conceptId": "FMT-alkali-corrosive-poisoning",
+   "title": "Alkali corrosive poisoning",
+   "aliases": [
+    "lye ingestion",
+    "liquefactive necrosis",
+    "caustic alkali"
+   ],
+   "mergedFrom": [
+    "Alkali corrosive poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-oxalic-acid-poisoning",
+   "title": "Oxalic acid poisoning",
+   "aliases": [
+    "oxalic acid",
+    "calcium oxalate",
+    "hypocalcaemic tetany"
+   ],
+   "mergedFrom": [
+    "Oxalic acid poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-aconite-poisoning",
+   "title": "Aconite (meetha zahar) poisoning",
+   "aliases": [
+    "aconite",
+    "meetha zahar",
+    "monkshood"
+   ],
+   "mergedFrom": [
+    "Aconite (meetha zahar) poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-nux-vomica-and-brucine-toxicity",
+   "title": "Nux vomica and brucine toxicity",
+   "aliases": [
+    "nux vomica",
+    "kuchila seed",
+    "brucine"
+   ],
+   "mergedFrom": [
+    "Nux vomica and brucine toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-calotropis-and-croton-toxicity",
+   "title": "Calotropis and croton toxicity",
+   "aliases": [
+    "calotropis madar",
+    "croton tiglium",
+    "irritant plants"
+   ],
+   "mergedFrom": [
+    "Calotropis and croton toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-ricinus-communis-toxicity",
+   "title": "Ricinus communis (castor) toxicity",
+   "aliases": [
+    "ricin",
+    "castor bean",
+    "toxalbumin"
+   ],
+   "mergedFrom": [
+    "Ricinus communis (castor) toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-nicotine-and-tobacco-poisoning",
+   "title": "Nicotine and tobacco poisoning",
+   "aliases": [
+    "nicotine poisoning",
+    "green tobacco",
+    "e-liquid toxicity"
+   ],
+   "mergedFrom": [
+    "Nicotine and tobacco poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-warfarin-and-superwarfarin-toxicity",
+   "title": "Warfarin and superwarfarin toxicity",
+   "aliases": [
+    "superwarfarin",
+    "brodifacoum",
+    "warfarin toxicity"
+   ],
+   "mergedFrom": [
+    "Warfarin and superwarfarin toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-zinc-phosphide-rodenticide-toxicity",
+   "title": "Zinc phosphide rodenticide toxicity",
+   "aliases": [
+    "zinc phosphide",
+    "rat poison",
+    "phosphine gas"
+   ],
+   "mergedFrom": [
+    "Zinc phosphide rodenticide toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-lithium-toxicity",
+   "title": "Lithium toxicity (forensic)",
+   "aliases": [
+    "lithium overdose",
+    "silent syndrome",
+    "lithium dialysis"
+   ],
+   "mergedFrom": [
+    "Lithium toxicity (forensic)"
+   ]
+  },
+  {
+   "conceptId": "FMT-colchicine-and-podophyllin-toxicity",
+   "title": "Colchicine and podophyllin toxicity",
+   "aliases": [
+    "colchicine overdose",
+    "microtubule toxin",
+    "podophyllin"
+   ],
+   "mergedFrom": [
+    "Colchicine and podophyllin toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-sexual-assault-and-stalking",
+   "title": "BNS 2023 sexual assault and stalking",
+   "aliases": [
+    "bns 74 modesty",
+    "bns 77 voyeurism",
+    "bns 78 stalking"
+   ],
+   "mergedFrom": [
+    "BNS 2023 sexual assault and stalking"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-rash-driving-and-acid-attack",
+   "title": "BNS 2023 rash driving and acid attack",
+   "aliases": [
+    "bns 124 acid",
+    "bns 281 driving",
+    "bns 106 hit run"
+   ],
+   "mergedFrom": [
+    "BNS 2023 rash driving and acid attack"
+   ]
+  },
+  {
+   "conceptId": "FMT-bnss-2023-arrest-and-medical-exam",
+   "title": "BNSS 2023 arrest and medical exam",
+   "aliases": [
+    "bnss 51 exam",
+    "bnss 52 rape accused",
+    "bnss 184 survivor"
+   ],
+   "mergedFrom": [
+    "BNSS 2023 arrest and medical exam"
+   ]
+  },
+  {
+   "conceptId": "FMT-bsa-2023-electronic-and-dna-evidence",
+   "title": "BSA 2023 electronic and DNA evidence",
+   "aliases": [
+    "bsa 63 electronic",
+    "bsa 39 expert",
+    "digital evidence"
+   ],
+   "mergedFrom": [
+    "BSA 2023 electronic and DNA evidence"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-autopsy-incisions-methods",
+   "title": "Forensic autopsy incisions & methods",
+   "aliases": [
+    "virchow method",
+    "letulle en masse",
+    "y shaped incision"
+   ],
+   "mergedFrom": [
+    "Forensic autopsy incisions & methods"
+   ]
+  },
+  {
+   "conceptId": "FMT-negative-and-obscure-autopsies",
+   "title": "Negative and obscure autopsies",
+   "aliases": [
+    "negative autopsy",
+    "obscure autopsy",
+    "vagal inhibition"
+   ],
+   "mergedFrom": [
+    "Negative and obscure autopsies"
+   ]
+  },
+  {
+   "conceptId": "FMT-artefacts-at-forensic-autopsy",
+   "title": "Artefacts at forensic autopsy",
+   "aliases": [
+    "autopsy artefacts",
+    "cpr rib fracture",
+    "gastromalacia"
+   ],
+   "mergedFrom": [
+    "Artefacts at forensic autopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-embalming-and-preservation",
+   "title": "Forensic embalming and preservation",
+   "aliases": [
+    "embalming fluid",
+    "arterial embalming",
+    "cavity trocar"
+   ],
+   "mergedFrom": [
+    "Forensic embalming and preservation"
+   ]
+  },
+  {
+   "conceptId": "FMT-mass-disaster-victim-identification",
+   "title": "Mass disaster victim identification",
+   "aliases": [
+    "interpol dvi",
+    "primary identifiers",
+    "mass disaster"
+   ],
+   "mergedFrom": [
+    "Mass disaster victim identification"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-taphonomy-and-skeletonizing",
+   "title": "Forensic taphonomy and skeletonizing",
+   "aliases": [
+    "casper dictum",
+    "taphonomy",
+    "skeletonization"
+   ],
+   "mergedFrom": [
+    "Forensic taphonomy and skeletonizing"
+   ]
+  },
+  {
+   "conceptId": "FMT-sudden-natural-death",
+   "title": "Sudden natural death (cardiac/CNS)",
+   "aliases": [
+    "sudden cardiac death",
+    "coronary atheroma",
+    "berry aneurysm"
+   ],
+   "mergedFrom": [
+    "Sudden natural death (cardiac/CNS)"
+   ]
+  },
+  {
+   "conceptId": "FMT-traumatic-asphyxia",
+   "title": "Traumatic asphyxia (Perthes syndrome)",
+   "aliases": [
+    "traumatic asphyxia",
+    "perthes syndrome",
+    "masque ecchymotique"
+   ],
+   "mergedFrom": [
+    "Traumatic asphyxia (Perthes syndrome)"
+   ]
+  },
+  {
+   "conceptId": "FMT-positional-and-burking-asphyxia",
+   "title": "Positional and burking asphyxia",
+   "aliases": [
+    "positional asphyxia",
+    "burking",
+    "cafe coronary"
+   ],
+   "mergedFrom": [
+    "Positional and burking asphyxia"
+   ]
+  },
+  {
+   "conceptId": "FMT-garrotting-and-mugging-strangulation",
+   "title": "Garrotting and mugging strangulation",
+   "aliases": [
+    "garrotting",
+    "mugging chokehold",
+    "spanish windlass"
+   ],
+   "mergedFrom": [
+    "Garrotting and mugging strangulation"
+   ]
+  },
+  {
+   "conceptId": "FMT-bansdola-and-traumatic-neck-holds",
+   "title": "Bansdola and traumatic neck holds",
+   "aliases": [
+    "bansdola",
+    "carotid sleeper hold",
+    "vertebral artery"
+   ],
+   "mergedFrom": [
+    "Bansdola and traumatic neck holds"
+   ]
+  },
+  {
+   "conceptId": "FMT-radiation-and-microwave-injuries",
+   "title": "Radiation and microwave injuries",
+   "aliases": [
+    "acute radiation",
+    "ars syndrome",
+    "ionizing radiation"
+   ],
+   "mergedFrom": [
+    "Radiation and microwave injuries"
+   ]
+  },
+  {
+   "conceptId": "FMT-barotrauma-and-decompression-sickness",
+   "title": "Barotrauma and decompression sickness",
+   "aliases": [
+    "decompression bends",
+    "caisson disease",
+    "arterial gas embolism"
+   ],
+   "mergedFrom": [
+    "Barotrauma and decompression sickness"
+   ]
+  },
+  {
+   "conceptId": "FMT-scalds-and-chemical-splash-burns",
+   "title": "Scalds and chemical splash burns",
+   "aliases": [
+    "moist scalds",
+    "vitriolage burns",
+    "trickling burns"
+   ],
+   "mergedFrom": [
+    "Scalds and chemical splash burns"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-radiology-and-gunshot-x-ray",
+   "title": "Forensic radiology and gunshot X-ray",
+   "aliases": [
+    "lead snowstorm",
+    "forensic xray",
+    "gunshot radiology"
+   ],
+   "mergedFrom": [
+    "Forensic radiology and gunshot X-ray"
+   ]
+  },
+  {
+   "conceptId": "FMT-cheiloscopy-poroscopy-rugoscopy",
+   "title": "Cheiloscopy, poroscopy & rugoscopy",
+   "aliases": [
+    "cheiloscopy",
+    "poroscopy",
+    "palatal rugoscopy"
+   ],
+   "mergedFrom": [
+    "Cheiloscopy, poroscopy & rugoscopy"
+   ]
+  },
+  {
+   "conceptId": "FMT-tattoos-scars-and-occupational-marks",
+   "title": "Tattoos, scars, and occupational marks",
+   "aliases": [
+    "tattoo lymph node",
+    "scar dating",
+    "occupational marks"
+   ],
+   "mergedFrom": [
+    "Tattoos, scars, and occupational marks"
+   ]
+  },
+  {
+   "conceptId": "FMT-medical-jurisprudence-nmc-ethics",
+   "title": "Medical jurisprudence: NMC & ethics",
+   "aliases": [
+    "nmc act 2019",
+    "penal erasure",
+    "dichotomy ethics"
+   ],
+   "mergedFrom": [
+    "Medical jurisprudence: NMC & ethics"
+   ]
+  },
+  {
+   "conceptId": "FMT-consent-in-surgery-and-clinical-trials",
+   "title": "Consent in surgery and clinical trials",
+   "aliases": [
+    "informed consent",
+    "loco parentis",
+    "therapeutic privilege"
+   ],
+   "mergedFrom": [
+    "Consent in surgery and clinical trials"
+   ]
+  },
+  {
+   "conceptId": "FMT-carbamate-insecticide-poisoning",
+   "title": "Carbamate insecticide poisoning",
+   "aliases": [
+    "carbamate toxicity",
+    "carbaryl propoxur",
+    "reversible ache"
+   ],
+   "mergedFrom": [
+    "Carbamate insecticide poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-organochlorine-toxicity",
+   "title": "Organochlorine (DDT/lindane) toxicity",
+   "aliases": [
+    "organochlorine",
+    "endosulfan lindane",
+    "ddt toxicity"
+   ],
+   "mergedFrom": [
+    "Organochlorine (DDT/lindane) toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-pyrethroid-insecticide-toxicity",
+   "title": "Pyrethroid insecticide toxicity",
+   "aliases": [
+    "pyrethroid",
+    "deltamethrin",
+    "type ii choreoathetosis"
+   ],
+   "mergedFrom": [
+    "Pyrethroid insecticide toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-chlorine-and-phosgene-gas-toxicity",
+   "title": "Chlorine and phosgene gas toxicity",
+   "aliases": [
+    "phosgene gas",
+    "chlorine gas",
+    "newly mown hay"
+   ],
+   "mergedFrom": [
+    "Chlorine and phosgene gas toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-ammonia-and-sulphur-dioxide-toxicity",
+   "title": "Ammonia and sulphur dioxide toxicity",
+   "aliases": [
+    "ammonia gas",
+    "sulphur dioxide",
+    "irritant gas"
+   ],
+   "mergedFrom": [
+    "Ammonia and sulphur dioxide toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-tear-gas-and-riot-control-agents",
+   "title": "Tear gas and riot control agents",
+   "aliases": [
+    "cs tear gas",
+    "pepper spray",
+    "capsaicin lacrimator"
+   ],
+   "mergedFrom": [
+    "Tear gas and riot control agents"
+   ]
+  },
+  {
+   "conceptId": "FMT-nerve-agent-toxicology",
+   "title": "Nerve agent (sarin/VX) toxicology",
+   "aliases": [
+    "sarin soman vx",
+    "nerve agents",
+    "soman rapid aging"
+   ],
+   "mergedFrom": [
+    "Nerve agent (sarin/VX) toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-botulism-neurotoxin",
+   "title": "Botulism neurotoxin (forensic)",
+   "aliases": [
+    "botulinum toxin",
+    "snap-25 cleavage",
+    "descending paralysis"
+   ],
+   "mergedFrom": [
+    "Botulism neurotoxin (forensic)"
+   ]
+  },
+  {
+   "conceptId": "FMT-camphor-and-naphthalene-toxicity",
+   "title": "Camphor and naphthalene toxicity",
+   "aliases": [
+    "camphor seizures",
+    "naphthalene g6pd",
+    "mothball poisoning"
+   ],
+   "mergedFrom": [
+    "Camphor and naphthalene toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-antihistamine-and-diphenhydramine",
+   "title": "Antihistamine and diphenhydramine",
+   "aliases": [
+    "diphenhydramine",
+    "antihistamine qrs",
+    "h1 overdose"
+   ],
+   "mergedFrom": [
+    "Antihistamine and diphenhydramine"
+   ]
+  },
+  {
+   "conceptId": "FMT-antipsychotic-toxicity-and-nms",
+   "title": "Antipsychotic toxicity and NMS",
+   "aliases": [
+    "neuroleptic malignant",
+    "lead pipe rigidity",
+    "bromocriptine nms"
+   ],
+   "mergedFrom": [
+    "Antipsychotic toxicity and NMS"
+   ]
+  },
+  {
+   "conceptId": "FMT-serotonin-syndrome-toxicology",
+   "title": "Serotonin syndrome toxicology",
+   "aliases": [
+    "serotonin syndrome",
+    "hunter criteria",
+    "cyproheptadine"
+   ],
+   "mergedFrom": [
+    "Serotonin syndrome toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-theophylline-and-caffeine-toxicity",
+   "title": "Theophylline and caffeine toxicity",
+   "aliases": [
+    "theophylline overdose",
+    "methylxanthine",
+    "adenosine block"
+   ],
+   "mergedFrom": [
+    "Theophylline and caffeine toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-local-anaesthetic-systemic-toxicity",
+   "title": "Local anaesthetic systemic toxicity",
+   "aliases": [
+    "bupivacaine last",
+    "lipid emulsion",
+    "intralipid rescue"
+   ],
+   "mergedFrom": [
+    "Local anaesthetic systemic toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-barium-carbonate-poisoning",
+   "title": "Barium carbonate poisoning",
+   "aliases": [
+    "barium carbonate",
+    "barium hypokalemia",
+    "flaccid paralysis"
+   ],
+   "mergedFrom": [
+    "Barium carbonate poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-cadmium-and-itai-itai-toxicity",
+   "title": "Cadmium and itai-itai toxicity",
+   "aliases": [
+    "itai itai disease",
+    "cadmium renal",
+    "beta2 microglobulin"
+   ],
+   "mergedFrom": [
+    "Cadmium and itai-itai toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-chromium-and-nickel-toxicology",
+   "title": "Chromium and nickel toxicology",
+   "aliases": [
+    "chrome holes",
+    "nasal septum cr",
+    "nickel carbonyl"
+   ],
+   "mergedFrom": [
+    "Chromium and nickel toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-beryllium-and-cobalt-toxicology",
+   "title": "Beryllium and cobalt toxicology",
+   "aliases": [
+    "berylliosis",
+    "belpt test",
+    "cobalt heart"
+   ],
+   "mergedFrom": [
+    "Beryllium and cobalt toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-fluoride-and-hydrofluoric-acid",
+   "title": "Fluoride and hydrofluoric acid",
+   "aliases": [
+    "hydrofluoric acid",
+    "hf burn calcium",
+    "fluoride arrest"
+   ],
+   "mergedFrom": [
+    "Fluoride and hydrofluoric acid"
+   ]
+  },
+  {
+   "conceptId": "FMT-boron-and-boric-acid-toxicity",
+   "title": "Boron and boric acid toxicity",
+   "aliases": [
+    "boric acid",
+    "boiled lobster",
+    "boron toxicity"
+   ],
+   "mergedFrom": [
+    "Boron and boric acid toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-marking-nut-toxicity",
+   "title": "Marking nut (Semecarpus) toxicity",
+   "aliases": [
+    "semecarpus",
+    "bhilawan nut",
+    "artificial bruise"
+   ],
+   "mergedFrom": [
+    "Marking nut (Semecarpus) toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-plumbago-and-capsicum-irritants",
+   "title": "Plumbago and Capsicum irritants",
+   "aliases": [
+    "plumbago chitra",
+    "capsaicin torture",
+    "irritant roots"
+   ],
+   "mergedFrom": [
+    "Plumbago and Capsicum irritants"
+   ]
+  },
+  {
+   "conceptId": "FMT-cerbera-odollam",
+   "title": "Cerbera odollam (suicide tree)",
+   "aliases": [
+    "cerbera odollam",
+    "othalanga tree",
+    "cerberin glycoside"
+   ],
+   "mergedFrom": [
+    "Cerbera odollam (suicide tree)"
+   ]
+  },
+  {
+   "conceptId": "FMT-ergot-and-ergotamine-toxicity",
+   "title": "Ergot and ergotamine toxicity",
+   "aliases": [
+    "ergotism",
+    "st anthony fire",
+    "ergot vasospasm"
+   ],
+   "mergedFrom": [
+    "Ergot and ergotamine toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-marine-toxins-ciguatera-scombroid",
+   "title": "Marine toxins: ciguatera & scombroid",
+   "aliases": [
+    "ciguatera fish",
+    "scombroid flush",
+    "saxitoxin shellfish"
+   ],
+   "mergedFrom": [
+    "Marine toxins: ciguatera & scombroid"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-kidnapping-and-trafficking",
+   "title": "BNS 2023 kidnapping and trafficking",
+   "aliases": [
+    "bns 137 kidnapping",
+    "bns 143 trafficking",
+    "bns 138 abduction"
+   ],
+   "mergedFrom": [
+    "BNS 2023 kidnapping and trafficking"
+   ]
+  },
+  {
+   "conceptId": "FMT-bns-2023-wrongful-restraint-assault",
+   "title": "BNS 2023 wrongful restraint & assault",
+   "aliases": [
+    "bns 126 restraint",
+    "bns 127 confinement",
+    "bns 130 assault"
+   ],
+   "mergedFrom": [
+    "BNS 2023 wrongful restraint & assault"
+   ]
+  },
+  {
+   "conceptId": "FMT-bnss-2023-courts-and-sentencing-powers",
+   "title": "BNSS 2023 courts and sentencing powers",
+   "aliases": [
+    "bnss 22 sessions court",
+    "bnss 23 magistrate",
+    "bnss sentencing"
+   ],
+   "mergedFrom": [
+    "BNSS 2023 courts and sentencing powers"
+   ]
+  },
+  {
+   "conceptId": "FMT-bnss-2023-pregnancy-and-capital-sentence",
+   "title": "BNSS 2023 pregnancy and capital sentence",
+   "aliases": [
+    "bnss 456 pregnant convict",
+    "pregnant capital convict",
+    "commutation life"
+   ],
+   "mergedFrom": [
+    "BNSS 2023 pregnancy and capital sentence"
+   ]
+  },
+  {
+   "conceptId": "FMT-bsa-2023-privileged-communication",
+   "title": "BSA 2023 privileged communication",
+   "aliases": [
+    "bsa 132 privilege",
+    "professional secrecy",
+    "qualified privilege"
+   ],
+   "mergedFrom": [
+    "BSA 2023 privileged communication"
+   ]
+  },
+  {
+   "conceptId": "FMT-ndps-act-1985-forensic-classification",
+   "title": "NDPS Act 1985 forensic classification",
+   "aliases": [
+    "ndps small quantity",
+    "ndps commercial quantity",
+    "ndps section 64a"
+   ],
+   "mergedFrom": [
+    "NDPS Act 1985 forensic classification"
+   ]
+  },
+  {
+   "conceptId": "FMT-pcpndt-act-1994-sex-selection-law",
+   "title": "PCPNDT Act 1994 sex selection law",
+   "aliases": [
+    "pcpndt form f",
+    "sex determination law",
+    "prenatal diagnostics"
+   ],
+   "mergedFrom": [
+    "PCPNDT Act 1994 sex selection law"
+   ]
+  },
+  {
+   "conceptId": "FMT-biomedical-waste-management-rules",
+   "title": "Biomedical Waste Management Rules",
+   "aliases": [
+    "bmw 2016 rules",
+    "color coding waste",
+    "yellow red white blue"
+   ],
+   "mergedFrom": [
+    "Biomedical Waste Management Rules"
+   ]
+  },
+  {
+   "conceptId": "FMT-consumer-protection-act-2019",
+   "title": "Consumer Protection Act 2019 (medical)",
+   "aliases": [
+    "cpa 2019 medical",
+    "pecuniary jurisdiction",
+    "consumer commission"
+   ],
+   "mergedFrom": [
+    "Consumer Protection Act 2019 (medical)"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-serology-bloodstain-tests",
+   "title": "Forensic serology: bloodstain tests",
+   "aliases": [
+    "takayama test",
+    "teichmann crystals",
+    "kastle-meyer test"
+   ],
+   "mergedFrom": [
+    "Forensic serology: bloodstain tests"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-genetics-y-str-paternity",
+   "title": "Forensic genetics: Y-STR & paternity",
+   "aliases": [
+    "y-str profiling",
+    "mtdna forensics",
+    "amelogenin sex typing"
+   ],
+   "mergedFrom": [
+    "Forensic genetics: Y-STR & paternity"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-trace-glass-paint-soil",
+   "title": "Forensic trace: glass, paint & soil",
+   "aliases": [
+    "glass fracture 3r rule",
+    "becke line glass",
+    "trace paint soil"
+   ],
+   "mergedFrom": [
+    "Forensic trace: glass, paint & soil"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-document-handwriting-exam",
+   "title": "Forensic document & handwriting exam",
+   "aliases": [
+    "esda indented writing",
+    "vsc ink analysis",
+    "questioned documents"
+   ],
+   "mergedFrom": [
+    "Forensic document & handwriting exam"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-voice-gait-biometrics",
+   "title": "Forensic voice & gait biometrics",
+   "aliases": [
+    "cheiloscopy lip prints",
+    "voiceprint spectrography",
+    "forensic gait"
+   ],
+   "mergedFrom": [
+    "Forensic voice & gait biometrics"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-odontology-age-sex",
+   "title": "Forensic odontology: age & sex",
+   "aliases": [
+    "gustafson method",
+    "demirjian dental age",
+    "palatal rugoscopy"
+   ],
+   "mergedFrom": [
+    "Forensic odontology: age & sex"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-osteology-pelvis-femur",
+   "title": "Forensic osteology: pelvis & femur",
+   "aliases": [
+    "phenice pubic traits",
+    "sciatic notch sex",
+    "trotter gleser stature"
+   ],
+   "mergedFrom": [
+    "Forensic osteology: pelvis & femur"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-histopathology-wound-dating",
+   "title": "Forensic histopathology: wound dating",
+   "aliases": [
+    "wound vitality histology",
+    "hemosiderin wound age",
+    "vital reaction"
+   ],
+   "mergedFrom": [
+    "Forensic histopathology: wound dating"
+   ]
+  },
+  {
+   "conceptId": "FMT-postmortem-chemistry-csf-pericardial",
+   "title": "Postmortem chemistry: CSF & pericardial",
+   "aliases": [
+    "postmortem biochemistry",
+    "beta-hydroxybutyrate pm",
+    "pericardial troponin"
+   ],
+   "mergedFrom": [
+    "Postmortem chemistry: CSF & pericardial"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-entomotoxicology-soil",
+   "title": "Forensic entomotoxicology & soil",
+   "aliases": [
+    "entomotoxicology larvae",
+    "cadaver soil chemistry",
+    "pmi drug effect"
+   ],
+   "mergedFrom": [
+    "Forensic entomotoxicology & soil"
+   ]
+  },
+  {
+   "conceptId": "FMT-judicial-hanging-vs-suicidal-autopsy",
+   "title": "Judicial hanging vs suicidal autopsy",
+   "aliases": [
+    "judicial hanging",
+    "hangman fracture c2",
+    "amussat carotid sign"
+   ],
+   "mergedFrom": [
+    "Judicial hanging vs suicidal autopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-anaesthetic-and-surgical-deaths",
+   "title": "Anaesthetic and surgical deaths",
+   "aliases": [
+    "anaesthetic death autopsy",
+    "air embolism autopsy",
+    "gossypiboma"
+   ],
+   "mergedFrom": [
+    "Anaesthetic and surgical deaths"
+   ]
+  },
+  {
+   "conceptId": "FMT-maternal-mortality-forensic-autopsy",
+   "title": "Maternal mortality forensic autopsy",
+   "aliases": [
+    "amniotic fluid embolism",
+    "septic abortion autopsy",
+    "maternal death forensic"
+   ],
+   "mergedFrom": [
+    "Maternal mortality forensic autopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-custodial-trauma-falanga-electric",
+   "title": "Custodial trauma: falanga & electric",
+   "aliases": [
+    "falanga bastinado",
+    "custodial death bnss 196",
+    "electrical torture"
+   ],
+   "mergedFrom": [
+    "Custodial trauma: falanga & electric"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-psychology-narco-polygraph",
+   "title": "Forensic psychology: narco & polygraph",
+   "aliases": [
+    "selvi judgment 2010",
+    "narcoanalysis thiopentone",
+    "polygraph p300"
+   ],
+   "mergedFrom": [
+    "Forensic psychology: narco & polygraph"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-radiology-virtopsy",
+   "title": "Forensic radiology & virtopsy",
+   "aliases": [
+    "virtopsy pmct",
+    "corner metaphyseal break",
+    "pmct angiography"
+   ],
+   "mergedFrom": [
+    "Forensic radiology & virtopsy"
+   ]
+  },
+  {
+   "conceptId": "FMT-malignant-hyperthermia-toxicology",
+   "title": "Malignant hyperthermia toxicology",
+   "aliases": [
+    "malignant hyperthermia",
+    "ryr1 dantrolene",
+    "succinylcholine trigger"
+   ],
+   "mergedFrom": [
+    "Malignant hyperthermia toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-monoamine-oxidase-inhibitor-toxicity",
+   "title": "Monoamine oxidase inhibitor toxicity",
+   "aliases": [
+    "maoi cheese reaction",
+    "tyramine crisis",
+    "maoi serotonin"
+   ],
+   "mergedFrom": [
+    "Monoamine oxidase inhibitor toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-valproic-acid-overdose-toxicology",
+   "title": "Valproic acid overdose toxicology",
+   "aliases": [
+    "valproate hyperammonemia",
+    "valproic acid l-carnitine",
+    "vpa toxicity"
+   ],
+   "mergedFrom": [
+    "Valproic acid overdose toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-carbamazepine-and-phenytoin-toxicity",
+   "title": "Carbamazepine and phenytoin toxicity",
+   "aliases": [
+    "carbamazepine mdac",
+    "phenytoin zero order",
+    "anticonvulsant overdose"
+   ],
+   "mergedFrom": [
+    "Carbamazepine and phenytoin toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-gabapentin-and-baclofen-overdose",
+   "title": "Gabapentin and baclofen overdose",
+   "aliases": [
+    "baclofen coma mimic",
+    "baclofen withdrawal",
+    "gabapentin toxicity"
+   ],
+   "mergedFrom": [
+    "Gabapentin and baclofen overdose"
+   ]
+  },
+  {
+   "conceptId": "FMT-clonidine-and-alpha-2-agonist-toxicity",
+   "title": "Clonidine and alpha-2 agonist toxicity",
+   "aliases": [
+    "clonidine child toxicity",
+    "alpha-2 agonist toxicity",
+    "imidazoline toxidrome"
+   ],
+   "mergedFrom": [
+    "Clonidine and alpha-2 agonist toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-chloroquine-and-quinine-poisoning",
+   "title": "Chloroquine and quinine poisoning",
+   "aliases": [
+    "chloroquine hypokalemia",
+    "quinine cinchonism",
+    "chloroquine diazepam"
+   ],
+   "mergedFrom": [
+    "Chloroquine and quinine poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-metformin-lactic-acidosis",
+   "title": "Metformin lactic acidosis (MALA)",
+   "aliases": [
+    "metformin lactic acidosis",
+    "mala hemodialysis",
+    "biguanide toxicity"
+   ],
+   "mergedFrom": [
+    "Metformin lactic acidosis (MALA)"
+   ]
+  },
+  {
+   "conceptId": "FMT-insulin-overdose",
+   "title": "Insulin overdose (forensic homicide)",
+   "aliases": [
+    "insulin homicide forensic",
+    "insulin c-peptide ratio",
+    "exogenous insulin"
+   ],
+   "mergedFrom": [
+    "Insulin overdose (forensic homicide)"
+   ]
+  },
+  {
+   "conceptId": "FMT-alcoholic-fasting-hypoglycaemia",
+   "title": "Alcoholic fasting hypoglycaemia",
+   "aliases": [
+    "alcoholic hypoglycemia",
+    "nadh gluconeogenesis",
+    "ethanol pediatric"
+   ],
+   "mergedFrom": [
+    "Alcoholic fasting hypoglycaemia"
+   ]
+  },
+  {
+   "conceptId": "FMT-isopropyl-alcohol-toxicity",
+   "title": "Isopropyl alcohol (rubbing) toxicity",
+   "aliases": [
+    "isopropanol toxicity",
+    "acetone ketosis",
+    "rubbing alcohol poisoning"
+   ],
+   "mergedFrom": [
+    "Isopropyl alcohol (rubbing) toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-toluene-and-inhalant-glue-sniffing",
+   "title": "Toluene and inhalant glue sniffing",
+   "aliases": [
+    "toluene glue sniffing",
+    "sudden sniffing death",
+    "distal rta toluene"
+   ],
+   "mergedFrom": [
+    "Toluene and inhalant glue sniffing"
+   ]
+  },
+  {
+   "conceptId": "FMT-benzene-and-industrial-solvents",
+   "title": "Benzene and industrial solvents",
+   "aliases": [
+    "benzene aplastic anemia",
+    "muconic acid biomarker",
+    "n-hexane neuropathy"
+   ],
+   "mergedFrom": [
+    "Benzene and industrial solvents"
+   ]
+  },
+  {
+   "conceptId": "FMT-manganese-and-manganism-toxicology",
+   "title": "Manganese and manganism toxicology",
+   "aliases": [
+    "manganism welders",
+    "globus pallidus t1",
+    "cock-walk gait"
+   ],
+   "mergedFrom": [
+    "Manganese and manganism toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-selenium-and-selenosis-toxicity",
+   "title": "Selenium and selenosis toxicity",
+   "aliases": [
+    "selenosis garlic breath",
+    "selenious acid gun bluing",
+    "selenium toxicity"
+   ],
+   "mergedFrom": [
+    "Selenium and selenosis toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-silver-and-gold-toxicology",
+   "title": "Silver (argyria) and gold toxicology",
+   "aliases": [
+    "argyria colloidal silver",
+    "chrysiasis gold",
+    "silver skin biopsy"
+   ],
+   "mergedFrom": [
+    "Silver (argyria) and gold toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-acute-zinc-oxide-metal-fume-fever",
+   "title": "Acute zinc oxide metal fume fever",
+   "aliases": [
+    "metal fume fever",
+    "zinc oxide welding",
+    "monday morning fever"
+   ],
+   "mergedFrom": [
+    "Acute zinc oxide metal fume fever"
+   ]
+  },
+  {
+   "conceptId": "FMT-phenolphthalein-and-laxative-abuse",
+   "title": "Phenolphthalein and laxative abuse",
+   "aliases": [
+    "phenolphthalein laxative",
+    "melanosis coli",
+    "factitious diarrhea"
+   ],
+   "mergedFrom": [
+    "Phenolphthalein and laxative abuse"
+   ]
+  },
+  {
+   "conceptId": "FMT-glyphosate-and-chlorophenoxy-herbicides",
+   "title": "Glyphosate and chlorophenoxy herbicides",
+   "aliases": [
+    "glyphosate surfactant",
+    "2 4-d herbicide",
+    "chlorophenoxy toxicity"
+   ],
+   "mergedFrom": [
+    "Glyphosate and chlorophenoxy herbicides"
+   ]
+  },
+  {
+   "conceptId": "FMT-magnesium-phosphide-rodenticide-toxicity",
+   "title": "Magnesium phosphide rodenticide toxicity",
+   "aliases": [
+    "magnesium phosphide",
+    "phosphine gas toxicity",
+    "phosphide shock"
+   ],
+   "mergedFrom": [
+    "Magnesium phosphide rodenticide toxicity"
+   ]
+  },
+  {
+   "conceptId": "FMT-spider-envenoming-widow-and-recluse",
+   "title": "Spider envenoming: widow and recluse",
+   "aliases": [
+    "latrodectus widow spider",
+    "loxosceles brown recluse",
+    "spider envenoming"
+   ],
+   "mergedFrom": [
+    "Spider envenoming: widow and recluse"
+   ]
+  },
+  {
+   "conceptId": "FMT-hymenoptera-envenoming",
+   "title": "Hymenoptera (bee and wasp) envenoming",
+   "aliases": [
+    "hymenoptera sting",
+    "kounis syndrome bee",
+    "mass bee envenoming"
+   ],
+   "mergedFrom": [
+    "Hymenoptera (bee and wasp) envenoming"
+   ]
+  },
+  {
+   "conceptId": "FMT-jellyfish-and-venomous-marine-stings",
+   "title": "Jellyfish and venomous marine stings",
+   "aliases": [
+    "box jellyfish vinegar",
+    "stonefish hot water",
+    "marine envenoming"
+   ],
+   "mergedFrom": [
+    "Jellyfish and venomous marine stings"
+   ]
+  },
+  {
+   "conceptId": "FMT-mycotoxins-aflatoxin-and-ochratoxin",
+   "title": "Mycotoxins: aflatoxin and ochratoxin",
+   "aliases": [
+    "aflatoxin b1 tp53",
+    "aspergillus flavus",
+    "ochratoxin nephropathy"
+   ],
+   "mergedFrom": [
+    "Mycotoxins: aflatoxin and ochratoxin"
+   ]
+  },
+  {
+   "conceptId": "FMT-food-poisoning-staph-and-b-cereus",
+   "title": "Food poisoning: staph and B. cereus",
+   "aliases": [
+    "bacillus cereus cereulide",
+    "staph enterotoxin",
+    "reheated fried rice"
+   ],
+   "mergedFrom": [
+    "Food poisoning: staph and B. cereus"
+   ]
+  },
+  {
+   "conceptId": "FMT-art-and-surrogacy-regulation-acts-2021",
+   "title": "ART and Surrogacy Regulation Acts 2021",
+   "aliases": [
+    "surrogacy act 2021",
+    "altruistic surrogacy",
+    "art regulation act"
+   ],
+   "mergedFrom": [
+    "ART and Surrogacy Regulation Acts 2021"
+   ]
+  },
+  {
+   "conceptId": "FMT-munchausen-syndrome-by-proxy",
+   "title": "Munchausen syndrome by proxy (MSBP)",
+   "aliases": [
+    "munchausen by proxy",
+    "factitious child abuse",
+    "msbp separation test"
+   ],
+   "mergedFrom": [
+    "Munchausen syndrome by proxy (MSBP)"
+   ]
+  },
+  {
+   "conceptId": "FMT-sudden-death-in-epilepsy-sports",
+   "title": "Sudden death in epilepsy & sports",
+   "aliases": [
+    "sudep forensic death",
+    "commotio cordis",
+    "athlete sudden death"
+   ],
+   "mergedFrom": [
+    "Sudden death in epilepsy & sports"
+   ]
+  },
+  {
+   "conceptId": "FMT-postmortem-drug-redistribution",
+   "title": "Postmortem drug redistribution (PMR)",
+   "aliases": [
+    "postmortem redistribution",
+    "femoral blood toxicology",
+    "cardiac peripheral ratio"
+   ],
+   "mergedFrom": [
+    "Postmortem drug redistribution (PMR)"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-botany-pollen-diatoms",
+   "title": "Forensic botany, pollen & diatoms",
+   "aliases": [
+    "forensic palynology",
+    "diatom test drowning",
+    "acid digestion diatoms"
+   ],
+   "mergedFrom": [
+    "Forensic botany, pollen & diatoms"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-wound-ballistics-shotgun",
+   "title": "Forensic wound ballistics: shotgun",
+   "aliases": [
+    "shotgun billiard ball",
+    "rat-hole shotgun wound",
+    "shotgun choke range"
+   ],
+   "mergedFrom": [
+    "Forensic wound ballistics: shotgun"
+   ]
+  },
+  {
+   "conceptId": "FMT-tandem-ricochet-dum-dum-bullets",
+   "title": "Tandem, ricochet & dum-dum bullets",
+   "aliases": [
+    "tandem bullet wound",
+    "ricochet keyhole wound",
+    "dum-dum expanding bullet"
+   ],
+   "mergedFrom": [
+    "Tandem, ricochet & dum-dum bullets"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-aviation-railway-deaths",
+   "title": "Forensic aviation & railway deaths",
+   "aliases": [
+    "aviation crash autopsy",
+    "railway decapitation",
+    "pilot incapacitation"
+   ],
+   "mergedFrom": [
+    "Forensic aviation & railway deaths"
+   ]
+  },
+  {
+   "conceptId": "FMT-elder-abuse-and-forensic-geriatrics",
+   "title": "Elder abuse and forensic geriatrics",
+   "aliases": [
+    "elder abuse forensics",
+    "senile purpura vs bruise",
+    "geriatric neglect"
+   ],
+   "mergedFrom": [
+    "Elder abuse and forensic geriatrics"
+   ]
+  },
+  {
+   "conceptId": "FMT-forensic-microbiology-autopsy-sepsis",
+   "title": "Forensic microbiology & autopsy sepsis",
+   "aliases": [
+    "postmortem microbiology",
+    "waterhouse friderichsen",
+    "bacterial translocation"
+   ],
+   "mergedFrom": [
+    "Forensic microbiology & autopsy sepsis"
+   ]
+  },
+  {
+   "conceptId": "FMT-choking-cafe-coronary-gagging",
+   "title": "Choking, cafe coronary & gagging",
+   "aliases": [
+    "cafe coronary choking",
+    "gagging asphyxia",
+    "bolus airway death"
+   ],
+   "mergedFrom": [
+    "Choking, cafe coronary & gagging"
+   ]
+  },
+  {
+   "conceptId": "FMT-autoerotic-asphyxia",
+   "title": "Autoerotic asphyxia (forensic death)",
+   "aliases": [
+    "autoerotic asphyxia",
+    "hypoxyphilia death",
+    "accidental hanging props"
+   ],
+   "mergedFrom": [
+    "Autoerotic asphyxia (forensic death)"
+   ]
+  },
+  {
+   "conceptId": "FMT-body-packing-and-body-stuffing",
+   "title": "Body packing and body stuffing",
+   "aliases": [
+    "body packer cocaine",
+    "body stuffer",
+    "whole bowel irrigation"
+   ],
+   "mergedFrom": [
+    "Body packing and body stuffing"
+   ]
+  },
+  {
+   "conceptId": "FMT-curare-and-succinylcholine-forensic",
+   "title": "Curare and succinylcholine forensic",
+   "aliases": [
+    "succinylcholine homicide",
+    "curare tubocurarine",
+    "succinylmonocholine"
+   ],
+   "mergedFrom": [
+    "Curare and succinylcholine forensic"
+   ]
+  },
+  {
+   "conceptId": "FMT-cantharides-poisoning",
+   "title": "Cantharides (Spanish fly) poisoning",
+   "aliases": [
+    "cantharidin spanish fly",
+    "blister beetle poison",
+    "cantharides priapism"
+   ],
+   "mergedFrom": [
+    "Cantharides (Spanish fly) poisoning"
+   ]
+  },
+  {
+   "conceptId": "FMT-warfare-blistering-agents",
+   "title": "Warfare blistering agents (mustard)",
+   "aliases": [
+    "sulfur mustard vesicant",
+    "lewisite bal antidote",
+    "blister warfare agent"
+   ],
+   "mergedFrom": [
+    "Warfare blistering agents (mustard)"
+   ]
+  },
+  {
+   "conceptId": "FMT-biological-warfare-toxins-anthrax-t2",
+   "title": "Biological warfare toxins: anthrax & T2",
+   "aliases": [
+    "inhalational anthrax",
+    "t-2 trichothecene",
+    "biological warfare"
+   ],
+   "mergedFrom": [
+    "Biological warfare toxins: anthrax & T2"
+   ]
+  },
+  {
+   "conceptId": "FMT-khat-cathinones-synthetic-cannabis",
+   "title": "Khat, cathinones & synthetic cannabis",
+   "aliases": [
+    "bath salts cathinones",
+    "synthetic cannabinoids k2",
+    "khat cathinone"
+   ],
+   "mergedFrom": [
+    "Khat, cathinones & synthetic cannabis"
+   ]
+  },
+  {
+   "conceptId": "FMT-ghb-and-ketamine-date-rape-toxicology",
+   "title": "GHB and ketamine date-rape toxicology",
+   "aliases": [
+    "ghb date rape",
+    "ketamine dfsa",
+    "drug facilitated assault"
+   ],
+   "mergedFrom": [
+    "GHB and ketamine date-rape toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-digitalis-purpurea-squill-plants",
+   "title": "Digitalis purpurea & squill plants",
+   "aliases": [
+    "digitalis foxglove",
+    "red squill scilliroside",
+    "cardiac glycoside plant"
+   ],
+   "mergedFrom": [
+    "Digitalis purpurea & squill plants"
+   ]
+  },
+  {
+   "conceptId": "FMT-water-hemlock-poison-hemlock",
+   "title": "Water hemlock (Cicuta) & poison hemlock",
+   "aliases": [
+    "water hemlock cicutoxin",
+    "poison hemlock coniine",
+    "socrates hemlock"
+   ],
+   "mergedFrom": [
+    "Water hemlock (Cicuta) & poison hemlock"
+   ]
+  },
+  {
+   "conceptId": "FMT-nutmeg-kava-herbal-hepatotoxins",
+   "title": "Nutmeg, kava & herbal hepatotoxins",
+   "aliases": [
+    "nutmeg myristicin",
+    "pyrrolizidine liver vod",
+    "aristolochic nephropathy"
+   ],
+   "mergedFrom": [
+    "Nutmeg, kava & herbal hepatotoxins"
+   ]
+  },
+  {
+   "conceptId": "FMT-dapsone-and-sulfonamide-toxicology",
+   "title": "Dapsone and sulfonamide toxicology",
+   "aliases": [
+    "dapsone methemoglobin",
+    "dapsone mdac",
+    "heinz body hemolysis"
+   ],
+   "mergedFrom": [
+    "Dapsone and sulfonamide toxicology"
+   ]
+  },
+  {
+   "conceptId": "FMT-methotrexate-and-vincristine-overdose",
+   "title": "Methotrexate and vincristine overdose",
+   "aliases": [
+    "methotrexate leucovorin",
+    "intrathecal vincristine",
+    "glucarpidase rescue"
+   ],
+   "mergedFrom": [
+    "Methotrexate and vincristine overdose"
+   ]
+  },
+  {
+   "conceptId": "FMT-bromide-and-iodine-toxicity",
+   "title": "Bromide (bromism) and iodine toxicity",
+   "aliases": [
+    "bromism high chloride",
+    "iodine starch vomitus",
+    "sodium thiosulfate iodine"
+   ],
+   "mergedFrom": [
+    "Bromide (bromism) and iodine toxicity"
+   ]
+  }
+ ],
+ "toExisting": [],
+ "wrongSubject": []
+}

@@ -1,0 +1,3529 @@
+{
+"subject": "Radiology",
+"code": "RAD",
+"proposed": [
+{
+"concept": "X-ray production and tube physics",
+"count": 4,
+"aliases": [
+"x-ray tube",
+"bremsstrahlung",
+"kvp and mas",
+"anode heel effect"
+],
+"sampleTopics": [
+"X-ray production and tube physics",
+"X-ray production and tube physics",
+"X-ray production and tube physics"
+]
+},
+{
+"concept": "CT physics and artifacts",
+"count": 4,
+"aliases": [
+"ct artifacts",
+"beam hardening",
+"partial volume",
+"ct pitch"
+],
+"sampleTopics": [
+"CT physics and artifacts",
+"CT physics and artifacts",
+"CT physics and artifacts"
+]
+},
+{
+"concept": "Doppler ultrasound physics",
+"count": 4,
+"aliases": [
+"doppler shift",
+"nyquist limit",
+"aliasing",
+"power doppler"
+],
+"sampleTopics": [
+"Doppler ultrasound physics",
+"Doppler ultrasound physics",
+"Doppler ultrasound physics"
+]
+},
+{
+"concept": "MRI sequences (DWI and FLAIR)",
+"count": 4,
+"aliases": [
+"dwi mri",
+"flair sequence",
+"restricted diffusion",
+"adc map"
+],
+"sampleTopics": [
+"MRI sequences (DWI and FLAIR)",
+"MRI sequences (DWI and FLAIR)",
+"MRI sequences (DWI and FLAIR)"
+]
+},
+{
+"concept": "Iodinated contrast media reactions",
+"count": 4,
+"aliases": [
+"contrast reaction",
+"cin",
+"iodinated contrast",
+"contrast allergy"
+],
+"sampleTopics": [
+"Iodinated contrast media reactions",
+"Iodinated contrast media reactions",
+"Iodinated contrast media reactions"
+]
+},
+{
+"concept": "Mammography and BI-RADS",
+"count": 4,
+"aliases": [
+"birads",
+"mammogram",
+"breast density",
+"microcalcifications"
+],
+"sampleTopics": [
+"Mammography and BI-RADS",
+"Mammography and BI-RADS",
+"Mammography and BI-RADS"
+]
+},
+{
+"concept": "Chest X-ray silhouette sign",
+"count": 4,
+"aliases": [
+"silhouette sign",
+"felson sign",
+"cxr localization",
+"heart border"
+],
+"sampleTopics": [
+"Chest X-ray silhouette sign",
+"Chest X-ray silhouette sign",
+"Chest X-ray silhouette sign"
+]
+},
+{
+"concept": "Pneumothorax and tension signs",
+"count": 4,
+"aliases": [
+"tension pneumothorax",
+"deep sulcus sign",
+"barcode sign",
+"lung point"
+],
+"sampleTopics": [
+"Pneumothorax and tension signs",
+"Pneumothorax and tension signs",
+"Pneumothorax and tension signs"
+]
+},
+{
+"concept": "Subarachnoid haemorrhage CT",
+"count": 4,
+"aliases": [
+"sah ct",
+"subarachnoid hemorrhage",
+"xanthochromia",
+"star sign"
+],
+"sampleTopics": [
+"Subarachnoid haemorrhage CT",
+"Subarachnoid haemorrhage CT",
+"Subarachnoid haemorrhage CT"
+]
+},
+{
+"concept": "Acute ischaemic stroke imaging",
+"count": 4,
+"aliases": [
+"aspects score",
+"hyperdense mca",
+"stroke ct",
+"dwi flair mismatch"
+],
+"sampleTopics": [
+"Acute ischaemic stroke imaging",
+"Acute ischaemic stroke imaging",
+"Acute ischaemic stroke imaging"
+]
+},
+{
+"concept": "Nuclear medicine (PET and SPECT)",
+"count": 4,
+"aliases": [
+"fdg pet",
+"spect",
+"tc-99m",
+"nuclear scintigraphy"
+],
+"sampleTopics": [
+"Nuclear medicine (PET and SPECT)",
+"Nuclear medicine (PET and SPECT)",
+"Nuclear medicine (PET and SPECT)"
+]
+},
+{
+"concept": "Brachytherapy and radiotherapy",
+"count": 4,
+"aliases": [
+"brachytherapy",
+"teletherapy",
+"linac",
+"cervical brachytherapy"
+],
+"sampleTopics": [
+"Brachytherapy and radiotherapy",
+"Brachytherapy and radiotherapy",
+"Brachytherapy and radiotherapy"
+]
+},
+{
+"concept": "FAST exam in trauma",
+"count": 4,
+"aliases": [
+"efast",
+"morison pouch",
+"trauma ultrasound",
+"free fluid fast"
+],
+"sampleTopics": [
+"FAST exam in trauma",
+"FAST exam in trauma",
+"FAST exam in trauma"
+]
+},
+{
+"concept": "Barium studies GI signs",
+"count": 4,
+"aliases": [
+"barium swallow",
+"bird beak sign",
+"corkscrew esophagus",
+"barium enema"
+],
+"sampleTopics": [
+"Barium studies GI signs",
+"Barium studies GI signs",
+"Barium studies GI signs"
+]
+},
+{
+"concept": "MRI safety and contraindications",
+"count": 4,
+"aliases": [
+"mri safety",
+"mri zones",
+"sar heating",
+"ferromagnetic implant"
+],
+"sampleTopics": [
+"MRI safety and contraindications",
+"MRI safety and contraindications",
+"MRI safety and contraindications"
+]
+},
+{
+"concept": "Aortic dissection imaging",
+"count": 4,
+"aliases": [
+"aortic dissection ct",
+"intimal flap",
+"stanford type a",
+"mercedes benz sign"
+],
+"sampleTopics": [
+"Aortic dissection imaging",
+"Aortic dissection imaging",
+"Aortic dissection imaging"
+]
+},
+{
+"concept": "CT pulmonary angiography (CTPA)",
+"count": 4,
+"aliases": [
+"ctpa",
+"pulmonary embolism ct",
+"polo mint sign",
+"rv strain ct"
+],
+"sampleTopics": [
+"CT pulmonary angiography (CTPA)",
+"CT pulmonary angiography (CTPA)",
+"CT pulmonary angiography (CTPA)"
+]
+},
+{
+"concept": "Paediatric intussusception imaging",
+"count": 4,
+"aliases": [
+"intussusception usg",
+"target sign",
+"pseudokidney sign",
+"pneumatic reduction"
+],
+"sampleTopics": [
+"Paediatric intussusception imaging",
+"Paediatric intussusception imaging",
+"Paediatric intussusception imaging"
+]
+},
+{
+"concept": "Acute appendicitis imaging",
+"count": 4,
+"aliases": [
+"appendicitis usg",
+"appendicitis ct",
+"appendicolith",
+"non-compressible appendix"
+],
+"sampleTopics": [
+"Acute appendicitis imaging",
+"Acute appendicitis imaging",
+"Acute appendicitis imaging"
+]
+},
+{
+"concept": "Hysterosalpingography (HSG)",
+"count": 4,
+"aliases": [
+"hsg",
+"tubal patency",
+"salpingitis isthmica",
+"beaded fallopian tube"
+],
+"sampleTopics": [
+"Hysterosalpingography (HSG)",
+"Hysterosalpingography (HSG)",
+"Hysterosalpingography (HSG)"
+]
+},
+{
+"concept": "Acute cholecystitis and HIDA scan",
+"count": 4,
+"aliases": [
+"hida scan",
+"sonographic murphy",
+"cholecystitis usg",
+"cystic duct block"
+],
+"sampleTopics": [
+"Acute cholecystitis and HIDA scan",
+"Acute cholecystitis and HIDA scan",
+"Acute cholecystitis and HIDA scan"
+]
+},
+{
+"concept": "Acute pancreatitis CT severity",
+"count": 4,
+"aliases": [
+"balthazar score",
+"ctsi pancreatitis",
+"necrotizing pancreatitis",
+"walled-off necrosis"
+],
+"sampleTopics": [
+"Acute pancreatitis CT severity",
+"Acute pancreatitis CT severity",
+"Acute pancreatitis CT severity"
+]
+},
+{
+"concept": "Renal calculi and CT KUB",
+"count": 4,
+"aliases": [
+"ct kub",
+"nephrolithiasis ct",
+"twinkling artifact",
+"soft tissue rim sign"
+],
+"sampleTopics": [
+"Renal calculi and CT KUB",
+"Renal calculi and CT KUB",
+"Renal calculi and CT KUB"
+]
+},
+{
+"concept": "Vesicoureteral reflux and MCU",
+"count": 4,
+"aliases": [
+"vcug",
+"mcu",
+"vur grading",
+"posterior urethral valve"
+],
+"sampleTopics": [
+"Vesicoureteral reflux and MCU",
+"Vesicoureteral reflux and MCU",
+"Vesicoureteral reflux and MCU"
+]
+},
+{
+"concept": "Hypertrophic pyloric stenosis USG",
+"count": 4,
+"aliases": [
+"pyloric stenosis usg",
+"cervix sign",
+"double track sign",
+"string sign pylorus"
+],
+"sampleTopics": [
+"Hypertrophic pyloric stenosis USG",
+"Hypertrophic pyloric stenosis USG",
+"Hypertrophic pyloric stenosis USG"
+]
+},
+{
+"concept": "Intestinal obstruction radiography",
+"count": 4,
+"aliases": [
+"small bowel obstruction",
+"valvulae conniventes",
+"string of pearls",
+"haustra colon"
+],
+"sampleTopics": [
+"Intestinal obstruction radiography",
+"Intestinal obstruction radiography",
+"Intestinal obstruction radiography"
+]
+},
+{
+"concept": "Sigmoid and caecal volvulus",
+"count": 4,
+"aliases": [
+"coffee bean sign",
+"sigmoid volvulus",
+"caecal volvulus",
+"whirlpool sign"
+],
+"sampleTopics": [
+"Sigmoid and caecal volvulus",
+"Sigmoid and caecal volvulus",
+"Sigmoid and caecal volvulus"
+]
+},
+{
+"concept": "Brain tumour MRI features",
+"count": 4,
+"aliases": [
+"meningioma dural tail",
+"glioblastoma butterfly",
+"extra-axial mri",
+"csf cleft sign"
+],
+"sampleTopics": [
+"Brain tumour MRI features",
+"Brain tumour MRI features",
+"Brain tumour MRI features"
+]
+},
+{
+"concept": "Cerebral venous sinus thrombosis",
+"count": 4,
+"aliases": [
+"cvst",
+"empty delta sign",
+"cord sign",
+"mr venography"
+],
+"sampleTopics": [
+"Cerebral venous sinus thrombosis",
+"Cerebral venous sinus thrombosis",
+"Cerebral venous sinus thrombosis"
+]
+},
+{
+"concept": "Diffuse axonal injury (DAI)",
+"count": 4,
+"aliases": [
+"dai mri",
+"shear injury",
+"swi microhaemorrhage",
+"corpus callosum dai"
+],
+"sampleTopics": [
+"Diffuse axonal injury (DAI)",
+"Diffuse axonal injury (DAI)",
+"Diffuse axonal injury (DAI)"
+]
+},
+{
+"concept": "HRCT interstitial lung disease",
+"count": 4,
+"aliases": [
+"uip hrct",
+"honeycombing",
+"traction bronchiectasis",
+"ground glass opacity"
+],
+"sampleTopics": [
+"HRCT interstitial lung disease",
+"HRCT interstitial lung disease",
+"HRCT interstitial lung disease"
+]
+},
+{
+"concept": "Pulmonary tuberculosis imaging",
+"count": 4,
+"aliases": [
+"tb chest x-ray",
+"tree in bud",
+"miliary tb",
+"ghon complex"
+],
+"sampleTopics": [
+"Pulmonary tuberculosis imaging",
+"Pulmonary tuberculosis imaging",
+"Pulmonary tuberculosis imaging"
+]
+},
+{
+"concept": "Solitary pulmonary nodule (SPN)",
+"count": 4,
+"aliases": [
+"spn",
+"fleischner guidelines",
+"popcorn calcification",
+"spiculated nodule"
+],
+"sampleTopics": [
+"Solitary pulmonary nodule (SPN)",
+"Solitary pulmonary nodule (SPN)",
+"Solitary pulmonary nodule (SPN)"
+]
+},
+{
+"concept": "Thyroid ultrasound and TI-RADS",
+"count": 4,
+"aliases": [
+"tirads",
+"thyroid nodule usg",
+"microcalcifications",
+"taller than wide"
+],
+"sampleTopics": [
+"Thyroid ultrasound and TI-RADS",
+"Thyroid ultrasound and TI-RADS",
+"Thyroid ultrasound and TI-RADS"
+]
+},
+{
+"concept": "Liver lesion multiphase CT",
+"count": 4,
+"aliases": [
+"lirads",
+"hcc washout",
+"hepatic haemangioma",
+"fnh central scar"
+],
+"sampleTopics": [
+"Liver lesion multiphase CT",
+"Liver lesion multiphase CT",
+"Liver lesion multiphase CT"
+]
+},
+{
+"concept": "Testicular torsion Doppler",
+"count": 4,
+"aliases": [
+"testicular torsion usg",
+"scrotal doppler",
+"whirlpool cord sign",
+"appendix testis"
+],
+"sampleTopics": [
+"Testicular torsion Doppler",
+"Testicular torsion Doppler",
+"Testicular torsion Doppler"
+]
+},
+{
+"concept": "Ectopic pregnancy ultrasound",
+"count": 4,
+"aliases": [
+"ectopic usg",
+"ring of fire",
+"adnexal mass",
+"free fluid pelvis"
+],
+"sampleTopics": [
+"Ectopic pregnancy ultrasound",
+"Ectopic pregnancy ultrasound",
+"Ectopic pregnancy ultrasound"
+]
+},
+{
+"concept": "Obstetric ultrasound biometry",
+"count": 4,
+"aliases": [
+"crown rump length",
+"crl dating",
+"biparietal diameter",
+"nuchal translucency"
+],
+"sampleTopics": [
+"Obstetric ultrasound biometry",
+"Obstetric ultrasound biometry",
+"Obstetric ultrasound biometry"
+]
+},
+{
+"concept": "DEXA scan and osteoporosis",
+"count": 4,
+"aliases": [
+"dexa t-score",
+"bone mineral density",
+"z-score dexa",
+"osteopenia who"
+],
+"sampleTopics": [
+"DEXA scan and osteoporosis",
+"DEXA scan and osteoporosis",
+"DEXA scan and osteoporosis"
+]
+},
+{
+"concept": "Pleural effusion and haemothorax",
+"count": 4,
+"aliases": [
+"pleural effusion",
+"haemothorax",
+"meniscus sign",
+"spine sign"
+],
+"sampleTopics": [
+"Pleural effusion and haemothorax",
+"Pleural effusion and haemothorax",
+"Pleural effusion and haemothorax"
+]
+},
+{
+"concept": "Bronchiectasis HRCT imaging",
+"count": 4,
+"aliases": [
+"bronchiectasis",
+"signet ring sign",
+"tram track",
+"hrct"
+],
+"sampleTopics": [
+"Bronchiectasis HRCT imaging",
+"Bronchiectasis HRCT imaging",
+"Bronchiectasis HRCT imaging"
+]
+},
+{
+"concept": "Pulmonary oedema radiography",
+"count": 4,
+"aliases": [
+"pulmonary oedema",
+"kerley b lines",
+"bat wing",
+"chf cxr"
+],
+"sampleTopics": [
+"Pulmonary oedema radiography",
+"Pulmonary oedema radiography",
+"Pulmonary oedema radiography"
+]
+},
+{
+"concept": "Pneumomediastinum and mediastinal masses",
+"count": 4,
+"aliases": [
+"pneumomediastinum",
+"mediastinal mass",
+"continuous diaphragm",
+"thymic sail"
+],
+"sampleTopics": [
+"Pneumomediastinum and mediastinal masses",
+"Pneumomediastinum and mediastinal masses",
+"Pneumomediastinum and mediastinal masses"
+]
+},
+{
+"concept": "Congenital heart disease CXR",
+"count": 4,
+"aliases": [
+"congenital heart",
+"tetralogy of fallot",
+"boot shaped heart",
+"chd cxr"
+],
+"sampleTopics": [
+"Congenital heart disease CXR",
+"Congenital heart disease CXR",
+"Congenital heart disease CXR"
+]
+},
+{
+"concept": "Pericardial effusion and tamponade",
+"count": 4,
+"aliases": [
+"pericardial effusion",
+"tamponade",
+"water bottle heart",
+"oreo cookie"
+],
+"sampleTopics": [
+"Pericardial effusion and tamponade",
+"Pericardial effusion and tamponade",
+"Pericardial effusion and tamponade"
+]
+},
+{
+"concept": "Cervical spine trauma imaging",
+"count": 4,
+"aliases": [
+"cervical spine",
+"jefferson fracture",
+"hangman fracture",
+"c-spine ct"
+],
+"sampleTopics": [
+"Cervical spine trauma imaging",
+"Cervical spine trauma imaging",
+"Cervical spine trauma imaging"
+]
+},
+{
+"concept": "Skull and facial fracture CT",
+"count": 4,
+"aliases": [
+"le fort fracture",
+"blowout fracture",
+"facial ct",
+"skull fracture"
+],
+"sampleTopics": [
+"Skull and facial fracture CT",
+"Skull and facial fracture CT",
+"Skull and facial fracture CT"
+]
+},
+{
+"concept": "Bone tumour radiography",
+"count": 4,
+"aliases": [
+"bone tumour",
+"osteosarcoma",
+"ewing sarcoma",
+"periosteal reaction"
+],
+"sampleTopics": [
+"Bone tumour radiography",
+"Bone tumour radiography",
+"Bone tumour radiography"
+]
+},
+{
+"concept": "Avascular necrosis MRI",
+"count": 4,
+"aliases": [
+"avascular necrosis",
+"avn hip",
+"double line sign",
+"crescent sign"
+],
+"sampleTopics": [
+"Avascular necrosis MRI",
+"Avascular necrosis MRI",
+"Avascular necrosis MRI"
+]
+},
+{
+"concept": "Metabolic bone disease X-ray",
+"count": 4,
+"aliases": [
+"hyperparathyroidism",
+"rugger jersey",
+"brown tumor",
+"looser zones"
+],
+"sampleTopics": [
+"Metabolic bone disease X-ray",
+"Metabolic bone disease X-ray",
+"Metabolic bone disease X-ray"
+]
+},
+{
+"concept": "Renal mass and Bosniak cysts",
+"count": 4,
+"aliases": [
+"renal cell carcinoma",
+"bosniak cyst",
+"angiomyolipoma",
+"renal ct"
+],
+"sampleTopics": [
+"Renal mass and Bosniak cysts",
+"Renal mass and Bosniak cysts",
+"Renal mass and Bosniak cysts"
+]
+},
+{
+"concept": "MRCP and biliary tract imaging",
+"count": 4,
+"aliases": [
+"mrcp",
+"choledocholithiasis",
+"biliary imaging",
+"caroli disease"
+],
+"sampleTopics": [
+"MRCP and biliary tract imaging",
+"MRCP and biliary tract imaging",
+"MRCP and biliary tract imaging"
+]
+},
+{
+"concept": "Adenomyosis and fibroid MRI",
+"count": 4,
+"aliases": [
+"adenomyosis",
+"uterine fibroid",
+"junctional zone",
+"pelvic mri"
+],
+"sampleTopics": [
+"Adenomyosis and fibroid MRI",
+"Adenomyosis and fibroid MRI",
+"Adenomyosis and fibroid MRI"
+]
+},
+{
+"concept": "Ovarian torsion and dermoid USG",
+"count": 4,
+"aliases": [
+"ovarian torsion",
+"dermoid cyst",
+"whirlpool sign",
+"rokitansky nodule"
+],
+"sampleTopics": [
+"Ovarian torsion and dermoid USG",
+"Ovarian torsion and dermoid USG",
+"Ovarian torsion and dermoid USG"
+]
+},
+{
+"concept": "Paediatric neonatal chest X-ray",
+"count": 4,
+"aliases": [
+"neonatal cxr",
+"neonatal rds",
+"ttn",
+"meconium aspiration"
+],
+"sampleTopics": [
+"Paediatric neonatal chest X-ray",
+"Paediatric neonatal chest X-ray",
+"Paediatric neonatal chest X-ray"
+]
+},
+{
+"concept": "Multiple sclerosis MRI criteria",
+"count": 4,
+"aliases": [
+"multiple sclerosis",
+"dawson fingers",
+"mcdonald criteria",
+"ms mri"
+],
+"sampleTopics": [
+"Multiple sclerosis MRI criteria",
+"Multiple sclerosis MRI criteria",
+"Multiple sclerosis MRI criteria"
+]
+},
+{
+"concept": "CNS infections neuroimaging",
+"count": 4,
+"aliases": [
+"cns infections",
+"neurocysticercosis",
+"hsv encephalitis",
+"cns tuberculosis"
+],
+"sampleTopics": [
+"CNS infections neuroimaging",
+"CNS infections neuroimaging",
+"CNS infections neuroimaging"
+]
+},
+{
+"concept": "Pituitary and sellar MRI",
+"count": 4,
+"aliases": [
+"pituitary adenoma",
+"craniopharyngioma",
+"sellar mri",
+"snowman sign"
+],
+"sampleTopics": [
+"Pituitary and sellar MRI",
+"Pituitary and sellar MRI",
+"Pituitary and sellar MRI"
+]
+},
+{
+"concept": "Hydrocephalus and NPH imaging",
+"count": 4,
+"aliases": [
+"hydrocephalus",
+"nph",
+"evans index",
+"callosal angle"
+],
+"sampleTopics": [
+"Hydrocephalus and NPH imaging",
+"Hydrocephalus and NPH imaging",
+"Hydrocephalus and NPH imaging"
+]
+},
+{
+"concept": "DSA and interventional radiology",
+"count": 4,
+"aliases": [
+"dsa",
+"interventional radiology",
+"angiography",
+"embolization"
+],
+"sampleTopics": [
+"DSA and interventional radiology",
+"DSA and interventional radiology",
+"DSA and interventional radiology"
+]
+},
+{
+"concept": "Breast MRI and implant rupture",
+"count": 4,
+"aliases": [
+"breast mri",
+"implant rupture",
+"linguine sign",
+"kinetic curve"
+],
+"sampleTopics": [
+"Breast MRI and implant rupture",
+"Breast MRI and implant rupture",
+"Breast MRI and implant rupture"
+]
+},
+{
+"concept": "Radiation protection and ALARA",
+"count": 4,
+"aliases": [
+"alara",
+"inverse square law",
+"half value layer",
+"radiation safety"
+],
+"sampleTopics": [
+"Radiation protection and ALARA",
+"Radiation protection and ALARA",
+"Radiation protection and ALARA"
+]
+},
+{
+"concept": "Proton therapy and Bragg peak",
+"count": 4,
+"aliases": [
+"proton therapy",
+"bragg peak",
+"radiotherapy physics",
+"external beam"
+],
+"sampleTopics": [
+"Proton therapy and Bragg peak",
+"Proton therapy and Bragg peak",
+"Proton therapy and Bragg peak"
+]
+},
+{
+"concept": "Chest X-ray collapse and atelectasis",
+"count": 4,
+"aliases": [
+"atelectasis",
+"lung collapse",
+"golden s sign",
+"luftsichel sign"
+],
+"sampleTopics": [
+"Chest X-ray collapse and atelectasis",
+"Chest X-ray collapse and atelectasis",
+"Chest X-ray collapse and atelectasis"
+]
+},
+{
+"concept": "Abdominal aortic aneurysm imaging",
+"count": 4,
+"aliases": [
+"aaa ultrasound",
+"aortic aneurysm",
+"crescent sign",
+"draped aorta"
+],
+"sampleTopics": [
+"Abdominal aortic aneurysm imaging",
+"Abdominal aortic aneurysm imaging",
+"Abdominal aortic aneurysm imaging"
+]
+},
+{
+"concept": "Mesenteric ischaemia CT angiography",
+"count": 4,
+"aliases": [
+"mesenteric ischaemia",
+"pneumatosis",
+"portal venous gas",
+"sma cta"
+],
+"sampleTopics": [
+"Mesenteric ischaemia CT angiography",
+"Mesenteric ischaemia CT angiography",
+"Mesenteric ischaemia CT angiography"
+]
+},
+{
+"concept": "Acute diverticulitis CT grading",
+"count": 4,
+"aliases": [
+"diverticulitis ct",
+"hinchey grade",
+"pericolonic abscess",
+"colonic ct"
+],
+"sampleTopics": [
+"Acute diverticulitis CT grading",
+"Acute diverticulitis CT grading",
+"Acute diverticulitis CT grading"
+]
+},
+{
+"concept": "Inflammatory bowel disease imaging",
+"count": 4,
+"aliases": [
+"crohn disease",
+"comb sign",
+"mr enterography",
+"lead pipe colon"
+],
+"sampleTopics": [
+"Inflammatory bowel disease imaging",
+"Inflammatory bowel disease imaging",
+"Inflammatory bowel disease imaging"
+]
+},
+{
+"concept": "Cirrhosis and portal hypertension USG",
+"count": 4,
+"aliases": [
+"portal hypertension",
+"hepatofugal flow",
+"cirrhosis usg",
+"tips"
+],
+"sampleTopics": [
+"Cirrhosis and portal hypertension USG",
+"Cirrhosis and portal hypertension USG",
+"Cirrhosis and portal hypertension USG"
+]
+},
+{
+"concept": "Splenic and hepatic trauma CT",
+"count": 4,
+"aliases": [
+"splenic trauma",
+"aast grading",
+"contrast blush",
+"liver trauma ct"
+],
+"sampleTopics": [
+"Splenic and hepatic trauma CT",
+"Splenic and hepatic trauma CT",
+"Splenic and hepatic trauma CT"
+]
+},
+{
+"concept": "Adrenal mass CT and MRI",
+"count": 4,
+"aliases": [
+"adrenal adenoma",
+"adrenal washout",
+"chemical shift mri",
+"phaeochromocytoma"
+],
+"sampleTopics": [
+"Adrenal mass CT and MRI",
+"Adrenal mass CT and MRI",
+"Adrenal mass CT and MRI"
+]
+},
+{
+"concept": "Prostate MRI and PI-RADS",
+"count": 4,
+"aliases": [
+"prostate mri",
+"pi-rads",
+"peripheral zone",
+"mp-mri"
+],
+"sampleTopics": [
+"Prostate MRI and PI-RADS",
+"Prostate MRI and PI-RADS",
+"Prostate MRI and PI-RADS"
+]
+},
+{
+"concept": "Scrotal ultrasound beyond torsion",
+"count": 4,
+"aliases": [
+"varicocele",
+"epididymitis",
+"scrotal ultrasound",
+"pampiniform plexus"
+],
+"sampleTopics": [
+"Scrotal ultrasound beyond torsion",
+"Scrotal ultrasound beyond torsion",
+"Scrotal ultrasound beyond torsion"
+]
+},
+{
+"concept": "Salivary gland and neck USG/CT",
+"count": 4,
+"aliases": [
+"sialolithiasis",
+"salivary gland",
+"parotid tumour",
+"neck ct"
+],
+"sampleTopics": [
+"Salivary gland and neck USG/CT",
+"Salivary gland and neck USG/CT",
+"Salivary gland and neck USG/CT"
+]
+},
+{
+"concept": "Paranasal sinus CT anatomy",
+"count": 4,
+"aliases": [
+"sinus ct",
+"ostiomeatal complex",
+"haller cell",
+"onodi cell"
+],
+"sampleTopics": [
+"Paranasal sinus CT anatomy",
+"Paranasal sinus CT anatomy",
+"Paranasal sinus CT anatomy"
+]
+},
+{
+"concept": "Temporal bone CT and cholesteatoma",
+"count": 4,
+"aliases": [
+"cholesteatoma",
+"temporal bone ct",
+"scutum erosion",
+"prussak space"
+],
+"sampleTopics": [
+"Temporal bone CT and cholesteatoma",
+"Temporal bone CT and cholesteatoma",
+"Temporal bone CT and cholesteatoma"
+]
+},
+{
+"concept": "Carotid Doppler stenosis criteria",
+"count": 4,
+"aliases": [
+"carotid doppler",
+"carotid stenosis",
+"psv criteria",
+"subclavian steal"
+],
+"sampleTopics": [
+"Carotid Doppler stenosis criteria",
+"Carotid Doppler stenosis criteria",
+"Carotid Doppler stenosis criteria"
+]
+},
+{
+"concept": "Deep vein thrombosis compression USG",
+"count": 4,
+"aliases": [
+"dvt ultrasound",
+"compression usg",
+"venous doppler",
+"may-thurner"
+],
+"sampleTopics": [
+"Deep vein thrombosis compression USG",
+"Deep vein thrombosis compression USG",
+"Deep vein thrombosis compression USG"
+]
+},
+{
+"concept": "Peripheral arterial disease imaging",
+"count": 4,
+"aliases": [
+"peripheral arterial",
+"abi doppler",
+"triphasic waveform",
+"leriche syndrome"
+],
+"sampleTopics": [
+"Peripheral arterial disease imaging",
+"Peripheral arterial disease imaging",
+"Peripheral arterial disease imaging"
+]
+},
+{
+"concept": "Rotator cuff and shoulder MRI",
+"count": 4,
+"aliases": [
+"rotator cuff mri",
+"supraspinatus tear",
+"bankart lesion",
+"hill-sachs"
+],
+"sampleTopics": [
+"Rotator cuff and shoulder MRI",
+"Rotator cuff and shoulder MRI",
+"Rotator cuff and shoulder MRI"
+]
+},
+{
+"concept": "Knee MRI meniscal and ACL tears",
+"count": 4,
+"aliases": [
+"knee mri",
+"double pcl sign",
+"acl tear",
+"segond fracture"
+],
+"sampleTopics": [
+"Knee MRI meniscal and ACL tears",
+"Knee MRI meniscal and ACL tears",
+"Knee MRI meniscal and ACL tears"
+]
+},
+{
+"concept": "Spine disc herniation and spondylolysis",
+"count": 4,
+"aliases": [
+"spondylolysis",
+"scottie dog sign",
+"modic changes",
+"cauda equina"
+],
+"sampleTopics": [
+"Spine disc herniation and spondylolysis",
+"Spine disc herniation and spondylolysis",
+"Spine disc herniation and spondylolysis"
+]
+},
+{
+"concept": "Arthritis radiography patterns",
+"count": 4,
+"aliases": [
+"ankylosing spondylitis",
+"sacroiliitis",
+"gout x-ray",
+"arthritis imaging"
+],
+"sampleTopics": [
+"Arthritis radiography patterns",
+"Arthritis radiography patterns",
+"Arthritis radiography patterns"
+]
+},
+{
+"concept": "Osteomyelitis and septic arthritis",
+"count": 4,
+"aliases": [
+"osteomyelitis",
+"sequestrum",
+"involucrum",
+"3-phase bone scan"
+],
+"sampleTopics": [
+"Osteomyelitis and septic arthritis",
+"Osteomyelitis and septic arthritis",
+"Osteomyelitis and septic arthritis"
+]
+},
+{
+"concept": "Paediatric hip and DDH ultrasound",
+"count": 4,
+"aliases": [
+"ddh ultrasound",
+"graf angle",
+"perthes disease",
+"scfe klein line"
+],
+"sampleTopics": [
+"Paediatric hip and DDH ultrasound",
+"Paediatric hip and DDH ultrasound",
+"Paediatric hip and DDH ultrasound"
+]
+},
+{
+"concept": "Paediatric bone fractures and NAI",
+"count": 4,
+"aliases": [
+"salter harris",
+"thurston holland",
+"non accidental injury",
+"corner fracture"
+],
+"sampleTopics": [
+"Paediatric bone fractures and NAI",
+"Paediatric bone fractures and NAI",
+"Paediatric bone fractures and NAI"
+]
+},
+{
+"concept": "Paediatric abdominal tumours imaging",
+"count": 4,
+"aliases": [
+"wilms tumor",
+"neuroblastoma",
+"claw sign",
+"paediatric abdominal mass"
+],
+"sampleTopics": [
+"Paediatric abdominal tumours imaging",
+"Paediatric abdominal tumours imaging",
+"Paediatric abdominal tumours imaging"
+]
+},
+{
+"concept": "Paediatric bowel atresia and malrotation",
+"count": 4,
+"aliases": [
+"duodenal atresia",
+"double bubble",
+"malrotation",
+"midgut volvulus"
+],
+"sampleTopics": [
+"Paediatric bowel atresia and malrotation",
+"Paediatric bowel atresia and malrotation",
+"Paediatric bowel atresia and malrotation"
+]
+},
+{
+"concept": "Spinal dysraphism and Chiari MRI",
+"count": 4,
+"aliases": [
+"chiari malformation",
+"tonsillar ectopia",
+"syringomyelia",
+"tethered cord"
+],
+"sampleTopics": [
+"Spinal dysraphism and Chiari MRI",
+"Spinal dysraphism and Chiari MRI",
+"Spinal dysraphism and Chiari MRI"
+]
+},
+{
+"concept": "Intracranial aneurysms and AVM",
+"count": 4,
+"aliases": [
+"cerebral aneurysm",
+"avm mri",
+"cavernoma",
+"berry aneurysm"
+],
+"sampleTopics": [
+"Intracranial aneurysms and AVM",
+"Intracranial aneurysms and AVM",
+"Intracranial aneurysms and AVM"
+]
+},
+{
+"concept": "Brain herniation syndromes CT",
+"count": 4,
+"aliases": [
+"brain herniation",
+"uncal herniation",
+"subfalcine",
+"duret haemorrhage"
+],
+"sampleTopics": [
+"Brain herniation syndromes CT",
+"Brain herniation syndromes CT",
+"Brain herniation syndromes CT"
+]
+},
+{
+"concept": "CNS white matter and metabolic MRI",
+"count": 4,
+"aliases": [
+"osmotic demyelination",
+"wernicke mri",
+"wilson disease",
+"metabolic mri"
+],
+"sampleTopics": [
+"CNS white matter and metabolic MRI",
+"CNS white matter and metabolic MRI",
+"CNS white matter and metabolic MRI"
+]
+},
+{
+"concept": "Dementia and neurodegeneration MRI",
+"count": 4,
+"aliases": [
+"creutzfeldt-jakob",
+"alzheimer mri",
+"hockey stick sign",
+"dementia mri"
+],
+"sampleTopics": [
+"Dementia and neurodegeneration MRI",
+"Dementia and neurodegeneration MRI",
+"Dementia and neurodegeneration MRI"
+]
+},
+{
+"concept": "Spine intradural and extradural tumours",
+"count": 4,
+"aliases": [
+"spinal cord tumour",
+"ependymoma",
+"spinal meningioma",
+"schwannoma"
+],
+"sampleTopics": [
+"Spine intradural and extradural tumours",
+"Spine intradural and extradural tumours",
+"Spine intradural and extradural tumours"
+]
+},
+{
+"concept": "Lung cancer staging CT and PET",
+"count": 4,
+"aliases": [
+"lung cancer staging",
+"pet-ct lung",
+"pancoast mri",
+"tnm lung"
+],
+"sampleTopics": [
+"Lung cancer staging CT and PET",
+"Lung cancer staging CT and PET",
+"Lung cancer staging CT and PET"
+]
+},
+{
+"concept": "Occupational lung disease radiology",
+"count": 4,
+"aliases": [
+"silicosis",
+"asbestosis",
+"eggshell calcification",
+"pleural plaques"
+],
+"sampleTopics": [
+"Occupational lung disease radiology",
+"Occupational lung disease radiology",
+"Occupational lung disease radiology"
+]
+},
+{
+"concept": "Pulmonary infections and cavities",
+"count": 4,
+"aliases": [
+"aspergilloma",
+"air crescent sign",
+"halo sign",
+"water lily sign"
+],
+"sampleTopics": [
+"Pulmonary infections and cavities",
+"Pulmonary infections and cavities",
+"Pulmonary infections and cavities"
+]
+},
+{
+"concept": "Pulmonary hypertension imaging",
+"count": 4,
+"aliases": [
+"pulmonary hypertension",
+"cteph",
+"pa diameter",
+"mosaic attenuation"
+],
+"sampleTopics": [
+"Pulmonary hypertension imaging",
+"Pulmonary hypertension imaging",
+"Pulmonary hypertension imaging"
+]
+},
+{
+"concept": "Cardiac CT and coronary calcium",
+"count": 4,
+"aliases": [
+"coronary calcium",
+"agatston score",
+"cardiac ct",
+"ccta"
+],
+"sampleTopics": [
+"Cardiac CT and coronary calcium",
+"Cardiac CT and coronary calcium",
+"Cardiac CT and coronary calcium"
+]
+},
+{
+"concept": "Oesophageal motility and tumour imaging",
+"count": 4,
+"aliases": [
+"achalasia barium",
+"bird beak sign",
+"corkscrew oesophagus",
+"zenker"
+],
+"sampleTopics": [
+"Oesophageal motility and tumour imaging",
+"Oesophageal motility and tumour imaging",
+"Oesophageal motility and tumour imaging"
+]
+},
+{
+"concept": "Gastric and duodenal ulcer radiology",
+"count": 4,
+"aliases": [
+"gastric ulcer",
+"hampton line",
+"carman meniscus",
+"linitis plastica"
+],
+"sampleTopics": [
+"Gastric and duodenal ulcer radiology",
+"Gastric and duodenal ulcer radiology",
+"Gastric and duodenal ulcer radiology"
+]
+},
+{
+"concept": "Pancreatic neoplasms CT and MRI",
+"count": 4,
+"aliases": [
+"pancreatic cancer",
+"serous cystadenoma",
+"ipmn mri",
+"pancreas ct"
+],
+"sampleTopics": [
+"Pancreatic neoplasms CT and MRI",
+"Pancreatic neoplasms CT and MRI",
+"Pancreatic neoplasms CT and MRI"
+]
+},
+{
+"concept": "Spleen and retroperitoneal imaging",
+"count": 4,
+"aliases": [
+"retroperitoneal fibrosis",
+"splenic infarct",
+"psoas abscess",
+"retroperitoneum"
+],
+"sampleTopics": [
+"Spleen and retroperitoneal imaging",
+"Spleen and retroperitoneal imaging",
+"Spleen and retroperitoneal imaging"
+]
+},
+{
+"concept": "Urinary tract trauma and bladder CT",
+"count": 4,
+"aliases": [
+"bladder rupture",
+"ct cystography",
+"molar tooth sign",
+"urethrography"
+],
+"sampleTopics": [
+"Urinary tract trauma and bladder CT",
+"Urinary tract trauma and bladder CT",
+"Urinary tract trauma and bladder CT"
+]
+},
+{
+"concept": "Congenital renal anomalies imaging",
+"count": 4,
+"aliases": [
+"horseshoe kidney",
+"duplex kidney",
+"drooping lily",
+"cobra head sign"
+],
+"sampleTopics": [
+"Congenital renal anomalies imaging",
+"Congenital renal anomalies imaging",
+"Congenital renal anomalies imaging"
+]
+},
+{
+"concept": "Placental and obstetric MRI/USG",
+"count": 4,
+"aliases": [
+"placenta accreta",
+"placenta previa",
+"vasa previa",
+"obstetric mri"
+],
+"sampleTopics": [
+"Placental and obstetric MRI/USG",
+"Placental and obstetric MRI/USG",
+"Placental and obstetric MRI/USG"
+]
+},
+{
+"concept": "Gynaecological malignancy staging MRI",
+"count": 4,
+"aliases": [
+"cervical cancer mri",
+"endometrial mri",
+"parametrial invasion",
+"o-rads"
+],
+"sampleTopics": [
+"Gynaecological malignancy staging MRI",
+"Gynaecological malignancy staging MRI",
+"Gynaecological malignancy staging MRI"
+]
+},
+{
+"concept": "Thyroid and parathyroid nuclear imaging",
+"count": 4,
+"aliases": [
+"sestamibi scan",
+"parathyroid adenoma",
+"radioiodine scan",
+"4d-ct parathyroid"
+],
+"sampleTopics": [
+"Thyroid and parathyroid nuclear imaging",
+"Thyroid and parathyroid nuclear imaging",
+"Thyroid and parathyroid nuclear imaging"
+]
+},
+{
+"concept": "Bone scintigraphy and superscan",
+"count": 4,
+"aliases": [
+"bone scan",
+"superscan",
+"tc-99m mdp",
+"skeletal scintigraphy"
+],
+"sampleTopics": [
+"Bone scintigraphy and superscan",
+"Bone scintigraphy and superscan",
+"Bone scintigraphy and superscan"
+]
+},
+{
+"concept": "V/Q scan and cardiac nuclear imaging",
+"count": 4,
+"aliases": [
+"vq scan",
+"myocardial perfusion",
+"tc-99m maa",
+"nuclear cardiology"
+],
+"sampleTopics": [
+"V/Q scan and cardiac nuclear imaging",
+"V/Q scan and cardiac nuclear imaging",
+"V/Q scan and cardiac nuclear imaging"
+]
+},
+{
+"concept": "Ultrasound artifacts physics",
+"count": 4,
+"aliases": [
+"ultrasound artifacts",
+"acoustic shadowing",
+"reverberation",
+"mirror artifact"
+],
+"sampleTopics": [
+"Ultrasound artifacts physics",
+"Ultrasound artifacts physics",
+"Ultrasound artifacts physics"
+]
+},
+{
+"concept": "MRI artifacts physics",
+"count": 4,
+"aliases": [
+"mri artifacts",
+"chemical shift",
+"aliasing wrap",
+"susceptibility"
+],
+"sampleTopics": [
+"MRI artifacts physics",
+"MRI artifacts physics",
+"MRI artifacts physics"
+]
+},
+{
+"concept": "Fluoroscopy and mammography physics",
+"count": 4,
+"aliases": [
+"mammography physics",
+"molybdenum target",
+"breast compression",
+"k-edge"
+],
+"sampleTopics": [
+"Fluoroscopy and mammography physics",
+"Fluoroscopy and mammography physics",
+"Fluoroscopy and mammography physics"
+]
+},
+{
+"concept": "Radiobiology and linear quadratic model",
+"count": 4,
+"aliases": [
+"radiobiology",
+"four rs",
+"alpha beta ratio",
+"fractionation"
+],
+"sampleTopics": [
+"Radiobiology and linear quadratic model",
+"Radiobiology and linear quadratic model",
+"Radiobiology and linear quadratic model"
+]
+},
+{
+"concept": "Wrist and carpal trauma radiography",
+"count": 4,
+"aliases": [
+"scaphoid fracture",
+"perilunate dislocation",
+"carpal trauma"
+],
+"sampleTopics": [
+"Wrist and carpal trauma radiography",
+"Wrist and carpal trauma radiography",
+"Wrist and carpal trauma radiography"
+]
+},
+{
+"concept": "Paediatric elbow trauma radiography",
+"count": 4,
+"aliases": [
+"supracondylar fracture",
+"fat pad sign",
+"critoe ossification"
+],
+"sampleTopics": [
+"Paediatric elbow trauma radiography",
+"Paediatric elbow trauma radiography",
+"Paediatric elbow trauma radiography"
+]
+},
+{
+"concept": "Calcaneal and Lisfranc foot imaging",
+"count": 4,
+"aliases": [
+"calcaneus fracture",
+"bohler angle",
+"lisfranc injury"
+],
+"sampleTopics": [
+"Calcaneal and Lisfranc foot imaging",
+"Calcaneal and Lisfranc foot imaging",
+"Calcaneal and Lisfranc foot imaging"
+]
+},
+{
+"concept": "Pelvic ring fracture classification CT",
+"count": 4,
+"aliases": [
+"pelvic fracture",
+"young-burgess",
+"open book pelvis"
+],
+"sampleTopics": [
+"Pelvic ring fracture classification CT",
+"Pelvic ring fracture classification CT",
+"Pelvic ring fracture classification CT"
+]
+},
+{
+"concept": "Myositis ossificans and heterotopic bone",
+"count": 4,
+"aliases": [
+"myositis ossificans",
+"heterotopic ossification",
+"zoning phenomenon"
+],
+"sampleTopics": [
+"Myositis ossificans and heterotopic bone",
+"Myositis ossificans and heterotopic bone",
+"Myositis ossificans and heterotopic bone"
+]
+},
+{
+"concept": "Rickets and osteomalacia radiography",
+"count": 4,
+"aliases": [
+"rickets",
+"osteomalacia",
+"looser zones"
+],
+"sampleTopics": [
+"Rickets and osteomalacia radiography",
+"Rickets and osteomalacia radiography",
+"Rickets and osteomalacia radiography"
+]
+},
+{
+"concept": "Sickle cell disease skeletal imaging",
+"count": 4,
+"aliases": [
+"sickle cell bone",
+"h-shaped vertebra",
+"marrow hyperplasia"
+],
+"sampleTopics": [
+"Sickle cell disease skeletal imaging",
+"Sickle cell disease skeletal imaging",
+"Sickle cell disease skeletal imaging"
+]
+},
+{
+"concept": "Paget disease of bone imaging",
+"count": 4,
+"aliases": [
+"paget disease",
+"osteitis deformans",
+"picture frame vertebra"
+],
+"sampleTopics": [
+"Paget disease of bone imaging",
+"Paget disease of bone imaging",
+"Paget disease of bone imaging"
+]
+},
+{
+"concept": "Traumatic thoracic aortic injury CTA",
+"count": 4,
+"aliases": [
+"aortic injury",
+"blunt aortic trauma",
+"aortic isthmus"
+],
+"sampleTopics": [
+"Traumatic thoracic aortic injury CTA",
+"Traumatic thoracic aortic injury CTA",
+"Traumatic thoracic aortic injury CTA"
+]
+},
+{
+"concept": "Pulmonary sequestration and scimitar",
+"count": 4,
+"aliases": [
+"pulmonary sequestration",
+"scimitar syndrome",
+"venolobar syndrome"
+],
+"sampleTopics": [
+"Pulmonary sequestration and scimitar",
+"Pulmonary sequestration and scimitar",
+"Pulmonary sequestration and scimitar"
+]
+},
+{
+"concept": "Paediatric upper airway radiography",
+"count": 4,
+"aliases": [
+"croup steeple sign",
+"epiglottitis thumb sign",
+"airway foreign body"
+],
+"sampleTopics": [
+"Paediatric upper airway radiography",
+"Paediatric upper airway radiography",
+"Paediatric upper airway radiography"
+]
+},
+{
+"concept": "Cystic lung disease HRCT patterns",
+"count": 4,
+"aliases": [
+"lam hrct",
+"cystic lung disease",
+"langerhans histiocytosis"
+],
+"sampleTopics": [
+"Cystic lung disease HRCT patterns",
+"Cystic lung disease HRCT patterns",
+"Cystic lung disease HRCT patterns"
+]
+},
+{
+"concept": "Thoracic sarcoidosis staging imaging",
+"count": 4,
+"aliases": [
+"sarcoidosis chest",
+"scadding staging",
+"perilymphatic nodules"
+],
+"sampleTopics": [
+"Thoracic sarcoidosis staging imaging",
+"Thoracic sarcoidosis staging imaging",
+"Thoracic sarcoidosis staging imaging"
+]
+},
+{
+"concept": "Malignant pleural mesothelioma CT",
+"count": 4,
+"aliases": [
+"pleural mesothelioma",
+"asbestos pleura",
+"rind thickening"
+],
+"sampleTopics": [
+"Malignant pleural mesothelioma CT",
+"Malignant pleural mesothelioma CT",
+"Malignant pleural mesothelioma CT"
+]
+},
+{
+"concept": "Focal nodular hyperplasia MRI liver",
+"count": 4,
+"aliases": [
+"fnh liver",
+"central scar",
+"hepatobiliary mri"
+],
+"sampleTopics": [
+"Focal nodular hyperplasia MRI liver",
+"Focal nodular hyperplasia MRI liver",
+"Focal nodular hyperplasia MRI liver"
+]
+},
+{
+"concept": "Gallbladder adenomyomatosis and wall",
+"count": 4,
+"aliases": [
+"adenomyomatosis",
+"porcelain gallbladder",
+"rokitansky-aschoff"
+],
+"sampleTopics": [
+"Gallbladder adenomyomatosis and wall",
+"Gallbladder adenomyomatosis and wall",
+"Gallbladder adenomyomatosis and wall"
+]
+},
+{
+"concept": "Femoral and internal hernia CT",
+"count": 4,
+"aliases": [
+"femoral hernia",
+"inguinal hernia",
+"internal hernia"
+],
+"sampleTopics": [
+"Femoral and internal hernia CT",
+"Femoral and internal hernia CT",
+"Femoral and internal hernia CT"
+]
+},
+{
+"concept": "Ischaemic and pseudomembranous colitis",
+"count": 4,
+"aliases": [
+"ischaemic colitis",
+"pseudomembranous colitis",
+"accordion sign"
+],
+"sampleTopics": [
+"Ischaemic and pseudomembranous colitis",
+"Ischaemic and pseudomembranous colitis",
+"Ischaemic and pseudomembranous colitis"
+]
+},
+{
+"concept": "Emphysematous pyelonephritis CT",
+"count": 4,
+"aliases": [
+"emphysematous uti",
+"renal gas ct",
+"necrotizing uti"
+],
+"sampleTopics": [
+"Emphysematous pyelonephritis CT",
+"Emphysematous pyelonephritis CT",
+"Emphysematous pyelonephritis CT"
+]
+},
+{
+"concept": "Xanthogranulomatous pyelonephritis CT",
+"count": 4,
+"aliases": [
+"xgp kidney",
+"bear paw sign",
+"staghorn calculus"
+],
+"sampleTopics": [
+"Xanthogranulomatous pyelonephritis CT",
+"Xanthogranulomatous pyelonephritis CT",
+"Xanthogranulomatous pyelonephritis CT"
+]
+},
+{
+"concept": "Fournier gangrene and scrotal trauma",
+"count": 4,
+"aliases": [
+"fournier gangrene",
+"perineal gas ct",
+"necrotizing fasciitis"
+],
+"sampleTopics": [
+"Fournier gangrene and scrotal trauma",
+"Fournier gangrene and scrotal trauma",
+"Fournier gangrene and scrotal trauma"
+]
+},
+{
+"concept": "Mullerian duct anomalies pelvic MRI",
+"count": 4,
+"aliases": [
+"mullerian anomalies",
+"septate uterus",
+"bicornuate uterus"
+],
+"sampleTopics": [
+"Mullerian duct anomalies pelvic MRI",
+"Mullerian duct anomalies pelvic MRI",
+"Mullerian duct anomalies pelvic MRI"
+]
+},
+{
+"concept": "Endometriosis transvaginal USG and MRI",
+"count": 4,
+"aliases": [
+"endometrioma mri",
+"t2 shading",
+"ground glass cyst"
+],
+"sampleTopics": [
+"Endometriosis transvaginal USG and MRI",
+"Endometriosis transvaginal USG and MRI",
+"Endometriosis transvaginal USG and MRI"
+]
+},
+{
+"concept": "First-trimester pregnancy failure USG",
+"count": 4,
+"aliases": [
+"early pregnancy loss",
+"crl 7 mm",
+"msd 25 mm"
+],
+"sampleTopics": [
+"First-trimester pregnancy failure USG",
+"First-trimester pregnancy failure USG",
+"First-trimester pregnancy failure USG"
+]
+},
+{
+"concept": "Retinoblastoma and orbital imaging",
+"count": 4,
+"aliases": [
+"retinoblastoma",
+"leukocoria imaging",
+"trilateral rb"
+],
+"sampleTopics": [
+"Retinoblastoma and orbital imaging",
+"Retinoblastoma and orbital imaging",
+"Retinoblastoma and orbital imaging"
+]
+},
+{
+"concept": "Cerebral amyloid angiopathy MRI",
+"count": 4,
+"aliases": [
+"amyloid angiopathy",
+"lobar haemorrhage",
+"boston criteria"
+],
+"sampleTopics": [
+"Cerebral amyloid angiopathy MRI",
+"Cerebral amyloid angiopathy MRI",
+"Cerebral amyloid angiopathy MRI"
+]
+},
+{
+"concept": "Posterior reversible encephalopathy MRI",
+"count": 4,
+"aliases": [
+"pres mri",
+"vasogenic oedema",
+"hypertensive pres"
+],
+"sampleTopics": [
+"Posterior reversible encephalopathy MRI",
+"Posterior reversible encephalopathy MRI",
+"Posterior reversible encephalopathy MRI"
+]
+},
+{
+"concept": "Brain abscess DWI and MRS imaging",
+"count": 4,
+"aliases": [
+"brain abscess mri",
+"dual rim sign",
+"abscess mrs"
+],
+"sampleTopics": [
+"Brain abscess DWI and MRS imaging",
+"Brain abscess DWI and MRS imaging",
+"Brain abscess DWI and MRS imaging"
+]
+},
+{
+"concept": "Phakomatoses neurocutaneous MRI",
+"count": 4,
+"aliases": [
+"sturge-weber",
+"tuberous sclerosis",
+"neurofibromatosis"
+],
+"sampleTopics": [
+"Phakomatoses neurocutaneous MRI",
+"Phakomatoses neurocutaneous MRI",
+"Phakomatoses neurocutaneous MRI"
+]
+},
+{
+"concept": "Cerebellopontine angle tumour MRI",
+"count": 4,
+"aliases": [
+"vestibular schwannoma",
+"cpa mass mri",
+"ice cream cone sign"
+],
+"sampleTopics": [
+"Cerebellopontine angle tumour MRI",
+"Cerebellopontine angle tumour MRI",
+"Cerebellopontine angle tumour MRI"
+]
+},
+{
+"concept": "Deep neck space infections CT",
+"count": 4,
+"aliases": [
+"retropharyngeal abscess",
+"lemierre syndrome",
+"deep neck ct"
+],
+"sampleTopics": [
+"Deep neck space infections CT",
+"Deep neck space infections CT",
+"Deep neck space infections CT"
+]
+},
+{
+"concept": "Head and neck cancer staging CT/MRI",
+"count": 4,
+"aliases": [
+"nasopharyngeal cancer",
+"laryngeal cancer",
+"head neck staging"
+],
+"sampleTopics": [
+"Head and neck cancer staging CT/MRI",
+"Head and neck cancer staging CT/MRI",
+"Head and neck cancer staging CT/MRI"
+]
+},
+{
+"concept": "Spinal dural AVF and cord infarct MRI",
+"count": 4,
+"aliases": [
+"spinal dural avf",
+"cord infarction",
+"owl eyes sign"
+],
+"sampleTopics": [
+"Spinal dural AVF and cord infarct MRI",
+"Spinal dural AVF and cord infarct MRI",
+"Spinal dural AVF and cord infarct MRI"
+]
+},
+{
+"concept": "Brachial plexus MR neurography",
+"count": 4,
+"aliases": [
+"brachial plexus mri",
+"root avulsion",
+"pseudomeningocele"
+],
+"sampleTopics": [
+"Brachial plexus MR neurography",
+"Brachial plexus MR neurography",
+"Brachial plexus MR neurography"
+]
+},
+{
+"concept": "Constrictive pericarditis and HCM MRI",
+"count": 4,
+"aliases": [
+"constrictive pericarditis",
+"hcm cardiac mri",
+"cardiac mri"
+],
+"sampleTopics": [
+"Constrictive pericarditis and HCM MRI",
+"Constrictive pericarditis and HCM MRI",
+"Constrictive pericarditis and HCM MRI"
+]
+},
+{
+"concept": "Aortic arch anomalies and vascular rings",
+"count": 4,
+"aliases": [
+"double aortic arch",
+"vascular ring",
+"dysphagia lusoria"
+],
+"sampleTopics": [
+"Aortic arch anomalies and vascular rings",
+"Aortic arch anomalies and vascular rings",
+"Aortic arch anomalies and vascular rings"
+]
+},
+{
+"concept": "SVC syndrome and IVC thrombosis CT",
+"count": 4,
+"aliases": [
+"svc syndrome",
+"ivc filter",
+"hot quadrate lobe"
+],
+"sampleTopics": [
+"SVC syndrome and IVC thrombosis CT",
+"SVC syndrome and IVC thrombosis CT",
+"SVC syndrome and IVC thrombosis CT"
+]
+},
+{
+"concept": "Liver locoregional TACE and TARE IR",
+"count": 4,
+"aliases": [
+"tace hcc",
+"radiofrequency ablation",
+"y90 radioembolization"
+],
+"sampleTopics": [
+"Liver locoregional TACE and TARE IR",
+"Liver locoregional TACE and TARE IR",
+"Liver locoregional TACE and TARE IR"
+]
+},
+{
+"concept": "Percutaneous nephrostomy and biliary IR",
+"count": 4,
+"aliases": [
+"percutaneous nephrostomy",
+"ptbd biliary",
+"brodel avascular line"
+],
+"sampleTopics": [
+"Percutaneous nephrostomy and biliary IR",
+"Percutaneous nephrostomy and biliary IR",
+"Percutaneous nephrostomy and biliary IR"
+]
+},
+{
+"concept": "Renal angiomyolipoma and embolization",
+"count": 4,
+"aliases": [
+"renal angiomyolipoma",
+"wunderlich syndrome",
+"aml embolization"
+],
+"sampleTopics": [
+"Renal angiomyolipoma and embolization",
+"Renal angiomyolipoma and embolization",
+"Renal angiomyolipoma and embolization"
+]
+},
+{
+"concept": "Necrotizing enterocolitis radiography",
+"count": 4,
+"aliases": [
+"necrotizing enterocolitis",
+"pneumatosis intestinalis",
+"rigler sign"
+],
+"sampleTopics": [
+"Necrotizing enterocolitis radiography",
+"Necrotizing enterocolitis radiography",
+"Necrotizing enterocolitis radiography"
+]
+},
+{
+"concept": "Posterior urethral valves and VCUG",
+"count": 4,
+"aliases": [
+"posterior urethral valves",
+"keyhole sign",
+"vcug paediatric"
+],
+"sampleTopics": [
+"Posterior urethral valves and VCUG",
+"Posterior urethral valves and VCUG",
+"Posterior urethral valves and VCUG"
+]
+},
+{
+"concept": "Paediatric nuclear medicine Meckel DMSA",
+"count": 4,
+"aliases": [
+"meckel scan",
+"dmsa renal scan",
+"mag3 renogram"
+],
+"sampleTopics": [
+"Paediatric nuclear medicine Meckel DMSA",
+"Paediatric nuclear medicine Meckel DMSA",
+"Paediatric nuclear medicine Meckel DMSA"
+]
+},
+{
+"concept": "PSMA and DOTATATE theranostic PET",
+"count": 4,
+"aliases": [
+"ga68 dotatate",
+"psma pet",
+"lu177 theranostics"
+],
+"sampleTopics": [
+"PSMA and DOTATATE theranostic PET",
+"PSMA and DOTATATE theranostic PET",
+"PSMA and DOTATATE theranostic PET"
+]
+},
+{
+"concept": "CT radiation dose and effective dose",
+"count": 4,
+"aliases": [
+"ct radiation dose",
+"effective dose msv",
+"fetal radiation"
+],
+"sampleTopics": [
+"CT radiation dose and effective dose",
+"CT radiation dose and effective dose",
+"CT radiation dose and effective dose"
+]
+},
+{
+"concept": "MRI hardware coils and SWI physics",
+"count": 4,
+"aliases": [
+"mri gradient coils",
+"faraday shield",
+"swi physics"
+],
+"sampleTopics": [
+"MRI hardware coils and SWI physics",
+"MRI hardware coils and SWI physics",
+"MRI hardware coils and SWI physics"
+]
+},
+{
+"concept": "IMRT and SBRT radiation oncology",
+"count": 4,
+"aliases": [
+"imrt radiotherapy",
+"sbrt lung cancer",
+"fractionation 4rs"
+],
+"sampleTopics": [
+"IMRT and SBRT radiation oncology",
+"IMRT and SBRT radiation oncology",
+"IMRT and SBRT radiation oncology"
+]
+},
+{
+"concept": "Stereotactic radiosurgery Gamma Knife",
+"count": 4,
+"aliases": [
+"gamma knife",
+"stereotactic radiosurgery",
+"radiation necrosis"
+],
+"sampleTopics": [
+"Stereotactic radiosurgery Gamma Knife",
+"Stereotactic radiosurgery Gamma Knife",
+"Stereotactic radiosurgery Gamma Knife"
+]
+},
+{
+"concept": "Contrast-induced AKI and metformin",
+"count": 4,
+"aliases": [
+"contrast nephropathy",
+"metformin contrast",
+"low osmolar contrast"
+],
+"sampleTopics": [
+"Contrast-induced AKI and metformin",
+"Contrast-induced AKI and metformin",
+"Contrast-induced AKI and metformin"
+]
+},
+{
+"concept": "Acute radiation syndrome and triage",
+"count": 4,
+"aliases": [
+"acute radiation syndrome",
+"ars subsyndromes",
+"lymphocyte depletion"
+],
+"sampleTopics": [
+"Acute radiation syndrome and triage",
+"Acute radiation syndrome and triage",
+"Acute radiation syndrome and triage"
+]
+},
+{
+"concept": "Thyroglossal and branchial cleft cysts",
+"count": 4,
+"aliases": [
+"thyroglossal cyst",
+"branchial cleft cyst",
+"neck cyst ct"
+],
+"sampleTopics": [
+"Thyroglossal and branchial cleft cysts",
+"Thyroglossal and branchial cleft cysts",
+"Thyroglossal and branchial cleft cysts"
+]
+},
+{
+"concept": "Orbital blowout fracture and globe CT",
+"count": 4,
+"aliases": [
+"orbital blowout",
+"globe rupture ct",
+"teardrop sign"
+],
+"sampleTopics": [
+"Orbital blowout fracture and globe CT",
+"Orbital blowout fracture and globe CT",
+"Orbital blowout fracture and globe CT"
+]
+},
+{
+"concept": "Carotid-cavernous fistula and TED",
+"count": 4,
+"aliases": [
+"carotid cavernous fistula",
+"thyroid eye disease",
+"orbital pseudotumour"
+],
+"sampleTopics": [
+"Carotid-cavernous fistula and TED",
+"Carotid-cavernous fistula and TED",
+"Carotid-cavernous fistula and TED"
+]
+},
+{
+"concept": "Spinal tuberculosis Pott spine MRI",
+"count": 4,
+"aliases": [
+"pott spine mri",
+"spinal tuberculosis",
+"gibbus deformity"
+],
+"sampleTopics": [
+"Spinal tuberculosis Pott spine MRI",
+"Spinal tuberculosis Pott spine MRI",
+"Spinal tuberculosis Pott spine MRI"
+]
+},
+{
+"concept": "Achilles tendon rupture USG and MRI",
+"count": 4,
+"aliases": [
+"achilles rupture",
+"kager fat pad",
+"tendon ultrasound"
+],
+"sampleTopics": [
+"Achilles tendon rupture USG and MRI",
+"Achilles tendon rupture USG and MRI",
+"Achilles tendon rupture USG and MRI"
+]
+},
+{
+"concept": "Femoroacetabular impingement hip MRI",
+"count": 4,
+"aliases": [
+"fai hip mri",
+"cam deformity",
+"pincer impingement"
+],
+"sampleTopics": [
+"Femoroacetabular impingement hip MRI",
+"Femoroacetabular impingement hip MRI",
+"Femoroacetabular impingement hip MRI"
+]
+},
+{
+"concept": "Subclavian steal syndrome Doppler",
+"count": 4,
+"aliases": [
+"subclavian steal",
+"vertebral reversal",
+"doppler stenosis"
+],
+"sampleTopics": [
+"Subclavian steal syndrome Doppler",
+"Subclavian steal syndrome Doppler",
+"Subclavian steal syndrome Doppler"
+]
+},
+{
+"concept": "Renal artery stenosis Doppler and CTA",
+"count": 4,
+"aliases": [
+"renal artery stenosis",
+"tardus parvus",
+"renal doppler"
+],
+"sampleTopics": [
+"Renal artery stenosis Doppler and CTA",
+"Renal artery stenosis Doppler and CTA",
+"Renal artery stenosis Doppler and CTA"
+]
+},
+{
+"concept": "Thoracic outlet syndrome imaging",
+"count": 4,
+"aliases": [
+"thoracic outlet",
+"cervical rib",
+"paget-schroetter"
+],
+"sampleTopics": [
+"Thoracic outlet syndrome imaging",
+"Thoracic outlet syndrome imaging",
+"Thoracic outlet syndrome imaging"
+]
+},
+{
+"concept": "Cardiac myxoma and tumour imaging",
+"count": 4,
+"aliases": [
+"atrial myxoma",
+"cardiac tumour mri",
+"fossa ovalis"
+],
+"sampleTopics": [
+"Cardiac myxoma and tumour imaging",
+"Cardiac myxoma and tumour imaging",
+"Cardiac myxoma and tumour imaging"
+]
+},
+{
+"concept": "Traumatic diaphragmatic rupture CT",
+"count": 4,
+"aliases": [
+"diaphragmatic rupture",
+"collar sign ct",
+"dependent viscera"
+],
+"sampleTopics": [
+"Traumatic diaphragmatic rupture CT",
+"Traumatic diaphragmatic rupture CT",
+"Traumatic diaphragmatic rupture CT"
+]
+},
+{
+"concept": "Choledochal cyst and Caroli MRCP",
+"count": 4,
+"aliases": [
+"choledochal cyst",
+"caroli disease",
+"central dot sign"
+],
+"sampleTopics": [
+"Choledochal cyst and Caroli MRCP",
+"Choledochal cyst and Caroli MRCP",
+"Choledochal cyst and Caroli MRCP"
+]
+},
+{
+"concept": "Budd-Chiari syndrome hepatic Doppler",
+"count": 4,
+"aliases": [
+"budd-chiari",
+"hepatic doppler",
+"caudate hypertrophy"
+],
+"sampleTopics": [
+"Budd-Chiari syndrome hepatic Doppler",
+"Budd-Chiari syndrome hepatic Doppler",
+"Budd-Chiari syndrome hepatic Doppler"
+]
+},
+{
+"concept": "Hepatic hydatid cyst USG and CT",
+"count": 4,
+"aliases": [
+"hydatid cyst",
+"water lily sign",
+"echinococcus liver"
+],
+"sampleTopics": [
+"Hepatic hydatid cyst USG and CT",
+"Hepatic hydatid cyst USG and CT",
+"Hepatic hydatid cyst USG and CT"
+]
+},
+{
+"concept": "Pyogenic and amoebic liver abscess CT",
+"count": 4,
+"aliases": [
+"liver abscess ct",
+"double target sign",
+"amoebic abscess"
+],
+"sampleTopics": [
+"Pyogenic and amoebic liver abscess CT",
+"Pyogenic and amoebic liver abscess CT",
+"Pyogenic and amoebic liver abscess CT"
+]
+},
+{
+"concept": "GI neuroendocrine tumour CT",
+"count": 4,
+"aliases": [
+"gi carcinoid ct",
+"desmoplastic reaction",
+"gi net imaging"
+],
+"sampleTopics": [
+"GI neuroendocrine tumour CT",
+"GI neuroendocrine tumour CT",
+"GI neuroendocrine tumour CT"
+]
+},
+{
+"concept": "Urethral stricture and RGU fluoroscopy",
+"count": 4,
+"aliases": [
+"urethral stricture",
+"retrograde urethrogram",
+"rgu mcu"
+],
+"sampleTopics": [
+"Urethral stricture and RGU fluoroscopy",
+"Urethral stricture and RGU fluoroscopy",
+"Urethral stricture and RGU fluoroscopy"
+]
+},
+{
+"concept": "Osteoid osteoma and osteoblastoma CT",
+"count": 4,
+"aliases": [
+"osteoid osteoma",
+"cortical nidus",
+"rfa ablation"
+],
+"sampleTopics": [
+"Osteoid osteoma and osteoblastoma CT",
+"Osteoid osteoma and osteoblastoma CT",
+"Osteoid osteoma and osteoblastoma CT"
+]
+},
+{
+"concept": "Fibrous dysplasia and giant cell tumour",
+"count": 4,
+"aliases": [
+"fibrous dysplasia",
+"ground glass bone",
+"shepherd crook"
+],
+"sampleTopics": [
+"Fibrous dysplasia and giant cell tumour",
+"Fibrous dysplasia and giant cell tumour",
+"Fibrous dysplasia and giant cell tumour"
+]
+},
+{
+"concept": "Takayasu arteritis CT and MR angiography",
+"count": 4,
+"aliases": [
+"takayasu arteritis",
+"macaroni sign",
+"large vessel vasculitis"
+],
+"sampleTopics": [
+"Takayasu arteritis CT and MR angiography",
+"Takayasu arteritis CT and MR angiography",
+"Takayasu arteritis CT and MR angiography"
+]
+},
+{
+"concept": "Gout and CPPD crystal arthropathy",
+"count": 4,
+"aliases": [
+"cppd chondrocalcinosis",
+"gout radiology",
+"crystal arthritis"
+],
+"sampleTopics": [
+"Gout and CPPD crystal arthropathy",
+"Gout and CPPD crystal arthropathy",
+"Gout and CPPD crystal arthropathy"
+]
+},
+{
+"concept": "Ankylosing spondylitis sacroiliitis MRI",
+"count": 4,
+"aliases": [
+"ankylosing spondylitis",
+"sacroiliitis mri",
+"bamboo spine"
+],
+"sampleTopics": [
+"Ankylosing spondylitis sacroiliitis MRI",
+"Ankylosing spondylitis sacroiliitis MRI",
+"Ankylosing spondylitis sacroiliitis MRI"
+]
+},
+{
+"concept": "Osteochondritis dissecans knee MRI",
+"count": 4,
+"aliases": [
+"osteochondritis dissecans",
+"knee ocd mri",
+"femoral condyle"
+],
+"sampleTopics": [
+"Osteochondritis dissecans knee MRI",
+"Osteochondritis dissecans knee MRI",
+"Osteochondritis dissecans knee MRI"
+]
+},
+{
+"concept": "Pulmonary AVM and HHT imaging",
+"count": 4,
+"aliases": [
+"pulmonary avm",
+"hht osler-weber-rendu",
+"paradoxical emboli"
+],
+"sampleTopics": [
+"Pulmonary AVM and HHT imaging",
+"Pulmonary AVM and HHT imaging",
+"Pulmonary AVM and HHT imaging"
+]
+},
+{
+"concept": "TIPS shunt and Doppler imaging",
+"count": 4,
+"aliases": [
+"tips shunt",
+"portal hypertension ir",
+"tips doppler"
+],
+"sampleTopics": [
+"TIPS shunt and Doppler imaging",
+"TIPS shunt and Doppler imaging",
+"TIPS shunt and Doppler imaging"
+]
+},
+{
+"concept": "Moyamoya disease angiography and MRI",
+"count": 4,
+"aliases": [
+"moyamoya disease",
+"ivy sign flair",
+"puff of smoke",
+"suzuki staging"
+],
+"sampleTopics": [
+"Moyamoya disease angiography and MRI",
+"Moyamoya disease angiography and MRI",
+"Moyamoya disease angiography and MRI"
+]
+},
+{
+"concept": "Cerebral cavernous malformation MRI",
+"count": 4,
+"aliases": [
+"cavernoma mri",
+"popcorn lesion",
+"zabramski classification",
+"haemosiderin rim"
+],
+"sampleTopics": [
+"Cerebral cavernous malformation MRI",
+"Cerebral cavernous malformation MRI",
+"Cerebral cavernous malformation MRI"
+]
+},
+{
+"concept": "Spontaneous intracranial hypotension",
+"count": 4,
+"aliases": [
+"intracranial hypotension",
+"dural enhancement",
+"brain sag",
+"csf leak"
+],
+"sampleTopics": [
+"Spontaneous intracranial hypotension",
+"Spontaneous intracranial hypotension",
+"Spontaneous intracranial hypotension"
+]
+},
+{
+"concept": "Wernicke encephalopathy MRI findings",
+"count": 4,
+"aliases": [
+"wernicke encephalopathy",
+"mammillary bodies",
+"medial thalami",
+"thiamine deficiency"
+],
+"sampleTopics": [
+"Wernicke encephalopathy MRI findings",
+"Wernicke encephalopathy MRI findings",
+"Wernicke encephalopathy MRI findings"
+]
+},
+{
+"concept": "Carbon monoxide toxic brain MRI",
+"count": 4,
+"aliases": [
+"carbon monoxide mri",
+"globus pallidus",
+"delayed hypoxia mri",
+"toxic brain"
+],
+"sampleTopics": [
+"Carbon monoxide toxic brain MRI",
+"Carbon monoxide toxic brain MRI",
+"Carbon monoxide toxic brain MRI"
+]
+},
+{
+"concept": "Herpes encephalitis and CJD MRI",
+"count": 4,
+"aliases": [
+"herpes encephalitis",
+"cjd mri",
+"cortical ribboning",
+"pulvinar sign"
+],
+"sampleTopics": [
+"Herpes encephalitis and CJD MRI",
+"Herpes encephalitis and CJD MRI",
+"Herpes encephalitis and CJD MRI"
+]
+},
+{
+"concept": "Dandy-Walker malformation imaging",
+"count": 4,
+"aliases": [
+"dandy-walker",
+"vermian hypoplasia",
+"torcular-lambdoid",
+"posterior fossa cyst"
+],
+"sampleTopics": [
+"Dandy-Walker malformation imaging",
+"Dandy-Walker malformation imaging",
+"Dandy-Walker malformation imaging"
+]
+},
+{
+"concept": "Pulmonary alveolar proteinosis HRCT",
+"count": 4,
+"aliases": [
+"alveolar proteinosis",
+"crazy-paving pattern",
+"hrct chest",
+"surfactant"
+],
+"sampleTopics": [
+"Pulmonary alveolar proteinosis HRCT",
+"Pulmonary alveolar proteinosis HRCT",
+"Pulmonary alveolar proteinosis HRCT"
+]
+},
+{
+"concept": "Allergic bronchopulmonary aspergillosis",
+"count": 4,
+"aliases": [
+"abpa ct",
+"finger-in-glove",
+"central bronchiectasis",
+"high-attenuation mucus"
+],
+"sampleTopics": [
+"Allergic bronchopulmonary aspergillosis",
+"Allergic bronchopulmonary aspergillosis",
+"Allergic bronchopulmonary aspergillosis"
+]
+},
+{
+"concept": "Hypersensitivity pneumonitis and COP",
+"count": 4,
+"aliases": [
+"hp hrct chest",
+"headcheese sign",
+"cop hrct",
+"reverse halo"
+],
+"sampleTopics": [
+"Hypersensitivity pneumonitis and COP",
+"Hypersensitivity pneumonitis and COP",
+"Hypersensitivity pneumonitis and COP"
+]
+},
+{
+"concept": "Pulmonary hamartoma and carcinoid CT",
+"count": 4,
+"aliases": [
+"pulmonary hamartoma",
+"popcorn calcification",
+"bronchial carcinoid",
+"spn fat"
+],
+"sampleTopics": [
+"Pulmonary hamartoma and carcinoid CT",
+"Pulmonary hamartoma and carcinoid CT",
+"Pulmonary hamartoma and carcinoid CT"
+]
+},
+{
+"concept": "Boerhaave syndrome oesophageal rupture",
+"count": 4,
+"aliases": [
+"boerhaave syndrome",
+"oesophageal rupture",
+"naclerio v sign",
+"pneumomediastinum"
+],
+"sampleTopics": [
+"Boerhaave syndrome oesophageal rupture",
+"Boerhaave syndrome oesophageal rupture",
+"Boerhaave syndrome oesophageal rupture"
+]
+},
+{
+"concept": "Gastric volvulus imaging signs",
+"count": 4,
+"aliases": [
+"gastric volvulus",
+"organoaxial",
+"mesenteroaxial",
+"borchardt triad"
+],
+"sampleTopics": [
+"Gastric volvulus imaging signs",
+"Gastric volvulus imaging signs",
+"Gastric volvulus imaging signs"
+]
+},
+{
+"concept": "Gallstone ileus and Bouveret syndrome",
+"count": 4,
+"aliases": [
+"gallstone ileus",
+"rigler triad",
+"bouveret syndrome",
+"pneumobilia"
+],
+"sampleTopics": [
+"Gallstone ileus and Bouveret syndrome",
+"Gallstone ileus and Bouveret syndrome",
+"Gallstone ileus and Bouveret syndrome"
+]
+},
+{
+"concept": "Epiploic appendagitis acute abdomen CT",
+"count": 4,
+"aliases": [
+"epiploic appendagitis",
+"central dot sign",
+"hyperattenuating ring",
+"diverticulitis mimic"
+],
+"sampleTopics": [
+"Epiploic appendagitis acute abdomen CT",
+"Epiploic appendagitis acute abdomen CT",
+"Epiploic appendagitis acute abdomen CT"
+]
+},
+{
+"concept": "Primary sclerosing cholangitis and AIP",
+"count": 4,
+"aliases": [
+"sclerosing cholangitis",
+"mrcp beaded ducts",
+"autoimmune pancreatitis",
+"sausage pancreas"
+],
+"sampleTopics": [
+"Primary sclerosing cholangitis and AIP",
+"Primary sclerosing cholangitis and AIP",
+"Primary sclerosing cholangitis and AIP"
+]
+},
+{
+"concept": "Retroperitoneal fibrosis CT imaging",
+"count": 4,
+"aliases": [
+"retroperitoneal fibrosis",
+"ormond disease",
+"medial ureteric deviation",
+"aortic encasement"
+],
+"sampleTopics": [
+"Retroperitoneal fibrosis CT imaging",
+"Retroperitoneal fibrosis CT imaging",
+"Retroperitoneal fibrosis CT imaging"
+]
+},
+{
+"concept": "Nutcracker and May-Thurner syndromes",
+"count": 4,
+"aliases": [
+"nutcracker syndrome",
+"may-thurner",
+"left renal vein",
+"iliac vein compression"
+],
+"sampleTopics": [
+"Nutcracker and May-Thurner syndromes",
+"Nutcracker and May-Thurner syndromes",
+"Nutcracker and May-Thurner syndromes"
+]
+},
+{
+"concept": "Medullary sponge kidney and calcinosis",
+"count": 4,
+"aliases": [
+"medullary sponge kidney",
+"paintbrush papillae",
+"nephrocalcinosis",
+"bouquet of flowers"
+],
+"sampleTopics": [
+"Medullary sponge kidney and calcinosis",
+"Medullary sponge kidney and calcinosis",
+"Medullary sponge kidney and calcinosis"
+]
+},
+{
+"concept": "Urachal anomalies and carcinoma CT",
+"count": 4,
+"aliases": [
+"urachal anomaly",
+"urachal cyst",
+"urachal carcinoma",
+"patent urachus"
+],
+"sampleTopics": [
+"Urachal anomalies and carcinoma CT",
+"Urachal anomalies and carcinoma CT",
+"Urachal anomalies and carcinoma CT"
+]
+},
+{
+"concept": "Penile fracture and priapism Doppler",
+"count": 4,
+"aliases": [
+"penile fracture",
+"tunica albuginea",
+"priapism doppler",
+"high-flow priapism"
+],
+"sampleTopics": [
+"Penile fracture and priapism Doppler",
+"Penile fracture and priapism Doppler",
+"Penile fracture and priapism Doppler"
+]
+},
+{
+"concept": "Uterine artery embolization imaging",
+"count": 4,
+"aliases": [
+"uae fibroid",
+"ufe fibroid",
+"ovarian collateral",
+"post-embolization"
+],
+"sampleTopics": [
+"Uterine artery embolization imaging",
+"Uterine artery embolization imaging",
+"Uterine artery embolization imaging"
+]
+},
+{
+"concept": "Carpal tunnel and Morton neuroma USG",
+"count": 4,
+"aliases": [
+"carpal tunnel usg",
+"median nerve csa",
+"morton neuroma",
+"mulder click"
+],
+"sampleTopics": [
+"Carpal tunnel and Morton neuroma USG",
+"Carpal tunnel and Morton neuroma USG",
+"Carpal tunnel and Morton neuroma USG"
+]
+},
+{
+"concept": "Diffuse idiopathic skeletal hyperostosis",
+"count": 4,
+"aliases": [
+"dish spine",
+"forestier disease",
+"flowing ossification",
+"resnick criteria"
+],
+"sampleTopics": [
+"Diffuse idiopathic skeletal hyperostosis",
+"Diffuse idiopathic skeletal hyperostosis",
+"Diffuse idiopathic skeletal hyperostosis"
+]
+},
+{
+"concept": "Elastography and CEUS ultrasound",
+"count": 4,
+"aliases": [
+"elastography",
+"ceus microbubbles",
+"liver stiffness",
+"mr elastography"
+],
+"sampleTopics": [
+"Elastography and CEUS ultrasound",
+"Elastography and CEUS ultrasound",
+"Elastography and CEUS ultrasound"
+]
+},
+{
+"concept": "Holoprosencephaly neuroimaging",
+"count": 4,
+"aliases": [
+"holoprosencephaly",
+"monoventricle",
+"alobar hpe",
+"butterfly sign"
+],
+"sampleTopics": [
+"Holoprosencephaly neuroimaging",
+"Holoprosencephaly neuroimaging",
+"Holoprosencephaly neuroimaging"
+]
+},
+{
+"concept": "Corpus callosum agenesis MRI",
+"count": 4,
+"aliases": [
+"callosal agenesis",
+"colpocephaly",
+"probst bundles",
+"racing car sign"
+],
+"sampleTopics": [
+"Corpus callosum agenesis MRI",
+"Corpus callosum agenesis MRI",
+"Corpus callosum agenesis MRI"
+]
+},
+{
+"concept": "Craniopharyngioma and Rathke cyst MRI",
+"count": 4,
+"aliases": [
+"craniopharyngioma",
+"rathke cleft cyst",
+"suprasellar mass",
+"machinery oil"
+],
+"sampleTopics": [
+"Craniopharyngioma and Rathke cyst MRI",
+"Craniopharyngioma and Rathke cyst MRI",
+"Craniopharyngioma and Rathke cyst MRI"
+]
+},
+{
+"concept": "Chordoma skull base and sacral MRI",
+"count": 4,
+"aliases": [
+"chordoma mri",
+"clivus mass",
+"notochord",
+"sacrococcygeal"
+],
+"sampleTopics": [
+"Chordoma skull base and sacral MRI",
+"Chordoma skull base and sacral MRI",
+"Chordoma skull base and sacral MRI"
+]
+},
+{
+"concept": "Juvenile nasopharyngeal angiofibroma",
+"count": 4,
+"aliases": [
+"jna ct",
+"holman-miller sign",
+"angiofibroma",
+"sphenopalatine"
+],
+"sampleTopics": [
+"Juvenile nasopharyngeal angiofibroma",
+"Juvenile nasopharyngeal angiofibroma",
+"Juvenile nasopharyngeal angiofibroma"
+]
+},
+{
+"concept": "Glomus jugulare and paraganglioma",
+"count": 4,
+"aliases": [
+"glomus jugulare",
+"carotid body tumour",
+"lyre sign",
+"salt and pepper"
+],
+"sampleTopics": [
+"Glomus jugulare and paraganglioma",
+"Glomus jugulare and paraganglioma",
+"Glomus jugulare and paraganglioma"
+]
+},
+{
+"concept": "Pneumocystis jirovecii pneumonia HRCT",
+"count": 4,
+"aliases": [
+"pcp hrct",
+"pneumocystis",
+"ground glass hiv",
+"pneumatoceles"
+],
+"sampleTopics": [
+"Pneumocystis jirovecii pneumonia HRCT",
+"Pneumocystis jirovecii pneumonia HRCT",
+"Pneumocystis jirovecii pneumonia HRCT"
+]
+},
+{
+"concept": "Chronic thromboembolic PH (CTEPH)",
+"count": 4,
+"aliases": [
+"cteph imaging",
+"v/q scan cteph",
+"mosaic attenuation",
+"pulmonary webs"
+],
+"sampleTopics": [
+"Chronic thromboembolic PH (CTEPH)",
+"Chronic thromboembolic PH (CTEPH)",
+"Chronic thromboembolic PH (CTEPH)"
+]
+},
+{
+"concept": "Congenital diaphragmatic hernia",
+"count": 4,
+"aliases": [
+"bochdalek hernia",
+"morgagni hernia",
+"congenital hernia",
+"cdh radiograph"
+],
+"sampleTopics": [
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia",
+"Congenital diaphragmatic hernia"
+]
+},
+{
+"concept": "Superior mesenteric artery syndrome",
+"count": 4,
+"aliases": [
+"sma syndrome",
+"wilkie syndrome",
+"aortomesenteric angle",
+"duodenal compression"
+],
+"sampleTopics": [
+"Superior mesenteric artery syndrome",
+"Superior mesenteric artery syndrome",
+"Superior mesenteric artery syndrome"
+]
+},
+{
+"concept": "Median arcuate ligament syndrome",
+"count": 4,
+"aliases": [
+"mals cta",
+"dunbar syndrome",
+"coeliac compression",
+"j-hook sign"
+],
+"sampleTopics": [
+"Median arcuate ligament syndrome",
+"Median arcuate ligament syndrome",
+"Median arcuate ligament syndrome"
+]
+},
+{
+"concept": "Biliary atresia ultrasound and HIDA",
+"count": 4,
+"aliases": [
+"biliary atresia",
+"triangular cord sign",
+"hida neonatal",
+"kasai scan"
+],
+"sampleTopics": [
+"Biliary atresia ultrasound and HIDA",
+"Biliary atresia ultrasound and HIDA",
+"Biliary atresia ultrasound and HIDA"
+]
+},
+{
+"concept": "IPMN and mucinous pancreatic cysts",
+"count": 4,
+"aliases": [
+"ipmn pancreas",
+"mcn cyst",
+"fish-mouth papilla",
+"pancreatic cyst mri"
+],
+"sampleTopics": [
+"IPMN and mucinous pancreatic cysts",
+"IPMN and mucinous pancreatic cysts",
+"IPMN and mucinous pancreatic cysts"
+]
+},
+{
+"concept": "Splenic artery aneurysm CTA and IR",
+"count": 4,
+"aliases": [
+"splenic aneurysm",
+"visceral aneurysm",
+"signet ring calcium",
+"coil embolization"
+],
+"sampleTopics": [
+"Splenic artery aneurysm CTA and IR",
+"Splenic artery aneurysm CTA and IR",
+"Splenic artery aneurysm CTA and IR"
+]
+},
+{
+"concept": "Renal papillary necrosis imaging",
+"count": 4,
+"aliases": [
+"papillary necrosis",
+"ball-on-tee sign",
+"lobster claw sign",
+"ring shadow ivu"
+],
+"sampleTopics": [
+"Renal papillary necrosis imaging",
+"Renal papillary necrosis imaging",
+"Renal papillary necrosis imaging"
+]
+},
+{
+"concept": "Tubo-ovarian abscess and PID imaging",
+"count": 4,
+"aliases": [
+"tubo-ovarian abscess",
+"cogwheel sign",
+"pyosalpinx usg",
+"pid ultrasound"
+],
+"sampleTopics": [
+"Tubo-ovarian abscess and PID imaging",
+"Tubo-ovarian abscess and PID imaging",
+"Tubo-ovarian abscess and PID imaging"
+]
+},
+{
+"concept": "Polycystic ovary syndrome ultrasound",
+"count": 4,
+"aliases": [
+"pcos ultrasound",
+"string of pearls",
+"pcom criteria",
+"fnpo follicles"
+],
+"sampleTopics": [
+"Polycystic ovary syndrome ultrasound",
+"Polycystic ovary syndrome ultrasound",
+"Polycystic ovary syndrome ultrasound"
+]
+},
+{
+"concept": "Legg-Calve-Perthes disease hip X-ray",
+"count": 4,
+"aliases": [
+"perthes disease",
+"crescent sign hip",
+"coxa plana",
+"lateral pillar"
+],
+"sampleTopics": [
+"Legg-Calve-Perthes disease hip X-ray",
+"Legg-Calve-Perthes disease hip X-ray",
+"Legg-Calve-Perthes disease hip X-ray"
+]
+},
+{
+"concept": "Charcot neuropathic arthropathy X-ray",
+"count": 4,
+"aliases": [
+"charcot foot",
+"rocker-bottom foot",
+"eichenholtz stages",
+"six ds charcot"
+],
+"sampleTopics": [
+"Charcot neuropathic arthropathy X-ray",
+"Charcot neuropathic arthropathy X-ray",
+"Charcot neuropathic arthropathy X-ray"
+]
+},
+{
+"concept": "Multiple myeloma skeletal MRI and PET",
+"count": 4,
+"aliases": [
+"multiple myeloma",
+"raindrop skull",
+"slim crab mri",
+"cold bone scan"
+],
+"sampleTopics": [
+"Multiple myeloma skeletal MRI and PET",
+"Multiple myeloma skeletal MRI and PET",
+"Multiple myeloma skeletal MRI and PET"
+]
+},
+{
+"concept": "Osteopetrosis marble bone radiography",
+"count": 4,
+"aliases": [
+"osteopetrosis",
+"marble bone",
+"bone-within-bone",
+"sandwich vertebra"
+],
+"sampleTopics": [
+"Osteopetrosis marble bone radiography",
+"Osteopetrosis marble bone radiography",
+"Osteopetrosis marble bone radiography"
+]
+},
+{
+"concept": "Pectus excavatum and Poland syndrome",
+"count": 4,
+"aliases": [
+"pectus excavatum",
+"haller index",
+"poland syndrome",
+"chest wall ct"
+],
+"sampleTopics": [
+"Pectus excavatum and Poland syndrome",
+"Pectus excavatum and Poland syndrome",
+"Pectus excavatum and Poland syndrome"
+]
+},
+{
+"concept": "Bronchial artery embolization CTA",
+"count": 4,
+"aliases": [
+"bronchial embolization",
+"massive haemoptysis",
+"adamkiewicz artery",
+"bronchial cta"
+],
+"sampleTopics": [
+"Bronchial artery embolization CTA",
+"Bronchial artery embolization CTA",
+"Bronchial artery embolization CTA"
+]
+},
+{
+"concept": "Schizencephaly and migration MRI",
+"count": 4,
+"aliases": [
+"schizencephaly",
+"open-lip cleft",
+"closed-lip cleft",
+"migration anomaly"
+],
+"sampleTopics": [
+"Schizencephaly and migration MRI",
+"Schizencephaly and migration MRI",
+"Schizencephaly and migration MRI"
+]
+},
+{
+"concept": "Pineal region tumours and Parinaud MRI",
+"count": 4,
+"aliases": [
+"pineal tumour",
+"germinoma mri",
+"parinaud syndrome",
+"pineoblastoma"
+],
+"sampleTopics": [
+"Pineal region tumours and Parinaud MRI",
+"Pineal region tumours and Parinaud MRI",
+"Pineal region tumours and Parinaud MRI"
+]
+}
+],
+"existing": [
+"RAD-bergonie-tribondeau-law | Bergonié-Tribondeau law",
+"RAD-classic-radiological-signs | Classic radiological signs",
+"RAD-deterministic-stochastic-effects | Deterministic vs stochastic effects",
+"RAD-epidural-haematoma | Epidural haematoma",
+"RAD-gadolinium-contrast | Gadolinium-based contrast agents",
+"RAD-hounsfield-units | Hounsfield units (HU)",
+"RAD-mri-t1-t2-signal | MRI T1 and T2 signal",
+"RAD-occupational-dose-limits | Occupational radiation dose limits",
+"RAD-pneumoperitoneum | Pneumoperitoneum",
+"RAD-subdural-haematoma | Subdural haematoma",
+"RAD-ultrasound-probe-frequency | Ultrasound probe frequency"
+]
+}
