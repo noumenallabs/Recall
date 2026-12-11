@@ -1,0 +1,252 @@
+{"id":"W05-PE-0333","answer":0,"well_formed":false,"issues":"Initial palliation is anatomy-dependent; timing ranges are usual rather than required.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0334","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0335","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I404","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0745","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0746","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0747","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0748","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0881","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0882","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0883","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0884","answer":2,"well_formed":true,"issues":"The rationale adds an unqualified therapy option whose eligibility depends on variant, patient and jurisdiction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0885","answer":3,"well_formed":false,"issues":"Donor-derived cells can repopulate the CNS and supply enzyme; avoid implying mature donor microglia directly cross or guarantee preservation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0757","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0758","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0759","answer":1,"well_formed":true,"issues":"The prosthesis timing and eligibility are individualized, not restricted to that exact interval.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0760","answer":0,"well_formed":true,"issues":"The blue-dot finding helps but does not independently exclude cord torsion.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"PD14-Q1","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD14-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-023","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0105","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0106","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0107","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0108","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0326","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0327","answer":3,"well_formed":false,"issues":"Early repair is typical, but left ventricular preparedness and timing are individualized rather than a universal cutoff. The rationale repeats a fixed time to deconditioning.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0328","answer":1,"well_formed":false,"issues":"Thymic involution is contributory rather than a required anatomic feature.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0329","answer":3,"well_formed":false,"issues":"Reverse differential cyanosis is characteristic of the scenario but not pathognomonic for d-TGA.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0330","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I403","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD13-Q1","answer":0,"well_formed":true,"issues":"Positioning can reduce the shunt without reversing its direction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"PD13-Q2","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD13-Q3","answer":2,"well_formed":false,"issues":"Beta-blockade reduces dynamic infundibular obstruction; it is not a direct smooth-muscle relaxant.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-021","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-323","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0321","skip":"Exact time-critical treatment sequence not independently verified."}
+{"id":"W05-PE-0322","answer":3,"well_formed":false,"issues":"The degree of obstruction is the principal anatomic determinant; loudness also depends on flow and can fall in severe obstruction.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0323","answer":0,"well_formed":false,"issues":"Iron deficiency impairs oxygen delivery and may increase risk; do not imply that abnormal red cells independently trigger every spell or stroke. The rationale adds an unsupported target.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0324","skip":"Exact infant medication dose not independently verified."}
+{"id":"W05-PE-0325","answer":2,"well_formed":false,"issues":"Valve replacement depends on symptoms and objective ventricular findings, not the presence of regurgitation alone.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I401","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I402","skip":"Exact time-critical treatment sequence not independently verified."}
+{"id":"W5J431","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0637","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0638","answer":1,"well_formed":false,"issues":"Specify inability to bear weight rather than refusing to limp; criteria estimate probability rather than establish a diagnosis alone.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0639","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0640","answer":0,"well_formed":true,"issues":"Do not imply that synovitis necessarily progresses to Perthes disease.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-044","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0117","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0118","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0119","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0120","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I444","answer":0,"well_formed":true,"issues":"The neonatal ECG pattern is characteristic but not unique to this lesion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-039","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0265","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0266","answer":1,"well_formed":true,"issues":"Developmental failure is more complex than a single established cellular defect in all cases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0267","answer":3,"well_formed":false,"issues":"Specify a validated deletion test; targeted FISH may miss atypical deletions and calcium assessment is a distinct urgency.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0268","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I445","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-515","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0017","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0018","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0019","skip":"Additional exact neonatal feeding threshold not independently verified."}
+{"id":"W04-PE-0020","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0021","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0022","answer":3,"well_formed":true,"issues":"The rationale overgeneralizes heterogeneous evidence about fluid restriction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0023","answer":0,"well_formed":false,"issues":"Six hours is a practical convention, not a definitive diagnostic boundary or reason to delay assessment. The rationale repeats a categorical time boundary.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0024","answer":2,"well_formed":true,"issues":"This sign supports TTN in context; it is not a stand-alone disease-specific finding.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0025","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I263","answer":2,"well_formed":true,"issues":"Bronchopulmonary dysplasia criteria vary by gestational age and definition.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0357","answer":2,"well_formed":true,"issues":"Spasms are an association, not a major diagnostic criterion.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0358","answer":0,"well_formed":true,"issues":"Vigabatrin is preferred in this condition, not uniquely effective relative to every option.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0359","answer":2,"well_formed":false,"issues":"Urgent assessment of symptomatic obstruction is separate from identifying a drug that can shrink the tumor.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0360","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0681","answer":0,"well_formed":false,"issues":"Avoid suggesting medication alone replaces urgent assessment and management of symptomatic hydrocephalus.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0682","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0683","answer":1,"well_formed":false,"issues":"Formal criteria have thresholds and do not require a fixed sequence by age.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0684","answer":3,"well_formed":false,"issues":"Bleeding is the concern, but a single size cutoff is not sufficient to stratify individual risk. Added treatment indications are unqualified.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0685","skip":"Additional exact infant surveillance schedule not independently verified."}
+{"id":"W01-PE-082","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-697","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-698","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0289","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0290","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0291","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0292","skip":"Exact elective surgical decision is individualized and not independently verified."}
+{"id":"W05-PE-0826","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0827","answer":2,"well_formed":false,"issues":"SHOX contributes to the phenotype; short stature and specific skeletal findings are not universal or exclusively attributable to it. The added treatment-age estimate lacks context.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0828","answer":3,"well_formed":false,"issues":"Tumor risk varies; gonadoblastoma is not equivalent to invasive malignancy, and timing is individualized. The rationale repeats an invariant risk and timing.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0829","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0830","skip":"Exact pediatric hormone initiation and sequencing not independently verified."}
+{"id":"W5I470","answer":1,"well_formed":false,"issues":"Estrogen is used to induce puberty rather than as a treatment for short stature. Estrogen replacement is a separate treatment goal.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0086","answer":3,"well_formed":false,"issues":"Anatomical tip location governs; vertebral levels are approximate radiographic landmarks, not proof of correct placement.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0087","skip":"Exact emergency neonatal catheter depth not independently verified."}
+{"id":"W05-PE-0088","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0089","answer":2,"well_formed":false,"issues":"These are contraindication scenarios, but labeling each absolute ignores clinical urgency and procedural context. The added guidance also omits context.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0090","answer":0,"well_formed":false,"issues":"Vessel wall and caliber are more dependable than a clock position, which changes with orientation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-989","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0301","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0302","skip":"Additional exact topical concentration not independently verified."}
+{"id":"W04-PE-0303","answer":1,"well_formed":true,"issues":"Distinguish a mucosal omphalomesenteric polyp from urachal abnormalities.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0304","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I292","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0305","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0306","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0307","answer":2,"well_formed":false,"issues":"Hypotonia is characteristic of congenital hypothyroidism; it is not a defining shared feature of the two conditions.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0308","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5H113","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0761","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0762","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0763","answer":0,"well_formed":false,"issues":"The key reason is that pre-referral imaging usually does not change management; operative approach is individualized.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0764","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0941","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0942","answer":3,"well_formed":false,"issues":"Renography evaluates drainage and split function; interpretation can be confounded by age and technique. No single washout time alone confirms obstruction.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0943","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0944","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD11-Q2","answer":3,"well_formed":false,"issues":"Clarify insufficient newly formed varicella-specific antibody, rather than absence of all transferred maternal IgG.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-291","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0085","answer":0,"well_formed":true,"issues":"Protective virus-specific transfer is insufficient, not all maternal IgG absent.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0086","answer":3,"well_formed":false,"issues":"Multiple bacterial pathogens can cause secondary infection, not just the one named.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0087","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0088","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0911","skip":"Additional exact neonatal prophylaxis and treatment alternatives not independently verified."}
+{"id":"W05-PE-0912","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0913","answer":2,"well_formed":false,"issues":"Add the answer to the antiviral part: routine acyclovir is generally not indicated in an otherwise healthy young child with uncomplicated disease.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0914","answer":1,"well_formed":false,"issues":"Usually self-limited, but not every acute ataxia presentation is benign or free of residual deficits.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0915","skip":"Exact post-exposure prophylaxis timing and alternatives not independently verified."}
+{"id":"W5E304","answer":2,"well_formed":false,"issues":"Palm and sole involvement is less typical in chickenpox, not an absolute exclusion. The rationale again makes the distribution absolute.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I364","skip":"Additional exact high-risk prophylaxis alternatives not independently verified."}
+{"id":"W04-PE-0773","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0774","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0775","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0776","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0636","skip":"Exact emergency pediatric treatment dose and duration not independently verified."}
+{"id":"W05-PE-0637","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0638","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0639","answer":0,"well_formed":true,"issues":"A 3-Hz pattern is characteristic but not uniquely diagnostic.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0640","skip":"Additional pediatric treatment regimen not independently verified."}
+{"id":"W01-PE-049","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0309","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0310","skip":"Exact pediatric supplementation regimen not independently verified."}
+{"id":"W04-PE-0311","skip":"Exact age-specific supplementation dose not independently verified."}
+{"id":"W04-PE-0312","answer":1,"well_formed":false,"issues":"The early reversible symptom reflects impaired visual pigment function, not necessarily loss of rod cells. The rationale correctly specifies visual pigment depletion.","key_correct":false,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0241","answer":2,"well_formed":false,"issues":"X3A already represents corneal ulceration or keratomalacia; X3B describes its greater extent.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0242","skip":"Exact pediatric supplementation regimen not independently verified."}
+{"id":"W05-PE-0243","skip":"Exact current supplementation schedule not independently verified."}
+{"id":"W05-PE-0244","skip":"Exact supplementation decision in severe malnutrition and infection not independently verified."}
+{"id":"W05-PE-0245","answer":3,"well_formed":true,"issues":"Normal initial CSF findings do not absolutely exclude meningitis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W5I325","skip":"Exact pediatric supplementation regimen not independently verified."}
+{"id":"W01-PE-020","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-055","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-381","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-382","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0171","skip":"Exact emergency neonatal reversal therapy not independently verified."}
+{"id":"W05-PE-0172","skip":"Exact prophylactic neonatal medication dose not independently verified."}
+{"id":"W05-PE-0173","answer":2,"well_formed":false,"issues":"Report these as classic associations; strength of evidence varies by agent. The rationale conflates distinct drug mechanisms and strengths of evidence.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0174","answer":0,"well_formed":true,"issues":"The symptoms suggest cholestasis but do not pinpoint a subtype.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0175","answer":3,"well_formed":false,"issues":"This marker supports undercarboxylation but is not completely specific for nutritional deficiency.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I271","skip":"Additional exact neonatal prophylaxis thresholds not independently verified."}
+{"id":"W04-PE-0493","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0494","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0495","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0496","answer":2,"well_formed":false,"issues":"The mechanism is correct, but a responsive trial does not by itself establish adequate prophylaxis for tonsillectomy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0746","skip":"No adequately specified first-line option for the menstrual bleeding presentation."}
+{"id":"W05-PE-0747","answer":2,"well_formed":true,"issues":"The need for concentrate depends on indication and procedure.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0748","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0749","answer":0,"well_formed":true,"issues":"Not every type of von Willebrand disease shows absent ristocetin response.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0750","answer":2,"well_formed":false,"issues":"Lower alloimmunization risk is a rationale, not a universal rule to prefer this treatment regardless of indication. Alloimmunization is a risk, not inevitable after repeated transfusions.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W01-PE-040","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-320","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-495","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-633","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0301","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0302","answer":2,"well_formed":true,"issues":"Progressive regurgitation and anatomy guide repair; avoid a universal surgical claim.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0303","answer":1,"well_formed":false,"issues":"Prevalence depends on ascertainment and whether small screened muscular defects are included. The exact estimate varies with how defects are detected.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0304","answer":3,"well_formed":true,"issues":"The additional blanket management advice is not individualized.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W05-PE-0305","answer":1,"well_formed":false,"issues":"The rumble reflects increased transmitral flow; it does not independently establish a numerical shunt threshold. The rationale repeats the numerical inference.","key_correct":false,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I405","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-110","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-346","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-347","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-348","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-522","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-710","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-718","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-967","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-971","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0546","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0547","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0548","answer":0,"well_formed":false,"issues":"The trial found no significant reduction in observed scarring, not proof that there can never be a difference.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0549","answer":0,"well_formed":false,"issues":"Spontaneous resolution varies with starting grade, duration of follow-up and patient features.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0550","answer":2,"well_formed":false,"issues":"Mechanisms are the focus, but antibiotic selection depends on patient age, local susceptibility and specialist guidance. The additional antibiotic advice overstates universal safety.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I457","answer":0,"well_formed":true,"issues":"A cortical scan is not routinely required to establish acute clinical pyelonephritis.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"NE15-Q1","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD17-Q1","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD17-Q2","answer":1,"well_formed":false,"issues":"The classic triad describes West syndrome; broader infantile epileptic spasms syndrome does not require all three findings.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-184","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0606","skip":"Exact pediatric hormone regimen not independently verified."}
+{"id":"W05-PE-0607","answer":0,"well_formed":true,"issues":"Avoid promising a fixed response rate.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0608","answer":2,"well_formed":false,"issues":"Distinguish the classical West syndrome triad from the broader infantile epileptic spasms syndrome. Risk varies with exposure; the stated duration is not a universal onset threshold.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0609","answer":2,"well_formed":false,"issues":"An X-linked dominant mechanism is suspected but unconfirmed; rare affected males have been reported. The rationale repeats a proposed inheritance model as proven.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0610","answer":0,"well_formed":false,"issues":"Follow-up awake and sleep EEG is appropriate; an exact mandatory day and hypsarrhythmia alone are not complete remission criteria. Assess response beyond a single EEG characteristic.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5G044","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5I464","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"PD20-Q2","answer":0,"well_formed":true,"issues":"The contiguous deletion involves multiple genes; elastin loss principally explains the vascular phenotype.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-1011","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-330","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-866","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0293","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0294","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0295","answer":1,"well_formed":true,"issues":"Do not present a single hypercalcemia mechanism as established.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0296","answer":0,"well_formed":false,"issues":"This is one major contributor to perioperative risk, not the only contributor or an assumption in every child.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"RE12-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"SG16-Q2","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-241","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-242","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-613","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-973","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W01-PE-974","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0781","answer":0,"well_formed":false,"issues":"The lung is the requested site; remove the unasked staging protocol from the option. Regional nodes are not distant hematogenous metastases.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0782","skip":"Additional exact pediatric oncology treatment regimen not independently verified."}
+{"id":"W05-PE-0783","skip":"Exact pediatric cancer surveillance schedule not independently verified."}
+{"id":"W05-PE-0784","skip":"Additional exact pediatric oncology treatment regimen not independently verified."}
+{"id":"W05-PE-0785","answer":1,"well_formed":false,"issues":"Separate diffuse anaplasia from the protocol-specific use of combined LOH in favorable histology. The treatment rationale needs protocol and histology qualification.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W5I460","answer":3,"well_formed":true,"issues":"Midline crossing and general appearance are tendencies, not rules.","key_correct":true,"rationale_correct":true,"explanations_correct":false}
+{"id":"W04-PE-0417","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0418","answer":3,"well_formed":true,"issues":"The biochemical pattern supports diagnosis; individual thresholds and interpretation vary.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0419","answer":1,"well_formed":false,"issues":"Give units and avoid relying on this adult-derived ratio alone in children.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0420","answer":1,"well_formed":false,"issues":"Chelators mobilize copper; zinc reduces absorption. They are not interchangeable for every hepatic presentation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0496","answer":0,"well_formed":true,"issues":"The ratios are suggestive, not pathognomonic; pediatric performance differs.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W05-PE-0497","answer":0,"well_formed":false,"issues":"The criterion also requires acute liver injury, absence of known chronic disease and hepatic coagulopathy.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0498","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0499","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W05-PE-0500","skip":"Exact pediatric neurocritical care targets not independently verified."}
+{"id":"W04-PE-0373","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0374","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0375","answer":0,"well_formed":false,"issues":"Do not say this is the only curative approach; qualifying patients may have gene-therapy options.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0376","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0813","answer":0,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0814","answer":1,"well_formed":false,"issues":"One distractor is a procedure, not a medication; the tested contraindication holds for pre-excited atrial fibrillation.","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0815","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0816","answer":1,"well_formed":true,"issues":"Ablation outcomes are high but recurrence and risk are not uniformly zero.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0513","answer":2,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0514","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0515","skip":"Additional exact prophylactic medication schedule not independently verified."}
+{"id":"W04-PE-0516","answer":1,"well_formed":true,"issues":"Flow cytometry can support the diagnosis; confirmatory molecular testing may be needed.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W01-PE-723","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0297","answer":0,"well_formed":true,"issues":"The pattern is not unique among renal phosphate-wasting disorders.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0298","answer":1,"well_formed":false,"issues":"The hormone can be inappropriately normal for the degree of hypophosphatemia rather than always above its reference interval. The rationale again makes an increase above the normal range universal.","key_correct":true,"rationale_correct":false,"explanations_correct":false}
+{"id":"W04-PE-0299","answer":3,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W04-PE-0300","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
+{"id":"W5A488","answer":1,"well_formed":true,"issues":"","key_correct":true,"rationale_correct":true,"explanations_correct":true}
