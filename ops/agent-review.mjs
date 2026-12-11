@@ -9,7 +9,8 @@
 //   reveal  --dir DIR --file NNN
 //           Only after DIR/answers/NNN.json answers every question in blind/NNN.json: locks those
 //           answers (hash) and writes DIR/verify/NNN.json with the key and every explanation.
-//   submit  --db URL --reviewer UUID --dir DIR [--dry-run]
+//   submit  --db URL --reviewer UUID --dir DIR [--dry-run] [--exclude ref,ref]
+//           (--exclude: refs left in review, e.g. an agent reported a slip in its locked answer)
 //           Checks every answer and verdict, decides with the same rule as ai-review.mjs, and submits
 //           through study_api.submit_ai_review as the reviewer. Items without a complete, valid
 //           result (an agent skipped it, or the lock does not match) are left in review.
@@ -139,7 +140,8 @@ export async function reveal({dir, file}) {
   return {file, revealed: rows.length};
 }
 
-export async function submit({db, reviewer, dir, dryRun = false}) {
+export async function submit({db, reviewer, dir, dryRun = false, exclude = ''}) {
+  const held = new Set(String(exclude).split(',').filter(Boolean));
   const keys = await readJson(path.join(dir, '.keys', 'keys.json'));
   if (keys.reviewer !== reviewer) throw fail('this directory was exported for another reviewer');
   const locks = await readJson(path.join(dir, '.keys', 'locks.json'));
@@ -161,6 +163,7 @@ export async function submit({db, reviewer, dir, dryRun = false}) {
   try {
     if (pool && (await reviewerModel(pool, reviewer)) !== keys.model) throw fail('the reviewer model changed since export');
     for (const [ref, item] of Object.entries(keys.items)) {
+      if (held.has(ref)) { skip('excluded'); continue; }
       let decision, rationale, answer = null;
       if (item.kind === 'question') {
         const a = await get('answers', item.file);
@@ -199,7 +202,7 @@ export function parseArgs(argv) {
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === '--dry-run') { opts.dryRun = true; continue; }
-    const k = {'--db': 'db', '--reviewer': 'reviewer', '--dir': 'dir', '--limit': 'limit', '--per-file': 'perFile', '--file': 'file'}[a];
+    const k = {'--db': 'db', '--reviewer': 'reviewer', '--dir': 'dir', '--limit': 'limit', '--per-file': 'perFile', '--file': 'file', '--exclude': 'exclude'}[a];
     if (!k || rest[i + 1] === undefined) throw fail(`unknown or incomplete option ${a}`);
     opts[k] = ['limit', 'perFile'].includes(k) ? Number(rest[++i]) : rest[++i];
   }
