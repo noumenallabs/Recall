@@ -2,64 +2,111 @@
 
 /* ---------- Tokens ---------- */
 
-/* Marked answer sheet: cool grey paper, ink, and one red-pen trap colour. See DESIGN.md. */
+/* Unified Recall Design System (A2, A3): one canonical token set for light, dark, and high-contrast.
+   Semantic hue discipline:
+   - --ok (green): correct answers, right/solid states
+   - --pen / --trap (red): wrong picks, traps, due-to-slip alerts
+   - --accent (blue): primary actions and focus rings
+   See DESIGN.md. */
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #F1F3F2;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-2: #E8EBEA;
-  --ink: #14171A;
-  --ink-2: #4F565C;
-  --line: #DCE0DE;
-  --line-strong: #C5CBC8;
-  --accent: #14171A;
+  --surface-2: #F4F6FA;
+  --ink: #15171C;
+  --ink-2: #4A5060;
+  --line: #DDE3EE;
+  --line-strong: #C9D2E3;
+  --accent: #2340C8;
   --accent-ink: #FFFFFF;
-  --accent-soft: #E8EBEA;
-  --focus: #14171A;
-  --trap: #C2410C;
-  --trap-soft: #FDF0E8;
-  --ok: #1F6B45;
-  --ok-soft: #E1EFE7;
+  --accent-soft: #EEF1FC;
+  --focus: #2340C8;
+  --trap: #C81E33;
+  --trap-soft: #FDECEE;
+  --ok: #1F7A4D;
+  --ok-soft: #E4F3EA;
+  --pen: #C81E33;
+  --ink-blue: #2340C8;
+  --ink-blue-soft: #A9B7E8;
+  --chart-right: #1F7A4D;
+  --chart-wrong: #C81E33;
+  --chart-hold: #A9B7E8;
+  --rule: #EEF2F8;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-hand-face), "Segoe Print", "Bradley Hand", cursive;
+  --radius-s: 6px;
+  --radius-m: 8px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121416;
-  --surface: #1B1E21;
-  --surface-2: #24282C;
-  --ink: #ECEFEE;
-  --ink-2: #AAB2B0;
-  --line: #2E3337;
-  --line-strong: #434A4F;
-  --accent: #ECEFEE;
-  --accent-ink: #121416;
-  --accent-soft: #24282C;
-  --focus: #ECEFEE;
-  --trap: #FF8A4C;
-  --trap-soft: #3A2318;
+  --bg: #111318;
+  --surface: #171A21;
+  --surface-2: #1F232C;
+  --ink: #ECEEF3;
+  --ink-2: #A9B0BF;
+  --line: #2A2F3A;
+  --line-strong: #3A4150;
+  --accent: #93A5FF;
+  --accent-ink: #111318;
+  --accent-soft: #1E2440;
+  --focus: #93A5FF;
+  --trap: #FF7385;
+  --trap-soft: #3A1A20;
   --ok: #7CD3A4;
   --ok-soft: #17301F;
+  --pen: #FF7385;
+  --ink-blue: #93A5FF;
+  --ink-blue-soft: #3C4A85;
+  --chart-right: #7CD3A4;
+  --chart-wrong: #FF7385;
+  --chart-hold: #3C4A85;
+  --rule: #1C2029;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #121416;
-    --surface: #1B1E21;
-    --surface-2: #24282C;
-    --ink: #ECEFEE;
-    --ink-2: #AAB2B0;
-    --line: #2E3337;
-    --line-strong: #434A4F;
-    --accent: #ECEFEE;
-    --accent-ink: #121416;
-    --accent-soft: #24282C;
-    --focus: #ECEFEE;
-    --trap: #FF8A4C;
-    --trap-soft: #3A2318;
+    --bg: #111318;
+    --surface: #171A21;
+    --surface-2: #1F232C;
+    --ink: #ECEEF3;
+    --ink-2: #A9B0BF;
+    --line: #2A2F3A;
+    --line-strong: #3A4150;
+    --accent: #93A5FF;
+    --accent-ink: #111318;
+    --accent-soft: #1E2440;
+    --focus: #93A5FF;
+    --trap: #FF7385;
+    --trap-soft: #3A1A20;
     --ok: #7CD3A4;
     --ok-soft: #17301F;
+    --pen: #FF7385;
+    --ink-blue: #93A5FF;
+    --ink-blue-soft: #3C4A85;
+    --chart-right: #7CD3A4;
+    --chart-wrong: #FF7385;
+    --chart-hold: #3C4A85;
+    --rule: #1C2029;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root, [data-theme="light"] {
+    --ink: #000000;
+    --ink-2: #222630;
+    --line: #5A6270;
+    --line-strong: #15171C;
+  }
+  [data-theme="dark"] {
+    --ink: #FFFFFF;
+    --ink-2: #D8DCE6;
+    --line: #7A8496;
+    --line-strong: #ECEEF3;
   }
 }
 
@@ -2185,93 +2232,7 @@ textarea {
    the tokens and components above.
    ========================================================================== */
 
-:root,
-[data-theme="light"] {
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-2: #F4F6FA;
-  --ink: #15171C;
-  --ink-2: #4A5060;
-  --line: #DDE3EE;
-  --line-strong: #C9D2E3;
-  --accent: #2340C8;
-  --accent-ink: #FFFFFF;
-  --accent-soft: #EEF1FC;
-  --focus: #2340C8;
-  --trap: #C81E33;
-  --trap-soft: #FDECEE;
-  --ok: #1F7A4D;
-  --ok-soft: #E4F3EA;
-  --pen: #C81E33;
-  --ink-blue: #2340C8;
-  --ink-blue-soft: #A9B7E8;
-  /* Chart marks (validated for colour-blind separation on this surface): right, wrong, still learning. */
-  --chart-right: #2340C8;
-  --chart-wrong: #C81E33;
-  --chart-hold: #A9B7E8;
-  --rule: #EEF2F8;
-}
-
-[data-theme="dark"] {
-  --bg: #111318;
-  --surface: #171A21;
-  --surface-2: #1F232C;
-  --ink: #ECEEF3;
-  --ink-2: #A9B0BF;
-  --line: #2A2F3A;
-  --line-strong: #3A4150;
-  --accent: #93A5FF;
-  --accent-ink: #111318;
-  --accent-soft: #1E2440;
-  --focus: #93A5FF;
-  --trap: #FF7385;
-  --trap-soft: #3A1A20;
-  --ok: #7CD3A4;
-  --ok-soft: #17301F;
-  --pen: #FF7385;
-  --ink-blue: #93A5FF;
-  --ink-blue-soft: #3C4A85;
-  --chart-right: #7F95F5;
-  --chart-wrong: #F2607A;
-  --chart-hold: #3C4A85;
-  --rule: #1C2029;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111318;
-    --surface: #171A21;
-    --surface-2: #1F232C;
-    --ink: #ECEEF3;
-    --ink-2: #A9B0BF;
-    --line: #2A2F3A;
-    --line-strong: #3A4150;
-    --accent: #93A5FF;
-    --accent-ink: #111318;
-    --accent-soft: #1E2440;
-    --focus: #93A5FF;
-    --trap: #FF7385;
-    --trap-soft: #3A1A20;
-    --ok: #7CD3A4;
-    --ok-soft: #17301F;
-    --pen: #FF7385;
-    --ink-blue: #93A5FF;
-    --ink-blue-soft: #3C4A85;
-  --chart-right: #7F95F5;
-  --chart-wrong: #F2607A;
-  --chart-hold: #3C4A85;
-    --rule: #1C2029;
-  }
-}
-
-:root {
-  --font-ui: var(--font-ui-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-serif-face), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
-  --font-hand: var(--font-hand-face), "Segoe Print", "Bradley Hand", cursive;
-  --radius-s: 6px;
-  --radius-m: 8px;
-}
+/* Duplicate token override block removed — consolidated into canonical :root block at top of file (A3). */
 
 h1, h2, h3, .ui-heading, .ui-title, .student-h1, .student-h2 {
   font-family: var(--font-serif);
@@ -2337,7 +2298,8 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .home-btn-pen:hover:not(:disabled) { background: color-mix(in srgb, var(--pen) 88%, #000); }
 .home-hand { font-family: var(--font-hand); font-weight: 600; color: var(--pen); line-height: 1.15; }
 .home-paper { border: 1px solid var(--line-strong); border-radius: var(--radius-s); padding: var(--space-4) var(--space-5); background-color: var(--surface); }
-.home-ruled { background-image: repeating-linear-gradient(var(--surface) 0 23px, var(--rule) 23px 24px); }
+/* A15: remove ruled-paper line noise behind numeric cards for cleaner figure-ground contrast. */
+.home-ruled { background-image: none; }
 .home-h2 { font-family: var(--font-serif); font-weight: 600; font-size: 24px; line-height: 1.2; }
 .home-h3 { font-family: var(--font-serif); font-weight: 600; font-size: 19px; }
 .home-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
@@ -2419,7 +2381,7 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .msheet-table th, .msheet-table td { padding: 10px var(--space-3) 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; white-space: nowrap; }
 .msheet-table thead th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); }
 .msheet-table tbody th { font-weight: 600; }
-.msheet-num { text-align: right !important; }
+.msheet-table .msheet-num { text-align: right; }
 .msheet-acc { display: inline-flex; align-items: center; gap: var(--space-2); }
 .msheet-acc__n { width: 3.2em; font-weight: 600; }
 .msheet-acc__n[data-low="true"] { color: var(--pen); }
@@ -2601,3 +2563,192 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .student-reveal__verdict { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
 .student-reveal__verdict:focus { outline: none; }
 .student-reveal__verdict:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* ==========================================================================
+   Phase 1 UX Roadmap additions (A2, A7, A10, A12, A14, A16, A18, A19, A20)
+   ========================================================================== */
+
+/* A7: Collapsible per-distractor explanation */
+.why-not-details {
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+.why-not-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: var(--space-1) 0;
+  min-height: 36px;
+}
+.why-not-details__list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.why-not-details__picked {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--pen);
+  background: var(--trap-soft);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+/* A18: Inspectable trust strip */
+.trust-strip {
+  display: inline-block;
+  font-size: 13px;
+}
+.trust-strip__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  list-style: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.trust-strip[data-basis="clinician"] .trust-strip__summary {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.trust-strip__summary::-webkit-details-marker { display: none; }
+.trust-strip__detail {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 44ch;
+}
+
+/* A10: Quick-tap platform chips for 10-second miss capture */
+.platform-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.platform-chip {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.platform-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* A12: Centre "+ Log a miss" emphasis in navigation */
+.ui-nav__link.nav-capture-btn {
+  color: var(--accent);
+  font-weight: 600;
+}
+.ui-topnav__link.nav-capture-btn {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* A14: Slightly larger, clearer question-map squares */
+.register__cell {
+  width: 10px;
+  height: 10px;
+}
+
+/* A20: Calm daily target progress pill */
+.goal-ring-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.goal-ring-row__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+}
+.goal-ring-row__meta {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* A16: Calm offline & install PWA banner */
+.pwa-banner {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: 14px;
+  color: var(--ink);
+}
+.pwa-banner__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: 960px;
+  margin: 0 auto;
+}
+.pwa-banner__text { margin: 0; }
+.pwa-banner__actions { display: inline-flex; gap: var(--space-2); }
+.pwa-banner__btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pwa-banner__dismiss {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* A2: Ensure semantic green for Solid in question map */
+.register__cell[data-s="solid"] {
+  background: var(--ok);
+}
+
+/* A19: Full-width primary CTAs in the thumb zone on narrow mobile screens */
+@media (max-width: 640px) {
+  .home-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .home-actions .ui-btn,
+  .msheet-cta {
+    width: 100%;
+    min-height: 48px;
+  }
+}

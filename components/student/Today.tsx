@@ -2,6 +2,8 @@ import Link from 'next/link';
 import {LinkButton} from '../ui';
 import type {Home, MissReason, Overview, Progress, RegisterRow} from '../../lib/traps';
 import {formatDay, plural} from './format';
+import {CountdownPlanner} from './CountdownPlanner';
+import {MemoryMap} from './MemoryMap';
 
 /** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
 export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
@@ -46,22 +48,37 @@ export default function Today({overview, progress, home}: {overview: Overview; p
   const peak = Math.max(0, ...home.forecast.map((f) => f.count));
   const peakDay = home.forecast.find((f) => f.count === peak && peak > 0);
 
+  const dailyGoalPct = Math.min(100, Math.round((paperDone / Math.max(1, size)) * 100));
+
   return (
     <div className="home">
       <section className="home-top" aria-labelledby="home-h1">
         <div className="home-lead">
-          <p className="home-date">
-            {longDay(home.today)}
-            {progress.streak > 0 ? `, ${plural(progress.streak, 'day', 'days')} in a row` : ''}
-          </p>
+          <div className="home-row">
+            <p className="home-date">{longDay(home.today)}</p>
+            <Link href="/settings" className="ui-small home-muted">Settings</Link>
+          </div>
           <h1 id="home-h1" className="home-h1">{headline}</h1>
           <p className="home-lede">{lede}</p>
+          {progress.answered > 0 ? (
+            <div className="goal-ring-row" aria-label={`Daily target: ${paperDone} of ${size} questions answered today`}>
+              <span className="goal-ring-row__pill">
+                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%)
+              </span>
+              {progress.streak > 0 ? (
+                <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+              ) : null}
+            </div>
+          ) : null}
           <div className="home-actions">
             <LinkButton href={primary.href} prefetch={primary.href === '/diagnostic' ? false : undefined} size="lg" className={home.dueNow > 0 && baselineDone ? 'home-btn-pen' : undefined}>
               {primary.label}
             </LinkButton>
             {baselineDone ? (
-              <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
+              <>
+                <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
+                <LinkButton href="/mock" size="lg" variant="secondary">Timed mock</LinkButton>
+              </>
             ) : null}
           </div>
           {recheckOpen ? (
@@ -72,7 +89,7 @@ export default function Today({overview, progress, home}: {overview: Overview; p
             </div>
           ) : null}
           {week > 0 ? (
-            <div className="home-paper home-ruled">
+            <div className="home-paper">
               <div className="home-row">
                 <h2 className="home-h3">Scheduled for the next 7 days</h2>
               </div>
@@ -90,6 +107,13 @@ export default function Today({overview, progress, home}: {overview: Overview; p
                   {peak} scheduled for {weekday(peakDay.day, true)}.
                 </p>
               ) : null}
+            </div>
+          ) : progress.answered === 0 && questionCount > 0 ? (
+            <div className="home-paper">
+              <h2 className="home-h3">Your 7-day forecast &amp; question map</h2>
+              <p className="home-muted">
+                Once you check your first few answers, Recall maps all {plural(subjectCount, 'subject', 'subjects')} and predicts which concepts are due to slip in the next 7 days.
+              </p>
             </div>
           ) : null}
         </div>
@@ -114,9 +138,26 @@ export default function Today({overview, progress, home}: {overview: Overview; p
         </div>
         <Notes home={home} progress={progress} latestGt={latestGt} studyable={overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length} />
       </section>
+
+      {questionCount > 0 ? (
+        <section className="student-stack" aria-label="Countdown planner and memory map">
+          <CountdownPlanner today={home.today} register={home.register} />
+          {progress.answered > 0 ? <MemoryMap rows={home.register} /> : null}
+        </section>
+      ) : null}
     </div>
   );
 }
+
+const SHORT_SUBJECT: Record<string, string> = {
+  'Community Medicine': 'Community Med',
+  'Obstetrics & Gynaecology': 'OBG',
+  'Obstetrics and Gynaecology': 'OBG',
+  'Otorhinolaryngology': 'ENT',
+  'Forensic Medicine': 'Forensic Med',
+  'General Medicine': 'Medicine',
+  'General Surgery': 'Surgery',
+};
 
 function Register({rows}: {rows: RegisterRow[]}) {
   const biggest = Math.max(1, ...rows.map((r) => r.total));
@@ -126,9 +167,9 @@ function Register({rows}: {rows: RegisterRow[]}) {
   return (
     <section className="home-paper" aria-labelledby="register-h">
       <div className="home-row" style={{marginBottom: 10}}>
-        <h2 id="register-h" className="home-h2">Your question register, {total.toLocaleString('en-IN')}</h2>
+        <h2 id="register-h" className="home-h2">Your question map, {total.toLocaleString('en-IN')}</h2>
         <div className="legend" aria-hidden="true">
-          <span><i className="register__cell" data-s="solid" />Solid</span>
+          <span><i className="register__cell" data-s="solid" />Solid (remembered well)</span>
           <span><i className="register__cell" data-s="holding" />Holding</span>
           <span><i className="register__cell" data-s="slipping" />Due within 7 days</span>
           <span><i className="register__cell" data-s="unseen" />Not seen</span>
@@ -137,7 +178,7 @@ function Register({rows}: {rows: RegisterRow[]}) {
       <div className="register">
         {rows.map((r) => (
           <div key={r.subject} className="register__row">
-            <span className="register__name">{r.subject}</span>
+            <span className="register__name" title={r.subject}>{SHORT_SUBJECT[r.subject] ?? r.subject}</span>
             <span
               className="register__cells"
               role="img"

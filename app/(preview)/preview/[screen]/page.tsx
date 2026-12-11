@@ -8,6 +8,7 @@ import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
+import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
@@ -145,6 +146,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <TrapsView overview={OVERVIEW} tab={parseTab(q('tab'))} />;
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
+    case 'mock':
+      return (
+        <MockExamFlow
+          items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}
+        />
+      );
     case 'settings':
       return (
         <div className="student-stack">

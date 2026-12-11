@@ -148,15 +148,16 @@ export function QuizFlow({
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  async function check() {
+  async function check(overrideConfidence?: Confidence) {
     const item = items[index];
-    if (!item || selected.length === 0 || confidence === null || skippable || sending.current) return;
+    const effectiveConfidence = overrideConfidence ?? confidence;
+    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || sending.current) return;
     sending.current = true;
     checkStartedAt.current = performance.now();
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence, mode: ANSWER_MODE[mode], requestKey: requestKey.current});
+    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence: effectiveConfidence, mode: ANSWER_MODE[mode], requestKey: requestKey.current});
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
@@ -165,7 +166,7 @@ export function QuizFlow({
       return;
     }
     setReveal(r.data);
-    setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: confidence === 'sure'}]);
+    setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'}]);
   }
 
   function advance() {
@@ -231,7 +232,11 @@ export function QuizFlow({
           }}
           askConfidence
           confidence={confidence}
-          onConfidence={(value) => {if (!requestKey.current) setConfidence(value);}}
+          onConfidence={(value) => {
+            if (requestKey.current) return;
+            setConfidence(value);
+            if (item.selectionKind !== 'multiple') void check(value);
+          }}
           reveal={reveal}
         />
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
@@ -241,7 +246,7 @@ export function QuizFlow({
             <LinkButton href="/" variant="secondary">Pause for now</LinkButton>
           </div>
         ) : null}
-        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} /> : null}
+        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} /> : null}
       </div>
       <div className="student-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
@@ -272,16 +277,26 @@ export function QuizFlow({
 }
 
 const REASONS = [
-  {value: 'didnt_know', label: 'Didn’t know'},
+  {value: 'didnt_know', label: 'Guessed / didn’t know'},
   {value: 'mixed_up', label: 'Mixed it up'},
   {value: 'misread', label: 'Misread'},
   {value: 'trap', label: 'Fell for a trap'},
 ] as const;
 
-/** After a wrong answer: one optional tap saying why. Saved on that answer and summed on Home. */
-function MissPicker({itemId, act}: {itemId: string; act: typeof realActions}) {
-  const [picked, setPicked] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+/** After a wrong answer: one optional tap saying why. Pre-selects Guessed when confidence was guess (A8). */
+export function MissPicker({itemId, act, confidence}: {itemId: string; act: typeof realActions; confidence?: Confidence | null}) {
+  const [picked, setPicked] = useState<string | null>(confidence === 'guess' ? 'didnt_know' : null);
+  const [note, setNote] = useState<string | null>(confidence === 'guess' ? 'Pre-selected from your Guess. Tap to change or confirm.' : null);
+  const autoTagged = useRef(false);
+
+  useEffect(() => {
+    if (confidence !== 'guess' || autoTagged.current) return;
+    autoTagged.current = true;
+    void act.tagMissAction(itemId, 'didnt_know').then((r) => {
+      if (r.ok) setNote('Noted as guessed. Tap another reason if needed.');
+    });
+  }, [act, confidence, itemId]);
+
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
     setPicked(reason);

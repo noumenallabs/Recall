@@ -12,9 +12,10 @@ import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {formatDraftTime, plural, todayLocal} from './format';
 
 const DRAFT_KEY = 'recall.log.v1';
+const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
 const DRAFT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const RESULT_LIMIT = 8;
-const PLATFORMS = ['Marrow', 'PrepLadder', 'Cerebellum', 'DAMS', 'eGurukul', 'Other'];
+const PLATFORMS = ['Marrow', 'PrepLadder', 'Cerebellum', 'DAMS', 'eGurukul', 'Other'] as const;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 type Step = 'details' | 'traps';
@@ -148,7 +149,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
     } else {
       window.localStorage.removeItem(DRAFT_KEY);
-      setForm((f) => ({...f, takenOn: todayLocal()}));
+      const lastPlatform = window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '';
+      setForm((f) => ({...f, platform: lastPlatform, takenOn: todayLocal()}));
     }
     setReady(true);
   }, [preview]);
@@ -221,6 +223,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       setError(r.message);
       return;
     }
+    if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, form.platform.trim());
     setGtId(r.data);
     setStep('traps');
   }
@@ -328,61 +331,90 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     .join(', ');
   const moreLabel = moreSummary ? `Question no. and key flag: ${moreSummary}` : 'Question no. and key flag';
 
+  const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
+  const showCustomPlatform = form.platform === 'Other' || (form.platform !== '' && !isPresetPlatform);
+
   if (step === 'details') {
     return (
       <form className="student-stack" onSubmit={(e) => void startLogging(e)} noValidate>
-        <p className="ui-caption student-muted">Step 1 of 2 · GT details</p>
+        <p className="ui-caption student-muted">Step 1 of 2 · Quick test setup</p>
+        <div>
+          <p className="ui-label" style={{marginBottom: 8}}>Platform</p>
+          <div className="platform-chips" role="group" aria-label="Test platform">
+            {PLATFORMS.map((p) => {
+              const active = p === 'Other' ? showCustomPlatform : form.platform === p;
+              return (
+                <button
+                  key={p}
+                  type="button"
+                  className="platform-chip"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setField('platform', p === 'Other' ? '' : p);
+                    if (!form.name.trim() && p !== 'Other') {
+                      setField('name', `${p} GT`);
+                    }
+                  }}
+                >
+                  {p}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {showCustomPlatform ? (
+          <TextField
+            label="Platform name"
+            name="platform"
+            autoComplete="off"
+            value={form.platform === 'Other' ? '' : form.platform}
+            onChange={(e) => setField('platform', e.target.value)}
+            hint="Where you sat the test."
+          />
+        ) : null}
         <TextField
-          label="Platform"
-          name="platform"
-          list="platform-options"
-          autoComplete="off"
-          value={form.platform}
-          onChange={(e) => setField('platform', e.target.value)}
-          hint="Where you sat the GT."
-        />
-        <datalist id="platform-options">
-          {PLATFORMS.map((p) => (
-            <option key={p} value={p} />
-          ))}
-        </datalist>
-        <TextField
-          label="GT name"
+          label="Test name"
           name="gtName"
           autoComplete="off"
+          placeholder="e.g. GT 14 or Mini Test 3"
           value={form.name}
           onChange={(e) => setField('name', e.target.value)}
         />
-        <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
-        <DateField
-          label="Next GT date (optional)"
-          name="nextOn"
-          value={form.nextOn}
-          onChange={(e) => setField('nextOn', e.target.value)}
-        />
-        <NumberField
-          label="Questions answered (optional)"
-          name="answered"
-          min={0}
-          max={300}
-          value={form.answered}
-          onChange={(e) => setField('answered', e.target.value)}
-          hint="From your GT result screen. Used only for your rate."
-          error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-        />
-        <NumberField
-          label="Flagged for review (optional)"
-          name="flagged"
-          min={0}
-          max={300}
-          value={form.flagged}
-          onChange={(e) => setField('flagged', e.target.value)}
-          error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-        />
+        <details className="student-more">
+          <summary>Date &amp; score details (optional · defaults to today)</summary>
+          <div className="student-more__body">
+            <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
+            <DateField
+              label="Next GT date (optional)"
+              name="nextOn"
+              value={form.nextOn}
+              onChange={(e) => setField('nextOn', e.target.value)}
+            />
+            <NumberField
+              label="Questions answered (optional)"
+              name="answered"
+              min={0}
+              max={300}
+              value={form.answered}
+              onChange={(e) => setField('answered', e.target.value)}
+              hint="From your result screen. Used only for your unflagged-miss rate."
+              error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+            />
+            <NumberField
+              label="Flagged for review (optional)"
+              name="flagged"
+              min={0}
+              max={300}
+              value={form.flagged}
+              onChange={(e) => setField('flagged', e.target.value)}
+              error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+            />
+          </div>
+        </details>
         {error ? <p className="student-error" role="alert">{error}</p> : null}
         <div className="student-cta-group">
           <Button type="submit" size="lg" className="student-cta" disabled={!detailsValid || !ready} loading={busy}>
-            Start logging traps
+            Start logging misses
           </Button>
         </div>
       </form>

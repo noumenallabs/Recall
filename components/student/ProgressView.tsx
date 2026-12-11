@@ -2,6 +2,7 @@ import {LinkButton} from '../ui';
 import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {PairedRecall} from './PairedRecall';
+import {CalibrationCoach} from './CalibrationCoach';
 
 /**
  * The mark sheet: an examiner's summary of everything answered so far.
@@ -124,9 +125,15 @@ function Reasons({home}: {home: Home}) {
   const total = REASONS.reduce((n, r) => n + (home.missReasons[r.key] ?? 0), 0);
   if (total === 0) {
     return (
-      <p className="home-muted">
-        After a wrong answer, tell Recall why you missed it. The reasons add up here and show what kind of mistakes you make.
-      </p>
+      <div className="home-paper">
+        <p className="home-muted">
+          After a wrong answer, tap why you missed it. Your top mistake patterns add up here.
+        </p>
+        <div className="home-actions" style={{marginTop: 12}}>
+          <LinkButton href="/practice" variant="secondary">Start today’s paper</LinkButton>
+          <LinkButton href="/log" variant="ghost">Log a test miss</LinkButton>
+        </div>
+      </div>
     );
   }
   const max = Math.max(...REASONS.map((r) => home.missReasons[r.key] ?? 0));
@@ -156,9 +163,10 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
           <h1 className="home-h1">Mark sheet</h1>
           <p className="home-lede">
             {progress.answered > 0
-              ? `${plural(progress.answered, 'question', 'questions')} answered, ${plural(progress.streak, 'day', 'days')} in a row.`
+              ? `${plural(progress.answered, 'question', 'questions')} answered · ${plural(progress.streak, 'active day', 'active days')} in a row.`
               : 'Answer some questions and your marks show up here.'}
           </p>
+          <p className="ui-small home-muted"><a href="/settings">Preferences &amp; export</a></p>
         </div>
         <div className="msheet-total" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
           <span className="msheet-total__n">{total === null ? '–' : `${total}%`}</span>
@@ -202,6 +210,15 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
         ) : (
           <p className="home-muted">Answer some questions and your subjects show up here, weakest first.</p>
         )}
+      </section>
+
+      <section className="msheet-section" aria-labelledby="calibration-h">
+        <h2 id="calibration-h" className="home-h2">Confidence &amp; negative marking</h2>
+        <CalibrationCoach
+          subjects={progress.subjects}
+          blindSpots={home.blindSpots}
+          totalAnswered={progress.answered}
+        />
       </section>
 
       <section className="msheet-section" aria-labelledby="reasons-h">

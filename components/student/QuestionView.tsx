@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, type Ref} from 'react';
+import {useEffect, useId, useRef, type KeyboardEvent, type Ref} from 'react';
 import {ConfidenceStrip, OptionButton} from '../ui';
 import type {Confidence, OptionState} from '../ui';
 import type {Graded} from '../../lib/traps';
@@ -43,6 +43,11 @@ function verdictNote(correct: boolean, askConfidence: boolean, confidence: Confi
 const letter = (index: number) => String.fromCharCode(65 + index);
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const localDate = (date?: string | null) => date && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(date) ? date.slice(0, 10) : null;
+
+/** Strip repetitive lead-ins like "Correct." or "B is correct." from rationales (A7). */
+function cleanRationale(text: string): string {
+  return text.replace(/^(?:(?:Option\s+)?[A-H]\s+is\s+correct\.?\s*|Correct\.?\s*)/i, '').trim() || text;
+}
 
 function optionState(index: number, selected: readonly number[], answer: readonly number[], revealed: boolean): OptionState {
   if (revealed) {
@@ -89,8 +94,8 @@ export function QuestionView({
     ? (reveal.answerIndices ?? (typeof reveal.answerIndex === 'number' ? [reveal.answerIndex] : []))
         .filter((index) => reveal.options[index] != null)
     : [];
-  const wrong = reveal && !reveal.correct
-    ? chosen.filter((index) => !answer.includes(index) && reveal.options[index] != null)
+  const distractors = reveal
+    ? reveal.options.map((_, index) => index).filter((index) => !answer.includes(index))
     : [];
   const showConfidence = askConfidence && chosen.length > 0 && reveal === null;
   const sources = reviewSources(reveal?.sources);
@@ -98,7 +103,22 @@ export function QuestionView({
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? versionId;
   const confidenceRef = useRef<HTMLDivElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const chosenKey = chosen.join(',');
+  const activeRadioIndex = !multiple && chosen.length > 0 ? chosen[0] : 0;
+
+  function onOptionKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (multiple || reveal !== null || options.length === 0) return;
+    let next: number | null = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % options.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + options.length) % options.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = options.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    onSelect(next);
+    optionRefs.current[next]?.focus();
+  }
 
   // Picking an option reveals the confidence row under the options. On a phone it can land under
   // the sticky Check bar, which then looks dead. Bring the row into view above the bar.
@@ -120,15 +140,23 @@ export function QuestionView({
       </h2>
 
       {multiple ? <p className="ui-small student-question__prompt">Select all that apply.</p> : null}
-      <div role="group" aria-label={multiple ? 'Options, select all that apply' : 'Options'} className="student-options">
+      <div
+        role={multiple ? 'group' : 'radiogroup'}
+        aria-label={multiple ? 'Options, select all that apply' : 'Options'}
+        className="student-options"
+      >
         {options.map((option, index) => (
           <OptionButton
             key={index}
+            ref={(node) => { optionRefs.current[index] = node; }}
             letter={letter(index)}
             state={optionState(index, chosen, answer, reveal !== null)}
             disabled={reveal !== null}
             onClick={() => onSelect(index)}
-            {...(multiple ? {role: 'checkbox', 'aria-checked': chosen.includes(index), 'aria-pressed': undefined} : {})}
+            onKeyDown={(event) => onOptionKeyDown(event, index)}
+            role={multiple ? 'checkbox' : 'radio'}
+            aria-checked={chosen.includes(index)}
+            tabIndex={multiple || reveal !== null ? 0 : index === activeRadioIndex ? 0 : -1}
           >
             {option}
           </OptionButton>
@@ -137,14 +165,22 @@ export function QuestionView({
 
       {showConfidence ? (
         <div ref={confidenceRef} className="student-question__confidence">
-          <p className="student-question__prompt" id={promptId}>How sure are you?</p>
+          <p className="student-question__prompt" id={promptId}>
+            {multiple ? 'How sure are you?' : 'How sure are you? Tap to check.'}
+          </p>
           <ConfidenceStrip label="How sure are you?" labelId={promptId} value={confidence} onChange={onConfidence} />
         </div>
       ) : null}
 
       {reveal ? (
         <div className="student-reveal">
-          <p className="student-reveal__verdict" data-correct={reveal.correct} tabIndex={-1}>
+          <p
+            className="student-reveal__verdict"
+            data-correct={reveal.correct}
+            role="status"
+            aria-live="polite"
+            tabIndex={-1}
+          >
             <span aria-hidden="true">{reveal.correct ? '✓ ' : '✗ '}</span>
             {reveal.correct ? 'Right.' : 'Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
@@ -154,19 +190,32 @@ export function QuestionView({
                 : ` ${multiple ? 'Your choices' : 'Your answer'}: ${chosen.length > 0 ? chosen.map(letter).join(', ') : 'none'}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`}
             </span>
           </p>
-          <section className="student-rationale" aria-label="Rationale">
+          <section className="student-rationale" aria-label="Explanation">
             {answer.map((index) => (
               <p key={index}>
-                <strong>{letter(index)} is correct.</strong>{' '}
-                {reveal.options[index].rationale}
+                <strong>Why {letter(index)} is right:</strong>{' '}
+                {cleanRationale(reveal.options[index].rationale)}
               </p>
             ))}
-            {wrong.map((index) => (
-              <p key={index}>
-                <strong>{letter(index)} was {multiple ? 'one of your choices' : 'your answer'}.</strong>{' '}
-                {reveal.options[index].rationale}
-              </p>
-            ))}
+            {distractors.length > 0 ? (
+              <details className="why-not-details" open={!reveal.correct}>
+                <summary>Why not {distractors.map(letter).join(', ')}?</summary>
+                <div className="why-not-details__list">
+                  {distractors.map((index) => {
+                    const wasPicked = chosen.includes(index);
+                    return (
+                      <p key={index} className={wasPicked ? 'why-not-details__picked' : undefined}>
+                        <strong>
+                          {letter(index)}
+                          {wasPicked ? ' (your pick)' : ''}:
+                        </strong>{' '}
+                        {reveal.options[index].rationale}
+                      </p>
+                    );
+                  })}
+                </div>
+              </details>
+            ) : null}
           </section>
           {due ? <p className="student-question__due">Next review: <time dateTime={due}>{formatDay(due)}</time>.</p> : null}
           <details className="student-review-details">

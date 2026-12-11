@@ -6,7 +6,7 @@ import {formatDay, percent, plural} from './format';
 const TRAP_TABS = [
   {id: 'open', label: 'Open'},
   {id: 'cleared', label: 'Cleared'},
-  {id: 'gts', label: 'GTs'},
+  {id: 'gts', label: 'Tests'},
 ] as const;
 type TrapTab = (typeof TRAP_TABS)[number]['id'];
 
@@ -17,7 +17,12 @@ export function parseTab(value: string | undefined): TrapTab {
 export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
   return (
     <div className="student-stack">
-      <h1 className="student-h1">Mock-test traps</h1>
+      <div>
+        <h1 className="student-h1">My tests &amp; traps</h1>
+        <p className="ui-small student-muted">
+          Traps are concepts you missed while feeling sure — or got wrong in a grand test without flagging.
+        </p>
+      </div>
       <nav aria-label="Trap lists" className="student-tabs">
         {TRAP_TABS.map((t) => (
           <Link key={t.id} href={`/traps?tab=${t.id}`} className="student-tab" aria-current={tab === t.id ? 'page' : undefined}>
@@ -39,8 +44,8 @@ function OpenList({overview}: {overview: Overview}) {
     return (
       <EmptyState
         title="No open traps"
-        body="Log a GT to find the answers you got wrong without flagging them."
-        action={<LinkButton href="/log" variant="secondary">Log a GT</LinkButton>}
+        body="Log a grand test miss to move those concepts to the front of your practice."
+        action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
       />
     );
   }
@@ -87,9 +92,9 @@ function GtList({overview}: {overview: Overview}) {
   if (overview.gts.length === 0) {
     return (
       <EmptyState
-        title="No GTs logged yet"
-        body="Log your last GT to start your traps."
-        action={<LinkButton href="/log" variant="secondary">Log a GT</LinkButton>}
+        title="No tests logged yet"
+        body="Log your last grand test to turn missed questions into a revision queue."
+        action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
       />
     );
   }

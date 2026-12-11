@@ -8,6 +8,7 @@ import {chooseOption, newRequestKey, previewActions, realActions} from './action
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
+import {MissPicker} from './QuizFlow';
 import {todayLocal} from './format';
 
 const ROUND_SIZE = 5;
@@ -105,14 +106,15 @@ export function HuntFlow({
     setReveal(null);
   }
 
-  async function check() {
+  async function check(overrideConfidence?: Confidence) {
     const item = items[index];
-    if (!item || selected.length === 0 || confidence === null || skippable || sending.current) return;
+    const effectiveConfidence = overrideConfidence ?? confidence;
+    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
     answerKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence, mode: 'hunt', requestKey: answerKey.current});
+    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence: effectiveConfidence, mode: 'hunt', requestKey: answerKey.current});
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
@@ -123,7 +125,7 @@ export function HuntFlow({
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
-      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: confidence === 'sure'},
+      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
     ]);
   }
 
@@ -305,10 +307,15 @@ export function HuntFlow({
           }}
           askConfidence
           confidence={confidence}
-          onConfidence={(value) => {if (!answerKey.current) setConfidence(value);}}
+          onConfidence={(value) => {
+            if (answerKey.current) return;
+            setConfidence(value);
+            if (item.selectionKind !== 'multiple') void check(value);
+          }}
           reveal={reveal}
         />
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} /> : null}
       </div>
       <div className="student-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}

@@ -8,6 +8,7 @@ import {chooseOption, newRequestKey, previewActions, realActions} from './action
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
+import {MissPicker} from './QuizFlow';
 
 type Phase = 'read' | 'test' | 'done';
 
@@ -31,8 +32,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
 
   const ready = !skippable && selected.length > 0 && (!card?.askConfidence || confidence !== null);
 
-  async function check() {
-    if (!card || !ready || sending.current) return;
+  async function check(overrideConfidence?: Confidence) {
+    const effectiveConfidence = overrideConfidence ?? confidence;
+    const canSubmit = !skippable && selected.length > 0 && (!card?.askConfidence || effectiveConfidence !== null);
+    if (!card || !canSubmit || sending.current) return;
     sending.current = true;
     setBusy(true);
     setError(null);
@@ -42,7 +45,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       itemId: card.itemId,
       versionId: card.versionId,
       selectedIndices: selected,
-      confidence: card.askConfidence ? confidence : null,
+      confidence: card.askConfidence ? effectiveConfidence : null,
       mode: card.mode,
     });
     sending.current = false;
@@ -184,11 +187,16 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             }}
             askConfidence={card.askConfidence}
             confidence={confidence}
-            onConfidence={(value) => {if (!answerKey.current) setConfidence(value);}}
+            onConfidence={(value) => {
+              if (answerKey.current) return;
+              setConfidence(value);
+              if (card.selectionKind !== 'multiple') void check(value);
+            }}
             reveal={graded}
           />
         )}
 
+        {graded && !graded.correct ? <MissPicker key={card.itemId} itemId={card.itemId} act={act} confidence={confidence} /> : null}
         {graded?.cleared ? <p className="student-cleared">Cleared. Off your list.</p> : null}
       </div>
       {bar}
