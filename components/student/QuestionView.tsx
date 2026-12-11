@@ -1,4 +1,4 @@
-import {useId, type Ref} from 'react';
+import {useEffect, useId, useRef, type Ref} from 'react';
 import {ConfidenceStrip, OptionButton} from '../ui';
 import type {Confidence, OptionState} from '../ui';
 import type {Graded} from '../../lib/traps';
@@ -97,6 +97,21 @@ export function QuestionView({
   const due = localDate(reveal?.dueOn);
   const reviewed = localDate(reviewedAt);
   const shownVersion = reveal?.versionId ?? versionId;
+  const confidenceRef = useRef<HTMLDivElement>(null);
+  const chosenKey = chosen.join(',');
+
+  // Picking an option reveals the confidence row under the options. On a phone it can land under
+  // the sticky Check bar, which then looks dead. Bring the row into view above the bar.
+  useEffect(() => {
+    if (!showConfidence) return;
+    const row = confidenceRef.current;
+    if (!row) return;
+    const barTop = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
+    if (row.getBoundingClientRect().bottom > barTop - 8) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({block: 'end', behavior: smooth ? 'smooth' : 'auto'});
+    }
+  }, [showConfidence, chosenKey]);
 
   return (
     <div className="student-question">
@@ -121,7 +136,7 @@ export function QuestionView({
       </div>
 
       {showConfidence ? (
-        <div className="student-question__confidence">
+        <div ref={confidenceRef} className="student-question__confidence">
           <p className="student-question__prompt" id={promptId}>How sure are you?</p>
           <ConfidenceStrip label="How sure are you?" labelId={promptId} value={confidence} onChange={onConfidence} />
         </div>
@@ -130,8 +145,14 @@ export function QuestionView({
       {reveal ? (
         <div className="student-reveal">
           <p className="student-reveal__verdict" data-correct={reveal.correct} tabIndex={-1}>
-            {reveal.correct ? '✓ Right.' : '✗ Not this one.'}
+            <span aria-hidden="true">{reveal.correct ? '✓ ' : '✗ '}</span>
+            {reveal.correct ? 'Right.' : 'Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
+            <span className="sr-only">
+              {reveal.correct
+                ? ` Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`
+                : ` ${multiple ? 'Your choices' : 'Your answer'}: ${chosen.length > 0 ? chosen.map(letter).join(', ') : 'none'}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`}
+            </span>
           </p>
           <section className="student-rationale" aria-label="Rationale">
             {answer.map((index) => (
