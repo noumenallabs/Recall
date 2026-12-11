@@ -3,7 +3,7 @@
 // calls are made by an agent that reads and writes files (for example a Claude Code subagent running
 // the reviewer member's model). No API key is needed here.
 //
-//   export  [--db URL] --reviewer UUID --dir DIR [--limit 500] [--per-file 25]
+//   export  [--db URL] --reviewer UUID --dir DIR [--limit 500, up to 20000] [--per-file 25]
 //           Writes the reviewer's queue: DIR/blind/NNN.json (questions, stem and options only),
 //           DIR/notes/NNN.json (cards). Keys and full bodies go to DIR/.keys/, which agents never read.
 //   reveal  --dir DIR --file NNN
@@ -60,11 +60,23 @@ export function validResult(value, schema) {
 const byRef = (list) => new Map((Array.isArray(list) ? list : []).filter((x) => x && typeof x.ref === 'string').map((x) => [x.ref, x]));
 const pad = (n) => String(n).padStart(3, '0');
 
+// More than the queue function's 500 at once: the same conditions as study_api.ai_review_queue
+// (202612090400), read on the owner connection. Read-only; every submission still goes through the gate.
+async function fetchQueueWide(pool, reviewer, limit) {
+  const {rows} = await pool.query(`select i.id as item_id, v.id as version_id, i.kind, i.tier, v.body
+    from gate.items i join gate.versions v on v.id = i.current_version_id join gate.status s on s.id = i.id
+    where s.status = 'in_review' and i.purpose = 'normal' and i.quarantined_at is null and i.retired_at is null
+      and not exists (select 1 from gate.reviews r where r.version_id = v.id and r.reviewer_id = $1)
+    order by i.id limit $2`, [reviewer, limit]);
+  return rows;
+}
+
 export async function exportQueue({db, reviewer, dir, limit = 500, perFile = 25}) {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20000) throw fail('--limit must be 1 to 20000');
   const pool = new pg.Pool({connectionString: ownerUrl(db), max: 2});
   try {
     const model = await reviewerModel(pool, reviewer);
-    const queue = await fetchQueue(pool, reviewer, limit);
+    const queue = limit <= 500 ? await fetchQueue(pool, reviewer, limit) : await fetchQueueWide(pool, reviewer, limit);
     for (const d of ['blind', 'notes', 'answers', 'verify', 'verdicts', '.keys']) await mkdir(path.join(dir, d), {recursive: true});
     const questions = queue.filter((r) => r.kind === 'question');
     const notes = queue.filter((r) => r.kind !== 'question');
