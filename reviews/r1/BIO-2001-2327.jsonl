@@ -1,0 +1,327 @@
+{"id": "W01-BI-024", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-070", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-197", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-263", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-305", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-569", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-795", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-798", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-945", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A366", "answer": 0, "well_formed": true, "issues": "Threonine is principally glucogenic in humans; strong claims of human ketogenesis need qualification.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A369", "answer": 3, "well_formed": false, "issues": "\u201cNever\u201d overstates the classic exception; lysine can be transaminated in some pathways.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A396", "answer": 2, "well_formed": true, "issues": "GDH can oxidize glutamate with NAD+ or NADP+; NADPH illustrates the reverse reaction, not the requested distinction.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0669", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0670", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0671", "answer": 0, "well_formed": true, "issues": "Parenteral B12 is correct. Passive diffusion is not established here; schedules and outcomes require qualification.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0672", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-026", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-111", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-112", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-113", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-114", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-332", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-439", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-440", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-441", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-445", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-447", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-648", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-649", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-650", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-651", "answer": 1, "well_formed": true, "issues": "Initiation factors recognize the 5\u2032 cap; they do not add it.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W01-BI-811", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A406", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A435", "answer": 2, "well_formed": false, "issues": "Stem names the DNA-binding subunit TBP; the available answer is its parent complex TFIID, not the requested subunit.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A444", "answer": 3, "well_formed": false, "issues": "Core promoters can include downstream elements; they are not obligatorily wholly upstream of the start site.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-115", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-116", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-117", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-327", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-442", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-443", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-444", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-446", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-652", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-653", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-720", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A420", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A428", "answer": 3, "well_formed": true, "issues": "Some synthetases initially acylate the terminal adenosine 2\u2032-OH. The conserved CCA end is the correct site.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A440", "answer": 3, "well_formed": true, "issues": "Qualify as typical bacterial Shine\u2013Dalgarno initiation and cap-dependent eukaryotic scanning; neither is universal.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A442", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A450", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0297", "answer": 2, "well_formed": true, "issues": "Autonomous LINE-1 encodes RT; nonautonomous class I elements can borrow another element\u2019s RT.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0298", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0299", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0300", "skip": "Safety hold: technical antimicrobial-resistance mobility."}
+{"id": "W5E037", "skip": "Safety hold: technical antimicrobial-resistance transfer."}
+{"id": "W04-BI-0969", "answer": 3, "well_formed": true, "issues": "Photosensitive TTD generally lacks the XP-like cancer predisposition; \u201cwithout cancer\u201d is an absolute.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0970", "answer": 3, "well_formed": false, "issues": "Use \u201cnot usually associated with increased cancer risk,\u201d not the absolute \u201ccancer-free.\u201d; Altered apoptosis/transcription is a proposed explanation, not established proof of absent cancer risk.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0971", "answer": 3, "well_formed": true, "issues": "Tyrosinase deficiency causes classic OCA; dietary tyrosine deficiency is not an equivalent cause.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0972", "answer": 0, "well_formed": false, "issues": "Only the first four features of PIBIDS are listed; decreased fertility and short stature are missing.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0645", "answer": 0, "well_formed": true, "issues": "TPI deficiency fits, but the claim that only this glycolytic disorder can combine hemolysis with neurologic disease overstates specificity.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0646", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0647", "answer": 2, "well_formed": false, "issues": "Methylglyoxal is the best answer; its contribution to the syndrome is proposed rather than proven to drive it.; Describe methylglyoxal-mediated neurodegeneration as a proposed mechanism.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0648", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0437", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0438", "answer": 2, "well_formed": true, "issues": "Sirolimus generally stabilizes lung function in LAM; do not describe cystic pulmonary LAM as simply shrinking.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0439", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0440", "answer": 1, "well_formed": false, "issues": "The correct locus option names PKD1 but does not say how contiguous deletion affects the kidney phenotype.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0833", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0834", "answer": 0, "well_formed": false, "issues": "Use the CSF metabolite pattern as supportive; a ratio alone does not reliably establish the differential.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0835", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0836", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0085", "answer": 3, "well_formed": true, "issues": "Succinylacetone strongly supports FAH deficiency but can rise in rare maleylacetoacetate isomerase deficiency.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0086", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0087", "answer": 3, "well_formed": false, "issues": "Nitisinone lowers liver cancer risk but does not eliminate it; surveillance remains necessary.; Nitisinone-associated hypertyrosinemia is not necessarily benign and needs management.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0088", "answer": 2, "well_formed": false, "issues": "\u201cCutaneous keratitis\u201d is anatomically incorrect. Distinguish corneal keratopathy from skin findings.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0557", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0558", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0559", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0560", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0801", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0802", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0803", "answer": 3, "well_formed": false, "issues": "Prematurity and enzyme immaturity can cause transient neonatal tyrosinemia; do not attribute it to vitamin C deficiency alone.; Ascorbate can support Fe\u00b2\u207a; the rationale overstates scurvy as a direct", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0804", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-017", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-060", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-179", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-658", "answer": 0, "well_formed": false, "issues": "Failure before transfer to E2 does not establish that the E1 thioester is absent; it could be formed but not transferred.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W01-BI-659", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-660", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A395", "answer": 1, "well_formed": true, "issues": "E1 activates ubiquitin, E2 conjugates, and E3 is the ligase; noncanonical attachment residues can occur.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5B048", "answer": 2, "well_formed": true, "issues": "E1 and E2 participate in activation/conjugation; E3 is the ligase.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "BC07-Q1", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-003", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-191", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-192", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-193", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-194", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-195", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-196", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-221", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-376", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-377", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-392", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-800", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A351", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A360", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A361", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A362", "answer": 0, "well_formed": false, "issues": "Alpha-ketoglutarate diversion is a proposed contributor; hyperammonemic energy failure and edema are multifactorial.; Do not claim ATP production halts or that alpha-ketoglutarate depletion is the on", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A381", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A383", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A384", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5I477", "answer": 0, "well_formed": true, "issues": "Omit off-stem emergency instructions; distinguish acute IV phenylacetate/benzoate from maintenance phenylbutyrate.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W01-BI-085", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-303", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0241", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0242", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0243", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0244", "answer": 3, "well_formed": false, "issues": "Best answer describes renal clearance only. If asking about hepatic and renal mechanisms, include increased purine degradation.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A493", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0353", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0354", "answer": 3, "well_formed": false, "issues": "PPOX deficiency, hepatic heme feedback loss and ALAS1 induction are established; direct PBG deaminase inhibition is overstated as causal.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0355", "answer": 0, "well_formed": true, "issues": "Qualify the drug warning to sulfamethoxazole and relevant agents rather than all sulfonamides as a class.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0356", "answer": 2, "well_formed": false, "issues": "The characteristic peak supports VP; a negative scan in asymptomatic carriers does not exclude it.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-076", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-230", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-354", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-607", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-608", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-617", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-779", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-973", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-974", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-975", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A461", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A489", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5J290", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "BC09-Q1", "answer": 0, "well_formed": true, "issues": "Normal MMA and homocysteine make active deficiency less likely; \u201cexcludes\u201d is too categorical.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "GH02-Q1", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "GH02-Q2", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "MG10-Q1", "answer": 2, "well_formed": true, "issues": "Normal metabolites do not categorically rule out deficiency; results depend on context.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "MG10-Q2", "answer": 2, "well_formed": true, "issues": "Masking anemia permits untreated neurologic injury to progress; claiming folate accelerates it is not established.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W01-BI-004", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-352", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-372", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-383", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-384", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-606", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-616", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A454", "answer": 3, "well_formed": true, "issues": "Avoid claiming normal metabolites categorically exclude B12 deficiency.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A455", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A491", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5B277", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5B290", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G114", "answer": 1, "well_formed": false, "issues": "Serum B12 is typically the initial test; MMA is an adjunct for equivocal B12, not obligatorily first-line.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5G421", "answer": 0, "well_formed": false, "issues": "Neurologic injury can progress despite anemia correction and can become irreversible; neither progression nor irreversibility is certain.", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5I330", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-472", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-601", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-964", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0245", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0246", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0247", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0248", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A486", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-078", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0209", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0210", "answer": 1, "well_formed": true, "issues": "Burning feet is classical; alopecia/adrenal insufficiency are not well established as typical human B5 findings.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0211", "answer": 3, "well_formed": true, "issues": "PANK2 catalyzes a first step and helps regulate the mitochondrial CoA pool; avoid implying the full pathway is intramitochondrial.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0212", "answer": 2, "well_formed": true, "issues": "Pantothenate itself has one amide linking beta-alanine to pantoate, not multiple peptide bonds.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A331", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A487", "answer": 0, "well_formed": true, "issues": "4\u2032-Phosphopantetheine is a moiety of free CoA and a covalent prosthetic group on ACP, not a prosthetic group on CoA.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W01-BI-378", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-379", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-613", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-639", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-977", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A291", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-015", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-609", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-904", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A453", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A490", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A495", "answer": 0, "well_formed": true, "issues": "HCP1 is chiefly the proton-coupled folate transporter; its role as the major physiological heme carrier is not established.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5C071", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-058", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-404", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-405", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-508", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-509", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-510", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-971", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-972", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A456", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5B330", "answer": 3, "well_formed": true, "issues": "25-OH-D concentration, not 25-hydroxylation itself, assesses status; extra-renal CYP27B1 can occur in parathyroid tissue.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0881", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0882", "answer": 2, "well_formed": true, "issues": "Calcitriol can be very low rather than necessarily undetectable, depending on residual activity.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0883", "answer": 2, "well_formed": false, "issues": "Calcitriol bypasses the defect and can heal rickets with appropriate management; \u201ccompletely cures\u201d overstates the effect.; Calcitriol is active; alfacalcidol bypasses renal activation but must under", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0884", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0885", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0886", "answer": 2, "well_formed": true, "issues": "VDR heterodimerizes with RXR; HR is an associated corepressor, not a third heterodimer component.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0887", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0888", "answer": 1, "well_formed": false, "issues": "Oral calcium is administered, not infused. Separate high-dose oral supplementation from IV calcium infusion.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "BC16-Q1", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-079", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-353", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-355", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-618", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-970", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A462", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "BC16-Q2", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-697", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-969", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0249", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0250", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0251", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0252", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A460", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0797", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0798", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0799", "answer": 0, "well_formed": false, "issues": "The exact primary VKOR reaction is epoxide to quinone; hydroquinone is reached after a further reduction.; Explain the quinone intermediate and distinguish VKORC1 inhibition from the net loss of hydr", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0800", "answer": 1, "well_formed": false, "issues": "The stem asks for a specific mutation but the best choice names only a generic functional class.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0573", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0574", "answer": 0, "well_formed": false, "issues": "Specify the treatment phenotype or ask about the biochemical bypass, since diet intensity is individualized in VLCAD.; Long-chain oxidation is impaired, not invariably absent; residual activity varie", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0575", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0576", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "BC04-Q1", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-005", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-481", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A251", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A277", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5I479", "answer": 2, "well_formed": true, "issues": "Omit the off-question cornstarch instruction for a 5-month-old; infant feeding plans are age- and specialist-dependent.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0441", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0442", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0443", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0444", "answer": 1, "well_formed": false, "issues": "Ectopic EPO and erythrocytosis may occur but are not frequent in most patients; use \u201ccan develop.\u201d", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "PG13-Q1", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-296", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0253", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0254", "answer": 0, "well_formed": false, "issues": "PKM2 is the splice isoform; the dimer is one oligomeric state, and preferential tumor expression is not universal.; Do not equate the PKM2 isoform with the dimer or imply every tumor relies on this p", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0255", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0256", "answer": 0, "well_formed": false, "issues": "FDG trapping is not tumor-specific; normal and inflamed tissues also phosphorylate FDG.; Trapping is relative; FDG-6-P can be dephosphorylated and leave as FDG, so \u201ccannot exit\u201d is too absolute.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A292", "answer": 2, "well_formed": false, "issues": "Biosynthetic support is one proposed advantage, not a proven universal primary selective advantage.; 30\u201332 ATP is the usual estimate for complete aerobic glucose oxidation, not oxidative phosphorylat", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A299", "answer": 1, "well_formed": false, "issues": "Yeast fermentation typically yields ethanol, not lactate; separate the yeast and muscle examples.; Define Pasteur effect without implying the same ATP/citrate mechanism and lactate product for yeast ", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0413", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0414", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0415", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0416", "answer": 2, "well_formed": false, "issues": "Thyroid carcinoma is epithelial, not mesenchymal. Ask for the broader associated malignancy spectrum.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0093", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0094", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0095", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0096", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-456", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0257", "answer": 2, "well_formed": true, "issues": "Cherry-red macula is typical of infantile neurovisceral acid sphingomyelinase deficiency, not type B generally.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0258", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0259", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0260", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A350", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-358", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0265", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0266", "answer": 2, "well_formed": true, "issues": "CPT1 forms acylcarnitines; the translocase transports them. Very-long-chain oxidation is predominantly peroxisomal.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0267", "answer": 3, "well_formed": false, "issues": "Transplant candidacy requires early active cerebral disease and specialist staging; an asymptomatic lesion alone is insufficient.; Early treatment can arrest progression in selected patients, but doe", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0268", "answer": 1, "well_formed": true, "issues": "The role of skewed X-inactivation in symptomatic women is not established as a sole or consistent explanation.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A310", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-121", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0261", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0262", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0263", "answer": 3, "well_formed": false, "issues": "Skewed inactivation of the normal X fits, but parental origin is not established; with a shared maternal variant the normal copy is paternal.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0264", "answer": 2, "well_formed": true, "issues": "Escape and dosage sensitivity vary by gene and tissue; not every X-inactivation escape gene requires two active copies.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W5A433", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A434", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0393", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0394", "answer": 0, "well_formed": false, "issues": "Distinguish established vitamin K antagonism from proposed direct ARSL inhibition as an explanation for the embryopathy.; Direct ARSL inhibition is a proposed mechanism, not an established cause of f", "key_correct": false, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0395", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0396", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0873", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0874", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0875", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0876", "answer": 1, "well_formed": false, "issues": "Burosumab improves these measures, but normalization of all three is not guaranteed; ask which therapy targets FGF23.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0741", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0742", "answer": 3, "well_formed": false, "issues": "Isolated very low estriol favors STS deficiency, but is not diagnostic and can occur in other fetal disorders; ask \u201cmost likely.\u201d; The rationale uses normal fetal anatomy, which the stem did not esta", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0743", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0744", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0269", "answer": 3, "well_formed": false, "issues": "No father-to-son transmission in a small pedigree supports X-linked inheritance but cannot definitively rule out autosomal dominance.", "key_correct": false, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0270", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0271", "answer": 0, "well_formed": false, "issues": "One-third is the classic Haldane estimate under mutation\u2013selection balance and similar mutation rates; state the assumptions.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0272", "answer": 2, "well_formed": true, "issues": "Extra X copies do not simply remain simultaneously active; X-inactivation still governs expression.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W5A430", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5B442", "answer": 2, "well_formed": true, "issues": "About 8% refers to all red\u2013green deficiencies in some populations, not dichromacy specifically.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0761", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0762", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0763", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0764", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0765", "answer": 1, "well_formed": true, "issues": "ALAS2-related sideroblastic anemia is often, but not invariably, pyridoxine responsive.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0766", "answer": 2, "well_formed": false, "issues": "Erythrocyte protoporphyrin in ALAS2-related disease can be low or normal; the separation is not absolute.; ABCB7\u2013ferrochelatase effects do not justify claiming a universal low protoporphyrin result i", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W04-BI-0767", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0768", "answer": 0, "well_formed": true, "issues": "The mother is not an obligate carrier solely because her son is affected; iron deficiency need not yield uniform cell sizes.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W04-BI-0525", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0526", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0527", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0528", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "BC10-Q1", "answer": 2, "well_formed": true, "issues": "ATM deficiency impairs DNA-damage signaling; it is not a core NHEJ deficiency.", "key_correct": true, "rationale_correct": true, "explanations_correct": false}
+{"id": "W01-BI-109", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-326", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-865", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-866", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0965", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0966", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0967", "answer": 3, "well_formed": false, "issues": "XPA\u2013XPG affect NER proteins; not all are catalytic enzymes, and variants do not necessarily abolish protein expression.", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W04-BI-0968", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A401", "answer": 0, "well_formed": true, "issues": "XPA\u2013XPG are not all endonucleases. ATM is primarily a DNA-damage-signaling kinase, not a core NHEJ component.", "key_correct": true, "rationale_correct": false, "explanations_correct": false}
+{"id": "W01-BI-042", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-361", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-371", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-589", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-778", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A309", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A338", "answer": 1, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5B046", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-210", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-211", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-406", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-556", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-961", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-962", "answer": 3, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W01-BI-963", "answer": 0, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
+{"id": "W5A465", "answer": 2, "well_formed": true, "issues": "", "key_correct": true, "rationale_correct": true, "explanations_correct": true}
