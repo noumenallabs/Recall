@@ -50,7 +50,12 @@ export function ConfidenceStrip({label, labelId, value, onChange, disabled = fal
   }
 
   return (
-    <div role="radiogroup" aria-label={labelId ? undefined : label} aria-labelledby={labelId} className={cx('ui-confidence', className)}>
+    <div
+      role="radiogroup"
+      aria-label={labelId ? undefined : label}
+      aria-labelledby={labelId}
+      className={cx('ui-confidence q2-confidence', className)}
+    >
       {OPTIONS.map((option, index) => {
         const checked = option.value === value;
         return (
@@ -61,13 +66,12 @@ export function ConfidenceStrip({label, labelId, value, onChange, disabled = fal
             }}
             type="button"
             role="radio"
-            className="ui-confidence__option"
+            className="ui-confidence__option q2-confidence__option"
             aria-checked={checked}
             tabIndex={index === rovingIndex ? 0 : -1}
             disabled={disabled}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            style={{display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 4}}
           >
             <span>{option.label}</span>
             <ConfidenceStroke level={option.value} />

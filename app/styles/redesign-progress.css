@@ -1,0 +1,555 @@
+/* Round 2 redesign: Mark sheet (/progress) & My tests (/traps) styles — canonical CSS tokens only, zero hardcoded hex. */
+
+/* ---------- Mark sheet (/progress) ---------- */
+
+.ms2 {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.ms2-header {
+  display: grid;
+  gap: 4px;
+}
+
+.ms2-h1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.ms2-h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ms2-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.ms2-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ms2-tile {
+  padding: 12px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ms2-tile__oval {
+  position: relative;
+  width: 64px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms2-tile__svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.ms2-tile__hand {
+  position: relative;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink-blue);
+}
+
+.ms2-tile__num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 38px;
+  color: var(--ink);
+}
+
+.ms2-tile__num--trap {
+  color: var(--trap);
+}
+
+.ms2-tile__label {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+
+.ms2-cost {
+  margin-top: -6px;
+}
+
+.ms2-cost__num {
+  color: var(--trap);
+  font-weight: 700;
+}
+
+.ms2-section {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ms2-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* By subject rows */
+.ms2-subjects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms2-subj-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-subj-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms2-subj-row__frac {
+  width: 38px;
+  text-align: right;
+  flex: none;
+}
+
+.ms2-subj-row__pct {
+  width: 44px;
+  text-align: right;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.ms2-subj-row__pct[data-low="true"] {
+  color: var(--trap);
+}
+
+.ms2-subj-row__bar {
+  width: 72px;
+  height: 6px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.ms2-subj-row__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ok);
+}
+
+.ms2-subj-row__due {
+  width: 42px;
+  text-align: right;
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ms2-subj-row__due[data-empty="true"] {
+  color: var(--line-strong);
+}
+
+/* Why you missed rows */
+.ms2-reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms2-reason-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+}
+
+.ms2-reason-row__icon {
+  width: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.ms2-reason-row__label {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ms2-reason-row[data-muted="true"] .ms2-reason-row__label,
+.ms2-reason-row[data-muted="true"] .ms2-reason-row__count {
+  color: var(--ink-3);
+}
+
+.ms2-reason-row__track {
+  width: 120px;
+  height: 6px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.ms2-reason-row__fill {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.ms2-reason-row__count {
+  width: 24px;
+  text-align: right;
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Link rows */
+.ms2-links {
+  margin-top: 4px;
+}
+
+.ms2-link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ms2-link-row__title {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ms2-chev {
+  color: var(--line-strong);
+  flex: none;
+}
+
+/* Secondary detail cards below the fold */
+.ms2-details {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ms2-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.ms2-scores {
+  display: grid;
+  gap: 10px;
+}
+
+.ms2-cta {
+  width: auto;
+  justify-self: start;
+}
+
+.ms2-retention__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ms2-retention__pct {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink-blue);
+  flex: none;
+}
+
+.ms2-retention__title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- My tests (/traps) ---------- */
+
+.mt2 {
+  display: grid;
+  gap: 16px;
+}
+
+.mt2-h1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.mt2-h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.mt2-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.mt2-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.mt2-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.mt2-tab[aria-current="page"] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.mt2-tab__count {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.mt2-empty {
+  margin-top: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mt2-empty__body {
+  max-width: 260px;
+}
+
+.mt2-btn2 {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mt2-btn2:hover {
+  background: var(--surface-2);
+}
+
+/* How a trap clears card */
+.mt2-how {
+  margin-top: 20px;
+  padding: 18px 16px 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.mt2-how__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+
+.mt2-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mt2-step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.mt2-step__line {
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--line);
+}
+
+.mt2-step__num {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.mt2-step__num--trap {
+  border: 1.5px solid var(--trap);
+  color: var(--trap);
+}
+
+.mt2-step__num--accent {
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+}
+
+.mt2-step__num--ok {
+  border: 1.5px solid var(--ok);
+  color: var(--ok);
+}
+
+.mt2-step__body {
+  display: grid;
+  gap: 2px;
+}
+
+.mt2-step__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Rows */
+.mt2-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.mt2-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.mt2-list > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.mt2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mt2-row__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mt2-row__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mt2-row__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mt2-cleared-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}

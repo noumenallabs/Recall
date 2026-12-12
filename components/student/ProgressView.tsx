@@ -1,18 +1,13 @@
+import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownPlanner} from './CountdownPlanner';
 import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt, plural} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
-import {EditorialArrow, HeroScoreRing, SubjectBulletBar} from '../svg/Charts';
+import {EditorialArrow} from '../svg/Charts';
+import {simulateNegativeMarking} from '../../lib/calibration';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
-
-/**
- * The mark sheet: an examiner's summary of everything answered so far.
- * Total in red pen, baseline against the day-30 recheck, a per-subject table
- * (with what is due to slip and what you were sure of and got wrong), and
- * the reasons you gave for wrong answers.
- */
 
 const pctN = (correct: number, answered: number) => (answered > 0 ? Math.round((correct * 100) / answered) : null);
 const pct = (correct: number, answered: number) => {
@@ -28,19 +23,22 @@ const REASONS: {key: MissReason; label: string}[] = [
 ];
 
 function Scores({baseline, recheck, comparison, opensAt, open}: {
-  baseline: DiagnosticResult | null; recheck: DiagnosticResult | null; comparison: DiagnosticComparison | null;
-  opensAt: string | null; open: boolean;
+  baseline: DiagnosticResult | null;
+  recheck: DiagnosticResult | null;
+  comparison: DiagnosticComparison | null;
+  opensAt: string | null;
+  open: boolean;
 }) {
   if (!baseline || !baseline.finishedAt) {
     return (
-      <section className="home-paper home-ruled msheet-scores" aria-labelledby="baseline-h">
-        <h2 id="baseline-h" className="home-h3">Baseline check</h2>
-        <p className="home-muted">
+      <section className="ms2-card ms2-scores" aria-labelledby="baseline-h">
+        <h2 id="baseline-h" className="ms2-h2">Baseline check</h2>
+        <p className="ms2-meta">
           {baseline
             ? `${baseline.answered} of ${baseline.total} answered.`
             : 'Up to 20 questions across available subjects to start your practice plan.'}
         </p>
-        <LinkButton href="/diagnostic" size="lg" className="msheet-cta">
+        <LinkButton href="/diagnostic" size="lg" className="ms2-cta">
           {baseline ? 'Finish the baseline check' : 'Take the baseline check'}
         </LinkButton>
       </section>
@@ -48,13 +46,13 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
   }
   const done = recheck?.finishedAt ? recheck : null;
   return (
-    <section className="home-paper home-ruled msheet-scores" aria-labelledby="baseline-h">
-      <h2 id="baseline-h" className="home-h3">Baseline and day-30 recheck</h2>
+    <section className="ms2-card ms2-scores" aria-labelledby="baseline-h">
+      <h2 id="baseline-h" className="ms2-h2">Baseline and day-30 recheck</h2>
       <div className="msheet-pair">
         <div className="msheet-score">
           <span className="msheet-score__label">Baseline</span>
           <span className="msheet-score__value">{baseline.correct}<small>/{baseline.answered}</small></span>
-          <span className="home-muted">{formatDay(baseline.finishedAt.slice(0, 10))}</span>
+          <span className="ms2-meta">{formatDay(baseline.finishedAt.slice(0, 10))}</span>
         </div>
         <span className="msheet-arrow" aria-hidden="true"><EditorialArrow width={22} height={12} /></span>
         <div className="msheet-score">
@@ -62,122 +60,46 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
           {done ? (
             <>
               <span className="msheet-score__value">{done.answered > 0 ? <>{done.correct}<small>/{done.answered}</small></> : '–'}</span>
-              <span className="home-muted">{formatDay(done.finishedAt!.slice(0, 10))}</span>
+              <span className="ms2-meta">{formatDay(done.finishedAt!.slice(0, 10))}</span>
             </>
           ) : (
             <>
               <span className="msheet-score__value msheet-score__value--blank">–</span>
-              <span className="home-muted">{opensAt ? (open ? 'open now' : `opens at ${formatOpensAt(opensAt)}`) : ''}</span>
+              <span className="ms2-meta">{opensAt ? (open ? 'open now' : `opens at ${formatOpensAt(opensAt)}`) : ''}</span>
             </>
           )}
         </div>
       </div>
       {done
         ? <PairedRecall comparison={comparison} />
-        : <p className="home-muted">After 30 days, recheck the exact baseline versions that are still available.</p>}
-      {open ? <LinkButton href="/recheck" size="lg" className="msheet-cta">Take the recheck</LinkButton> : null}
+        : <p className="ms2-meta">After 30 days, recheck the exact baseline versions that are still available.</p>}
+      {open ? <LinkButton href="/recheck" size="lg" className="ms2-cta">Take the recheck</LinkButton> : null}
     </section>
   );
 }
 
-function SubjectTable({rows, home}: {rows: SubjectScore[]; home: Home}) {
+function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
   const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
-  const sure = new Map(home.blindSpots.subjects.map((s) => [s.subject, s.count]));
   const sorted = [...rows].sort((a, b) => a.correct / a.answered - b.correct / b.answered || a.subject.localeCompare(b.subject));
-  const totalCorrect = rows.reduce((n, r) => n + r.correct, 0);
-  const totalAnswered = rows.reduce((n, r) => n + r.answered, 0);
-  const avgPct = totalAnswered > 0 ? Math.round((totalCorrect * 100) / totalAnswered) : undefined;
   return (
-    <div className="msheet-table-wrap" role="region" aria-label="Subjects table" tabIndex={0}>
-      <table className="msheet-table">
-        <caption className="home-muted">By subject, weakest first</caption>
-        <thead>
-          <tr>
-            <th scope="col">Subject</th>
-            <th scope="col" className="msheet-num">Right</th>
-            <th scope="col">Accuracy</th>
-            <th scope="col" className="msheet-num">Due for review</th>
-            <th scope="col" className="msheet-num">Sure but wrong</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((s) => {
-            const p = pctN(s.correct, s.answered) ?? 0;
-            const d = due.get(s.subject) ?? 0;
-            const w = sure.get(s.subject) ?? 0;
-            return (
-              <tr key={s.subject}>
-                <th scope="row">{s.subject}</th>
-                <td className="msheet-num ui-num">{s.correct}/{s.answered}</td>
-                <td>
-                  <span className="msheet-acc">
-                    <span className="msheet-acc__n ui-num" data-low={p < 50 ? 'true' : undefined}>{p}%</span>
-                    <SubjectBulletBar
-                      value={p}
-                      max={100}
-                      marker={avgPct}
-                      tone="blue"
-                      width={110}
-                      height={14}
-                      label={`${s.subject} accuracy ${p}%${avgPct !== undefined ? `, personal average ${avgPct}%` : ''}`}
-                    />
-                  </span>
-                </td>
-                <td className="msheet-num"><span className="msheet-pen">{d > 0 ? d : ''}</span></td>
-                <td className="msheet-num"><span className="msheet-pen">{w > 0 ? w : ''}</span></td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function Reasons({home}: {home: Home}) {
-  const total = REASONS.reduce((n, r) => n + (home.missReasons[r.key] ?? 0), 0);
-  if (total === 0) {
-    return (
-      <div className="home-paper">
-        <p className="home-muted">
-          After a wrong answer, tap why you missed it. Your top mistake patterns add up here.
-        </p>
-        <div className="home-actions" style={{marginTop: 12}}>
-          <LinkButton href="/practice" variant="secondary">Start today’s paper</LinkButton>
-          <LinkButton href="/log" variant="ghost">Log a test miss</LinkButton>
-        </div>
-      </div>
-    );
-  }
-  const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
-  return (
-    <ul className="msheet-reasons">
-      {REASONS.map((r) => {
-        const n = home.missReasons[r.key] ?? 0;
-        const pctW = (n * 100) / max;
-        const isTrap = r.key === 'trap';
+    <ul className="ms2-subjects" aria-label="By subject, weakest first">
+      {sorted.map((s) => {
+        const p = pctN(s.correct, s.answered) ?? 0;
+        const d = due.get(s.subject) ?? 0;
+        const isLow = p < 50;
         return (
-          <li key={r.key}>
-            <span className="msheet-reasons__label" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
-              <MissReasonGlyph reason={r.key} size={16} />
-              <span>{r.label}</span>
+          <li key={s.subject} className="ms2-subj-row">
+            <span className="ms2-subj-row__name">{s.subject}</span>
+            <span className="ms2-subj-row__frac ms2-meta ui-num">{s.correct}/{s.answered}</span>
+            <span className="ms2-subj-row__pct ui-num" data-low={isLow ? 'true' : 'false'}>
+              {p}%
             </span>
-            <svg width="100%" height={12} aria-hidden="true" focusable="false" style={{display: 'block'}}>
-              <rect x="0%" y="2" width="100%" height="8" rx="2" fill="var(--surface-2)" />
-              {n > 0 ? (
-                <rect
-                  x="0%"
-                  y="2"
-                  width={`${pctW.toFixed(1)}%`}
-                  height="8"
-                  rx="2"
-                  fill={isTrap ? 'url(#recall-hatch-pen)' : 'var(--ink-blue)'}
-                  stroke={isTrap ? 'var(--pen)' : 'none'}
-                  strokeWidth={isTrap ? 1 : 0}
-                />
-              ) : null}
-            </svg>
-            <span className="msheet-pen">{n}</span>
+            <span className="ms2-subj-row__bar" role="img" aria-label={`${s.subject} ${p}% right`}>
+              <span className="ms2-subj-row__fill" style={{width: `${p}%`}} />
+            </span>
+            <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
+              {d > 0 ? `${d} due` : '–'}
+            </span>
           </li>
         );
       })}
@@ -185,87 +107,167 @@ function Reasons({home}: {home: Home}) {
   );
 }
 
-export function ProgressView({progress, home}: {progress: Progress; home: Home}) {
+function Reasons({home}: {home: Home}) {
+  const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
+  return (
+    <ul className="ms2-reasons" aria-label="Why you missed">
+      {REASONS.map((r) => {
+        const n = home.missReasons[r.key] ?? 0;
+        const pctW = (n * 100) / max;
+        const muted = n === 0;
+        return (
+          <li key={r.key} className="ms2-reason-row" data-muted={muted ? 'true' : undefined}>
+            <span className="ms2-reason-row__icon" aria-hidden="true">
+              <MissReasonGlyph reason={r.key} size={16} />
+            </span>
+            <span className="ms2-reason-row__label">{r.label}</span>
+            <span className="ms2-reason-row__track" aria-hidden="true">
+              <span className="ms2-reason-row__fill" style={{width: `${pctW.toFixed(1)}%`}} />
+            </span>
+            <span className="ms2-reason-row__count ui-num">{n}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function marksText(n: number): string {
+  const shown = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
+}
+
+export function ProgressView({
+  progress,
+  home,
+  exam = 'neetpg',
+}: {
+  progress: Progress;
+  home: Home;
+  exam?: 'neetpg' | 'inicet';
+}) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
+  const blindCount = home.blindSpots.count;
+  // Same negative-marking rules CalibrationCoach uses: NEET PG -1, INI-CET -1/3 per wrong answer.
+  const marksLost = simulateNegativeMarking(blindCount, exam === 'inicet' ? 'ini-cet' : 'neet-pg').marksLostVsSkip;
+
   return (
-    <div className="msheet">
-      <header className="msheet-head">
-        <div className="home-lead">
-          <h1 className="home-h1">Mark sheet</h1>
-          <p className="home-lede">
-            {progress.answered > 0
-              ? `${plural(progress.answered, 'question', 'questions')} answered · ${plural(progress.streak, 'active day', 'active days')} in a row.`
-              : 'Answer some questions and your marks show up here.'}
-          </p>
-          <p className="ui-small home-muted"><a href="/settings">Preferences &amp; export</a></p>
-        </div>
-        <div className="msheet-total msheet-total--svg" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
-          <HeroScoreRing size={160} />
-          <span className="msheet-total__n" style={{position: 'relative'}}>{total === null ? '–' : `${total}%`}</span>
-          <span className="msheet-total__label" style={{position: 'relative'}}>right overall</span>
-        </div>
+    <div className="ms2">
+      <header className="ms2-header">
+        <h1 className="ms2-h1">Mark sheet</h1>
+        <p className="ms2-meta">
+          {progress.answered > 0
+            ? `${progress.answered.toLocaleString('en-IN')} answered${progress.streak > 0 ? ` · ${plural(progress.streak, 'day', 'days')} in a row` : ''}`
+            : 'Answer some questions and your marks show up here.'}
+        </p>
       </header>
 
-      <div className="msheet-grid">
-        <Scores baseline={progress.baseline} recheck={progress.recheck} comparison={progress.comparison} opensAt={progress.recheckOpensAt} open={progress.recheckOpen} />
-        <section className="home-paper msheet-facts" aria-label="Memory">
-          <div className="msheet-fact">
-            <span className="msheet-fact__n" data-tone="blue">{pct(progress.retention.correct, progress.retention.answered)}</span>
-            <span className="msheet-fact__text">
-              <strong>Same-version answers after a week.</strong>{' '}
-              {progress.retention.answered > 0
-                ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
-                : 'Answer the same question version again after a week to see how you did.'}
-            </span>
+      <div className="ms2-tiles">
+        <div className="ms2-tile" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
+          <div className="ms2-tile__oval">
+            <svg width="64" height="38" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" className="ms2-tile__svg">
+              <path
+                d="M62 6C38 2 8 10 5 30c-3 19 26 27 52 25 26-2 40-12 38-27C93 14 74 6 50 7"
+                fill="none"
+                stroke="var(--ink-blue)"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+            <span className="ms2-tile__hand ui-num">{total === null ? '–' : `${total}%`}</span>
           </div>
-          <div className="msheet-fact">
-            <span className="msheet-fact__n">{home.dueNow}</span>
-            <span className="msheet-fact__text">
-              <strong>Due for review today.</strong> Scheduled by your previous answers.{' '}
-              {home.dueNow > 0 ? <a href="/practice">Revise them</a> : null}
-            </span>
-          </div>
-          <div className="msheet-fact">
-            <span className="msheet-fact__n">{home.blindSpots.count}</span>
-            <span className="msheet-fact__text">
-              <strong>Sure, and wrong.</strong> These cost negative marks on exam day.{' '}
-              {home.blindSpots.count > 0 ? <a href="/blind">Redo them</a> : null}
-            </span>
-          </div>
-        </section>
+          <p className="ms2-tile__label">right overall</p>
+        </div>
+
+        <div className="ms2-tile">
+          <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
+          <p className="ms2-tile__label">sure, and wrong</p>
+        </div>
+
+        <div className="ms2-tile">
+          <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
+          <p className="ms2-tile__label">due today</p>
+        </div>
       </div>
 
-      <section className="msheet-section" aria-labelledby="subjects-h">
-        <h2 id="subjects-h" className="home-h2">Subjects</h2>
+      {marksLost > 0 ? (
+        <p className="ms2-meta ms2-cost">
+          Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
+        </p>
+      ) : null}
+
+      <section className="ms2-section" aria-labelledby="subjects-h">
+        <div className="ms2-section__head">
+          <h2 id="subjects-h" className="ms2-h2">By subject</h2>
+          <span className="ms2-meta">weakest first</span>
+        </div>
         {progress.subjects.length > 0 ? (
-          <SubjectTable rows={progress.subjects} home={home} />
+          <SubjectRows rows={progress.subjects} home={home} />
         ) : (
-          <p className="home-muted">Answer some questions and your subjects show up here, weakest first.</p>
+          <p className="ms2-meta">Answer some questions and your subjects show up here, weakest first.</p>
         )}
       </section>
 
-      <section className="msheet-section" aria-labelledby="calibration-h">
-        <h2 id="calibration-h" className="home-h2">Confidence &amp; negative marking</h2>
-        <CalibrationCoach
-          subjects={progress.subjects}
-          blindSpots={home.blindSpots}
-          totalAnswered={progress.answered}
-        />
-      </section>
-
-      {home.register.some((r) => r.total > 0) ? (
-        <div id="planner" className="msheet-section">
-          <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
-        </div>
-      ) : null}
-
-      <section className="msheet-section" aria-labelledby="reasons-h">
-        <div className="home-row">
-          <h2 id="reasons-h" className="home-h2">Why you missed, last 30 days</h2>
-        </div>
+      <section className="ms2-section" aria-labelledby="reasons-h">
+        <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>
         <Reasons home={home} />
       </section>
+
+      <div className="ms2-links">
+        <a href="#coach" className="ms2-link-row">
+          <span className="ms2-link-row__title">Sure-but-wrong coach</span>
+          <span className="ms2-meta">{blindCount} open</span>
+          <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
+        </a>
+        {home.register.some((r) => r.total > 0) ? (
+          <a href="#planner" className="ms2-link-row">
+            <span className="ms2-link-row__title">Exam countdown</span>
+            <span className="ms2-meta">Set a date</span>
+            <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
+          </a>
+        ) : null}
+      </div>
+
+      <div className="ms2-details">
+        <Scores
+          baseline={progress.baseline}
+          recheck={progress.recheck}
+          comparison={progress.comparison}
+          opensAt={progress.recheckOpensAt}
+          open={progress.recheckOpen}
+        />
+
+        <section className="ms2-card ms2-retention" aria-label="Retention">
+          <div className="ms2-retention__row">
+            <span className="ms2-retention__pct ui-num">
+              {pct(progress.retention.correct, progress.retention.answered)}
+            </span>
+            <p className="ms2-meta">
+              <strong className="ms2-retention__title">Same-version answers after a week.</strong>{' '}
+              {progress.retention.answered > 0
+                ? `${progress.retention.correct} of ${progress.retention.answered} questions answered again 7 or more days later were right.`
+                : 'Answer the same question version again after a week to see how you did.'}
+            </p>
+          </div>
+        </section>
+
+        <section id="coach" className="ms2-section" aria-labelledby="calibration-h">
+          <h2 id="calibration-h" className="ms2-h2">Sure-but-wrong coach</h2>
+          <CalibrationCoach
+            subjects={progress.subjects}
+            blindSpots={home.blindSpots}
+            totalAnswered={progress.answered}
+          />
+        </section>
+
+        {home.register.some((r) => r.total > 0) ? (
+          <div id="planner" className="ms2-section">
+            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

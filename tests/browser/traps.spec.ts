@@ -25,7 +25,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const bodies:string[]=[];
  page.on('response',async r=>{if(r.request().method()==='POST'){try{bodies.push(await r.text());}catch{}}});
  await signIn(page,'student@fixture.invalid');
- await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
  const labels=await page.request.get(catalog.href);
  expect(labels.status()).toBe(200);
  expect(labels.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
@@ -38,14 +38,14 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await axe(page);
 
  // Log a GT with one trap found by typing a few letters.
- await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByRole('link',{name:'Log a miss'}).first().click();
+ await page.getByRole('radio', {name: 'Other'}).click();
  await page.getByLabel('Platform name').fill('Fixture platform');
  await page.getByLabel('Test name').fill('Fixture GT 1');
- await page.getByText('Date & score details', {exact: false}).click();
+ await page.getByRole('button',{name:/Score/}).click();
  await page.getByLabel('Questions answered (optional)').fill('100');
  await page.getByLabel('Flagged for review (optional)').fill('20');
- await page.getByRole('button',{name:'Start logging misses'}).click();
+ await page.getByRole('button',{name:'Next: mark the questions you missed'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -60,7 +60,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await page.getByRole('link',{name:'Back to home'}).click();
 
  // Study: card first, then the question; grading happens on the server.
- await page.getByRole('link',{name:/Review your trap cards \(1\)/}).click();
+ await page.getByRole('link',{name:/Trap cards? to read/}).click();
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
  await expect(page.getByText('Clinician-reviewed',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'I’ve read it. Test me'}).click();

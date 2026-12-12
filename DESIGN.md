@@ -1,84 +1,73 @@
 # Recall: design system
 
-Single source of truth for the student app and the review desk. If CSS or components drift from this file, this file wins.
+Single source of truth for the student app and the review desk. Matches `app/globals.css` and the Round 2 redesign ("Same Recall, less reading").
 
 ## Discovery
 
-- **Artifact:** a mobile-first study utility (a SaaS application with one job), used on Android phones over patchy 4G.
-- **Who:** NEET PG aspirants between Grand Tests. They log the questions they got wrong without flagging them (traps), then clear them with a 2-minute daily queue.
-- **Primary actions:** log a GT's traps (seconds per trap), then clear today's cards.
+- **Artifact:** a mobile-first study utility used on Android phones over patchy 4G.
+- **Who:** NEET-PG and INI-CET aspirants between Grand Tests. They practise daily papers, clear sure-and-wrong traps, and log misses from external tests.
+- **Primary actions:** finish today's paper or baseline, redo sure-and-wrong traps, log a miss in seconds.
 - **Adjectives:** candid, exacting, quick, calm.
 - **Essence:** marked answer sheet.
 
-## Aesthetic commitment
+## The five rules
 
-Ink on a cool answer sheet, with the examiner's red pen used only for traps. Monochrome UI chrome; one sharp accent with one meaning.
-
-- No blue/indigo brand colour. Primary actions are ink-filled, not coloured.
-- The trap colour (red-pen orange) means "trap" and nothing else. It is never used for decoration, never for a primary button, never for success.
-- Success uses the ok green, always paired with a word or icon (never colour alone).
-
-### Signature move: the red-pen mark
-
-The single most important number on a screen (the "wrong when unflagged" rate on Today and on the receipt; the trap count in the receipt headline) carries a hand-drawn-feeling red-pen underline: a 3px trap-coloured underline offset below the numerals (`text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--trap)`), with tabular numerals in the display face. Use it at most once per screen.
+1. **One job per screen**, and its primary button above the fold.
+2. **Numbers before sentences.** A count, ring, or bar says it faster than a paragraph.
+3. **Red and the red pen mean marks lost. Wins get the blue pen.**
+4. **A paper hides the app.** No brand bar or bottom tabs while answering (`/practice`, `/diagnostic`, `/hunt`, `/bank/practice`, `/recheck`, `/blind`, `/study`).
+5. **One name per place.** The bottom-nav tab label and the page H1 match (`Home`, `Questions`, `Log a miss`, `Mark sheet`, `My tests`).
 
 ## Typography
 
-- **Display:** Bricolage Grotesque Variable (`@fontsource-variable/bricolage-grotesque`, latin subset only), for h1, the receipt headline and the signature numerals. Weight 700, letter-spacing -0.015em.
-- **Body/UI:** the platform UI face (`system-ui` stack). This is a deliberate exception to "never system-ui": it is the native face on the students' Android phones and costs zero bytes on 4G. Only one webfont is allowed.
-- **Scale (ratio 1.25, base 16):** 13 / 16 / 20 / 25 / 31 / 39 px. Labels 13px uppercase tracking .06em (short labels only). Body 16px/1.5. Nothing interactive under 14px.
-- Numerals that compare (rates, counts) use `font-variant-numeric: tabular-nums`.
+- **Serif (`--font-serif`):** Source Serif 4 (`700` for H1 26–28px `-0.015em`, section headings 17–18px, and big numerals; `400`/`600` for question stems 18.5px/1.45 and options 15–16.5px).
+- **UI (`--font-ui`):** platform system UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif`) for body 15px, meta 13px `--ink-2`, and caps labels 12px 700 tracking `.06em`.
+- **Examiner pen (`--font-hand`):** Caveat 700, used strictly for short handwritten marks (verdicts, trap counts, circled win marks, "Cleared").
+- Numerals that compare (rates, counts, progress) use `font-variant-numeric: tabular-nums`. Nothing interactive is smaller than 14px.
 
 ## Colour tokens (light)
 
-| Role | Value | Note |
-|---|---|---|
-| `--bg` | `#F1F3F2` | cool answer-sheet grey, not cream |
-| `--surface` | `#FFFFFF` | |
-| `--surface-2` | `#E8EBEA` | |
-| `--ink` | `#14171A` | text and primary buttons |
-| `--ink-2` | `#4F565C` | secondary text (AA on bg and surface) |
-| `--line` | `#DCE0DE` | |
-| `--line-strong` | `#C5CBC8` | |
-| `--accent` | `var(--ink)` | primary action fill |
-| `--accent-ink` | `#FFFFFF` | |
-| `--focus` | `#14171A` | 2px ring + 2px offset |
-| `--trap` | `#C2410C` | red pen; AA on white for 16px bold+ |
-| `--trap-soft` | `#FDF0E8` | |
-| `--ok` | `#1F6B45` | |
-| `--ok-soft` | `#E1EFE7` | |
+All colours come from CSS variables in `app/globals.css`. No hard-coded hex values in components or feature stylesheets.
 
-Dark: near-black `#121416` bg, surfaces step lighter (`#1B1E21`, `#24282C`), off-white ink `#ECEFEE`, `--ink-2` `#AAB2B0`, primary buttons off-white fill with near-black text, `--trap` `#FF8A4C`, `--ok` `#7CD3A4`. No glows.
+| Role | Light | Dark | Meaning |
+|---|---|---|---|
+| `--bg` | `#FFFFFF` | `#12141A` | page canvas |
+| `--surface` | `#FFFFFF` | `#191C24` | cards and sheets |
+| `--surface-2` | `#F4F6FA` | `#222631` | subtle bands, search fields, tracks |
+| `--ink` | `#15171C` | `#F0F2F7` | primary text |
+| `--ink-2` | `#4A5060` | `#A5ADBE` | secondary text and meta |
+| `--ink-3` | `#6B7282` | `#7E8596` | muted text and placeholders |
+| `--line` | `#DDE3EE` | `#2B3040` | card and chrome borders |
+| `--line-strong` | `#C9D2E3` | `#3B4257` | control outlines and chevrons |
+| `--rule` | `#EEF2F8` | `#232836` | row dividers and bar tracks |
+| `--accent` / `--ink-blue` | `#2340C8` | `#7A94FF` | one primary action per screen, links, selected states, blue-pen wins |
+| `--accent-ink` | `#FFFFFF` | `#0F1426` | text on `--accent` |
+| `--accent-soft` / `--ink-blue-soft` | `#EEF1FC` | `#1F2848` | selected chip/tile fills |
+| `--focus` | `#2340C8` | `#99AEFF` | 2px focus ring + 2px offset |
+| `--trap` / `--pen` / `--chart-wrong` | `#C81E33` | `#F46A7A` | marks lost: sure-and-wrong, traps, chosen wrong option, "Delete everything" |
+| `--trap-soft` | `#FDECEE` | `#3A1920` | wrong option / trap pill fill |
+| `--ok` / `--chart-right` | `#1F7A4D` | `#57C48B` | right answers (always paired with word or icon) |
+| `--ok-soft` | `#E4F3EA` | `#173425` | right option fill |
+| `--chart-hold` | `#A9B7E8` | `#5567A8` | upcoming scheduled review bars |
+
+High-contrast overrides are defined in `app/globals.css` under `@media (prefers-contrast: more)`.
 
 ## Shape, spacing, elevation
 
-- Radii: two values only, 8px (controls, chips) and 12px (cards, sheets). Pills only for chips.
-- Spacing base 4px; tight inside groups (8–12), generous between sections (24–32).
-- Elevation: defined edges (1px `--line`) by default. Shadow only on floating layers (sheet, sticky bar on scroll). Never a border and a diffuse shadow on the same element.
+- **Radii:** 10px (buttons, inputs, compact options, platform radios), 12px (cards, search bars, segmented tracks, question options), 17px/pill (filter chips and status badges).
+- **Mobile app bar:** 52px tall, serif 21px wordmark on the left, at most one 44px icon button on the right (Settings gear on `/`, Export download on `/progress`, none elsewhere). Desktop uses `TopNav`.
+- **Focus header:** 56px tall, 44px close button (`Leave paper`), 4px segmented progress strip, tabular `{n}/{total}` count.
+- **Touch targets:** 44px minimum on interactive controls.
 
-## Craft rules
+## Accessibility & craft rules
 
-- **No side-tab accent borders.** The trap callout is a `--trap-soft` panel with a red-pen label ("The trap"), no left border.
-- Buttons ranked by importance: one ink-filled primary per screen; secondary is outlined; tertiary is text.
-- Every control has default, hover, active, focus-visible, disabled and loading states. Focus is a visible ring, never removed.
-- Visible labels on every input (no placeholder-as-label). Targets 44px on touch.
-- Motion: only transform and opacity, 120–200ms ease-out (`cubic-bezier(.2,.7,.2,1)`), nothing on high-frequency actions (selecting an option, typing). `prefers-reduced-motion` swaps motion for none.
-- Study sessions are focus mode: the bottom nav hides on /study and /hunt; the screen shows an exit control and a segmented progress bar.
-- Empty, loading and error states are written, not left blank.
-
-## Copy rules
-
-- Plain, direct, second person. No em dashes in UI copy (use a full stop, comma or colon).
-- No exclamation marks, no hype, no "Great job". State what happened and what is next.
-- Say a thing once per component (no label, hint and helper repeating each other).
-- Never claim review that has not happened. Provenance copy states real state only.
-
-## Slop audit
-
-Audit sources: the samber/cc-skills `frontend-design-deslop` slop checklist, the stephenturner `deslop` prose rules, and the community code-deslop pattern (diff the branch, strip AI leftovers, verify with tests). The deterministic Impeccable detector was not run (installing its package was not allowed in this environment).
-
-Result: see the changelog.
+- Every chart carries `role="img"` and a natural-language `aria-label`. No SVG `<filter>` primitives.
+- Choosing a confidence level never grades; only **Check answer** (or Enter) submits.
+- Green (`--ok`) is never used alone; always pair with text or a check icon.
+- Motion uses only transform/opacity and respects `prefers-reduced-motion`.
+- Copy is plain, candid, second person, with no hype or exclamation marks. Provenance copy states real review state only.
 
 ## Changelog
 
-- 2026-12-09: v1. Replaced the cream background, blue accent and side-tab trap border with the marked-answer-sheet system; added the display face and the red-pen signature.
+- 2026-12-12: v2 (Round 2 "Same Recall, less reading"). Aligned tokens with `app/globals.css` (Source Serif 4 + system UI + Caveat, `--accent` blue, `--ink-3`, `--trap` crimson, `--chart-*`), codified the five rules, mobile app bar, focus paper header, and eight redesigned student screens.
+- 2026-12-09: v1. Initial marked-answer-sheet system.

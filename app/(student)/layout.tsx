@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {redirect} from 'next/navigation';
 import type {ReactNode} from 'react';
-import {AppBar, BottomNav, TopNav} from '../../components/ui';
+import {BottomNav} from '../../components/ui';
+import {StudentAppBar} from '../../components/ui/StudentAppBar';
 import {PwaManager} from '../../components/ui/PwaManager';
 import {ProfileScope} from '../../components/student/ProfileScope';
 import {myRole} from '../../lib/traps';
@@ -26,7 +27,7 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
   return (
     <>
       {user ? <ProfileScope profile={profileKey(user.id)} /> : null}
-      <AppBar as="p" title="Recall" right={<TopNav showGuide={onboardingEnabled()} />} className="student-bar" />
+      <StudentAppBar showGuide={onboardingEnabled()} />
       <PwaManager />
       {children}
       <BottomNav />

@@ -16,6 +16,7 @@
   --surface-2: #F4F6FA;
   --ink: #15171C;
   --ink-2: #4A5060;
+  --ink-3: #6B7282;
   --line: #DDE3EE;
   --line-strong: #C9D2E3;
   --accent: #2340C8;
@@ -48,6 +49,7 @@
   --surface-2: #1F232C;
   --ink: #ECEEF3;
   --ink-2: #A9B0BF;
+  --ink-3: #7E8596;
   --line: #2A2F3A;
   --line-strong: #3A4150;
   --accent: #93A5FF;
@@ -75,6 +77,7 @@
     --surface-2: #1F232C;
     --ink: #ECEEF3;
     --ink-2: #A9B0BF;
+    --ink-3: #7E8596;
     --line: #2A2F3A;
     --line-strong: #3A4150;
     --accent: #93A5FF;
@@ -99,12 +102,14 @@
   :root, [data-theme="light"] {
     --ink: #000000;
     --ink-2: #222630;
+    --ink-3: #333842;
     --line: #5A6270;
     --line-strong: #15171C;
   }
   [data-theme="dark"] {
     --ink: #FFFFFF;
     --ink-2: #D8DCE6;
+    --ink-3: #BFC6D4;
     --line: #7A8496;
     --line-strong: #ECEEF3;
   }
@@ -428,6 +433,37 @@ main:has(.workspace) {
   align-items: center;
   gap: var(--space-2);
   margin-left: auto;
+}
+
+.ui-appbar__mobile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: var(--radius-s);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ui-appbar__mobile-icon:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+@media (min-width: 960px) {
+  .ui-appbar__mobile-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .student-bar .ui-appbar__title {
+    font-size: 21px;
+    line-height: 26px;
+    font-weight: 700;
+  }
 }
 
 .ui-nav {

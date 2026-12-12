@@ -1,65 +1,63 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {activity, bankSubjects, requireStudent} from '../../../lib/traps';
+import {bankSubjects, requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
-import {ActivityChart} from '../../../components/student/charts/ActivityChart';
-import {ChartTip} from '../../../components/student/charts/ChartTip';
-import {CoverageBar, CoverageLegend} from '../../../components/student/charts/CoverageBar';
+import {BankFilterList} from '../../../components/student/BankFilterList';
+import type {BankChipFilter} from '../../../components/student/BankFilterList';
 
-export const metadata: Metadata = {title: 'All questions'};
+export const metadata: Metadata = {title: 'Questions'};
 
 export const dynamic = 'force-dynamic';
 
 const n = (x: number) => x.toLocaleString('en-IN');
 
-/** All questions: every released question, by subject. No cap, no cool-down. */
-export default async function BankPage() {
+function parseFilter(raw: string | string[] | undefined): BankChipFilter {
+  const val = Array.isArray(raw) ? raw[0] : raw;
+  if (val === 'fix' || val === 'started' || val === 'new') return val;
+  return 'all';
+}
+
+/** Questions: every released question, by subject. No cap, no cool-down. */
+export default async function BankPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{f?: string | string[]}>;
+}) {
   await requireStudent();
-  const [subjects, days] = await Promise.all([bankSubjects(), activity(14)]);
+  const [subjects, params] = await Promise.all([
+    bankSubjects(),
+    searchParams ? searchParams : Promise.resolve({} as {f?: string | string[]}),
+  ]);
   if (!subjects) redirect('/');
   const total = subjects.reduce((s, x) => s + x.total, 0);
   const answered = subjects.reduce((s, x) => s + x.answered, 0);
+  const correct = subjects.reduce((s, x) => s + x.correct, 0);
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  const initialFilter = parseFilter(params?.f);
+
   return (
-    <main className="student-main">
-      <div className="student-stack">
-        <h1 className="student-h1">All questions</h1>
-        {subjects.length === 0 ? (
+    <main className="student-main rd-bank-page">
+      <div className="rd-bank-head">
+        <h1 className="rd-h1">Questions</h1>
+        {subjects.length > 0 ? (
+          <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">
+            {n(answered)} answered{answered > 0 ? ` · ${pct}% right` : ''}
+          </Link>
+        ) : null}
+      </div>
+
+      {subjects.length === 0 ? (
+        <div className="student-stack" style={{marginTop: 18}}>
           <EmptyState
             title="No questions yet."
             body="Questions appear here once they pass review."
             action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
           />
-        ) : (
-          <>
-            <p className="student-muted">
-              {n(total)} questions across {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'}. You have answered {n(answered)}. Practise as many as you like, by
-              subject or by concept.
-            </p>
-            {days ? <ActivityChart days={days} /> : null}
-            <h2 className="student-h2">Subjects</h2>
-            <CoverageLegend />
-            <ChartTip>
-            <ul className="student-list">
-              {subjects.map((s) => (
-                <li key={s.subject}>
-                  <Link className="student-row" href={`/bank/${encodeURIComponent(s.subject)}`}>
-                    <div className="student-row__main">
-                      <p className="student-row__title">{s.subject}</p>
-                      <p className="ui-caption student-muted">
-                        {n(s.answered)} of {n(s.total)} answered
-                        {s.wrong > 0 ? ` · ${n(s.wrong)} to fix` : ''} · {n(s.concepts)} {s.concepts === 1 ? 'concept' : 'concepts'}
-                      </p>
-                      <CoverageBar right={s.correct} wrong={s.wrong} total={s.total} label={s.subject} />
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            </ChartTip>
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
+      )}
     </main>
   );
 }

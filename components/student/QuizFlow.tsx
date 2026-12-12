@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
 import type {DiagnosticSummary, Graded, QuizItem} from '../../lib/traps';
@@ -30,6 +31,12 @@ export type BankContext = {
 const EXTRA_LABEL = 'Extra practice';
 const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots', bank: 'All questions'};
 const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
+
+function shortDate(iso?: string | null): string | null {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return null;
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+}
 
 export function QuizFlow({
   mode,
@@ -67,6 +74,8 @@ export function QuizFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
   const questionRoot = useRef<HTMLDivElement>(null);
@@ -166,6 +175,8 @@ export function QuizFlow({
     requestKey.current = null;
     setError(null);
     setSkippable(false);
+    setSourcesOpen(false);
+    setReportOpen(false);
     if (index + 1 < items.length) {
       focusNewQuestion.current = true;
       setIndex(index + 1);
@@ -194,21 +205,29 @@ export function QuizFlow({
   const item = items[index];
   if (!item) return null;
   const position = answeredBefore + index;
+  const progressDone = reveal ? position + 1 : position;
+  const dueText = shortDate(reveal?.dueOn);
 
   return (
     <>
-      <div className="student-stack focus-session" ref={questionRoot}>
-        <FocusHeader label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`} done={position} total={total} exitHref={bank?.backHref} mode={mode} />
-        <h1 className={mode === 'bank' ? 'focus-title' : 'student-h1'}>{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
-        <div className="student-progress">
-          <div className="student-card-tags">
-            <p className="ui-caption student-muted">
-              Question {position + 1} of {total}
-              {item.subject ? ` · ${item.subject}` : ''}
-            </p>
+      <div className="student-stack focus-session q2-session" ref={questionRoot}>
+        <FocusHeader
+          label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`}
+          done={progressDone}
+          current={position}
+          total={total}
+          exitHref={bank?.backHref}
+          mode={mode}
+        />
+        <h1 className="sr-only">{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
+
+        {!reveal ? (
+          <div className="q2-meta-row">
+            {item.subject ? <span className="q2-meta-row__subject">{item.subject}</span> : null}
             <ReviewProvenance basis={item.reviewBasis} />
           </div>
-        </div>
+        ) : null}
+
         <QuestionView
           stem={item.stem}
           options={item.options}
@@ -230,7 +249,11 @@ export function QuizFlow({
             setConfidence(value);
           }}
           reveal={reveal}
+          externalMetaControls
+          sourcesOpen={sourcesOpen}
+          reportOpen={reportOpen}
         />
+
         {showFirstNote && mode === 'diagnostic' && position === 0 ? (
           <FirstQuestionNote
             revealed={Boolean(reveal)}
@@ -238,16 +261,20 @@ export function QuizFlow({
             confidence={confidence}
           />
         ) : null}
-        {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+
         {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
-          <div className="student-section">
-            <p className="ui-small">First three checked. You can pause here and finish the same baseline later.</p>
+          <div className="q2-pause-row">
+            <span className="ui-small student-muted">First three checked. You can pause here.</span>
             <LinkButton href="/" variant="secondary">Pause for now</LinkButton>
           </div>
         ) : null}
-        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} /> : null}
+
+        {reveal && !reveal.correct ? (
+          <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} />
+        ) : null}
       </div>
-      <div className="student-sticky">
+
+      <div className="student-sticky q2-sticky">
         {error ? <p className="student-error" role="alert">{error}</p> : null}
         {error && skippable && !reveal ? (
           <div className="student-cta-group">
@@ -255,19 +282,59 @@ export function QuizFlow({
             <Button variant="ghost" onClick={() => window.location.reload()}>Refresh this set</Button>
           </div>
         ) : null}
+
         {reveal ? (
-          <Button size="lg" className="student-cta" onClick={advance}>
-            {index + 1 < items.length ? 'Next question' : 'See result'}
-          </Button>
+          <>
+            <div className="q2-sticky__meta">
+              <span className="q2-sticky__due">
+                {dueText ? (
+                  <>
+                    <Clock size={15} strokeWidth={1.7} aria-hidden="true" />
+                    <span>Review again {dueText}</span>
+                  </>
+                ) : null}
+              </span>
+              <span className="q2-sticky__actions">
+                <button
+                  type="button"
+                  className="q2-sticky__link"
+                  aria-expanded={sourcesOpen}
+                  onClick={() => {
+                    setSourcesOpen((v) => !v);
+                    setReportOpen(false);
+                  }}
+                >
+                  Sources
+                </button>
+                {!preview ? (
+                  <button
+                    type="button"
+                    className="q2-sticky__link"
+                    aria-expanded={reportOpen}
+                    onClick={() => {
+                      setReportOpen((v) => !v);
+                      setSourcesOpen(false);
+                    }}
+                  >
+                    <Flag size={14} strokeWidth={1.7} aria-hidden="true" />
+                    <span>Report</span>
+                  </button>
+                ) : null}
+              </span>
+            </div>
+            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance}>
+              {index + 1 < items.length ? 'Next question' : 'See result'}
+            </Button>
+          </>
         ) : (
           <Button
             size="lg"
-            className="student-cta"
+            className="student-cta q2-sticky__btn"
             disabled={selected.length === 0 || confidence === null || skippable}
             loading={busy}
             onClick={() => void check()}
           >
-            {selected.length === 0 ? 'Choose an answer' : confidence === null ? 'Select confidence' : 'Check answer'}
+            Check answer
           </Button>
         )}
       </div>
@@ -276,16 +343,16 @@ export function QuizFlow({
 }
 
 const REASONS = [
-  {value: 'didnt_know', label: 'Guessed / didn’t know'},
+  {value: 'didnt_know', label: 'Didn’t know'},
   {value: 'mixed_up', label: 'Mixed it up'},
   {value: 'misread', label: 'Misread'},
   {value: 'trap', label: 'Fell for a trap'},
 ] as const;
 
-/** After a wrong answer: one optional tap saying why. Nothing is saved until the learner taps a reason. */
-export function MissPicker({itemId, act, confidence}: {itemId: string; act: typeof realActions; confidence?: Confidence | null}) {
+/** After a wrong answer: 2x2 grid of one-tap reason chips. */
+export function MissPicker({itemId, act}: {itemId: string; act: typeof realActions; confidence?: Confidence | null}) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(confidence === 'guess' ? 'You guessed. Tap “Guessed / didn’t know” to note it, or pick another reason.' : null);
+  const [note, setNote] = useState<string | null>(null);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
@@ -294,27 +361,28 @@ export function MissPicker({itemId, act, confidence}: {itemId: string; act: type
     setNote(null);
     const r = await act.tagMissAction(itemId, reason);
     if (!r.ok) setPicked(before);
-    setNote(r.ok ? 'Noted. It counts towards your examiner’s notes.' : `Not saved. ${r.message}`);
+    setNote(r.ok ? 'Noted.' : `Not saved. ${r.message}`);
   }
   return (
-    <div className="miss" role="group" aria-labelledby={`miss-${itemId}`}>
-      <p id={`miss-${itemId}`} className="miss__title">Why did you miss it?</p>
-      <div className="miss__chips">
+    <div className="q2-miss" role="group" aria-labelledby={`miss-${itemId}`}>
+      <p id={`miss-${itemId}`} className="q2-miss__title">
+        Why did you miss it? <span className="q2-miss__hint">One tap</span>
+      </p>
+      <div className="q2-miss__grid">
         {REASONS.map((r) => (
           <button
             key={r.value}
             type="button"
-            className="miss__chip"
+            className="q2-miss__chip"
             aria-pressed={picked === r.value}
             onClick={() => void pick(r.value)}
-            style={{display: 'inline-flex', alignItems: 'center', gap: 6}}
           >
-            <MissReasonGlyph reason={r.value} size={18} />
+            <MissReasonGlyph reason={r.value} size={16} />
             <span>{r.label}</span>
           </button>
         ))}
       </div>
-      <p className="miss__note" aria-live="polite">{note ?? 'Optional. One tap helps Recall spot the mistakes you repeat.'}</p>
+      {note ? <p className="q2-miss__note" aria-live="polite">{note}</p> : null}
     </div>
   );
 }

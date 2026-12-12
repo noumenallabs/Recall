@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Recall redesign: Question, redesigned</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#E9ECF2;display:flex;justify-content:center;padding:24px 0} .ph{box-shadow:0 0 0 1px #DDE3EE} .ph button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit} .ph .btn{background:#2340C8;color:#fff}
+
+.ph{--bg:#FFFFFF;--s2:#F4F6FA;--ink:#15171C;--ink2:#4A5060;--ink3:#6B7282;--line:#DDE3EE;--line2:#C9D2E3;--rule:#EEF2F8;
+--acc:#2340C8;--accs:#EEF1FC;--hold:#A9B7E8;--trap:#C81E33;--traps:#FDECEE;--ok:#1F7A4D;--oks:#E4F3EA;
+width:390px;height:844px;position:relative;overflow:hidden;background:#FFFFFF;color:#15171C;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif;font-size:15px;line-height:1.4;box-sizing:border-box}
+.ph *{box-sizing:border-box}
+.ph p,.ph h1,.ph h2,.ph h3{margin:0}
+.ph a{color:inherit;text-decoration:none}
+.ph [role=button],.ph [role=radio],.ph [role=tab],.ph [role=switch]{cursor:pointer}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.hand{font-family:Caveat,"Bradley Hand",cursive;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.top{height:52px;padding:0 8px 0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DDE3EE}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
+.ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#4A5060}
+.h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.015em}
+.h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;line-height:1.25}
+.meta{font-size:13px;color:#4A5060}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:10px;background:#2340C8;color:#FFFFFF;font-size:16px;font-weight:600}
+.btn2{display:flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:10px;border:1px solid #C9D2E3;background:#FFFFFF;font-size:14px;font-weight:600;color:#15171C}
+.ph .link{color:#2340C8;font-weight:600;font-size:14px}
+.card{border:1px solid #DDE3EE;border-radius:12px;background:#FFFFFF}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:12px;background:#F4F6FA;border:1px solid #DDE3EE;font-size:12px;color:#4A5060;font-weight:500}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid #DDE3EE;background:#FFFFFF;display:flex}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:#4A5060;text-decoration:none}
+.nav a.on{color:#2340C8;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+.chev{color:#C9D2E3;flex:none}
+</style></head>
+<body>
+<div class="ph"><header style="height:56px;padding:0 20px 0 6px;display:flex;align-items:center;gap:8px"><button class="ibtn" aria-label="Leave paper"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15171C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button><div style="flex:1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px" aria-hidden="true"><span style="height:4px;border-radius:2px;background:#15171C"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span><span style="height:4px;border-radius:2px;background:#DDE3EE"></span></div><span class="num" style="font-size:13px;font-weight:600;color:#4A5060;min-width:34px;text-align:right">1/20</span></header>
+<main style="padding:8px 20px 0">
+  <div class="row" style="gap:8px">
+    <span style="font-size:13px;font-weight:600;color:#4A5060">Anaesthesia</span>
+    <span class="pill" style="white-space:nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>AI-reviewed</span>
+  </div>
+  <p class="serif" style="font-size:18.5px;line-height:1.45;margin-top:12px;letter-spacing:-.003em">Which two rotator cuff muscles receive motor innervation from the suprascapular nerve (C5–C6) and therefore experience expected transient weakness after a suprascapular nerve block?</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px" role="radiogroup" aria-label="Options"><button role="radio" aria-checked="false" class="row" style="width:100%;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid #DDE3EE;background:#fff;text-align:left"><span style="width:26px;height:26px;flex:none;border-radius:13px;border:1px solid #C9D2E3;color:#4A5060;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">A</span><span class="serif" style="flex:1;min-width:0;font-size:16.5px;line-height:1.35">Pectoralis major and latissimus dorsi</span></button><button role="radio" aria-checked="false" class="row" style="width:100%;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid #DDE3EE;background:#fff;text-align:left"><span style="width:26px;height:26px;flex:none;border-radius:13px;border:1px solid #C9D2E3;color:#4A5060;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">B</span><span class="serif" style="flex:1;min-width:0;font-size:16.5px;line-height:1.35">Supraspinatus and infraspinatus muscles</span></button><button role="radio" aria-checked="true" class="row" style="width:100%;min-height:56px;padding:12px 14px;border-radius:12px;border:1.5px solid #2340C8;background:#EEF1FC;text-align:left"><span style="width:26px;height:26px;flex:none;border-radius:13px;background:#2340C8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">C</span><span class="serif" style="flex:1;min-width:0;font-size:16.5px;line-height:1.35">Deltoid and teres minor shoulder muscles</span></button><button role="radio" aria-checked="false" class="row" style="width:100%;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid #DDE3EE;background:#fff;text-align:left"><span style="width:26px;height:26px;flex:none;border-radius:13px;border:1px solid #C9D2E3;color:#4A5060;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">D</span><span class="serif" style="flex:1;min-width:0;font-size:16.5px;line-height:1.35">Biceps brachii and brachialis muscles</span></button></div>
+  <p style="font-size:13px;font-weight:600;color:#4A5060;margin-top:22px">How sure are you?</p>
+  <div role="radiogroup" aria-label="How sure" style="display:flex;gap:4px;padding:4px;margin-top:8px;border-radius:12px;background:#F4F6FA"><button role="radio" aria-checked="true" style="flex:1;height:52px;border-radius:9px;background:#fff;border:1.5px solid #2340C8;color:#2340C8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:600">Sure<svg width="26" height="6" viewBox="0 0 26 6" aria-hidden="true"><path d="M1 3h24" stroke="#2340C8" stroke-width="2" stroke-linecap="round"/></svg></button><button role="radio" aria-checked="false" style="flex:1;height:52px;border-radius:9px;border:1.5px solid transparent;color:#4A5060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:600">Unsure<svg width="26" height="6" viewBox="0 0 26 6" aria-hidden="true"><path d="M1 3c3-3 4.5-3 6.5 0s3.5 3 6 0 3.5-3 6 0 3.5 3 5.5 0" fill="none" stroke="#6B7282" stroke-width="1.6" stroke-linecap="round"/></svg></button><button role="radio" aria-checked="false" style="flex:1;height:52px;border-radius:9px;border:1.5px solid transparent;color:#4A5060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:600">Guess<svg width="26" height="6" viewBox="0 0 26 6" aria-hidden="true"><path d="M1 3h24" stroke="#6B7282" stroke-width="1.6" stroke-dasharray="3 3"/></svg></button></div>
+</main>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 24px;background:#fff;border-top:1px solid #EEF2F8">
+  <button class="btn">Check answer</button>
+</div></div>
+</body></html>

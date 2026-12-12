@@ -18,13 +18,13 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.getByRole('button',{name:startName}).click();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  await page.goto('/');
- await expect(page.getByRole('heading',{name:'Today’s paper',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
 
- await page.getByRole('link',{name:'Log the questions you got wrong'}).click();
- await page.getByRole('button', {name: 'Other'}).click();
+ await page.getByRole('link',{name:'Log a miss'}).first().click();
+ await page.getByRole('radio', {name: 'Other'}).click();
  await page.getByLabel('Platform name').fill('Fixture platform');
  await page.getByLabel('Test name').fill('Guest GT 1');
- await page.getByRole('button',{name:'Start logging misses'}).click();
+ await page.getByRole('button',{name:'Next: mark the questions you missed'}).click();
  await page.getByLabel('Concept').fill('wenck');
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
@@ -40,6 +40,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
 
  // Settings says progress is tied to this browser; leaving the guest profile asks first.
  await page.goto('/settings');
+ await page.getByRole('button',{name:'About Recall'}).click();
  await expect(page.getByText(/browser/i).filter({hasText:/cookie|guest profile/i}).first()).toBeVisible();
  await page.getByRole('button',{name:'Leave this guest profile'}).click();
  await expect(page.getByText(/the only way back to it/i)).toBeVisible();
@@ -62,7 +63,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
 
  // The fixture bank has 3 released questions, so the baseline has 3.
- await expect(page.locator('.student-progress').getByText('Question 1 of 3', {exact:false})).toBeVisible();
+ await expect(page.locator('.q2-header__count')).toHaveText('1/3');
  expect(await page.content()).not.toContain('answerIndex');
  expect(await page.content()).not.toContain('Fixture rationale');
  // The first answer reaches the server and is saved, but its response is lost (a phone losing
@@ -76,7 +77,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   }else await route.fallback();
  });
  for(const [i,option] of ['B','A','B'].entries()){
-  await expect(page.locator('.student-progress').getByText(`Question ${i+1} of 3`, {exact:false})).toBeVisible();
+  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
   else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
@@ -90,10 +91,12 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await expect(page.locator('.student-reveal__verdict')).toHaveCount(0);
    await page.keyboard.press('Enter');
   } else await page.getByRole('button',{name:'Check answer'}).click();
-  await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Not this one.');
+  await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Sure, and wrong.');
+  // The revealed answer still belongs to this question: the counter must not run ahead.
+  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
    expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
-   await page.getByText('Report an issue with this question',{exact:true}).press('Enter');
+   await page.getByRole('button',{name:'Report',exact:true}).click();
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
    await expect(page.getByText('Report saved for this question version.')).toBeVisible();
@@ -122,22 +125,23 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText(/opens at \d+ \w+ \d{4}, .* IST/)).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.goto('/');
- await expect(page.getByRole('heading',{name:'Today’s paper'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'The bank, by subject'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
  await page.goto('/recheck');
  await expect(page.getByText(/opens at .* IST/)).toBeVisible();
 
- // All questions: every released question by subject, with no cap or cool-down.
+ // Questions: every released question by subject, with no cap or cool-down.
  await page.goto('/');
  await page.getByRole('link',{name:'Questions',exact:true}).first().click();
- await expect(page.getByRole('heading',{name:'All questions'})).toBeVisible();
- await expect(page.getByText(/3 of 3 answered · 1 to fix/)).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Questions'})).toBeVisible();
+ await expect(page.getByText('3 of 3 answered')).toBeVisible();
+ await expect(page.getByText('1 to fix')).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('link',{name:/3 of 3 answered/}).click();
  await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
- await expect(page.locator('.student-progress').getByText('Question 1 of 1', {exact:false})).toBeVisible();
+ await expect(page.locator('.q2-header__count')).toHaveText('1/1');
  expect(await page.content()).not.toContain('answerIndex');
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
@@ -159,18 +163,18 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('No concepts match.',{exact:false})).toBeVisible();
  await page.getByLabel('Find a concept').fill('');
  await page.getByRole('link',{name:'Random from all 3'}).click();
- await expect(page.locator('.student-progress').getByText('Question 1 of 3', {exact:false})).toBeVisible();
- // Exit goes back to the subject, not Home.
- await expect(page.getByRole('link',{name:'Exit'})).toHaveAttribute('href','/bank/Medicine');
+ await expect(page.locator('.q2-header__count')).toHaveText('1/3');
+ // Leave paper goes back to the subject, not Home.
+ await expect(page.getByRole('link',{name:'Leave paper'})).toHaveAttribute('href','/bank/Medicine');
  // After Check, the verdict is brought into view and takes focus.
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
  await page.getByRole('button',{name:'Check answer'}).click();
  await expect(page.locator('.student-reveal__verdict')).toBeFocused();
  await expect(page.locator('.student-reveal__verdict')).toBeInViewport();
- // The Questions page shows the last 14 days.
+ // The Questions page shows subject rows and filter chips.
  await page.goto('/bank');
- await expect(page.getByRole('heading',{name:'Your last 14 days'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Questions'})).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  // Desktop: the top bar stays one row with all five tabs.
  await page.setViewportSize({width:1280,height:800});

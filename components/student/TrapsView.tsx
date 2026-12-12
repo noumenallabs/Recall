@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import {EmptyState, LinkButton, Tag} from '../ui';
+import {Plus} from 'lucide-react';
+import {Tag} from '../ui';
 import type {Overview} from '../../lib/traps';
 import {formatDay, percent, plural} from './format';
-import {EmptyArtwork} from '../svg/EditorialArt';
-import {RepeatLoopIcon} from '../svg/ExamPrimitives';
+import {ClearedMark, RepeatLoopIcon} from '../svg/ExamPrimitives';
 
 const TRAP_TABS = [
   {id: 'open', label: 'Open'},
@@ -17,114 +17,183 @@ export function parseTab(value: string | undefined): TrapTab {
 }
 
 export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
+  const open = overview.concepts.filter((c) => c.clearedAt === null);
+  const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
+  const counts: Record<TrapTab, number> = {
+    open: open.length,
+    cleared: cleared.length,
+    gts: overview.gts.length,
+  };
+
   return (
-    <div className="student-stack">
-      <div>
-        <h1 className="student-h1">My tests &amp; traps</h1>
-        <p className="ui-small student-muted">
-          Traps are concepts you missed while feeling sure — or got wrong in a grand test without flagging.
-        </p>
-      </div>
-      <nav aria-label="Trap lists" className="student-tabs">
+    <div className="mt2">
+      <h1 className="mt2-h1">My tests</h1>
+
+      <nav aria-label="My tests tabs" className="mt2-tabs">
         {TRAP_TABS.map((t) => (
-          <Link key={t.id} href={`/traps?tab=${t.id}`} className="student-tab" aria-current={tab === t.id ? 'page' : undefined}>
-            {t.label}
+          <Link
+            key={t.id}
+            href={`/traps?tab=${t.id}`}
+            className="mt2-tab"
+            aria-current={tab === t.id ? 'page' : undefined}
+          >
+            <span>{t.label}</span>
+            <span className="mt2-tab__count ui-num">{counts[t.id]}</span>
           </Link>
         ))}
       </nav>
 
-      {tab === 'open' ? <OpenList overview={overview} /> : null}
-      {tab === 'cleared' ? <ClearedList overview={overview} /> : null}
-      {tab === 'gts' ? <GtList overview={overview} /> : null}
+      {tab === 'open' ? <OpenList open={open} /> : null}
+      {tab === 'cleared' ? <ClearedList cleared={cleared} /> : null}
+      {tab === 'gts' ? <GtList gts={overview.gts} /> : null}
     </div>
   );
 }
 
-function OpenList({overview}: {overview: Overview}) {
-  const open = overview.concepts.filter((c) => c.clearedAt === null);
+function HowTrapClears() {
+  return (
+    <section className="mt2-how" aria-labelledby="how-clears-h">
+      <p id="how-clears-h" className="mt2-how__kicker">HOW A TRAP CLEARS</p>
+      <ol className="mt2-steps">
+        <li className="mt2-step">
+          <span className="mt2-step__line" aria-hidden="true" />
+          <span className="mt2-step__num mt2-step__num--trap" aria-hidden="true">1</span>
+          <div className="mt2-step__body">
+            <p className="mt2-step__title">Missed while sure</p>
+            <p className="mt2-meta">or wrong in a grand test</p>
+          </div>
+        </li>
+        <li className="mt2-step">
+          <span className="mt2-step__line" aria-hidden="true" />
+          <span className="mt2-step__num mt2-step__num--accent" aria-hidden="true">2</span>
+          <div className="mt2-step__body">
+            <p className="mt2-step__title">Right twice, while sure</p>
+            <p className="mt2-meta">on different questions, a week apart. Hunt rounds don’t count.</p>
+          </div>
+        </li>
+        <li className="mt2-step">
+          <span className="mt2-step__num mt2-step__num--ok" aria-hidden="true">3</span>
+          <div className="mt2-step__body">
+            <p className="mt2-step__title">Cleared</p>
+            <p className="mt2-meta">moves to the Cleared tab</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  );
+}
+
+function OpenList({open}: {open: Overview['concepts']}) {
   if (open.length === 0) {
     return (
-      <div className="student-stack" style={{alignItems: 'center'}}>
-        <EmptyArtwork variant="cleared" />
-        <EmptyState
-          title="No open traps"
-          body="Log a grand test miss to move those concepts to the front of your practice."
-          action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
-        />
-      </div>
+      <>
+        <section className="mt2-empty">
+          <svg width="76" height="58" viewBox="0 0 76 58" aria-hidden="true">
+            <rect x="1" y="1" width="74" height="56" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)" />
+            <path d="M16 1v56" stroke="var(--line-strong)" />
+            <path d="M24 18h22M24 28h30M24 38h18" stroke="var(--line-strong)" strokeWidth="2" strokeLinecap="round" />
+            <path
+              d="M50 14l4 4 8-9M57 14l4 4 8-9"
+              fill="none"
+              stroke="var(--ok)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <h2 className="mt2-h2">No open traps</h2>
+          <p className="mt2-meta mt2-empty__body">
+            Misses from a grand test land here, then move to the front of your practice.
+          </p>
+          <Link href="/log" className="mt2-btn2">
+            <Plus size={16} strokeWidth={2} aria-hidden="true" />
+            <span>Log a miss</span>
+          </Link>
+        </section>
+        <HowTrapClears />
+      </>
     );
   }
   return (
-    <ul className="student-list">
-      {open.map((c) => (
-        <li key={c.conceptId} className="student-item">
-          <div className="student-item__main">
-            <p className="student-row__title">{c.title}</p>
-            <p className="ui-small student-muted" style={{display: 'inline-flex', alignItems: 'center', gap: 5}}>
-              <span>{c.subject} ·</span>
-              {c.timesLogged > 1 ? <RepeatLoopIcon size={13} /> : null}
-              <span>logged ×{c.timesLogged}</span>
-            </p>
-          </div>
-          <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
-            {c.studyable ? 'Ready to study' : 'Being reviewed'}
-          </Tag>
-        </li>
-      ))}
-    </ul>
+    <div className="mt2-stack">
+      <ul className="mt2-list">
+        {open.map((c) => (
+          <li key={c.conceptId} className="mt2-row">
+            <div className="mt2-row__main">
+              <p className="mt2-row__title">{c.title}</p>
+              <p className="mt2-meta mt2-row__sub">
+                <span>{c.subject} ·</span>
+                {c.timesLogged > 1 ? <RepeatLoopIcon size={13} /> : null}
+                <span>logged ×{c.timesLogged}</span>
+              </p>
+            </div>
+            <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
+              {c.studyable ? 'Ready to study' : 'Being reviewed'}
+            </Tag>
+          </li>
+        ))}
+      </ul>
+      <HowTrapClears />
+    </div>
   );
 }
 
-function ClearedList({overview}: {overview: Overview}) {
-  const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
+function ClearedList({cleared}: {cleared: Overview['concepts']}) {
   if (cleared.length === 0) {
     return (
-      <div className="student-stack" style={{alignItems: 'center'}}>
-        <EmptyArtwork variant="blank-sheet" />
-        <EmptyState title="Nothing cleared yet" body="A trap clears after you answer its card correctly and sure." />
-      </div>
+      <section className="mt2-empty">
+        <h2 className="mt2-h2">Nothing cleared yet</h2>
+        <p className="mt2-meta mt2-empty__body">
+          A trap clears after two sure, correct answers on different questions, a week apart.
+        </p>
+      </section>
     );
   }
   return (
-    <ul className="student-list">
+    <ul className="mt2-list">
       {cleared.map((c) => (
-        <li key={c.conceptId} className="student-item">
-          <div className="student-item__main">
-            <p className="student-row__title">{c.title}</p>
-            <p className="ui-small student-muted">{c.subject}</p>
+        <li key={c.conceptId} className="mt2-row">
+          <div className="mt2-row__main">
+            <p className="mt2-row__title">{c.title}</p>
+            <p className="mt2-meta">{c.subject}</p>
           </div>
-          <span className="ui-small student-muted">Cleared {formatDay((c.clearedAt ?? '').slice(0, 10))}</span>
+          <span className="mt2-cleared-mark">
+            <ClearedMark size={16} />
+            <span className="mt2-meta">{formatDay((c.clearedAt ?? '').slice(0, 10))}</span>
+          </span>
         </li>
       ))}
     </ul>
   );
 }
 
-function GtList({overview}: {overview: Overview}) {
-  if (overview.gts.length === 0) {
+function GtList({gts}: {gts: Overview['gts']}) {
+  if (gts.length === 0) {
     return (
-      <div className="student-stack" style={{alignItems: 'center'}}>
-        <EmptyArtwork variant="blank-omr" />
-        <EmptyState
-          title="No tests logged yet"
-          body="Log your last grand test to turn missed questions into a revision queue."
-          action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
-        />
-      </div>
+      <section className="mt2-empty">
+        <h2 className="mt2-h2">No tests logged yet</h2>
+        <p className="mt2-meta mt2-empty__body">
+          Log your last grand test to turn missed questions into a revision queue.
+        </p>
+        <Link href="/log" className="mt2-btn2">
+          <Plus size={16} strokeWidth={2} aria-hidden="true" />
+          <span>Log a miss</span>
+        </Link>
+      </section>
     );
   }
   return (
-    <ul className="student-list">
-      {overview.gts.map((g) => (
+    <ul className="mt2-list">
+      {gts.map((g) => (
         <li key={g.gtId}>
-          <Link href={`/receipt/${g.gtId}`} className="student-row">
-            <span className="student-row__main">
-              <span className="student-row__title">{g.name}</span>
-              <span className="ui-small student-muted">
+          <Link href={`/receipt/${g.gtId}`} className="mt2-row mt2-row--link">
+            <span className="mt2-row__main">
+              <span className="mt2-row__title">{g.name}</span>
+              <span className="mt2-meta">
                 {formatDay(g.takenOn)} · {g.rate === null ? 'No rate' : `${percent(g.rate)} wrong unflagged`}
               </span>
             </span>
-            <span className="ui-small ui-num">{plural(g.traps, 'trap', 'traps')}</span>
+            <span className="mt2-meta ui-num">{plural(g.traps, 'trap', 'traps')}</span>
           </Link>
         </li>
       ))}
