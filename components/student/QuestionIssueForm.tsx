@@ -11,13 +11,15 @@ const categories = [
   ['explanation', 'Source or explanation'],
 ] as const;
 
-export function QuestionIssueForm({itemId, versionId}: {itemId: string; versionId: string}) {
+/**
+ * `inline` drops the disclosure: used when the sticky bar's Report button has already
+ * opened the panel, so the student isn't asked to open it a second time.
+ */
+export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
   const [kind, setKind] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  return (
-    <details className="student-section">
-      <summary>Report an issue with this question</summary>
+  const form = (
       <form onSubmit={async event => {
         event.preventDefault();
         if (!kind || busy) return;
@@ -43,6 +45,12 @@ export function QuestionIssueForm({itemId, versionId}: {itemId: string; versionI
         <Button type="submit" size="md" variant="secondary" disabled={!kind || busy}>{busy ? 'Sending…' : 'Send report'}</Button>
         <p className="ui-small" role="status">{message}</p>
       </form>
+  );
+  if (inline) return form;
+  return (
+    <details className="student-section">
+      <summary>Report an issue with this question</summary>
+      {form}
     </details>
   );
 }
