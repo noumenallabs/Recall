@@ -1,0 +1,72 @@
+{"id":"W02-OG-663","decision":"keep","note":"One remaining lumbar level is insufficient; use valid femoral neck.","answer":1}
+{"id":"W02-OG-664","decision":"keep","note":"T-score below −1 plus age ≥70 or >4 cm height loss qualifies.","answer":1}
+{"id":"W02-OG-665","decision":"keep","note":"Morphometry alone is insufficient to classify a vertebral fracture.","answer":0}
+{"id":"W02-OG-666","decision":"keep","note":"FRAX uses femoral neck BMD, not a composite or lowest T-score.","answer":2}
+{"id":"W02-OG-672","decision":"keep","note":"Patient distress cannot be inferred from partner concern.","answer":2}
+{"id":"W02-OG-673","decision":"keep","note":"DSDS targets acquired generalized distressing low desire.","answer":2}
+{"id":"W02-OG-674","decision":"keep","note":"Vestibular contact pain is localized and provoked.","answer":2}
+{"id":"W02-OG-675","decision":"keep","note":"Responsive desire can be preserved with low spontaneous interest.","answer":0}
+{"id":"W02-OG-687","decision":"keep","note":"Genetics and placental, cord and membrane assessment complement autopsy.","answer":3}
+{"id":"W02-OG-694","decision":"keep","note":"An isolated nuchal loop does not establish fatal cord occlusion.","answer":3}
+{"id":"W02-OG-701","decision":"drop","note":"Exact ESC mWHO 2.0 diameter brackets and modifiers for BAV versus Marfan require source confirmation before teaching cardiac pregnancy risk."}
+{"id":"W02-OG-703","decision":"keep","note":"Uncomplicated Fontan is class III; sustained arrhythmia shifts it to IV.","answer":1}
+{"id":"W02-OG-722","decision":"keep","note":"Applying the supplied side-specific thresholds, only 42% on the right qualifies.","answer":2}
+{"id":"W02-OG-723","decision":"keep","note":"Intrathoracic liver adds prognostic information to lung size.","answer":1}
+{"id":"W02-OG-740","decision":"keep","note":"External indentation over 1 cm meets MAC2021 bicornuate criterion.","answer":1}
+{"id":"W02-OG-742","decision":"keep","note":"Ipsilateral renal anomaly and hemivaginal obstruction define OHVIRA.","answer":3}
+{"id":"W02-OG-743","decision":"keep","note":"A patent opposite channel allows flow despite unilateral retention.","answer":2}
+{"id":"W02-OG-746","decision":"keep","note":"Transverse partition proximal to a patent hymen fits vaginal septum.","answer":2}
+{"id":"W02-OG-748","decision":"keep","note":"Hematocolpos can compress the bladder outlet.","answer":3}
+{"id":"W02-OG-749","decision":"keep","note":"Functional contralateral cavity distinguishes U4a from U4b.","answer":1}
+{"id":"W02-OG-750","decision":"fix","note":"Added risk of rupture and urgent specialist assessment; gamete migration is plausible, not proven.","fix":{"options":[{"text":"The diagnosis can be rejected from the known cavity geometry alone","rationale":"The site was independently confirmed."},{"text":"A pregnancy is possible only if an unrecognized internal passage is demonstrated","rationale":"Documented noncommunicating horn pregnancies show that luminal communication is not essential."},{"text":"Transperitoneal passage of a gamete can explain conception despite no internal communication","rationale":"Transperitoneal gamete migration is possible but not proven in an individual case. A rudimentary horn pregnancy carries serious rupture risk and requires urgent specialist assessment."},{"text":"Implantation was necessarily within the connected uterine cavity","rationale":"This contradicts the independent localization."}]},"answer":2}
+{"id":"W02-OG-751","decision":"keep","note":"Nonobstructing and obstructing longitudinal septa are V1 and V2.","answer":2}
+{"id":"W02-OG-757","decision":"keep","note":"Hematocolpos alone does not localize the obstruction.","answer":1}
+{"id":"W02-OG-758","decision":"keep","note":"Two cervices with shared lower uterine myometrium can fit bicornuate bicollis.","answer":0}
+{"id":"W02-OG-769","decision":"keep","note":"Multiple cardiac rhabdomyomas suggest TSC without proving genotype.","answer":3}
+{"id":"W02-OG-837","decision":"keep","note":"Intact serosa distinguishes dehiscence from complete rupture.","answer":1}
+{"id":"W02-OG-840","decision":"fix","note":"Specified the endometrial cancer fertility-sparing guideline for the two-biopsy minimum interval.","fix":{"stem":"An audit of fertility-sparing treatment for endometrial carcinoma under the 2023 ESGO/ESHRE/ESGE guideline contains one negative follow-up biopsy and one unrelated symptom-free visit. The register marks the two events as sufficient to establish treatment success. Which guideline criterion has not been met?"},"answer":3}
+{"id":"W02-OG-841","decision":"keep","note":"Confirmed p53-abnormal class argues against conservative management.","answer":2}
+{"id":"W02-OG-842","decision":"keep","note":"Histologic grade and imaging assessment of myometrial invasion are distinct.","answer":1}
+{"id":"W02-OG-843","decision":"keep","note":"HPV-independent adenocarcinoma and neuroendocrine histology fall outside usual eligibility.","answer":0}
+{"id":"W02-OG-844","decision":"keep","note":"Pelvic node metastasis precludes negative-node eligibility regardless of size.","answer":0}
+{"id":"W02-OG-845","decision":"keep","note":"HSIL at the cone edge fails the clear-margin criterion.","answer":2}
+{"id":"W02-OG-847","decision":"fix","note":"Restricted reassessment interval to the named post-treatment guideline without suspected progression.","fix":{"stem":"At the three-month assessment after definitive chemoradiation and brachytherapy for cervical cancer, imaging cannot establish complete remission. The patient is clinically stable with no signs suggesting progression. Which approach fits the 2023 ESGO/ESTRO/ESP guidance?"},"answer":3}
+{"id":"W02-OG-860","decision":"keep","note":"Repeated systolic 145 alone meets the pressure criterion, not severe range.","answer":0}
+{"id":"W02-OG-861","decision":"fix","note":"Clarified severe pressure merits urgent action and expedited confirmation, not a four-hour wait.","fix":{"options":[{"text":"Severe-range blood pressure may be confirmed within a shorter interval","rationale":"Severe-range pressure can be confirmed within minutes to permit urgent assessment and treatment. Do not wait four hours."},{"text":"The findings cannot be recorded because severe pressure is a symptom only","rationale":"The case supplies objectively measured values."},{"text":"Severe status is confirmed only if proteinuria is first documented","rationale":"Pressure severity and proteinuria are separate observations."},{"text":"The four-hour interval is mandatory for every severe-range measurement","rationale":"The named guidance permits a shorter confirmation interval for severe readings."}]},"answer":0}
+{"id":"W02-OG-862","decision":"fix","note":"Supplied explicit mg/mg units for the inclusive ACOG protein-to-creatinine threshold.","fix":{"stem":"A pregnant patient’s valid spot urine protein-to-creatinine ratio is exactly 0.30 mg protein/mg creatinine. No timed urine collection is supplied. What does the ratio establish under ACOG Practice Bulletin 222?"},"answer":1}
+{"id":"W02-OG-876","decision":"keep","note":"Positional headache soon after known dural puncture supports PDPH.","answer":2}
+{"id":"W02-OG-914","decision":"drop","note":"Cannot verify the specific pregnancy application and thresholds of the FIGO noninvasive variceal risk rule offline."}
+{"id":"W02-OG-931","decision":"drop","note":"Exact #Enzian laterality order and FU syntax need source verification; a reversal would change the key."}
+{"id":"W02-OG-932","decision":"keep","note":"Rectal 2 cm maps to C2; appendiceal involvement to FI, not FB.","answer":3}
+{"id":"W02-OG-933","decision":"drop","note":"Cannot confidently verify isolated bowel adhesion as sufficient for #Enzian T3 without other tethering."}
+{"id":"W02-OG-944","decision":"keep","note":"Granulomatous fissures without a bowel tract favor noncontiguous vulvar Crohn disease.","answer":2}
+{"id":"W02-OG-965","decision":"keep","note":"NICE prompts assessment of problematic avoidance despite low GAD-2.","answer":1}
+{"id":"W02-OG-968","decision":"keep","note":"Bipolar screening precedes medication for depressive symptoms if not done.","answer":3}
+{"id":"W02-OG-969","decision":"keep","note":"Past depression is a prevention risk factor, not proof of current illness.","answer":3}
+{"id":"W02-OG-052","decision":"keep","note":"LVEF below 45% without a better explanation supports PPCM.","answer":2}
+{"id":"W02-OG-699","decision":"keep","note":"Stable mechanical prosthesis is III; severe mitral stenosis is IV.","answer":1}
+{"id":"W02-OG-700","decision":"drop","note":"Residual dysfunction cutoffs for prior PPCM differ between mWHO versions; verify the exact updated pregnancy-risk table before use."}
+{"id":"W02-OG-186","decision":"keep","note":"Parametrium without wall extension is IIB; pelvic wall extension IIIB.","answer":3}
+{"id":"W02-OG-187","decision":"keep","note":"Radiologic para-aortic nodal metastasis is IIIC2r.","answer":2}
+{"id":"W02-OG-188","decision":"keep","note":"Stone-related hydronephrosis does not assign cervical cancer IIIB.","answer":0}
+{"id":"W02-OG-189","decision":"keep","note":"Lower vaginal third without higher findings is IIIA.","answer":3}
+{"id":"W02-OG-190","decision":"keep","note":"Bullous bladder edema alone is insufficient for IVA.","answer":1}
+{"id":"W02-OG-429","decision":"keep","note":"Involvement of the cervical os invokes cervical staging.","answer":2}
+{"id":"W02-OG-846","decision":"keep","note":"Early inflammatory changes confound definitive response imaging.","answer":0}
+{"id":"W02-OG-849","decision":"keep","note":"Prior fertility-sparing cervical cancer surgery confers ongoing obstetric risk.","answer":1}
+{"id":"W02-OG-850","decision":"keep","note":"Suspected recurrence warrants assessment and histology when feasible.","answer":2}
+{"id":"W02-OG-401","decision":"keep","note":"Pruritus can precede biochemical cholestasis.","answer":0}
+{"id":"W02-OG-404","decision":"keep","note":"Persistent postpartum symptoms and abnormal tests warrant other hepatobiliary evaluation.","answer":0}
+{"id":"W02-OG-262","decision":"keep","note":"Migraine with aura is U.S. MEC 4 for combined hormonal methods.","answer":2}
+{"id":"W02-OG-263","decision":"keep","note":"At age 37, smoking below versus at least 15 daily gives categories 3 and 4.","answer":2}
+{"id":"W02-OG-265","decision":"keep","note":"Placement-incompatible cavity distortion is distinct from fibroids alone.","answer":3}
+{"id":"W02-OG-267","decision":"keep","note":"Nonvisible strings alone do not establish expulsion.","answer":0}
+{"id":"W02-OG-268","decision":"keep","note":"Purulent cervicitis: IUD initiation 4, continuation 2 under U.S. MEC.","answer":0}
+{"id":"W02-OG-270","decision":"fix","note":"Removed assumption that all hypothetical mechanisms actually occur. Emergency pills prevent or delay ovulation.","fix":{"stem":"In a hypothetical preovulatory teaching chart the dominant follicle has not yet ruptured. Which proposed effect reflects the WHO mechanism for emergency contraceptive pills?"},"answer":2}
+{"id":"W02-OG-271","decision":"keep","note":"Rifampin induction can reduce combined hormonal contraceptive efficacy.","answer":1}
+{"id":"W02-OG-277","decision":"keep","note":"Spotting can occur with implants and does not prove failure.","answer":2}
+{"id":"W02-OG-278","decision":"keep","note":"Combined hormonal rings remain CHC despite vaginal delivery route.","answer":3}
+{"id":"W02-OG-879","decision":"fix","note":"Named the checklist purpose. No intercourse since menses or day four of normal menses qualifies.","fix":{"stem":"An observer is classifying four separate visits under Box 3 of the 2024 CDC U.S. SPR. No person has pregnancy symptoms, and each account supplies the only checklist information. Which TWO histories independently satisfy a Box 3 criterion for being reasonably certain the person is not pregnant?\n1. Day 11 after a normal period began, with interval intercourse and no contraception\n2. Day 16 after normal menses began; no intercourse since that period started\n3. Day 4 of an otherwise normal menstrual period\n4. Five months postpartum, mostly breastfeeding but menses have resumed"},"answer":2}
+{"id":"W02-OG-880","decision":"keep","note":"A negative urine test six days after intercourse cannot rule out pregnancy.","answer":2}
+{"id":"W02-OG-881","decision":"keep","note":"Blood pressure assessment is class A before CHC initiation.","answer":2}
+{"id":"W02-OG-882","decision":"keep","note":"Indicated STI screening alone need not delay IUD placement absent current infection.","answer":3}

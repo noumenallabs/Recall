@@ -1,0 +1,72 @@
+{"id":"W02-OG-950","decision":"keep","answer":2,"note":"Provocation deferred in pregnancy; negative reversibility alone does not exclude asthma."}
+{"id":"W02-OG-951","decision":"keep","answer":3,"note":"Asthma can improve, worsen or stay stable in pregnancy."}
+{"id":"W02-OG-953","decision":"keep","answer":2,"note":"Maternal hypoxemia risks fetal hypoxia even outside labour."}
+{"id":"W02-OG-419","decision":"keep","answer":3,"note":"Ovarian FIGO IVA needs positive pleural cytology, not size alone."}
+{"id":"W02-OG-118","decision":"keep","answer":0,"note":"Nonsurgical POI permits intermittent ovulation."}
+{"id":"W02-OG-341","decision":"keep","answer":2,"note":"No Doppler flow does not exclude avascular retained tissue."}
+{"id":"W02-OG-012","decision":"keep","answer":2,"note":"Absent membrane and cord entanglement support a shared sac."}
+{"id":"W02-OG-014","decision":"keep","answer":0,"note":"TTTS pairs donor oligohydramnios with recipient polyhydramnios."}
+{"id":"W02-OG-016","decision":"keep","answer":1,"note":"TRAP adds a perfusion burden to the pump twin."}
+{"id":"W02-OG-046","decision":"keep","answer":1,"note":"Elevated bile acids can support ICP despite normal transaminases."}
+{"id":"W02-OG-148","decision":"keep","answer":3,"note":"Embryo splitting permits twins after single transfer."}
+{"id":"W02-OG-459","decision":"drop","note":"Cannot verify Consult 74's exact routine cfDNA screening scope for twins vs triplets offline."}
+{"id":"W02-OG-476","decision":"keep","answer":2,"note":"Antenatal twin identity may differ from delivery order."}
+{"id":"W02-OG-477","decision":"keep","answer":1,"note":"Adjacent dichorionic placentas can appear fused."}
+{"id":"W02-OG-478","decision":"drop","note":"Exact MCDA and DCDA surveillance intervals require checking the cited 2025 schedule."}
+{"id":"W02-OG-480","decision":"keep","answer":3,"note":"Under the given rule 1.6 is below 2, but 9 is below the required 10."}
+{"id":"W02-OG-483","decision":"keep","answer":2,"note":"TAPS can occur without the classic TTTS fluid discrepancy."}
+{"id":"W02-OG-484","decision":"keep","answer":3,"note":"Delta 0.58 exceeds 0.5; 1.45 misses the stipulated donor cutoff."}
+{"id":"W02-OG-493","decision":"keep","answer":1,"note":"Entanglement is not itself evidence of current flow compromise."}
+{"id":"W02-OG-652","decision":"keep","answer":3,"note":"Identical fetal traces may reflect duplicate signal acquisition."}
+{"id":"W02-OG-859","decision":"keep","answer":2,"note":"High only out of office is masked; high only in clinic is white-coat."}
+{"id":"W02-OG-209","decision":"keep","answer":1,"note":"LDH can rise in dysgerminoma but lacks specificity."}
+{"id":"W02-OG-303","decision":"drop","note":"Exact hour-by-dilation alert chart not supplied; verify against the WHO manual before teaching these labour thresholds."}
+{"id":"W02-OG-243","decision":"keep","answer":3,"note":"Anatomical POP-Q stage differs from patient-reported bother."}
+{"id":"W02-OG-062","decision":"keep","answer":1,"note":"Prior cesareans increase PAS risk in previa, not certainty."}
+{"id":"W02-OG-063","decision":"keep","answer":3,"note":"Negative ultrasound cannot erase clinical PAS risk."}
+{"id":"W02-OG-065","decision":"keep","answer":2,"note":"Villous extension into bladder is traditional percreta."}
+{"id":"W02-OG-819","decision":"keep","answer":2,"note":"Bladder-wall discontinuity and dark T2 bands support PAS."}
+{"id":"W02-OG-823","decision":"keep","answer":1,"note":"MRI can complement sonography for lateral PAS mapping."}
+{"id":"W02-OG-055","decision":"fix","answer":2,"fix":{"stem":"A transvaginal report at 22 weeks of gestation measures the nearest placental edge 12 mm from the internal cervical os. The tissue neither reaches nor covers the os. Which term best describes this placental position?"},"note":"Kept the established low-lying definition without implying verification of a 2026 edition."}
+{"id":"W02-OG-057","decision":"keep","answer":1,"note":"Exposed interlobar fetal vessels crossing the os indicate type II."}
+{"id":"W02-OG-059","decision":"keep","answer":3,"note":"Vasa previa bleeding can deplete fetal blood despite stable maternal vitals."}
+{"id":"W02-OG-826","decision":"keep","answer":1,"note":"No universal safe exclusion distance for an exposed fetal vessel."}
+{"id":"W02-OG-829","decision":"keep","answer":0,"note":"Velamentous insertion with an exposed vessel over the os fits type I."}
+{"id":"W02-OG-060","decision":"keep","answer":2,"note":"Concealed abruption blood makes external loss underestimate total loss."}
+{"id":"W02-OG-051","decision":"keep","answer":1,"note":"Erez score uses platelets, fibrinogen and PT difference."}
+{"id":"W02-OG-056","decision":"keep","answer":3,"note":"Lower-segment remodeling changes apparent placental position."}
+{"id":"W02-OG-058","decision":"keep","answer":0,"note":"Vessel pulse matches fetal 148, not maternal 81."}
+{"id":"W02-OG-066","decision":"keep","answer":0,"note":"Scar thinning alone cannot distinguish dehiscence from PAS."}
+{"id":"W02-OG-334","decision":"keep","answer":3,"note":"A missing cotyledon raises suspicion of retained tissue."}
+{"id":"W02-OG-337","decision":"keep","answer":0,"note":"Vaginal mass and absent abdominal fundus suggest acute inversion."}
+{"id":"W02-OG-533","decision":"keep","answer":1,"note":"Ferritin 9 supports iron deficiency without first-trimester anemia at Hb 116."}
+{"id":"W02-OG-820","decision":"keep","answer":1,"note":"A bladder plexus without an interface crossing is not bridging."}
+{"id":"W02-OG-821","decision":"fix","answer":0,"fix":{"stem":"In two confirmed clinical PAS records, X shows placental tissue breaching the uterine serosa without invading an adjacent organ. Y extends into the bowel wall, with the bladder unaffected. Which two FIGO clinical subgrades fit?\n1. Y: grade 3a\n2. X: grade 3b\n3. X: grade 3a\n4. Y: grade 3c"},"note":"Specified serosal breach rather than mere proximity for FIGO 3a; bowel involvement fits 3c."}
+{"id":"W02-OG-822","decision":"keep","answer":2,"note":"Depth requires a placental-bed interface, not placenta alone."}
+{"id":"W02-OG-824","decision":"keep","answer":3,"note":"A bulging contour does not establish extrauterine placental tissue."}
+{"id":"W02-OG-825","decision":"keep","answer":1,"note":"Single-lobe aberrant return vessel fits described type III."}
+{"id":"W02-OG-827","decision":"keep","answer":3,"note":"A mobile intact cord loop mimics a fixed membranous vessel."}
+{"id":"W02-OG-828","decision":"keep","answer":0,"note":"Resolution of low placentation does not map fetal vessels."}
+{"id":"W02-OG-913","decision":"keep","answer":0,"note":"Postpartum autoimmune hepatitis flare can follow antenatal stability."}
+{"id":"W02-OG-975","decision":"keep","answer":1,"note":"Early paroxysmal hypertension with adrenergic spells suggests PPGL."}
+{"id":"W02-OG-985","decision":"keep","answer":1,"note":"Neuraxial VWF targets do not establish a PPH prevention target."}
+{"id":"W02-OG-999","decision":"keep","answer":2,"note":"Inflammation may cause anemia but has no generic Hb correction."}
+{"id":"W02-OG-103","decision":"fix","answer":3,"fix":{"stem":"A teaching patient with recurrent postmenopausal bleeding has an earlier interpretable ultrasound with a thin endometrial measurement. Which conclusion is most appropriate?","options":[{"text":"An initially thin measurement proves no subsequent bleeding episode warrants evaluation.","rationale":"The limited initial use of ultrasound does not close a recurrent presentation."},{"text":"Recurrence converts the former number into a tissue diagnosis.","rationale":"A measurement does not become histology."},{"text":"A thin endometrium establishes that bleeding arises from the cervix.","rationale":"It does not localize the alternative source by itself."},{"text":"Recurrent bleeding remains a clinically distinct concern despite the earlier thin measurement.","rationale":"Recurrent postmenopausal bleeding warrants further evaluation, including endometrial assessment, even after a reassuring earlier measurement."}]},"note":"Removed unverified edition attribution; emphasized evaluation for recurrent postmenopausal bleeding."}
+{"id":"W02-OG-339","decision":"keep","answer":3,"note":"New heavy day-10 bleeding lies in the secondary PPH interval."}
+{"id":"W02-OG-282","decision":"keep","answer":0,"note":"Negative assessment lowers current PPROM likelihood, not future risk."}
+{"id":"W02-OG-286","decision":"fix","answer":1,"fix":{"options":[{"text":"A normal count excludes intrauterine infection until a second count rises.","rationale":"A single white cell count does not rule it out."},{"text":"Promptly reassess for intrauterine infection despite the normal white cell count.","rationale":"Uterine tenderness and fetal tachycardia after PPROM are warning signs. Assess clinical findings, fetal heart rate and laboratory results together; do not rely on one normal count."},{"text":"Fetal tachycardia alone confirms intrauterine infection.","rationale":"No single fetal heart rate finding is held to be definitive."},{"text":"Tenderness establishes placental abruption as the explanation.","rationale":"Tenderness is not specific enough to select that diagnosis here."}]},"note":"Made prompt reassessment explicit given infection red flags despite a normal white count."}
+{"id":"W02-OG-294","decision":"keep","answer":0,"note":"Early prolonged oligohydramnios risks pulmonary hypoplasia."}
+{"id":"W02-OG-300","decision":"keep","answer":3,"note":"PPROM counseling includes maternal and fetal risks and preferences."}
+{"id":"W02-OG-038","decision":"keep","answer":2,"note":"Pulmonary edema and platelets below 100 × 10⁹/L are qualifying features."}
+{"id":"W02-OG-039","decision":"keep","answer":1,"note":"A pressure rise alone does not establish superimposed preeclampsia."}
+{"id":"W02-OG-040","decision":"keep","answer":3,"note":"New disease on postpartum day six fits delayed onset."}
+{"id":"W02-OG-041","decision":"keep","answer":2,"note":"Low ratio addresses a one-week study outcome, not the whole pregnancy."}
+{"id":"W02-OG-042","decision":"keep","answer":1,"note":"ISSHP includes uteroplacental dysfunction with new hypertension."}
+{"id":"W02-OG-863","decision":"keep","answer":2,"note":"Heavy proteinuria alone is not an ACOG severe feature."}
+{"id":"W02-OG-291","decision":"drop","note":"Borderline fetal fibronectin triage depends on the precise NICE assay rule; cannot verify inclusion of 50 offline."}
+{"id":"W02-OG-292","decision":"keep","answer":2,"note":"Progressive 4 to 6 cm with regular contractions establishes labour."}
+{"id":"W02-OG-702","decision":"fix","answer":3,"fix":{"stem":"For a Turner syndrome teaching record, the relevant aortic diameter is 36 mm and body surface area is 1.40 m². What is the aortic size index (diameter divided by body surface area)?","options":[{"text":"36.0 mm/m², identical to the absolute diameter","rationale":"The absolute diameter has not been indexed in this answer."},{"text":"20.0 mm/m²","rationale":"The directly calculated ratio is higher."},{"text":"15.6 mm/m²","rationale":"This is not the ratio of diameter to body surface area."},{"text":"25.7 mm/m²","rationale":"The diameter divided by surface area gives approximately 25.7."}]},"note":"Removed unverified risk brackets and used the stated diameter and BSA to test indexing only."}
+{"id":"W02-OG-169","decision":"keep","answer":2,"note":"Underlying pathology, not severity, distinguishes secondary pain."}
+{"id":"W02-OG-366","decision":"keep","answer":0,"note":"Same-site recurrence warrants assessment for an underlying lesion."}
+{"id":"W02-OG-348","decision":"keep","answer":1,"note":"Decreasing red-to-brown discharge fits normal lochia."}
+{"id":"W02-OG-111","decision":"fix","answer":1,"fix":{"stem":"A 29-year-old has established persistent ovulatory dysfunction plus confirmed hyperandrogenism after relevant alternative diagnoses are excluded. Under the 2023 international PCOS guideline for adults, what follows from the absence of an ovarian morphology report?"},"note":"Replaced unspecified current PMOS reference with the established adult PCOS diagnostic framework."}

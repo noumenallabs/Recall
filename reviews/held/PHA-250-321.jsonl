@@ -1,0 +1,72 @@
+{"id": "W02-PH-615", "decision": "keep", "answer": 3, "note": "ICH M9 excludes narrow therapeutic index products despite high solubility and permeability."}
+{"id": "W02-PH-622", "decision": "keep", "answer": 2, "note": "Labetalol interference can raise apparent urinary catecholamines in a method-specific fashion."}
+{"id": "W02-PH-628", "decision": "keep", "answer": 2, "note": "CAST separated ectopy suppression from excess mortality with encainide or flecainide."}
+{"id": "W02-PH-653", "decision": "keep", "answer": 2, "note": "Amoxicillin-clavulanate liver injury may be predominantly cholestatic."}
+{"id": "W02-PH-654", "decision": "keep", "answer": 3, "note": "An amoxicillin rash in mononucleosis does not settle persistent sensitization."}
+{"id": "W02-PH-691", "decision": "keep", "answer": 1, "note": "An atypical femoral fracture signal can coexist with reduced typical fragility fractures."}
+{"id": "W02-PH-701", "decision": "keep", "answer": 2, "note": "A first fixed-dose combination can require assessment despite prior separate constituent approvals."}
+{"id": "W02-PH-702", "decision": "keep", "answer": 2, "note": "Rule 101 waiver consideration is distinct from automatic Indian marketing authorization."}
+{"id": "W02-PH-703", "decision": "keep", "answer": 3, "note": "The NDCT modified-release exception can outlast the ordinary four-year period."}
+{"id": "W02-PH-707", "decision": "keep", "answer": 3, "note": "A study commitment does not substitute for a formal FDA pediatric Written Request."}
+{"id": "W02-PH-708", "decision": "fix", "answer": 0, "fix": {"stem": "A fictional marketing authorization holder receives an incomplete safety lead on Monday that lacks an identifiable patient. On Wednesday its authorized report collector receives the last missing minimum criterion, completing an otherwise qualifying case. An internal medical reviewer signs it on Friday. Which point is day zero for this postapproval safety report under ICH E2D(R1)?"}, "note": "Named the postapproval ICH reporting framework so the minimum-criteria receipt rule has a clear scope."}
+{"id": "W02-PH-710", "decision": "keep", "answer": 0, "note": "AB1 and AB2 distinguish reference groups rather than ranking efficacy."}
+{"id": "W02-PH-712", "decision": "keep", "answer": 3, "note": "Priority review concerns timing; accelerated approval can rely on a surrogate with confirmation required."}
+{"id": "W02-PH-713", "decision": "keep", "answer": 3, "note": "PLLR pregnancy labeling separates risk summary, clinical considerations and data."}
+{"id": "W02-PH-717", "decision": "keep", "answer": 3, "note": "ICH E19 selective collection preserves serious events and specified events of special interest."}
+{"id": "W02-PH-720", "decision": "keep", "answer": 1, "note": "Partial reliance on external findings with new evidence for differences fits 505(b)(2)."}
+{"id": "W02-PH-722", "decision": "keep", "answer": 2, "note": "Tissue gadolinium retention alone cannot establish comparative neurological harm."}
+{"id": "W02-PH-723", "decision": "keep", "answer": 0, "note": "Gadodiamide can falsely depress colorimetric calcium despite stable ionized and elemental results."}
+{"id": "W02-PH-725", "decision": "keep", "answer": 3, "note": "Prior reaction to the same iodinated contrast class is more specific than shellfish or antiseptic allergy."}
+{"id": "W02-PH-730", "decision": "keep", "answer": 3, "note": "Mebrofenin has higher hepatic extraction than disofenin, distinct from bowel transit."}
+{"id": "W02-PH-736", "decision": "keep", "answer": 1, "note": "CYP2B6 status modifies efavirenz CNS risk without determining individual symptoms."}
+{"id": "W02-PH-740", "decision": "keep", "answer": 1, "note": "A hearing endpoint in localized pediatric tumors does not establish metastatic outcomes."}
+{"id": "W02-PH-743", "decision": "keep", "answer": 3, "note": "Ethanol-associated etretinate formation can prolong retinoid exposure after acitretin declines."}
+{"id": "W02-PH-747", "decision": "keep", "answer": 0, "note": "Local deoxycholic acid disrupts cell membranes rather than merely mobilizing fat."}
+{"id": "W02-PH-752", "decision": "keep", "answer": 1, "note": "Intertriginous dermatitis is a plausible local reaction to mechlorethamine gel."}
+{"id": "W02-PH-761", "decision": "keep", "answer": 1, "note": "Levonorgestrel-related cervical mucus effects are compatible with continued ovulation."}
+{"id": "W02-PH-765", "decision": "keep", "answer": 1, "note": "LIBERTY distinguished uterine volume reduction from nonsignificant fibroid volume change."}
+{"id": "W02-PH-769", "decision": "keep", "answer": 2, "note": "Elagolix follow-up shows partial, not demonstrated complete, bone density recovery."}
+{"id": "W02-PH-770", "decision": "keep", "answer": 3, "note": "Bazedoxifene antagonizes uterine estrogen receptors without acting as a progestogen."}
+{"id": "W02-PH-774", "decision": "keep", "answer": 0, "note": "Return to fertility can be delayed after depot medroxyprogesterone without permanent infertility."}
+{"id": "W02-PH-775", "decision": "keep", "answer": 1, "note": "Nonoxynol-9 does not protect against STIs and may cause epithelial irritation."}
+{"id": "W02-PH-777", "decision": "keep", "answer": 0, "note": "A retained histrelin fragment can maintain suppression after apparent removal."}
+{"id": "W02-PH-779", "decision": "keep", "answer": 3, "note": "Melanocyte MC1 activation links bremelanotide to increased pigmentation."}
+{"id": "W02-PH-790", "decision": "keep", "answer": 0, "note": "A QTc change is not a ventricular arrhythmia incidence estimate."}
+{"id": "W02-PH-798", "decision": "keep", "answer": 2, "note": "Nifurtimox appetite and weight changes require separate reporting from vomiting."}
+{"id": "W02-PH-807", "decision": "keep", "answer": 0, "note": "Early normal counts cannot exclude delayed lomustine marrow toxicity."}
+{"id": "W02-PH-823", "decision": "keep", "answer": 3, "note": "CAP defined BPD by oxygen use at a set postmenstrual age, not apnea counts."}
+{"id": "W02-PH-832", "decision": "keep", "answer": 0, "note": "Bronchospasm with zanamivir has been reported even without known airway disease."}
+{"id": "W02-PH-835", "decision": "keep", "answer": 2, "note": "Carotid chemoreceptor stimulation explains doxapram's respiratory drive effect."}
+{"id": "W02-PH-842", "decision": "keep", "answer": 2, "note": "Lorcaserin's separate cancer imbalance prompted the FDA withdrawal request."}
+{"id": "W02-PH-845", "decision": "keep", "answer": 0, "note": "The 2020 canagliflozin label change removed the boxed warning, not the amputation risk."}
+{"id": "W02-PH-855", "decision": "keep", "answer": 2, "note": "Afamelanotide-induced eumelanin can improve light tolerance without correcting heme synthesis."}
+{"id": "W02-PH-869", "decision": "keep", "answer": 1, "note": "EAGLES randomized medication within cohorts, not psychiatric history."}
+{"id": "W02-PH-880", "decision": "keep", "answer": 3, "note": "Lack of a consistent prodrome cannot exclude severe nefazodone liver injury."}
+{"id": "W02-PH-883", "decision": "keep", "answer": 3, "note": "Folate-dependent one-carbon metabolism contributes to oxidative clearance of formate."}
+{"id": "W02-PH-886", "decision": "keep", "answer": 3, "note": "Normoglycemic glycosuria and phosphate wasting fit deferasirox-associated proximal tubulopathy."}
+{"id": "W02-PH-893", "decision": "fix", "answer": 3, "fix": {"stem": "An archived animal study of cardiac electrical responses compares a bicarbonate condition that changes both plasma sodium and pH with control. It also includes independent comparator conditions changing only one of those properties. What is the methodological value of those independent comparisons?"}, "note": "Made the electrical animal model explicit to match the comparator and endpoint rationales."}
+{"id": "W02-PH-895", "decision": "fix", "answer": 2, "fix": {"options": [{"text": "Selective destruction of the receptor's DNA-binding domain", "rationale": "GABA receptors are membrane receptors without a DNA-binding domain, and the model documents preserved responses to supplied ligand."}, {"text": "Lower sensitivity of GABA receptors to supplied ligand", "rationale": "The study separately shows preserved receptor response."}, {"text": "Reduced activity of a pyridoxal-phosphate-dependent step in GABA production", "rationale": "Glutamate decarboxylase needs pyridoxal phosphate to synthesize GABA. Cofactor depletion can lower GABA production while receptor responses remain intact."}, {"text": "Increased GABA synthesis through glutamate decarboxylase", "rationale": "The direction of transmitter change is decreased."}]}, "note": "Corrected the receptor distractor rationale and identified glutamate decarboxylase as the cofactor-dependent step."}
+{"id": "W02-PH-906", "decision": "keep", "answer": 1, "note": "Asfotase alfa can interfere with ALP-based detection of unrelated analytes."}
+{"id": "W02-PH-907", "decision": "keep", "answer": 1, "note": "A slower motor-language decline against historical controls does not imply functional restoration."}
+{"id": "W02-PH-909", "decision": "keep", "answer": 0, "note": "Elosulfase walk and stair-climb endpoints did not show identical evidence of benefit."}
+{"id": "W02-PH-910", "decision": "keep", "answer": 1, "note": "IDS deletions or rearrangements can mark higher antibody risk without proving clinical anaphylaxis."}
+{"id": "W02-PH-920", "decision": "keep", "answer": 3, "note": "Cardiac T2* reflects tissue iron rather than interchangeable serum ferritin changes."}
+{"id": "W02-PH-930", "decision": "keep", "answer": 1, "note": "Tolcapone COMT inhibition does not exclude its separate severe hepatic risk."}
+{"id": "W02-PH-932", "decision": "keep", "answer": 3, "note": "Apomorphine's 5-HT3 antagonist interaction cannot be generalized to all antiemetics."}
+{"id": "W02-PH-941", "decision": "keep", "answer": 2, "note": "CRM197 carrier in pneumococcal vaccine does not replace diphtheria vaccination."}
+{"id": "W02-PH-942", "decision": "keep", "answer": 1, "note": "Passive antibody can attenuate a new immune response to live measles vaccine."}
+{"id": "W02-PH-945", "decision": "keep", "answer": 0, "note": "Transient HBsAg detection after vaccination need not reflect replicating infection."}
+{"id": "W02-PH-948", "decision": "keep", "answer": 1, "note": "Passive anti-HBc transfer by IVIG can explain a newly positive assay."}
+{"id": "W02-PH-953", "decision": "keep", "answer": 2, "note": "Similar PT/INR changes after eptacog beta cannot replace observed bleeding outcomes."}
+{"id": "W02-PH-960", "decision": "keep", "answer": 0, "note": "EPO-neutralizing antibodies with isolated reticulocytopenia support pure red cell aplasia."}
+{"id": "W02-PH-963", "decision": "keep", "answer": 0, "note": "Normal prior counts do not preclude later felbamate-associated aplastic anemia."}
+{"id": "W02-PH-967", "decision": "keep", "answer": 0, "note": "PREDICT-1 distinguished residual clinical suspicions from absent confirmed cases after screening."}
+{"id": "W02-PH-980", "decision": "keep", "answer": 2, "note": "Clofazimine crystals can accumulate within intestinal histiocytes independently of skin pigmentation."}
+{"id": "W02-PH-987", "decision": "fix", "answer": 1, "fix": {"stem": "A graph plots each participant's standing systolic pressure before midodrine and at several times afterward, showing an increase. The methods report that all their measurements were obtained upright. Which labeled safety outcome remains unevaluated by the graph?"}, "note": "Specified participant-level serial upright data, leaving supine hypertension as the only unmeasured outcome."}
+{"id": "W02-PH-993", "decision": "keep", "answer": 1, "note": "Reduced tubular secretion explains a small ranolazine creatinine rise with unchanged filtration."}
+{"id": "W02-PH-636", "decision": "keep", "answer": 3, "note": "Terlipressin kidney response and serious respiratory risks are distinct outcomes."}
+{"id": "W02-PH-685", "decision": "keep", "answer": 1, "note": "Urate oxidation generates peroxide relevant to oxidative injury in G6PD deficiency."}
+{"id": "W02-PH-824", "decision": "keep", "answer": 1, "note": "Adjudicated pneumonia and COPD exacerbation remain distinct despite overlapping symptoms."}
+{"id": "W02-PH-853", "decision": "fix", "answer": 2, "fix": {"stem": "In a teaching model of eplontersen exposure with unchanged dietary vitamin A intake, transthyretin falls together with fasting serum retinol, while the observed appearance of dietary retinyl esters after a meal remains unchanged. Which explanation best fits the paired drug and nutrient findings?"}, "note": "Made equal dietary input explicit to match the rationale distinguishing circulating retinol transport from absorption."}
+{"id": "W02-PH-881", "decision": "keep", "answer": 3, "note": "Acetylcysteine trial participants already had liver failure when survival and complications were assessed."}
+{"id": "W02-PH-888", "decision": "keep", "answer": 1, "note": "Hydroxocobalamin discoloration can mimic a blood leak on an optical dialysis monitor."}

@@ -1,0 +1,72 @@
+{"id":"W02-OG-232","decision":"keep","note":"Tubal extension is IIIA1; subserosal uterine involvement IIIA2.","answer":0}
+{"id":"W02-OG-285","decision":"keep","note":"Reduced fluid can support but not diagnose PPROM.","answer":3}
+{"id":"W02-OG-412","decision":"fix","note":"Named the ovarian carcinoma setting missing from the stem. Surgical spill is IC1; preoperative rupture is IC2.","fix":{"stem":"Two patients have ovarian carcinoma otherwise confined to the ovary, with negative washings and no surface tumor. In X the capsule was intact until surgical spill. In Y the capsule ruptured before surgery. Which FIGO staging pair reflects those events?"},"answer":1}
+{"id":"W02-OG-421","decision":"keep","note":"Primary peritoneal carcinoma cannot be FIGO I on the basis of clear ovaries.","answer":0}
+{"id":"W02-OG-426","decision":"keep","note":"Fixed or ulcerated inguinofemoral metastasis in vulvar carcinoma is IVA.","answer":1}
+{"id":"W02-OG-454","decision":"fix","note":"Replaced ambiguous “figure” with “sensitivity estimate”; this is a test-performance question requiring no image or invented data.","fix":{"stem":"A teaching service wants to advertise the reported sensitivity of a molecular BV assay in patients with discharge as if the same sensitivity estimate were proven for asymptomatic screening. Which interpretation follows CDC guidance?"},"answer":2}
+{"id":"W02-OG-463","decision":"keep","note":"Isolated echogenic intracardiac focus after low-risk cfDNA is a normal variant.","answer":2}
+{"id":"W02-OG-464","decision":"keep","note":"Choroid plexus cyst prompts discussion of trisomy 18 risk, not diagnosis.","answer":3}
+{"id":"W02-OG-564","decision":"keep","note":"Postmenopausal enlarging myometrial mass raises suspicion without proving sarcoma.","answer":1}
+{"id":"W02-OG-589","decision":"keep","note":"Incomplete evacuation sequence limits exclusion of dynamic intussusception.","answer":0}
+{"id":"W02-OG-597","decision":"keep","note":"One smooth complete septum gives bilocular O-RADS US 2 at 5 cm.","answer":3}
+{"id":"W02-OG-598","decision":"keep","note":"Sub-3 mm irregularity differs from a nonpapillary solid projection.","answer":0}
+{"id":"W02-OG-600","decision":"keep","note":"Late postmenopausal hemorrhagic appearance requires descriptor-based reassessment.","answer":1}
+{"id":"W02-OG-601","decision":"keep","note":"Typical small follicle and corpus luteum are physiologic before menopause.","answer":2}
+{"id":"W02-OG-602","decision":"keep","note":"Normal-ovary torsion and known uterine origin lie outside malignancy scoring scope.","answer":1}
+{"id":"W02-OG-603","decision":"keep","note":"At 35 seconds, solid tissue brighter than myometrium meets fallback MRI 5 criteria.","answer":0}
+{"id":"W02-OG-604","decision":"keep","note":"Contralateral lesions retain individual O-RADS MRI scores.","answer":2}
+{"id":"W02-OG-605","decision":"keep","note":"Smooth enhancing septa without solid tissue fit MRI 3 in a multilocular cyst.","answer":1}
+{"id":"W02-OG-606","decision":"keep","note":"Small characteristic dermoid plug and substantial enhancing tissue differ: MRI 2 versus 4.","answer":2}
+{"id":"W02-OG-609","decision":"keep","note":"Matched fat suppression supports macroscopic lipid.","answer":2}
+{"id":"W02-OG-614","decision":"keep","note":"Smooth dilated tubes with simple versus nonsimple fluid fit MRI 2 versus 3.","answer":0}
+{"id":"W02-OG-615","decision":"keep","note":"Without myometrium a slow shoulderless curve remains distinguishable, not intermediate versus high.","answer":0}
+{"id":"W02-OG-967","decision":"keep","note":"Screening requires timely evaluation and access to care and follow-up.","answer":3}
+{"id":"W02-OG-976","decision":"fix","note":"Named depression, the missing subject of the Canadian screening recommendation, and distinguished symptomatic assessment.","fix":{"stem":"A Canadian teaching clinic cites the 2022 Canadian Task Force recommendation against routine questionnaire-based depression screening for all pregnant and postpartum people. A patient now describes persistent depressive symptoms. How should the recommendation’s scope be interpreted?"},"answer":2}
+{"id":"W02-OG-120","decision":"keep","note":"Renal and vertebral anomalies can accompany Müllerian agenesis.","answer":2}
+{"id":"W02-OG-453","decision":"keep","note":"Lower wet-mount sensitivity explains discordant positive Trichomonas NAAT.","answer":0}
+{"id":"W02-OG-739","decision":"keep","note":"Only X meets both MAC2021 depth and acute-angle requirements.","answer":3}
+{"id":"W02-OG-741","decision":"keep","note":"Septate single cervix is C1; separate cervical bodies are C2.","answer":0}
+{"id":"W02-OG-752","decision":"keep","note":"Eight of 12 mm exceeds half the wall but not 1 cm.","answer":2}
+{"id":"W02-OG-776","decision":"keep","note":"Rapid coupled 440:220 atrial and ventricular rates support flutter with 2:1 conduction.","answer":3}
+{"id":"W02-OG-043","decision":"keep","note":"Hemolysis and transaminase elevation are separate HELLP domains.","answer":0}
+{"id":"W02-OG-023","decision":"keep","note":"A yolk sac in the ovarian lesion distinguishes gestational tissue from corpus luteum.","answer":0}
+{"id":"W02-OG-149","decision":"keep","note":"Programmed-cycle association does not establish causality from freezing.","answer":1}
+{"id":"W02-OG-616","decision":"keep","note":"The supplied framework accepts biochemical pregnancy documentation.","answer":2}
+{"id":"W02-OG-795","decision":"keep","note":"A complete mole can coexist with a separate nonmolar twin.","answer":1}
+{"id":"W02-OG-037","decision":"keep","note":"Verified preconception hypertension establishes chronic status despite later coding.","answer":2}
+{"id":"W02-OG-409","decision":"fix","note":"Highlighted the emergency: sudden shoulder or RUQ pain with falling hemoglobin in HELLP can mean hepatic hematoma or rupture.","fix":{"options":[{"text":"Uncomplicated biliary colic.","rationale":"Pain can radiate to the shoulder, but uncomplicated colic would not explain the simultaneous haemoglobin decline."},{"text":"Hepatic subcapsular haematoma.","rationale":"Abrupt upper abdominal or shoulder pain with falling hemoglobin in HELLP raises concern for hepatic subcapsular hematoma and possible rupture. This warrants immediate emergency assessment."},{"text":"Acute hepatitis causing isolated transaminase elevation.","rationale":"That would not best explain sudden localized pain with a new decline in haemoglobin."},{"text":"Intrahepatic cholestasis of pregnancy.","rationale":"That typically centers on pruritus and altered bile acids, not this new localized pain and haemoglobin decline."}]},"answer":1}
+{"id":"W02-OG-865","decision":"fix","note":"Restored the medication-unresponsive and unexplained qualifiers in ACOG's severe headache criterion.","fix":{"options":[{"text":"No. ACOG specifies a new headache unresponsive to medication and not explained by an alternative diagnosis.","rationale":"This headache has an established alternative cause and does not meet that severe-feature criterion."},{"text":"No, headaches can never be considered in the framework","rationale":"A new headache unresponsive to medication and not accounted for by an alternative diagnosis can qualify."},{"text":"Yes, any headache qualifies regardless of attribution","rationale":"The listed feature specifically excludes headaches explained by alternate diagnoses."},{"text":"Yes, but only if the headache is described as lateral","rationale":"The criterion is not determined by side."}]},"answer":0}
+{"id":"W02-OG-866","decision":"keep","note":"NICE PlGF testing concerns suspected preterm disease, not asymptomatic term screening.","answer":3}
+{"id":"W02-OG-867","decision":"keep","note":"PlGF supplements evaluation, not determination of planned early birth.","answer":2}
+{"id":"W02-OG-869","decision":"keep","note":"NICE specifies once per suspected episode, not daily or lifetime.","answer":2}
+{"id":"W02-OG-131","decision":"fix","note":"Anchored the usual infertility intervals to ASRM and clarified exposure; patients over 40 may warrant earlier assessment.","fix":{"stem":"Two couples without known infertility risk factors have had regular unprotected intercourse for seven months without conception. The female partners are 29 and 37. Under ASRM's usual age-based approach, who has reached the threshold for fertility evaluation?","options":[{"text":"Both have reached the standard 12-month threshold.","rationale":"Seven months is less than twelve, and the ages have different usual evaluation thresholds."},{"text":"The younger, but not the older, patient has reached the usual age-based threshold.","rationale":"The shorter interval applies to the older patient."},{"text":"The framework imposes an identical usual interval for every adult age.","rationale":"The usual duration before evaluation is shorter with older reproductive age."},{"text":"The 37-year-old has passed the usual six-month threshold; the 29-year-old has not reached the usual twelve-month threshold.","rationale":"Absent earlier indications, ASRM generally uses 12 months under age 35 and six months from age 35. More immediate evaluation may be appropriate over age 40."}]},"answer":3}
+{"id":"W02-OG-132","decision":"keep","note":"Ovulatory and male factors may coexist without equal attribution.","answer":0}
+{"id":"W02-OG-133","decision":"keep","note":"Transient spasm or technique can mimic proximal tubal obstruction.","answer":1}
+{"id":"W02-OG-134","decision":"keep","note":"Hydrosalpinx can affect implantation despite IVF bypassing tubal fertilization.","answer":2}
+{"id":"W02-OG-136","decision":"keep","note":"Two pronuclei do not guarantee euploidy.","answer":0}
+{"id":"W02-OG-138","decision":"keep","note":"Sperm concentration can vary across samples without a reporting error.","answer":1}
+{"id":"W02-OG-139","decision":"keep","note":"Reference centiles do not separate all fertile from infertile people.","answer":3}
+{"id":"W02-OG-140","decision":"keep","note":"Viable but immotile sperm explain higher vitality than motility.","answer":0}
+{"id":"W02-OG-141","decision":"keep","note":"High FSH and reduced testicular volume favor impaired spermatogenesis.","answer":0}
+{"id":"W02-OG-143","decision":"keep","note":"Normal concentration and motility do not establish DNA integrity.","answer":0}
+{"id":"W02-OG-144","decision":"keep","note":"Luminal patency can coexist with external adhesions.","answer":3}
+{"id":"W02-OG-317","decision":"keep","note":"Cord alongside versus past presenting part distinguishes occult from overt prolapse.","answer":1}
+{"id":"W02-OG-546","decision":"keep","note":"Mosaic biopsy signal cannot establish all future fetal cell genotypes.","answer":0}
+{"id":"W02-OG-549","decision":"keep","note":"First polar body without intact germinal vesicle supports MII maturity.","answer":2}
+{"id":"W02-OG-553","decision":"keep","note":"Fragmentation adds morphology information beyond blastomere count.","answer":2}
+{"id":"W02-OG-555","decision":"keep","note":"Age at oocyte freezing remains relevant independently of current patient age.","answer":3}
+{"id":"W02-OG-607","decision":"keep","note":"Localized tube twist with separate untwisted ovary supports isolated tubal torsion.","answer":3}
+{"id":"W02-OG-647","decision":"fix","note":"Added prompt verification of fetal rate when maternal pulse substitution could mask loss of the fetal signal.","fix":{"options":[{"text":"The peaks establish fetal accelerations with normal recovery","rationale":"A label on the monitor does not independently establish the source of the beats."},{"text":"The synchronized peaks establish persistent fetal tachycardia","rationale":"The trace does not demonstrate a continuous verified fetal baseline."},{"text":"The channel may be tracking maternal heart rate during the peaks","rationale":"Beat-for-beat synchrony with the maternal pulse suggests signal substitution. The fetal heart rate needs prompt independent verification rather than labeling these peaks reassuring accelerations."},{"text":"The paired maternal tracing confirms two independent fetal signals","rationale":"The comparison is one maternal and one purported fetal channel, not two fetal sources."}]},"answer":2}
+{"id":"W02-OG-755","decision":"keep","note":"Association with obstetric complications cannot be extended to proven infertility causation.","answer":0}
+{"id":"W02-OG-759","decision":"keep","note":"Stomach and descending aorta normally lie on fetal left, not necessarily screen left.","answer":0}
+{"id":"W02-OG-137","decision":"keep","note":"Normal ovulation and tubal patency support residual unexplained classification.","answer":2}
+{"id":"W02-OG-657","decision":"keep","note":"STRAW −3b permits lower reserve markers before cycle changes.","answer":1}
+{"id":"W02-OG-050","decision":"keep","note":"Placental ALP can increase total activity without hepatocellular injury.","answer":1}
+{"id":"W02-OG-054","decision":"keep","note":"Valid pregnancy-specific creatinine limits take precedence over a nonpregnant flag.","answer":2}
+{"id":"W02-OG-101","decision":"keep","note":"A scar niche is not synonymous with symptomatic scar disorder.","answer":2}
+{"id":"W02-OG-107","decision":"keep","note":"Low VWF activity relative to antigen supports qualitative dysfunction, not a subtype.","answer":0}
+{"id":"W02-OG-236","decision":"keep","note":"FSH on combined hormonal contraception is unreliable for menopause diagnosis.","answer":1}
+{"id":"W02-OG-260","decision":"keep","note":"Under six months, LAM also requires amenorrhea and full or nearly full breastfeeding.","answer":0}
+{"id":"W02-OG-264","decision":"keep","note":"Early postpartum VTE risk informs combined hormonal restrictions.","answer":0}
+{"id":"W02-OG-279","decision":"keep","note":"Spontaneous labor or PPROM defines onset even if birth is subsequently assisted.","answer":0}
+{"id":"W02-OG-280","decision":"keep","note":"Prelabor rupture at 34+2 weeks fits PPROM even when labor follows.","answer":1}

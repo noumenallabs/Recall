@@ -1,0 +1,72 @@
+{"id": "W02-PH-694", "decision": "keep", "answer": 0, "note": "Lack of excess observed human osteosarcoma does not prove zero risk or erase an animal signal."}
+{"id": "W02-PH-006", "decision": "keep", "answer": 2, "note": "Omeprazole can inhibit CYP2C19-mediated clopidogrel activation."}
+{"id": "W02-PH-666", "decision": "keep", "answer": 1, "note": "The clopidogrel acyl glucuronide can inhibit CYP2C8 independently of the platelet-active thiol."}
+{"id": "W02-PH-225", "decision": "keep", "answer": 0, "note": "Nicotine alone did not reproduce the smoking-associated change in theophylline clearance."}
+{"id": "W02-PH-354", "decision": "keep", "answer": 3, "note": "Cilostazol's heart-failure warning draws on mortality findings with other PDE3 inhibitors."}
+{"id": "W02-PH-046", "decision": "keep", "answer": 2, "note": "Capacity-limited phenytoin metabolism produces a disproportionate steady-state concentration rise."}
+{"id": "W02-PH-120", "decision": "keep", "answer": 3, "note": "Reversible cangrelor occupancy can prevent persistent P2Y12 binding by active clopidogrel."}
+{"id": "W02-PH-171", "decision": "keep", "answer": 2, "note": "Delamanid metabolite DM-6705 contributes QT-related information beyond parent exposure."}
+{"id": "W02-PH-172", "decision": "keep", "answer": 3, "note": "Renally adjusted cefepime exposure does not exclude reported encephalopathy or myoclonus."}
+{"id": "W02-PH-231", "decision": "keep", "answer": 2, "note": "A light-exposed rash is compatible with pirfenidone photosensitivity without proving causality."}
+{"id": "W02-PH-339", "decision": "keep", "answer": 2, "note": "Active 3-desacetylvecuronium can contribute to sustained blockade as parent drug declines."}
+{"id": "W02-PH-410", "decision": "keep", "answer": 3, "note": "Lower filtration decreases carboplatin clearance and raises AUC at fixed systemic input."}
+{"id": "W02-PH-420", "decision": "keep", "answer": 3, "note": "Prolonged vandetanib elimination explains residual QT effects without another exposure."}
+{"id": "W02-PH-456", "decision": "keep", "answer": 1, "note": "Ganciclovir can depress multiple blood cell lines, not just circulating neutrophils."}
+{"id": "W02-PH-493", "decision": "keep", "answer": 1, "note": "Increased intact FGF23 can drive iron formulation-associated urinary phosphate losses."}
+{"id": "W02-PH-497", "decision": "keep", "answer": 2, "note": "Identifying resin at an ulcer establishes local exposure, not sole causation."}
+{"id": "W02-PH-621", "decision": "keep", "answer": 2, "note": "Simultaneous ACE and neprilysin inhibition can impair bradykinin degradation and raise angioedema risk."}
+{"id": "W02-PH-624", "decision": "keep", "answer": 1, "note": "Rapid landiolol offset does not prevent bradycardia while beta receptors are blocked."}
+{"id": "W02-PH-649", "decision": "keep", "answer": 3, "note": "Increased rifabutin exposure supports a possible contribution to uveitis."}
+{"id": "W02-PH-683", "decision": "keep", "answer": 3, "note": "Archived lesinurad renal risk was particularly concerning with stand-alone exposure."}
+{"id": "W02-PH-729", "decision": "keep", "answer": 2, "note": "Poor diuretic response limits interpretation of delayed renogram washout."}
+{"id": "W02-PH-744", "decision": "keep", "answer": 3, "note": "Cantharidin vesiculation documents a local reaction, not lesion clearance."}
+{"id": "W02-PH-766", "decision": "keep", "answer": 3, "note": "Removing an intact dinoprostone reservoir stops further release without clearing absorbed drug."}
+{"id": "W02-PH-782", "decision": "keep", "answer": 1, "note": "Host CYP2D6-dependent primaquine activation can affect recurrence without proving pathogen resistance."}
+{"id": "W02-PH-788", "decision": "fix", "answer": 3, "fix": {"stem": "In a retrospective atovaquone study, matched oral dose histories are recorded. Participants experiencing vomiting or diarrhea have lower measured drug exposure while the data estimating systemic elimination are unchanged. Which variable best accounts for the result?"}, "note": "Distinguished comparable oral intake from lower measured systemic atovaquone exposure."}
+{"id": "W02-PH-796", "decision": "fix", "answer": 1, "fix": {"options": [{"text": "A high peripheral plasma concentration establishes equivalent brain exposure", "rationale": "A barrier limits translation from systemic exposure to CNS access."}, {"text": "Poor blood–brain barrier penetration can leave brain exposure inadequate despite detectable plasma drug", "rationale": "This is the limiting property noted in the WHO guidance."}, {"text": "CNS involvement necessarily allows all circulating drugs to equilibrate with brain tissue", "rationale": "The clinical distinction survives even with identifiable CNS illness."}, {"text": "A drug excreted in urine must first reach every protected tissue compartment", "rationale": "Systemic distribution varies by tissue; urinary disposition cannot establish CNS entry."}]}, "note": "Replaced an irrelevant protein distractor with a drug-distribution claim; suramin is not a protein."}
+{"id": "W02-PH-800", "decision": "keep", "answer": 3, "note": "Ulcerated bowel can increase paromomycin absorption and renal toxicity risk."}
+{"id": "W02-PH-814", "decision": "keep", "answer": 3, "note": "Cutaneous excretion of thiotepa or metabolites explains perspiration-associated irritation."}
+{"id": "W02-PH-827", "decision": "keep", "answer": 2, "note": "An oral treprostinil interaction cannot quantify the effect of inhaled exposure."}
+{"id": "W02-PH-837", "decision": "keep", "answer": 3, "note": "Abrupt loss of epoprostenol delivery can cause rebound rather than loss of response at stable exposure."}
+{"id": "W02-PH-848", "decision": "keep", "answer": 1, "note": "Nasal glucagon uptake does not require active inhalation or lung deposition."}
+{"id": "W02-PH-871", "decision": "keep", "answer": 1, "note": "External warming can increase transdermal methylphenidate absorption."}
+{"id": "W02-PH-872", "decision": "keep", "answer": 2, "note": "Viloxazine inhibition of CYP1A2 can raise substrate exposure through reduced clearance."}
+{"id": "W02-PH-879", "decision": "keep", "answer": 2, "note": "Low CYP2C19 activity reduces active N-desmethylclobazam clearance."}
+{"id": "W02-PH-885", "decision": "keep", "answer": 3, "note": "Edetate disodium substitution for the calcium-containing salt risks severe hypocalcemia."}
+{"id": "W02-PH-887", "decision": "keep", "answer": 2, "note": "Prussian blue stool discoloration reflects gut presence rather than contaminant clearance."}
+{"id": "W02-PH-900", "decision": "fix", "answer": 1, "fix": {"stem": "A historical formulation review compares the chelating activity of the U.S. BAL in Oil (dimercaprol) formulation with an allergy warning specific to its oil vehicle. Which label detail makes those two considerations distinct?"}, "note": "Named the peanut-oil formulation explicitly so the vehicle claim is not generalized to all dimercaprol products."}
+{"id": "W02-PH-241", "decision": "keep", "answer": 0, "note": "Patient, reporter and suspected event are present; the suspect product is missing."}
+{"id": "W02-PH-242", "decision": "keep", "answer": 1, "note": "A PvPI report conveys suspicion rather than establishing product fault."}
+{"id": "W02-PH-255", "decision": "keep", "answer": 2, "note": "Scientific justification can support extrapolation to another approved reference indication."}
+{"id": "W02-PH-650", "decision": "keep", "answer": 3, "note": "Oritavancin can prolong phospholipid-dependent clot testing without equivalent systemic anticoagulation."}
+{"id": "W02-PH-704", "decision": "fix", "answer": 1, "fix": {"stem": "In a historical compliance exercise, a product covered by Schedule H1 is assigned the ordinary Schedule H label text alone. The compiler argues the two schedules cannot differ because both involve prescription controls. Which correction reflects the distinction under India's drug labeling rules?", "options": [{"text": "Schedule H1 has no distinct package warning.", "rationale": "Schedule H1 has specific warning requirements."}, {"text": "The H1-specific warning must be recognized separately from an ordinary Schedule H label.", "rationale": "India's drug labeling rules distinguish the Schedule H1 warning from the ordinary Schedule H prescription warning."}, {"text": "The distinction itself proves that the product is contraindicated in a specific individual.", "rationale": "A regulatory label requirement is not an individual clinical diagnosis or contraindication determination."}, {"text": "A Schedule H warning is interchangeable with all H1 warnings if the ingredient is identical.", "rationale": "The schedule determines which labeling requirements apply."}]}, "note": "Identified the Indian H1 labeling context instead of referring to an unnamed amendment."}
+{"id": "W02-PH-711", "decision": "keep", "answer": 1, "note": "US biosimilar prescribing differs from pharmacy substitution without prescriber intervention."}
+{"id": "W02-PH-718", "decision": "keep", "answer": 2, "note": "Orphan regulatory exclusivity is distinct from an active-ingredient patent."}
+{"id": "W02-PH-203", "decision": "keep", "answer": 2, "note": "Acid suppression can cause a genuine increase in circulating chromogranin A."}
+{"id": "W02-PH-328", "decision": "keep", "answer": 3, "note": "Acidosis, rhabdomyolysis and cardiorenal dysfunction fit propofol infusion syndrome."}
+{"id": "W02-PH-004", "decision": "keep", "answer": 0, "note": "Ranolazine IKr inhibition affects QT, preventing isolation of its late sodium-current effect."}
+{"id": "W02-PH-104", "decision": "keep", "answer": 2, "note": "Flecainide may increase capture threshold despite intact sensing and delivered output."}
+{"id": "W02-PH-108", "decision": "keep", "answer": 3, "note": "Disopyramide's antimuscarinic action links reduced salivation and impaired bladder emptying."}
+{"id": "W02-PH-116", "decision": "keep", "answer": 3, "note": "Nonsteroidal mineralocorticoid receptor antagonism can still impair potassium excretion."}
+{"id": "W02-PH-235", "decision": "keep", "answer": 2, "note": "Different oxymetazoline study conditions preclude universal claims about rebound."}
+{"id": "W02-PH-243", "decision": "keep", "answer": 2, "note": "An isolated infusion equipment malfunction fits Indian device surveillance through MvPI."}
+{"id": "W02-PH-245", "decision": "keep", "answer": 0, "note": "Expectedness relies on applicable reference information, not familiarity or seriousness alone."}
+{"id": "W02-PH-251", "decision": "keep", "answer": 2, "note": "FDA boxed warnings do not automatically entail a separate REMS."}
+{"id": "W02-PH-254", "decision": "keep", "answer": 1, "note": "An unbranded version marketed under the same NDA fits an authorized generic."}
+{"id": "W02-PH-340", "decision": "keep", "answer": 3, "note": "Brief stimulated alertness is compatible with dexmedetomidine sedation."}
+{"id": "W02-PH-356", "decision": "keep", "answer": 1, "note": "Trimetazidine-associated parkinsonian symptoms improving on withdrawal support a safety signal."}
+{"id": "W02-PH-359", "decision": "keep", "answer": 0, "note": "Separate EPA and EPA/DHA trials cannot isolate the reason their outcomes differ."}
+{"id": "W02-PH-372", "decision": "keep", "answer": 1, "note": "The long-duration alvimopan MI imbalance did not establish causality across settings."}
+{"id": "W02-PH-389", "decision": "keep", "answer": 2, "note": "Everolimus can impair angiogenesis and tissue repair despite adequate early hemostasis."}
+{"id": "W02-PH-397", "decision": "keep", "answer": 2, "note": "Glatiramer anaphylaxis can initially resemble a transient reaction; progression is concerning."}
+{"id": "W02-PH-428", "decision": "keep", "answer": 2, "note": "Zonisamide-associated reduced sweating limits evaporative heat loss."}
+{"id": "W02-PH-434", "decision": "keep", "answer": 1, "note": "Fenfluramine 5-HT2B cardiac risk does not define the exact antiseizure mechanism."}
+{"id": "W02-PH-454", "decision": "keep", "answer": 2, "note": "Foscarnet chelation can lower free calcium without reducing measured total calcium."}
+{"id": "W02-PH-482", "decision": "keep", "answer": 0, "note": "Ethacrynic ototoxicity may persist and concurrent ototoxic agents may increase risk."}
+{"id": "W02-PH-494", "decision": "keep", "answer": 1, "note": "Radiopaque lanthanum carbonate can resemble contrast in bowel contents."}
+{"id": "W02-PH-499", "decision": "keep", "answer": 1, "note": "Bardoxolone eGFR improvement did not establish clinical benefit despite more heart failure events."}
+{"id": "W02-PH-520", "decision": "keep", "answer": 1, "note": "Calcium phosphate tubular deposits after sodium phosphate exposure support phosphate nephropathy."}
+{"id": "W02-PH-545", "decision": "keep", "answer": 1, "note": "Vertigo reductions cannot establish equivalent hearing outcomes in Ménière disease."}
+{"id": "W02-PH-555", "decision": "keep", "answer": 1, "note": "Treated-area skin cancer imbalance informed the adverse ingenol mebutate benefit-risk review."}
+{"id": "W02-PH-557", "decision": "keep", "answer": 0, "note": "Persistent darkening after hydroquinone can represent exogenous ochronosis."}
+{"id": "W02-PH-600", "decision": "keep", "answer": 1, "note": "Generalized lipodystrophy with leptin deficiency defines the replacement context, not glucose alone."}

@@ -1,0 +1,72 @@
+{"id":"W02-IM-106","decision":"keep","note":"Delivered ventricular spikes without an ensuing QRS indicate failure to capture.","answer":0}
+{"id":"W02-IM-109","decision":"keep","note":"Unchanged chronic RV loading does not prove or exclude acute embolism.","answer":1}
+{"id":"W02-IM-110","decision":"keep","note":"New PR prolongation with aortic endocarditis raises concern for perivalvular extension.","answer":2}
+{"id":"W02-IM-152","decision":"keep","note":"Varices and collaterals with low stiffness warrant considering porto-sinusoidal vascular disorder.","answer":0}
+{"id":"W02-IM-156","decision":"keep","note":"Oozing radial antral stripes favor GAVE; the proximal mosaic suggests coexisting gastropathy.","answer":2}
+{"id":"W02-IM-177","decision":"keep","note":"The 12-mmHg gradient yields PVRs 1.6 and 3.0 with elevated wedge pressure: isolated then combined.","answer":0}
+{"id":"W02-IM-252","decision":"keep","note":"Stable high gradients and a small indexed orifice with mobile leaflets favor prosthesis mismatch.","answer":2}
+{"id":"W02-IM-256","decision":"keep","note":"Low intracardiac pressures allow tamponade at modest external pressure.","answer":2}
+{"id":"W02-IM-259","decision":"keep","note":"A high-shear paravalvular jet can mechanically fragment red cells.","answer":1}
+{"id":"W02-IM-291","decision":"keep","note":"Transient return of old deficits with systemic stress fits poststroke recrudescence.","answer":2}
+{"id":"W02-IM-359","decision":"keep","note":"Reversible severe focal narrowing with ischemia documents epicardial spasm.","answer":0}
+{"id":"W02-IM-361","decision":"keep","note":"Only FFR 0.74 meets the supplied criterion of 0.80 or less.","answer":1}
+{"id":"W02-IM-362","decision":"keep","note":"Dynamic symptom-linked ST depression supports ischemia without proving infarction.","answer":3}
+{"id":"W02-IM-363","decision":"keep","note":"Diffuse ST elevation with PR depression and a rub favors pericarditis.","answer":0}
+{"id":"W02-IM-368","decision":"keep","note":"Atrial mechanical stunning can persist after electrical restoration of sinus rhythm.","answer":1}
+{"id":"W02-IM-372","decision":"keep","note":"Reduced PVC burden before LV recovery supports but does not prove an ectopy-related component.","answer":2}
+{"id":"W02-IM-378","decision":"keep","note":"Average pressure hides coexisting supine hypertension and orthostatic hypotension.","answer":2}
+{"id":"W02-IM-410","decision":"keep","note":"CARES found composite noninferiority but higher cardiovascular mortality with febuxostat.","answer":2}
+{"id":"W02-IM-434","decision":"keep","note":"Dialysis ultrafiltration can outpace plasma refill despite edema.","answer":0}
+{"id":"W02-IM-480","decision":"keep","note":"Lower perfusion favors postradiation change but cannot exclude mixed viable tumor.","answer":1}
+{"id":"W02-IM-501","decision":"keep","note":"Look AHEAD improved risk measures without demonstrating a significant primary cardiovascular event benefit.","answer":2}
+{"id":"W02-IM-503","decision":"keep","note":"LVOT VTI divided by aortic VTI is 16/64 or 0.25 without diameter.","answer":1}
+{"id":"W02-IM-509","decision":"keep","note":"Faster heart rate can raise transmitral gradient without anatomic progression.","answer":3}
+{"id":"W02-IM-510","decision":"keep","note":"An absent measurable TR velocity cannot establish normal pulmonary pressure.","answer":2}
+{"id":"W02-IM-512","decision":"keep","note":"A loculated posterior collection can restrict left atrial filling without right chamber collapse.","answer":3}
+{"id":"W02-IM-515","decision":"keep","note":"Identical stress flow with higher resting flow reduces reserve from 3.0 to 1.5.","answer":1}
+{"id":"W02-IM-517","decision":"keep","note":"Calcium scoring can miss entirely noncalcified coronary plaque.","answer":3}
+{"id":"W02-IM-518","decision":"keep","note":"LOOP increased AF detection without a significant stroke or systemic embolism reduction.","answer":2}
+{"id":"W02-IM-519","decision":"keep","note":"TRED-HF documented relapse after treatment withdrawal despite initial recovery.","answer":0}
+{"id":"W02-IM-522","decision":"keep","note":"Poor apical visualization can miss isolated apical hypertrophy.","answer":3}
+{"id":"W02-IM-527","decision":"keep","note":"Deep bilateral watershed infarcts after hypotension favor a hemodynamic component.","answer":3}
+{"id":"W02-IM-534","decision":"keep","note":"ABCD2 omits imaging evidence of severe culprit stenosis.","answer":0}
+{"id":"W02-IM-560","decision":"fix","note":"A generic documented association need not be unique. Added the classic endemic cardiomyopathy link to distinguish selenium.","answer":2,"fix":{"stem":"An adult dependent on long-term parenteral nutrition develops new global ventricular systolic dysfunction. A prolonged omission of one trace element and severe depletion are documented. Which deficiency is classically associated with both cardiomyopathy during parenteral nutrition and endemic Keshan disease?"}}
+{"id":"W02-IM-636","decision":"keep","note":"Covert vascular lesions signal risk but do not establish cognitive impairment.","answer":1}
+{"id":"W02-IM-637","decision":"keep","note":"Executive and attention deficits after stroke can occur despite preserved delayed recall.","answer":2}
+{"id":"W02-IM-677","decision":"keep","note":"SENSCIS slowed FVC decline without demonstrating a significant skin score benefit.","answer":3}
+{"id":"W02-IM-687","decision":"keep","note":"SUMMIT favored the composite via fewer worsening HF events; cardiovascular mortality alone was inconclusive.","answer":2}
+{"id":"W02-IM-701","decision":"keep","note":"IMPROVE-IT tested ezetimibe added to simvastatin after acute coronary syndrome.","answer":0}
+{"id":"W02-IM-711","decision":"keep","note":"Hypoalbuminemia reduces plasma oncotic pressure and can sustain edema despite normal filling pressures.","answer":1}
+{"id":"W02-IM-719","decision":"keep","note":"DanGer Shock enrolled cardiogenic shock complicating STEMI, not an NSTEMI population.","answer":1}
+{"id":"W02-IM-721","decision":"keep","note":"CULPRIT-SHOCK allowed staged revascularization after initial culprit-only PCI.","answer":0}
+{"id":"W02-IM-768","decision":"keep","note":"High office and normal home pressure favor white-coat hypertension untreated and white-coat effect treated.","answer":2}
+{"id":"W02-IM-915","decision":"keep","note":"Intrathrombus enhancement, expansion and neovascularity support portal tumor thrombus.","answer":2}
+{"id":"W02-IM-919","decision":"keep","note":"Hepatic arterial shunting can compromise peribiliary perfusion despite high bulk flow.","answer":0}
+{"id":"W02-IM-111","decision":"keep","note":"Carotid sinus hypersensitivity without symptom correlation does not establish a causal syndrome.","answer":2}
+{"id":"W02-IM-009","decision":"keep","note":"Only Y has documented chronic reduction; a single acute result cannot establish duration. Statements 2 and 4.","answer":3}
+{"id":"W02-IM-290","decision":"keep","note":"Deterioration after eight weeks of an initially acute demyelinating illness raises acute-onset CIDP.","answer":0}
+{"id":"W02-IM-823","decision":"keep","note":"Symmetric proximal and distal weakness with sensory loss and hyporeflexia over months fits typical CIDP.","answer":3}
+{"id":"W02-IM-824","decision":"keep","note":"Clinical motor CIDP with two abnormal sensory nerves is motor-predominant, not pure motor.","answer":3}
+{"id":"W02-IM-825","decision":"keep","note":"Both drops are 40%, but the 2021 amplitude-block criterion excludes tibial conduction.","answer":1}
+{"id":"W02-IM-827","decision":"keep","note":"Mild isolated CSF protein elevation is nonspecific and cannot establish CIDP here.","answer":0}
+{"id":"W02-IM-828","decision":"keep","note":"Confirmed IgG4 against neurofascin-155 with congruent features supports autoimmune nodopathy.","answer":0}
+{"id":"W02-IM-097","decision":"keep","note":"Ammonia alone cannot diagnose or grade hepatic encephalopathy or identify the precipitant.","answer":0}
+{"id":"W02-IM-1001","decision":"keep","note":"R1 similarity matters for immediate beta-lactam cross-reactivity more than generation alone.","answer":2}
+{"id":"W02-IM-1003","decision":"keep","note":"A low PEN-FAST score estimates risk; it does not document a negative allergy test.","answer":1}
+{"id":"W02-IM-190","decision":"keep","note":"Rapid glucose equilibration dissipates the osmotic force for sustained ultrafiltration.","answer":0}
+{"id":"W02-IM-313","decision":"keep","note":"Isolated treponemal screen reactivity in a low-risk person can be false positive.","answer":1}
+{"id":"W02-IM-318","decision":"fix","note":"Removed an unspecified FDA labeling claim; low tumor DNA can limit variant detection in plasma.","answer":3,"fix":{"options":[{"text":"The tumor is definitively negative because the plasma assay ran within its analytical specifications.","rationale":"Technical validity does not guarantee sufficient circulating representation of every tumor variant."},{"text":"The absence of a plasma call means all normal leukocytes carry the alteration.","rationale":"A nondetection provides no affirmative constitutional information."},{"text":"Low tumor DNA representation proves that every listed genomic alteration is present.","rationale":"Poor representation limits detection but does not imply positivity."},{"text":"The alteration was not detected in plasma, but the result does not establish absence from tumor tissue.","rationale":"Low representation of tumor-derived DNA can leave a tumor variant below the plasma assay’s limit of detection."}]}}
+{"id":"W02-IM-320","decision":"keep","note":"Mismatch protein expression and microsatellite stability measure different features and can disagree.","answer":2}
+{"id":"W02-IM-321","decision":"fix","note":"Specified both MSS and proficient repair for the excluded population because MSI-high alone was sufficient for eligibility.","answer":1,"fix":{"options":[{"text":"The biomarker restriction is irrelevant because all participants had the same organ of origin.","rationale":"Trial eligibility directly defines the source population for the effect estimate."},{"text":"The trial supports benefit in the biomarker-selected population but does not establish the same effect in microsatellite-stable, repair-proficient disease.","rationale":"Patients with neither MSI-high status nor deficient mismatch repair were outside this trial’s target population."},{"text":"The trial established equal response in every person within the selected population.","rationale":"An average trial effect never establishes identical individual response."},{"text":"The study did not include progression-free survival as a trial outcome.","rationale":"It was a primary efficacy endpoint of the trial."}]}}
+{"id":"W02-IM-337","decision":"keep","note":"Early CA125-triggered treatment did not demonstrate improved overall survival over waiting for clinical relapse.","answer":2}
+{"id":"W02-IM-374","decision":"keep","note":"Discordantly high apoB can signal higher observed risk than LDL cholesterol alone suggests.","answer":2}
+{"id":"W02-IM-431","decision":"keep","note":"Untestable AMT4 and attention each score two on 4AT, totaling four.","answer":3}
+{"id":"W02-IM-440","decision":"keep","note":"Donor-derived DNA can reflect tubular graft injury without proving rejection.","answer":2}
+{"id":"W02-IM-453","decision":"keep","note":"Lewis phenotype can reduce CA19-9 production; low values need not indicate lower burden.","answer":2}
+{"id":"W02-IM-462","decision":"keep","note":"Growth is 54.5% versus 30% over five months; only X meets LI-RADS v2018 threshold growth.","answer":2}
+{"id":"W02-IM-476","decision":"keep","note":"Shock at presentation lies outside the initially stable CISNE validation population.","answer":1}
+{"id":"W02-IM-500","decision":"keep","note":"SURMOUNT-4 randomized continuation versus withdrawal following active treatment.","answer":3}
+{"id":"W02-IM-529","decision":"keep","note":"A deep putaminal hemorrhagic focus precludes MRI-only probable CAA under Boston v2.0.","answer":0}
+{"id":"W02-IM-535","decision":"keep","note":"DWI-positive, FLAIR-negative unknown-onset stroke matches WAKE-UP selection, not an exact clock.","answer":0}
+{"id":"W02-IM-536","decision":"fix","note":"Specified CT perfusion for the SELECT2 volumetric route; 64 mL qualifies independently of ASPECTS.","answer":3,"fix":{"stem":"A clinical educator applies only the imaging definition of large ischemic core in SELECT2. An adult meets the stipulated vessel and clinical criteria. Noncontrast CT has ASPECTS 6, while trial-compatible CT perfusion estimates the ischemic core at 64 mL. How does the imaging definition apply?"}}
+{"id":"W02-IM-548","decision":"keep","note":"Improvement on pancreatic enzymes is not a reliable stand-alone test for exocrine insufficiency.","answer":2}

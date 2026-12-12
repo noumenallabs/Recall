@@ -1,0 +1,72 @@
+{"id":"W02-OG-092","decision":"keep","note":"Acute and chronic AUB can coexist; acuity is independent of duration.","answer":1}
+{"id":"W02-OG-094","decision":"keep","note":"AUB-E is presumptive after excluding other causes, not a lesion diagnosis.","answer":3}
+{"id":"W02-OG-108","decision":"fix","note":"Specified the revised FIGO scheme: anticoagulant-related bleeding moved from AUB-C to AUB-I.","fix":{"stem":"A clinical review attributes part of a patient's abnormal uterine bleeding to anticoagulant therapy. Which label records that contribution under the 2018 revision of FIGO PALM-COEIN?"},"answer":1}
+{"id":"W02-OG-565","decision":"keep","note":"MUSA globularity and asymmetry are indirect, not definitive signs.","answer":0}
+{"id":"W02-OG-566","decision":"keep","note":"Translesional vessels support diffuse disease; an adenomyoma may have peripheral flow.","answer":2}
+{"id":"W02-OG-567","decision":"keep","note":"Junctional irregularity matters; maximum thickness alone cannot exclude adenomyosis.","answer":2}
+{"id":"W02-OG-921","decision":"keep","note":"External adenomyosis extends from the serosal side into outer myometrium.","answer":3}
+{"id":"W02-OG-044","decision":"keep","note":"Hypoglycemia and coagulopathy address the metabolic and synthetic domains.","answer":3}
+{"id":"W02-OG-045","decision":"keep","note":"Fetal LCHAD deficiency is associated with maternal gestational liver disease, not inevitable recurrence.","answer":3}
+{"id":"W02-OG-408","decision":"keep","note":"Swansea criteria require consideration of other explanations.","answer":3}
+{"id":"W02-OG-916","decision":"fix","note":"Kept recognition of early deterioration, removed the narrow day range and made clear worsening needs urgent reassessment.","fix":{"stem":"In a case of confirmed acute fatty liver of pregnancy, the initial postpartum course is stable, but hepatic synthetic function deteriorates on postpartum day 3. Which interpretation of the timing is most accurate?","options":[{"text":"This timing proves autoimmune hepatitis instead of acute fatty liver.","rationale":"Timing alone cannot switch the diagnosis to autoimmune hepatitis."},{"text":"Day-3 worsening rules the established illness out because placenta delivery ends all manifestations.","rationale":"Resolution does not always begin immediately after delivery."},{"text":"Early postpartum worsening is recognized and is not inconsistent with the established illness.","rationale":"Hepatic function can worsen early after delivery. This requires urgent reassessment for complications and other causes, not reassurance."},{"text":"This timing is useful only in confirmed cholestasis, not in acute fatty liver.","rationale":"The published postpartum warning specifically includes acute fatty liver."}]},"answer":2}
+{"id":"W02-OG-010","decision":"keep","note":"SMFM singleton criteria are alternatives: 8.4 cm meets the pocket threshold; AFI 22 does not.","answer":0}
+{"id":"W02-OG-745","decision":"keep","note":"Clark research criteria require overt DIC before explanatory blood loss.","answer":1}
+{"id":"W02-OG-070","decision":"keep","note":"CAOS sequence: bleeding, initially normal fluid, then low fluid without evident rupture.","answer":1}
+{"id":"W02-OG-121","decision":"keep","note":"Intrauterine adhesions explain reduced flow despite ovarian cycling.","answer":1}
+{"id":"W02-OG-001","decision":"keep","note":"Transfer-day gestational age adds 14 days to embryo age.","answer":2}
+{"id":"W02-OG-031","decision":"keep","note":"ESHRE excludes ectopic pregnancy from the recurrent loss count.","answer":3}
+{"id":"W02-OG-073","decision":"keep","note":"Correctly contrasts WHO 5 cm with ACOG 6 cm for active labor.","answer":1}
+{"id":"W02-OG-095","decision":"keep","note":"Intracavitary pedunculated type 0; 30% intramural submucosal type 1.","answer":3}
+{"id":"W02-OG-098","decision":"fix","note":"Removed reference to unnamed consensus; MRI heterogeneity is nonspecific.","fix":{"stem":"A uterine smooth-muscle mass is heterogeneous on MRI. No final tissue characterization is supplied. Which inference is justified?"},"answer":2}
+{"id":"W02-OG-102","decision":"fix","note":"Removed dependence on an unidentified study; blind sampling can miss a focal lesion.","fix":{"stem":"An initial non-targeted endometrial sample is reported as benign background endometrium. A different assessment consistently demonstrates a discrete intracavitary lesion. How can the findings be reconciled?"},"answer":1}
+{"id":"W02-OG-104","decision":"keep","note":"Symptomatic and incidental thickening belong to different risk populations.","answer":0}
+{"id":"W02-OG-105","decision":"keep","note":"Quality-of-life impact supports heavy bleeding without volumetric testing.","answer":2}
+{"id":"W02-OG-106","decision":"keep","note":"A first-degree VWD history precludes using a low bleeding score alone to exclude testing.","answer":2}
+{"id":"W02-OG-110","decision":"fix","note":"Removed unspecified study and unsupported frequency claim; tamoxifen reduces ultrasound specificity.","fix":{"stem":"An asymptomatic postmenopausal patient receiving tamoxifen has apparent endometrial thickening on ultrasound. What inference is justified?","options":[{"text":"Ultrasound thickening can be a false-positive signal for endometrial pathology in this cohort.","rationale":"Tamoxifen-associated benign stromal and cystic changes can mimic endometrial pathology on ultrasound."},{"text":"Exposure makes any thickness result direct evidence of endometrial carcinoma.","rationale":"An imaging measurement in this group has limited specificity."},{"text":"The scan reveals a specific histologic alteration without any tissue evidence.","rationale":"Sonographic thickness cannot identify histology by itself."},{"text":"The observation changes absence of bleeding into a report of symptomatic uterine bleeding.","rationale":"The scan result does not change the recorded symptom status."}]},"answer":0}
+{"id":"W02-OG-142","decision":"keep","note":"CFTR variants are associated with congenital bilateral absence of the vas.","answer":2}
+{"id":"W02-OG-154","decision":"keep","note":"Fat suppression favors fat in X; retained T1 signal in Y can reflect blood.","answer":0}
+{"id":"W02-OG-155","decision":"keep","note":"Reduced posterior sliding suggests tethering without establishing its cause.","answer":2}
+{"id":"W02-OG-162","decision":"keep","note":"Perimenstrual timing and right-sided predominance fit catamenial pneumothorax.","answer":0}
+{"id":"W02-OG-170","decision":"keep","note":"Persistent unexplained vestibular contact pain is localized provoked vulvodynia.","answer":1}
+{"id":"W02-OG-175","decision":"keep","note":"VIA cannot exclude lesions in a concealed transformation zone.","answer":2}
+{"id":"W02-OG-179","decision":"keep","note":"Cytology dual positivity requires p16 and Ki-67 in the same cell.","answer":3}
+{"id":"W02-OG-182","decision":"keep","note":"Discontinuous cervical AIS can persist beyond clear margins.","answer":1}
+{"id":"W02-OG-184","decision":"keep","note":"Validated self-collected HPV testing is distinct from cervical cytology.","answer":3}
+{"id":"W02-OG-192","decision":"keep","note":"Both conflicting features and absent features are inconclusive by IOTA Simple Rules.","answer":1}
+{"id":"W02-OG-193","decision":"keep","note":"ADNEX uses solid-component proportion as well as total lesion size.","answer":1}
+{"id":"W02-OG-213","decision":"keep","note":"EIN is a precursor; concurrent carcinoma may be missed.","answer":1}
+{"id":"W02-OG-218","decision":"keep","note":"Wild-type p53, intact MMR and no qualifying POLE mutation fit NSMP.","answer":3}
+{"id":"W02-OG-219","decision":"keep","note":"POLE VUS alone does not confer pathogenic classifier status.","answer":0}
+{"id":"W02-OG-220","decision":"keep","note":"POLE and MMRd each take precedence over concurrent abnormal p53.","answer":2}
+{"id":"W02-OG-226","decision":"keep","note":"Positive peritoneal cytology alone does not alter FIGO 2023 stage.","answer":2}
+{"id":"W02-OG-228","decision":"keep","note":"Isolated cells pN0(i+) differ from pelvic micrometastases IIIC1i.","answer":1}
+{"id":"W02-OG-230","decision":"keep","note":"Distorted uterine anatomy limits MRI invasion-depth estimates.","answer":0}
+{"id":"W02-OG-244","decision":"keep","note":"Reduction may unmask occult stress leakage.","answer":1}
+{"id":"W02-OG-245","decision":"keep","note":"Urgency is central; leakage is optional in OAB.","answer":2}
+{"id":"W02-OG-247","decision":"keep","note":"Exertional leakage identifies symptoms, not sphincter mechanics.","answer":0}
+{"id":"W02-OG-248","decision":"keep","note":"Documented residual can occur without perceived incomplete emptying.","answer":1}
+{"id":"W02-OG-249","decision":"keep","note":"OAB is clinical; urodynamic detrusor overactivity need not be demonstrated.","answer":3}
+{"id":"W02-OG-250","decision":"keep","note":"Abdominal versus detrusor pressure distinguishes the two observed leaks.","answer":0}
+{"id":"W02-OG-251","decision":"keep","note":"Fibroids can cause falsely high automated bladder volume estimates.","answer":0}
+{"id":"W02-OG-252","decision":"keep","note":"High-pressure low-flow voiding suggests, but does not localize, obstruction.","answer":2}
+{"id":"W02-OG-253","decision":"keep","note":"Nocturia counts and nocturnal urine fractions measure different phenomena.","answer":1}
+{"id":"W02-OG-254","decision":"keep","note":"Filling discomfort relieved by voiding is a pain-related clue, not a histologic diagnosis.","answer":3}
+{"id":"W02-OG-255","decision":"keep","note":"A unilateral fistula leaves the opposite ureter available for bladder filling.","answer":0}
+{"id":"W02-OG-259","decision":"keep","note":"Condoms offer dual risk reduction; pills do not prevent STIs.","answer":3}
+{"id":"W02-OG-266","decision":"keep","note":"LNG systems can reduce bleeding relative to copper devices.","answer":1}
+{"id":"W02-OG-283","decision":"keep","note":"NICE requires clinical context for an isolated positive membrane test.","answer":3}
+{"id":"W02-OG-297","decision":"keep","note":"Birthweight and antenatal steroid exposure fit the NICHD outcome associations.","answer":0}
+{"id":"W02-OG-304","decision":"keep","note":"Documented dilation argues against arrest over the interval.","answer":1}
+{"id":"W02-OG-305","decision":"fix","note":"Specified six hours of oxytocin augmentation in the inadequate-contraction branch of ACOG arrest criteria.","fix":{"stem":"Use ACOG Clinical Practice Guideline 8. Which TWO term cases meet the guideline definition of active-phase arrest?\n1. No change at 7 cm for 4 hours with ruptured membranes and adequate uterine activity.\n2. No change at 5 cm for 6 hours with ruptured membranes and adequate uterine activity.\n3. No change at 7 cm for 4 hours with intact membranes and adequate uterine activity.\n4. No change at 7 cm for 6 hours with ruptured membranes and inadequate uterine activity despite oxytocin augmentation throughout those 6 hours."},"answer":1}
+{"id":"W02-OG-307","decision":"keep","note":"ACOG pushing duration differs by parity; only the multipara exceeds it.","answer":3}
+{"id":"W02-OG-308","decision":"keep","note":"Prolonged pushing alone is not arrest with ongoing descent and rotation.","answer":1}
+{"id":"W02-OG-311","decision":"keep","note":"Chin and mouth distinguish face from brow presentation.","answer":0}
+{"id":"W02-OG-313","decision":"keep","note":"Opposing lateral poles and presenting shoulder define transverse lie.","answer":1}
+{"id":"W02-OG-316","decision":"keep","note":"Cord above the cervix with intact membranes is presentation, not prolapse.","answer":2}
+{"id":"W02-OG-318","decision":"fix","note":"Added urgency: persistent bradycardia after membrane rupture demands immediate assessment, even with no cord visible.","fix":{"options":[{"text":"The tracing alone establishes that an overt cord is present.","rationale":"Fetal heart changes may raise suspicion but do not define the anatomical relationship."},{"text":"Without a visible loop, a cord complication cannot explain the change.","rationale":"A cord prolapse may not be visible externally."},{"text":"The rhythm change identifies fetal head position more specifically than a cord problem.","rationale":"Fetal heart-rate pattern does not establish head orientation."},{"text":"Cord prolapse should be suspected, although the tracing does not establish it.","rationale":"Persistent fetal bradycardia soon after rupture requires immediate obstetric assessment, including for prolapse even if no loop is visible. The tracing alone is not diagnostic."}]},"answer":3}
+{"id":"W02-OG-330","decision":"keep","note":"Multiple fetuses and hydramnios promote overdistension and atony.","answer":3}
+{"id":"W02-OG-331","decision":"keep","note":"A bleeding cervical laceration is trauma in the four-T framework.","answer":0}
+{"id":"W02-OG-335","decision":"keep","note":"NICE distinguishes active 30-minute and physiological 60-minute third stages.","answer":1}
+{"id":"W02-OG-349","decision":"keep","note":"New wound-edge separation defines perineal wound breakdown.","answer":3}
+{"id":"W02-OG-350","decision":"keep","note":"Anorectal mucosa torn with both sphincters intact fits a buttonhole injury.","answer":0}
+{"id":"W02-OG-351","decision":"keep","note":"Quarter and three-quarter external sphincter injuries are 3a and 3b.","answer":2}
