@@ -1,17 +1,17 @@
 import Link from 'next/link';
-import {ActiveNibCaret, ExitMarginArrow, ModeEmblem} from '../svg/ExamPrimitives';
+import {X} from 'lucide-react';
 import type {SessionMode} from '../svg/ExamPrimitives';
 
 /**
- * The top row of a focus-mode session (study, trap-hunt). Exit returns to Today, or to `exitHref`.
- * The segmented bar is shown only when the session has a known length.
+ * Round 2 paper header (56px):
+ * X close button (44px, "Leave paper"), segmented progress strip (4px tall, 3px gaps:
+ * done --accent, current --ink, rest --line), and "{n}/{total}" on the right.
  */
 export function FocusHeader({
   label,
   done,
   total,
   exitHref = '/',
-  mode,
 }: {
   label: string;
   done?: number;
@@ -20,38 +20,35 @@ export function FocusHeader({
   mode?: SessionMode;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
+  const currentNum = segmented ? Math.min(done + 1, total) : 0;
+
   return (
-    <div className="focus-header">
-      <Link href={exitHref} className="focus-exit" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
-        <ExitMarginArrow size={16} />
-        <span>Exit</span>
+    <header className="q2-header">
+      <Link href={exitHref} className="q2-header__close" aria-label="Leave paper">
+        <X size={22} strokeWidth={1.7} aria-hidden="true" focusable="false" />
       </Link>
-      {mode ? <ModeEmblem mode={mode} size={18} /> : null}
       {segmented ? (
-        <div
-          role="progressbar"
-          aria-label={label}
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={done}
-          aria-valuetext={`${done} of ${total} done`}
-          className="focus-segments"
-        >
-          {Array.from({length: total}, (_, i) => {
-            const state = i < done ? 'done' : i === done ? 'current' : 'todo';
-            return (
-              <span key={i} data-state={state} style={{position: 'relative'}}>
-                {state === 'current' ? (
-                  <ActiveNibCaret
-                    size={8}
-                    className="focus-segments__nib"
-                  />
-                ) : null}
-              </span>
-            );
-          })}
-        </div>
+        <>
+          <div
+            role="progressbar"
+            aria-label={label}
+            aria-valuemin={0}
+            aria-valuemax={total}
+            aria-valuenow={done}
+            aria-valuetext={`${done} of ${total} done`}
+            className="q2-header__segments"
+            style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
+          >
+            {Array.from({length: total}, (_, i) => {
+              const state = i < done ? 'done' : i === done ? 'current' : 'todo';
+              return <span key={i} className="q2-header__seg" data-state={state} />;
+            })}
+          </div>
+          <span className="q2-header__count ui-num" aria-hidden="true">
+            {currentNum}/{total}
+          </span>
+        </>
       ) : null}
-    </div>
+    </header>
   );
 }
