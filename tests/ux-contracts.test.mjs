@@ -57,6 +57,8 @@ test('the offline banner never promises syncing that the app does not do', () =>
   const pwa = src('components/ui/PwaManager.tsx');
   assert.doesNotMatch(pwa, /will sync/);
   assert.doesNotMatch(pwa, /sync new answers/);
+});
+
 test('browser drafts are scoped to a profile and cleared on sign-out or delete', () => {
   const scope = src('components/student/ProfileScope.tsx');
   assert.match(scope, /'use client'/);
@@ -86,6 +88,8 @@ test('settings wording separates preferences, data and access, and is honest abo
   assert.match(form, /not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
   assert.match(form, /Recall doesn't send reminders yet/);
+});
+
 test('the recheck opens when the server says so, to the minute', () => {
   const today = src('components/student/Today.tsx');
   assert.match(today, /const recheckOpen = progress\.recheckOpen;/);
