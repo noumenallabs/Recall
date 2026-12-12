@@ -1,7 +1,10 @@
+import type {Metadata} from 'next';
 import {requireStudent} from '../../../lib/traps';
 import {HuntFlow} from '../../../components/student/HuntFlow';
 import {SUBJECTS, weakestSubject} from '../../../lib/traps';
 import type {Subject} from '../../../lib/traps';
+
+export const metadata: Metadata = {title: 'Hunt'};
 
 export const dynamic = 'force-dynamic';
 

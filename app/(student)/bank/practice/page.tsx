@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {bankConcepts, bankSet, requireStudent} from '../../../../lib/traps';
 import type {BankFilter} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {redirect} from 'next/navigation';
+
+export const metadata: Metadata = {title: 'Subject practice'};
 
 export const dynamic = 'force-dynamic';
 

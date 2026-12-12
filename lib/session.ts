@@ -81,8 +81,7 @@ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // from some app regions, so each round trip counts). The id is a validated uuid, so the
 // literal is safe to inline; anything else is refused.
 async function beginAs(c:import('pg').PoolClient,id:string){
- if(!UUID.test(id))throw new Error('invalid user id');
- await c.query(`begin; select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`);
+ await c.query(`begin; ${claimsSql(id)}`);
 }
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
 export async function startGuest(): Promise<'guest' | 'member' | false>{
@@ -167,6 +166,49 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
    console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,authMs:ms(auth),poolMs:ms(pool),
     claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit),totalMs:ms(performance.now()-start)}));
+  }
+ }
+}
+// Claims for a validated user id, as one SQL literal statement (see beginAs for why inlining is safe).
+function claimsSql(id:string){
+ if(!UUID.test(id))throw new Error('invalid user id');
+ return `select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`;
+}
+
+/**
+ * Runs one parameter-free statement as the verified user in a single round trip: begin, the
+ * identity claim, the statement and commit go to Postgres as one simple-protocol message, where
+ * asVerified needs three. Page reads take no parameters, so this is what most taps use. `sql` must
+ * be a constant from this codebase (never user input) and a single statement.
+ */
+export async function asVerifiedOnce<T>(sql:string, timing?: RuntimeTiming):Promise<{rows:T[]}|null>{
+ if(sql.includes(';'))throw new Error('asVerifiedOnce takes a single statement');
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, db=0, ok=false;
+ let c: import('pg').PoolClient | undefined;
+ let broken=false;
+ try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  c=await provider().reviewDb.connect();
+  if(log) { pool=performance.now()-mark; mark=performance.now(); }
+  const results=await c.query(`begin; ${claimsSql(user.id)}; ${sql}; commit`) as unknown as import('pg').QueryResult[];
+  if(log) db=performance.now()-mark;
+  ok=true;
+  return {rows:results[2].rows as T[]};
+ }catch(error){
+  // A failed statement leaves the transaction open and aborted; the commit after it never ran.
+  if(c)try{await c.query('rollback');}catch{broken=true;}
+  throw error;
+ }finally{
+  c?.release(broken);
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,single:true,authMs:ms(auth),poolMs:ms(pool),
+    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
   }
  }
 }

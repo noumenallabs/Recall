@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {activity, bankSubjects, requireStudent} from '../../../lib/traps';
@@ -5,6 +6,8 @@ import {EmptyState, LinkButton} from '../../../components/ui';
 import {ActivityChart} from '../../../components/student/charts/ActivityChart';
 import {ChartTip} from '../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../components/student/charts/CoverageBar';
+
+export const metadata: Metadata = {title: 'All questions'};
 
 export const dynamic = 'force-dynamic';
 

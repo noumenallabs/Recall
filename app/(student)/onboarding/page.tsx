@@ -20,7 +20,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Set up Recall',
+  title: 'Set up',
 };
 
 type Search = Promise<Record<string, string | string[] | undefined>>;

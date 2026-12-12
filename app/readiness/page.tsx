@@ -1,7 +1,10 @@
+import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {authConfig,errorCode,readinessDetail,releaseReadiness,type ReadinessDetail,type ReleaseReadiness} from '../../lib/session';
 import './readiness.css';
+
+export const metadata: Metadata = {title: 'Release readiness'};
 
 export const dynamic='force-dynamic';
 const quantity=(n:number,label:string)=>n+' '+label+(n===1?'':'s');

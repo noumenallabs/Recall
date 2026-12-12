@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerified,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming} from './session';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -44,6 +44,7 @@ export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[
 export const configured=()=>Boolean(authConfig());
 
 async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
+ if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&((r.rows[0]?.r??null) as T);}
  return asVerified(async c=>{
   const {rows}=await c.query(sql,args);
   return (rows[0]?.r??null) as T;
@@ -53,18 +54,20 @@ async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):P
 // For calls that return nothing: true once the statement ran, null when there is no verified session,
 // so a caller can never report a write that did not happen.
 async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
+ if(!args.length)return (await asVerifiedOnce(sql,timing))&&true;
  return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
 }
 // Like rpc, but wraps the value so "no session" (null) is distinct from a null result.
 async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
+ if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&{value:(r.rows[0]?.r??null) as T|null};}
  return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
 }
 
 // Memoised per request: student layouts and pages both check the role.
 export const myRole=cache(async():Promise<Role|undefined>=>{
  // undefined = signed out; null = signed in but not a member.
- const r=await asVerified(async c=>({role:((await c.query('select traps.whoami() as r')).rows[0]?.r??null) as Role}));
- return r===null?undefined:r.role;
+ const r=await asVerifiedOnce<{r:Role}>('select traps.whoami() as r');
+ return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);

@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {onboardingState, overview, requireStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {redirect} from 'next/navigation';
 import {TrapsView, parseTab} from '../../../components/student/TrapsView';
 import {TipSlip} from '../../../components/student/TipSlip';
+
+export const metadata: Metadata = {title: 'My tests'};
 
 export const dynamic = 'force-dynamic';
 

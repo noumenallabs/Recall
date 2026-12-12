@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import {requireStudent} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
@@ -6,6 +7,8 @@ import {onboardingEnabled} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
 import {SignOutForm} from '../../../components/student/SignOutForm';
 import {verifiedUser} from '../../../lib/session';
+
+export const metadata: Metadata = {title: 'Settings'};
 
 export const dynamic = 'force-dynamic';
 

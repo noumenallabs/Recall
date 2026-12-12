@@ -313,3 +313,18 @@ test('a tapped tab shows it is loading at once, even when the server is slow',as
  await expect(page).toHaveURL(/\/progress$/);
  await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(0);
 });
+
+test('unknown links get a Recall 404 with a way back, and pages carry their own titles',async({page})=>{
+ const missing=await page.goto('/no-such-page');
+ expect(missing?.status()).toBe(404);
+ await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
+ await expect(page).toHaveTitle('Page not found · Recall');
+ await page.getByRole('link',{name:'Back to Recall'}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveTitle('Baseline check · Recall');
+ await page.goto('/progress');
+ await expect(page).toHaveTitle('Mark sheet · Recall');
+ await page.goto('/traps');
+ await expect(page).toHaveTitle('My tests · Recall');
+});
