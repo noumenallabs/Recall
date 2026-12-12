@@ -89,6 +89,8 @@ class ComparisonTests(unittest.TestCase):
         (self.recall / "concepts.json").write_text(json.dumps([
             {"conceptId": "MED-arithmetic", "subject": "Medicine", "title": "Arithmetic", "aliases": ["numbers"]},
             {"conceptId": "ANE-arithmetic", "subject": "Anaesthesia", "title": "Arithmetic", "aliases": []},
+            {"conceptId": "COM-arithmetic", "subject": "Community Medicine", "title": "Arithmetic", "aliases": []},
+            {"conceptId": "OBG-arithmetic", "subject": "Obstetrics & Gynaecology", "title": "Arithmetic", "aliases": []},
         ]), encoding="utf-8")
         options = [{"text": text, "rationale": "PRIVATE_RATIONALE"} for text in ["one", "two", "three", "four"]]
         write_lines(self.recall / "questions" / "MED.jsonl", [
@@ -112,7 +114,7 @@ class ComparisonTests(unittest.TestCase):
     def create_manifest(self, authorized=True):
         train = [
             self.med("ext-exact", "PRIVATE_STEM Which is the largest number?", 1, subject="Anesthesia"),
-            self.med("ext-key", "Which value is the smallest?", 1),
+            self.med("ext-key", "Which value is the smallest?", 1, subject="Social & Preventive Medicine"),
             self.med("ext-near", "Choose the value greater than two but smaller than seven from this list of integers.",
                      3, subject="Anesthesia"),
             self.med("ext-multi", "Which values are even?", 1, choice="multi"),
@@ -121,7 +123,7 @@ class ComparisonTests(unittest.TestCase):
         splits = {
             "train": (train, 1),
             "validation": ([self.med("ext-zero", "Which value is the smallest?", 3)], 0),
-            "test": ([self.med("ext-withheld", "PRIVATE_STEM Which is the largest number?", 1)], None),
+            "test": ([self.med("ext-withheld", "PRIVATE_STEM Which is the largest number?", 1, subject="Gynaecology & Obstetrics")], None),
         }
         files = []
         for name, (data, base) in splits.items():
@@ -170,6 +172,8 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(ledger["q-exact"]["releaseBaseline"]["itemId"], "db-item-1")
         self.assertEqual(ledger["ext-exact"]["equivalentTo"], ledger["q-exact"]["ref"])
         self.assertEqual(ledger["ext-key"]["decision"], "hold")
+        self.assertEqual(ledger["ext-key"]["conceptId"], "COM-arithmetic")
+        self.assertEqual(ledger["ext-withheld"]["conceptId"], "OBG-arithmetic")
         self.assertEqual(ledger["q-key"]["decision"], "hold_existing_conflict")
         self.assertEqual(ledger["ext-withheld"]["decision"], "hold")
         self.assertIn("split_has_no_verified_keys", ledger["ext-withheld"]["blockers"])
