@@ -2,7 +2,7 @@
 """Load a complete, previously compared MedMCQA snapshot with PostgreSQL COPY."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -16,9 +16,6 @@ from uuid import UUID
 
 ROOT = Path(__file__).resolve().parent.parent
 HASH = re.compile(r"[0-9a-f]{64}")
-SINGLE_PROMPT = re.compile(r"\b(?:single best answer|choose (?:one|a single) (?:answer|option)|select (?:one|a single) (?:answer|option))\b", re.I)
-COMBINATION = re.compile(r"\s*\(?[A-D1-4IV]+\)?(?:\s*(?:,|\band\b|\+|&)\s*\(?[A-D1-4IV]+\)?)+(?:\s+only)?\s*\Z", re.I)
-STATEMENTS = re.compile(r"(?:^|\n|\s)(?:\(?1[.)]|\(?I[.)])\s+\S", re.I)
 
 
 def read_json(path):
@@ -38,24 +35,17 @@ def require(condition, message):
 
 
 def source_answer(raw, base):
+    # MedMCQA's reference evaluator compares a single option index with cop
+    # for every question, including rows with choice_type="multi".
     cop = raw.get("cop")
     if base is None or type(cop) is not int or not 0 <= cop - base < 4:
         return None
     options = [raw.get("op" + c) for c in "abcd"]
     if not all(isinstance(t, str) and t.strip() for t in options):
         return None
-    if len({" ".join(t.split()).casefold() for t in options}) != 4:
-        return None
-    kind = raw.get("choice_type")
-    stem = raw.get("question") or ""
-    if kind in ("single", "single-choice"):
-        return cop - base
-    if kind in ("multi", "multiple", "multi-choice") and (
-        SINGLE_PROMPT.search(stem)
-        or (STATEMENTS.search(stem) and all(COMBINATION.fullmatch(t) for t in options))
-    ):
-        return cop - base
-    return None
+    normalized = [" ".join(t.split()).casefold() for t in options]
+    answer = cop - base
+    return answer if normalized.count(normalized[answer]) == 1 else None
 
 
 def label(value, fallback=None):

@@ -66,4 +66,6 @@ python3 -B ops/load-medmcqa-catalog.py \
   --comparison /workspace/scratch/whole-bank-comparison
 ```
 
-The page reveals the source answer and explanation after the learner submits a choice. Questions with withheld or ambiguous keys are unscored. Source practice has no effect on Recall grades or scheduling. To switch back, run `SELECT source_bank.activate(previous_revision, current_revision)` as the database owner, using `NULL` for the previous revision to clear the active catalog. Open question links retain their original revision.
+Local grading follows the published MedMCQA evaluator. It uses one option index from `cop` for both `single` and `multi` records. The learner sees the source key and explanation after submitting a choice. Withheld keys and keys that point to repeated option text stay unscored. Source practice has no effect on Recall grades or scheduling. [Upstream data loader](https://github.com/medmcqa/medmcqa/blob/c59ef14ca1990266c4107c7864b45a20fd93e5e0/dataset.py#L16-L25) [Upstream validation](https://github.com/medmcqa/medmcqa/blob/c59ef14ca1990266c4107c7864b45a20fd93e5e0/model.py#L109-L116)
+
+To switch back, run `SELECT source_bank.activate(previous_revision, current_revision)` as the database owner, using `NULL` for the previous revision to clear the active catalog. Open question links retain their original revision.
