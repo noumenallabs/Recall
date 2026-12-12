@@ -45,3 +45,54 @@ test('Today has a finish line and no invented forecast', () => {
   assert.match(practice, /dailyExtra\(\)/);
   assert.doesNotMatch(src('components/student/QuizFlow.tsx'), /Next 20 questions<\/LinkButton>/);
 });
+
+test('readiness uses theme tokens, not light-only hard-coded colours', () => {
+  const css = src('app/readiness/readiness.css');
+  assert.doesNotMatch(css, /#132735/);
+  assert.doesNotMatch(css, /background:#fff/);
+  assert.match(css, /var\(--/);
+});
+
+test('the offline banner never promises syncing that the app does not do', () => {
+  const pwa = src('components/ui/PwaManager.tsx');
+  assert.doesNotMatch(pwa, /will sync/);
+  assert.doesNotMatch(pwa, /sync new answers/);
+});
+
+test('browser drafts are scoped to a profile and cleared on sign-out or delete', () => {
+  const scope = src('components/student/ProfileScope.tsx');
+  assert.match(scope, /'use client'/);
+  assert.match(scope, /localStorage\.getItem\(PROFILE_KEY\) === profile/);
+  assert.match(scope, /startsWith\(PREFIX\)/);
+  assert.match(scope, /const PREFIX = 'recall\.'/);
+  assert.match(scope, /export function clearRecallStorage/);
+  const layout = src('app/(student)/layout.tsx');
+  assert.match(layout, /<ProfileScope/);
+  assert.match(layout, /createHash\('sha256'\)/);
+  assert.doesNotMatch(layout, /profile=\{user\.id\}/);
+  const settingsForm = src('components/student/SettingsForm.tsx');
+  assert.doesNotMatch(settingsForm, /router\.replace\('\/'\)/);
+  assert.match(settingsForm, /clearRecallStorage\(\)/);
+  assert.match(settingsForm, /Your study data was deleted\./);
+  assert.match(src('components/student/SignOutForm.tsx'), /clearRecallStorage\(\)/);
+});
+
+test('settings wording separates preferences, data and access, and is honest about reminders and exports', () => {
+  const page = src('app/(student)/settings/page.tsx');
+  const form = src('components/student/SettingsForm.tsx');
+  assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
+  assert.match(page, /<SignOutForm/);
+  assert.match(page, /aria-labelledby="access-heading"/);
+  assert.match(form, /Study preferences/);
+  assert.match(form, /Your data/);
+  assert.match(form, /not a sign-in or restore code/);
+  assert.match(form, /Preferred study time \(optional\)/);
+  assert.match(form, /Recall doesn't send reminders yet/);
+});
+
+test('the recheck opens when the server says so, to the minute', () => {
+  const today = src('components/student/Today.tsx');
+  assert.match(today, /const recheckOpen = progress\.recheckOpen;/);
+  assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
+  assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
+});

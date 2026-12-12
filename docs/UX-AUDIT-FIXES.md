@@ -48,3 +48,17 @@ Database changes: `202612121300_today_finish_line.sql` and `202612121400_receipt
 | The lead's totals (approved, eligible, released) overlap, with no explanation of holds | The readiness page says the totals overlap. A new read-only `study_api.release_readiness_detail()` shows: eligible but not released, approved but held, released but now held, released items whose version has changed, hold reasons with counts, and released-of-approved for notes and questions. | `tests/ai-review-gate.test.mjs`, `tests/browser/staging.spec.ts` |
 
 Database change: `202612121500_readiness_detail.sql` (read-only; verified leads only).
+
+## Third batch: shared devices, settings, baseline, recheck, contrast, offline
+
+| Audit finding | What changed | Guarded by |
+|---|---|---|
+| The grand-test draft and planner settings were stored per browser, so the next profile on a shared device could see them | The student layout sends an opaque profile key (a hash of the account id; the id itself never reaches the browser). When the key changes, `ProfileScope` removes the previous profile's `recall.` storage before any screen reads it. Signing out and deleting data clear it too. | `tests/ux-contracts.test.mjs` |
+| Deleting data silently redirected home | The page stays and confirms "Your study data was deleted.", listing what was removed. | `tests/ux-contracts.test.mjs` |
+| Settings mixed preferences, data and access; guest "Start over" could strand a profile without warning; the reminder field sends nothing | The page has sections: Study preferences, Your data, Access. The reminder is now "Preferred study time", saved as a preference only. The export says it is a copy, not a sign-in or restore code. The delete text lists everything erased. A guest must confirm **Leave guest profile** after being told this browser is the only way back. | `tests/ux-contracts.test.mjs`, `tests/browser/guest.spec.ts` |
+| Leaving the baseline unfinished and starting daily practice served the same questions, so the baseline stopped measuring first encounters | `traps.daily_set` skips questions in the student's unfinished baseline. They return once it is finished. | `tests/practice.test.mjs` |
+| The recheck looked open for the whole opening day, hours before the server allowed it | `traps.progress` returns `recheckOpensAt` and `recheckOpen` from the server's own rule. Today uses `recheckOpen`; the recheck page and mark sheet show the exact time in IST. | `tests/practice.test.mjs`, `tests/ux-contracts.test.mjs` |
+| The readiness page was nearly unreadable in dark mode (about 1.2:1) | `readiness.css` uses the theme's colour tokens. | `tests/ux-contracts.test.mjs` |
+| The offline banner promised answers would sync, but no sync is wired up | It says "Answers you've already checked are saved. Reconnect to check new ones." | `tests/ux-contracts.test.mjs` |
+
+Database changes: `202612121600_baseline_reserve.sql`, `202612121700_recheck_clock.sql`.

@@ -14,7 +14,8 @@ export default function Today({overview, progress, home}: {overview: Overview; p
   // Daily practice serves due reviews first, up to what is left of today's paper.
   const dueInPaper = Math.min(home.dueNow, paperLeft);
   const week = home.forecast.reduce((n, f) => n + f.count, 0);
-  const recheckOpen = progress.recheckOpensOn !== null && !progress.recheck?.finishedAt && progress.recheckOpensOn <= home.today;
+  // The server decides when the recheck opens (to the minute), not the calendar day.
+  const recheckOpen = progress.recheckOpen;
   const baselineDone = Boolean(progress.baseline?.finishedAt);
   const questionCount = home.register.reduce((n, row) => n + row.total, 0);
   const subjectCount = home.register.filter((row) => row.total > 0).length;

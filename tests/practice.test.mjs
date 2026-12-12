@@ -276,6 +276,34 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal((await call(s4, 'traps.home()')).blindSpots.count, 0);
  });
 
+ await t.test('the recheck opens at the exact minute the server allows, not from the start of the day', async () => {
+  const who = await newId('student');
+  const set = await call(who, 'traps.start_diagnostic($1)', ['baseline']);
+  for (const item of set.items) await answer(who, item.itemId, 2, 'sure', 'diagnostic');
+  // Age the baseline window and its answers by a month, as the test above does, so the recheck can open.
+  await db.query("update traps.diagnostics set started_at = started_at - interval '31 days' where student_id = $1 and kind = 'baseline'", [who]);
+  await db.query("update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1", [who]);
+  const baselineAt = "(select finished_at from traps.diagnostics where student_id = $1 and kind = 'baseline')";
+  // Ten minutes before the opening instant: the date has already come, but the server says no.
+  await db.query(`update traps.diagnostics set finished_at = clock_timestamp() - interval '30 days' + interval '10 minutes' where student_id = $1 and kind = 'baseline'`, [who]);
+  let p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, false);
+  assert.ok(p.recheckOpensAt);
+  assert.ok(new Date(p.recheckOpensAt) > new Date());
+  const exact = (await db.query(`select (${baselineAt} + interval '30 days') as t`, [who])).rows[0].t;
+  assert.equal(new Date(p.recheckOpensAt).getTime(), exact.getTime());
+  await assert.rejects(call(who, 'traps.start_diagnostic($1)', ['recheck']), WRONG_STATE);
+  // One minute after the opening instant: open, and the recheck can start.
+  await db.query(`update traps.diagnostics set finished_at = clock_timestamp() - interval '30 days' - interval '1 minute' where student_id = $1 and kind = 'baseline'`, [who]);
+  p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, true);
+  const re = await call(who, 'traps.start_diagnostic($1)', ['recheck']);
+  assert.equal(re.items.length, set.items.length);
+  p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, true, 'still open while it is in progress');
+ });
+
+
  await t.test('the recheck opens 30 days after the baseline and asks the same questions', async () => {
   await db.query("update traps.diagnostics set finished_at = finished_at - interval '31 days', started_at = started_at - interval '31 days' where student_id = $1", [s1]);
   await db.query("update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1", [s1]);
@@ -478,6 +506,26 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   await db.query('update gate.items set current_version_id=$2 where id=$1',[replacement.itemId,replacement.versionId]);
   await db.query('update gate.items set quarantined_at=null where id=$1',[removal.itemId]);
   await db.query('update gate.active_release set release_id=$1',[active]);
+ });
+
+ await t.test('daily practice does not serve questions reserved by an unfinished baseline', async () => {
+  const fresh = await newId('student');
+  const open = await call(fresh, 'traps.start_diagnostic($1)', ['baseline']);
+  const diag = (await db.query("select id, item_ids from traps.diagnostics where student_id = $1 and kind = 'baseline'", [fresh])).rows[0];
+  assert.equal(diag.item_ids.length, 20);
+  assert.deepEqual(new Set(diag.item_ids), new Set(open.items.map(i => i.itemId)));
+  const reserved = new Set(diag.item_ids);
+  // The fixture has 27 questions, so 7 are unreserved while the baseline is open: both sets are non-empty.
+  const daily = await call(fresh, 'traps.daily()');
+  const extra = await call(fresh, 'traps.daily_set(true)');
+  for (const set of [daily, extra]) {
+   assert.ok(set.items.length > 0);
+   assert.ok(set.items.every(i => !reserved.has(i.itemId)), 'daily practice served a reserved baseline question');
+  }
+  // Finishing the baseline releases its questions; with 27 questions, a 20-item set must include some of them.
+  await db.query('update traps.diagnostics set finished_at = clock_timestamp() where id = $1', [diag.id]);
+  const after = await call(fresh, 'traps.daily_set(true)');
+  assert.ok(after.items.some(i => reserved.has(i.itemId)));
  });
 
 });
