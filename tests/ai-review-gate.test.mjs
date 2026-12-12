@@ -361,7 +361,8 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
  const sonnet = await member({role: 'ai_reviewer', model: 'claude-sonnet-5-5'});
  const haikuNoAuth = await member({role: 'ai_reviewer', model: 'claude-haiku-5-5', authRow: false});
 
- const entries = [question('H-1', 2), question('H-2', 1), question('H-3', 0), question('H-4', 3), question('H-5', 2), question('H-6', 1), question('H-TA', 1, 'A')];
+ const entries = [question('H-1', 2), question('H-2', 1), question('H-3', 0), question('H-4', 3), question('H-5', 2), question('H-6', 1), question('H-TA', 1, 'A'),
+  (q => ({...q, body: {...q.body, flags: ['chatgpt_clinical_gate']}}))(question('H-7', 0))];
  await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)', ['ai-hardening-1', JSON.stringify(entries)]);
  const rows = (await db.query('select record_key, item_id, version_id from gate.draft_packet_entries')).rows;
  const itemIds = Object.fromEntries(rows.map(r => [r.record_key, r.item_id]));
@@ -465,6 +466,39 @@ test('AI review hardening: canonical models, family counts, eligibility, role sp
    [itemIds['H-6'], versionIds['H-6'], JSON.stringify(body), 'Stale'], ), {code: '55000'});
   await assert.rejects(as(admin, 'recall_lead', 'select study_api.revise_in_review($1, $2, $3::jsonb, $4)',
    [itemIds['H-5'], versionIds['H-5'], JSON.stringify(body), 'Rejected item'], ), {code: '55000'});
+ });
+
+ await t.test('with no human step, an admin may clear a clinical hold on the AI final review; it binds to one version', async () => {
+  const HELD = {code: '55000'};
+  const resolve = (who, version, flag) => as(who, 'recall_lead', 'select study_api.resolve_release_hold_ai($1, $2, $3)', [version, flag, 'kept: dose and DOC current']);
+  await assert.rejects(submit(opus, 'H-7', 'approve', 0), HELD);
+  await assert.rejects(resolve(opus, versionIds['H-7'], 'chatgpt_clinical_gate'), DENIED);
+  await assert.rejects(resolve(admin, versionIds['H-7'], 'image_ref'), {code: '22023'});
+  await assert.rejects(resolve(admin, versionIds['H-7'], 'multi_key'), HELD);
+  await resolve(admin, versionIds['H-7'], 'chatgpt_clinical_gate');
+  assert.match((await db.query('select evidence from gate.release_dispositions where version_id = $1', [versionIds['H-7']])).rows[0].evidence, /^AI final review: /);
+  await assert.rejects(resolve(admin, versionIds['H-7'], 'chatgpt_clinical_gate'), HELD);
+  await submit(opus, 'H-7', 'approve', 0);
+  await submit(sonnet, 'H-7', 'approve', 0);
+  assert.deepEqual(await statusOf('H-7'), {status: 'approved', basis: 'ai'});
+
+  // A fix to an approved item is a new version in review; the hold comes back until it is cleared again.
+  const body = (await db.query('select body from gate.versions where id = $1', [versionIds['H-7']])).rows[0].body;
+  await assert.rejects(as(opus, 'recall_ai_reviewer', 'select study_api.revise_approved($1, $2, $3::jsonb, $4)',
+   [itemIds['H-7'], versionIds['H-7'], JSON.stringify(body), 'AI attempt']), DENIED);
+  const revised = (await as(admin, 'recall_lead', 'select study_api.revise_approved($1, $2, $3::jsonb, $4) as r',
+   [itemIds['H-7'], versionIds['H-7'], JSON.stringify({...body, stem: 'Corrected stem?'}), 'Final review fix'])).rows[0].r;
+  assert.deepEqual(await statusOf('H-7'), {status: 'in_review', basis: null});
+  await assert.rejects(submitTo(opus, revised, 'approve', 0), HELD);
+  await resolve(admin, revised, 'chatgpt_clinical_gate');
+  await submitTo(opus, revised, 'approve', 0);
+  await submitTo(sonnet, revised, 'approve', 0);
+  assert.deepEqual(await statusOf('H-7'), {status: 'approved', basis: 'ai'});
+  // Only the exact current version of an approved item.
+  await assert.rejects(as(admin, 'recall_lead', 'select study_api.revise_approved($1, $2, $3::jsonb, $4)',
+   [itemIds['H-7'], versionIds['H-7'], JSON.stringify(body), 'Stale']), HELD);
+  await assert.rejects(as(admin, 'recall_lead', 'select study_api.revise_approved($1, $2, $3::jsonb, $4)',
+   [itemIds['H-6'], (await db.query('select current_version_id from gate.items where id = $1', [itemIds['H-6']])).rows[0].current_version_id, JSON.stringify(body), 'In review']), HELD);
  });
 });
 

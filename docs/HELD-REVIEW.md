@@ -44,10 +44,15 @@ Reply with counts only: keep, fix, drop.
 
 ## What Claude does with the results
 
-Results are validated (every row on its list, in order; answers equal keys; fixes complete) and checked with a dry run before anything goes live.
+The owner decided there is no human review step: this AI round is the last check for these flags (migration `202612121000_ai_final_holds`). Results are validated (every row on its list, in order; answers equal keys; fixes complete) and checked with a dry run before anything goes live:
 
-- **keep:** approved by External reviewer 1, and its flags cleared, with the review recorded as the evidence.
-- **fix:** the corrected text becomes a new version with the flags cleared. External reviewer 1 approves that version.
-- **drop:** the question is quarantined. This is reversible.
+```bash
+node ops/apply-held-review.mjs --reviewer <external reviewer 1> --admin <admin> --dir reviews/held --dry-run
+node ops/apply-held-review.mjs --write-bank --dir reviews/held
+```
 
-Clearing these flags on an AI review replaces the clinician sign-off the release rules ask for today. That needs the owner's decision before any of it goes live.
+- **keep:** the admin clears `key_doubtful`, `multi_key` and `chatgpt_clinical_gate` on the current version, with the review note as the evidence (`study_api.resolve_release_hold_ai`). A question still in review is then approved by External reviewer 1. An `image_ref` question cannot be kept; it stays held.
+- **fix:** the corrected text becomes a new version (`revise_in_review`, or `revise_approved` for an approved question). A fix that rewrites the stem also removes `image_ref`. The flags are cleared on the new version and External reviewer 1 approves it. A clearance never carries over to a later version.
+- **drop:** the question is quarantined (reversible).
+
+Cleared questions reach students at the next rights attestation and release.
