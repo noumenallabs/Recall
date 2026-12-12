@@ -1,0 +1,42 @@
+.source-bank__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+}
+.source-bank__filters label {
+  display: grid;
+  gap: .25rem;
+}
+.source-bank__filters input,
+.source-bank__filters select {
+  min-width: 0;
+}
+.source-bank__choices {
+  display: grid;
+  min-width: 0;
+  gap: .5rem;
+  padding: 0;
+  border: 0;
+}
+.source-bank__choice {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .7rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.source-bank__choice:has(input:checked) {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.source-bank__result,
+.source-bank__details {
+  overflow-wrap: anywhere;
+}
+.source-bank__text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

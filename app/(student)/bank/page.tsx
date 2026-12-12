@@ -21,6 +21,7 @@ export default async function BankPage() {
     <main className="student-main">
       <div className="student-stack">
         <h1 className="student-h1">All questions</h1>
+        <div><LinkButton href="/bank/medmcqa" variant="secondary">Browse MedMCQA</LinkButton></div>
         {subjects.length === 0 ? (
           <EmptyState
             title="No questions yet."

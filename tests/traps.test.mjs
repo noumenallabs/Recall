@@ -81,6 +81,42 @@ test('traps schema, RPCs and grants', async t => {
    where p.kind = 'question' and p.concept_id = $2
    order by md5($1::text || p.item_id::text) limit 2`, [who, concept])).rows.map(r => r.item_id);
 
+ await t.test('MedMCQA withholds keys until submission and keeps question links pinned', async () => {
+  const revision = 'a'.repeat(64);
+  const [keyed, alias, withheld] = Array.from({length: 3}, () => crypto.randomUUID());
+  await db.query(`insert into source_bank.snapshots values ($1,'fixture',3,'[]')`, [revision]);
+  const insert = (id, ordinal, split, canonical, key) => db.query(`insert into source_bank.entries
+   (revision,id,ordinal,split,source_line,source_hash,raw,subject,canonical,practice_group,answer)
+   values ($1,$2,$3,$4,$3,repeat('b',64),$5,'Medicine',$6,$6,$7)`,
+   [revision,id,ordinal,split,{id, question:'Example question', opa:'Option A', cop:key, exp:'Fixture explanation'},canonical,key]);
+  await insert(keyed, 1, 'train', keyed, 0);
+  await insert(alias, 2, 'train', keyed, 0);
+  await assert.rejects(insert(withheld, 3, 'test', withheld, 0), {code: '23514'});
+  await insert(withheld, 3, 'test', withheld, null);
+
+  const activate = (target, current) => db.query('select source_bank.activate($1,$2)', [target,current]);
+  await activate(revision, null);
+  await assert.rejects(call(rev1, 'source_bank.browse(null,null,0)'), DENIED);
+  await assert.rejects(as(s1, 'recall_web', 'select raw from source_bank.entries'), DENIED);
+  const browse = await call(s1, 'source_bank.browse(null,$1,0)', [alias.toUpperCase()]);
+  assert.deepEqual(browse.rows.map(row => row.id), [alias]);
+  const detail = (id, version = null) => call(s1, 'source_bank.question($1,$2)', [version,id]);
+  const grade = id => call(s1, 'source_bank.check_answer($1,$2,0)', [revision,id]);
+  const q = await detail(keyed);
+  for (const field of ['answerIndex', 'explanation', 'raw']) {
+   assert.equal(Object.hasOwn(q, field), false);
+   assert.equal(Object.hasOwn(browse.rows[0], field), false);
+  }
+  assert.equal(q.next, withheld);
+  assert.equal((await detail(alias)).canonical, keyed);
+  assert.deepEqual(await grade(keyed), {correct:true, answerIndex:0, explanation:'Fixture explanation'});
+  assert.deepEqual(await grade(withheld), {correct:null, answerIndex:null, explanation:'Fixture explanation'});
+  await assert.rejects(activate(null, null), WRONG_STATE);
+  await activate(null, revision);
+  assert.equal(await detail(keyed), null);
+  assert.equal((await detail(keyed, revision)).id, keyed);
+ });
+
  await t.test('fixture content goes through draft, two reviewers, rights and release', async () => {
   await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1, $2::jsonb)',
    ['traps-fixture-1', JSON.stringify(ENTRIES)]);

@@ -53,3 +53,17 @@ For live membership context, optionally supply `--release-snapshot` with an auth
 - `release-baseline.json`, when supplied, records the exact starting versions. Treat it as a read-only baseline.
 
 The private reports contain IDs, hashes, counts, and comparison evidence. The text index stays in memory. A failed input check leaves the output directory unpublished. Before making merge decisions, audit samples from both equivalent and potentially novel questions with independent retrieval. Publish only a lead-approved manifest of exact versions through the normal release gate. The comparison tool cannot publish a manifest or write to Recall's release database. [Lead workflow](OPERATOR-RUNBOOK.md#6-lead-attest-rights-and-release)
+
+## Load local MedMCQA practice
+
+The local MedMCQA catalog uses its own versioned tables and serves all three source splits at `/bank/medmcqa`. Students can filter by subject, search by stem, topic, or source UUID, and open each original row. Exact aliases keep their own URLs and link to the representative. Sequential practice skips aliases and avoids immediately repeating a closely matched variant. Rows already present in a released Recall set are skipped in sequential source practice.
+
+Use a local database with Recall's migrations applied and connect as its owner with the standard `PG*` variables. The loader validates the comparison and all 193,155 source records before running `COPY` and switching the active revision in one transaction. Use `--dry-run` for input validation alone. Replaying a revision adds zero rows. Pass `--expected-active` with the current catalog revision when replacing it.
+
+```sh
+python3 -B ops/load-medmcqa-catalog.py \
+  --manifest /workspace/scratch/approved-source/manifest.json \
+  --comparison /workspace/scratch/whole-bank-comparison
+```
+
+The page reveals the source answer and explanation after the learner submits a choice. Questions with withheld or ambiguous keys are unscored. Source practice has no effect on Recall grades or scheduling. To switch back, run `SELECT source_bank.activate(previous_revision, current_revision)` as the database owner, using `NULL` for the previous revision to clear the active catalog. Open question links retain their original revision.
