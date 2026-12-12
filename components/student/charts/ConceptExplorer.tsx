@@ -82,10 +82,11 @@ export function ConceptExplorer({subject, concepts}: {subject: string; concepts:
       </div>
 
       <div className="concepts__map-frame">
+        {/* Pointer overview only: role="grid" needs row and gridcell children, so the matrix is one image. Every square is also a row in the list below, which is the keyboard and screen-reader path. */}
         <svg
           width="100%"
           viewBox={`0 0 ${svgW} ${svgH}`}
-          role="grid"
+          role="img"
           aria-label={`${subject} concept matrix, ${rows.length} concepts`}
           style={{display: 'block', maxWidth: svgW, height: 'auto', cursor: 'pointer'}}
           onClick={(e) => {
