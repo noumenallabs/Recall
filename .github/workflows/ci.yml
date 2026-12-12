@@ -15,6 +15,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Python tool tests (bank comparison, writing queue)
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py'
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Install native PostgreSQL 17 for disposable tests

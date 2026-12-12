@@ -110,7 +110,7 @@ class ComparisonTests(unittest.TestCase):
                 "topic_name": "Arithmetic", "opa": "four", "opb": "two", "opc": "three", "opd": "one",
                 "exp": "PRIVATE_EXTERNAL_EXPLANATION"}
 
-    def create_manifest(self, authorized=True):
+    def create_manifest(self, authorized=True, extra=()):
         train = [
             self.med("ext-exact", "PRIVATE_STEM Which is the largest number?", 1, subject="Anesthesia"),
             self.med("ext-key", "Which value is the smallest?", 1, subject="Social & Preventive Medicine"),
@@ -118,6 +118,7 @@ class ComparisonTests(unittest.TestCase):
                      3, subject="Anesthesia"),
             self.med("ext-multi", "Which values are even?", 1, choice="multi"),
             {"id": "ext-incomplete"},
+            *extra,
         ]
         splits = {
             "train": (train, 1),
@@ -182,6 +183,73 @@ class ComparisonTests(unittest.TestCase):
         self.assertIsNone(ledger["ext-near"]["equivalentTo"])
         self.assertIn("incomplete_question", ledger["ext-incomplete"]["blockers"])
         self.assertEqual(ledger["ext-zero"]["family"], ledger["q-key"]["family"])
+
+    def run_queue(self, *extra, comparison="results", out="queue"):
+        return subprocess.run(
+            [sys.executable, "-B", str(REPO / "ops" / "build-writing-queue.py"),
+             "--comparison", str(self.root / comparison), "--recall-dir", str(self.recall),
+             "--output-dir", str(self.root / out), *[str(arg) for arg in extra]],
+            capture_output=True, text=True, check=False,
+        )
+
+    NOVEL = [{"id": "ext-gap", "question": "PRIVATE_STEM Which drug lowers plasma potassium fastest in severe hyperkalaemia?", "cop": 2, "choice_type": "single", "subject_name": "Medicine", "topic_name": "numbers", "opa": "insulin with dextrose", "opb": "calcium gluconate", "opc": "sodium bicarbonate", "opd": "resonium", "exp": "PRIVATE_EXTERNAL_EXPLANATION"},
+             {"id": "ext-geo1", "question": "PRIVATE_STEM Pentagon interior angle sum equals what?", "cop": 2, "choice_type": "single", "subject_name": "Medicine", "topic_name": "Geometry", "opa": "540 degrees", "opb": "360 degrees", "opc": "720 degrees", "opd": "180 degrees", "exp": "PRIVATE_EXTERNAL_EXPLANATION"},
+             {"id": "ext-geo2", "question": "PRIVATE_STEM Hexagon exterior angles total how much?", "cop": 2, "choice_type": "single", "subject_name": "Medicine", "topic_name": "Geometry", "opa": "full rotation", "opb": "half turn", "opc": "quarter turn", "opd": "double turn", "exp": "PRIVATE_EXTERNAL_EXPLANATION"},
+             {"id": "ext-geo3", "question": "PRIVATE_STEM Triangle with sides three four five is which kind?", "cop": 2, "choice_type": "single", "subject_name": "Medicine", "topic_name": "Geometry", "opa": "right angled", "opb": "obtuse", "opc": "equilateral", "opd": "isosceles", "exp": "PRIVATE_EXTERNAL_EXPLANATION"}]
+
+    def test_writing_queue_briefs_gaps_without_source_text(self):
+        self.create_manifest(extra=self.NOVEL)
+        self.assertEqual(self.run_comparison("--medmcqa-manifest", self.manifest).returncode, 0)
+        result = self.run_queue()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.run_queue(out="queue-again").returncode, 0)
+        out = self.root / "queue"
+        for file in out.iterdir():
+            self.assertEqual(file.read_bytes(), (self.root / "queue-again" / file.name).read_bytes())
+            self.assertNotIn(b"PRIVATE_", file.read_bytes())
+        ledger = {row["sourceId"]: row for row in read_lines(self.root / "results" / "ledger.jsonl")}
+        self.assertEqual(ledger["ext-multi"]["topic"], "Arithmetic")
+        briefs = {brief["conceptId"]: brief for brief in read_lines(out / "writing-queue.jsonl")}
+        # Rows Recall already covers (exact copies, close variants, key conflicts) are not demand.
+        refs = {ref for brief in briefs.values() for ref in brief["sourceRefs"]}
+        for covered in ("ext-exact", "ext-near", "ext-key", "ext-zero", "ext-multi"):
+            self.assertNotIn(ledger[covered]["ref"], refs)
+        med = briefs["MED-arithmetic"]
+        self.assertEqual(med["sourceRefs"], [ledger["ext-gap"]["ref"]])
+        self.assertEqual(med["rank"], 1)
+        self.assertEqual(med["existingQuestionCount"], 3)
+        self.assertEqual(med["suggestedNewQuestions"], 2)
+        self.assertEqual(med["examinedTopics"], ["numbers"])
+        # Three uncovered rows on a topic no concept matches suggest a new concept.
+        candidates = read_lines(out / "new-topic-candidates.jsonl")
+        self.assertEqual([(c["subject"], c["topic"], c["uncoveredSourceRows"]) for c in candidates],
+                         [("Medicine", "Geometry", 3)])
+        self.assertEqual(med["title"], "Arithmetic")
+        self.assertNotIn("question", med)
+        self.assertIn("Never copy or paraphrase", (out / "RULES.txt").read_text())
+        summary = json.loads((out / "summary.json").read_text())
+        self.assertEqual(summary["briefs"], len(briefs))
+
+    def test_writing_queue_refuses_output_inside_checkout_and_reused_dirs(self):
+        self.create_manifest()
+        self.assertEqual(self.run_comparison("--medmcqa-manifest", self.manifest).returncode, 0)
+        inside = subprocess.run(
+            [sys.executable, "-B", str(REPO / "ops" / "build-writing-queue.py"), "--comparison",
+             str(self.root / "results"), "--recall-dir", str(self.recall), "--output-dir", str(REPO / "queue-out")],
+            capture_output=True, text=True, check=False)
+        self.assertNotEqual(inside.returncode, 0)
+        self.assertIn("outside the Recall checkout", inside.stderr)
+        self.assertFalse((REPO / "queue-out").exists())
+        self.assertEqual(self.run_queue().returncode, 0)
+        again = self.run_queue()
+        self.assertNotEqual(again.returncode, 0)
+        self.assertIn("new output directory", again.stderr)
+
+    def test_writing_queue_needs_external_rows(self):
+        self.assertEqual(self.run_comparison("--recall-only").returncode, 0)
+        result = self.run_queue()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no MedMCQA rows", result.stderr)
 
     def test_unauthorized_manifest_fails_even_with_unavailable_split_files(self):
         self.create_manifest(authorized=False)

@@ -66,6 +66,7 @@ class Question:
     concept: str | None = None
     mapping: str | None = None
     objective: str | None = None
+    topic: str | None = None
     stem: str = ""
     options: tuple = ()
     mode: str | None = None

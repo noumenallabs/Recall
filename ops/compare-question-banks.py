@@ -169,6 +169,8 @@ def medmcqa_fields(row, taxonomy, key_base):
         blockers.add("split_has_no_verified_keys")
     return {
         "subject": subject, "concept": concept, "mapping": "subject_and_topic_alias" if concept else None,
+        # The topic label says what the source examines; it is kept so gaps can become writing briefs.
+        "topic": valid_text(row.get("topic_name"))[:120] or None,
         "stem": valid_text(row.get("question")), "options": options, "mode": mode,
         "key": key, "blockers": blockers,
     }
@@ -406,7 +408,7 @@ def emit_ledger(out, rows, families, family_ids, winners, release_versions, base
             live_version = release_versions.get(row.source_id) if row.released else None
             json_line(handle, {
                 "ref": row.ref, "bank": row.bank, "split": row.split, "line": row.line,
-                "sourceId": row.source_id, "sourceHash": row.source_hash, "subject": row.subject,
+                "sourceId": row.source_id, "sourceHash": row.source_hash, "subject": row.subject, "topic": row.topic,
                 "conceptId": row.concept, "conceptMapping": row.mapping,
                 "hasRecordedObjective": row.objective is not None,
                 "mode": row.mode, "family": family_ids.get(i), "equivalentTo": alias,

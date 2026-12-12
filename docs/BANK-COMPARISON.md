@@ -53,3 +53,27 @@ For live membership context, optionally supply `--release-snapshot` with an auth
 - `release-baseline.json`, when supplied, records the exact starting versions. Treat it as a read-only baseline.
 
 The private reports contain IDs, hashes, counts, and comparison evidence. The text index stays in memory. A failed input check leaves the output directory unpublished. Before making merge decisions, audit samples from both equivalent and potentially novel questions with independent retrieval. Publish only a lead-approved manifest of exact versions through the normal release gate. The comparison tool cannot publish a manifest or write to Recall's release database. [Lead workflow](OPERATOR-RUNBOOK.md#6-lead-attest-rights-and-release)
+
+## Turn gaps into a writing queue
+
+MedMCQA is a source of signal, not content. Its rows show which concepts and topics get examined. They are never shown to students, and their wording and keys are never copied into Recall ([sources](../data/sources.csv): S065, S222). Many source keys are wrong or out of date, and the multi-answer records carry a single key.
+
+After a full comparison, build the queue:
+
+```sh
+python3 -B ops/build-writing-queue.py \
+  --comparison /workspace/scratch/whole-bank-comparison \
+  --output-dir /workspace/scratch/writing-queue
+```
+
+The step reads `ledger.jsonl` and Recall's concepts. It counts the external rows that have no equivalent in Recall, leaving out exact copies, close variants and key conflicts. It writes these files:
+
+- `writing-queue.jsonl`: one brief per Recall concept, ranked.
+  - Concepts below `--target` reviewed questions (default 5) come first, then the most-examined.
+  - Each brief has the concept, the current question count, the uncovered external row count, `suggestedNewQuestions`, up to five examined topic labels, and up to five private row references.
+  - A concept already at the target gets a brief only when the source examines it far more often than Recall covers it: about one new question for every ten uncovered rows.
+- `new-topic-candidates.jsonl`: subject and topic labels that match no concept and have at least three uncovered rows. They are candidates for a new concept, decided by a person.
+- `RULES.txt`: the writing rules that travel with the queue.
+- `summary.json`: the counts, and the comparison run ID the queue came from.
+
+The queue holds no question text. A writer may open a referenced row in the frozen input to see what is being examined. Each new question is written from current, citable sources, with one defensible answer, a rationale for every option and its concept ID. It enters the draft bank and passes the [review gate](RELEASE-GATE.md) like any other item.
