@@ -1,0 +1,51 @@
+'use client';
+
+import {useState} from 'react';
+import type {Confidence} from '../ui';
+
+export type FirstQuestionNoteProps = {
+  revealed: boolean;
+  correct: boolean;
+  confidence: Confidence | null;
+};
+
+export function FirstQuestionNote({
+  revealed,
+  correct,
+  confidence,
+}: FirstQuestionNoteProps) {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
+
+  if (!revealed) {
+    return (
+      <aside className="first-q-note" role="note" aria-label="First question guide">
+        <p className="first-q-note__text">Pick an answer.</p>
+        <p className="first-q-note__text">Then say how sure you were.</p>
+      </aside>
+    );
+  }
+
+  return (
+    <aside className="first-q-note" role="note" aria-label="First question guide">
+      <p className="first-q-note__text">
+        Missed questions come back tomorrow. Ones you knew come back later, further apart.
+      </p>
+      {confidence === 'sure' && !correct ? (
+        <p className="first-q-note__blind">
+          Sure but wrong: this one is a blind spot.
+        </p>
+      ) : null}
+      <button
+        type="button"
+        className="first-q-note__dismiss"
+        onClick={() => setDismissed(true)}
+      >
+        Got it
+      </button>
+    </aside>
+  );
+}
+
+export default FirstQuestionNote;

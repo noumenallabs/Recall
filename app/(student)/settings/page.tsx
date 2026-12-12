@@ -2,6 +2,7 @@ import {requireStudent} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {overview} from '../../../lib/traps';
+import {onboardingEnabled} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
 import {SignOutForm} from '../../../components/student/SignOutForm';
 import {verifiedUser} from '../../../lib/session';
@@ -18,7 +19,7 @@ export default async function SettingsPage() {
     <main className="student-main">
       <div className="student-stack">
         <h1 className="student-h1">Settings</h1>
-        <SettingsForm initial={prefs} />
+        <SettingsForm initial={prefs} showOnboarding={onboardingEnabled()} />
 
         <section className="student-section" aria-labelledby="about-heading">
           <h2 id="about-heading" className="ui-heading">About</h2>

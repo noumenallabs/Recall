@@ -5,9 +5,21 @@ import {formatDay, plural} from './format';
 import {ActivityBars, ProgressRing, StreakDots} from '../svg/Charts';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {TrapUnderline, VerdictCheck, VerdictCross} from '../svg/ExamPrimitives';
+import {FirstWeekList} from './FirstWeekList';
+import type {FirstWeekProgress} from '../../lib/onboarding';
 
 /** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
-export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
+export default function Today({
+  overview,
+  progress,
+  home,
+  firstWeek = null,
+}: {
+  overview: Overview;
+  progress: Progress;
+  home: Home;
+  firstWeek?: {items: FirstWeekProgress; dismissed: boolean} | null;
+}) {
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
   // Today's paper is `size` questions; anything beyond it was explicit extra practice.
@@ -179,6 +191,8 @@ export default function Today({overview, progress, home}: {overview: Overview; p
         </div>
         <Notes home={home} progress={progress} latestGt={latestGt} studyable={overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length} />
       </section>
+
+      {firstWeek ? <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} /> : null}
 
       {questionCount > 0 && baselineDone ? (
         <p className="home-muted">

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {ClipboardList, FileCheck2, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
+import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
 
 export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
@@ -18,8 +18,8 @@ const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIco
   {href: '/settings', label: 'Settings', icon: Settings},
 ];
 
-/** Question sessions are focus mode: the navigation hides so the session has one job. */
-const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice'];
+/** Question sessions and setup are focus mode: the navigation hides so the session has one job. */
+const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding'];
 
 export function isFocusPath(pathname: string): boolean {
   return FOCUS_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
@@ -64,7 +64,19 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
   );
 }
 
-export function TopNav({activePath, inline = false, label = 'Primary', className}: {activePath?: string; inline?: boolean; label?: string; className?: string}) {
+export function TopNav({
+  activePath,
+  inline = false,
+  label = 'Primary',
+  showGuide = false,
+  className,
+}: {
+  activePath?: string;
+  inline?: boolean;
+  label?: string;
+  showGuide?: boolean;
+  className?: string;
+}) {
   const pathname = usePathname();
   const current = activePath ?? pathname ?? '/';
   if (activePath === undefined && isFocusPath(current)) return null;
@@ -81,6 +93,16 @@ export function TopNav({activePath, inline = false, label = 'Primary', className
           <span>{label}</span>
         </Link>
       ))}
+      {showGuide ? (
+        <Link
+          href="/guide"
+          className="ui-topnav__link"
+          aria-label="How Recall works"
+          aria-current={isActivePath(current, '/guide') ? 'page' : undefined}
+        >
+          <HelpCircle size={18} aria-hidden="true" focusable="false" />
+        </Link>
+      ) : null}
     </nav>
   );
 }

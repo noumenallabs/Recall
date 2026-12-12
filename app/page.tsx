@@ -2,7 +2,8 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {home, myRole, overview, progress} from '../lib/traps';
+import {home, myRole, onboardingState, overview, progress} from '../lib/traps';
+import {onboardingEnabled} from '../lib/onboarding';
 import {AppBar, BottomNav, TopNav} from '../components/ui';
 import {AccessShell} from './shell';
 
@@ -23,9 +24,27 @@ export default async function Home({searchParams}: {searchParams: Search}) {
   return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;
  }
  if (role === 'student') {
-  const [data, prog, h] = await Promise.all([overview(), progress(), home()]);
+  const obOn = onboardingEnabled();
+  const [data, prog, h, ob] = await Promise.all([
+   overview(),
+   progress(),
+   home(),
+   obOn ? onboardingState() : Promise.resolve(null),
+  ]);
   if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
-  return <><AppBar as="p" title="Recall" right={<TopNav />} /><main className="student-main"><Today overview={data} progress={prog} home={h} /></main><BottomNav /></>;
+  if (obOn && ob && !ob.hasActivity && ob.completedAt === null && ob.skippedAt === null) {
+   redirect('/onboarding');
+  }
+  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
+  return (
+   <>
+    <AppBar as="p" title="Recall" right={<TopNav showGuide={obOn} />} />
+    <main className="student-main">
+     <Today overview={data} progress={prog} home={h} firstWeek={firstWeek} />
+    </main>
+    <BottomNav />
+   </>
+  );
  }
  if (role !== 'reviewer' && role !== 'lead_reviewer') {
   return <AccessShell title="Access required"><p>Your account isn’t set up for Recall yet. Contact the pilot team.</p><form action={(await import('./actions')).signOut} className="signout"><button>Sign out</button></form></AccessShell>;

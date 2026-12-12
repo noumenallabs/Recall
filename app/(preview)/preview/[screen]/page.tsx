@@ -11,6 +11,9 @@ import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
+import OnboardingFlow from '../../../../components/student/OnboardingFlow';
+import {GuideView} from '../../../../components/student/GuideView';
+import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
 import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
@@ -157,11 +160,30 @@ function screen(name: string, query: Record<string, string | string[] | undefine
           items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}
         />
       );
+    case 'onboarding': {
+      const initialStep = q('step') === '2' ? 2 : 1;
+      const noopSave = async () => ({ok: true as const, step: 2 as const});
+      const noopFinish = async () => {};
+      return (
+        <OnboardingFlow
+          initialStep={initialStep}
+          initialExam="neetpg"
+          initialTargetSitting="2027-05-01"
+          sittingOptions={sittingMonthOptions()}
+          examMarks={{neetpg: examMeta('neetpg').marksLine, inicet: examMeta('inicet').marksLine}}
+          preview
+          savePaperAction={noopSave}
+          finishAction={noopFinish}
+        />
+      );
+    }
+    case 'guide':
+      return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
     case 'settings':
       return (
         <div className="student-stack">
           <h1 className="student-h1">Settings</h1>
-          <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: null}} preview />
+          <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: null}} showOnboarding preview />
         </div>
       );
     default:
@@ -175,8 +197,8 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   if (name === 'landing') return <Landing failed={false} />;
   const content = screen(name, await searchParams);
   if (!content) notFound();
-  // Study and trap-hunt are focus mode in the app, so the preview hides the navigation there too.
-  const focus = ['study', 'hunt', 'practice', 'diagnostic'].includes(name);
+  // Study, trap-hunt, and onboarding are focus mode in the app, so the preview hides the navigation there too.
+  const focus = ['study', 'hunt', 'practice', 'diagnostic', 'onboarding'].includes(name);
   return (
     <>
       <AppBar as="p" title="Recall" right={focus ? null : <TopNav />} />

@@ -1,15 +1,24 @@
 import {redirect} from 'next/navigation';
-import {home, progress, requireStudent} from '../../../lib/traps';
+import {home, onboardingState, progress, requireStudent} from '../../../lib/traps';
+import {onboardingEnabled} from '../../../lib/onboarding';
 import {ProgressView} from '../../../components/student/ProgressView';
+import {TipSlip} from '../../../components/student/TipSlip';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ProgressPage() {
   await requireStudent();
-  const [data, h] = await Promise.all([progress(), home()]);
+  const obOn = onboardingEnabled();
+  const [data, h, ob] = await Promise.all([
+    progress(),
+    home(),
+    obOn ? onboardingState() : Promise.resolve(null),
+  ]);
   if (!data || !h) redirect('/');
+  const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('progress'));
   return (
     <main className="student-main">
+      {showTip ? <TipSlip tipId="progress" enabled /> : null}
       <ProgressView progress={data} home={h} />
     </main>
   );
