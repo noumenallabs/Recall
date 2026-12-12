@@ -28,8 +28,10 @@ MEDIA = re.compile(r"\b(?:shown|image|figure|diagram|radiograph|illustration|pic
 SUBJECT_ALIASES = {
     "anesthesia": "Anaesthesia",
     "skin": "Dermatology",
+    "social & preventive medicine": "Community Medicine",
     "forensic medicine (fm)": "Forensic Medicine",
     "fm": "Forensic Medicine",
+    "gynaecology & obstetrics": "Obstetrics & Gynaecology",
     "o&g": "Obstetrics & Gynaecology",
     "obstetrics and gynecology (o&g)": "Obstetrics & Gynaecology",
     "obstetrics and gynecology": "Obstetrics & Gynaecology",
