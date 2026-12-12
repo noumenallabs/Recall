@@ -35,3 +35,16 @@ rules (correctly) treat the aged answer as today's answer, or as one from before
 | The confidence coach said "Well calibrated" whenever no sure-but-wrong question was open | It reports open confident errors ("No confident errors open right now"), not a calibration claim. | `tests/calibration.test.mjs` |
 
 Database changes: `202612121300_today_finish_line.sql` and `202612121400_receipt_counts.sql`.
+
+## Reviewer and lead screens
+
+| Audit finding | What changed | Guarded by |
+|---|---|---|
+| On a phone, the item picker hid the risk tier that desktop shows | The picker lists "Tier B · Question · title", and the selected item shows "Risk tier B · Question" above its title. | `tests/browser/review.spec.ts` |
+| An interrupted review lost the half-written rationale | The checklist and rationale are kept for that exact version in this tab only (sessionStorage), restored on reload, and cleared on save or sign-out. | `tests/browser/review.spec.ts` |
+| Reviewers had to approve or reject, even when unsure | **Skip for now** moves to the next item, records nothing, and keeps the item in the queue, marked "Skipped for now". | `tests/browser/review.spec.ts` |
+| A decision did not say which version it went to | The confirmation names the decision, the item and the version. | `tests/browser/review.spec.ts` |
+| The concept filter offered only old cardiovascular units (CV01–CV50) | It is now a text field that takes any concept code the server accepts. | `tests/browser/staging.spec.ts` |
+| The lead's totals (approved, eligible, released) overlap, with no explanation of holds | The readiness page says the totals overlap. A new read-only `study_api.release_readiness_detail()` shows: eligible but not released, approved but held, released but now held, released items whose version has changed, hold reasons with counts, and released-of-approved for notes and questions. | `tests/ai-review-gate.test.mjs`, `tests/browser/staging.spec.ts` |
+
+Database change: `202612121500_readiness_detail.sql` (read-only; verified leads only).
