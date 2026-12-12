@@ -90,6 +90,13 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
           const hasDue = row.slipping > 0;
           const label = pickLabel(row.subject, rect.width, rect.height);
           const showCount = rect.width >= 60 && rect.height >= 34 && label !== null;
+          // The link's name comes from its own text, so the visible label is always part of it.
+          // Screen readers also hear what the tile is too small to show.
+          const spoken = [
+            label && label.text !== row.subject ? row.subject : null,
+            showCount ? null : `${row.total.toLocaleString('en-IN')} questions`,
+            hasDue ? `${row.slipping} due for review` : null,
+          ].filter(Boolean).join(', ');
           const leftPct = (rect.x / REF_W) * 100;
           const topPct = (rect.y / REF_H) * 100;
           const widthPct = (rect.width / REF_W) * 100;
@@ -110,7 +117,6 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
             <Link
               href={`/bank/${encodeURIComponent(row.subject)}`}
               className="h2-treemap__link"
-              aria-label={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions, ${row.slipping} due for review`}
               title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
             >
               <span className={`h2-treemap__tile${hasDue ? ' h2-treemap__tile--due' : ''}`}>
@@ -124,7 +130,10 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
                     {row.total.toLocaleString('en-IN')}
                   </span>
                 ) : null}
+                {showCount ? <span className="sr-only"> questions</span> : null}
                 {hasDue ? <span className="h2-treemap__dot" aria-hidden="true" /> : null}
+                {label ? null : <span className="sr-only">{row.subject}</span>}
+                {spoken ? <span className="sr-only">{`, ${spoken}`}</span> : null}
               </span>
             </Link>
             </div>
