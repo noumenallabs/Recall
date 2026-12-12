@@ -63,7 +63,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
 
  // The fixture bank has 3 released questions, so the baseline has 3.
- await expect(page.locator('.rd-focus-header__count')).toHaveText('1/3');
+ await expect(page.locator('.q2-header__count')).toHaveText('1/3');
  expect(await page.content()).not.toContain('answerIndex');
  expect(await page.content()).not.toContain('Fixture rationale');
  // The first answer reaches the server and is saved, but its response is lost (a phone losing
@@ -77,7 +77,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   }else await route.fallback();
  });
  for(const [i,option] of ['B','A','B'].entries()){
-  await expect(page.locator('.rd-focus-header__count')).toHaveText(`${i+1}/3`);
+  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   // Question 2 by keyboard: a number key picks the option, Enter on the focused confidence checks.
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
   else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
@@ -139,7 +139,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
- await expect(page.locator('.rd-focus-header__count')).toHaveText('1/1');
+ await expect(page.locator('.q2-header__count')).toHaveText('1/1');
  expect(await page.content()).not.toContain('answerIndex');
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
@@ -161,7 +161,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('No concepts match.',{exact:false})).toBeVisible();
  await page.getByLabel('Find a concept').fill('');
  await page.getByRole('link',{name:'Random from all 3'}).click();
- await expect(page.locator('.rd-focus-header__count')).toHaveText('1/3');
+ await expect(page.locator('.q2-header__count')).toHaveText('1/3');
  // Leave paper goes back to the subject, not Home.
  await expect(page.getByRole('link',{name:'Leave paper'})).toHaveAttribute('href','/bank/Medicine');
  // After Check, the verdict is brought into view and takes focus.
