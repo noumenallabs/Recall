@@ -60,8 +60,7 @@ class MatchingTests(unittest.TestCase):
     def test_bounded_search_flags_saturated_rows(self):
         rows = [question(f"Which shared number fits the puzzle {i}?", ["one", "two"], 1, line=i)
                 for i in range(30)]
-        with tempfile.TemporaryDirectory() as folder:
-            self.assertTrue(list(fallback_pairs(Path(folder) / "index.sqlite", rows)))
+        self.assertTrue(list(fallback_pairs(rows)))
         self.assertTrue(all(row.search_limited for row in rows))
 
     def test_prefix_search_matches_brute_force(self):

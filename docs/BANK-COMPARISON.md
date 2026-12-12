@@ -1,6 +1,6 @@
 # Compare Recall and MedMCQA locally
 
-The comparison reads both authorized banks in one run. It creates a private decision ledger and a ranked review queue without calling any model, downloading content or connecting to a database. Use Python 3.10 or later with SQLite FTS5. Keep the input and output directories outside the checkout.
+The comparison reads both authorized banks in one run. It creates a private decision ledger and a ranked review queue without calling any model, downloading content or connecting to a database. Use Python 3.10 or later. Keep the input and output directories outside the checkout.
 
 ## Run Recall by itself
 
@@ -47,9 +47,9 @@ For live membership context, optionally supply `--release-snapshot` with an auth
 - `snapshot.json` records input hashes, declared scope, matching settings, and a reproducible run ID.
 - `report.json` counts rows, signals and dispositions in each bank, split, subject and known concept. Signal counts can overlap. Compare both banks' `exact_cross_bank` and `near_cross_bank` counts against their own row totals.
 - `exact-families.jsonl` groups identical stems and options, with a proposed representative only when a valid key agrees and a candidate is clear of local holds. It preserves key conflicts and incomplete exact matches for review.
-- `candidate-pairs.jsonl` supplies the references and lexical evidence for non-exact matches. The global prefix pass enumerates stem-shingle Jaccard matches at or above 0.60. The FTS pass uses pairs of rare stem and option terms and has a per-bank candidate limit. `searchLimited` records a capped search.
+- `candidate-pairs.jsonl` supplies the references and lexical evidence for non-exact matches. The global prefix pass enumerates stem-shingle Jaccard matches at or above 0.60. The broader pass retrieves rows sharing at least two rare stem or option terms. It ranks rarer matches higher and has a per-bank candidate limit. `searchLimited` records a cap or insufficient rare anchors after excluding common terms.
 - `ledger.jsonl` records one comparison decision per source row. References use the bank, split or file stem, and physical line number. Use the frozen inputs to inspect question text.
 - `review-queue.jsonl` ranks key conflicts and external candidates. Gap ranking uses released concept counts when all released questions have a concept ID. Otherwise it uses Recall source rows after screening holds. These are counts of questions, not verified new learning objectives.
 - `release-baseline.json`, when supplied, records the exact starting versions. Treat it as a read-only baseline.
 
-The private reports contain IDs, hashes, counts, and comparison evidence. The temporary local search database is removed after the run. A failed input check leaves the output directory unpublished. Before making merge decisions, audit samples from both equivalent and potentially novel questions with independent retrieval. Publish only a lead-approved manifest of exact versions through the normal release gate. The comparison tool cannot publish a manifest or write to Recall's release database. [Lead workflow](OPERATOR-RUNBOOK.md#6-lead-attest-rights-and-release)
+The private reports contain IDs, hashes, counts, and comparison evidence. The text index stays in memory. A failed input check leaves the output directory unpublished. Before making merge decisions, audit samples from both equivalent and potentially novel questions with independent retrieval. Publish only a lead-approved manifest of exact versions through the normal release gate. The comparison tool cannot publish a manifest or write to Recall's release database. [Lead workflow](OPERATOR-RUNBOOK.md#6-lead-attest-rights-and-release)
