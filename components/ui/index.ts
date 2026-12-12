@@ -2,6 +2,7 @@ export {Button, LinkButton, buttonClassName} from './Button';
 export type {ButtonProps, ButtonSize, ButtonVariant, LinkButtonProps} from './Button';
 export {AppBar} from './AppBar';
 export type {AppBarProps} from './AppBar';
+export {StudentAppBar} from './StudentAppBar';
 export {BottomNav, TopNav} from './BottomNav';
 export type {BottomNavProps} from './BottomNav';
 export {Card} from './Card';

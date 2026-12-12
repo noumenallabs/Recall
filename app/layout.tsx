@@ -3,6 +3,10 @@ import type {Metadata,Viewport} from 'next';
 import type {ReactNode} from 'react';
 import {SvgDefs} from '../components/svg/ExamPrimitives';
 import './globals.css';
+import './styles/redesign-home.css';
+import './styles/redesign-question.css';
+import './styles/redesign-progress.css';
+import './styles/redesign-screens.css';
 
 // Unified typography (A3): Source Serif 4 for stems/headings, system UI face for interface chrome,
 // and Caveat (non-preloaded) only for short examiner marks.
