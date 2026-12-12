@@ -84,11 +84,11 @@ export function SvgDefs() {
             stroke="var(--ink-2)"
             strokeWidth="1.5"
           />
-          <path d="M12 2h5a1 1 0 0 1 1 1v5Z" fill="var(--pen)" />
+          <path d="M12 2h5a1 1 0 0 1 1 1v5Z" fill="var(--ink)" />
         </symbol>
         <symbol id="omr-answered-marked" viewBox="0 0 20 20">
           <rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink-blue)" />
-          <path d="M11.5 2h5.5a1 1 0 0 1 1 1v5.5Z" fill="var(--pen)" />
+          <path d="M11.5 2h5.5a1 1 0 0 1 1 1v5.5Z" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1" />
         </symbol>
         <symbol id="omr-current" viewBox="0 0 20 20">
           <rect
@@ -266,8 +266,8 @@ export function ModeEmblem({
       )}
       {(mode === 'blind' || mode === 'hunt') && (
         <>
-          <circle cx="9" cy="9" r="5.5" stroke="var(--pen)" strokeWidth={sw} />
-          <path d="M9 1.5v3M9 13.5v3M1.5 9h3M13.5 9h3" stroke="var(--pen)" strokeWidth={sw} strokeLinecap="round" />
+          <circle cx="9" cy="9" r="5.5" stroke="var(--ink-blue)" strokeWidth={sw} />
+          <path d="M9 1.5v3M9 13.5v3M1.5 9h3M13.5 9h3" stroke="var(--ink-blue)" strokeWidth={sw} strokeLinecap="round" />
         </>
       )}
       {mode === 'bank' && (
@@ -391,7 +391,7 @@ export function MissReasonGlyph({
       ) : isMisread ? (
         <>
           <path d="M3 11.5 Q6.5 9 10 11.5 T17 11.5" stroke="var(--ink-2)" strokeWidth={sw} strokeLinecap="round" />
-          <path d="M7.5 15.8 L10 12.8 L12.5 15.8" stroke="var(--pen)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7.5 15.8 L10 12.8 L12.5 15.8" stroke="var(--ink-blue)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </>
       ) : (
         <>
@@ -424,9 +424,9 @@ export function ClearedMark({ size = 22, className }: { size?: number; className
 export function HuntReticleMark({ size = 28, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false" className={className}>
-      <circle cx="14" cy="14" r="8.5" stroke="var(--pen)" strokeWidth="1.6" />
-      <circle cx="14" cy="14" r="2.2" fill="var(--pen)" />
-      <path d="M14 2.5v4.5M14 21v4.5M2.5 14h4.5M21 14h4.5" stroke="var(--pen)" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="14" cy="14" r="8.5" stroke="var(--ink-blue)" strokeWidth="1.6" />
+      <circle cx="14" cy="14" r="2.2" fill="var(--ink-blue)" />
+      <path d="M14 2.5v4.5M14 21v4.5M2.5 14h4.5M21 14h4.5" stroke="var(--ink-blue)" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -617,7 +617,7 @@ export function OfflineSyncGlyph({
       {mode === 'offline' ? (
         <>
           <path d="M4.5 12h7a2.5 2.5 0 0 0 .4-4.96A3.8 3.8 0 0 0 5.1 5.6" stroke="var(--ink-2)" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M2.2 2.2 L13.8 13.8" stroke="var(--pen)" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M2.2 2.2 L13.8 13.8" stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" />
         </>
       ) : (
         <use href="#icon-repeat-loop" x="1" y="1" width="14" height="14" />

@@ -19,7 +19,7 @@ const OFFLINE_HTML = `<!doctype html>
 </head>
 <body>
   <h1>You’re offline.</h1>
-  <p>Recall couldn’t reach the server right now. Any answers queued offline will sync automatically as soon as your connection returns.</p>
+  <p>Recall couldn’t reach the server right now. Answers you’ve already checked are saved. Reconnect to check new ones.</p>
   <button type="button" onclick="location.reload()">Try again</button>
 </body>
 </html>`;

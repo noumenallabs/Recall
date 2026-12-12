@@ -116,7 +116,7 @@ function SubjectTable({rows, home}: {rows: SubjectScore[]; home: Home}) {
                       value={p}
                       max={100}
                       marker={avgPct}
-                      tone={avgPct !== undefined && p < avgPct ? 'pen' : 'blue'}
+                      tone="blue"
                       width={110}
                       height={14}
                       label={`${s.subject} accuracy ${p}%${avgPct !== undefined ? `, personal average ${avgPct}%` : ''}`}

@@ -30,7 +30,7 @@ export function BrandMark({
       <circle cx="10.5" cy="21.5" r="3.8" stroke="var(--ink)" strokeWidth="1.6" />
       <path
         d="M17.6 21.6 L20.3 24.2 L25.4 18.5"
-        stroke="var(--pen)"
+        stroke="var(--ink)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"

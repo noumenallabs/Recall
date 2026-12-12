@@ -58,6 +58,13 @@ function getPaletteState(session: MockSession, index: number): PaletteState {
   return 'unvisited';
 }
 
+const PALETTE_STATE_LABEL: Record<PaletteState, string> = {
+  unvisited: 'not answered',
+  answered: 'answered',
+  marked: 'marked for review',
+  'answered+marked': 'answered and marked for review',
+};
+
 function getPaletteSymbol(state: PaletteState): string {
   switch (state) {
     case 'answered+marked':
@@ -307,10 +314,10 @@ export function MockExamFlow({
               max={Math.max(1, activeSection.durationMs)}
               size={32}
               strokeWidth={3}
-              tone={lowTime ? 'pen' : 'blue'}
+              tone="blue"
               label={`Section time remaining ${formatCountdown(remainingMs)}`}
             />
-            <div className="ui-num" aria-live="off" style={{ fontWeight: 700, fontSize: '1.05rem', color: lowTime ? 'var(--pen)' : undefined }}>
+            <div className="ui-num" aria-live="off" style={{ fontWeight: lowTime ? 800 : 700, fontSize: '1.05rem' }}>
               {formatCountdown(remainingMs)}
             </div>
           </div>
@@ -394,17 +401,17 @@ export function MockExamFlow({
             <h2 className="home-h3">
               {activeSection.label} palette (locked sections cannot be reopened)
             </h2>
-            <div style={{ display: 'inline-flex', gap: 10, fontSize: '0.8rem' }} className="home-muted">
+            <div style={{ display: 'inline-flex', gap: 10, fontSize: '0.875rem' }} className="home-muted">
               <span>Blue: answered</span>
-              <span>Red corner: marked</span>
-              <span>Blue + red corner: answered &amp; marked</span>
+              <span>Dark corner: marked</span>
+              <span>Blue with a white corner: answered &amp; marked</span>
             </div>
           </div>
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(36px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(44px, 1fr))',
               gap: 6,
             }}
           >
@@ -417,12 +424,13 @@ export function MockExamFlow({
                   key={idx}
                   type="button"
                   onClick={() => handleJumpToQuestion(idx)}
-                  aria-label={`Question ${localPos + 1}: ${state}`}
+                  aria-label={`Question ${localPos + 1}: ${PALETTE_STATE_LABEL[state]}`}
+                  aria-current={isCurrent ? 'step' : undefined}
                   className={isAnswered ? 'omr-palette-tile omr-palette-tile--answered' : 'omr-palette-tile'}
                 >
                   <svg
-                    width={34}
-                    height={34}
+                    width={44}
+                    height={44}
                     viewBox="0 0 20 20"
                     aria-hidden="true"
                     focusable="false"

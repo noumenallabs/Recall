@@ -19,7 +19,7 @@ export function OmrSheetHero({ className }: { className?: string }) {
         style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
       >
         <rect x="6" y="6" width="268" height="168" rx="8" fill="var(--surface)" stroke="var(--line-strong)" strokeWidth="1.5" />
-        <line x1="42" y1="6" x2="42" y2="174" stroke="var(--pen)" strokeOpacity="0.35" strokeWidth="1.2" />
+        <line x1="42" y1="6" x2="42" y2="174" stroke="var(--line-strong)" strokeWidth="1.2" />
         {rows.map((row, rIdx) => (
           <g key={rIdx}>
             <line x1="16" y1={row.y} x2="32" y2={row.y} stroke="var(--ink-2)" strokeWidth="1.5" strokeLinecap="round" />
@@ -97,8 +97,8 @@ export function ForecastChartHero({ className }: { className?: string }) {
             height={h}
             rx="2"
             shapeRendering="crispEdges"
-            fill={isPeak ? 'url(#recall-hatch-pen)' : 'var(--ink-blue-soft)'}
-            stroke={isPeak ? 'var(--pen)' : 'var(--ink-blue)'}
+            fill={isPeak ? 'var(--ink-blue)' : 'var(--ink-blue-soft)'}
+            stroke="var(--ink-blue)"
             strokeWidth="1.2"
           />
         );
@@ -182,7 +182,7 @@ export function EmptyArtwork({
         ))
       ) : (
         <>
-          <line x1="24" y1="5" x2="24" y2="59" stroke="var(--pen)" strokeOpacity="0.35" strokeWidth="1.1" />
+          <line x1="24" y1="5" x2="24" y2="59" stroke="var(--line-strong)" strokeWidth="1.1" />
           {[20, 32, 44].map((y) => (
             <line key={y} x1="30" y1={y} x2="76" y2={y} stroke="var(--line)" strokeWidth="1.2" />
           ))}
@@ -210,12 +210,12 @@ export function StepCircle({ step, className }: { step: number; className?: stri
       >
         <path
           d="M15 2.4 C21.8 2.1 26 7.4 25.6 14.3 C25.2 21.1 20 25.8 13.4 25.6 C6.5 25.4 2.1 20.1 2.4 13.5 C2.7 7.1 7.6 2.8 13.4 2.6"
-          stroke="var(--pen)"
+          stroke="var(--ink-blue)"
           strokeWidth="1.6"
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '0.85rem', color: 'var(--pen)' }}>
+      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '0.875rem', color: 'var(--ink-blue)' }}>
         {step}
       </span>
     </span>

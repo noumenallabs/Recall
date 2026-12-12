@@ -2877,8 +2877,8 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2889,7 +2889,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .omr-palette-tile__num {
   position: relative;
   z-index: 1;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -2935,7 +2935,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .omr-ring-wrap__letter {
   position: relative;
   z-index: 1;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
 }

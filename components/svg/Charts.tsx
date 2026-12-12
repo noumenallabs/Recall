@@ -148,14 +148,14 @@ export function DecaySparkline({
       {danger && (
         <path
           d={`${curve} L ${width - pad} ${height - pad} L ${pad} ${height - pad} Z`}
-          fill="url(#recall-hatch-pen)"
+          fill="url(#recall-hatch-ink)"
           opacity="0.35"
         />
       )}
       <path
         d={curve}
         fill="none"
-        stroke={danger ? 'var(--pen)' : 'var(--ink-blue)'}
+        stroke={danger ? 'var(--ink)' : 'var(--ink-blue)'}
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -163,7 +163,7 @@ export function DecaySparkline({
         cx={xNow}
         cy={yNow}
         r="2.75"
-        fill={danger ? 'var(--pen)' : 'var(--ink-blue)'}
+        fill={danger ? 'var(--ink)' : 'var(--ink-blue)'}
         stroke="var(--bg)"
         strokeWidth="1.2"
       />
@@ -333,8 +333,9 @@ export function TimelineBar({
           y1="0"
           x2={`${(Math.min(1, Math.max(0, markerFrac)) * 100).toFixed(2)}%`}
           y2={height}
-          stroke={markerDanger ? 'var(--pen)' : 'var(--ink)'}
+          stroke="var(--ink)"
           strokeWidth="2"
+          strokeDasharray={markerDanger ? '3 2' : undefined}
         />
       )}
     </svg>
@@ -401,8 +402,8 @@ export function ActivityBars({
                 height={h}
                 rx="1.5"
                 shapeRendering="crispEdges"
-                fill={isOverflow ? 'url(#recall-hatch-pen)' : 'var(--ink-blue)'}
-                stroke={isOverflow ? 'var(--pen)' : 'none'}
+                fill={isOverflow ? 'url(#recall-hatch-ink)' : 'var(--ink-blue)'}
+                stroke={isOverflow ? 'var(--ink-2)' : 'none'}
                 strokeWidth={isOverflow ? 1.2 : 0}
               />
             )}
@@ -451,8 +452,8 @@ export function ExamStructureDiagram({
             />
             {i < blocks - 1 && (
               <g aria-hidden="true">
-                <rect x={lockX - 3.5} y={22} width="7" height="5.5" rx="1" fill="var(--surface)" stroke="var(--pen)" strokeWidth="1.2" />
-                <path d={`M ${lockX - 2} 22 V 19.8 A 2 2 0 0 1 ${lockX + 2} 19.8 V 22`} fill="none" stroke="var(--pen)" strokeWidth="1.2" />
+                <rect x={lockX - 3.5} y={22} width="7" height="5.5" rx="1" fill="var(--surface)" stroke="var(--ink-2)" strokeWidth="1.2" />
+                <path d={`M ${lockX - 2} 22 V 19.8 A 2 2 0 0 1 ${lockX + 2} 19.8 V 22`} fill="none" stroke="var(--ink-2)" strokeWidth="1.2" />
               </g>
             )}
           </g>
@@ -492,7 +493,7 @@ export function ExaminerScoreMark({
       >
         <path
           d="M44 5 C66 4 80 18 79 36 C78 55 61 67 41 66 C19 65 4 52 5 34 C6 17 21 6 39 7"
-          stroke="var(--pen)"
+          stroke="var(--ink-blue)"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
@@ -518,7 +519,7 @@ export function HeroScoreRing({ size = 160, className }: { size?: number; classN
     >
       <path
         d="M84 8 C126 6 153 38 151 81 C149 124 117 152 76 151 C34 150 7 118 9 77 C11 37 41 11 76 10"
-        stroke="var(--pen)"
+        stroke="var(--ink-blue)"
         strokeWidth="2.6"
         strokeLinecap="round"
       />
