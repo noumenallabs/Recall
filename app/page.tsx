@@ -2,9 +2,9 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {home, myRole, onboardingState, overview, progress} from '../lib/traps';
+import {activity, home, myRole, onboardingState, overview, progress} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
-import {AppBar, BottomNav, TopNav} from '../components/ui';
+import {BottomNav, StudentAppBar} from '../components/ui';
 import {AccessShell} from './shell';
 
 export const dynamic = 'force-dynamic';
@@ -25,10 +25,11 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const [data, prog, h, ob] = await Promise.all([
+  const [data, prog, h, act, ob] = await Promise.all([
    overview(),
    progress(),
    home(),
+   activity(7),
    obOn ? onboardingState() : Promise.resolve(null),
   ]);
   if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
@@ -38,9 +39,9 @@ export default async function Home({searchParams}: {searchParams: Search}) {
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <>
-    <AppBar as="p" title="Recall" right={<TopNav showGuide={obOn} />} />
+    <StudentAppBar showGuide={obOn} />
     <main className="student-main">
-     <Today overview={data} progress={prog} home={h} firstWeek={firstWeek} />
+     <Today overview={data} progress={prog} home={h} activityDays={act} firstWeek={firstWeek} />
     </main>
     <BottomNav />
    </>
