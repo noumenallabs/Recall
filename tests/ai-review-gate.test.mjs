@@ -204,6 +204,14 @@ test('AI review gate: AI reviewers, admin release and reviewBasis', async t => {
   const readiness = (await as(admin, 'recall_web', 'select * from study_api.release_readiness()')).rows[0];
   assert.equal(readiness.released, approved.length);
   await assert.rejects(as(student, 'recall_web', 'select * from study_api.release_readiness()'), DENIED);
+  // The detail explains how the overlapping totals differ; everything eligible was just released.
+  const detail = (await as(admin, 'recall_web', 'select study_api.release_readiness_detail() as d')).rows[0].d;
+  assert.equal(detail.eligibleNotReleased, 0);
+  assert.equal(detail.releasedNowBlocked, 0);
+  assert.equal(detail.supersededInRelease, 0);
+  assert.ok(Array.isArray(detail.holdReasons));
+  assert.equal(Object.values(detail.byKind).reduce((n, k) => n + k.released, 0), approved.length);
+  await assert.rejects(as(student, 'recall_web', 'select study_api.release_readiness_detail()'), DENIED);
  });
 
  await t.test('released AI-approved items are published to students', async () => {

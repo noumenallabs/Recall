@@ -15,17 +15,22 @@ function summarySentence(r: Receipt): string | null {
 export function ReceiptView({receipt: r}: {receipt: Receipt}) {
   const sentence = summarySentence(r);
   const better = r.rate !== null && r.previousRate !== null ? r.rate < r.previousRate : null;
+  // Counts are for this test's concepts only, as they stand now.
   const notes: {mark: string; tone?: 'blue'; text: string}[] = [];
-  if (r.tomorrow > 0) notes.push({mark: String(r.tomorrow), tone: 'blue', text: `Tomorrow: ${plural(r.tomorrow, 'card', 'cards')} to study.`});
-  if (r.tomorrow === 0 && r.traps > 0) notes.push({mark: '…', text: 'Their cards are still being reviewed. You can practise their subjects meanwhile.'});
+  if (r.readyNow > 0) notes.push({mark: String(r.readyNow), tone: 'blue', text: `Ready to study now: ${plural(r.readyNow, 'concept', 'concepts')} with a reviewed card and question.`});
+  if (r.later > 0) notes.push({mark: String(r.later), text: `Answered right with Sure in the last week. ${r.later === 1 ? 'It comes' : 'They come'} back after that, on a different question.`});
+  if (r.waiting > 0) notes.push({mark: String(r.waiting), text: `Waiting for material: no reviewed card and question released yet. You can practise ${r.waiting === 1 ? 'its subject' : 'their subjects'} meanwhile.`});
+  if (r.cleared > 0) notes.push({mark: String(r.cleared), text: `Already cleared.`});
   if (r.disputed > 0) notes.push({mark: String(r.disputed), text: `${r.disputed} marked ‘key looks wrong’. Kept out of your study queue.`});
   if (r.notListed > 0) notes.push({mark: String(r.notListed), text: `${r.notListed} not in the concept list, saved by subject.`});
+  const topics = r.bySubject.length;
   return (
     <div className="receipt">
       <p className="home-date">{r.platform} · {formatDay(r.takenOn)}</p>
       <h1 className="home-h1 receipt-h1">
-        {r.traps === 0 ? <>No traps in {r.name}.</> : <>{plural(r.traps, 'trap', 'traps')} found in {r.name}.</>}
+        {r.traps === 0 ? <>No mistakes logged from {r.name}.</> : <>{plural(r.traps, 'mistake', 'mistakes')} logged from {r.name}.</>}
       </h1>
+      {r.traps > 0 ? <p className="ui-caption home-muted">{plural(topics, 'subject', 'subjects')}{r.readyNow > 0 ? ` · ${r.readyNow} ready now` : ''}{r.disputed > 0 ? ` · ${r.disputed} key disputed` : ''}</p> : null}
       {sentence ? <p className="home-lede">{sentence}</p> : null}
 
       {r.rate !== null ? (
@@ -62,8 +67,17 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
       ) : null}
 
       <div className="home-actions">
-        <LinkButton href="/" size="lg">Back to home</LinkButton>
-        <LinkButton href="/log" size="lg" variant="secondary">Log another GT</LinkButton>
+        {r.readyNow > 0 ? (
+          <>
+            <LinkButton href="/study" size="lg">Review {r.readyNow} now</LinkButton>
+            <LinkButton href="/" size="lg" variant="secondary">Back to home</LinkButton>
+          </>
+        ) : (
+          <>
+            <LinkButton href="/" size="lg">Back to home</LinkButton>
+            <LinkButton href="/log" size="lg" variant="secondary">Log another GT</LinkButton>
+          </>
+        )}
       </div>
     </div>
   );

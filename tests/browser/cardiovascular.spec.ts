@@ -28,17 +28,17 @@ test('authorized local reviewer can read all drafts, including sources and propo
  expect(new Set([...firstIds,...nextIds]).size).toBe(40);
  await page.getByRole('link',{name:'Previous page'}).click();
  await expect(page.getByText('25 on this page')).toBeVisible();
- await page.getByLabel('Concept code').selectOption('CV01');
+ await page.getByLabel('Concept code').fill('CV01');
  await page.getByRole('button',{name:'Apply'}).click();
  await expect(page).toHaveURL(/unit=CV01/);
  await expect(page.getByText('4 on this page')).toBeVisible();
  await expect(picker.locator('option')).toHaveCount(4);
  await expect(page.getByLabel('Concept code')).toHaveValue('CV01');
  await page.screenshot({path:'cardiovascular-test-results/draft-concept-mobile.png',fullPage:true});
- await page.getByLabel('Concept code').selectOption('CV50');
+ await page.getByLabel('Concept code').fill('CV50');
  await page.getByRole('button',{name:'Apply'}).click();
  await expect(page.getByRole('heading',{name:'No matching items'})).toBeVisible();
- await page.getByLabel('Concept code').selectOption('');
+ await page.getByLabel('Concept code').fill('');
  await page.getByRole('button',{name:'Apply'}).click();
  await expect(page.getByText('25 on this page')).toBeVisible();
  await page.getByLabel('Risk tier').selectOption('C');
@@ -70,7 +70,7 @@ test('private concept filter is usable across phone, tablet and desktop widths',
   await expect(page.getByRole('heading',{name:/pulmonary and systemic circuits/i})).toBeVisible();
   const metrics=await page.evaluate(()=>({
    width:document.documentElement.clientWidth,total:document.documentElement.scrollWidth,
-   boxes:[...document.querySelectorAll('.queue-controls select,.queue-controls button')].map(e=>{
+   boxes:[...document.querySelectorAll('.queue-controls select,.queue-controls input,.queue-controls button')].map(e=>{
     const {left,right,width,height}=e.getBoundingClientRect();return {left,right,width,height};
    })
   }));

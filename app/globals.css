@@ -1397,8 +1397,10 @@ textarea {
   line-height: 20px;
 }
 
-.tier-filter select {
+.tier-filter select,
+.tier-filter input {
   min-height: 44px;
+  min-width: 0;
   padding: 0 var(--space-3);
   background: var(--surface);
   color: var(--ink);
@@ -1518,7 +1520,8 @@ textarea {
     min-width: 0;
   }
 
-  .queue-controls select {
+  .queue-controls select,
+  .queue-controls input {
     width: 100%;
     min-width: 0;
   }

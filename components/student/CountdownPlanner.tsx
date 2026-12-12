@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   addDaysIso,
   buildCountdownPlan,
-  replanAfterMissedDays,
 } from '../../lib/countdown-planner';
 import type { RegisterRow } from '../../lib/traps';
 
@@ -23,6 +22,8 @@ interface StoredPlannerSettings {
 export interface CountdownPlannerProps {
   today: string;
   register: RegisterRow[];
+  /** Questions due for review today, from the server: the planner's review figure for today. */
+  dueNow: number;
 }
 
 function readStoredSettings(): Partial<StoredPlannerSettings> | null {
@@ -59,21 +60,23 @@ function writeStoredSettings(settings: StoredPlannerSettings): void {
   }
 }
 
-export function CountdownPlanner({ today, register }: CountdownPlannerProps) {
+export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerProps) {
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
     [today]
   );
 
   const [examDate, setExamDate] = useState<string>(defaultExamDate);
+  // No invented exam date: until the learner sets one, the planner only asks for it.
+  const [dateSet, setDateSet] = useState<boolean>(false);
   const [dailyMinutes, setDailyMinutes] = useState<number>(DEFAULT_DAILY_MINUTES);
-  const [missedDays, setMissedDays] = useState<number>(0);
 
   useEffect(() => {
     const saved = readStoredSettings();
     if (!saved) return;
     if (saved.examDate) {
       setExamDate(saved.examDate);
+      setDateSet(true);
     }
     if (saved.dailyMinutes) {
       setDailyMinutes(saved.dailyMinutes);
@@ -86,30 +89,21 @@ export function CountdownPlanner({ today, register }: CountdownPlannerProps) {
       today,
       dailyMinutes,
       register,
+      dueNow,
     };
-    return missedDays > 0
-      ? replanAfterMissedDays(baseInput, missedDays)
-      : buildCountdownPlan(baseInput);
-  }, [examDate, today, dailyMinutes, register, missedDays]);
+    return buildCountdownPlan(baseInput);
+  }, [examDate, today, dailyMinutes, register, dueNow]);
 
   function handleExamDateChange(nextDate: string): void {
     if (!ISO_DATE_PATTERN.test(nextDate)) return;
     setExamDate(nextDate);
-    setMissedDays(0);
+    setDateSet(true);
     writeStoredSettings({ examDate: nextDate, dailyMinutes });
   }
 
   function handleDailyMinutesChange(nextMinutes: number): void {
     setDailyMinutes(nextMinutes);
     writeStoredSettings({ examDate, dailyMinutes: nextMinutes });
-  }
-
-  function handleMissedDayReplan(): void {
-    setMissedDays((prev) => prev + 1);
-  }
-
-  function handleResetReplan(): void {
-    setMissedDays(0);
   }
 
   const daysLabel =
@@ -130,19 +124,19 @@ export function CountdownPlanner({ today, register }: CountdownPlannerProps) {
             Countdown planner
           </h2>
           <p className="home-muted" style={{ marginTop: 4 }}>
-            {daysLabel}
-            {plan.daysLeft > plan.bufferDays
+            {!dateSet ? 'Set your exam date to see a daily split.' : daysLabel}
+            {!dateSet ? null : plan.daysLeft > plan.bufferDays
               ? ` · ${plan.effectiveStudyDays} study days (${plan.bufferDays}-day review buffer)`
               : plan.daysLeft > 0
                 ? ' · Final review window'
                 : ' · Focus on calm recall'}
           </p>
         </div>
-        <div className="goal-ring-row">
+        {dateSet ? <div className="goal-ring-row">
           <span className="goal-ring-row__pill">
             <strong>{plan.dailyTotalTarget} q/day</strong> ({plan.dailyReviewTarget} review / {plan.dailyNewTarget} new)
           </span>
-        </div>
+        </div> : null}
       </div>
 
       <div className="home-row" style={{ flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
@@ -183,30 +177,13 @@ export function CountdownPlanner({ today, register }: CountdownPlannerProps) {
         </div>
       </div>
 
+      {dateSet ? <>
       <div className="home-row" style={{ flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
         <p className="home-muted" style={{ margin: 0 }}>
           Today&apos;s split: <strong>{plan.dailyReviewTarget} Review</strong> ·{' '}
           <strong>{plan.dailyNewTarget} New</strong> (budget {plan.dailyQuestionBudget}/day)
         </p>
 
-        <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="ui-btn ui-btn--secondary"
-            onClick={handleMissedDayReplan}
-          >
-            Missed a day? Re-plan calmly
-          </button>
-          {missedDays > 0 ? (
-            <button
-              type="button"
-              className="ui-btn ui-btn--ghost"
-              onClick={handleResetReplan}
-            >
-              Reset
-            </button>
-          ) : null}
-        </div>
       </div>
 
       {plan.replanNote ? (
@@ -258,6 +235,7 @@ export function CountdownPlanner({ today, register }: CountdownPlannerProps) {
           Your register is clear. <Link href="/hunt">Practise a subject</Link>
         </p>
       )}
+      </> : null}
     </section>
   );
 }

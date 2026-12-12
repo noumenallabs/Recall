@@ -36,6 +36,8 @@ export function HuntFlow({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [chosenToAdd, setChosenToAdd] = useState<string[]>([]);
   const [added, setAdded] = useState<number | null>(null);
+  // Entries saved so far in this round, so a retry after a partial failure only sends the rest.
+  const [savedSoFar, setSavedSoFar] = useState(0);
   const [busy, setBusy] = useState(false);
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
@@ -86,6 +88,7 @@ export function HuntFlow({
     setAnswers([]);
     setChosenToAdd([]);
     setAdded(null);
+    setSavedSoFar(0);
     addKeys.current = null;
     setIndex(0);
     resetQuestion();
@@ -162,7 +165,10 @@ export function HuntFlow({
       return;
     }
     let count = 0;
+    const failed: string[] = [];
+    let failure: string | null = null;
     for (const conceptId of chosenToAdd) {
+      if (failure) { failed.push(conceptId); continue; }
       const r = await act.addEntryAction({
         gtId: gt.data,
         conceptId,
@@ -172,17 +178,27 @@ export function HuntFlow({
         requestKey: (keys.entries[conceptId] ??= newRequestKey()),
       });
       if (!r.ok) {
-        setError(r.message);
-        break;
+        failure = r.message;
+        failed.push(conceptId);
+        continue;
       }
       count += 1;
     }
     sending.current = false;
     setBusy(false);
-    setAdded(count);
+    const total = savedSoFar + count;
+    if (failure) {
+      // Say exactly what was saved; keep only the unsaved ones selected for a retry.
+      setSavedSoFar(total);
+      setChosenToAdd(failed);
+      setError(`${total} saved · ${failed.length} not saved. ${failure}`);
+      return;
+    }
+    setAdded(total);
   }
 
-  const sureWrong = answers.filter((a) => !a.correct && a.sure);
+  // One chip per concept, even when two missed questions share it.
+  const sureWrong = answers.filter((a, i) => !a.correct && a.sure && answers.findIndex((b) => !b.correct && b.sure && b.conceptId === a.conceptId) === i);
   const rightCount = answers.filter((a) => a.correct).length;
 
   if (phase === 'pick') {
@@ -212,8 +228,8 @@ export function HuntFlow({
         <FocusHeader label="Subject practice" />
         <h1 className="student-h1">Subject practice</h1>
         <EmptyState
-          title={`No reviewed questions in ${subject} yet.`}
-          body="Try another subject. New questions appear here once they have been reviewed."
+          title={`No questions to show in ${subject} right now.`}
+          body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in your daily paper."
           action={<Button variant="secondary" onClick={() => setPhase('pick')}>Pick another subject</Button>}
         />
       </div>
@@ -254,7 +270,7 @@ export function HuntFlow({
             </div>
             {error ? <p className="student-error" role="alert">{error}</p> : null}
             <Button size="lg" className="student-cta" disabled={chosenToAdd.length === 0} loading={busy} onClick={() => void addToTraps()}>
-              Add to my traps
+              {savedSoFar > 0 ? `Retry ${chosenToAdd.length}` : 'Add to my traps'}
             </Button>
           </section>
         ) : null}

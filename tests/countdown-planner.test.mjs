@@ -162,4 +162,12 @@ describe('countdown-planner', () => {
     assert.equal(plan.onTrack, true);
     assert.equal(plan.prioritySubjects[0].subject, 'Anatomy');
   });
+  it('plans today\'s reviews from what is due today, not the 7-day count (UX audit P:all20Right)', () => {
+    const today = '2027-03-01';
+    const plan = buildCountdownPlan({ examDate: addDaysIso(today, 90), today, dailyMinutes: 60, register: SAMPLE_REGISTER, dueNow: 0 });
+    assert.equal(plan.totalSlipping, 45);
+    assert.equal(plan.dailyReviewTarget, 0);
+    const some = buildCountdownPlan({ examDate: addDaysIso(today, 90), today, dailyMinutes: 60, register: SAMPLE_REGISTER, dueNow: 7 });
+    assert.equal(some.dailyReviewTarget, 7);
+  });
 });

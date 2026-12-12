@@ -112,6 +112,11 @@ const RECEIPT: Receipt = {
   rate: 14,
   previousRate: 19,
   tomorrow: 2,
+  readyNow: 2,
+  later: 0,
+  waiting: 1,
+  cleared: 0,
+  disputedOnly: 0,
 };
 
 type Search = Promise<Record<string, string | string[] | undefined>>;

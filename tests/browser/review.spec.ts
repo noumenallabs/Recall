@@ -12,7 +12,7 @@ test('review fixture: checklist, scoped decision, queue and accessibility',async
  for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
  await page.getByRole('textbox',{name:'Decision rationale'}).fill('Fictional workflow fixture.');
  await page.getByRole('button',{name:'Approve fixture'}).click();
- await expect(page.getByRole('status')).toHaveText('Approval recorded for this fixture only. Nothing was published.');
+ await expect(page.getByRole('status')).toHaveText(/^Approval recorded for this fixture only\. Nothing was published\. \(Approved: item M0-001, version fixture-\.\)$/);
  await expect(page.getByText('1 open')).toBeVisible();
  await expect(page.getByRole('heading',{name:/Worked example: check a concept note/})).toBeVisible();
  await page.getByRole('textbox',{name:'Decision rationale'}).fill('Missing anchor in fictional fixture.');
@@ -21,4 +21,18 @@ test('review fixture: checklist, scoped decision, queue and accessibility',async
  await expect(page.getByRole('heading',{name:'You’re caught up'})).toBeVisible();
  await page.screenshot({path:`test-results/review-empty-${info.project.name}.png`,fullPage:true});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(info.project.name==='mobile'?360:1440);
+});
+
+test('review fixture: a draft survives a reload, and Skip for now records nothing',async ({page})=>{
+ await page.goto('/');
+ await expect(page.getByText('Risk tier B · Question')).toBeVisible();
+ await page.getByRole('checkbox').first().check();
+ await page.getByRole('textbox',{name:'Decision rationale'}).fill('Half-written note.');
+ await page.reload();
+ await expect(page.getByRole('textbox',{name:'Decision rationale'})).toHaveValue('Half-written note.');
+ await expect(page.getByRole('checkbox').first()).toBeChecked();
+ await page.getByRole('button',{name:'Skip for now'}).click();
+ await expect(page.getByRole('status')).toHaveText(/Skipped item M0-001 for now\. Nothing was recorded/);
+ await expect(page.getByRole('heading',{name:/Worked example: check a concept note/})).toBeVisible();
+ await expect(page.getByText('2 open')).toBeVisible();
 });

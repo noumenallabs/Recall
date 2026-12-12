@@ -168,6 +168,26 @@ test('traps schema, RPCs and grants', async t => {
   assert.equal(r.rate, 2.2);
   assert.equal(r.previousRate, 1);
   assert.equal(r.tomorrow, 2);
+  assert.deepEqual([r.readyNow, r.later, r.waiting, r.cleared, r.disputedOnly], [2, 0, 0, 0, 0]);
+ });
+
+ await t.test('a receipt counts only its own test, and never shows a rate over 100%', async () => {
+  const who = await newId('student');
+  const disputedOnly = await logGt(who, 'NEET PG portal', 'Disputed', addDays(today, -3), 2, 1);
+  await addEntry(who, disputedOnly, 'MED-wenckebach', null, 'Q1', true);
+  await addEntry(who, disputedOnly, 'MED-mobitz-ii', null, 'Q2', false);
+  await addEntry(who, disputedOnly, 'MED-cardonly', null, 'Q3', false);
+  const before = await call(who, 'traps.receipt($1::uuid)', [disputedOnly]);
+  // 3 misses on 2 answered minus 1 flagged: no rate rather than 300%.
+  assert.equal(before.rate, null);
+  assert.equal(before.disputedOnly, 1);
+  assert.equal(before.readyNow, 1);
+  assert.equal(before.waiting, 1);
+  const other = await logGt(who, 'NEET PG portal', 'Other', addDays(today, -1), 100, 0);
+  await addEntry(who, other, 'MED-wenckebach', null, 'Q9', false);
+  const after = await call(who, 'traps.receipt($1::uuid)', [disputedOnly]);
+  assert.deepEqual([after.readyNow, after.waiting, after.disputedOnly, after.tomorrow], [before.readyNow, before.waiting, before.disputedOnly, before.tomorrow]);
+  assert.equal((await call(who, 'traps.receipt($1::uuid)', [other])).readyNow, 1);
  });
 
  await t.test('another student cannot read or add to someone else\'s GT or entries', async () => {

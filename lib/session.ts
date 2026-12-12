@@ -195,3 +195,8 @@ export async function canViewReadiness(){
 export async function releaseReadiness(){
  return asVerified(async c=>(await c.query<ReleaseReadiness>('select * from study_api.release_readiness()')).rows[0]);
 }
+export type ReadinessDetail={eligibleNotReleased:number;releasedNowBlocked:number;approvedHeld:number;transferProposals:number;
+ supersededInRelease:number;holdReasons:{reason:string;count:number}[];byKind:Record<string,{approved:number;released:number}>};
+export async function readinessDetail(){
+ return asVerified(async c=>(await c.query<{d:ReadinessDetail}>('select study_api.release_readiness_detail() as d')).rows[0]?.d);
+}

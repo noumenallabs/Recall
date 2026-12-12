@@ -54,7 +54,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await page.getByRole('button',{name:'Done'}).click();
 
  // Receipt: 1 of 80 unflagged answers was wrong = 1.3%.
- await expect(page.getByRole('heading',{name:/1 trap found/})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/1 mistake logged/})).toBeVisible();
  await expect(page.getByText(/1%\s*wrong when you didn’t flag/)).toBeVisible();
  await axe(page);
  await page.getByRole('link',{name:'Back to home'}).click();

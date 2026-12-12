@@ -38,7 +38,8 @@ describe('analyzeCalibration', () => {
     assert.equal(result.overallOverconfidencePct, 0);
     assert.deepEqual(result.topOverconfidentSubjects, []);
     assert.equal(result.bySubject.length, 2);
-    assert.match(result.calibrationSummary, /Well calibrated/i);
+    assert.match(result.calibrationSummary, /No confident errors open right now/);
+    assert.doesNotMatch(result.calibrationSummary, /calibrated/i);
   });
 
   it('computes per-subject overconfidence and sorts top subjects descending by sureWrongCount', () => {

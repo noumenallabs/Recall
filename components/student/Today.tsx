@@ -2,13 +2,17 @@ import Link from 'next/link';
 import {LinkButton} from '../ui';
 import type {Home, MissReason, Overview, Progress, RegisterRow} from '../../lib/traps';
 import {formatDay, plural} from './format';
-import {CountdownPlanner} from './CountdownPlanner';
-import {MemoryMap} from './MemoryMap';
 
 /** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
 export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
   const size = progress.dailySize;
-  const paperDone = home.paper.length;
+  const answeredToday = home.paper.length;
+  // Today's paper is `size` questions; anything beyond it was explicit extra practice.
+  const paperDone = Math.min(answeredToday, size);
+  const extraDone = answeredToday - paperDone;
+  const paperLeft = size - paperDone;
+  // Daily practice serves due reviews first, up to what is left of today's paper.
+  const dueInPaper = Math.min(home.dueNow, paperLeft);
   const week = home.forecast.reduce((n, f) => n + f.count, 0);
   const recheckOpen = progress.recheckOpensOn !== null && !progress.recheck?.finishedAt && progress.recheckOpensOn <= home.today;
   const baselineDone = Boolean(progress.baseline?.finishedAt);
@@ -23,9 +27,16 @@ export default function Today({overview, progress, home}: {overview: Overview; p
     lede = questionCount > 0
       ? `There ${questionCount === 1 ? 'is one released question' : `are ${questionCount.toLocaleString('en-IN')} released questions`} across ${plural(subjectCount, 'subject', 'subjects')}. Your baseline uses up to ${Math.min(questionCount, 20)}. Pause after any checked answer.`
       : 'There are no released questions yet. They’ll appear here after editorial review and release.';
+  } else if (paperLeft === 0) {
+    headline = 'Today’s paper is done.';
+    lede = home.dueNow > 0
+      ? `${plural(home.dueNow, 'review is', 'reviews are')} still due. Extra practice serves them first, or leave them for tomorrow.`
+      : week > 0 ? `${plural(week, 'question is', 'questions are')} scheduled over the next 7 days.` : 'Nothing is due in the next 7 days.';
   } else if (home.dueNow > 0) {
     headline = `${plural(home.dueNow, 'question is', 'questions are')} due for review.`;
-    lede = 'These are questions you’ve answered before. They come first in today’s paper.';
+    lede = home.dueNow > paperLeft
+      ? `Today’s paper takes the first ${dueInPaper}. The rest stay due for tomorrow or extra practice.`
+      : 'These are questions you’ve answered before. They come first in today’s paper.';
   } else if (week > 0) {
     headline = `${plural(week, 'question is', 'questions are')} scheduled this week.`;
     lede = 'The schedule shows when to review each question next. You can keep practising today.';
@@ -42,9 +53,11 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           ? `Resume baseline at question ${Math.min(progress.baseline.answered + 1, progress.baseline.total)}`
           : 'Start my baseline'}
       : {href: '/progress', label: 'See my mark sheet'}
-    : home.dueNow > 0
-      ? {href: '/practice', label: `Revise the ${home.dueNow} now`}
-      : {href: '/practice', label: paperDone === 0 ? 'Start today’s paper' : paperDone < size ? 'Continue today’s paper' : 'Keep going'};
+    : paperLeft === 0
+      ? {href: '/practice?extra=1', label: 'Extra practice'}
+      : home.dueNow > 0
+        ? {href: '/practice', label: home.dueNow > paperLeft ? `Review ${dueInPaper} of ${home.dueNow} due` : `Revise the ${home.dueNow} now`}
+        : {href: '/practice', label: paperDone === 0 ? 'Start today’s paper' : `Continue today’s paper (${paperLeft} left)`};
   const peak = Math.max(0, ...home.forecast.map((f) => f.count));
   const peakDay = home.forecast.find((f) => f.count === peak && peak > 0);
 
@@ -63,7 +76,7 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           {progress.answered > 0 ? (
             <div className="goal-ring-row" aria-label={`Daily target: ${paperDone} of ${size} questions answered today`}>
               <span className="goal-ring-row__pill">
-                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%)
+                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%){extraDone > 0 ? ` · ${extraDone} extra` : ''}
               </span>
               {progress.streak > 0 ? (
                 <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
@@ -71,7 +84,7 @@ export default function Today({overview, progress, home}: {overview: Overview; p
             </div>
           ) : null}
           <div className="home-actions">
-            <LinkButton href={primary.href} prefetch={primary.href === '/diagnostic' ? false : undefined} size="lg" className={home.dueNow > 0 && baselineDone ? 'home-btn-pen' : undefined}>
+            <LinkButton href={primary.href} prefetch={primary.href === '/diagnostic' ? false : undefined} size="lg" className={dueInPaper > 0 && baselineDone ? 'home-btn-pen' : undefined}>
               {primary.label}
             </LinkButton>
             {baselineDone ? (
@@ -107,9 +120,9 @@ export default function Today({overview, progress, home}: {overview: Overview; p
             </div>
           ) : progress.answered === 0 && questionCount > 0 ? (
             <div className="home-paper">
-              <h2 className="home-h3">Your 7-day forecast &amp; question map</h2>
+              <h2 className="home-h3">Your review schedule</h2>
               <p className="home-muted">
-                Once you check your first few answers, Recall maps all {plural(subjectCount, 'subject', 'subjects')} and predicts which concepts are due to slip in the next 7 days.
+                Once you check your first few answers, this shows how many questions are due each day this week, and which of the {plural(subjectCount, 'subject', 'subjects')} you’ve covered.
               </p>
             </div>
           ) : null}
@@ -122,25 +135,24 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           <div className="home-row">
             <h2 className="home-h2">Today’s paper</h2>
             <span className="home-muted">
-              {paperDone} answered{paperDone >= size ? '; no limit, keep going' : ` of ${size}`}
+              {paperLeft === 0 ? `Done${extraDone > 0 ? ` · ${extraDone} extra` : ''}` : `${paperDone} of ${size} answered`}
             </span>
           </div>
-          {paperDone > 0 ? <Sheet paper={home.paper} size={size} /> : null}
+          {answeredToday > 0 ? <Sheet paper={home.paper} size={size} /> : null}
           {questionCount === 0 ? <p className="home-muted">No questions have been released.</p> :
             <div className="home-actions">
-              <LinkButton href="/practice" variant="secondary">
-                {paperDone === 0 ? 'Start today’s paper' : paperDone < size ? `Continue at question ${paperDone + 1}` : 'Next questions'}
+              <LinkButton href={paperLeft === 0 ? '/practice?extra=1' : '/practice'} variant="secondary">
+                {paperDone === 0 ? 'Start today’s paper' : paperLeft > 0 ? `Continue at question ${paperDone + 1}` : 'Extra practice'}
               </LinkButton>
             </div>}
         </div>
         <Notes home={home} progress={progress} latestGt={latestGt} studyable={overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length} />
       </section>
 
-      {questionCount > 0 ? (
-        <section className="student-stack" aria-label="Countdown planner and memory map">
-          <CountdownPlanner today={home.today} register={home.register} />
-          {progress.answered > 0 ? <MemoryMap rows={home.register} /> : null}
-        </section>
+      {questionCount > 0 && baselineDone ? (
+        <p className="home-muted">
+          Planning for an exam date? <Link href="/progress#planner">Open the countdown planner</Link> on your mark sheet.
+        </p>
       ) : null}
     </div>
   );
@@ -164,10 +176,10 @@ function Register({rows}: {rows: RegisterRow[]}) {
   return (
     <section className="home-paper" aria-labelledby="register-h">
       <div className="home-row" style={{marginBottom: 10}}>
-        <h2 id="register-h" className="home-h2">Your question map, {total.toLocaleString('en-IN')}</h2>
+        <h2 id="register-h" className="home-h2">Covered so far: {(total - rows.reduce((n, r) => n + r.unseen, 0)).toLocaleString('en-IN')} of {total.toLocaleString('en-IN')}</h2>
         <div className="legend" aria-hidden="true">
-          <span><i className="register__cell" data-s="solid" />Solid (remembered well)</span>
-          <span><i className="register__cell" data-s="holding" />Holding</span>
+          <span><i className="register__cell" data-s="solid" />Spaced 3+ weeks</span>
+          <span><i className="register__cell" data-s="holding" />Spaced under 3 weeks</span>
           <span><i className="register__cell" data-s="slipping" />Due within 7 days</span>
           <span><i className="register__cell" data-s="unseen" />Not seen</span>
         </div>
@@ -179,7 +191,7 @@ function Register({rows}: {rows: RegisterRow[]}) {
             <span
               className="register__cells"
               role="img"
-              aria-label={`${r.subject}: ${r.solid} solid, ${r.holding} holding, ${r.slipping} due within 7 days, ${r.unseen} not seen`}
+              aria-label={`${r.subject}: ${r.slipping} due within 7 days, ${r.solid} spaced 3+ weeks, ${r.holding} spaced under 3 weeks, ${r.unseen} not seen`}
             >
               {(['slipping', 'solid', 'holding', 'unseen'] as const).flatMap((s) =>
                 Array.from({length: cells(r[s])}, (_, i) => <i key={`${s}${i}`} className="register__cell" data-s={s} />),
