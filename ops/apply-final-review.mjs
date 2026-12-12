@@ -108,7 +108,7 @@ export function pyDumps(x, indent = null, level = 0) {
   return `${o}\n${pad}${items.join(`,\n${pad}`)}\n${' '.repeat(indent * level)}${c}`;
 }
 
-async function readRows(dir) {
+export async function readRows(dir) {
   const out = {question: [], card: []};
   for (const f of (await readdir(dir)).filter((f) => f.endsWith('.jsonl')).sort()) {
     const kind = f.startsWith('CARDS-') ? 'card' : 'question';
@@ -120,7 +120,7 @@ async function readRows(dir) {
   return out;
 }
 
-async function loadBank() {
+export async function loadBank() {
   const files = new Map();
   const byId = new Map();
   for (const f of (await readdir(QDIR)).filter((f) => f.endsWith('.jsonl')).sort()) {
@@ -134,7 +134,7 @@ async function loadBank() {
 
 const summary = (decision, note) => `model: external-1\nfinal review: ${decision}\nnote: ${String(note ?? '').trim().slice(0, 300) || '(none)'}`;
 
-async function asLead(pool, admin, fn) {
+export async function asLead(pool, admin, fn) {
   const c = await pool.connect();
   c.on('error', () => {}); // a dropped connection fails the query in hand, not the process
   try {
