@@ -6,8 +6,11 @@ import re
 import sqlite3
 import unicodedata
 from collections import Counter, defaultdict, deque
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import closing
 from dataclasses import dataclass, field
 from itertools import combinations
+import multiprocessing
 
 PREFIX_THRESHOLD = (3, 5)
 FTS_NEIGHBORS_PER_BANK = 20
@@ -198,46 +201,87 @@ def text_search_index(conn, rows, bank):
     return name
 
 
-def fallback_pairs(conn, rows):
-    """A bounded second path for less literal matches. A saturated search is recorded."""
+def search_row(conn, indexes, frequencies, rows, i):
+    row = rows[i]
+    if not row.stem:
+        return i, False, []
+    stem_words = set(words(row.stem))
+    # Rare stem words plus option cues keep short stems searchable.
+    def rarity(token):
+        return frequencies[token], token
+
+    salient = sorted((w for w in stem_words if frequencies[w] > 1 and len(w) > 2), key=rarity)[:6]
+    option_cues = sorted(
+        (w for w in row.option_words - stem_words if frequencies[w] > 1 and len(w) > 2),
+        key=rarity,
+    )[:3]
+    # A shared token alone is too common to use a bounded retrieval slot.
+    terms = salient + option_cues
+    query = " OR ".join(f'("{left}" AND "{right}")' for left, right in combinations(terms, 2))
+    if not query:
+        return i, False, []
+    limited, pairs = False, []
+    for index in indexes:
+        limit = FTS_NEIGHBORS_PER_BANK + 1
+        query_rows = conn.execute(
+            f"SELECT rowid FROM {index} WHERE {index} MATCH ? AND rowid <> ? "
+            "ORDER BY rank, rowid LIMIT ?",
+            (query, i + 1, limit),
+        ).fetchall()
+        limited |= len(query_rows) == limit
+        for (rowid,) in query_rows[:FTS_NEIGHBORS_PER_BANK]:
+            j = rowid - 1
+            other = rows[j]
+            stem_score = jaccard(row.stem_grams, other.stem_grams)
+            option_score = jaccard(row.option_words, other.option_words)
+            if (stem_score >= .30 or (stem_score >= .10 and option_score >= .50)
+                    or (row.options and row.option_set == other.option_set)):
+                pairs.append((min(i, j), max(i, j), stem_score, option_score))
+    return i, limited, pairs
+
+
+def read_index(path):
+    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+
+
+_worker_state = None
+
+
+def init_worker(path, indexes, frequencies, rows):
+    global _worker_state
+    _worker_state = read_index(path), indexes, frequencies, rows
+
+
+def worker_row(i):
+    return search_row(*_worker_state, i)
+
+
+def collect_pairs(rows, results):
+    for i, limited, pairs in results:
+        rows[i].search_limited = limited
+        yield from pairs
+
+
+def fallback_pairs(path, rows, jobs=1):
+    """Search a private SQLite index; consume parallel results in original row order."""
     banks = {row.bank for row in rows}
-    indexes = [text_search_index(conn, rows, bank) for bank in sorted(banks)]
+    with closing(sqlite3.connect(path)) as conn:
+        indexes = [text_search_index(conn, rows, bank) for bank in sorted(banks)]
+        conn.commit()
+
     frequencies = Counter()
     for row in rows:
         frequencies.update(set(words(row.stem)) | row.option_words)
-
-    for i, row in enumerate(rows):
-        if not row.stem:
-            continue
-        stem_words = set(words(row.stem))
-        # Rare stem words plus option cues keep short stems searchable.
-        order = lambda token: (frequencies[token], token)
-        salient = sorted((w for w in stem_words if frequencies[w] > 1 and len(w) > 2), key=order)[:6]
-        option_cues = sorted(
-            (w for w in row.option_words - stem_words if frequencies[w] > 1 and len(w) > 2),
-            key=order,
-        )[:3]
-        # A shared token alone is too common to use a bounded retrieval slot.
-        # Keep stem and option cues in the query, including mixed pairs for short stems.
-        terms = salient + option_cues
-        pairs = combinations(terms, 2)
-        query = " OR ".join(f'("{left}" AND "{right}")' for left, right in pairs)
-        if not query:
-            continue
-        for index in indexes:
-            limit = FTS_NEIGHBORS_PER_BANK + 1
-            query_rows = conn.execute(
-                f"SELECT rowid FROM {index} WHERE {index} MATCH ? AND rowid <> ? "
-                "ORDER BY rank, rowid LIMIT ?",
-                (query, i + 1, limit),
-            ).fetchall()
-            if len(query_rows) == limit:
-                row.search_limited = True
-            for (rowid,) in query_rows[:FTS_NEIGHBORS_PER_BANK]:
-                j = rowid - 1
-                other = rows[j]
-                stem_score = jaccard(row.stem_grams, other.stem_grams)
-                option_score = jaccard(row.option_words, other.option_words)
-                if (stem_score >= .30 or (stem_score >= .10 and option_score >= .50)
-                        or (row.options and row.option_set == other.option_set)):
-                    yield min(i, j), max(i, j), stem_score, option_score
+    if jobs == 1:
+        with closing(read_index(path)) as conn:
+            results = (search_row(conn, indexes, frequencies, rows, i) for i in range(len(rows)))
+            yield from collect_pairs(rows, results)
+    else:
+        # Fork shares the already parsed questions instead of serializing the entire bank to each worker.
+        # Close the writer before forking. Each worker uses its own read-only SQLite connection.
+        with ProcessPoolExecutor(
+            max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
+            initializer=init_worker, initargs=(path, indexes, frequencies, rows),
+        ) as pool:
+            results = pool.map(worker_row, range(len(rows)), chunksize=128)
+            yield from collect_pairs(rows, results)

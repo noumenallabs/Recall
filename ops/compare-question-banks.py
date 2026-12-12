@@ -3,9 +3,9 @@
 
 import argparse
 from collections import Counter, defaultdict
-from contextlib import closing
 import hashlib
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import re
@@ -482,10 +482,9 @@ def compare(args):
             lexical = write_pairs(handle, ((i, j, score, None, "prefix") for i, j, score in prefix_pairs(rows, family_ids)),
                                   rows, family_ids, seen)
             print(f"Prefix pass found {lexical} review pairs. Searching for less literal matches.", file=sys.stderr, flush=True)
-            with closing(sqlite3.connect(Path(temp) / "search.sqlite")) as index:
-                fallback = write_pairs(handle, ((i, j, stem, options, "fts")
-                                               for i, j, stem, options in fallback_pairs(index, rows)),
-                                       rows, family_ids, seen)
+            results = fallback_pairs(Path(temp) / "search.sqlite", rows, args.jobs)
+            fallback = write_pairs(handle, ((i, j, stem, options, "fts") for i, j, stem, options in results),
+                                   rows, family_ids, seen)
         report = emit_ledger(out, rows, families, family_ids, winners, release_versions, baseline)
         report.update({"runId": run_id, "scope": settings["scope"], "rows": len(rows),
                        "exactFamilies": len(families), "pairCounts": {"prefix": lexical, "fts": fallback},
@@ -506,7 +505,12 @@ def main():
     parser.add_argument("--recall-dir", type=Path, default=ROOT / "data/content/normalized")
     parser.add_argument("--release-snapshot", type=Path, help="Optional private read-only release manifest")
     parser.add_argument("--output-dir", required=True, type=Path, help="New private directory outside the checkout")
+    parser.add_argument("--jobs", type=int, default=1, help="Parallel text-search workers on systems with fork")
     args = parser.parse_args()
+    if args.jobs < 1 or args.jobs > (os.cpu_count() or 1):
+        parser.error("--jobs must be between 1 and the number of visible CPUs")
+    if args.jobs > 1 and "fork" not in multiprocessing.get_all_start_methods():
+        parser.error("This host supports only --jobs 1")
     os.umask(0o077)
     try:
         compare(args)
