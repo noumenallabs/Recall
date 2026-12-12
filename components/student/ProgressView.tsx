@@ -6,6 +6,7 @@ import {formatDay, formatOpensAt, plural} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
 import {EditorialArrow} from '../svg/Charts';
+import {simulateNegativeMarking} from '../../lib/calibration';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
 
 const pctN = (correct: number, answered: number) => (answered > 0 ? Math.round((correct * 100) / answered) : null);
@@ -131,10 +132,25 @@ function Reasons({home}: {home: Home}) {
   );
 }
 
-export function ProgressView({progress, home}: {progress: Progress; home: Home}) {
+function marksText(n: number): string {
+  const shown = Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return `${shown} ${n === 1 ? 'mark' : 'marks'}`;
+}
+
+export function ProgressView({
+  progress,
+  home,
+  exam = 'neetpg',
+}: {
+  progress: Progress;
+  home: Home;
+  exam?: 'neetpg' | 'inicet';
+}) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
   const blindCount = home.blindSpots.count;
+  // Same negative-marking rules CalibrationCoach uses: NEET PG -1, INI-CET -1/3 per wrong answer.
+  const marksLost = simulateNegativeMarking(blindCount, exam === 'inicet' ? 'ini-cet' : 'neet-pg').marksLostVsSkip;
 
   return (
     <div className="ms2">
@@ -176,9 +192,9 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
         </div>
       </div>
 
-      {blindCount > 0 ? (
+      {marksLost > 0 ? (
         <p className="ms2-meta ms2-cost">
-          Answering when unsure cost you <strong className="ms2-cost__num">{plural(blindCount, 'mark', 'marks')}</strong> more than skipping.
+          Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
         </p>
       ) : null}
 

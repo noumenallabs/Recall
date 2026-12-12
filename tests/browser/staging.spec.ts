@@ -13,7 +13,7 @@ test('a student cannot see the private review queue',async({page})=>{
  await expect.poll(()=>code('student@fixture.invalid')).toMatch(/^\d{6}$/);
  await page.getByLabel('Email code').fill((await code('student@fixture.invalid'))!);
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
- await expect(page.getByRole('heading',{name:'The bank, by subject',exact:true})).toBeVisible();
+ await expect(page.locator('#home-h1')).toBeVisible();
  await expect(page.getByRole('heading',{name:'Review desk'})).toHaveCount(0);
  await expect(page.getByText('Synthetic staging item')).toHaveCount(0);
 });

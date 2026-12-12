@@ -198,7 +198,7 @@ Design: `html/mark-sheet.html`. Before: `before/mark-sheet.jpg` (2.4 screens; ta
    - Right overall %, in Caveat 28px `--ink-blue` inside a hand-drawn ellipse (blue pen, a win mark). Label "right overall".
    - Sure-and-wrong count, serif 28px 700 `--trap`. Label "sure, and wrong". Data: `home.blindSpots.count`, or the coach's count.
    - Due today, serif 28px 700 ink. Label "due today". Data: `progress.dueToday`.
-4. One meta line from the existing negative-marking calculation (ProgressView around line 232 and CalibrationCoach): "Answering when unsure cost you **{n} marks** more than skipping." The number is bold `--trap`. Hide it when the cost is 0 or there isn't enough data, as the current code decides.
+4. One meta line from the existing negative-marking calculation (ProgressView around line 232 and CalibrationCoach): "Sure-and-wrong answers cost you **{n} marks** against skipping them." {n} comes from `simulateNegativeMarking(blindSpots.count, exam).marksLostVsSkip` with the student's exam (NEET PG −1, INI-CET −1/3 per wrong answer), never the raw blind-spot count. The number is bold `--trap`. Hide it when the cost is 0 or there isn't enough data, as the current code decides.
 5. **"By subject"** (serif 18px) with "weakest first" meta on the right. One 42px row per subject, sorted by % right ascending:
    - name, 15px 500;
    - "{correct}/{answered}", meta, tabular;

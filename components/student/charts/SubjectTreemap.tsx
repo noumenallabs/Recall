@@ -82,7 +82,7 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
     <div className="h2-treemap-wrap">
       <div
         className="h2-treemap"
-        role="img"
+        role="list"
         aria-label={`Question bank by subject: ${totalQuestions.toLocaleString('en-IN')} questions across ${nonEmpty.length} subjects${dueSubjects > 0 ? `, ${dueSubjects} with reviews due` : ''}`}
       >
         {rects.map((rect) => {
@@ -96,9 +96,9 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
           const heightPct = (rect.height / REF_H) * 100;
 
           return (
-            <Link
+            <div
               key={row.subject}
-              href={`/bank/${encodeURIComponent(row.subject)}`}
+              role="listitem"
               className="h2-treemap__slot"
               style={{
                 left: `${leftPct.toFixed(4)}%`,
@@ -106,6 +106,10 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
                 width: `${widthPct.toFixed(4)}%`,
                 height: `${heightPct.toFixed(4)}%`,
               }}
+            >
+            <Link
+              href={`/bank/${encodeURIComponent(row.subject)}`}
+              className="h2-treemap__link"
               aria-label={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions, ${row.slipping} due for review`}
               title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
             >
@@ -123,6 +127,7 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
                 {hasDue ? <span className="h2-treemap__dot" aria-hidden="true" /> : null}
               </span>
             </Link>
+            </div>
           );
         })}
       </div>

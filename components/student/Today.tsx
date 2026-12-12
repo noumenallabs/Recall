@@ -112,7 +112,7 @@ export default function Today({
         : latestGt
           ? {
               mark: String(latestGt.traps),
-              hand: `${latestGt.name}: ${plural(latestGt.traps, 'mistake', 'mistakes')} logged.`,
+              hand: `${latestGt.name}: ${latestGt.traps === 1 ? 'mistake' : 'mistakes'} logged.`,
               href: `/receipt/${latestGt.gtId}`,
               action: 'See',
               tone: 'pen',

@@ -44,9 +44,13 @@ export function TwoWeeks({
   if (colCount === 0) return null;
 
   const width = 322;
-  const height = 118;
-  const axisY = 86;
+  // The DONE / COMING UP labels sit in their own 26px band above the bars,
+  // so a count over the tallest bar never runs into them.
+  const height = 130;
+  const axisY = 98;
   const maxBarH = 64;
+  const capsY = 16;
+  const countFloorY = 30;
   const colW = width / colCount;
   const barW = Math.min(12, Math.max(8, colW - 9));
 
@@ -123,7 +127,7 @@ export function TwoWeeks({
           {hasPast ? (
             <text
               x={2}
-              y={18}
+              y={capsY}
               fontSize={10.5}
               fontWeight={700}
               letterSpacing="0.05em"
@@ -137,7 +141,7 @@ export function TwoWeeks({
           {future.length > 0 ? (
             <text
               x={futureStartX + 8}
-              y={18}
+              y={capsY}
               fontSize={10.5}
               fontWeight={700}
               letterSpacing="0.05em"
@@ -188,7 +192,7 @@ export function TwoWeeks({
                     ) : null}
                     <text
                       x={cx}
-                      y={Math.max(12, topY - 5)}
+                      y={Math.max(countFloorY, topY - 5)}
                       textAnchor="middle"
                       fontSize={11.5}
                       fontWeight={700}
@@ -201,7 +205,7 @@ export function TwoWeeks({
                 )}
                 <text
                   x={cx}
-                  y={101}
+                  y={axisY + 15}
                   textAnchor="middle"
                   fontSize={10.5}
                   fontWeight={isToday ? 700 : 500}
@@ -212,7 +216,7 @@ export function TwoWeeks({
                 </text>
                 <text
                   x={cx}
-                  y={114}
+                  y={axisY + 28}
                   textAnchor="middle"
                   fontSize={9.5}
                   fontWeight={isToday ? 700 : 400}
@@ -248,7 +252,7 @@ export function TwoWeeks({
                     />
                     <text
                       x={cx}
-                      y={Math.max(12, topY - 5)}
+                      y={Math.max(countFloorY, topY - 5)}
                       textAnchor="middle"
                       fontSize={11.5}
                       fontWeight={700}
@@ -261,7 +265,7 @@ export function TwoWeeks({
                 )}
                 <text
                   x={cx}
-                  y={101}
+                  y={axisY + 15}
                   textAnchor="middle"
                   fontSize={10.5}
                   fontWeight={500}
@@ -272,7 +276,7 @@ export function TwoWeeks({
                 </text>
                 <text
                   x={cx}
-                  y={114}
+                  y={axisY + 28}
                   textAnchor="middle"
                   fontSize={9.5}
                   fill="var(--ink-3)"

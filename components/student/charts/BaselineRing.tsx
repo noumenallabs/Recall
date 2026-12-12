@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * 76x76 segmented progress ring for Home's primary card.
  * Draws up to 40 separate arc segments with small gaps (7px stroke);
