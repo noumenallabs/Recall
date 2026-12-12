@@ -10,17 +10,21 @@ import type {SessionMode} from '../svg/ExamPrimitives';
 export function FocusHeader({
   label,
   done,
+  current,
   total,
   exitHref = '/',
 }: {
   label: string;
   done?: number;
+  /** Zero-based index of the question on screen. Defaults to `done`; pass it when a revealed
+   * answer already counts as done, so the number never runs ahead of the question shown. */
+  current?: number;
   total?: number;
   exitHref?: string;
   mode?: SessionMode;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
-  const currentNum = segmented ? Math.min(done + 1, total) : 0;
+  const currentNum = segmented ? Math.min((current ?? done) + 1, total) : 0;
 
   return (
     <header className="q2-header">

@@ -214,6 +214,7 @@ export function QuizFlow({
         <FocusHeader
           label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`}
           done={progressDone}
+          current={position}
           total={total}
           exitHref={bank?.backHref}
           mode={mode}

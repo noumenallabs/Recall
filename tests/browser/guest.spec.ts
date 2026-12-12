@@ -92,6 +92,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await page.keyboard.press('Enter');
   } else await page.getByRole('button',{name:'Check answer'}).click();
   await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Sure, and wrong.');
+  // The revealed answer still belongs to this question: the counter must not run ahead.
+  await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
    expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
    await page.getByRole('button',{name:'Report',exact:true}).click();
