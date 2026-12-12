@@ -6,6 +6,7 @@ import {useRouter} from 'next/navigation';
 import {Button, SelectField, TextField, buttonClassName} from '../ui';
 import type {Prefs} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
+import {UtilityGlyph} from '../svg/ExamPrimitives';
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -90,8 +91,14 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
 
       <section className="student-section" aria-labelledby="data-heading">
         <h2 id="data-heading" className="ui-heading">Your data</h2>
-        <a className={buttonClassName('secondary', 'lg', 'student-cta')} href="/settings/export" download>
-          Download my data
+        <a
+          className={buttonClassName('secondary', 'lg', 'student-cta')}
+          href="/settings/export"
+          download
+          style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8}}
+        >
+          <UtilityGlyph kind="export" size={16} />
+          <span>Download my data</span>
         </a>
         <TextField
           label={`Type ${CONFIRM_WORD} to confirm`}
@@ -108,7 +115,10 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
           loading={deleting}
           onClick={() => void deleteAll()}
         >
-          Delete all my data
+          <span style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+            <UtilityGlyph kind="danger" size={16} />
+            <span>Delete all my data</span>
+          </span>
         </Button>
       </section>
     </div>

@@ -10,6 +10,9 @@ import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {MissPicker} from './QuizFlow';
 import {todayLocal} from './format';
+import {ExaminerScoreMark} from '../svg/Charts';
+import {EmptyArtwork} from '../svg/EditorialArt';
+import {HuntReticleMark, TrapTransitionGlyph} from '../svg/ExamPrimitives';
 
 const ROUND_SIZE = 5;
 
@@ -188,8 +191,11 @@ export function HuntFlow({
   if (phase === 'pick') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice" />
-        <h1 className="student-h1">Subject practice</h1>
+        <FocusHeader label="Subject practice" mode="hunt" />
+        <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
+          <HuntReticleMark size={28} />
+          <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
+        </div>
         <p className="student-muted">Five questions from one subject. You’ll say how sure you were on each.</p>
         <SelectField label="Subject" value={subject} onChange={(e) => setSubject(e.target.value as Subject)}>
           {subjects.map((s) => (
@@ -209,8 +215,9 @@ export function HuntFlow({
   if (phase === 'empty') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice" />
+        <FocusHeader label="Subject practice" mode="hunt" />
         <h1 className="student-h1">Subject practice</h1>
+        <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
         <EmptyState
           title={`No reviewed questions in ${subject} yet.`}
           body="Try another subject. New questions appear here once they have been reviewed."
@@ -223,7 +230,8 @@ export function HuntFlow({
   if (phase === 'summary') {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice" />
+        <FocusHeader label="Subject practice" mode="hunt" />
+        {answers.length > 0 ? <ExaminerScoreMark score={rightCount} total={answers.length} /> : null}
         <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
         {sureWrong.length > 0 ? (
           <p>
@@ -248,7 +256,10 @@ export function HuntFlow({
                     )
                   }
                 >
-                  {a.title}
+                  <span style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                    <TrapTransitionGlyph size={20} />
+                    <span>{a.title}</span>
+                  </span>
                 </Chip>
               ))}
             </div>
@@ -281,7 +292,7 @@ export function HuntFlow({
   return (
     <>
       <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice progress" done={index} total={items.length} />
+        <FocusHeader label="Subject practice progress" done={index} total={items.length} mode="hunt" />
         <h1 className="student-h1">Subject practice</h1>
         <div className="student-progress">
           <div className="student-card-tags">

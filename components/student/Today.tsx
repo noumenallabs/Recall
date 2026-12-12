@@ -4,6 +4,9 @@ import type {Home, MissReason, Overview, Progress, RegisterRow} from '../../lib/
 import {formatDay, plural} from './format';
 import {CountdownPlanner} from './CountdownPlanner';
 import {MemoryMap} from './MemoryMap';
+import {ActivityBars, ProgressRing, StreakDots} from '../svg/Charts';
+import {BlueprintEmptyPreview} from '../svg/EditorialArt';
+import {TrapUnderline, VerdictCheck, VerdictCross} from '../svg/ExamPrimitives';
 
 /** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
 export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
@@ -62,11 +65,32 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           <p className="home-lede">{lede}</p>
           {progress.answered > 0 ? (
             <div className="goal-ring-row" aria-label={`Daily target: ${paperDone} of ${size} questions answered today`}>
-              <span className="goal-ring-row__pill">
-                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%)
-              </span>
+              <div className="goal-ring-cluster">
+                <ProgressRing
+                  value={paperDone}
+                  max={Math.max(1, size)}
+                  size={44}
+                  tone={paperDone >= size ? 'ok' : 'blue'}
+                  label={`Daily goal ${dailyGoalPct}% complete`}
+                />
+                <span className="goal-ring-row__pill">
+                  Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%)
+                </span>
+              </div>
               {progress.streak > 0 ? (
-                <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+                <div className="goal-ring-cluster">
+                  <StreakDots
+                    days={Array.from({length: 7}, (_, idx) => {
+                      const fromEnd = 6 - idx;
+                      return {
+                        label: `Day ${idx + 1}`,
+                        met: fromEnd < Math.min(7, progress.streak),
+                        today: idx === 6,
+                      };
+                    })}
+                  />
+                  <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -93,13 +117,16 @@ export default function Today({overview, progress, home}: {overview: Overview; p
               <div className="home-row">
                 <h2 className="home-h3">Scheduled for the next 7 days</h2>
               </div>
-              <div className="forecast" role="img" aria-label={home.forecast.map((f) => `${weekday(f.day)}: ${f.count} scheduled`).join(', ')}>
+              <ActivityBars
+                days={home.forecast.map((f) => ({label: weekday(f.day), count: f.count, overflow: peakDay?.day === f.day && peak > size}))}
+                goal={size}
+                width={320}
+                height={104}
+                label={home.forecast.map((f) => `${weekday(f.day)}: ${f.count} scheduled`).join(', ')}
+              />
+              <div style={{display: 'grid', gridTemplateColumns: `repeat(${home.forecast.length}, 1fr)`, textAlign: 'center', marginTop: 4}} aria-hidden="true">
                 {home.forecast.map((f) => (
-                  <div key={f.day} className="forecast__day" data-peak={peakDay?.day === f.day}>
-                    <span className="forecast__n">{f.count}</span>
-                    <i className="forecast__bar" style={{height: peak ? `${Math.round((f.count / peak) * 84)}px` : '2px'}} />
-                    <span className="forecast__label">{weekday(f.day)}</span>
-                  </div>
+                  <span key={f.day} className="forecast__label">{weekday(f.day)} · {f.count}</span>
                 ))}
               </div>
               {peakDay && peak > 1 ? (
@@ -111,6 +138,9 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           ) : progress.answered === 0 && questionCount > 0 ? (
             <div className="home-paper">
               <h2 className="home-h3">Your 7-day forecast &amp; question map</h2>
+              <div style={{margin: '10px 0'}}>
+                <BlueprintEmptyPreview />
+              </div>
               <p className="home-muted">
                 Once you check your first few answers, Recall maps all {plural(subjectCount, 'subject', 'subjects')} and predicts which concepts are due to slip in the next 7 days.
               </p>
@@ -176,21 +206,46 @@ function Register({rows}: {rows: RegisterRow[]}) {
         </div>
       </div>
       <div className="register">
-        {rows.map((r) => (
-          <div key={r.subject} className="register__row">
-            <span className="register__name" title={r.subject}>{SHORT_SUBJECT[r.subject] ?? r.subject}</span>
-            <span
-              className="register__cells"
-              role="img"
-              aria-label={`${r.subject}: ${r.solid} solid, ${r.holding} holding, ${r.slipping} due within 7 days, ${r.unseen} not seen`}
-            >
-              {(['slipping', 'solid', 'holding', 'unseen'] as const).flatMap((s) =>
-                Array.from({length: cells(r[s])}, (_, i) => <i key={`${s}${i}`} className="register__cell" data-s={s} />),
-              )}
-            </span>
-            <span className="register__due">{r.slipping > 0 ? `${r.slipping} due` : ''}</span>
-          </div>
-        ))}
+        {rows.map((r) => {
+          const counts = {slipping: cells(r.slipping), solid: cells(r.solid), holding: cells(r.holding), unseen: cells(r.unseen)};
+          const totalCells = counts.slipping + counts.solid + counts.holding + counts.unseen;
+          const pitch = 9;
+          const cellSize = 6;
+          const svgW = Math.max(totalCells * pitch, pitch);
+          let cursor = 0;
+          const buildPath = (n: number) => {
+            let d = '';
+            for (let i = 0; i < n; i++) {
+              const x = cursor * pitch;
+              d += `M${x} 3h${cellSize}v${cellSize}h-${cellSize}Z`;
+              cursor += 1;
+            }
+            return d;
+          };
+          const dSlipping = buildPath(counts.slipping);
+          const dSolid = buildPath(counts.solid);
+          const dHolding = buildPath(counts.holding);
+          const dUnseen = buildPath(counts.unseen);
+          return (
+            <div key={r.subject} className="register__row">
+              <span className="register__name" title={r.subject}>{SHORT_SUBJECT[r.subject] ?? r.subject}</span>
+              <svg
+                width={svgW}
+                height={12}
+                viewBox={`0 0 ${svgW} 12`}
+                role="img"
+                aria-label={`${r.subject}: ${r.solid} solid, ${r.holding} holding, ${r.slipping} due within 7 days, ${r.unseen} not seen`}
+                style={{maxWidth: '100%', height: 12, display: 'block'}}
+              >
+                {dSlipping ? <path d={dSlipping} fill="var(--pen)" /> : null}
+                {dSolid ? <path d={dSolid} fill="var(--ok)" /> : null}
+                {dHolding ? <path d={dHolding} fill="var(--ink-blue)" /> : null}
+                {dUnseen ? <path d={dUnseen} fill="var(--line-strong)" /> : null}
+              </svg>
+              <span className="register__due">{r.slipping > 0 ? `${r.slipping} due` : ''}</span>
+            </div>
+          );
+        })}
       </div>
       <p className="home-muted" style={{marginTop: 10}}>
         {per > 1 ? `One square is about ${per} questions. ` : ''}A circled square represents questions due for review within 7 days.
@@ -223,7 +278,7 @@ function Sheet({paper, size}: {paper: Home['paper']; size: number}) {
                 title={LETTERS[j]}
               />
             ))}
-            <span className="sheet__mark" aria-hidden="true">{a ? (a.correct ? '✓' : a.sure ? <>✗<span className="sheet__sure">sure!</span></> : '✗') : ''}</span>
+            <span className="sheet__mark" aria-hidden="true" style={{display: 'inline-flex', alignItems: 'center', gap: 3}}>{a ? (a.correct ? <VerdictCheck size={14} /> : a.sure ? <><VerdictCross size={14} ringed /><span className="sheet__sure">sure!</span></> : <VerdictCross size={14} />) : ''}</span>
           </div>
         );
       })}
@@ -264,7 +319,10 @@ function Notes({home, progress, latestGt, studyable}: {home: Home; progress: Pro
   }
   return (
     <section className="home-lead" aria-labelledby="notes-h">
-      <h2 id="notes-h" className="home-h2">Examiner’s notes</h2>
+      <div>
+        <h2 id="notes-h" className="home-h2" style={{marginBottom: 2}}>Examiner’s notes</h2>
+        <TrapUnderline width={56} />
+      </div>
       {notes.length === 0 ? (
         <p className="home-lede">Notes appear here as you answer: blind spots, the mistakes you repeat, and how much you keep.</p>
       ) : (

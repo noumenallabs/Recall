@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2457D6"/><path d="M176 368V144h92c46 0 76 26 76 66 0 30-17 52-45 61l53 97h-50l-47-90h-37v90zm42-126h46c22 0 36-12 36-31s-14-31-36-31h-46z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    :root { --bg: #FFFFFF; --ink: #15171C; --blue: #2340C8; --pen: #C81E33; --line: #C9D2E3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111318; --ink: #ECEEF3; --blue: #93A5FF; --pen: #FF7385; --line: #3A4150; }
+    }
+  </style>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+  <circle cx="10.5" cy="10.5" r="3.9" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="21.5" cy="10.5" r="4.2" fill="var(--blue)"/>
+  <circle cx="10.5" cy="21.5" r="3.9" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M17.6 21.6 L20.3 24.2 L25.4 18.5" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

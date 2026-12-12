@@ -1,4 +1,5 @@
 import {ChartTip} from './ChartTip';
+import {VerdictCheck, VerdictCross} from '../../svg/ExamPrimitives';
 
 type Answer = {title: string; correct: boolean; sure: boolean};
 
@@ -12,9 +13,8 @@ type Kind = keyof typeof KIND;
 const kindOf = (a: Answer): Kind => `${a.correct ? 'right' : 'wrong'}-${a.sure ? 'sure' : 'guess'}`;
 
 /**
- * This set in answer order: a circle for right, a cross for wrong; solid when you were sure,
- * hollow when you guessed. Shape carries right/wrong, so colour is never the only cue.
- * The counts under it say the same in words.
+ * This set in answer order: a check/circle for right, a cross for wrong; solid or ringed when you were sure,
+ * lighter when you guessed. Shape carries right/wrong, so colour is never the only cue.
  */
 export function AnswerStrip({answers}: {answers: Answer[]}) {
   const counts: Record<Kind, number> = {'right-sure': 0, 'right-guess': 0, 'wrong-sure': 0, 'wrong-guess': 0};
@@ -53,17 +53,15 @@ export function AnswerStrip({answers}: {answers: Answer[]}) {
 }
 
 function Glyph({kind}: {kind: Kind}) {
-  const solid = kind.endsWith('sure');
-  if (kind.startsWith('right')) {
+  if (kind === 'right-sure') {
+    return <VerdictCheck size={16} className="glyph" />;
+  }
+  if (kind === 'right-guess') {
     return (
       <svg className="glyph" data-s="right" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r={solid ? 6 : 5.25} fill={solid ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={solid ? 0 : 1.5} />
+        <circle cx="8" cy="8" r={5.25} fill="none" stroke="var(--ok)" strokeWidth={1.5} strokeDasharray="2.5 2" />
       </svg>
     );
   }
-  return (
-    <svg className="glyph" data-s="wrong" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth={solid ? 3 : 1.5} strokeLinecap="round" />
-    </svg>
-  );
+  return <VerdictCross size={16} ringed={kind === 'wrong-sure'} className="glyph" />;
 }

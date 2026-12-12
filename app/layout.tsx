@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import type {Metadata,Viewport} from 'next';
 import type {ReactNode} from 'react';
+import {SvgDefs} from '../components/svg/ExamPrimitives';
 import './globals.css';
 
 // Unified typography (A3): Source Serif 4 for stems/headings, system UI face for interface chrome,
@@ -28,5 +29,5 @@ export const metadata:Metadata={
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[{media:'(prefers-color-scheme: light)',color:'#FFFFFF'},{media:'(prefers-color-scheme: dark)',color:'#111318'}]};
 
 export default function RootLayout({children}:{children:ReactNode}){
- return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`}><body>{children}</body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`}><body><SvgDefs />{children}</body></html>;
 }

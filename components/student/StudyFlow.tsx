@@ -9,6 +9,8 @@ import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {MissPicker} from './QuizFlow';
+import {ClearedStamp} from '../svg/BrandMark';
+import {ClearedMark, TrapMarginHook} from '../svg/ExamPrimitives';
 
 type Phase = 'read' | 'test' | 'done';
 
@@ -114,7 +116,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   if (phase === 'done' || !card) {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label="Study session" />
+        <FocusHeader label="Study session" mode="study" />
+        <div style={{margin: '8px 0'}}>
+          <ClearedStamp size={96} label="All study cards cleared for today" />
+        </div>
         <h1 className="student-h1">Clear. Nothing left for today.</h1>
         <div className="student-cta-group">
           <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
@@ -150,7 +155,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   return (
     <>
       <div className="student-stack focus-session">
-        <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} />
+        <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
         <div className="student-card-head">
           <p className="ui-caption student-muted">
             Card {position} of {position - 1 + card.queueRemaining}
@@ -166,7 +171,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           <div className="student-stack">
             <p className="student-core">{card.card.core}</p>
             <section className="student-trap" aria-labelledby={`trap-${card.itemId}`}>
-              <p id={`trap-${card.itemId}`} className="ui-caption student-trap__label">The trap</p>
+              <p id={`trap-${card.itemId}`} className="ui-caption student-trap__label" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                <TrapMarginHook size={15} />
+                <span>The trap</span>
+              </p>
               <p>{card.card.trap}</p>
             </section>
           </div>
@@ -197,7 +205,12 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         )}
 
         {graded && !graded.correct ? <MissPicker key={card.itemId} itemId={card.itemId} act={act} confidence={confidence} /> : null}
-        {graded?.cleared ? <p className="student-cleared">Cleared. Off your list.</p> : null}
+        {graded?.cleared ? (
+          <p className="student-cleared" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+            <ClearedMark size={22} />
+            <span>Cleared. Off your list.</span>
+          </p>
+        ) : null}
       </div>
       {bar}
     </>

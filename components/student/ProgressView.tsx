@@ -3,6 +3,8 @@ import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress,
 import {formatDay, plural} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
+import {EditorialArrow, HeroScoreRing, SubjectBulletBar} from '../svg/Charts';
+import {MissReasonGlyph} from '../svg/ExamPrimitives';
 
 /**
  * The mark sheet: an examiner's summary of everything answered so far.
@@ -54,7 +56,7 @@ function Scores({baseline, recheck, comparison, opensOn, today}: {
           <span className="msheet-score__value">{baseline.correct}<small>/{baseline.answered}</small></span>
           <span className="home-muted">{formatDay(baseline.finishedAt.slice(0, 10))}</span>
         </div>
-        <span className="msheet-arrow" aria-hidden="true">→</span>
+        <span className="msheet-arrow" aria-hidden="true"><EditorialArrow width={22} height={12} /></span>
         <div className="msheet-score">
           <span className="msheet-score__label">Recheck</span>
           {done ? (
@@ -82,6 +84,9 @@ function SubjectTable({rows, home}: {rows: SubjectScore[]; home: Home}) {
   const due = new Map(home.register.map((r) => [r.subject, r.slipping]));
   const sure = new Map(home.blindSpots.subjects.map((s) => [s.subject, s.count]));
   const sorted = [...rows].sort((a, b) => a.correct / a.answered - b.correct / b.answered || a.subject.localeCompare(b.subject));
+  const totalCorrect = rows.reduce((n, r) => n + r.correct, 0);
+  const totalAnswered = rows.reduce((n, r) => n + r.answered, 0);
+  const avgPct = totalAnswered > 0 ? Math.round((totalCorrect * 100) / totalAnswered) : undefined;
   return (
     <div className="msheet-table-wrap" role="region" aria-label="Subjects table" tabIndex={0}>
       <table className="msheet-table">
@@ -107,7 +112,15 @@ function SubjectTable({rows, home}: {rows: SubjectScore[]; home: Home}) {
                 <td>
                   <span className="msheet-acc">
                     <span className="msheet-acc__n ui-num" data-low={p < 50 ? 'true' : undefined}>{p}%</span>
-                    <span className="msheet-acc__bar" aria-hidden="true"><span style={{width: `${p}%`}} /></span>
+                    <SubjectBulletBar
+                      value={p}
+                      max={100}
+                      marker={avgPct}
+                      tone={avgPct !== undefined && p < avgPct ? 'pen' : 'blue'}
+                      width={110}
+                      height={14}
+                      label={`${s.subject} accuracy ${p}%${avgPct !== undefined ? `, personal average ${avgPct}%` : ''}`}
+                    />
                   </span>
                 </td>
                 <td className="msheet-num"><span className="msheet-pen">{d > 0 ? d : ''}</span></td>
@@ -136,15 +149,34 @@ function Reasons({home}: {home: Home}) {
       </div>
     );
   }
-  const max = Math.max(...REASONS.map((r) => home.missReasons[r.key] ?? 0));
+  const max = Math.max(1, ...REASONS.map((r) => home.missReasons[r.key] ?? 0));
   return (
     <ul className="msheet-reasons">
       {REASONS.map((r) => {
         const n = home.missReasons[r.key] ?? 0;
+        const pctW = (n * 100) / max;
+        const isTrap = r.key === 'trap';
         return (
           <li key={r.key}>
-            <span className="msheet-reasons__label">{r.label}</span>
-            <span className="msheet-reasons__bar" aria-hidden="true"><span style={{width: `${(n * 100) / max}%`}} /></span>
+            <span className="msheet-reasons__label" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+              <MissReasonGlyph reason={r.key} size={16} />
+              <span>{r.label}</span>
+            </span>
+            <svg width="100%" height={12} aria-hidden="true" focusable="false" style={{display: 'block'}}>
+              <rect x="0%" y="2" width="100%" height="8" rx="2" fill="var(--surface-2)" />
+              {n > 0 ? (
+                <rect
+                  x="0%"
+                  y="2"
+                  width={`${pctW.toFixed(1)}%`}
+                  height="8"
+                  rx="2"
+                  fill={isTrap ? 'url(#recall-hatch-pen)' : 'var(--ink-blue)'}
+                  stroke={isTrap ? 'var(--pen)' : 'none'}
+                  strokeWidth={isTrap ? 1 : 0}
+                />
+              ) : null}
+            </svg>
             <span className="msheet-pen">{n}</span>
           </li>
         );
@@ -168,9 +200,10 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
           </p>
           <p className="ui-small home-muted"><a href="/settings">Preferences &amp; export</a></p>
         </div>
-        <div className="msheet-total" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
-          <span className="msheet-total__n">{total === null ? '–' : `${total}%`}</span>
-          <span className="msheet-total__label">right overall</span>
+        <div className="msheet-total msheet-total--svg" aria-label={total === null ? 'No total yet' : `${total}% right overall`}>
+          <HeroScoreRing size={160} />
+          <span className="msheet-total__n" style={{position: 'relative'}}>{total === null ? '–' : `${total}%`}</span>
+          <span className="msheet-total__label" style={{position: 'relative'}}>right overall</span>
         </div>
       </header>
 

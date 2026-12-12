@@ -8,6 +8,7 @@ import {
   type MemoryStatus,
   type SubjectMemoryProjection,
 } from '../../lib/fsrs';
+import { DecaySparkline } from '../svg/Charts';
 
 type HorizonMode = 'today' | 'exam';
 
@@ -20,10 +21,10 @@ const STATUS_META: Record<
   MemoryStatus,
   { label: string; color: string; symbol: string }
 > = {
-  strong: { label: 'Strong', color: 'var(--ok, #15803d)', symbol: '●' },
-  watch: { label: 'Watch', color: 'var(--accent, #2563eb)', symbol: '▲' },
-  risk: { label: 'At risk', color: 'var(--pen, #dc2626)', symbol: '◆' },
-  unstarted: { label: 'Unstarted', color: 'var(--muted, #64748b)', symbol: '○' },
+  strong: { label: 'Strong', color: 'var(--ok)', symbol: '●' },
+  watch: { label: 'Watch', color: 'var(--ink-blue)', symbol: '▲' },
+  risk: { label: 'At risk', color: 'var(--pen)', symbol: '◆' },
+  unstarted: { label: 'Unstarted', color: 'var(--ink-2)', symbol: '○' },
 };
 
 export function MemoryMap({ rows, daysUntilExam = 30 }: MemoryMapProps) {
@@ -234,30 +235,14 @@ export function MemoryMap({ rows, daysUntilExam = 30 }: MemoryMapProps) {
                   </span>
                 </div>
 
-                <div
-                  role="progressbar"
-                  aria-label={`${item.subject} predicted recall`}
-                  aria-valuenow={pct}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  style={{
-                    width: '100%',
-                    height: '8px',
-                    borderRadius: '999px',
-                    background: 'var(--border, #e2e8f0)',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${pct}%`,
-                      height: '100%',
-                      borderRadius: '999px',
-                      background: meta.color,
-                      transition: 'width 180ms ease-out',
-                    }}
-                  />
-                </div>
+                <DecaySparkline
+                  rStart={Math.max(item.recallTodayPct / 100, 0.05)}
+                  rEnd={Math.max(item.recallExamDayPct / 100, 0.05)}
+                  rNow={pct / 100}
+                  nowFrac={horizon === 'today' ? 0.15 : 0.85}
+                  width={180}
+                  height={28}
+                />
 
                 <div
                   style={{
