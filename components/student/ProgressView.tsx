@@ -65,7 +65,7 @@ function Scores({baseline, recheck, comparison, opensAt, open}: {
           ) : (
             <>
               <span className="msheet-score__value msheet-score__value--blank">–</span>
-              <span className="home-muted">{opensAt ? (open ? 'open now' : `opens ${formatOpensAt(opensAt)}`) : ''}</span>
+              <span className="home-muted">{opensAt ? (open ? 'open now' : `opens at ${formatOpensAt(opensAt)}`) : ''}</span>
             </>
           )}
         </div>

@@ -119,13 +119,13 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.goto('/progress');
  await expect(page.getByRole('heading',{name:'Mark sheet'})).toBeVisible();
  await expect(page.getByText('2/3')).toHaveCount(2);
- await expect(page.getByText(/opens \d+ \w+/)).toBeVisible();
+ await expect(page.getByText(/opens at \d+ \w+ \d{4}, .* IST/)).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'Today’s paper'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
  await page.goto('/recheck');
- await expect(page.getByText(/opens on/)).toBeVisible();
+ await expect(page.getByText(/opens at .* IST/)).toBeVisible();
 
  // All questions: every released question by subject, with no cap or cool-down.
  await page.goto('/');
