@@ -1,7 +1,10 @@
+import type {Metadata} from 'next';
 import {onboardingState, requireStudent, SUBJECTS} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {LogFlow} from '../../../components/student/LogFlow';
 import {TipSlip} from '../../../components/student/TipSlip';
+
+export const metadata: Metadata = {title: 'Log a miss'};
 
 export const dynamic = 'force-dynamic';
 

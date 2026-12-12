@@ -295,3 +295,38 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });
+
+test('a tapped tab shows it is loading at once, even when the server is slow',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.goto('/traps');
+ const nav=page.getByRole('navigation',{name:'Primary'}).last();
+ await expect(nav).toBeVisible();
+ // Hold the next page's server render so the in-between state can be seen.
+ let release:()=>void=()=>{};
+ const held=new Promise<void>(r=>{release=r;});
+ await page.route(url=>url.pathname==='/progress',async route=>{await held;await route.continue();});
+ await nav.getByRole('link',{name:'Mark sheet'}).click();
+ await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(1);
+ // The dim fades in over 120 ms, so wait for it rather than reading the first frame.
+ await expect.poll(async()=>Number(await page.locator('main').first().evaluate(el=>getComputedStyle(el).opacity))).toBeLessThan(1);
+ release();
+ await expect(page).toHaveURL(/\/progress$/);
+ await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(0);
+});
+
+test('unknown links get a Recall 404 with a way back, and pages carry their own titles',async({page})=>{
+ const missing=await page.goto('/no-such-page');
+ expect(missing?.status()).toBe(404);
+ await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
+ await expect(page).toHaveTitle('Page not found · Recall');
+ await page.getByRole('link',{name:'Back to Recall'}).click();
+ await expect(page).toHaveURL(/\/$/);
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveTitle('Baseline check · Recall');
+ await page.goto('/progress');
+ await expect(page).toHaveTitle('Mark sheet · Recall');
+ await page.goto('/traps');
+ await expect(page).toHaveTitle('My tests · Recall');
+});

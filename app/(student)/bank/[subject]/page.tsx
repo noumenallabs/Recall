@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
 import {bankConcepts, requireStudent} from '../../../../lib/traps';
@@ -8,6 +9,13 @@ import {ConceptExplorer} from '../../../../components/student/charts/ConceptExpl
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({params}: {params: Promise<{subject: string}>}): Promise<Metadata> {
+  const raw = (await params).subject;
+  let subject = raw;
+  try { subject = decodeURIComponent(raw); } catch { /* the page itself handles a bad link */ }
+  return {title: `${subject} questions`};
+}
 
 const n = (x: number) => x.toLocaleString('en-IN');
 

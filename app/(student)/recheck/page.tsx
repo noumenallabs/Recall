@@ -1,9 +1,12 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
 import {formatOpensAt} from '../../../components/student/format';
+
+export const metadata: Metadata = {title: 'Day-30 recheck'};
 
 export const dynamic = 'force-dynamic';
 

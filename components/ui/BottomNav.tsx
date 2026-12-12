@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link, {useLinkStatus} from 'next/link';
 import {usePathname} from 'next/navigation';
 import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
@@ -20,6 +20,15 @@ const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIco
 
 /** Question sessions and setup are focus mode: the navigation hides so the session has one job. */
 const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding'];
+
+/**
+ * Lives inside each nav Link: marks the tapped tab as loading the moment it is pressed, so a slow
+ * server render never looks like an ignored tap. Styled through :has() on the link.
+ */
+function PendingMark() {
+  const {pending} = useLinkStatus();
+  return <span className="ui-nav__pending" data-pending={pending ? 'true' : undefined} aria-hidden="true" />;
+}
 
 export function isFocusPath(pathname: string): boolean {
   return FOCUS_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
@@ -56,6 +65,7 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
             >
               <Icon size={capture ? 22 : 24} aria-hidden="true" focusable="false" />
               <span>{label}</span>
+              <PendingMark />
             </Link>
           </li>
         ))}
@@ -91,6 +101,7 @@ export function TopNav({
         >
           <Icon size={18} aria-hidden="true" focusable="false" />
           <span>{label}</span>
+          <PendingMark />
         </Link>
       ))}
       {showGuide ? (
@@ -101,6 +112,7 @@ export function TopNav({
           aria-current={isActivePath(current, '/guide') ? 'page' : undefined}
         >
           <HelpCircle size={18} aria-hidden="true" focusable="false" />
+          <PendingMark />
         </Link>
       ) : null}
     </nav>

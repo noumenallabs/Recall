@@ -1,9 +1,12 @@
+import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {bankSubjects, requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
 import {BankFilterList} from '../../../components/student/BankFilterList';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
+
+export const metadata: Metadata = {title: 'Questions'};
 
 export const dynamic = 'force-dynamic';
 

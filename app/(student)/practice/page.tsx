@@ -1,9 +1,12 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {daily, dailyExtra, home, requireStudent} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
 import {formatDay, plural} from '../../../components/student/format';
+
+export const metadata: Metadata = {title: 'Today’s paper'};
 
 export const dynamic = 'force-dynamic';
 
