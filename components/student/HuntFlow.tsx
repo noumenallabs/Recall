@@ -55,7 +55,7 @@ export function HuntFlow({
       if (event.key === 'Enter') {
         // A confidence choice keeps focus after it is picked; Enter there checks the answer.
         const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
         event.preventDefault();
         if (reveal) advance();
         else void check();
@@ -310,7 +310,6 @@ export function HuntFlow({
           onConfidence={(value) => {
             if (answerKey.current) return;
             setConfidence(value);
-            if (item.selectionKind !== 'multiple') void check(value);
           }}
           reveal={reveal}
         />
@@ -332,7 +331,7 @@ export function HuntFlow({
             loading={busy}
             onClick={() => void check()}
           >
-            Check
+            {selected.length === 0 ? 'Choose an answer' : confidence === null ? 'Select confidence' : 'Check answer'}
           </Button>
         )}
       </div>

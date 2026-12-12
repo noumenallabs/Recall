@@ -16,7 +16,7 @@ export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
-export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string};mode:'practice'|'retest';
+export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
  options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[]};
@@ -49,6 +49,16 @@ async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):P
  },timing);
 }
 
+// For calls that return nothing: true once the statement ran, null when there is no verified session,
+// so a caller can never report a write that did not happen.
+async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
+ return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
+}
+// Like rpc, but wraps the value so "no session" (null) is distinct from a null result.
+async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
+ return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
+}
+
 // Memoised per request: student layouts and pages both check the role.
 export const myRole=cache(async():Promise<Role|undefined>=>{
  // undefined = signed out; null = signed in but not a member.
@@ -57,7 +67,7 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
-export const nextCard=()=>rpc<StudyCard|null>('select traps.next_card() as r');
+export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
 export const daily=()=>rpc<Daily>('select traps.daily() as r',[],'daily');
@@ -66,7 +76,7 @@ export const diagnosticSummary=(kind:'baseline'|'recheck')=>rpc<DiagnosticSummar
 export const progress=()=>rpc<Progress>('select traps.progress() as r',[],'progress');
 export const home=()=>rpc<Home>('select traps.home() as r',[],'home');
 export const blindSpots=(limit=20)=>rpc<QuizItem[]>('select traps.blind_spots($1) as r',[limit]);
-export const tagMiss=(itemId:string,reason:MissReason)=>rpc<null>('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
+export const tagMiss=(itemId:string,reason:MissReason)=>exec('select traps.tag_miss($1::uuid,$2) as r',[itemId,reason]);
 export type BankSubject={subject:string;total:number;answered:number;correct:number;wrong:number;concepts:number};
 export type BankConcept={conceptId:string;title:string;total:number;answered:number;correct:number;wrong:number};
 export type BankFilter='unseen'|'wrong'|'all';
@@ -88,7 +98,7 @@ export async function logGt(input:{platform:string;name:string;takenOn:string;ne
 export async function addEntry(input:{gtId:string;conceptId:string|null;notListedSubject:string|null;questionNo:string|null;keyDisputed:boolean;requestKey:string|null}){
  return rpc<string>('select traps.add_entry($1::uuid,$2,$3,$4,$5,$6::uuid) as r',[input.gtId,input.conceptId,input.notListedSubject,input.questionNo,input.keyDisputed,input.requestKey]);
 }
-export const removeEntry=(id:string)=>rpc<null>('select traps.remove_entry($1::uuid) as r',[id]);
+export const removeEntry=(id:string)=>exec('select traps.remove_entry($1::uuid) as r',[id]);
 export async function answer(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:Mode;requestKey:string|null}){
  const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid) as r',
   [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey],'answer');
@@ -104,8 +114,8 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  });
  return {...graded,sources};
 }
-export const setPrefs=(p:Prefs)=>rpc<null>('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
-export const deleteMyData=()=>rpc<null>('select traps.delete_my_data() as r');
+export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
+export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export {errorCode};
 

@@ -235,7 +235,6 @@ export function QuizFlow({
           onConfidence={(value) => {
             if (requestKey.current) return;
             setConfidence(value);
-            if (item.selectionKind !== 'multiple') void check(value);
           }}
           reveal={reveal}
         />
@@ -268,7 +267,7 @@ export function QuizFlow({
             loading={busy}
             onClick={() => void check()}
           >
-            Check
+            {selected.length === 0 ? 'Choose an answer' : confidence === null ? 'Select confidence' : 'Check answer'}
           </Button>
         )}
       </div>
@@ -283,26 +282,19 @@ const REASONS = [
   {value: 'trap', label: 'Fell for a trap'},
 ] as const;
 
-/** After a wrong answer: one optional tap saying why. Pre-selects Guessed when confidence was guess (A8). */
+/** After a wrong answer: one optional tap saying why. Nothing is saved until the learner taps a reason. */
 export function MissPicker({itemId, act, confidence}: {itemId: string; act: typeof realActions; confidence?: Confidence | null}) {
-  const [picked, setPicked] = useState<string | null>(confidence === 'guess' ? 'didnt_know' : null);
-  const [note, setNote] = useState<string | null>(confidence === 'guess' ? 'Pre-selected from your Guess. Tap to change or confirm.' : null);
-  const autoTagged = useRef(false);
-
-  useEffect(() => {
-    if (confidence !== 'guess' || autoTagged.current) return;
-    autoTagged.current = true;
-    void act.tagMissAction(itemId, 'didnt_know').then((r) => {
-      if (r.ok) setNote('Noted as guessed. Tap another reason if needed.');
-    });
-  }, [act, confidence, itemId]);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(confidence === 'guess' ? 'You guessed. Tap “Guessed / didn’t know” to note it, or pick another reason.' : null);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
+    const before = picked;
     setPicked(reason);
     setNote(null);
     const r = await act.tagMissAction(itemId, reason);
-    setNote(r.ok ? 'Noted. It counts towards your examiner’s notes.' : r.message);
+    if (!r.ok) setPicked(before);
+    setNote(r.ok ? 'Noted. It counts towards your examiner’s notes.' : `Not saved. ${r.message}`);
   }
   return (
     <div className="miss" role="group" aria-labelledby={`miss-${itemId}`}>

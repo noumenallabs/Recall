@@ -1,34 +1,24 @@
-import {redirect} from 'next/navigation';
-import {bankSet, requireStudent} from '../../../lib/traps';
-import {MockExamFlow} from '../../../components/student/MockExamFlow';
+import {requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
 
 export const dynamic = 'force-dynamic';
 
-/** Timed mock exam simulator supporting NEET-PG (5x36, +4/-1) and INI-CET (4x50, +1/-1/3). */
+/**
+ * The timed mock is switched off until the server grades it: the client cannot score a paper without the
+ * keys, and keys must not reach the browser before submission. Subject practice stays available.
+ */
 export default async function MockExamPage() {
   await requireStudent();
-  const items = await bankSet(null, null, 'all');
-  if (!items) redirect('/');
-
-  if (items.length === 0) {
-    return (
-      <main className="student-main">
-        <div className="student-stack">
-          <h1 className="student-h1">Timed Mock Exam</h1>
-          <EmptyState
-            title="No mock questions available yet."
-            body="Released questions from your bank will automatically populate timed mock simulations."
-            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-          />
-        </div>
-      </main>
-    );
-  }
-
   return (
     <main className="student-main">
-      <MockExamFlow items={items} />
+      <div className="student-stack">
+        <h1 className="student-h1">Timed mock</h1>
+        <EmptyState
+          title="Timed mocks aren’t available yet."
+          body="We’ll open them once every paper is marked on our side, exactly. Until then, practise a subject: each answer is checked and saved."
+          action={<LinkButton href="/hunt" variant="secondary">Practise a subject</LinkButton>}
+        />
+      </div>
     </main>
   );
 }

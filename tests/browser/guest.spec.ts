@@ -79,7 +79,15 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   if(i===1)await page.keyboard.press(String(option.charCodeAt(0)-64));
   else await page.getByRole('radio',{name:new RegExp(`Fixture option ${option}`)}).click();
   await page.getByRole('radio',{name:i===1?'Sure':'Unsure',exact:true}).click();
-  // Picking a confidence checks a single-choice answer at once.
+  // Picking a confidence only selects it: nothing is graded until Check.
+  await expect(page.locator('.student-reveal__verdict')).toHaveCount(0);
+  if(i===1){
+   // Arrow keys move between confidence choices without grading; Enter on the focused choice checks.
+   await page.keyboard.press('ArrowRight');
+   await page.keyboard.press('ArrowLeft');
+   await expect(page.locator('.student-reveal__verdict')).toHaveCount(0);
+   await page.keyboard.press('Enter');
+  } else await page.getByRole('button',{name:'Check answer'}).click();
   await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Not this one.');
   if(i===0){
    expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
@@ -131,6 +139,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect(await page.content()).not.toContain('answerIndex');
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await page.getByRole('button',{name:'See result'}).click();
  await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
@@ -154,6 +163,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  // After Check, the verdict is brought into view and takes focus.
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
  await expect(page.locator('.student-reveal__verdict')).toBeFocused();
  await expect(page.locator('.student-reveal__verdict')).toBeInViewport();
  // The Questions page shows the last 14 days.
@@ -277,7 +287,7 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  await expect(page.getByText('Synthetic fixture rationale.')).toHaveCount(0);
  expect(await page.locator('html').evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
- await page.getByRole('button',{name:'Check',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer',exact:true}).click();
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });

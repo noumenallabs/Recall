@@ -96,7 +96,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       if (event.key === 'Enter') {
         // A confidence choice keeps focus after it is picked; Enter there checks the answer.
         const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(tag)) return;
+        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
         event.preventDefault();
         if (graded) void next();
         else void check();
@@ -141,7 +141,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         </Button>
       ) : (
         <Button size="lg" className="student-cta" disabled={!ready} loading={busy} onClick={() => void check()}>
-          Check
+          {selected.length === 0 ? 'Choose an answer' : card?.askConfidence && confidence === null ? 'Select confidence' : 'Check answer'}
         </Button>
       )}
     </div>
@@ -157,7 +157,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
           </p>
           <div className="student-card-tags">
             <Tag>{card.subject}</Tag>
-            <ReviewProvenance basis={card.reviewBasis} />
+            {/* The badge belongs to what is on screen: the note while reading, the question when testing. */}
+            <ReviewProvenance basis={phase === 'read' ? (card.card.reviewBasis ?? null) : card.reviewBasis} />
           </div>
         </div>
         <h1 className="student-h1">{card.title}</h1>
@@ -190,7 +191,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             onConfidence={(value) => {
               if (answerKey.current) return;
               setConfidence(value);
-              if (card.selectionKind !== 'multiple') void check(value);
             }}
             reveal={graded}
           />
