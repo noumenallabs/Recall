@@ -45,7 +45,7 @@ For live membership context, optionally supply `--release-snapshot` with an auth
 - `snapshot.json` records input hashes, declared scope, matching settings, and a reproducible run ID.
 - `report.json` counts rows, signals and dispositions in each bank, split, subject and known concept. Signal counts can overlap. Compare both banks' `exact_cross_bank` and `near_cross_bank` counts against their own row totals.
 - `exact-families.jsonl` groups identical stems and options, with a proposed representative only when a valid key agrees and a candidate is clear of local holds. It preserves key conflicts and incomplete exact matches for review.
-- `candidate-pairs.jsonl` supplies the references and lexical evidence for non-exact matches. The global prefix pass enumerates stem-shingle Jaccard matches at or above 0.60. The FTS pass is bounded. `searchLimited` records a capped search.
+- `candidate-pairs.jsonl` supplies the references and lexical evidence for non-exact matches. The global prefix pass enumerates stem-shingle Jaccard matches at or above 0.60. The FTS pass uses pairs of rare stem and option terms and has a per-bank candidate limit. `searchLimited` records a capped search.
 - `ledger.jsonl` records one comparison decision per source row. References use the bank, split or file stem, and physical line number. Use the frozen inputs to inspect question text.
 - `review-queue.jsonl` ranks key conflicts and external candidates. Gap ranking uses released concept counts when all released questions have a concept ID. Otherwise it uses Recall source rows after screening holds. These are counts of questions, not verified new learning objectives.
 - `release-baseline.json`, when supplied, records the exact starting versions. Treat it as a read-only baseline.

@@ -7,6 +7,7 @@ import sqlite3
 import unicodedata
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
+from itertools import combinations
 
 PREFIX_THRESHOLD = (3, 5)
 FTS_NEIGHBORS_PER_BANK = 20
@@ -216,10 +217,13 @@ def fallback_pairs(conn, rows):
             (w for w in row.option_words - stem_words if frequencies[w] > 1 and len(w) > 2),
             key=order,
         )[:3]
+        # A shared token alone is too common to use a bounded retrieval slot.
+        # Keep stem and option cues in the query, including mixed pairs for short stems.
         terms = salient + option_cues
-        if not terms:
+        pairs = combinations(terms, 2)
+        query = " OR ".join(f'("{left}" AND "{right}")' for left, right in pairs)
+        if not query:
             continue
-        query = " OR ".join(f'"{token}"' for token in terms)
         for index in indexes:
             limit = FTS_NEIGHBORS_PER_BANK + 1
             query_rows = conn.execute(
