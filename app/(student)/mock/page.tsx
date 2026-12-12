@@ -1,5 +1,8 @@
+import type {Metadata} from 'next';
 import {requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
+
+export const metadata: Metadata = {title: 'Timed mock'};
 
 export const dynamic = 'force-dynamic';
 

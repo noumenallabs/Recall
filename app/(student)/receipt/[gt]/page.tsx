@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {requireStudent} from '../../../../lib/traps';
 import {notFound, redirect} from 'next/navigation';
 import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {errorCode, receipt} from '../../../../lib/traps';
 import type {Receipt} from '../../../../lib/traps';
+
+export const metadata: Metadata = {title: 'GT receipt'};
 
 export const dynamic = 'force-dynamic';
 

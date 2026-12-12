@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {authConfig} from '../../lib/session';
 import {myRole} from '../../lib/traps';
 import Access from '../access';
 import {AccessShell} from '../shell';
+
+export const metadata: Metadata = {title: 'Sign in'};
 
 export const dynamic = 'force-dynamic';
 

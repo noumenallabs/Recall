@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {home, onboardingState, progress, requireStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {ProgressView} from '../../../components/student/ProgressView';
 import {TipSlip} from '../../../components/student/TipSlip';
+
+export const metadata: Metadata = {title: 'Mark sheet'};
 
 export const dynamic = 'force-dynamic';
 

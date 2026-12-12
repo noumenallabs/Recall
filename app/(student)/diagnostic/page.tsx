@@ -1,9 +1,12 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
+
+export const metadata: Metadata = {title: 'Baseline check'};
 
 export const dynamic = 'force-dynamic';
 

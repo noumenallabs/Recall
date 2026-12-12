@@ -1,8 +1,11 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {blindSpots, requireStudent} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
+
+export const metadata: Metadata = {title: 'Blind spots'};
 
 export const dynamic = 'force-dynamic';
 

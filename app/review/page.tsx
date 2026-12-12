@@ -1,9 +1,12 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {canViewReadiness, entries, errorCode} from '../../lib/session';
 import {decodeQueue} from '../../lib/queue';
 import {configured, myRole} from '../../lib/traps';
 import ReviewDesk from '../review-desk';
 import {AccessShell} from '../shell';
+
+export const metadata: Metadata = {title: 'Review desk'};
 
 export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;

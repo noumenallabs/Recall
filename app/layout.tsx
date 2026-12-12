@@ -21,7 +21,7 @@ const handFace = localFont({
 });
 
 export const metadata:Metadata={
- title:'Recall · NEET-PG practice',
+ title:{default:'Recall · NEET-PG practice',template:'%s · Recall'},
  description:'NEET-PG practice that marks each answer and helps schedule what to study next.',
  manifest:'/manifest.json',
  icons:{icon:'/icon.svg',apple:'/icon.svg'},

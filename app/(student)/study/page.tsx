@@ -1,6 +1,9 @@
+import type {Metadata} from 'next';
 import {requireStudent} from '../../../lib/traps';
 import {StudyFlow} from '../../../components/student/StudyFlow';
 import {nextCard} from '../../../lib/traps';
+
+export const metadata: Metadata = {title: 'Study'};
 
 export const dynamic = 'force-dynamic';
 

@@ -3679,3 +3679,20 @@ body:has(.ui-nav__pending[data-pending="true"]) main {
   opacity: 0.55;
   pointer-events: none;
 }
+
+/* ---------- Error and not-found pages ---------- */
+.error-view h1 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 31px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.error-view > p:not(.eyebrow) { color: var(--ink-2); }
+.error-view__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.error-view__ref { margin-top: var(--space-4); font-size: 13px; }
