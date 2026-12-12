@@ -46,10 +46,10 @@ const PROGRESS: Progress = {
   baseline: {startedAt: '2026-11-20T00:00:00Z', finishedAt: '2026-11-20T00:00:00Z', total: 20, answered: 20, correct: 9,
     bySubject: [{subject: 'Anatomy', answered: 7, correct: 3}]},
   recheck: null, comparison: null,
-  recheckOpensOn: '2026-12-20',
+  recheckOpensOn: '2026-12-20', recheckOpensAt: '2026-12-20T10:12:00+05:30', recheckOpen: false,
 };
 const FIRST_PROGRESS: Progress = {...PROGRESS, streak: 0, answered: 0, answeredToday: 0, dailyDoneToday: 0, dueToday: 0,
-  subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null};
+  subjects: [], retention: {answered: 0, correct: 0}, baseline: null, recheckOpensOn: null, recheckOpensAt: null, recheckOpen: false};
 
 const REGISTER_SIZES: [string, number][] = [['Anatomy', 223], ['Medicine', 1171], ['Pathology', 593], ['Pharmacology', 568], ['Physiology', 394], ['Radiology', 11]];
 const HOME: Home = {

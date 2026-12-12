@@ -3,7 +3,7 @@ import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
-import {formatDay} from '../../../components/student/format';
+import {formatOpensAt} from '../../../components/student/format';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,8 +18,8 @@ export default async function RecheckPage() {
     if (!p) redirect('/');
     const body = p.recheck?.finishedAt
       ? 'You’ve done your recheck. Your progress page compares it with your baseline.'
-      : p.recheckOpensOn
-        ? `It opens on ${formatDay(p.recheckOpensOn)}, 30 days after your baseline check.`
+      : p.recheckOpensAt
+        ? `It opens at ${formatOpensAt(p.recheckOpensAt)}, 30 days after you finished your baseline.`
         : 'Take the baseline check first. After 30 days, recheck the exact versions still available.';
     return (
       <main className="student-main">

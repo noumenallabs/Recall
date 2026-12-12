@@ -276,6 +276,34 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   assert.equal((await call(s4, 'traps.home()')).blindSpots.count, 0);
  });
 
+ await t.test('the recheck opens at the exact minute the server allows, not from the start of the day', async () => {
+  const who = await newId('student');
+  const set = await call(who, 'traps.start_diagnostic($1)', ['baseline']);
+  for (const item of set.items) await answer(who, item.itemId, 2, 'sure', 'diagnostic');
+  // Age the baseline window and its answers by a month, as the test above does, so the recheck can open.
+  await db.query("update traps.diagnostics set started_at = started_at - interval '31 days' where student_id = $1 and kind = 'baseline'", [who]);
+  await db.query("update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1", [who]);
+  const baselineAt = "(select finished_at from traps.diagnostics where student_id = $1 and kind = 'baseline')";
+  // Ten minutes before the opening instant: the date has already come, but the server says no.
+  await db.query(`update traps.diagnostics set finished_at = clock_timestamp() - interval '30 days' + interval '10 minutes' where student_id = $1 and kind = 'baseline'`, [who]);
+  let p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, false);
+  assert.ok(p.recheckOpensAt);
+  assert.ok(new Date(p.recheckOpensAt) > new Date());
+  const exact = (await db.query(`select (${baselineAt} + interval '30 days') as t`, [who])).rows[0].t;
+  assert.equal(new Date(p.recheckOpensAt).getTime(), exact.getTime());
+  await assert.rejects(call(who, 'traps.start_diagnostic($1)', ['recheck']), WRONG_STATE);
+  // One minute after the opening instant: open, and the recheck can start.
+  await db.query(`update traps.diagnostics set finished_at = clock_timestamp() - interval '30 days' - interval '1 minute' where student_id = $1 and kind = 'baseline'`, [who]);
+  p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, true);
+  const re = await call(who, 'traps.start_diagnostic($1)', ['recheck']);
+  assert.equal(re.items.length, set.items.length);
+  p = await call(who, 'traps.progress()');
+  assert.equal(p.recheckOpen, true, 'still open while it is in progress');
+ });
+
+
  await t.test('the recheck opens 30 days after the baseline and asks the same questions', async () => {
   await db.query("update traps.diagnostics set finished_at = finished_at - interval '31 days', started_at = started_at - interval '31 days' where student_id = $1", [s1]);
   await db.query("update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1", [s1]);

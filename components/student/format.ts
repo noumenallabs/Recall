@@ -10,6 +10,12 @@ export function formatDay(iso: string): string {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 }
 
+/** The exact moment something opens, such as "14 Jan 2027, 3:42 pm IST". Always shown in India time. */
+export function formatOpensAt(iso: string): string {
+  const when = new Date(iso).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
+  return `${when} IST`;
+}
+
 /** A calibration rate, rounded to a whole percent. Rates arrive as percentages, such as 14. */
 export function percent(rate: number): string {
   return `${Math.round(rate)}%`;

@@ -1,7 +1,7 @@
 import {LinkButton} from '../ui';
 import {CountdownPlanner} from './CountdownPlanner';
 import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
-import {formatDay, plural} from './format';
+import {formatDay, formatOpensAt, plural} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
 
@@ -25,9 +25,9 @@ const REASONS: {key: MissReason; label: string}[] = [
   {key: 'trap', label: 'Fell for a trap'},
 ];
 
-function Scores({baseline, recheck, comparison, opensOn, today}: {
+function Scores({baseline, recheck, comparison, opensAt, open}: {
   baseline: DiagnosticResult | null; recheck: DiagnosticResult | null; comparison: DiagnosticComparison | null;
-  opensOn: string | null; today: string;
+  opensAt: string | null; open: boolean;
 }) {
   if (!baseline || !baseline.finishedAt) {
     return (
@@ -44,7 +44,6 @@ function Scores({baseline, recheck, comparison, opensOn, today}: {
       </section>
     );
   }
-  const open = opensOn !== null && !recheck?.finishedAt && opensOn <= today;
   const done = recheck?.finishedAt ? recheck : null;
   return (
     <section className="home-paper home-ruled msheet-scores" aria-labelledby="baseline-h">
@@ -66,7 +65,7 @@ function Scores({baseline, recheck, comparison, opensOn, today}: {
           ) : (
             <>
               <span className="msheet-score__value msheet-score__value--blank">–</span>
-              <span className="home-muted">{opensOn ? (open ? 'open now' : `opens ${formatDay(opensOn)}`) : ''}</span>
+              <span className="home-muted">{opensAt ? (open ? 'open now' : `opens ${formatOpensAt(opensAt)}`) : ''}</span>
             </>
           )}
         </div>
@@ -176,7 +175,7 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
       </header>
 
       <div className="msheet-grid">
-        <Scores baseline={progress.baseline} recheck={progress.recheck} comparison={progress.comparison} opensOn={progress.recheckOpensOn} today={home.today} />
+        <Scores baseline={progress.baseline} recheck={progress.recheck} comparison={progress.comparison} opensAt={progress.recheckOpensAt} open={progress.recheckOpen} />
         <section className="home-paper msheet-facts" aria-label="Memory">
           <div className="msheet-fact">
             <span className="msheet-fact__n" data-tone="blue">{pct(progress.retention.correct, progress.retention.answered)}</span>
