@@ -12,6 +12,7 @@ import {AnswerStrip} from './charts/AnswerStrip';
 import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {MissReasonGlyph} from '../svg/ExamPrimitives';
+import {FirstQuestionNote} from './FirstQuestionNote';
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
@@ -40,6 +41,7 @@ export function QuizFlow({
   backHref,
   bank,
   extra = false,
+  showFirstNote = false,
 }: {
   mode: QuizMode;
   items: QuizItem[];
@@ -51,6 +53,8 @@ export function QuizFlow({
   bank?: BankContext;
   /** Daily mode only: an explicit extra set after today's paper is done. */
   extra?: boolean;
+  /** Baseline check only: shows a one-time margin note on the first question when onboarding is enabled. */
+  showFirstNote?: boolean;
 }) {
   const act = preview ? previewActions : realActions;
   const [{items, answeredBefore}] = useState({items: initialItems, answeredBefore: initialAnsweredBefore});
@@ -227,6 +231,13 @@ export function QuizFlow({
           }}
           reveal={reveal}
         />
+        {showFirstNote && mode === 'diagnostic' && position === 0 ? (
+          <FirstQuestionNote
+            revealed={Boolean(reveal)}
+            correct={Boolean(reveal?.correct)}
+            confidence={confidence}
+          />
+        ) : null}
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
         {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
           <div className="student-section">

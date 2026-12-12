@@ -5,18 +5,29 @@ import type {FormEvent} from 'react';
 import {Button, LinkButton, SelectField, TextField, buttonClassName} from '../ui';
 import type {Prefs} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
+import {replayOnboardingAction} from '../../app/student-actions';
 import {clearRecallStorage} from './ProfileScope';
 import {UtilityGlyph} from '../svg/ExamPrimitives';
 
 const CONFIRM_WORD = 'DELETE';
 
-export function SettingsForm({initial, preview = false}: {initial: Prefs; preview?: boolean}) {
+export function SettingsForm({
+  initial,
+  preview = false,
+  showOnboarding = false,
+}: {
+  initial: Prefs;
+  preview?: boolean;
+  showOnboarding?: boolean;
+}) {
   const act = preview ? previewActions : realActions;
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+  const [replaying, setReplaying] = useState(false);
+  const [tipsResetNotice, setTipsResetNotice] = useState<string | null>(null);
   const [confirm, setConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
@@ -29,6 +40,22 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
     const r = await act.setPrefsAction({exam, showMarks, reminder: reminder === '' ? null : reminder});
     setSaving(false);
     setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+  }
+
+  async function showTipsAgain() {
+    if (replaying) return;
+    setReplaying(true);
+    setTipsResetNotice(null);
+    if (preview) {
+      setReplaying(false);
+      setTipsResetNotice('Tips will show again on each page’s next visit.');
+      return;
+    }
+    const r = await replayOnboardingAction();
+    setReplaying(false);
+    setTipsResetNotice(
+      r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
+    );
   }
 
   async function deleteAll() {
@@ -107,6 +134,35 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
           </Button>
         </div>
       </form>
+
+      {showOnboarding ? (
+        <section className="student-section" aria-labelledby="getting-started-heading">
+          <h2 id="getting-started-heading" className="ui-heading">Getting started</h2>
+          <div className="student-cta-group">
+            <LinkButton href="/guide" variant="secondary" size="lg" className="student-cta">
+              See how Recall works
+            </LinkButton>
+            <LinkButton href="/onboarding?step=1" variant="secondary" size="lg" className="student-cta">
+              Change exam and sitting month
+            </LinkButton>
+            <Button
+              type="button"
+              variant="secondary"
+              size="lg"
+              className="student-cta"
+              loading={replaying}
+              onClick={() => void showTipsAgain()}
+            >
+              Show tips again
+            </Button>
+          </div>
+          {tipsResetNotice ? (
+            <p role="status" className="ui-small student-muted">
+              {tipsResetNotice}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="student-section" aria-labelledby="data-heading">
         <h2 id="data-heading" className="ui-heading">Your data</h2>

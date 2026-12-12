@@ -2,7 +2,7 @@
 // navigations, and strictly bypasses caching for personalized/API/auth endpoints.
 const CACHE_NAME = 'recall-static-v1';
 const PRECACHE = ['/icon.svg', '/manifest.json'];
-const NETWORK_ONLY_PREFIXES = ['/api/', '/start', '/sign-in', '/settings/export', '/build-info'];
+const NETWORK_ONLY_PREFIXES = ['/api/', '/start', '/sign-in', '/settings/export', '/build-info', '/onboarding', '/guide'];
 
 const OFFLINE_HTML = `<!doctype html>
 <html lang="en-IN">

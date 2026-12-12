@@ -104,3 +104,36 @@ export async function deleteMyDataAction(confirm:string){
  if(r.ok)revalidatePath('/');
  return r;
 }
+
+const TIP_IDS=['traps','progress','log'] as const;
+export async function markTipSeenAction(tipId:string){
+ if(!(TIP_IDS as readonly string[]).includes(tipId))return {ok:false,message:'Invalid tip.'} as const;
+ const r=await run(()=>traps.markTipSeen(tipId as 'traps'|'progress'|'log'));
+ if(r.ok)revalidatePath(`/${tipId}`);
+ return r;
+}
+export async function muteTipsAction(){
+ const r=await run(()=>traps.muteTips());
+ if(r.ok){
+  revalidatePath('/traps');
+  revalidatePath('/progress');
+  revalidatePath('/log');
+ }
+ return r;
+}
+export async function dismissFirstWeekAction(){
+ const r=await run(()=>traps.dismissFirstWeek());
+ if(r.ok)revalidatePath('/');
+ return r;
+}
+export async function replayOnboardingAction(){
+ const r=await run(()=>traps.replayOnboarding());
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/traps');
+  revalidatePath('/progress');
+  revalidatePath('/log');
+  revalidatePath('/settings');
+ }
+ return r;
+}

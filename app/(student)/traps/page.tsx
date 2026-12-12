@@ -1,18 +1,25 @@
-import {requireStudent} from '../../../lib/traps';
+import {onboardingState, overview, requireStudent} from '../../../lib/traps';
+import {onboardingEnabled} from '../../../lib/onboarding';
 import {redirect} from 'next/navigation';
 import {TrapsView, parseTab} from '../../../components/student/TrapsView';
-import {overview} from '../../../lib/traps';
+import {TipSlip} from '../../../components/student/TipSlip';
 
 export const dynamic = 'force-dynamic';
 
 export default async function TrapsPage({searchParams}: {searchParams: Promise<{tab?: string | string[]}>}) {
   await requireStudent();
-  const query = await searchParams;
-  const data = await overview();
+  const obOn = onboardingEnabled();
+  const [query, data, ob] = await Promise.all([
+    searchParams,
+    overview(),
+    obOn ? onboardingState() : Promise.resolve(null),
+  ]);
   if (!data) redirect('/');
   const tab = parseTab(typeof query.tab === 'string' ? query.tab : undefined);
+  const showTip = Boolean(obOn && ob && !ob.tipsMuted && !ob.seenTips.includes('traps'));
   return (
     <main className="student-main">
+      {showTip ? <TipSlip tipId="traps" enabled /> : null}
       <TrapsView overview={data} tab={tab} />
     </main>
   );

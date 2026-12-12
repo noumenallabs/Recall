@@ -8,6 +8,7 @@ import {useLayoutEffect} from 'react';
 // the passive effects that read drafts, so the clear always wins the race.
 const PREFIX = 'recall.';
 const PROFILE_KEY = 'recall.profile';
+const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
 
 function recallKeys(): string[] {
   const keys: string[] = [];
@@ -22,11 +23,12 @@ function recallKeys(): string[] {
   return keys;
 }
 
-/** Removes every `recall.` entry on this browser, including the profile key. */
+/** Removes every `recall.` entry on this browser, including the profile key and onboarding draft. */
 export function clearRecallStorage(): void {
   if (typeof window === 'undefined') return;
   try {
     for (const key of recallKeys()) window.localStorage.removeItem(key);
+    window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
   } catch {
     // Storage can be blocked; nothing to clear.
   }
@@ -39,6 +41,7 @@ export function ProfileScope({profile}: {profile: string}) {
       for (const key of recallKeys()) {
         if (key !== PROFILE_KEY) window.localStorage.removeItem(key);
       }
+      window.sessionStorage.removeItem(ONBOARDING_DRAFT_KEY);
       window.localStorage.setItem(PROFILE_KEY, profile);
     } catch {
       // Storage can be blocked; the app then simply has no saved drafts.

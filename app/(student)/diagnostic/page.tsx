@@ -1,5 +1,6 @@
 import {redirect} from 'next/navigation';
 import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {onboardingEnabled} from '../../../lib/onboarding';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -35,7 +36,12 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
     ? set.answeredBefore : set.total - set.items.length;
   return (
     <main className="student-main">
-      <QuizFlow mode="diagnostic" items={set.items} answeredBefore={answeredBefore} />
+      <QuizFlow
+        mode="diagnostic"
+        items={set.items}
+        answeredBefore={answeredBefore}
+        showFirstNote={onboardingEnabled() && answeredBefore === 0}
+      />
     </main>
   );
 }

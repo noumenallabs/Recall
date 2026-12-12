@@ -6,6 +6,7 @@ import {PwaManager} from '../../components/ui/PwaManager';
 import {ProfileScope} from '../../components/student/ProfileScope';
 import {myRole} from '../../lib/traps';
 import {verifiedUser} from '../../lib/session';
+import {onboardingEnabled} from '../../lib/onboarding';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +26,7 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
   return (
     <>
       {user ? <ProfileScope profile={profileKey(user.id)} /> : null}
-      <AppBar as="p" title="Recall" right={<TopNav />} className="student-bar" />
+      <AppBar as="p" title="Recall" right={<TopNav showGuide={onboardingEnabled()} />} className="student-bar" />
       <PwaManager />
       {children}
       <BottomNav />

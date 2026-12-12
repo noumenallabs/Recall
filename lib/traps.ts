@@ -120,6 +120,21 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
 export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
+// Onboarding state & tips RPCs (gracefully return null if migration not yet applied).
+export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
+ try{return await rpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');}
+ catch(e){if(errorCode(e)==='42883')return null;throw e;}
+}
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
+ rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);
+export const finishOnboarding=(intent:'complete'|'skip')=>
+ rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
+export const markTipSeen=(tipId:'traps'|'progress'|'log')=>
+ exec('select traps.mark_tip_seen($1) as r',[tipId]);
+export const muteTips=()=>exec('select traps.mute_tips() as r');
+export const dismissFirstWeek=()=>exec('select traps.dismiss_first_week() as r');
+export const replayOnboarding=()=>exec('select traps.replay_onboarding() as r');
+
 export {errorCode};
 
 /** Guard for student pages: layouts and pages render in parallel, so each page checks too. */
