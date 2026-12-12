@@ -2,7 +2,7 @@
 
 import conceptCatalog from '../../lib/concept-catalog-current.json';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {FormEvent, KeyboardEvent} from 'react';
+import type {FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
@@ -10,7 +10,7 @@ import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
 import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {formatDraftTime, plural, todayLocal} from './format';
-import {EntryStatusGlyph, LogStepper, TrapTallyBadge} from '../svg/ExamPrimitives';
+import {EntryStatusGlyph, TrapTallyBadge} from '../svg/ExamPrimitives';
 
 const DRAFT_KEY = 'recall.log.v1';
 const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
@@ -76,7 +76,41 @@ function parseDraft(raw: string): Draft | null {
   }
 }
 
-export function LogFlow({subjects, preview = false}: {subjects: readonly Subject[]; preview?: boolean}) {
+function formatDateSummary(takenOn: string, today: string): string {
+  if (!takenOn || takenOn === today) return 'Today';
+  const [y, m, d] = takenOn.split('-').map(Number);
+  if (!y || !m || !d) return takenOn;
+  return new Date(y, m - 1, d).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+}
+
+function Chevron({open}: {open?: boolean}) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`rd-chev${open ? ' rd-chev--open' : ''}`}
+      aria-hidden="true"
+    >
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function LogFlow({
+  subjects,
+  preview = false,
+  tipSlot = null,
+}: {
+  subjects: readonly Subject[];
+  preview?: boolean;
+  tipSlot?: ReactNode;
+}) {
   const act = preview ? previewActions : realActions;
   const router = useRouter();
 
@@ -90,6 +124,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [dateOpen, setDateOpen] = useState(false);
+  const [scoreOpen, setScoreOpen] = useState(false);
   // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   // One request key per GT until it is logged, reused if the form is sent again.
@@ -98,7 +134,7 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
   const [query, setQuery] = useState('');
-  const [released, setReleased] = useState<{term:string; matches:ConceptEntry[]; failed:boolean} | null>(null);
+  const [released, setReleased] = useState<{term: string; matches: ConceptEntry[]; failed: boolean} | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
@@ -122,15 +158,16 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     if (term.length < 2) return [];
     const listed = index ? searchConcepts(index, term, RESULT_LIMIT) : [];
     const current = lookupReleased && released?.term === term ? released.matches : [];
-    // A released label can fill a gap in the public taxonomy. Prefer results for
-    // currently available questions and keep public-only labels for log-only use.
-    const ids = new Set(current.map(c => c.id));
-    return [...current, ...listed.filter(c => !ids.has(c.id))].slice(0, RESULT_LIMIT);
+    const ids = new Set(current.map((c) => c.id));
+    return [...current, ...listed.filter((c) => !ids.has(c.id))].slice(0, RESULT_LIMIT);
   }, [index, lookupReleased, released, term]);
-  const noMatch = term.length >= 2 && !searchingReleased &&
-    (indexFailed || index !== null || (lookupReleased && released?.term === term)) && results.length === 0;
+  const noMatch =
+    term.length >= 2 &&
+    !searchingReleased &&
+    (indexFailed || index !== null || (lookupReleased && released?.term === term)) &&
+    results.length === 0;
   const listOpen = results.length > 0;
-  const activeIndex = listOpen ? Math.max(0, results.findIndex(c => c.id === activeId)) : -1;
+  const activeIndex = listOpen ? Math.max(0, results.findIndex((c) => c.id === activeId)) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
   useEffect(() => {
@@ -165,26 +202,30 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
       .catch(() => setIndexFailed(true));
   }, [step, index, indexFailed, preview]);
 
-  // Supplement the locally cached labels with names from the active, already
-  // released catalog. Do not include typed search text in URL/query logs or
-  // fetch from staging/the public bank when in a local design fixture.
+  // Supplement the locally cached labels with names from the active, already released catalog.
   useEffect(() => {
     if (!lookupReleased) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const response = await fetch('/api/released-concept-labels', {
-          method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store',
-          body:JSON.stringify({q:term}), signal:controller.signal,
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          cache: 'no-store',
+          body: JSON.stringify({q: term}),
+          signal: controller.signal,
         });
         if (!response.ok) throw Error('Released concept lookup');
-        const {concepts} = await response.json() as {concepts:ConceptEntry[]};
-        if (!controller.signal.aborted) setReleased({term,matches:concepts,failed:false});
+        const {concepts} = (await response.json()) as {concepts: ConceptEntry[]};
+        if (!controller.signal.aborted) setReleased({term, matches: concepts, failed: false});
       } catch {
-        if (!controller.signal.aborted) setReleased({term,matches:[],failed:true});
+        if (!controller.signal.aborted) setReleased({term, matches: [], failed: true});
       }
     }, 280);
-    return () => {window.clearTimeout(timer); controller.abort();};
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [lookupReleased, term]);
 
   // Save the draft after every change, but only once there is something to keep.
@@ -264,7 +305,6 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
     void save(entry.key, gtId, entry);
   }
 
-  // Combobox keys: arrows move the active result, Enter adds it (or the top result when none is active).
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (!listOpen) return;
     if (event.key === 'ArrowDown') {
@@ -335,92 +375,152 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
 
   const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
   const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
+  const today = ready ? todayLocal() : '';
+  const dateSummary = formatDateSummary(form.takenOn, today);
+  const scoreSummary =
+    form.answered.trim() || form.flagged.trim()
+      ? [
+          form.answered.trim() ? `${form.answered.trim()} ans` : null,
+          form.flagged.trim() ? `${form.flagged.trim()} flagged` : null,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : 'Optional';
 
   if (step === 'details') {
     return (
-      <form className="student-stack" onSubmit={(e) => void startLogging(e)} noValidate>
-        <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-          <LogStepper step={1} />
-          <p className="ui-caption student-muted">Step 1 of 2 · Quick test setup</p>
+      <form className="rd-log-form" onSubmit={(e) => void startLogging(e)} noValidate>
+        <div className="rd-log-head">
+          <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
+          <span className="rd-meta rd-num rd-log-step">Step 1 of 2</span>
         </div>
-        <div>
-          <p className="ui-label" style={{marginBottom: 8}}>Platform</p>
-          <div className="platform-chips" role="group" aria-label="Test platform">
-            {PLATFORMS.map((p) => {
-              const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  className="platform-chip"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setOtherPlatform(p === 'Other');
-                    setField('platform', p === 'Other' ? '' : p);
-                    if (!form.name.trim() && p !== 'Other') {
-                      setField('name', `${p} GT`);
-                    }
-                  }}
-                >
-                  {p}
-                </button>
-              );
-            })}
-          </div>
+        <div className="rd-log-bar" aria-hidden="true">
+          <span className="rd-log-bar__seg rd-log-bar__seg--done" />
+          <span className="rd-log-bar__seg" />
         </div>
+
+        {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
+
+        <p className="rd-log-label" id="which-test-label">Which test?</p>
+        <div role="radiogroup" aria-labelledby="which-test-label" className="rd-log-platforms">
+          {PLATFORMS.map((p) => {
+            const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
+            return (
+              <button
+                key={p}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
+                onClick={() => {
+                  setOtherPlatform(p === 'Other');
+                  setField('platform', p === 'Other' ? '' : p);
+                  if (!form.name.trim() && p !== 'Other') {
+                    setField('name', `${p} GT`);
+                  }
+                }}
+              >
+                {p}
+              </button>
+            );
+          })}
+        </div>
+
         {showCustomPlatform ? (
-          <TextField
-            label="Platform name"
-            name="platform"
-            autoComplete="off"
-            value={form.platform === 'Other' ? '' : form.platform}
-            onChange={(e) => setField('platform', e.target.value)}
-            hint="Where you sat the test."
-          />
+          <div className="rd-log-field-wrap">
+            <TextField
+              label="Platform name"
+              name="platform"
+              autoComplete="off"
+              value={form.platform === 'Other' ? '' : form.platform}
+              onChange={(e) => setField('platform', e.target.value)}
+              hint="Where you sat the test."
+            />
+          </div>
         ) : null}
-        <TextField
-          label="Test name"
+
+        <label htmlFor="log-test-name" className="rd-log-label rd-log-label--spaced">
+          Test name
+        </label>
+        <input
+          id="log-test-name"
           name="gtName"
+          type="text"
           autoComplete="off"
           placeholder="e.g. GT 14 or Mini Test 3"
           value={form.name}
           onChange={(e) => setField('name', e.target.value)}
+          className="rd-log-input"
         />
-        <details className="student-more">
-          <summary>Date &amp; score details (optional · defaults to today)</summary>
-          <div className="student-more__body">
-            <DateField label="Date taken" name="takenOn" value={form.takenOn} onChange={(e) => setField('takenOn', e.target.value)} />
-            <DateField
-              label="Next GT date (optional)"
-              name="nextOn"
-              value={form.nextOn}
-              onChange={(e) => setField('nextOn', e.target.value)}
-            />
-            <NumberField
-              label="Questions answered (optional)"
-              name="answered"
-              min={0}
-              max={300}
-              value={form.answered}
-              onChange={(e) => setField('answered', e.target.value)}
-              hint="From your result screen. Used only for your unflagged-miss rate."
-              error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-            />
-            <NumberField
-              label="Flagged for review (optional)"
-              name="flagged"
-              min={0}
-              max={300}
-              value={form.flagged}
-              onChange={(e) => setField('flagged', e.target.value)}
-              error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
-            />
-          </div>
-        </details>
-        {error ? <p className="student-error" role="alert">{error}</p> : null}
-        <div className="student-cta-group">
+
+        <div className="rd-card rd-log-card">
+          <button
+            type="button"
+            className="rd-log-row"
+            aria-expanded={dateOpen}
+            onClick={() => setDateOpen((v) => !v)}
+          >
+            <span className="rd-log-row__key">Date</span>
+            <span className="rd-log-row__val">{dateSummary}</span>
+            <Chevron open={dateOpen} />
+          </button>
+          {dateOpen ? (
+            <div className="rd-log-row__body">
+              <DateField
+                label="Date taken"
+                name="takenOn"
+                value={form.takenOn}
+                onChange={(e) => setField('takenOn', e.target.value)}
+              />
+              <DateField
+                label="Next GT date (optional)"
+                name="nextOn"
+                value={form.nextOn}
+                onChange={(e) => setField('nextOn', e.target.value)}
+              />
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            className="rd-log-row rd-log-row--rule"
+            aria-expanded={scoreOpen}
+            onClick={() => setScoreOpen((v) => !v)}
+          >
+            <span className="rd-log-row__key">Score</span>
+            <span className="rd-log-row__val">{scoreSummary}</span>
+            <Chevron open={scoreOpen} />
+          </button>
+          {scoreOpen ? (
+            <div className="rd-log-row__body">
+              <NumberField
+                label="Questions answered (optional)"
+                name="answered"
+                min={0}
+                max={300}
+                value={form.answered}
+                onChange={(e) => setField('answered', e.target.value)}
+                hint="From your result screen. Used only for your unflagged-miss rate."
+                error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+              />
+              <NumberField
+                label="Flagged for review (optional)"
+                name="flagged"
+                min={0}
+                max={300}
+                value={form.flagged}
+                onChange={(e) => setField('flagged', e.target.value)}
+                error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+              />
+            </div>
+          ) : null}
+        </div>
+
+        {error ? <p className="student-error" role="alert" style={{marginTop: 12}}>{error}</p> : null}
+
+        <div className="rd-log-sticky">
           <Button type="submit" size="lg" className="student-cta" disabled={!detailsValid || !ready} loading={busy}>
-            Start logging misses
+            Next: mark the questions you missed
           </Button>
         </div>
       </form>
@@ -430,10 +530,16 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   return (
     <>
       <div className="student-stack">
-        <div style={{display: 'flex', flexDirection: 'column', gap: 4}}>
-          <LogStepper step={2} />
-          <p className="ui-caption student-muted">Step 2 of 2 · Add traps</p>
-          <h2 className="student-h2">{form.name}</h2>
+        <div>
+          <div className="rd-log-head">
+            <h1 className="rd-h1" style={{whiteSpace: 'nowrap'}}>Log a miss</h1>
+            <span className="rd-meta rd-num rd-log-step">Step 2 of 2</span>
+          </div>
+          <div className="rd-log-bar" aria-hidden="true">
+            <span className="rd-log-bar__seg rd-log-bar__seg--done" />
+            <span className="rd-log-bar__seg rd-log-bar__seg--done" />
+          </div>
+          <h2 className="student-h2" style={{marginTop: 16}}>{form.name}</h2>
           <p className="ui-small student-muted">{form.platform}</p>
         </div>
 
@@ -457,17 +563,21 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
             setActiveId(null);
           }}
           onKeyDown={onSearchKeyDown}
-          hint={indexFailed
-            ? 'The public list did not load. You can still look for released concepts or log by subject.'
-            : lookupReleased && released?.term === term && released.failed
-              ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
-              : 'A listed name does not guarantee practice content.'}
+          hint={
+            indexFailed
+              ? 'The public list did not load. You can still look for released concepts or log by subject.'
+              : lookupReleased && released?.term === term && released.failed
+                ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+                : 'A listed name does not guarantee practice content.'
+          }
         />
 
         <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
           {entries.length > 0 ? <TrapTallyBadge count={entries.length} /> : null}
           <p className="ui-small student-muted student-count" role="status" style={{margin: 0}}>
-            {entries.length === 0 ? 'No traps added yet.' : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
+            {entries.length === 0
+              ? 'No traps added yet.'
+              : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
           </p>
         </div>
 

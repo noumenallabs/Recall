@@ -1,0 +1,551 @@
+/* Round 2 redesign — Questions (/bank), Log a miss (/log), Settings (/settings).
+   All colours use canonical tokens from app/globals.css. Zero hardcoded hex. */
+
+/* Shared chevron utility */
+.rd-chev {
+  color: var(--line-strong);
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.rd-chev--open {
+  transform: rotate(90deg);
+}
+
+/* ── Questions (/bank) ─────────────────────────────────────────── */
+.rd-bank-page {
+  padding-top: 18px;
+}
+
+.rd-bank-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rd-bank-head__stat {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.rd-bank-wrap {
+  margin-top: 14px;
+}
+
+.rd-bank-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+
+.rd-bank-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.rd-bank-search__icon {
+  color: var(--ink-3);
+  flex: none;
+}
+
+.rd-bank-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  outline: none;
+}
+
+.rd-bank-search__input::placeholder {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.rd-bank-search__clear {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.rd-bank-concepts {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rd-bank-concepts__label {
+  padding: 10px 14px 4px;
+  margin: 0;
+}
+
+.rd-bank-concepts__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rd-bank-concept-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rd-bank-concept-row:hover {
+  background: var(--surface-2);
+}
+
+.rd-bank-concept-row__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.rd-bank-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.rd-bank-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.rd-bank-chip {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 17px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+
+.rd-bank-chip--on {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rd-bank-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.rd-bank-item {
+  border-top: 1px solid var(--rule);
+}
+
+.rd-bank-row {
+  display: block;
+  padding: 12px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rd-bank-row__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rd-bank-row__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rd-bank-fix-pill {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--trap-soft);
+  color: var(--trap);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.rd-bank-row__meta {
+  margin: 2px 0 0;
+}
+
+.rd-bank-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rule);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.rd-bank-bar__fill {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.rd-bank-empty {
+  margin-top: 24px;
+}
+
+/* ── Log a miss (/log) ─────────────────────────────────────────── */
+.rd-log-page {
+  padding-top: 18px;
+}
+
+.rd-log-form {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 96px;
+}
+
+.rd-log-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rd-log-step {
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+.rd-log-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.rd-log-bar__seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.rd-log-bar__seg--done {
+  background: var(--accent);
+}
+
+.rd-log-tip {
+  margin-top: 14px;
+}
+
+.rd-log-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin: 24px 0 0;
+}
+
+.rd-log-label--spaced {
+  margin-top: 22px;
+}
+
+.rd-log-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.rd-log-platform {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rd-log-platform--on {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rd-log-field-wrap {
+  margin-top: 14px;
+}
+
+.rd-log-input {
+  margin-top: 8px;
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 14px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+
+.rd-log-input:focus {
+  outline: none;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.rd-log-card {
+  margin-top: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rd-log-row {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rd-log-row--rule {
+  border-top: 1px solid var(--rule);
+}
+
+.rd-log-row__key {
+  flex: 1;
+}
+
+.rd-log-row__val {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.rd-log-row__body {
+  padding: 4px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rd-log-sticky {
+  position: sticky;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  margin-top: 24px;
+  padding: 12px 0;
+  background: var(--bg);
+}
+
+@media (min-width: 960px) {
+  .rd-log-sticky {
+    position: static;
+    padding: 0;
+    margin-top: 24px;
+  }
+  .rd-log-form {
+    padding-bottom: 24px;
+  }
+}
+
+/* ── Settings (/settings) ──────────────────────────────────────── */
+.rd-settings-page {
+  padding-top: 18px;
+}
+
+.rd-settings-sub {
+  margin: 4px 0 0;
+}
+
+.rd-set-wrap {
+  padding-bottom: 32px;
+}
+
+.rd-set-status {
+  margin: 10px 0 0;
+}
+
+.rd-set-group-label {
+  margin: 22px 0 8px;
+}
+
+.rd-set-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.rd-set-row {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.rd-set-row--static {
+  cursor: default;
+}
+
+.rd-set-row--rule {
+  border-top: 1px solid var(--rule);
+}
+
+.rd-set-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rd-set-row__title {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+.rd-set-row__title--danger {
+  color: var(--trap);
+  font-weight: 500;
+}
+
+.rd-set-row__sub {
+  margin: 1px 0 0;
+}
+
+.rd-set-row__val {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.rd-set-download-icon {
+  color: var(--accent);
+  flex: none;
+}
+
+.rd-set-seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  flex: none;
+}
+
+.rd-set-seg__btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rd-set-seg__btn--on {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.rd-switch {
+  width: 46px;
+  height: 28px;
+  flex: none;
+  border-radius: 14px;
+  border: 0;
+  padding: 0;
+  background: var(--line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rd-switch--on {
+  background: var(--accent);
+}
+
+.rd-switch__thumb {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--surface);
+  transition: transform 0.15s ease;
+}
+
+.rd-switch--on .rd-switch__thumb {
+  transform: translateX(18px);
+}
+
+.rd-set-expand {
+  padding: 2px 14px 14px;
+}
+
+.rd-set-time-controls {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,24 +1,74 @@
 'use client';
 
 import {useState} from 'react';
-import type {FormEvent} from 'react';
-import {Button, LinkButton, SelectField, TextField, buttonClassName} from '../ui';
+import type {ReactNode} from 'react';
+import Link from 'next/link';
+import {Button, LinkButton, TextField} from '../ui';
 import type {Prefs} from '../../lib/traps';
+import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
 import {replayOnboardingAction} from '../../app/student-actions';
 import {clearRecallStorage} from './ProfileScope';
-import {UtilityGlyph} from '../svg/ExamPrimitives';
 
 const CONFIRM_WORD = 'DELETE';
+
+function Chevron({open}: {open?: boolean}) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`rd-chev${open ? ' rd-chev--open' : ''}`}
+      aria-hidden="true"
+    >
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="rd-set-download-icon"
+      aria-hidden="true"
+    >
+      <path d="M12 4v11" />
+      <path d="M7 10l5 5 5-5" />
+      <path d="M5 20h14" />
+    </svg>
+  );
+}
+
+function shortMarking(exam: Prefs['exam']): string {
+  // examMeta(exam).marksLine is "+4 right / −1 wrong" or "+1 right / −⅓ wrong"
+  return examMeta(exam).marksLine.replace(' right', '').replace(' wrong', '');
+}
 
 export function SettingsForm({
   initial,
   preview = false,
   showOnboarding = false,
+  guest = false,
+  signOutSlot = null,
 }: {
   initial: Prefs;
   preview?: boolean;
   showOnboarding?: boolean;
+  guest?: boolean;
+  signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
@@ -26,20 +76,44 @@ export function SettingsForm({
   const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
+
+  const [timeOpen, setTimeOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+
   const [replaying, setReplaying] = useState(false);
   const [tipsResetNotice, setTipsResetNotice] = useState<string | null>(null);
   const [confirm, setConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (saving) return;
+  async function savePrefs(next: {exam: Prefs['exam']; showMarks: boolean; reminder: string}) {
     setSaving(true);
     setStatus(null);
-    const r = await act.setPrefsAction({exam, showMarks, reminder: reminder === '' ? null : reminder});
+    const r = await act.setPrefsAction({
+      exam: next.exam,
+      showMarks: next.showMarks,
+      reminder: next.reminder === '' ? null : next.reminder,
+    });
     setSaving(false);
     setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+  }
+
+  function handleExam(nextExam: Prefs['exam']) {
+    if (nextExam === exam) return;
+    setExam(nextExam);
+    void savePrefs({exam: nextExam, showMarks, reminder});
+  }
+
+  function handleShowMarks() {
+    const nextShow = !showMarks;
+    setShowMarks(nextShow);
+    void savePrefs({exam, showMarks: nextShow, reminder});
+  }
+
+  function handleReminder(nextReminder: string) {
+    setReminder(nextReminder);
+    void savePrefs({exam, showMarks, reminder: nextReminder});
   }
 
   async function showTipsAgain() {
@@ -74,7 +148,7 @@ export function SettingsForm({
 
   if (deleted) {
     return (
-      <section className="student-section" aria-labelledby="deleted-heading">
+      <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
         <h2 id="deleted-heading" className="ui-heading" role="status">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
@@ -88,116 +162,227 @@ export function SettingsForm({
   }
 
   return (
-    <div className="student-stack">
-      <form className="student-stack" onSubmit={(e) => void save(e)}>
-        <section className="student-section" aria-labelledby="prefs-heading">
-          <h2 id="prefs-heading" className="ui-heading">Study preferences</h2>
-          <SelectField label="Exam" value={exam} onChange={(e) => setExam(e.target.value as Prefs['exam'])}>
-            <option value="neetpg">NEET PG</option>
-            <option value="inicet">INI-CET</option>
-          </SelectField>
-
-          <label className="student-switch">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={showMarks}
-              onChange={(e) => setShowMarks(e.target.checked)}
-              aria-describedby="marks-hint"
-            />
-            <span>
-              <span className="student-switch__label">Show marks forgone</span>
-              <span id="marks-hint" className="ui-small student-muted student-switch__hint">
-                Marks forgone, using your exam’s marking (+4/−1 or +1/−⅓). Off by default.
-              </span>
-            </span>
-          </label>
-
-          <TextField
-            label="Preferred study time (optional)"
-            type="time"
-            value={reminder}
-            onChange={(e) => setReminder(e.target.value)}
-            hint="Recall doesn't send reminders yet. This is saved as a preference only."
-          />
-        </section>
-
-        {status ? (
-          <p role="status" className={status.tone === 'error' ? 'student-error' : 'student-muted'}>
-            {status.text}
-          </p>
-        ) : null}
-
-        <div className="student-cta-group">
-          <Button type="submit" size="lg" className="student-cta" loading={saving}>
-            Save settings
-          </Button>
-        </div>
-      </form>
-
-      {showOnboarding ? (
-        <section className="student-section" aria-labelledby="getting-started-heading">
-          <h2 id="getting-started-heading" className="ui-heading">Getting started</h2>
-          <div className="student-cta-group">
-            <LinkButton href="/guide" variant="secondary" size="lg" className="student-cta">
-              See how Recall works
-            </LinkButton>
-            <LinkButton href="/onboarding?step=1" variant="secondary" size="lg" className="student-cta">
-              Change exam and sitting month
-            </LinkButton>
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              className="student-cta"
-              loading={replaying}
-              onClick={() => void showTipsAgain()}
-            >
-              Show tips again
-            </Button>
-          </div>
-          {tipsResetNotice ? (
-            <p role="status" className="ui-small student-muted">
-              {tipsResetNotice}
-            </p>
-          ) : null}
-        </section>
+    <div className="rd-set-wrap">
+      {status ? (
+        <p
+          role="status"
+          className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+        >
+          {saving ? 'Saving…' : status.text}
+        </p>
       ) : null}
 
-      <section className="student-section" aria-labelledby="data-heading">
-        <h2 id="data-heading" className="ui-heading">Your data</h2>
-        <a
-          className={buttonClassName('secondary', 'lg', 'student-cta')}
-          href="/settings/export"
-          download
-          style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8}}
-        >
-          <UtilityGlyph kind="export" size={16} />
-          <span>Download my study history (JSON)</span>
-        </a>
-        <p className="ui-small student-muted">
-          A copy of your answers, schedules, logs and settings. It is not a sign-in or restore code.
-        </p>
-        <TextField
-          label={`Type ${CONFIRM_WORD} to confirm`}
-          autoComplete="off"
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          hint="Erases your answers, review schedule, baseline and recheck, logged tests and mistakes, concept progress, question reports and settings. This cannot be undone."
-        />
-        <Button
-          variant="danger-ghost"
-          size="lg"
-          className="student-cta"
-          disabled={confirm !== CONFIRM_WORD}
-          loading={deleting}
-          onClick={() => void deleteAll()}
-        >
-          <span style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
-            <UtilityGlyph kind="danger" size={16} />
-            <span>Delete all my data</span>
-          </span>
-        </Button>
+      {/* STUDY */}
+      <section aria-labelledby="prefs-heading">
+        <p id="prefs-heading" className="rd-caps rd-set-group-label">STUDY</p>
+        <div className="rd-card rd-set-card">
+          <div className="rd-set-row rd-set-row--static">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title">Exam</p>
+            </div>
+            <div className="rd-set-seg" role="radiogroup" aria-label="Exam">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={exam === 'neetpg'}
+                className={`rd-set-seg__btn${exam === 'neetpg' ? ' rd-set-seg__btn--on' : ''}`}
+                onClick={() => handleExam('neetpg')}
+              >
+                NEET PG
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={exam === 'inicet'}
+                className={`rd-set-seg__btn${exam === 'inicet' ? ' rd-set-seg__btn--on' : ''}`}
+                onClick={() => handleExam('inicet')}
+              >
+                INI-CET
+              </button>
+            </div>
+          </div>
+
+          <div className="rd-set-row rd-set-row--static rd-set-row--rule">
+            <div className="rd-set-row__main">
+              <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
+              <p className="rd-meta rd-set-row__sub" id="marks-hint">
+                Uses your exam&apos;s marking, {shortMarking(exam)}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showMarks}
+              aria-labelledby="marks-label"
+              aria-describedby="marks-hint"
+              className={`rd-switch${showMarks ? ' rd-switch--on' : ''}`}
+              onClick={handleShowMarks}
+            >
+              <span className="rd-switch__thumb" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={timeOpen}
+            onClick={() => setTimeOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Study time</span>
+              <span className="rd-meta rd-set-row__sub">Saved only. No reminders yet.</span>
+            </span>
+            <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
+            <Chevron open={timeOpen} />
+          </button>
+          {timeOpen ? (
+            <div className="rd-set-expand">
+              <div className="rd-set-time-controls">
+                <TextField
+                  label="Preferred study time (optional)"
+                  type="time"
+                  value={reminder}
+                  onChange={(e) => handleReminder(e.target.value)}
+                  hint="Saved only. No reminders yet."
+                />
+                {reminder ? (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() => handleReminder('')}
+                    style={{marginTop: 8}}
+                  >
+                    Clear study time
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* YOUR DATA */}
+      <section aria-labelledby="data-heading">
+        <p id="data-heading" className="rd-caps rd-set-group-label">YOUR DATA</p>
+        <div className="rd-card rd-set-card">
+          <a
+            href="/settings/export"
+            download
+            className="rd-set-row"
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">Download my study history</span>
+              <span className="rd-meta rd-set-row__sub">
+                JSON copy of your answers, logs and settings. Not a sign-in or restore code.
+              </span>
+            </span>
+            <DownloadIcon />
+          </a>
+
+          <button
+            type="button"
+            className="rd-set-row rd-set-row--rule"
+            aria-expanded={deleteOpen}
+            onClick={() => setDeleteOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title rd-set-row__title--danger">Delete everything</span>
+            </span>
+            <Chevron open={deleteOpen} />
+          </button>
+          {deleteOpen ? (
+            <div className="rd-set-expand">
+              <TextField
+                label={`Type ${CONFIRM_WORD} to confirm`}
+                autoComplete="off"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                hint="Erases your answers, review schedule, baseline and recheck, logged tests and mistakes, concept progress, question reports and settings. This cannot be undone."
+              />
+              <Button
+                variant="danger-ghost"
+                size="lg"
+                className="student-cta"
+                disabled={confirm !== CONFIRM_WORD}
+                loading={deleting}
+                onClick={() => void deleteAll()}
+                style={{marginTop: 12}}
+              >
+                Delete everything
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* ACCOUNT */}
+      <section aria-labelledby="access-heading">
+        <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
+        <div className="rd-card rd-set-card">
+          <button
+            type="button"
+            className="rd-set-row"
+            aria-expanded={aboutOpen}
+            onClick={() => setAboutOpen((v) => !v)}
+          >
+            <span className="rd-set-row__main">
+              <span className="rd-set-row__title">About Recall</span>
+            </span>
+            <Chevron open={aboutOpen} />
+          </button>
+          {aboutOpen ? (
+            <div className="rd-set-expand">
+              <p className="ui-small student-muted">
+                Each card and question is labelled with how it was checked. ‘AI-reviewed’ means an AI review checked
+                the question, its answer key and every explanation; doctors have not signed it off. ‘Clinician-reviewed’
+                means doctors checked and signed it off. If you think a key is wrong, mark ‘Key looks wrong’ when
+                logging and that trap stays out of your queue.
+              </p>
+              {guest ? (
+                <p className="ui-small student-muted" style={{marginTop: 10}}>
+                  Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this
+                  browser; clearing cookies can cut off access. To remove saved study data, use Delete everything under
+                  Your data.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
+          {showOnboarding ? (
+            <>
+              <Link href="/guide" className="rd-set-row rd-set-row--rule">
+                <span className="rd-set-row__main">
+                  <span className="rd-set-row__title">How Recall works</span>
+                </span>
+                <Chevron />
+              </Link>
+              <Link href="/onboarding?step=1" className="rd-set-row rd-set-row--rule">
+                <span className="rd-set-row__main">
+                  <span className="rd-set-row__title">Change exam and sitting month</span>
+                </span>
+                <Chevron />
+              </Link>
+              <button
+                type="button"
+                className="rd-set-row rd-set-row--rule"
+                disabled={replaying}
+                onClick={() => void showTipsAgain()}
+              >
+                <span className="rd-set-row__main">
+                  <span className="rd-set-row__title">
+                    {replaying ? 'Resetting tips…' : 'Show tips again'}
+                  </span>
+                  {tipsResetNotice ? (
+                    <span className="rd-meta rd-set-row__sub" role="status">{tipsResetNotice}</span>
+                  ) : null}
+                </span>
+                <Chevron />
+              </button>
+            </>
+          ) : null}
+
+          {signOutSlot}
+        </div>
       </section>
     </div>
   );
