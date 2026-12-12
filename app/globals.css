@@ -3732,3 +3732,9 @@ body:has(.ui-nav__pending[data-pending="true"]) main {
   margin-top: var(--space-4);
 }
 .error-view__ref { margin-top: var(--space-4); font-size: 13px; }
+
+/* Coach subject rows: on a narrow screen the bar and count drop under the name rather than
+   squeezing it until "Pharmacology" breaks mid-word. */
+.calib-subject { flex-wrap: wrap; }
+.calib-subject .student-item__main { flex: 1 1 9rem; }
+.calib-subject .student-row__title { overflow-wrap: normal; }

@@ -140,12 +140,7 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'progress':
       return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} home={q('state') === 'first' ? FIRST_HOME : HOME} />;
     case 'log':
-      return (
-        <>
-          <h1 className="student-h1">Log a GT</h1>
-          <LogFlow subjects={SUBJECTS} preview />
-        </>
-      );
+      return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
       return <StudyFlow initial={CARD} preview />;
     case 'receipt':
@@ -201,7 +196,7 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   const focus = ['study', 'hunt', 'practice', 'diagnostic', 'onboarding'].includes(name);
   return (
     <>
-      <AppBar as="p" title="Recall" right={focus ? null : <TopNav />} />
+      <AppBar as="p" title="Recall" className="student-bar" right={focus ? null : <TopNav />} />
       <main className="student-main">{content}</main>
       {focus ? null : <BottomNav />}
     </>

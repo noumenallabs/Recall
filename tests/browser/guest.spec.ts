@@ -124,6 +124,20 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('2/3')).toHaveCount(2);
  await expect(page.getByText(/opens at \d+ \w+ \d{4}, .* IST/)).toBeVisible();
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ // No invented exam date: the planner asks for one, and picking minutes does not save a date.
+ const examDate=page.getByLabel('Exam date');
+ const countdownRow=page.locator('.ms2-link-row',{hasText:'Exam countdown'});
+ await expect(examDate).toHaveValue('');
+ await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(0);
+ await page.getByRole('button',{name:'45 min'}).click();
+ await page.reload();
+ await expect(examDate).toHaveValue('');
+ await expect(countdownRow).toContainText('Set a date');
+ await examDate.fill('2099-01-01');
+ await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1);
+ await page.reload();
+ await expect(countdownRow).toContainText(/\d+ days left/);
+ await expect(page.getByRole('button',{name:'45 min'})).toHaveAttribute('aria-pressed','true');
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'The bank, by subject'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Start with a 20-question baseline'})).toHaveCount(0);
