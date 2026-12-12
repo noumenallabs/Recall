@@ -305,6 +305,7 @@ main:has(.h2-home) {
 }
 
 .h2-treemap__tile {
+  container-type: size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -330,10 +331,13 @@ main:has(.h2-home) {
   line-height: 1.15;
   color: var(--ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .h2-treemap__name--sm {
   font-size: 10px;
+  letter-spacing: -0.03em;
 }
 
 .h2-treemap__count {
@@ -411,4 +415,13 @@ main:has(.h2-home) {
 .h2-examiner__count[data-tone="blue"],
 .h2-examiner__hand[data-tone="blue"] {
   color: var(--ink-blue);
+}
+
+/* The count shows whenever the tile, as drawn, has room for a second line; the layout is computed
+   at phone size, so on wider screens most tiles fit it. */
+@container (max-height: 28px) or (max-width: 34px) {
+  .h2-treemap__count { display: none; }
+}
+@container (max-height: 12px) or (max-width: 24px) {
+  .h2-treemap__name { display: none; }
 }

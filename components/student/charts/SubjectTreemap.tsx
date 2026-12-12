@@ -39,8 +39,7 @@ const COMPACT_SUBJECT: Record<string, string> = {
 const REF_W = 350;
 const REF_H = 184;
 
-function pickLabel(subject: string, tileW: number, tileH: number): {text: string; small: boolean} | null {
-  if (tileH < 20 || tileW < 22) return null;
+function pickLabel(subject: string, tileW: number, tileH: number): {text: string; small: boolean} {
   const candidates = [subject, SHORT_SUBJECT[subject], COMPACT_SUBJECT[subject]].filter(
     (v, idx, arr): v is string => Boolean(v) && arr.indexOf(v) === idx,
   );
@@ -57,13 +56,17 @@ function pickLabel(subject: string, tileW: number, tileH: number): {text: string
       return {text: cand, small: true};
     }
   }
-  return null;
+  // The reference layout is phone-sized; drawn larger, a tile usually has room for its shortest
+  // name, so render it and let CSS hide it on a tile that really is too small.
+  return {text: candidates[candidates.length - 1], small: true};
 }
 
 /**
  * Squarified treemap of the released question bank by subject.
- * Area is proportional to total questions; subjects with slipping > 0 get
- * --accent-soft fill and a small --pen ring in the bottom-right corner.
+ * Area is proportional to total questions; subjects with a review due in the next 7 days
+ * (`slipping` > 0) get --accent-soft fill and a small --pen ring in the bottom-right corner.
+ * The count is always rendered; CSS container queries hide it only when the tile as drawn is too
+ * small, since the reference layout (350x184) is three times smaller than a desktop tile.
  */
 export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
   const nonEmpty = rows.filter((r) => r.total > 0);
@@ -83,19 +86,18 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
       <div
         className="h2-treemap"
         role="list"
-        aria-label={`Question bank by subject: ${totalQuestions.toLocaleString('en-IN')} questions across ${nonEmpty.length} subjects${dueSubjects > 0 ? `, ${dueSubjects} with reviews due` : ''}`}
+        aria-label={`Question bank by subject: ${totalQuestions.toLocaleString('en-IN')} questions across ${nonEmpty.length} subjects${dueSubjects > 0 ? `, ${dueSubjects} with reviews due this week` : ''}`}
       >
         {rects.map((rect) => {
           const row = rect.data!;
           const hasDue = row.slipping > 0;
           const label = pickLabel(row.subject, rect.width, rect.height);
-          const showCount = rect.width >= 60 && rect.height >= 34 && label !== null;
           // The link's name comes from its own text, so the visible label is always part of it.
           // Screen readers also hear what the tile is too small to show.
           const spoken = [
             label && label.text !== row.subject ? row.subject : null,
-            showCount ? null : `${row.total.toLocaleString('en-IN')} questions`,
-            hasDue ? `${row.slipping} due for review` : null,
+            `${row.total.toLocaleString('en-IN')} questions`,
+            hasDue ? `${row.slipping} due for review this week` : null,
           ].filter(Boolean).join(', ');
           const leftPct = (rect.x / REF_W) * 100;
           const topPct = (rect.y / REF_H) * 100;
@@ -125,12 +127,11 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
                     {label.text}
                   </span>
                 ) : null}
-                {showCount ? (
-                  <span className="h2-treemap__count ui-num">
+                {label ? (
+                  <span className="h2-treemap__count ui-num" aria-hidden="true">
                     {row.total.toLocaleString('en-IN')}
                   </span>
                 ) : null}
-                {showCount ? <span className="sr-only"> questions</span> : null}
                 {hasDue ? <span className="h2-treemap__dot" aria-hidden="true" /> : null}
                 {label ? null : <span className="sr-only">{row.subject}</span>}
                 {spoken ? <span className="sr-only">{`, ${spoken}`}</span> : null}
@@ -143,7 +144,7 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
       <div className="h2-treemap__legend" aria-hidden="true">
         <span className="h2-treemap__legend-item">
           <span className="h2-treemap__legend-dot" />
-          due for review
+          review due this week
         </span>
       </div>
     </div>
