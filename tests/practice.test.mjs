@@ -480,4 +480,24 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   await db.query('update gate.active_release set release_id=$1',[active]);
  });
 
+ await t.test('daily practice does not serve questions reserved by an unfinished baseline', async () => {
+  const fresh = await newId('student');
+  const open = await call(fresh, 'traps.start_diagnostic($1)', ['baseline']);
+  const diag = (await db.query("select id, item_ids from traps.diagnostics where student_id = $1 and kind = 'baseline'", [fresh])).rows[0];
+  assert.equal(diag.item_ids.length, 20);
+  assert.deepEqual(new Set(diag.item_ids), new Set(open.items.map(i => i.itemId)));
+  const reserved = new Set(diag.item_ids);
+  // The fixture has 27 questions, so 7 are unreserved while the baseline is open: both sets are non-empty.
+  const daily = await call(fresh, 'traps.daily()');
+  const extra = await call(fresh, 'traps.daily_set(true)');
+  for (const set of [daily, extra]) {
+   assert.ok(set.items.length > 0);
+   assert.ok(set.items.every(i => !reserved.has(i.itemId)), 'daily practice served a reserved baseline question');
+  }
+  // Finishing the baseline releases its questions; with 27 questions, a 20-item set must include some of them.
+  await db.query('update traps.diagnostics set finished_at = clock_timestamp() where id = $1', [diag.id]);
+  const after = await call(fresh, 'traps.daily_set(true)');
+  assert.ok(after.items.some(i => reserved.has(i.itemId)));
+ });
+
 });
