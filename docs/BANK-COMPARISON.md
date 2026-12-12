@@ -38,6 +38,8 @@ python3 -B ops/compare-question-banks.py \
   --output-dir /workspace/scratch/whole-bank-comparison
 ```
 
+On Linux, pass `--jobs 3` when three CPUs are available for the text-search stage. Workers share the private index and preserve the same result order.
+
 For live membership context, optionally supply `--release-snapshot` with an authorized, read-only JSON export. It contains `releaseId` and an `items` list. Each item has `itemId` (the database item ID), `versionId`, `sha256` (the database version hash), and `kind` (`question` or `note`). Include the authored `sourceId` from `body.itemId` and the `conceptId` from `body.conceptId` when present. These join Recall source rows to release metadata and count released questions per concept. If the deployed version differs from the source row, bring the exact authorized version text into the comparison before using that match in a release decision. [Version hashing](../postgres/migrations/202612060001_gate.sql#L27)
 
 ## Review the results

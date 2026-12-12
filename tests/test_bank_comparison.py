@@ -3,7 +3,7 @@ import itertools
 import json
 from pathlib import Path
 import random
-import sqlite3
+import multiprocessing
 import subprocess
 import sys
 import tempfile
@@ -60,8 +60,8 @@ class MatchingTests(unittest.TestCase):
     def test_bounded_search_flags_saturated_rows(self):
         rows = [question(f"Which shared number fits the puzzle {i}?", ["one", "two"], 1, line=i)
                 for i in range(30)]
-        with sqlite3.connect(":memory:") as conn:
-            self.assertTrue(list(fallback_pairs(conn, rows)))
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertTrue(list(fallback_pairs(Path(folder) / "index.sqlite", rows)))
         self.assertTrue(all(row.search_limited for row in rows))
 
     def test_prefix_search_matches_brute_force(self):
@@ -156,7 +156,8 @@ class ComparisonTests(unittest.TestCase):
         args = ("--medmcqa-manifest", self.manifest, "--release-snapshot", release)
         result = self.run_comparison(*args)
         self.assertEqual(result.returncode, 0, result.stderr)
-        result = self.run_comparison(*args, out="again")
+        parallel = ("--jobs", "2") if "fork" in multiprocessing.get_all_start_methods() else ()
+        result = self.run_comparison(*args, *parallel, out="again")
         self.assertEqual(result.returncode, 0, result.stderr)
         out = self.root / "results"
         for file in out.iterdir():
