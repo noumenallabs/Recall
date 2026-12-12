@@ -11,7 +11,8 @@ export type Subject=typeof SUBJECTS[number];
 
 export type Receipt={gtId:string;name:string;platform:string;takenOn:string;traps:number;notListed:number;disputed:number;
  bySubject:{subject:string;count:number}[];repeats:{conceptId:string;title:string;timesLogged:number}[];
- rate:number|null;previousRate:number|null;tomorrow:number};
+ rate:number|null;previousRate:number|null;tomorrow:number;
+ readyNow:number;later:number;waiting:number;cleared:number;disputedOnly:number};
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
@@ -24,7 +25,7 @@ export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'mul
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
 export type QuizItem=HuntItem&{subject:string|null};
-export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number};
+export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
 export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:number;answered:number;correct:number;bySubject:SubjectScore[]};
@@ -71,6 +72,8 @@ export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
 export const daily=()=>rpc<Daily>('select traps.daily() as r',[],'daily');
+/** An explicit extra set after today's paper: up to daily_size more questions not answered today. */
+export const dailyExtra=()=>rpc<Daily>('select traps.daily_set(true) as r',[],'daily');
 export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('select traps.start_diagnostic($1) as r',[kind]);
 export const diagnosticSummary=(kind:'baseline'|'recheck')=>rpc<DiagnosticSummary>('select traps.diagnostic_summary($1) as r',[kind]);
 export const progress=()=>rpc<Progress>('select traps.progress() as r',[],'progress');

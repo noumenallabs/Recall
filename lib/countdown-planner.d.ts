@@ -8,6 +8,8 @@ export interface CountdownPlanInput {
   minutesPerQuestion?: number;
   bufferDays?: number;
   missedDays?: number;
+  /** Questions due today; when given, today's review target uses it instead of the 7-day count. */
+  dueNow?: number | null;
 }
 
 export interface PrioritySubject {

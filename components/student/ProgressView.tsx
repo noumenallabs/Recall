@@ -1,4 +1,5 @@
 import {LinkButton} from '../ui';
+import {CountdownPlanner} from './CountdownPlanner';
 import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {PairedRecall} from './PairedRecall';
@@ -220,6 +221,12 @@ export function ProgressView({progress, home}: {progress: Progress; home: Home})
           totalAnswered={progress.answered}
         />
       </section>
+
+      {home.register.some((r) => r.total > 0) ? (
+        <div id="planner" className="msheet-section">
+          <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
+        </div>
+      ) : null}
 
       <section className="msheet-section" aria-labelledby="reasons-h">
         <div className="home-row">

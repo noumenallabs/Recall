@@ -26,6 +26,7 @@ export type BankContext = {
   againHref: string | null;
 };
 
+const EXTRA_LABEL = 'Extra practice';
 const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots', bank: 'All questions'};
 // Blind-spot and all-questions answers count as ordinary practice.
 const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
@@ -44,6 +45,7 @@ export function QuizFlow({
   nextHref,
   backHref,
   bank,
+  extra = false,
 }: {
   mode: QuizMode;
   items: QuizItem[];
@@ -55,6 +57,8 @@ export function QuizFlow({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  /** Daily mode only: an explicit extra set after today's paper is done. */
+  extra?: boolean;
 }) {
   const act = preview ? previewActions : realActions;
   // Answers revalidate the page, which re-renders it with fewer remaining questions:
@@ -188,14 +192,14 @@ export function QuizFlow({
     if (diagnosticMode && !preview && !diagnostic) {
       return (
         <div className="student-stack focus-session">
-          <FocusHeader label={LABEL[mode]} />
+          <FocusHeader label={extra ? EXTRA_LABEL : LABEL[mode]} />
           <h1 className="student-h1">Your check result</h1>
           <p role={summaryError ? 'alert' : 'status'}>{summaryError ?? 'Loading all saved answers…'}</p>
           {summaryError ? <Button onClick={() => {setSummaryError(null); setSummaryRetry((n) => n + 1);}}>Try again</Button> : null}
         </div>
       );
     }
-    return <Summary mode={mode} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
+    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
   }
 
   const item = items[index];
@@ -205,8 +209,8 @@ export function QuizFlow({
   return (
     <>
       <div className="student-stack focus-session" ref={questionRoot}>
-        <FocusHeader label={`${LABEL[mode]} progress`} done={position} total={total} exitHref={bank?.backHref} />
-        <h1 className={mode === 'bank' ? 'focus-title' : 'student-h1'}>{title ?? LABEL[mode]}</h1>
+        <FocusHeader label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`} done={position} total={total} exitHref={bank?.backHref} />
+        <h1 className={mode === 'bank' ? 'focus-title' : 'student-h1'}>{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
         <div className="student-progress">
           <div className="student-card-tags">
             <p className="ui-caption student-muted">
@@ -319,8 +323,10 @@ function Summary({
   nextHref = '/bank',
   backHref = '/bank',
   bank,
+  extra = false,
 }: {
   mode: QuizMode;
+  extra?: boolean;
   answers: Answer[];
   diagnostic: DiagnosticSummary | null;
   preview: boolean;
@@ -380,6 +386,7 @@ function Summary({
         </>
       ) : (
         <>
+          {mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
           <h1 className="student-h1">{right} of {answers.length} right.</h1>
           <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
         </>
@@ -391,14 +398,14 @@ function Summary({
       ) : null}
       <div className="student-cta-group">
         {mode === 'daily' ? (
-          <LinkButton href="/practice" size="lg" className="student-cta">Next 20 questions</LinkButton>
+          <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
         ) : mode === 'blind' ? (
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
         ) : (
           <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
         )}
         {mode === 'daily' ? (
-          <LinkButton href="/" variant="secondary" size="lg" className="student-cta">Back to home</LinkButton>
+          <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">{extra ? 'Another extra set' : 'Extra practice'}</LinkButton>
         ) : mode === 'diagnostic' ? (
           <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s paper</LinkButton>
         ) : (

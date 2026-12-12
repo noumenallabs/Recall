@@ -166,8 +166,11 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   const who = await newId('student');
   const ids = (await db.query("select item_id from traps.published where kind = 'question' order by item_id")).rows.map(row => row.item_id);
   const compare = async (due, fresh, doneToday) => {
-   const optimized = await call(who, 'traps.daily()');
+   // The extra set keeps the original picker; today's paper is its first (20 - done) items.
+   const optimized = await call(who, 'traps.daily_set(true)');
    const original = await call(who, 'traps.daily_reference()');
+   assert.equal(optimized.extra, true);
+   delete optimized.extra;
    assert.deepEqual(optimized, original);
    assert.deepEqual([optimized.due, optimized.fresh, optimized.doneToday], [due, fresh, doneToday]);
    assert.ok(optimized.items.every(i => i.versionId === versionByItem.get(i.itemId)));
@@ -193,9 +196,22 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   const full = await compare(20,0,0);
   assert.ok(!full.items.some(i=>i.itemId===ids[0]));
   assert.equal(full.items[0].itemId,ids[1]);
-  for (const item of full.items) await answer(who,item.itemId,2,'sure','daily');
+  const paper = await call(who, 'traps.daily()');
+  assert.equal(paper.extra, false);
+  assert.deepEqual(paper.items.map(i => i.itemId), full.items.map(i => i.itemId));
+  // Leave after 3 and come back: the paper is the remaining 17, not 20 more.
+  for (const item of full.items.slice(0, 3)) await answer(who,item.itemId,2,'sure','daily');
+  const resumed = await call(who, 'traps.daily()');
+  assert.equal(resumed.items.length, 17);
+  assert.equal(resumed.doneToday, 3);
+  assert.equal(resumed.size, 20);
+  const seen = new Set(full.items.slice(0, 3).map(i => i.itemId));
+  assert.ok(resumed.items.every(i => !seen.has(i.itemId)));
+  for (const item of resumed.items) { seen.add(item.itemId); await answer(who,item.itemId,2,'sure','daily'); }
+  const finished = await call(who, 'traps.daily()');
+  assert.deepEqual([finished.items.length, finished.doneToday, finished.extra], [0, 20, false]);
   const rest = await compare(5,1,20);
-  assert.ok(rest.items.every(i=>!full.items.some(prev=>prev.itemId===i.itemId)), 'next set has no repeated items or 20-per-day cap');
+  assert.ok(rest.items.every(i=>!seen.has(i.itemId)), 'the extra set repeats nothing answered today');
  });
 
  await t.test('open traps come first among new questions', async () => {

@@ -21,3 +21,17 @@ functions in place, so the existing grants stay.
 Two older tests aged only the attempt rows. They now also age the schedule row and the logged
 mistakes, as if the whole history had happened earlier. Without that, the new same-day and episode
 rules (correctly) treat the aged answer as today's answer, or as one from before the mistake was logged.
+
+## Second batch: Today, receipts, subject practice
+
+| Audit finding | What changed | Guarded by |
+|---|---|---|
+| Coming back after 3 answers grew today's paper from 20 to 23 | `traps.daily()` serves only the rest of today's 20. Once they're done, practice says "Today's paper is done", shows the next review date, and offers **Done for today** or **Extra practice**. `traps.daily_set(true)` is the extra set, labelled "Extra practice". | `tests/practice.test.mjs` (resume after 3 gives 17; after 20, nothing; the extra set repeats nothing from today) |
+| Today's button promised more reviews than the paper serves | Today counts reviews only within what is left of today's paper ("Review 20 of 34 due"), shows `20/20 · 3 extra` and never "no limit, keep going". | `tests/ux-contracts.test.mjs` |
+| The planner treated "due within 7 days" as today's reviews (20 reviews planned when none were due) and invented a 90-day exam date | The planner moved to the mark sheet. It uses the server's due-today count and asks for an exam date before showing a plan. "Missed a day? Re-plan" is gone, because it counted elapsed days twice. | `tests/countdown-planner.test.mjs`, `tests/ux-contracts.test.mjs` |
+| The memory map showed the same "8% today, 5% by exam day" whether you were right or wrong, and its subject links went nowhere | The memory map is removed. The question map is now "Covered so far: X of Y", and its legend describes spacing, not memory. | `tests/ux-contracts.test.mjs` |
+| A receipt's miss rate could be over 100%, and its "tomorrow" count changed when a different test was logged | `traps.rate` gives no rate when misses exceed unflagged answers. `traps.receipt` reports this test's own concepts now: ready, back after a recent right answer, waiting for material, cleared, disputed only. The receipt offers **Review N now**. | `tests/traps.test.mjs` |
+| Subject practice said "no reviewed questions" when everything had been answered recently, and a failed save reported success | The empty message explains the 14-day rule. A partial save says "2 saved · 1 not saved" and retries only the unsaved ones. One chip appears per concept. | build + browser suites |
+| The confidence coach said "Well calibrated" whenever no sure-but-wrong question was open | It reports open confident errors ("No confident errors open right now"), not a calibration claim. | `tests/calibration.test.mjs` |
+
+Database changes: `202612121300_today_finish_line.sql` and `202612121400_receipt_counts.sql`.

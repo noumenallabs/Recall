@@ -29,7 +29,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.getByRole('option',{name:/Wenckebach \(Mobitz I\)/}).click();
  await expect(page.getByText(/1 trap/).first()).toBeVisible();
  await page.getByRole('button',{name:'Done'}).click();
- await expect(page.getByRole('heading',{name:/1 trap found/})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/1 mistake logged/})).toBeVisible();
 
  // Same browser, fresh load: the progress is still there.
  await page.goto('/traps');

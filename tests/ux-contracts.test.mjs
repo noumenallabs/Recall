@@ -33,3 +33,15 @@ test('the study badge belongs to what is on screen, never the paired question', 
   assert.match(src('components/student/StudyFlow.tsx'),
     /<ReviewProvenance basis=\{phase === 'read' \? \(card\.card\.reviewBasis \?\? null\) : card\.reviewBasis\} \/>/);
 });
+
+test('Today has a finish line and no invented forecast', () => {
+  const today = src('components/student/Today.tsx');
+  assert.doesNotMatch(today, /MemoryMap|CountdownPlanner|no limit, keep going/);
+  assert.match(today, /const paperDone = Math\.min\(answeredToday, size\)/);
+  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner today=\{home\.today\} register=\{home\.register\} dueNow=\{home\.dueNow\} \/>/);
+  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays|Missed a day/);
+  const practice = src('app/(student)/practice/page.tsx');
+  assert.match(practice, /Today’s paper is done\./);
+  assert.match(practice, /dailyExtra\(\)/);
+  assert.doesNotMatch(src('components/student/QuizFlow.tsx'), /Next 20 questions<\/LinkButton>/);
+});
