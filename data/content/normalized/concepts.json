@@ -21042,9 +21042,10 @@
    "W01-AN-908",
    "W01-AN-909",
    "W01-AN-910",
-   "W5A195"
+   "W5A195",
+   "MEDMCQA-6d216673-0cb1-4f4f-9778-2545f730780b"
   ],
-  "questionCount": 8,
+  "questionCount": 9,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -25899,9 +25900,10 @@
    "W5A289",
    "W5A293",
    "W5A295",
-   "W5A296"
+   "W5A296",
+   "MEDMCQA-22a7363c-14e8-4da2-8aa7-b74b9d123f3f"
   ],
-  "questionCount": 26,
+  "questionCount": 27,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -27324,9 +27326,10 @@
    "W5A269",
    "W5A272",
    "W5A273",
-   "W5B246"
+   "W5B246",
+   "MEDMCQA-a2cc96a3-42df-45f2-bf69-5568c1ea8e5c"
   ],
-  "questionCount": 10,
+  "questionCount": 11,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -27631,9 +27634,10 @@
    "W01-BI-955",
    "W5A254",
    "W5A262",
-   "W5A280"
+   "W5A280",
+   "MEDMCQA-5e7c5bda-9bf2-466b-a811-c59049663be7"
   ],
-  "questionCount": 12,
+  "questionCount": 13,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -33122,9 +33126,10 @@
    "W01-BI-959",
    "W5A263",
    "W5A264",
-   "W5A283"
+   "W5A283",
+   "MEDMCQA-cc798ba9-dbec-4be1-9cc2-aeeea6265dcc"
   ],
-  "questionCount": 16,
+  "questionCount": 17,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -45481,9 +45486,10 @@
    "W04-CM-0158",
    "W04-CM-0159",
    "W04-CM-0160",
-   "W5J039"
+   "W5J039",
+   "MEDMCQA-9d710e4c-ad73-4d47-bbd6-dbb064ea7014"
   ],
-  "questionCount": 6,
+  "questionCount": 7,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -46303,9 +46309,10 @@
    "W01-CM-876",
    "W01-CM-877",
    "W01-CM-878",
-   "W5J072"
+   "W5J072",
+   "MEDMCQA-43222c07-b4d9-41a8-a5ff-1653585fe307"
   ],
-  "questionCount": 16,
+  "questionCount": 17,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -55110,9 +55117,10 @@
    "W5G333",
    "W5J301",
    "W5J302",
-   "W5J338"
+   "W5J338",
+   "MEDMCQA-6797bdc6-9a36-4544-809c-a12baa2bb250"
   ],
-  "questionCount": 7,
+  "questionCount": 8,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -63830,9 +63838,10 @@
    "W02-EN-975",
    "W02-EN-977",
    "W02-EN-979",
-   "W02-EN-984"
+   "W02-EN-984",
+   "MEDMCQA-243f6a5f-5874-4c0b-a30e-c4fc4cda3fb8"
   ],
-  "questionCount": 27,
+  "questionCount": 28,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -64496,9 +64505,11 @@
    "PS09-Q1",
    "W02-EN-021",
    "W02-EN-163",
-   "W5J201"
+   "W5J201",
+   "MEDMCQA-0f037c59-68bb-415f-ac57-0b4514f0559b",
+   "MEDMCQA-898fb4be-667d-474e-bedb-4f65fede6c17"
   ],
-  "questionCount": 5,
+  "questionCount": 7,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -73515,9 +73526,13 @@
    "W02-FE-665",
    "W02-FE-799",
    "W02-FE-846",
-   "W02-FE-947"
+   "W02-FE-947",
+   "MEDMCQA-1ed6cb80-6ec9-499e-90fb-3083df93a5ba",
+   "MEDMCQA-48205885-e5a0-4121-8e2d-0dba34f47ed3",
+   "MEDMCQA-4fb525af-5dce-42a5-90fc-ba168ae2dcc8",
+   "MEDMCQA-faabd031-a911-41ca-badf-246de1018107"
   ],
-  "questionCount": 13,
+  "questionCount": 17,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -80104,9 +80119,10 @@
    "W5B234",
    "W5C092",
    "W5F404",
-   "W5F406"
+   "W5F406",
+   "MEDMCQA-a7bcda01-d462-4e60-bd9c-394439c1f79f"
   ],
-  "questionCount": 10,
+  "questionCount": 11,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -81094,9 +81110,10 @@
    "NE01-Q2",
    "W02-IM-634",
    "W5A228",
-   "W5G040"
+   "W5G040",
+   "MEDMCQA-ad4bf87d-c8bc-4145-a959-a74c0dadfd15"
   ],
-  "questionCount": 4,
+  "questionCount": 5,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -83512,9 +83529,10 @@
    "W5F230",
    "W5F236",
    "W5F237",
-   "W5F243"
+   "W5F243",
+   "MEDMCQA-9c6730ec-571f-47aa-8d20-03d781906558"
   ],
-  "questionCount": 18,
+  "questionCount": 19,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -84467,9 +84485,10 @@
    "W5G153",
    "W5G175",
    "W5G183",
-   "W5H190"
+   "W5H190",
+   "MEDMCQA-9da7fc85-553d-4de5-980f-43d782811676"
   ],
-  "questionCount": 22,
+  "questionCount": 23,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -85352,9 +85371,10 @@
   },
   "possiblyMisfiled": [],
   "questionIds": [
-   "W5F476"
+   "W5F476",
+   "MEDMCQA-b2becbac-db2b-41d8-afc6-fe843538fb4c"
   ],
-  "questionCount": 1,
+  "questionCount": 2,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -85586,9 +85606,33 @@
    "W02-IM-896",
    "W02-IM-900",
    "W02-IM-913",
-   "W02-IM-928"
+   "W02-IM-928",
+   "MEDMCQA-0f5eae2e-3a97-446e-8a5f-81ae34ddf775",
+   "MEDMCQA-1245bce9-91db-4311-913b-42f82d062b50",
+   "MEDMCQA-12579445-1da7-40e8-9b86-69a9f1a6902f",
+   "MEDMCQA-1f1221f7-7b31-4d65-a8a6-8ab04e99c87a",
+   "MEDMCQA-1fdc6236-a7b9-411a-bbb3-edbb1b23ab25",
+   "MEDMCQA-29a3d12b-ef8f-4fdc-9b29-35366d45a1be",
+   "MEDMCQA-2f80416c-a1c1-4dd1-892c-2b012786a6b7",
+   "MEDMCQA-3183b786-3544-4fc6-bed0-f4becc1c171c",
+   "MEDMCQA-31e205b9-130e-41fc-a352-cae30f17f29b",
+   "MEDMCQA-41bdf86a-3533-4919-b827-c9a79218e5bf",
+   "MEDMCQA-4f0b9333-cfb8-4da9-b5a4-f35e749370b5",
+   "MEDMCQA-5ff38f06-964f-4c77-a8c4-8879fe35f164",
+   "MEDMCQA-6fa8430b-80b7-49b5-b216-5bc3913cddba",
+   "MEDMCQA-7f4bf372-b80d-4b46-899f-5e4994d3e71b",
+   "MEDMCQA-9bd8f193-5321-420a-bb9b-f0b753bc6c95",
+   "MEDMCQA-9f1d15cc-b3e5-4e71-8280-7639fc56d781",
+   "MEDMCQA-b60caed4-9431-4351-a9f7-e3218fd8fb92",
+   "MEDMCQA-b62840c7-0c8a-4fd3-8a59-5baa255f1957",
+   "MEDMCQA-c15043bc-80ea-4a39-8de8-3e43bdf7557b",
+   "MEDMCQA-cfcaaccc-c95e-4a99-9e0c-d8be8893cc96",
+   "MEDMCQA-d287ee39-0cdb-48c1-9850-e56d73683e65",
+   "MEDMCQA-dd5956cf-ed92-4962-81fa-bb5b3e346bdd",
+   "MEDMCQA-fa6da342-fc57-4920-887d-10a0b3630c50",
+   "MEDMCQA-ff7a64e0-c1fc-47eb-ade0-6997fd4cab15"
   ],
-  "questionCount": 34,
+  "questionCount": 58,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -86617,9 +86661,10 @@
    "W02-IM-925",
    "W02-IM-926",
    "W02-IM-929",
-   "W02-IM-935"
+   "W02-IM-935",
+   "MEDMCQA-e9d27d83-7bbb-47f0-9898-366578ecaf02"
   ],
-  "questionCount": 47,
+  "questionCount": 48,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -87463,9 +87508,15 @@
    "W02-IM-874",
    "W02-IM-906",
    "W02-IM-911",
-   "W02-IM-994"
+   "W02-IM-994",
+   "MEDMCQA-05b56ce8-295f-456e-afaf-e5007d62e33a",
+   "MEDMCQA-4c3a98e7-48fa-4563-aca7-68149d7d9a38",
+   "MEDMCQA-7db48eb0-217e-460c-82ec-6f8a0552aee0",
+   "MEDMCQA-92fe44f8-4dad-4d36-9bc8-ed4022615fea",
+   "MEDMCQA-9aa583ba-4031-4716-a896-5cc507abf934",
+   "MEDMCQA-a7688745-f81c-4849-a540-8413e9259e4f"
   ],
-  "questionCount": 35,
+  "questionCount": 41,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -96718,9 +96769,10 @@
    "W5G356",
    "W5G357",
    "W5G379",
-   "W5G389"
+   "W5G389",
+   "MEDMCQA-185ca8bc-f175-4f46-8113-fe5513d58af8"
   ],
-  "questionCount": 19,
+  "questionCount": 20,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -99700,9 +99752,10 @@
    "W05-MI-0173",
    "W05-MI-0174",
    "W05-MI-0175",
-   "W5E215"
+   "W5E215",
+   "MEDMCQA-78487dbe-c864-457e-9906-e643818de6a0"
   ],
-  "questionCount": 7,
+  "questionCount": 8,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -101279,9 +101332,10 @@
    "W02-MI-918",
    "W02-MI-921",
    "W02-MI-922",
-   "W02-MI-998"
+   "W02-MI-998",
+   "MEDMCQA-653b2882-a24e-49cd-ad3d-89d22c090855"
   ],
-  "questionCount": 85,
+  "questionCount": 86,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -102509,9 +102563,26 @@
    "W02-MI-902",
    "W02-MI-904",
    "W02-MI-905",
-   "W02-MI-957"
+   "W02-MI-957",
+   "MEDMCQA-09ab3dbf-6afc-4fcf-a379-3899fe4c1315",
+   "MEDMCQA-194f7eb5-09ba-4f5d-b6a1-c5c4321ad312",
+   "MEDMCQA-2af19493-8730-4474-b841-6fb5cc9d2c42",
+   "MEDMCQA-3606ddde-1c7f-4a04-81c6-872916d9d988",
+   "MEDMCQA-385e6386-94ff-46b0-bcee-68c80ca220a5",
+   "MEDMCQA-46d863fe-143b-4334-a65c-574c9c9d118d",
+   "MEDMCQA-4bcb5091-e99c-4ec9-9fae-feaee2788a0c",
+   "MEDMCQA-5bf5f3a3-426d-4290-bf67-523348b005f2",
+   "MEDMCQA-78293ff9-c17b-4433-a965-a9a04964099d",
+   "MEDMCQA-7b81040c-9388-452c-95e8-c7de8bc5a321",
+   "MEDMCQA-af59a6d1-c84d-4251-9972-7a270fd57283",
+   "MEDMCQA-c0741a49-ceef-46fb-9771-676502e85607",
+   "MEDMCQA-ce3eec95-3129-47d3-beaa-60e3be0994e3",
+   "MEDMCQA-d0ecc061-5478-442a-9b20-b8c8b3558069",
+   "MEDMCQA-d3dc9490-ba24-4d36-955a-bbd224441f11",
+   "MEDMCQA-e57582c5-a5ce-4622-8ff6-16f60ea364f7",
+   "MEDMCQA-ec1bd09d-b14d-4343-9e88-7b1da86e4057"
   ],
-  "questionCount": 31,
+  "questionCount": 48,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -102673,9 +102744,10 @@
   "possiblyMisfiled": [],
   "questionIds": [
    "W02-MI-102",
-   "W02-MI-192"
+   "W02-MI-192",
+   "MEDMCQA-e9b66f8a-94a8-4fff-9348-de5621bb26d0"
   ],
-  "questionCount": 2,
+  "questionCount": 3,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -104562,9 +104634,25 @@
   "questionIds": [
    "W02-MI-306",
    "W02-MI-476",
-   "W02-MI-848"
+   "W02-MI-848",
+   "MEDMCQA-043dd197-d08f-410a-9e68-e643a52f8c0b",
+   "MEDMCQA-0777add2-d759-4d96-ac3a-6ffd0e44873a",
+   "MEDMCQA-128a3183-fde1-42f7-a564-e12dc2cde8ca",
+   "MEDMCQA-17efe7e6-fddb-43d1-a459-77658a7278a6",
+   "MEDMCQA-1d0c7b8b-8a6f-4547-80d6-575d6004b772",
+   "MEDMCQA-27f6626f-d5a0-48fd-8bf3-e837dd72052f",
+   "MEDMCQA-34ee92d8-1ce7-4311-ad40-d3da1a1f9079",
+   "MEDMCQA-3c9ec1c6-93ed-4f9f-bc6b-94b4881561ed",
+   "MEDMCQA-41dc67f0-791f-49eb-9ec4-382863b1f4b2",
+   "MEDMCQA-76fff183-5954-4cc7-9f4d-fd6da9840f0f",
+   "MEDMCQA-7bf3ce78-cf59-461f-b2d2-b27ef0da126d",
+   "MEDMCQA-aa4fc1ca-9258-4701-b7b4-d35d27cb430f",
+   "MEDMCQA-b12b653c-f235-4e65-820c-ab8035ca3d91",
+   "MEDMCQA-df57a7cd-9894-42f3-981f-39d318c107d2",
+   "MEDMCQA-ec307ba8-8ac8-46d7-bcbd-d079a356295d",
+   "MEDMCQA-f499144b-b4fc-4345-9543-dddd2c7bf36d"
   ],
-  "questionCount": 3,
+  "questionCount": 19,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -104600,9 +104688,38 @@
    "W02-MI-195",
    "W02-MI-199",
    "W02-MI-282",
-   "W02-MI-283"
+   "W02-MI-283",
+   "MEDMCQA-17e1888a-8b33-45f5-a4b0-48dccd56bf4d",
+   "MEDMCQA-1efbbb13-0ed7-40cf-961a-6d0d302f232f",
+   "MEDMCQA-217a92ca-2b1f-495a-adff-334fa0a2addd",
+   "MEDMCQA-2557d002-592e-4b5d-ac03-9ae3759503a3",
+   "MEDMCQA-2aa121d3-a29c-4a8a-98a9-e15df38f368a",
+   "MEDMCQA-2bafc96d-30e8-4b14-8f5f-99b2a3c97bab",
+   "MEDMCQA-2c8c04c2-71b4-40a4-8cf4-567067703a13",
+   "MEDMCQA-37ed5e93-551d-4779-9468-5886b49e6b24",
+   "MEDMCQA-39837e91-e031-43ac-962f-bbeef75aa3ff",
+   "MEDMCQA-41f8245f-fdaa-4841-a16d-0c0fbefff696",
+   "MEDMCQA-4b42c20e-3d9d-482c-86fd-2c31a983a767",
+   "MEDMCQA-5126635d-0620-4c23-b5e4-f7564c7dcbea",
+   "MEDMCQA-5551b74a-c7f6-4f8d-bc47-84c4eaf6b252",
+   "MEDMCQA-58996500-e976-4003-9f9d-c8bec965443a",
+   "MEDMCQA-5e27bdb5-0b4a-48ce-af48-b12d02f9f0ae",
+   "MEDMCQA-62480446-d7e2-465e-a017-efc3e0a12cb2",
+   "MEDMCQA-74c87282-f5d9-4f38-9063-6959da723ebd",
+   "MEDMCQA-76849c82-a054-45eb-a9ba-6286a0e0a787",
+   "MEDMCQA-7a135393-1992-44dc-836c-96c1de02c0d2",
+   "MEDMCQA-947460bb-6c1d-4fd9-898a-2f0fd69b53ad",
+   "MEDMCQA-9590147c-f33f-4cab-9b16-3ce543f430c1",
+   "MEDMCQA-9cd1a8f6-ff8a-41b7-8fe3-fdb4609368aa",
+   "MEDMCQA-abdf09d9-07eb-4920-adab-caad8efbfc82",
+   "MEDMCQA-aea412cd-eaa8-47f2-83a0-2e79b5529336",
+   "MEDMCQA-c4107e67-5e85-4028-a857-9d9b2c1e787b",
+   "MEDMCQA-dd7a48ec-95bd-40d8-bc04-e85aa0ae38e1",
+   "MEDMCQA-f676ebc6-0411-4609-b214-6f254f6351c3",
+   "MEDMCQA-f8a5ad98-344d-4d63-8124-efabb9f32f6e",
+   "MEDMCQA-fd0c8c6d-6858-4a29-a0ba-1ed745ac2e32"
   ],
-  "questionCount": 4,
+  "questionCount": 33,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -109268,9 +109385,10 @@
    "W05-OG-0624",
    "W05-OG-0625",
    "W5I099",
-   "W5I172"
+   "W5I172",
+   "MEDMCQA-74f970cd-9e0b-4474-8c45-5fbb72a1b845"
   ],
-  "questionCount": 12,
+  "questionCount": 13,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -110114,9 +110232,11 @@
    "W5I218",
    "W5I219",
    "W5I245",
-   "W5I246"
+   "W5I246",
+   "MEDMCQA-0396fe06-5dce-4bc8-a248-41f78be325ec",
+   "MEDMCQA-40330424-dee6-4d73-910e-b5f70e75c998"
   ],
-  "questionCount": 23,
+  "questionCount": 25,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -110864,9 +110984,11 @@
    "W02-OG-893",
    "W02-OG-895",
    "W02-OG-896",
-   "W02-OG-898"
+   "W02-OG-898",
+   "MEDMCQA-8ac7f678-77a7-4d45-bcba-0b7a51332475",
+   "MEDMCQA-e96ce3f7-fe0a-45d8-9353-372632042dbb"
   ],
-  "questionCount": 28,
+  "questionCount": 30,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -111725,9 +111847,10 @@
    "W05-OG-0477",
    "W05-OG-0478",
    "W05-OG-0479",
-   "W05-OG-0480"
+   "W05-OG-0480",
+   "MEDMCQA-34e07da6-1941-49b2-ba8e-e0a91ca309cc"
   ],
-  "questionCount": 9,
+  "questionCount": 10,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -114007,9 +114130,10 @@
    "W04-OG-0051",
    "W04-OG-0052",
    "W5I015",
-   "W5I050"
+   "W5I050",
+   "MEDMCQA-8ecc8475-a04a-49fe-8919-f6b964ee9a95"
   ],
-  "questionCount": 7,
+  "questionCount": 8,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -115988,9 +116112,12 @@
    "W05-OG-0337",
    "W05-OG-0338",
    "W05-OG-0339",
-   "W05-OG-0340"
+   "W05-OG-0340",
+   "MEDMCQA-8784f2c4-c1e2-4ea6-9f33-a34271d3d951",
+   "MEDMCQA-9af24ea4-f32f-4308-ad62-31d66865175d",
+   "MEDMCQA-befde3ba-f9ab-4318-9f26-352fea3cb45e"
   ],
-  "questionCount": 23,
+  "questionCount": 26,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -116297,9 +116424,11 @@
    "W05-OG-0402",
    "W05-OG-0403",
    "W05-OG-0404",
-   "W05-OG-0405"
+   "W05-OG-0405",
+   "MEDMCQA-a207938d-d2cd-4bbf-b0a3-2e9e67d05183",
+   "MEDMCQA-bd080bf4-3fc0-4a43-960a-d6af48254b0f"
   ],
-  "questionCount": 9,
+  "questionCount": 11,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -123601,9 +123730,10 @@
    "W01-OP-896",
    "W5J272",
    "W5J273",
-   "W5J274"
+   "W5J274",
+   "MEDMCQA-d3dfcfeb-71c5-421a-bb56-d3bc1e1b2644"
   ],
-  "questionCount": 43,
+  "questionCount": 44,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -125995,9 +126125,10 @@
    "W01-OP-793",
    "W01-OP-797",
    "W01-OP-798",
-   "W01-OP-800"
+   "W01-OP-800",
+   "MEDMCQA-670c60e5-c84e-450d-809b-09f70f647f98"
   ],
-  "questionCount": 31,
+  "questionCount": 32,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -131918,9 +132049,11 @@
    "W01-OP-737",
    "W01-OP-738",
    "W01-OP-740",
-   "W5J285"
+   "W5J285",
+   "MEDMCQA-67658b1e-529e-40bc-9e7f-285212854088",
+   "MEDMCQA-7e0ae161-90af-460c-ba23-6fb609d77935"
   ],
-  "questionCount": 32,
+  "questionCount": 34,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -143079,9 +143212,21 @@
    "W05-PA-0305",
    "W5C151",
    "W5C153",
-   "W5C180"
+   "W5C180",
+   "MEDMCQA-0752166e-4d08-42a7-8370-12e37893bc93",
+   "MEDMCQA-17a709d8-5c6d-417b-b116-ebab59d3d0b3",
+   "MEDMCQA-59d5e984-8760-437b-88ad-9ae2a53ff085",
+   "MEDMCQA-64945c85-2750-4ff7-8e6a-8174bb7c7738",
+   "MEDMCQA-6ce4098a-f5b6-4d14-95b9-70c521008a95",
+   "MEDMCQA-826f055f-af25-4015-a617-b5b55d8ee5e5",
+   "MEDMCQA-89f4546f-45ce-42c3-8ab6-6befafd3d572",
+   "MEDMCQA-a5a9d3ca-91dc-4d39-805d-ce37e90e3223",
+   "MEDMCQA-ba052f7f-15f4-42f9-ad43-cdd1fb84a8b7",
+   "MEDMCQA-c5ac283b-ff5b-47db-83fb-e405d9236c03",
+   "MEDMCQA-e39d55b9-2e32-4c46-bf8c-349451234a0f",
+   "MEDMCQA-f57107c4-dfa2-4f85-a3de-84a852621cea"
   ],
-  "questionCount": 10,
+  "questionCount": 22,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -156744,9 +156889,12 @@
    "W01-PE-945",
    "W01-PE-946",
    "W01-PE-947",
-   "W01-PE-948"
+   "W01-PE-948",
+   "MEDMCQA-40152661-4454-4083-8aa3-68f1626af9e1",
+   "MEDMCQA-d96d5baa-ed7d-4cc0-b674-08dda60b93c7",
+   "MEDMCQA-fa52f846-2501-41e4-be8b-e37784abe5aa"
   ],
-  "questionCount": 30,
+  "questionCount": 33,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -158996,9 +159144,10 @@
    "W05-PE-0059",
    "W05-PE-0060",
    "W5D306",
-   "W5I266"
+   "W5I266",
+   "MEDMCQA-7e154ea1-4354-4440-8ce6-e7e17bfbd3e3"
   ],
-  "questionCount": 25,
+  "questionCount": 26,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -164730,9 +164879,10 @@
    "W5D139",
    "W5D151",
    "W5D152",
-   "W5F194"
+   "W5F194",
+   "MEDMCQA-f01017cc-885f-4356-9d4b-95372d5d04d1"
   ],
-  "questionCount": 13,
+  "questionCount": 14,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -169408,9 +169558,18 @@
    "W02-PH-919",
    "W02-PH-928",
    "W02-PH-954",
-   "W02-PH-959"
+   "W02-PH-959",
+   "MEDMCQA-001f01e5-0072-401b-a5da-f9b65e2ef06f",
+   "MEDMCQA-03d9933f-4670-4fc7-89df-def60ccfdf8e",
+   "MEDMCQA-21153c9b-4336-479e-9a3f-3c6db1b617ac",
+   "MEDMCQA-3bcfcce3-730e-4191-a6b5-1ad085dc24be",
+   "MEDMCQA-6887c803-6a1b-4bb6-80c1-4e4e53c56d79",
+   "MEDMCQA-7626a6f8-9618-4743-880d-16b50f8aabd2",
+   "MEDMCQA-7b118a4b-1b76-4481-870b-8960a77dc133",
+   "MEDMCQA-cd482bc2-4e0f-4cd2-8771-52704416f367",
+   "MEDMCQA-e6c5f0f0-d965-458e-b670-9396c397a575"
   ],
-  "questionCount": 26,
+  "questionCount": 35,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -170524,9 +170683,12 @@
    "W05-PH-0563",
    "W05-PH-0564",
    "W05-PH-0565",
-   "W5D218"
+   "W5D218",
+   "MEDMCQA-3fa967d6-5a94-418f-96cb-f26a23f67db8",
+   "MEDMCQA-853caa7b-1992-40b8-b515-2daf80b56f45",
+   "MEDMCQA-aea9dbff-4459-4cab-bf8d-a13443b93173"
   ],
-  "questionCount": 9,
+  "questionCount": 12,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -171793,9 +171955,11 @@
    "W05-PH-0092",
    "W05-PH-0093",
    "W05-PH-0094",
-   "W05-PH-0095"
+   "W05-PH-0095",
+   "MEDMCQA-0c1200c7-dba3-40f4-a5d6-af03e75e26c5",
+   "MEDMCQA-ff76a738-7668-48ed-b8ef-2a4e83095d14"
   ],
-  "questionCount": 157,
+  "questionCount": 159,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -175665,9 +175829,10 @@
    "W5B113",
    "W5B119",
    "W5B144",
-   "W5B147"
+   "W5B147",
+   "MEDMCQA-23f5c750-0d2c-49af-9380-2eb3c01ec6e5"
   ],
-  "questionCount": 17,
+  "questionCount": 18,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -180599,9 +180764,10 @@
    "W05-PY-0439",
    "W05-PY-0440",
    "W5B413",
-   "W5B414"
+   "W5B414",
+   "MEDMCQA-f8321123-dae8-4950-a5ac-e93d4e57e14c"
   ],
-  "questionCount": 28,
+  "questionCount": 29,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -180695,9 +180861,10 @@
    "W5B081",
    "W5B082",
    "W5B083",
-   "W5B085"
+   "W5B085",
+   "MEDMCQA-b15acef6-f310-4c5b-8b0c-c121d66742ab"
   ],
-  "questionCount": 14,
+  "questionCount": 15,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -189111,9 +189278,11 @@
    "W03-PS-0104",
    "W5J351",
    "W5J353",
-   "W5J356"
+   "W5J356",
+   "MEDMCQA-e33afb78-e313-4c88-9bae-672d0cb0b6af",
+   "MEDMCQA-ea0ec10b-7c6e-4287-8e3b-39b6fbb0b3ee"
   ],
-  "questionCount": 7,
+  "questionCount": 9,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -189143,9 +189312,10 @@
    "W03-PS-0257",
    "W03-PS-0258",
    "W03-PS-0259",
-   "W03-PS-0260"
+   "W03-PS-0260",
+   "MEDMCQA-2fbb5b38-0fbb-4ddc-8675-ebdb3201deb5"
   ],
-  "questionCount": 4,
+  "questionCount": 5,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -193107,9 +193277,10 @@
    "W03-RA-0281",
    "W03-RA-0282",
    "W03-RA-0283",
-   "W03-RA-0284"
+   "W03-RA-0284",
+   "MEDMCQA-0caca1fd-8eda-4e98-ba1c-da9c9ef23a22"
   ],
-  "questionCount": 4,
+  "questionCount": 5,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -199970,9 +200141,10 @@
    "W02-SU-759",
    "W5H218",
    "W5H220",
-   "W5I135"
+   "W5I135",
+   "MEDMCQA-8c9ca9ab-aed4-4f6d-9dc7-9590f2400f7f"
   ],
-  "questionCount": 9,
+  "questionCount": 10,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -201477,9 +201649,22 @@
    "W02-SU-980",
    "W02-SU-984",
    "W02-SU-985",
-   "W02-SU-989"
+   "W02-SU-989",
+   "MEDMCQA-1e40e1c4-05b2-4149-ab00-a7da61ca9681",
+   "MEDMCQA-1ff67f0c-e7de-4e4d-b703-fd2449bca47f",
+   "MEDMCQA-2942f594-51f8-4f52-b601-9f3a71dd78c2",
+   "MEDMCQA-613c213c-c815-49fd-ab80-8a4b4e4c36e4",
+   "MEDMCQA-6468d23c-c28c-4833-ae7e-fcc987d6c96d",
+   "MEDMCQA-73c76deb-3002-4091-9b42-c537316530d6",
+   "MEDMCQA-8bd67c1e-b1a0-4d37-9835-f346fda7c984",
+   "MEDMCQA-a64514b5-08c5-4c07-916f-3117c51e0034",
+   "MEDMCQA-ab43d860-2dcd-47ef-accd-27b6609b1154",
+   "MEDMCQA-dafad5d1-ec83-4570-a212-ddaa563e732f",
+   "MEDMCQA-ddefe153-c706-47a1-bd1d-012daf67262d",
+   "MEDMCQA-ecf3d3dc-ffa9-43cd-bd8a-cb41c97b9ac3",
+   "MEDMCQA-f3054b04-a05f-46af-93fa-433fa7c69217"
   ],
-  "questionCount": 34,
+  "questionCount": 47,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -201666,9 +201851,12 @@
    "W02-SU-976",
    "W02-SU-978",
    "W02-SU-981",
-   "W02-SU-988"
+   "W02-SU-988",
+   "MEDMCQA-77e97c2f-c3d6-4f43-87ff-099fe14ac6e1",
+   "MEDMCQA-db5029d5-bc0f-4ffd-9ad5-ea27d1c6ab45",
+   "MEDMCQA-df13303c-f99a-4865-8f6c-279fe43f90b7"
   ],
-  "questionCount": 43,
+  "questionCount": 46,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -203795,9 +203983,10 @@
    "W02-SU-960",
    "W02-SU-969",
    "W02-SU-991",
-   "W02-SU-992"
+   "W02-SU-992",
+   "MEDMCQA-438d1048-cbf0-452f-8a32-24584f29c267"
   ],
-  "questionCount": 179,
+  "questionCount": 180,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -210958,9 +211147,27 @@
    "W02-SU-994",
    "W02-SU-995",
    "W02-SU-997",
-   "W02-SU-998"
+   "W02-SU-998",
+   "MEDMCQA-01713b0a-ff39-4320-9abd-0ca7f74218cc",
+   "MEDMCQA-143ff031-a0c0-45fa-8fee-1e6d5051689a",
+   "MEDMCQA-2ca876fe-3af0-47d5-9b53-7075579b98d8",
+   "MEDMCQA-3aa8424d-28de-4787-b363-ce845a59ccc1",
+   "MEDMCQA-5595b6f5-5c98-4372-93d7-a41ad795d837",
+   "MEDMCQA-6077a203-743c-419b-b0fa-319f8b351d5b",
+   "MEDMCQA-62cfed4e-0974-4e8e-b2c8-5169c88bc88a",
+   "MEDMCQA-67920c05-612b-4bd6-8ff6-96d4f541630a",
+   "MEDMCQA-6bb51529-4e29-4d8d-998d-f470cd498c46",
+   "MEDMCQA-83ff3e2b-34f5-43c2-9565-8f09c263ebe1",
+   "MEDMCQA-88842b9c-bdf9-4863-b34a-0a84f4a03767",
+   "MEDMCQA-891a58d8-d9f6-4d25-b7ea-13b780a04fbb",
+   "MEDMCQA-9b5248f7-bda0-487e-ab33-8d4bc85162e7",
+   "MEDMCQA-c2fde556-3d51-45ef-b019-7ca3744b8c51",
+   "MEDMCQA-d54aca8d-983d-4eb7-85e8-dd8853709c7e",
+   "MEDMCQA-dfd3804d-447e-4ec9-9653-db0d413bb05f",
+   "MEDMCQA-e8b7862d-0999-4d2c-97c4-2d3b82c91295",
+   "MEDMCQA-fad62936-b769-4009-80a0-d866c1ef3e8a"
   ],
-  "questionCount": 109,
+  "questionCount": 127,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",
@@ -211184,9 +211391,14 @@
    "W02-SU-948",
    "W02-SU-949",
    "W02-SU-963",
-   "W02-SU-965"
+   "W02-SU-965",
+   "MEDMCQA-0c1a9bcb-5f6c-44e8-b2c7-67d7a9c7ad54",
+   "MEDMCQA-1dbf3d7b-cc5a-47aa-b505-632e5447e0e1",
+   "MEDMCQA-4e7a7c8e-9359-47f9-ab5a-c52346bc4266",
+   "MEDMCQA-b2f5d42c-9022-4ffb-8809-ce0dc60c83ed",
+   "MEDMCQA-f733951f-60fc-49e9-837f-71d64f195124"
   ],
-  "questionCount": 83,
+  "questionCount": 88,
   "readyForStudy": false,
   "review": {
    "status": "ai-normalised",

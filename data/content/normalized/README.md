@@ -41,3 +41,15 @@ This folder is generated from `data/content/expansion/*.json`. Those raw files a
 - Every concept has `readyForStudy: false` and `review.status: "ai-normalised"`, with `clinicianReviewedBy: null`.
 - Per the product rule, a concept enters study only after a named clinician signs off its card and items.
 - Only 332 concepts have the ≥5 questions the UX needs (3 practice + 2 retest).
+
+## MedMCQA draft batch MCQA01
+
+MCQA01 adds 212 text-only, single-answer questions across 55 existing concepts. It uses the coverage candidates from comparison run `e96f15258cff`. Each row preserves the source UUID, split, line, and SHA-256. The import keeps the original option order and converts MedMCQA's 1-based key to Recall's 0-based answer index. The original explanation is kept on the keyed option when available. The source omits an explanation on one question and separate distractor rationales on this batch.
+
+The questions enter the same draft review workflow as the rest of the bank. The dataset link provides attribution. Reviewers still record the exact-version decisions used by Recall's release gate.
+
+```sh
+node ops/import-traps-bank.mjs --batch MCQA01 --dry-run
+```
+
+MedMCQA was introduced by Ankit Pal, Logesh Kumar Umapathi, and Malaikannan Sankarasubbu in CHIL 2022. [Paper](https://proceedings.mlr.press/v174/pal22a.html) · [Source repository](https://github.com/medmcqa/medmcqa)
