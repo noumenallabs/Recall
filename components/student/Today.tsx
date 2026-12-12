@@ -2,6 +2,9 @@ import Link from 'next/link';
 import {LinkButton} from '../ui';
 import type {Home, MissReason, Overview, Progress, RegisterRow} from '../../lib/traps';
 import {formatDay, plural} from './format';
+import {ActivityBars, ProgressRing, StreakDots} from '../svg/Charts';
+import {BlueprintEmptyPreview} from '../svg/EditorialArt';
+import {TrapUnderline, VerdictCheck, VerdictCross} from '../svg/ExamPrimitives';
 
 /** Review schedule, today’s paper and the examiner’s notes. An unfinished baseline comes first. */
 export default function Today({overview, progress, home}: {overview: Overview; progress: Progress; home: Home}) {
@@ -76,11 +79,32 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           <p className="home-lede">{lede}</p>
           {progress.answered > 0 ? (
             <div className="goal-ring-row" aria-label={`Daily target: ${paperDone} of ${size} questions answered today`}>
-              <span className="goal-ring-row__pill">
-                Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%){extraDone > 0 ? ` · ${extraDone} extra` : ''}
-              </span>
+              <div className="goal-ring-cluster">
+                <ProgressRing
+                  value={paperDone}
+                  max={Math.max(1, size)}
+                  size={44}
+                  tone={paperDone >= size ? 'ok' : 'blue'}
+                  label={`Daily goal ${dailyGoalPct}% complete`}
+                />
+                <span className="goal-ring-row__pill">
+                  Today: <strong>{paperDone}/{size}</strong> ({dailyGoalPct}%){extraDone > 0 ? ` · ${extraDone} extra` : ''}
+                </span>
+              </div>
               {progress.streak > 0 ? (
-                <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+                <div className="goal-ring-cluster">
+                  <StreakDots
+                    days={Array.from({length: 7}, (_, idx) => {
+                      const fromEnd = 6 - idx;
+                      return {
+                        label: `Day ${idx + 1}`,
+                        met: fromEnd < Math.min(7, progress.streak),
+                        today: idx === 6,
+                      };
+                    })}
+                  />
+                  <span className="goal-ring-row__meta">{plural(progress.streak, 'active day', 'active days')}</span>
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -104,13 +128,16 @@ export default function Today({overview, progress, home}: {overview: Overview; p
               <div className="home-row">
                 <h2 className="home-h3">Scheduled for the next 7 days</h2>
               </div>
-              <div className="forecast" role="img" aria-label={home.forecast.map((f) => `${weekday(f.day)}: ${f.count} scheduled`).join(', ')}>
+              <ActivityBars
+                days={home.forecast.map((f) => ({label: weekday(f.day), count: f.count, overflow: peakDay?.day === f.day && peak > size}))}
+                goal={size}
+                width={320}
+                height={104}
+                label={home.forecast.map((f) => `${weekday(f.day)}: ${f.count} scheduled`).join(', ')}
+              />
+              <div style={{display: 'grid', gridTemplateColumns: `repeat(${home.forecast.length}, 1fr)`, textAlign: 'center', marginTop: 4}} aria-hidden="true">
                 {home.forecast.map((f) => (
-                  <div key={f.day} className="forecast__day" data-peak={peakDay?.day === f.day}>
-                    <span className="forecast__n">{f.count}</span>
-                    <i className="forecast__bar" style={{height: peak ? `${Math.round((f.count / peak) * 84)}px` : '2px'}} />
-                    <span className="forecast__label">{weekday(f.day)}</span>
-                  </div>
+                  <span key={f.day} className="forecast__label">{weekday(f.day)} · {f.count}</span>
                 ))}
               </div>
               {peakDay && peak > 1 ? (
@@ -122,6 +149,9 @@ export default function Today({overview, progress, home}: {overview: Overview; p
           ) : progress.answered === 0 && questionCount > 0 ? (
             <div className="home-paper">
               <h2 className="home-h3">Your review schedule</h2>
+              <div style={{margin: '10px 0'}}>
+                <BlueprintEmptyPreview />
+              </div>
               <p className="home-muted">
                 Once you check your first few answers, this shows how many questions are due each day this week, and which of the {plural(subjectCount, 'subject', 'subjects')} you’ve covered.
               </p>
@@ -233,7 +263,7 @@ function Sheet({paper, size}: {paper: Home['paper']; size: number}) {
                 title={LETTERS[j]}
               />
             ))}
-            <span className="sheet__mark" aria-hidden="true">{a ? (a.correct ? '✓' : a.sure ? <>✗<span className="sheet__sure">sure!</span></> : '✗') : ''}</span>
+            <span className="sheet__mark" aria-hidden="true" style={{display: 'inline-flex', alignItems: 'center', gap: 3}}>{a ? (a.correct ? <VerdictCheck size={14} /> : a.sure ? <><VerdictCross size={14} ringed /><span className="sheet__sure">sure!</span></> : <VerdictCross size={14} />) : ''}</span>
           </div>
         );
       })}
@@ -274,7 +304,10 @@ function Notes({home, progress, latestGt, studyable}: {home: Home; progress: Pro
   }
   return (
     <section className="home-lead" aria-labelledby="notes-h">
-      <h2 id="notes-h" className="home-h2">Examiner’s notes</h2>
+      <div>
+        <h2 id="notes-h" className="home-h2" style={{marginBottom: 2}}>Examiner’s notes</h2>
+        <TrapUnderline width={56} />
+      </div>
       {notes.length === 0 ? (
         <p className="home-lede">Notes appear here as you answer: blind spots, the mistakes you repeat, and how much you keep.</p>
       ) : (

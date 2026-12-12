@@ -4,6 +4,7 @@ import type {Confidence, OptionState} from '../ui';
 import type {Graded} from '../../lib/traps';
 import {formatDay} from './format';
 import {QuestionIssueForm} from './QuestionIssueForm';
+import {MarginCaret, VerdictCheck, VerdictCross} from '../svg/ExamPrimitives';
 
 type GradeFeedback = Graded & {
   versionId?: string;
@@ -59,7 +60,6 @@ function optionState(index: number, selected: readonly number[], answer: readonl
 }
 
 function reviewSources(raw?: GradeFeedback['sources']) {
-  // Grading supplies only learner-visible anchors. Check the protocol again at the rendering boundary.
   return (raw ?? []).filter((source) => {
     try {
       const url = new URL(source.url);
@@ -120,8 +120,6 @@ export function QuestionView({
     optionRefs.current[next]?.focus();
   }
 
-  // Picking an option reveals the confidence row under the options. On a phone it can land under
-  // the sticky Check bar, which then looks dead. Bring the row into view above the bar.
   useEffect(() => {
     if (!showConfidence) return;
     const row = confidenceRef.current;
@@ -151,6 +149,7 @@ export function QuestionView({
             ref={(node) => { optionRefs.current[index] = node; }}
             letter={letter(index)}
             state={optionState(index, chosen, answer, reveal !== null)}
+            ringedWrong={reveal !== null && !reveal.correct && confidence === 'sure'}
             disabled={reveal !== null}
             onClick={() => onSelect(index)}
             onKeyDown={(event) => onOptionKeyDown(event, index)}
@@ -166,7 +165,7 @@ export function QuestionView({
       {showConfidence ? (
         <div ref={confidenceRef} className="student-question__confidence">
           <p className="student-question__prompt" id={promptId}>
-            {multiple ? 'How sure are you?' : 'How sure are you? Tap to check.'}
+            How sure are you? Then tap Check answer.
           </p>
           <ConfidenceStrip label="How sure are you?" labelId={promptId} value={confidence} onChange={onConfidence} />
         </div>
@@ -181,7 +180,9 @@ export function QuestionView({
             aria-live="polite"
             tabIndex={-1}
           >
-            <span aria-hidden="true">{reveal.correct ? '✓ ' : '✗ '}</span>
+            <span aria-hidden="true" style={{display: 'inline-flex', verticalAlign: 'middle', marginRight: 6}}>
+              {reveal.correct ? <VerdictCheck size={18} animate /> : <VerdictCross size={18} ringed={confidence === 'sure'} animate />}
+            </span>
             {reveal.correct ? 'Right.' : 'Not this one.'}
             {verdictNote(reveal.correct, askConfidence, confidence)}
             <span className="sr-only">
@@ -199,7 +200,10 @@ export function QuestionView({
             ))}
             {distractors.length > 0 ? (
               <details className="why-not-details" open={!reveal.correct}>
-                <summary>Why not {distractors.map(letter).join(', ')}?</summary>
+                <summary style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                  <MarginCaret size={14} />
+                  <span>Why not {distractors.map(letter).join(', ')}?</span>
+                </summary>
                 <div className="why-not-details__list">
                   {distractors.map((index) => {
                     const wasPicked = chosen.includes(index);
@@ -219,7 +223,10 @@ export function QuestionView({
           </section>
           {due ? <p className="student-question__due">Next review: <time dateTime={due}>{formatDay(due)}</time>.</p> : null}
           <details className="student-review-details">
-            <summary>Review &amp; sources</summary>
+            <summary style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+              <MarginCaret size={14} />
+              <span>Review &amp; sources</span>
+            </summary>
             <dl>
               <div>
                 <dt>Review</dt>

@@ -9,6 +9,7 @@ import {
   simulateNegativeMarking,
   type ExamType,
 } from '../../lib/calibration';
+import { CalibrationGauge, SubjectBulletBar } from '../svg/Charts';
 
 export interface CalibrationCoachProps {
   subjects: SubjectScore[];
@@ -86,6 +87,15 @@ export function CalibrationCoach({
         <strong>{analysis.calibrationSummary}</strong>
       </p>
 
+      <div style={{ margin: '4px 0' }}>
+        <CalibrationGauge
+          gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
+          penaltyMarks={simulation.marksLostVsSkip}
+          width={280}
+          height={38}
+        />
+      </div>
+
       <div className="goal-ring-row">
         <span className="goal-ring-row__pill">
           Confident errors: <strong>{simulation.wrongCount}</strong> ({analysis.overallOverconfidencePct}%)
@@ -100,21 +110,35 @@ export function CalibrationCoach({
 
       {topSubjects.length > 0 ? (
         <ul className="student-list">
-          {topSubjects.map((item) => (
-            <li key={item.subject} className="student-item">
-              <div className="student-item__main">
-                <p className="student-row__title">{item.subject}</p>
-                <p className="ui-small student-muted">
-                  {item.answered > 0
-                    ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
-                    : 'Logged from blind-spot traps'}
-                </p>
-              </div>
-              <span className="msheet-pen">
-                {item.sureWrongCount} sure-wrong
-              </span>
-            </li>
-          ))}
+          {topSubjects.map((item) => {
+            const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : Math.min(100, item.sureWrongCount * 10);
+            return (
+              <li key={item.subject} className="student-item">
+                <div className="student-item__main">
+                  <p className="student-row__title">{item.subject}</p>
+                  <p className="ui-small student-muted">
+                    {item.answered > 0
+                      ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
+                      : 'Logged from blind-spot traps'}
+                  </p>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                  <SubjectBulletBar
+                    value={overPct}
+                    max={100}
+                    marker={10}
+                    tone={overPct >= 10 ? 'pen' : 'blue'}
+                    width={100}
+                    height={14}
+                    label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
+                  />
+                  <span className="msheet-pen">
+                    {item.sureWrongCount} sure-wrong
+                  </span>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
 

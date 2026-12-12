@@ -2,6 +2,7 @@
 
 import {useRef} from 'react';
 import type {KeyboardEvent} from 'react';
+import {ConfidenceStroke} from '../svg/ExamPrimitives';
 import {cx} from './cx';
 
 export type Confidence = 'sure' | 'unsure' | 'guess';
@@ -66,8 +67,10 @@ export function ConfidenceStrip({label, labelId, value, onChange, disabled = fal
             disabled={disabled}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
+            style={{display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 4}}
           >
-            {option.label}
+            <span>{option.label}</span>
+            <ConfidenceStroke level={option.value} />
           </button>
         );
       })}

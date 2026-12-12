@@ -1,23 +1,39 @@
 const n = (x: number) => x.toLocaleString('en-IN');
 
 /**
- * One stacked bar: right (solid blue), wrong (red, hatched so it never relies on colour alone),
- * then not yet answered (the track). Segments are separated by a 2px gap.
- * The numbers are always in the row's own text too; the segments carry hover tooltips.
+ * One stacked percentage-width SVG bar (no viewBox so #recall-hatch-pen never stretches):
+ * right (solid blue), wrong (crimson diagonal hatch), then unseen (surface track).
  */
 export function CoverageBar({right, wrong, total, label}: {right: number; wrong: number; total: number; label: string}) {
   const pct = (x: number) => (total > 0 ? (x / total) * 100 : 0);
   const unseen = Math.max(0, total - right - wrong);
+  const rightW = pct(right);
+  const wrongW = pct(wrong);
   return (
-    <div
+    <svg
       className="cov"
+      width="100%"
+      height={8}
       role="img"
       aria-label={`${label}: ${n(right)} right, ${n(wrong)} wrong, ${n(unseen)} not answered, of ${n(total)}`}
+      style={{display: 'block', borderRadius: 4, overflow: 'hidden'}}
     >
-      {right > 0 ? <span className="cov__seg" data-s="right" style={{flexBasis: `${pct(right)}%`}} data-tip={n(right)} data-tip-label="right" /> : null}
-      {wrong > 0 ? <span className="cov__seg" data-s="wrong" style={{flexBasis: `${pct(wrong)}%`}} data-tip={n(wrong)} data-tip-label="wrong last time" /> : null}
-      {unseen > 0 ? <span className="cov__seg" data-s="unseen" style={{flexBasis: `${pct(unseen)}%`}} data-tip={n(unseen)} data-tip-label="not answered yet" /> : null}
-    </div>
+      <rect x="0%" y="0" width="100%" height="8" fill="var(--surface-2)" />
+      {right > 0 ? (
+        <rect x="0%" y="0" width={`${rightW.toFixed(2)}%`} height="8" fill="var(--ink-blue)" />
+      ) : null}
+      {wrong > 0 ? (
+        <rect
+          x={`${rightW.toFixed(2)}%`}
+          y="0"
+          width={`${wrongW.toFixed(2)}%`}
+          height="8"
+          fill="url(#recall-hatch-pen)"
+          stroke="var(--pen)"
+          strokeWidth="1"
+        />
+      ) : null}
+    </svg>
   );
 }
 

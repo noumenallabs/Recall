@@ -7,6 +7,7 @@ import {
   buildCountdownPlan,
 } from '../../lib/countdown-planner';
 import type { RegisterRow } from '../../lib/traps';
+import { TimelineBar } from '../svg/Charts';
 
 const STORAGE_KEY = 'recall.planner.v1';
 const DEFAULT_HORIZON_DAYS = 90;
@@ -138,6 +139,29 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
           </span>
         </div> : null}
       </div>
+
+      {plan.daysLeft > 0 ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <TimelineBar
+            segments={[
+              { frac: Math.max(0, plan.effectiveStudyDays), tone: 'blue' },
+              { frac: Math.min(plan.daysLeft, plan.bufferDays), tone: 'ink-hatch' },
+            ]}
+            markerFrac={plan.daysLeft > 0 ? Math.min(0.95, 1 / Math.max(1, plan.daysLeft)) : 0}
+            markerDanger={!plan.onTrack}
+            height={18}
+            label={`Exam runway: ${plan.effectiveStudyDays} active study days and ${plan.bufferDays}-day review buffer`}
+          />
+          <TimelineBar
+            segments={[
+              { frac: Math.max(0, plan.dailyReviewTarget), tone: 'blue' },
+              { frac: Math.max(0, plan.dailyNewTarget), tone: 'blue-soft' },
+            ]}
+            height={12}
+            label={`Daily split: ${plan.dailyReviewTarget} review and ${plan.dailyNewTarget} new questions`}
+          />
+        </div>
+      ) : null}
 
       <div className="home-row" style={{ flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
         <label htmlFor="countdown-exam-date" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
