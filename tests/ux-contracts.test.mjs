@@ -82,12 +82,12 @@ test('settings wording separates preferences, data and access, and is honest abo
   const form = src('components/student/SettingsForm.tsx');
   assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
   assert.match(page, /<SignOutForm/);
-  assert.match(page, /aria-labelledby="access-heading"/);
-  assert.match(form, /Study preferences/);
-  assert.match(form, /Your data/);
-  assert.match(form, /not a sign-in or restore code/);
+  assert.match(form, /aria-labelledby="prefs-heading"/);
+  assert.match(form, /aria-labelledby="data-heading"/);
+  assert.match(form, /aria-labelledby="access-heading"/);
+  assert.match(form, /Not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
-  assert.match(form, /Recall doesn't send reminders yet/);
+  assert.match(form, /Saved only\. No reminders yet\./);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {
