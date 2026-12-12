@@ -60,7 +60,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  await page.getByRole('link',{name:'Back to home'}).click();
 
  // Study: card first, then the question; grading happens on the server.
- await page.getByRole('link',{name:'Read',exact:true}).click();
+ await page.getByRole('link',{name:/Trap cards? to read/}).click();
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
  await expect(page.getByText('Clinician-reviewed',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'I’ve read it. Test me'}).click();
