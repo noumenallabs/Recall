@@ -38,10 +38,12 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await expect(page.getByText('Fixture core idea.',{exact:false})).toBeVisible();
  expect(await page.content()).not.toContain('answerIndex');
 
- // Settings says progress is tied to this browser; Start over begins a new guest.
+ // Settings says progress is tied to this browser; leaving the guest profile asks first.
  await page.goto('/settings');
  await expect(page.getByText(/browser/i).filter({hasText:/cookie|guest profile/i}).first()).toBeVisible();
- await page.getByRole('button',{name:'Start over'}).click();
+ await page.getByRole('button',{name:'Leave this guest profile'}).click();
+ await expect(page.getByText(/the only way back to it/i)).toBeVisible();
+ await page.getByRole('button',{name:'Leave guest profile'}).click();
  await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
 });
 

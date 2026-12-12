@@ -1,9 +1,9 @@
 import {requireStudent} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
-import {Button} from '../../../components/ui';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {overview} from '../../../lib/traps';
 import {signOut} from '../../actions';
+import {SignOutForm} from '../../../components/student/SignOutForm';
 import {verifiedUser} from '../../../lib/session';
 
 export const dynamic = 'force-dynamic';
@@ -30,17 +30,16 @@ export default async function SettingsPage() {
           </p>
         </section>
 
-        {guest && (
-          <p className="ui-small student-muted">
-            Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this browser;
-            starting over or clearing cookies can cut off access. To remove saved study data, use Delete all my data above.
-          </p>
-        )}
-        <form action={signOut}>
-          <Button type="submit" variant="secondary" size="lg" className="student-cta">
-            {guest ? 'Start over' : 'Sign out'}
-          </Button>
-        </form>
+        <section className="student-section" aria-labelledby="access-heading">
+          <h2 id="access-heading" className="ui-heading">Access</h2>
+          {guest && (
+            <p className="ui-small student-muted">
+              Your answers are saved to a guest profile on Recall. Your access to that progress is tied to this browser;
+              clearing cookies can cut off access. To remove saved study data, use Delete all my data under Your data.
+            </p>
+          )}
+          <SignOutForm action={signOut} guest={guest} />
+        </section>
       </div>
     </main>
   );
