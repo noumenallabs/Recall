@@ -293,3 +293,23 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
  await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });
+
+test('a tapped tab shows it is loading at once, even when the server is slow',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.goto('/traps');
+ const nav=page.getByRole('navigation',{name:'Primary'}).last();
+ await expect(nav).toBeVisible();
+ // Hold the next page's server render so the in-between state can be seen.
+ let release:()=>void=()=>{};
+ const held=new Promise<void>(r=>{release=r;});
+ await page.route(url=>url.pathname==='/progress',async route=>{await held;await route.continue();});
+ await nav.getByRole('link',{name:'Mark sheet'}).click();
+ await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(1);
+ // The dim fades in over 120 ms, so wait for it rather than reading the first frame.
+ await expect.poll(async()=>Number(await page.locator('main').first().evaluate(el=>getComputedStyle(el).opacity))).toBeLessThan(1);
+ release();
+ await expect(page).toHaveURL(/\/progress$/);
+ await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(0);
+});

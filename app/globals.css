@@ -3635,3 +3635,47 @@ main:has(.guide) {
   }
 }
 
+
+/* ---------- Navigation feedback & loading ---------- */
+
+/* Tabs answer the tap at once: no double-tap zoom delay, a press state, and a loading bar on the
+   tab that was tapped while its page renders on the server. */
+.ui-nav__link,
+.ui-topnav__link {
+  position: relative;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 80ms ease, opacity 80ms ease;
+}
+.ui-nav__link:active,
+.ui-topnav__link:active { transform: scale(0.96); }
+
+.ui-nav__pending { display: none; }
+.ui-nav__pending[data-pending="true"] {
+  display: block;
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink-blue, var(--accent));
+  animation: ui-nav-pending 0.9s ease-in-out infinite alternate;
+}
+.ui-nav__link .ui-nav__pending[data-pending="true"] { top: 0; }
+.ui-topnav__link .ui-nav__pending[data-pending="true"] { bottom: 2px; left: 15%; right: 15%; }
+.ui-nav__link:has(.ui-nav__pending[data-pending="true"]),
+.ui-topnav__link:has(.ui-nav__pending[data-pending="true"]) { color: var(--ink); }
+
+@keyframes ui-nav-pending {
+  from { opacity: 0.35; transform: scaleX(0.6); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+.student-main,
+main { transition: opacity 120ms ease; }
+/* While a tapped tab's page renders, the current page dims and stops taking taps, so the press is
+   visibly received. Pure CSS off the pending mark, so pages work unchanged without JavaScript. */
+body:has(.ui-nav__pending[data-pending="true"]) main {
+  opacity: 0.55;
+  pointer-events: none;
+}
