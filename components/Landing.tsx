@@ -1,6 +1,8 @@
 import {buttonClassName} from './ui/Button';
 import {ForecastChartHero, OmrSheetHero, StepCircle} from './svg/EditorialArt';
 import {TrapUnderline} from './svg/ExamPrimitives';
+import {MakerMark} from './brand/MakerMark';
+import {MAKER_NAME} from '../lib/brand';
 
 /**
  * Signed-out landing for guest mode, in the marked-script look: the pitch on
@@ -52,6 +54,10 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
           <p>Thirty days later, compare how you did on the same eligible questions. This measures repeat-question recall, not exam readiness.</p>
         </div>
       </section>
+      <footer className="land-foot">
+        <p>Recall is made by <MakerMark /></p>
+        <p>© 2026 {MAKER_NAME}</p>
+      </footer>
     </main>
   );
 }

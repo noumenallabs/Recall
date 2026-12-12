@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {useEffect} from 'react';
 import {buttonClassName} from '../ui/Button';
+import {MakerMark} from '../brand/MakerMark';
 
 /**
  * Shared body of the error pages. Server errors arrive with a generic message and a digest that
@@ -24,6 +25,7 @@ export function ErrorView({error, retry, inApp = false}: {error: unknown; retry:
           <Link href="/" className={buttonClassName('secondary')}>Back to Recall</Link>
         </div>
         {digest ? <p className="error-view__ref">Reference: {digest}</p> : null}
+        <p className="maker-line">Recall · <MakerMark /></p>
       </article>
     </main>
   );
