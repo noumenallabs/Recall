@@ -2817,7 +2817,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 
 .svg-hand-note {
   font-family: var(--font-hand);
-  color: var(--pen);
+  color: var(--ink-blue);
   font-size: 0.95rem;
   line-height: 1;
   pointer-events: none;

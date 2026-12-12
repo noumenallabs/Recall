@@ -165,7 +165,7 @@ export function QuestionView({
       {showConfidence ? (
         <div ref={confidenceRef} className="student-question__confidence">
           <p className="student-question__prompt" id={promptId}>
-            {multiple ? 'How sure are you?' : 'How sure are you? Tap to check.'}
+            How sure are you? Then tap Check answer.
           </p>
           <ConfidenceStrip label="How sure are you?" labelId={promptId} value={confidence} onChange={onConfidence} />
         </div>
