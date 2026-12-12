@@ -1,0 +1,201 @@
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import random
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "ops"))
+from question_bank_matching import Question, exact_groups, fallback_pairs, prefix_pairs  # noqa: E402
+
+
+def question(stem, options, key, **kwargs):
+    return Question(kwargs.pop("bank", "recall"), "fixture", kwargs.pop("line", 1), "S1", "hash",
+                    stem=stem, options=tuple(options), mode="single", key=(key,), **kwargs)
+
+
+def write_lines(path, values):
+    path.write_text("".join(json.dumps(value) + "\n" for value in values), encoding="utf-8")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+class MatchingTests(unittest.TestCase):
+    def test_only_order_independent_equivalents_can_link(self):
+        stem = "Select the largest value."
+        rows = [
+            question(stem, ["one", "two"], 1, released=True),
+            question(stem, ["two", "one"], 0, bank="medmcqa"),
+            question("Select the smallest value.", ["two", "one"], 1, bank="medmcqa", line=2),
+            question("Select the statement above.", ["one", "two"], 1, line=2),
+            question("Select the statement above.", ["two", "one"], 0, bank="medmcqa", line=3),
+            question("Select 1.5 g.", ["yes", "no"], 0, line=3),
+            question("Select 15 g.", ["yes", "no"], 0, bank="medmcqa", line=4),
+            question("Select.", ["Yes", "yes"], 0, line=4),
+            question("Select.", ["yes", "Yes"], 1, bank="medmcqa", line=5),
+        ]
+        families, _, winners = exact_groups(rows)
+        self.assertEqual(len(families), 1)
+        self.assertEqual(winners, {0: 0, 1: 0})
+
+    def test_switching_key_holds_the_entire_family(self):
+        rows = [
+            question("Which value is odd?", ["one", "two", "four"], 0),
+            question("Which value is odd?", ["two", "four", "one"], 0, bank="medmcqa"),
+            question("Which value is odd?", ["one", "two", "four"], 0, line=2),
+        ]
+        families, _, winners = exact_groups(rows)
+        self.assertEqual(families[0]["kind"], "exact_key_conflict")
+        self.assertEqual(winners, {})
+        self.assertTrue(all("exact_key_conflict" in row.related for row in rows))
+
+    def test_bounded_search_flags_saturated_rows(self):
+        rows = [question(f"Which shared number fits the puzzle {i}?", ["one", "two"], 1, line=i)
+                for i in range(30)]
+        with sqlite3.connect(":memory:") as conn:
+            self.assertTrue(list(fallback_pairs(conn, rows)))
+        self.assertTrue(all(row.search_limited for row in rows))
+
+    def test_prefix_search_matches_brute_force(self):
+        rng = random.Random(27)
+        vocabulary = "one two three four five six seven eight nine ten".split()
+        rows = [question(" ".join(rng.choices(vocabulary, k=rng.randint(0, 12))), ["x", "y"], 1, line=i)
+                for i in range(160)]
+        rows.extend([question("one two three four", ["x", "y"], 1, line=161),
+                     question("one two three four five", ["x", "y"], 1, line=162)])
+        expected = set()
+        for i, j in itertools.combinations(range(len(rows)), 2):
+            a, b = rows[i].stem_grams, rows[j].stem_grams
+            if a and b and 5 * len(a & b) >= 3 * len(a | b):
+                expected.add((i, j))
+        self.assertEqual({(i, j) for i, j, _ in prefix_pairs(rows)}, expected)
+
+
+class ComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.recall = self.root / "recall"
+        (self.recall / "questions").mkdir(parents=True)
+        (self.recall / "concepts.json").write_text(json.dumps([
+            {"conceptId": "MED-arithmetic", "subject": "Medicine", "title": "Arithmetic", "aliases": ["numbers"]},
+            {"conceptId": "ANE-arithmetic", "subject": "Anaesthesia", "title": "Arithmetic", "aliases": []},
+        ]), encoding="utf-8")
+        options = [{"text": text, "rationale": "PRIVATE_RATIONALE"} for text in ["one", "two", "three", "four"]]
+        write_lines(self.recall / "questions" / "MED.jsonl", [
+            {"id": "q-exact", "conceptId": "MED-arithmetic", "stem": "PRIVATE_STEM Which is the largest number?",
+             "options": options, "answerIndex": 3},
+            {"id": "q-key", "conceptId": "MED-arithmetic", "stem": "Which value is the smallest?",
+             "options": options, "answerIndex": 0},
+            {"id": "q-near", "conceptId": "MED-arithmetic",
+             "stem": "Choose the value greater than two but smaller than four from this list of integers.",
+             "options": options, "answerIndex": 2},
+        ])
+        self.external = self.root / "private-source"
+        self.external.mkdir()
+        self.manifest = self.external / "manifest.json"
+
+    def med(self, identity, stem, cop, subject="Medicine", choice="single"):
+        return {"id": identity, "question": stem, "cop": cop, "choice_type": choice, "subject_name": subject,
+                "topic_name": "Arithmetic", "opa": "four", "opb": "two", "opc": "three", "opd": "one",
+                "exp": "PRIVATE_EXTERNAL_EXPLANATION"}
+
+    def create_manifest(self, authorized=True):
+        train = [
+            self.med("ext-exact", "PRIVATE_STEM Which is the largest number?", 1, subject="Anesthesia"),
+            self.med("ext-key", "Which value is the smallest?", 1),
+            self.med("ext-near", "Choose the value greater than two but smaller than seven from this list of integers.",
+                     3, subject="Anesthesia"),
+            self.med("ext-multi", "Which values are even?", 1, choice="multi"),
+            {"id": "ext-incomplete"},
+        ]
+        splits = {
+            "train": (train, 1),
+            "validation": ([self.med("ext-zero", "Which value is the smallest?", 3)], 0),
+            "test": ([self.med("ext-withheld", "PRIVATE_STEM Which is the largest number?", 1)], None),
+        }
+        files = []
+        for name, (data, base) in splits.items():
+            file = self.external / f"{name}.jsonl"
+            files.append({"name": name, "file": file.name, "rows": len(data),
+                          "sha256": write_lines(file, data), "keyBase": base})
+        obj = {"dataset": "MedMCQA", "revision": "synthetic", "scope": "complete",
+               "format": "medmcqa-jsonl", "privateProcessingAuthorized": authorized,
+               "permissionRef": "synthetic fixture authored for this test", "splits": files}
+        self.manifest.write_text(json.dumps(obj), encoding="utf-8")
+        return obj
+
+    def run_comparison(self, *extra, out="results"):
+        return subprocess.run(
+            [sys.executable, "-B", str(REPO / "ops" / "compare-question-banks.py"), "--recall-dir", str(self.recall),
+             "--output-dir", str(self.root / out), *[str(arg) for arg in extra]],
+            capture_output=True, text=True, check=False,
+        )
+
+    def test_full_comparison_is_deterministic_and_keeps_unverified_versions_private(self):
+        self.create_manifest()
+        release = self.root / "release.json"
+        release.write_text(json.dumps({"releaseId": "release-1", "items": [
+            {"itemId": "db-item-1", "versionId": "version-1", "sha256": "1" * 64, "kind": "question",
+             "sourceId": "q-exact", "conceptId": "MED-arithmetic"},
+            {"itemId": "db-item-2", "versionId": "version-2", "sha256": "2" * 64, "kind": "question",
+             "sourceId": "live-only", "conceptId": "MED-arithmetic"},
+            {"itemId": "db-note-1", "versionId": "note-1", "sha256": "3" * 64, "kind": "note"},
+        ]}), encoding="utf-8")
+        args = ("--medmcqa-manifest", self.manifest, "--release-snapshot", release)
+        result = self.run_comparison(*args)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.run_comparison(*args, out="again")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        out = self.root / "results"
+        for file in out.iterdir():
+            self.assertEqual(file.read_bytes(), (self.root / "again" / file.name).read_bytes())
+            self.assertNotIn(b"PRIVATE_", file.read_bytes())
+        report = json.loads((out / "report.json").read_text())
+        self.assertEqual(report["rows"], 10)
+        self.assertEqual(report["scope"], "full_declared_comparison")
+        self.assertEqual(report["medmcqaReleasePolicy"], "eval_only")
+        self.assertEqual(report["releaseQuestionsWithoutRecallSourceRow"], 1)
+        self.assertEqual(report["coverageBasis"], "release_snapshot_question_counts")
+        ledger = {row["sourceId"]: row for row in read_lines(out / "ledger.jsonl")}
+        self.assertEqual(ledger["q-exact"]["releaseBaseline"]["itemId"], "db-item-1")
+        self.assertEqual(ledger["ext-exact"]["equivalentTo"], ledger["q-exact"]["ref"])
+        self.assertEqual(ledger["ext-key"]["decision"], "hold")
+        self.assertEqual(ledger["q-key"]["decision"], "hold_existing_conflict")
+        self.assertEqual(ledger["ext-withheld"]["decision"], "hold")
+        self.assertIn("split_has_no_verified_keys", ledger["ext-withheld"]["blockers"])
+        self.assertIn("multiple_choice_needs_complete_key", ledger["ext-multi"]["blockers"])
+        self.assertIn("near_cross_bank", ledger["ext-near"]["signals"])
+        self.assertIsNone(ledger["ext-near"]["equivalentTo"])
+        self.assertIn("incomplete_question", ledger["ext-incomplete"]["blockers"])
+        self.assertEqual(ledger["ext-zero"]["family"], ledger["q-key"]["family"])
+
+    def test_unauthorized_manifest_fails_even_with_unavailable_split_files(self):
+        self.create_manifest(authorized=False)
+        (self.external / "train.jsonl").unlink()
+        result = self.run_comparison("--medmcqa-manifest", self.manifest)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("documented private-processing authorization", result.stderr)
+        self.assertFalse((self.root / "results").exists())
+
+    def test_artifact_drift_cannot_write_results(self):
+        self.create_manifest()
+        with (self.external / "train.jsonl").open("a", encoding="utf-8") as file:
+            file.write("\n")
+        result = self.run_comparison("--medmcqa-manifest", self.manifest)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("checksum or row count", result.stderr)
+        self.assertFalse((self.root / "results").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
