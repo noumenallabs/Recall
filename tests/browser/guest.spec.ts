@@ -307,7 +307,8 @@ test('a tapped tab shows it is loading at once, even when the server is slow',as
  await page.route(url=>url.pathname==='/progress',async route=>{await held;await route.continue();});
  await nav.getByRole('link',{name:'Mark sheet'}).click();
  await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(1);
- expect(Number(await page.locator('main').first().evaluate(el=>getComputedStyle(el).opacity))).toBeLessThan(1);
+ // The dim fades in over 120 ms, so wait for it rather than reading the first frame.
+ await expect.poll(async()=>Number(await page.locator('main').first().evaluate(el=>getComputedStyle(el).opacity))).toBeLessThan(1);
  release();
  await expect(page).toHaveURL(/\/progress$/);
  await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(0);
