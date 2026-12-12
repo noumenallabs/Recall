@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Recall redesign: Log a miss, redesigned</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#E9ECF2;display:flex;justify-content:center;padding:24px 0} .ph{box-shadow:0 0 0 1px #DDE3EE} .ph button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit} .ph .btn{background:#2340C8;color:#fff}
+
+.ph{--bg:#FFFFFF;--s2:#F4F6FA;--ink:#15171C;--ink2:#4A5060;--ink3:#6B7282;--line:#DDE3EE;--line2:#C9D2E3;--rule:#EEF2F8;
+--acc:#2340C8;--accs:#EEF1FC;--hold:#A9B7E8;--trap:#C81E33;--traps:#FDECEE;--ok:#1F7A4D;--oks:#E4F3EA;
+width:390px;height:844px;position:relative;overflow:hidden;background:#FFFFFF;color:#15171C;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif;font-size:15px;line-height:1.4;box-sizing:border-box}
+.ph *{box-sizing:border-box}
+.ph p,.ph h1,.ph h2,.ph h3{margin:0}
+.ph a{color:inherit;text-decoration:none}
+.ph [role=button],.ph [role=radio],.ph [role=tab],.ph [role=switch]{cursor:pointer}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.hand{font-family:Caveat,"Bradley Hand",cursive;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.top{height:52px;padding:0 8px 0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DDE3EE}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em}
+.ibtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#4A5060}
+.h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.015em}
+.h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:18px;line-height:1.25}
+.meta{font-size:13px;color:#4A5060}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:10px;background:#2340C8;color:#FFFFFF;font-size:16px;font-weight:600}
+.btn2{display:flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:10px;border:1px solid #C9D2E3;background:#FFFFFF;font-size:14px;font-weight:600;color:#15171C}
+.ph .link{color:#2340C8;font-weight:600;font-size:14px}
+.card{border:1px solid #DDE3EE;border-radius:12px;background:#FFFFFF}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:12px;background:#F4F6FA;border:1px solid #DDE3EE;font-size:12px;color:#4A5060;font-weight:500}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid #DDE3EE;background:#FFFFFF;display:flex}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;color:#4A5060;text-decoration:none}
+.nav a.on{color:#2340C8;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+.chev{color:#C9D2E3;flex:none}
+</style></head>
+<body>
+<div class="ph"><header class="top"><span class="brand">Recall</span><div class="row" style="gap:0"></div></header>
+<main style="padding:18px 20px 0">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <h1 class="h1" style="white-space:nowrap">Log a miss</h1>
+    <span class="meta num" style="padding-bottom:5px">Step 1 of 2</span>
+  </div>
+  <div style="display:flex;gap:4px;margin-top:12px" aria-hidden="true"><span style="flex:1;height:4px;border-radius:2px;background:#2340C8"></span><span style="flex:1;height:4px;border-radius:2px;background:#DDE3EE"></span></div>
+
+  <p style="font-size:13px;font-weight:600;color:#4A5060;margin-top:24px">Which test?</p>
+  <div role="radiogroup" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px"><button role="radio" aria-checked="true" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1.5px solid #2340C8;background:#EEF1FC;color:#2340C8">Marrow</button><button role="radio" aria-checked="false" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C9D2E3;background:#fff">PrepLadder</button><button role="radio" aria-checked="false" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C9D2E3;background:#fff">Cerebellum</button><button role="radio" aria-checked="false" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C9D2E3;background:#fff">DAMS</button><button role="radio" aria-checked="false" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C9D2E3;background:#fff">eGurukul</button><button role="radio" aria-checked="false" style="height:44px;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1px solid #C9D2E3;background:#fff">Other</button></div>
+
+  <label style="display:block;font-size:13px;font-weight:600;color:#4A5060;margin-top:22px">Test name</label>
+  <div style="margin-top:8px;height:50px;border-radius:10px;border:1.5px solid #2340C8;display:flex;align-items:center;padding:0 14px;font-size:16px">GT 14<span style="width:1.5px;height:20px;background:#2340C8;margin-left:1px"></span></div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row" style="height:50px;padding:0 14px;"><span style="flex:1;font-size:15px">Date</span><span style="font-size:15px;color:#4A5060">Today</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D2E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 6l6 6-6 6"></path></svg></div>
+    <div class="row" style="height:50px;padding:0 14px;border-top:1px solid #EEF2F8"><span style="flex:1;font-size:15px">Score</span><span style="font-size:15px;color:#4A5060">Optional</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9D2E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 6l6 6-6 6"></path></svg></div>
+  </div>
+</main>
+<div style="position:absolute;left:0;right:0;bottom:64px;padding:12px 20px">
+  <button class="btn">Next: mark the questions you missed</button>
+</div><nav class="nav" aria-label="Main"><a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"></path></svg><span>Home</span></a><a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 5v14"></path><path d="M9 5v14"></path><path d="M13 5v14"></path><path d="M16.5 5l3.5 14"></path></svg><span>Questions</span></a><a href="#" class="on" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 5v14"></path><path d="M5 12h14"></path></svg><span>Log a miss</span></a><a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M9 14l2 2 4-4"></path></svg><span>Mark sheet</span></a><a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 4H6v17h12V4h-3"></path><path d="M9 3h6v3H9z"></path><path d="M9 11h6"></path><path d="M9 15h4"></path></svg><span>My tests</span></a></nav></div>
+</body></html>
