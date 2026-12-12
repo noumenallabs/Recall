@@ -10755,7 +10755,7 @@
    "supine aspiration"
   ],
   "card": {
-   "core": "Each lung has ten bronchopulmonary segments, each centred on a segmental bronchus and artery, with pulmonary veins running between them as surgical planes. The right main bronchus is wider, shorter and more vertical than the left, so aspirated objects tend to lodge on the right.",
+   "core": "The right lung has ten bronchopulmonary segments; the left usually has eight to ten, because its apicoposterior and anteromedial segments are often fused. Each segment is centred on a segmental bronchus and artery, with pulmonary veins running between them as surgical planes. The right main bronchus is wider, shorter and more vertical than the left, so aspirated objects tend to lodge on the right.",
    "trap": "Trap: The left main bronchus is narrower and more horizontal, so aspiration usually goes to the right side and right lower lobe.",
    "sourceIds": [
     "AN15-N",
@@ -15523,7 +15523,7 @@
    "hoarseness"
   ],
   "card": {
-   "core": "Lateral medullary (Wallenberg) syndrome follows occlusion of the posterior inferior cerebellar or vertebral artery. The nucleus ambiguus lesion causes dysphagia, hoarseness and vertigo.",
+   "core": "Lateral medullary (Wallenberg) syndrome follows occlusion of the posterior inferior cerebellar or vertebral artery. Nucleus ambiguus involvement causes dysphagia and hoarseness; vestibular nuclei involvement causes vertigo and nystagmus.",
    "trap": "Trap: AICA occlusion gives lateral pontine syndrome with facial palsy and deafness. Anterior spinal artery occlusion gives medial medullary syndrome.",
    "sourceIds": [
     "AN20-Q1",
@@ -15827,7 +15827,7 @@
   ],
   "card": {
    "core": "The long thoracic nerve (C5 to C7) supplies serratus anterior and runs on the outer surface of that muscle along the medial axillary wall, where it is vulnerable during axillary dissection. Injury causes medial winging of the scapula, which is accentuated when the patient pushes against a wall.",
-   "trap": "Trap: Medial winging points to the long thoracic nerve; lateral winging suggests the dorsal scapular nerve supplying the rhomboids.",
+   "trap": "Trap: Medial winging points to the long thoracic nerve (serratus anterior); lateral winging points to the spinal accessory nerve (trapezius).",
    "sourceIds": [
     "AN01-N",
     "AN01-Q3",
@@ -23737,7 +23737,7 @@
    "mrp2"
   ],
   "card": {
-   "core": "Heme oxygenase in splenic macrophages cleaves senescent heme to biliverdin, releasing Fe²⁺ and carbon monoxide, the only endogenous source of CO. Biliverdin reductase then makes unconjugated bilirubin. Hepatocytes take it up through OATP1B1/1B3 and conjugate it with UGT1A1 before MRP2 exports it into bile.",
+   "core": "Heme oxygenase in splenic macrophages cleaves senescent heme to biliverdin, releasing Fe²⁺ and carbon monoxide; this is the main endogenous source of CO. Biliverdin reductase then makes unconjugated bilirubin. Hepatocytes take it up through OATP1B1/1B3 and conjugate it with UGT1A1 before MRP2 exports it into bile.",
    "trap": "Trap: Crigler-Najjar type I (absent UGT1A1) does not respond to phenobarbital; Dubin-Johnson (MRP2 defect) is conjugated, with a black liver.",
    "sourceIds": [
     "W5A371",
@@ -28533,7 +28533,7 @@
    "huntington"
   ],
   "card": {
-   "core": "Huntington disease is autosomal dominant, caused by an expanded CAG repeat (over 36) in HTT on chromosome 4p. The repeat is unstable in the germline, so anticipation causes earlier onset, especially through the father. Early loss of striatal medium spiny neurons disinhibits the thalamus, producing chorea. Caudate atrophy gives boxcar ventricles.",
+   "core": "Huntington disease is autosomal dominant, caused by an expanded CAG repeat (36 or more; 40 or more is fully penetrant) in HTT on chromosome 4p. The repeat is unstable in the germline, so anticipation causes earlier onset, especially through the father. Early loss of striatal medium spiny neurons disinhibits the thalamus, producing chorea. Caudate atrophy gives boxcar ventricles.",
    "trap": "Trap: Chorea with boxcar ventricles is Huntington disease, not Fragile X (CGG) or Friedreich ataxia (GAA).",
    "sourceIds": [
     "W5A438",
@@ -28605,8 +28605,8 @@
    "dysbetalipoproteinemia"
   ],
   "card": {
-   "core": "Type I hyperlipoproteinaemia is chylomicronaemia from ApoC-II deficiency, the cofactor for lipoprotein lipase. Triglycerides exceed 2,000 mg/dL, causing milky plasma, eruptive xanthomas and pancreatitis. Type III is ApoE2 homozygosity, which impairs remnant clearance, giving raised cholesterol and triglycerides with palmar xanthomas.",
-   "trap": "Trap: Palmar xanthomas with raised cholesterol and triglycerides point to Type III (ApoE2), not Type I (ApoC-II).",
+   "core": "Type I hyperlipoproteinaemia is familial chylomicronaemia, usually from lipoprotein lipase deficiency and less often from deficiency of its cofactor ApoC-II. Triglycerides exceed 1,000 mg/dL, causing milky plasma, eruptive xanthomas and pancreatitis. Type III is ApoE2 homozygosity, which impairs remnant clearance, giving raised cholesterol and triglycerides with palmar xanthomas.",
+   "trap": "Trap: Palmar xanthomas with raised cholesterol and triglycerides point to Type III (ApoE2), not Type I (LPL or ApoC-II deficiency).",
    "sourceIds": [
     "W5A307",
     "W5A321"
@@ -29806,7 +29806,7 @@
    "folate"
   ],
   "card": {
-   "core": "S-adenosylmethionine (SAM) is the universal methyl donor, and after donating its methyl group it becomes homocysteine. Methionine synthase remethylates homocysteine to methionine, using 5-methyl-THF as the methyl donor and vitamin B12 as cofactor. MTHFR makes 5-methyl-THF from 5,10-methylene-THF, and MTHFR deficiency raises homocysteine.",
+   "core": "S-adenosylmethionine (SAM) is the universal methyl donor; after donating its methyl group it becomes S-adenosylhomocysteine (SAH), which is hydrolysed to homocysteine. Methionine synthase remethylates homocysteine to methionine, using 5-methyl-THF as the methyl donor and vitamin B12 as cofactor. MTHFR makes 5-methyl-THF from 5,10-methylene-THF, and MTHFR deficiency raises homocysteine.",
    "trap": "Trap: Remethylation to methionine needs vitamin B12 and folate, not vitamin B6, which serves the transsulfuration route.",
    "sourceIds": [
     "W5A370",
@@ -31243,7 +31243,7 @@
    "tetrahydrobiopterin"
   ],
   "card": {
-   "core": "Classic PKU is phenylalanine hydroxylase deficiency or a BH4 cofactor defect. Accumulated phenylalanine is neurotoxic, causing intellectual disability, seizures, eczema and musty odour. Tyrosine becomes essential. Lifelong phenylalanine restriction starts after newborn screening. BH4 is also needed for dopamine, noradrenaline and serotonin.",
+   "core": "Classic PKU is phenylalanine hydroxylase deficiency; defects of its cofactor BH4 cause a rarer, more severe hyperphenylalaninaemia. Accumulated phenylalanine is neurotoxic, causing intellectual disability, seizures, eczema and musty odour. Tyrosine becomes essential. Lifelong phenylalanine restriction starts after newborn screening. BH4 is also needed for dopamine, noradrenaline and serotonin.",
    "trap": "Trap: Dark urine on standing with ochronosis is alkaptonuria (homogentisate oxidase), not PKU, which causes musty odour and seizures.",
    "sourceIds": [
     "BC07-Q3",
@@ -31922,7 +31922,7 @@
    "basophilic stippling"
   ],
   "card": {
-   "core": "Erythrocyte pyrimidine 5'-nucleotidase type I (NT5C3A) dephosphorylates rRNA-derived UMP/CMP to uridine/cytidine during reticulocyte maturation; autosomal recessive deficiency causes nonspherocytic haemolytic anaemia, coarse basophilic stippling, and a UV absorbance shift from 260 toward 270 nm. Lead poisoning phenocopies this by inhibiting P5'N.",
+   "core": "Erythrocyte pyrimidine 5'-nucleotidase type I (NT5C3A) dephosphorylates rRNA-derived UMP/CMP to uridine/cytidine during reticulocyte maturation; autosomal recessive deficiency causes nonspherocytic haemolytic anaemia with coarse basophilic stippling and accumulation of pyrimidine nucleotides in red cells. Lead poisoning phenocopies this by inhibiting P5'N.",
    "trap": "Trap: Coarse basophilic stippling is precipitated rRNA from P5'N deficiency or lead inhibition—not Howell-Jolly nuclear DNA or Heinz denatured haemoglobin.",
    "sourceIds": [
     "W04-BI-0997",
@@ -32977,7 +32977,7 @@
    "salt wasting"
   ],
   "card": {
-   "core": "ACTH acts through cAMP and PKA to activate StAR, which moves cholesterol into the inner mitochondrial membrane. CYP11A1 then cleaves cholesterol to pregnenolone, the acute rate-limiting step. 21-hydroxylase deficiency causes over 90% of congenital adrenal hyperplasia, blocking cortisol and aldosterone and causing salt wasting.",
+   "core": "ACTH acts through cAMP and PKA to activate StAR, which moves cholesterol into the inner mitochondrial membrane; this transport is the acute rate-limiting step. CYP11A1 then cleaves cholesterol to pregnenolone. 21-hydroxylase deficiency causes over 90% of congenital adrenal hyperplasia, blocking cortisol and aldosterone and causing salt wasting.",
    "trap": "Trap: 11-beta-hydroxylase deficiency causes hypertension, unlike 21-hydroxylase deficiency, which causes salt wasting and hypotension.",
    "sourceIds": [
     "W5C441",
@@ -35656,7 +35656,7 @@
   ],
   "card": {
    "core": "Attributable risk is the excess incidence in the exposed, Ie minus Iu. AR% = (RR − 1)/RR × 100 in the exposed. Population attributable risk is total incidence minus unexposed incidence, showing the benefit of removing the exposure. For a smoker with RR 5, AR% is 80%.",
-   "trap": "Trap: NNT is 1 divided by absolute risk reduction, never by relative risk reduction.",
+   "trap": "Trap: AR% applies to the exposed group only; PAR% applies to the whole population and is smaller when the exposure is uncommon.",
    "sourceIds": [
     "CM03-Q3",
     "W5J019",
@@ -35845,8 +35845,8 @@
    "selection bias"
   ],
   "card": {
-   "core": "Berkson bias is selection bias in hospital-based case-control studies, where patients with both conditions are more often admitted. Confounding, a third variable linked to exposure and outcome, is removed by matching, stratification or regression. Effect modification is a true difference across strata and is reported by stratum.",
-   "trap": "Trap: Confounding is removed by adjustment, whereas effect modification is reported separately by stratum.",
+   "core": "Berkson bias is a selection bias in hospital-based case-control studies: people with two conditions are more likely to be admitted, so hospital cases and controls distort the association seen in the community.",
+   "trap": "Trap: Berkson bias comes from differential admission, not confounding; matching or adjustment does not remove it. Community controls avoid it.",
    "sourceIds": [
     "CM04-Q3",
     "W5J009",
@@ -58791,7 +58791,7 @@
   ],
   "card": {
    "core": "Bilateral choanal atresia (~70% mixed bony–membranous, ~30% purely bony) causes cyclic cyanosis relieved by crying in obligate nasal-breathing newborns and strongly links to CHARGE syndrome. Immediate airway stabilisation uses an oral airway or McGovern nipple to bypass the blocked nose.",
-   "trap": "Trap: Most choanal atresia plates (~70%) are mixed bony–membranous, and bilateral atresia demands immediate McGovern nipple airway support.",
+   "trap": "Trap: Unilateral atresia often presents late with one-sided rhinorrhoea; bilateral atresia is a neonatal airway emergency, confirmed when a catheter cannot pass into the nasopharynx.",
    "sourceIds": [
     "W03-EN-0169",
     "W03-EN-0170",
@@ -77401,7 +77401,7 @@
    "fee splitting"
   ],
   "card": {
-   "core": "Serious professional misconduct, or infamous conduct, under the NMC Registered Medical Practitioner Regulations includes the classic six A's: adultery with a patient, advertising for patients, abortion, alcohol or drug addiction on duty, association with unqualified persons, and issuing false certificates.",
+   "core": "Serious professional misconduct, or infamous conduct, under the NMC Registered Medical Practitioner Regulations includes the classic six A's: adultery with a patient, advertising for patients, criminal abortion, alcohol intoxication on duty, addiction to drugs, and association with unqualified persons. Issuing false certificates is also misconduct.",
    "trap": "Trap: Referring a patient to a specialist without commission is ethical; fee-splitting or kickbacks are misconduct.",
    "sourceIds": [
     "W5J496"
@@ -78029,7 +78029,7 @@
    "snakebite"
   ],
   "card": {
-   "core": "India's big four snakes are the cobra, common krait, Russell's viper and saw-scaled viper. Elapids cause neurotoxic paralysis; the krait bite is painless and nocturnal, and neostigmine does not help its presynaptic toxin. Vipers cause coagulopathy with a positive 20-minute WBCT and acute kidney injury. Polyvalent ASV is given as 10 vials.",
+   "core": "India's big four snakes are the cobra, common krait, Russell's viper and saw-scaled viper. Elapids cause neurotoxic paralysis; the krait bite is painless and nocturnal, and neostigmine does not help its presynaptic toxin. Vipers cause coagulopathy with a positive 20-minute WBCT and acute kidney injury. The initial polyvalent ASV dose is 8 to 10 vials, repeated according to response.",
    "trap": "Trap: Children receive the same polyvalent ASV dose as adults, since the venom load does not depend on body weight.",
    "sourceIds": [
     "MR18-Q1",
@@ -78840,7 +78840,7 @@
    "sodium bicarbonate"
   ],
   "card": {
-   "core": "Tricyclic overdose, such as amitriptyline, blocks cardiac fast sodium channels and causes an anticholinergic toxidrome, with alpha-1 hypotension and seizures. A QRS widened beyond 100 ms predicts seizures and ventricular arrhythmias, and a terminal R wave in aVR is a warning sign. IV sodium bicarbonate is the immediate life-saving treatment.",
+   "core": "Tricyclic overdose, such as amitriptyline, blocks cardiac fast sodium channels and causes an anticholinergic toxidrome, with alpha-1 hypotension and seizures. A QRS over 100 ms predicts seizures, and over 160 ms ventricular arrhythmias; a terminal R wave in aVR is a warning sign. IV sodium bicarbonate is the immediate life-saving treatment.",
    "trap": "Trap: Physostigmine precipitates asystole and seizures in TCA overdose; procainamide worsens the sodium-channel block.",
    "sourceIds": [
     "CS13-Q2",
@@ -79905,7 +79905,7 @@
    "atlanta criteria"
   ],
   "card": {
-   "core": "Acute pancreatitis needs two of three criteria: epigastric pain radiating to the back, lipase or amylase ≥3 times the upper limit of normal, or characteristic imaging. Treat with moderate Ringer lactate and early oral feeding. Urgent ERCP is for cholangitis or persistent biliary obstruction. Gallstone cases need same-admission cholecystectomy.",
+   "core": "Acute pancreatitis needs two of three criteria: epigastric pain radiating to the back, lipase or amylase ≥3 times the upper limit of normal, or characteristic imaging. Treat with moderate Ringer lactate and early oral feeding. Urgent ERCP is for cholangitis or persistent biliary obstruction. Mild gallstone pancreatitis needs same-admission cholecystectomy; in severe disease it is deferred.",
    "trap": "Trap: Prophylactic antibiotics do not help sterile necrosis; reserve carbapenems for infected necrosis or cholangitis.",
    "sourceIds": [
     "GH15-N",
@@ -80296,8 +80296,8 @@
    "lv dilation"
   ],
   "card": {
-   "core": "Alcoholic dilated cardiomyopathy can recover when the patient stops drinking completely and permanently. Abstinence alongside guideline-directed medical therapy gives the best chance of LVEF recovery. Surgical ventricular remodelling is not indicated. Any ethanol intake, including wine, prevents recovery.",
-   "trap": "Trap: Switching from beer to red wine does not spare the heart; any ethanol intake prevents LVEF recovery.",
+   "core": "Alcoholic dilated cardiomyopathy can recover when the patient stops drinking. Complete abstinence alongside guideline-directed medical therapy gives the best chance of LVEF recovery. Surgical ventricular remodelling is not indicated.",
+   "trap": "Trap: Switching from beer to red wine does not protect the heart; complete abstinence is advised for LVEF recovery.",
    "sourceIds": [
     "W5F188"
    ]
@@ -80571,7 +80571,7 @@
    "motor neuron"
   ],
   "card": {
-   "core": "ALS degenerates both upper and lower motor neurons, with normal sensation, cognition, bowel and bladder function. Riluzole 50 mg twice daily blocks glutamate release and modestly prolongs survival. The leading familial causes are a C9orf72 hexanucleotide repeat expansion and SOD1 mutation. Pathology shows TDP-43 inclusions.",
+   "core": "ALS degenerates both upper and lower motor neurons, sparing sensation, bowel and bladder; up to half of patients have cognitive or behavioural change, some with frontotemporal dementia. Riluzole 50 mg twice daily blocks glutamate release and modestly prolongs survival. The leading familial causes are a C9orf72 hexanucleotide repeat expansion and SOD1 mutation. Pathology shows TDP-43 inclusions.",
    "trap": "Trap: Pyridostigmine and IVIG treat myasthenia and neuropathies, not ALS; only riluzole modestly prolongs survival.",
    "sourceIds": [
     "W5G065",
@@ -83929,7 +83929,7 @@
    "legionnaires"
   ],
   "card": {
-   "core": "CURB-65 scores pneumonia severity: confusion, BUN above 20 mg/dL, respiratory rate 30 or more, BP below 90/60 mmHg, and age 65 or older. A score of 3 or more suggests ICU admission. Legionella causes hyponatraemia and diarrhoea, and urinary antigen confirms it. Severe CAP needs a beta-lactam with a macrolide or fluoroquinolone.",
+   "core": "CURB-65 scores pneumonia severity: confusion, BUN above 19 mg/dL (urea above 7 mmol/L), respiratory rate 30 or more, systolic BP below 90 or diastolic 60 mmHg or less, and age 65 or older. A score of 3 or more marks severe pneumonia needing admission; consider ICU at 4 or 5. Legionella causes hyponatraemia and diarrhoea, and urinary antigen confirms it. Severe CAP needs a beta-lactam with a macrolide or fluoroquinolone.",
    "trap": "Trap: Never use macrolide or fluoroquinolone monotherapy in ICU-admitted severe CAP.",
    "sourceIds": [
     "RS06-N",
@@ -86154,7 +86154,7 @@
    "pregnancy malaria"
   ],
   "card": {
-   "core": "Uncomplicated falciparum malaria is treated with an artemisinin combination (artesunate-SP, or artemether-lumefantrine in the North-East) plus single-dose primaquine. Artemether-lumefantrine is used in pregnancy, even in the first trimester. Severe malaria needs IV artesunate. Primaquine is contraindicated in pregnancy.",
+   "core": "Uncomplicated falciparum malaria is treated with an artemisinin combination (artesunate-SP, or artemether-lumefantrine in the North-East) plus single-dose primaquine. In the first trimester WHO (2022) recommends artemether-lumefantrine; older national guidance used quinine with clindamycin. Severe malaria needs IV artesunate. Primaquine is contraindicated in pregnancy.",
    "trap": "Trap: IV artesunate is for severe malaria; uncomplicated falciparum malaria, even in pregnancy, is treated with an oral ACT.",
    "sourceIds": [
     "MI11-N",
@@ -87340,7 +87340,7 @@
   ],
   "card": {
    "core": "First-line antiretroviral therapy for newly diagnosed adults is the single-tablet TLD regimen: tenofovir disoproxil fumarate, lamivudine and dolutegravir. ART starts immediately for all adults regardless of CD4 count. Older thymidine analogues and first-generation protease inhibitors are obsolete because of toxicity.",
-   "trap": "Trap: Single-drug ART or ritonavir alone is not a regimen; three drugs with an integrase inhibitor are needed to avoid resistance.",
+   "trap": "Trap: Single-drug ART or ritonavir alone is not a regimen; first-line therapy combines drugs, preferably TLD, to prevent resistance.",
    "sourceIds": [
     "MI08-N",
     "MI08-Q2",
@@ -87568,7 +87568,7 @@
   ],
   "card": {
    "core": "Haemophagocytic lymphohistiocytosis is a hyperinflammatory syndrome, often EBV-triggered, with fever, splenomegaly, cytopenias, very high ferritin, hypertriglyceridaemia, low fibrinogen and marrow haemophagocytosis. It is diagnosed by HLH-2004 criteria and treated with dexamethasone and etoposide, plus eradication of the trigger.",
-   "trap": "Trap: Ferritin above 10,000 ng/mL with cytopenias and low fibrinogen is HLH, not sepsis-induced DIC, AML or TTP.",
+   "trap": "Trap: Ferritin above 10,000 ng/mL with cytopenias and low fibrinogen should raise suspicion of HLH; confirm it with HLH-2004 criteria (5 of 8).",
    "sourceIds": [
     "W5G471"
    ]
@@ -89410,7 +89410,7 @@
    "nivolumab"
   ],
   "card": {
-   "core": "Checkpoint inhibitors (anti-PD-1 and anti-CTLA-4) cause immune-related adverse events, including colitis, pneumonitis, hypophysitis, thyroiditis, hepatitis and myocarditis. Management is to hold the drug and give high-dose corticosteroids. Infliximab is added if steroid-refractory. Antidiarrhoeals alone are not enough for grade 3 colitis.",
+   "core": "Checkpoint inhibitors (anti-PD-1 and anti-CTLA-4) cause immune-related adverse events, including colitis, pneumonitis, hypophysitis, thyroiditis, hepatitis and myocarditis. Management depends on grade: for grade 2 or higher non-endocrine toxicity, hold the drug and give corticosteroids (high-dose for grade 3 or 4), adding infliximab if steroid-refractory. Endocrine toxicities such as thyroiditis need hormone replacement.",
    "trap": "Trap: Antidiarrhoeal alone with continued nivolumab is not enough for grade 3 colitis. Hold the drug and give IV steroids.",
    "sourceIds": [
     "MG20-Q2",
@@ -90252,7 +90252,7 @@
   ],
   "card": {
    "core": "Latent TB infection with a normal chest X-ray and no symptoms is treated with preventive therapy, not RIPE. Short rifamycin regimens are preferred: 3HP (weekly isoniazid plus rifapentine for 12 weeks), 4R or 3HR. After active TB is excluded, young household contacts receive 6H or 3HP.",
-   "trap": "Trap: A positive IGRA in an asymptomatic adult needs RIPE. Four-drug RIPE is reserved for active disease.",
+   "trap": "Trap: A positive IGRA in an asymptomatic adult with a normal chest X-ray does not need RIPE; four-drug therapy is for active disease.",
    "sourceIds": [
     "W5E287",
     "W5J106"
@@ -90611,7 +90611,7 @@
    "western blot"
   ],
   "card": {
-   "core": "Lyme disease from Ixodes ticks presents with erythema migrans, a clinical diagnosis treated with oral doxycycline without waiting for serology. Disseminated disease, with facial palsy or high-grade AV block, is confirmed by two-tier serology and treated with IV ceftriaxone. One 200 mg doxycycline dose prevents infection after a 36-hour tick bite.",
+   "core": "Lyme disease from Ixodes ticks presents with erythema migrans, a clinical diagnosis treated with oral doxycycline without waiting for serology. Disseminated disease is confirmed by two-tier serology; isolated facial palsy can be treated with oral doxycycline, while high-grade AV block needs IV ceftriaxone at first. One 200 mg doxycycline dose within 72 hours prevents infection after a tick attached for 36 hours or more.",
    "trap": "Trap: Waiting for Western blot before treating erythema migrans risks disseminated disease. Start oral doxycycline now.",
    "sourceIds": [
     "W5E278",
@@ -91327,7 +91327,7 @@
   ],
   "card": {
    "core": "Minimal change disease shows normal light microscopy and immunofluorescence, with diffuse podocyte foot-process effacement on electron microscopy. It is strongly linked to Hodgkin lymphoma and NSAIDs. First-line treatment is oral prednisone plus treatment of the underlying cause. NSAIDs can cause interstitial nephritis with nephrotic syndrome.",
-   "trap": "Trap: NSAIDs are a classic trigger of minimal change disease, so they are never used to reduce proteinuria.",
+   "trap": "Trap: NSAIDs are a classic trigger of minimal change disease; stop them rather than use them to reduce proteinuria.",
    "sourceIds": [
     "W5F351",
     "W5F399"
@@ -91399,7 +91399,7 @@
    "pmbc"
   ],
   "card": {
-   "core": "In mitral stenosis, the A2-to-opening snap interval shortens as severity increases, because raised left atrial pressure opens the valve earlier; below 60 ms indicates severe disease. Symptomatic severe rheumatic MS with a favourable valve (Wilkins 8 or less) and no left atrial thrombus is treated with percutaneous balloon commissurotomy.",
+   "core": "In mitral stenosis, the A2-to-opening snap interval shortens as severity increases, because raised left atrial pressure opens the valve earlier; an interval of about 70 ms or less indicates severe disease. Symptomatic severe rheumatic MS with a favourable valve (Wilkins 8 or less) and no left atrial thrombus is treated with percutaneous balloon commissurotomy.",
    "trap": "Trap: Surgical replacement is not first-line for suitable rheumatic MS; balloon commissurotomy is used when Wilkins score is 8 or less.",
    "sourceIds": [
     "W5F117",
@@ -92514,7 +92514,7 @@
    "egfr exon 19"
   ],
   "card": {
-   "core": "Adenocarcinoma is the commonest NSCLC, often peripheral and TTF-1 positive, and is tested for actionable drivers such as EGFR, ALK and ROS1. An EGFR exon 19 deletion in advanced disease is treated first-line with osimertinib, which penetrates the CNS well and improves survival over chemotherapy.",
+   "core": "Adenocarcinoma is the commonest NSCLC, often peripheral and TTF-1 positive, and is tested for actionable drivers such as EGFR, ALK and ROS1. An EGFR exon 19 deletion in advanced disease is treated first-line with osimertinib, which penetrates the CNS well and improved progression-free and overall survival over earlier EGFR inhibitors (FLAURA).",
    "trap": "Trap: Lobectomy is not curative in stage IV EGFR-mutant disease; first-line osimertinib is the systemic therapy.",
    "sourceIds": [
     "RS12-Q1",
@@ -96657,8 +96657,8 @@
    "mast cell"
   ],
   "card": {
-   "core": "Systemic mastocytosis is clonal mast cell proliferation driven by the activating KIT D816V mutation in over 90% of cases. Skin signs include urticaria on stroking (Darier sign), and recurrent anaphylaxis and flushing can occur. Persistently elevated baseline serum tryptase above 20 ng/mL with KIT D816V confirms the diagnosis.",
-   "trap": "Trap: Chromogranin A, IgE and 5-HIAA are not the confirmatory markers. Persistently raised serum tryptase with KIT D816V is.",
+   "core": "Systemic mastocytosis is clonal mast cell proliferation driven by the activating KIT D816V mutation in over 90% of cases. Skin signs include urticaria on stroking (Darier sign), and recurrent anaphylaxis and flushing can occur. Diagnosis rests on WHO criteria: multifocal mast cell aggregates in bone marrow (major), with minor criteria including KIT D816V and baseline serum tryptase above 20 ng/mL.",
+   "trap": "Trap: Chromogranin A, IgE and 5-HIAA are not diagnostic; marrow mast cell aggregates, KIT D816V and raised baseline tryptase are the WHO criteria.",
    "sourceIds": [
     "W5G485"
    ]
@@ -98040,7 +98040,7 @@
    "horner syndrome"
   ],
   "card": {
-   "core": "Wallenberg (lateral medullary) syndrome follows PICA or vertebral artery occlusion. Nucleus ambiguus damage causes vertigo, ataxia, dysphagia and hoarseness, with ipsilateral Horner syndrome and facial pain and temperature loss. Contralateral body pain and temperature loss follows. Limb strength is preserved.",
+   "core": "Wallenberg (lateral medullary) syndrome follows PICA or vertebral artery occlusion. Nucleus ambiguus damage causes dysphagia and hoarseness; vestibular and cerebellar pathway involvement causes vertigo and ataxia. There is ipsilateral Horner syndrome and facial pain and temperature loss, with contralateral body pain and temperature loss. Limb strength is preserved.",
    "trap": "Trap: Dysphagia and hoarseness point to PICA, not AICA. AICA occlusion causes facial palsy and deafness.",
    "sourceIds": [
     "NE02-N",
@@ -108727,7 +108727,7 @@
    "dvp"
   ],
   "card": {
-   "core": "Fetal urine produces most amniotic fluid in the second half of pregnancy, and fetal swallowing clears it. Oligohydramnios is AFI below 5 cm or deepest vertical pocket below 2 cm. Polyhydramnios is AFI above 24 cm, most often from uncontrolled maternal diabetes. Renal agenesis causes oligohydramnios; oesophageal atresia causes polyhydramnios.",
+   "core": "Fetal urine produces most amniotic fluid in the second half of pregnancy, and fetal swallowing clears it. Oligohydramnios is AFI below 5 cm or deepest vertical pocket below 2 cm. Polyhydramnios is AFI above 24 cm; most cases are idiopathic, and maternal diabetes is the commonest identifiable cause. Renal agenesis causes oligohydramnios; oesophageal atresia causes polyhydramnios.",
    "trap": "Trap: Oligohydramnios is AFI below 5 cm or DVP below 2 cm, not AFI below 10 cm; DVP below 2 cm is the preferred cut-off.",
    "sourceIds": [
     "W5I145",
@@ -110081,7 +110081,7 @@
    "peters criteria"
   ],
   "card": {
-   "core": "High-risk HPV 16 and 18 drive cervical cancer: E6 degrades p53 and E7 inactivates Rb. Early disease (IA1 to IB2) is treated by radical hysterectomy with lymphadenectomy. Locally advanced disease (IB3, IIA2, IIB to IVA) is treated with concurrent cisplatin chemoradiation and brachytherapy, not surgery. Pelvic node metastasis upstages to IIIC1.",
+   "core": "High-risk HPV 16 and 18 drive cervical cancer: E6 degrades p53 and E7 inactivates Rb. Stage IA1 without lymphovascular invasion is treated by conisation or simple hysterectomy; IA1 with LVSI to IB2 by radical hysterectomy with lymphadenectomy. Locally advanced disease (IB3, IIA2, IIB to IVA) is treated with concurrent cisplatin chemoradiation and brachytherapy, not surgery. Pelvic node metastasis upstages to IIIC1.",
    "trap": "Trap: Parametrial invasion (IIB or above) or IB3 disease is treated with concurrent cisplatin chemoradiation, not radical hysterectomy.",
    "sourceIds": [
     "OB13-Q1",
@@ -111105,7 +111105,7 @@
    "t21"
   ],
   "card": {
-   "core": "Down syndrome (trisomy 21) is due to maternal nondisjunction in 95% of cases. The quadruple screen shows low AFP and estriol with high beta-hCG and inhibin A. Cell-free fetal DNA in maternal plasma derives from placental trophoblasts. Features include Brushfield spots. Its characteristic heart lesion is AV septal defect.",
+   "core": "Down syndrome (trisomy 21) is due to meiotic nondisjunction in about 95% of cases, about 90% of these of maternal origin. The quadruple screen shows low AFP and estriol with high beta-hCG and inhibin A. Cell-free fetal DNA in maternal plasma derives from placental trophoblasts. Features include Brushfield spots. Its characteristic heart lesion is AV septal defect.",
    "trap": "Trap: AV septal defect is the characteristic heart lesion of Down syndrome; coarctation and bicuspid aortic valve belong to Turner syndrome.",
    "sourceIds": [
     "PD19-Q2",
@@ -111261,7 +111261,7 @@
    "pouch of douglas"
   ],
   "card": {
-   "core": "About 95% of ectopic pregnancies are tubal, most often in the ampulla. A stable unruptured ectopic under 3.5 to 4 cm, with no fetal cardiac activity, is treated with single-dose IM methotrexate. A fall of 15% or more in beta-hCG from day 4 to day 7 confirms response. Unstable or ruptured cases need laparoscopic salpingectomy.",
+   "core": "About 95% of ectopic pregnancies are tubal, most often in the ampulla. A stable unruptured ectopic under 3.5 to 4 cm, with no fetal cardiac activity, is treated with single-dose IM methotrexate. A fall of 15% or more in beta-hCG from day 4 to day 7 confirms response. Ruptured cases need urgent salpingectomy, by laparotomy if the patient is unstable.",
    "trap": "Trap: Beta-hCG often rises from day 1 to day 4 after methotrexate; this is not failure, and the 15% fall is judged from day 4 to day 7.",
    "sourceIds": [
     "OB04-Q1",
@@ -113302,7 +113302,7 @@
   ],
   "card": {
    "core": "HELLP is a severe variant of preeclampsia with microangiopathic haemolysis, elevated liver enzymes and low platelets. Presentation includes right upper quadrant pain and schistocytes. After blood pressure is stabilised and magnesium sulphate started, prompt delivery is the only cure. Expectant management risks hepatic rupture, DIC and death.",
-   "trap": "Trap: Thrombocytopenia in HELLP is consumptive, so splenectomy and steroids do not treat it; delivery is the cure.",
+   "trap": "Trap: Thrombocytopenia in HELLP is consumptive; splenectomy does not help and steroids raise platelets only transiently. Delivery is the cure.",
    "sourceIds": [
     "OB01-Q3",
     "W5I060",
@@ -114891,7 +114891,7 @@
   ],
   "card": {
    "core": "Magnesium sulphate is used for seizure prophylaxis and treatment in preeclampsia and eclampsia, by the Pritchard or Zuspan regimen. Monitor patellar reflexes, respiratory rate of 12 or more and urine output of 30 mL/h or more. Calcium gluconate is the antidote. Given before anticipated preterm delivery under 32 weeks, it reduces cerebral palsy.",
-   "trap": "Trap: Loss of patellar reflexes is the earliest sign of magnesium toxicity; stop MgSO4 and give IV calcium gluconate.",
+   "trap": "Trap: Loss of patellar reflexes is the earliest sign of magnesium toxicity; withhold MgSO4, and give IV calcium gluconate if breathing is depressed.",
    "sourceIds": [
     "OB01-Q1",
     "OS01-Q1",
@@ -116123,7 +116123,7 @@
    "targeted ultrasound"
   ],
   "card": {
-   "core": "After a previous neural tube defect pregnancy, folic acid 4 mg daily is given from a month before conception to 12 weeks. A raised MSAFP is a screen only; the first step is a targeted fetal anomaly ultrasound to confirm dating, fetal number and viability and look for open defects. Amniocentesis follows only if ultrasound is unclear.",
+   "core": "After a previous neural tube defect pregnancy, folic acid 4 mg daily is given from a month before conception to 12 weeks. A raised MSAFP is a screen only; the first step is a targeted fetal anomaly ultrasound to confirm dating, fetal number and viability and look for open defects. Amniocentesis is considered if ultrasound is inconclusive or the raised MSAFP remains unexplained.",
    "trap": "Trap: A raised MSAFP is a screen, not a diagnosis; ultrasound comes first and termination is not offered without diagnosis.",
    "sourceIds": [
     "W5I003",
@@ -117335,7 +117335,7 @@
   ],
   "card": {
    "core": "DeLancey Level I apical support comes from the cardinal and uterosacral ligaments. POP-Q Stage III means the most distal part protrudes more than 1 cm below the hymen but less than TVL minus 2 cm. Stage IV means protrusion of TVL minus 2 cm or more. Sacrocolpopexy gives the most durable apical repair; sacrohysteropexy preserves the uterus.",
-   "trap": "Trap: Any prolapse past the hymen is procidentia; Stage IV needs protrusion of TVL minus 2 cm or more.",
+   "trap": "Trap: Prolapse just past the hymen is Stage II or III, not procidentia; complete eversion (Stage IV) needs protrusion of TVL minus 2 cm or more.",
    "sourceIds": [
     "W5I201",
     "W5I202",
@@ -120434,7 +120434,7 @@
   ],
   "card": {
    "core": "Complete hydatidiform mole has no fetal parts and a snowstorm ultrasound, with a 15–20% risk of gestational trophoblastic neoplasia (GTN). FIGO post-molar GTN criteria are an hCG plateau over four values across 3 weeks, a rise over three values across 2 weeks, or choriocarcinoma. Low-risk GTN responds to methotrexate or actinomycin D.",
-   "trap": "Trap: Preeclampsia before 20 weeks points to molar pregnancy or antiphospholipid syndrome, not a normal pregnancy.",
+   "trap": "Trap: A plateau or rise in hCG after molar evacuation defines GTN; tissue diagnosis is not needed before treatment.",
    "sourceIds": [
     "OB05-N",
     "OB05-Q3",
@@ -120957,7 +120957,7 @@
   ],
   "card": {
    "core": "Fibroids are the commonest benign uterine tumour and shrink after menopause. Submucosal fibroids cause the heaviest menorrhagia and miscarriage even when small. In pregnancy, red degeneration causes localised pain, low-grade fever and leucocytosis and is managed with analgesia and hydration, because myomectomy risks catastrophic haemorrhage.",
-   "trap": "Trap: Red degeneration of a fibroid in pregnancy is managed conservatively; emergency myomectomy is never performed.",
+   "trap": "Trap: Red degeneration of a fibroid in pregnancy is managed conservatively; myomectomy in pregnancy is rarely needed.",
    "sourceIds": [
     "OB16-N",
     "OB16-Q1",
@@ -123622,7 +123622,7 @@
    "yag laser"
   ],
   "card": {
-   "core": "Posterior capsule opacification (after-cataract) is the commonest late complication of cataract surgery; it is cleared by outpatient Nd:YAG posterior capsulotomy. Acute endophthalmitis within 1 to 6 weeks is most often Staphylococcus epidermidis and needs urgent vitreous tap with intravitreal vancomycin and ceftazidime.",
+   "core": "Posterior capsule opacification (after-cataract) is the commonest late complication of cataract surgery; it is cleared by outpatient Nd:YAG posterior capsulotomy. Acute endophthalmitis within 1 to 6 weeks is most often Staphylococcus epidermidis and needs urgent vitreous tap with intravitreal vancomycin and ceftazidime, and vitrectomy if vision is light perception only.",
    "trap": "Trap: Steroid drops do not clear posterior capsule opacification; an Nd:YAG capsulotomy does.",
    "sourceIds": [
     "W5J275",
@@ -125880,7 +125880,7 @@
   ],
   "card": {
    "core": "Bell phenomenon exposes the inferior third of the cornea during sleep, causing horizontal erosions; combined CN VII palsy and CN V anaesthesia risks rapid silent melt. Manage with daytime gels, bedtime ointment, lid taping, or upper-lid gold/platinum weight implantation.",
-   "trap": "Trap: Exposure keratopathy damages the superior cornea first; Bell phenomenon rolls the eye up during sleep, exposing the inferior third.",
+   "trap": "Trap: Exposure keratopathy damages the inferior cornea first, because Bell phenomenon rolls the eye up during sleep and covers the superior cornea.",
    "sourceIds": [
     "W04-OP-0637",
     "W04-OP-0638",
@@ -140565,7 +140565,7 @@
    "arthrocentesis"
   ],
   "card": {
-   "core": "Septic arthritis is an acutely hot, swollen joint with severely restricted active and passive motion. Synovial WBC above 50,000/mm³ with over 90% neutrophils, plus Gram stain and culture, confirms it. Treat urgently with arthrocentesis, washout and IV antibiotics. Crystals never exclude infection, and steroids are contraindicated.",
+   "core": "Septic arthritis is an acutely hot, swollen joint with severely restricted active and passive motion. Synovial WBC above 50,000/mm³ with a neutrophil predominance strongly suggests it; Gram stain and culture confirm it. Treat urgently with arthrocentesis, washout and IV antibiotics. Crystals never exclude infection, and steroids are contraindicated.",
    "trap": "Trap: Coexisting gout or pseudogout crystals never exclude septic arthritis; intra-articular steroids are contraindicated until infection is excluded.",
    "sourceIds": [
     "SS10-N",
@@ -141805,7 +141805,7 @@
    "hip precautions"
   ],
   "card": {
-   "core": "Posterior total hip arthroplasty dislocation is provoked by flexion beyond 90°, adduction past the midline and internal rotation, such as bending to tie shoes on a low chair. Anterior dislocation is provoked by extension, adduction and external rotation. Posterior approach precautions avoid all three posterior-provoking positions.",
+   "core": "Posterior total hip arthroplasty dislocation is provoked by flexion beyond 90°, adduction past the midline and internal rotation, such as bending to tie shoes on a low chair. Anterior dislocation is provoked by extension with external rotation, often with abduction. Posterior approach precautions avoid all three posterior-provoking positions.",
    "trap": "Trap: Hip extension with external rotation provokes anterior dislocation; flexion, adduction and internal rotation provoke posterior dislocation.",
    "sourceIds": [
     "W5H486"
@@ -144456,7 +144456,7 @@
   ],
   "card": {
    "core": "Haemophilia A (factor VIII) and B (factor IX) are X-linked recessive, causing haemarthroses with an isolated prolonged aPTT. The aPTT corrects on 1:1 mixing, which indicates a missing factor. Factor XIII deficiency causes delayed umbilical and intracranial bleeding with normal PT and aPTT; clots dissolve in 5M urea.",
-   "trap": "Trap: A prolonged aPTT that fails to correct on mixing is an inhibitor, such as lupus anticoagulant, which causes thrombosis, not bleeding.",
+   "trap": "Trap: A prolonged aPTT that fails to correct on mixing means an inhibitor: lupus anticoagulant causes thrombosis, while an acquired factor VIII inhibitor causes bleeding.",
    "sourceIds": [
     "GH04-N",
     "GH04-Q2",
@@ -146841,7 +146841,7 @@
   ],
   "card": {
    "core": "Lobar pneumonia passes through congestion, then red hepatization with intact red cells, then gray hepatization with lysed red cells and fibrinosuppurative exudate, then resolution. Gray hepatization is the firm, dry, grey-brown lung of about days 4 to 8.",
-   "trap": "Trap: A macrolide or fluoroquinolone alone is wrong for ICU-admitted severe pneumonia; a beta-lactam must be added.",
+   "trap": "Trap: Red hepatization, with intact red cells, comes before gray hepatization, with lysed red cells and fibrin at about days 4 to 8, not after it.",
    "sourceIds": [
     "RS06-Q2",
     "W5C336",
@@ -152731,7 +152731,7 @@
    "foreign body"
   ],
   "card": {
-   "core": "A lithium button battery lodged in the oesophagus is an absolute emergency. Electrical current generates hydroxide at the negative pole, causing rapid alkaline necrosis, perforation and aorto-oesophageal fistula within about 2 hours. Remove it endoscopically at once; honey 10 mL every 10 minutes may be given while awaiting endoscopy if over 1 year.",
+   "core": "A lithium button battery lodged in the oesophagus is an absolute emergency. Electrical current generates hydroxide at the negative pole, causing alkaline mucosal necrosis within about 2 hours, with later perforation and aorto-oesophageal fistula. Remove it endoscopically at once; honey 10 mL every 10 minutes may be given while awaiting endoscopy if over 1 year.",
    "trap": "Trap: Never wait for an oesophageal button battery to pass, and never induce vomiting; emergency endoscopic removal within 2 hours is required.",
    "sourceIds": [
     "W5I449"
@@ -154118,7 +154118,7 @@
   ],
   "card": {
    "core": "Preterm infants are assessed using corrected age, calculated by subtracting the weeks of prematurity from the chronological age. A 28-week infant aged 6 months is 3 months corrected, since prematurity is 12 weeks. Correction is applied for growth and development up to 2 years.",
-   "trap": "Trap: Using chronological age for a preterm infant falsely labels normal development as delayed; subtract the weeks of prematurity from 40.",
+   "trap": "Trap: Using chronological age for a preterm infant falsely labels normal development as delayed; subtract the weeks of prematurity (40 minus gestational age at birth) from chronological age.",
    "sourceIds": [
     "W5I339"
    ]
@@ -159093,8 +159093,8 @@
    "nephrotic"
   ],
   "card": {
-   "core": "Idiopathic nephrotic syndrome in children is usually minimal change disease, which responds to oral prednisolone without biopsy. Persistent proteinuria after 6 weeks of daily prednisolone defines steroid resistance, needing biopsy, genetic testing and a calcineurin inhibitor. Urinary loss of IgG makes encapsulated bacteria a cause of peritonitis.",
-   "trap": "Trap: Persistent proteinuria after 6 weeks of daily prednisolone is steroid resistance, not a reason to double steroids for six more months.",
+   "core": "Idiopathic nephrotic syndrome in children is usually minimal change disease, which responds to oral prednisolone without biopsy. Persistent proteinuria after 4 weeks of daily prednisolone (confirmed if it persists to 6 weeks) defines steroid resistance, needing biopsy, genetic testing and a calcineurin inhibitor. Urinary loss of IgG makes encapsulated bacteria a cause of peritonitis.",
+   "trap": "Trap: Persistent proteinuria after 4 weeks of daily prednisolone is steroid resistance, not a reason to double steroids for six more months.",
    "sourceIds": [
     "PD15-Q2",
     "W5I451",
@@ -163363,7 +163363,7 @@
   ],
   "card": {
    "core": "Staphylococcus aureus, often MRSA, causes a rapidly progressive pneumonia, often after influenza or in infants under 1 year. It produces necrotising pneumonia, pneumatoceles, empyema and pyopneumothorax. Treat with IV vancomycin or linezolid, or cloxacillin if MSSA, plus chest tube drainage.",
-   "trap": "Trap: RSV and Mycoplasma do not cause pneumatoceles or empyema. Rapid decline with pneumatoceles in an infant points to Staphylococcus.",
+   "trap": "Trap: Pneumatoceles and empyema are rare with RSV or Mycoplasma; rapid decline with pneumatoceles in an infant points to Staphylococcus.",
    "sourceIds": [
     "W5I423"
    ]
@@ -164975,7 +164975,7 @@
    "first-dose syncope"
   ],
   "card": {
-   "core": "Alpha-1 blockers relax vascular and prostatic smooth muscle. Tamsulosin is alpha-1A selective and treats BPH without orthostatic hypotension. Prazosin causes first-dose orthostatic hypotension, so the first dose is given at bedtime. Subcutaneous phentolamine infiltration reverses norepinephrine extravasation.",
+   "core": "Alpha-1 blockers relax vascular and prostatic smooth muscle. Tamsulosin is alpha-1A selective and treats BPH with less orthostatic hypotension. Prazosin causes first-dose orthostatic hypotension, so the first dose is given at bedtime. Subcutaneous phentolamine infiltration reverses norepinephrine extravasation.",
    "trap": "Trap: In pheochromocytoma, give an alpha-blocker before any beta-blocker. Blocking beta-2 first leaves alpha-1 vasoconstriction unopposed.",
    "sourceIds": [
     "PH08-Q3",
@@ -168569,8 +168569,8 @@
    "uti"
   ],
   "card": {
-   "core": "Fluoroquinolones inhibit DNA gyrase and topoisomerase IV. Ciprofloxacin and levofloxacin cover Pseudomonas and reach high urinary levels. Moxifloxacin covers anaerobes but is cleared by the liver, so it fails in urinary tract infection. Toxicities include tendon rupture, which steroids increase, and aortic aneurysm.",
-   "trap": "Trap: Moxifloxacin's anaerobic coverage does not make it a UTI drug, because its hepatic clearance gives low urinary levels.",
+   "core": "Fluoroquinolones inhibit DNA gyrase and topoisomerase IV. Ciprofloxacin and levofloxacin cover Pseudomonas and reach high urinary levels. Moxifloxacin covers anaerobes but is cleared mostly by non-renal routes, so its low urinary levels make it unsuitable for urinary tract infection. Toxicities include tendon rupture, which steroids increase, and aortic aneurysm.",
+   "trap": "Trap: Moxifloxacin's anaerobic coverage does not make it a UTI drug, because its mainly non-renal clearance gives low urinary levels.",
    "sourceIds": [
     "PH17-N",
     "PH17-Q2",
@@ -168690,7 +168690,7 @@
    "men 2"
   ],
   "card": {
-   "core": "GLP-1 receptor agonists such as semaglutide and liraglutide, and the dual GIP/GLP-1 agonist tirzepatide, reduce body weight and major adverse cardiovascular events in type 2 diabetes and obesity. They are contraindicated in a personal or family history of medullary thyroid carcinoma or MEN 2, because of a boxed warning for C-cell tumours.",
+   "core": "GLP-1 receptor agonists such as semaglutide and liraglutide reduce body weight and major adverse cardiovascular events in type 2 diabetes and obesity; the dual GIP/GLP-1 agonist tirzepatide reduces weight and was non-inferior to dulaglutide for cardiovascular events. They are contraindicated in a personal or family history of medullary thyroid carcinoma or MEN 2, because of a boxed warning for C-cell tumours.",
    "trap": "Trap: GLP-1 agonists are contraindicated with MTC or MEN 2 history, not with HFpEF or CKD, which they do not preclude.",
    "sourceIds": [
     "EN13-Q2",
@@ -168988,7 +168988,7 @@
    "half-life"
   ],
   "card": {
-   "core": "For first-order elimination, half-life is t½ = 0.693 × Vd ÷ CL. Steady state is reached in about 4–5 half-lives whatever the dose. The loading dose depends on Vd, and the maintenance dose on clearance. Zero-order elimination, as with phenytoin, ethanol and aspirin, clears a constant amount per time and produces non-linear toxicity.",
+   "core": "For first-order elimination, half-life is t½ = 0.693 × Vd ÷ CL. Steady state is reached in about 4–5 half-lives whatever the dose. The loading dose depends on Vd, and the maintenance dose on clearance. Zero-order elimination, as with ethanol, and with phenytoin and aspirin at higher doses, clears a constant amount per time and produces non-linear toxicity.",
    "trap": "Trap: In renal or hepatic failure, reduce the maintenance dose (depends on CL) but keep the loading dose unchanged (depends on Vd).",
    "sourceIds": [
     "PH01-N",
@@ -169299,7 +169299,7 @@
    "asacol"
   ],
   "card": {
-   "core": "Vedolizumab selectively blocks α4β7 integrin, which binds MAdCAM-1 on gut endothelium, so it reduces lymphocyte homing to the gut without systemic immunosuppression or PML risk. Oral mesalamine acts topically on the colonic mucosa, inhibiting COX, 5-lipoxygenase and NF-κB. Natalizumab blocks both α4β1 and α4β7 and carries PML risk.",
+   "core": "Vedolizumab selectively blocks α4β7 integrin, which binds MAdCAM-1 on gut endothelium, so it reduces lymphocyte homing to the gut without systemic immunosuppression and with no established PML risk. Oral mesalamine acts topically on the colonic mucosa, inhibiting COX, 5-lipoxygenase and NF-κB. Natalizumab blocks both α4β1 and α4β7 and carries PML risk.",
    "trap": "Trap: Natalizumab also blocks α4β1 in the CNS, which carries a JC virus PML risk that vedolizumab avoids.",
    "sourceIds": [
     "W5G236",
@@ -170639,8 +170639,8 @@
    "mycophenolic"
   ],
   "card": {
-   "core": "Mycophenolate mofetil is hydrolysed to mycophenolic acid, which reversibly inhibits IMP dehydrogenase. This blocks de novo guanine nucleotide synthesis, on which lymphocytes depend, so T and B cell proliferation is suppressed. Neutrophils and other cells use the HGPRT salvage pathway and are spared.",
-   "trap": "Trap: Mycophenolate spares neutrophils because they use the salvage pathway; it is not an anti-CD20 antibody or a DHFR inhibitor.",
+   "core": "Mycophenolate mofetil is hydrolysed to mycophenolic acid, which reversibly inhibits IMP dehydrogenase. This blocks de novo guanine nucleotide synthesis, on which lymphocytes depend, so T and B cell proliferation is suppressed. Other cells can use the HGPRT salvage pathway, so the effect is relatively lymphocyte-selective, though neutropenia still occurs.",
+   "trap": "Trap: Mycophenolate is relatively lymphocyte-selective because lymphocytes depend on de novo purine synthesis; it is not an anti-CD20 antibody or a DHFR inhibitor.",
    "sourceIds": [
     "W5A499",
     "W5D435"
@@ -170745,7 +170745,7 @@
    "indomethacin"
   ],
   "card": {
-   "core": "Celecoxib spares platelet COX-1 but suppresses endothelial PGI₂, raising MI and stroke risk. Diclofenac lowers GFR by blocking afferent arteriolar prostaglandins, worsened by ACE inhibitors and diuretics. Ketorolac is capped at 5 days for GI bleeding and AKI. NSAIDs constrict the fetal ductus arteriosus, so avoid after 30 weeks.",
+   "core": "Celecoxib spares platelet COX-1 but suppresses endothelial PGI₂, raising MI and stroke risk. Diclofenac lowers GFR by blocking afferent arteriolar prostaglandins, worsened by ACE inhibitors and diuretics. Ketorolac is capped at 5 days for GI bleeding and AKI. In pregnancy, avoid NSAIDs from 20 weeks (fetal renal dysfunction, oligohydramnios); after 30 weeks they also constrict the ductus arteriosus.",
    "trap": "Trap: COX-2 selectivity does not make NSAIDs safe for the heart; celecoxib raises MI and stroke risk by suppressing endothelial PGI₂.",
    "sourceIds": [
     "PH10-Q2",
@@ -172912,8 +172912,8 @@
    "sirolimus"
   ],
   "card": {
-   "core": "Sirolimus binds FKBP12 and inhibits mTOR, which blocks the T-cell response to IL-2. Unlike calcineurin inhibitors it is not nephrotoxic, so it is used when calcineurin-inhibitor nephrotoxicity develops. Its toxicities include hyperlipidaemia, thrombocytopenia, mouth ulcers, pneumonitis and impaired wound healing.",
-   "trap": "Trap: Sirolimus and tacrolimus both bind FKBP12, but sirolimus inhibits mTOR and spares the kidney, while tacrolimus inhibits calcineurin.",
+   "core": "Sirolimus binds FKBP12 and inhibits mTOR, which blocks the T-cell response to IL-2. It is less nephrotoxic than calcineurin inhibitors, so it is used when calcineurin-inhibitor nephrotoxicity develops, though it can cause proteinuria. Its toxicities include hyperlipidaemia, thrombocytopenia, mouth ulcers, pneumonitis and impaired wound healing.",
+   "trap": "Trap: Sirolimus and tacrolimus both bind FKBP12, but sirolimus inhibits mTOR and is less nephrotoxic, while tacrolimus inhibits calcineurin.",
    "sourceIds": [
     "PH20-N",
     "PH20-Q1",
@@ -174193,7 +174193,7 @@
    "xanthine oxidase"
   ],
   "card": {
-   "core": "Allopurinol is converted to oxypurinol, a long-acting xanthine oxidase inhibitor. Febuxostat is a non-purine inhibitor that does not share allopurinol's HLA-B*5801 hypersensitivity risk. Allopurinol blocks breakdown of azathioprine and 6-mercaptopurine, causing marrow toxicity.",
+   "core": "Allopurinol is converted to oxypurinol, a long-acting xanthine oxidase inhibitor. Febuxostat is a non-purine inhibitor that does not share allopurinol's HLA-B*5801 hypersensitivity risk. Allopurinol blocks breakdown of 6-mercaptopurine, the active product of azathioprine, causing marrow toxicity.",
    "trap": "Trap: Allopurinol given with azathioprine or 6-mercaptopurine causes fatal pancytopenia, because xanthine oxidase no longer clears 6-MP.",
    "sourceIds": [
     "PH11-N",
@@ -174496,7 +174496,7 @@
    "microgravity"
   ],
   "card": {
-   "core": "In microgravity a cephalad fluid shift stretches atrial baroreceptors, raising ANP and lowering ADH and RAAS activity, which causes diuresis and plasma volume loss. Under high positive Gz, blood pools in the lower body and vision fails in sequence: tunnel vision, greyout, then blackout before G-LOC.",
+   "core": "In microgravity a cephalad fluid shift stretches atrial baroreceptors, raising ANP and lowering ADH and RAAS activity, which causes diuresis and plasma volume loss. Under high positive Gz, blood pools in the lower body and vision fails in sequence: greyout, tunnel vision, then blackout before G-LOC.",
    "trap": "Trap: Spaceflight diuresis is a neurohormonal response to cephalad fluid shift, not direct damage to aquaporin-2 channels.",
    "sourceIds": [
     "W5B482",
@@ -178094,7 +178094,7 @@
    "ors"
   ],
   "card": {
-   "core": "Only monosaccharides are absorbed: glucose and galactose enter by apical SGLT1 and fructose by GLUT5, all exiting basolaterally via GLUT2. Di- and tripeptides enter by H⁺-coupled PepT1. Iron is absorbed mainly as Fe²⁺ in the duodenum; B12 and bile salts in the terminal ileum. SGLT1 drives water uptake in cholera rehydration.",
+   "core": "Carbohydrates are absorbed only as monosaccharides: glucose and galactose enter by apical SGLT1 and fructose by GLUT5, all exiting basolaterally via GLUT2. Di- and tripeptides enter by H⁺-coupled PepT1. Iron is absorbed mainly as Fe²⁺ in the duodenum; B12 and bile salts in the terminal ileum. SGLT1 drives water uptake in cholera rehydration.",
    "trap": "Trap: Fructose does not use SGLT1; it enters by GLUT5, so an SGLT1 defect spares fructose absorption.",
    "sourceIds": [
     "PY12-N",
@@ -179876,7 +179876,7 @@
    "organ perfusion"
   ],
   "card": {
-   "core": "Arterioles are the main resistance vessels; halving radius raises resistance 16-fold. Coronary flow is mostly diastolic and rises with adenosine, NO and H⁺ from myocardial demand. Cerebral flow depends mainly on PaCO₂, so hypocapnia reduces intracranial blood volume. Kidneys have the highest flow per 100 g.",
+   "core": "Arterioles are the main resistance vessels; halving radius raises resistance 16-fold. Coronary flow is mostly diastolic and rises with adenosine, NO and H⁺ from myocardial demand. Cerebral flow depends mainly on PaCO₂, so hypocapnia reduces intracranial blood volume. Among major organs, the kidneys have the highest flow per 100 g; the carotid bodies are highest overall.",
    "trap": "Trap: Cerebral flow tracks PaCO₂ (hypocapnia constricts vessels), whereas coronary flow tracks myocardial O₂ demand and adenosine.",
    "sourceIds": [
     "PY05-N",
@@ -182780,7 +182780,7 @@
    "hypomania"
   ],
   "card": {
-   "core": "Bipolar I requires at least one full manic episode lasting 7 days or more, or any duration with psychosis or hospitalization. Bipolar II requires hypomania of at least 4 days plus a major depressive episode. Lithium has a narrow index of 0.6–1.2 mEq/L and is renally cleared.",
+   "core": "Bipolar I requires at least one manic episode lasting 7 days or more, or any duration if hospitalization is needed. Bipolar II requires hypomania of at least 4 days plus a major depressive episode. Lithium has a narrow index of 0.6–1.2 mEq/L and is renally cleared.",
    "trap": "Trap: Antidepressant monotherapy in bipolar depression can trigger manic switching; add a mood stabilizer.",
    "sourceIds": [
     "SS13-N",
@@ -184460,7 +184460,7 @@
    "russell sign"
   ],
   "card": {
-   "core": "Anorexia nervosa is defined by a BMI below 18.5 kg/m² with fear of weight gain and distorted body image. Bulimia nervosa occurs at normal or high BMI with binge eating and purging, causing parotid enlargement, Russell sign and hypokalaemic hypochloraemic alkalosis. CBT is the core treatment, with fluoxetine FDA-approved for bulimia.",
+   "core": "Anorexia nervosa is significantly low body weight (ICD-11 uses BMI below 18.5 kg/m²) with fear of weight gain and distorted body image. Bulimia nervosa occurs at normal or high BMI with binge eating and purging, causing parotid enlargement, Russell sign and hypokalaemic hypochloraemic alkalosis. CBT is the core treatment, with fluoxetine FDA-approved for bulimia.",
    "trap": "Trap: Bupropion is contraindicated in both anorexia and bulimia because electrolyte shifts raise the seizure risk.",
    "sourceIds": [
     "SS16-N",
@@ -203891,7 +203891,7 @@
    "imatinib"
   ],
   "card": {
-   "core": "Antral gastric adenocarcinoma needs subtotal gastrectomy with at least 5 cm margins and D2 lymphadenectomy, with perioperative FLOT chemotherapy; routine splenectomy is not needed. A GIST is resected by wedge with negative margins and an intact capsule, without lymphadenectomy; high-risk or metastatic c-KIT positive GIST gets adjuvant imatinib.",
+   "core": "Antral gastric adenocarcinoma needs subtotal gastrectomy with at least 5 cm margins and D2 lymphadenectomy, with perioperative FLOT chemotherapy; routine splenectomy is not needed. A GIST is resected by wedge with negative margins and an intact capsule, without lymphadenectomy. High-risk resected GIST gets adjuvant imatinib; metastatic or unresectable c-KIT positive GIST gets imatinib as primary therapy.",
    "trap": "Trap: GIST is not treated like adenocarcinoma; rupturing its capsule or adding lymphadenectomy and chemotherapy does not help.",
    "sourceIds": [
     "W5H210",
@@ -204288,7 +204288,7 @@
   ],
   "card": {
    "core": "A hepatic adenoma is a benign, oestrogen-driven liver tumour seen in women on combined oral contraceptives. It is hypervascular, may contain fat, and has no central scar. Lesions 5 cm or larger, or any lesion in men, carry risk of spontaneous haemorrhage and malignant change, so the pill is stopped and the lesion is resected.",
-   "trap": "Trap: A hypervascular liver mass in an OCP user without a central scar is an adenoma, not focal nodular hyperplasia or a haemangioma.",
+   "trap": "Trap: A hypervascular liver mass without a central scar in an OCP user suggests adenoma rather than focal nodular hyperplasia; MRI with hepatobiliary contrast characterises it.",
    "sourceIds": [
     "W5G286",
     "W5H263"
@@ -205720,7 +205720,7 @@
    "post-mastectomy sarcoma"
   ],
   "card": {
-   "core": "Stewart-Treves syndrome is a rare, highly aggressive cutaneous angiosarcoma arising in long-standing lymphoedema, classically after mastectomy and radiation, with a very poor prognosis. A positive Stemmer sign confirms lymphoedema. Worldwide, filariasis is the main cause; in developed countries, cancer surgery or radiation is the usual cause.",
+   "core": "Stewart-Treves syndrome is a rare, highly aggressive cutaneous angiosarcoma arising in long-standing lymphoedema, classically after mastectomy and radiation, with a very poor prognosis. A positive Stemmer sign strongly suggests lymphoedema. Worldwide, filariasis is the main cause; in developed countries, cancer surgery or radiation is the usual cause.",
    "trap": "Trap: Violaceous, rapidly growing plaques in long-standing lymphoedema signal Stewart-Treves angiosarcoma, not simple stasis dermatitis.",
    "sourceIds": [
     "W5H135",
@@ -210759,7 +210759,7 @@
    "overflow incontinence"
   ],
   "card": {
-   "core": "Continuous dribbling with a post-void residual above 200 to 300 mL is overflow incontinence from detrusor underactivity, as in long-standing diabetes; manage it with intermittent self-catheterisation. Urge incontinence from detrusor overactivity in dementia calls for an M3-selective antimuscarinic such as solifenacin.",
+   "core": "Continuous dribbling with a post-void residual above 200 to 300 mL is overflow incontinence from detrusor underactivity, as in long-standing diabetes; manage it with intermittent self-catheterisation. Urge incontinence from detrusor overactivity is treated with bladder training and an antimuscarinic or a beta-3 agonist; in dementia prefer mirabegron, because antimuscarinics can worsen cognition.",
    "trap": "Trap: Stress incontinence has a low residual; a 450 mL residual with dribbling is overflow, not stress or urge incontinence.",
    "sourceIds": [
     "W5I250",
