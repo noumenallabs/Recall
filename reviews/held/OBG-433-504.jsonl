@@ -1,0 +1,72 @@
+{"id":"W02-OG-833","decision":"keep","note":"Peri-implantation vascularity and relation to uterine vessels characterize scar pregnancy.","answer":1}
+{"id":"W02-OG-899","decision":"keep","note":"Creatinine is preferred; standard CKD-EPI is not validated in pregnancy.","answer":3}
+{"id":"W02-OG-901","decision":"keep","note":"Early biopsy consideration depends on management-changing histology, not timing alone.","answer":0}
+{"id":"W02-OG-903","decision":"keep","note":"Selective fetal acetylcholine receptor inhibition explains fetal akinesia without maternal weakness.","answer":0}
+{"id":"W02-OG-904","decision":"keep","note":"Stable graft and pregnancy-compatible therapy matter beyond transplant interval.","answer":1}
+{"id":"W02-OG-906","decision":"keep","note":"Falling complement can signal lupus activity even if still within reference range.","answer":3}
+{"id":"W02-OG-912","decision":"keep","note":"Preconception MELD stratifies maternal decompensation risk, not variceal anatomy.","answer":0}
+{"id":"W02-OG-918","decision":"keep","note":"Palmar erythema and spider telangiectasias can be physiologic in pregnancy.","answer":3}
+{"id":"W02-OG-939","decision":"fix","note":"Named SASM/SOAP to anchor targeted OSA screening by obesity or hypertensive pregnancy history.","fix":{"stem":"Under the 2023 SASM/SOAP consensus on targeted screening of asymptomatic pregnant patients for obstructive sleep apnoea, which two profiles support consideration of screening? 1. Age 40 alone. 2. Prior hypertensive disorder of pregnancy. 3. BMI 34 kg/m². 4. No symptoms or risk factors."},"answer":3}
+{"id":"W02-OG-940","decision":"keep","note":"Earlier OSA screening leaves time for diagnosis and care.","answer":3}
+{"id":"W02-OG-941","decision":"keep","note":"Berlin and Epworth have inadequate stand-alone performance in pregnancy.","answer":3}
+{"id":"W02-OG-942","decision":"keep","note":"BATE uses tongue assessment and needs external validation beyond derivation AUC.","answer":0}
+{"id":"W02-OG-943","decision":"keep","note":"Home testing performance cannot be assumed equivalent across gestational age and BMI.","answer":2}
+{"id":"W02-OG-978","decision":"keep","note":"Tokophobia merits perinatal mental health discussion apart from delivery planning.","answer":1}
+{"id":"W02-OG-979","decision":"keep","note":"FVIII may rise in pregnancy; FIX does not reliably follow that pattern.","answer":1}
+{"id":"W02-OG-981","decision":"keep","note":"Skewed X-inactivation can permit clinically important bleeding in females.","answer":0}
+{"id":"W02-OG-982","decision":"keep","note":"VWF can fall rapidly toward baseline by three weeks postpartum.","answer":2}
+{"id":"W02-OG-983","decision":"fix","note":"Distinguished worsening type 2B-associated thrombocytopenia during pregnancy from benign gestational thrombocytopenia.","fix":{"options":[{"text":"Pregnancy is expected to improve both results in every patient with this subtype.","rationale":"Worsening thrombocytopenia is recognized in pregnancy with type 2B."},{"text":"The higher VWF antigen rules out a clinically relevant platelet problem.","rationale":"Antigen concentration and platelet count can move in different directions."},{"text":"In type 2B VWD, thrombocytopenia may worsen during pregnancy despite rising VWF antigen.","rationale":"Increased binding of abnormal VWF to platelets can lower the platelet count in type 2B disease. An increase in antigen does not rule this out."},{"text":"The platelet decline reverses the molecular diagnosis to type 3 VWD.","rationale":"A declining count is compatible with type 2B and does not redefine the genotype."}]},"answer":2}
+{"id":"W02-OG-986","decision":"keep","note":"Postpartum acquired FVIII inhibitors can present months after delivery.","answer":0}
+{"id":"W02-OG-987","decision":"keep","note":"Preconception low counts weaken a gestation-only explanation.","answer":1}
+{"id":"W02-OG-988","decision":"keep","note":"Prior affected neonate informs ITP risk despite normal maternal counts.","answer":2}
+{"id":"W02-OG-990","decision":"keep","note":"In maternal ITP route follows obstetric indications, not predicted neonatal count.","answer":1}
+{"id":"W02-OG-991","decision":"keep","note":"Neonatal platelet nadir may follow the cord count by days.","answer":1}
+{"id":"W02-OG-993","decision":"keep","note":"Sickle-cell anemia does not establish iron deficiency.","answer":2}
+{"id":"W02-OG-994","decision":"keep","note":"FGR and maternal crises warrant individualized surveillance timing.","answer":0}
+{"id":"W02-OG-995","decision":"keep","note":"Prophylactic transfusion in sickle cell pregnancy is individualized, not universal.","answer":2}
+{"id":"W02-OG-996","decision":"keep","note":"Physiologically low neonatal FIX limits inference about mild hemophilia B.","answer":1}
+{"id":"W02-OG-997","decision":"keep","note":"ASLR grades difficulty; P4 reproduces posterior pelvic pain.","answer":2}
+{"id":"W02-OG-008","decision":"keep","note":"Ductus venosus a-wave reflects late diastolic atrial contraction.","answer":3}
+{"id":"W02-OG-018","decision":"keep","note":"Targeted umbilical Doppler differs from routine low-risk CTG.","answer":2}
+{"id":"W02-OG-296","decision":"keep","note":"Low fluid does not itself meet the SMFM size-based FGR threshold.","answer":1}
+{"id":"W02-OG-676","decision":"keep","note":"Delphi early FGR accepts absent umbilical end-diastolic flow independently.","answer":0}
+{"id":"W02-OG-513","decision":"fix","note":"Specified current pregnancy because low-count GBS carries pregnancy-specific perinatal relevance even without UTI symptoms.","fix":{"stem":"A pregnant adult has no urinary symptoms. A verified earlier urine report from this pregnancy identifies a small colony count of GBS below the general asymptomatic bacteriuria treatment threshold. The chart deletes it as irrelevant to GBS risk at birth. Which is most justified?"},"answer":2}
+{"id":"W02-OG-382","decision":"fix","note":"Anchored lifelong 1–3 year screening after GDM to ADA standards; intervals vary elsewhere.","fix":{"stem":"The postpartum OGTT is normal nine weeks after a pregnancy complicated by GDM. Under the ADA Standards of Care, what follow-up remains appropriate?"},"answer":1}
+{"id":"W02-OG-384","decision":"keep","note":"Placental delivery rapidly reduces insulin resistance; type 1 diabetes persists.","answer":2}
+{"id":"W02-OG-207","decision":"keep","note":"Granulosa-cell endocrine effects can coexist with endometrial pathology.","answer":0}
+{"id":"W02-OG-613","decision":"keep","note":"Rising inhibin B can precede visible granulosa-cell recurrence without proving it.","answer":3}
+{"id":"W02-OG-033","decision":"keep","note":"Uterus-confined GTN is I and pulmonary metastases without higher spread III.","answer":1}
+{"id":"W02-OG-785","decision":"keep","note":"Pretreatment GTN hCG, not pre-evacuation molar hCG, enters risk scoring.","answer":0}
+{"id":"W02-OG-792","decision":"keep","note":"PSTT and ETT use prognostic approaches distinct from conventional GTN scoring.","answer":2}
+{"id":"W02-OG-091","decision":"keep","note":"Regular menstrual intervals and separate intermenstrual spotting can coexist.","answer":0}
+{"id":"W02-OG-093","decision":"keep","note":"Structural polyp and nonstructural coagulopathy can coexist in PALM-COEIN.","answer":2}
+{"id":"W02-OG-172","decision":"keep","note":"Prophylactic HPV vaccination does not treat an established lesion.","answer":0}
+{"id":"W02-OG-173","decision":"keep","note":"High-risk HPV DNA positivity does not diagnose invasion.","answer":2}
+{"id":"W02-OG-174","decision":"keep","note":"Repeated detection of the same type better supports type-specific persistence.","answer":1}
+{"id":"W02-OG-176","decision":"keep","note":"Absent transformation-zone component does not automatically invalidate satisfactory cytology.","answer":1}
+{"id":"W02-OG-177","decision":"fix","note":"Removed unverified 2026 WHO attribution. HPV genotype contributes risk information independent of cytology.","fix":{"stem":"Two fictional adults have identical reported negative cytology. One’s HPV screen identifies HPV16, while the other identifies a genotype in a lower-risk oncogenic group. Which inference about the added value of HPV genotyping is justified?"},"answer":0}
+{"id":"W02-OG-178","decision":"keep","note":"Previous negative HPV-based screening may lower estimated risk versus unknown history.","answer":2}
+{"id":"W02-OG-180","decision":"keep","note":"HSIL cytology alone does not prove stromal invasion.","answer":0}
+{"id":"W02-OG-181","decision":"keep","note":"Unequivocal CIN1 morphology is not upgraded by p16 alone.","answer":2}
+{"id":"W02-OG-183","decision":"keep","note":"Screening exclusion requires cervix removal and no high-grade precancer or cancer history.","answer":3}
+{"id":"W02-OG-185","decision":"keep","note":"Microscopic 2.2 mm and 4.4 mm invasion correspond to IA1 and IA2.","answer":2}
+{"id":"W02-OG-191","decision":"keep","note":"Irregular solid tumor and ascites are malignant IOTA features.","answer":1}
+{"id":"W02-OG-194","decision":"keep","note":"ADNEX separates secondary metastatic and advanced primary tumor probabilities.","answer":3}
+{"id":"W02-OG-195","decision":"keep","note":"Incomplete evaluation maps to O-RADS US 0; normal ovary to 1.","answer":0}
+{"id":"W02-OG-196","decision":"keep","note":"Reticular fibrin echoes and avascular retracting clot support hemorrhagic cyst.","answer":2}
+{"id":"W02-OG-197","decision":"keep","note":"Echogenic lines or dots and shadowing material support dermoid.","answer":1}
+{"id":"W02-OG-198","decision":"keep","note":"Tubular extraovarian fluid with incomplete folds favors hydrosalpinx.","answer":2}
+{"id":"W02-OG-199","decision":"keep","note":"Separate normal ipsilateral ovary favors paraovarian cyst.","answer":3}
+{"id":"W02-OG-201","decision":"keep","note":"Nonenhancing clot does not meet MRI enhancing solid tissue criteria.","answer":1}
+{"id":"W02-OG-202","decision":"keep","note":"Homogeneous T2-dark and DWI-dark mass favors low-risk fibrous tissue.","answer":2}
+{"id":"W02-OG-203","decision":"keep","note":"Normal CA125 cannot exclude early ovarian carcinoma.","answer":3}
+{"id":"W02-OG-206","decision":"keep","note":"Stable or smaller simple cysts can occur after menopause.","answer":1}
+{"id":"W02-OG-214","decision":"keep","note":"Atypical hyperplasia carries greater long-term progression risk, not certainty.","answer":3}
+{"id":"W02-OG-216","decision":"keep","note":"MSH6 can confer substantial endometrial risk despite modest colorectal history.","answer":3}
+{"id":"W02-OG-221","decision":"keep","note":"FIGO molecular stage IAm for POLEmut and IICm for invasive p53abn confined to uterus.","answer":0}
+{"id":"W02-OG-222","decision":"keep","note":"Nonaggressive deep invasion without LVSI fits FIGO IB.","answer":2}
+{"id":"W02-OG-223","decision":"keep","note":"Aggressive carcinoma limited to polyp without invasion fits FIGO IC.","answer":0}
+{"id":"W02-OG-224","decision":"keep","note":"Glandular extension alone does not meet cervical stromal invasion criterion.","answer":3}
+{"id":"W02-OG-225","decision":"keep","note":"Substantial LVSI in otherwise confined nonaggressive disease defines IIB.","answer":1}
+{"id":"W02-OG-227","decision":"fix","note":"Explicitly gave both cases the endometrial primary and excluded other spread so pelvic IIIB2 and extrapelvic IVB are determinate.","fix":{"stem":"Two patients have confirmed endometrial carcinoma. Staging shows a single pelvic peritoneal implant in X and a single extrapelvic peritoneal implant in Y, with no other spread in either patient. Which TWO stage assignments fit FIGO 2023?\n1. X is IIIB2.\n2. X is IIA because the finding is still within the pelvis.\n3. Y is IIIA solely because the primary site is uterine.\n4. Y is IVB."},"answer":1}
+{"id":"W02-OG-229","decision":"keep","note":"Superficial uterine and unilateral intact ovarian low-grade endometrioid disease fit IA3.","answer":3}

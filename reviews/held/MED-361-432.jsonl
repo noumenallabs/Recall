@@ -1,0 +1,72 @@
+{"id":"W02-IM-611","decision":"keep","note":"POISE requires a 15% relative ALP decline; 0.22/1.80 is only 12.2%.","answer":3}
+{"id":"W02-IM-613","decision":"keep","note":"Cross-trial differences in surveillance and follow-up limit direct PPAR-agent safety comparisons.","answer":3}
+{"id":"W02-IM-614","decision":"fix","note":"Attributed the itch comparison to ELATIVE rather than an unspecified 2026 synthesis. Other scales cannot rescue the key endpoint.","answer":1,"fix":{"stem":"An educator reports that ELATIVE met its key secondary Worst Itch Numerical Rating Scale endpoint because some other itch-specific questionnaire domains favored elafibranor. Which interpretation distinguishes the prespecified endpoint from those other measures?"}}
+{"id":"W02-IM-615","decision":"keep","note":"Biochemical response used to infer transplant-free survival creates GRADE outcome indirectness.","answer":1}
+{"id":"W02-IM-618","decision":"fix","note":"Supplied the direction of mean change. Excluding zero alone cannot say which group benefited.","answer":2,"fix":{"stem":"An evidence table summarizes two linerixibat studies using the Worst Itch Numerical Rating Scale. The pooled mean change favors the intervention, with a confidence interval excluding zero. The interval for the relative probability of improving by at least two points crosses 1. How do these results coexist?"}}
+{"id":"W02-IM-620","decision":"keep","note":"Recording treatment after possible early recurrence creates reverse-causation concerns.","answer":1}
+{"id":"W02-IM-622","decision":"keep","note":"Nontransplant trial participants provide indirect safety evidence for transplant recipients.","answer":0}
+{"id":"W02-IM-635","decision":"keep","note":"Retrieval pauses and impaired phrase repetition with preserved semantics fit logopenic aphasia.","answer":3}
+{"id":"W02-IM-638","decision":"keep","note":"Both Clarity AD groups worsened on CDR-SB; the lecanemab group worsened less.","answer":2}
+{"id":"W02-IM-639","decision":"keep","note":"Edema is ARIA-E and microhemorrhages are ARIA-H even when concurrent. Statements 2 and 4.","answer":0}
+{"id":"W02-IM-640","decision":"keep","note":"APOE e4 homozygosity signals higher lecanemab-related ARIA risk, not current ARIA.","answer":1}
+{"id":"W02-IM-648","decision":"keep","note":"Heel ultrasound can inform fracture risk but does not establish a treatment-monitoring tool.","answer":2}
+{"id":"W02-IM-654","decision":"keep","note":"Lateral transverse subtrochanteric origin with focal thickening favors an atypical fracture.","answer":0}
+{"id":"W02-IM-658","decision":"keep","note":"HORIZON recurrent-fracture efficacy focused on new clinical fracture, not mortality.","answer":2}
+{"id":"W02-IM-659","decision":"keep","note":"Only the osteoporotic BMD stratum has a clinical fracture interval wholly below one.","answer":2}
+{"id":"W02-IM-664","decision":"keep","note":"Reported dyspnea burden can worsen without proving CT or physiologic ILD progression.","answer":2}
+{"id":"W02-IM-665","decision":"keep","note":"Poor digital perfusion degrades the finger signal; a strong forehead signal is more interpretable.","answer":2}
+{"id":"W02-IM-678","decision":"keep","note":"RECITAL compared active therapies, not either therapy with no treatment.","answer":2}
+{"id":"W02-IM-679","decision":"keep","note":"An underpowered, prematurely stopped trial with a wide interval cannot establish a precise null.","answer":2}
+{"id":"W02-IM-684","decision":"keep","note":"PREVENT 30-year outputs apply at 30–59 years; both example ages qualify for 10-year risk.","answer":1}
+{"id":"W02-IM-688","decision":"keep","note":"Late pregnancy can alter Lp(a) despite strong genetic influence.","answer":1}
+{"id":"W02-IM-693","decision":"keep","note":"PALISADE included high-risk persistent chylomicronemia without universal genetic confirmation.","answer":3}
+{"id":"W02-IM-698","decision":"keep","note":"APOE e2 homozygosity confers susceptibility, not inevitable overt type III hyperlipoproteinemia.","answer":1}
+{"id":"W02-IM-706","decision":"keep","note":"SCAI stage describes current severity; cause and frailty still influence prognosis.","answer":2}
+{"id":"W02-IM-709","decision":"keep","note":"Low output and resistance despite elevated filling pressures fit mixed cardiogenic and vasodilatory shock.","answer":2}
+{"id":"W02-IM-713","decision":"keep","note":"Improved resting symptoms and weight can coexist with residual JVP elevation and congestion.","answer":0}
+{"id":"W02-IM-714","decision":"keep","note":"ADVOR required early decongestion without escalation; only Y meets both conditions.","answer":2}
+{"id":"W02-IM-718","decision":"keep","note":"STRONG-HF tested rapid therapy optimization and close follow-up as a bundle.","answer":3}
+{"id":"W02-IM-720","decision":"keep","note":"ECLS-SHOCK showed more bleeding and vascular complications requiring intervention. Statements 1 and 2.","answer":2}
+{"id":"W02-IM-722","decision":"keep","note":"The individual trial interval spans one whereas the pooled hazard ratio interval excludes it.","answer":3}
+{"id":"W02-IM-733","decision":"keep","note":"NefIgArd combined nine months on randomized treatment with 15 off study drug.","answer":2}
+{"id":"W02-IM-739","decision":"keep","note":"AURORA 2 describes enrolled continuers, not all original AURORA 1 participants.","answer":1}
+{"id":"W02-IM-747","decision":"keep","note":"Morning stiffness of at least an hour and difficulty making a fist are EULAR arthralgia features. Statements 2 and 4.","answer":1}
+{"id":"W02-IM-763","decision":"keep","note":"Using too small a cuff on an extra-large arm can bias average systolic pressure upward.","answer":0}
+{"id":"W02-IM-764","decision":"keep","note":"ARMS found lap positioning elevated both systolic and diastolic readings relative to heart-level support.","answer":1}
+{"id":"W02-IM-765","decision":"keep","note":"The consistently higher arm, here about 147, is the appropriate classification reference.","answer":1}
+{"id":"W02-IM-769","decision":"fix","note":"Made both repeat ambulatory results explicit to distinguish stable white-coat hypertension from normalization in Y.","answer":0,"fix":{"stem":"Untreated young and middle-aged adults have white-coat hypertension at baseline. Three months later ambulatory pressure remains normal in both groups; clinic pressure stays high in X but normalizes in Y. Which group best represents the HARVEST phenotype associated with higher subsequent need for antihypertensive treatment compared with normotension?"}}
+{"id":"W02-IM-771","decision":"keep","note":"Only the 24-hour average reaches its 125/75 equivalent; awake pressure remains below 130/80.","answer":3}
+{"id":"W02-IM-773","decision":"keep","note":"BPROAD reduced its primary composite; ACCORD BP did not show a significant primary reduction.","answer":0}
+{"id":"W02-IM-777","decision":"keep","note":"TASMINH4 did not demonstrate extra 12-month benefit from telemonitoring over self-monitoring.","answer":2}
+{"id":"W02-IM-778","decision":"keep","note":"RADIANCE-HTN TRIO used two-month change in daytime ambulatory systolic pressure.","answer":2}
+{"id":"W02-IM-781","decision":"keep","note":"Propensity weighting of inpatient BP treatment cannot exclude residual confounding.","answer":0}
+{"id":"W02-IM-784","decision":"keep","note":"Unequivocal dysmegakaryopoiesis favors hypocellular MDS over uncomplicated aplasia.","answer":1}
+{"id":"W02-IM-787","decision":"keep","note":"Short leukocyte telomeres support a telomere disorder without identifying its gene or inheritance.","answer":0}
+{"id":"W02-IM-788","decision":"keep","note":"Hematopoietic somatic reversion can mask Fanconi cellular fragility in blood but not fibroblasts.","answer":3}
+{"id":"W02-IM-790","decision":"keep","note":"RACE measured three-month complete hematologic response as its primary endpoint.","answer":0}
+{"id":"W02-IM-796","decision":"keep","note":"Persistent unexplained anemia distinguishes CCUS in Y from CHIP in X.","answer":1}
+{"id":"W02-IM-797","decision":"fix","note":"Excluded multihit TP53 and competing defining mutations to isolate the ICC low-blast del(5q) pathway.","answer":3,"fix":{"stem":"An adult has persistent unexplained cytopenia, 2% bone-marrow blasts, no circulating blasts and isolated acquired del(5q). There is no multihit TP53 or other competing disease-defining genetic finding. Expert morphology does not show diagnostic dysplasia. Under the ICC, which classification can the genetic result support?"}}
+{"id":"W02-IM-798","decision":"keep","note":"CHRS treats SRSF2 as high risk relative to isolated DNMT3A at similar clone size.","answer":2}
+{"id":"W02-IM-805","decision":"keep","note":"An uncertain PKD1 variant cannot be reported as established causal solely from bilateral cysts.","answer":3}
+{"id":"W02-IM-807","decision":"keep","note":"Targeted testing for the established familial PKD2 allele addresses inheritance, not total donor eligibility.","answer":0}
+{"id":"W02-IM-821","decision":"keep","note":"The REPRISE active run-in preferentially selected tolerators before randomization.","answer":0}
+{"id":"W02-IM-830","decision":"keep","note":"Anti-GQ1b IgG supports Miller Fisher syndrome with ophthalmoplegia, ataxia and areflexia.","answer":2}
+{"id":"W02-IM-831","decision":"keep","note":"Impaired consciousness distinguishes Bickerstaff involvement from isolated Miller Fisher syndrome.","answer":0}
+{"id":"W02-IM-844","decision":"keep","note":"Unassessed pulmonary arterial branches cannot be coded as definitively negative for embolism.","answer":1}
+{"id":"W02-IM-846","decision":"drop","note":"The requested answer is specifically a 2026 AHA/ACC imaging preference. Confirm the exact recommendation and scope before teaching it as a rule."}
+{"id":"W02-IM-859","decision":"keep","note":"Caravaggio noninferiority can coexist with an interval spanning one and nonsignificant superiority.","answer":2}
+{"id":"W02-IM-867","decision":"keep","note":"A 12-mmHg CO2 rise to 53 lasting 14 minutes meets the relative adult sleep hypoventilation criterion.","answer":2}
+{"id":"W02-IM-868","decision":"fix","note":"Held desaturation shape comparable so deeper, longer drops imply larger event-associated area at matched AHI.","answer":1,"fix":{"stem":"Two comparable adult sleep recordings have the same AHI. Respiratory events in X cause short, shallow desaturations. Those in Y cause similarly shaped but deeper and longer desaturations from the respective pre-event baselines. What follows for respiratory event-associated hypoxic burden as used by Azarbarzin et al.?"}}
+{"id":"W02-IM-875","decision":"keep","note":"REM without atonia alone does not establish REM sleep behavior disorder.","answer":0}
+{"id":"W02-IM-877","decision":"keep","note":"Isolated REM behavior disorder signals future risk without establishing current Parkinson disease.","answer":1}
+{"id":"W02-IM-881","decision":"keep","note":"Reconditioning the bed-sleep association is stimulus control, not sleep-window restriction.","answer":3}
+{"id":"W02-IM-889","decision":"keep","note":"Current pharmacologic glucocorticoid suppression cannot certify future independent cortisol reserve.","answer":0}
+{"id":"W02-IM-912","decision":"drop","note":"Current patency with residual collaterals raises a specific definitional issue. The claimed Baveno VIII cavernoma rule and vessel-size criterion need source confirmation."}
+{"id":"W02-IM-931","decision":"fix","note":"Specified ulcerative colitis and the surveillance context. Healed prior extensive involvement is not lifelong isolated proctitis.","answer":1,"fix":{"stem":"Two adults with ulcerative colitis and no other colorectal cancer risk factors have normal endoscopy and biopsies proximal to the rectum today. X has never had inflammation beyond the rectum; Y had extensively documented proximal colitis that subsequently healed. Which interpretation of the isolated-proctitis exception to IBD-specific colorectal surveillance is most defensible?"}}
+{"id":"W02-IM-932","decision":"keep","note":"Expert reassessment can reveal a missed lesion corresponding to dysplasia on a nontargeted biopsy.","answer":1}
+{"id":"W02-IM-936","decision":"keep","note":"Imaging can suggest meningioma but cannot establish WHO grade.","answer":0}
+{"id":"W02-IM-938","decision":"keep","note":"SONIC used week-26 corticosteroid-free clinical remission rather than histologic healing.","answer":2}
+{"id":"W02-IM-940","decision":"keep","note":"PREDICT-UC did not show day-seven superiority; this is not universal treatment equivalence.","answer":3}
+{"id":"W02-IM-941","decision":"keep","note":"SEAVUE enrolled biologic-naive Crohn patients, limiting extrapolation after multiple prior biologics.","answer":1}
+{"id":"W02-IM-953","decision":"keep","note":"P/Q antibody supports LEMS but occurs in tumor-associated and non-tumor cases.","answer":0}
+{"id":"W02-IM-965","decision":"fix","note":"Removed an unverified 2026 attribution. Normal refill is adjunctive and cannot resolve all contradictory perfusion findings.","answer":0,"fix":{"stem":"After initial treatment for sepsis, capillary refill has normalized. Urine output is falling and new independent perfusion findings remain abnormal. A decision aid closes the perfusion assessment based on the skin finding alone. What is the key error?","options":[{"text":"It treats an adjunctive observation as a complete substitute for other perfusion evidence","rationale":"Capillary refill contributes to assessment, but other adverse findings still require interpretation."},{"text":"It should use capillary refill instead of all kidney and circulatory observations","rationale":"That is the same unsupported substitution."},{"text":"It assumes urinary changes have a single possible cause","rationale":"The stated failure is not mislabeling low urine output, but ignoring all independent contradictory evidence."},{"text":"It uses a skin examination rather than requiring every perfusion assessment to be invasive","rationale":"Bedside capillary refill can contribute useful information alongside other evidence without requiring every assessment to be invasive."}]}}

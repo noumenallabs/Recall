@@ -1,0 +1,72 @@
+{"id":"W02-SU-259","decision":"keep","answer":0,"note":"Right-sided colon ischemia may cause severe pain without hematochezia."}
+{"id":"W02-SU-261","decision":"keep","answer":3,"note":"Inflamed blind-ending cecal remnant at a prior appendectomy site supports stump appendicitis."}
+{"id":"W02-SU-262","decision":"keep","answer":1,"note":"Noncontiguous peritoneal acellular mucin from an appendiceal primary is M1a."}
+{"id":"W02-SU-282","decision":"keep","answer":3,"note":"Fatty-region biopsy can miss a dedifferentiated solid nodule."}
+{"id":"W02-SU-366","decision":"keep","answer":0,"note":"Thymic TNM 9 moves direct phrenic nerve invasion to T2."}
+{"id":"W02-SU-369","decision":"keep","answer":3,"note":"Extensive necrosis with complete conduit loss fits type III."}
+{"id":"W02-SU-371","decision":"keep","answer":2,"note":"Contiguous gastric invasion of transverse colon is pT4b, not a separate metastasis."}
+{"id":"W02-SU-373","decision":"keep","answer":3,"note":"Malignant gastric peritoneal cytology qualifies as M1 even without visible implants."}
+{"id":"W02-SU-376","decision":"keep","answer":1,"note":"Retained food at endoscopy alone does not establish delayed gastric emptying."}
+{"id":"W02-SU-377","decision":"keep","answer":2,"note":"A localized mottled gas-containing transition-point mass favors a bezoar."}
+{"id":"W02-SU-378","decision":"keep","answer":0,"note":"D3 compression in the narrowed aortomesenteric interval supports SMA syndrome."}
+{"id":"W02-SU-382","decision":"keep","answer":2,"note":"Early dumping causes postprandial intestinal and vasomotor symptoms without requiring hypoglycemia."}
+{"id":"W02-SU-383","decision":"keep","answer":0,"note":"Linear fold erosions at the diaphragmatic impression fit Cameron lesions."}
+{"id":"W02-SU-405","decision":"keep","answer":3,"note":"Abnormal cord signal independently qualifies as an INRG intraspinal risk feature."}
+{"id":"W02-SU-406","decision":"keep","answer":3,"note":"Localized unilateral disease with ipsilateral nonadherent positive nodes fits historical INSS 2B."}
+{"id":"W02-SU-407","decision":"keep","answer":0,"note":"An 8-mm primary remnant without residual MIBG uptake can meet 2017 INRC primary-site CR."}
+{"id":"W02-SU-408","decision":"keep","answer":0,"note":"A stroma-rich biopsy can miss the distinct stroma-poor nodule in nodular ganglioneuroblastoma."}
+{"id":"W02-SU-409","decision":"keep","answer":0,"note":"PRETEXT II requires two adjacent free sections, unlike the nonadjacent free pair in Y."}
+{"id":"W02-SU-410","decision":"keep","answer":3,"note":"PRETEXT retains baseline III; reassessment after therapy is POSTTEXT II."}
+{"id":"W02-SU-411","decision":"keep","answer":1,"note":"Discrete lesions and caudate involvement support F and C annotations."}
+{"id":"W02-SU-416","decision":"keep","answer":3,"note":"Only X tests negative for the known familial APC variant; Y is uninformative."}
+{"id":"W02-SU-420","decision":"keep","answer":2,"note":"Ileorectal anastomosis leaves native rectal mucosa at risk in FAP."}
+{"id":"W02-SU-421","decision":"keep","answer":2,"note":"Spigelman 2+2+2+1 for number, size, architecture and low-grade dysplasia gives stage III."}
+{"id":"W02-SU-422","decision":"keep","answer":0,"note":"Papillary dysplasia carries separate risk despite a low nonampullary Spigelman stage."}
+{"id":"W02-SU-423","decision":"keep","answer":0,"note":"Antral-sparing proximal polyposis and a GAPPS-associated APC promoter 1B variant fit."}
+{"id":"W02-SU-427","decision":"keep","answer":1,"note":"No visible residual is CC-0; a 1.7-mm residual implant is CC-1."}
+{"id":"W02-SU-428","decision":"keep","answer":3,"note":"PRODIGE 7 isolated the tested oxaliplatin HIPEC addition after qualifying cytoreduction."}
+{"id":"W02-SU-429","decision":"keep","answer":2,"note":"CT can miss small serosal and mesenteric implants, so discordance need not mean growth."}
+{"id":"W02-SU-433","decision":"keep","answer":1,"note":"Normal rest and low squeeze increment indicate normotension with hypocontractility."}
+{"id":"W02-SU-434","decision":"keep","answer":0,"note":"Two elevated sensory thresholds meet the London definition of rectal hyposensitivity."}
+{"id":"W02-SU-437","decision":"keep","answer":0,"note":"A qualifying symptom plus a linked consequence distinguishes Y in the LARS consensus."}
+{"id":"W02-SU-439","decision":"keep","answer":3,"note":"Only X retains contrast after evacuation, meeting the trapping description."}
+{"id":"W02-SU-440","decision":"keep","answer":0,"note":"Sigmoid content identifies sigmoidocele; fat without bowel fits peritoneocele."}
+{"id":"W02-SU-443","decision":"keep","answer":0,"note":"Transit improvement alongside restored coordination argues against irreversible motor failure."}
+{"id":"W02-SU-444","decision":"keep","answer":1,"note":"Anal SCC 3.4 cm is cT2; sphincter extension alone is not qualifying organ invasion."}
+{"id":"W02-SU-445","decision":"keep","answer":3,"note":"Intersphincteric fistula with a confined abscess fits St James grade 2."}
+{"id":"W02-SU-447","decision":"fix","answer":1,"fix":{"options":[{"text":"MRI persistence automatically establishes a new second fistula","rationale":"A residual tract can be the pre-existing pathway rather than new disease."},{"text":"External drainage has stopped, but deep tract resolution is not documented.","rationale":"Lack of external drainage can coexist with active inflammation on MRI; the two findings should be recorded separately."},{"text":"The persistent tract means the external opening must still be actively draining","rationale":"The observations describe different levels and need not match."},{"text":"The lack of drainage establishes deep resolution despite the MRI result","rationale":"The superficial finding is not a reliable substitute for deep assessment."}]},"note":"Distinguished lack of drainage from proven closure; neither demonstrates deep tract resolution."}
+{"id":"W02-SU-448","decision":"fix","answer":1,"fix":{"stem":"Two adults have otherwise comparable recurrent anorectal aching for the last three months, with onset more than six months ago, episodes lasting 45 minutes or longer, and no structural or systemic explanation after evaluation. X has reproducible tenderness on documented puborectalis traction; Y has none. Which pairing follows the Rome IV criteria?","options":[{"text":"Both levator ani syndrome","rationale":"Rome IV requires tenderness on traction of the puborectalis for the levator ani subtype."},{"text":"X levator ani syndrome; Y unspecified functional anorectal pain","rationale":"The presence or absence of tenderness distinguishes the otherwise similar longer-lasting syndromes."},{"text":"X unspecified functional pain; Y levator ani syndrome","rationale":"This reverses the effect of the reproducible tenderness finding."},{"text":"X and Y both proctalgia fugax","rationale":"Their longer episodes are not characteristic of the brief episodic syndrome."}]},"note":"Used the established Rome IV criteria rather than unverifiable Rome V wording; specified symptom duration."}
+{"id":"W02-SU-450","decision":"keep","answer":0,"note":"Persistent bleeding after hemorrhoid symptoms resolve requires reassessing the source."}
+{"id":"W02-SU-493","decision":"keep","answer":1,"note":"Erosion along the mapped effluent leak favors irritant dermatitis."}
+{"id":"W02-SU-494","decision":"keep","answer":1,"note":"A focal ulcer at a rigid connector supports device-related pressure injury."}
+{"id":"W02-SU-495","decision":"keep","answer":1,"note":"Follicle-centered peristomal pustules favor folliculitis."}
+{"id":"W02-SU-496","decision":"keep","answer":2,"note":"A moist confluent plaque with nonfollicular satellites supports a fungal rash."}
+{"id":"W02-SU-498","decision":"keep","answer":3,"note":"Portal hypertension and stomal portosystemic collaterals fit bleeding varices."}
+{"id":"W02-SU-499","decision":"keep","answer":3,"note":"The transition at the abdominal-wall passage localizes stoma outlet obstruction."}
+{"id":"W02-SU-500","decision":"keep","answer":0,"note":"Resolution after fecal stream restoration supports diversion colitis."}
+{"id":"W02-SU-502","decision":"keep","answer":0,"note":"Output minus intake gives net secretion of 2.6 − 1.9 = 0.7 kg."}
+{"id":"W02-SU-503","decision":"keep","answer":1,"note":"Low urine sodium and secondary aldosterone activation can reflect depletion despite normal serum sodium."}
+{"id":"W02-SU-506","decision":"keep","answer":2,"note":"Inflammation confined to retained rectal cuff, sparing ileal pouch, is cuffitis."}
+{"id":"W02-SU-516","decision":"keep","answer":1,"note":"Scarring differs by prior anterior versus posterior preperitoneal dissection."}
+{"id":"W02-SU-520","decision":"keep","answer":2,"note":"Mesh mass per area alone does not fix architecture, integration or clinical outcome."}
+{"id":"W02-SU-522","decision":"keep","answer":2,"note":"Bowel between median and medial umbilical folds compressing bladder fits supravesical hernia."}
+{"id":"W02-SU-524","decision":"keep","answer":0,"note":"Continuous bladder wall and lumen through the inguinal canal indicate bladder herniation."}
+{"id":"W02-SU-531","decision":"keep","answer":1,"note":"Distal abrupt SMA cutoff favors embolus; prior ostial disease favors local thrombosis."}
+{"id":"W02-SU-533","decision":"keep","answer":0,"note":"SMV filling defect and engorged tributaries with arterial patency support venous outflow obstruction."}
+{"id":"W02-SU-534","decision":"keep","answer":1,"note":"Normal early circulating lactate cannot exclude regional intestinal ischemia."}
+{"id":"W02-SU-540","decision":"keep","answer":2,"note":"Enhancement is change from baseline: 1 HU versus 55 HU, not initial wall density."}
+{"id":"W02-SU-541","decision":"fix","answer":3,"fix":{"stem":"Two specimens are passed after separate episodes of documented colon ischemia. Both are long tubular casts. Pathology describes one as mucosa and submucosa only. The other contains mucosa, submucosa, muscularis propria and an outer serosal layer in a segment that was intraperitoneal. What additional conclusion is supported for the second specimen?"},"note":"Explicitly included inner as well as outer layers before labeling the cast full-thickness."}
+{"id":"W02-SU-542","decision":"keep","answer":0,"note":"A single longitudinal stripe was linked to milder observed ischemia, not a guaranteed depth."}
+{"id":"W02-SU-544","decision":"keep","answer":0,"note":"Pelvic arterial branches can sustain rectal perfusion despite reduced IMA inflow."}
+{"id":"W02-SU-549","decision":"keep","answer":2,"note":"Native SMA duplex criteria may overestimate in-stent stenosis."}
+{"id":"W02-SU-550","decision":"keep","answer":2,"note":"Patent true lumen with thrombosed false lumen fits Yun IIb."}
+{"id":"W02-SU-571","decision":"keep","answer":1,"note":"Ongoing leakage falls outside the selected low-risk early ileostomy closure group."}
+{"id":"W02-SU-578","decision":"drop","note":"Exact strengths and high-risk eligibility of the two prophylactic mesh recommendations need source verification before teaching this policy comparison."}
+{"id":"W02-SU-587","decision":"keep","answer":2,"note":"A seated skin fold impairs sealing and poor visibility impedes appliance inspection."}
+{"id":"W02-SU-649","decision":"keep","answer":0,"note":"Recurrent periareolar fistulation plus keratinizing duct metaplasia supports periductal mastitis."}
+{"id":"W02-SU-653","decision":"keep","answer":0,"note":"Atony can cause recurrent obstructive symptoms without recurrent torsion."}
+{"id":"W02-SU-657","decision":"keep","answer":0,"note":"The distended pancreaticobiliary limb after Billroth II is the afferent limb."}
+{"id":"W02-SU-658","decision":"fix","answer":2,"fix":{"stem":"In a record of the placebo-controlled Ponec trial of neostigmine for acute colonic pseudo-obstruction, a person has prompt decompression but also a new symptomatic fall in heart rate after drug exposure. A trainee excludes the cardiovascular observation from the drug-safety data because the bowel outcome was favorable. Which correction fits?"},"note":"Identified neostigmine and the trial condition to make the bradycardia safety signal interpretable."}
+{"id":"W02-SU-661","decision":"keep","answer":2,"note":"Free perforation excludes the case from the named ESGE malignant stenting indication."}
+{"id":"W02-SU-668","decision":"keep","answer":0,"note":"Adhesive obstruction remains possible without prior abdominal surgery."}
+{"id":"W02-SU-669","decision":"keep","answer":2,"note":"Fecalization can localize a nearby transition without establishing the cause."}

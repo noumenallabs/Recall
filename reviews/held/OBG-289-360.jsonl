@@ -1,0 +1,72 @@
+{"id":"W02-OG-684","decision":"keep","note":"Persistent reduced movements with growth risk warrant ultrasound despite reassuring CTG.","answer":3}
+{"id":"W02-OG-002","decision":"keep","note":"Reliable first-trimester dating should not be overwritten by later small size.","answer":1}
+{"id":"W02-OG-003","decision":"keep","note":"Fundal height measures uterine size, not fetal abdominal circumference.","answer":3}
+{"id":"W02-OG-004","decision":"fix","note":"Distinguished fetal placental circulation from the maternal placental bed; both arteries carry blood toward the placenta.","fix":{"stem":"A report lists separate uterine artery and umbilical artery pulsatility indices. Which TWO assignments correctly identify the circulations being interrogated?\n1. Uterine artery: maternal inflow toward the placental bed.\n2. Uterine artery: fetal blood leaving the cord for the placenta.\n3. Umbilical artery: fetal blood traveling from the fetus into the placental villous circulation.\n4. Umbilical artery: maternal arterial inflow supplying the placental bed."},"answer":3}
+{"id":"W02-OG-005","decision":"keep","note":"Gestationally referenced MCA peak velocity, not PI, assesses anemia risk.","answer":0}
+{"id":"W02-OG-007","decision":"keep","note":"Zero versus negative end-diastolic velocity distinguishes absent from reversed flow.","answer":0}
+{"id":"W02-OG-011","decision":"keep","note":"SMFM accepts AC or EFW below the 10th percentile independently.","answer":2}
+{"id":"W02-OG-021","decision":"keep","note":"Yolk sac within the intraendometrial collection confirms gestational sac.","answer":3}
+{"id":"W02-OG-048","decision":"keep","note":"Primary plaques centered on striae favor polymorphic pregnancy eruption.","answer":0}
+{"id":"W02-OG-049","decision":"keep","note":"Platelets of 72 are atypical for uncomplicated pregnancy, not diagnostic of ITP.","answer":3}
+{"id":"W02-OG-053","decision":"keep","note":"Low ferritin supports depleted iron stores beyond hemodilution.","answer":1}
+{"id":"W02-OG-064","decision":"keep","note":"Smooth slow-flow lake differs from irregular basal high-flow lacuna.","answer":1}
+{"id":"W02-OG-067","decision":"keep","note":"Maternal F cells can inflate acid-elution estimates.","answer":1}
+{"id":"W02-OG-068","decision":"keep","note":"Fetal cell quantitation and maternal antibody screening answer different questions.","answer":3}
+{"id":"W02-OG-069","decision":"keep","note":"Fetomaternal blood transfer need not cause external maternal bleeding.","answer":0}
+{"id":"W02-OG-071","decision":"keep","note":"Amnion to chorionic plate defines the subamniotic plane.","answer":3}
+{"id":"W02-OG-072","decision":"keep","note":"Broad synechial base without tethering favors an amniotic sheet.","answer":2}
+{"id":"W02-OG-075","decision":"keep","note":"External tocodynamometry measures timing, not calibrated pressure.","answer":3}
+{"id":"W02-OG-077","decision":"keep","note":"Baseline near 135 excludes brief excursions.","answer":1}
+{"id":"W02-OG-078","decision":"keep","note":"NICHD: 4 bpm minimal, 12 bpm moderate variability.","answer":0}
+{"id":"W02-OG-079","decision":"keep","note":"At 30 weeks 12 by 12 qualifies; at 36 weeks it falls short.","answer":2}
+{"id":"W02-OG-080","decision":"keep","note":"Gradual contraction-mirroring falls indicate early decelerations.","answer":2}
+{"id":"W02-OG-081","decision":"keep","note":"Delayed gradual versus abrupt variable falls distinguish late and variable patterns.","answer":1}
+{"id":"W02-OG-082","decision":"keep","note":"Four-minute fall is prolonged; sustained 12-minute shift changes baseline.","answer":1}
+{"id":"W02-OG-083","decision":"fix","note":"Excluded prolonged decelerations explicitly. Category I does not require accelerations.","fix":{"stem":"A teaching strip has a 140/min baseline, moderate variability, no late, variable or prolonged decelerations, and no accelerations. How does the 2008 three-tier system classify the supplied strip?"},"answer":0}
+{"id":"W02-OG-084","decision":"keep","note":"Recurrent late falls with moderate versus absent variability yield II versus III.","answer":2}
+{"id":"W02-OG-085","decision":"keep","note":"Smooth 4 cycles/min for 24 minutes fits NICHD sinusoidal pattern.","answer":3}
+{"id":"W02-OG-086","decision":"keep","note":"Moderate variability and accelerations reassure about current, not future, acidemia.","answer":1}
+{"id":"W02-OG-087","decision":"keep","note":"A short quiet fragment is insufficient to determine NST reactivity.","answer":2}
+{"id":"W02-OG-089","decision":"keep","note":"Bony leading point at ischial spines defines station zero.","answer":0}
+{"id":"W02-OG-099","decision":"keep","note":"Single feeding vessel suggests, but does not diagnose, an endometrial polyp.","answer":0}
+{"id":"W02-OG-109","decision":"keep","note":"Post-pregnancy myometrial hypervascularity can regress without fixed AVM.","answer":2}
+{"id":"W02-OG-168","decision":"fix","note":"Made urgent torsion assessment explicit despite preserved arterial Doppler signal.","fix":{"options":[{"text":"It confirms that no adnexal torsion has occurred.","rationale":"A preserved signal can be recorded despite torsion."},{"text":"It proves the ovary never experienced an earlier change in drainage.","rationale":"One arterial observation does not reconstruct prior venous or arterial events."},{"text":"It confirms that pain originates in a uterine fibroid.","rationale":"A Doppler result does not establish a different lesion."},{"text":"Preserved flow alone is insufficient to rule out torsion.","rationale":"Arterial flow may persist in torsion. Suspected torsion warrants urgent gynecologic assessment and must not be dismissed on Doppler flow alone."}]},"answer":3}
+{"id":"W02-OG-281","decision":"keep","note":"Directly seen fluid escaping and pooling supports PPROM without a biomarker.","answer":2}
+{"id":"W02-OG-287","decision":"keep","note":"Only 39.1 alone and 38.5 with fetal tachycardia meet the supplied fever routes.","answer":0}
+{"id":"W02-OG-288","decision":"fix","note":"Suspicion is possible without fever; clarified the antecedent of the response options.","fix":{"stem":"When other clinical findings are concerning for intra-amniotic infection, what does the absence of a documented maternal fever imply?"},"answer":2}
+{"id":"W02-OG-290","decision":"keep","note":"Fetal fibronectin can estimate short-term preterm birth risk when cervical length is unavailable.","answer":3}
+{"id":"W02-OG-295","decision":"keep","note":"Prolonged severe oligohydramnios can cause mechanical limb contractures.","answer":2}
+{"id":"W02-OG-301","decision":"keep","note":"Increasing angle of progression supports descent, not dilation or rotation.","answer":2}
+{"id":"W02-OG-309","decision":"keep","note":"Lack of descent and rotation despite adequate efforts suggests second-stage arrest.","answer":2}
+{"id":"W02-OG-310","decision":"keep","note":"Transabdominal ultrasound helps establish occiput direction.","answer":3}
+{"id":"W02-OG-336","decision":"keep","note":"Diffuse oozing and low fibrinogen identify the coagulation component.","answer":2}
+{"id":"W02-OG-344","decision":"keep","note":"Anemia reduces physiologic reserve for comparable blood loss.","answer":0}
+{"id":"W02-OG-369","decision":"fix","note":"Identified the NICE OGTT framework to avoid conflating thresholds with other protocols.","fix":{"stem":"In a 75-g OGTT exercise using NICE NG3 thresholds, gestational diabetes is identified if fasting glucose is ≥5.6 mmol/L or 2-hour glucose is ≥7.8 mmol/L. Which pairs meet at least one criterion? 1. 5.4 and 7.6. 2. 5.7 and 7.5. 3. 5.5 and 7.7. 4. 5.3 and 7.9."},"answer":0}
+{"id":"W02-OG-373","decision":"fix","note":"Named NICE NG3 for the single 2+ glycosuria trigger; it is not diagnostic.","fix":{"stem":"At 26 weeks, a patient has 2+ glycosuria on a routine urine dipstick and has not had diagnostic blood testing. Under NICE NG3, what can be concluded?"},"answer":2}
+{"id":"W02-OG-390","decision":"fix","note":"Replaced a second conclusion to avoid: both assays remain interpretable against their own ranges, not by subtracting raw results.","fix":{"options":[{"text":"That each result remains interpretable with its own validated pregnancy reference interval.","rationale":"Each platform's interval supports clinical interpretation even if raw results are not interchangeable."},{"text":"That both reported values fall within their respective pregnancy intervals.","rationale":"Both values are explicitly reported as within range."},{"text":"That circulating free T4 definitely fell by the arithmetic difference.","rationale":"Gestational free-T4 assays differ enough that the raw numerical difference may not reflect physiology."},{"text":"That the change in assay is relevant to interpretation.","rationale":"It is relevant, which is why the method should be retained in the report."}]},"answer":2}
+{"id":"W02-OG-391","decision":"fix","note":"Specified mild TSH elevation to avoid differing interpretation of very high TSH despite normal free T4.","fix":{"stem":"Two patients have persistent TSH of 6 mIU/L, above their validated pregnancy upper limit of 4 mIU/L. Case X has normal free T4; case Y has low free T4. Which interpretation fits the biochemical definitions?"},"answer":3}
+{"id":"W02-OG-392","decision":"keep","note":"Positive TPO antibodies with normal hormone tests do not establish hypothyroidism.","answer":0}
+{"id":"W02-OG-393","decision":"keep","note":"Resolving early hyperthyroid pattern with twin hyperemesis favors transient gestational thyrotoxicosis.","answer":2}
+{"id":"W02-OG-396","decision":"keep","note":"Stimulatory antibodies and suppressive drugs cross placenta; goitre alone cannot distinguish.","answer":2}
+{"id":"W02-OG-407","decision":"keep","note":"Transient neonatal lesions with matched IgG support passive maternal antibody transfer.","answer":2}
+{"id":"W02-OG-432","decision":"keep","note":"Prenatal DES exposure is the classic vaginal clear-cell carcinoma association.","answer":3}
+{"id":"W02-OG-460","decision":"keep","note":"Expanded cfDNA cannot substitute for diagnostic copy-number evaluation.","answer":3}
+{"id":"W02-OG-461","decision":"keep","note":"Early anatomy scan does not replace mid-trimester assessment.","answer":1}
+{"id":"W02-OG-462","decision":"keep","note":"Fetal anomaly or growth restriction independently defeats isolated-marker status.","answer":2}
+{"id":"W02-OG-467","decision":"keep","note":"A 5 mm pelvis falls into early low-risk range but below the later cutoff.","answer":0}
+{"id":"W02-OG-469","decision":"keep","note":"SMFM ventriculomegaly bands classify 11 mm mild and 14 mm moderate.","answer":1}
+{"id":"W02-OG-472","decision":"keep","note":"Normal total length cannot show all callosal segments are intact.","answer":1}
+{"id":"W02-OG-473","decision":"keep","note":"Cavum septi pellucidi visualization is more expected at 24 than 14 weeks.","answer":2}
+{"id":"W02-OG-474","decision":"fix","note":"Asked about the whole report to remove a second possible inference limitation; four chambers do not assess outflows.","fix":{"stem":"A completed mid-trimester record has a satisfactory normal-appearing four-chamber view but no satisfactory views of either ventricular outflow tract or the great-vessel arrangement. Which conclusion is NOT supported by this record?"},"answer":0}
+{"id":"W02-OG-475","decision":"keep","note":"Spontaneous twin dating usually uses the larger first-trimester CRL.","answer":0}
+{"id":"W02-OG-491","decision":"keep","note":"Monochorionic twins can have discordant anatomy; each needs cardiac evaluation.","answer":0}
+{"id":"W02-OG-494","decision":"keep","note":"Type III monochorionic sFGR can deteriorate abruptly despite prior stability.","answer":3}
+{"id":"W02-OG-496","decision":"keep","note":"Secondary syphilis carries greater transmission risk but late latency is not risk-free.","answer":2}
+{"id":"W02-OG-499","decision":"fix","note":"Seroconversion supports recent primary maternal CMV, but infection can precede the first negative sample; narrowed the timing claim.","fix":{"options":[{"text":"Only remote infection before both samples is documented.","rationale":"The initial verified negative IgG makes that interpretation insufficient."},{"text":"The fetus is definitively infected.","rationale":"The pair is about maternal antibody status, not direct fetal evidence."},{"text":"The mother’s antibody status did not change.","rationale":"The status changed from negative to positive."},{"text":"Maternal IgG seroconversion supports a recent primary maternal CMV infection.","rationale":"IgG appeared between the two tests. Infection may precede detectable antibody, so the exact date of acquisition is uncertain."}]},"answer":3}
+{"id":"W02-OG-500","decision":"keep","note":"Low avidity with positive IgM and IgG supports primary CMV infection.","answer":0}
+{"id":"W02-OG-501","decision":"keep","note":"Nonprimary maternal infection can cause congenital CMV.","answer":2}
+{"id":"W02-OG-502","decision":"keep","note":"Severe cerebral abnormalities add prognostic information after fetal CMV diagnosis.","answer":0}
+{"id":"W02-OG-504","decision":"keep","note":"Isolated rubella IgM in asymptomatic pregnancy can be falsely positive.","answer":3}
+{"id":"W02-OG-505","decision":"keep","note":"Late high avidity can follow earlier infection during pregnancy.","answer":2}
+{"id":"W02-OG-506","decision":"keep","note":"B19 IgG alone supports prior immunity; double negative may precede seroconversion.","answer":1}
+{"id":"W02-OG-507","decision":"keep","note":"Unexplained hydrops supports targeted B19 evaluation despite no routine screening.","answer":1}

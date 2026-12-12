@@ -1,0 +1,72 @@
+{"id":"W02-OG-352","decision":"keep","note":"Fourth degree adds anorectal mucosal disruption to 3c injury.","answer":1}
+{"id":"W02-OG-361","decision":"keep","note":"Swallowing and nipple condition assess separate aspects of feeding.","answer":1}
+{"id":"W02-OG-364","decision":"keep","note":"New fluid cavity distinguishes collection from prior phlegmon.","answer":2}
+{"id":"W02-OG-365","decision":"keep","note":"Painless fat-fluid cyst in lactation favors galactocele.","answer":1}
+{"id":"W02-OG-377","decision":"keep","note":"Diabetic nephropathy can coexist with fetal growth restriction.","answer":2}
+{"id":"W02-OG-378","decision":"keep","note":"Hyperglycemia during organogenesis remains relevant after improved control.","answer":2}
+{"id":"W02-OG-416","decision":"keep","note":"Microscopic extrapelvic peritoneal spread with nodal disease is IIIA2.","answer":2}
+{"id":"W02-OG-420","decision":"keep","note":"Inguinal nodes are distant for ovarian but regional for vulvar cancer.","answer":3}
+{"id":"W02-OG-422","decision":"keep","note":"FIGO IA includes both endpoints: 2 cm and 1 mm.","answer":1}
+{"id":"W02-OG-423","decision":"keep","note":"Lower versus upper vaginal extension distinguishes II from IIIA.","answer":3}
+{"id":"W02-OG-424","decision":"fix","note":"Explicitly anchored the inclusive 5 mm nodal boundary to FIGO 2021.","fix":{"stem":"A vulvar squamous carcinoma has a single mobile, nonulcerated inguinofemoral nodal deposit exactly 5.0 mm in greatest dimension, without extracapsular extension. No higher-stage feature is present. Under FIGO 2021, which stage III subcategory fits?"},"answer":0}
+{"id":"W02-OG-425","decision":"keep","note":"Extracapsular nodal extension takes priority over small deposit size.","answer":2}
+{"id":"W02-OG-428","decision":"keep","note":"Melanoma-specific staging considers thickness and ulceration.","answer":0}
+{"id":"W02-OG-430","decision":"keep","note":"Paravaginal spread short of pelvic wall fits vaginal stage II.","answer":1}
+{"id":"W02-OG-431","decision":"keep","note":"Pelvic versus inguinal drainage differs by vaginal level.","answer":0}
+{"id":"W02-OG-433","decision":"keep","note":"Symmetric soft papillae with separate bases favor vestibular papillomatosis.","answer":1}
+{"id":"W02-OG-436","decision":"keep","note":"Periurethral sac communicating with lumen supports diverticulum.","answer":2}
+{"id":"W02-OG-437","decision":"keep","note":"Distal noncommunicating paraurethral cyst favors Skene gland.","answer":1}
+{"id":"W02-OG-438","decision":"keep","note":"A missed ostium on endoscopy does not exclude diverticulum.","answer":0}
+{"id":"W02-OG-439","decision":"keep","note":"Circumferential mucosa centered on the meatus supports urethral prolapse.","answer":3}
+{"id":"W02-OG-441","decision":"keep","note":"Vaginal and other mucosal involvement separately support erosive lichen planus.","answer":2}
+{"id":"W02-OG-442","decision":"keep","note":"Persistent focal plaque in lichen sclerosus warrants assessment for dVIN.","answer":0}
+{"id":"W02-OG-444","decision":"keep","note":"Exposure-linked dermatitis is plausible without proof of allergy.","answer":1}
+{"id":"W02-OG-445","decision":"keep","note":"Repeated scratching can cause secondary lichenification.","answer":2}
+{"id":"W02-OG-446","decision":"keep","note":"Persistent eczematoid vulvar plaque raises concern for Paget disease.","answer":0}
+{"id":"W02-OG-447","decision":"keep","note":"CDC BV NAAT performance is not established for asymptomatic screening.","answer":1}
+{"id":"W02-OG-457","decision":"keep","note":"Low fetal fraction with no result is not a negative screen.","answer":1}
+{"id":"W02-OG-465","decision":"keep","note":"CF and congenital CMV remain relevant with isolated echogenic bowel.","answer":2}
+{"id":"W02-OG-468","decision":"keep","note":"At 24 weeks peripheral calyceal dilation supersedes a 6 mm AP diameter.","answer":2}
+{"id":"W02-OG-471","decision":"keep","note":"Moderate isolated ventriculomegaly increases risk without certain disability.","answer":3}
+{"id":"W02-OG-503","decision":"keep","note":"Rubella IgG, not IgM, assesses immunity.","answer":0}
+{"id":"W02-OG-523","decision":"keep","note":"Low anti-K titre cannot safely exclude fetal anemia risk.","answer":2}
+{"id":"W02-OG-531","decision":"keep","note":"ABO incompatibility alone is not clinical hemolysis.","answer":0}
+{"id":"W02-OG-543","decision":"keep","note":"Variant carriage does not establish penetrance or age of onset.","answer":1}
+{"id":"W02-OG-550","decision":"keep","note":"Blastocoel formation distinguishes blastocyst from morula.","answer":0}
+{"id":"W02-OG-551","decision":"keep","note":"Inner cell mass and trophectoderm are the two cell compartments.","answer":0}
+{"id":"W02-OG-557","decision":"fix","note":"Specified leiomyoma, since an unspecified uterine nodule need not be a FIGO fibroid. Fully intramural is type 4.","fix":{"stem":"A 39-year-old has a uterine leiomyoma with 7 mm of normal myometrium between it and the endometrium and 4 mm between it and the serosa. The nodule does not deform either boundary. Which FIGO 2018 class applies?"},"answer":2}
+{"id":"W02-OG-558","decision":"keep","note":"Subserosal nodules with 35% and 65% intramural components are types 6 and 5.","answer":3}
+{"id":"W02-OG-559","decision":"keep","note":"Stalked subserosal lesion is type 7; unattached broad ligament lesion is type 8.","answer":2}
+{"id":"W02-OG-560","decision":"keep","note":"Bridging vessels support a uterine blood supply.","answer":3}
+{"id":"W02-OG-562","decision":"keep","note":"Enhancing viable tissue, not hemorrhagic core, is suitable for tumor ADC.","answer":2}
+{"id":"W02-OG-568","decision":"keep","note":"Disappearing low-signal band suggests transient uterine contraction.","answer":2}
+{"id":"W02-OG-569","decision":"keep","note":"Doppler flow and continuity favor a vessel, not a cyst.","answer":3}
+{"id":"W02-OG-572","decision":"keep","note":"Accessory cavity near round ligament with normal central cavity supports ACUM.","answer":0}
+{"id":"W02-OG-573","decision":"drop","note":"Cannot verify the exact ICCR spindle-cell mitotic count, area convention and atypia combination for STUMP offline."}
+{"id":"W02-OG-574","decision":"keep","note":"Corpus-confined leiomyosarcoma uses an inclusive 5 cm IA boundary.","answer":3}
+{"id":"W02-OG-575","decision":"keep","note":"Uterine adenosarcoma with 20% myometrial invasion fits IB, irrespective of size.","answer":3}
+{"id":"W02-OG-577","decision":"keep","note":"Demonstrated bladder-to-vagina tract establishes vesicovaginal fistula.","answer":3}
+{"id":"W02-OG-578","decision":"keep","note":"Delayed contrast from ureter confirms a urine leak into a urinoma.","answer":2}
+{"id":"W02-OG-579","decision":"keep","note":"Rectal and vaginal endpoints distinguish this fistula.","answer":3}
+{"id":"W02-OG-581","decision":"keep","note":"Uterovesical communication explains cyclical hematuria after cesarean.","answer":0}
+{"id":"W02-OG-582","decision":"keep","note":"External stream trapping and delayed drainage fit urethrovaginal reflux.","answer":3}
+{"id":"W02-OG-583","decision":"keep","note":"Peak flow depends on voided volume and representativeness.","answer":2}
+{"id":"W02-OG-584","decision":"keep","note":"Hard-to-defer sudden desire distinguishes urgency from strong filling sensation.","answer":2}
+{"id":"W02-OG-585","decision":"keep","note":"Voiding symptoms and anterior/apical prolapse are NG123 cystometry exceptions.","answer":1}
+{"id":"W02-OG-586","decision":"keep","note":"Prolapse may vary with posture and time of day.","answer":1}
+{"id":"W02-OG-588","decision":"keep","note":"Anterior rectal pocket and small-bowel sac distinguish rectocele and enterocele.","answer":2}
+{"id":"W02-OG-590","decision":"keep","note":"H-line represents hiatus length; M-line represents perpendicular descent.","answer":0}
+{"id":"W02-OG-591","decision":"keep","note":"Adequate propulsion plus inappropriate contraction fits dyssynergia.","answer":1}
+{"id":"W02-OG-592","decision":"keep","note":"Impaired evacuation on imaging supplies a distinct second objective category.","answer":0}
+{"id":"W02-OG-594","decision":"keep","note":"Unilateral loss of pubic insertion across central slices supports levator avulsion.","answer":2}
+{"id":"W02-OG-595","decision":"keep","note":"Vaginal splinting is a symptom, not anatomical proof.","answer":3}
+{"id":"W02-OG-599","decision":"fix","note":"Added caution: absent pregnancy documentation does not exclude ectopic pregnancy; suspected hemoperitoneum is urgent.","fix":{"options":[{"text":"A cystic ovarian neoplasm is proven from the rim enhancement","rationale":"Rim enhancement alone does not establish neoplastic histology."},{"text":"Contained ovarian blood with no evidence of peritoneal blood","rationale":"This ignores the reported appearance of free intraperitoneal fluid."},{"text":"A simple physiologic cyst without extraovarian fluid","rationale":"The report includes blood-density material and new extracystic fluid."},{"text":"Cyst rupture with associated hemoperitoneum is supported","rationale":"The wall gap and dense free fluid support rupture with hemoperitoneum, requiring urgent assessment. An undocumented pregnancy status does not exclude ectopic pregnancy."}]},"answer":3}
+{"id":"W02-OG-608","decision":"fix","note":"Clarified adolescent torsion is urgent even without a mass; corrected double negative.","fix":{"options":[{"text":"An adolescent ovary without a mass can still twist","rationale":"Torsion can occur in a normal adolescent ovary. Clinical suspicion warrants urgent gynecologic assessment even without a mass."},{"text":"A mass-free ovary establishes physiological ovulation pain","rationale":"Absence of an imaging-confirmed mass neither proves a benign cause nor excludes torsion."},{"text":"Adnexal torsion in adolescents requires a large mass","rationale":"Adolescent torsion can occur without an associated mass."},{"text":"The absence of a mass establishes isolated tubal torsion","rationale":"Mass absence does not localize which adnexal structure might be involved."}]},"answer":0}
+{"id":"W02-OG-621","decision":"keep","note":"A tested trisomy explains only the sampled pregnancy, not prior losses.","answer":1}
+{"id":"W02-OG-622","decision":"fix","note":"Reframed as genetics reasoning rather than an unverified 2026 guideline quotation; an unbalanced translocation can reflect parental carriage.","fix":{"stem":"After recurrent pregnancy loss, which confirmed genetic finding in fetal tissue most directly raises the possibility of a balanced reciprocal translocation in a parent?","options":[{"text":"An unbalanced reciprocal translocation","rationale":"An unbalanced fetal translocation can arise from a balanced parental rearrangement, but it does not prove parental carriage."},{"text":"An isolated free trisomy 16","rationale":"An isolated whole chromosome gain is not equivalent to an unbalanced translocation."},{"text":"A whole-genome triploidy result","rationale":"Triploidy is a numerical ploidy abnormality, not evidence of a reciprocal translocation."},{"text":"A verified 46,XX result without an identified imbalance","rationale":"A confirmed tested chromosome result does not itself establish the specified structural pattern."}]},"answer":0}
+{"id":"W02-OG-623","decision":"fix","note":"Named the two uterine configurations in the stem; both inner and outer contours matter.","fix":{"stem":"An existing hysterosalpingogram shows two diverging uterine cavity branches. It does not show the outer fundal contour. When distinguishing a bicornuate from a septate uterus, which interpretation best fits the ASRM uterine septum guideline?"},"answer":0}
+{"id":"W02-OG-633","decision":"keep","note":"CD138-positive cells neither define a universal cutoff nor prove causation.","answer":2}
+{"id":"W02-OG-654","decision":"keep","note":"NICE sweep requires verbal consent, not discussion alone.","answer":0}
+{"id":"W02-OG-659","decision":"keep","note":"Bilateral serial monitoring uses mean total hip BMD, not lowest side.","answer":1}
+{"id":"W02-OG-660","decision":"keep","note":"ISCD alternative diagnostic site is nondominant 33% radius.","answer":2}
+{"id":"W02-OG-661","decision":"keep","note":"Ward's area is not a diagnostic hip ROI.","answer":0}

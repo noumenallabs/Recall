@@ -1,0 +1,72 @@
+{"id":"W02-SU-356","decision":"keep","answer":1,"note":"New unilateral opacities and hypoxemia in a recently re-expanded lung favor re-expansion edema."}
+{"id":"W02-SU-381","decision":"keep","answer":3,"note":"Chicago v4.0 requires supportive testing beyond symptoms and the manometric EGJOO pattern."}
+{"id":"W02-SU-391","decision":"keep","answer":1,"note":"Hip prosthesis day 45 falls inside the 90-day deep primary window, not the 30-day superficial window."}
+{"id":"W02-SU-394","decision":"keep","answer":2,"note":"Grade IVa indicates single-organ dysfunction; IVb indicates multiple organs."}
+{"id":"W02-SU-395","decision":"keep","answer":3,"note":"Transfusion and total parenteral nutrition fall in Clavien–Dindo II under the stipulated conditions."}
+{"id":"W02-SU-398","decision":"keep","answer":2,"note":"Only an unexpected new airway event meets the stated unplanned-intubation indicator."}
+{"id":"W02-SU-430","decision":"fix","answer":3,"fix":{"stem":"Three high-quality colonoscopies have documented distinct, histologically confirmed serrated polyps. Across visits the cumulative count is 23 distributed throughout the large bowel, including seven proximal to the rectum. All are 3 mm, no lesion is counted twice, and no single visit found more than ten. Which interpretation is consistent with the 2019 WHO criteria summarized in the BSG guideline?"},"note":"Clarified distribution throughout the large bowel to satisfy the cumulative WHO serrated burden criterion."}
+{"id":"W02-SU-435","decision":"keep","answer":2,"note":"Sphincter defect extent does not reliably substitute for reported incontinence severity."}
+{"id":"W02-SU-510","decision":"keep","answer":2,"note":"A blind-ending presacral tract after a pouch anastomotic leak fits a persistent sinus."}
+{"id":"W02-SU-545","decision":"keep","answer":1,"note":"Isolated right-sided colonic ischemia carries worse observed prognosis than left-sided disease."}
+{"id":"W02-SU-575","decision":"drop","note":"The specific pooled parastomal-hernia and combined prolapse/retraction effects are not verifiable from the stem; estimates depend on the comparison included."}
+{"id":"W02-SU-874","decision":"keep","answer":2,"note":"SANO compared strategies after neoadjuvant chemoradiotherapy and a clinical complete response."}
+{"id":"W02-SU-999","decision":"fix","answer":0,"fix":{"stem":"A guideline student generalizes the possibility of observing selected small hereditary renal tumors to a patient with a documented hereditary fumarate hydratase-deficient RCC and a confirmed pathogenic germline FH variant. Which distinction should the student note?"},"note":"Specified a confirmed hereditary FH context; tumor deficiency alone does not establish germline disease."}
+{"id":"W02-SU-097","decision":"keep","answer":1,"note":"Day four is shorter than the usual AFP half-life; persistent elevation alone cannot prove residual disease."}
+{"id":"W02-SU-485","decision":"keep","answer":0,"note":"In seminoma with normal AFP, liver but not isolated lung spread moves IGCCCG risk to intermediate."}
+{"id":"W02-SU-490","decision":"keep","answer":0,"note":"Positive PET of stable post-treatment seminoma residue can reflect nonmalignant changes."}
+{"id":"W02-SU-037","decision":"keep","answer":0,"note":"Hydrostatic pressures, hypertension and positive balance after transfusion favor TACO."}
+{"id":"W02-SU-038","decision":"keep","answer":1,"note":"Stable status for the preceding 12 hours supports TRALI II; prior deterioration favors ARDS."}
+{"id":"W02-SU-040","decision":"keep","answer":1,"note":"Delayed new alloantibody and DAT positivity without hemolysis fit a serologic reaction."}
+{"id":"W02-SU-041","decision":"keep","answer":3,"note":"Irradiation impairs donor T-cell proliferation, preventing transfusion-associated GVHD."}
+{"id":"W02-SU-561","decision":"keep","answer":1,"note":"EVAR proximal seal leak is Ia; component separation is type III."}
+{"id":"W02-SU-819","decision":"fix","answer":1,"fix":{"stem":"A coronary bypass follow-up compares two radial artery grafts with otherwise similar recipient beds. One vessel has very severe native stenosis, while the other retains substantially greater native flow. The graft to the latter shows diffuse narrowing on review. Which mechanistic interpretation fits the evidence?"},"note":"Named coronary bypass to specify the setting for competitive native flow and radial graft narrowing."}
+{"id":"W02-SU-064","decision":"keep","answer":3,"note":"Gross fracture with intraperitoneal spillage meets Oslo GIST rupture criteria."}
+{"id":"W02-SU-101","decision":"keep","answer":2,"note":"Falling pneumonectomy air-fluid level with fluid expectoration suggests bronchopleural fistula."}
+{"id":"W02-SU-103","decision":"keep","answer":3,"note":"Stable basal pleural air followed by fluid refilling after incomplete expansion fits ex vacuo pneumothorax."}
+{"id":"W02-SU-108","decision":"keep","answer":3,"note":"Lower plexus involvement explains hand findings; sympathetic involvement explains ipsilateral Horner signs."}
+{"id":"W02-SU-146","decision":"keep","answer":2,"note":"Negative intraperitoneal FAST cannot exclude retroperitoneal pelvic bleeding."}
+{"id":"W02-SU-147","decision":"fix","answer":1,"fix":{"stem":"CT already describes multiple adjacent ribs each fractured in two places, forming a radiographic flail segment. The patient is spontaneously breathing. Which additional clinical finding distinguishes flail chest from a radiographic flail segment alone?"},"note":"Separated clinical diagnosis by paradoxical movement from the supplied radiographic description."}
+{"id":"W02-SU-150","decision":"keep","answer":2,"note":"Intramural duodenal hematoma can compress the lumen and cause proximal dilation."}
+{"id":"W02-SU-153","decision":"keep","answer":0,"note":"A closed post-traumatic perifascial collection fits a Morel-Lavallée lesion."}
+{"id":"W02-SU-156","decision":"fix","answer":2,"fix":{"options":[{"text":"A clearly identified fluid collection outside a smooth intact testis.","rationale":"A surrounding collection does not by itself demonstrate disruption of the testis."},{"text":"Diffuse edema of the scrotal skin with a uniformly preserved testicular contour.","rationale":"Skin swelling is external to the testicular capsule."},{"text":"Interrupted tunica albuginea contour with testicular tissue extending beyond the expected boundary.","rationale":"Disruption of the covering and abnormal tissue extrusion represent an actual testicular structural injury."},{"text":"A small preserved testicular contour with focal thickening confined to the epididymis.","rationale":"This describes an adjacent structure rather than evidence of a ruptured testicular envelope."}]},"note":"Named the tunica albuginea to distinguish disruption with extruded testicular tissue from superficial swelling."}
+{"id":"W02-SU-158","decision":"keep","answer":3,"note":"Delayed contrast escape in continuity with a calyx supports urinary extravasation."}
+{"id":"W02-SU-362","decision":"keep","answer":1,"note":"NSCLC TNM 9 N2a versus N2b counts involved ipsilateral mediastinal stations, not individual nodes."}
+{"id":"W02-SU-363","decision":"keep","answer":2,"note":"TNM 9 assigns multiple extrathoracic lesions in one system M1c1 and across systems M1c2."}
+{"id":"W02-SU-475","decision":"keep","answer":1,"note":"Subcapsular renal compression can trigger renin-mediated Page kidney hypertension."}
+{"id":"W02-SU-476","decision":"keep","answer":3,"note":"Peripelvic leak with absent downstream ureteral filling suggests proximal disruption."}
+{"id":"W02-SU-481","decision":"fix","answer":0,"fix":{"stem":"Two case summaries concern adult men with suspected urethral injury. X sustained a blunt straddle accident without a pelvic fracture. Y has a displaced pelvic ring fracture after a traffic accident. Which location pairing is more characteristic in the EAU clinical anatomy description?"},"note":"Specified adult men because the bulbar versus posterior urethral distinction depends on male anatomy."}
+{"id":"W02-SU-482","decision":"keep","answer":1,"note":"Absent meatal blood does not exclude traumatic urethral injury with retention and swelling."}
+{"id":"W02-SU-539","decision":"keep","answer":1,"note":"Early mucosal ischemia may cause severe pain before peritoneal guarding develops."}
+{"id":"W02-SU-599","decision":"keep","answer":0,"note":"APSA emphasizes observed clinical recovery rather than injury grade alone in pediatric discharge assessment."}
+{"id":"W02-SU-603","decision":"keep","answer":3,"note":"Excreted biliary contrast entering a collection demonstrates a leak compatible with biloma."}
+{"id":"W02-SU-610","decision":"keep","answer":1,"note":"Duodenal wall hematoma in one portion is grade I; two portions qualify as grade II."}
+{"id":"W02-SU-696","decision":"keep","answer":1,"note":"Inflammation along the subcutaneous catheter course away from the exit suggests tunnel infection."}
+{"id":"W02-SU-795","decision":"keep","answer":0,"note":"Pleural-to-blood hematocrit ratio 14/40 = 0.35 is compatible with delayed dilution of hemothorax."}
+{"id":"W02-SU-810","decision":"keep","answer":1,"note":"Even substantial initial drainage can leave retained pleural clot."}
+{"id":"W02-SU-827","decision":"keep","answer":3,"note":"Pleuritic pain and a pleural effusion with raised CRP are post-cardiac injury criteria."}
+{"id":"W02-SU-088","decision":"keep","answer":3,"note":"A 4-mm distal ureteral stone is more likely to pass than an upper one, not certain to do so."}
+{"id":"W02-SU-483","decision":"keep","answer":2,"note":"Bilateral ureteral jets document flow then, not freedom from delayed postoperative injury."}
+{"id":"W02-SU-565","decision":"keep","answer":1,"note":"Periaortic fibrotic encasement at the ureteral transition explains hydronephrosis."}
+{"id":"W02-SU-087","decision":"keep","answer":1,"note":"Only X has postvoid residual over 300 mL documented repeatedly over at least six months."}
+{"id":"W02-SU-090","decision":"keep","answer":3,"note":"Nonenhancing septa cannot meet an enhancement-dependent Bosniak upgrade."}
+{"id":"W02-SU-091","decision":"fix","answer":0,"fix":{"stem":"A 3.2-cm renal cell carcinoma has confirmed tumour extension into the renal vein but not the inferior vena cava. There is no extension beyond Gerota fascia and no distant disease in the record. Which T designation fits the EAU TNM table?"},"note":"Explicitly limited venous extension to the renal vein, excluding caval extension before assigning T3a."}
+{"id":"W02-SU-092","decision":"keep","answer":2,"note":"A collecting-system-centered infiltrative lesion with preserved contour favors urothelial origin."}
+{"id":"W02-SU-094","decision":"keep","answer":1,"note":"Voided malignant urothelial cells may arise at multiple urinary tract levels."}
+{"id":"W02-SU-095","decision":"keep","answer":3,"note":"Uric acid calculi are characteristically radiolucent on plain film but detectable on noncontrast CT."}
+{"id":"W02-SU-096","decision":"keep","answer":0,"note":"Unexplained marked AFP elevation suggests a nonseminomatous component despite initial seminoma sections."}
+{"id":"W02-SU-098","decision":"keep","answer":2,"note":"Cystographic leakage around bowel loops establishes intraperitoneal escape."}
+{"id":"W02-SU-100","decision":"keep","answer":3,"note":"Coughing or lifting without prior urgency supports stress urinary leakage."}
+{"id":"W02-SU-1002","decision":"keep","answer":1,"note":"Split renal function addresses individual kidney contributions that global eGFR cannot separate."}
+{"id":"W02-SU-1005","decision":"keep","answer":1,"note":"Sarcomatoid and rhabdoid differentiation each support grade 4 clear-cell RCC."}
+{"id":"W02-SU-126","decision":"keep","answer":1,"note":"Warthin tumors can be avid on FDG PET, so uptake alone does not prove metastasis."}
+{"id":"W02-SU-157","decision":"keep","answer":0,"note":"Contrast passing across the injured urethra despite extravasation favors partial disruption."}
+{"id":"W02-SU-184","decision":"keep","answer":1,"note":"Deep transection makes 0.9 mm a lower bound rather than final melanoma thickness."}
+{"id":"W02-SU-185","decision":"keep","answer":2,"note":"In-transit melanoma without positive regional nodes fits N1c."}
+{"id":"W02-SU-187","decision":"keep","answer":3,"note":"Deep 0.16-mm nerve involvement meets a T3 criterion for head and neck cutaneous SCC."}
+{"id":"W02-SU-188","decision":"keep","answer":1,"note":"A clinically occult sentinel-positive node differs from clinically detected nodal melanoma."}
+{"id":"W02-SU-189","decision":"keep","answer":2,"note":"Microscopic tumor at ink without gross residual disease fits R1."}
+{"id":"W02-SU-190","decision":"keep","answer":3,"note":"Both 7-cm extremity sarcomas are T2; grade remains separate."}
+{"id":"W02-SU-199","decision":"keep","answer":0,"note":"Chloride and ammonium absorption in ileal diversion can cause normal-gap hyperchloremic acidosis."}
+{"id":"W02-SU-283","decision":"keep","answer":2,"note":"An enhancing fascial tail in myxofibrosarcoma can contain infiltrative tumor."}
+{"id":"W02-SU-285","decision":"keep","answer":0,"note":"Continuous visceral sarcoma extension beyond serosa into mesentery fits pT2b."}
+{"id":"W02-SU-286","decision":"keep","answer":3,"note":"Myxoid liposarcoma may metastasize to distant soft tissue before detectable lung disease."}

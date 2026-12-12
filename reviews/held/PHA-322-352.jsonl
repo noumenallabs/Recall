@@ -1,0 +1,31 @@
+{"id": "W02-PH-889", "decision": "keep", "answer": 1, "note": "Hydroxocobalamin directly binds cyanide to form cyanocobalamin without methemoglobin formation."}
+{"id": "W02-PH-905", "decision": "keep", "answer": 1, "note": "Miglustat can inhibit intestinal disaccharidases despite preserved glucose uptake."}
+{"id": "W02-PH-490", "decision": "keep", "answer": 2, "note": "Reduced glycemic effect does not negate dapagliflozin kidney outcome evidence."}
+{"id": "W02-PH-345", "decision": "keep", "answer": 0, "note": "Reduced SLCO1B1 function raises simvastatin myopathy risk without diagnosing it."}
+{"id": "W02-PH-732", "decision": "keep", "answer": 3, "note": "Metyrapone reduces cortisol feedback, allowing ACTH and 11-deoxycortisol to rise."}
+{"id": "W02-PH-750", "decision": "keep", "answer": 0, "note": "Reversible triglyceride elevation with HDL reduction is compatible with isotretinoin."}
+{"id": "W02-PH-165", "decision": "keep", "answer": 0, "note": "A focal esophageal ulcer and odynophagia fit doxycycline pill injury."}
+{"id": "W02-PH-166", "decision": "keep", "answer": 1, "note": "Minocycline may pigment scars and skin independently of arterial oxygenation."}
+{"id": "W02-PH-756", "decision": "keep", "answer": 3, "note": "A sharply sun-limited burn-like eruption fits doxycycline photosensitivity."}
+{"id": "W02-PH-146", "decision": "keep", "answer": 0, "note": "Reduced NUDT15 hydrolysis can increase thioguanine incorporation into DNA."}
+{"id": "W5D406", "decision": "drop", "note": "A universal 90% pediatric mercaptopurine reduction conflates TPMT and NUDT15 phenotypes; protocol, genotype and treatment context are essential."}
+{"id": "W02-PH-187", "decision": "keep", "answer": 2, "note": "Reduced UGT1A1 slows SN-38 glucuronidation and increases active exposure."}
+{"id": "W02-PH-803", "decision": "keep", "answer": 1, "note": "Early irinotecan diarrhea with sweating and cramps differs from delayed diarrhea."}
+{"id": "W02-PH-1000", "decision": "keep", "answer": 2, "note": "Reduced glycine-evoked current supports inhibition of glycine receptor signaling."}
+{"id": "W02-PH-572", "decision": "keep", "answer": 2, "note": "Suppression of inhibitory glycine currents can promote excitation independently of fibrinolysis."}
+{"id": "W02-PH-167", "decision": "keep", "answer": 2, "note": "Chronic nitrofurantoin-related interstitial injury does not require prior acute hypersensitivity."}
+{"id": "W02-PH-047", "decision": "keep", "answer": 1, "note": "Valproate inhibits lamotrigine glucuronidation and prolongs parent exposure."}
+{"id": "W02-PH-174", "decision": "fix", "answer": 1, "fix": {"options": [{"text": "The system proves increased conversion of valproate parent to its glucuronide", "rationale": "The assay starts with preformed conjugate and measures appearance of the opposite species."}, {"text": "Impaired hydrolysis of the conjugate back to active parent could explain the result in this model", "rationale": "Less parent regeneration is a plausible route for the observed drop."}, {"text": "Increased intestinal uptake of parent was directly measured", "rationale": "The assay measures neither oral input nor intestinal absorption."}, {"text": "The effect demonstrates stimulation of neurotransmitter receptors", "rationale": "The readout concerns metabolite-to-parent disposition, not receptor activation."}]}, "note": "Qualified reduced hydrolysis as a supported mechanism rather than a uniquely proven explanation for less parent recovery."}
+{"id": "W02-PH-283", "decision": "keep", "answer": 2, "note": "Exogenous choriogonadotropin alfa can be detected without proving pregnancy."}
+{"id": "W02-PH-433", "decision": "keep", "answer": 1, "note": "Cannabidiol with valproate raises transaminase concerns and with clobazam increases sedation risk."}
+{"id": "W02-PH-337", "decision": "keep", "answer": 0, "note": "Histamine-mediated vascular effects can vary despite similar atracurium blockade."}
+{"id": "W02-PH-899", "decision": "keep", "answer": 1, "note": "Histamine release during acetylcysteine infusion does not prove specific IgE sensitization."}
+{"id": "W5D348", "decision": "drop", "note": "Two agents are combined and a causal AKI benefit from switching is asserted without distinguishing observational signals from randomized evidence."}
+{"id": "W02-PH-398", "decision": "keep", "answer": 0, "note": "JC-virus antibody index stratifies natalizumab PML risk rather than diagnosing PML."}
+{"id": "W02-PH-227", "decision": "keep", "answer": 2, "note": "Higher S-warfarin AUC with zafirlukast does not quantify the R-enantiomer effect."}
+{"id": "W02-PH-563", "decision": "keep", "answer": 1, "note": "Shorter protein C persistence explains earlier loss of activity than prothrombin."}
+{"id": "W02-PH-735", "decision": "keep", "answer": 3, "note": "Lower VKORC1 expression changes warfarin sensitivity even at matched unbound exposure."}
+{"id": "W02-PH-681", "decision": "keep", "answer": 0, "note": "CARES composite noninferiority can coexist with excess cardiovascular mortality; FAST studied a different population."}
+{"id": "W02-PH-682", "decision": "keep", "answer": 1, "note": "HLA-B*58:01 marks allopurinol reaction susceptibility, not a diagnosis or a perfect exclusion test."}
+{"id": "W02-PH-877", "decision": "keep", "answer": 0, "note": "Narcolepsy is the specific labeled contraindication for the orexin antagonist suvorexant."}
+{"id": "W02-PH-924", "decision": "keep", "answer": 3, "note": "Subjective alertness does not rule out residual zolpidem psychomotor impairment."}

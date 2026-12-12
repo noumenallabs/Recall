@@ -1,0 +1,36 @@
+{"id":"W02-SU-229","decision":"keep","answer":3,"note":"Perigraft fluid at four months is a major MAGIC imaging feature but alone is not diagnostic."}
+{"id":"W02-SU-234","decision":"keep","answer":1,"note":"A hyperattenuating nonenhancing aortic mural crescent favors intramural hematoma."}
+{"id":"W02-SU-235","decision":"keep","answer":2,"note":"Newly noncompressible popliteal vein supports recurrent DVT rather than stable femoral residue."}
+{"id":"W02-SU-287","decision":"keep","answer":3,"note":"Continuous calf fluid from the characteristic gastrocnemius-semimembranosus pocket supports ruptured Baker cyst."}
+{"id":"W02-SU-462","decision":"keep","answer":1,"note":"Renal vein tumor thrombus in ACC is ENSAT T4, stage III if M0."}
+{"id":"W02-SU-528","decision":"keep","answer":1,"note":"A compressible venous chamber at the saphenofemoral junction fits saphena varix."}
+{"id":"W02-SU-532","decision":"keep","answer":2,"note":"Improved perfusion after restored flow supports reversible ischemia rather than proven transmural infarction."}
+{"id":"W02-SU-535","decision":"keep","answer":2,"note":"New renal and splenic infarcts add arterial territories consistent with systemic embolism."}
+{"id":"W02-SU-543","decision":"keep","answer":1,"note":"Delayed fixed narrowing with fibrosis after colon ischemia supports postischemic stricture."}
+{"id":"W02-SU-553","decision":"keep","answer":2,"note":"Mobile ostial coverage is dynamic; persistent intrabranch narrowing from thrombosed false lumen is static."}
+{"id":"W02-SU-554","decision":"keep","answer":0,"note":"Reduced flow on imaging alone does not establish clinical end-organ malperfusion syndrome."}
+{"id":"W02-SU-555","decision":"keep","answer":2,"note":"Dissection-related loss of root support can cause cusp prolapse and aortic regurgitation."}
+{"id":"W02-SU-556","decision":"keep","answer":3,"note":"Plaque penetrating media defines PAU; a plaque-free communicating projection in IMH differs."}
+{"id":"W02-SU-558","decision":"keep","answer":0,"note":"A negative index genetic panel does not eliminate first-degree family imaging rationale."}
+{"id":"W02-SU-559","decision":"keep","answer":2,"note":"Only X reaches at least 0.3 cm per year in both consecutive intervals."}
+{"id":"W02-SU-562","decision":"keep","answer":3,"note":"EVAR sac expansion without a detectable leak fits a type V or endotension pattern."}
+{"id":"W02-SU-567","decision":"keep","answer":1,"note":"A focal aortic jet with early local caval opacification supports an aortocaval fistula."}
+{"id":"W02-SU-570","decision":"keep","answer":2,"note":"Negative blood cultures do not exclude infection of a rapidly enlarging inflammatory native aneurysm."}
+{"id":"W02-SU-691","decision":"keep","answer":0,"note":"Ipsilateral arm and breast swelling with chest collaterals favors central venous stenosis."}
+{"id":"W02-SU-693","decision":"keep","answer":3,"note":"Access skin ulceration and recent spontaneous bleeding indicate elevated hemorrhage risk."}
+{"id":"W02-SU-694","decision":"fix","answer":0,"fix":{"stem":"An arteriovenous dialysis graft repeatedly had high venous return pressures before suddenly losing flow. The report shows clot in the graft and a marked narrowing at the venous outflow. What interpretation best accounts for both findings?"},"note":"Identified a dialysis AV graft so the prior venous return pressures and thrombotic occlusion are interpretable."}
+{"id":"W02-SU-695","decision":"keep","answer":1,"note":"First-use catheter dysfunction suggests position or kink; delayed failure can involve fibrin or thrombus."}
+{"id":"W02-SU-714","decision":"fix","answer":2,"fix":{"stem":"A patient with imaging-confirmed chronic iliofemoral venous obstruction describes increasing painful tightness and heaviness throughout the affected leg when walking uphill for several minutes. The limb also becomes more swollen. Arterial indices and the concurrent musculoskeletal work-up are unrevealing. Which term fits the exertional symptom pattern?"},"note":"Made exertional pain explicit to match the rationale for venous claudication with iliac outflow obstruction."}
+{"id":"W02-SU-718","decision":"keep","answer":3,"note":"A new tortuous groin network after open venous surgery suggests neovascularization."}
+{"id":"W02-SU-719","decision":"keep","answer":2,"note":"Nonocclusive extension into two thirds of the deep lumen fits ARTE III."}
+{"id":"W02-SU-788","decision":"keep","answer":1,"note":"Viable paratenon provides a vascular interface lacking on dry denuded tendon."}
+{"id":"W02-SU-796","decision":"keep","answer":2,"note":"Retained pleural blood can cause inflammatory acidification mimicking infection."}
+{"id":"W02-SU-812","decision":"fix","answer":0,"fix":{"stem":"A patient with an aortic bioprosthesis has no new regurgitation or paravalvular leak. Compared with a stable early postimplant baseline under similar flow conditions, the mean gradient has risen from 12 to 25 mmHg and measured effective orifice area has fallen from 1.40 to 1.04 square cm. Under the ESC/EACTS 2025 table, which interpretation fits?"},"note":"Clarified comparable prosthetic valve studies; gradient rise of 13 to 25 and area loss of 0.36 fit moderate deterioration."}
+{"id":"W02-SU-815","decision":"keep","answer":1,"note":"Incidental leaflet thickening on CT need not imply symptomatic prosthetic obstruction."}
+{"id":"W02-SU-816","decision":"fix","answer":3,"fix":{"stem":"A postoperative review uses the Fourth Universal Definition of MI. Baseline cardiac troponin was normal and a qualifying increase beyond 10 times the upper reference limit is documented within 48 hours of coronary artery bypass graft surgery. Which TWO additional observations would each provide accepted corroboration for type 5 MI?\n1. Expected postoperative pleural fluid without regional myocardial change\n2. A repeat troponin sample confirming elevation without another ischemic finding\n3. A newly occluded graft demonstrated angiographically\n4. New ischemic-pattern regional loss of wall motion on cardiac imaging"},"note":"Specified coronary bypass; new graft occlusion or ischemic regional dysfunction can corroborate the troponin rise for type 5 MI."}
+{"id":"W02-SU-932","decision":"keep","answer":3,"note":"Reliable toe pressure takes priority in WIfI discordance; 24 mm Hg gives ischemia grade 3."}
+{"id":"W02-SU-933","decision":"keep","answer":0,"note":"Deep tendon-sheath infection without systemic response fits WIfI infection grade 2."}
+{"id":"W02-SU-939","decision":"keep","answer":1,"note":"A unilateral popliteal aneurysm is associated with contralateral popliteal and abdominal aortic aneurysms."}
+{"id":"W02-SU-948","decision":"keep","answer":1,"note":"Chronic ischemic rest pain or persistent ulceration with proven PAD qualifies, unlike claudication alone."}
+{"id":"W02-SU-033","decision":"keep","answer":0,"note":"Prolonged reversed flow across a patent great saphenous valve supports superficial reflux."}
+{"id":"W02-SU-140","decision":"keep","answer":3,"note":"Disrupted abdominal fascia defines fascial dehiscence despite approximated skin."}

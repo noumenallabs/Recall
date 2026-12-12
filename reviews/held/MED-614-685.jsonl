@@ -1,0 +1,72 @@
+{"id": "W02-IM-195", "decision": "keep", "answer": 2, "note": "Contralateral filtration can mask unilateral decline on serum creatinine."}
+{"id": "W02-IM-342", "decision": "keep", "answer": 2, "note": "Lipemic assay interference can falsely depress chemistry CO₂ despite normal blood gases."}
+{"id": "W02-IM-348", "decision": "keep", "answer": 3, "note": "Disproportionate water loss can raise sodium despite residual extracellular edema."}
+{"id": "W02-IM-349", "decision": "keep", "answer": 1, "note": "Negative sodium balance and falling volume support renal salt wasting over isolated SIAD."}
+{"id": "W02-IM-350", "decision": "keep", "answer": 2, "note": "Ammonium paired with ketones can confound the chloride-based urine anion gap."}
+{"id": "W02-IM-429", "decision": "keep", "answer": 0, "note": "Urine output is 0.40 mL/kg/h over 14 hours, meeting KDIGO stage 2 independent of creatinine."}
+{"id": "W02-IM-432", "decision": "keep", "answer": 1, "note": "Salt loss with new orthostasis after decongestion suggests pathologic postobstructive diuresis."}
+{"id": "W02-IM-439", "decision": "keep", "answer": 1, "note": "BK viruria alone does not establish graft nephropathy or rejection."}
+{"id": "W02-IM-442", "decision": "keep", "answer": 3, "note": "Kidney enlargement can precede declining eGFR in typical ADPKD."}
+{"id": "W02-IM-444", "decision": "keep", "answer": 0, "note": "Mid-distal renal artery beading fits multifocal fibromuscular dysplasia."}
+{"id": "W02-IM-446", "decision": "keep", "answer": 3, "note": "A wedge perfusion defect with embolic risk and elevated LDH supports renal infarction even without hematuria."}
+{"id": "W02-IM-482", "decision": "keep", "answer": 2, "note": "VEGF inhibition can cause kidney-limited microangiopathy without systemic hemolysis."}
+{"id": "W02-IM-502", "decision": "keep", "answer": 2, "note": "FLOW included substantial eGFR loss, kidney failure and renal or cardiovascular death."}
+{"id": "W02-IM-549", "decision": "keep", "answer": 1, "note": "Low-sodium fluids can increase losses through a high-output jejunostomy."}
+{"id": "W02-IM-625", "decision": "keep", "answer": 3, "note": "Impaired renal function can elevate plasma p-tau217 despite negative amyloid PET."}
+{"id": "W02-IM-644", "decision": "keep", "answer": 0, "note": "Retention of PINP fragments and beta-CTX can raise measured concentrations as filtration declines."}
+{"id": "W02-IM-662", "decision": "keep", "answer": 1, "note": "Biopsy can resolve turnover when histology changes management; DXA cannot."}
+{"id": "W02-IM-707", "decision": "keep", "answer": 2, "note": "Subtracting venous from arterial pressure gives 68 and 55 mmHg respectively."}
+{"id": "W02-IM-712", "decision": "keep", "answer": 3, "note": "ADVOR separated more early creatinine rises from no significant difference at three months."}
+{"id": "W02-IM-716", "decision": "keep", "answer": 1, "note": "Rising creatinine drove the unfavorable CARRESS-HF comparison despite similar weight loss."}
+{"id": "W02-IM-732", "decision": "keep", "answer": 3, "note": "PROTECT distinguished the day-one total slope from the week-six chronic slope."}
+{"id": "W02-IM-779", "decision": "keep", "answer": 3, "note": "Exclusion of serious kidney disease limits salt-substitute safety extrapolation."}
+{"id": "W02-IM-780", "decision": "keep", "answer": 2, "note": "The control-pattern contrast in DASH-Sodium varied sodium rather than dietary pattern."}
+{"id": "W02-IM-804", "decision": "keep", "answer": 2, "note": "Negative genetic testing does not invalidate otherwise established clinical ADPKD."}
+{"id": "W02-IM-808", "decision": "keep", "answer": 1, "note": "DNAJB11-related disease can progress despite small cysts and no marked enlargement."}
+{"id": "W02-IM-809", "decision": "keep", "answer": 0, "note": "Unavailable family history does not preclude a characteristic clinical ADPKD diagnosis."}
+{"id": "W02-IM-813", "decision": "keep", "answer": 3, "note": "Persistent recurrent hematuria warrants assessment beyond presumed cyst rupture."}
+{"id": "W02-IM-814", "decision": "keep", "answer": 3, "note": "Contained cyst hemorrhage need not communicate with urine."}
+{"id": "W02-IM-815", "decision": "keep", "answer": 3, "note": "Negative urine culture cannot rule out a localized cyst infection."}
+{"id": "W02-IM-818", "decision": "keep", "answer": 0, "note": "Nephrotic-range proteinuria is atypical for uncomplicated ADPKD and suggests another lesion."}
+{"id": "W02-IM-819", "decision": "keep", "answer": 0, "note": "Enlargement alone does not mandate native nephrectomy with adequate graft space."}
+{"id": "W02-IM-441", "decision": "keep", "answer": 1, "note": "Primary nephrotic FSGS can recur early in a functioning transplant."}
+{"id": "W02-IM-728", "decision": "keep", "answer": 1, "note": "Minimal-change podocytopathy can coexist with mesangial IgA without proliferative injury."}
+{"id": "W02-IM-019", "decision": "keep", "answer": 3, "note": "A negative early noncontrast CT does not exclude acute ischemic stroke."}
+{"id": "W02-IM-024", "decision": "keep", "answer": 0, "note": "Preserved true proximal power with marked morning stiffness favors polymyalgia."}
+{"id": "W02-IM-052", "decision": "fix", "answer": 0, "fix": {"stem": "An adult’s unilateral numbness and weakness completely resolve within 29 minutes. Subsequent MRI shows a new diffusion-restricted lesion in the vascular territory that matches the symptoms, and the final report confirms a matching acute ischemic infarct. Under a tissue-based definition, how is this event classified?"}, "note": "Specified a confirmed matching infarct rather than assuming every ischemic diffusion lesion represents infarction."}
+{"id": "W02-IM-053", "decision": "keep", "answer": 2, "note": "Reversible weakness after a documented seizure supports postictal paresis without excluding vascular disease."}
+{"id": "W02-IM-055", "decision": "keep", "answer": 1, "note": "A negative AChR antibody test does not exclude fatigable ocular myasthenia."}
+{"id": "W02-IM-121", "decision": "keep", "answer": 2, "note": "A reproducible Hoover sign supports functional weakness, not intentional fabrication."}
+{"id": "W02-IM-125", "decision": "keep", "answer": 1, "note": "A negative CT at 17 hours is less reassuring for subarachnoid hemorrhage than an adequate early scan."}
+{"id": "W02-IM-126", "decision": "keep", "answer": 2, "note": "Seventeen analgesic days monthly for four months supports medication overuse alongside migraine."}
+{"id": "W02-IM-129", "decision": "keep", "answer": 3, "note": "Routine nerve conduction and vibration can remain normal with small-fiber dysfunction."}
+{"id": "W02-IM-134", "decision": "keep", "answer": 0, "note": "Bilateral leg upper motor neuron signs cannot be explained by median nerve entrapment."}
+{"id": "W02-IM-213", "decision": "keep", "answer": 0, "note": "IMACS identifies anti-TIF1-gamma and myositis onset after 40 as cancer risk factors."}
+{"id": "W02-IM-245", "decision": "keep", "answer": 2, "note": "Cognitive loss of independent everyday function distinguishes a major syndrome."}
+{"id": "W02-IM-279", "decision": "keep", "answer": 0, "note": "A recorded nonhabitual spell cannot classify the usual unresponsiveness."}
+{"id": "W02-IM-280", "decision": "keep", "answer": 3, "note": "A seizure provoked by an acute severe metabolic disturbance does not by itself establish epilepsy."}
+{"id": "W02-IM-281", "decision": "keep", "answer": 1, "note": "The stipulated ten-year risk exceeds the ILAE 60% single-seizure criterion."}
+{"id": "W02-IM-282", "decision": "keep", "answer": 2, "note": "Validated intrathecal kappa free light chains can substitute for oligoclonal bands in the revised CSF domain."}
+{"id": "W02-IM-284", "decision": "keep", "answer": 3, "note": "Cord lesions and CSF-restricted bands increase group-level risk without confirming symptoms."}
+{"id": "W02-IM-294", "decision": "keep", "answer": 2, "note": "New seizures and CSF inflammation support possible autoimmune encephalitis despite unrevealing MRI."}
+{"id": "W02-IM-295", "decision": "keep", "answer": 3, "note": "A negative CSF tap response has insufficient sensitivity to exclude normal-pressure hydrocephalus."}
+{"id": "W02-IM-371", "decision": "keep", "answer": 3, "note": "Low stroke volume from alternating premature beats explains a 2:1 pulse deficit."}
+{"id": "W02-IM-376", "decision": "keep", "answer": 2, "note": "ACHIEVE had a null pooled result with heterogeneity by recruitment cohort."}
+{"id": "W02-IM-384", "decision": "keep", "answer": 3, "note": "Inaudible instructions can depress cognitive screening scores independently of cognition."}
+{"id": "W02-IM-397", "decision": "keep", "answer": 0, "note": "Flowing anterolateral ossification with disc preservation supports DISH."}
+{"id": "W02-IM-414", "decision": "fix", "answer": 1, "fix": {"options": [{"text": "A REM sleep behavior disorder is established from the motor pattern alone", "rationale": "Video timing alone does not establish REM association or demonstrate loss of REM atonia."}, {"text": "A sleep-related focal epilepsy phenotype is favored", "rationale": "Brief, highly stereotyped, clustered nocturnal hypermotor episodes are more consistent with this pattern."}, {"text": "A confusional arousal is more likely because each event follows the same fixed asymmetrical sequence", "rationale": "Variable interaction or confusion favors arousal parasomnia; the described stereotypy does not."}, {"text": "Periodic limb movements explain the complex multisegment motor sequence", "rationale": "Typical repetitive limb events do not explain identical asymmetric tonic and hypermotor episodes of this type."}]}, "note": "Avoided inferring sleep stage from time of night; the description does not document REM sleep without atonia."}
+{"id": "W02-IM-472", "decision": "fix", "answer": 1, "fix": {"stem": "A trial records new peripheral sensory neuropathy in two adults. X now needs help preparing meals and shopping but can bathe, dress and feed independently. Y needs help bathing and dressing because of the sensory deficit. There are no life-threatening consequences. Under CTCAE v5.0, what functional grading distinction applies?"}, "note": "Anchored the instrumental versus self-care distinction to CTCAE v5.0 rather than an unverified newer edition."}
+{"id": "W02-IM-473", "decision": "fix", "answer": 1, "fix": {"stem": "An adult with a lytic vertebral metastasis has severe load-related pain relieved by lying down and progressive collapse with change in alignment on comparative imaging. A separate MRI report notes that the canal is still patent and there is no cord compression. Which question remains unresolved after considering all these findings?"}, "note": "Asked what remains unresolved by all supplied findings; canal patency alone would leave several options open."}
+{"id": "W02-IM-520", "decision": "keep", "answer": 2, "note": "EARLY TAVR used a composite of death, stroke and unplanned cardiovascular hospitalization."}
+{"id": "W02-IM-523", "decision": "keep", "answer": 3, "note": "Early diffusion imaging may miss small posterior circulation infarcts."}
+{"id": "W02-IM-526", "decision": "keep", "answer": 1, "note": "Clustered transient pure motor episodes suggest capsular warning syndrome with high early risk."}
+{"id": "W02-IM-528", "decision": "keep", "answer": 2, "note": "Increased ipsilateral perfusion with edema and seizures after carotid intervention supports hyperperfusion."}
+{"id": "W02-IM-533", "decision": "keep", "answer": 3, "note": "Silent infarction can predict later stroke without proving a symptomatic prior episode."}
+{"id": "W02-IM-540", "decision": "keep", "answer": 3, "note": "A remembered onset with continuous pain within 24 hours for over three months fits NDPH."}
+{"id": "W02-IM-541", "decision": "keep", "answer": 3, "note": "Continuous unilateral pain with tearing and complete indomethacin response fits hemicrania continua."}
+{"id": "W02-IM-558", "decision": "keep", "answer": 0, "note": "Both products contribute pyridoxine; cumulative exposure alone does not establish causation."}
+{"id": "W02-IM-617", "decision": "fix", "answer": 0, "fix": {"stem": "An adult with PBC records occasional mild pruritus with scores of 1–2 out of 10 and no sleep interference. A reviewer cites linerixibat trials that enrolled adults with moderate to severe pruritus as directly estimating benefit for this mild symptom profile. What is the main limitation?"}, "note": "Removed unverified guideline attribution and made the trial population explicit for an applicability question."}
+{"id": "W02-IM-627", "decision": "keep", "answer": 1, "note": "Abnormal Core 1 PET supports Alzheimer biology without excluding a vascular component."}
+{"id": "W02-IM-628", "decision": "keep", "answer": 1, "note": "Isolated Core 2 positivity with normal Core 1 markers is not sufficient to diagnose Alzheimer disease."}
+{"id": "W02-IM-629", "decision": "keep", "answer": 3, "note": "Credible decline despite normal brief testing supports more targeted assessment."}
+{"id": "W02-IM-633", "decision": "keep", "answer": 3, "note": "Functional loss and characteristic atrophy raise possible bvFTD to probable, not definite."}

@@ -1,0 +1,72 @@
+{"id":"W02-SU-601","decision":"keep","answer":1,"note":"AAST liver grade IV includes 50% disruption of a hepatic lobe, not measured against total liver volume."}
+{"id":"W02-SU-602","decision":"keep","answer":2,"note":"Subcapsular hematoma uses surface coverage; intraparenchymal hematoma uses diameter."}
+{"id":"W02-SU-604","decision":"keep","answer":2,"note":"Post-traumatic arterial bleeding into bile ducts explains hemobilia at the papilla."}
+{"id":"W02-SU-605","decision":"keep","answer":1,"note":"Improvement followed by renewed hypoperfusion describes a transient responder."}
+{"id":"W02-SU-606","decision":"keep","answer":0,"note":"New jaundice or falling hemoglobin can signal delayed liver injury complications."}
+{"id":"W02-SU-607","decision":"fix","answer":0,"fix":{"stem":"A child with blunt liver injury has an arterial contrast blush on admission imaging but remains stable in the documented assessments. An audit declares that the 2020 WSES liver trauma guideline requires angiography and angioembolization solely because there is a blush, without considering clinical status. Which statement reflects the source?"},"note":"Named the WSES 2020 pediatric angiography and embolization scope rather than generalizing the exception to all interventions."}
+{"id":"W02-SU-608","decision":"keep","answer":2,"note":"Normal early amylase cannot exclude pancreatic injury or confirm duct integrity."}
+{"id":"W02-SU-616","decision":"fix","answer":1,"fix":{"stem":"After gallbladder surgery, a patient has persistent bilious drainage. The written report confirms a bile leak, continued passage of bile into the duodenum and no major proximal obstruction. Serum bilirubin is not appreciably raised. Which mechanism best explains the laboratory picture?"},"note":"Converted the supplied findings into a standalone report; preserved duct drainage can limit bilirubin elevation despite leakage."}
+{"id":"W02-SU-617","decision":"keep","answer":0,"note":"Contrast escape before full intrahepatic opacification defines a high-grade cholangiographic leak."}
+{"id":"W02-SU-618","decision":"keep","answer":2,"note":"Additional portal branch or right hepatic arterial injury can constitute vasculobiliary injury."}
+{"id":"W02-SU-628","decision":"keep","answer":2,"note":"A closed residual gallbladder compartment supports reconstituting subtotal cholecystectomy."}
+{"id":"W02-SU-731","decision":"keep","answer":2,"note":"CA 19-9 above 500 and ECOG 2 supply biological and conditional IAP 2017 dimensions."}
+{"id":"W02-SU-732","decision":"keep","answer":1,"note":"IAP 2017 uses inferior duodenal border to distinguish extent of bilateral SMV narrowing."}
+{"id":"W02-SU-734","decision":"fix","answer":3,"fix":{"stem":"After pancreatic cancer treatment, a resection contains a 4.2-cm gross abnormal bed, most of which is scar and acellular mucin. Mapping shows only one small contiguous focus of viable carcinoma; the surrounding scar and acellular mucin contain no viable cells. Which finding supplies the CAP posttherapy size basis?"},"note":"Specified a single residual focus to avoid ambiguity over treatment fibrosis between viable cancer foci."}
+{"id":"W02-SU-735","decision":"keep","answer":2,"note":"Rare small groups of residual viable cells meet modified Ryan score 1."}
+{"id":"W02-SU-736","decision":"keep","answer":2,"note":"Positive peritoneal cytology qualifies as pancreatic M1 under the JPS eighth edition."}
+{"id":"W02-SU-858","decision":"keep","answer":3,"note":"The requested Banff large-droplet proportion is 22%, not combined steatosis."}
+{"id":"W02-SU-870","decision":"keep","answer":2,"note":"LR-M suggests malignancy but does not establish or exclude HCC specifically."}
+{"id":"W02-SU-921","decision":"fix","answer":2,"fix":{"stem":"After Roux-en-Y gastric bypass, the report describes new distention of the excluded stomach and duodenum. The oral-contrast-filled gastric pouch and Roux limb are not dilated, and the common channel is decompressed. Which segment is most likely selectively obstructed?"},"note":"Recast the supplied pattern as a standalone written bypass report; isolated excluded-side dilation favors the biliopancreatic limb."}
+{"id":"W02-SU-517","decision":"keep","answer":1,"note":"Trial crossover to surgery and incarceration are distinct endpoints."}
+{"id":"W02-SU-651","decision":"keep","answer":3,"note":"An elongated fat core with a thick soft-tissue collar fits inverted Meckel diverticulum."}
+{"id":"W02-SU-640","decision":"drop","note":"Cannot verify the exact 2026 joint margin recommendations for nonclassic LCIS versus isolated ADH; the categorical surgical claim needs current source review."}
+{"id":"W02-SU-279","decision":"keep","answer":3,"note":"Progressive violaceous nodules on a chronically lymphedematous arm suggest Stewart–Treves syndrome."}
+{"id":"W02-SU-521","decision":"keep","answer":1,"note":"Bowel between pectineus and obturator externus through the obturator canal indicates obturator hernia."}
+{"id":"W02-SU-882","decision":"keep","answer":3,"note":"Invasion within duplicated Barrett muscularis mucosae without true submucosal spread remains pT1a."}
+{"id":"W02-SU-885","decision":"keep","answer":1,"note":"Poor differentiation and lymphovascular invasion each disqualify low-risk superficial Barrett T1b disease."}
+{"id":"W02-SU-886","decision":"keep","answer":1,"note":"ESGE MR6 concerns residual Barrett epithelium beyond a resected dysplastic focus."}
+{"id":"W02-SU-655","decision":"keep","answer":3,"note":"Some stool passage can occur in acute colonic pseudo-obstruction."}
+{"id":"W02-SU-656","decision":"keep","answer":0,"note":"Marked cecal enlargement and prolonged distension both raise complication risk."}
+{"id":"W02-SU-127","decision":"keep","answer":0,"note":"Oral depth of invasion is 4 mm below the basement-membrane horizon, excluding exophytic height."}
+{"id":"W02-SU-336","decision":"keep","answer":3,"note":"A functioning pancreatic NET requires clinical hormone effects, not immunostaining alone."}
+{"id":"W02-SU-099","decision":"keep","answer":0,"note":"Painful rigidity with hypoxic acidotic corporal blood fits ischemic priapism."}
+{"id":"W02-SU-375","decision":"keep","answer":1,"note":"Forrest IIb is adherent clot; IIc is a flat pigmented spot."}
+{"id":"W02-SU-045","decision":"keep","answer":1,"note":"Postoperative AKI endpoint includes day 3 but not first onset on day 12."}
+{"id":"W02-SU-049","decision":"keep","answer":3,"note":"Inflammation confounds albumin; albumin alone cannot quantify nutritional or muscle deficit."}
+{"id":"W02-SU-050","decision":"keep","answer":1,"note":"GLIM low muscle mass is phenotypic and disease-related inflammation etiologic."}
+{"id":"W02-SU-070","decision":"keep","answer":2,"note":"Equal field counts can sample different physical areas; mitoses per 5 mm² are not interchangeable."}
+{"id":"W02-SU-081","decision":"keep","answer":1,"note":"Falling residual gas may be physiological; increasing gas with ileus raises concern for a leak."}
+{"id":"W02-SU-086","decision":"keep","answer":2,"note":"A full bladder supports retention; absent voiding alone cannot distinguish low urine production."}
+{"id":"W02-SU-102","decision":"keep","answer":1,"note":"Pleural chylomicrons support chylothorax despite nonmilky fluid."}
+{"id":"W02-SU-141","decision":"keep","answer":2,"note":"An itchy eruption tracing adhesive exposure favors contact dermatitis over deep infection."}
+{"id":"W02-SU-143","decision":"keep","answer":3,"note":"Intact persistent nonblanching purple skin after pressure fits deep tissue pressure injury."}
+{"id":"W02-SU-144","decision":"keep","answer":3,"note":"Greater small-bowel effluent can increase both sodium and water losses."}
+{"id":"W02-SU-151","decision":"keep","answer":0,"note":"Unexplained traumatic free fluid indirectly suggests bowel or mesenteric injury, not proven perforation."}
+{"id":"W02-SU-164","decision":"fix","answer":3,"fix":{"stem":"On day 2 after major noncardiac surgery, serial troponin exceeds the assay's 99th percentile with a new rise. Independent adjudication attributes the change to a presumed ischemic mechanism rather than sepsis, pulmonary embolism or another nonischemic condition. No chest pain or new ischemic ECG change is recorded. Which statement fits the named AHA definition?"},"note":"Specified early postoperative timing for MINS; ischemic injury may occur without symptoms or ECG changes."}
+{"id":"W02-SU-165","decision":"keep","answer":2,"note":"Coexisting mild atelectasis does not establish the cause of postoperative fever."}
+{"id":"W02-SU-166","decision":"fix","answer":3,"fix":{"options":[{"text":"Cardiogenic pulmonary edema due to acute ventricular failure","rationale":"No new cardiac dysfunction or loading trigger has been documented, and the airway event immediately precedes the finding."},{"text":"Perioperative aspiration pneumonitis","rationale":"Aspiration may cause acute respiratory deterioration, but rapid frothy pulmonary edema immediately after upper-airway obstruction favors negative-pressure edema."},{"text":"Postoperative atelectasis alone","rationale":"Altered lung expansion does not adequately explain the frothy secretions and rapid bilateral edema pattern."},{"text":"Postobstructive negative-pressure pulmonary edema","rationale":"Acute upper-airway obstruction followed by rapid bilateral edema is the defining clinical sequence here."}]},"note":"Removed the unstated observation about aspiration; the obstruction-to-edema sequence supports negative-pressure edema."}
+{"id":"W02-SU-167","decision":"keep","answer":1,"note":"Corroborated explicit recall during intended general anesthesia fits accidental awareness."}
+{"id":"W02-SU-168","decision":"keep","answer":3,"note":"Rising exhaled CO2 with rigidity and tachycardia can precede fever in malignant hyperthermia."}
+{"id":"W02-SU-173","decision":"keep","answer":1,"note":"Purposeful response only to repeated stimulation fits ASA deep sedation."}
+{"id":"W02-SU-175","decision":"fix","answer":0,"fix":{"stem":"In two archived adductor pollicis train-of-four recordings, four visible muscle responses are recorded. Valid calibrated fourth-to-first response ratios are 0.72 in X and 0.96 in Y. Under the named ASA quantitative recovery criterion of at least 0.90, which interpretation follows?"},"note":"Identified the adductor pollicis monitoring site; only the 0.96 train-of-four ratio reaches 0.90."}
+{"id":"W02-SU-182","decision":"keep","answer":2,"note":"Late periprosthetic swelling with seroma raises but does not establish implant-associated lymphoma."}
+{"id":"W02-SU-212","decision":"fix","answer":3,"fix":{"options":[{"text":"Painlessness makes both lesions equally reassuring regardless of their size, depth or trajectory.","rationale":"A deep enlarging mass can matter even without pain."},{"text":"Y is proven to be a malignant sarcoma solely from depth and size.","rationale":"These features raise suspicion but do not establish histology."},{"text":"Y is proven to be a simple lipoma because it does not hurt.","rationale":"Pain is neither necessary nor sufficient to distinguish malignancy."},{"text":"Y's growth, size and depth make it more concerning, without establishing a specific diagnosis.","rationale":"Growth, large size and a deep location raise concern for sarcoma even in a painless mass, but do not establish histology."}]},"note":"Removed an unsupported reference to unnamed guidelines; growth, deep location and size raise sarcoma concern."}
+{"id":"W02-SU-220","decision":"keep","answer":0,"note":"New moist spreading swelling and pus suggest superimposed infection of ischemic tissue."}
+{"id":"W02-SU-237","decision":"keep","answer":3,"note":"GLIM severe weight loss includes 13% in four months even with nonlow BMI."}
+{"id":"W02-SU-239","decision":"keep","answer":2,"note":"Magnesium fell 40% within three days, meeting ASPEN's severe biochemical criterion."}
+{"id":"W02-SU-240","decision":"keep","answer":1,"note":"Nine days of negligible intake confers significant refeeding risk despite normal baseline levels."}
+{"id":"W02-SU-245","decision":"keep","answer":0,"note":"The documented three-hour differential exceeds the IDSA two-hour criterion for a catheter source."}
+{"id":"W02-SU-281","decision":"keep","answer":0,"note":"AFIP progression risk is higher for jejunal than gastric GIST in this matched band."}
+{"id":"W02-SU-284","decision":"keep","answer":1,"note":"NICE identifies unexplained adult lump growth as concerning even below 5 cm."}
+{"id":"W02-SU-291","decision":"keep","answer":1,"note":"A vascular solid mural component is atypical for a simple wrist ganglion."}
+{"id":"W02-SU-300","decision":"keep","answer":2,"note":"Staghorn morphology describes distribution, not necessarily struvite composition."}
+{"id":"W02-SU-301","decision":"keep","answer":0,"note":"Near-complete postvoid clearance argues against fixed obstruction despite initial delay."}
+{"id":"W02-SU-335","decision":"keep","answer":1,"note":"Elevated cyst-fluid CEA supports mucinous phenotype but cannot determine grade or invasion."}
+{"id":"W02-SU-357","decision":"keep","answer":0,"note":"Excessive postpneumonectomy mediastinal rotation can compress the remaining major bronchus."}
+{"id":"W02-SU-365","decision":"keep","answer":0,"note":"Airway obstruction and respiratory failure can define life-threatening hemoptysis independently of volume."}
+{"id":"W02-SU-370","decision":"keep","answer":1,"note":"Reduced predicted postoperative DLCO confers risk independent of matched FEV1."}
+{"id":"W02-SU-379","decision":"keep","answer":1,"note":"Periampullary diverticular compression without a duct stone supports Lemmel syndrome."}
+{"id":"W02-SU-388","decision":"keep","answer":0,"note":"Documented intentional retention with planned removal differs from an inadvertent retained item."}
+{"id":"W02-SU-389","decision":"keep","answer":0,"note":"Documented therapeutic intent for existing infection outweighs pre-incision timing."}
+{"id":"W02-SU-397","decision":"keep","answer":1,"note":"Hilar and diaphragmatic displacement toward opacity with adjacent expansion indicates atelectasis."}
+{"id":"W02-SU-417","decision":"keep","answer":1,"note":"Shared rare APC variants across adenomas despite negative blood testing support possible mosaicism."}

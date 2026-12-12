@@ -1,0 +1,72 @@
+{"id":"W02-SU-676","decision":"keep","answer":2,"note":"Interdiverticular segmental inflammation with rectal sparing supports SCAD."}
+{"id":"W02-SU-690","decision":"keep","answer":3,"note":"A luminal mass and pericolonic nodes favored cancer over diverticulitis in the CT comparison."}
+{"id":"W02-SU-713","decision":"keep","answer":3,"note":"Unilateral loss of femoral venous respiratory phasicity suggests more proximal outflow obstruction."}
+{"id":"W02-SU-751","decision":"keep","answer":1,"note":"With the stated revised AIR boundary, 4 leaves low probability but does not diagnose appendicitis."}
+{"id":"W02-SU-753","decision":"keep","answer":1,"note":"In CODA, baseline appendicolith predicted more appendectomies by day 90 after antibiotic assignment."}
+{"id":"W02-SU-756","decision":"keep","answer":2,"note":"PeriAPPAC observed appendiceal neoplasms in participants over 40 after abscess resolution."}
+{"id":"W02-SU-760","decision":"keep","answer":0,"note":"A benign appendiceal diverticulum does not exclude an associated neoplasm elsewhere."}
+{"id":"W02-SU-761","decision":"fix","answer":0,"fix":{"stem":"Pathology confirms a low-grade appendiceal mucinous neoplasm. Histologic examination of the entire appendix shows acellular mucin within the muscularis propria but none beyond it; the serosa is uninvolved. In AJCC Appendix Version 9, which primary category best fits?"},"note":"Required examination of the whole appendix before classifying muscularis-confined LAMN as pTis."}
+{"id":"W02-SU-762","decision":"keep","answer":3,"note":"True appendiceal serosal involvement by acellular mucin qualifies as pT4a."}
+{"id":"W02-SU-763","decision":"keep","answer":3,"note":"Mesoappendiceal invasion supports pT3; a fibrous adhesion alone does not establish pT4b."}
+{"id":"W02-SU-769","decision":"keep","answer":0,"note":"PSOGI distinguishes high-grade mucinous carcinoma peritonei with signet-ring cells."}
+{"id":"W02-SU-770","decision":"keep","answer":1,"note":"Widespread baseline residual mucin falls outside the cohort with normal postoperative MRI."}
+{"id":"W02-SU-836","decision":"keep","answer":3,"note":"A blind-ending extraintestinal tract is a sinus, not a completed fistula."}
+{"id":"W02-SU-883","decision":"keep","answer":2,"note":"Esophageal T4a includes pericardium and azygos vein, unlike aorta and trachea."}
+{"id":"W02-SU-884","decision":"keep","answer":2,"note":"For junction-involving tumors, 1.4 and 2.8 cm straddle the AJCC 8 two-centimeter boundary."}
+{"id":"W02-SU-888","decision":"fix","answer":3,"fix":{"stem":"An audit reviews a confirmed post-esophagectomy chyle leak. Drainage is 1.4 L on the recorded 24-hour day. The leak required parenteral nutrition and no procedural reintervention occurred. Which paired historical ECCG entry fits, without recommending any treatment?"},"note":"Specified post-esophagectomy chyle leakage requiring parenteral nutrition; 1.4 L per day places it in output group B."}
+{"id":"W02-SU-919","decision":"keep","answer":3,"note":"Post-bypass urine can show increased oxalate and reduced citrate despite lower calcium."}
+{"id":"W02-SU-926","decision":"fix","answer":0,"fix":{"stem":"For adults of Asian ancestry, which two BMI cut points appear in the 2022 ASMBS/IFSO statement, first for recognizing clinical obesity and second for offering metabolic bariatric surgery? This asks about the numbers in that statement, not a complete individual eligibility assessment."},"note":"Clarified that both numbers are Asian BMI cut points in the 2022 statement, not standalone patient eligibility rules."}
+{"id":"W02-SU-929","decision":"keep","answer":3,"note":"The 2022 statement emphasizes frailty and individualized risk rather than a fixed upper age limit."}
+{"id":"W02-SU-953","decision":"keep","answer":2,"note":"The Mallorca default for a first rectal primary differs from extended colectomy guidance for MSH2 colon cancer."}
+{"id":"W02-SU-959","decision":"keep","answer":3,"note":"A CDH1 variant of uncertain significance alone is not an indication for prophylactic gastrectomy."}
+{"id":"W02-SU-969","decision":"keep","answer":0,"note":"Deep defects exposing muscularis away from levators support an incomplete mesorectal plane."}
+{"id":"W02-SU-012","decision":"keep","answer":3,"note":"ISGLS uses elevated INR with hyperbilirubinemia on or after day five."}
+{"id":"W02-SU-013","decision":"keep","answer":1,"note":"Day-four high drain amylase without clinical impact fits ISGPS biochemical leak."}
+{"id":"W02-SU-014","decision":"fix","answer":1,"fix":{"stem":"A research case has confirmed postoperative bleeding beginning at 60 hours after pancreatic resection. Imaging and the final adjudication localize the blood to the peritoneal cavity, not the digestive lumen. Which TWO descriptors can be assigned under the ISGPS hemorrhage scheme without knowing its impact or severity?\n1. Late onset.\n2. Early onset.\n3. Extraluminal.\n4. Intraluminal."},"note":"Specified onset rather than observation time; first bleeding after 24 hours is late and peritoneal blood is extraluminal."}
+{"id":"W02-SU-016","decision":"keep","answer":3,"note":"An impacted gallbladder-neck stone can compress the common hepatic duct in Mirizzi syndrome."}
+{"id":"W02-SU-017","decision":"keep","answer":3,"note":"An ectopic obstructing calculus and pneumobilia support gallstone ileus."}
+{"id":"W02-SU-024","decision":"keep","answer":3,"note":"Mature encapsulated necrotic material at six weeks fits walled-off necrosis."}
+{"id":"W02-SU-025","decision":"keep","answer":1,"note":"Thirty-hour transient failure is moderately severe; 72-hour persistent failure is severe."}
+{"id":"W02-SU-035","decision":"keep","answer":1,"note":"AAST 2018 distinguishes active splenic bleeding within the capsule (IV) from free bleeding (V)."}
+{"id":"W02-SU-072","decision":"keep","answer":2,"note":"Tokyo 2018 accepts imaging of an obstructing cause without mandatory dilation."}
+{"id":"W02-SU-073","decision":"fix","answer":3,"fix":{"stem":"A completed hepatobiliary scintigraphy report records prompt liver uptake and tracer passage through the common duct to small bowel, but persistent nonvisualization of the gallbladder despite an adequate examination. The interpreting physician has excluded common false-positive contexts. What route is functionally limited?"},"note":"Removed reference to an absent list; isolated gallbladder nonvisualization points to impaired cystic passage."}
+{"id":"W02-SU-074","decision":"keep","answer":0,"note":"Extraluminal biliary tracer demonstrates leakage, not infection or a specific injured duct."}
+{"id":"W02-SU-132","decision":"keep","answer":0,"note":"AST over 2,000 in the first week can independently satisfy Olthoff dysfunction criteria."}
+{"id":"W02-SU-137","decision":"keep","answer":3,"note":"MAP fell 35.3% for 90 seconds during the first five minutes, meeting all specified criteria."}
+{"id":"W02-SU-149","decision":"keep","answer":3,"note":"A distal pancreatic duct disruption can outweigh larger superficial contusion in AAST grading."}
+{"id":"W02-SU-152","decision":"keep","answer":1,"note":"Retrohepatic cava or central major hepatic vein injury qualifies as AAST liver grade V."}
+{"id":"W02-SU-194","decision":"keep","answer":0,"note":"Total pancreatectomy removes both pancreatic insulin and pancreatic glucagon sources."}
+{"id":"W02-SU-205","decision":"keep","answer":2,"note":"Rapid weight loss raises gallstone risk but does not attribute every symptom to gallstones."}
+{"id":"W02-SU-263","decision":"keep","answer":0,"note":"External mucin deposits can scallop the liver without intraparenchymal invasion."}
+{"id":"W02-SU-313","decision":"keep","answer":0,"note":"A relevant PSC stricture incorporates associated obstructive cholestasis or cholangitis."}
+{"id":"W02-SU-315","decision":"keep","answer":3,"note":"Unilateral portal branch invasion supports perihilar bile duct pT3."}
+{"id":"W02-SU-320","decision":"keep","answer":2,"note":"Multiple intrahepatic cholangiocarcinoma foci qualify as pT2 even without vessel invasion."}
+{"id":"W02-SU-321","decision":"keep","answer":0,"note":"Peripheral nodules with centripetal blood-pool fill-in fit hemangioma."}
+{"id":"W02-SU-322","decision":"keep","answer":3,"note":"Hepatobiliary retention favors FNH but overlaps some adenoma subtypes."}
+{"id":"W02-SU-325","decision":"fix","answer":2,"fix":{"stem":"A patient has a solitary 1.6-cm HCC confined to liver. There is no vascular invasion or extrahepatic disease, but there is severe decompensated liver failure. The multidisciplinary record has already established transplant ineligibility for an independent major comorbidity. Which stage interpretation fits the 2022 BCLC framework?"},"note":"Anchored to the established 2022 BCLC framework; severe liver failure without transplant option drives stage D."}
+{"id":"W02-SU-326","decision":"keep","answer":1,"note":"Isolated peripancreatic necrosis qualifies as necrotizing pancreatitis."}
+{"id":"W02-SU-327","decision":"keep","answer":3,"note":"Disconnected viable upstream pancreas can continue to secrete and regenerate collections."}
+{"id":"W02-SU-328","decision":"keep","answer":0,"note":"Decompression exceeding 14 days and solids intolerance beyond day 21 support ISGPS grade C."}
+{"id":"W02-SU-329","decision":"keep","answer":2,"note":"Postpancreatectomy acute pancreatitis requires imaging changes and clinical impact beyond hyperamylasemia."}
+{"id":"W02-SU-330","decision":"keep","answer":2,"note":"A self-limited delayed drain hemorrhage may be a sentinel bleed."}
+{"id":"W02-SU-331","decision":"keep","answer":0,"note":"Four positive regional nodes qualify as pancreatic pN2 irrespective of the denominator."}
+{"id":"W02-SU-332","decision":"keep","answer":0,"note":"Direct SMA involvement defines exocrine pancreatic T4 regardless of size."}
+{"id":"W02-SU-333","decision":"keep","answer":1,"note":"A pancreatic side-branch cyst communicating with the duct favors branch-duct IPMN."}
+{"id":"W02-SU-334","decision":"keep","answer":3,"note":"Kyoto high-risk findings include duct diameter at least 10 mm and enhancing mural nodule at least 5 mm."}
+{"id":"W02-SU-338","decision":"keep","answer":3,"note":"A new peripheral wedge-shaped splenic perfusion defect supports infarction."}
+{"id":"W02-SU-339","decision":"keep","answer":1,"note":"A double-duct sign without visible mass still allows benign and occult malignant causes."}
+{"id":"W02-SU-340","decision":"keep","answer":0,"note":"CA 19-9 may fall as cholestasis resolves even with underlying malignancy."}
+{"id":"W02-SU-347","decision":"keep","answer":0,"note":"Nonanastomotic ischemic strictures in a DCD graft can coexist with a patent main artery."}
+{"id":"W02-SU-348","decision":"keep","answer":2,"note":"Small-for-size syndrome requires functional consequences; a low graft ratio alone is not diagnostic."}
+{"id":"W02-SU-349","decision":"fix","answer":2,"fix":{"options":[{"text":"Peritoneal inflammation from a bile leak drives the ascites, with the venous finding incidental","rationale":"A leak is not described and does not explain focal venous narrowing with upstream pressure elevation."},{"text":"The mere fact that a partial liver was implanted fully explains the ascites","rationale":"The documented obstruction and congestion directly identify a more specific mechanism than graft size alone."},{"text":"Restricted drainage raises hepatic venous and sinusoidal pressures upstream of the lesion","rationale":"Outflow obstruction can cause graft congestion and ascites despite preserved inflow."},{"text":"Portal vein thrombosis causes ascites by reducing inflow to the graft","rationale":"Portal inflow is documented, and direct evidence localizes a different lesion."}]},"note":"Removed an unreported measured pressure gradient; upstream pressure elevation and outflow narrowing support congestion."}
+{"id":"W02-SU-351","decision":"keep","answer":2,"note":"Donor lymphocytes with rash, diarrhea and pancytopenia suggest graft-versus-host disease."}
+{"id":"W02-SU-537","decision":"keep","answer":0,"note":"Peripheral branching hepatic gas favors the portal venous tree over central biliary gas."}
+{"id":"W02-SU-548","decision":"keep","answer":2,"note":"SMA flow can reach hepatic branches via pancreaticoduodenal arcades and the gastroduodenal artery."}
+{"id":"W02-SU-591","decision":"fix","answer":0,"fix":{"stem":"A blunt splenic injury is documented as AAST grade II using the 1994 anatomical scale. The same record gives WSES class IV because the adult remains hemodynamically unstable from splenic bleeding after initial resuscitation. A registrar says the two labels cannot coexist. What is the correction?"},"note":"Specified historical anatomical grading to avoid a conflict with newer bleeding-based AAST criteria."}
+{"id":"W02-SU-592","decision":"keep","answer":1,"note":"A splenic pseudoaneurysm may become apparent after a negative admission scan."}
+{"id":"W02-SU-593","decision":"keep","answer":0,"note":"Fixed branch-connected arterial contour fits pseudoaneurysm; spreading contrast indicates extravasation."}
+{"id":"W02-SU-594","decision":"keep","answer":2,"note":"The 2022 WSES statement distinguished grade III or higher from uncomplicated lower-grade injuries."}
+{"id":"W02-SU-595","decision":"keep","answer":1,"note":"EAST 2022 treats adult traumatic embolization separately from splenectomy for routine vaccination policy."}
+{"id":"W02-SU-596","decision":"keep","answer":3,"note":"Absent Howell–Jolly bodies do not guarantee preserved polysaccharide antibody response."}
+{"id":"W02-SU-598","decision":"keep","answer":3,"note":"Splenic vein interruption can redirect outflow through gastric collaterals with a patent portal trunk."}
+{"id":"W02-SU-600","decision":"keep","answer":2,"note":"Continuous squamous lining favors a true epithelial cyst over a post-traumatic pseudocyst."}

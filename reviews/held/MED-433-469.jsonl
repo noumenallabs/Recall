@@ -1,0 +1,37 @@
+{"id":"W02-IM-978","decision":"keep","note":"The ANDROMEDA-SHOCK-2 hierarchical benefit driven by shorter support does not separately prove lower mortality.","answer":1}
+{"id":"W02-IM-979","decision":"keep","note":"CLOVERS randomized patients still hypotensive after initial fluid, not before any fluid.","answer":3}
+{"id":"W02-IM-980","decision":"keep","note":"Assigning zero utility to deaths incorporates mortality rather than restricting the analysis to survivors.","answer":0}
+{"id":"W02-IM-982","decision":"keep","note":"TEAM increased mobilization without improving days alive and out of hospital.","answer":0}
+{"id":"W02-IM-985","decision":"fix","note":"Clarified both patterns recur over four months to support concurrent chronic spontaneous and inducible urticaria.","answer":2,"fix":{"stem":"Over four months, an adult has two recurrent patterns of itchy wheals: episodes without any consistent stimulus and separate immediate episodes reproducibly triggered by a specific physical stimulus, independently confirmed by a specialist. Which classification best describes the combined history?"}}
+{"id":"W02-IM-987","decision":"keep","note":"Urticaria Control Test assesses recent control rather than seven-day symptom activity.","answer":1}
+{"id":"W02-IM-989","decision":"keep","note":"A stronger required trigger indicates reduced inducibility under matched conditions.","answer":0}
+{"id":"W02-IM-991","decision":"keep","note":"An F12 variant of uncertain significance does not confirm hereditary angioedema subtype.","answer":1}
+{"id":"W02-IM-998","decision":"keep","note":"Negative predictive value is conditional on an initially negative observation, not zero future risk.","answer":3}
+{"id":"W02-IM-025","decision":"keep","note":"Normal ESR and CRP do not safely exclude GCA with new temporal pain and jaw claudication.","answer":2}
+{"id":"W02-IM-399","decision":"keep","note":"Axillary and subclavian inflammation can represent extracranial GCA without cranial symptoms.","answer":0}
+{"id":"W02-IM-182","decision":"keep","note":"Dual ANCA and anti-GBM positivity can carry later ANCA-like relapse risk.","answer":3}
+{"id":"W02-IM-093","decision":"keep","note":"Serum urate within range during an acute attack does not exclude gout.","answer":2}
+{"id":"W02-IM-393","decision":"fix","note":"Specified that the dual-energy CT overlay targets urate; superficial nail and skin color can be artifact.","answer":2,"fix":{"stem":"A dual-energy foot CT urate overlay shows color-coded foci beneath the toenails and along superficial toe skin but none in joints or periarticular tissue. There is no independent crystal confirmation. What is the most defensible interpretation of the color overlay?"}}
+{"id":"W02-IM-700","decision":"keep","note":"CLEAR Outcomes reported more gout and cholelithiasis with bempedoic acid.","answer":0}
+{"id":"W02-IM-289","decision":"keep","note":"Declining vital capacity and cough in GBS signal reduced respiratory reserve despite normal saturation.","answer":1}
+{"id":"W02-IM-038","decision":"keep","note":"Ongoing PPI therapy can reduce H. pylori stool antigen sensitivity.","answer":0}
+{"id":"W02-IM-029","decision":"keep","note":"Negative intrinsic factor antibodies lack sensitivity to exclude autoimmune corpus atrophy.","answer":1}
+{"id":"W02-IM-030","decision":"keep","note":"Acute whole-blood loss can initially preserve hemoglobin concentration despite red-cell mass loss.","answer":0}
+{"id":"W02-IM-031","decision":"fix","note":"Made JAK2 V617F positivity explicit; merely having a validated result would not establish clonal evidence.","answer":2,"fix":{"stem":"Two adults have similar persistent erythrocytosis. X has a reproducibly low erythropoietin concentration and a confirmed positive JAK2 V617F result. Y has chronic hypoxemia and clearly elevated erythropoietin. Which conclusion is best supported by the paired records?"}}
+{"id":"W02-IM-118","decision":"keep","note":"Nucleated red cells with granulocyte left shift can signal marrow disruption in cancer.","answer":2}
+{"id":"W02-IM-137","decision":"keep","note":"PaO2 reflects dissolved oxygen; methemoglobin distorts conventional pulse estimates. Statements 1 and 3.","answer":1}
+{"id":"W02-IM-154","decision":"keep","note":"Hemodynamically significant hematochezia can originate from brisk upper GI bleeding.","answer":1}
+{"id":"W02-IM-175","decision":"keep","note":"Acidic glucose-depleted pleural fluid can occur in rheumatoid pleuritis as well as infection.","answer":1}
+{"id":"W02-IM-262","decision":"keep","note":"PF4 immunoassay binding and functional platelet activation are distinct.","answer":2}
+{"id":"W02-IM-264","decision":"keep","note":"Loss of initial mixing correction after incubation supports a time-dependent inhibitor.","answer":3}
+{"id":"W02-IM-265","decision":"keep","note":"Age-related VWF normalization warrants contextual reassessment rather than automatic deletion of type 1 VWD.","answer":2}
+{"id":"W02-IM-266","decision":"keep","note":"Activity/antigen ratio of 22/48 is 0.46, below 0.7, supporting qualitative VWF dysfunction without subtyping.","answer":2}
+{"id":"W02-IM-267","decision":"keep","note":"Transfused cells and selective hemolysis can lower erythrocyte relative to granulocyte PNH fractions.","answer":1}
+{"id":"W02-IM-269","decision":"keep","note":"Hemolysis below pretransfusion baseline with loss beyond donor cells fits hyperhemolysis.","answer":0}
+{"id":"W02-IM-272","decision":"keep","note":"Nephrotoxic monoclonal protein from a small clone can establish MGRS without myeloma.","answer":3}
+{"id":"W02-IM-274","decision":"keep","note":"The clonal B-cell count of 3.2, not total lymphocytes, supports MBL without other CLL features.","answer":2}
+{"id":"W02-IM-276","decision":"keep","note":"Selective erythroid hypoplasia with reticulocytopenia fits pure red-cell aplasia.","answer":3}
+{"id":"W02-IM-287","decision":"keep","note":"Vitamin B12 neurologic disease can occur without macrocytosis or anemia.","answer":2}
+{"id":"W02-IM-319","decision":"keep","note":"Deauville 2 qualifies as complete metabolic response despite residual mass on CT.","answer":1}
+{"id":"W02-IM-367","decision":"keep","note":"ARTESiA found fewer strokes or systemic emboli and more major bleeding with apixaban. Statements 1 and 3.","answer":2}
+{"id":"W02-IM-428","decision":"keep","note":"Lower hemoglobin can reduce unadjusted DLCO without new alveolar membrane disease.","answer":0}

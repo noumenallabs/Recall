@@ -1,0 +1,72 @@
+{"id":"W02-SU-685","decision":"keep","answer":3,"note":"LADIES DIVA interpretation concerned stable immunocompetent patients, including Hinchey III."}
+{"id":"W02-SU-026","decision":"keep","answer":2,"note":"Rapid neck expansion with airway symptoms after thyroidectomy suggests emergency compressive hematoma."}
+{"id":"W02-SU-027","decision":"keep","answer":3,"note":"Low phosphate and preserved or raised PTH favor hungry bone syndrome over PTH deficiency."}
+{"id":"W02-SU-028","decision":"keep","answer":3,"note":"Homogeneous unenhanced 7 HU supports benign imaging, not hormonal inactivity."}
+{"id":"W02-SU-067","decision":"keep","answer":0,"note":"Normal retained follicles can produce measurable thyroglobulin after lobectomy."}
+{"id":"W02-SU-068","decision":"keep","answer":3,"note":"NIFTP requires histologic exclusion of invasion, not isolated nuclear cytology."}
+{"id":"W02-SU-069","decision":"keep","answer":1,"note":"Miami comparator is 160; the decline to 70 is 56.25%."}
+{"id":"W02-SU-093","decision":"keep","answer":3,"note":"Without sampled detrusor, muscularis propria invasion remains unassessed."}
+{"id":"W02-SU-116","decision":"keep","answer":2,"note":"Confirmed structural recurrence outweighs a low thyroglobulin level."}
+{"id":"W02-SU-117","decision":"keep","answer":0,"note":"Microscopic extrathyroidal extension alone does not upstage to T3 in AJCC 8."}
+{"id":"W02-SU-118","decision":"keep","answer":3,"note":"Under age 55, differentiated thyroid cancer with M0 is stage I even with regional nodes."}
+{"id":"W02-SU-119","decision":"keep","answer":1,"note":"A large cystic comet-tail artifact contributes zero ACR TI-RADS echogenic-focus points."}
+{"id":"W02-SU-120","decision":"keep","answer":2,"note":"Nonlocalizing parathyroid scans do not negate a biochemical diagnosis."}
+{"id":"W02-SU-121","decision":"keep","answer":3,"note":"A CT nodule can be incidental despite contralateral functional lateralization."}
+{"id":"W02-SU-123","decision":"keep","answer":0,"note":"Aberrant post-parotid autonomic reinnervation explains gustatory sweating."}
+{"id":"W02-SU-186","decision":"keep","answer":0,"note":"Procedure-related epidermal defects are not intrinsic melanoma ulceration."}
+{"id":"W02-SU-305","decision":"keep","answer":3,"note":"ISUP maps Gleason 3+4 to group 2 and 4+3 to group 3."}
+{"id":"W02-SU-451","decision":"keep","answer":2,"note":"Only Y grows by both more than 20% and at least 5 mm."}
+{"id":"W02-SU-452","decision":"keep","answer":1,"note":"Cystic and heterogeneous solid adrenal lesions differ morphologically."}
+{"id":"W02-SU-453","decision":"keep","answer":1,"note":"Opposed-phase signal loss reflects microscopic fat-water admixture."}
+{"id":"W02-SU-456","decision":"fix","answer":2,"fix":{"stem":"At a joint audit, a person with a known extra-adrenal cancer has an indeterminate adrenal nodule. It has not been declared benign by imaging, and histology could change how the cancer is managed. The adrenal hormonal evaluation has not yet determined whether the lesion is hormonally inactive. Which ESE criterion for considering adrenal biopsy has not yet been met?"},"note":"Named the biopsy decision in the stem; hormonal inactivity, especially pheochromocytoma exclusion, is unresolved."}
+{"id":"W02-SU-458","decision":"keep","answer":3,"note":"Shrinking adrenal hemorrhage does not exclude an underlying residual mass."}
+{"id":"W02-SU-461","decision":"keep","answer":0,"note":"ENSAT T3 covers periadrenal tissue infiltration without qualifying T4 involvement."}
+{"id":"W02-SU-465","decision":"keep","answer":3,"note":"Chronic ACTH suppression can impair early contralateral cortisol output."}
+{"id":"W02-SU-469","decision":"keep","answer":0,"note":"SF-1 favors cortical lineage; PAX8 favors renal epithelial origin in this differential."}
+{"id":"W02-SU-470","decision":"keep","answer":0,"note":"A confirmed regional node deposit directly establishes pheochromocytoma spread."}
+{"id":"W02-SU-557","decision":"keep","answer":2,"note":"The beak sign and larger channel area favor, but do not prove, false lumen."}
+{"id":"W02-SU-765","decision":"keep","answer":1,"note":"Appendiceal goblet cell adenocarcinoma uses carcinoma reporting, not the NET protocol."}
+{"id":"W02-SU-021","decision":"keep","answer":0,"note":"Newly irreducible is descriptive; strangulation would require evidence of ischemia."}
+{"id":"W02-SU-139","decision":"keep","answer":1,"note":"Four months of bothersome moderate activity-limiting pain fits chronic postoperative inguinal pain."}
+{"id":"W02-SU-511","decision":"keep","answer":2,"note":"Emergency fractions among repairs are not risks for all untreated hernias."}
+{"id":"W02-SU-512","decision":"keep","answer":1,"note":"A distinct femoral defect may have been missed; inguinal recurrence is not proved."}
+{"id":"W02-SU-523","decision":"keep","answer":1,"note":"Appendix within the femoral canal defines a De Garengeot hernia."}
+{"id":"W02-SU-148","decision":"keep","answer":0,"note":"Under EAST, an isolated sternal fracture does not override a normal ECG and troponin I pair."}
+{"id":"W02-SU-828","decision":"keep","answer":2,"note":"An early negative echo can miss localized postoperative tamponade."}
+{"id":"W02-SU-293","decision":"keep","answer":0,"note":"SDH-deficient gastric GIST can spread to regional lymph nodes."}
+{"id":"W02-SU-019","decision":"fix","answer":2,"fix":{"stem":"An adult has a broad midline ridge when the abdominal wall contracts. A recorded study shows the medial rectus borders abnormally far apart along several centimeters of the midline; the intervening linea alba is thin but continuously seen across the ridge, with no focal gap or protruding sac. What best accounts for the ridge?"},"note":"Clarified that the rectus separation is abnormal, not just long, and the midline fascia is intact."}
+{"id":"W02-SU-020","decision":"keep","answer":3,"note":"A Richter hernia can ischemically trap only part of the wall while transit continues."}
+{"id":"W02-SU-023","decision":"keep","answer":3,"note":"Unexplained bladder gas and adjacent sigmoid-bladder inflammation suggest colovesical fistula."}
+{"id":"W02-SU-036","decision":"keep","answer":2,"note":"A luminal appendicolith alone does not diagnose acute appendicitis."}
+{"id":"W02-SU-055","decision":"keep","answer":2,"note":"Tumor 0.7 mm from a rectal radial margin falls within CAP's involvement threshold."}
+{"id":"W02-SU-056","decision":"keep","answer":0,"note":"Reaching the free visceral peritoneal surface defines colon pT4a."}
+{"id":"W02-SU-057","decision":"keep","answer":3,"note":"Direct tumor at 0.8 mm implicates the mesorectal fascia; a smooth node alone does not."}
+{"id":"W02-SU-058","decision":"fix","answer":1,"fix":{"stem":"After neoadjuvant treatment and rectal resection, the entire primary tumour bed, including any prior extramural extension, is free of viable tumour. One sampled regional node still contains viable carcinoma. What can the pathology conclude about complete response?"},"note":"Confirmed regression throughout the primary bed, not just the wall, before inferring ypT0 despite positive nodes."}
+{"id":"W02-SU-059","decision":"keep","answer":2,"note":"Qualifying colorectal tumor deposits with negative regional nodes assign N1c."}
+{"id":"W02-SU-060","decision":"keep","answer":1,"note":"AJCC 8 colon M1c includes peritoneal metastases with or without other distant sites."}
+{"id":"W02-SU-061","decision":"keep","answer":1,"note":"Invasion below the stalk into bowel-wall submucosa defines Haggitt level 4."}
+{"id":"W02-SU-062","decision":"keep","answer":2,"note":"Deep intramural linitis plastica can evade superficial mucosal biopsies."}
+{"id":"W02-SU-063","decision":"keep","answer":0,"note":"Early gastric cancer by depth can be submucosal and node positive."}
+{"id":"W02-SU-066","decision":"keep","answer":2,"note":"Junction-involving tumors centered 1 versus 4 cm distally use esophageal versus gastric staging."}
+{"id":"W02-SU-077","decision":"keep","answer":0,"note":"Low output and patchy hypoenhancement with patent vessels support nonocclusive ischemia."}
+{"id":"W02-SU-078","decision":"keep","answer":3,"note":"A closed loop has obstruction at both ends of the same segment."}
+{"id":"W02-SU-079","decision":"fix","answer":2,"fix":{"stem":"An adult with active ulcerative colitis has new pronounced colonic dilatation with no mechanical transition, marked tachycardia, fever and clear systemic toxicity. A prior note listed uncomplicated postoperative pseudo-obstruction as an alternative before these features were known. Which description fits the completed record best?"},"note":"Clarified the diagnostic premise so trivial distention is not equated with megacolon."}
+{"id":"W02-SU-082","decision":"keep","answer":0,"note":"Phlegmon lacks the organized purulent cavity that characterizes abscess."}
+{"id":"W02-SU-083","decision":"keep","answer":3,"note":"Demonstrated bowel-to-skin contrast passage establishes an enterocutaneous fistula."}
+{"id":"W02-SU-085","decision":"keep","answer":0,"note":"Direct crossing of the external sphincter into the ischioanal fossa is transsphincteric."}
+{"id":"W02-SU-105","decision":"keep","answer":2,"note":"Short-axis rotation with elevated antropyloric junction indicates mesenteroaxial volvulus."}
+{"id":"W02-SU-106","decision":"keep","answer":1,"note":"Contrast passing beyond the esophageal wall establishes transmural disruption."}
+{"id":"W02-SU-145","decision":"keep","answer":1,"note":"Elongated protruding stomal bowel, rather than an adjacent bulge, fits prolapse."}
+{"id":"W02-SU-160","decision":"fix","answer":2,"fix":{"options":[{"text":"A sliding hiatal hernia through the esophageal hiatus.","rationale":"The reported path is through a separate defect and the junction has not moved through the hiatus."},{"text":"A normally positioned abdominal stomach projected over the thorax.","rationale":"The cross-sectional study directly shows stomach in the chest."},{"text":"Diaphragmatic herniation through a posterolateral defect distinct from the hiatus.","rationale":"Visceral continuity through the posterolateral discontinuity localizes the route of herniation."},{"text":"A pleural fluid collection without transdiaphragmatic communication.","rationale":"A continuous portion of stomach crossing the gap is demonstrated."}]},"note":"Removed an unproved traumatic etiology; the demonstrated route is through a nonhiatal diaphragmatic defect."}
+{"id":"W02-SU-191","decision":"keep","answer":1,"note":"A direct post-bypass pouch-to-remnant channel indicates a gastrogastric fistula."}
+{"id":"W02-SU-192","decision":"keep","answer":3,"note":"A jejunal ulcer adjacent to the gastrojejunal anastomosis fits marginal ulceration."}
+{"id":"W02-SU-193","decision":"keep","answer":2,"note":"Post-bypass clustered displaced loops with mesenteric swirl suggest internal hernia."}
+{"id":"W02-SU-196","decision":"keep","answer":0,"note":"Urgency, clustering and leakage affecting quality of life after rectal resection fit LARS."}
+{"id":"W02-SU-200","decision":"keep","answer":2,"note":"Anterior cecal folding without axial twist is a cecal bascule."}
+{"id":"W02-SU-202","decision":"keep","answer":3,"note":"Paradoxical contraction despite adequate propulsion and failed expulsion supports dyssynergia."}
+{"id":"W02-SU-250","decision":"keep","answer":0,"note":"A recessed opening with intact mucocutaneous junction favors stoma retraction."}
+{"id":"W02-SU-253","decision":"keep","answer":3,"note":"Central mesh bowing with attached edges can mimic recurrence."}
+{"id":"W02-SU-255","decision":"keep","answer":3,"note":"Colonic transit at 24 hours is prognostic for resolution, not proof of viability."}
+{"id":"W02-SU-256","decision":"fix","answer":1,"fix":{"stem":"In CT-confirmed mechanical bowel obstruction, which isolated finding has the strongest direct link to compromised perfusion of the affected bowel wall?"},"note":"Removed inconsistent patient count; diminished bowel-wall enhancement directly suggests impaired perfusion."}
+{"id":"W02-SU-257","decision":"keep","answer":0,"note":"A competent ileocecal valve prevents retrograde decompression of the obstructed colon."}
+{"id":"W02-SU-258","decision":"keep","answer":2,"note":"Twisted limbs between distal descending colon and rectosigmoid localize sigmoid volvulus."}

@@ -1,0 +1,72 @@
+{"id":"W02-OG-883","decision":"keep","note":"Testosterone-associated amenorrhea does not establish contraception.","answer":2}
+{"id":"W02-OG-884","decision":"keep","note":"Current breast cancer: copper IUD 1, LNG-IUD 4.","answer":0}
+{"id":"W02-OG-885","decision":"keep","note":"Malabsorptive bypass affects oral CHC, not patch or ring categories.","answer":2}
+{"id":"W02-OG-886","decision":"keep","note":"Focal nodular hyperplasia is CHC 2 versus hepatic adenoma 4.","answer":3}
+{"id":"W02-OG-887","decision":"keep","note":"Major surgery with versus without prolonged immobility distinguishes CHC 4 and 2.","answer":0}
+{"id":"W02-OG-889","decision":"keep","note":"Known hyperkalemia triggers the drospirenone-only pill category 4 exception.","answer":3}
+{"id":"W02-OG-890","decision":"keep","note":"Sickle cell disease: implant and LNG-IUD are 1, unlike DMPA or CHC.","answer":3}
+{"id":"W02-OG-891","decision":"keep","note":"Graft failure changes copper IUD initiation from 1 to 2, not continuation.","answer":2}
+{"id":"W02-OG-892","decision":"keep","note":"Pulmonary hypertension complicates valve disease: CHC 4, implant 1.","answer":2}
+{"id":"W02-OG-898","decision":"keep","note":"Prior pregnancy hypertension with current normal BP is CHC 2.","answer":0}
+{"id":"W02-OG-315","decision":"keep","note":"Poorly applied footling presentation increases cord prolapse risk.","answer":0}
+{"id":"W02-OG-019","decision":"keep","note":"Positive pregnancy test with no probable or definite site fits PUL.","answer":1}
+{"id":"W02-OG-020","decision":"fix","note":"Clarified that new symptoms require prompt assessment even if hCG rises.","fix":{"options":[{"text":"1 and 4","rationale":"Statement 4 is not correct. hCG is not a measurement of bleeding volume."},{"text":"3 and 4","rationale":"Statement 4 is not correct. hCG is not a measurement of bleeding volume."},{"text":"1 and 3","rationale":"1: Serial hCG reflects trophoblastic activity, not location. 3: New or worsening symptoms require urgent reassessment because a rising hCG does not exclude ectopic pregnancy."},{"text":"2 and 3","rationale":"Statement 2 is not correct. A rising concentration does not identify the implantation site."}]},"answer":2}
+{"id":"W02-OG-024","decision":"keep","note":"Intrauterine and separate tubal gestations constitute heterotopic pregnancy.","answer":3}
+{"id":"W02-OG-027","decision":"keep","note":"SRU transvaginal criteria: CRL ≥7 mm without cardiac activity or MSD ≥25 mm without embryo.","answer":2}
+{"id":"W02-OG-028","decision":"keep","note":"Subchorionic hematoma alone does not establish loss.","answer":0}
+{"id":"W02-OG-029","decision":"keep","note":"Partial passage plus retained products indicates incomplete loss.","answer":2}
+{"id":"W02-OG-030","decision":"keep","note":"A discrete endometrial mass is more informative than thickness alone for retained tissue.","answer":1}
+{"id":"W02-OG-034","decision":"fix","note":"Clarified pregnancy context. Negative ketones do not rule out severe nausea and vomiting.","fix":{"stem":"A patient in early pregnancy has frequent vomiting with substantial restriction of oral intake and daily activity, but the urine ketone result is negative. Under the 2024 RCOG framework, which interpretation is defensible?"},"answer":3}
+{"id":"W02-OG-035","decision":"keep","note":"Windsor criteria include reduced intake and functional limitation, not mandated weight loss.","answer":2}
+{"id":"W02-OG-036","decision":"keep","note":"Discordance across matrices and methods raises suspicion for assay interference.","answer":2}
+{"id":"W02-OG-147","decision":"fix","note":"Excluded residual trigger hCG and assay interference after ART, which can mimic biochemical pregnancy.","fix":{"stem":"Following ART, appropriately timed testing confirms endogenous pregnancy-related hCG. Residual trigger medication and assay interference have been excluded. No gestational structure or other definitive clinical sign is documented. What level of pregnancy evidence is established?"},"answer":0}
+{"id":"W02-OG-617","decision":"keep","note":"RCOG recurrent miscarriage need not involve consecutive losses.","answer":0}
+{"id":"W02-OG-772","decision":"keep","note":"Uninterrupted atrial timing supports ventricular ectopy.","answer":2}
+{"id":"W02-OG-779","decision":"drop","note":"Unverified FIGO 2026 rise criterion; days 1 to 14 span 13 elapsed days, making the claimed minimum two weeks ambiguous."}
+{"id":"W02-OG-780","decision":"drop","note":"Cannot verify that the 2026 FIGO postmolar criteria expressly enumerate ETT histology as an independent qualifying route."}
+{"id":"W02-OG-781","decision":"drop","note":"Cervix inclusion and infradiaphragmatic nodal classification depend on a 2026 GTN revision not verifiable offline."}
+{"id":"W02-OG-782","decision":"fix","note":"Removed unsupported 2026 attribution. Extension confined to the broad ligament fits established FIGO stage II GTN.","fix":{"stem":"A confirmed GTN case extends from the uterus into the broad ligament with no other sites of disease or nodal involvement. Which FIGO anatomical staging statement applies?","options":[{"text":"It is stage IV because any extrauterine extension is distant spread","rationale":"The system retains a separate stage II group for certain genital locations."},{"text":"It remains stage I because the broad ligament is a peritoneal fold","rationale":"The broad ligament is specifically listed as an extrauterine genital structure."},{"text":"It is stage II because extension is limited to a listed genital site","rationale":"Stage II includes GTN extending beyond the uterus but limited to genital structures such as the broad ligament."},{"text":"It is stage III because any peritoneal fold involvement represents pulmonary-equivalent disease","rationale":"The anatomical table assigns the broad ligament to stage II if spread is limited to genital structures."}]},"answer":2}
+{"id":"W02-OG-784","decision":"keep","note":"Stated short-axis rule uses 8 mm, not the longer dimension.","answer":0}
+{"id":"W02-OG-787","decision":"drop","note":"Exact updated GTN scoring footnote on primary versus metastatic size cannot be confirmed offline; mis-scoring affects risk assignment."}
+{"id":"W02-OG-794","decision":"keep","note":"Early complete moles may lack classic sonographic features.","answer":1}
+{"id":"W02-OG-796","decision":"keep","note":"Historical FIGO schedule distinguishes one-month partial-mole confirmation from six months for complete mole.","answer":2}
+{"id":"W02-OG-797","decision":"keep","note":"Maternal-effect NLRP7 defects can produce recurrent biparental moles.","answer":2}
+{"id":"W02-OG-902","decision":"keep","note":"Maternal renal impairment can elevate free beta-hCG and confound screening.","answer":1}
+{"id":"W02-OG-022","decision":"keep","note":"Tubal implantation in uterine wall is interstitial.","answer":2}
+{"id":"W02-OG-025","decision":"keep","note":"Implantation in lower-segment scar niche distinguishes scar ectopic.","answer":2}
+{"id":"W02-OG-026","decision":"keep","note":"Fixed cervical sac and surrounding flow support implantation rather than passage.","answer":2}
+{"id":"W02-OG-276","decision":"keep","note":"Pregnancy after sterilization can still be ectopic.","answer":0}
+{"id":"W02-OG-730","decision":"keep","note":"Renal parenchyma and collecting system in pelvis favor ectopia.","answer":1}
+{"id":"W02-OG-269","decision":"keep","note":"Emergency pills prevent pregnancy without interrupting established implantation.","answer":2}
+{"id":"W02-OG-215","decision":"keep","note":"Prospective BMI association does not identify an individual cancer cause.","answer":0}
+{"id":"W02-OG-217","decision":"keep","note":"MLH1 promoter methylation favors a sporadic mechanism, not absolute exclusion of Lynch syndrome.","answer":1}
+{"id":"W02-OG-233","decision":"keep","note":"Subgroup PFS cannot establish individual overall survival or universal benefit.","answer":0}
+{"id":"W02-OG-839","decision":"keep","note":"Grade 1 endometrioid histology without invasion is the usual profile if other criteria are met.","answer":3}
+{"id":"W02-OG-151","decision":"keep","note":"Negative imaging cannot exclude superficial peritoneal endometriosis.","answer":1}
+{"id":"W02-OG-152","decision":"keep","note":"CA-125 lacks specificity for endometriosis diagnosis.","answer":3}
+{"id":"W02-OG-153","decision":"keep","note":"Ground-glass echoes without internal flow support a typical endometrioma.","answer":2}
+{"id":"W02-OG-156","decision":"keep","note":"Kissing ovaries with limited mobility suggest adhesions.","answer":0}
+{"id":"W02-OG-157","decision":"keep","note":"Ureteral endometriosis can cause silent ipsilateral upstream dilation.","answer":2}
+{"id":"W02-OG-158","decision":"keep","note":"Posterior vagina and anterior rectum define the rectovaginal compartment.","answer":3}
+{"id":"W02-OG-159","decision":"keep","note":"Cyclical dyschezia raises suspicion without proving bowel invasion.","answer":1}
+{"id":"W02-OG-160","decision":"keep","note":"Cesarean scar mass with cyclical pain fits abdominal wall endometriosis.","answer":0}
+{"id":"W02-OG-161","decision":"keep","note":"Diaphragmatic disease can produce cyclic upper abdominal and referred shoulder pain.","answer":2}
+{"id":"W02-OG-163","decision":"keep","note":"Anatomic stage is an unreliable individual pain predictor.","answer":0}
+{"id":"W02-OG-164","decision":"keep","note":"Original EFI targets pregnancy after non-IVF attempts following surgery.","answer":3}
+{"id":"W02-OG-165","decision":"keep","note":"Baseline sensitization score predicts group pain outcomes, not individual mechanism.","answer":1}
+{"id":"W02-OG-166","decision":"keep","note":"Relative risk elevation can coexist with small absolute excess.","answer":2}
+{"id":"W02-OG-167","decision":"keep","note":"Vascular mural tissue precludes typical endometrioma labeling alone.","answer":0}
+{"id":"W02-OG-212","decision":"keep","note":"Decidualization can mimic malignant vascular projections in pregnancy.","answer":0}
+{"id":"W02-OG-919","decision":"keep","note":"An isolated one-plane ligament finding is equivocal.","answer":2}
+{"id":"W02-OG-920","decision":"keep","note":"Uterine-facing posterior dome is separate from trigone and ureteral orifices.","answer":3}
+{"id":"W02-OG-922","decision":"keep","note":"Edematous inner wall layers account for the bright mushroom cap.","answer":2}
+{"id":"W02-OG-923","decision":"keep","note":"Midpoint 6.5 cm falls in the stipulated middle segment.","answer":3}
+{"id":"W02-OG-924","decision":"fix","note":"Supplied missing numbered descriptors from the rationales: multiplicity and radial depth address the requested features.","fix":{"stem":"Two rectal nodules are seen on MRI for endometriosis. Their location and length are already reported. Which two descriptors directly document how many nodules there are and the depth of wall involvement?\n1. Multiplicity (number of distinct nodules)\n2. Presence of adjacent edema\n3. Radial depth of nodular bowel-wall involvement\n4. Circumferential extent of the lesions"},"answer":3}
+{"id":"W02-OG-926","decision":"fix","note":"Supplied missing numbered measurements so UVJ distance and proximal caliber can be selected.","fix":{"stem":"MRI shows a pelvic ureter narrowed by deep endometriosis. Which two observations best relate the lesion to the bladder insertion and assess upstream dilatation?\n1. Length of the narrowed segment\n2. Circumferential extent of involvement\n3. Distance from the ureterovesical junction to the narrowing\n4. Ureteral caliber proximal to the narrowing"},"answer":3}
+{"id":"W02-OG-927","decision":"fix","note":"Added missing numbered anatomical relationships, one correct direction per ligament, preserving the existing option pairs.","fix":{"stem":"An endometriosis case has a focus along the distal round ligament and a focus in the distal uterosacral and sacrorectal region. Which directions describe these locations relative to the uterus?\n1. Distal round ligament: directly lateral into the parametrium\n2. Distal uterosacral and sacrorectal region: posterolateral\n3. Distal round ligament: anterolateral toward the inguinal canal\n4. Distal uterosacral and sacrorectal region: anterolateral"},"answer":1}
+{"id":"W02-OG-928","decision":"fix","note":"Limited the rationale to the given subcentimeter focus, avoiding an unnecessary exact 1 cm boundary claim.","fix":{"options":[{"text":"Endometrioma under the category intended for cysts over 1 cm.","rationale":"This focus is smaller than a centimeter."},{"text":"Deep pelvic compartment nodule.","rationale":"The lesion is within the ovary, and the named terms distinguish its size."},{"text":"Peritoneal implant of the ovarian fossa.","rationale":"A focus within the ovary is not situated in adjacent peritoneum."},{"text":"Micro-endometrioma.","rationale":"This 7-mm endometriotic ovarian focus without solid tissue fits the subcentimeter micro-endometrioma description."}]},"answer":3}
+{"id":"W02-OG-929","decision":"fix","note":"Clarified the field-of-view limitation without asserting an unverified consensus vote on sequence selection.","fix":{"stem":"A training report declares that a normal routine pelvic MRI excludes diaphragmatic endometriosis even if the diaphragm lies outside the acquired field of view. Which revision best addresses this limitation?","options":[{"text":"A clear pelvis rules out contemporaneous diaphragm disease.","rationale":"Pelvic findings do not establish whether a remote site is involved."},{"text":"If diaphragmatic involvement is suspected, assessment must specifically cover that site.","rationale":"A normal pelvic MRI cannot exclude disease outside the area examined."},{"text":"Diaphragm findings can be excluded by the routine pelvic protocol whenever a bladder sequence is interpretable.","rationale":"The necessary diaphragm assessment is site-specific."},{"text":"All routine pelvic scans fully show both hemidiaphragms.","rationale":"A pelvic field of view may not include the diaphragm."}]},"answer":1}
+{"id":"W02-OG-936","decision":"keep","note":"Parametrium, uterosacral and cardinal ligaments map to #Enzian B.","answer":2}
+{"id":"W02-OG-937","decision":"keep","note":"Routine endometrioma surgery for ART live birth lacks benefit and risks reserve.","answer":1}
+{"id":"W02-OG-938","decision":"keep","note":"Pregnancy is not recommended solely as endometriosis treatment.","answer":3}
+{"id":"W02-OG-017","decision":"keep","note":"Fetal tone and fluid volume complete the full biophysical profile.","answer":2}

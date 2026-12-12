@@ -1,0 +1,72 @@
+{"id":"W02-EN-939","decision":"fix","answer":0,"fix":{"stem":"A completed imaging and ear assessment localizes a parotid-space inflammatory focus immediately beside the anteroinferior cartilaginous external auditory canal. The opening is on the canal side of an intact tympanic membrane, and the bony canal wall has no defect. Which native route best explains communication between these spaces?"},"note":"Removed the unnecessary case-report attribution. Anteroinferior cartilaginous canal gaps fit Santorini, not bony Huschke."}
+{"id":"W02-EN-962","decision":"keep","answer":0,"note":"The tympanic plate forms the anterior bony ear canal immediately behind the TMJ."}
+{"id":"W02-EN-163","decision":"keep","answer":3,"note":"A pericochlear lucent ring adds retrofenestral involvement to a fenestral focus."}
+{"id":"W02-EN-106","decision":"keep","answer":0,"note":"Projected adenoid encroachment can differ from observed residual choanal space."}
+{"id":"W02-EN-121","decision":"keep","answer":3,"note":"Direct torus contact adds a specific tubal relationship beyond matched adenoid bulk."}
+{"id":"W02-EN-189","decision":"keep","answer":0,"note":"Equal awake tonsil grades do not determine sleep-event frequency."}
+{"id":"W02-EN-204","decision":"keep","answer":0,"note":"Rapid asymmetry with ulceration and a persistent ipsilateral node adds concern without proving pathology."}
+{"id":"W02-EN-302","decision":"keep","answer":0,"note":"A small crypt primary can escape surface inspection despite a metastatic regional node."}
+{"id":"W02-EN-307","decision":"keep","answer":1,"note":"Glossopharyngeal afferents from the tonsillar region and middle ear support referred otalgia."}
+{"id":"W02-EN-309","decision":"keep","answer":1,"note":"Recovery of baseline resonance supports transient postoperative hypernasality."}
+{"id":"W02-EN-401","decision":"keep","answer":1,"note":"A deep posterior midline nasopharyngeal bursal cyst fits Tornwaldt localization."}
+{"id":"W02-EN-460","decision":"keep","answer":2,"note":"Cross-sectional bacterial findings associate with effusion without proving transmission to the ear."}
+{"id":"W02-EN-598","decision":"keep","answer":1,"note":"More sleep-study normalization does not establish improvement on the CHAT primary cognitive endpoint."}
+{"id":"W02-EN-601","decision":"keep","answer":3,"note":"Lateral tubal elevations with an open central bed fit torus hypertrophy rather than adenoid regrowth."}
+{"id":"W02-EN-602","decision":"keep","answer":0,"note":"Fossa depth changes apparent tonsil projection independently of total tissue volume."}
+{"id":"W02-EN-603","decision":"fix","answer":3,"fix":{"stem":"The bilateral palatine tonsil projections together occupy approximately 62% of the oropharyngeal width. Which Brodsky size grade describes this finding?"},"note":"Made the provided 62% oropharyngeal occupation self-contained; it falls within Brodsky grade 3."}
+{"id":"W02-EN-604","decision":"keep","answer":2,"note":"A collection surrounded by tonsil within its capsule is intratonsillar rather than peritonsillar."}
+{"id":"W02-EN-607","decision":"keep","answer":2,"note":"Actinomyces confined to crypt debris permits colonization without demonstrated tissue invasion."}
+{"id":"W02-EN-608","decision":"keep","answer":1,"note":"Documented surface fibrin over granulation can represent healing rather than purulence."}
+{"id":"W02-EN-609","decision":"keep","answer":3,"note":"The 24-hour timing convention puts hour 12 in primary and hour 60 in secondary bleeding."}
+{"id":"W02-EN-612","decision":"drop","note":"The surgically naive cohort's exact partial arytenoid and complete tongue-base comparisons require the missing endoscopy results."}
+{"id":"W02-EN-614","decision":"keep","answer":3,"note":"Contact during speech shows this child's adenoid pad contributes to closure, not universal dependence."}
+{"id":"W02-EN-644","decision":"keep","answer":0,"note":"Abrupt pleomorphism and lost biphasic differentiation support transformation beyond solid architecture."}
+{"id":"W02-EN-485","decision":"keep","answer":2,"note":"A depressed zygomatic arch can mechanically obstruct coronoid excursion despite a seated condyle."}
+{"id":"W02-EN-207","decision":"keep","answer":0,"note":"Warthin tumors can be bilateral, but contralateral histology is undetermined."}
+{"id":"W02-EN-208","decision":"keep","answer":3,"note":"Blood without representative lesion cells is Milan nondiagnostic, not a benign result."}
+{"id":"W02-EN-209","decision":"fix","answer":1,"fix":{"stem":"An adequate salivary cytology sample definitively shows a neoplasm. Its features do not permit confident benign classification but also do not favor or establish malignancy. Which second-edition Milan category uses that combination?"},"note":"Specified that cytology does not favor malignancy to distinguish Milan SUMP from a suspicious aspirate."}
+{"id":"W02-EN-477","decision":"keep","answer":2,"note":"A benign Warthin tumor with low ADC limits diffusion specificity for malignancy."}
+{"id":"W02-EN-635","decision":"keep","answer":2,"note":"Multiple operative-bed nodules support possible multifocal recurrence without proving unsampled histology."}
+{"id":"W02-EN-643","decision":"keep","answer":3,"note":"Mucous cells and epithelial CRTC1::MAML2 favor Warthin-like mucoepidermoid carcinoma despite a lymphoid wall."}
+{"id":"W02-EN-645","decision":"keep","answer":3,"note":"Bland capsular pseudopodia can occur in pleomorphic adenoma without a malignant component."}
+{"id":"W02-EN-649","decision":"keep","answer":2,"note":"Three of 12 verified aspirates is 25%; 36 unknown outcomes prevent an exact full-category rate."}
+{"id":"W02-EN-568","decision":"keep","answer":1,"note":"A thin anterior cervical shelf favors an esophageal web over a posterior cricopharyngeal bar."}
+{"id":"W02-EN-1004","decision":"keep","answer":3,"note":"PCD immunofluorescence sensitivity depends on marker coverage and interpretation, not the method label alone."}
+{"id":"W02-EN-985","decision":"keep","answer":0,"note":"Two variants in cis affect one parental allele, not both copies of a recessive gene."}
+{"id":"W02-EN-987","decision":"keep","answer":1,"note":"An isolated central apparatus defect is supportive class 2 evidence rather than a hallmark class 1 defect."}
+{"id":"W02-EN-988","decision":"keep","answer":2,"note":"DNAH11-related ciliary dysfunction can occur with apparently normal routine ultrastructure."}
+{"id":"W02-EN-993","decision":"keep","answer":1,"note":"A repeated abnormal movement pattern weakens a transient artifact explanation without specifying genotype."}
+{"id":"W02-EN-105","decision":"keep","answer":3,"note":"Low ADC and absent central enhancement suggest a collection whose size differs from surrounding edema."}
+{"id":"W02-EN-107","decision":"keep","answer":2,"note":"Calcification at the proximal longus colli tendon with prevertebral fluid supports calcific tendinitis."}
+{"id":"W02-EN-468","decision":"keep","answer":1,"note":"A neck continuous with deep parotid and anteromedial fat displacement favor gland origin."}
+{"id":"W02-EN-013","decision":"keep","answer":2,"note":"Isolated sphenoid opacity is real but nonspecific; absence of symptoms does not assign contents."}
+{"id":"W02-EN-1000","decision":"keep","answer":1,"note":"Modest reported bother cannot replace objective endoscopic or CT disease burden in CF."}
+{"id":"W02-EN-1002","decision":"keep","answer":0,"note":"A sinonasal survey improvement cannot substitute for the separately measured FEV1."}
+{"id":"W02-EN-110","decision":"keep","answer":2,"note":"Retroantral infiltration may precede visible erosion; intact bone does not exclude extrasinus disease."}
+{"id":"W02-EN-111","decision":"keep","answer":0,"note":"Fungal structures limited to luminal eosinophilic mucin do not demonstrate sampled tissue invasion."}
+{"id":"W02-EN-113","decision":"keep","answer":3,"note":"Inspiratory lateral-wall movement can produce dynamic nasal valve narrowing missed at rest."}
+{"id":"W02-EN-115","decision":"keep","answer":2,"note":"A punctate nasal dermoid opening establishes neither superficial confinement nor intracranial extension."}
+{"id":"W02-EN-258","decision":"keep","answer":0,"note":"Pregnancy-limited congestion resolving after delivery supports the working description without excluding every alternative."}
+{"id":"W02-EN-260","decision":"keep","answer":2,"note":"Nasal eosinophilia with negative systemic tests permits a nonallergic pattern without excluding local allergy."}
+{"id":"W02-EN-262","decision":"keep","answer":0,"note":"A mineralized intranasal concretion with foul unilateral discharge fits rhinolithiasis."}
+{"id":"W02-EN-291","decision":"keep","answer":1,"note":"The frontal posterior table borders the cranial fossa; a fracture does not prove CSF leakage."}
+{"id":"W02-EN-293","decision":"keep","answer":3,"note":"A solitary median incisor with anterior nasal stenosis suggests a broader midline association."}
+{"id":"W02-EN-296","decision":"keep","answer":2,"note":"Atypical perivascular lymphoid cells support lymphoma in the differential; necrosis alone cannot type a tumor."}
+{"id":"W02-EN-297","decision":"keep","answer":3,"note":"Hyperdensity is a useful but nonobligate CT clue to a sinus fungal ball."}
+{"id":"W02-EN-298","decision":"keep","answer":0,"note":"The dental socket–maxillary sinus tract supports oral–antral communication."}
+{"id":"W02-EN-380","decision":"keep","answer":0,"note":"Posterior vomer and medial pterygoid plates form the medial and lateral choanal margins."}
+{"id":"W02-EN-381","decision":"keep","answer":2,"note":"Hypothalamic–pituitary abnormalities can accompany pyriform stenosis and a single median incisor."}
+{"id":"W02-EN-382","decision":"keep","answer":0,"note":"A wide foramen cecum and bifid crista galli suggest but do not prove intracranial continuity."}
+{"id":"W02-EN-390","decision":"keep","answer":1,"note":"Frequent healthy improvement under lateral support limits specificity for pathological valve collapse."}
+{"id":"W02-EN-395","decision":"keep","answer":2,"note":"Inspiratory collapse of the alar rim localizes to the external nasal valve."}
+{"id":"W02-EN-396","decision":"keep","answer":0,"note":"Mucoperichondrial separation can disrupt septal cartilage nutrition despite aligned nasal bones."}
+{"id":"W02-EN-398","decision":"keep","answer":1,"note":"Tooth proximity does not establish a relevant dental lesion or confirm odontogenic origin."}
+{"id":"W02-EN-399","decision":"keep","answer":0,"note":"Ipsilateral ethmoid involvement can coexist with a demonstrated maxillary dental source."}
+{"id":"W02-EN-400","decision":"keep","answer":2,"note":"Isolated well-defined turbinate nonenhancement can be a benign variant in the supplied context."}
+{"id":"W02-EN-402","decision":"keep","answer":2,"note":"Under EPOS 2020 the attributed immune deficiency and bilateral pattern support diffuse secondary immunity-related CRS."}
+{"id":"W02-EN-403","decision":"fix","answer":0,"fix":{"options":[{"text":"Concentrated mucin can have low T2 signal due to its composition and low free-water content.","rationale":"Low T2 signal is not specific to air. Concentrated allergic mucin can markedly reduce central T2 signal even when CT shows no air pocket."},{"text":"A T2-dark center always means the sinus is full of air despite the CT.","rationale":"Air is one cause of very low signal but not the only one."},{"text":"A bright peripheral rim proves the central content must behave as dilute simple water.","rationale":"Peripheral mucosa and central retained material have different composition."},{"text":"Signal attenuation measures only the physical gap between imaging slices.","rationale":"A localized dark region within the cavity can reflect retained material rather than slice spacing."}]},"note":"Clarified that concentrated mucin lowers T2 signal, avoiding confusion with CT attenuation."}
+{"id":"W02-EN-404","decision":"keep","answer":2,"note":"Frontal osteomyelitis with contiguous subperiosteal collection fits Pott puffy tumor."}
+{"id":"W02-EN-412","decision":"keep","answer":2,"note":"A contralateral incidental contact point does not establish the source of unilateral pain."}
+{"id":"W02-EN-413","decision":"keep","answer":3,"note":"Central turbinate and upper septal polyposis with relative peripheral sparing fits central compartment atopic disease."}
+{"id":"W02-EN-491","decision":"fix","answer":1,"fix":{"options":[{"text":"The fracture must initially have been mislocated because a fractured frontal recess cannot ventilate later.","rationale":"A sinus can regain aeration after a fracture involving its frontal recess."},{"text":"The fracture did not oblige the sinus to remain functionally obstructed.","rationale":"Reaeration documents restored ventilation despite a recognizable bony injury."},{"text":"The initial scan establishes that the opacity represented permanent scar occupying the sinus.","rationale":"Subsequent aeration contradicts a conclusion of permanently cavity-filling tissue."},{"text":"The comparison establishes that the frontal recess never narrowed during the injury.","rationale":"Neither a retained fracture line nor later aeration provides continuous evidence of past patency."}]},"note":"Clarified that the sinus, not the fracture, reaerates; later ventilation does not prove uninterrupted patency."}
+{"id":"W02-EN-493","decision":"keep","answer":3,"note":"Identical preinjury suture and ossicle appearance favors a pre-existing variant at that site."}

@@ -1,0 +1,72 @@
+{"id":"W02-IM-042","decision":"keep","note":"Unresponsiveness preceding impact and rapid recovery favor transient loss of consciousness.","answer":1}
+{"id":"W02-IM-083","decision":"keep","note":"Reactive HCV antibody without detectable RNA does not demonstrate current viremia.","answer":2}
+{"id":"W02-IM-1002","decision":"keep","note":"PALACE low-risk findings cannot establish safety after severe delayed mucocutaneous injury.","answer":2}
+{"id":"W02-IM-1004","decision":"keep","note":"Desensitization provides temporary tolerance, not proof that an allergy has resolved.","answer":3}
+{"id":"W02-IM-1005","decision":"keep","note":"Amoxicillin delabeling does not adjudicate a distinct severe delayed reaction to another antibiotic.","answer":3}
+{"id":"W02-IM-1007","decision":"keep","note":"Chronic spontaneous urticaria without a meal pattern does not warrant default broad food attribution.","answer":2}
+{"id":"W02-IM-101","decision":"keep","note":"Inflammation, cholestasis and duct abnormalities can support cholangitis without right upper quadrant pain.","answer":2}
+{"id":"W02-IM-119","decision":"keep","note":"Tumor lysis can precede treatment in a high-burden proliferating malignancy.","answer":3}
+{"id":"W02-IM-122","decision":"keep","note":"Low baseline CMAP with marked postactivation increment favors presynaptic Lambert-Eaton physiology.","answer":0}
+{"id":"W02-IM-130","decision":"keep","note":"A hot swollen neuropathic midfoot can indicate active Charcot disease despite intact skin and little pain.","answer":0}
+{"id":"W02-IM-136","decision":"keep","note":"A large reproducible supine vital capacity fall supports diaphragmatic weakness.","answer":1}
+{"id":"W02-IM-164","decision":"keep","note":"Work-related flow variation shows an association but does not identify one sensitizer. Statements 1 and 3.","answer":2}
+{"id":"W02-IM-165","decision":"keep","note":"Peak inspiratory laryngeal narrowing can coexist with later objective exercise bronchoconstriction.","answer":2}
+{"id":"W02-IM-169","decision":"keep","note":"FVC decline of eight points and radiologic progression within nine months satisfy two PPF domains.","answer":2}
+{"id":"W02-IM-185","decision":"keep","note":"Mayo class 1 calculations assume typical diffuse ADPKD morphology, not unilateral dominant cysts.","answer":0}
+{"id":"W02-IM-191","decision":"keep","note":"A high neutrophil proportion in short-dwell fluid supports peritonitis despite a low absolute count.","answer":3}
+{"id":"W02-IM-200","decision":"keep","note":"Normal C3 and C4 do not exclude complement-mediated thrombotic microangiopathy.","answer":1}
+{"id":"W02-IM-231","decision":"keep","note":"Chiasmal contact warrants formal field assessment even for a small asymptomatic sellar lesion.","answer":3}
+{"id":"W02-IM-235","decision":"keep","note":"Stress and seated sampling can elevate normetanephrine against a rested supine reference.","answer":3}
+{"id":"W02-IM-240","decision":"keep","note":"A reproducible seated pressure fall after lunch favors postprandial hypotension.","answer":1}
+{"id":"W02-IM-244","decision":"keep","note":"Cumulative anticholinergic exposure can affect cognition, bowel activity and salivation.","answer":1}
+{"id":"W02-IM-261","decision":"keep","note":"The platelet fall is 205/380, about 54%, despite a normal-range nadir.","answer":0}
+{"id":"W02-IM-270","decision":"keep","note":"Only 0.08% is within the BCR::ABL1 International Scale MMR limit of 0.1%.","answer":2}
+{"id":"W02-IM-277","decision":"keep","note":"A second platelet fall after recovery on bypass raises suspicion for HIT without proving it.","answer":0}
+{"id":"W02-IM-285","decision":"keep","note":"Low-positive MOG antibody without a compatible CNS episode has limited predictive value.","answer":1}
+{"id":"W02-IM-309","decision":"keep","note":"Plasma CMV DNA may be undetectable despite tissue-supported colitis.","answer":1}
+{"id":"W02-IM-332","decision":"keep","note":"Established collaterals can mitigate symptoms of slowly developing SVC obstruction.","answer":2}
+{"id":"W02-IM-339","decision":"keep","note":"Measured 5-oxoproline can explain gap acidosis in malnutrition with routine acetaminophen exposure.","answer":1}
+{"id":"W02-IM-369","decision":"keep","note":"Forward AV nodal conduction and retrograde accessory return fit orthodromic AVRT.","answer":2}
+{"id":"W02-IM-375","decision":"keep","note":"STRIDE separated fewer participant-reported injuries from a nonsignificant serious adjudicated endpoint.","answer":2}
+{"id":"W02-IM-377","decision":"keep","note":"A 95-minute inability to rise independently meets the long-lie high-risk feature.","answer":2}
+{"id":"W02-IM-380","decision":"keep","note":"A favorable clinic Timed Up and Go cannot negate recurrent real-world falls.","answer":0}
+{"id":"W02-IM-381","decision":"keep","note":"Conventional FRAX records previous fracture without capturing its recency.","answer":1}
+{"id":"W02-IM-383","decision":"keep","note":"Progressive visuospatial dysfunction with posterior atrophy and relative recall sparing favors posterior cortical atrophy.","answer":0}
+{"id":"W02-IM-387","decision":"keep","note":"Adjusted cumulative anticholinergic exposure predicts group association, not individual causation.","answer":0}
+{"id":"W02-IM-388","decision":"keep","note":"Muscarinic blockade can oppose increased acetylcholine despite unchanged drug concentrations.","answer":1}
+{"id":"W02-IM-389","decision":"keep","note":"OPTIMISE met short-term BP noninferiority in selected older adults, not long-term event equivalence.","answer":3}
+{"id":"W02-IM-391","decision":"keep","note":"ASPREE found no significant disability-free survival benefit and more major bleeding. Statements 2 and 3.","answer":3}
+{"id":"W02-IM-394","decision":"keep","note":"A shrinking but persistent tophus is compatible with lower serum urate.","answer":0}
+{"id":"W02-IM-402","decision":"keep","note":"DEUS found entheseal Doppler activity and erosions particularly discriminative. Statements 1 and 3.","answer":3}
+{"id":"W02-IM-409","decision":"keep","note":"Forearm tightening, venous grooves and finger sparing with fascial thickening fit eosinophilic fasciitis.","answer":2}
+{"id":"W02-IM-412","decision":"fix","note":"Restricted the narcolepsy explanation to the nap-test pathway. Long 24-hour sleep can support idiopathic hypersomnia.","answer":2,"fix":{"options":[{"text":"The nap latency combined with no sleep-onset REM establishes narcolepsy","rationale":"This nap study does not show the short mean latency and sleep-onset REM findings that would support a narcolepsy diagnosis by this testing route."},{"text":"The nap result independently excludes the disorder regardless of the separate recording","rationale":"The nap test and 24-hour sleep-duration measurement can identify different abnormalities."},{"text":"The long 24-hour sleep time can support the hypersomnia phenotype despite the nap result","rationale":"Prolonged objectively documented sleep can provide evidence independently of short latency on a nap test."},{"text":"The long recording proves insufficient sleep by showing that the adult has a short objective sleep time","rationale":"The observed sleep time is prolonged and insufficient sleep is independently excluded."}]}}
+{"id":"W02-IM-416","decision":"keep","note":"Resolution with verified sleep extension supports insufficient sleep.","answer":1}
+{"id":"W02-IM-417","decision":"keep","note":"Shorter perceived than measured sleep does not invalidate insomnia or establish exaggeration.","answer":3}
+{"id":"W02-IM-419","decision":"keep","note":"SERVE-HF reduced apnea events but showed higher mortality in the studied intervention group.","answer":0}
+{"id":"W02-IM-423","decision":"keep","note":"Artificial-stone silicosis can progress after exposure ends.","answer":3}
+{"id":"W02-IM-433","decision":"keep","note":"Higher delivered urea clearance in HEMO did not yield significant all-cause survival benefit.","answer":3}
+{"id":"W02-IM-457","decision":"keep","note":"EPISOD found no pain outcome benefit over sham in the specified nonobstructed postcholecystectomy group.","answer":0}
+{"id":"W02-IM-465","decision":"keep","note":"RECIST increase of 10 mm and 25% above nadir qualifies as progression.","answer":0}
+{"id":"W02-IM-466","decision":"keep","note":"A malignant 12-mm short-axis node is a nontarget lesion in RECIST 1.1.","answer":2}
+{"id":"W02-IM-467","decision":"fix","note":"Specified treatment before the early scan to anchor interpretation of a healing flare.","answer":3,"fix":{"stem":"An adult with bone-predominant prostate cancer has an early follow-up bone scintigram after starting systemic treatment. Uptake has increased at several known sites, while pain and an independent disease marker have improved. A later scan on the same treatment shows fading of the increased activity. Which explanation best integrates the time course?"}}
+{"id":"W02-IM-468","decision":"keep","note":"A variant shared by plasma and blood cells but absent in sampled tumor suggests clonal hematopoiesis.","answer":2}
+{"id":"W02-IM-478","decision":"keep","note":"Reduced DPD activity impairs fluoropyrimidine breakdown and raises early multisystem toxicity risk.","answer":0}
+{"id":"W02-IM-504","decision":"keep","note":"Downstream pressure recovery can reduce the measured invasive gradient relative to Doppler.","answer":0}
+{"id":"W02-IM-508","decision":"keep","note":"Shorter regurgitation duration can reduce leaked volume despite similar peak orifices.","answer":3}
+{"id":"W02-IM-524","decision":"keep","note":"Distal collapse in carotid near-occlusion makes the reference caliber unsuitable for routine percentage calculation.","answer":1}
+{"id":"W02-IM-537","decision":"keep","note":"POINT showed fewer major ischemic events but more major hemorrhages. Statements 2 and 4.","answer":2}
+{"id":"W02-IM-542","decision":"keep","note":"SUNCT requires both injection and tearing; tearing alone with rhinorrhea is SUNA-compatible.","answer":1}
+{"id":"W02-IM-545","decision":"keep","note":"Low muscle mass plus inflammatory burden can meet GLIM diagnostic domains despite high BMI.","answer":1}
+{"id":"W02-IM-567","decision":"keep","note":"Both sweat chlorides are intermediate; one identified CF-causing variant leaves uncertainty.","answer":3}
+{"id":"W02-IM-568","decision":"keep","note":"Isolated pancreatitis with CFTR dysfunction short of CF criteria can represent a CFTR-related disorder.","answer":0}
+{"id":"W02-IM-571","decision":"keep","note":"Persistent PaCO2 of 57 at three weeks, not normalized 42, matches HOT-HMV hypercapnia selection.","answer":3}
+{"id":"W02-IM-573","decision":"keep","note":"NETT survival benefit was demonstrated with upper-lobe emphysema plus low postrehabilitation exercise capacity.","answer":3}
+{"id":"W02-IM-575","decision":"keep","note":"Isolated high RV/TLC with normal FRC/TLC and TLC supports gas trapping rather than restriction.","answer":2}
+{"id":"W02-IM-580","decision":"keep","note":"Reference equations can reclassify unchanged measured FEV1 without physiologic decline.","answer":3}
+{"id":"W02-IM-581","decision":"keep","note":"Normal KCO at low alveolar volume does not normalize low DLCO.","answer":0}
+{"id":"W02-IM-584","decision":"fix","note":"Used the established Baveno VII definition of further decompensation rather than an uncertain later attribution.","answer":2,"fix":{"stem":"An adult with cirrhosis previously had clinically evident ascites as the only decompensating manifestation. Months later a first independently confirmed episode of overt hepatic encephalopathy occurs. The adult has not required recurrent large-volume ascites drainage, and no variceal bleeding occurred. Under Baveno VII, which conclusion fits the new event?"}}
+{"id":"W02-IM-587","decision":"keep","note":"STOPAH did not show significant prednisolone benefit in the primary 28-day analysis or later follow-up.","answer":3}
+{"id":"W02-IM-588","decision":"keep","note":"A validated day-four Lille of 0.58 exceeds the 0.45 nonresponse threshold.","answer":0}
+{"id":"W02-IM-597","decision":"fix","note":"Excluded any focal observation or new thrombus so US-1 is distinct from US-2/3; severe limitations still yield VIS-C.","answer":3,"fix":{"stem":"A surveillance ultrasound in an adult with cirrhosis shows no focal liver observation or new venous thrombus. Large regions of the hepatic parenchyma could not be assessed; the report explicitly describes severe visualization limitations likely to reduce sensitivity. Which paired description is appropriate in ACR US LI-RADS v2024?"}}
+{"id":"W02-IM-598","decision":"keep","note":"Stable masslike enhancement after stereotactic radiation can be LR-TR Nonprogressing.","answer":1}
+{"id":"W02-IM-606","decision":"fix","note":"Removed uncertain 2026 attribution and distinguished partial biochemical improvement from proof of individual clinical benefit.","answer":0,"fix":{"stem":"An adult with confirmed primary biliary cholangitis has a substantial fall in ALP after one year of tolerated ursodeoxycholic acid but misses a biochemical response target. A review calls the treatment futile solely because the target was missed. Which inference is most defensible?","options":[{"text":"Residual risk and partial benefit can coexist ","rationale":"The reduction is evidence of a partial biochemical response. Missing a threshold does not prove absence of benefit, and the observed course alone cannot establish an individual survival effect."},{"text":"Missing the target establishes that the adult would have had the same course without treatment ","rationale":" A threshold result does not supply the individual untreated counterfactual."},{"text":"The change must be disregarded because only fully normalized ALP reflects any biological response ","rationale":" Partial changes can carry evidence without meeting a full response target."},{"text":"Any partial improvement establishes the same future risk as full biochemical normalization ","rationale":" The residual abnormality can still represent higher risk."}]}}

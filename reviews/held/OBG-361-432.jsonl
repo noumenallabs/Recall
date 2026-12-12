@@ -1,0 +1,72 @@
+{"id":"W02-OG-509","decision":"keep","note":"Quantitative HBV DNA, not HBsAg positivity or ALT, informs viral burden.","answer":0}
+{"id":"W02-OG-510","decision":"keep","note":"Detectable HCV RNA indicates current infection; reactive antibody without RNA is probable for CDC follow-up.","answer":3}
+{"id":"W02-OG-511","decision":"keep","note":"Detectable RNA anytime in pregnancy remains relevant to infant exposure.","answer":2}
+{"id":"W02-OG-512","decision":"keep","note":"Prior invasive neonatal GBS disease differs from previous maternal colonization.","answer":1}
+{"id":"W02-OG-515","decision":"keep","note":"Fever with flank pain and CVA tenderness supports upper urinary infection.","answer":0}
+{"id":"W02-OG-517","decision":"keep","note":"RhD phenotype is separate from evidence of sensitization.","answer":2}
+{"id":"W02-OG-518","decision":"keep","note":"UK routine antibody testing repeats around 28 weeks after booking.","answer":0}
+{"id":"W02-OG-519","decision":"keep","note":"Confirmed absence of fetal K removes the specific anti-K target.","answer":1}
+{"id":"W02-OG-521","decision":"fix","note":"Removed unverified 2026 availability-policy claim. Antigen genotyping and aneuploidy testing have distinct targets.","fix":{"stem":"A cfDNA order specifically requested fetal red-cell antigen genotype. A clinic marks trisomy screening complete because the same specimen type could also be used for aneuploidy. What correction follows from the scope of the test ordered?","options":[{"text":"A red-cell target result contains all fetal chromosome-risk information automatically.","rationale":"The analytical targets were different."},{"text":"Maternal sample type, not targets, determines whether all screening has been done.","rationale":"The same specimen type can serve different assays."},{"text":"A fetal-antigen assay makes chromosome screening unnecessary under every policy.","rationale":"A separate question remains separate."},{"text":"Retain fetal antigen genotyping as a distinct result rather than implying aneuploidy screening was performed.","rationale":"The fetal antigen result does not demonstrate that an aneuploidy screening assay was performed."}]},"answer":3}
+{"id":"W02-OG-522","decision":"keep","note":"Prior severe HDFN warrants attention despite a modest current antibody level.","answer":0}
+{"id":"W02-OG-524","decision":"keep","note":"D positivity does not preclude clinically significant anti-c.","answer":1}
+{"id":"W02-OG-525","decision":"keep","note":"MCA-PSV 1.63 MoM exceeds the 1.5 risk marker without directly measuring hemoglobin.","answer":3}
+{"id":"W02-OG-526","decision":"keep","note":"Gestational normalization does not restore late MCA-PSV accuracy.","answer":2}
+{"id":"W02-OG-529","decision":"keep","note":"Maternal transfusion compatibility remains relevant regardless of fetal genotype.","answer":1}
+{"id":"W02-OG-532","decision":"keep","note":"WHO 2024 thresholds: 107 g/L is low in trimester one but not two.","answer":3}
+{"id":"W02-OG-536","decision":"keep","note":"Severe anemia is below 70 g/L; 70 remains moderate.","answer":1}
+{"id":"W02-OG-580","decision":"keep","note":"Delayed ischemic slough explains fistula after obstructed labor.","answer":0}
+{"id":"W02-OG-587","decision":"keep","note":"MRI pubococcygeal line connects inferior symphysis and last coccygeal joint.","answer":0}
+{"id":"W02-OG-618","decision":"keep","note":"ESHRE prognosis uses earlier live births and pregnancy sequence.","answer":3}
+{"id":"W02-OG-619","decision":"keep","note":"Maternal-only markers make fetal karyotype uninterpretable.","answer":1}
+{"id":"W02-OG-620","decision":"keep","note":"Genome-wide three-copy allele ratios fit triploidy.","answer":2}
+{"id":"W02-OG-626","decision":"keep","note":"Absent umbilical end-diastolic flow with low EFW supports severe placental dysfunction.","answer":2}
+{"id":"W02-OG-635","decision":"keep","note":"RCOG includes any second-trimester miscarriage in the tissue genetics offer.","answer":3}
+{"id":"W02-OG-637","decision":"keep","note":"WHO specifies confirmed dating to at least 41 weeks for this age-based recommendation.","answer":0}
+{"id":"W02-OG-645","decision":"keep","note":"NICE offers intermittent auscultation in low-risk established first stage.","answer":0}
+{"id":"W02-OG-646","decision":"keep","note":"Sustained 23 bpm baseline increase warrants contextual review.","answer":2}
+{"id":"W02-OG-648","decision":"keep","note":"The 130-second contraction exceeds the stipulated two-minute criterion.","answer":3}
+{"id":"W02-OG-677","decision":"keep","note":"Delphi late FGR can combine steep centile decline with CPR below the fifth centile.","answer":0}
+{"id":"W02-OG-679","decision":"keep","note":"Three-day EFW difference can reflect measurement variation rather than actual loss.","answer":0}
+{"id":"W02-OG-680","decision":"keep","note":"Equal composite weight does not imply identical biometry.","answer":3}
+{"id":"W02-OG-681","decision":"fix","note":"Removed unnecessary blanket centile comparison. Fetal weight estimates require a fetal reference.","fix":{"options":[{"text":"The newborn reference applies before delivery and the EFW reference only afterward","rationale":"This reverses the intended data domains."},{"text":"Estimated fetal weight should be interpreted against the fetal reference","rationale":"Fetal ultrasound weight and measured weight at preterm birth come from different populations and measurement methods. Their centiles are not interchangeable."},{"text":"Both curves are interchangeable whenever weight and gestational age units agree","rationale":"The underlying populations and measurements differ, particularly before term."},{"text":"EFW cannot be compared with any gestational-age standard","rationale":"The project published a dedicated EFW standard."}]},"answer":1}
+{"id":"W02-OG-683","decision":"fix","note":"Clarified urgent assessment for reduced movements despite an app count; removed dependence on unverified 2026 wording.","fix":{"stem":"A record at 31 weeks describes distinctly reduced movements compared with the patient’s usual pattern, despite a home app displaying that a generic count target was reached. Which interpretation is safest?","options":[{"text":"Only movements counted by an application are interpretable","rationale":"The perceived change in the established pattern is clinically relevant."},{"text":"The movement pattern should be redefined as normal if a target is reached","rationale":"This discards the patient-specific history."},{"text":"Meeting the target rules out a clinically important change","rationale":"The guideline does not endorse such a fixed-number rule."},{"text":"The generic number does not overrule a reported reduction","rationale":"A clear reduction from the usual pattern warrants immediate maternity assessment. Reaching a generic app target does not rule out compromise."}]},"answer":3}
+{"id":"W02-OG-690","decision":"keep","note":"Avascular villi and stromal-vascular karyorrhexis indicate fetal vascular malperfusion.","answer":1}
+{"id":"W02-OG-692","decision":"keep","note":"Placental trimming status must match the reference chart.","answer":3}
+{"id":"W02-OG-693","decision":"keep","note":"Multiple slides with only small foci fit low-grade multifocal VUE.","answer":0}
+{"id":"W02-OG-696","decision":"keep","note":"A single observed movement cannot invalidate the longer maternal history.","answer":2}
+{"id":"W02-OG-713","decision":"keep","note":"ASH supports further assessment after initial negative imaging if DVT suspicion persists.","answer":3}
+{"id":"W02-OG-714","decision":"keep","note":"Normal BNP is more useful against HF than elevation is to prove HF.","answer":0}
+{"id":"W02-OG-716","decision":"keep","note":"Intramural hematoma compressing the lumen supports postpartum SCAD.","answer":2}
+{"id":"W02-OG-718","decision":"keep","note":"Early transient central herniation resolving by later scan fits physiologic midgut return.","answer":2}
+{"id":"W02-OG-719","decision":"keep","note":"Covered cord-centered sac indicates omphalocele; free right-sided bowel indicates gastroschisis.","answer":2}
+{"id":"W02-OG-720","decision":"keep","note":"Placental adherence and very short cord favor body stalk anomaly.","answer":0}
+{"id":"W02-OG-724","decision":"keep","note":"Systemic feeding artery plus cystic morphology supports a hybrid lesion.","answer":1}
+{"id":"W02-OG-725","decision":"keep","note":"Dominant cyst can confer hydrops concern despite lower CPAM volume ratio.","answer":2}
+{"id":"W02-OG-726","decision":"keep","note":"Late nonvisualization cannot establish full anatomic regression.","answer":0}
+{"id":"W02-OG-727","decision":"keep","note":"Paired paravesical arteries support two umbilical arteries at that level.","answer":0}
+{"id":"W02-OG-728","decision":"keep","note":"Preserved urine production permits normal fluid in bladder exstrophy.","answer":3}
+{"id":"W02-OG-729","decision":"keep","note":"Distended bladder and proximal urethra suggest outlet obstruction, not proven valves.","answer":0}
+{"id":"W02-OG-731","decision":"keep","note":"Normal early amniotic fluid cannot exclude absent renal function.","answer":1}
+{"id":"W02-OG-732","decision":"keep","note":"Chest-to-abdomen ratio is 0.5, below the stated risk threshold.","answer":1}
+{"id":"W02-OG-733","decision":"keep","note":"Forearm and lower-leg shortening defines mesomelia.","answer":0}
+{"id":"W02-OG-734","decision":"keep","note":"Frontal scalloping is lemon; curved cerebellum with effaced cistern is banana.","answer":1}
+{"id":"W02-OG-737","decision":"keep","note":"An intact upper lip cannot exclude isolated cleft palate.","answer":2}
+{"id":"W02-OG-738","decision":"keep","note":"Visible vertebral alignment cannot verify the posterior skin covering.","answer":3}
+{"id":"W02-OG-760","decision":"keep","note":"Mass-induced displacement differs from a right-pointing cardiac apex.","answer":3}
+{"id":"W02-OG-761","decision":"keep","note":"A 77-degree axis exceeds the stated upper limit of 65 degrees.","answer":1}
+{"id":"W02-OG-762","decision":"keep","note":"Normal aortic and ductal arches form a V left of the trachea.","answer":2}
+{"id":"W02-OG-763","decision":"keep","note":"Right aortic and left ductal arches account for the traced U.","answer":1}
+{"id":"W02-OG-764","decision":"keep","note":"A small transverse arch can raise concern for coarctation without proving it.","answer":1}
+{"id":"W02-OG-765","decision":"fix","note":"Clarified that fetal foramen ovale patency is physiological, avoiding an implication of mandatory postnatal anatomic closure.","fix":{"options":[{"text":"An open communication proves secundum ASD before birth","rationale":"A patent foramen ovale is expected in normal fetal circulation."},{"text":"Patency alone does not establish a true secundum defect in fetal life","rationale":"An open foramen ovale with its flap is expected in fetal life. Patency alone does not demonstrate a deficiency of atrial septal tissue."},{"text":"A secundum ASD cannot coexist with any fetal interatrial flow","rationale":"Fetal flow through the region does not by itself settle the septal anatomy."},{"text":"The communication proves an atrioventricular septal defect instead","rationale":"The specific defect is not supported by the given normal flap pattern."}]},"answer":1}
+{"id":"W02-OG-766","decision":"keep","note":"Persistent left SVC drainage can enlarge the coronary sinus.","answer":3}
+{"id":"W02-OG-767","decision":"keep","note":"Lung bifurcation identifies main pulmonary artery; arch continuity identifies aorta.","answer":0}
+{"id":"W02-OG-768","decision":"keep","note":"Parallel outflows raise concern for transposition despite normal four chambers.","answer":1}
+{"id":"W02-OG-770","decision":"keep","note":"Late ventricular disproportion does not confirm coarctation without arch assessment.","answer":0}
+{"id":"W02-OG-771","decision":"keep","note":"Doppler measures mechanical AV timing, not electrical PR directly.","answer":2}
+{"id":"W02-OG-773","decision":"keep","note":"Slow independent ventricular rhythm plus faster atria supports complete AV block.","answer":1}
+{"id":"W02-OG-774","decision":"keep","note":"Long VA can occur with either PJRT or ectopic atrial tachycardia.","answer":3}
+{"id":"W02-OG-777","decision":"keep","note":"Vessel adjacency does not establish pulmonary venous connection.","answer":1}
+{"id":"W02-OG-778","decision":"keep","note":"NT 3.8 mm warrants fetal echo consideration even after normal early screening.","answer":2}
+{"id":"W02-OG-799","decision":"fix","note":"Clarified that Y has no marked exception, leaving the three-domain and specified collapse routes distinct.","fix":{"stem":"Three fictional survivors are assessed using India’s December 2014 maternal near-miss operational criteria. X has one qualifying clinical, one investigation and one intervention finding. Y has three investigation findings only, none marked as a standalone criterion. Z has the independently established single marked cardiorespiratory-collapse criterion. Which two satisfy the stated routes?\n1. Z requires all three domains even when the exception is stipulated\n2. X qualifies through the three required domains\n3. Y qualifies simply because three findings were documented\n4. Z qualifies under the specified collapse exception"},"answer":1}
+{"id":"W02-OG-831","decision":"keep","note":"Sac projection can change without changing the original scar implantation.","answer":1}
+{"id":"W02-OG-832","decision":"keep","note":"Residual myometrial thickness is measured at the implantation site.","answer":3}
