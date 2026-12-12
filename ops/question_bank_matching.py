@@ -1,19 +1,20 @@
 """Local lexical comparison. Scores suggest pairs for review; exact rules decide aliases."""
 
 import hashlib
+import heapq
 import json
 import re
-import sqlite3
 import unicodedata
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import closing
 from dataclasses import dataclass, field
-from itertools import combinations
+import math
 import multiprocessing
 
 PREFIX_THRESHOLD = (3, 5)
-FTS_NEIGHBORS_PER_BANK = 20
+LEXICAL_NEIGHBORS_PER_BANK = 20
+MAX_TERM_FREQUENCY_PERCENT = 2
+TERM_FREQUENCY_FLOOR = 100
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 POSITIONAL = re.compile(
     r"\b(?:above|below|former|latter|first|last|preceding)\b|"
@@ -189,48 +190,57 @@ def prefix_pairs(rows, family_ids=None):
                 yield min(i, j), max(i, j), overlap / union
 
 
-def text_search_index(conn, rows, bank):
-    # Names are internal constants, never user input.
-    name = "fts_recall" if bank == "recall" else "fts_medmcqa"
-    conn.execute(f"CREATE VIRTUAL TABLE {name} USING fts5(stem, options)")
-    conn.executemany(
-        f"INSERT INTO {name}(rowid, stem, options) VALUES (?, ?, ?)",
-        ((i + 1, row.stem, " ".join(row.options)) for i, row in enumerate(rows)
-         if row.bank == bank and row.stem),
-    )
-    return name
+def build_term_index(rows):
+    postings = defaultdict(set)
+    for i, row in enumerate(rows):
+        for token in set(words(row.stem)) | row.option_words:
+            if len(token) > 2:
+                postings[token].add(i)
+    maximum = max(TERM_FREQUENCY_FLOOR, len(rows) * MAX_TERM_FREQUENCY_PERCENT // 100)
+    weights = {
+        token: math.log1p((len(rows) - len(documents) + .5) / (len(documents) + .5))
+        for token, documents in postings.items() if 1 < len(documents) <= maximum
+    }
+    return postings, weights
 
 
-def search_row(conn, indexes, frequencies, rows, i):
+def search_row(postings, weights, rows, i):
     row = rows[i]
     if not row.stem:
         return i, False, []
     stem_words = set(words(row.stem))
-    # Rare stem words plus option cues keep short stems searchable.
-    def rarity(token):
-        return frequencies[token], token
 
-    salient = sorted((w for w in stem_words if frequencies[w] > 1 and len(w) > 2), key=rarity)[:6]
-    option_cues = sorted(
-        (w for w in row.option_words - stem_words if frequencies[w] > 1 and len(w) > 2),
-        key=rarity,
-    )[:3]
-    # A shared token alone is too common to use a bounded retrieval slot.
-    terms = salient + option_cues
-    query = " OR ".join(f'("{left}" AND "{right}")' for left, right in combinations(terms, 2))
-    if not query:
-        return i, False, []
+    def choose(tokens, limit):
+        return heapq.nsmallest(limit, (w for w in tokens if w in weights),
+                               key=lambda w: (-weights[w], w))
+
+    # Rare stem words plus option cues keep short stems searchable.
+    terms = choose(stem_words, 6) + choose(row.option_words - stem_words, 3)
+    if len(terms) < 2:
+        filtered = any(len(postings.get(token, ())) > 1 and token not in weights
+                       for token in stem_words | row.option_words)
+        return i, filtered, []
+
+    # Requiring two terms curbs generic one-word matches without repeating a query for each term pair.
+    matched, seen = set(), set()
+    for token in terms:
+        documents = postings[token]
+        matched.update(seen.intersection(documents))
+        seen.update(documents)
+    matched.discard(i)
+    scores = dict.fromkeys(matched, 0.0)
+    for token in terms:
+        for j in matched.intersection(postings[token]):
+            scores[j] += weights[token]
+
+    by_bank = defaultdict(list)
+    for j in scores:
+        by_bank[rows[j].bank].append(j)
     limited, pairs = False, []
-    for index in indexes:
-        limit = FTS_NEIGHBORS_PER_BANK + 1
-        query_rows = conn.execute(
-            f"SELECT rowid FROM {index} WHERE {index} MATCH ? AND rowid <> ? "
-            "ORDER BY rank, rowid LIMIT ?",
-            (query, i + 1, limit),
-        ).fetchall()
-        limited |= len(query_rows) == limit
-        for (rowid,) in query_rows[:FTS_NEIGHBORS_PER_BANK]:
-            j = rowid - 1
+    for _, candidates in sorted(by_bank.items()):
+        limited |= len(candidates) > LEXICAL_NEIGHBORS_PER_BANK
+        closest = heapq.nsmallest(LEXICAL_NEIGHBORS_PER_BANK, candidates, key=lambda j: (-scores[j], j))
+        for j in closest:
             other = rows[j]
             stem_score = jaccard(row.stem_grams, other.stem_grams)
             option_score = jaccard(row.option_words, other.option_words)
@@ -240,16 +250,12 @@ def search_row(conn, indexes, frequencies, rows, i):
     return i, limited, pairs
 
 
-def read_index(path):
-    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-
-
 _worker_state = None
 
 
-def init_worker(path, indexes, frequencies, rows):
+def init_worker(postings, weights, rows):
     global _worker_state
-    _worker_state = read_index(path), indexes, frequencies, rows
+    _worker_state = postings, weights, rows
 
 
 def worker_row(i):
@@ -262,26 +268,17 @@ def collect_pairs(rows, results):
         yield from pairs
 
 
-def fallback_pairs(path, rows, jobs=1):
-    """Search a private SQLite index; consume parallel results in original row order."""
-    banks = {row.bank for row in rows}
-    with closing(sqlite3.connect(path)) as conn:
-        indexes = [text_search_index(conn, rows, bank) for bank in sorted(banks)]
-        conn.commit()
-
-    frequencies = Counter()
-    for row in rows:
-        frequencies.update(set(words(row.stem)) | row.option_words)
+def fallback_pairs(rows, jobs=1):
+    """Search a shared term index and consume parallel results in original row order."""
+    postings, weights = build_term_index(rows)
     if jobs == 1:
-        with closing(read_index(path)) as conn:
-            results = (search_row(conn, indexes, frequencies, rows, i) for i in range(len(rows)))
-            yield from collect_pairs(rows, results)
+        results = (search_row(postings, weights, rows, i) for i in range(len(rows)))
+        yield from collect_pairs(rows, results)
     else:
-        # Fork shares the already parsed questions instead of serializing the entire bank to each worker.
-        # Close the writer before forking. Each worker uses its own read-only SQLite connection.
+        # Fork shares the parsed questions and index instead of serializing the bank per worker.
         with ProcessPoolExecutor(
             max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
-            initializer=init_worker, initargs=(path, indexes, frequencies, rows),
+            initializer=init_worker, initargs=(postings, weights, rows),
         ) as pool:
             results = pool.map(worker_row, range(len(rows)), chunksize=128)
             yield from collect_pairs(rows, results)

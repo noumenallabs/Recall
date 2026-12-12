@@ -9,13 +9,13 @@ import multiprocessing
 import os
 from pathlib import Path
 import re
-import sqlite3
 import sys
 import tempfile
 import time
 
 from question_bank_matching import (
-    FTS_NEIGHBORS_PER_BANK, HOLD_FLAGS, PREFIX_THRESHOLD, Question, canonical_text,
+    HOLD_FLAGS, LEXICAL_NEIGHBORS_PER_BANK, MAX_TERM_FREQUENCY_PERCENT, PREFIX_THRESHOLD,
+    TERM_FREQUENCY_FLOOR, Question, canonical_text,
     exact_groups, fallback_pairs, fingerprint, jaccard, prefix_pairs,
 )
 
@@ -459,12 +459,13 @@ def compare(args):
         "medmcqa": snapshot,
         "liveReleaseSha256": fingerprint(baseline) if baseline is not None else None,
         "prefixJaccard": list(PREFIX_THRESHOLD),
-        "ftsNeighborsPerBank": FTS_NEIGHBORS_PER_BANK,
+        "lexicalNeighborsPerBank": LEXICAL_NEIGHBORS_PER_BANK,
+        "maxTermFrequencyPercent": MAX_TERM_FREQUENCY_PERCENT,
+        "termFrequencyFloor": TERM_FREQUENCY_FLOOR,
         "toolSha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (Path(__file__).resolve(), Path(__file__).with_name("question_bank_matching.py").resolve())
         },
-        "sqliteVersion": sqlite3.sqlite_version,
         "llmCalls": 0,
         "scope": ("recall_only" if snapshot is None else
                   "full_declared_comparison" if snapshot["scope"] == "complete" else "declared_subset_comparison"),
@@ -482,12 +483,12 @@ def compare(args):
             lexical = write_pairs(handle, ((i, j, score, None, "prefix") for i, j, score in prefix_pairs(rows, family_ids)),
                                   rows, family_ids, seen)
             print(f"Prefix pass found {lexical} review pairs. Searching for less literal matches.", file=sys.stderr, flush=True)
-            results = fallback_pairs(Path(temp) / "search.sqlite", rows, args.jobs)
-            fallback = write_pairs(handle, ((i, j, stem, options, "fts") for i, j, stem, options in results),
+            results = fallback_pairs(rows, args.jobs)
+            fallback = write_pairs(handle, ((i, j, stem, options, "lexical") for i, j, stem, options in results),
                                    rows, family_ids, seen)
         report = emit_ledger(out, rows, families, family_ids, winners, release_versions, baseline)
         report.update({"runId": run_id, "scope": settings["scope"], "rows": len(rows),
-                       "exactFamilies": len(families), "pairCounts": {"prefix": lexical, "fts": fallback},
+                       "exactFamilies": len(families), "pairCounts": {"prefix": lexical, "lexical": fallback},
                        "medmcqaReleasePolicy": "eval_only", "hasReleaseSnapshot": baseline is not None})
         write_json(out / "report.json", report)
         write_json(out / "snapshot.json", {**settings, "runId": run_id})
@@ -514,7 +515,7 @@ def main():
     os.umask(0o077)
     try:
         compare(args)
-    except (InputError, OSError, sqlite3.Error) as error:
+    except (InputError, OSError) as error:
         parser.exit(1, f"Comparison failed: {error if isinstance(error, InputError) else type(error).__name__}\n")
 
 
