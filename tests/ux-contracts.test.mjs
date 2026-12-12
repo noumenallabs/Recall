@@ -45,3 +45,16 @@ test('Today has a finish line and no invented forecast', () => {
   assert.match(practice, /dailyExtra\(\)/);
   assert.doesNotMatch(src('components/student/QuizFlow.tsx'), /Next 20 questions<\/LinkButton>/);
 });
+
+test('readiness uses theme tokens, not light-only hard-coded colours', () => {
+  const css = src('app/readiness/readiness.css');
+  assert.doesNotMatch(css, /#132735/);
+  assert.doesNotMatch(css, /background:#fff/);
+  assert.match(css, /var\(--/);
+});
+
+test('the offline banner never promises syncing that the app does not do', () => {
+  const pwa = src('components/ui/PwaManager.tsx');
+  assert.doesNotMatch(pwa, /will sync/);
+  assert.doesNotMatch(pwa, /sync new answers/);
+});

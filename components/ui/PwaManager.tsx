@@ -1,7 +1,6 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {getOfflineQueueCount} from '../../lib/offline-queue.mjs';
 
 const SESSION_COUNT_KEY = 'recall.pwa.sessions';
 const INSTALL_DISMISSED_KEY = 'recall.pwa.installDismissed';
@@ -18,7 +17,6 @@ type BeforeInstallPromptEvent = Event & {
  */
 export function PwaManager() {
   const [offline, setOffline] = useState(false);
-  const [queued, setQueued] = useState(0);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(false);
 
@@ -29,7 +27,6 @@ export function PwaManager() {
 
     const syncOnline = () => {
       setOffline(!navigator.onLine);
-      setQueued(getOfflineQueueCount());
     };
     syncOnline();
     window.addEventListener('online', syncOnline);
@@ -77,7 +74,7 @@ export function PwaManager() {
     <div className="pwa-banner" role="status" aria-live="polite">
       {offline ? (
         <p className="pwa-banner__text">
-          You’re offline.{queued > 0 ? ` ${queued} queued ${queued === 1 ? 'answer' : 'answers'} will sync when you reconnect.` : ' Reconnect to sync new answers.'}
+          You’re offline. Answers you’ve already checked are saved. Reconnect to check new ones.
         </p>
       ) : (
         <div className="pwa-banner__row">
