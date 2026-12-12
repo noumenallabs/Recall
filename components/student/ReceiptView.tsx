@@ -1,6 +1,7 @@
 import {LinkButton} from '../ui';
 import type {Receipt} from '../../lib/traps';
 import {formatDay, percent, plural} from './format';
+import {RateDeltaArrow, ReceiptPerforation} from '../svg/ExamPrimitives';
 
 function summarySentence(r: Receipt): string | null {
   const top = [...r.bySubject].sort((a, b) => b.count - a.count)[0];
@@ -16,6 +17,14 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
   const sentence = summarySentence(r);
   const better = r.rate !== null && r.previousRate !== null ? r.rate < r.previousRate : null;
   // Counts are for this test's concepts only, as they stand now.
+  const deltaDir =
+    r.rate === null || r.previousRate === null
+      ? null
+      : r.rate < r.previousRate
+        ? 'better'
+        : r.rate > r.previousRate
+          ? 'worse'
+          : 'flat';
   const notes: {mark: string; tone?: 'blue'; text: string}[] = [];
   if (r.readyNow > 0) notes.push({mark: String(r.readyNow), tone: 'blue', text: `Ready to study now: ${plural(r.readyNow, 'concept', 'concepts')} with a reviewed card and question.`});
   if (r.later > 0) notes.push({mark: String(r.later), text: `Answered right with Sure in the last week. ${r.later === 1 ? 'It comes' : 'They come'} back after that, on a different question.`});
@@ -38,14 +47,21 @@ export function ReceiptView({receipt: r}: {receipt: Receipt}) {
           <p className="receipt-rate__num">{percent(r.rate)}</p>
           <p className="receipt-rate__text">
             wrong when you didn’t flag an answer
-            {r.previousRate !== null ? (
-              <span className="home-hand receipt-rate__was" data-tone={better ? 'blue' : undefined}>
-                {' '}was {percent(r.previousRate)} at your last GT{better ? ', better' : ''}
+            {r.previousRate !== null && deltaDir ? (
+              <span
+                className="home-hand receipt-rate__was"
+                data-tone={better ? 'blue' : undefined}
+                style={{display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 4}}
+              >
+                <RateDeltaArrow direction={deltaDir} size={14} />
+                <span>was {percent(r.previousRate)} at your last GT{better ? ', better' : ''}</span>
               </span>
             ) : null}
           </p>
         </section>
       ) : null}
+
+      <ReceiptPerforation />
 
       {r.bySubject.length > 0 ? (
         <section className="receipt-subjects" aria-label="By subject">

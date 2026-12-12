@@ -10,15 +10,15 @@ import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {AnswerStrip} from './charts/AnswerStrip';
 import {PairedRecall} from './PairedRecall';
+import {ExaminerScoreMark} from '../svg/Charts';
+import {MissReasonGlyph} from '../svg/ExamPrimitives';
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
-/** All questions: what is left after this set, and where to go when it runs out. */
+
 export type BankContext = {
   filter: 'unseen' | 'wrong' | 'all';
-  /** Questions matching the filter before this set started (null: no end, as with Random). */
   left: number | null;
-  /** The subject or concept the set came from, for "You have finished …". */
   scopeName: string;
   backHref: string;
   backLabel: string;
@@ -28,14 +28,8 @@ export type BankContext = {
 
 const EXTRA_LABEL = 'Extra practice';
 const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots', bank: 'All questions'};
-// Blind-spot and all-questions answers count as ordinary practice.
 const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
 
-/**
- * One question at a time: answer, say how sure you were, check, read the rationale.
- * Used for the daily set, the baseline check and its day-30 recheck.
- * `answeredBefore` counts questions of this session already answered on an earlier visit.
- */
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -51,9 +45,7 @@ export function QuizFlow({
   items: QuizItem[];
   answeredBefore?: number;
   preview?: boolean;
-  /** Heading in place of the mode's own label (all questions: the subject or concept). */
   title?: string;
-  /** All questions: where "Next 20 questions" and "Back" lead. */
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
@@ -61,8 +53,6 @@ export function QuizFlow({
   extra?: boolean;
 }) {
   const act = preview ? previewActions : realActions;
-  // Answers revalidate the page, which re-renders it with fewer remaining questions:
-  // keep the set this session started with.
   const [{items, answeredBefore}] = useState({items: initialItems, answeredBefore: initialAnsweredBefore});
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
@@ -73,9 +63,7 @@ export function QuizFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
-  // One request key per question, reused if Check is sent again, so a resend is never a second answer.
   const requestKey = useRef<string | null>(null);
-  // Set synchronously: two taps in one frame both see busy === false.
   const sending = useRef(false);
   const questionRoot = useRef<HTMLDivElement>(null);
   const stem = useRef<HTMLHeadingElement>(null);
@@ -93,7 +81,6 @@ export function QuizFlow({
     stem.current?.focus();
   }, [index]);
 
-  // Only real diagnostic results may rely on the server's complete attempt, never this device's sitting.
   useEffect(() => {
     if (!finished || !diagnosticMode || preview) return;
     let current = true;
@@ -105,7 +92,6 @@ export function QuizFlow({
     return () => { current = false; };
   }, [diagnosticMode, finished, mode, preview, summaryRetry]);
 
-  // After Check, bring the verdict into view above the sticky button, and move focus to it.
   useEffect(() => {
     if (!reveal) return;
     const verdict = questionRoot.current?.querySelector<HTMLElement>('.student-reveal__verdict');
@@ -134,7 +120,6 @@ export function QuizFlow({
       const target = event.target instanceof HTMLElement ? event.target : null;
       const interactive = target?.closest('button,input,select,textarea,a,summary,[contenteditable=true]');
       if (event.key === 'Enter') {
-        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
         const onConfidence = target?.getAttribute('role') === 'radio';
         if (!onConfidence && interactive) return;
         event.preventDefault();
@@ -192,7 +177,7 @@ export function QuizFlow({
     if (diagnosticMode && !preview && !diagnostic) {
       return (
         <div className="student-stack focus-session">
-          <FocusHeader label={extra ? EXTRA_LABEL : LABEL[mode]} />
+          <FocusHeader label={extra ? EXTRA_LABEL : LABEL[mode]} mode={mode} />
           <h1 className="student-h1">Your check result</h1>
           <p role={summaryError ? 'alert' : 'status'}>{summaryError ?? 'Loading all saved answers…'}</p>
           {summaryError ? <Button onClick={() => {setSummaryError(null); setSummaryRetry((n) => n + 1);}}>Try again</Button> : null}
@@ -209,7 +194,7 @@ export function QuizFlow({
   return (
     <>
       <div className="student-stack focus-session" ref={questionRoot}>
-        <FocusHeader label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`} done={position} total={total} exitHref={bank?.backHref} />
+        <FocusHeader label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`} done={position} total={total} exitHref={bank?.backHref} mode={mode} />
         <h1 className={mode === 'bank' ? 'focus-title' : 'student-h1'}>{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
         <div className="student-progress">
           <div className="student-card-tags">
@@ -305,8 +290,16 @@ export function MissPicker({itemId, act, confidence}: {itemId: string; act: type
       <p id={`miss-${itemId}`} className="miss__title">Why did you miss it?</p>
       <div className="miss__chips">
         {REASONS.map((r) => (
-          <button key={r.value} type="button" className="miss__chip" aria-pressed={picked === r.value} onClick={() => void pick(r.value)}>
-            {r.label}
+          <button
+            key={r.value}
+            type="button"
+            className="miss__chip"
+            aria-pressed={picked === r.value}
+            onClick={() => void pick(r.value)}
+            style={{display: 'inline-flex', alignItems: 'center', gap: 6}}
+          >
+            <MissReasonGlyph reason={r.value} size={18} />
+            <span>{r.label}</span>
           </button>
         ))}
       </div>
@@ -342,7 +335,7 @@ function Summary({
   if ((mode === 'diagnostic' || mode === 'recheck') && !preview && !diagnostic?.result?.finishedAt) {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label={LABEL[mode]} />
+        <FocusHeader label={LABEL[mode]} mode={mode} />
         <h1 className="student-h1">Your check is still in progress</h1>
         <p>There are questions left in your saved set.</p>
         <a className={buttonClassName('primary', 'lg', 'student-cta')} href={mode === 'recheck' ? '/recheck' : '/diagnostic'}>Resume your check</a>
@@ -353,7 +346,7 @@ function Summary({
   if (mode === 'daily' && answers.length === 0) {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label={LABEL.daily} />
+        <FocusHeader label={LABEL.daily} mode="daily" />
         <h1 className="student-h1">You have answered everything available.</h1>
         <p className="student-muted">
           New questions appear as they pass review. Questions you missed come back tomorrow; ones you knew come back later.
@@ -366,13 +359,17 @@ function Summary({
     );
   }
 
+  const shownRight = diagnostic?.result ? diagnostic.result.correct : right;
+  const shownTotal = diagnostic?.result ? diagnostic.result.answered : answers.length;
+
   return (
     <div className="student-stack focus-session">
-      <FocusHeader label={LABEL[mode]} />
+      <FocusHeader label={LABEL[mode]} mode={mode} />
+      {shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
       {mode === 'diagnostic' ? (
         <>
           <h1 className="student-h1">Baseline done.</h1>
-          <p>{diagnostic?.result ? diagnostic.result.correct : right} of {diagnostic?.result ? diagnostic.result.answered : answers.length} checked answers right.</p>
+          <p>{shownRight} of {shownTotal} checked answers right.</p>
           <p className="student-muted">Your daily practice uses these answers. In 30 days, you can recheck the same question versions that are still available.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
             <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
@@ -381,7 +378,7 @@ function Summary({
       ) : mode === 'recheck' ? (
         <>
           <h1 className="student-h1">Recheck done.</h1>
-          <p>{diagnostic?.result ? diagnostic.result.correct : right} of {diagnostic?.result ? diagnostic.result.answered : answers.length} checked answers right across all sittings.</p>
+          <p>{shownRight} of {shownTotal} checked answers right across all sittings.</p>
           <PairedRecall comparison={diagnostic?.comparison ?? null} />
         </>
       ) : (
@@ -391,6 +388,7 @@ function Summary({
           <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
         </>
       )}
+      {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
       {sureWrong.length > 0 ? (
         <p>
           You were sure but wrong on {sureWrong.join(', ')}. Those are traps worth knowing about; they come back tomorrow.
@@ -418,11 +416,6 @@ function Summary({
 
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
-/**
- * End of an all-questions set: the score, the answer strip, and a next step that always leads
- * somewhere. "Next N" only while questions remain; then the next unfinished concept, or a random
- * round of the same, and back to the subject.
- */
 function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {answers: Answer[]; nextHref?: string; backHref?: string; bank?: BankContext}) {
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? 'all';
@@ -437,7 +430,6 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
   const steps = (
     <div className="student-cta-group">
       {left > 0 ? (
-        // A full link, so the page fetches a fresh set.
         <a href={nextHref} className={buttonClassName('primary', 'lg', 'student-cta')}>
           {left === Infinity ? 'Next 20 questions' : `Next ${fmt(Math.min(20, left))} ${Math.min(20, left) === 1 ? 'question' : 'questions'}`}
         </a>
@@ -455,7 +447,7 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
   if (answers.length === 0) {
     return (
       <div className="student-stack focus-session">
-        <FocusHeader label={LABEL.bank} exitHref={back} />
+        <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
         <h1 className="student-h1">{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
         <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
         {steps}
@@ -465,7 +457,8 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
 
   return (
     <div className="student-stack focus-session">
-      <FocusHeader label={LABEL.bank} exitHref={back} />
+      <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
+      <ExaminerScoreMark score={right} total={answers.length} />
       <h1 className="student-h1">{right} of {answers.length} right.</h1>
       <AnswerStrip answers={answers} />
       <p className="student-muted">

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import {EmptyState, LinkButton, Tag} from '../ui';
 import type {Overview} from '../../lib/traps';
 import {formatDay, percent, plural} from './format';
+import {EmptyArtwork} from '../svg/EditorialArt';
+import {RepeatLoopIcon} from '../svg/ExamPrimitives';
 
 const TRAP_TABS = [
   {id: 'open', label: 'Open'},
@@ -42,11 +44,14 @@ function OpenList({overview}: {overview: Overview}) {
   const open = overview.concepts.filter((c) => c.clearedAt === null);
   if (open.length === 0) {
     return (
-      <EmptyState
-        title="No open traps"
-        body="Log a grand test miss to move those concepts to the front of your practice."
-        action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
-      />
+      <div className="student-stack" style={{alignItems: 'center'}}>
+        <EmptyArtwork variant="cleared" />
+        <EmptyState
+          title="No open traps"
+          body="Log a grand test miss to move those concepts to the front of your practice."
+          action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
+        />
+      </div>
     );
   }
   return (
@@ -55,8 +60,10 @@ function OpenList({overview}: {overview: Overview}) {
         <li key={c.conceptId} className="student-item">
           <div className="student-item__main">
             <p className="student-row__title">{c.title}</p>
-            <p className="ui-small student-muted">
-              {c.subject} · logged ×{c.timesLogged}
+            <p className="ui-small student-muted" style={{display: 'inline-flex', alignItems: 'center', gap: 5}}>
+              <span>{c.subject} ·</span>
+              {c.timesLogged > 1 ? <RepeatLoopIcon size={13} /> : null}
+              <span>logged ×{c.timesLogged}</span>
             </p>
           </div>
           <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
@@ -71,7 +78,12 @@ function OpenList({overview}: {overview: Overview}) {
 function ClearedList({overview}: {overview: Overview}) {
   const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
   if (cleared.length === 0) {
-    return <EmptyState title="Nothing cleared yet" body="A trap clears after you answer its card correctly and sure." />;
+    return (
+      <div className="student-stack" style={{alignItems: 'center'}}>
+        <EmptyArtwork variant="blank-sheet" />
+        <EmptyState title="Nothing cleared yet" body="A trap clears after you answer its card correctly and sure." />
+      </div>
+    );
   }
   return (
     <ul className="student-list">
@@ -91,11 +103,14 @@ function ClearedList({overview}: {overview: Overview}) {
 function GtList({overview}: {overview: Overview}) {
   if (overview.gts.length === 0) {
     return (
-      <EmptyState
-        title="No tests logged yet"
-        body="Log your last grand test to turn missed questions into a revision queue."
-        action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
-      />
+      <div className="student-stack" style={{alignItems: 'center'}}>
+        <EmptyArtwork variant="blank-omr" />
+        <EmptyState
+          title="No tests logged yet"
+          body="Log your last grand test to turn missed questions into a revision queue."
+          action={<LinkButton href="/log" variant="secondary">Log a miss</LinkButton>}
+        />
+      </div>
     );
   }
   return (

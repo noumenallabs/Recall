@@ -6,6 +6,7 @@ import {Button, LinkButton, SelectField, TextField, buttonClassName} from '../ui
 import type {Prefs} from '../../lib/traps';
 import {previewActions, realActions} from './actions';
 import {clearRecallStorage} from './ProfileScope';
+import {UtilityGlyph} from '../svg/ExamPrimitives';
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -109,8 +110,14 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
 
       <section className="student-section" aria-labelledby="data-heading">
         <h2 id="data-heading" className="ui-heading">Your data</h2>
-        <a className={buttonClassName('secondary', 'lg', 'student-cta')} href="/settings/export" download>
-          Download my study history (JSON)
+        <a
+          className={buttonClassName('secondary', 'lg', 'student-cta')}
+          href="/settings/export"
+          download
+          style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8}}
+        >
+          <UtilityGlyph kind="export" size={16} />
+          <span>Download my study history (JSON)</span>
         </a>
         <p className="ui-small student-muted">
           A copy of your answers, schedules, logs and settings. It is not a sign-in or restore code.
@@ -130,7 +137,10 @@ export function SettingsForm({initial, preview = false}: {initial: Prefs; previe
           loading={deleting}
           onClick={() => void deleteAll()}
         >
-          Delete all my data
+          <span style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+            <UtilityGlyph kind="danger" size={16} />
+            <span>Delete all my data</span>
+          </span>
         </Button>
       </section>
     </div>

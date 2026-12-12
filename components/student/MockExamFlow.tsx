@@ -16,6 +16,7 @@ import {
   type MockProfileId,
   type MockSession,
 } from '../../lib/mock-exam';
+import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -57,22 +58,17 @@ function getPaletteState(session: MockSession, index: number): PaletteState {
   return 'unvisited';
 }
 
-function getPaletteColors(state: PaletteState, isCurrent: boolean): {
-  background: string;
-  color: string;
-  border: string;
-} {
-  const ring = isCurrent ? '2px solid var(--ink, #0f172a)' : '1px solid var(--border, #cbd5e1)';
+function getPaletteSymbol(state: PaletteState): string {
   switch (state) {
     case 'answered+marked':
-      return { background: '#7c3aed', color: '#ffffff', border: ring };
+      return '#omr-answered-marked';
     case 'marked':
-      return { background: '#f59e0b', color: '#0f172a', border: ring };
+      return '#omr-marked';
     case 'answered':
-      return { background: 'var(--ok, #16a34a)', color: '#ffffff', border: ring };
+      return '#omr-answered';
     case 'unvisited':
     default:
-      return { background: 'var(--surface, #f8fafc)', color: 'var(--ink, #334155)', border: ring };
+      return '#omr-unvisited';
   }
 }
 
@@ -246,6 +242,10 @@ export function MockExamFlow({
             })}
           </div>
 
+          <div style={{ margin: '4px 0' }}>
+            <ExamStructureDiagram exam={selectedProfile} width={300} height={48} />
+          </div>
+
           <p className="home-muted" style={{ margin: 0 }}>
             {items.length === 0 ? (
               'No mock questions are available in this pool yet.'
@@ -284,6 +284,7 @@ export function MockExamFlow({
     const isLastSection = session.activeSectionIndex === session.sections.length - 1;
     const posInSection = currentIndex - activeSection.startIndex + 1;
     const sectionLen = activeSection.itemIndices.length;
+    const lowTime = remainingMs / Math.max(1, activeSection.durationMs) < 0.1;
 
     return (
       <section className="student-stack">
@@ -300,8 +301,18 @@ export function MockExamFlow({
               {item.subject ? ` · ${item.subject}` : ''}
             </span>
           </div>
-          <div className="ui-num" aria-live="off" style={{ fontWeight: 700, fontSize: '1.05rem' }}>
-            {formatCountdown(remainingMs)}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <ProgressRing
+              value={remainingMs}
+              max={Math.max(1, activeSection.durationMs)}
+              size={32}
+              strokeWidth={3}
+              tone={lowTime ? 'pen' : 'blue'}
+              label={`Section time remaining ${formatCountdown(remainingMs)}`}
+            />
+            <div className="ui-num" aria-live="off" style={{ fontWeight: 700, fontSize: '1.05rem', color: lowTime ? 'var(--pen)' : undefined }}>
+              {formatCountdown(remainingMs)}
+            </div>
           </div>
         </header>
 
@@ -384,39 +395,43 @@ export function MockExamFlow({
               {activeSection.label} palette (locked sections cannot be reopened)
             </h2>
             <div style={{ display: 'inline-flex', gap: 10, fontSize: '0.8rem' }} className="home-muted">
-              <span>Green: answered</span>
-              <span>Amber: marked</span>
-              <span>Purple: answered + marked</span>
+              <span>Blue: answered</span>
+              <span>Red corner: marked</span>
+              <span>Blue + red corner: answered &amp; marked</span>
             </div>
           </div>
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(38px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(36px, 1fr))',
               gap: 6,
             }}
           >
             {activeSection.itemIndices.map((idx, localPos) => {
               const state = getPaletteState(session, idx);
-              const colors = getPaletteColors(state, idx === currentIndex);
+              const isAnswered = state === 'answered' || state === 'answered+marked';
+              const isCurrent = idx === currentIndex;
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleJumpToQuestion(idx)}
                   aria-label={`Question ${localPos + 1}: ${state}`}
-                  style={{
-                    height: 36,
-                    borderRadius: 6,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    background: colors.background,
-                    color: colors.color,
-                    border: colors.border,
-                  }}
+                  className={isAnswered ? 'omr-palette-tile omr-palette-tile--answered' : 'omr-palette-tile'}
                 >
-                  {localPos + 1}
+                  <svg
+                    width={34}
+                    height={34}
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                    style={{ position: 'absolute', inset: 0 }}
+                  >
+                    <use href={getPaletteSymbol(state)} />
+                    {isCurrent ? <use href="#omr-current" /> : null}
+                  </svg>
+                  <span className="omr-palette-tile__num">{localPos + 1}</span>
                 </button>
               );
             })}
@@ -491,13 +506,13 @@ export function MockExamFlow({
           </div>
           <div>
             <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Marks gained</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--ok, #16a34a)' }}>
+            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--ok)' }}>
               +{formatMarks(score.marksGained)} ({score.correct} right)
             </p>
           </div>
           <div>
             <p className="home-muted" style={{ margin: 0, fontSize: '0.82rem' }}>Lost to negative marking</p>
-            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--pen, #dc2626)' }}>
+            <p className="ui-num" style={{ margin: '4px 0 0', fontSize: '1.25rem', fontWeight: 700, color: 'var(--pen)' }}>
               -{formatMarks(score.marksLostNegative)} ({score.incorrect} wrong)
             </p>
           </div>
@@ -509,8 +524,17 @@ export function MockExamFlow({
           </div>
         </div>
 
-        <div className="home-paper" style={{ padding: '1.25rem' }}>
-          <h2 className="home-h2" style={{ marginBottom: 12 }}>Per-subject breakdown</h2>
+        <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
+          <TimelineBar
+            segments={[
+              { frac: score.correct, tone: 'ok' },
+              { frac: score.incorrect, tone: 'pen-hatch' },
+              { frac: score.unanswered, tone: 'line' },
+            ]}
+            height={16}
+            label={`Score breakdown: ${score.correct} right, ${score.incorrect} wrong, ${score.unanswered} skipped`}
+          />
+          <h2 className="home-h2" style={{ marginBottom: 4 }}>Per-subject breakdown</h2>
           <div className="msheet-table-wrap">
             <table className="msheet-table">
               <thead>
@@ -529,7 +553,18 @@ export function MockExamFlow({
                     <td className="msheet-num ui-num">{row.correct}</td>
                     <td className="msheet-num ui-num">{row.incorrect}</td>
                     <td className="msheet-num ui-num">{row.unanswered}</td>
-                    <td className="msheet-num ui-num">{formatMarks(row.netMarks)}</td>
+                    <td className="msheet-num ui-num">
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <CalibrationGauge
+                          gainMarks={Math.max(0, row.correct * session.profile.marksCorrect)}
+                          penaltyMarks={Math.max(0, row.incorrect * Math.abs(session.profile.marksWrong))}
+                          width={72}
+                          height={18}
+                          compact
+                        />
+                        <span>{formatMarks(row.netMarks)}</span>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>

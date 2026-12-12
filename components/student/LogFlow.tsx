@@ -10,6 +10,7 @@ import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
 import {PREVIEW_INDEX, previewActions, realActions} from './actions';
 import {formatDraftTime, plural, todayLocal} from './format';
+import {EntryStatusGlyph, LogStepper, TrapTallyBadge} from '../svg/ExamPrimitives';
 
 const DRAFT_KEY = 'recall.log.v1';
 const LAST_PLATFORM_KEY = 'recall.log.lastPlatform';
@@ -338,7 +339,10 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   if (step === 'details') {
     return (
       <form className="student-stack" onSubmit={(e) => void startLogging(e)} noValidate>
-        <p className="ui-caption student-muted">Step 1 of 2 · Quick test setup</p>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
+          <LogStepper step={1} />
+          <p className="ui-caption student-muted">Step 1 of 2 · Quick test setup</p>
+        </div>
         <div>
           <p className="ui-label" style={{marginBottom: 8}}>Platform</p>
           <div className="platform-chips" role="group" aria-label="Test platform">
@@ -426,7 +430,8 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
   return (
     <>
       <div className="student-stack">
-        <div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 4}}>
+          <LogStepper step={2} />
           <p className="ui-caption student-muted">Step 2 of 2 · Add traps</p>
           <h2 className="student-h2">{form.name}</h2>
           <p className="ui-small student-muted">{form.platform}</p>
@@ -459,9 +464,12 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
               : 'A listed name does not guarantee practice content.'}
         />
 
-        <p className="ui-small student-muted student-count" role="status">
-          {entries.length === 0 ? 'No traps added yet.' : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
-        </p>
+        <div style={{display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap'}}>
+          {entries.length > 0 ? <TrapTallyBadge count={entries.length} /> : null}
+          <p className="ui-small student-muted student-count" role="status" style={{margin: 0}}>
+            {entries.length === 0 ? 'No traps added yet.' : `${plural(entries.length, 'trap added', 'traps added')}${lastEntry ? ` · last: ${lastEntry.title}` : ''}`}
+          </p>
+        </div>
 
         {listOpen ? (
           <ul id="concept-results" role="listbox" aria-label="Search results" className="student-results">
@@ -537,7 +545,10 @@ export function LogFlow({subjects, preview = false}: {subjects: readonly Subject
               {entries.map((e) => (
                 <li key={e.key} className="student-entry">
                   <div className="student-entry__main">
-                    <p className="student-entry__title">{e.title}</p>
+                    <p className="student-entry__title" style={{display: 'inline-flex', alignItems: 'center', gap: 6}}>
+                      <EntryStatusGlyph status={e.keyDisputed && e.status === 'saved' ? 'keyDisputed' : e.status} size={15} />
+                      <span>{e.title}</span>
+                    </p>
                     <p className="ui-small student-muted">
                       {e.subject}
                       {e.questionNo ? ` · Q ${e.questionNo}` : ''}

@@ -1,14 +1,11 @@
 import type {ActivityDay} from '../../../lib/traps';
-import {ChartTip} from './ChartTip';
 
 const n = (x: number) => x.toLocaleString('en-IN');
 const dayName = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
 const dayNum = (iso: string) => String(Number(iso.slice(8, 10)));
 
 /**
- * Last 14 days: one column per day, right answers at the base and wrong ones stacked above.
- * Two figures lead (answered this week and the share right); the table under "Show as table"
- * carries every value.
+ * Last 14 days: single-SVG stacked ledger (right at base in --ink-blue, wrong above in crimson hatch).
  */
 export function ActivityChart({days}: {days: ActivityDay[]}) {
   const week = days.slice(-7);
@@ -18,6 +15,14 @@ export function ActivityChart({days}: {days: ActivityDay[]}) {
   const max = Math.max(1, ...days.map((d) => d.answered));
   const peak = days.reduce((best, d, i) => (d.answered > days[best].answered ? i : best), 0);
   const last = days.length - 1;
+
+  const width = 280;
+  const height = 96;
+  const topPad = 8;
+  const bottomPad = 14;
+  const plotH = height - topPad - bottomPad;
+  const slotW = width / Math.max(days.length, 1);
+  const barW = Math.max(6, Math.min(16, slotW - 4));
 
   return (
     <section className="activity" aria-labelledby="activity-h">
@@ -38,33 +43,60 @@ export function ActivityChart({days}: {days: ActivityDay[]}) {
         <p className="student-muted">Answer a few questions and your days fill in here.</p>
       ) : (
         <>
-          <ChartTip className="activity__plot">
-            <div className="activity__cols" role="img" aria-label={`Questions answered per day, last 14 days. Most in a day: ${n(days[peak].answered)}.`}>
+          <div className="activity__plot">
+            <svg
+              width="100%"
+              height={height}
+              viewBox={`0 0 ${width} ${height}`}
+              role="img"
+              aria-label={`Questions answered per day, last 14 days. Most in a day: ${n(days[peak].answered)}.`}
+              style={{display: 'block'}}
+            >
+              <line x1="0" y1={height - bottomPad} x2={width} y2={height - bottomPad} stroke="var(--line-strong)" strokeWidth="1" />
               {days.map((d, i) => {
-                const wrong = d.answered - d.correct;
+                const wrong = Math.max(0, d.answered - d.correct);
+                const x = i * slotW + (slotW - barW) / 2;
+                const totalH = d.answered > 0 ? Math.max(3, (d.answered / max) * plotH) : 0;
+                const rightH = d.answered > 0 ? (d.correct / d.answered) * totalH : 0;
+                const wrongH = Math.max(0, totalH - rightH);
+                const baseY = height - bottomPad;
                 return (
-                  <div
-                    key={d.day}
-                    className="activity__col"
-                    data-today={i === last || undefined}
-                    data-tip={d.answered > 0 ? `${n(d.answered)} answered · ${n(d.correct)} right` : 'None'}
-                    data-tip-label={i === last ? `Today, ${dayName(d.day)}` : dayName(d.day)}
-                  >
-                    <div className="activity__stack" style={{height: `${(d.answered / max) * 100}%`}}>
-                      {(i === peak || i === last) && d.answered > 0 ? <span className="activity__n">{n(d.answered)}</span> : null}
-                      {wrong > 0 ? <span className="activity__seg" data-s="wrong" style={{flexGrow: wrong}} /> : null}
-                      {d.correct > 0 ? <span className="activity__seg" data-s="right" style={{flexGrow: d.correct}} /> : null}
-                    </div>
-                  </div>
+                  <g key={d.day}>
+                    {rightH > 0 ? (
+                      <rect
+                        x={x}
+                        y={baseY - rightH}
+                        width={barW}
+                        height={rightH}
+                        shapeRendering="crispEdges"
+                        fill="var(--ink-blue)"
+                      />
+                    ) : null}
+                    {wrongH > 0 ? (
+                      <rect
+                        x={x}
+                        y={baseY - totalH}
+                        width={barW}
+                        height={wrongH}
+                        shapeRendering="crispEdges"
+                        fill="url(#recall-hatch-pen)"
+                        stroke="var(--pen)"
+                        strokeWidth="1"
+                      />
+                    ) : null}
+                    {i === last ? (
+                      <circle cx={x + barW / 2} cy={baseY + 7} r="2" fill="var(--ink)" />
+                    ) : null}
+                  </g>
                 );
               })}
-            </div>
+            </svg>
             <div className="activity__axis" aria-hidden="true">
               {days.map((d, i) => (
                 <span key={d.day}>{i === last ? 'Today' : i % 7 === 0 ? dayNum(d.day) : ''}</span>
               ))}
             </div>
-          </ChartTip>
+          </div>
           <p className="chart-legend">
             <span><i className="key" data-s="right" />Right</span>
             <span><i className="key" data-s="wrong" />Wrong</span>
