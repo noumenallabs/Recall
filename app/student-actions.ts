@@ -59,7 +59,7 @@ export async function addEntryAction(input:{gtId:string;conceptId:string|null;no
 }
 export async function removeEntryAction(id:string){
  if(!uuid.test(id))return {ok:false,message:'Check the entry.'} as const;
- return run(async()=>{await traps.removeEntry(id);return true;});
+ return run(()=>traps.removeEntry(id));
 }
 const MODES=['practice','retest','hunt','daily','diagnostic','recheck'];
 export async function answerAction(input:{itemId:string;versionId:string;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;mode:traps.Mode;requestKey?:string|null}){
@@ -84,9 +84,9 @@ export async function diagnosticSummaryAction(kind:'baseline'|'recheck'){
 const REASONS=['didnt_know','mixed_up','misread','trap'];
 export async function tagMissAction(itemId:string,reason:traps.MissReason){
  if(!uuid.test(itemId)||!REASONS.includes(reason))return {ok:false,message:'Pick a reason.'} as const;
- return run(async()=>{await traps.tagMiss(itemId,reason);return true;});
+ return run(()=>traps.tagMiss(itemId,reason));
 }
-export async function nextCardAction(){return run(async()=>({card:await traps.nextCard()}));}
+export async function nextCardAction(){return run(async()=>{const r=await traps.nextCard();return r&&{card:r.value};});}
 export async function huntAction(subject:string){
  if(!(traps.SUBJECTS as readonly string[]).includes(subject))return {ok:false,message:'Pick a subject.'} as const;
  return run(()=>traps.hunt(subject,5));
@@ -94,13 +94,13 @@ export async function huntAction(subject:string){
 export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
- const r=await run(async()=>{await traps.setPrefs(p);return true;});
+ const r=await run(()=>traps.setPrefs(p));
  if(r.ok)revalidatePath('/settings');
  return r;
 }
 export async function deleteMyDataAction(confirm:string){
  if(confirm!=='DELETE')return {ok:false,message:'Type DELETE to confirm.'} as const;
- const r=await run(async()=>{await traps.deleteMyData();return true;});
+ const r=await run(()=>traps.deleteMyData());
  if(r.ok)revalidatePath('/');
  return r;
 }

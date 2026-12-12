@@ -75,10 +75,7 @@ export default function Today({overview, progress, home}: {overview: Overview; p
               {primary.label}
             </LinkButton>
             {baselineDone ? (
-              <>
-                <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
-                <LinkButton href="/mock" size="lg" variant="secondary">Timed mock</LinkButton>
-              </>
+              <LinkButton href="/hunt" size="lg" variant="secondary">Practise a subject</LinkButton>
             ) : null}
           </div>
           {recheckOpen ? (

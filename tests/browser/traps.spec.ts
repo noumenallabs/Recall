@@ -70,6 +70,7 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  expect(html).not.toContain('Fixture rationale');
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
  await expect(page.getByText('Fixture rationale: B is keyed.').first()).toBeVisible();
  await axe(page);
 

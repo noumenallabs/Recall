@@ -69,9 +69,13 @@ test('traps schema, RPCs and grants', async t => {
  const itemIds = {}, versionIds = {}, recordByItem = {};
  const answer = (who, key, chosen, confidence, mode = 'practice') =>
   call(who, 'traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,null::uuid)', [itemIds[key],versionIds[key],[chosen],confidence,mode]);
- const age = (who, key, days) => db.query(
-  "update traps.attempts set created_at = created_at - ($3::int * interval '1 day') where student_id = $1 and item_id = $2",
-  [who, itemIds[key], days]);
+ // Moves the student's history back together: the attempt, its schedule row and the logged
+ // misses, so the miss episode still starts before the aged answer (docs/UX-AUDIT-FIXES.md).
+ const age = async (who, key, days) => {
+  await db.query("update traps.attempts set created_at = created_at - ($3::int * interval '1 day') where student_id = $1 and item_id = $2", [who, itemIds[key], days]);
+  await db.query("update traps.item_schedule set last_at = last_at - ($3::int * interval '1 day') where student_id = $1 and item_id = $2", [who, itemIds[key], days]);
+  await db.query("update traps.entries set created_at = created_at - ($2::int * interval '1 day') where student_id = $1", [who, days]);
+ };
  const poolFor = async (who, concept) => (await db.query(
   `select p.item_id from traps.published_items() p
    where p.kind = 'question' and p.concept_id = $2

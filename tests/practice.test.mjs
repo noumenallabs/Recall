@@ -144,6 +144,7 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   d = await call(s1, 'traps.daily()');
   assert.equal(d.due, 0);
   await db.query("update traps.attempts set created_at = created_at - interval '2 days' where student_id = $1", [s1]);
+  await db.query("update traps.item_schedule set last_at = last_at - interval '2 days' where student_id = $1", [s1]);
   await db.query("update traps.diagnostics set started_at = started_at - interval '2 days', finished_at = finished_at - interval '2 days' where student_id = $1", [s1]);
   d = await call(s1, 'traps.daily()');
   assert.equal(d.due, 2);

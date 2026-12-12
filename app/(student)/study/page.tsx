@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function StudyPage() {
   await requireStudent();
-  const card = await nextCard();
+  const card = (await nextCard())?.value ?? null;
   return (
     <main className="student-main">
       <StudyFlow initial={card} />
