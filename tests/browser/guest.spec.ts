@@ -15,6 +15,8 @@ test('a visitor starts without an account, studies, and keeps progress across re
  expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
  expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
  await expect(page.getByText(/saved to a guest profile/i)).toBeVisible();
+ // The maker's mark is a quiet footer line; Recall stays the product name.
+ await expect(page.locator('footer').getByText(/made by Noumenal Labs/i)).toBeVisible();
  await page.getByRole('button',{name:startName}).click();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
  await page.goto('/');
@@ -337,6 +339,7 @@ test('unknown links get a Recall 404 with a way back, and pages carry their own 
  expect(missing?.status()).toBe(404);
  await expect(page.getByRole('heading',{name:'Page not found'})).toBeVisible();
  await expect(page).toHaveTitle('Page not found · Recall');
+ await expect(page.getByRole('main').getByText('Noumenal Labs',{exact:true})).toBeVisible();
  await page.getByRole('link',{name:'Back to Recall'}).click();
  await expect(page).toHaveURL(/\/$/);
  await page.getByRole('button',{name:startName}).click();
@@ -345,4 +348,10 @@ test('unknown links get a Recall 404 with a way back, and pages carry their own 
  await expect(page).toHaveTitle('Mark sheet · Recall');
  await page.goto('/traps');
  await expect(page).toHaveTitle('My tests · Recall');
+});
+
+test('the link-preview image is a PNG',async({request})=>{
+ const image=await request.get('/opengraph-image');
+ expect(image.status()).toBe(200);
+ expect(image.headers()['content-type']).toBe('image/png');
 });

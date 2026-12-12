@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {buttonClassName} from '../components/ui/Button';
+import {MakerMark} from '../components/brand/MakerMark';
 
 export const metadata: Metadata = {title: 'Page not found'};
 
@@ -15,6 +16,7 @@ export default function NotFound() {
         <div className="error-view__actions">
           <Link href="/" className={buttonClassName('primary')}>Back to Recall</Link>
         </div>
+        <p className="maker-line">Recall · <MakerMark /></p>
       </article>
     </main>
   );

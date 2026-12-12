@@ -9,6 +9,7 @@ import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
 import {replayOnboardingAction} from '../../app/student-actions';
 import {clearRecallStorage} from './ProfileScope';
+import {MAKER_NAME} from '../../lib/brand';
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -345,6 +346,9 @@ export function SettingsForm({
                   Your data.
                 </p>
               ) : null}
+              <p className="ui-small student-muted" style={{marginTop: 10}}>
+                Made by {MAKER_NAME}. © 2026 {MAKER_NAME}.
+              </p>
             </div>
           ) : null}
 

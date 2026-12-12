@@ -3738,3 +3738,12 @@ body:has(.ui-nav__pending[data-pending="true"]) main {
 .calib-subject { flex-wrap: wrap; }
 .calib-subject .student-item__main { flex: 1 1 9rem; }
 .calib-subject .student-row__title { overflow-wrap: normal; }
+
+/* ---------- Maker's mark (Noumenal Labs): small and quiet ---------- */
+.maker-mark { display: inline-flex; align-items: center; gap: 6px; }
+.maker-mark__img { display: block; width: 14px; height: 14px; }
+main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; color: var(--ink-3); }
+.accessmain article > p.access-byline { margin: calc(-1 * var(--space-1)) 0 var(--space-3); font-size: 13px; color: var(--ink-3); }
+.land-foot { width: min(1120px, 100%); margin: var(--space-8) auto 0; padding: var(--space-4) max(var(--space-4), 4vw) 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); font-size: 13px; line-height: 1.5; }
+.land-foot p { margin: 0; color: var(--ink-3); }
+.land-foot p:first-child { color: var(--ink-2); }
