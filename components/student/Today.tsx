@@ -140,7 +140,7 @@ export default function Today({
             {!baselineDone ? (
               <p className="h2-primary__sub h2-meta">
                 Today’s paper <strong className="h2-primary__num ui-num">{paperDone}/{size}</strong> ·{' '}
-                <Link href="/practice" className="h2-link">Continue</Link>
+                <Link href="/practice" className="h2-link">{paperDone > 0 ? 'Continue' : 'Start'}</Link>
               </p>
             ) : (
               <p className="h2-primary__sub h2-meta">

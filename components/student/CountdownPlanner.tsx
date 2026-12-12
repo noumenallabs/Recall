@@ -16,7 +16,8 @@ const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 interface StoredPlannerSettings {
-  examDate: string;
+  /** Left out until the learner picks a date: the planner never stores a date it made up. */
+  examDate?: string;
   dailyMinutes: number;
 }
 
@@ -104,7 +105,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
 
   function handleDailyMinutesChange(nextMinutes: number): void {
     setDailyMinutes(nextMinutes);
-    writeStoredSettings({ examDate, dailyMinutes: nextMinutes });
+    writeStoredSettings(dateSet ? { examDate, dailyMinutes: nextMinutes } : { dailyMinutes: nextMinutes });
   }
 
   const daysLabel =
@@ -140,7 +141,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
         </div> : null}
       </div>
 
-      {plan.daysLeft > 0 ? (
+      {dateSet && plan.daysLeft > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <TimelineBar
             segments={[
@@ -169,7 +170,8 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
           <input
             id="countdown-exam-date"
             type="date"
-            value={examDate}
+            value={dateSet ? examDate : ''}
+            min={today}
             onChange={(event) => handleExamDateChange(event.target.value)}
             style={{
               padding: '6px 10px',
@@ -262,6 +264,20 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       </> : null}
     </section>
   );
+}
+
+/** The Mark sheet's "Exam countdown" row: the saved date's days left, or a prompt to set one. */
+export function CountdownLinkMeta({ today }: { today: string }) {
+  const [label, setLabel] = useState('Set a date');
+  useEffect(() => {
+    const saved = readStoredSettings();
+    if (!saved?.examDate) return;
+    const days = Math.round(
+      (Date.parse(`${saved.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+    );
+    setLabel(days > 1 ? `${days} days left` : days === 1 ? '1 day left' : days === 0 ? 'Exam day' : 'Date passed');
+  }, [today]);
+  return <span className="ms2-meta">{label}</span>;
 }
 
 export default CountdownPlanner;

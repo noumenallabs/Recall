@@ -86,7 +86,7 @@ export function TwoWeeks({
   return (
     <section className="h2-card h2-tw" aria-labelledby="h2-tw-heading">
       <div className="h2-tw__head">
-        <h2 id="h2-tw-heading" className="h2-section-title">Two weeks</h2>
+        <h2 id="h2-tw-heading" className="h2-section-title">{hasPast ? 'Two weeks' : 'This week'}</h2>
         <span className="h2-meta">{hasPast ? 'done, then due' : 'coming up'}</span>
       </div>
       <div className="h2-tw__chart">

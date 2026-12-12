@@ -1,6 +1,6 @@
 import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
-import {CountdownPlanner} from './CountdownPlanner';
+import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt, plural} from './format';
 import {PairedRecall} from './PairedRecall';
@@ -224,7 +224,7 @@ export function ProgressView({
         {home.register.some((r) => r.total > 0) ? (
           <a href="#planner" className="ms2-link-row">
             <span className="ms2-link-row__title">Exam countdown</span>
-            <span className="ms2-meta">Set a date</span>
+            <CountdownLinkMeta today={home.today} />
             <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
           </a>
         ) : null}

@@ -285,6 +285,7 @@ main:has(.h2-home) {
 }
 
 .h2-treemap__slot {
+  container-type: size;
   position: absolute;
   padding: 1px;
 }
@@ -424,4 +425,12 @@ main:has(.h2-home) {
 }
 @container (max-height: 12px) or (max-width: 24px) {
   .h2-treemap__name { display: none; }
+}
+
+/* A sliver tile (a subject with a handful of questions) is narrower than the tile's own padding
+   and ring; drop both so it stays inside its slot instead of spilling past the card edge.
+   The tint still marks a review due, and the link's text still says so. */
+@container (max-width: 18px) {
+  .h2-treemap__tile { padding: 0; }
+  .h2-treemap__dot { display: none; }
 }

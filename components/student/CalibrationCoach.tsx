@@ -111,9 +111,10 @@ export function CalibrationCoach({
       {topSubjects.length > 0 ? (
         <ul className="student-list">
           {topSubjects.map((item) => {
-            const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : Math.min(100, item.sureWrongCount * 10);
+            // A rate needs answers to divide by: a subject known only from logged traps gets the count alone.
+            const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : null;
             return (
-              <li key={item.subject} className="student-item">
+              <li key={item.subject} className="student-item calib-subject">
                 <div className="student-item__main">
                   <p className="student-row__title">{item.subject}</p>
                   <p className="ui-small student-muted">
@@ -123,15 +124,17 @@ export function CalibrationCoach({
                   </p>
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                  <SubjectBulletBar
-                    value={overPct}
-                    max={100}
-                    marker={10}
-                    tone={overPct >= 10 ? 'pen' : 'blue'}
-                    width={100}
-                    height={14}
-                    label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
-                  />
+                  {overPct !== null ? (
+                    <SubjectBulletBar
+                      value={overPct}
+                      max={100}
+                      marker={10}
+                      tone={overPct >= 10 ? 'pen' : 'blue'}
+                      width={100}
+                      height={14}
+                      label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
+                    />
+                  ) : null}
                   <span className="msheet-pen">
                     {item.sureWrongCount} sure-wrong
                   </span>
