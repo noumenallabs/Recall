@@ -40,7 +40,11 @@ PostgreSQL unless a measured bottleneck justifies a different design.
 - On an isolated staging environment only, `RECALL_PERF_LOGS=1` can record
   allowlisted operation names and durations for auth, pool acquisition, claim
   setup, query and commit; turned off by default. No URLs, IPs, SQL, identities,
-  choice values or terms searched. Get owner approval before collecting any
+  choice values or terms searched. With it on, phones also report how long each
+  tab change and each Check answer took (`lib/perf-client.ts` → `/api/perf`): a
+  route label such as `/bank/[subject]`, whole milliseconds and the connection
+  type, written to the server log only, never the database. That is the Check →
+  verdict measure for the SLO above. Get owner approval before collecting any
   field telemetry, and set a retention period. Keep off in production by default.
 - Use synthetic 3k/30k isolation to measure queue selection, home, progress and
   grading before adding indexes. Start with a documented run and p95 DB targets

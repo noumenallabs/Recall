@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type {RegisterRow} from '../../../lib/traps';
 import {squarify} from '../../../lib/squarify';
+import {SubjectMark} from '../../ui/SubjectMark';
 
 const SHORT_SUBJECT: Record<string, string> = {
   'Community Medicine': 'Community Med',
@@ -122,6 +123,7 @@ export function SubjectTreemap({rows}: {rows: RegisterRow[]}) {
               title={`${row.subject}: ${row.total.toLocaleString('en-IN')} questions`}
             >
               <span className={`h2-treemap__tile${hasDue ? ' h2-treemap__tile--due' : ''}`}>
+                <SubjectMark subject={row.subject} size={18} className="h2-treemap__mark" />
                 {label ? (
                   <span className={`h2-treemap__name${label.small ? ' h2-treemap__name--sm' : ''}`}>
                     {label.text}

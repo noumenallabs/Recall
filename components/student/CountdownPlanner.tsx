@@ -176,9 +176,9 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
             style={{
               padding: '6px 10px',
               borderRadius: 'var(--radius-sm, 6px)',
-              border: '1px solid var(--border, #d6d3d1)',
-              background: 'var(--surface, #ffffff)',
-              color: 'var(--ink, #1c1917)',
+              border: '1px solid var(--line)',
+              background: 'var(--surface)',
+              color: 'var(--ink)',
               fontSize: '0.9rem',
             }}
           />
@@ -242,7 +242,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
                 style={{
                   padding: '8px 10px',
                   borderRadius: 'var(--radius-sm, 6px)',
-                  border: '1px solid var(--border, #e7e5e4)',
+                  border: '1px solid var(--line)',
                 }}
               >
                 <div>
