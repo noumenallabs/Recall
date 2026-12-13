@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import type {Metadata,Viewport} from 'next';
 import type {ReactNode} from 'react';
+import {Analytics} from '@vercel/analytics/next';
 import {SvgDefs} from '../components/svg/ExamPrimitives';
 import {PerfNavTimer} from '../components/PerfNavTimer';
 import {FreshAfterChange} from '../components/FreshAfterChange';
@@ -42,5 +43,5 @@ export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[
 export default function RootLayout({children}:{children:ReactNode}){
  // Real-phone timing (lib/perf-client) is sent only when the server's perf logs are on.
  const perf = process.env.RECALL_PERF_LOGS === '1';
- return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}</body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
 }
