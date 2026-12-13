@@ -34,6 +34,28 @@
   --chart-wrong: #C81E33;
   --chart-hold: #A9B7E8;
   --rule: #EEF2F8;
+  --pen-ink: #FFFFFF;
+  --scrim: rgb(21 23 28 / .5);
+  /* Subject colours: SubjectMark glyphs only (see DESIGN.md). */
+  --subject-anatomy: #B85207;
+  --subject-physiology: #8F3700;
+  --subject-biochemistry: #AC5F00;
+  --subject-pathology: #814500;
+  --subject-pharmacology: #996C00;
+  --subject-microbiology: #006B72;
+  --subject-forensic-medicine: #008AA1;
+  --subject-community-medicine: #00658A;
+  --subject-ent: #0083B8;
+  --subject-ophthalmology: #005D9D;
+  --subject-medicine: #0278C7;
+  --subject-surgery: #1351A6;
+  --subject-obstetrics-and-gynaecology: #4F6DCC;
+  --subject-paediatrics: #4546A6;
+  --subject-orthopaedics: #7262C6;
+  --subject-dermatology: #623B9B;
+  --subject-psychiatry: #8E57B6;
+  --subject-anaesthesia: #773289;
+  --subject-radiology: #A34F9F;
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-serif-face), Georgia, "Times New Roman", serif;
   --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
@@ -67,6 +89,27 @@
   --chart-wrong: #FF7385;
   --chart-hold: #3C4A85;
   --rule: #1C2029;
+  --pen-ink: #111318;
+  --scrim: rgb(0 0 0 / .6);
+  --subject-anatomy: #E3956C;
+  --subject-physiology: #F3AC75;
+  --subject-biochemistry: #D99D5A;
+  --subject-pathology: #E5B568;
+  --subject-pharmacology: #C8A753;
+  --subject-microbiology: #56D3D6;
+  --subject-forensic-medicine: #3FBECE;
+  --subject-community-medicine: #5DCFEC;
+  --subject-ent: #53B9E0;
+  --subject-ophthalmology: #74C8FC;
+  --subject-medicine: #70B1ED;
+  --subject-surgery: #91C0FF;
+  --subject-obstetrics-and-gynaecology: #8DA8F1;
+  --subject-paediatrics: #ADB7FF;
+  --subject-orthopaedics: #A7A0EC;
+  --subject-dermatology: #C7AEFB;
+  --subject-psychiatry: #BF97E0;
+  --subject-anaesthesia: #DCA7EB;
+  --subject-radiology: #D191CD;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -95,6 +138,27 @@
     --chart-wrong: #FF7385;
     --chart-hold: #3C4A85;
     --rule: #1C2029;
+    --pen-ink: #111318;
+    --scrim: rgb(0 0 0 / .6);
+    --subject-anatomy: #E3956C;
+    --subject-physiology: #F3AC75;
+    --subject-biochemistry: #D99D5A;
+    --subject-pathology: #E5B568;
+    --subject-pharmacology: #C8A753;
+    --subject-microbiology: #56D3D6;
+    --subject-forensic-medicine: #3FBECE;
+    --subject-community-medicine: #5DCFEC;
+    --subject-ent: #53B9E0;
+    --subject-ophthalmology: #74C8FC;
+    --subject-medicine: #70B1ED;
+    --subject-surgery: #91C0FF;
+    --subject-obstetrics-and-gynaecology: #8DA8F1;
+    --subject-paediatrics: #ADB7FF;
+    --subject-orthopaedics: #A7A0EC;
+    --subject-dermatology: #C7AEFB;
+    --subject-psychiatry: #BF97E0;
+    --subject-anaesthesia: #DCA7EB;
+    --subject-radiology: #D191CD;
   }
 }
 
@@ -128,8 +192,9 @@
   --space-8: 48px;
   --shadow-1: 0 1px 2px rgb(20 23 26 / .06), 0 2px 8px rgb(20 23 26 / .06);
   --shadow-sheet: 0 -12px 32px rgb(20 23 26 / .18);
+  --shadow-pop: 0 8px 24px rgb(21 23 28 / .18);
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --font-display: var(--font-display-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-serif-face), Georgia, "Times New Roman", serif;
   --gutter: max(var(--space-4), calc(50% - 280px));
   --nav-h: 56px;
   --ease-out: cubic-bezier(.2,.7,.2,1);
@@ -895,7 +960,7 @@ article {
 }
 
 .ui-sheet::backdrop {
-  background: rgb(21 23 28 / .48);
+  background: var(--scrim);
 }
 
 .ui-sheet__head {
@@ -2320,7 +2385,7 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .miss__title { font-family: var(--font-serif); font-weight: 600; font-size: 18px; }
 .miss__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .miss__chip { min-height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-s); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font-ui); cursor: pointer; }
-.miss__chip[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: #FFFFFF; }
+.miss__chip[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--pen-ink); }
 .miss__note { font-size: 14px; color: var(--ink-2); }
 
 /* ---------- Home ---------- */
@@ -2333,8 +2398,8 @@ html:has(.student-sticky) { scroll-padding-bottom: 112px; }
 .home-lede { font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .home-actions .ui-btn { width: auto; }
-.home-btn-pen { background: var(--pen); border-color: var(--pen); color: #FFFFFF; }
-.home-btn-pen:hover:not(:disabled) { background: color-mix(in srgb, var(--pen) 88%, #000); }
+.home-btn-pen { background: var(--pen); border-color: var(--pen); color: var(--pen-ink); }
+.home-btn-pen:hover:not(:disabled) { filter: brightness(.94); }
 .home-hand { font-family: var(--font-hand); font-weight: 600; color: var(--pen); line-height: 1.15; }
 .home-paper { border: 1px solid var(--line-strong); border-radius: var(--radius-s); padding: var(--space-4) var(--space-5); background-color: var(--surface); }
 /* A15: remove ruled-paper line noise behind numeric cards for cleaner figure-ground contrast. */
@@ -3777,3 +3842,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 .land-foot { width: min(1120px, 100%); margin: var(--space-8) auto 0; padding: var(--space-4) max(var(--space-4), 4vw) 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); font-size: 13px; line-height: 1.5; }
 .land-foot p { margin: 0; color: var(--ink-3); }
 .land-foot p:first-child { color: var(--ink-2); }
+
+/* Subject logo (SubjectMark): glyph + pen stroke in the subject's colour. Text beside it stays in ink. */
+.ui-subject-mark { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; flex: none; }
+.subject-head { display: flex; align-items: center; gap: var(--space-3); }

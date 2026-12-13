@@ -488,7 +488,7 @@ main:has(.h2-home) {
 .tour__spot {
   position: fixed;
   border-radius: 12px;
-  box-shadow: 0 0 0 9999px rgb(21 23 28 / 0.55);
+  box-shadow: 0 0 0 9999px var(--scrim);
   outline: 2px solid var(--accent);
   outline-offset: 0;
   pointer-events: none;
@@ -503,7 +503,7 @@ main:has(.h2-home) {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   background: var(--bg);
-  box-shadow: 0 8px 24px rgb(21 23 28 / 0.18);
+  box-shadow: var(--shadow-pop);
 }
 
 .tour__card:focus {

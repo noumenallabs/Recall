@@ -178,6 +178,17 @@
   text-decoration: none;
 }
 
+/* Row with a subject mark (components/ui/SubjectMark) in a left column. */
+.rd-bank-row--marked {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
+
+.rd-bank-row__mark { margin-top: 2px; }
+.rd-bank-row__body { min-width: 0; }
+
 .rd-bank-row__top {
   display: flex;
   align-items: center;

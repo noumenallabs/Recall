@@ -25,3 +25,5 @@ export type {EmptyStateProps} from './EmptyState';
 export {Progress} from './Progress';
 export type {ProgressProps} from './Progress';
 export {ReviewBadge} from './ReviewBadge';
+export {SubjectMark, hasSubjectMark} from './SubjectMark';
+export type {SubjectMarkProps} from './SubjectMark';

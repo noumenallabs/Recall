@@ -7,6 +7,7 @@ import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
+import {SubjectMark} from '../ui/SubjectMark';
 
 export type BankChipFilter = 'all' | 'fix' | 'started' | 'new';
 
@@ -234,7 +235,9 @@ export function BankFilterList({
                 : `${s.subject}: Not started, ${n(s.total)} questions`;
             return (
               <li key={s.subject} className="rd-bank-item">
-                <Link href={`/bank/${encodeURIComponent(s.subject)}`} className="rd-bank-row">
+                <Link href={`/bank/${encodeURIComponent(s.subject)}`} className="rd-bank-row rd-bank-row--marked">
+                  <SubjectMark subject={s.subject} size={34} className="rd-bank-row__mark" />
+                  <div className="rd-bank-row__body">
                   <div className="rd-bank-row__top">
                     <span className="rd-bank-row__name">{s.subject}</span>
                     {s.wrong > 0 ? (
@@ -255,6 +258,7 @@ export function BankFilterList({
                         minWidth: s.answered > 0 ? '3px' : '0px',
                       }}
                     />
+                  </div>
                   </div>
                 </Link>
               </li>

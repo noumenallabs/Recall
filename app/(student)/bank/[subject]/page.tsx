@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
 import {bankConcepts, requireStudent} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
-import {LinkButton} from '../../../../components/ui';
+import {LinkButton, SubjectMark} from '../../../../components/ui';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {ConceptExplorer} from '../../../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
@@ -35,7 +35,10 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
     <main className="student-main">
       <div className="student-stack">
         <p className="ui-caption"><Link href="/bank">All questions</Link></p>
-        <h1 className="student-h1">{subject}</h1>
+        <div className="subject-head">
+          <SubjectMark subject={subject} size={56} />
+          <h1 className="student-h1">{subject}</h1>
+        </div>
         <p className="student-muted">
           {n(total)} {total === 1 ? 'question' : 'questions'} in {n(concepts.length)} {concepts.length === 1 ? 'concept' : 'concepts'}.{' '}
           {answered === 0 ? 'None answered yet.' : `${n(answered)} answered${wrong > 0 ? `, ${n(wrong)} to fix` : ''}.`}
