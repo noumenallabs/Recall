@@ -130,6 +130,21 @@ main:has(.h2-home) {
   font-weight: 700;
 }
 
+/* Ring with its name under it, so the student knows what it counts */
+.h2-primary__ring {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.h2-ring__caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
 /* Segmented baseline/paper ring */
 .h2-ring {
   position: relative;
@@ -433,4 +448,123 @@ main:has(.h2-home) {
 @container (max-width: 18px) {
   .h2-treemap__tile { padding: 0; }
   .h2-treemap__dot { display: none; }
+}
+
+/* Optional spotlight tour of Home */
+.tour-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.tour-offer__text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.tour-offer__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.tour__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.tour__spot {
+  position: fixed;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgb(21 23 28 / 0.55);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  pointer-events: none;
+  transition: top 200ms ease, left 200ms ease, width 200ms ease, height 200ms ease;
+}
+
+.tour__card {
+  position: fixed;
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgb(21 23 28 / 0.18);
+}
+
+.tour__card:focus {
+  outline: none;
+}
+
+.tour__card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tour__count {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+
+.tour__title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tour__body {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+.tour__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tour__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tour__skip {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tour__skip:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spot {
+    transition: none;
+  }
 }

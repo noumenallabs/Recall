@@ -1,6 +1,5 @@
 import {NextResponse, type NextRequest} from 'next/server';
 import {startGuest} from '../../lib/session';
-import {onboardingEnabled} from '../../lib/onboarding';
 
 // Guest start as a plain form POST: the browser follows a normal 303 redirect and stores the
 // session cookie itself, so it works before the page's scripts load and with JavaScript off.
@@ -16,7 +15,9 @@ export async function POST(req: NextRequest) {
   if (!sameSite) return new NextResponse(null, {status: 403});
   let result: Awaited<ReturnType<typeof startGuest>> = false;
   try { result = await startGuest(); } catch { /* falls through to the retry message */ }
-  const guestDest = onboardingEnabled() ? '/onboarding?from=start' : '/diagnostic?from=start';
+  // Setup is optional: a new guest lands on the first baseline question. Exam and sitting month
+  // can be set later from the baseline result or Settings.
+  const guestDest = '/diagnostic?from=start';
   const location = result === 'guest' ? guestDest : result === 'member' ? '/' : '/?guest=failed';
   return new NextResponse(null, {status: 303, headers: {Location: location}});
 }

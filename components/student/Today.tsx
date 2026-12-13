@@ -7,6 +7,7 @@ import {BaselineRing} from './charts/BaselineRing';
 import {TwoWeeks} from './charts/TwoWeeks';
 import {SubjectTreemap} from './charts/SubjectTreemap';
 import {FirstWeekList} from './FirstWeekList';
+import {HomeTour, type TourStep} from './HomeTour';
 import type {FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
@@ -83,7 +84,8 @@ export default function Today({
     : size;
 
   const hasPastActivity = (activityDays ?? []).some((d) => d.answered > 0);
-  const showTwoWeeks = hasPastActivity || week > 0;
+  // Before the baseline is done, Home shows one job: the schedule and its numbers wait until after.
+  const showTwoWeeks = baselineDone && (hasPastActivity || week > 0);
 
   // Examiner line: at most one line, showing the first applicable item.
   const examinerLine: {
@@ -96,7 +98,7 @@ export default function Today({
     home.blindSpots.count > 0
       ? {
           mark: String(home.blindSpots.count),
-          hand: 'Sure, and wrong.',
+          hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
           href: '/blind',
           action: 'Redo',
           tone: 'pen',
@@ -119,6 +121,15 @@ export default function Today({
             }
           : null;
 
+  const tourSteps: TourStep[] = [
+    baselineDone
+      ? {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'}
+      : {target: 'primary', title: 'Your baseline', body: '20 questions, one per subject. Stop after any answer; it’s kept. Today’s paper is built from your answers.'},
+    {target: 'first-week', title: 'Your first week', body: 'Four things worth doing this week, in any order. Each one ticks itself off.'},
+    {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
+    {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
+  ];
+
   return (
     <div className="h2-home">
       <div className="h2-home__col">
@@ -127,8 +138,17 @@ export default function Today({
           <h1 id="home-h1" className="h2-h1">{headline}</h1>
         </header>
 
-        <section className="h2-card h2-primary" aria-label="Today’s primary action">
-          <BaselineRing done={ringDone} total={Math.max(1, ringTotal)} />
+        {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
+
+        <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
+          <div className="h2-primary__ring">
+            <BaselineRing
+              done={ringDone}
+              total={Math.max(1, ringTotal)}
+              label={`${baselineDone ? 'Today’s paper' : 'Baseline'}: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+            />
+            <span className="h2-ring__caption" aria-hidden="true">{baselineDone ? 'Today’s paper' : 'Baseline'}</span>
+          </div>
           <div className="h2-primary__body">
             <LinkButton
               href={primary.href}
@@ -138,10 +158,9 @@ export default function Today({
               {primary.label}
             </LinkButton>
             {!baselineDone ? (
-              <p className="h2-primary__sub h2-meta">
-                Today’s paper <strong className="h2-primary__num ui-num">{paperDone}/{size}</strong> ·{' '}
-                <Link href="/practice" className="h2-link">{paperDone > 0 ? 'Continue' : 'Start'}</Link>
-              </p>
+              questionCount > 0 ? (
+                <p className="h2-primary__sub h2-meta">One question per subject. Today’s paper starts after this.</p>
+              ) : null
             ) : (
               <p className="h2-primary__sub h2-meta">
                 <Link href="/hunt" className="h2-link">Practise a subject</Link>
@@ -161,7 +180,7 @@ export default function Today({
 
         {showTwoWeeks ? (
           <TwoWeeks activity={activityDays} forecast={home.forecast} today={home.today} />
-        ) : progress.answered === 0 && questionCount > 0 ? (
+        ) : baselineDone && progress.answered === 0 && questionCount > 0 ? (
           <section className="h2-card h2-empty-sched">
             <h2 className="h2-section-title">Your review schedule</h2>
             <div className="h2-empty-sched__art">
@@ -172,11 +191,15 @@ export default function Today({
             </p>
           </section>
         ) : null}
+
+        {firstWeek ? (
+          <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} />
+        ) : null}
       </div>
 
       <div className="h2-home__col">
         {questionCount > 0 ? (
-          <section className="h2-bank" aria-labelledby="h2-bank-heading">
+          <section className="h2-bank" aria-labelledby="h2-bank-heading" data-tour="bank">
             <div className="h2-bank__head">
               <h2 id="h2-bank-heading" className="h2-section-title">The bank, by subject</h2>
               <span className="h2-meta ui-num">
@@ -189,7 +212,7 @@ export default function Today({
         ) : null}
 
         {examinerLine ? (
-          <Link href={examinerLine.href} className="h2-examiner">
+          <Link href={examinerLine.href} className="h2-examiner" data-tour="examiner">
             <span className="h2-examiner__count" data-tone={examinerLine.tone}>
               {examinerLine.mark}
             </span>
@@ -198,10 +221,6 @@ export default function Today({
             </span>
             <span className="h2-link">{examinerLine.action}</span>
           </Link>
-        ) : null}
-
-        {firstWeek ? (
-          <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} />
         ) : null}
       </div>
     </div>

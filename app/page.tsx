@@ -33,9 +33,6 @@ export default async function Home({searchParams}: {searchParams: Search}) {
    obOn ? onboardingState() : Promise.resolve(null),
   ]);
   if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
-  if (obOn && ob && !ob.hasActivity && ob.completedAt === null && ob.skippedAt === null) {
-   redirect('/onboarding');
-  }
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <>

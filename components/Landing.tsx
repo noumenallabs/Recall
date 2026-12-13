@@ -20,15 +20,17 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
       </header>
       <section className="land-hero">
         <div className="land-pitch">
-          <h1 className="land-h1">NEET-PG practice that remembers what you miss</h1>
+          <h1 className="land-h1">NEET-PG and INI-CET practice that remembers what you miss</h1>
           <p className="land-lede">
-            Answer a question, see why, and know when to review it again.
-            Start with up to 20 baseline questions. You can pause after any answer you check.
+            Answer a question, see why, and it comes back when you’re about to forget it.
           </p>
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
-            <button type="submit" aria-describedby="guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start my baseline</button>
-            <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile on Recall. Return in this browser; clearing its cookies can cut off access.</p>
+            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start my baseline</button>
+            <p className="land-note" id="start-note">
+              20 questions, one per subject. Stop after any answer; it’s kept.
+            </p>
+            <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile tied to this browser; clearing its cookies can cut off access.</p>
             {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}
           </form>
         </div>
@@ -40,18 +42,18 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
       <section className="land-points" aria-label="How it works">
         <div>
           <StepCircle step={1} />
-          <h2 className="home-h3">A daily paper</h2>
-          <p>A short practice set, marked in red pen. Revise for NEET-PG and INI-CET without taking a timed mock.</p>
+          <h2 className="home-h3">Say how sure you are</h2>
+          <p>Sure but wrong is a trap. Traps come back first, so the mistakes that cost marks get fixed.</p>
         </div>
         <div>
           <StepCircle step={2} />
-          <h2 className="home-h3">A review schedule</h2>
-          <p>Missed or guessed answers return sooner. Correct, confident answers are scheduled farther apart.</p>
+          <h2 className="home-h3">Misses come back tomorrow</h2>
+          <p>What you got right comes back further apart. Today’s paper is 20 questions, picked for you.</p>
         </div>
         <div>
           <StepCircle step={3} />
-          <h2 className="home-h3">A day-30 recheck</h2>
-          <p>Thirty days later, compare how you did on the same eligible questions. This measures repeat-question recall, not exam readiness.</p>
+          <h2 className="home-h3">See what stuck after 30 days</h2>
+          <p>Your 20 baseline questions come back once, a month later. It measures what you remember, not exam readiness.</p>
         </div>
       </section>
       <footer className="land-foot">

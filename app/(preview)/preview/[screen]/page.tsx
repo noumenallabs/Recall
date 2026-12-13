@@ -156,19 +156,15 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         />
       );
     case 'onboarding': {
-      const initialStep = q('step') === '2' ? 2 : 1;
-      const noopSave = async () => ({ok: true as const, step: 2 as const});
-      const noopFinish = async () => {};
+      const noopSetup = async () => {};
       return (
         <OnboardingFlow
-          initialStep={initialStep}
           initialExam="neetpg"
           initialTargetSitting="2027-05-01"
           sittingOptions={sittingMonthOptions()}
           examMarks={{neetpg: examMeta('neetpg').marksLine, inicet: examMeta('inicet').marksLine}}
           preview
-          savePaperAction={noopSave}
-          finishAction={noopFinish}
+          setupAction={noopSetup}
         />
       );
     }

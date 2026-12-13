@@ -68,7 +68,7 @@ function HowTrapClears() {
           <span className="mt2-step__num mt2-step__num--accent" aria-hidden="true">2</span>
           <div className="mt2-step__body">
             <p className="mt2-step__title">Right twice, while sure</p>
-            <p className="mt2-meta">on different questions, a week apart. Hunt rounds don’t count.</p>
+            <p className="mt2-meta">on different questions, a week apart. Subject practice doesn’t count.</p>
           </div>
         </li>
         <li className="mt2-step">

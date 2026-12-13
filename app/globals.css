@@ -3211,6 +3211,18 @@ main:has(.guide) {
   gap: var(--space-3);
 }
 
+.onboard__hint--center {
+  text-align: center;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.onboard__secondary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .onboard__secondary-row {
   display: flex;
   flex-wrap: wrap;
@@ -3650,6 +3662,24 @@ main:has(.guide) {
 .first-week__label--done {
   color: var(--ink-2);
   text-decoration: line-through;
+}
+
+.first-week__more {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+.first-week__guide {
+  justify-self: start;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-blue);
+}
+
+.first-week__guide:hover {
+  text-decoration: underline;
 }
 
 .first-week__done {

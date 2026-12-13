@@ -145,7 +145,10 @@ export function QuestionView({
         .filter((index) => !answer.includes(index) && !chosenWrong.includes(index))
     : [];
 
-  const showConfidence = askConfidence && chosen.length > 0 && reveal === null;
+  // The certainty row is always in view before the reveal, so the student sees the second step is coming;
+  // it switches on once an answer is picked.
+  const showConfidence = askConfidence && reveal === null;
+  const confidenceReady = showConfidence && chosen.length > 0;
   const sources = reviewSources(reveal?.sources);
   const due = localDate(reveal?.dueOn);
   const reviewed = localDate(reviewedAt);
@@ -169,7 +172,7 @@ export function QuestionView({
   }
 
   useEffect(() => {
-    if (!showConfidence) return;
+    if (!confidenceReady) return;
     const row = confidenceRef.current;
     if (!row) return;
     const barTop = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
@@ -177,7 +180,7 @@ export function QuestionView({
       const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       row.scrollIntoView({block: 'end', behavior: smooth ? 'smooth' : 'auto'});
     }
-  }, [showConfidence, chosenKey]);
+  }, [confidenceReady, chosenKey]);
 
   const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence) : null;
   const canReport = Boolean(
@@ -244,8 +247,15 @@ export function QuestionView({
         <div ref={confidenceRef} className="q2-confidence-wrap student-question__confidence">
           <p className="q2-confidence__label" id={promptId}>
             How sure are you?
+            {confidenceReady ? null : <span className="q2-confidence__wait"> Pick an answer first.</span>}
           </p>
-          <ConfidenceStrip label="How sure are you?" labelId={promptId} value={confidence} onChange={onConfidence} />
+          <ConfidenceStrip
+            label="How sure are you?"
+            labelId={promptId}
+            value={confidence}
+            onChange={onConfidence}
+            disabled={!confidenceReady}
+          />
         </div>
       ) : null}
 

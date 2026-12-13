@@ -233,6 +233,16 @@
   color: var(--ink-2);
 }
 
+.q2-confidence__wait {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.q2-confidence__option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .q2-confidence {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
