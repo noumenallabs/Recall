@@ -13,6 +13,7 @@ import {
   tagMissAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
+import {markDataChanged} from '../../lib/data-freshness';
 import type {HuntItem} from '../../lib/traps';
 
 const serverActions = {
@@ -38,11 +39,21 @@ export const newRequestKey = (): string => crypto.randomUUID();
 // (signal lost, the phone slept) or when this page predates a new deploy. Without this the
 // flows waited forever with the button spinning. Writes carry request keys and reads are
 // harmless, so one quiet retry is safe; a page from an older deploy is told to reload.
-function resilient<A extends unknown[], R>(action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
+// Writes whose result other pages show. setPrefs and deleteMyData refresh pages on the server
+// already; the rest cannot (see lib/data-freshness), so a successful one marks pages for refresh.
+const CHANGES_DATA = new Set(['logGtAction', 'addEntryAction', 'removeEntryAction', 'answerAction', 'huntAction', 'tagMissAction', 'nextCardAction']);
+
+function succeeded(result: unknown): boolean {
+  return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
+}
+
+function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
   return async (...args: A) => {
     for (let attempt = 0; ; attempt++) {
       try {
-        return await action(...args);
+        const result = await action(...args);
+        if (CHANGES_DATA.has(name) && succeeded(result)) markDataChanged();
+        return result;
       } catch (error) {
         const text = error instanceof Error ? error.message : '';
         if (/server action/i.test(text)) {
@@ -58,7 +69,7 @@ function resilient<A extends unknown[], R>(action: (...args: A) => Promise<R>): 
 }
 
 export const realActions = Object.fromEntries(
-  Object.entries(serverActions).map(([name, action]) => [name, resilient(action as (...args: unknown[]) => Promise<unknown>)]),
+  Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
 
 const PREVIEW_DELAY_MS = 350;

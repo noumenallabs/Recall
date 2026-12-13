@@ -1,9 +1,10 @@
 'use client';
 
 import Link, {useLinkStatus} from 'next/link';
-import {usePathname} from 'next/navigation';
+import {usePathname, useRouter} from 'next/navigation';
 import {ClipboardList, FileCheck2, HelpCircle, Home, Library, Plus, Settings, type LucideIcon} from 'lucide-react';
 import {cx} from './cx';
+import {useTabWarmup} from './useTabWarmup';
 
 export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
   {href: '/', label: 'Home', icon: Home},
@@ -12,6 +13,8 @@ export const NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: Lucide
   {href: '/progress', label: 'Mark sheet', icon: FileCheck2},
   {href: '/traps', label: 'My tests', icon: ClipboardList},
 ];
+
+const NAV_HREFS = NAV_ITEMS.map((item) => item.href);
 
 const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIcon; capture?: boolean}> = [
   ...NAV_ITEMS,
@@ -51,8 +54,12 @@ export type BottomNavProps = {
 
 export function BottomNav({activePath, inline = false, label = 'Primary', className}: BottomNavProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const current = activePath ?? pathname ?? '/';
-  if (activePath === undefined && isFocusPath(current)) return null;
+  const live = activePath === undefined && !isFocusPath(current);
+  // The kit renders this bar several times with activePath; only the real bar warms tabs.
+  useTabWarmup(NAV_HREFS, current, live);
+  if (!live && activePath === undefined) return null;
   return (
     <nav aria-label={label} className={cx('ui-nav', inline && 'ui-nav--inline', className)}>
       <ul className="ui-nav__list">
@@ -61,6 +68,8 @@ export function BottomNav({activePath, inline = false, label = 'Primary', classN
             <Link
               href={href}
               className={cx('ui-nav__link', capture && 'nav-capture-btn')}
+              // Start the request when the finger lands, not when it lifts.
+              onPointerDown={() => router.prefetch(href, {kind: 'full'})}
               aria-current={isActivePath(current, href) ? 'page' : undefined}
             >
               <Icon size={capture ? 22 : 24} aria-hidden="true" focusable="false" />
@@ -88,6 +97,7 @@ export function TopNav({
   className?: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const current = activePath ?? pathname ?? '/';
   if (activePath === undefined && isFocusPath(current)) return null;
   return (
@@ -97,6 +107,7 @@ export function TopNav({
           key={href}
           href={href}
           className={cx('ui-topnav__link', capture && 'nav-capture-btn')}
+          onPointerDown={() => router.prefetch(href, {kind: 'full'})}
           aria-current={isActivePath(current, href) ? 'page' : undefined}
         >
           <Icon size={18} aria-hidden="true" focusable="false" />

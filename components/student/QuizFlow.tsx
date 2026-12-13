@@ -8,6 +8,7 @@ import type {Confidence} from '../ui';
 import type {DiagnosticSummary, Graded, QuizItem} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
+import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {AnswerStrip} from './charts/AnswerStrip';
@@ -156,13 +157,15 @@ export function QuizFlow({
     const effectiveConfidence = overrideConfidence ?? confidence;
     if (!item || selected.length === 0 || effectiveConfidence === null || skippable || sending.current) return;
     sending.current = true;
-    checkStartedAt.current = performance.now();
+    const checkStart = performance.now();
+    checkStartedAt.current = checkStart;
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
     const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence: effectiveConfidence, mode: ANSWER_MODE[mode], requestKey: requestKey.current});
     sending.current = false;
     setBusy(false);
+    reportPerf('answer', location.pathname, performance.now() - checkStart);
     if (!r.ok) {
       setError(r.message);
       setSkippable('skippable' in r && Boolean(r.skippable));

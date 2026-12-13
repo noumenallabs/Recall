@@ -333,6 +333,39 @@ test('a tapped tab shows it is loading at once, even when the server is slow',as
  await expect(nav.locator('.ui-nav__pending[data-pending="true"]')).toHaveCount(0);
 });
 
+test('tabs are preloaded, and a preloaded page never keeps counts from before an answer',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.getByRole('link',{name:'Leave baseline'}).click();
+ await expect(page.getByRole('link',{name:'Resume at question 1'})).toBeVisible();
+ const nav=page.getByRole('navigation',{name:'Primary'}).last();
+ await nav.getByRole('link',{name:'Questions',exact:true}).click();
+ await expect(page).toHaveURL(/\/bank$/);
+ // Questions preloads Home (baseline at question 1) in the background once it is idle.
+ await expect.poll(()=>page.evaluate(()=>performance.getEntriesByType('resource')
+  .filter(e=>/\?_rsc=/.test(e.name)&&new URL(e.name).pathname==='/').length),{timeout:10_000}).toBeGreaterThan(0);
+ // Home then opens with no request to the server.
+ let homeRequests=0;
+ page.on('request',r=>{if(new URL(r.url()).pathname==='/'&&r.headers()['rsc']==='1'&&!r.headers()['next-router-prefetch'])homeRequests++;});
+ await nav.getByRole('link',{name:'Home',exact:true}).click();
+ await expect(page.getByRole('link',{name:'Resume at question 1'})).toBeVisible();
+ expect(homeRequests).toBe(0);
+ // Answer one baseline question; the session page must not redraw, so the server cannot refresh Home.
+ await page.getByRole('link',{name:'Resume at question 1'}).click();
+ // Other tests may add questions to the fixture bank, so the total is not fixed here.
+ await expect(page.locator('.q2-header__count')).toHaveText(/^1\/\d+$/);
+ // The first question may be single- or multiple-answer; any choice will do.
+ await page.getByRole('radio',{name:/Fixture option/}).or(page.getByRole('checkbox')).first().click();
+ await page.getByRole('radio',{name:'Sure',exact:true}).click();
+ await page.getByRole('button',{name:'Check answer'}).click();
+ await expect(page.locator('.student-reveal__verdict')).toBeVisible();
+ // Back on Home, the preloaded copy (question 1) is replaced by fresh counts.
+ await page.getByRole('link',{name:'Leave baseline'}).click();
+ await expect(page.getByRole('link',{name:'Resume at question 2'})).toBeVisible();
+ await expect(page.getByRole('img',{name:/^Baseline: 1 of \d+ answered$/})).toBeVisible();
+});
+
 test('unknown links get a Recall 404 with a way back, and pages carry their own titles',async({page})=>{
  const missing=await page.goto('/no-such-page');
  expect(missing?.status()).toBe(404);
