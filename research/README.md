@@ -41,6 +41,7 @@ Every host has one row in `source-registry/hosts.csv`, and a pipeline refuses an
 | `user-journeys/` | notes on a flow from first open to a finished action |
 | `attribution/` | licence reports per dataset: counts and labels only |
 | `store-listings/summary.csv` | per product: store rating, rating count, version, release dates, price, app size, and how many reviews in the sample gave 1 or 2 stars. No review text |
+| `screens/app-store-screens.md` | what each app's official App Store screenshots show, cross-app patterns, and what Recall could borrow. No images |
 | `captures/index.csv` | one row per captured screen: product, source, feature tag, public address and its `store:` hash. No page text or titles |
 
 ## How the feature matrix was encoded
