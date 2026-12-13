@@ -2,7 +2,7 @@
 
 A journey note reconstructs one flow on one product, for example opening the app for the first time and answering a question. It records what the student does and where they hesitate. It is written from captures and from public material, never from memory.
 
-No full in-app mobile journey is written yet (no Android device connected). Public web notes so far: [`prepladder-public-onboarding.md`](prepladder-public-onboarding.md), [`reflex-public-practice.md`](reflex-public-practice.md) and [`kinase-question-of-the-day.md`](kinase-question-of-the-day.md). Marrow, PrepLadder, Pre-PG and Cerebellum keep their question loop behind a login or in the app, so those journeys need a hands-on session. The table lists the journeys the blueprint calls for, in the order they are needed.
+No full in-app mobile journey is written yet (no Android device connected). Public web notes so far: [`prepladder-public-onboarding.md`](prepladder-public-onboarding.md), [`reflex-public-practice.md`](reflex-public-practice.md) , [`kinase-question-of-the-day.md`](kinase-question-of-the-day.md), and a summary of Pre-PG and PrepLadder's own guides: [`official-guides-revision-and-custom-modules.md`](official-guides-revision-and-custom-modules.md). Marrow, PrepLadder, Pre-PG and Cerebellum keep their question loop behind a login or in the app, so those journeys need a hands-on session. The table lists the journeys the blueprint calls for, in the order they are needed.
 
 | Journey | Products to map | Status |
 | --- | --- | --- |
