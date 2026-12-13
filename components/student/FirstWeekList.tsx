@@ -82,6 +82,7 @@ export function FirstWeekList({
   return (
     <section
       className="first-week"
+      data-tour="first-week"
       aria-labelledby="first-week-heading"
       data-complete={allDone ? 'true' : 'false'}
     >
@@ -158,9 +159,11 @@ export function FirstWeekList({
           ))}
         </ol>
       )}
-      <Link href="/guide" className="first-week__guide">
-        How Recall works
-      </Link>
+      <p className="first-week__more">
+        <Link href="/?tour=1" className="first-week__guide">Tour this screen</Link>
+        <span aria-hidden="true"> · </span>
+        <Link href="/guide" className="first-week__guide">How Recall works</Link>
+      </p>
     </section>
   );
 }

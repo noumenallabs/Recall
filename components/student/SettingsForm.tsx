@@ -8,6 +8,7 @@ import type {Prefs} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
 import {replayOnboardingAction} from '../../app/student-actions';
+import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
 import {MAKER_NAME} from '../../lib/brand';
 
@@ -127,6 +128,11 @@ export function SettingsForm({
       return;
     }
     const r = await replayOnboardingAction();
+    try {
+      window.localStorage.removeItem(HOME_TOUR_KEY);
+    } catch {
+      // Storage may be unavailable.
+    }
     setReplaying(false);
     setTipsResetNotice(
       r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
@@ -360,7 +366,7 @@ export function SettingsForm({
                 </span>
                 <Chevron />
               </Link>
-              <Link href="/onboarding" className="rd-set-row rd-set-row--rule">
+              <Link href="/onboarding?next=/settings" className="rd-set-row rd-set-row--rule">
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">Change exam and sitting month</span>
                 </span>

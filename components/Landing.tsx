@@ -9,7 +9,7 @@ import {MAKER_NAME} from '../lib/brand';
  * the left, SVG editorial OMR sheet & 7-day forecast plates on the right,
  * then three plain points with crimson circled margin steps.
  */
-export default function Landing({failed, allowSignIn = false, setup = false}: {failed: boolean; allowSignIn?: boolean; setup?: boolean}) {
+export default function Landing({failed, allowSignIn = false}: {failed: boolean; allowSignIn?: boolean}) {
   return (
     <main className="land">
       <header className="land-bar">
@@ -26,11 +26,9 @@ export default function Landing({failed, allowSignIn = false, setup = false}: {f
           </p>
           {failed ? <p className="notice" role="alert">Recall couldn’t start. Try again.</p> : null}
           <form method="post" action="/start" className="land-form">
-            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>{setup ? 'Start' : 'Start my baseline'}</button>
+            <button type="submit" aria-describedby="start-note guest-note" className={buttonClassName('primary', 'lg', 'land-start')}>Start my baseline</button>
             <p className="land-note" id="start-note">
-              {setup
-                ? 'Pick your exam, then your first question.'
-                : '20 questions, one per subject. Stop after any answer; it’s kept.'}
+              20 questions, one per subject. Stop after any answer; it’s kept.
             </p>
             <p className="land-note" id="guest-note">No email needed. Your answers are saved to a guest profile tied to this browser; clearing its cookies can cut off access.</p>
             {allowSignIn ? <a className="land-sign-in" href="/sign-in">Sign in with an invite</a> : null}

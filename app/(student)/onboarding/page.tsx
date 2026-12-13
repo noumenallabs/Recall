@@ -43,7 +43,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
   };
 
   // One screen, one action: save exam and sitting, mark setup done, then go to the baseline
-  // (or the log, or Home on skip). Works as a plain form post with JavaScript off.
+  // (or the log, or Home on skip). Opened from Settings with ?next=, it saves and returns there. Works as a plain form post with JavaScript off.
   async function setupAction(
     formData: FormData,
   ): Promise<{ok: false; message: string; field?: 'sitting'} | void> {
@@ -69,7 +69,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
 
     const rawDest = String(formData.get('destination') ?? '');
     const destination =
-      intent === 'skip'
+      intent === 'skip' || safeNext
         ? safeNext || '/'
         : rawDest === '/log'
           ? '/log'

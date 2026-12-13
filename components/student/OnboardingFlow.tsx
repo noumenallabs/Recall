@@ -1,6 +1,7 @@
 'use client';
 
 import React, {useCallback, useEffect, useId, useRef, useState, useTransition} from 'react';
+import Link from 'next/link';
 import {OnboardingPaperPlate} from '../svg/OnboardingArt';
 import type {ExamKey} from '../../lib/onboarding';
 
@@ -313,8 +314,14 @@ export default function OnboardingFlow({
               aria-describedby={ctaHintId}
               disabled={isPending}
             >
-              Start my baseline
+              {nextPath ? 'Save' : 'Start my baseline'}
             </button>
+            {nextPath ? (
+              <div className="onboard__secondary">
+                <Link href={nextPath} className="onboard__skip">Cancel</Link>
+              </div>
+            ) : (
+            <>
             <p id={ctaHintId} className="onboard__hint onboard__hint--center">
               20 questions, one per subject. Stop after any answer; it’s kept.
             </p>
@@ -338,6 +345,8 @@ export default function OnboardingFlow({
                 Skip setup
               </button>
             </div>
+            </>
+            )}
           </div>
         </form>
 

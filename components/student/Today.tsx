@@ -7,6 +7,7 @@ import {BaselineRing} from './charts/BaselineRing';
 import {TwoWeeks} from './charts/TwoWeeks';
 import {SubjectTreemap} from './charts/SubjectTreemap';
 import {FirstWeekList} from './FirstWeekList';
+import {HomeTour, type TourStep} from './HomeTour';
 import type {FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
@@ -120,6 +121,15 @@ export default function Today({
             }
           : null;
 
+  const tourSteps: TourStep[] = [
+    baselineDone
+      ? {target: 'primary', title: 'Today’s paper', body: 'Start here each day. Questions you miss come back tomorrow; ones you knew come back later, further apart.'}
+      : {target: 'primary', title: 'Your baseline', body: '20 questions, one per subject. Stop after any answer; it’s kept. Today’s paper is built from your answers.'},
+    {target: 'first-week', title: 'Your first week', body: 'Four things worth doing this week, in any order. Each one ticks itself off.'},
+    {target: 'examiner', title: 'Traps', body: 'A question you were sure of and got wrong is a trap. Redo it; it clears after two sure, right answers a week apart.'},
+    {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
+  ];
+
   return (
     <div className="h2-home">
       <div className="h2-home__col">
@@ -128,7 +138,9 @@ export default function Today({
           <h1 id="home-h1" className="h2-h1">{headline}</h1>
         </header>
 
-        <section className="h2-card h2-primary" aria-label="Today’s primary action">
+        {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
+
+        <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
           <div className="h2-primary__ring">
             <BaselineRing
               done={ringDone}
@@ -187,7 +199,7 @@ export default function Today({
 
       <div className="h2-home__col">
         {questionCount > 0 ? (
-          <section className="h2-bank" aria-labelledby="h2-bank-heading">
+          <section className="h2-bank" aria-labelledby="h2-bank-heading" data-tour="bank">
             <div className="h2-bank__head">
               <h2 id="h2-bank-heading" className="h2-section-title">The bank, by subject</h2>
               <span className="h2-meta ui-num">
@@ -200,7 +212,7 @@ export default function Today({
         ) : null}
 
         {examinerLine ? (
-          <Link href={examinerLine.href} className="h2-examiner">
+          <Link href={examinerLine.href} className="h2-examiner" data-tour="examiner">
             <span className="h2-examiner__count" data-tone={examinerLine.tone}>
               {examinerLine.mark}
             </span>

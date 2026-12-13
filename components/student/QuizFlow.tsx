@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
@@ -450,6 +451,7 @@ function Summary({
         <>
           <h1 className="student-h1">Baseline done: {shownRight} of {shownTotal} right.</h1>
           <p className="student-muted">Today’s paper is built from these answers. In 30 days you can retake the same questions to see what stuck.</p>
+          <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
             <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
           ) : null}

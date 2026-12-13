@@ -3664,6 +3664,12 @@ main:has(.guide) {
   text-decoration: line-through;
 }
 
+.first-week__more {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
 .first-week__guide {
   justify-self: start;
   font-size: 14px;
