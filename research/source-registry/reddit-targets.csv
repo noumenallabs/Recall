@@ -1,0 +1,11 @@
+target_id,subreddit,thread,query,max_posts,registry_ref,notes
+T01,indianmedschool,,,100,S001,Ranker AMAs intern routines and exam-day accounts
+T02,MedSchoolAnkiIndia,,,100,S002,Deck evolution and active-recall workflows
+T03,medicalschoolanki,,,50,S003,International workflows; do not extrapolate to India
+T04,MedSchoolAnkiIndia,/r/MedSchoolAnkiIndia/comments/1n1asvc,,100,S004,Ranker AMA index
+T05,indianmedschool,/r/indianmedschool/comments/1tlygyk,,50,S005,Self-reported system-wise integration
+T06,indianmedschool,/r/indianmedschool/comments/1kuzs72,,50,S006,Self-reported AIR 7 Anki workflow
+T07,MedSchoolAnkiIndia,/r/MedSchoolAnkiIndia/comments/vx4e9t,,50,S007,Community deck origin
+T08,indianmedschool,,grand test mistakes,100,,Starting search: what goes wrong on the day
+T09,indianmedschool,,question bank,100,,Starting search: how students choose a bank
+T10,MedSchoolAnkiIndia,,revision plan,100,,Starting search: how revision is scheduled

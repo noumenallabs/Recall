@@ -1,0 +1,11 @@
+dataset_id,name,registry_ref,origin,license_label,license_url,format,raw_dir,intended_use,notes
+medmcqa,MedMCQA,S065+S066+S067,"Mock and online test series (train), AIIMS PG papers (test), NEET PG papers (dev)","MIT on GitHub, Apache-2.0 on Hugging Face",https://github.com/medmcqa/medmcqa,json,medmcqa,eval-only,The labels conflict and the underlying items are not cleared; eval-only and never exported
+openstax,OpenStax,S039,Textbooks,,https://openstax.org/,pdf,openstax,draft-reference,Each edition has its own licence
+medqa,MedQA (USMLE),S069,USMLE and other exams,,https://github.com/jind11/MedQA,json,medqa,draft-reference,USMLE items and not NEET content
+pubmedqa,PubMedQA,S070,PubMed abstracts,,https://pubmedqa.github.io/,json,pubmedqa,eval-only,
+wikimedia-commons,Wikimedia Commons,,Illustrations,,,other,commons-wikimedia,,Per-file licence; not in data/sources.csv so the importer refuses it
+cdc-phil,CDC Public Health Image Library,,Images,,,other,cdc-phil,,Public-domain subset; not in data/sources.csv so the importer refuses it
+pmc-open-access,PubMed Central Open Access Subset,,Research articles and illustrations,,,xml,pmc-open-access,,Per-article licence; not in data/sources.csv so the importer refuses it
+ncert,NCERT textbooks,,Textbooks,,,pdf,ncert,,NEET-UG material; out of research scope and not in data/sources.csv
+nta,NTA official resources,,Examination information,,,other,nta,,NEET-UG material; out of research scope and not in data/sources.csv
+sathee-material,SATHEE study material,,Study material,,,other,sathee-material,,Free access with redistribution unverified; not in data/sources.csv so the importer refuses it

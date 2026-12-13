@@ -1,0 +1,29 @@
+product_id,name,play_package,app_store_id,website,priority,study,registry_ref,status,notes
+marrow,Marrow,com.marrow,1226886654,https://www.marrow.com/,P0,"QBank, custom modules, grand tests, analytics",S019,active,
+prepladder,PrepLadder,com.prepladder.learningapp,1622337839,https://www.prepladder.com/,P0,"Revision, subject navigation, explanations",S020+S072,active,
+cerebellum,Cerebellum,,1662462131,https://www.cerebellumacademy.com/,P0,"High-yield revision, BTR workflows",S021,active,
+anki,Anki,com.ichi2.anki,,https://apps.ankiweb.net/,P0,"Spaced repetition, retention, flashcards",S032,active,AnkiDroid on Android; AnkiMobile and AnkiWeb are the same product
+pre-pg,Pre-PG,,1365369011,https://www.pre-pg.com/,P0,"Daily practice, weak-topic identification",,active,
+reflex,Reflex,,6449163339,https://reflexprep.com/,P0,PYQ-first preparation,,active,
+dams,DAMS,,1263112084,https://www.damsdelhi.com/,P1,"Test series, learning structure",S022,active,
+doctutorials,DocTutorials,,1475350376,https://www.doctutorials.com/,P1,"Clinical case-based learning",,active,Not in data/sources.csv
+neetprep,NEETprep,,6737125998,https://www.neetprep.com/,P1,"Topic-level curriculum mapping",,active,Not in data/sources.csv
+examgoal,ExamGOAL,,6670694412,https://www.examgoal.com/,P1,"Filters, exam analytics",,active,Not in data/sources.csv
+sathee,SATHEE,,,https://sathee.iitk.ac.in/,P1,Free learning ecosystem,,active,Not in data/sources.csv
+marks,MARKS,,,https://www.getmarks.app/,P1,"Question discovery, bookmarks",,active,No store ID confirmed yet; not in data/sources.csv
+memoneet,MemoNeet,,1664948488,https://memoneet.com/,P1,Memorisation techniques,,active,Not in data/sources.csv
+physics-wallah,Physics Wallah,,1665727467,https://www.pw.live/neet-pg,P2,"Student onboarding, engagement",S024,active,Registered as PW MedEd
+oncourse-ai,Oncourse AI,,6504909373,https://getoncourse.ai/,P1,"AI coach, spaced repetition, planner",S025,active,
+neetpgai,NEETPGAI,,,https://www.neetpgai.com/,P1,"AI tutor, spaced revision",S028,active,
+kinase,Kinase,,6770872752,https://kinaseapp.com/,P1,"Mistake-derived flashcards, weak-topic practice",S026+S027,active,
+amboss,AMBOSS India,,1169403493,https://www.amboss.com/,P2,Clinical question bank and library,S034,active,
+dbmci,DBMCI,,,https://www.dbmci.com/,P2,,S023,active,
+uworld,UWorld,,991621303,https://www.uworld.com/,P2,,S035,active,
+osmosis,Osmosis,,646540641,https://www.osmosis.org/,P2,,S036,active,
+lecturio,Lecturio,,1067957933,https://www.lecturio.com/,P2,,S037,active,
+geeky-medics,Geeky Medics,,1050169390,https://geekymedics.com/,P2,,S038,active,
+notebooklm,NotebookLM,,,https://notebooklm.google.com/,P2,,S033,active,
+pyqprep,PYQPrep,,,https://pyqprep.in/,P2,,S029,excluded,Excluded in data/sources.csv
+myelin-prep,Myelin Prep,,,https://myelinprep.com/pyq,P2,,S030,excluded,Excluded in data/sources.csv
+nerve,NErve,,,https://www.neetnerve.com/pyq/,P2,,S031,excluded,Excluded in data/sources.csv
+recall,Recall,,,,P0,"Memory, calibration",,own,Recall's own screens; there is nothing to capture

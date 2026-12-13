@@ -14,3 +14,7 @@ traps-test-results/
 .neon
 guest-test-results/
 __pycache__/
+
+# Research captures and hand-downloaded datasets stay on the machine that made them
+/.research/
+/data/raw/

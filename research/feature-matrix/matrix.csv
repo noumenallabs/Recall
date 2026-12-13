@@ -1,0 +1,237 @@
+item_id,product_id,value,detail,evidence,source_url,checked_on
+explanation,marrow,yes,"18,500+ MCQs",official-page,https://www.marrow.com/pro,2026-12-11
+explanation,prepladder,yes,"18,500+ MCQs",official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+explanation,dams,yes,Video solutions,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+explanation,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+explanation,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+explanation,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+explanation,amboss,yes,"8,900+ questions",official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+explanation,recall,yes,"About 38,100 published questions, text explanations",code,,2026-12-13
+pyq,marrow,yes,,official-page,https://www.marrow.com/pro,2026-12-11
+pyq,prepladder,yes,PYQ mapping,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+pyq,dams,yes,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+pyq,cerebellum,yes,Late-night and mid-day PYQ modules,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+pyq,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+pyq,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+pyq,amboss,yes,"1,400+ previous-year questions",official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+pyq,recall,not-mentioned,,code,,2026-12-11
+custom-modules,marrow,yes,36-question sets,official-page,https://www.marrow.com/pro,2026-12-11
+custom-modules,prepladder,yes,Custom plan,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+custom-modules,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+custom-modules,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+custom-modules,oncourse-ai,partial,Adaptive,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+custom-modules,neetpgai,partial,Adaptive,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+custom-modules,amboss,partial,Adaptive,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+custom-modules,recall,yes,"Subject practice, 5 questions",code,,2026-12-11
+wrong-module,marrow,yes,Magic Module,official-page,https://www.marrow.com/pro,2026-12-11
+wrong-module,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+wrong-module,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+wrong-module,cerebellum,yes,Bookmarks,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+wrong-module,oncourse-ai,yes,Weak-topic targeting,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+wrong-module,neetpgai,yes,Weak-topic targeting,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+wrong-module,amboss,yes,Weak-topic targeting,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+wrong-module,recall,yes,Mistakes stay in the queue,code,,2026-12-11
+high-yield,marrow,yes,Schema,official-page,https://www.marrow.com/pro,2026-12-11
+high-yield,prepladder,yes,Treasures,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+high-yield,dams,yes,Golden points,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+high-yield,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+high-yield,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+high-yield,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+high-yield,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+high-yield,recall,not-mentioned,,code,,2026-12-11
+image-questions,marrow,yes,GIF and video questions,official-page,https://www.marrow.com/pro,2026-12-11
+image-questions,prepladder,yes,Image Bank,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+image-questions,dams,yes,Image questions,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+image-questions,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+image-questions,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+image-questions,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+image-questions,amboss,yes,Image questions,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+image-questions,recall,not-mentioned,,code,,2026-12-11
+audio-questions,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+audio-questions,prepladder,yes,Audio question bank in English and Hinglish,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+audio-questions,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+audio-questions,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+audio-questions,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+audio-questions,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+audio-questions,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+audio-questions,recall,not-mentioned,,code,,2026-12-11
+clinical-vignettes,marrow,yes,Case discussions,official-page,https://www.marrow.com/pro,2026-12-11
+clinical-vignettes,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+clinical-vignettes,dams,yes,Vignettes,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+clinical-vignettes,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+clinical-vignettes,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+clinical-vignettes,neetpgai,yes,Case simulator,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+clinical-vignettes,amboss,yes,Multi-step questions,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+clinical-vignettes,recall,partial,Some vignettes,code,,2026-12-11
+grand-tests,marrow,yes,"130+ grand tests, 1 lakh+ mock takers",official-page,https://www.marrow.com/pro,2026-12-11
+grand-tests,prepladder,yes,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+grand-tests,dams,yes,5 levels,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+grand-tests,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+grand-tests,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+grand-tests,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+grand-tests,amboss,yes,Grand tests,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+grand-tests,recall,no,None,code,,2026-12-11
+section-timing,marrow,yes,"42 minutes, 36 questions",official-page,https://www.marrow.com/pro,2026-12-11
+section-timing,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+section-timing,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+section-timing,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+section-timing,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+section-timing,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+section-timing,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+section-timing,recall,not-mentioned,,code,,2026-12-11
+rank,marrow,yes,,official-page,https://www.marrow.com/pro,2026-12-11
+rank,prepladder,yes,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+rank,dams,yes,AI rank comparison,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+rank,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+rank,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+rank,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+rank,amboss,yes,Predicted rank,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+rank,recall,not-mentioned,,code,,2026-12-11
+spaced-repetition,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+spaced-repetition,prepladder,yes,SPARK,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+spaced-repetition,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+spaced-repetition,cerebellum,yes,Flashcards,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+spaced-repetition,oncourse-ai,yes,SRS flashcards,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+spaced-repetition,neetpgai,yes,SM-2,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+spaced-repetition,amboss,yes,SRS,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+spaced-repetition,recall,yes,SM-2 on every answer,code,,2026-12-11
+confidence,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+confidence,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+confidence,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+confidence,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+confidence,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+confidence,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+confidence,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+confidence,recall,yes,"Sure, Unsure, Guess",code,,2026-12-11
+forecast,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+forecast,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+forecast,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+forecast,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+forecast,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+forecast,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+forecast,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+forecast,recall,yes,7-day forecast,code,,2026-12-11
+recheck,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+recheck,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+recheck,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+recheck,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+recheck,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+recheck,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+recheck,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+recheck,recall,yes,Day-30 recheck,code,,2026-12-11
+rapid-revision,marrow,yes,World of Revision,official-page,https://www.marrow.com/pro,2026-12-11
+rapid-revision,prepladder,yes,280 hours of video,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+rapid-revision,dams,yes,Rapid revision mode,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+rapid-revision,cerebellum,yes,BTR,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+rapid-revision,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+rapid-revision,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+rapid-revision,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+rapid-revision,recall,not-mentioned,,code,,2026-12-11
+video,marrow,yes,810 to 850+ hours,official-page,https://www.marrow.com/pro,2026-12-11
+video,prepladder,yes,English and Hinglish,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+video,dams,yes,Live and recorded,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+video,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+video,oncourse-ai,no,None,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+video,neetpgai,no,None,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+video,amboss,no,None,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+video,recall,no,None,code,,2026-12-11
+notes,marrow,yes,Edition 8.5 notes,official-page,https://www.marrow.com/pro,2026-12-11
+notes,prepladder,yes,"Notes XI, printed charts",official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+notes,dams,yes,Handwritten notes,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+notes,cerebellum,yes,Downloadable notes,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+notes,oncourse-ai,yes,Smart Notes from uploads,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+notes,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+notes,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+notes,recall,yes,Concept notes,code,,2026-12-11
+search,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+search,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+search,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+search,cerebellum,yes,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+search,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+search,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+search,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+search,recall,yes,Concept search in the log flow,code,,2026-12-11
+ai-tutor,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+ai-tutor,prepladder,yes,PrepAI,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+ai-tutor,dams,partial,Limited,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+ai-tutor,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+ai-tutor,oncourse-ai,yes,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+ai-tutor,neetpgai,yes,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+ai-tutor,amboss,yes,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+ai-tutor,recall,not-mentioned,,code,,2026-12-11
+planner,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+planner,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+planner,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+planner,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+planner,oncourse-ai,yes,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+planner,neetpgai,yes,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+planner,amboss,yes,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+planner,recall,yes,Countdown planner on Progress,code,,2026-12-13
+upload-to-cards,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+upload-to-cards,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+upload-to-cards,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+upload-to-cards,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+upload-to-cards,oncourse-ai,yes,Smart Notes,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+upload-to-cards,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+upload-to-cards,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+upload-to-cards,recall,not-mentioned,,code,,2026-12-11
+hinglish,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+hinglish,prepladder,yes,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+hinglish,dams,yes,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+hinglish,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+hinglish,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+hinglish,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+hinglish,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+hinglish,recall,not-mentioned,,code,,2026-12-11
+offline,marrow,yes,Downloads,official-page,https://www.marrow.com/pro,2026-12-11
+offline,prepladder,yes,Downloads,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+offline,dams,partial,Premium only,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+offline,cerebellum,yes,Downloads,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+offline,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+offline,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+offline,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+offline,recall,no,None,code,,2026-12-11
+dark-mode,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+dark-mode,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+dark-mode,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+dark-mode,cerebellum,partial,Partial,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+dark-mode,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+dark-mode,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+dark-mode,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+dark-mode,recall,yes,,code,,2026-12-11
+no-signup,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+no-signup,prepladder,partial,Free trial,official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+no-signup,dams,partial,Demo lectures,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+no-signup,cerebellum,not-mentioned,,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+no-signup,oncourse-ai,yes,Free tier,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+no-signup,neetpgai,yes,Free tier,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+no-signup,amboss,yes,Free tier,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+no-signup,recall,yes,Guest mode,code,,2026-12-11
+device-limits,marrow,not-mentioned,,official-page,https://www.marrow.com/pro,2026-12-11
+device-limits,prepladder,yes,"2 devices, Aadhaar KYC",official-page,https://www.prepladder.com/courses/medical-pg/offerings,2026-12-11
+device-limits,dams,not-mentioned,,store-listing,https://apps.apple.com/us/app/id1263112084,2026-12-11
+device-limits,cerebellum,partial,Device warning,store-listing,https://apps.apple.com/in/app/cerebellum/id1662462131,2026-12-11
+device-limits,oncourse-ai,not-mentioned,,store-listing,https://apps.apple.com/in/app/oncourse-ai-for-neet-pg-usmle/id6504909373,2026-12-11
+device-limits,neetpgai,not-mentioned,,comparison-post,https://neetpgai.com/neet-pg-study-material/neetpgai-vs-dams-vs-marrow-vs-prepladder,2026-12-11
+device-limits,amboss,not-mentioned,,official-page,https://www.amboss.com/int/in/neet-pg,2026-12-11
+device-limits,recall,no,None,code,,2026-12-11
+mistake-capture,marrow,yes,Bookmarks and custom modules drawn from bookmarked or incorrect questions,official-page,https://www.marrow.com/blog/you-can-now-create-your-own-mcq-modules-on-your-marrow-app/,2026-12-06
+mistake-capture,prepladder,yes,Bookmarks; custom sets filtered on incorrect or bookmarked questions,official-page,https://www.prepladder.com/courses/medical-pg/neet-pg-question-bank,2026-12-06
+mistake-capture,cerebellum,partial,"Custom modules, analytics and flashcards; automatic capture not established",official-page,https://www.cerebellumacademy.com/free-cerebellum-access/,2026-12-06
+mistake-capture,kinase,yes,Scheduled revision of missed items and mistake-derived flashcards,official-page,https://kinaseapp.com/,2026-12-06
+mistake-capture,neetpgai,yes,Automatic spaced review of wrong answers,official-page,https://www.neetpgai.com/neet-pg-study-material/neet-pg-memory-techniques-active-recall-retention,2026-12-06
+weak-topic,marrow,yes,Custom sets for focused revision,official-page,https://www.marrow.com/how-to-use-qbank-document,2026-12-06
+weak-topic,prepladder,yes,"Subject, topic and tag filters in custom practice",official-page,https://www.prepladder.com/neet-pg-study-material/notifications/prepladders-freedom-celebration-offer,2026-12-06
+weak-topic,cerebellum,partial,Custom practice advertised; behaviour not established,official-page,https://www.cerebellumacademy.com/free-cerebellum-access/,2026-12-06
+weak-topic,kinase,partial,Fix My Weakness targets weak areas; not independently observed,official-page,https://kinaseapp.com/,2026-12-06
+weak-topic,neetpgai,yes,Focused practice and plans advertised,official-page,https://www.neetpgai.com/neet-pg-study-material/neet-pg-memory-techniques-active-recall-retention,2026-12-06
+guess-handling,marrow,not-mentioned,,official-page,https://www.marrow.com/how-to-use-qbank-document,2026-12-06
+guess-handling,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/neet-pg-question-bank,2026-12-06
+guess-handling,cerebellum,not-mentioned,,official-page,https://www.cerebellumacademy.com/free-cerebellum-access/,2026-12-06
+guess-handling,kinase,not-mentioned,,official-page,https://kinaseapp.com/,2026-12-06
+guess-handling,neetpgai,yes,Documents confidence and flags correct guesses and confident errors,official-page,https://www.neetpgai.com/neet-pg-study-material/neet-pg-memory-techniques-active-recall-retention,2026-12-06
+export,marrow,not-mentioned,,official-page,https://www.marrow.com/how-to-use-qbank-document,2026-12-06
+export,prepladder,not-mentioned,,official-page,https://www.prepladder.com/courses/medical-pg/neet-pg-question-bank,2026-12-06
+export,cerebellum,not-mentioned,,official-page,https://www.cerebellumacademy.com/free-cerebellum-access/,2026-12-06
+export,kinase,not-mentioned,,official-page,https://kinaseapp.com/,2026-12-06
+export,neetpgai,not-mentioned,,official-page,https://www.neetpgai.com/neet-pg-study-material/neet-pg-memory-techniques-active-recall-retention,2026-12-06

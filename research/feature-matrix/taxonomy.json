@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "categories": [
+  {"id": "question-attempt", "name": "Question attempt", "items": [
+   {"id": "answering", "name": "Answering a question"},
+   {"id": "explanation", "name": "Question bank with explanations"},
+   {"id": "bookmark", "name": "Bookmarking from a question"},
+   {"id": "confidence", "name": "Confidence rating"},
+   {"id": "custom-modules", "name": "Custom modules"},
+   {"id": "pyq", "name": "Previous-year question filter"},
+   {"id": "image-questions", "name": "Image bank or image questions"},
+   {"id": "audio-questions", "name": "Audio questions"},
+   {"id": "clinical-vignettes", "name": "Clinical vignette or case questions"}
+  ]},
+  {"id": "mistakes-revision", "name": "Mistakes and revision", "items": [
+   {"id": "wrong-module", "name": "Wrong-questions module"},
+   {"id": "mistake-capture", "name": "Mistake capture and revisiting"},
+   {"id": "high-yield", "name": "High-yield topic view"},
+   {"id": "spaced-repetition", "name": "Spaced repetition"},
+   {"id": "forecast", "name": "Forgetting forecast"},
+   {"id": "recheck", "name": "Retention recheck"},
+   {"id": "rapid-revision", "name": "Rapid revision"},
+   {"id": "weak-topic", "name": "Weak-topic practice"},
+   {"id": "guess-handling", "name": "Correct guess and confident miss"},
+   {"id": "export", "name": "Progress export"}
+  ]},
+  {"id": "testing", "name": "Testing", "items": [
+   {"id": "grand-tests", "name": "Grand tests to the exam pattern"},
+   {"id": "section-timing", "name": "Section-timed exam mode"},
+   {"id": "rank", "name": "All-India rank or prediction"}
+  ]},
+  {"id": "content", "name": "Learning content", "items": [
+   {"id": "video", "name": "Video lectures"},
+   {"id": "notes", "name": "Notes"},
+   {"id": "search", "name": "Search across content"}
+  ]},
+  {"id": "ai", "name": "AI features", "items": [
+   {"id": "ai-tutor", "name": "AI tutor or doubt solving"},
+   {"id": "planner", "name": "Study planner by exam date"},
+   {"id": "upload-to-cards", "name": "Upload notes to cards"}
+  ]},
+  {"id": "experience", "name": "Experience and access", "items": [
+   {"id": "hinglish", "name": "Hinglish"},
+   {"id": "offline", "name": "Offline"},
+   {"id": "dark-mode", "name": "Dark mode"},
+   {"id": "no-signup", "name": "No sign-up to start"},
+   {"id": "device-limits", "name": "Device limits and identity checks"}
+  ]},
+  {"id": "analytics", "name": "Analytics", "items": [
+   {"id": "progress", "name": "Progress and performance analytics"},
+   {"id": "curriculum-map", "name": "Topic-level curriculum mapping"}
+  ]},
+  {"id": "navigation", "name": "Navigation", "items": [
+   {"id": "top-level", "name": "Top-level navigation"},
+   {"id": "subject-navigation", "name": "Subject navigation"},
+   {"id": "question-discovery", "name": "Question discovery"}
+  ]},
+  {"id": "onboarding", "name": "Onboarding", "items": [
+   {"id": "sign-up", "name": "Sign-up"},
+   {"id": "exam-choice", "name": "Exam choice"},
+   {"id": "first-question", "name": "First question"},
+   {"id": "paywall", "name": "Plans and payment"}
+  ]},
+  {"id": "learning-design", "name": "Learning design", "items": [
+   {"id": "memorisation", "name": "Memorisation techniques"},
+   {"id": "case-based-learning", "name": "Case-based learning"},
+   {"id": "engagement", "name": "Engagement loops"}
+  ]},
+  {"id": "system-states", "name": "System states", "items": [
+   {"id": "empty", "name": "Empty state"},
+   {"id": "loading", "name": "Loading state"},
+   {"id": "error", "name": "Error state"},
+   {"id": "offline-state", "name": "Offline state"}
+  ]}
+ ]
+}

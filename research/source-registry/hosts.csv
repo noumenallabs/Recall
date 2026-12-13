@@ -1,0 +1,39 @@
+host,kind,method,decision,robots,http_status,checked_at,max_pages,rate_per_minute,terms_url,notes
+play.google.com,store,http,allowed,partial,200,2026-12-13,60,6,,App detail pages are allowed; search reviews and the internal endpoints are disallowed so reviews are not collected
+apps.apple.com,store,http,allowed,partial,200,2026-12-13,60,6,,App pages are allowed; the internal API paths and search are disallowed
+itunes.apple.com,api,official-api,allowed,not-fetched,,,200,60,,Lookup and customer-review feeds; official Apple endpoints; governed by the API terms and not by robots.txt
+oauth.reddit.com,api,official-api,allowed,not-fetched,,,300,60,https://www.redditinc.com/policies/user-agreement,OAuth API host for the collector; 300 requests per run at most; author names are never written
+www.reddit.com,community,official-api,allowed,disallow,,2026-12-12,10,60,https://www.redditinc.com/policies/user-agreement,robots.txt disallows all crawling; only the official token endpoint is requested and never a page
+www.prepladder.com,website,http,allowed,partial,200,2026-12-13,40,6,,robots.txt allows public pages except the app and login paths
+www.marrow.com,website,http,manual-only,unreachable,403,2026-12-12,0,0,,robots.txt was answered with 403 on 2026-12-12; do not work around it; read by hand until an access check passes
+www.cerebellumacademy.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.damsdelhi.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+getoncourse.ai,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.neetpgai.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+kinaseapp.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+apps.ankiweb.net,website,http,allowed,allow,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+www.amboss.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.dbmci.com,website,http,manual-only,unreachable,,2026-12-13,0,0,,"Access check 2026-12-13: made manual-only because no answer: robots.txt: unexpected content type ""none"".."
+www.uworld.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.osmosis.org,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.lecturio.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+geekymedics.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+notebooklm.google.com,website,http,manual-only,unreachable,,2026-12-13,0,0,,"Access check 2026-12-13: made manual-only because no answer: robots.txt: unexpected content type ""application/binary"".."
+www.pw.live,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+sathee.iitk.ac.in,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+is1-ssl.mzstatic.com,store,http,manual-only,unreachable,403,2026-12-13,0,0,,Access check 2026-12-13: made manual-only because the site refused the request for robots.txt (403).
+is2-ssl.mzstatic.com,store,http,manual-only,unreachable,403,2026-12-13,0,0,,Access check 2026-12-13: made manual-only because the site refused the request for robots.txt (403).
+is3-ssl.mzstatic.com,store,http,manual-only,unreachable,403,2026-12-13,0,0,,Access check 2026-12-13: made manual-only because the site refused the request for robots.txt (403).
+is4-ssl.mzstatic.com,store,http,manual-only,unreachable,403,2026-12-13,0,0,,Access check 2026-12-13: made manual-only because the site refused the request for robots.txt (403).
+is5-ssl.mzstatic.com,store,http,manual-only,unreachable,403,2026-12-13,0,0,,Access check 2026-12-13: made manual-only because the site refused the request for robots.txt (403).
+play-lh.googleusercontent.com,store,http,allowed,allow,400,2026-12-13,40,6,,"Allowed by the owner on 2026-12-13: robots.txt answered 400, so the site has no rules."
+www.pre-pg.com,website,http,allowed,allow,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+reflexprep.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.doctutorials.com,website,http,allowed,allow,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+www.neetprep.com,website,http,allowed,partial,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: public pages are allowed and some paths are not.
+www.examgoal.com,website,http,allowed,allow,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+www.getmarks.app,website,http,allowed,allow,200,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+memoneet.com,website,http,allowed,allow,301,2026-12-13,40,6,,Allowed by the owner on 2026-12-13: no restrictions.
+pyqprep.in,website,manual-only,excluded,not-fetched,,2026-12-12,0,0,,Product excluded in data/sources.csv; never requested
+myelinprep.com,website,manual-only,excluded,not-fetched,,2026-12-12,0,0,,Product excluded in data/sources.csv; never requested
+www.neetnerve.com,website,manual-only,excluded,not-fetched,,2026-12-12,0,0,,Product excluded in data/sources.csv; never requested
