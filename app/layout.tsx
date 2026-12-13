@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import type {Metadata,Viewport} from 'next';
 import type {ReactNode} from 'react';
+import {Analytics} from '@vercel/analytics/next';
 import {SvgDefs} from '../components/svg/ExamPrimitives';
 import './globals.css';
 import './styles/redesign-home.css';
@@ -38,5 +39,5 @@ export const metadata:Metadata={
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[{media:'(prefers-color-scheme: light)',color:'#FFFFFF'},{media:'(prefers-color-scheme: dark)',color:'#111318'}]};
 
 export default function RootLayout({children}:{children:ReactNode}){
- return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`}><body><SvgDefs />{children}</body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`}><body><SvgDefs />{children}<Analytics /></body></html>;
 }
