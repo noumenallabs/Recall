@@ -1,6 +1,13 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {Pool} from 'pg';
+
+// A page redrawn by a server refresh (after an answer, say) has no title for a moment; scanning in
+// that moment reports a missing title the student never sees. Wait for the title, then scan.
+async function axeViolations(page:Page){
+ await expect(page).toHaveTitle(/\S/);
+ return (await new AxeBuilder({page}).analyze()).violations.map(v=>v.id);
+}
 
 // Guest mode (RECALL_GUEST_MODE=1): no sign-in. Seeded by native-staging.mjs (RECALL_TEST_TRAPS=1).
 const startName='Start my baseline';
@@ -13,7 +20,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  // Start is the solid primary button, not the access page's outline style.
  const start=page.getByRole('button',{name:startName});
  expect(await start.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  await expect(page.getByText(/saved to a guest profile/i)).toBeVisible();
  // The maker's mark is a quiet footer line; Recall stays the product name.
  await expect(page.locator('footer').getByText(/made by Noumenal Labs/i)).toBeVisible();
@@ -62,7 +69,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  expect(new URL(again.headers()['location'],page.url()).pathname).toBe('/diagnostic');
  await page.reload();
  await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
 
  // The fixture bank has 3 released questions, so the baseline has 3.
  await expect(page.locator('.q2-header__count')).toHaveText('1/3');
@@ -97,7 +104,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   // The revealed answer still belongs to this question: the counter must not run ahead.
   await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
-   expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+   expect(await axeViolations(page)).toEqual([]);
    await page.getByRole('button',{name:'Report',exact:true}).click();
    await page.getByLabel('Issue category').selectOption('answer_key');
    await page.getByRole('button',{name:'Send report'}).click();
@@ -124,7 +131,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('heading',{name:'Mark sheet'})).toBeVisible();
  await expect(page.getByText('2/3')).toHaveCount(2);
  await expect(page.getByText(/opens at \d+ \w+ \d{4}, .* IST/)).toBeVisible();
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  // No invented exam date: the planner asks for one, and picking minutes does not save a date.
  const examDate=page.getByLabel('Exam date');
  const countdownRow=page.locator('.ms2-link-row',{hasText:'Exam countdown'});
@@ -151,10 +158,10 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByRole('heading',{name:'Questions'})).toBeVisible();
  await expect(page.getByText('3 of 3 answered')).toBeVisible();
  await expect(page.getByText('1 to fix')).toBeVisible();
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:/3 of 3 answered/}).click();
  await expect(page.getByRole('link',{name:/^New questions/})).toHaveCount(0);
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:'Fix my mistakes (1)'}).click();
  await expect(page.locator('.q2-header__count')).toHaveText('1/1');
  expect(await page.content()).not.toContain('answerIndex');
@@ -168,7 +175,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(page.getByText('That clears the mistakes in Medicine.')).toBeVisible();
  await expect(page.getByRole('link',{name:/^Next \d+ question/})).toHaveCount(0);
  await expect(page.getByRole('listitem').filter({hasText:'Question 1: right, and sure'})).toHaveCount(1);
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  await page.getByRole('link',{name:'Back to Medicine'}).click();
  // Concepts: the map's key filters the list, and search narrows it.
  await page.getByRole('button',{name:/^Done/}).click();
@@ -190,7 +197,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  // The Questions page shows subject rows and filter chips.
  await page.goto('/bank');
  await expect(page.getByRole('heading',{name:'Questions'})).toBeVisible();
- expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
+ expect(await axeViolations(page)).toEqual([]);
  // Desktop: the top bar stays one row with all five tabs.
  await page.setViewportSize({width:1280,height:800});
  for(const path of ['/bank','/settings','/traps']){
