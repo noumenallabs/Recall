@@ -21,7 +21,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === undefined) {
   if (!config.guest) redirect('/sign-in');
-  return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;
+  return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} setup={onboardingEnabled()} />;
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();

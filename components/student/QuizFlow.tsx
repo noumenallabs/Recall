@@ -29,7 +29,7 @@ export type BankContext = {
 };
 
 const EXTRA_LABEL = 'Extra practice';
-const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Blind spots', bank: 'All questions'};
+const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Sure but wrong', bank: 'All questions'};
 const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
 
 function shortDate(iso?: string | null): string | null {
@@ -256,6 +256,7 @@ export function QuizFlow({
 
         {showFirstNote && mode === 'diagnostic' && position === 0 ? (
           <FirstQuestionNote
+            picked={selected.length > 0}
             revealed={Boolean(reveal)}
             correct={Boolean(reveal?.correct)}
             confidence={confidence}
@@ -264,8 +265,8 @@ export function QuizFlow({
 
         {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
           <div className="q2-pause-row">
-            <span className="ui-small student-muted">First three checked. You can pause here.</span>
-            <LinkButton href="/" variant="secondary">Pause for now</LinkButton>
+            <span className="ui-small student-muted">Three done. Stop after any answer; it’s kept.</span>
+            <LinkButton href="/" variant="secondary">Stop for now</LinkButton>
           </div>
         ) : null}
 
@@ -447,9 +448,8 @@ function Summary({
       {shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
       {mode === 'diagnostic' ? (
         <>
-          <h1 className="student-h1">Baseline done.</h1>
-          <p>{shownRight} of {shownTotal} checked answers right.</p>
-          <p className="student-muted">Your daily practice uses these answers. In 30 days, you can recheck the same question versions that are still available.</p>
+          <h1 className="student-h1">Baseline done: {shownRight} of {shownTotal} right.</h1>
+          <p className="student-muted">Today’s paper is built from these answers. In 30 days you can retake the same questions to see what stuck.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
             <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
           ) : null}
@@ -470,7 +470,7 @@ function Summary({
       {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
       {sureWrong.length > 0 ? (
         <p>
-          You were sure but wrong on {sureWrong.join(', ')}. Those are traps worth knowing about; they come back tomorrow.
+          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
         </p>
       ) : null}
       <div className="student-cta-group">
@@ -478,13 +478,15 @@ function Summary({
           <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
         ) : mode === 'blind' ? (
           <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
+        ) : mode === 'diagnostic' ? (
+          <LinkButton href="/practice" size="lg" className="student-cta">Start today’s paper</LinkButton>
         ) : (
           <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
         )}
         {mode === 'daily' ? (
           <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">{extra ? 'Another extra set' : 'Extra practice'}</LinkButton>
         ) : mode === 'diagnostic' ? (
-          <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Start today’s paper</LinkButton>
+          <LinkButton href="/progress" variant="secondary" size="lg" className="student-cta">See my mark sheet</LinkButton>
         ) : (
           <LinkButton href="/hunt" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
         )}
@@ -546,8 +548,8 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
             ? `That clears the mistakes in ${scope}.`
             : `You have answered every question in ${scope}.`
           : left === Infinity
-            ? 'Missed questions also come back in your daily paper.'
-            : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in your daily paper.`}
+            ? 'Missed questions also come back in today’s paper.'
+            : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>
       {steps}
     </div>

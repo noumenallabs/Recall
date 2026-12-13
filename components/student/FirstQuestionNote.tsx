@@ -4,12 +4,15 @@ import {useState} from 'react';
 import type {Confidence} from '../ui';
 
 export type FirstQuestionNoteProps = {
+  /** An answer is picked, so the next step is saying how sure. */
+  picked?: boolean;
   revealed: boolean;
   correct: boolean;
   confidence: Confidence | null;
 };
 
 export function FirstQuestionNote({
+  picked = false,
   revealed,
   correct,
   confidence,
@@ -20,9 +23,15 @@ export function FirstQuestionNote({
 
   if (!revealed) {
     return (
-      <aside className="first-q-note" role="note" aria-label="First question guide">
-        <p className="first-q-note__text">Pick an answer.</p>
-        <p className="first-q-note__text">Then say how sure you were.</p>
+      <aside className="first-q-note" role="note" aria-label="First question guide" aria-live="polite">
+        {picked ? (
+          <p className="first-q-note__text">Now, how sure are you? Then check your answer.</p>
+        ) : (
+          <>
+            <p className="first-q-note__text">Pick an answer.</p>
+            <p className="first-q-note__text">Then say how sure you are.</p>
+          </>
+        )}
       </aside>
     );
   }
@@ -34,7 +43,7 @@ export function FirstQuestionNote({
       </p>
       {confidence === 'sure' && !correct ? (
         <p className="first-q-note__blind">
-          Sure but wrong: this one is a blind spot.
+          Sure but wrong: this one is a trap, and it comes back tomorrow.
         </p>
       ) : null}
       <button

@@ -23,7 +23,7 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
     return (
       <main className="student-main">
         <div className="student-stack focus-session">
-          <FocusHeader label="Baseline check" />
+          <FocusHeader label="Baseline check" mode="diagnostic" />
           <h1 className="student-h1">Baseline check</h1>
           <EmptyState
             title={completed ? "You’ve finished your baseline." : "No baseline questions are available yet."}

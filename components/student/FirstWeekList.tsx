@@ -31,25 +31,25 @@ export function FirstWeekList({
   const rows: LedgerRow[] = [
     {
       key: 'baselineDone',
-      label: 'Finish the baseline check',
+      label: 'Finish the baseline',
       href: '/diagnostic',
       done: items.baselineDone,
     },
     {
       key: 'dailyDone',
-      label: 'Finish a daily set',
+      label: 'Finish today’s paper',
       href: '/practice',
       done: items.dailyDone,
     },
     {
       key: 'blindSpotRedone',
-      label: 'Redo a sure-but-wrong answer',
+      label: 'Redo a trap',
       href: '/blind',
       done: items.blindSpotRedone,
     },
     {
       key: 'gtLogged',
-      label: 'Log a grand test',
+      label: 'Log a miss from a grand test',
       href: '/log',
       done: items.gtLogged,
     },
@@ -158,6 +158,9 @@ export function FirstWeekList({
           ))}
         </ol>
       )}
+      <Link href="/guide" className="first-week__guide">
+        How Recall works
+      </Link>
     </section>
   );
 }

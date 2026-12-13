@@ -8,7 +8,7 @@ const owner=()=>new Pool({connectionString:'postgres://recall_owner@127.0.0.1:41
 
 test('a visitor starts without an account, studies, and keeps progress across reloads',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG and INI-CET practice that remembers what you miss'})).toBeVisible();
  await expect(page.getByLabel('Invited email')).toHaveCount(0);
  // Start is the solid primary button, not the access page's outline style.
  const start=page.getByRole('button',{name:startName});
@@ -47,7 +47,7 @@ test('a visitor starts without an account, studies, and keeps progress across re
  await page.getByRole('button',{name:'Leave this guest profile'}).click();
  await expect(page.getByText(/the only way back to it/i)).toBeVisible();
  await page.getByRole('button',{name:'Leave guest profile'}).click();
- await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG and INI-CET practice that remembers what you miss'})).toBeVisible();
 });
 
 test('baseline check, then daily practice and progress; keys stay on the server',async({page})=>{
@@ -110,11 +110,10 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
   if(i===0)await expect(page.locator('.student-stem')).toBeFocused();
  }
- await expect(page.getByRole('heading',{name:'Baseline done.'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Baseline done: 2 of 3 right.'})).toBeVisible();
  expect(dropped).toBe(1);
  await page.unrouteAll();
- await expect(page.getByText('2 of 3 checked answers right.',{exact:true})).toBeVisible();
- await expect(page.getByText(/You were sure but wrong on Wenckebach/)).toBeVisible();
+ await expect(page.getByText(/traps?: you were sure but wrong on Wenckebach/)).toBeVisible();
  for(const b of bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale')))expect(b).not.toContain('answerIndex');
 
  // Every released question has been answered once, so nothing is due today.
@@ -224,7 +223,7 @@ test('guests are students only; invited accounts cannot use the guest path',asyn
  const page=await (await browser.newContext()).newPage();
  await page.goto('/traps');
  expect(new URL(page.url()).pathname).toBe('/');
- await expect(page.getByRole('heading',{name:'NEET-PG practice that remembers what you miss'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'NEET-PG and INI-CET practice that remembers what you miss'})).toBeVisible();
 });
 
 test('Start works before scripts load (JavaScript off), and cross-site posts are refused',async({browser,request})=>{

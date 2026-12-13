@@ -120,7 +120,7 @@ export function CalibrationCoach({
                   <p className="ui-small student-muted">
                     {item.answered > 0
                       ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
-                      : 'Logged from blind-spot traps'}
+                      : 'From logged traps only'}
                   </p>
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>

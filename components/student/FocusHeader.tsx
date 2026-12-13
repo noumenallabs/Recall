@@ -4,7 +4,7 @@ import type {SessionMode} from '../svg/ExamPrimitives';
 
 /**
  * Round 2 paper header (56px):
- * X close button (44px, "Leave paper"), segmented progress strip (4px tall, 3px gaps:
+ * X close button (44px, "Leave paper", or "Leave baseline" on the baseline), segmented progress strip (4px tall, 3px gaps:
  * done --accent, current --ink, rest --line), and "{n}/{total}" on the right.
  */
 export function FocusHeader({
@@ -13,6 +13,7 @@ export function FocusHeader({
   current,
   total,
   exitHref = '/',
+  mode,
 }: {
   label: string;
   done?: number;
@@ -28,7 +29,7 @@ export function FocusHeader({
 
   return (
     <header className="q2-header">
-      <Link href={exitHref} className="q2-header__close" aria-label="Leave paper">
+      <Link href={exitHref} className="q2-header__close" aria-label={mode === 'diagnostic' ? 'Leave baseline' : 'Leave paper'}>
         <X size={22} strokeWidth={1.7} aria-hidden="true" focusable="false" />
       </Link>
       {segmented ? (

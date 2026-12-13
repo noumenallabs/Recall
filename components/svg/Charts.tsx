@@ -1,3 +1,5 @@
+import {MOCK_PROFILES} from '../../lib/mock-exam';
+
 export function ProgressRing({
   value,
   max,
@@ -425,13 +427,12 @@ export function ExamStructureDiagram({
   height?: number;
   className?: string;
 }) {
-  const blocks = exam === 'neet-pg' ? 5 : 4;
+  // Read the structure from the scoring rules so the spoken label can't drift from the exam.
+  const profile = MOCK_PROFILES[exam];
+  const blocks = profile.sectionCount;
   const gap = 14;
   const blockW = (width - gap * (blocks - 1) - 8) / blocks;
-  const label =
-    exam === 'neet-pg'
-      ? 'NEET-PG structure: 5 locked sections of 40 questions and 42 minutes each'
-      : 'INI-CET structure: 4 locked sections of 50 questions and 45 minutes each';
+  const label = `${profile.label} structure: ${blocks} locked sections of ${profile.questionsPerSection} questions and ${profile.sectionDurationMinutes} minutes each`;
 
   return (
     <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className={className} style={{ maxWidth: width }}>

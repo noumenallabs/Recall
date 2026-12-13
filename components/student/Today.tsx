@@ -83,7 +83,8 @@ export default function Today({
     : size;
 
   const hasPastActivity = (activityDays ?? []).some((d) => d.answered > 0);
-  const showTwoWeeks = hasPastActivity || week > 0;
+  // Before the baseline is done, Home shows one job: the schedule and its numbers wait until after.
+  const showTwoWeeks = baselineDone && (hasPastActivity || week > 0);
 
   // Examiner line: at most one line, showing the first applicable item.
   const examinerLine: {
@@ -96,7 +97,7 @@ export default function Today({
     home.blindSpots.count > 0
       ? {
           mark: String(home.blindSpots.count),
-          hand: 'Sure, and wrong.',
+          hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
           href: '/blind',
           action: 'Redo',
           tone: 'pen',
@@ -128,7 +129,14 @@ export default function Today({
         </header>
 
         <section className="h2-card h2-primary" aria-label="Today’s primary action">
-          <BaselineRing done={ringDone} total={Math.max(1, ringTotal)} />
+          <div className="h2-primary__ring">
+            <BaselineRing
+              done={ringDone}
+              total={Math.max(1, ringTotal)}
+              label={`${baselineDone ? 'Today’s paper' : 'Baseline'}: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+            />
+            <span className="h2-ring__caption" aria-hidden="true">{baselineDone ? 'Today’s paper' : 'Baseline'}</span>
+          </div>
           <div className="h2-primary__body">
             <LinkButton
               href={primary.href}
@@ -138,10 +146,9 @@ export default function Today({
               {primary.label}
             </LinkButton>
             {!baselineDone ? (
-              <p className="h2-primary__sub h2-meta">
-                Today’s paper <strong className="h2-primary__num ui-num">{paperDone}/{size}</strong> ·{' '}
-                <Link href="/practice" className="h2-link">{paperDone > 0 ? 'Continue' : 'Start'}</Link>
-              </p>
+              questionCount > 0 ? (
+                <p className="h2-primary__sub h2-meta">One question per subject. Today’s paper starts after this.</p>
+              ) : null
             ) : (
               <p className="h2-primary__sub h2-meta">
                 <Link href="/hunt" className="h2-link">Practise a subject</Link>
@@ -161,7 +168,7 @@ export default function Today({
 
         {showTwoWeeks ? (
           <TwoWeeks activity={activityDays} forecast={home.forecast} today={home.today} />
-        ) : progress.answered === 0 && questionCount > 0 ? (
+        ) : baselineDone && progress.answered === 0 && questionCount > 0 ? (
           <section className="h2-card h2-empty-sched">
             <h2 className="h2-section-title">Your review schedule</h2>
             <div className="h2-empty-sched__art">
@@ -171,6 +178,10 @@ export default function Today({
               Once you check your first few answers, this shows how many questions are due each day this week, and which of the {plural(subjectCount, 'subject', 'subjects')} you’ve covered.
             </p>
           </section>
+        ) : null}
+
+        {firstWeek ? (
+          <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} />
         ) : null}
       </div>
 
@@ -198,10 +209,6 @@ export default function Today({
             </span>
             <span className="h2-link">{examinerLine.action}</span>
           </Link>
-        ) : null}
-
-        {firstWeek ? (
-          <FirstWeekList items={firstWeek.items} dismissed={firstWeek.dismissed} />
         ) : null}
       </div>
     </div>

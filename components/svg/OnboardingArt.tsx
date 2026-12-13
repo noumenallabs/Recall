@@ -61,7 +61,7 @@ export function OnboardingPaperPlate({
         <span className="onboard-plate-marks">{meta.marksLine}</span>
       </div>
       <div className="onboard-plate-diagram">
-        <ExamStructureDiagram exam={meta.profileId} width={360} height={84} />
+        <ExamStructureDiagram exam={meta.profileId} width={360} height={48} />
       </div>
       <svg
         viewBox="0 0 360 92"
@@ -99,7 +99,7 @@ export function OnboardingPaperPlate({
 }
 
 /**
- * Plate 2: Certainty & blind spots — OMR option, three confidence strokes, and sure-but-wrong mark.
+ * Plate 2: Certainty & traps — OMR option, three confidence strokes, and sure-but-wrong mark.
  */
 export function CertaintyPlate() {
   return (
@@ -109,7 +109,7 @@ export function CertaintyPlate() {
       height="auto"
       fill="none"
       role="img"
-      aria-label="Example answer with Sure, Unsure, and Guess certainty choices. Sure but wrong marks a blind spot."
+      aria-label="Example answer with Sure, Unsure, and Guess certainty choices. Sure but wrong makes a trap."
     >
       <rect x="1" y="1" width="358" height="154" rx="10" fill="var(--surface)" stroke="var(--line)" strokeWidth="1" />
       <text x="16" y="26" fill="var(--ink-2)" fontSize="14" fontFamily={FONT}>
@@ -155,9 +155,9 @@ export function CertaintyPlate() {
         </g>
       </g>
 
-      {/* Blind spot label */}
+      {/* Trap label */}
       <text x="16" y="144" fill="var(--pen)" fontSize="14" fontWeight="600" fontFamily={FONT}>
-        Sure + wrong = blind spot
+        Sure + wrong = trap
       </text>
     </svg>
   );
@@ -183,11 +183,13 @@ export function ReviewGapsPlate() {
       <rect x="1" y="1" width="358" height="154" rx="10" fill="var(--surface)" stroke="var(--line)" strokeWidth="1" />
 
       {/* Row 1: Wrong / Guess */}
-      <text x="16" y="34" fill="var(--pen)" fontSize="14" fontWeight="600" fontFamily={FONT}>
-        Wrong / Guess
+      <text x="16" y="34" fontSize="14" fontWeight="600" fontFamily={FONT}>
+        <tspan fill="var(--pen)">Wrong</tspan>
+        <tspan fill="var(--ink-2)"> / </tspan>
+        <tspan fill="var(--ink-blue)">Guess</tspan>
       </text>
-      <line x1="140" y1="29" x2="176" y2="29" stroke="var(--pen)" strokeWidth="2" />
-      <circle cx="176" cy="29" r="5" fill="var(--pen)" />
+      <line x1="140" y1="29" x2="176" y2="29" stroke="var(--ink)" strokeWidth="2" />
+      <circle cx="176" cy="29" r="5" fill="var(--ink)" />
       <text x="190" y="34" fill="var(--ink)" fontSize="14" fontFamily={FONT}>
         {wrongLabel}
       </text>
@@ -237,7 +239,7 @@ export function TrapLifecyclePlate() {
       height="auto"
       fill="none"
       role="img"
-      aria-label="Trap clearance rule: a missed question becomes a trap, then clears after two sure correct answers on different questions at least 7 days apart."
+      aria-label="Trap clearance rule: a question you were sure of and got wrong, or missed in a grand test, becomes a trap. It clears after two sure correct answers on different questions at least 7 days apart."
     >
       <rect x="1" y="1" width="358" height="154" rx="10" fill="var(--surface)" stroke="var(--line)" strokeWidth="1" />
 
@@ -252,7 +254,7 @@ export function TrapLifecyclePlate() {
         <VerdictCross size={18} />
       </g>
       <text x="38" y="96" textAnchor="middle" fill="var(--ink)" fontSize="14" fontFamily={FONT}>
-        Miss
+        Sure miss
       </text>
 
       {/* Stage 2: Sure hit 1 */}

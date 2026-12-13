@@ -48,7 +48,7 @@ export function GuideView({
     },
     {
       id: 'certainty',
-      caption: 'Say how sure you are. Sure but wrong is a blind spot.',
+      caption: 'Say how sure you are. Sure but wrong is a trap.',
       render: () => <CertaintyPlate />,
     },
     {
@@ -78,8 +78,8 @@ export function GuideView({
     },
   ];
 
-  const returnHref = from === 'onboarding' ? '/onboarding?step=2' : '/';
-  const returnLabel = from === 'onboarding' ? 'Back to setup' : 'Back to Today';
+  const returnHref = from === 'onboarding' ? '/onboarding' : '/';
+  const returnLabel = from === 'onboarding' ? 'Back to setup' : 'Back to Home';
 
   return (
     <div className="guide">

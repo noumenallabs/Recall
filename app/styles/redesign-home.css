@@ -130,6 +130,21 @@ main:has(.h2-home) {
   font-weight: 700;
 }
 
+/* Ring with its name under it, so the student knows what it counts */
+.h2-primary__ring {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.h2-ring__caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
 /* Segmented baseline/paper ring */
 .h2-ring {
   position: relative;

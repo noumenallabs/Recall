@@ -236,7 +236,7 @@ export function HuntFlow({
         <div style={{margin: '8px 0'}}><EmptyArtwork variant="cleared" /></div>
         <EmptyState
           title={`No questions to show in ${subject} right now.`}
-          body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in your daily paper."
+          body="Subject practice shows reviewed questions you haven’t answered in the last 14 days. Try another subject; questions you missed also come back in today’s paper."
           action={<Button variant="secondary" onClick={() => setPhase('pick')}>Pick another subject</Button>}
         />
       </div>

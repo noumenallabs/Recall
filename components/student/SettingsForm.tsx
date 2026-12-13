@@ -360,7 +360,7 @@ export function SettingsForm({
                 </span>
                 <Chevron />
               </Link>
-              <Link href="/onboarding?step=1" className="rd-set-row rd-set-row--rule">
+              <Link href="/onboarding" className="rd-set-row rd-set-row--rule">
                 <span className="rd-set-row__main">
                   <span className="rd-set-row__title">Change exam and sitting month</span>
                 </span>
