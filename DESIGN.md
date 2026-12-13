@@ -56,7 +56,7 @@ High-contrast overrides are defined in `app/globals.css` under `@media (prefers-
 
 ## Subject marks
 
-Each subject has one mark: a Lucide glyph in the subject's own colour with a short pen stroke under it, like a margin note on an answer sheet (`components/ui/SubjectMark.tsx`). It is decorative (`aria-hidden`): the subject's name is always written beside it. Sizes: 34px in list rows (`/bank`), 56px beside a subject page H1.
+Each subject has one mark: a Lucide glyph in the subject's own colour with a short pen stroke under it, like a margin note on an answer sheet (`components/ui/SubjectMark.tsx`). It is decorative (`aria-hidden`): the subject's name is always written beside it. Sizes: 34px in list rows (`/bank`), 56px beside a subject page H1, 18px at the top of a Home treemap tile (hidden on tiles too small for it; the treemap is drawn a little taller on phones to make room).
 
 - Subject colours are for identity only. They never mean right, wrong or progress, and never fill a button or a chart bar.
 - Hues run in syllabus order, warm from Anatomy to Pharmacology and cool from Microbiology to Radiology, so neighbours in a list stay apart. Every light value is at least 4:1 on white; every dark value is at least 7:1 on `--surface`.
