@@ -100,7 +100,8 @@ test('baseline check, then daily practice and progress; keys stay on the server'
    await expect(page.locator('.student-reveal__verdict')).toHaveCount(0);
    await page.keyboard.press('Enter');
   } else await page.getByRole('button',{name:'Check answer'}).click();
-  await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Sure, and wrong.');
+  await expect(page.locator('.student-reveal__verdict')).toContainText(option==='B'?'Right.':'Sure, but wrong');
+  if(option!=='B')await expect(page.locator('.student-reveal__verdict')).toContainText('−1 mark in NEET-PG');
   // The revealed answer still belongs to this question: the counter must not run ahead.
   await expect(page.locator('.q2-header__count')).toHaveText(`${i+1}/3`);
   if(i===0){
@@ -117,7 +118,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
   await page.getByRole('button',{name:i<2?'Next question':'See result'}).click();
   if(i===0)await expect(page.locator('.student-stem')).toBeFocused();
  }
- await expect(page.getByRole('heading',{name:'Baseline done: 2 of 3 right.'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Your starting line: 2 of 3 right.'})).toBeVisible();
  expect(dropped).toBe(1);
  await page.unrouteAll();
  await expect(page.getByText(/traps?: you were sure but wrong on Wenckebach/)).toBeVisible();
@@ -168,7 +169,7 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await page.getByRole('radio',{name:/Fixture option B/}).click();
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
  await page.getByRole('button',{name:'Check answer'}).click();
- await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
+ await expect(page.locator('.student-reveal__verdict')).toContainText('Sure and right.');
  await page.getByRole('button',{name:'See result'}).click();
  await expect(page.getByRole('heading',{name:'1 of 1 right.'})).toBeVisible();
  // The set cleared the last mistake: no dead-end "Next 20", but a way on.
@@ -316,7 +317,7 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
  expect(await page.locator('html').evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(320);
  await page.getByRole('radio',{name:'Sure',exact:true}).click();
  await page.getByRole('button',{name:'Check answer',exact:true}).click();
- await expect(page.locator('.student-reveal__verdict')).toContainText('Right.');
+ await expect(page.locator('.student-reveal__verdict')).toContainText('Sure and right.');
  await expect(page.getByRole('status')).toContainText('Correct answers: A, C.');
 });
 

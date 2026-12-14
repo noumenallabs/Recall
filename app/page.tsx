@@ -2,7 +2,7 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {activity, home, myRole, onboardingState, overview, progress} from '../lib/traps';
+import {activity, home, myRole, onboardingState, overview, progress, queueCounts, resolvedIssuesCount} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
 import {BottomNav, StudentAppBar} from '../components/ui';
 import {AccessShell} from './shell';
@@ -25,12 +25,14 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const [data, prog, h, act, ob] = await Promise.all([
+  const [data, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
    overview(),
    progress(),
    home(),
    activity(7),
    obOn ? onboardingState() : Promise.resolve(null),
+   queueCounts(),
+   resolvedIssuesCount(),
   ]);
   if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
@@ -38,7 +40,15 @@ export default async function Home({searchParams}: {searchParams: Search}) {
    <>
     <StudentAppBar showGuide={obOn} />
     <main className="student-main">
-     <Today overview={data} progress={prog} home={h} activityDays={act} firstWeek={firstWeek} />
+     <Today
+      overview={data}
+      progress={prog}
+      home={h}
+      activityDays={act}
+      firstWeek={firstWeek}
+      queues={queues}
+      resolvedIssues={resolvedIssues ?? 0}
+     />
     </main>
     <BottomNav />
    </>

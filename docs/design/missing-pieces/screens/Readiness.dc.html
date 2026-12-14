@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mark sheet: readiness by subject</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dde3ee">
+    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700">Recall</span>
+    <span style="font-size: 14px; color: #4a5060">72 days to NEET-PG</span>
+  </header>
+  <main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Mark sheet</h1>
+    <section style="border: 1px solid #dde3ee; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 39px; line-height: 44px; font-weight: 700; font-variant-numeric: tabular-nums">7<span style="font-size: 22px; color: #4a5060"> of 19 subjects ready</span></span>
+      <span style="font-size: 14px; line-height: 20px; color: #4a5060">Ready: forecast recall on exam day of 80% or more. Close: 60 to 79%. 3 subjects have under 10 answers, too few to judge. Weakest first.</span>
+    </section>
+    <div role="list" style="display: flex; flex-direction: column">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+        <a role="listitem" href="Builder.dc.html" style="min-height: 46px; display: grid; grid-template-columns: 128px 1fr 44px 54px; align-items: center; gap: 8px; border-bottom: 1px solid #eef2f8; text-decoration: none; color: #15171c">
+          <span style="display: flex; flex-direction: column; gap: 3px; font-size: 14px; font-weight: 600">{{r.name}}<span style="width: 22px; height: 2px; border-radius: 999px; background: {{r.mark}}"></span></span>
+          <span style="height: 8px; border-radius: 999px; background: #eef2f8"><span style="display: block; width: {{r.pct}}; height: 8px; border-radius: 999px; background: {{r.bar}}"></span></span>
+          <span style="font-size: 14px; text-align: right; font-variant-numeric: tabular-nums">{{r.pct}}</span>
+          <span style="font-size: 13px; font-weight: 600; color: {{r.wordColor}}">{{r.word}}</span>
+        </a>
+      </sc-for>
+    </div>
+    <a href="Builder.dc.html" style="font-size: 14px; font-weight: 600; min-height: 44px; display: flex; align-items: center">Show all 19 subjects</a>
+  </main>
+  <nav aria-label="Main" style="height: 56px; border-top: 1px solid #dde3ee; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 12px">
+    <a href="Main.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a href="Builder.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>Questions</a>
+    <a href="Mistake.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6 3 20l1.4-4.4z"></path></svg>Log a miss</a>
+    <a href="Readiness.dc.html" aria-current="page" style="color: #2340c8; font-weight: 600; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-top: 2px solid #2340c8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Mark sheet</a>
+    <a href="GTResult.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>My tests</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      ['Pharmacology', 38, '#996c00'], ['Microbiology', 44, '#006b72'], ['Forensic Medicine', 49, '#008aa1'],
+      ['Pathology', 57, '#814500'], ['Paediatrics', 61, '#4546a6'], ['Surgery', 66, '#1351a6'],
+      ['Medicine', 72, '#0278c7'], ['Anatomy', 75, '#b85207'], ['Physiology', 79, '#8f3700']
+    ];
+    const rows = data.map(([name, p, mark]) => {
+      const ready = p >= 80, weak = p < 60;
+      return {
+        name, mark, pct: p + '%',
+        bar: ready ? '#1f7a4d' : weak ? '#c81e33' : '#a9b7e8',
+        word: ready ? 'Ready' : weak ? 'Weak' : 'Close',
+        wordColor: ready ? '#1f7a4d' : weak ? '#c81e33' : '#4a5060'
+      };
+    });
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

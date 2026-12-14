@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Baseline result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #dde3ee">
+    <span style="font-size: 14px; color: #4a5060">Baseline · 14 December</span>
+  </header>
+  <main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Your starting line</h1>
+      <span style="font-size: 16px; line-height: 24px; color: #4a5060">Not a grade and not a rank. It is what we measure the recheck against.</span>
+    </div>
+    <section aria-label="20 answers by confidence" style="border: 1px solid #dde3ee; border-radius: 12px; overflow: hidden">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px; padding: 8px 14px; background: #f4f6fa; font-size: 13px; font-weight: 600; color: #4a5060">
+        <span>You said</span><span style="text-align: right">✓ Right</span><span style="text-align: right">✗ Wrong</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px; padding: 0 14px; min-height: 44px; align-items: center; border-top: 1px solid #eef2f8; font-size: 16px; font-variant-numeric: tabular-nums">
+          <span>{{r.label}}</span><span style="text-align: right">{{r.right}}</span><span style="text-align: right; color: {{r.wrongInk}}; font-weight: {{r.wrongW}}">{{r.wrong}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <div style="border-left: 3px solid #c81e33; padding: 2px 0 2px 12px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Caveat', cursive; font-size: 24px; line-height: 26px; color: #c81e33">2 Sure-and-wrong</span>
+      <span style="font-size: 14px; line-height: 20px; color: #4a5060">These matter most. They come back first, starting tomorrow.</span>
+    </div>
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">Weakest at the start</span>
+      <sc-for list="{{weak}}" as="w" hint-placeholder-count="3">
+        <div style="min-height: 40px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #eef2f8">
+          <span style="width: 4px; height: 20px; border-radius: 2px; background: {{w.color}}"></span>
+          <span style="flex: 1; font-size: 16px">{{w.name}}</span>
+          <span style="font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">{{w.score}}</span>
+        </div>
+      </sc-for>
+      <span style="font-size: 13px; line-height: 18px; color: #4a5060">One question a subject is a hint, not a verdict.</span>
+    </section>
+    <div style="flex: 1"></div>
+    <div style="min-height: 48px; border-radius: 8px; background: #eef1fc; padding: 0 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px">
+      <span style="font-weight: 600">Recheck opens Wednesday 13 January</span><span style="color: #4a5060">The same 20 questions</span>
+    </div>
+    <a href="Main.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Start today's practice</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { label: 'Sure', right: 9, wrong: 2 },
+      { label: 'Unsure', right: 3, wrong: 2 },
+      { label: 'Guess', right: 1, wrong: 3 }
+    ];
+    return {
+      rows: rows.map((r, i) => ({ ...r, wrongInk: i === 0 ? '#c81e33' : '#15171c', wrongW: i === 0 ? 700 : 400 })),
+      weak: [
+        { name: 'Pharmacology', color: '#996c00', score: 'Wrong, said Sure' },
+        { name: 'Microbiology', color: '#006b72', score: 'Wrong, said Sure' },
+        { name: 'Community medicine', color: '#00658a', score: 'Wrong, said Unsure' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

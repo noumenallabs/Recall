@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before Check: confidence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #dde3ee">
+    <a href="Main.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">Leave paper</a>
+    <div style="flex: 1; height: 6px; border-radius: 999px; background: #f4f6fa"><div style="width: 30%; height: 6px; border-radius: 999px; background: #2340c8"></div></div>
+    <span style="font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">3 of 10</span>
+  </header>
+  <main style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+    <div style="display: flex; gap: 8px; font-size: 13px; font-weight: 600; color: #4a5060">
+      <span style="padding: 3px 10px; border: 1px solid #dde3ee; border-radius: 999px">Pharmacology</span>
+      <span style="padding: 3px 10px; border: 1px solid #dde3ee; border-radius: 999px">Anti-tubercular drugs</span>
+    </div>
+    <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.45; font-weight: 500">A woman two weeks into treatment for pulmonary tuberculosis notices orange-red urine and tears. Which drug explains this?</p>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+        <div style="min-height: 48px; border: 1px solid {{o.border}}; background: {{o.fill}}; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; gap: 12px">
+          <span style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: 2px solid {{o.ring}}; background: {{o.dot}}; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{o.letter}}</span>
+          <span style="flex: 1; font-family: 'Source Serif 4', Georgia, serif; font-size: 16.5px">{{o.text}}</span>
+          <span style="font-size: 13px; font-weight: 600; color: #2340c8">{{o.tag}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex: 1"></div>
+    <section style="border-top: 1px solid #dde3ee; padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">How sure are you?</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+          <button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 64px; border-radius: 8px; border: {{l.borderW}} solid {{l.border}}; background: {{l.fill}}; color: #15171c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+            <span style="font-size: 16px; font-weight: 600">{{l.label}}</span>
+            <span style="font-size: 13px; color: #4a5060">{{l.when}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 14px; line-height: 20px; color: #4a5060">{{note}}</span>
+      <a href="Reveal.dc.html" style="height: 48px; border-radius: 8px; background: {{ctaFill}}; color: {{ctaInk}}; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Check answer</a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { level: null }; }
+  renderVals() {
+    const opts = ['Isoniazid', 'Rifampicin', 'Ethambutol', 'Pyrazinamide'];
+    const options = opts.map((text, i) => {
+      const on = i === 1;
+      return { text, letter: on ? '✓' : 'ABCD'[i], tag: on ? 'Your pick' : '', border: on ? '#2340c8' : '#dde3ee', fill: on ? '#eef1fc' : '#ffffff', ring: on ? '#2340c8' : '#c9d2e3', dot: on ? '#2340c8' : 'transparent' };
+    });
+    const defs = [
+      { id: 'sure', label: 'Sure', when: 'Back in 3 days' },
+      { id: 'unsure', label: 'Unsure', when: 'Back in 2 days' },
+      { id: 'guess', label: 'Guess', when: 'Back tomorrow' }
+    ];
+    const levels = defs.map((d) => {
+      const on = d.id === this.state.level;
+      return { ...d, on, border: on ? '#2340c8' : '#c9d2e3', borderW: on ? '2px' : '1px', fill: on ? '#eef1fc' : '#ffffff', pick: () => this.setState({ level: d.id }) };
+    });
+    const picked = defs.find((d) => d.id === this.state.level);
+    return {
+      options, levels,
+      note: picked ? 'If you are right: ' + picked.when.toLowerCase() + '. If wrong: back tomorrow, whatever you chose.' : 'Pick one to check. The dates are when this question returns if you are right.',
+      ctaFill: picked ? '#2340c8' : '#f4f6fa',
+      ctaInk: picked ? '#ffffff' : '#4a5060'
+    };
+  }
+}
+</script>
+</body>
+</html>

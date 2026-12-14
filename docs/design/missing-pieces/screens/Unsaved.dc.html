@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signed out mid-set</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #dde3ee">
+    <span style="font-size: 14px; color: #4a5060">Slipping set</span>
+    <div style="flex: 1; height: 6px; border-radius: 999px; background: #f4f6fa"><div style="width: 70%; height: 6px; border-radius: 999px; background: #2340c8"></div></div>
+    <span style="font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">7 of 10</span>
+  </header>
+  <main style="flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <div role="alert" style="border: 1px solid #c81e33; background: #fdecee; border-radius: 12px; padding: 14px; display: flex; gap: 12px">
+      <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; background: #c81e33; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">!</span>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; font-weight: 600">You were signed out. 3 answers are not saved yet.</span>
+        <span style="font-size: 14px; line-height: 20px; color: #4a5060">They are kept on this phone. Sign in and they save in the order you answered.</span>
+      </div>
+    </div>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">This set so far</span>
+      <div style="border: 1px solid #dde3ee; border-radius: 12px">
+        <sc-for list="{{items}}" as="i" hint-placeholder-count="7">
+          <div style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border-top: {{i.rule}}">
+            <span style="width: 32px; font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">Q{{i.n}}</span>
+            <span style="flex: 1; font-size: 14px">{{i.topic}}</span>
+            <span style="font-size: 13px; font-weight: 600; color: {{i.ink}}">{{i.state}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <span style="font-size: 14px; line-height: 20px; color: #4a5060">Until they save, these answers do not count for your queue or your mark sheet, and we will not say they did.</span>
+    <div style="flex: 1"></div>
+    <a href="Main.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Sign in and save 3 answers</a>
+    <span style="font-size: 13px; line-height: 18px; color: #4a5060; text-align: center">Leave without signing in and these 3 are cleared from this phone after 7 days.</span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = ['Anti-tubercular drugs', 'Croup', 'Pancreas', 'Vaccines', 'Nerve injuries', 'ORS', 'Glaucoma'];
+    return {
+      items: t.map((topic, i) => {
+        const saved = i < 4;
+        return { n: i + 1, topic, rule: i === 0 ? 'none' : '1px solid #eef2f8', state: saved ? '✓ Saved' : '○ On this phone', ink: saved ? '#1f7a4d' : '#c81e33' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

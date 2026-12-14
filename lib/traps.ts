@@ -19,8 +19,11 @@ export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
+export type OptionShareData={attempts:number;correctPct:number;shares:{optionIndex:number;picks:number;pct:number}[]};
+export type StemFinding={start:number;end:number};
 export type Graded={correct:boolean;versionId:string;answerIndex:number|null;answerIndices:number[];dueOn:string|null;
- options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[]};
+ options:{text:string;rationale:string}[];cleared:boolean;conceptId:string;sources:{label:string;url:string}[];
+ optionShares?:OptionShareData|null;findings?:StemFinding[]};
 export type HuntItem={itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;conceptId:string;title:string;stem:string;options:string[];reviewBasis:'ai'|'clinician'|null};
 export type Mode='practice'|'retest'|'hunt'|'daily'|'diagnostic'|'recheck';
 /** A question before it is answered: no key, no rationales. */
@@ -28,8 +31,13 @@ export type QuizItem=HuntItem&{subject:string|null};
 export type Daily={items:QuizItem[];due:number;fresh:number;doneToday:number;size:number;extra:boolean};
 export type Diagnostic={kind:'baseline'|'recheck';total:number;answeredBefore:number;items:QuizItem[]};
 export type SubjectScore={subject:string;answered:number;correct:number};
-export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:number;answered:number;correct:number;bySubject:SubjectScore[]};
-export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckCorrect:number;excluded:number};
+export type ConfidenceCounts={right:number;wrong:number};
+export type DiagnosticByConfidence={sure:ConfidenceCounts;unsure:ConfidenceCounts;guess:ConfidenceCounts};
+export type DiagnosticResult={startedAt:string;finishedAt:string|null;total:number;answered:number;correct:number;bySubject:SubjectScore[];byConfidence?:DiagnosticByConfidence};
+export type ComparisonConfidencePair={total:number;baselineRight:number;recheckRight:number};
+export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckCorrect:number;excluded:number;
+ byConfidence?:{sure:ComparisonConfidencePair;unsure:ComparisonConfidencePair;guess:ComparisonConfidencePair};
+ sureDropped?:{itemId:string;conceptId:string;title:string}[]};
 export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
 export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
@@ -39,6 +47,41 @@ export type RegisterRow={subject:string;total:number;unseen:number;slipping:numb
 export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[];register:RegisterRow[];
  paper:{correct:boolean;sure:boolean;missReason:MissReason|null;chosen:number;key:number|null;options:number;selectedIndices?:number[];answerIndices?:number[]}[];
  blindSpots:{count:number;subjects:{subject:string;count:number}[]};missReasons:Partial<Record<MissReason,number>>};
+
+// Missing Pieces types (Phases 1-4)
+export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
+export type QueueName='slipping'|'recent_mistakes'|'confident_misses';
+export type QueueCounts={slipping:number;recentMistakes:number;confidentMisses:number};
+export type ConceptClearance={conceptId:string;title:string;subject:string;episodeStart:string|null;
+ sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
+ attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
+ missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
+export type BankSource='unseen'|'wrong'|'guessed_right'|'confident_miss'|'due_week'|'saved'|'all';
+export type BankDifficulty='any'|'easy'|'medium'|'hard';
+export type BankSourceCounts=Record<BankSource,number>;
+export type ReadinessBand='ready'|'close'|'weak'|'insufficient';
+export type SubjectReadinessRow={subject:string;total:number;studied:number;dueNow:number;projectedRecall:number|null;band:ReadinessBand};
+export type QuestionIssueStatus='received'|'in_review'|'fixed'|'no_change';
+export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:string;status:QuestionIssueStatus;note:string|null;
+ createdAt:string;resolvedAt:string|null;resolutionNote:string|null;fixedVersionId:string|null;reviewerRole:string|null;
+ stemPreview:string;conceptTitle:string|null;subject:string|null};
+export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
+ rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
+export type MockProfileId='neet-pg'|'ini-cet';
+export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
+ stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
+export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
+ totalItems:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
+export type MockConfidenceStat={right:number;wrong:number;marks:number};
+export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
+ correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
+ byConfidence:{sure:MockConfidenceStat;unsure:MockConfidenceStat;guess:MockConfidenceStat;unmarked:MockConfidenceStat};
+ confidentMisses:{count:number;marksLost:number;items:{itemId:string;conceptId:string;title:string;subject:string}[]};
+ guessAccuracy:{answered:number;correct:number;rate:number|null;breakEvenRate:number};
+ recurringTopics:{conceptId:string;title:string;subject:string;mocksMissed:number}[];
+ bySubject:{subject:string;total:number;correct:number;wrong:number;skipped:number}[]};
+export type RecentMockRow={sessionId:string;profileId:MockProfileId;startedAt:string;submittedAt:string;
+ score:number;maxScore:number;correct:number;wrong:number;skipped:number;totalItems:number};
 
 /** Whether private runtime configuration exists at all. */
 export const configured=()=>Boolean(authConfig());
@@ -51,21 +94,20 @@ async function rpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):P
  },timing);
 }
 
-// For calls that return nothing: true once the statement ran, null when there is no verified session,
-// so a caller can never report a write that did not happen.
 async function exec(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<true|null>{
  if(!args.length)return (await asVerifiedOnce(sql,timing))&&true;
  return asVerified(async c=>{await c.query(sql,args);return true as const;},timing);
 }
-// Like rpc, but wraps the value so "no session" (null) is distinct from a null result.
 async function rpcBox<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<{value:T|null}|null>{
  if(!args.length){const r=await asVerifiedOnce<{r:T}>(sql,timing);return r&&{value:(r.rows[0]?.r??null) as T|null};}
  return asVerified(async c=>({value:((await c.query(sql,args)).rows[0]?.r??null) as T|null}),timing);
 }
+async function optionalRpc<T>(sql:string,args:unknown[]=[],timing:RuntimeTiming='rpc'):Promise<T|null>{
+ try{return await rpc<T>(sql,args,timing);}
+ catch(e){if(errorCode(e)==='42883')return null;throw e;}
+}
 
-// Memoised per request: student layouts and pages both check the role.
 export const myRole=cache(async():Promise<Role|undefined>=>{
- // undefined = signed out; null = signed in but not a member.
  const r=await asVerifiedOnce<{r:Role}>('select traps.whoami() as r');
  return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
@@ -75,7 +117,6 @@ export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');
 export const hunt=(subject:string,limit=5)=>rpc<HuntItem[]>('select traps.hunt($1,$2) as r',[subject,limit]);
 export const daily=()=>rpc<Daily>('select traps.daily() as r',[],'daily');
-/** An explicit extra set after today's paper: up to daily_size more questions not answered today. */
 export const dailyExtra=()=>rpc<Daily>('select traps.daily_set(true) as r',[],'daily');
 export const startDiagnostic=(kind:'baseline'|'recheck')=>rpc<Diagnostic>('select traps.start_diagnostic($1) as r',[kind]);
 export const diagnosticSummary=(kind:'baseline'|'recheck')=>rpc<DiagnosticSummary>('select traps.diagnostic_summary($1) as r',[kind]);
@@ -90,14 +131,51 @@ export const bankSubjects=()=>rpc<BankSubject[]>('select traps.bank_subjects() a
 export const bankConcepts=(subject:string)=>rpc<BankConcept[]>('select traps.bank_concepts($1) as r',[subject]);
 export const bankSet=(subject:string|null,concept:string|null,filter:BankFilter)=>rpc<QuizItem[]>('select traps.bank_set($1,$2,$3) as r',[subject,concept,filter]);
 export type ActivityDay={day:string;answered:number;correct:number};
-// Answers per day, last `days` days (India time). Null if the database does not have traps.activity yet.
 export async function activity(days=14):Promise<ActivityDay[]|null>{
- try{return await rpc<ActivityDay[]>('select traps.activity($1) as r',[days]);}
- catch(e){if(errorCode(e)==='42883')return null;throw e;}
+ return optionalRpc<ActivityDay[]>('select traps.activity($1) as r',[days]);
 }
 export const exportMyData=()=>rpc<unknown>('select traps.export_my_data() as r');
 
-// requestKey: made once per student action and reused on retries; the database saves each key once.
+// Phase 1 RPCs
+export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
+export const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
+export const queueSet=(queue:QueueName,limit=10)=>optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit]);
+export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>('select traps.concept_clearance($1) as r',[conceptId]);
+
+// Phase 2 RPCs
+export const toggleSavedItem=(itemId:string)=>optionalRpc<{saved:boolean}>('select traps.toggle_saved_item($1::uuid) as r',[itemId]);
+export const savedItemIds=()=>optionalRpc<string[]>('select traps.saved_item_ids() as r');
+export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
+export const bankCustomSet=(subjects:string[]|null,sources:BankSource[],difficulty:BankDifficulty='any',limit=20)=>
+ optionalRpc<QuizItem[]>('select traps.bank_custom_set($1::text[],$2::text[],$3,$4) as r',[subjects,sources,difficulty,limit]);
+export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
+export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
+export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');
+
+// Phase 3 RPCs (reviewed content gates)
+export const listReleasedContrasts=()=>optionalRpc<ContrastCard[]>('select traps.list_released_contrasts() as r');
+export const contrastCardForConcept=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_for_concept($1) as r',[conceptId]);
+/** The look-alike card for a concept, only once either of its concepts was missed twice in 30 days. */
+export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_after_misses($1) as r',[conceptId]);
+export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
+
+// Phase 4 RPCs (server-graded timed mock)
+export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
+export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
+ optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
+  [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
+export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
+export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
+export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null};
+/** Wrong answers in a submitted mock, with keys and rationales. Refused before submission. */
+export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+/** The mock's Sure-and-wrong questions as a practice set (no keys). */
+export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
+/** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
+export const recheckDroppedSet=(limit=20)=>optionalRpc<QuizItem[]>('select traps.recheck_dropped_set($1) as r',[limit]);
+
 export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey:string|null}){
  return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6,$7::uuid) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged,input.requestKey]);
 }
@@ -109,7 +187,6 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  const graded=await rpc<Graded>('select traps.answer($1::uuid,$2::uuid,$3::int[],$4,$5,$6::uuid) as r',
   [input.itemId,input.versionId,input.selectedIndices,input.confidence,input.mode,input.requestKey],'answer');
  if(!graded)return null;
- // The immutable release carries optional references. Show only plain HTTPS references, post-grade.
  const sources=graded.sources.flatMap(s=>{
   try{
    if(typeof s.url!=='string'||s.url.length>1000)return [];
@@ -123,10 +200,8 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
 export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
-// Onboarding state & tips RPCs (gracefully return null if migration not yet applied).
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
- try{return await rpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');}
- catch(e){if(errorCode(e)==='42883')return null;throw e;}
+ return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
 }
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
  rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);

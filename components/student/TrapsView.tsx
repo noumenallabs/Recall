@@ -118,18 +118,20 @@ function OpenList({open}: {open: Overview['concepts']}) {
     <div className="mt2-stack">
       <ul className="mt2-list">
         {open.map((c) => (
-          <li key={c.conceptId} className="mt2-row">
-            <div className="mt2-row__main">
-              <p className="mt2-row__title">{c.title}</p>
-              <p className="mt2-meta mt2-row__sub">
-                <span>{c.subject} ·</span>
-                {c.timesLogged > 1 ? <RepeatLoopIcon size={13} /> : null}
-                <span>logged ×{c.timesLogged}</span>
-              </p>
-            </div>
-            <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
-              {c.studyable ? 'Ready to study' : 'Being reviewed'}
-            </Tag>
+          <li key={c.conceptId}>
+            <Link href={`/traps/${encodeURIComponent(c.conceptId)}`} className="mt2-row mt2-row--link">
+              <div className="mt2-row__main">
+                <p className="mt2-row__title">{c.title}</p>
+                <p className="mt2-meta mt2-row__sub">
+                  <span>{c.subject} ·</span>
+                  {c.timesLogged > 1 ? <RepeatLoopIcon size={13} /> : null}
+                  <span>logged ×{c.timesLogged}</span>
+                </p>
+              </div>
+              <Tag className={c.studyable ? 'student-tag--ready' : undefined}>
+                {c.studyable ? 'Ready to study' : 'Being reviewed'}
+              </Tag>
+            </Link>
           </li>
         ))}
       </ul>
@@ -152,15 +154,17 @@ function ClearedList({cleared}: {cleared: Overview['concepts']}) {
   return (
     <ul className="mt2-list">
       {cleared.map((c) => (
-        <li key={c.conceptId} className="mt2-row">
-          <div className="mt2-row__main">
-            <p className="mt2-row__title">{c.title}</p>
-            <p className="mt2-meta">{c.subject}</p>
-          </div>
-          <span className="mt2-cleared-mark">
-            <ClearedMark size={16} />
-            <span className="mt2-meta">{formatDay((c.clearedAt ?? '').slice(0, 10))}</span>
-          </span>
+        <li key={c.conceptId}>
+          <Link href={`/traps/${encodeURIComponent(c.conceptId)}`} className="mt2-row mt2-row--link">
+            <div className="mt2-row__main">
+              <p className="mt2-row__title">{c.title}</p>
+              <p className="mt2-meta">{c.subject}</p>
+            </div>
+            <span className="mt2-cleared-mark">
+              <ClearedMark size={16} />
+              <span className="mt2-meta">{formatDay((c.clearedAt ?? '').slice(0, 10))}</span>
+            </span>
+          </Link>
         </li>
       ))}
     </ul>

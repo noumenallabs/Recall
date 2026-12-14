@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: all caught up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <main style="flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">Monday, 14 December</span>
+      <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Home</h1>
+    </div>
+    <section style="border: 1px solid #dde3ee; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 28px; height: 28px; border-radius: 50%; background: #e4f3ea; color: #1f7a4d; display: flex; align-items: center; justify-content: center; font-weight: 700" aria-hidden="true">✓</span>
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">Nothing due today</span>
+      </div>
+      <span style="font-size: 16px; line-height: 24px; color: #4a5060">You finished today's 20. Stopping here is fine.</span>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">Coming back</span>
+      <div style="border: 1px solid #dde3ee; border-radius: 12px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+          <div style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 12px; border-top: {{d.rule}}">
+            <span style="flex: 1; font-size: 16px">{{d.day}}</span>
+            <span style="width: 96px; height: 6px; border-radius: 999px; background: #f4f6fa"><span style="display: block; width: {{d.w}}; height: 6px; border-radius: 999px; background: #a9b7e8"></span></span>
+            <span style="width: 92px; text-align: right; font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">{{d.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 13px; line-height: 18px; color: #4a5060">Tomorrow is lighter than usual. Most of these are slipping cards from last week.</span>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">If you want more</span>
+      <sc-for list="{{extras}}" as="x" hint-placeholder-count="2">
+        <a href="{{x.href}}" style="min-height: 56px; border: 1px solid #dde3ee; border-radius: 12px; padding: 8px 14px; box-sizing: border-box; text-decoration: none; color: #15171c; display: flex; align-items: center; gap: 12px">
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{x.title}}</span><span style="font-size: 14px; color: #4a5060">{{x.sub}}</span></span>
+          <span style="color: #2340c8; font-size: 20px" aria-hidden="true">›</span>
+        </a>
+      </sc-for>
+    </section>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; line-height: 18px; color: #4a5060; text-align: center">No button to press. Extra questions never move tomorrow's reviews earlier.</span>
+  </main>
+  <nav aria-label="Main" style="height: 56px; border-top: 1px solid #dde3ee; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 12px; color: #4a5060">
+    <a href="CaughtUp.dc.html" aria-current="page" style="color: #2340c8; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; border-top: 2px solid #2340c8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a href="Builder.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>Questions</a>
+    <a href="Mistake.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6 3 20l1.4-4.4z"></path></svg>Log a miss</a>
+    <a href="Readiness.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Mark sheet</a>
+    <a href="GTResult.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>My tests</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [
+      { day: 'Tomorrow', n: 22 }, { day: 'Tuesday', n: 31 }, { day: 'Wednesday', n: 18 }
+    ];
+    return {
+      days: days.map((d, i) => ({ day: d.day, n: d.n + ' reviews', w: Math.round(d.n / 31 * 100) + '%', rule: i === 0 ? 'none' : '1px solid #eef2f8' })),
+      extras: [
+        { title: 'Try 10 not-tried questions', sub: 'Weakest subject first · Pharmacology', href: 'Builder.dc.html' },
+        { title: 'Read a look-alike card', sub: 'Stone vs head of pancreas · 2 minutes', href: 'Contrast.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

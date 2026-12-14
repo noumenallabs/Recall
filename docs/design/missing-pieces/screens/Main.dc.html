@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: revision queues</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dde3ee">
+    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Recall</span>
+    <span style="font-size: 14px; color: #4a5060">72 days to NEET-PG</span>
+  </header>
+  <main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Home</h1>
+    <section style="border: 1px solid #dde3ee; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 39px; line-height: 44px; font-weight: 700; font-variant-numeric: tabular-nums">12<span style="font-size: 22px; color: #4a5060"> / 20</span></span>
+        <span style="font-size: 14px; color: #4a5060">questions today</span>
+      </div>
+      <div style="height: 8px; border-radius: 999px; background: #f4f6fa"><div style="width: 60%; height: 8px; border-radius: 999px; background: #2340c8"></div></div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 13px; color: #4a5060">
+        <span>M<br><span style="display: inline-block; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: #2340c8"></span></span>
+        <span>T<br><span style="display: inline-block; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: #2340c8"></span></span>
+        <span>W<br><span style="display: inline-block; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; border: 1px solid #c9d2e3"></span></span>
+        <span>T<br><span style="display: inline-block; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: #2340c8"></span></span>
+        <span>F<br><span style="display: inline-block; width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: #2340c8"></span></span>
+        <span>S<br><span style="display: inline-block; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; border: 1px solid #c9d2e3"></span></span>
+        <span style="color: #15171c; font-weight: 600">Today<br><span style="display: inline-block; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; border: 2px solid #2340c8"></span></span>
+      </div>
+      <span style="font-size: 13px; color: #4a5060">Goal met 4 of the last 6 days. A missed day just moves its reviews forward.</span>
+    </section>
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">Revise</h2>
+      <span style="font-size: 14px; color: #4a5060">37 due</span>
+    </div>
+    <sc-for list="{{queues}}" as="q" hint-placeholder-count="3">
+      <a href="{{q.href}}" style="text-decoration: none; color: #15171c; border: 1px solid #dde3ee; border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; min-height: 44px">
+        <span style="width: 40px; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right">{{q.count}}</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">{{q.name}}</span>
+          <span style="font-size: 14px; line-height: 20px; color: #4a5060">{{q.rule}}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </sc-for>
+    <a href="Reveal.dc.html" style="margin-top: 4px; height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Start slipping set · 10 questions</a>
+  </main>
+  <nav aria-label="Main" style="height: 56px; border-top: 1px solid #dde3ee; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 12px; color: #4a5060">
+    <a href="Main.dc.html" aria-current="page" style="color: #2340c8; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; border-top: 2px solid #2340c8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a href="Builder.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>Questions</a>
+    <a href="Mistake.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6 3 20l1.4-4.4z"></path></svg>Log a miss</a>
+    <a href="Readiness.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Mark sheet</a>
+    <a href="GTResult.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>My tests</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      queues: [
+        { count: 24, name: 'Slipping', rule: 'Due today or overdue. Oldest first.', href: 'Reveal.dc.html' },
+        { count: 9, name: 'Recent mistakes', rule: 'Wrong in the last 3 days. A miss comes back the next day.', href: 'Mistake.dc.html' },
+        { count: 4, name: 'Confident misses', rule: 'You were sure and wrong. Read the note before retrying.', href: 'Mistake.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

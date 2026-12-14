@@ -4,8 +4,9 @@ import {useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
-import type {Confidence} from '../ui';
-import type {DiagnosticSummary, Graded, QuizItem} from '../../lib/traps';
+import type {Confidence, ConfidencePreview} from '../ui';
+import type {ContrastCard, DiagnosticSummary, Graded, QuizItem} from '../../lib/traps';
+import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
@@ -40,6 +41,15 @@ function shortDate(iso?: string | null): string | null {
   return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 }
 
+function currentProfileScope(): string {
+  if (typeof window === 'undefined') return 'default';
+  try {
+    return window.localStorage.getItem('recall.profile') || 'default';
+  } catch {
+    return 'default';
+  }
+}
+
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -51,6 +61,7 @@ export function QuizFlow({
   bank,
   extra = false,
   showFirstNote = false,
+  exam = 'neetpg',
 }: {
   mode: QuizMode;
   items: QuizItem[];
@@ -64,6 +75,7 @@ export function QuizFlow({
   extra?: boolean;
   /** Baseline check only: shows a one-time margin note on the first question when onboarding is enabled. */
   showFirstNote?: boolean;
+  exam?: 'neetpg' | 'inicet';
 }) {
   const act = preview ? previewActions : realActions;
   const [{items, answeredBefore}] = useState({items: initialItems, answeredBefore: initialAnsweredBefore});
@@ -78,6 +90,14 @@ export function QuizFlow({
   const [skippable, setSkippable] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
+  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [queuedCount, setQueuedCount] = useState(0);
+  const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
+  const [flushing, setFlushing] = useState(false);
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
   const questionRoot = useRef<HTMLDivElement>(null);
@@ -89,6 +109,82 @@ export function QuizFlow({
   const [summaryRetry, setSummaryRetry] = useState(0);
   const diagnosticMode = mode === 'diagnostic' || mode === 'recheck';
   const total = answeredBefore + items.length;
+  const currentItem = items[index];
+
+
+  // Fetch interval preview whenever the current item changes
+  useEffect(() => {
+    if (preview || !currentItem || finished) {
+      setIntervalPreview(null);
+      return;
+    }
+    let alive = true;
+    setIntervalPreview(null);
+    void act.previewIntervalsAction(currentItem.itemId).then((r) => {
+      if (alive && r.ok && r.data) {
+        setIntervalPreview({
+          sure: r.data.sure,
+          unsure: r.data.unsure,
+          guess: r.data.guess,
+          wrong: r.data.wrong,
+          sameDay: r.data.sameDay,
+        });
+      }
+    });
+    return () => { alive = false; };
+  }, [act, currentItem, finished, preview]);
+
+  // Flush any previously queued offline answers on mount and when back online
+  async function flushQueued() {
+    if (preview || typeof window === 'undefined') return;
+    const scope = currentProfileScope();
+    const pending = readOfflineQueue(window.localStorage, scope);
+    setQueuedCount(pending.length);
+    if (pending.length === 0) return;
+    setFlushing(true);
+    try {
+      const result = await flushOfflineQueue(
+        async (entry: OfflineAction) => {
+          const p = (entry.payload ?? entry) as {
+            itemId: string;
+            versionId: string;
+            selectedIndices: number[];
+            confidence: Confidence | null;
+            mode: string;
+            requestKey: string;
+          };
+          const r = await realActions.answerAction({
+            itemId: p.itemId,
+            versionId: p.versionId,
+            selectedIndices: p.selectedIndices,
+            confidence: p.confidence,
+            mode: p.mode as 'daily' | 'diagnostic' | 'recheck' | 'practice',
+            requestKey: p.requestKey,
+          });
+          if (r.ok) return {ok: true};
+          return {
+            ok: false,
+            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
+          };
+        },
+        window.localStorage,
+        scope,
+      );
+      setQueuedCount(result.remaining);
+      if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
+      if (result.remaining === 0) setSessionExpired(false);
+    } finally {
+      setFlushing(false);
+    }
+  }
+
+  useEffect(() => {
+    if (preview || typeof window === 'undefined') return;
+    void flushQueued();
+    const onOnline = () => { void flushQueued(); };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [preview]);
 
   useEffect(() => {
     if (!focusNewQuestion.current) return;
@@ -128,12 +224,16 @@ export function QuizFlow({
     return () => {cancelAnimationFrame(paint); cancelAnimationFrame(painted);};
   }, [preview, reveal]);
 
+  // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
   useEffect(() => {
     if (finished) return;
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
-      const interactive = target?.closest('button,input,select,textarea,a,summary,[contenteditable=true]');
+      const textField = target?.closest('input,select,textarea,[contenteditable=true]');
+      if (textField) return;
+      const interactive = target?.closest('button,a,summary');
+
       if (event.key === 'Enter') {
         const onConfidence = target?.getAttribute('role') === 'radio';
         if (!onConfidence && interactive) return;
@@ -142,15 +242,54 @@ export function QuizFlow({
         else void check();
         return;
       }
-      if (/^[1-9]$/.test(event.key) && !reveal && target?.closest('.focus-session') && !target.closest('input,select,textarea,[contenteditable=true]')) {
+
+      if (reveal || requestKey.current) return;
+      const item = items[index];
+      if (!item) return;
+
+      const lower = event.key.toLowerCase();
+      if (/^[1-9]$/.test(event.key)) {
         const i = Number(event.key) - 1;
-        const item = items[index];
-        if (item && i < item.options.length && !requestKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        if (i < item.options.length) {
+          event.preventDefault();
+          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        }
+        return;
+      }
+      if (lower >= 'a' && lower <= 'h') {
+        const i = lower.charCodeAt(0) - 97;
+        if (i < item.options.length) {
+          event.preventDefault();
+          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        }
+        return;
+      }
+      if (selected.length > 0 && (lower === 's' || lower === 'u' || lower === 'g')) {
+        event.preventDefault();
+        setConfidence(lower === 's' ? 'sure' : lower === 'u' ? 'unsure' : 'guess');
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  async function toggleSave(itemId: string) {
+    if (preview || saveBusy) return;
+    setSaveBusy(true);
+    try {
+      const r = await act.toggleSavedItemAction(itemId);
+      if (r.ok) {
+        setSavedIds((prev) => {
+          const next = new Set(prev);
+          if (r.data.saved) next.add(itemId);
+          else next.delete(itemId);
+          return next;
+        });
+      }
+    } finally {
+      setSaveBusy(false);
+    }
+  }
 
   async function check(overrideConfidence?: Confidence) {
     const item = items[index];
@@ -162,17 +301,49 @@ export function QuizFlow({
     setBusy(true);
     setError(null);
     requestKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence: effectiveConfidence, mode: ANSWER_MODE[mode], requestKey: requestKey.current});
-    sending.current = false;
-    setBusy(false);
-    reportPerf('answer', location.pathname, performance.now() - checkStart);
-    if (!r.ok) {
-      setError(r.message);
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
+    const payload = {
+      itemId: item.itemId,
+      versionId: item.versionId,
+      selectedIndices: selected,
+      confidence: effectiveConfidence,
+      mode: ANSWER_MODE[mode],
+      requestKey: requestKey.current,
+    };
+
+    try {
+      const r = await act.answerAction(payload);
+      sending.current = false;
+      setBusy(false);
+      reportPerf('answer', location.pathname, performance.now() - checkStart);
+      if (!r.ok) {
+        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
+        if (expired && !preview && typeof window !== 'undefined') {
+          const scope = currentProfileScope();
+          const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
+          setQueuedCount(list.length);
+          setSessionExpired(true);
+          setSyncState('local');
+        }
+        setError(r.message);
+        setSkippable('skippable' in r && Boolean(r.skippable));
+        return;
+      }
+      setSyncState('saved');
+      setReveal(r.data);
+      setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'}]);
+    } catch {
+      sending.current = false;
+      setBusy(false);
+      if (!preview && typeof window !== 'undefined') {
+        const scope = currentProfileScope();
+        const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
+        setQueuedCount(list.length);
+        setSyncState('local');
+        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
+      } else {
+        setError('Could not reach Recall. Try again.');
+      }
     }
-    setReveal(r.data);
-    setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'}]);
   }
 
   function advance() {
@@ -181,6 +352,7 @@ export function QuizFlow({
     setSkippable(false);
     setSourcesOpen(false);
     setReportOpen(false);
+    setSyncState(null);
     if (index + 1 < items.length) {
       focusNewQuestion.current = true;
       setIndex(index + 1);
@@ -225,6 +397,32 @@ export function QuizFlow({
         />
         <h1 className="sr-only">{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
 
+        {queuedCount > 0 ? (
+          <div className="mp-offline-banner" role="status" aria-live="polite">
+            <div className="mp-offline-banner__row">
+              <p className="ui-small">
+                <strong>{queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} not saved yet.</strong>{' '}
+                Kept on this phone for 7 days.
+              </p>
+              {sessionExpired ? (
+                <LinkButton href="/sign-in" variant="secondary" size="md">
+                  Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                </LinkButton>
+              ) : (
+                <Button variant="secondary" size="md" loading={flushing} onClick={() => void flushQueued()}>
+                  Save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
+                </Button>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {queuedVersionChanged > 0 ? (
+          <p className="student-notice" role="status">
+            {queuedVersionChanged} {queuedVersionChanged === 1 ? 'question changed; answer it again.' : 'questions changed; answer them again.'}
+          </p>
+        ) : null}
+
         {!reveal ? (
           <div className="q2-meta-row">
             {item.subject ? <span className="q2-meta-row__subject">{item.subject}</span> : null}
@@ -252,6 +450,13 @@ export function QuizFlow({
             if (requestKey.current) return;
             setConfidence(value);
           }}
+          intervalPreview={intervalPreview}
+          showShortcuts
+          exam={exam}
+          saved={savedIds.has(item.itemId)}
+          onToggleSave={preview ? undefined : () => void toggleSave(item.itemId)}
+          saveBusy={saveBusy}
+          syncState={syncState}
           reveal={reveal}
           externalMetaControls
           sourcesOpen={sourcesOpen}
@@ -275,7 +480,13 @@ export function QuizFlow({
         ) : null}
 
         {reveal && !reveal.correct ? (
-          <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} />
+          <MissPicker
+            key={item.itemId}
+            itemId={item.itemId}
+            conceptId={reveal.conceptId ?? item.conceptId}
+            act={act}
+            confidence={confidence}
+          />
         ) : null}
       </div>
 
@@ -327,8 +538,9 @@ export function QuizFlow({
                 ) : null}
               </span>
             </div>
-            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance}>
+            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance} aria-keyshortcuts="Enter">
               {index + 1 < items.length ? 'Next question' : 'See result'}
+              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
             </Button>
           </>
         ) : (
@@ -338,8 +550,10 @@ export function QuizFlow({
             disabled={selected.length === 0 || confidence === null || skippable}
             loading={busy}
             onClick={() => void check()}
+            aria-keyshortcuts="Enter"
           >
             Check answer
+            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
           </Button>
         )}
       </div>
@@ -355,9 +569,29 @@ const REASONS = [
 ] as const;
 
 /** After a wrong answer: 2x2 grid of one-tap reason chips. */
-export function MissPicker({itemId, act}: {itemId: string; act: typeof realActions; confidence?: Confidence | null}) {
+export function MissPicker({
+  itemId,
+  conceptId,
+  act,
+}: {
+  itemId: string;
+  conceptId?: string;
+  act: typeof realActions;
+  confidence?: Confidence | null;
+}) {
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [contrast, setContrast] = useState<ContrastCard | null>(null);
+
+  // A second miss on either look-alike concept within 30 days offers the card without a tag.
+  useEffect(() => {
+    if (!conceptId) return;
+    let alive = true;
+    void act.contrastCardAfterMissesAction(conceptId).then((c) => {
+      if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
+    });
+    return () => { alive = false; };
+  }, [act, conceptId]);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;
@@ -365,8 +599,16 @@ export function MissPicker({itemId, act}: {itemId: string; act: typeof realActio
     setPicked(reason);
     setNote(null);
     const r = await act.tagMissAction(itemId, reason);
-    if (!r.ok) setPicked(before);
-    setNote(r.ok ? 'Noted.' : `Not saved. ${r.message}`);
+    if (!r.ok) {
+      setPicked(before);
+      setNote(`Not saved. ${r.message}`);
+      return;
+    }
+    setNote('Noted.');
+    if (reason === 'mixed_up' && conceptId) {
+      const c = await act.contrastCardForConceptAction(conceptId);
+      if (c.ok && c.data) setContrast(c.data);
+    }
   }
   return (
     <div className="q2-miss" role="group" aria-labelledby={`miss-${itemId}`}>
@@ -388,6 +630,14 @@ export function MissPicker({itemId, act}: {itemId: string; act: typeof realActio
         ))}
       </div>
       {note ? <p className="q2-miss__note" aria-live="polite">{note}</p> : null}
+      {contrast ? (
+        <p className="ui-small">
+          Compare look-alikes:{' '}
+          <Link href={`/contrast/${contrast.cardId}`}>
+            {contrast.titleA} vs {contrast.titleB}
+          </Link>
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -445,6 +695,11 @@ function Summary({
 
   const shownRight = diagnostic?.result ? diagnostic.result.correct : right;
   const shownTotal = diagnostic?.result ? diagnostic.result.answered : answers.length;
+  const byConf = diagnostic?.result?.byConfidence;
+  const weakestSubjects = (diagnostic?.result?.bySubject ?? [])
+    .slice()
+    .sort((a, b) => (a.answered ? a.correct / a.answered : 1) - (b.answered ? b.correct / b.answered : 1))
+    .slice(0, 3);
 
   return (
     <div className="student-stack focus-session">
@@ -452,8 +707,51 @@ function Summary({
       {shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
       {mode === 'diagnostic' ? (
         <>
-          <h1 className="student-h1">Baseline done: {shownRight} of {shownTotal} right.</h1>
-          <p className="student-muted">Today’s paper is built from these answers. In 30 days you can retake the same questions to see what stuck.</p>
+          <h1 className="student-h1">Your starting line: {shownRight} of {shownTotal} right.</h1>
+          <p className="student-muted">Today’s paper is built from these answers. Recheck opens 30 days from today so you can see what stuck on the same questions.</p>
+          {byConf ? (
+            <table className="student-table">
+              <caption className="ui-small student-muted">Answers by how sure you were</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Right</th>
+                  <th scope="col">Wrong</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sure</th>
+                  <td className="ui-num">{byConf.sure.right}</td>
+                  <td className={`ui-num${byConf.sure.wrong > 0 ? ' msheet-pen' : ''}`}>{byConf.sure.wrong}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Unsure</th>
+                  <td className="ui-num">{byConf.unsure.right}</td>
+                  <td className="ui-num">{byConf.unsure.wrong}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Guess</th>
+                  <td className="ui-num">{byConf.guess.right}</td>
+                  <td className="ui-num">{byConf.guess.wrong}</td>
+                </tr>
+              </tbody>
+            </table>
+          ) : null}
+          {weakestSubjects.length > 0 ? (
+            <div className="student-section">
+              <h2 className="ui-heading">Subjects to watch</h2>
+              <ul className="student-list">
+                {weakestSubjects.map((s) => (
+                  <li key={s.subject} className="student-row">
+                    <span className="student-row__title">{s.subject}</span>
+                    <span className="ui-small ui-num">{s.correct} / {s.answered}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="ui-small student-muted">1 question a subject is a hint, not a verdict.</p>
+            </div>
+          ) : null}
           <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
             <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because their versions were no longer available.</p>
