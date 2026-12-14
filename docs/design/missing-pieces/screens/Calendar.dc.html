@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mark sheet: calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <main style="flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Mark sheet</h1>
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #f4f6fa; border-radius: 8px; padding: 3px">
+      <a href="Readiness.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #4a5060; text-decoration: none">Subjects</a>
+      <span role="tab" aria-selected="true" style="min-height: 38px; border-radius: 6px; background: #ffffff; box-shadow: 0 1px 2px rgba(21,23,28,0.12); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">Calendar</span>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <h2 style="margin: 0; flex: 1; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">December 2026</h2>
+      <span style="font-size: 14px; color: #4a5060">‹ November</span>
+    </div>
+    <section aria-label="Questions answered each day" style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 600; color: #6b7282; text-align: center">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="35">
+          <span title="{{d.tip}}" style="height: 44px; border-radius: 8px; box-sizing: border-box; border: {{d.border}}; background: {{d.fill}}; color: {{d.ink}}; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 15px"><span>{{d.n}}</span><span style="font-size: 10px; font-weight: 500; opacity: 0.85">{{d.q}}</span></span>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #4a5060; margin-top: 4px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; border: 1px solid #dde3ee; box-sizing: border-box"></span>None</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #eef1fc"></span>1–9</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #a9b7e8"></span>10–19</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #2340c8"></span>20 or more: a full day</span>
+      </div>
+      <span style="font-size: 13px; color: #4a5060">The small number is questions answered that day.</span>
+    </section>
+    <section style="border-top: 1px solid #dde3ee; padding-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div style="display: flex; flex-direction: column"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; font-weight: 700">11 of 14</span><span style="font-size: 14px; color: #4a5060">days practised so far</span></div>
+      <div style="display: flex; flex-direction: column"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; font-weight: 700">5 → 7</span><span style="font-size: 14px; color: #4a5060">subjects ready this month</span></div>
+    </section>
+    <span style="font-size: 14px; line-height: 20px; color: #4a5060">Missed days stay blank. Nothing resets and nothing is lost: what was due simply waits for you.</span>
+  </main>
+  <nav aria-label="Main" style="height: 56px; border-top: 1px solid #dde3ee; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 12px; color: #4a5060">
+    <a href="Main.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a href="Builder.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>Questions</a>
+    <a href="Mistake.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6 3 20l1.4-4.4z"></path></svg>Log a miss</a>
+    <a href="Readiness.dc.html" aria-current="page" style="color: #2340c8; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 600; border-top: 2px solid #2340c8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Mark sheet</a>
+    <a href="GTResult.dc.html" style="color: #4a5060; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>My tests</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = { 1: 22, 2: 12, 3: 20, 4: 0, 5: 26, 6: 8, 7: 20, 8: 16, 9: 0, 10: 24, 11: 20, 12: 5, 13: 0, 14: 30 };
+    const days = [{ blank: true }];
+    for (let n = 1; n <= 31; n++) days.push({ n });
+    while (days.length < 35) days.push({ blank: true });
+    return {
+      days: days.map((d) => {
+        if (d.blank) return { n: '', q: '', tip: '', border: 'none', fill: 'transparent', ink: '#15171c' };
+        const future = d.n > 14;
+        const q = done[d.n];
+        const fill = future || !q ? '#ffffff' : q >= 20 ? '#2340c8' : q >= 10 ? '#a9b7e8' : '#eef1fc';
+        return {
+          n: d.n, q: future ? '' : String(q),
+          tip: future ? '' : d.n + ' December: ' + q + ' questions',
+          border: d.n === 14 ? '2px solid #15171c' : future ? '1px dashed #dde3ee' : '1px solid #dde3ee',
+          fill, ink: future ? '#6b7282' : q >= 20 ? '#ffffff' : '#15171c'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

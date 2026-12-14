@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day-30 recheck</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid #dde3ee">
+    <span style="font-size: 14px; color: #4a5060">Recheck · 13 January · day 30</span>
+  </header>
+  <main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">What stayed after 30 days</h1>
+      <span style="font-size: 16px; line-height: 24px; color: #4a5060">The same questions as your baseline, 30 days later.</span>
+    </div>
+    <div style="display: flex; align-items: baseline; gap: 10px">
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 39px; line-height: 44px; font-weight: 700; font-variant-numeric: tabular-nums">15 of 19</span>
+      <span style="font-size: 16px; color: #4a5060">right, against 12 at baseline</span>
+    </div>
+    <section aria-label="Share right by confidence, baseline and recheck" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 16px; font-size: 13px; color: #4a5060">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #a9b7e8"></span>Baseline</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2340c8"></span>Day 30</span>
+      </div>
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center">
+          <span style="font-size: 14px; font-weight: 600">{{g.label}}</span>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; height: 10px"><span style="display: block; width: {{g.aw}}; height: 10px; border-radius: 0 4px 4px 0; background: #a9b7e8"></span></span><span style="width: 44px; text-align: right; font-size: 13px; color: #4a5060; font-variant-numeric: tabular-nums">{{g.a}}</span></div>
+            <div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; height: 10px"><span style="display: block; width: {{g.bw}}; height: 10px; border-radius: 0 4px 4px 0; background: #2340c8"></span></span><span style="width: 44px; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{g.b}}</span></div>
+          </div>
+        </div>
+      </sc-for>
+      <span style="font-size: 13px; line-height: 18px; color: #4a5060">Grouped by what you said at baseline. Share right; bars start at zero.</span>
+    </section>
+    <div style="border-left: 3px solid #c81e33; padding: 2px 0 2px 12px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Caveat', cursive; font-size: 24px; line-height: 26px; color: #c81e33">2 Sure answers didn't hold</span>
+      <span style="font-size: 14px; line-height: 20px; color: #4a5060">Right and Sure at baseline, wrong today: anti-tubercular drug side effects, vaccine schedule.</span>
+    </div>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; line-height: 18px; color: #4a5060">1 question was revised since the baseline and is left out. Same questions, small sample: this shows what stayed, not how much you learned.</span>
+    <a href="Mistake.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Practise the 2 that slipped</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = [
+      { label: 'Sure', a: [9, 11], b: [9, 11] },
+      { label: 'Unsure', a: [2, 4], b: [3, 4] },
+      { label: 'Guess', a: [1, 4], b: [3, 4] }
+    ];
+    const pct = ([r, n]) => Math.round(r / n * 100);
+    return { groups: g.map((x) => ({ label: x.label, a: pct(x.a) + '%', b: pct(x.b) + '%', aw: pct(x.a) + '%', bw: pct(x.b) + '%' })) };
+  }
+}
+</script>
+</body>
+</html>

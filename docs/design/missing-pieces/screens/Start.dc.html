@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run: exam and baseline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+    <span style="font-size: 14px; color: #4a5060">Step 2 of 2</span>
+    <div style="flex: 1; height: 6px; border-radius: 999px; background: #2340c8"></div>
+  </header>
+  <main style="flex: 1; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Which exam, and when?</h1>
+    <div role="radiogroup" aria-label="Exam" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{exams}}" as="e" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{e.on}}" onClick="{{e.pick}}" style="min-height: 64px; border-radius: 8px; border: {{e.bw}} solid {{e.border}}; background: {{e.fill}}; color: #15171c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">{{e.mark}}{{e.name}}</span>
+          <span style="font-size: 13px; color: #4a5060">{{e.date}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="min-height: 48px; border: 1px solid #dde3ee; border-radius: 8px; padding: 0 14px; display: flex; align-items: center; gap: 12px">
+      <span style="flex: 1; font-size: 16px">Exam day</span>
+      <span style="font-size: 16px; font-weight: 600">{{day}}</span>
+      <span style="font-size: 14px; color: #2340c8; font-weight: 600">Change</span>
+    </div>
+    <span style="font-size: 14px; line-height: 20px; color: #4a5060">{{left}}</span>
+    <section style="border-top: 1px solid #dde3ee; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">First, a baseline</h2>
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: 16px; line-height: 24px">
+          <span style="color: #2340c8; font-weight: 700">{{f.n}}</span><span>{{f.text}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <div style="flex: 1"></div>
+    <a href="Baseline.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Start the baseline · 20 questions</a>
+    <a href="Main.dc.html" style="min-height: 44px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Later. Go to practice</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { exam: 'neet' }; }
+  renderVals() {
+    const defs = [
+      { id: 'neet', name: 'NEET-PG', date: 'Usually mid-year', day: '15 June 2027', left: '183 days left. Time for about 4 full passes of your weak subjects.' },
+      { id: 'ini', name: 'INI-CET', date: 'May and November', day: '9 May 2027', left: '146 days left. Time for about 3 full passes of your weak subjects.' }
+    ];
+    const cur = defs.find((d) => d.id === this.state.exam);
+    return {
+      exams: defs.map((d) => {
+        const on = d.id === this.state.exam;
+        return { name: d.name, date: d.date, on, mark: on ? '✓ ' : '', bw: on ? '2px' : '1px', border: on ? '#2340c8' : '#c9d2e3', fill: on ? '#eef1fc' : '#ffffff', pick: () => this.setState({ exam: d.id }) };
+      }),
+      day: cur.day, left: cur.left + ' The date is a placeholder until the board announces it.',
+      facts: [
+        { n: '1', text: '20 questions, one per subject first, about 20 minutes. No explanations yet.' },
+        { n: '2', text: 'Say Sure, Unsure or Guess on each. That is what we track.' },
+        { n: '3', text: '30 days after you finish, a recheck asks the same 20 questions again.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

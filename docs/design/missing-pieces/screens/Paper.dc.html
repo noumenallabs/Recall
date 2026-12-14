@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grand test: timed paper</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #dde3ee">
+    <span style="font-size: 14px; font-weight: 600">Grand test 4</span>
+    <span style="flex: 1"></span>
+    <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums" aria-label="Time left">2:41:07 left</span>
+  </header>
+  <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; color: #4a5060">
+    <span style="font-size: 13px; font-weight: 600">Question 57 of 200</span>
+    <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16.5px; line-height: 23px; color: #15171c">A 4-year-old has a barking cough and stridor that worsens at night…</span>
+  </div>
+  <section role="dialog" aria-label="Question palette" style="flex: 1; background: #ffffff; border-top: 1px solid #c9d2e3; border-radius: 12px 12px 0 0; box-shadow: 0 -8px 24px rgba(21,23,28,0.08); padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: center"><span style="width: 36px; height: 4px; border-radius: 999px; background: #c9d2e3"></span></div>
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <h2 style="margin: 0; flex: 1; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">Questions 41–80</h2>
+      <span style="font-size: 14px; color: #2340c8; font-weight: 600">81–120 ›</span>
+    </div>
+    <div role="tablist" style="display: flex; gap: 8px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.fill}}; color: {{f.ink}}; font-size: 14px; font-weight: 600">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="40">
+        <span aria-label="{{c.aria}}" style="position: relative; height: 40px; border-radius: 8px; box-sizing: border-box; border: {{c.bw}} {{c.style}} {{c.border}}; background: {{c.fill}}; color: {{c.ink}}; opacity: {{c.op}}; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center">{{c.n}}<span style="position: absolute; top: 2px; right: 4px; font-size: 10px; color: #c81e33; font-weight: 700">{{c.flag}}</span></span>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 13px; color: #4a5060">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 4px; background: #2340c8"></span>Answered · {{nA}}</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 4px; box-sizing: border-box; border: 2px solid #c81e33; color: #c81e33; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">R</span>Marked for review · {{nR}}</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 4px; box-sizing: border-box; border: 2px dashed #6b7282"></span>Seen, not answered · {{nS}}</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 18px; border-radius: 4px; box-sizing: border-box; border: 1px solid #dde3ee"></span>Not seen · {{nN}}</span>
+    </div>
+    <div style="flex: 1"></div>
+    <a href="Confidence.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Back to question 57</a>
+    <a href="GTResult.dc.html" style="min-height: 44px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Submit paper early</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { show: 'all' }; }
+  renderVals() {
+    const marked = [44, 49, 52, 55, 63, 70];
+    const seen = [46, 53];
+    const kind = (n) => n > 57 ? 'none' : n === 57 ? 'current' : seen.includes(n) ? 'seen' : 'answered';
+    const cells = [];
+    const count = { answered: 0, seen: 0, none: 0, current: 0 };
+    for (let n = 41; n <= 80; n++) {
+      const k = kind(n); count[k]++;
+      const m = marked.includes(n) && n !== 57 && n < 57;
+      const show = this.state.show;
+      const match = show === 'all' || (show === 'marked' && m) || (show === 'open' && k !== 'answered');
+      cells.push({
+        n, flag: m ? 'R' : '', op: match ? 1 : 0.25,
+        aria: n + ': ' + (k === 'current' ? 'current question' : k === 'answered' ? 'answered' : k === 'seen' ? 'seen, not answered' : 'not seen') + (m ? ', marked for review' : ''),
+        fill: k === 'answered' ? '#2340c8' : k === 'current' ? '#eef1fc' : '#ffffff',
+        ink: k === 'answered' ? '#ffffff' : '#15171c',
+        border: k === 'answered' ? '#2340c8' : k === 'current' ? '#2340c8' : k === 'seen' ? '#6b7282' : '#dde3ee',
+        bw: k === 'current' ? '2px' : k === 'seen' ? '2px' : '1px',
+        style: k === 'seen' ? 'dashed' : 'solid'
+      });
+    }
+    const nR = marked.filter((n) => n < 57).length;
+    const open = 40 - count.answered;
+    const defs = [['all', 'All 40'], ['marked', 'Marked · ' + nR], ['open', 'Not answered · ' + open]];
+    return {
+      cells, nA: count.answered, nR, nS: count.seen, nN: count.none,
+      filters: defs.map(([id, label]) => {
+        const on = this.state.show === id;
+        return { label, on, border: on ? '#2340c8' : '#c9d2e3', fill: on ? '#eef1fc' : '#ffffff', ink: on ? '#2340c8' : '#15171c', pick: () => this.setState({ show: id }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

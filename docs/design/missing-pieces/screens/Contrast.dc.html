@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Look-alike card: side by side</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #15171c; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #dde3ee">
+    <a href="Mistake.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">Back to the miss</a>
+  </header>
+  <main style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 600; color: #4a5060">Look-alikes · Pathology</span>
+      <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 25px; line-height: 31px; font-weight: 700">Stone in the bile duct or cancer of the pancreatic head?</h1>
+      <span style="font-size: 14px; line-height: 20px; color: #4a5060">You mixed these up twice. Same jaundice, different story.</span>
+    </div>
+    <div role="table" aria-label="Side by side" style="border: 1px solid #dde3ee; border-radius: 12px; overflow: hidden">
+      <div role="row" style="display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); background: #f4f6fa; font-size: 13px; font-weight: 600; color: #4a5060">
+        <span role="columnheader" style="padding: 8px 10px"></span>
+        <span role="columnheader" style="padding: 8px 10px; border-left: 1px solid #dde3ee">Stone (CBD)</span>
+        <span role="columnheader" style="padding: 8px 10px; border-left: 1px solid #dde3ee">Head of pancreas</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div role="row" style="display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid #eef2f8; background: {{r.fill}}">
+          <span role="rowheader" style="padding: 9px 10px; font-size: 13px; font-weight: 600; color: #4a5060">{{r.label}}</span>
+          <span role="cell" style="padding: 9px 10px; font-size: 14px; line-height: 19px; border-left: 1px solid #eef2f8">{{r.a}}</span>
+          <span role="cell" style="padding: 9px 10px; font-size: 14px; line-height: 19px; border-left: 1px solid #eef2f8">{{r.b}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-left: 3px solid #c81e33; padding: 2px 0 2px 12px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Caveat', cursive; font-size: 24px; line-height: 26px; color: #c81e33">The tell</span>
+      <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16.5px; line-height: 23px">A painless, palpable gallbladder points away from a stone. A stone scars the gallbladder, so it rarely swells.</span>
+    </div>
+    <div style="flex: 1"></div>
+    <span style="font-size: 13px; line-height: 18px; color: #4a5060">Built from the 2 questions you missed. Written by a reviewer, checked against the explanation.</span>
+    <a href="Confidence.dc.html" style="height: 48px; border-radius: 8px; background: #2340c8; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Test just this difference · 5 questions</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { label: 'Pain', a: 'Colicky, comes and goes', b: 'Often none, or a dull back ache' },
+      { label: 'Gallbladder', a: 'Not felt: scarred and small', b: 'Felt, swollen, not tender' },
+      { label: 'Jaundice', a: 'Goes up and down', b: 'Steadily deepens' },
+      { label: 'Weight', a: 'Usually kept', b: 'Lost over months' },
+      { label: 'Fever', a: 'With cholangitis', b: 'Uncommon' }
+    ];
+    return { rows: rows.map((r, i) => ({ ...r, fill: i === 1 ? '#fdecee' : '#ffffff' })) };
+  }
+}
+</script>
+</body>
+</html>

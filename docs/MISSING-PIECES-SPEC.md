@@ -1,7 +1,7 @@
 # The missing pieces: implementation spec
 
 Status: draft for the owner's review, 14 December 2026.
-Design: the "Recall: the missing pieces" canvas (18 phone screens and one tablet screen, private to the owner).
+Design: the "Recall: the missing pieces" canvas (17 phone screens and one tablet screen, private to the owner). A copy of the screens, with pictures, is in `docs/design/missing-pieces/`.
 Research behind it: `research/screens/app-store-screens.md`, `research/user-journeys/` and `docs/research/2026-12-13-product-brief.md` on the `claude/research-extract` branch.
 
 This spec turns the canvas into work items for the existing app. Each screen gets: what already exists, what changes on the server and in the UI, the states, and how we know it is done. Where the canvas and the current rules disagree, **the current rules win**. Section 3 lists every such case, and section 9 lists the decisions only the owner can make.

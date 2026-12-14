@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick subjects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2340c8}a:hover{color:#15171c}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: rgba(21,23,28,0.32); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #15171c; display: flex; flex-direction: column; justify-content: flex-end">
+  <section role="dialog" aria-label="Pick subjects" style="height: 804px; box-sizing: border-box; background: #ffffff; border-radius: 12px 12px 0 0; display: flex; flex-direction: column">
+    <div style="padding: 8px 16px 0; display: flex; justify-content: center"><span style="width: 36px; height: 4px; border-radius: 999px; background: #c9d2e3"></span></div>
+    <header style="padding: 8px 16px 10px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #dde3ee">
+      <h2 style="flex: 1; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 26px; font-weight: 600">Pick subjects</h2>
+      <button type="button" onClick="{{toggleAll}}" style="min-height: 44px; border: none; background: none; color: #2340c8; font-size: 14px; font-weight: 600">{{allLabel}}</button>
+    </header>
+    <div style="padding: 8px 16px 4px; display: grid; grid-template-columns: 28px minmax(0, 1fr) 64px 72px; gap: 8px; font-size: 13px; font-weight: 600; color: #4a5060">
+      <span></span><span>Subject</span><span style="text-align: right">Due</span><span style="text-align: right">Ready</span>
+    </div>
+    <div style="flex: 1; overflow: hidden; padding: 0 16px">
+      <sc-for list="{{subjects}}" as="s" hint-placeholder-count="12">
+        <button type="button" onClick="{{s.toggle}}" aria-pressed="{{s.on}}" style="width: 100%; min-height: 46px; border: none; border-top: 1px solid #eef2f8; background: {{s.fill}}; padding: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr) 64px 72px; gap: 8px; align-items: center; text-align: left; color: #15171c">
+          <span style="width: 20px; height: 20px; border-radius: 4px; box-sizing: border-box; border: 2px solid {{s.box}}; background: {{s.boxFill}}; color: #ffffff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.tick}}</span>
+          <span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="width: 4px; height: 20px; border-radius: 2px; background: {{s.color}}; flex: none"></span><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span></span>
+          <span style="text-align: right; font-size: 14px; color: #4a5060; font-variant-numeric: tabular-nums">{{s.due}}</span>
+          <span style="text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; color: #4a5060">{{s.ready}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <footer style="padding: 12px 16px 20px; border-top: 1px solid #dde3ee; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; line-height: 18px; color: #4a5060">Ready: forecast recall on exam day, as on your Mark sheet. Weakest first.</span>
+      <a href="Builder.dc.html" style="height: 48px; border-radius: 8px; background: {{ctaFill}}; color: {{ctaInk}}; text-decoration: none; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: ['Pharmacology', 'Microbiology', 'Pathology'] }; }
+  renderVals() {
+    const all = [
+      ['Pharmacology', '#996c00', 48, 38, 180], ['Microbiology', '#006b72', 22, 44, 132], ['Forensic Medicine', '#008aa1', 12, 49, 90],
+      ['Pathology', '#814500', 31, 57, 100], ['Paediatrics', '#4546a6', 8, 61, 110], ['Surgery', '#1351a6', 19, 66, 240],
+      ['Medicine', '#0278c7', 35, 72, 260], ['Anatomy', '#b85207', 11, 75, 150], ['Physiology', '#8f3700', 6, 79, 120],
+      ['Biochemistry', '#ac5f00', 9, 82, 96], ['Community medicine', '#00658a', 27, 85, 210], ['Ophthalmology', '#005d9d', 4, 88, 80]
+    ];
+    const picked = this.state.picked;
+    const set = (p) => this.setState({ picked: p });
+    const subjects = all.map(([name, color, due, ready]) => {
+      const on = picked.includes(name);
+      return { name, color, due, ready: ready + '%', on, tick: on ? '✓' : '', box: on ? '#2340c8' : '#c9d2e3', boxFill: on ? '#2340c8' : '#ffffff', fill: on ? '#eef1fc' : '#ffffff',
+        toggle: () => set(on ? picked.filter((x) => x !== name) : [...picked, name]) };
+    });
+    const qs = all.filter((s) => picked.includes(s[0])).reduce((n, s) => n + s[4], 0);
+    const everyone = picked.length === all.length;
+    const n = picked.length;
+    return {
+      subjects,
+      allLabel: everyone ? 'Clear all' : 'Select all',
+      toggleAll: () => set(everyone ? [] : all.map((s) => s[0])),
+      cta: n === 0 ? 'Pick at least one subject' : 'Use ' + n + (n === 1 ? ' subject' : ' subjects') + ' · ' + qs.toLocaleString('en-IN') + ' questions',
+      ctaFill: n === 0 ? '#f4f6fa' : '#2340c8',
+      ctaInk: n === 0 ? '#4a5060' : '#ffffff'
+    };
+  }
+}
+</script>
+</body>
+</html>
