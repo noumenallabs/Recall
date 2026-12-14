@@ -115,6 +115,15 @@ Server checks:
 - A page hashes the scope's rows, filters by position and sorts. The seed changes per run, so no index helps; every page is a scan of the scope.
 - One subject is about 3,000 rows, joined to the student's latest answers. That should be cheap.
 - A page from the whole bank (38,000 rows) should still be fine. Measure it on a Neon branch with copied production data before shipping, using `EXPLAIN ANALYZE` on the worst case: all subjects, "All", a student with many answers. Target: under 100 ms per page at p95.
+- **Measured 14 December 2026** (production data on a Neon branch, the student with the most answers, warm runs; database time for one page's work):
+
+  | Page | Before (202612140500) | After (202612140600) |
+  |---|---|---|
+  | One subject, "All" or "Unseen" | 16–33 ms | 11 ms |
+  | Whole bank, "All" | about 185 ms | about 120 ms |
+  | Whole bank, "Unseen" | about 1,250 ms | about 120 ms |
+
+  The slow case came from the pool helpers being plpgsql functions returning every question's body, which Postgres builds in full before filtering. They are now plain SQL functions returning ids only, which the planner inlines; the page reads bodies for its own 10 rows. The whole bank stays a little over the 100 ms target: what remains is hashing and sorting about 38,000 ids. A SQL test checks the helpers stay inlinable.
 - **Fallback if it's too slow:** a `traps.runs` table that stores each run's order once. The client interface stays the same; only the database side changes.
 
 ## 5. Tests
