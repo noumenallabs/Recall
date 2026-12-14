@@ -73,7 +73,13 @@ export function FocusHeader({
             )
           ) : null}
         </div>
-      ) : segmented ? (
+      ) : null}
+      {runStatus && segmented ? (
+        <span className="q2-header__count ui-num" aria-hidden="true">
+          {currentNum}/{total}
+        </span>
+      ) : null}
+      {!runStatus && segmented ? (
         <>
           <div
             role="progressbar"

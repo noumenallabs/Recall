@@ -41,9 +41,76 @@ end;
 $$;
 
 
--- 2. Single shared pool definition (private helper) ---------------------------------------------
--- Every paged set, source count, and "N left" query reads from traps.bank_pool so counts and
--- served questions can never drift apart.
+-- 2. Single shared pool definition (private helpers) --------------------------------------------
+-- traps.bank_pool_flags is the one place the source rules live: one row per published question in
+-- scope (difficulty applied), with a flag per source and whether an unfinished baseline or recheck
+-- holds it. traps.bank_pool filters those rows for a set; traps.bank_pool_source_counts counts them.
+-- Sets, source counts and "N left" therefore can't drift apart.
+
+create or replace function traps.bank_pool_flags(
+  p_student uuid,
+  p_subjects text[] default null,
+  p_concept text default null,
+  p_difficulty text default 'any'
+) returns table(
+  item_id uuid, version_id uuid, concept_id text, body jsonb, held boolean,
+  is_unseen boolean, is_wrong boolean, is_guessed_right boolean, is_confident_miss boolean,
+  is_due_week boolean, is_saved boolean
+)
+language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_today date := traps.today();
+begin
+  if p_difficulty is null or p_difficulty not in ('any','easy','medium','hard') then
+    raise exception 'invalid difficulty' using errcode = '22023';
+  end if;
+  if p_concept is not null and btrim(p_concept) = '' then
+    raise exception 'invalid concept' using errcode = '22023';
+  end if;
+
+  return query
+  with base as (
+    select p.item_id, p.version_id, p.concept_id, p.body
+    from traps.published p
+    join traps.concepts c on c.concept_id = p.concept_id
+    where p.kind = 'question'
+      and (p_subjects is null or cardinality(p_subjects) = 0 or c.subject = any(p_subjects))
+      and (p_concept is null or p.concept_id = p_concept)
+  ),
+  latest as (
+    select distinct on (a.item_id) a.item_id, a.correct, a.confidence
+    from traps.attempts a
+    where a.student_id = p_student
+    order by a.item_id, a.created_at desc, a.id desc
+  ),
+  blind as (
+    select b.item_id from traps.blind_spot_items(p_student) b
+  )
+  select b.item_id, b.version_id, b.concept_id, b.body,
+    exists (
+      select 1 from traps.diagnostics dg
+      where dg.student_id = p_student and dg.finished_at is null and b.item_id = any(dg.item_ids)
+    ),
+    l.item_id is null,
+    l.item_id is not null and not l.correct,
+    l.item_id is not null and l.correct and l.confidence = 'guess',
+    bl.item_id is not null,
+    s.due_on is not null and s.due_on <= v_today + 7,
+    sv.item_id is not null
+  from base b
+  left join latest l on l.item_id = b.item_id
+  left join blind bl on bl.item_id = b.item_id
+  left join traps.item_schedule s on s.student_id = p_student and s.item_id = b.item_id
+  left join traps.saved_items sv on sv.student_id = p_student and sv.item_id = b.item_id
+  left join traps.option_share_totals d on d.version_id = b.version_id
+  where p_difficulty = 'any'
+    or (coalesce(d.attempts, 0) >= 50 and (
+      (p_difficulty = 'easy' and (d.correct_picks::numeric / d.attempts::numeric) > 0.70)
+      or (p_difficulty = 'medium' and (d.correct_picks::numeric / d.attempts::numeric) between 0.50 and 0.70)
+      or (p_difficulty = 'hard' and (d.correct_picks::numeric / d.attempts::numeric) < 0.50)
+    ));
+end;
+$$;
 
 create or replace function traps.bank_pool(
   p_student uuid,
@@ -54,11 +121,8 @@ create or replace function traps.bank_pool(
 ) returns table(item_id uuid, version_id uuid, concept_id text, body jsonb)
 language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
 declare
-  v_today date;
   v_sources text[];
-  v_all boolean;
 begin
-  v_today := traps.today();
   v_sources := case
     when p_sources is null or cardinality(p_sources) = 0 then array['all']
     else p_sources
@@ -76,10 +140,9 @@ begin
     raise exception 'invalid concept' using errcode = '22023';
   end if;
 
-  v_all := 'all' = any(v_sources);
-
-  -- Fast path: "all" with no difficulty filter needs no join to attempts, schedules, or shares.
-  if v_all and p_difficulty = 'any' then
+  -- Fast path: "all" with no difficulty needs none of the per-student joins. The rows are the
+  -- same as the general path's (all sources true, held excluded); the SQL test checks they agree.
+  if 'all' = any(v_sources) and p_difficulty = 'any' then
     return query
     select p.item_id, p.version_id, p.concept_id, p.body
     from traps.published p
@@ -89,61 +152,24 @@ begin
       and (p_concept is null or p.concept_id = p_concept)
       and not exists (
         select 1 from traps.diagnostics dg
-        where dg.student_id = p_student
-          and dg.finished_at is null
-          and p.item_id = any(dg.item_ids)
+        where dg.student_id = p_student and dg.finished_at is null and p.item_id = any(dg.item_ids)
       );
     return;
   end if;
 
   return query
-  with base as (
-    select p.item_id, p.version_id, p.concept_id, p.body
-    from traps.published p
-    join traps.concepts c on c.concept_id = p.concept_id
-    where p.kind = 'question'
-      and (p_subjects is null or cardinality(p_subjects) = 0 or c.subject = any(p_subjects))
-      and (p_concept is null or p.concept_id = p_concept)
-      and not exists (
-        select 1 from traps.diagnostics dg
-        where dg.student_id = p_student
-          and dg.finished_at is null
-          and p.item_id = any(dg.item_ids)
-      )
-  ),
-  latest as (
-    select distinct on (a.item_id) a.item_id, a.correct, a.confidence
-    from traps.attempts a
-    where a.student_id = p_student
-    order by a.item_id, a.created_at desc, a.id desc
-  ),
-  blind as (
-    select b.item_id from traps.blind_spot_items(p_student) b
-  )
-  select b.item_id, b.version_id, b.concept_id, b.body
-  from base b
-  left join latest l on l.item_id = b.item_id
-  left join blind bl on bl.item_id = b.item_id
-  left join traps.item_schedule s on s.student_id = p_student and s.item_id = b.item_id
-  left join traps.saved_items sv on sv.student_id = p_student and sv.item_id = b.item_id
-  left join traps.option_share_totals d on d.version_id = b.version_id
-  where (
-    v_all
-    or ('unseen' = any(v_sources) and l.item_id is null)
-    or ('wrong' = any(v_sources) and l.item_id is not null and not l.correct)
-    or ('guessed_right' = any(v_sources) and l.item_id is not null and l.correct and l.confidence = 'guess')
-    or ('confident_miss' = any(v_sources) and bl.item_id is not null)
-    or ('due_week' = any(v_sources) and s.due_on is not null and s.due_on <= v_today + 7)
-    or ('saved' = any(v_sources) and sv.item_id is not null)
-  )
-  and (
-    p_difficulty = 'any'
-    or (coalesce(d.attempts, 0) >= 50 and (
-      (p_difficulty = 'easy' and (d.correct_picks::numeric / d.attempts::numeric) > 0.70)
-      or (p_difficulty = 'medium' and (d.correct_picks::numeric / d.attempts::numeric) between 0.50 and 0.70)
-      or (p_difficulty = 'hard' and (d.correct_picks::numeric / d.attempts::numeric) < 0.50)
-    ))
-  );
+  select f.item_id, f.version_id, f.concept_id, f.body
+  from traps.bank_pool_flags(p_student, p_subjects, p_concept, p_difficulty) f
+  where not f.held
+    and (
+      'all' = any(v_sources)
+      or ('unseen' = any(v_sources) and f.is_unseen)
+      or ('wrong' = any(v_sources) and f.is_wrong)
+      or ('guessed_right' = any(v_sources) and f.is_guessed_right)
+      or ('confident_miss' = any(v_sources) and f.is_confident_miss)
+      or ('due_week' = any(v_sources) and f.is_due_week)
+      or ('saved' = any(v_sources) and f.is_saved)
+    );
 end;
 $$;
 
@@ -169,6 +195,7 @@ declare
   v_remaining int;
   v_next_cursor text;
   v_count int;
+  v_held int := 0;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
@@ -219,12 +246,27 @@ begin
 
   v_count := jsonb_array_length(v_items);
 
+  -- Only worth computing when nothing is left: it explains an empty run ("finish your baseline").
+  if v_remaining = 0 then
+    select count(*)::int into v_held
+    from traps.published p
+    join traps.concepts c on c.concept_id = p.concept_id
+    where p.kind = 'question'
+      and (p_subjects is null or cardinality(p_subjects) = 0 or c.subject = any(p_subjects))
+      and (p_concept is null or p.concept_id = p_concept)
+      and exists (
+        select 1 from traps.diagnostics dg
+        where dg.student_id = v_student and dg.finished_at is null and p.item_id = any(dg.item_ids)
+      );
+  end if;
+
   return jsonb_build_object(
     'seed', p_seed,
     'items', v_items,
     'remainingFromPosition', v_remaining,
     'nextCursor', v_next_cursor,
-    'hasMore', v_remaining > v_count
+    'hasMore', v_remaining > v_count,
+    'heldInScope', v_held
   );
 end;
 $$;
@@ -279,42 +321,23 @@ create or replace function traps.bank_pool_source_counts(
 language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
 declare
   v_student uuid;
-  v_today date;
 begin
   if gate.role_of() is distinct from 'student' then
     raise exception 'not permitted' using errcode = '42501';
   end if;
   v_student := gate.actor();
-  v_today := traps.today();
-
   return (
-    with base as (
-      select bp.item_id, bp.version_id
-      from traps.bank_pool(v_student, p_subjects, p_concept, array['all'], p_difficulty) bp
-    ),
-    latest as (
-      select distinct on (a.item_id) a.item_id, a.correct, a.confidence
-      from traps.attempts a
-      where a.student_id = v_student
-      order by a.item_id, a.created_at desc, a.id desc
-    ),
-    blind as (
-      select b.item_id from traps.blind_spot_items(v_student) b
-    )
     select jsonb_build_object(
-      'unseen', count(*) filter (where l.item_id is null)::int,
-      'wrong', count(*) filter (where l.item_id is not null and not l.correct)::int,
-      'guessed_right', count(*) filter (where l.item_id is not null and l.correct and l.confidence = 'guess')::int,
-      'confident_miss', count(*) filter (where bl.item_id is not null)::int,
-      'due_week', count(*) filter (where s.due_on is not null and s.due_on <= v_today + 7)::int,
-      'saved', count(*) filter (where sv.item_id is not null)::int,
+      'unseen', count(*) filter (where f.is_unseen)::int,
+      'wrong', count(*) filter (where f.is_wrong)::int,
+      'guessed_right', count(*) filter (where f.is_guessed_right)::int,
+      'confident_miss', count(*) filter (where f.is_confident_miss)::int,
+      'due_week', count(*) filter (where f.is_due_week)::int,
+      'saved', count(*) filter (where f.is_saved)::int,
       'all', count(*)::int
     )
-    from base b
-    left join latest l on l.item_id = b.item_id
-    left join blind bl on bl.item_id = b.item_id
-    left join traps.item_schedule s on s.student_id = v_student and s.item_id = b.item_id
-    left join traps.saved_items sv on sv.student_id = v_student and sv.item_id = b.item_id
+    from traps.bank_pool_flags(v_student, p_subjects, p_concept, p_difficulty) f
+    where not f.held
   );
 end;
 $$;
@@ -325,6 +348,7 @@ $$;
 revoke all on function
   traps.get_set_size(),
   traps.set_set_size(int),
+  traps.bank_pool_flags(uuid, text[], text, text),
   traps.bank_pool(uuid, text[], text, text[], text),
   traps.bank_page(text[], text, text[], text, text, text, uuid, int),
   traps.bank_pool_count(text[], text, text[], text, text, text, uuid),

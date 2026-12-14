@@ -51,10 +51,14 @@ export type BankContext = {
 export type PagedRunConfig = {
   seed: string;
   initialResumeCursor: string | null;
+  /** Questions this run had already moved past when the page loaded (from the URL); display only. */
+  initialPassed?: number;
   initialItems: PagedQuizItem[];
   initialRemainingFromPosition: number;
   initialNextCursor: string | null;
   initialHasMore: boolean;
+  /** Questions in scope held back by an unfinished baseline or recheck (only reported when the run is empty). */
+  heldInScope?: number;
   checkpointSize: SetSize;
   scope: {
     subjects: string[] | null;
@@ -140,7 +144,8 @@ export function QuizFlow({
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [stretchAnswers, setStretchAnswers] = useState<Answer[]>([]);
-  const [runAnswered, setRunAnswered] = useState(0);
+  const [runAnswered, setRunAnswered] = useState(() => pagedRun?.initialPassed ?? 0);
+  const runOffset = pagedRun?.initialPassed ?? 0;
   const [checkpointOpen, setCheckpointOpen] = useState(false);
   const [finished, setFinished] = useState(() => (pagedRun ? pagedRun.initialItems.length === 0 : initialItems.length === 0));
   const [busy, setBusy] = useState(false);
@@ -184,7 +189,7 @@ export function QuizFlow({
   // Put the run seed into the URL on mount (preserving any existing `at` resume position).
   useEffect(() => {
     if (!pagedRun || typeof window === 'undefined') return;
-    const nextUrl = buildRunUrl(window.location.href, pagedRun.seed, resumeCursorRef.current);
+    const nextUrl = buildRunUrl(window.location.href, pagedRun.seed, resumeCursorRef.current, pagedRun.initialPassed ?? 0);
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
@@ -505,7 +510,7 @@ export function QuizFlow({
       if (currentPaged?.posHash && typeof window !== 'undefined') {
         const cursor = formatCursor(currentPaged.posHash, currentPaged.itemId);
         resumeCursorRef.current = cursor;
-        window.history.replaceState(null, '', buildRunUrl(window.location.href, pagedRun.seed, cursor));
+        window.history.replaceState(null, '', buildRunUrl(window.location.href, pagedRun.seed, cursor, runOffset + index + 1));
       }
       const moreAhead = index + 1 < items.length || hasMore;
       setSelected([]);
@@ -577,6 +582,8 @@ export function QuizFlow({
         <BankSummary
           answers={stretchAnswers.length > 0 ? stretchAnswers : answers}
           runAnswered={runAnswered}
+          runWrong={answers.filter((a) => !a.correct).length}
+          heldInScope={answers.length === 0 ? (pagedRun.heldInScope ?? 0) : 0}
           nextHref={nextHref}
           backHref={pagedRun.backHref}
           bank={{
@@ -626,13 +633,15 @@ export function QuizFlow({
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
-    ? `Question ${fmt(index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
+    ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
     : undefined;
+  // A stretch ends at the checkpoint or when the run runs out, whichever comes first.
+  const stretchBefore = pagedRun ? Math.max(0, stretchAnswers.length - (reveal ? 1 : 0)) : 0;
   const pagedStretchDone = pagedRun ? stretchAnswers.length : progressDone;
-  const pagedStretchTotal = pagedRun ? pagedRun.checkpointSize : total;
-  const pagedStretchCurrent = pagedRun
-    ? Math.min(stretchAnswers.length - (reveal ? 1 : 0), pagedRun.checkpointSize - 1)
-    : position;
+  const pagedStretchTotal = pagedRun
+    ? Math.max(1, Math.min(pagedRun.checkpointSize, stretchBefore + 1 + (pagedLeft ?? 0)))
+    : total;
+  const pagedStretchCurrent = pagedRun ? Math.min(stretchBefore, pagedStretchTotal - 1) : position;
 
   const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
   const hittingCheckpoint = Boolean(pagedRun && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
@@ -695,7 +704,7 @@ export function QuizFlow({
           selected={selected}
           multiple={item.selectionKind === 'multiple'}
           stemRef={stem}
-          stemLabel={pagedRun ? `Question ${index + 1}` : `Question ${position + 1} of ${total}`}
+          stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
           reviewBasis={item.reviewBasis}
           reviewedAt={item.reviewedAt}
           itemId={preview ? undefined : item.itemId}
@@ -1106,12 +1115,18 @@ const fmt = (x: number) => x.toLocaleString('en-IN');
 function BankSummary({
   answers,
   runAnswered,
+  runWrong,
+  heldInScope = 0,
   nextHref = '/bank',
   backHref = '/bank',
   bank,
 }: {
   answers: Answer[];
   runAnswered?: number;
+  /** Paged runs: answers in the whole run that were wrong (they stay wrong after the run ends). */
+  runWrong?: number;
+  /** Paged runs: questions in scope held back by an unfinished baseline or recheck. */
+  heldInScope?: number;
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
@@ -1148,7 +1163,14 @@ function BankSummary({
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
         <h1 className="student-h1">{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
-        <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
+        {heldInScope > 0 ? (
+          <p className="student-muted">
+            {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
+            <Link href="/" className="student-link">Back to Home</Link>
+          </p>
+        ) : (
+          <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
+        )}
         {steps}
       </div>
     );
@@ -1166,7 +1188,9 @@ function BankSummary({
       <p className="student-muted">
         {left === 0
           ? filter === 'wrong'
-            ? `That clears the mistakes in ${scope}.`
+            ? runWrong && runWrong > 0
+              ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
+              : `That clears the mistakes in ${scope}.`
             : `You have answered every question in ${scope}.`
           : left === Infinity
             ? 'Missed questions also come back in today’s paper.'

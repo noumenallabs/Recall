@@ -4,7 +4,7 @@ import {redirect} from 'next/navigation';
 import {bankConcepts, bankPage, getSetSize, requireStudent} from '../../../../lib/traps';
 import type {BankDifficulty, BankFilter, BankSource} from '../../../../lib/traps';
 import {byTitle, practiceHref} from '../../../../lib/bank-links';
-import {PAGE_FETCH_SIZE, isValidSeed, parseCursor, parseSetSize} from '../../../../lib/paged-run';
+import {PAGE_FETCH_SIZE, isValidSeed, parseCursor, parsePassed, parseSetSize} from '../../../../lib/paged-run';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 
 export const metadata: Metadata = {title: 'Subject practice'};
@@ -86,10 +86,12 @@ export default async function BankPracticePage({
           pagedRun={{
             seed,
             initialResumeCursor: parsedAt ? rawAt : null,
+            initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
             initialItems: page.items,
             initialRemainingFromPosition: page.remainingFromPosition,
             initialNextCursor: page.nextCursor,
             initialHasMore: page.hasMore,
+            heldInScope: page.heldInScope ?? 0,
             checkpointSize,
             scope: {subjects, concept: null, sources, difficulty},
             scopeName,
@@ -144,10 +146,12 @@ export default async function BankPracticePage({
         pagedRun={{
           seed,
           initialResumeCursor: parsedAt ? rawAt : null,
+            initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
           initialItems: page.items,
           initialRemainingFromPosition: page.remainingFromPosition,
           initialNextCursor: page.nextCursor,
           initialHasMore: page.hasMore,
+            heldInScope: page.heldInScope ?? 0,
           checkpointSize,
           scope: {
             subjects: subjectsArg,

@@ -5,6 +5,7 @@ import {
   formatCursor,
   isValidSeed,
   parseCursor,
+  parsePassed,
   parseSetSize,
   remainingAfterCurrent,
   shouldLoadAhead,
@@ -74,4 +75,15 @@ test('buildRunUrl keeps existing query params and updates run + resume position'
     buildRunUrl(`/bank/practice?subject=Medicine&filter=unseen&run=${seed}`, seed, cur),
     `/bank/practice?subject=Medicine&filter=unseen&run=${seed}&at=${encodeURIComponent(cur)}`,
   );
+});
+
+test('the questions-passed count rides with the resume position and survives a reload', () => {
+  const seed = '0123456789abcdef0123456789abcdef';
+  const cur = 'a1b2c3d4e5f60718293a4b5c6d7e8f90.123e4567-e89b-12d3-a456-426614174000';
+  const url = buildRunUrl(`/bank/practice?subject=Medicine&run=${seed}`, seed, cur, 7);
+  assert.equal(new URL(url, 'https://x.invalid').searchParams.get('n'), '7');
+  // No position means the start of the run: no count either.
+  assert.equal(new URL(buildRunUrl(url, seed, null, 7), 'https://x.invalid').searchParams.get('n'), null);
+  assert.equal(parsePassed('7'), 7);
+  for (const bad of [null, '', '-1', '1e3', '9999999', 'x']) assert.equal(parsePassed(bad), 0);
 });

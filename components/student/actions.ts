@@ -160,7 +160,7 @@ export const previewActions: StudentActions = {
   toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
   bankPageAction: async (input) => ({
     ok: true,
-    data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false},
+    data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
   }),
   bankSourceCountsAction: async () => ({
     ok: true,

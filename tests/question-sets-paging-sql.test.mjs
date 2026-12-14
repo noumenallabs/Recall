@@ -257,6 +257,47 @@ test('question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)', async (t) => {
     assert.ok(heldIds.every((id) => afterRecheck.some((x) => x.itemId === id)));
   });
 
+  await t.test('5b. Every source count equals what that source serves; the fast path matches the shared flags', async () => {
+    const who = await newId('student');
+    const seed = 'abcdefabcdefabcdefabcdefabcdef01';
+    const [a, b, c, d, e] = qRows.map((r) => r.item_id);
+    await answer(who, a, 0, 'unsure');           // wrong
+    await answer(who, b, 1, 'guess');            // guessed right
+    await answer(who, c, 0, 'sure');             // confident miss (and wrong)
+    await answer(who, d, 1, 'sure');             // right, scheduled
+    await call(who, 'traps.toggle_saved_item($1::uuid)', [e]);
+    const counts = await call(who, 'traps.bank_pool_source_counts($1::text[],$2,$3)', [null, null, 'any']);
+    for (const source of ['unseen', 'wrong', 'guessed_right', 'confident_miss', 'due_week', 'saved', 'all']) {
+      const served = await drainAll(who, {sources: [source], seed});
+      assert.equal(served.length, counts[source], `source ${source}`);
+    }
+    assert.equal(counts.wrong, 2);
+    assert.equal(counts.guessed_right, 1);
+    assert.equal(counts.confident_miss, 1);
+    assert.equal(counts.saved, 1);
+    assert.equal(counts.unseen, 31 - 4);
+    // "all" takes the fast path; it must serve exactly the shared definition's unheld rows.
+    const flagged = (await db.query('select count(*)::int n from traps.bank_pool_flags($1, null, null, $2) where not held', [who, 'any'])).rows[0].n;
+    assert.equal(counts.all, flagged);
+  });
+
+  await t.test('5c. An empty run reports how many questions in scope a baseline holds', async () => {
+    const who = await newId('student');
+    const seed = '0123456789abcdef0123456789abcdef';
+    const inConcept = (await db.query("select item_id, version_id from traps.published where kind = 'question' and concept_id = 'MED-pg-1'")).rows;
+    await db.query(
+      `insert into traps.diagnostics (student_id, kind, item_ids, version_ids, started_at)
+       values ($1, 'baseline', $2::uuid[], $3::uuid[], clock_timestamp())`,
+      [who, inConcept.map((r) => r.item_id), inConcept.map((r) => r.version_id)],
+    );
+    const page = await fetchPage(who, {concept: 'MED-pg-1', sources: ['all'], seed});
+    assert.equal(page.items.length, 0);
+    assert.equal(page.heldInScope, inConcept.length);
+    const other = await fetchPage(who, {concept: 'MED-pg-2', sources: ['all'], seed});
+    assert.ok(other.items.length > 0);
+    assert.equal(other.heldInScope, 0);
+  });
+
   await t.test('6. Question published mid-run sorting before position is skipped in that run, served in a new run', async () => {
     const who = await newId('student');
     const seed = 'deadbeefdeadbeefdeadbeefdeadbeef';

@@ -27,6 +27,12 @@ export function formatCursor(hash: string, id: string): string {
   return `${hash}.${id}`;
 }
 
+/** The `n` (questions passed) URL value; anything odd counts as 0. Display only. */
+export function parsePassed(raw: string | null | undefined): number {
+  if (typeof raw !== 'string' || !/^\d{1,6}$/.test(raw)) return 0;
+  return Number(raw);
+}
+
 export function parseSetSize(raw: unknown, fallback: SetSize = DEFAULT_SET_SIZE): SetSize {
   const n = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : NaN;
   if (n === 10 || n === 20 || n === 50) return n;
@@ -62,10 +68,13 @@ export function remainingAfterCurrent(
  * Build the canonical relative URL (pathname + search) holding the run seed and resume position.
  * `resumeCursor` is the question just before the one on screen (null on question 1).
  */
-export function buildRunUrl(currentHref: string, seed: string, resumeCursor: string | null): string {
+export function buildRunUrl(currentHref: string, seed: string, resumeCursor: string | null, passed = 0): string {
   const url = new URL(currentHref, 'https://recall.local');
   url.searchParams.set('run', seed);
   if (resumeCursor) url.searchParams.set('at', resumeCursor);
   else url.searchParams.delete('at');
+  // How many questions this run has moved past: display only, so numbering survives a reload.
+  if (resumeCursor && passed > 0) url.searchParams.set('n', String(passed));
+  else url.searchParams.delete('n');
   return `${url.pathname}${url.search}`;
 }

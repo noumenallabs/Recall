@@ -10,9 +10,14 @@ async function code(email: string) {
 async function signIn(page: Page, email: string) {
   await page.goto('/');
   await expect(page.getByRole('heading', {name: 'Sign in to Recall'})).toBeVisible();
+  // Wait for a new code: an earlier test's code for the same address is still in the mailbox.
+  const previous = await code(email);
   await page.getByLabel('Invited email').fill(email);
   await page.getByRole('button', {name: 'Send sign-in code'}).click();
-  await expect.poll(() => code(email)).toMatch(/^\d{6}$/);
+  await expect.poll(async () => {
+    const c = await code(email);
+    return c && c !== previous ? c : null;
+  }).toMatch(/^\d{6}$/);
   await page.getByLabel('Email code').fill((await code(email))!);
   await page.getByRole('button', {name: 'Sign in', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'The bank, by subject', exact: true})).toBeVisible();
@@ -35,7 +40,7 @@ async function answerCurrentAndAdvance(page: Page, nextButtonPattern: RegExp) {
 test('pick size 10 on subject page, pass two checkpoints, and see no question twice', async ({page}) => {
   await signIn(page, 'student@fixture.invalid');
 
-  await page.goto('/bank/medicine');
+  await page.goto('/bank/Medicine');
   await expect(page.getByRole('heading', {name: 'Medicine', exact: true})).toBeVisible();
 
   // Pick checkpoint size 10 and start Random from all 25
@@ -90,7 +95,7 @@ test('pick size 10 on subject page, pass two checkpoints, and see no question tw
 test('reload mid-run after load-ahead resumes on the exact same question, not end of preloaded page', async ({page}) => {
   await signIn(page, 'student@fixture.invalid');
 
-  await page.goto('/bank/medicine');
+  await page.goto('/bank/Medicine');
   await page.getByRole('link', {name: /Random from all 25/}).click();
 
   // Track POST calls to observe background load-ahead fetching page 2 (items 11..20)
@@ -128,7 +133,7 @@ test('reload mid-run after load-ahead resumes on the exact same question, not en
 test('stop at a checkpoint shows only that stretch plus run total and returns to subject', async ({page}) => {
   await signIn(page, 'student@fixture.invalid');
 
-  await page.goto('/bank/medicine');
+  await page.goto('/bank/Medicine');
   const size10 = page.getByRole('radio', {name: '10', exact: true});
   await size10.click();
   await page.getByRole('link', {name: /Random from all 25/}).click();
@@ -141,6 +146,6 @@ test('stop at a checkpoint shows only that stretch plus run total and returns to
   await expect(page.getByText(/10 answered in this run · 15 left in Medicine/)).toBeVisible();
 
   await page.getByRole('link', {name: 'Stop here'}).click();
-  await expect(page).toHaveURL(/\/bank\/medicine$/);
+  await expect(page).toHaveURL(/\/bank\/Medicine$/);
   await expect(page.getByRole('heading', {name: 'Medicine', exact: true})).toBeVisible();
 });
