@@ -298,6 +298,26 @@ test('question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)', async (t) => {
     assert.equal(other.heldInScope, 0);
   });
 
+  await t.test('5d. Pool helpers stay inlinable (fast on the whole bank) and closed to app roles', async () => {
+    const rows = (await db.query(`select p.proname, l.lanname, p.prosecdef, p.proconfig, p.provolatile,
+        has_function_privilege('recall_web', p.oid, 'execute') web
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_language l on l.oid = p.prolang
+      where n.nspname = 'traps' and p.proname in ('bank_pool', 'bank_pool_flags')`)).rows;
+    assert.equal(rows.length, 2);
+    for (const r of rows) {
+      // Postgres only inlines a SQL set-returning function with no SECURITY DEFINER and no SET clause.
+      assert.equal(r.lanname, 'sql', r.proname);
+      assert.equal(r.prosecdef, false, r.proname);
+      assert.equal(r.proconfig, null, r.proname);
+      assert.notEqual(r.provolatile, 'v', r.proname);
+      assert.equal(r.web, false, r.proname);
+    }
+    const who = await newId('student');
+    await assert.rejects(call(who, 'traps.bank_pool_flags($1::uuid, null, null, $2)', [who, 'any']), /permission denied/);
+    await assert.rejects(call(who, 'traps.bank_page(null, null, array[$1], $2, $3)', ['nope', 'any', 'abcdefabcdefabcdefabcdefabcdef01']), /invalid source filter/);
+    await assert.rejects(call(who, 'traps.bank_pool_source_counts(null, null, $1)', ['extreme']), /invalid difficulty/);
+  });
+
   await t.test('6. Question published mid-run sorting before position is skipped in that run, served in a new run', async () => {
     const who = await newId('student');
     const seed = 'deadbeefdeadbeefdeadbeefdeadbeef';
