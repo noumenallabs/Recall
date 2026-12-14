@@ -271,6 +271,12 @@ test('public landing preloads at most two fonts and does not ship the review des
 });
 
 test('native multiple selection uses accessible checkboxes and the exact-set grader',async({page})=>{
+ // Start the guest's baseline first: a baseline holds its questions out of practice until it is
+ // finished, and this fixture question must not be one of them.
+ await page.setViewportSize({width:320,height:800});
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page).toHaveURL(/\/diagnostic/);
  const db=owner();
  const actor=(i:number)=>`10000000-0000-4000-8000-00000000000${i}`;
  const as=async (n:number,role:'recall_agent'|'recall_web'|'recall_lead',sql:string,args:unknown[]=[])=>{
@@ -302,9 +308,6 @@ test('native multiple selection uses accessible checkboxes and the exact-set gra
   await as(4,'recall_lead','select study_api.release($1::uuid[])',[[...roster,version]]);
  }finally{await db.end();}
 
- await page.setViewportSize({width:320,height:800});
- await page.goto('/');
- await page.getByRole('button',{name:startName}).click();
  await page.goto('/bank/practice?concept='+conceptId+'&filter=all');
  await expect(page.getByRole('heading',{name:new RegExp(stem)})).toBeVisible();
  const choice=await page.getByRole('checkbox',{name:'Gamma'});

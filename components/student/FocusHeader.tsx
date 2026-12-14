@@ -6,6 +6,7 @@ import type {SessionMode} from '../svg/ExamPrimitives';
  * Round 2 paper header (56px):
  * X close button (44px, "Leave paper", or "Leave baseline" on the baseline), segmented progress strip (4px tall, 3px gaps:
  * done --accent, current --ink, rest --line), and "{n}/{total}" on the right.
+ * For paged runs, displays the run status ("Question 34 · 1,218 left in Medicine") alongside the stretch bar.
  */
 export function FocusHeader({
   label,
@@ -14,6 +15,7 @@ export function FocusHeader({
   total,
   exitHref = '/',
   mode,
+  runStatus,
 }: {
   label: string;
   done?: number;
@@ -23,16 +25,61 @@ export function FocusHeader({
   total?: number;
   exitHref?: string;
   mode?: SessionMode;
+  /** Paged run status text, e.g. "Question 34 · 1,218 left in Medicine". */
+  runStatus?: string;
 }) {
   const segmented = done !== undefined && total !== undefined && total > 0;
   const currentNum = segmented ? Math.min((current ?? done) + 1, total) : 0;
+  const useContinuousBar = segmented && total > 25;
+  const pct = segmented ? Math.min(100, Math.round((done / total) * 100)) : 0;
 
   return (
-    <header className="q2-header">
+    <header className={`q2-header${runStatus ? ' q2-header--paged' : ''}`}>
       <Link href={exitHref} className="q2-header__close" aria-label={mode === 'diagnostic' ? 'Leave baseline' : 'Leave paper'}>
         <X size={22} strokeWidth={1.7} aria-hidden="true" focusable="false" />
       </Link>
-      {segmented ? (
+      {runStatus ? (
+        <div className="q2-header__run">
+          <p className="q2-header__run-status ui-num">{runStatus}</p>
+          {segmented ? (
+            useContinuousBar ? (
+              <div
+                role="progressbar"
+                aria-label={label}
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={done}
+                aria-valuetext={`${done} of ${total} in this stretch`}
+                className="q2-header__bar"
+              >
+                <span className="q2-header__bar-fill" style={{width: `${pct}%`}} />
+              </div>
+            ) : (
+              <div
+                role="progressbar"
+                aria-label={label}
+                aria-valuemin={0}
+                aria-valuemax={total}
+                aria-valuenow={done}
+                aria-valuetext={`${done} of ${total} in this stretch`}
+                className="q2-header__segments"
+                style={{gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`}}
+              >
+                {Array.from({length: total}, (_, i) => {
+                  const state = i < done ? 'done' : i === done ? 'current' : 'todo';
+                  return <span key={i} className="q2-header__seg" data-state={state} />;
+                })}
+              </div>
+            )
+          ) : null}
+        </div>
+      ) : null}
+      {runStatus && segmented ? (
+        <span className="q2-header__count ui-num" aria-hidden="true">
+          {currentNum}/{total}
+        </span>
+      ) : null}
+      {!runStatus && segmented ? (
         <>
           <div
             role="progressbar"

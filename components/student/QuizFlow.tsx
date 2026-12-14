@@ -1,11 +1,28 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
-import type {ContrastCard, DiagnosticSummary, Graded, QuizItem} from '../../lib/traps';
+import type {
+  BankDifficulty,
+  BankSource,
+  ContrastCard,
+  DiagnosticSummary,
+  Graded,
+  PagedQuizItem,
+  QuizItem,
+} from '../../lib/traps';
+import {
+  PAGE_FETCH_SIZE,
+  buildRunUrl,
+  formatCursor,
+  parseCursor,
+  remainingAfterCurrent,
+  shouldLoadAhead,
+  type SetSize,
+} from '../../lib/paged-run';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {QuestionView} from './QuestionView';
@@ -31,9 +48,47 @@ export type BankContext = {
   againHref: string | null;
 };
 
+export type PagedRunConfig = {
+  seed: string;
+  initialResumeCursor: string | null;
+  /** Questions this run had already moved past when the page loaded (from the URL); display only. */
+  initialPassed?: number;
+  initialItems: PagedQuizItem[];
+  initialRemainingFromPosition: number;
+  initialNextCursor: string | null;
+  initialHasMore: boolean;
+  /** Questions in scope held back by an unfinished baseline or recheck (only reported when the run is empty). */
+  heldInScope?: number;
+  checkpointSize: SetSize;
+  scope: {
+    subjects: string[] | null;
+    concept: string | null;
+    sources: BankSource[];
+    difficulty: BankDifficulty;
+  };
+  scopeName: string;
+  filter: 'unseen' | 'wrong' | 'all';
+  backHref: string;
+  backLabel: string;
+  nextConcept: {title: string; href: string} | null;
+  againHref: string | null;
+};
+
 const EXTRA_LABEL = 'Extra practice';
-const LABEL: Record<QuizMode, string> = {daily: 'Today’s paper', diagnostic: 'Baseline check', recheck: 'Day-30 recheck', blind: 'Sure but wrong', bank: 'All questions'};
-const ANSWER_MODE = {daily: 'daily', diagnostic: 'diagnostic', recheck: 'recheck', blind: 'practice', bank: 'practice'} as const;
+const LABEL: Record<QuizMode, string> = {
+  daily: 'Today’s paper',
+  diagnostic: 'Baseline check',
+  recheck: 'Day-30 recheck',
+  blind: 'Sure but wrong',
+  bank: 'All questions',
+};
+const ANSWER_MODE = {
+  daily: 'daily',
+  diagnostic: 'diagnostic',
+  recheck: 'recheck',
+  blind: 'practice',
+  bank: 'practice',
+} as const;
 
 function shortDate(iso?: string | null): string | null {
   if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return null;
@@ -59,6 +114,7 @@ export function QuizFlow({
   nextHref,
   backHref,
   bank,
+  pagedRun,
   extra = false,
   showFirstNote = false,
   exam = 'neetpg',
@@ -71,6 +127,8 @@ export function QuizFlow({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  /** Paged bank run configuration (docs/QUESTION-SETS-PAGING.md). */
+  pagedRun?: PagedRunConfig;
   /** Daily mode only: an explicit extra set after today's paper is done. */
   extra?: boolean;
   /** Baseline check only: shows a one-time margin note on the first question when onboarding is enabled. */
@@ -78,13 +136,18 @@ export function QuizFlow({
   exam?: 'neetpg' | 'inicet';
 }) {
   const act = preview ? previewActions : realActions;
-  const [{items, answeredBefore}] = useState({items: initialItems, answeredBefore: initialAnsweredBefore});
+  const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
+  const [answeredBefore] = useState(initialAnsweredBefore);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [confidence, setConfidence] = useState<Confidence | null>(null);
   const [reveal, setReveal] = useState<Graded | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [finished, setFinished] = useState(initialItems.length === 0);
+  const [stretchAnswers, setStretchAnswers] = useState<Answer[]>([]);
+  const [runAnswered, setRunAnswered] = useState(() => pagedRun?.initialPassed ?? 0);
+  const runOffset = pagedRun?.initialPassed ?? 0;
+  const [checkpointOpen, setCheckpointOpen] = useState(false);
+  const [finished, setFinished] = useState(() => (pagedRun ? pagedRun.initialItems.length === 0 : initialItems.length === 0));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
@@ -98,6 +161,18 @@ export function QuizFlow({
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
+
+  // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
+  const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
+  const [remainingAfterLoaded, setRemainingAfterLoaded] = useState<number>(() =>
+    pagedRun ? Math.max(0, pagedRun.initialRemainingFromPosition - pagedRun.initialItems.length) : 0,
+  );
+  const [fetchingMore, setFetchingMore] = useState(false);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const fetchCursorRef = useRef<string | null>(pagedRun?.initialNextCursor ?? null);
+  const resumeCursorRef = useRef<string | null>(pagedRun?.initialResumeCursor ?? null);
+  const fetchingRef = useRef(false);
+
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
   const questionRoot = useRef<HTMLDivElement>(null);
@@ -111,10 +186,81 @@ export function QuizFlow({
   const total = answeredBefore + items.length;
   const currentItem = items[index];
 
+  // Put the run seed into the URL on mount (preserving any existing `at` resume position).
+  useEffect(() => {
+    if (!pagedRun || typeof window === 'undefined') return;
+    const nextUrl = buildRunUrl(window.location.href, pagedRun.seed, resumeCursorRef.current, pagedRun.initialPassed ?? 0);
+    if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [pagedRun]);
+
+  // Background load-ahead for paged runs (pages of 10, fetched in memory without touching URL `at`).
+  const loadNextPage = useCallback(async () => {
+    if (!pagedRun || fetchingRef.current || !hasMore) return;
+    const parsed = parseCursor(fetchCursorRef.current);
+    if (!parsed) {
+      setHasMore(false);
+      setRemainingAfterLoaded(0);
+      return;
+    }
+    fetchingRef.current = true;
+    setFetchingMore(true);
+    setFetchError(null);
+    try {
+      const r = await act.bankPageAction({
+        subjects: pagedRun.scope.subjects,
+        concept: pagedRun.scope.concept,
+        sources: pagedRun.scope.sources,
+        difficulty: pagedRun.scope.difficulty,
+        seed: pagedRun.seed,
+        afterHash: parsed.hash,
+        afterId: parsed.id,
+        limit: PAGE_FETCH_SIZE,
+      });
+      if (!r.ok) {
+        setFetchError(r.message);
+        return;
+      }
+      const page = r.data;
+      if (page.items.length > 0) {
+        setItems((prev) => {
+          const seen = new Set(prev.map((q) => q.itemId));
+          const fresh = page.items.filter((q) => !seen.has(q.itemId));
+          return fresh.length > 0 ? [...prev, ...fresh] : prev;
+        });
+        fetchCursorRef.current = page.nextCursor;
+        setHasMore(page.hasMore);
+        setRemainingAfterLoaded(Math.max(0, page.remainingFromPosition - page.items.length));
+      } else {
+        setHasMore(false);
+        setRemainingAfterLoaded(0);
+      }
+    } catch {
+      setFetchError('Could not load the next questions. Check your connection and try again.');
+    } finally {
+      fetchingRef.current = false;
+      setFetchingMore(false);
+    }
+  }, [act, hasMore, pagedRun]);
+
+  useEffect(() => {
+    if (!pagedRun || finished) return;
+    if (shouldLoadAhead(items.length, index, hasMore, fetchingMore)) {
+      void loadNextPage();
+    }
+  }, [fetchingMore, finished, hasMore, index, items.length, loadNextPage, pagedRun]);
+
+  // If the student was waiting for a page and the pool turned out to be empty, close the run cleanly.
+  useEffect(() => {
+    if (pagedRun && !finished && !checkpointOpen && !hasMore && !fetchingMore && index >= items.length) {
+      setFinished(true);
+    }
+  }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
   // Fetch interval preview whenever the current item changes
   useEffect(() => {
-    if (preview || !currentItem || finished) {
+    if (preview || !currentItem || finished || checkpointOpen) {
       setIntervalPreview(null);
       return;
     }
@@ -132,7 +278,7 @@ export function QuizFlow({
       }
     });
     return () => { alive = false; };
-  }, [act, currentItem, finished, preview]);
+  }, [act, checkpointOpen, currentItem, finished, preview]);
 
   // Flush any previously queued offline answers on mount and when back online
   async function flushQueued() {
@@ -187,10 +333,10 @@ export function QuizFlow({
   }, [preview]);
 
   useEffect(() => {
-    if (!focusNewQuestion.current) return;
+    if (!focusNewQuestion.current || checkpointOpen) return;
     focusNewQuestion.current = false;
     stem.current?.focus();
-  }, [index]);
+  }, [checkpointOpen, index]);
 
   useEffect(() => {
     if (!finished || !diagnosticMode || preview) return;
@@ -226,7 +372,7 @@ export function QuizFlow({
 
   // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
   useEffect(() => {
-    if (finished) return;
+    if (finished || checkpointOpen) return;
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
@@ -330,7 +476,12 @@ export function QuizFlow({
       }
       setSyncState('saved');
       setReveal(r.data);
-      setAnswers((list) => [...list, {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'}]);
+      const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
+      setAnswers((list) => [...list, ans]);
+      if (pagedRun) {
+        setStretchAnswers((list) => [...list, ans]);
+        setRunAnswered((n) => n + 1);
+      }
     } catch {
       sending.current = false;
       setBusy(false);
@@ -353,6 +504,36 @@ export function QuizFlow({
     setSourcesOpen(false);
     setReportOpen(false);
     setSyncState(null);
+
+    if (pagedRun) {
+      const currentPaged = items[index] as PagedQuizItem | undefined;
+      if (currentPaged?.posHash && typeof window !== 'undefined') {
+        const cursor = formatCursor(currentPaged.posHash, currentPaged.itemId);
+        resumeCursorRef.current = cursor;
+        window.history.replaceState(null, '', buildRunUrl(window.location.href, pagedRun.seed, cursor, runOffset + index + 1));
+      }
+      const moreAhead = index + 1 < items.length || hasMore;
+      setSelected([]);
+      setConfidence(null);
+      setReveal(null);
+
+      if (!moreAhead) {
+        setFinished(true);
+        return;
+      }
+
+      const nextIndex = index + 1;
+      setIndex(nextIndex);
+
+      if (stretchAnswers.length >= pagedRun.checkpointSize) {
+        setCheckpointOpen(true);
+        return;
+      }
+
+      focusNewQuestion.current = true;
+      return;
+    }
+
     if (index + 1 < items.length) {
       focusNewQuestion.current = true;
       setIndex(index + 1);
@@ -362,6 +543,27 @@ export function QuizFlow({
     } else {
       setFinished(true);
     }
+  }
+
+  function keepGoing() {
+    setStretchAnswers([]);
+    setCheckpointOpen(false);
+    focusNewQuestion.current = true;
+  }
+
+  // Paged run checkpoint summary (every N questions, while more remain)
+  if (pagedRun && checkpointOpen) {
+    const leftAtCheckpoint = Math.max(0, items.length - index) + Math.max(0, remainingAfterLoaded);
+    return (
+      <PagedCheckpointSummary
+        answers={stretchAnswers}
+        runAnswered={runAnswered}
+        leftInScope={leftAtCheckpoint}
+        scopeName={pagedRun.scopeName}
+        backHref={pagedRun.backHref}
+        onKeepGoing={keepGoing}
+      />
+    );
   }
 
   if (finished) {
@@ -375,25 +577,91 @@ export function QuizFlow({
         </div>
       );
     }
+    if (pagedRun) {
+      return (
+        <BankSummary
+          answers={stretchAnswers.length > 0 ? stretchAnswers : answers}
+          runAnswered={runAnswered}
+          runWrong={answers.filter((a) => !a.correct).length}
+          heldInScope={answers.length === 0 ? (pagedRun.heldInScope ?? 0) : 0}
+          nextHref={nextHref}
+          backHref={pagedRun.backHref}
+          bank={{
+            filter: pagedRun.filter,
+            left: 0,
+            scopeName: pagedRun.scopeName,
+            backHref: pagedRun.backHref,
+            backLabel: pagedRun.backLabel,
+            nextConcept: pagedRun.nextConcept,
+            againHref: pagedRun.againHref,
+          }}
+        />
+      );
+    }
     return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
   }
 
   const item = items[index];
-  if (!item) return null;
+  if (!item) {
+    if (pagedRun) {
+      return (
+        <div className="student-stack focus-session">
+          <FocusHeader label={`${pagedRun.scopeName} progress`} exitHref={pagedRun.backHref} mode="bank" />
+          <h1 className="student-h1">Loading next questions…</h1>
+          {fetchError ? (
+            <>
+              <p className="student-error" role="alert">{fetchError}</p>
+              <div className="student-cta-group">
+                <Button size="lg" className="student-cta" onClick={() => void loadNextPage()}>Try again</Button>
+                <LinkButton href={pagedRun.backHref} variant="secondary" size="lg" className="student-cta">
+                  {pagedRun.backLabel}
+                </LinkButton>
+              </div>
+            </>
+          ) : (
+            <p className="student-muted" role="status">Fetching the next page of questions.</p>
+          )}
+        </div>
+      );
+    }
+    return null;
+  }
+
   const position = answeredBefore + index;
   const progressDone = reveal ? position + 1 : position;
   const dueText = shortDate(reveal?.dueOn);
+
+  const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
+  const pagedStatus = pagedRun && pagedLeft !== null
+    ? `Question ${fmt(runOffset + index + 1)} · ${fmt(pagedLeft)} left in ${pagedRun.scopeName}`
+    : undefined;
+  // A stretch ends at the checkpoint or when the run runs out, whichever comes first.
+  const stretchBefore = pagedRun ? Math.max(0, stretchAnswers.length - (reveal ? 1 : 0)) : 0;
+  const pagedStretchDone = pagedRun ? stretchAnswers.length : progressDone;
+  const pagedStretchTotal = pagedRun
+    ? Math.max(1, Math.min(pagedRun.checkpointSize, stretchBefore + 1 + (pagedLeft ?? 0)))
+    : total;
+  const pagedStretchCurrent = pagedRun ? Math.min(stretchBefore, pagedStretchTotal - 1) : position;
+
+  const hasMoreAfterCurrent = pagedRun ? (index + 1 < items.length || hasMore) : index + 1 < items.length;
+  const hittingCheckpoint = Boolean(pagedRun && stretchAnswers.length >= pagedRun.checkpointSize && hasMoreAfterCurrent);
+  const nextLabel = hittingCheckpoint
+    ? 'See checkpoint'
+    : hasMoreAfterCurrent
+      ? 'Next question'
+      : 'See result';
 
   return (
     <>
       <div className="student-stack focus-session q2-session" ref={questionRoot}>
         <FocusHeader
-          label={`${extra ? EXTRA_LABEL : LABEL[mode]} progress`}
-          done={progressDone}
-          current={position}
-          total={total}
-          exitHref={bank?.backHref}
+          label={`${pagedRun ? pagedRun.scopeName : (extra ? EXTRA_LABEL : LABEL[mode])} progress`}
+          done={pagedStretchDone}
+          current={Math.max(0, pagedStretchCurrent)}
+          total={pagedStretchTotal}
+          exitHref={pagedRun?.backHref ?? bank?.backHref}
           mode={mode}
+          runStatus={pagedStatus}
         />
         <h1 className="sr-only">{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
 
@@ -436,7 +704,7 @@ export function QuizFlow({
           selected={selected}
           multiple={item.selectionKind === 'multiple'}
           stemRef={stem}
-          stemLabel={'Question ' + (position + 1) + ' of ' + total}
+          stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
           reviewBasis={item.reviewBasis}
           reviewedAt={item.reviewedAt}
           itemId={preview ? undefined : item.itemId}
@@ -539,7 +807,7 @@ export function QuizFlow({
               </span>
             </div>
             <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance} aria-keyshortcuts="Enter">
-              {index + 1 < items.length ? 'Next question' : 'See result'}
+              {nextLabel}
               <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
             </Button>
           </>
@@ -638,6 +906,50 @@ export function MissPicker({
           </Link>
         </p>
       ) : null}
+    </div>
+  );
+}
+
+function PagedCheckpointSummary({
+  answers,
+  runAnswered,
+  leftInScope,
+  scopeName,
+  backHref,
+  onKeepGoing,
+}: {
+  answers: Answer[];
+  runAnswered: number;
+  leftInScope: number;
+  scopeName: string;
+  backHref: string;
+  onKeepGoing: () => void;
+}) {
+  const right = answers.filter((a) => a.correct).length;
+  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
+
+  return (
+    <div className="student-stack focus-session">
+      <FocusHeader label={`${scopeName} checkpoint`} exitHref={backHref} mode="bank" />
+      <ExaminerScoreMark score={right} total={answers.length} />
+      <h1 className="student-h1">{right} of {answers.length} right.</h1>
+      <p className="student-muted ui-num">
+        {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
+      </p>
+      <AnswerStrip answers={answers} />
+      {sureWrong.length > 0 ? (
+        <p>
+          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
+        </p>
+      ) : null}
+      <div className="student-cta-group">
+        <Button size="lg" className="student-cta" onClick={onKeepGoing}>
+          Keep going
+        </Button>
+        <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
+          Stop here
+        </LinkButton>
+      </div>
     </div>
   );
 }
@@ -800,7 +1112,25 @@ function Summary({
 
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
-function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {answers: Answer[]; nextHref?: string; backHref?: string; bank?: BankContext}) {
+function BankSummary({
+  answers,
+  runAnswered,
+  runWrong,
+  heldInScope = 0,
+  nextHref = '/bank',
+  backHref = '/bank',
+  bank,
+}: {
+  answers: Answer[];
+  runAnswered?: number;
+  /** Paged runs: answers in the whole run that were wrong (they stay wrong after the run ends). */
+  runWrong?: number;
+  /** Paged runs: questions in scope held back by an unfinished baseline or recheck. */
+  heldInScope?: number;
+  nextHref?: string;
+  backHref?: string;
+  bank?: BankContext;
+}) {
   const right = answers.filter((a) => a.correct).length;
   const filter = bank?.filter ?? 'all';
   const startLeft = bank?.left ?? null;
@@ -833,7 +1163,14 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
       <div className="student-stack focus-session">
         <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
         <h1 className="student-h1">{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
-        <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
+        {heldInScope > 0 ? (
+          <p className="student-muted">
+            {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
+            <Link href="/" className="student-link">Back to Home</Link>
+          </p>
+        ) : (
+          <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
+        )}
         {steps}
       </div>
     );
@@ -844,11 +1181,16 @@ function BankSummary({answers, nextHref = '/bank', backHref = '/bank', bank}: {a
       <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
       <ExaminerScoreMark score={right} total={answers.length} />
       <h1 className="student-h1">{right} of {answers.length} right.</h1>
+      {runAnswered && runAnswered > answers.length ? (
+        <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>
+      ) : null}
       <AnswerStrip answers={answers} />
       <p className="student-muted">
         {left === 0
           ? filter === 'wrong'
-            ? `That clears the mistakes in ${scope}.`
+            ? runWrong && runWrong > 0
+              ? `You have been through every mistake in ${scope}. ${fmt(runWrong)} ${runWrong === 1 ? 'is' : 'are'} still wrong and ${runWrong === 1 ? 'comes' : 'come'} back in today’s paper.`
+              : `That clears the mistakes in ${scope}.`
             : `You have answered every question in ${scope}.`
           : left === Infinity
             ? 'Missed questions also come back in today’s paper.'

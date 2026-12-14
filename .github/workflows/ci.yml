@@ -34,6 +34,7 @@ jobs:
       - run: npm run test:e2e:staging
       - run: npm run test:e2e:traps
       - run: npm run test:e2e:guest
+      - run: npm run test:e2e:paging
       - run: npm run test:e2e:lab
       - run: npm run test:draft-native
       - run: npm run test:e2e:draft

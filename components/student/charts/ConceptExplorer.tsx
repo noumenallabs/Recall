@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {useMemo, useState} from 'react';
 import type {BankConcept} from '../../../lib/traps';
+import type {SetSize} from '../../../lib/paged-run';
 import {conceptState, practiceHref} from '../../../lib/bank-links';
 import type {ConceptState} from '../../../lib/bank-links';
 import {UtilityGlyph} from '../../svg/ExamPrimitives';
@@ -32,7 +33,7 @@ const FILTER_GLYPH: Record<ConceptState, 'filter-mastered' | 'filter-all' | 'fil
  * A subject's concepts: single-SVG vector grid (14×14 cells on 17px pitch) with a docked 44px
  * Concept Inspector Strip (eliminating 300–600 tiny Link DOM nodes), plus filter chips and list.
  */
-export function ConceptExplorer({subject, concepts}: {subject: string; concepts: BankConcept[]}) {
+export function ConceptExplorer({subject, concepts, setSize}: {subject: string; concepts: BankConcept[]; setSize?: SetSize}) {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [inspectedId, setInspectedId] = useState<string | null>(null);
@@ -46,7 +47,7 @@ export function ConceptExplorer({subject, concepts}: {subject: string; concepts:
   const q = fold(query.trim());
   const shown = (r: (typeof rows)[number]) => (filter === 'all' || r.state === filter) && (!q || r.key.includes(q));
   const list = rows.filter(shown);
-  const href = (c: BankConcept) => practiceHref({subject, concept: c.conceptId}, c.wrong > 0 ? 'wrong' : c.answered < c.total ? 'unseen' : 'all');
+  const href = (c: BankConcept) => practiceHref({subject, concept: c.conceptId}, c.wrong > 0 ? 'wrong' : c.answered < c.total ? 'unseen' : 'all', setSize);
 
   const cols = 18;
   const pitch = 17;

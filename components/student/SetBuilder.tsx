@@ -4,6 +4,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
+import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
 
 const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
@@ -23,14 +24,16 @@ const DIFFICULTIES: ReadonlyArray<{id: BankDifficulty; label: string}> = [
   {id: 'hard', label: 'Hard (<50%)'},
 ];
 
-const COUNTS = [10, 20, 30, 50] as const;
+const fmt = (x: number) => x.toLocaleString('en-IN');
 
 export function SetBuilder({
   subjects,
   initialCounts,
+  initialSetSize = DEFAULT_SET_SIZE,
 }: {
   subjects: ReadonlyArray<BankSubject>;
   initialCounts: BankSourceCounts | null;
+  initialSetSize?: SetSize;
 }) {
   const router = useRouter();
   const sortedSubjects = useMemo(() => {
@@ -44,7 +47,7 @@ export function SetBuilder({
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>(() => sortedSubjects.map((s) => s.subject));
   const [sources, setSources] = useState<BankSource[]>(['unseen']);
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
-  const [limit, setLimit] = useState<number>(20);
+  const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
 
@@ -66,13 +69,13 @@ export function SetBuilder({
     let alive = true;
     setLoadingCounts(true);
     const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg).then((r) => {
+    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
       if (!alive) return;
       setLoadingCounts(false);
       if (r.ok && r.data) setCounts(r.data);
     });
     return () => { alive = false; };
-  }, [allSelected, selectedSubjects]);
+  }, [allSelected, difficulty, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -95,6 +98,11 @@ export function SetBuilder({
     );
   }
 
+  function pickCheckpointSize(next: SetSize) {
+    setCheckpointSize(next);
+    void realActions.setSetSizeAction(next);
+  }
+
   function startSet() {
     if (selectedSubjects.length === 0) return;
     const params = new URLSearchParams();
@@ -102,7 +110,7 @@ export function SetBuilder({
     if (!allSelected) params.set('subjects', selectedSubjects.join(','));
     params.set('sources', sources.join(','));
     params.set('difficulty', difficulty);
-    params.set('limit', String(limit));
+    params.set('size', String(checkpointSize));
     router.push(`/bank/practice?${params.toString()}`);
   }
 
@@ -111,17 +119,16 @@ export function SetBuilder({
   // sum is a ceiling, not an exact count. One source, or All, gives the exact number.
   const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
   const exact = sources.length === 1;
-  const available = sourceSum === null ? null : Math.min(limit, sourceSum);
-  const noneMatch = available === 0;
+  const noneMatch = sourceSum === 0;
   const startLabel = noSubjects
     ? 'Pick at least one subject'
-    : available === null
-      ? `Start set (up to ${limit})`
+    : sourceSum === null
+      ? 'Start practice'
       : noneMatch
         ? 'No questions match'
-        : exact && difficulty === 'any'
-          ? `Start set of ${available}`
-          : `Start set (up to ${available})`;
+        : exact
+          ? `Start practice (${fmt(sourceSum)})`
+          : `Start practice (up to ${fmt(sourceSum)})`;
 
   return (
     <details className="student-more" style={{marginTop: 16, marginBottom: 16}}>
@@ -142,7 +149,7 @@ export function SetBuilder({
                   onClick={() => toggleSource(s.id)}
                 >
                   <span>{s.label}</span>
-                  {n !== null ? <span className="ui-num">({n})</span> : null}
+                  {n !== null ? <span className="ui-num">({fmt(n)})</span> : null}
                 </button>
               );
             })}
@@ -172,22 +179,25 @@ export function SetBuilder({
         </div>
 
         <div className="student-section">
-          <p className="ui-small"><strong>Length</strong></p>
-          <div className="student-chips" role="radiogroup" aria-label="Number of questions">
-            {COUNTS.map((c) => (
+          <p className="ui-small"><strong>Checkpoint every</strong></p>
+          <div className="student-chips" role="radiogroup" aria-label="Questions before checkpoint">
+            {SET_SIZES.map((c) => (
               <button
                 key={c}
                 type="button"
                 role="radio"
                 className="ui-chip ui-num"
-                aria-checked={limit === c}
-                aria-pressed={limit === c}
-                onClick={() => setLimit(c)}
+                aria-checked={checkpointSize === c}
+                aria-pressed={checkpointSize === c}
+                onClick={() => pickCheckpointSize(c)}
               >
                 {c}
               </button>
             ))}
           </div>
+          <p className="ui-small student-muted">
+            Summary appears every {checkpointSize} questions; keep going until the pool runs out.
+          </p>
         </div>
 
         <div className="student-section">
@@ -222,7 +232,7 @@ export function SetBuilder({
                 onClick={() => toggleSubject(s.subject)}
               >
                 <span>{s.subject}</span>
-                <span className="ui-num">({s.total})</span>
+                <span className="ui-num">({fmt(s.total)})</span>
               </button>
             ))}
           </div>
