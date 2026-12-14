@@ -188,7 +188,7 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
 - **Data:** `activity(days)` for the month. Allow 31 days and the previous month.
 - **Cells:**
   - Each cell shows the day and the number answered.
-  - Shading uses one hue in 3 steps: 1–14, 15–29, 30 or more. Thresholds are relative to `dailySize`.
+  - Shading uses one hue in 3 steps: 1–9, 10–19, 20 or more: under half, half, and a full `dailySize` (20 today).
   - Empty days stay plain. Future days are dashed.
 - **Summary:** days practised so far this month, and subjects ready at the start against now (once 5.3 exists; until then, questions answered).
 - **Copy:** "Missed days stay blank. Nothing resets."
@@ -218,7 +218,7 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
   - `confident_miss`: the blind-spot rule.
   - `due_week`: `due_on` within the next 7 days.
 - **"Saved":** needs a new `traps.saved_items` table and a save button on the reveal. This is a decision for the owner (D5). Leave it out until they decide.
-- **Difficulty:** "easy / medium / hard" only once 5.4 exists. The rule is printed under the control (e.g. "Hard: under 40% of students right, from 50 or more attempts").
+- **Difficulty:** "easy / medium / hard" only once 5.4 exists. The rule is printed under the control ("Easy: over 70% right. Medium: 50 to 70%. Hard: under 50%. Set once a question has 50 first attempts.").
 - **UI:** a sheet with the sources (several can be picked), count 10 / 20 / 30 / 50, and subjects (screen 10). The primary button shows the real total.
 
 ### 5.2 Pick subjects (screen 10)
