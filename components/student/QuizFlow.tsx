@@ -127,6 +127,7 @@ export function QuizFlow({
           unsure: r.data.unsure,
           guess: r.data.guess,
           wrong: r.data.wrong,
+          sameDay: r.data.sameDay,
         });
       }
     });
@@ -537,8 +538,9 @@ export function QuizFlow({
                 ) : null}
               </span>
             </div>
-            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance}>
+            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance} aria-keyshortcuts="Enter">
               {index + 1 < items.length ? 'Next question' : 'See result'}
+              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
             </Button>
           </>
         ) : (
@@ -548,8 +550,10 @@ export function QuizFlow({
             disabled={selected.length === 0 || confidence === null || skippable}
             loading={busy}
             onClick={() => void check()}
+            aria-keyshortcuts="Enter"
           >
             Check answer
+            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
           </Button>
         )}
       </div>
@@ -578,6 +582,16 @@ export function MissPicker({
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [contrast, setContrast] = useState<ContrastCard | null>(null);
+
+  // A second miss on either look-alike concept within 30 days offers the card without a tag.
+  useEffect(() => {
+    if (!conceptId) return;
+    let alive = true;
+    void act.contrastCardAfterMissesAction(conceptId).then((c) => {
+      if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
+    });
+    return () => { alive = false; };
+  }, [act, conceptId]);
 
   async function pick(reason: (typeof REASONS)[number]['value']) {
     if (picked === reason) return;

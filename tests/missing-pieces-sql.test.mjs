@@ -218,23 +218,34 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     assert.equal(phr.projectedRecall, null);
   });
 
-  await t.test('5.4 & D2 option_shares stays null below 50 first attempts and appears at 50', async () => {
+  await t.test('5.4 & D2 option shares are live: null below 50 first attempts, shown from the 50th', async () => {
     const target = qRows.at(-1);
-    // 49 students answer target (first attempts)
+    // 49 students answer (first attempts): 30 pick option 1, 19 pick option 0. No refresh job needed.
+    let last = null;
+    let repeat = null;
     for (let i = 0; i < 49; i++) {
       const st = await newId('student');
-      await answer(st, target.item_id, i < 30 ? 1 : 0, 'sure');
+      last = await answer(st, target.item_id, i < 30 ? 1 : 0, 'sure');
+      if (i === 0) repeat = st;
     }
-    await as(lead, 'recall_lead', 'select study_api.refresh_option_shares()');
-    const below = await answer(await newId('student'), target.item_id, 1, 'sure');
-    assert.equal(below.optionShares, null); // 49 in table before refresh
+    assert.equal(last.optionShares, null); // 49 first attempts
+    // A second answer by the same student is not a first attempt and does not count.
+    const again = await answer(repeat, target.item_id, 0, 'sure');
+    assert.equal(again.optionShares, null);
 
-    // Now refresh -> 50 first attempts (31 picked option 1, 19 picked option 0)
-    await as(lead, 'recall_lead', 'select study_api.refresh_option_shares()');
+    // The 50th student's own answer is counted before shares are returned.
     const at50 = await answer(await newId('student'), target.item_id, 1, 'sure');
     assert.ok(at50.optionShares);
     assert.equal(at50.optionShares.attempts, 50);
     assert.equal(at50.optionShares.shares.find((s) => s.optionIndex === 1).picks, 31);
+    assert.equal(at50.optionShares.shares.find((s) => s.optionIndex === 0).picks, 19);
+    assert.equal(at50.optionShares.correctPct, 62);
+
+    // The repair rebuild gives the same numbers as the trigger.
+    await as(lead, 'recall_lead', 'select study_api.refresh_option_shares()');
+    const rebuilt = await answer(await newId('student'), target.item_id, 1, 'sure');
+    assert.equal(rebuilt.optionShares.attempts, 51);
+    assert.equal(rebuilt.optionShares.shares.find((s) => s.optionIndex === 1).picks, 32);
   });
 
   await t.test('5.5 followable question_issues lifecycle and student isolation', async () => {
@@ -316,6 +327,19 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     assert.equal(set.length, 5);
     assert.ok(set.every((q) => q.conceptId === 'MED-mp-1' || q.conceptId === 'MED-mp-2'));
     assert.ok(!JSON.stringify(set).includes('answerIndex'));
+
+    // Second trigger: two misses on either concept within 30 days, no tag needed.
+    assert.equal(await call(who, 'traps.contrast_card_after_misses($1)', ['MED-mp-1']), null);
+    const a1 = qRows.find((r) => r.concept_id === 'MED-mp-1').item_id;
+    const b1 = qRows.find((r) => r.concept_id === 'MED-mp-2').item_id;
+    await answer(who, a1, 0, 'unsure');
+    assert.equal(await call(who, 'traps.contrast_card_after_misses($1)', ['MED-mp-1']), null);
+    await answer(who, b1, 0, 'unsure');
+    const after = await call(who, 'traps.contrast_card_after_misses($1)', ['MED-mp-1']);
+    assert.equal(after?.cardId, card.cardId);
+    // Older than 30 days no longer counts.
+    await db.query("update traps.attempts set created_at = created_at - interval '31 days' where student_id = $1", [who]);
+    assert.equal(await call(who, 'traps.contrast_card_after_misses($1)', ['MED-mp-2']), null);
   });
 
   await t.test('7.1 & 7.2 server-graded timed mock hides keys, persists answers, and grades accurately', async () => {
@@ -364,5 +388,85 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     const recent = await call(who, 'traps.recent_mocks($1)', [5]);
     assert.equal(recent.length, 1);
     assert.equal(recent[0].sessionId, mock.sessionId);
+  });
+
+  await t.test('7 mock review and confident-miss practice only after submit; held baseline items stay out', async () => {
+    const who = await newId('student');
+    // An unfinished baseline holds its questions: the mock and the builder must not serve them.
+    const base = await call(who, 'traps.start_diagnostic($1)', ['baseline']);
+    // The fixture bank is smaller than a baseline, so it holds every question: no mock can start.
+    assert.equal(base.items.length, qRows.length);
+    await assert.rejects(call(who, 'traps.start_mock($1)', ['ini-cet']), WRONG_STATE);
+    // Hold just three, as a full-size bank would leave most questions free.
+    const keep = base.items.slice(0, 3).map((i) => i.itemId);
+    await db.query(
+      `update traps.diagnostics set item_ids = $2::uuid[],
+        version_ids = (select array_agg(p.version_id order by array_position($2::uuid[], p.item_id)) from traps.published p where p.item_id = any($2::uuid[]))
+       where student_id = $1 and kind = 'baseline'`, [who, keep]);
+    const held = new Set(keep);
+    const mock = await call(who, 'traps.start_mock($1)', ['ini-cet']);
+    assert.ok(mock.items.every((i) => !held.has(i.itemId)));
+    const custom = await call(who, 'traps.bank_custom_set($1::text[], $2::text[], $3, $4)', [null, ['all'], 'any', 50]);
+    assert.ok(custom.every((i) => !held.has(i.itemId)));
+    const counts = await call(who, 'traps.bank_source_counts($1::text[])', [null]);
+    assert.equal(counts.all, qRows.length - held.size);
+
+    // Before submission there is no review and no practice set.
+    await assert.rejects(call(who, 'traps.mock_review($1::uuid)', [mock.sessionId]), WRONG_STATE);
+    await assert.rejects(call(who, 'traps.mock_misses_set($1::uuid, $2)', [mock.sessionId, 20]), WRONG_STATE);
+
+    // Every fixture key is option 1: 0 = Sure-wrong, 1 = Unsure-wrong, 2 = Sure-right.
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [0], 'sure', false, true]);
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 1, [2], 'unsure', false, true]);
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 2, [1], 'sure', false, true]);
+    await call(who, 'traps.submit_mock($1::uuid)', [mock.sessionId]);
+
+    const review = await call(who, 'traps.mock_review($1::uuid)', [mock.sessionId]);
+    assert.deepEqual(review.map((r) => r.itemIndex), [0, 1]); // Sure-and-wrong first
+    assert.deepEqual(review[0].answerIndices, [1]);
+    assert.deepEqual(review[0].selectedIndices, [0]);
+    assert.equal(review[0].options[1].rationale, 'Rationale 1');
+
+    const misses = await call(who, 'traps.mock_misses_set($1::uuid, $2)', [mock.sessionId, 20]);
+    assert.equal(misses.length, 1);
+    assert.equal(misses[0].itemId, mock.items[0].itemId);
+    assert.ok(!JSON.stringify(misses).includes('Rationale'));
+
+    // Another student cannot read this mock's review.
+    await assert.rejects(call(s2, 'traps.mock_review($1::uuid)', [mock.sessionId]), WRONG_STATE);
+  });
+
+  await t.test('4.9 recheck_dropped_set serves the Sure-at-baseline items missed on day 30, and only after both finish', async () => {
+    const who = await newId('student');
+    const picks = qRows.slice(0, 3);
+    const ids = picks.map((r) => r.item_id);
+    const vers = picks.map((r) => r.version_id);
+    await db.query(
+      `insert into traps.diagnostics (student_id, kind, item_ids, version_ids, started_at)
+       values ($1, 'baseline', $2::uuid[], $3::uuid[], clock_timestamp() - interval '1 hour')`, [who, ids, vers]);
+    await answer(who, ids[0], 1, 'sure', 'diagnostic');
+    await answer(who, ids[1], 1, 'sure', 'diagnostic');
+    await answer(who, ids[2], 1, 'unsure', 'diagnostic');
+    await db.query("update traps.diagnostics set finished_at = clock_timestamp() where student_id = $1 and kind = 'baseline'", [who]);
+    assert.deepEqual(await call(who, 'traps.recheck_dropped_set()'), []);
+
+    await db.query(
+      `insert into traps.diagnostics (student_id, kind, item_ids, version_ids, started_at)
+       values ($1, 'recheck', $2::uuid[], $3::uuid[], clock_timestamp())`, [who, ids, vers]);
+    await answer(who, ids[0], 0, 'unsure', 'recheck');
+    await answer(who, ids[1], 1, 'sure', 'recheck');
+    // Not finished yet: nothing to practise.
+    assert.deepEqual(await call(who, 'traps.recheck_dropped_set()'), []);
+    // The last answer closes the recheck.
+    await answer(who, ids[2], 0, 'sure', 'recheck');
+    await db.query("update traps.diagnostics set finished_at = coalesce(finished_at, clock_timestamp()) where student_id = $1 and kind = 'recheck'", [who]);
+
+    const set = await call(who, 'traps.recheck_dropped_set()');
+    // Sure then missed (even answered Unsure on day 30) is in; Unsure at baseline is not.
+    assert.deepEqual(set.map((i) => i.itemId), [ids[0]]);
+    assert.ok(!JSON.stringify(set).includes('Rationale'));
+    // The set matches the comparison's own list.
+    const cmp = await call(who, 'traps.progress()');
+    if (cmp?.comparison?.sureDropped) assert.deepEqual(cmp.comparison.sureDropped.map((d) => d.itemId), [ids[0]]);
   });
 });

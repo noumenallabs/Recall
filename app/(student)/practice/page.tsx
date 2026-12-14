@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {daily, dailyExtra, home, queueSet, requireStudent, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -21,11 +21,43 @@ function parseQueue(raw?: string): QueueName | null {
   return null;
 }
 
-/** Today's paper: the rest of today's set, a named queue, or explicit extra practice. */
-export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string}>}) {
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
+export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string}>}) {
   await requireStudent();
   const params = await searchParams;
   const queue = parseQueue(params.queue);
+
+  const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
+  if (fromMock || params.recheck === 'dropped') {
+    // A mock set is refused while the mock is unsubmitted or not this student's: treat it as empty.
+    const items = fromMock
+      ? ((await mockMissesSet(fromMock, 20).catch(() => null)) ?? [])
+      : ((await recheckDroppedSet(20)) ?? []);
+    const title = fromMock ? 'Confident misses from your mock' : 'Sure at baseline, missed on day 30';
+    const back = fromMock ? {href: '/mock', label: 'Back to Timed mock'} : {href: '/progress', label: 'Back to Mark sheet'};
+    if (items.length === 0) {
+      return (
+        <main className="student-main">
+          <div className="student-stack focus-session">
+            <FocusHeader label={title} />
+            <h1 className="student-h1">{title}</h1>
+            <EmptyState
+              title="Nothing to practise here."
+              body="Either nothing matched, or those questions have since been revised or withdrawn."
+              action={<LinkButton href={back.href} variant="secondary">{back.label}</LinkButton>}
+            />
+          </div>
+        </main>
+      );
+    }
+    return (
+      <main className="student-main">
+        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />
+      </main>
+    );
+  }
 
   if (queue) {
     const items = (await queueSet(queue, 10)) ?? [];

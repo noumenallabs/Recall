@@ -107,6 +107,21 @@ export function SetBuilder({
   }
 
   const noSubjects = selectedSubjects.length === 0;
+  // Sources overlap (a question can be both wrong and due this week), so with several picked the
+  // sum is a ceiling, not an exact count. One source, or All, gives the exact number.
+  const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
+  const exact = sources.length === 1;
+  const available = sourceSum === null ? null : Math.min(limit, sourceSum);
+  const noneMatch = available === 0;
+  const startLabel = noSubjects
+    ? 'Pick at least one subject'
+    : available === null
+      ? `Start set (up to ${limit})`
+      : noneMatch
+        ? 'No questions match'
+        : exact && difficulty === 'any'
+          ? `Start set of ${available}`
+          : `Start set (up to ${available})`;
 
   return (
     <details className="student-more" style={{marginTop: 16, marginBottom: 16}}>
@@ -216,10 +231,10 @@ export function SetBuilder({
         <Button
           size="lg"
           className="student-cta"
-          disabled={noSubjects || loadingCounts}
+          disabled={noSubjects || loadingCounts || noneMatch}
           onClick={startSet}
         >
-          {noSubjects ? 'Pick at least one subject' : `Start set (up to ${limit})`}
+          {startLabel}
         </Button>
       </div>
     </details>

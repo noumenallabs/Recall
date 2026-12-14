@@ -236,7 +236,7 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
 
 ### 5.4 Share of students per option (screen 2)
 
-- **Server:** add a materialized table `traps.option_shares(version_id, option_index, picks, attempts)`, refreshed by a scheduled job.
+- **Server:** keep `traps.option_shares(version_id, option_index, picks)` and `traps.option_share_totals(version_id, attempts)` current with an insert trigger on `traps.attempts`, so no scheduled job is needed. `study_api.refresh_option_shares()` rebuilds both from scratch as a repair tool.
   - Count first attempts only, per version, excluding Hunt and staff accounts.
 - **Privacy:** show shares only when `attempts ≥ 50` (decision D2). They are returned only after grading, inside the `Graded` payload.
 - **UI:** a bar under each option, with the percentage as text and the caption "Share who picked each option, from N first attempts."
@@ -316,7 +316,7 @@ The timed mock stays switched off until the server grades it (`app/(student)/moc
   - Each migration ships with its pgTAP or SQL test in the existing suite.
 - **Performance:**
   - New Home and Mark sheet reads go into the existing `home()` and `progress()` calls, or alongside them in the same `Promise.all`. No extra round trip on first load (`docs/PERF-PLAN.md`).
-  - The option-share refresh runs off the request path.
+  - The option-share trigger does two small upserts on a student's first answer to a version, and nothing on repeat answers.
 - **Telemetry:** none added. Production telemetry needs the owner's approval and a retention period.
 - **Tests:**
   - unit tests for every rule shown to students (intervals, clearance, readiness thresholds, queue definitions);

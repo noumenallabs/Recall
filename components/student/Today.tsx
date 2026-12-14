@@ -146,24 +146,29 @@ export default function Today({
       key: 'slipping',
       title: 'Slipping',
       count: queues.slipping,
-      rule: 'Due for review today.',
+      rule: 'Due today or overdue.',
       href: '/practice?queue=slipping',
     },
     {
       key: 'recent_mistakes',
       title: 'Recent mistakes',
       count: queues.recentMistakes,
-      rule: 'Missed in the last 7 days.',
+      rule: 'Missed on your latest try, in the last 3 days.',
       href: '/practice?queue=recent_mistakes',
     },
     {
       key: 'confident_misses',
       title: 'Confident misses',
       count: queues.confidentMisses,
-      rule: 'Answered Sure, but wrong.',
+      rule: 'Missed while Sure, and not right since.',
       href: '/practice?queue=confident_misses',
     },
   ] : [];
+  // Start the largest queue, 10 at a time (what /practice?queue= serves).
+  const largestQueue = queueCards.reduce<(typeof queueCards)[number] | null>(
+    (best, q) => (q.count > 0 && (!best || q.count > best.count) ? q : best),
+    null,
+  );
 
   return (
     <div className="h2-home">
@@ -268,6 +273,14 @@ export default function Today({
                 </Link>
               ))}
             </div>
+            {largestQueue ? (
+              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta">
+                Start {largestQueue.title.toLowerCase()} ({Math.min(10, largestQueue.count)})
+              </LinkButton>
+            ) : null}
+            {queueCards.some((q) => q.count > 10) ? (
+              <p className="ui-small student-muted">Queues are served 10 at a time.</p>
+            ) : null}
           </section>
         ) : null}
 

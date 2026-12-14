@@ -11,6 +11,7 @@ import {
   type ExamKey,
 } from '../../../lib/onboarding';
 import {
+  bankSubjects,
   finishOnboarding,
   onboardingState,
   requireStudent,
@@ -30,7 +31,10 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
   await requireStudent();
 
   const query = await searchParams;
-  const state = await onboardingState();
+  const [state, subjects] = await Promise.all([onboardingState(), bankSubjects().catch(() => null)]);
+  // The baseline takes up to 20 published questions, spread across subjects.
+  const bankTotal = (subjects ?? []).reduce((n, s) => n + s.total, 0);
+  const baselineCount = subjects && bankTotal > 0 ? Math.min(20, bankTotal) : 20;
   const nextPath = sanitizeNextPath(typeof query.next === 'string' ? query.next : null, '');
 
   const initialExam: ExamKey = state?.exam === 'inicet' ? 'inicet' : 'neetpg';
@@ -95,6 +99,7 @@ export default async function OnboardingPage({searchParams}: {searchParams: Sear
         sittingOptions={sittingOptions}
         examMarks={examMarks}
         nextPath={nextPath || null}
+        baselineCount={baselineCount}
         setupAction={setupAction}
       />
     </main>

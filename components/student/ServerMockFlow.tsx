@@ -161,6 +161,12 @@ export function ServerMockFlow({
           </table>
         </section>
 
+        {result.wrong > 0 ? (
+          <LinkButton href={`/mock/review/${result.sessionId}`} variant="secondary">
+            Review wrong answers
+          </LinkButton>
+        ) : null}
+
         {result.confidentMisses.count > 0 ? (
           <section className="ui-card student-section" aria-label="Confident misses">
             <h2 className="ui-heading">Sure, but wrong</h2>
@@ -176,8 +182,8 @@ export function ServerMockFlow({
                 </li>
               ))}
             </ul>
-            <LinkButton href="/practice?queue=confident_misses" size="lg" className="student-cta">
-              Practise confident misses
+            <LinkButton href={`/practice?mock=${result.sessionId}`} size="lg" className="student-cta">
+              Practise these misses
             </LinkButton>
           </section>
         ) : null}
@@ -420,6 +426,11 @@ export function ServerMockFlow({
                 <span className="ui-num">
                   <strong>{fmtMarks(m.score)}</strong> / {fmtMarks(m.maxScore)}
                 </span>
+                {m.wrong > 0 ? (
+                  <LinkButton href={`/mock/review/${m.sessionId}`} variant="ghost">
+                    Review
+                  </LinkButton>
+                ) : null}
               </li>
             ))}
           </ul>

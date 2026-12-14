@@ -20,6 +20,8 @@ export type OnboardingFlowProps = {
   examMarks: {neetpg: string; inicet: string};
   nextPath?: string | null;
   preview?: boolean;
+  /** Questions in the baseline, from the server (at most 20, fewer when the bank is small). */
+  baselineCount?: number;
   /**
    * One action for the whole setup: saves exam and sitting, marks setup done, then redirects.
    * Form fields: exam, targetSitting, destination, intent ('complete' | 'skip'), nextPath.
@@ -30,6 +32,15 @@ export type OnboardingFlowProps = {
 export const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
 const SAVE_ERROR_COPY = 'Couldn’t save. Check your connection and try again.';
 const SITTING_RANGE_ERROR_COPY = 'Pick a month from now to two years ahead.';
+
+/** Days from today to the first of the chosen month. An estimate: boards announce the exact date later. */
+function daysUntilSitting(value: string, now: Date = new Date()): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const target = Date.parse(`${value}T00:00:00Z`);
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((target - today) / 86_400_000);
+  return Number.isFinite(days) && days >= 0 ? days : null;
+}
 
 type StoredDraft = {
   exam: ExamKey;
@@ -78,6 +89,7 @@ export default function OnboardingFlow({
   examMarks,
   nextPath = null,
   preview = false,
+  baselineCount = 20,
   setupAction,
 }: OnboardingFlowProps) {
   const [hydrated, setHydrated] = useState(false);
@@ -97,6 +109,7 @@ export default function OnboardingFlow({
   const sittingErrorId = useId();
   const examGroupLabelId = useId();
   const ctaHintId = useId();
+  const daysLeft = targetSitting ? daysUntilSitting(targetSitting) : null;
 
   useEffect(() => {
     setHydrated(true);
@@ -283,7 +296,9 @@ export default function OnboardingFlow({
               ))}
             </select>
             <p id={sittingHintId} className="onboard__hint">
-              Leave it blank if you’re not sure yet.
+              {hydrated && daysLeft !== null
+                ? `About ${daysLeft.toLocaleString('en-IN')} ${daysLeft === 1 ? 'day' : 'days'} left. An estimate until the board announces the date.`
+                : 'Leave it blank if you’re not sure yet.'}
             </p>
             {sittingError ? (
               <p id={sittingErrorId} role="alert" className="onboard__error">
@@ -323,7 +338,8 @@ export default function OnboardingFlow({
             ) : (
             <>
             <p id={ctaHintId} className="onboard__hint onboard__hint--center">
-              20 questions, one per subject. Stop after any answer; it’s kept.
+              {baselineCount} questions, one per subject. Mark each Sure, Unsure or Guess. Stop after any answer; it’s kept.
+              The same questions come back as a recheck 30 days after you finish.
             </p>
             <div className="onboard__secondary">
               <button

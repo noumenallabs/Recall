@@ -103,6 +103,13 @@ export async function contrastCardForConceptAction(conceptIdVal:string){
   return {ok:true as const,data:card};
  }catch(e){return fail(e);}
 }
+export async function contrastCardAfterMissesAction(conceptIdVal:string){
+ if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;
+ try{
+  const card=await traps.contrastCardAfterMisses(conceptIdVal.trim());
+  return {ok:true as const,data:card};
+ }catch(e){return fail(e);}
+}
 export async function startMockAction(profile:traps.MockProfileId){
  if(profile!=='neet-pg'&&profile!=='ini-cet')return {ok:false,message:'Choose an exam profile.'} as const;
  return run(()=>traps.startMock(profile));

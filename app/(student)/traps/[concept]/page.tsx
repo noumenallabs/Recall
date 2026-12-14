@@ -14,6 +14,15 @@ const REASON_LABEL: Record<string, string> = {
   trap: 'Fell for a trap',
 };
 
+const MODE_LABEL: Record<string, string> = {
+  daily: 'Today’s paper',
+  practice: 'Practice',
+  retest: 'Retest',
+  hunt: 'Hunt (doesn’t count to clear)',
+  diagnostic: 'Baseline',
+  recheck: 'Recheck',
+};
+
 export default async function ConceptClearancePage({
   params,
 }: {
@@ -39,8 +48,10 @@ export default async function ConceptClearancePage({
     );
   }
 
-  const doneCount = Math.min(2, data.sureCorrect.length);
   const cleared = Boolean(data.clearedAt);
+  // Two qualifying answers clear the concept, so an uncleared one has at most one. Several Sure
+  // answers on the same question, or less than 7 days apart, still count as one.
+  const doneCount = cleared ? 2 : Math.min(1, data.sureCorrect.length);
 
   return (
     <main className="student-main">
@@ -104,7 +115,7 @@ export default async function ConceptClearancePage({
                       {a.confidence ? ` · ${a.confidence}` : ''}
                     </span>
                     <span className="ui-small student-muted">
-                      {formatDay(a.answeredAt.slice(0, 10))} · {a.mode}
+                      {formatDay(a.answeredAt.slice(0, 10))} · {MODE_LABEL[a.mode] ?? a.mode}
                       {a.missReason ? ` · ${REASON_LABEL[a.missReason] ?? a.missReason}` : ''}
                     </span>
                   </div>

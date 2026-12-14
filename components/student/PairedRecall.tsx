@@ -12,7 +12,7 @@ export function PairedRecall({comparison}: {comparison: DiagnosticComparison | n
   if (!comparison || comparison.matched === 0) {
     return (
       <p className="home-muted">
-        No exact question versions were answered in both checks, so there’s no like-for-like comparison.
+        Not enough answers in both checks to compare.
       </p>
     );
   }
@@ -78,8 +78,8 @@ export function PairedRecall({comparison}: {comparison: DiagnosticComparison | n
               </li>
             ))}
           </ul>
-          <LinkButton href="/practice?queue=confident_misses" size="md">
-            Practise confident misses
+          <LinkButton href="/practice?recheck=dropped" size="md">
+            Practise these
           </LinkButton>
         </section>
       ) : null}
@@ -90,7 +90,7 @@ export function PairedRecall({comparison}: {comparison: DiagnosticComparison | n
         </p>
       ) : null}
       <p className="ui-small student-muted">
-        This is performance on repeat questions, not predicted exam readiness.
+        The same questions both times, and a small sample: this is not a measure of learning or of exam readiness.
       </p>
     </div>
   );

@@ -155,6 +155,8 @@ export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_
 // Phase 3 RPCs (reviewed content gates)
 export const listReleasedContrasts=()=>optionalRpc<ContrastCard[]>('select traps.list_released_contrasts() as r');
 export const contrastCardForConcept=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_for_concept($1) as r',[conceptId]);
+/** The look-alike card for a concept, only once either of its concepts was missed twice in 30 days. */
+export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCard>('select traps.contrast_card_after_misses($1) as r',[conceptId]);
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
@@ -165,6 +167,14 @@ export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIn
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const mockResult=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.mock_result($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
+export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null};
+/** Wrong answers in a submitted mock, with keys and rationales. Refused before submission. */
+export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
+/** The mock's Sure-and-wrong questions as a practice set (no keys). */
+export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
+/** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
+export const recheckDroppedSet=(limit=20)=>optionalRpc<QuizItem[]>('select traps.recheck_dropped_set($1) as r',[limit]);
 
 export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey:string|null}){
  return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6,$7::uuid) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged,input.requestKey]);
