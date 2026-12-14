@@ -11,7 +11,7 @@ export const EndCard: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: color.bg, padding: '0 96px', justifyContent: 'center'}}>
       <div
         style={{
-          fontFamily: serif,
+          fontFamily: `'${serif}', serif`,
           fontWeight: 700,
           fontSize: 132,
           letterSpacing: '-0.015em',
@@ -21,7 +21,7 @@ export const EndCard: React.FC = () => {
       >
         Recall
       </div>
-      <div style={{fontFamily: ui, fontSize: 52, lineHeight: 1.3, color: color.ink2, marginTop: 24}}>
+      <div style={{fontFamily: `'${ui}', sans-serif`, fontSize: 52, lineHeight: 1.3, color: color.ink2, marginTop: 24}}>
         NEET-PG and INI-CET practice that{' '}
         <Circle
           color={color.accent}
@@ -36,7 +36,7 @@ export const EndCard: React.FC = () => {
         </Circle>{' '}
         what you miss
       </div>
-      <div style={{fontFamily: hand, fontWeight: 700, fontSize: 72, color: color.trap, marginTop: 64}}>
+      <div style={{fontFamily: `'${hand}', cursive`, fontWeight: 700, fontSize: 72, color: color.trap, marginTop: 64}}>
         Sure, but wrong
       </div>
       <div
@@ -45,7 +45,7 @@ export const EndCard: React.FC = () => {
           alignSelf: 'flex-start',
           backgroundColor: color.accent,
           color: color.accentInk,
-          fontFamily: ui,
+          fontFamily: `'${ui}', sans-serif`,
           fontWeight: 600,
           fontSize: 48,
           padding: '28px 48px',

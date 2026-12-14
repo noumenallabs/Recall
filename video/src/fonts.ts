@@ -12,3 +12,6 @@ export const ui = 'Inter';
 loadFont({family: serif, url: staticFile('fonts/source-serif-4.woff2'), weight: '400 700'});
 loadFont({family: hand, url: staticFile('fonts/caveat.woff2'), weight: '700'});
 loadFont({family: ui, url: staticFile('fonts/inter.woff2'), weight: '400 700'});
+// Recall's interface face is the phone's own system font. Most students are on Android, so the video uses Roboto.
+export const appUi = 'Roboto';
+loadFont({family: appUi, url: staticFile('fonts/roboto.woff2'), weight: '400 700'});
