@@ -1,7 +1,8 @@
 import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
-import type {DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectScore} from '../../lib/traps';
+import {ProgressTabs} from './ProgressTabs';
+import type {ActivityDay, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
 import {formatDay, formatOpensAt, plural} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -141,10 +142,14 @@ export function ProgressView({
   progress,
   home,
   exam = 'neetpg',
+  activityDays = null,
+  readiness = null,
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
+  activityDays?: ActivityDay[] | null;
+  readiness?: SubjectReadinessRow[] | null;
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -152,13 +157,27 @@ export function ProgressView({
   // Same negative-marking rules CalibrationCoach uses: NEET PG -1, INI-CET -1/3 per wrong answer.
   const marksLost = simulateNegativeMarking(blindCount, exam === 'inicet' ? 'ini-cet' : 'neet-pg').marksLostVsSkip;
 
+  const subjectsBlock = (
+    <section className="ms2-section" aria-labelledby="subjects-h">
+      <div className="ms2-section__head">
+        <h2 id="subjects-h" className="ms2-h2">By subject</h2>
+        <span className="ms2-meta">weakest first</span>
+      </div>
+      {progress.subjects.length > 0 ? (
+        <SubjectRows rows={progress.subjects} home={home} />
+      ) : (
+        <p className="ms2-meta">Answer some questions and your subjects show up here, weakest first.</p>
+      )}
+    </section>
+  );
+
   return (
     <div className="ms2">
       <header className="ms2-header">
         <h1 className="ms2-h1">Mark sheet</h1>
         <p className="ms2-meta">
           {progress.answered > 0
-            ? `${progress.answered.toLocaleString('en-IN')} answered${progress.streak > 0 ? ` · ${plural(progress.streak, 'day', 'days')} in a row` : ''}`
+            ? `${progress.answered.toLocaleString('en-IN')} answered`
             : 'Answer some questions and your marks show up here.'}
         </p>
       </header>
@@ -198,17 +217,12 @@ export function ProgressView({
         </p>
       ) : null}
 
-      <section className="ms2-section" aria-labelledby="subjects-h">
-        <div className="ms2-section__head">
-          <h2 id="subjects-h" className="ms2-h2">By subject</h2>
-          <span className="ms2-meta">weakest first</span>
-        </div>
-        {progress.subjects.length > 0 ? (
-          <SubjectRows rows={progress.subjects} home={home} />
-        ) : (
-          <p className="ms2-meta">Answer some questions and your subjects show up here, weakest first.</p>
-        )}
-      </section>
+      <ProgressTabs
+        subjectsSlot={subjectsBlock}
+        readiness={readiness}
+        activityDays={activityDays}
+        today={home.today}
+      />
 
       <section className="ms2-section" aria-labelledby="reasons-h">
         <h2 id="reasons-h" className="ms2-h2">Why you missed</h2>

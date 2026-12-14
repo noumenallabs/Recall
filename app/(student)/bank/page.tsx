@@ -1,10 +1,11 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {bankSubjects, requireStudent} from '../../../lib/traps';
+import {bankSourceCounts, bankSubjects, requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
 import {BankFilterList} from '../../../components/student/BankFilterList';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
+import {SetBuilder} from '../../../components/student/SetBuilder';
 
 export const metadata: Metadata = {title: 'Questions'};
 
@@ -25,8 +26,9 @@ export default async function BankPage({
   searchParams?: Promise<{f?: string | string[]}>;
 }) {
   await requireStudent();
-  const [subjects, params] = await Promise.all([
+  const [subjects, sourceCounts, params] = await Promise.all([
     bankSubjects(),
+    bankSourceCounts(null),
     searchParams ? searchParams : Promise.resolve({} as {f?: string | string[]}),
   ]);
   if (!subjects) redirect('/');
@@ -40,11 +42,14 @@ export default async function BankPage({
     <main className="student-main rd-bank-page">
       <div className="rd-bank-head">
         <h1 className="rd-h1">Questions</h1>
-        {subjects.length > 0 ? (
-          <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">
-            {n(answered)} answered{answered > 0 ? ` · ${pct}% right` : ''}
-          </Link>
-        ) : null}
+        <div className="student-actions-row">
+          <Link href="/mock" className="rd-link">Timed mock</Link>
+          {subjects.length > 0 ? (
+            <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">
+              {n(answered)} answered{answered > 0 ? ` · ${pct}% right` : ''}
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       {subjects.length === 0 ? (
@@ -56,7 +61,10 @@ export default async function BankPage({
           />
         </div>
       ) : (
-        <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
+        <>
+          <SetBuilder subjects={subjects} initialCounts={sourceCounts} />
+          <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
+        </>
       )}
     </main>
   );

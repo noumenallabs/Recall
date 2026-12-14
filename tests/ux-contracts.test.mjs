@@ -14,9 +14,15 @@ test('choosing a confidence never grades: only Check (or Enter) submits', () => 
   assert.doesNotMatch(src('components/student/QuizFlow.tsx'), /autoTagged/);
 });
 
-test('the timed mock is not offered until it is graded on the server', () => {
-  assert.doesNotMatch(src('components/student/Today.tsx'), /href="\/mock"/);
-  assert.doesNotMatch(src('app/(student)/mock/page.tsx'), /MockExamFlow|bankSet/);
+test('the timed mock is graded on the server with no client answer keys', () => {
+  const mockPage = src('app/(student)/mock/page.tsx');
+  assert.doesNotMatch(mockPage, /MockExamFlow|bankSet|answerKeyByItemId/);
+  assert.match(mockPage, /ServerMockFlow/);
+  const mockFlow = src('components/student/ServerMockFlow.tsx');
+  assert.match(mockFlow, /startMockAction/);
+  assert.match(mockFlow, /saveMockAnswerAction/);
+  assert.match(mockFlow, /submitMockAction/);
+  assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
 });
 
 test('writes without a session report failure, not success', () => {

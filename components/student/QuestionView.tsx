@@ -1,8 +1,8 @@
-import {useEffect, useId, useRef, useState, type KeyboardEvent, type Ref} from 'react';
-import {ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton} from '../ui';
-import type {Confidence, OptionState} from '../ui';
-import type {Graded} from '../../lib/traps';
+import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
+import {Bookmark, ChevronRight} from 'lucide-react';
+import {ConfidenceStrip, OptionButton, ShareBar} from '../ui';
+import type {Confidence, ConfidencePreview, OptionState} from '../ui';
+import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
 import {QuestionIssueForm} from './QuestionIssueForm';
 
@@ -29,6 +29,18 @@ type QuestionViewProps = {
   askConfidence: boolean;
   confidence: Confidence | null;
   onConfidence: (value: Confidence) => void;
+  /** Interval preview (days) per confidence choice before grading. */
+  intervalPreview?: ConfidencePreview | null;
+  /** Shows keyboard shortcut badges and sets aria-keyshortcuts. */
+  showShortcuts?: boolean;
+  /** Exam marking scheme for negative-mark callout on Sure-but-wrong. */
+  exam?: 'neetpg' | 'inicet';
+  /** Bookmark state on reveal (Phase 2 D5). */
+  saved?: boolean;
+  onToggleSave?: () => void;
+  saveBusy?: boolean;
+  /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
+  syncState?: 'saved' | 'local' | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
   reveal: GradeFeedback | null;
   /** When true, QuizFlow renders the sticky-bar Sources / Report controls and toggles open panels via props. */
@@ -39,28 +51,54 @@ type QuestionViewProps = {
 
 const CONFIDENCE_WORD: Record<Confidence, string> = {sure: 'sure', unsure: 'unsure', guess: 'guessing'};
 
-function verdictParts(correct: boolean, askConfidence: boolean, confidence: Confidence | null): {
+function verdictParts(
+  correct: boolean,
+  askConfidence: boolean,
+  confidence: Confidence | null,
+  exam: 'neetpg' | 'inicet' = 'neetpg',
+): {
   heading: string;
   meta: string | null;
+  lossNote: string | null;
   tone: 'blue' | 'pen';
 } {
   if (correct) {
+    if (askConfidence && confidence === 'guess') {
+      return {
+        heading: 'Guessed right: this comes back tomorrow.',
+        meta: null,
+        lossNote: null,
+        tone: 'blue',
+      };
+    }
+    if (askConfidence && confidence === 'sure') {
+      return {
+        heading: 'Sure and right.',
+        meta: null,
+        lossNote: null,
+        tone: 'blue',
+      };
+    }
     return {
       heading: 'Right.',
-      meta: askConfidence && confidence && confidence !== 'sure' ? `You were ${CONFIDENCE_WORD[confidence]}.` : null,
+      meta: askConfidence && confidence ? `You were ${CONFIDENCE_WORD[confidence]}.` : null,
+      lossNote: null,
       tone: 'blue',
     };
   }
   if (askConfidence && confidence === 'sure') {
+    const loss = exam === 'inicet' ? '−⅓ mark in INI-CET' : '−1 mark in NEET-PG';
     return {
-      heading: 'Sure, and wrong.',
-      meta: 'That makes it a trap. On exam day it costs a mark.',
+      heading: 'Sure, but wrong',
+      meta: 'That makes it a trap. It comes back tomorrow.',
+      lossNote: loss,
       tone: 'pen',
     };
   }
   return {
     heading: 'Wrong.',
     meta: askConfidence && confidence ? `You were ${CONFIDENCE_WORD[confidence]}.` : null,
+    lossNote: null,
     tone: 'pen',
   };
 }
@@ -91,6 +129,30 @@ function optionState(index: number, selected: readonly number[], answer: readonl
   return selected.includes(index) ? 'selected' : 'idle';
 }
 
+export function renderStemWithFindings(stem: string, findings?: readonly StemFinding[] | null): ReactNode {
+  if (!findings || findings.length === 0) return stem;
+  const valid = findings
+    .filter((f) => Number.isInteger(f.start) && Number.isInteger(f.end) && f.start >= 0 && f.end > f.start && f.end <= stem.length)
+    .sort((a, b) => a.start - b.start);
+  if (valid.length === 0) return stem;
+
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  for (let i = 0; i < valid.length; i++) {
+    const f = valid[i];
+    if (f.start < cursor) continue;
+    if (f.start > cursor) nodes.push(<Fragment key={`t-${i}`}>{stem.slice(cursor, f.start)}</Fragment>);
+    nodes.push(
+      <mark key={`m-${i}`} className="mp-finding">
+        {stem.slice(f.start, f.end)}
+      </mark>,
+    );
+    cursor = f.end;
+  }
+  if (cursor < stem.length) nodes.push(<Fragment key="t-end">{stem.slice(cursor)}</Fragment>);
+  return nodes;
+}
+
 export function reviewSources(raw?: GradeFeedback['sources']) {
   return (raw ?? []).filter((source) => {
     try {
@@ -118,6 +180,13 @@ export function QuestionView({
   askConfidence,
   confidence,
   onConfidence,
+  intervalPreview = null,
+  showShortcuts = false,
+  exam = 'neetpg',
+  saved = false,
+  onToggleSave,
+  saveBusy = false,
+  syncState = null,
   reveal,
   externalMetaControls = false,
   sourcesOpen = false,
@@ -145,8 +214,6 @@ export function QuestionView({
         .filter((index) => !answer.includes(index) && !chosenWrong.includes(index))
     : [];
 
-  // The certainty row is always in view before the reveal, so the student sees the second step is coming;
-  // it switches on once an answer is picked.
   const showConfidence = askConfidence && reveal === null;
   const confidenceReady = showConfidence && chosen.length > 0;
   const sources = reviewSources(reveal?.sources);
@@ -182,176 +249,232 @@ export function QuestionView({
     }
   }, [confidenceReady, chosenKey]);
 
-  const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence) : null;
+  const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence, exam) : null;
   const canReport = Boolean(
     reveal && itemId && versionId && uuid.test(itemId) && uuid.test(versionId) && reveal.versionId === versionId,
   );
+  const optionShares = reveal?.optionShares && reveal.optionShares.attempts >= 50 ? reveal.optionShares : null;
+  const shareByIndex = new Map((optionShares?.shares ?? []).map((s) => [s.optionIndex, s.pct]));
+  const findings = reveal?.findings && reveal.findings.length > 0 ? reveal.findings : null;
 
   return (
-    <div className={`q2-question${reveal ? ' q2-question--revealed' : ''}`}>
-      {reveal && verdict ? (
-        <div className="q2-verdict-wrap">
-          <p
-            className="student-reveal__verdict q2-verdict"
-            data-correct={reveal.correct}
-            data-tone={verdict.tone}
-            role="status"
-            aria-live="polite"
-            tabIndex={-1}
-          >
-            {verdict.heading}
-            <span className="sr-only">
-              {verdict.meta ? ` ${verdict.meta}` : ''}
-              {reveal.correct
-                ? ` Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`
-                : ` ${multiple ? 'Your choices' : 'Your answer'}: ${chosen.length > 0 ? chosen.map(letter).join(', ') : 'none'}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`}
-            </span>
-          </p>
-          {verdict.meta ? <p className="q2-verdict__meta">{verdict.meta}</p> : null}
-        </div>
-      ) : (
-        <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
-          {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
-          {stem}
-        </h2>
-      )}
-
-      {multiple && !reveal ? <p className="ui-small student-question__prompt">Select all that apply.</p> : null}
-
-      <div
-        role={multiple ? 'group' : 'radiogroup'}
-        aria-label={multiple ? 'Options, select all that apply' : 'Options'}
-        className={`student-options q2-options${reveal ? ' q2-options--compact' : ''}`}
-      >
-        {options.map((option, index) => (
-          <OptionButton
-            key={index}
-            ref={(node) => { optionRefs.current[index] = node; }}
-            letter={letter(index)}
-            state={optionState(index, chosen, answer, reveal !== null)}
-            ringedWrong={reveal !== null && !reveal.correct && confidence === 'sure'}
-            compact={reveal !== null}
-            disabled={reveal !== null}
-            onClick={() => onSelect(index)}
-            onKeyDown={(event) => onOptionKeyDown(event, index)}
-            role={multiple ? 'checkbox' : 'radio'}
-            aria-checked={chosen.includes(index)}
-            tabIndex={multiple || reveal !== null ? 0 : index === activeRadioIndex ? 0 : -1}
-          >
-            {option}
-          </OptionButton>
-        ))}
-      </div>
-
-      {showConfidence ? (
-        <div ref={confidenceRef} className="q2-confidence-wrap student-question__confidence">
-          <p className="q2-confidence__label" id={promptId}>
-            How sure are you?
-            {confidenceReady ? null : <span className="q2-confidence__wait"> Pick an answer first.</span>}
-          </p>
-          <ConfidenceStrip
-            label="How sure are you?"
-            labelId={promptId}
-            value={confidence}
-            onChange={onConfidence}
-            disabled={!confidenceReady}
-          />
-        </div>
-      ) : null}
-
-      {reveal ? (
-        <div className="q2-reveal">
-          <div className="q2-why-list" aria-label="Explanation">
-            {answer.map((index) => (
-              <section key={`ok-${index}`} className="q2-why q2-why--ok">
-                <p>
-                  <strong>Why {letter(index)}.</strong>{' '}
-                  {cleanRationale(reveal.options[index].rationale)}
-                </p>
-              </section>
-            ))}
-
-            {chosenWrong.map((index) => (
-              <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
-                <p>
-                  <strong>Why not {letter(index)}.</strong>{' '}
-                  {reveal.options[index].rationale}
-                </p>
-              </section>
-            ))}
-
-            {otherDistractors.length > 0 ? (
-              <div className="q2-others">
-                <button
-                  type="button"
-                  className="q2-others__toggle"
-                  aria-expanded={othersOpen}
-                  onClick={() => setOthersOpen((v) => !v)}
-                >
-                  <ChevronRight
-                    size={15}
-                    className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
-                    aria-hidden="true"
-                  />
-                  <span>Why not {joinLetters(otherDistractors)}</span>
-                </button>
-                {othersOpen ? (
-                  <div className="q2-others__list">
-                    {otherDistractors.map((index) => (
-                      <section key={`other-${index}`} className="q2-why q2-why--other">
-                        <p>
-                          <strong>Why not {letter(index)}.</strong>{' '}
-                          {reveal.options[index].rationale}
-                        </p>
-                      </section>
-                    ))}
-                  </div>
+    <div className={`q2-question mp-quiz-split${reveal ? ' q2-question--revealed' : ''}`}>
+      <div className="mp-quiz-split__left">
+        {reveal && verdict ? (
+          <div className="q2-verdict-wrap">
+            <div className="mp-reveal-head">
+              <p
+                className="student-reveal__verdict q2-verdict"
+                data-correct={reveal.correct}
+                data-tone={verdict.tone}
+                role="status"
+                aria-live="polite"
+                tabIndex={-1}
+              >
+                {verdict.heading}
+                <span className="sr-only">
+                  {verdict.lossNote ? ` ${verdict.lossNote}.` : ''}
+                  {verdict.meta ? ` ${verdict.meta}` : ''}
+                  {reveal.correct
+                    ? ` Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`
+                    : ` ${multiple ? 'Your choices' : 'Your answer'}: ${chosen.length > 0 ? chosen.map(letter).join(', ') : 'none'}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answer.map(letter).join(', ')}.`}
+                </span>
+              </p>
+              <div className="student-actions-row">
+                {syncState ? (
+                  <span className="mp-sync-pill" data-state={syncState}>
+                    {syncState === 'local' ? 'On this phone' : 'Saved'}
+                  </span>
+                ) : null}
+                {onToggleSave ? (
+                  <button
+                    type="button"
+                    className="mp-save-btn"
+                    aria-pressed={saved}
+                    disabled={saveBusy}
+                    onClick={onToggleSave}
+                  >
+                    <Bookmark size={16} strokeWidth={1.8} aria-hidden="true" />
+                    <span>{saved ? 'Saved' : 'Save'}</span>
+                  </button>
                 ) : null}
               </div>
-            ) : null}
+            </div>
+            {verdict.lossNote ? <p className="mp-verdict-loss ui-num">{verdict.lossNote}</p> : null}
+            {verdict.meta ? <p className="q2-verdict__meta">{verdict.meta}</p> : null}
           </div>
+        ) : null}
 
-          {!externalMetaControls ? (
-            <>
-              {due ? (
-                <p className="student-question__due">
-                  Review again <time dateTime={due}>{formatDay(due)}</time>.
-                </p>
+        <h2 className="student-stem q2-stem" tabIndex={-1} ref={stemRef}>
+          {stemLabel ? <span className="sr-only">{stemLabel}{'. '}</span> : null}
+          {findings ? renderStemWithFindings(stem, findings) : stem}
+        </h2>
+        {findings ? (
+          <p className="ui-small student-muted">Underlined: the findings that decide it.</p>
+        ) : null}
+      </div>
+
+      <div className="mp-quiz-split__right">
+        {multiple && !reveal ? <p className="ui-small student-question__prompt">Select all that apply.</p> : null}
+
+        <div
+          role={multiple ? 'group' : 'radiogroup'}
+          aria-label={multiple ? 'Options, select all that apply' : 'Options'}
+          className={`student-options q2-options${reveal ? ' q2-options--compact' : ''}`}
+        >
+          {options.map((option, index) => {
+            const pct = shareByIndex.get(index);
+            const isCorrectOpt = answer.includes(index);
+            const isPickedOpt = chosen.includes(index);
+            return (
+              <div key={index} className="mp-option-wrap">
+                <OptionButton
+                  ref={(node) => { optionRefs.current[index] = node; }}
+                  letter={letter(index)}
+                  state={optionState(index, chosen, answer, reveal !== null)}
+                  ringedWrong={reveal !== null && !reveal.correct && confidence === 'sure'}
+                  compact={reveal !== null}
+                  disabled={reveal !== null}
+                  aria-keyshortcuts={showShortcuts && !reveal ? letter(index) : undefined}
+                  onClick={() => onSelect(index)}
+                  onKeyDown={(event) => onOptionKeyDown(event, index)}
+                  role={multiple ? 'checkbox' : 'radio'}
+                  aria-checked={isPickedOpt}
+                  tabIndex={multiple || reveal !== null ? 0 : index === activeRadioIndex ? 0 : -1}
+                >
+                  {option}
+                </OptionButton>
+                {optionShares && pct !== undefined ? (
+                  <ShareBar
+                    percent={pct}
+                    isCorrect={isCorrectOpt}
+                    isPicked={isPickedOpt && !isCorrectOpt}
+                    label={`${pct}% picked option ${letter(index)}`}
+                  />
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        {optionShares ? (
+          <p className="ui-small student-muted ui-num">
+            Share who picked each option, from {optionShares.attempts.toLocaleString('en-IN')} first attempts.
+          </p>
+        ) : null}
+
+        {showConfidence ? (
+          <div ref={confidenceRef} className="q2-confidence-wrap student-question__confidence">
+            <p className="q2-confidence__label" id={promptId}>
+              How sure are you?
+              {confidenceReady ? null : <span className="q2-confidence__wait"> Pick an answer first.</span>}
+            </p>
+            <ConfidenceStrip
+              label="How sure are you?"
+              labelId={promptId}
+              value={confidence}
+              onChange={onConfidence}
+              disabled={!confidenceReady}
+              preview={intervalPreview}
+              showShortcuts={showShortcuts}
+            />
+          </div>
+        ) : null}
+
+        {reveal ? (
+          <div className="q2-reveal">
+            <div className="q2-why-list" aria-label="Explanation">
+              {answer.map((index) => (
+                <section key={`ok-${index}`} className="q2-why q2-why--ok">
+                  <p>
+                    <strong>Why {letter(index)}.</strong>{' '}
+                    {cleanRationale(reveal.options[index].rationale)}
+                  </p>
+                </section>
+              ))}
+
+              {chosenWrong.map((index) => (
+                <section key={`wrong-${index}`} className="q2-why q2-why--wrong">
+                  <p>
+                    <strong>Why not {letter(index)}.</strong>{' '}
+                    {reveal.options[index].rationale}
+                  </p>
+                </section>
+              ))}
+
+              {otherDistractors.length > 0 ? (
+                <div className="q2-others">
+                  <button
+                    type="button"
+                    className="q2-others__toggle"
+                    aria-expanded={othersOpen}
+                    onClick={() => setOthersOpen((v) => !v)}
+                  >
+                    <ChevronRight
+                      size={15}
+                      className={`q2-others__chev${othersOpen ? ' q2-others__chev--open' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>Why not {joinLetters(otherDistractors)}</span>
+                  </button>
+                  {othersOpen ? (
+                    <div className="q2-others__list">
+                      {otherDistractors.map((index) => (
+                        <section key={`other-${index}`} className="q2-why q2-why--other">
+                          <p>
+                            <strong>Why not {letter(index)}.</strong>{' '}
+                            {reveal.options[index].rationale}
+                          </p>
+                        </section>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               ) : null}
-              <details className="student-review-details">
-                <summary>Sources</summary>
-                <SourcesList
-                  reviewBasis={reviewBasis}
-                  reviewed={reviewed}
-                  shownVersion={shownVersion}
-                  sources={sources}
-                />
-              </details>
-              {canReport && itemId && versionId ? (
-                <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
-              ) : null}
-            </>
-          ) : (
-            <>
-              {sourcesOpen ? (
-                <section className="q2-meta-panel" aria-label="Review and sources">
+            </div>
+
+            {!externalMetaControls ? (
+              <>
+                {due ? (
+                  <p className="student-question__due">
+                    Review again <time dateTime={due}>{formatDay(due)}</time>.
+                  </p>
+                ) : null}
+                <details className="student-review-details">
+                  <summary>Sources</summary>
                   <SourcesList
                     reviewBasis={reviewBasis}
                     reviewed={reviewed}
                     shownVersion={shownVersion}
                     sources={sources}
                   />
-                </section>
-              ) : null}
-              {reportOpen && canReport && itemId && versionId ? (
-                <section className="q2-meta-panel" aria-label="Report question issue">
-                  <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
-                </section>
-              ) : null}
-            </>
-          )}
-        </div>
-      ) : null}
+                </details>
+                {canReport && itemId && versionId ? (
+                  <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} />
+                ) : null}
+              </>
+            ) : (
+              <>
+                {sourcesOpen ? (
+                  <section className="q2-meta-panel" aria-label="Review and sources">
+                    <SourcesList
+                      reviewBasis={reviewBasis}
+                      reviewed={reviewed}
+                      shownVersion={shownVersion}
+                      sources={sources}
+                    />
+                  </section>
+                ) : null}
+                {reportOpen && canReport && itemId && versionId ? (
+                  <section className="q2-meta-panel" aria-label="Report question issue">
+                    <QuestionIssueForm key={versionId} itemId={itemId} versionId={versionId} inline />
+                  </section>
+                ) : null}
+              </>
+            )}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

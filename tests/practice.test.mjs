@@ -320,7 +320,9 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   for (const item of resumed.items) await answer(s1, item.itemId, 2, 'sure', 'recheck');
   const summary = await call(s1, 'traps.diagnostic_summary($1)', ['recheck']);
   assert.equal(summary.result.answered, 20);
-  assert.deepEqual(summary.comparison, {matched:20, baselineCorrect:10, recheckCorrect:20, excluded:0});
+  assert.deepEqual({matched: summary.comparison.matched, baselineCorrect: summary.comparison.baselineCorrect, recheckCorrect: summary.comparison.recheckCorrect, excluded: summary.comparison.excluded}, {matched:20, baselineCorrect:10, recheckCorrect:20, excluded:0});
+  assert.equal(summary.comparison.byConfidence.sure.total, 10);
+  assert.equal(summary.comparison.byConfidence.unsure.recheckRight, 10);
   p = await call(s1, 'traps.progress()');
   assert.deepEqual(p.comparison, summary.comparison);
   assert.equal(p.recheck.correct, 20);
@@ -498,7 +500,8 @@ test('daily practice, diagnostic, recheck and progress', async t => {
   const result = await call(who,'traps.diagnostic_summary($1)',['recheck']);
   assert.ok(result.result.finishedAt);
   assert.equal(result.result.answered,17);
-  assert.deepEqual(result.comparison,{matched:17,baselineCorrect:17,recheckCorrect:17,excluded:3});
+  assert.deepEqual({matched: result.comparison.matched, baselineCorrect: result.comparison.baselineCorrect, recheckCorrect: result.comparison.recheckCorrect, excluded: result.comparison.excluded},{matched:17,baselineCorrect:17,recheckCorrect:17,excluded:3});
+  assert.equal(result.comparison.byConfidence.sure.recheckRight, 17);
   const other = await newId('student');
   assert.deepEqual(await call(other,'traps.diagnostic_summary($1)',['recheck']),{result:null,comparison:null});
   await assert.rejects(call(who,'traps.answer($1::uuid,2,$2,$3)',[replacement.itemId,'sure','daily']),/question version required/);

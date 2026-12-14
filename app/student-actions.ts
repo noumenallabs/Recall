@@ -6,7 +6,7 @@ import * as traps from '../lib/traps';
 // The database re-checks ownership, ranges and rate limits.
 
 // skippable: this question cannot be answered now; the flow may move past it.
-type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean};
+type Result<T>={ok:true;data:T}|{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean};
 const uuid=/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 const conceptId=/^[A-Z]{3}-[a-z0-9-]{1,72}$/;
 const date=/^\d{4}-\d{2}-\d{2}$/;
@@ -14,13 +14,13 @@ const text=(v:unknown,max:number)=>typeof v==='string'&&v.trim().length>0&&v.len
 const optKey=(v:unknown):string|null=>typeof v==='string'&&uuid.test(v)?v:null;
 const optInt=(v:unknown,max:number)=>v===null||(Number.isInteger(v)&&(v as number)>=0&&(v as number)<=max);
 
-function fail(error:unknown):{ok:false;message:string;skippable?:boolean}{
+function fail(error:unknown):{ok:false;message:string;skippable?:boolean;sessionExpired?:boolean;versionChanged?:boolean}{
  const code=traps.errorCode(error);
- if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.'};
+ if(code==='42501')return {ok:false,message:'Your account cannot do that. Sign in again.',sessionExpired:true};
  if(code==='22023')return {ok:false,message:'Check the details and try again.'};
  if(code==='55000'){
   // Only the database's own fixed texts are matched; nothing from it is shown as is.
-  const text=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
+  const msg=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
   const known:Record<string,string>={
    'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
    'item not available':'This question is no longer available. It was not graded.',
@@ -31,15 +31,23 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean}{
    'already finished':'This baseline is already finished. Open Progress to see your result.',
    'no recent wrong answer':'That answer could not be found. Carry on with the next question.',
    'recheck not open yet':'The recheck opens 30 days after your baseline.',
+   'mock session not found':'That mock session could not be found.',
+   'mock already submitted':'This mock has already been submitted.',
+   'mock deadline passed':'The time limit for this mock has passed.',
   };
-  return {ok:false,message:known[text]??'That is no longer available. Go back to Today and try again.',skippable:['item not available','question version changed','answer already saved'].includes(text)};
+  return {
+   ok:false,
+   message:known[msg]??'That is no longer available. Go back to Today and try again.',
+   skippable:['item not available','question version changed','answer already saved'].includes(msg),
+   versionChanged:msg==='question version changed',
+  };
  }
  return {ok:false,message:'Something went wrong. Please try again. Answers that were checked and saved are kept.'};
 }
 async function run<T>(f:()=>Promise<T|null>):Promise<Result<T>>{
  try{
   const data=await f();
-  if(data===null)return {ok:false,message:'Your session ended. Sign in again.'};
+  if(data===null)return {ok:false,message:'Your session ended. Sign in again.',sessionExpired:true};
   return {ok:true,data};
  }catch(e){return fail(e);}
 }
@@ -71,10 +79,45 @@ export async function answerAction(input:{itemId:string;versionId:string;selecte
  if(typeof input.versionId!=='string'||!uuid.test(input.versionId))
   return {ok:false,message:'Recall was updated. Refresh the page to keep practising.'} as const;
  const r=await run(()=>traps.answer({...input,requestKey:optKey(input.requestKey)}));
- // Daily, baseline and recheck sessions run on a fixed set: refreshing their page mid-session
- // would swap the screen (a finished baseline renders as "nothing to take"). Pages are dynamic,
- // so Today reloads fresh anyway.
  if(r.ok&&!['daily','diagnostic','recheck'].includes(input.mode))revalidatePath('/');
+ return r;
+}
+export async function previewIntervalsAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ return run(()=>traps.previewIntervals(itemId));
+}
+export async function toggleSavedItemAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ return run(()=>traps.toggleSavedItem(itemId));
+}
+export async function bankSourceCountsAction(subjects:string[]|null){
+ const clean=Array.isArray(subjects)&&subjects.length>0
+  ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ return run(()=>traps.bankSourceCounts(clean));
+}
+export async function contrastCardForConceptAction(conceptIdVal:string){
+ if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;
+ try{
+  const card=await traps.contrastCardForConcept(conceptIdVal.trim());
+  return {ok:true as const,data:card};
+ }catch(e){return fail(e);}
+}
+export async function startMockAction(profile:traps.MockProfileId){
+ if(profile!=='neet-pg'&&profile!=='ini-cet')return {ok:false,message:'Choose an exam profile.'} as const;
+ return run(()=>traps.startMock(profile));
+}
+export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean}){
+ if(!input||!uuid.test(input.sessionId)||!Number.isInteger(input.itemIndex)||input.itemIndex<0
+  ||!Array.isArray(input.selectedIndices)
+  ||!(input.confidence===null||['sure','unsure','guess'].includes(input.confidence)))
+  return {ok:false,message:'Check your mock answer.'} as const;
+ return run(()=>traps.saveMockAnswer(input));
+}
+export async function submitMockAction(sessionId:string){
+ if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
+ const r=await run(()=>traps.submitMock(sessionId));
+ if(r.ok)revalidatePath('/mock');
  return r;
 }
 export async function diagnosticSummaryAction(kind:'baseline'|'recheck'){

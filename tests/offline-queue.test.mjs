@@ -44,10 +44,10 @@ test('flushOfflineQueue retains failed items and clears succeeded ones', async (
     throw new Error('network down');
   }, store);
 
-  assert.deepEqual(first, {sent: 1, failed: 2, remaining: 2});
+  assert.deepEqual(first, {sent: 1, failed: 2, remaining: 2, versionChanged: []});
   assert.deepEqual(readOfflineQueue(store).map((x) => x.idempotencyKey), ['fail-1', 'throw-1']);
 
   const second = await flushOfflineQueue(async () => true, store);
-  assert.deepEqual(second, {sent: 2, failed: 0, remaining: 0});
+  assert.deepEqual(second, {sent: 2, failed: 0, remaining: 0, versionChanged: []});
   assert.equal(getOfflineQueueCount(store), 0);
 });

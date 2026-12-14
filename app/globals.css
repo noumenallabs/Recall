@@ -3846,3 +3846,445 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 /* Subject logo (SubjectMark): glyph + pen stroke in the subject's colour. Text beside it stays in ink. */
 .ui-subject-mark { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; flex: none; }
 .subject-head { display: flex; align-items: center; gap: var(--space-3); }
+
+/* ==========================================================================
+   Missing Pieces (Phases 1–4): Palette, ShareBar, Timeline, Confidence preview,
+   Tablet split-column quiz, Findings underline, Calendar, Readiness, Set Builder,
+   Look-alike contrast cards, Followable reports, and Server-graded Mock.
+   Token-only: zero raw colours; radius/font-size strictly from DESIGN.md scale.
+   ========================================================================== */
+
+/* Confidence strip with interval preview & keyboard hints */
+.mp-confidence-wrap { display: grid; gap: var(--space-2); }
+.mp-confidence-wrap .ui-confidence__option {
+  flex-direction: column;
+  padding: var(--space-2);
+  gap: 2px;
+}
+.mp-confidence__main { display: inline-flex; align-items: center; gap: var(--space-1); }
+.mp-confidence__preview { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-2); }
+.ui-confidence__option[aria-checked="true"] .mp-confidence__preview { color: var(--accent); }
+.mp-confidence__rule { margin: 0; }
+.mp-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+/* Option share bar (Phase 2 §5.4) */
+.mp-option-wrap { display: grid; gap: var(--space-1); }
+.mp-sharebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+}
+.mp-sharebar__track {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.mp-sharebar__fill {
+  display: block;
+  height: 100%;
+  background: var(--ink-blue-soft);
+  border-radius: inherit;
+}
+.mp-sharebar[data-tone="correct"] .mp-sharebar__fill { background: var(--ok); }
+.mp-sharebar[data-tone="picked"] .mp-sharebar__fill { background: var(--pen); }
+.mp-sharebar__pct { font-size: 13px; line-height: 18px; color: var(--ink-2); text-align: right; }
+
+/* Stem findings underline (Phase 3 §6.1) */
+.mp-finding {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Reveal verdict & action bar (Phase 1 §4.2, Phase 2 D5) */
+.mp-reveal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-verdict-loss {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--pen);
+}
+.mp-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.mp-save-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Offline / expired-session queue banner (Phase 1 §4.11) */
+.mp-offline-banner {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--trap-soft);
+  border: 1px solid var(--pen);
+  border-radius: var(--radius-s);
+}
+.mp-offline-banner__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.mp-sync-pill[data-state="local"] {
+  border-color: var(--pen);
+  background: var(--trap-soft);
+  color: var(--pen);
+}
+.mp-sync-pill[data-state="saved"] {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* Tablet 2-column quiz layout >= 900px (Phase 1 §4.6) */
+@media (min-width: 900px) {
+  main:has(.mp-quiz-split) {
+    max-width: 1040px;
+  }
+  .mp-quiz-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+  .mp-quiz-split__left {
+    position: sticky;
+    top: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+  }
+  .mp-quiz-split__right {
+    display: grid;
+    gap: var(--space-4);
+  }
+}
+
+/* Named queue cards & 7-day strip on Home (Phase 1 §4.1) */
+.mp-queue-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.mp-queue-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  text-decoration: none;
+  color: var(--ink);
+}
+.mp-queue-card:hover {
+  border-color: var(--ink-blue);
+  background: var(--surface-2);
+}
+.mp-queue-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-queue-card__count {
+  font-family: var(--font-hand);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--pen);
+}
+.mp-queue-card__count[data-zero="true"] {
+  color: var(--ink-3);
+}
+.mp-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.mp-week-day {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.mp-week-day[data-level="1"] { background: var(--accent-soft); border-color: var(--ink-blue-soft); }
+.mp-week-day[data-level="2"] { background: var(--ink-blue-soft); border-color: var(--ink-blue); }
+.mp-week-day[data-level="3"] { background: var(--ink-blue); border-color: var(--ink-blue); color: var(--accent-ink); }
+.mp-week-day__n { font-size: 14px; font-weight: 700; }
+.mp-week-day__lbl { font-size: 13px; color: inherit; }
+
+/* Activity Calendar (Phase 1 §4.10) */
+.mp-cal { display: grid; gap: var(--space-3); }
+.mp-cal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.mp-cal__dow {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: var(--space-1) 0;
+}
+.mp-cal__cell {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: center;
+}
+.mp-cal__cell[data-level="1"] { background: var(--accent-soft); border-color: var(--ink-blue-soft); }
+.mp-cal__cell[data-level="2"] { background: var(--ink-blue-soft); border-color: var(--ink-blue); }
+.mp-cal__cell[data-level="3"] { background: var(--ink-blue); border-color: var(--ink-blue); color: var(--accent-ink); }
+.mp-cal__cell[data-future="true"] { border-style: dashed; color: var(--ink-3); background: transparent; }
+.mp-cal__cell[data-empty="true"] { border-color: transparent; background: transparent; }
+.mp-cal__count { font-size: 13px; font-weight: 700; }
+
+/* Readiness word badges (Phase 2 §5.3 & D4) */
+.mp-band {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mp-band[data-band="ready"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.mp-band[data-band="close"] { background: var(--accent-soft); border-color: var(--ink-blue); color: var(--ink-blue); }
+.mp-band[data-band="weak"] { background: var(--trap-soft); border-color: var(--pen); color: var(--pen); }
+.mp-band[data-band="insufficient"] { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+
+/* Timeline (Phase 2 §5.5) */
+.mp-timeline {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-timeline__step {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+.mp-timeline__marker {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.mp-timeline__step[data-state="done"] .mp-timeline__marker {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.mp-timeline__step[data-state="current"] .mp-timeline__marker {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mp-timeline__body { display: grid; gap: 2px; min-width: 0; }
+.mp-timeline__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.mp-timeline__label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.mp-timeline__time { font-size: 13px; color: var(--ink-2); }
+.mp-timeline__detail { font-size: 14px; color: var(--ink-2); }
+
+/* Question Palette (Phase 4 §7.1) */
+.mp-palette { display: grid; gap: var(--space-3); }
+.mp-palette__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mp-palette__legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: 13px; color: var(--ink-2); }
+.mp-palette__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mp-palette__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+}
+.mp-palette__dot[data-state="answered"] { background: var(--ink-blue); border-color: var(--ink-blue); }
+.mp-palette__dot[data-state="marked"] { border-color: var(--pen); background: var(--trap-soft); }
+.mp-palette__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-palette__cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.mp-palette__cell[data-answered="true"] {
+  background: var(--ink-blue);
+  border-color: var(--ink-blue);
+  color: var(--accent-ink);
+}
+.mp-palette__cell[data-marked="true"] {
+  border-color: var(--pen);
+  box-shadow: inset 0 0 0 1px var(--pen);
+}
+.mp-palette__cell[data-state="current"] {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mp-palette__flag {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--pen);
+}
+.mp-palette__cell[data-answered="true"] .mp-palette__flag { color: var(--accent-ink); }
+
+/* Paired bars for Day-30 Recheck (Phase 1 §4.9) */
+.mp-paired-bars { display: grid; gap: var(--space-3); }
+.mp-paired-row { display: grid; gap: var(--space-1); }
+.mp-paired-row__head { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 14px; }
+.mp-paired-track { display: grid; gap: 4px; }
+.mp-paired-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.mp-paired-bar__fill { display: block; height: 100%; background: var(--ink-blue-soft); }
+.mp-paired-bar__fill--now { background: var(--ok); }
+
+/* Look-alike contrast table (Phase 3 §6.2) */
+.mp-contrast-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mp-contrast-table th, .mp-contrast-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.mp-contrast-table thead th {
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--ink);
+}
+.mp-contrast-tell {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--pen);
+  background: var(--surface-2);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Mock exam header bar (Phase 4 §7.1) */
+.mp-mock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.mp-mock-timer {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mp-mock-timer[data-urgent="true"] {
+  color: var(--pen);
+}
+

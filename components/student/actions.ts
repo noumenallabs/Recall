@@ -3,14 +3,21 @@
 import {
   addEntryAction,
   answerAction,
+  bankSourceCountsAction,
+  contrastCardForConceptAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
   huntAction,
   logGtAction,
   nextCardAction,
+  previewIntervalsAction,
   removeEntryAction,
+  saveMockAnswerAction,
   setPrefsAction,
+  startMockAction,
+  submitMockAction,
   tagMissAction,
+  toggleSavedItemAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
@@ -21,6 +28,13 @@ const serverActions = {
   addEntryAction,
   removeEntryAction,
   answerAction,
+  previewIntervalsAction,
+  toggleSavedItemAction,
+  bankSourceCountsAction,
+  contrastCardForConceptAction,
+  startMockAction,
+  saveMockAnswerAction,
+  submitMockAction,
   nextCardAction,
   huntAction,
   setPrefsAction,
@@ -30,18 +44,22 @@ const serverActions = {
 };
 
 export type StudentActions = typeof serverActions;
-type Failure = {ok: false; message: string};
+type Failure = {ok: false; message: string; sessionExpired?: boolean; versionChanged?: boolean};
 
 /** A request key for one student action: reuse it when the same action is sent again. */
 export const newRequestKey = (): string => crypto.randomUUID();
 
-// A server action throws, instead of returning a result, when the request never completes
-// (signal lost, the phone slept) or when this page predates a new deploy. Without this the
-// flows waited forever with the button spinning. Writes carry request keys and reads are
-// harmless, so one quiet retry is safe; a page from an older deploy is told to reload.
-// Writes whose result other pages show. setPrefs and deleteMyData refresh pages on the server
-// already; the rest cannot (see lib/data-freshness), so a successful one marks pages for refresh.
-const CHANGES_DATA = new Set(['logGtAction', 'addEntryAction', 'removeEntryAction', 'answerAction', 'huntAction', 'tagMissAction', 'nextCardAction']);
+const CHANGES_DATA = new Set([
+  'logGtAction',
+  'addEntryAction',
+  'removeEntryAction',
+  'answerAction',
+  'huntAction',
+  'tagMissAction',
+  'nextCardAction',
+  'toggleSavedItemAction',
+  'submitMockAction',
+]);
 
 function succeeded(result: unknown): boolean {
   return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
@@ -127,9 +145,21 @@ export const previewActions: StudentActions = {
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
           (text, i) => ({text, rationale: `Fixture rationale for option ${i + 1}. Placeholder text only.`}),
         ),
+        optionShares: null,
+        findings: [],
       },
     };
   },
+  previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
+  toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
+  bankSourceCountsAction: async () => ({
+    ok: true,
+    data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
+  }),
+  contrastCardForConceptAction: async () => ({ok: true, data: null}),
+  startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
     await wait();

@@ -1,22 +1,39 @@
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem?(key: string): void;
-}
+export const OFFLINE_QUEUE_KEY: string;
+export const OFFLINE_QUEUE_TTL_MS: number;
 
 export interface OfflineAction {
   idempotencyKey: string;
-  kind: string;
-  payload: unknown;
   queuedAt?: number;
+  type?: string;
+  payload?: Record<string, unknown>;
+  [key: string]: unknown;
 }
 
-export const OFFLINE_QUEUE_KEY: string;
-export function readOfflineQueue(storage?: StorageLike | null): OfflineAction[];
-export function enqueueOfflineAction(action: OfflineAction, storage?: StorageLike | null): OfflineAction[];
-export function removeOfflineAction(idempotencyKey: string, storage?: StorageLike | null): OfflineAction[];
-export function getOfflineQueueCount(storage?: StorageLike | null): number;
+export interface StorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+export type FlushSenderOutcome =
+  | boolean
+  | {ok: boolean; versionChanged?: boolean; error?: string};
+
+export interface FlushResult {
+  sent: number;
+  failed: number;
+  remaining: number;
+  versionChanged: OfflineAction[];
+}
+
+export function queueStorageKey(scopeKey?: string | null): string;
+export function readOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null, now?: number): OfflineAction[];
+export function enqueueOfflineAction(action: OfflineAction, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
+export function removeOfflineAction(idempotencyKey: string, storage?: StorageLike | null, scopeKey?: string | null): OfflineAction[];
+export function clearOfflineQueue(storage?: StorageLike | null, scopeKey?: string | null): void;
+export function getOfflineQueueCount(storage?: StorageLike | null, scopeKey?: string | null): number;
 export function flushOfflineQueue(
-  sender: (action: OfflineAction) => Promise<boolean>,
+  sender: (item: OfflineAction) => Promise<FlushSenderOutcome>,
   storage?: StorageLike | null,
-): Promise<{sent: number; failed: number; remaining: number}>;
+  scopeKey?: string | null,
+): Promise<FlushResult>;

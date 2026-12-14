@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui';
-import type {ActivityDay, Home, Overview, Progress} from '../../lib/traps';
-import {plural} from './format';
+import type {ActivityDay, Home, Overview, Progress, QueueCounts} from '../../lib/traps';
+import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
 import {TwoWeeks} from './charts/TwoWeeks';
@@ -17,12 +17,16 @@ export default function Today({
   home,
   activityDays = null,
   firstWeek = null,
+  queues = null,
+  resolvedIssues = 0,
 }: {
   overview: Overview;
   progress: Progress;
   home: Home;
   activityDays?: ActivityDay[] | null;
   firstWeek?: {items: FirstWeekProgress; dismissed: boolean} | null;
+  queues?: QueueCounts | null;
+  resolvedIssues?: number;
 }) {
   const size = progress.dailySize;
   const answeredToday = home.paper.length;
@@ -37,10 +41,18 @@ export default function Today({
   const subjectCount = home.register.filter((row) => row.total > 0).length;
   const latestGt = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn))[0] ?? null;
   const studyableTraps = overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length;
+  const caughtUp = baselineDone && paperLeft === 0 && home.dueNow === 0;
+  const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
+  const weakestSubjectRow = home.register
+    .filter((r) => r.total > 0)
+    .slice()
+    .sort((a, b) => b.slipping - a.slipping || a.solid - b.solid)[0] ?? null;
 
   let headline: string;
   if (!baselineDone) {
     headline = progress.baseline ? 'Pick up your baseline.' : 'Start with a short baseline.';
+  } else if (caughtUp) {
+    headline = 'Nothing due today.';
   } else if (paperLeft === 0) {
     headline = 'Today’s paper is done.';
   } else if (home.dueNow > 0) {
@@ -87,7 +99,6 @@ export default function Today({
   // Before the baseline is done, Home shows one job: the schedule and its numbers wait until after.
   const showTwoWeeks = baselineDone && (hasPastActivity || week > 0);
 
-  // Examiner line: at most one line, showing the first applicable item.
   const examinerLine: {
     mark: string;
     hand: string;
@@ -130,6 +141,30 @@ export default function Today({
     {target: 'bank', title: 'The bank, by subject', body: 'Weakest subjects show first. Tap a subject to practise it on its own.'},
   ];
 
+  const queueCards = queues ? [
+    {
+      key: 'slipping',
+      title: 'Slipping',
+      count: queues.slipping,
+      rule: 'Due for review today.',
+      href: '/practice?queue=slipping',
+    },
+    {
+      key: 'recent_mistakes',
+      title: 'Recent mistakes',
+      count: queues.recentMistakes,
+      rule: 'Missed in the last 7 days.',
+      href: '/practice?queue=recent_mistakes',
+    },
+    {
+      key: 'confident_misses',
+      title: 'Confident misses',
+      count: queues.confidentMisses,
+      rule: 'Answered Sure, but wrong.',
+      href: '/practice?queue=confident_misses',
+    },
+  ] : [];
+
   return (
     <div className="h2-home">
       <div className="h2-home__col">
@@ -140,34 +175,73 @@ export default function Today({
 
         {firstWeek ? <HomeTour steps={tourSteps} offer={!firstWeek.dismissed} /> : null}
 
-        <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
-          <div className="h2-primary__ring">
-            <BaselineRing
-              done={ringDone}
-              total={Math.max(1, ringTotal)}
-              label={`${baselineDone ? 'Today’s paper' : 'Baseline'}: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
-            />
-            <span className="h2-ring__caption" aria-hidden="true">{baselineDone ? 'Today’s paper' : 'Baseline'}</span>
+        {caughtUp ? (
+          <section className="h2-card student-section" aria-label="All caught up" data-tour="primary">
+            <div className="h2-primary__ring">
+              <BaselineRing
+                done={ringDone}
+                total={Math.max(1, ringTotal)}
+                label={`Today’s paper: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+              />
+              <span className="h2-ring__caption" aria-hidden="true">Done</span>
+            </div>
+            {nextThreeDays.length > 0 ? (
+              <ul className="student-list">
+                {nextThreeDays.map((d) => (
+                  <li key={d.day} className="student-row">
+                    <span className="student-row__title">{formatDay(d.day)}</span>
+                    <span className="ui-small ui-num">{plural(d.count, 'review', 'reviews')}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+            <div className="student-actions-row">
+              <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
+              {weakestSubjectRow ? (
+                <LinkButton href={`/bank?subject=${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                  Practise {weakestSubjectRow.subject}
+                </LinkButton>
+              ) : null}
+            </div>
+          </section>
+        ) : (
+          <section className="h2-card h2-primary" aria-label="Today’s primary action" data-tour="primary">
+            <div className="h2-primary__ring">
+              <BaselineRing
+                done={ringDone}
+                total={Math.max(1, ringTotal)}
+                label={`${baselineDone ? 'Today’s paper' : 'Baseline'}: ${ringDone} of ${Math.max(1, ringTotal)} answered`}
+              />
+              <span className="h2-ring__caption" aria-hidden="true">{baselineDone ? 'Today’s paper' : 'Baseline'}</span>
+            </div>
+            <div className="h2-primary__body">
+              <LinkButton
+                href={primary.href}
+                prefetch={primary.href === '/diagnostic' ? false : undefined}
+                className="h2-primary__btn"
+              >
+                {primary.label}
+              </LinkButton>
+              {!baselineDone ? (
+                questionCount > 0 ? (
+                  <p className="h2-primary__sub h2-meta">One question per subject. Today’s paper starts after this.</p>
+                ) : null
+              ) : (
+                <p className="h2-primary__sub h2-meta">
+                  <Link href="/hunt" className="h2-link">Practise a subject</Link>
+                </p>
+              )}
+            </div>
+          </section>
+        )}
+
+        {resolvedIssues > 0 ? (
+          <div className="student-notice" role="status">
+            {plural(resolvedIssues, 'question report has', 'question reports have')} an update.{' '}
+            <Link href="/settings/reports">See your reports</Link>
           </div>
-          <div className="h2-primary__body">
-            <LinkButton
-              href={primary.href}
-              prefetch={primary.href === '/diagnostic' ? false : undefined}
-              className="h2-primary__btn"
-            >
-              {primary.label}
-            </LinkButton>
-            {!baselineDone ? (
-              questionCount > 0 ? (
-                <p className="h2-primary__sub h2-meta">One question per subject. Today’s paper starts after this.</p>
-              ) : null
-            ) : (
-              <p className="h2-primary__sub h2-meta">
-                <Link href="/hunt" className="h2-link">Practise a subject</Link>
-              </p>
-            )}
-          </div>
-        </section>
+        ) : null}
 
         {recheckOpen ? (
           <div className="h2-recheck">
@@ -176,6 +250,25 @@ export default function Today({
               Take the recheck
             </Link>
           </div>
+        ) : null}
+
+        {baselineDone && queueCards.some((q) => q.count > 0) ? (
+          <section className="student-section" aria-label="Study queues">
+            <h2 className="h2-section-title">Named queues</h2>
+            <div className="mp-queue-grid">
+              {queueCards.map((q) => (
+                <Link key={q.key} href={q.href} className="mp-queue-card">
+                  <div className="mp-queue-card__head">
+                    <span className="student-row__title">{q.title}</span>
+                    <span className="mp-queue-card__count ui-num" data-zero={q.count === 0 ? 'true' : 'false'}>
+                      {q.count}
+                    </span>
+                  </div>
+                  <p className="ui-small student-muted">{q.rule}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
         ) : null}
 
         {showTwoWeeks ? (
