@@ -4301,3 +4301,96 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   color: var(--pen);
 }
 
+/* ==========================================================================
+   Question sets paging: size picker & paged run header
+   ========================================================================== */
+
+.mp-subject-start {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.mp-size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mp-size-picker__seg {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(44px, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.mp-size-picker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.mp-size-picker__btn:hover:not([data-active="true"]) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mp-size-picker__btn[data-active="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.q2-header--paged {
+  height: auto;
+  min-height: 56px;
+  padding: var(--space-2) 0;
+}
+
+.q2-header__run {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.q2-header__run-status {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.q2-header__bar {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.q2-header__bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 150ms var(--ease-out);
+}
+
+

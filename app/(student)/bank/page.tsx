@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {bankSourceCounts, bankSubjects, requireStudent} from '../../../lib/traps';
+import {bankPoolSourceCounts, bankSourceCounts, bankSubjects, getSetSize, requireStudent} from '../../../lib/traps';
 import {EmptyState, LinkButton} from '../../../components/ui';
 import {BankFilterList} from '../../../components/student/BankFilterList';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
@@ -26,9 +26,10 @@ export default async function BankPage({
   searchParams?: Promise<{f?: string | string[]}>;
 }) {
   await requireStudent();
-  const [subjects, sourceCounts, params] = await Promise.all([
+  const [subjects, poolCounts, savedSize, params] = await Promise.all([
     bankSubjects(),
-    bankSourceCounts(null),
+    bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
+    getSetSize(),
     searchParams ? searchParams : Promise.resolve({} as {f?: string | string[]}),
   ]);
   if (!subjects) redirect('/');
@@ -62,7 +63,7 @@ export default async function BankPage({
         </div>
       ) : (
         <>
-          <SetBuilder subjects={subjects} initialCounts={sourceCounts} />
+          <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
           <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
         </>
       )}

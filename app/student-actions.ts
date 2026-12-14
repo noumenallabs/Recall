@@ -90,11 +90,63 @@ export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.toggleSavedItem(itemId));
 }
-export async function bankSourceCountsAction(subjects:string[]|null){
+export async function bankSourceCountsAction(subjects:string[]|null,difficulty:traps.BankDifficulty='any'){
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
- return run(()=>traps.bankSourceCounts(clean));
+ const diff:traps.BankDifficulty=['any','easy','medium','hard'].includes(difficulty)?difficulty:'any';
+ return run(async()=>{
+  const fresh=await traps.bankPoolSourceCounts(clean,null,diff);
+  if(fresh!==null)return fresh;
+  return traps.bankSourceCounts(clean);
+ });
+}
+const VALID_SOURCES:readonly traps.BankSource[]=['unseen','wrong','guessed_right','confident_miss','due_week','saved','all'];
+const VALID_DIFFS:readonly traps.BankDifficulty[]=['any','easy','medium','hard'];
+const hex32=/^[0-9a-f]{32}$/;
+export async function bankPageAction(input:{
+ subjects?:string[]|null;
+ concept?:string|null;
+ sources?:traps.BankSource[];
+ difficulty?:traps.BankDifficulty;
+ seed:string;
+ afterHash?:string|null;
+ afterId?:string|null;
+ limit?:number;
+}){
+ if(!input||typeof input.seed!=='string'||!hex32.test(input.seed))
+  return {ok:false,message:'Invalid run seed.'} as const;
+ const hasHash=typeof input.afterHash==='string'&&input.afterHash.length>0;
+ const hasId=typeof input.afterId==='string'&&input.afterId.length>0;
+ if(hasHash!==hasId)return {ok:false,message:'Invalid run position.'} as const;
+ if(hasHash&&(!hex32.test(input.afterHash!)||!uuid.test(input.afterId!)))
+  return {ok:false,message:'Invalid run position.'} as const;
+ const limit=input.limit??10;
+ if(!Number.isInteger(limit)||limit<1||limit>10)
+  return {ok:false,message:'Invalid page size.'} as const;
+ const cleanSubjects=Array.isArray(input.subjects)&&input.subjects.length>0
+  ?input.subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
+  :null;
+ const cleanConcept=typeof input.concept==='string'&&conceptId.test(input.concept)?input.concept:null;
+ if(input.concept&&!cleanConcept)return {ok:false,message:'Invalid concept.'} as const;
+ const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
+  ?input.sources.filter((s):s is traps.BankSource=>VALID_SOURCES.includes(s))
+  :(['all'] as traps.BankSource[]);
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&VALID_DIFFS.includes(input.difficulty)?input.difficulty:'any';
+ return run(()=>traps.bankPage({
+  subjects:cleanSubjects,
+  concept:cleanConcept,
+  sources:cleanSources.length>0?cleanSources:['all'],
+  difficulty:cleanDiff,
+  seed:input.seed,
+  afterHash:hasHash?input.afterHash!:null,
+  afterId:hasId?input.afterId!:null,
+  limit,
+ }));
+}
+export async function setSetSizeAction(size:number){
+ if(size!==10&&size!==20&&size!==50)return {ok:false,message:'Choose 10, 20 or 50.'} as const;
+ return run(()=>traps.setSetSize(size));
 }
 export async function contrastCardForConceptAction(conceptIdVal:string){
  if(typeof conceptIdVal!=='string'||!conceptIdVal.trim())return {ok:false,message:'Invalid concept.'} as const;

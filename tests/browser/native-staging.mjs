@@ -73,6 +73,26 @@ try{
   }
   await as(id(3),'recall_lead','select study_api.release($1::uuid[])',[versions]);
  }
+ if(process.env.RECALL_TEST_PAGING==='1'){
+  // Seed 25 released Medicine questions for the question-sets paging E2E tests (docs/QUESTION-SETS-PAGING.md §5).
+  const as=async(who,role,sql,args=[])=>{const k=await db.connect();try{await k.query('begin');await k.query('set local role '+role);
+   await k.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:who})]);const r=await k.query(sql,args);await k.query('commit');return r;}
+   catch(e){await k.query('rollback');throw e;}finally{k.release();}};
+  const concept='MED-paging-fixture';
+  await as(id(2),'recall_agent','select traps.upsert_concepts($1::jsonb)',[JSON.stringify([{conceptId:concept,subject:'Medicine',title:'Paging fixture concept',aliases:['paging fixture']}])]);
+  const entries=Array.from({length:25},(_,idx)=>{
+   const n=idx+1;
+   return {kind:'question',tier:'C',body:{itemId:'PAGEQ'+String(n).padStart(2,'0'),conceptId:concept,title:'Paging question '+n,stem:'Paging fixture stem #'+n+': pick option B.',
+    options:[0,1,2,3].map(i=>({text:'Paging option '+String.fromCharCode(65+i)+' for #'+n,rationale:i===1?'Paging rationale: B is keyed.':'Paging rationale: not keyed.'})),answerIndex:1,anchors:[]}};
+  });
+  await as(id(2),'recall_agent','select * from study_api.import_draft_packet($1,$2::jsonb)',['paging-fixture-e2e',JSON.stringify(entries)]);
+  const versions=(await db.query("select v.id from gate.versions v join gate.items i on i.current_version_id=v.id where v.body->>'itemId' like 'PAGEQ%'")).rows.map(r=>r.id);
+  for(const v of versions){
+   for(const who of [0,3])await as(id(who),'recall_web','select study_api.submit_review($1,$2,$3,$4::boolean[],$5)',[v,'approve','Paging fixture approval.',[true,true,true],20]);
+   await as(id(3),'recall_lead','select study_api.attest_rights($1,$2)',[v,'Paging fixture rights evidence']);
+  }
+  await as(id(3),'recall_lead','select study_api.release($1::uuid[])',[versions]);
+ }
  smtp=tcp(s=>{
   let buf='',body=null,to='';
   s.setEncoding('utf8');s.write('220 localhost fixture ESMTP\r\n');

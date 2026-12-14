@@ -1,12 +1,12 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
-import {bankConcepts, requireStudent} from '../../../../lib/traps';
-import {byTitle, practiceHref} from '../../../../lib/bank-links';
-import {LinkButton, SubjectMark} from '../../../../components/ui';
+import {bankConcepts, bankPoolSourceCounts, getSetSize, requireStudent} from '../../../../lib/traps';
+import {byTitle} from '../../../../lib/bank-links';
+import {SubjectMark} from '../../../../components/ui';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
-import {ConceptExplorer} from '../../../../components/student/charts/ConceptExplorer';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
+import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,7 +23,11 @@ const n = (x: number) => x.toLocaleString('en-IN');
 export default async function BankSubjectPage({params}: {params: Promise<{subject: string}>}) {
   await requireStudent();
   const subject = decodeURIComponent((await params).subject);
-  const found = await bankConcepts(subject);
+  const [found, poolCounts, savedSize] = await Promise.all([
+    bankConcepts(subject),
+    bankPoolSourceCounts([subject], null, 'any'),
+    getSetSize(),
+  ]);
   if (!found) redirect('/');
   if (found.length === 0) notFound();
   const concepts = byTitle(found);
@@ -47,22 +51,12 @@ export default async function BankSubjectPage({params}: {params: Promise<{subjec
           <CoverageBar right={correct} wrong={wrong} total={total} label={subject} />
         </ChartTip>
         <CoverageLegend />
-        <div className="student-cta-group">
-          {answered < total ? (
-            <LinkButton href={practiceHref({subject}, 'unseen')} size="lg" className="student-cta">
-              New questions ({n(total - answered)})
-            </LinkButton>
-          ) : null}
-          {wrong > 0 ? (
-            <LinkButton href={practiceHref({subject}, 'wrong')} variant={answered < total ? 'secondary' : 'primary'} size="lg" className="student-cta">
-              Fix my mistakes ({n(wrong)})
-            </LinkButton>
-          ) : null}
-          <LinkButton href={practiceHref({subject}, 'all')} variant="secondary" size="lg" className="student-cta">
-            Random from all {n(total)}
-          </LinkButton>
-        </div>
-        <ConceptExplorer subject={subject} concepts={concepts} />
+        <SubjectPracticeShell
+          subject={subject}
+          concepts={concepts}
+          poolCounts={poolCounts}
+          initialSetSize={savedSize}
+        />
       </div>
     </main>
   );

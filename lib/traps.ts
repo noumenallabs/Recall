@@ -59,6 +59,8 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
 export type BankSource='unseen'|'wrong'|'guessed_right'|'confident_miss'|'due_week'|'saved'|'all';
 export type BankDifficulty='any'|'easy'|'medium'|'hard';
 export type BankSourceCounts=Record<BankSource,number>;
+export type PagedQuizItem=QuizItem&{posHash:string};
+export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean};
 export type ReadinessBand='ready'|'close'|'weak'|'insufficient';
 export type SubjectReadinessRow={subject:string;total:number;studied:number;dueNow:number;projectedRecall:number|null;band:ReadinessBand};
 export type QuestionIssueStatus='received'|'in_review'|'fixed'|'no_change';
@@ -148,6 +150,34 @@ export const savedItemIds=()=>optionalRpc<string[]>('select traps.saved_item_ids
 export const bankSourceCounts=(subjects:string[]|null=null)=>optionalRpc<BankSourceCounts>('select traps.bank_source_counts($1::text[]) as r',[subjects]);
 export const bankCustomSet=(subjects:string[]|null,sources:BankSource[],difficulty:BankDifficulty='any',limit=20)=>
  optionalRpc<QuizItem[]>('select traps.bank_custom_set($1::text[],$2::text[],$3,$4) as r',[subjects,sources,difficulty,limit]);
+export const getSetSize=async():Promise<10|20|50>=>{
+ const n=await optionalRpc<number>('select traps.get_set_size() as r');
+ return n===10||n===50?n:20;
+};
+export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
+export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
+ optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',[
+  input.subjects??null,
+  input.concept??null,
+  input.sources&&input.sources.length>0?input.sources:['all'],
+  input.difficulty??'any',
+  input.seed,
+  input.afterHash??null,
+  input.afterId??null,
+  input.limit??10,
+ ]);
+export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any')=>
+ optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
+export const bankPoolCount=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;seed?:string|null;afterHash?:string|null;afterId?:string|null})=>
+ optionalRpc<number>('select traps.bank_pool_count($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid) as r',[
+  input.subjects??null,
+  input.concept??null,
+  input.sources&&input.sources.length>0?input.sources:['all'],
+  input.difficulty??'any',
+  input.seed??null,
+  input.afterHash??null,
+  input.afterId??null,
+ ]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
 export const myQuestionIssues=()=>optionalRpc<QuestionIssueRow[]>('select traps.my_question_issues() as r');
 export const resolvedIssuesCount=()=>optionalRpc<number>('select traps.resolved_issues_count() as r');

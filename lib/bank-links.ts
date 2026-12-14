@@ -1,11 +1,17 @@
 import type {BankConcept, BankFilter} from './traps';
+import type {SetSize} from './paged-run';
 
 /** Link to a set of questions in the Questions tab. A concept set also names its subject. */
-export function practiceHref(target: {subject?: string | null; concept?: string | null}, filter: BankFilter) {
+export function practiceHref(
+  target: {subject?: string | null; concept?: string | null},
+  filter: BankFilter,
+  size?: SetSize,
+) {
   const q = new URLSearchParams();
   if (target.subject) q.set('subject', target.subject);
   if (target.concept) q.set('concept', target.concept);
   q.set('filter', filter);
+  if (size) q.set('size', String(size));
   return `/bank/practice?${q}`;
 }
 
