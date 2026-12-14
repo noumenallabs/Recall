@@ -92,7 +92,7 @@ Sizes: S is up to 1 day, M is 2 to 4 days, L is a week or more, or blocked on co
 ### 4.2 Reveal, without new data (screen 2)
 
 - Keep the current reveal. Add the verdict line from confidence and correctness:
-  - "Sure, but wrong" in red pen (Caveat 700), with "−1 mark in the exam" when the exam's marking has a penalty (`lib/exam-format.mjs`).
+  - "Sure, but wrong" in red pen (Caveat 700), with "−1 mark in the exam" when the exam's marking has a penalty (`simulateNegativeMarking` in `lib/calibration.mjs` holds the rules).
   - "Guessed right: this comes back tomorrow".
   - "Sure and right".
 - Use `Graded.dueOn` for "back on <date>".
