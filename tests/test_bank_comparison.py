@@ -3,6 +3,7 @@ import itertools
 import json
 from pathlib import Path
 import random
+import shutil
 import multiprocessing
 import subprocess
 import sys
@@ -29,7 +30,7 @@ def read_lines(path):
 
 
 class MatchingTests(unittest.TestCase):
-    def test_only_order_independent_equivalents_can_link(self):
+    def test_permutations_are_reviewed_not_auto_linked(self):
         stem = "Select the largest value."
         rows = [
             question(stem, ["one", "two"], 1, released=True),
@@ -44,7 +45,8 @@ class MatchingTests(unittest.TestCase):
         ]
         families, _, winners = exact_groups(rows)
         self.assertEqual(len(families), 1)
-        self.assertEqual(winners, {0: 0, 1: 0})
+        self.assertEqual(families[0]["kind"], "option_order_changed")
+        self.assertEqual(winners, {})
 
     def test_switching_key_holds_the_entire_family(self):
         rows = [
@@ -56,6 +58,35 @@ class MatchingTests(unittest.TestCase):
         self.assertEqual(families[0]["kind"], "exact_key_conflict")
         self.assertEqual(winners, {})
         self.assertTrue(all("exact_key_conflict" in row.related for row in rows))
+
+    def test_blocked_exact_never_links_to_valid_representative(self):
+        rows = [
+            question("Select the odd value.", ["one", "two", "four"], 0),
+            question("Select the odd value.", ["one", "two", "four"], 0, bank="medmcqa",
+                     blockers={"media_reference"}),
+        ]
+        families, ids, winners = exact_groups(rows)
+        self.assertEqual(ids[0], ids[1])
+        self.assertEqual(winners, {0: 0})
+        self.assertNotIn("exact_cross_bank", rows[0].related)
+        self.assertIn("unresolved_exact", rows[1].related)
+
+    def test_held_recall_copy_is_unresolved_not_a_gap(self):
+        rows = [
+            question("Select the odd value.", ["one", "two", "four"], 0, blockers={"held_clinical"}),
+            question("Select the odd value.", ["one", "two", "four"], 0, bank="medmcqa"),
+        ]
+        _, _, winners = exact_groups(rows)
+        self.assertEqual(winners, {1: 1})
+        self.assertIn("unresolved_recall_overlap", rows[1].related)
+        self.assertNotIn("exact_cross_bank", rows[1].related)
+
+    def test_respectively_keeps_option_order_significant(self):
+        rows = [
+            question("What values correspond respectively?", ["one", "two"], 0),
+            question("What values correspond respectively?", ["two", "one"], 1, bank="medmcqa"),
+        ]
+        self.assertEqual(exact_groups(rows), ([], {}, {}))
 
     def test_bounded_search_flags_saturated_rows(self):
         rows = [question(f"Which shared number fits the puzzle {i}?", ["one", "two"], 1, line=i)
@@ -84,6 +115,13 @@ class ComparisonTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.recall = self.root / "recall"
+        self.checkout = self.root / "test-checkout"
+        (self.checkout / "ops").mkdir(parents=True)
+        (self.checkout / "data").mkdir()
+        for name in ("compare-question-banks.py", "question_bank_matching.py", "source_policy.py"):
+            shutil.copyfile(REPO / "ops" / name, self.checkout / "ops" / name)
+        (self.checkout / "data/sources.csv").write_text(
+            "source_id,intended_use,rights_status\nS222,eval-only,private_processing\n", encoding="utf-8")
         (self.recall / "questions").mkdir(parents=True)
         (self.recall / "concepts.json").write_text(json.dumps([
             {"conceptId": "MED-arithmetic", "subject": "Medicine", "title": "Arithmetic", "aliases": ["numbers"]},
@@ -104,6 +142,7 @@ class ComparisonTests(unittest.TestCase):
         self.external = self.root / "private-source"
         self.external.mkdir()
         self.manifest = self.external / "manifest.json"
+        self.approval = self.external / "approval.json"
 
     def med(self, identity, stem, cop, subject="Medicine", choice="single"):
         return {"id": identity, "question": stem, "cop": cop, "choice_type": choice, "subject_name": subject,
@@ -112,7 +151,8 @@ class ComparisonTests(unittest.TestCase):
 
     def create_manifest(self, authorized=True, extra=()):
         train = [
-            self.med("ext-exact", "PRIVATE_STEM Which is the largest number?", 1, subject="Anesthesia"),
+            dict(self.med("ext-exact", "PRIVATE_STEM Which is the largest number?", 4, subject="Anesthesia"),
+                 opa="one", opb="two", opc="three", opd="four"),
             self.med("ext-key", "Which value is the smallest?", 1, subject="Social & Preventive Medicine"),
             self.med("ext-near", "Choose the value greater than two but smaller than seven from this list of integers.",
                      3, subject="Anesthesia"),
@@ -123,22 +163,30 @@ class ComparisonTests(unittest.TestCase):
         splits = {
             "train": (train, 1),
             "validation": ([self.med("ext-zero", "Which value is the smallest?", 3)], 0),
-            "test": ([self.med("ext-withheld", "PRIVATE_STEM Which is the largest number?", 1, subject="Gynaecology & Obstetrics")], None),
+            "test": ([dict(self.med("ext-withheld", "PRIVATE_STEM Which is the largest number?", 4, subject="Gynaecology & Obstetrics"),
+                            opa="one", opb="two", opc="three", opd="four")], None),
         }
         files = []
         for name, (data, base) in splits.items():
             file = self.external / f"{name}.jsonl"
             files.append({"name": name, "file": file.name, "rows": len(data),
                           "sha256": write_lines(file, data), "keyBase": base})
-        obj = {"dataset": "MedMCQA", "revision": "synthetic", "scope": "complete",
+        obj = {"dataset": "MedMCQA", "sourceId": "S222", "revision": "synthetic", "scope": "complete",
                "format": "medmcqa-jsonl", "privateProcessingAuthorized": authorized,
                "permissionRef": "synthetic fixture authored for this test", "splits": files}
         self.manifest.write_text(json.dumps(obj), encoding="utf-8")
+        self.approval.write_text(json.dumps({
+            "schema": "recall-source-approval/1", "sourceId": "S222", "revision": "synthetic",
+            "permissionRef": obj["permissionRef"], "approvedByRole": "founder", "use": "private_processing",
+            "manifestSha256": hashlib.sha256(self.manifest.read_bytes()).hexdigest(),
+        }), encoding="utf-8")
         return obj
 
     def run_comparison(self, *extra, out="results"):
+        if "--medmcqa-manifest" in extra:
+            extra = (*extra, "--medmcqa-approval", self.approval)
         return subprocess.run(
-            [sys.executable, "-B", str(REPO / "ops" / "compare-question-banks.py"), "--recall-dir", str(self.recall),
+            [sys.executable, "-B", str(self.checkout / "ops" / "compare-question-banks.py"), "--recall-dir", str(self.recall),
              "--output-dir", str(self.root / out), *[str(arg) for arg in extra]],
             capture_output=True, text=True, check=False,
         )
@@ -217,13 +265,20 @@ class ComparisonTests(unittest.TestCase):
         med = briefs["MED-arithmetic"]
         self.assertEqual(med["sourceRefs"], [ledger["ext-gap"]["ref"]])
         self.assertEqual(med["rank"], 1)
-        self.assertEqual(med["existingQuestionCount"], 3)
-        self.assertEqual(med["suggestedNewQuestions"], 2)
+        self.assertEqual(med["existingQuestionCount"], 2)
+        self.assertEqual(med["suggestedNewQuestions"], 3)
         self.assertEqual(med["examinedTopics"], ["numbers"])
         # Three uncovered rows on a topic no concept matches suggest a new concept.
         candidates = read_lines(out / "new-topic-candidates.jsonl")
         self.assertEqual([(c["subject"], c["topic"], c["uncoveredSourceRows"]) for c in candidates],
                          [("Medicine", "Geometry", 3)])
+        dispositions = {r["ref"]: r["status"] for r in read_lines(out / "external-dispositions.jsonl")}
+        self.assertEqual(dispositions[ledger["ext-exact"]["ref"]], "exact_recall_match")
+        self.assertEqual(dispositions[ledger["ext-near"]["ref"]], "unresolved_overlap")
+        self.assertEqual(dispositions[ledger["ext-multi"]["ref"]], "held")
+        self.assertEqual(dispositions[ledger["ext-geo1"]["ref"]], "candidate_family")
+        clean = read_lines(out / "clean-authoring-queue.jsonl")
+        self.assertEqual(set(clean[0]), {"conceptId", "title", "subject", "suggestedNewQuestions"})
         self.assertEqual(med["title"], "Arithmetic")
         self.assertNotIn("question", med)
         self.assertIn("Never copy or paraphrase", (out / "RULES.txt").read_text())
@@ -258,6 +313,26 @@ class ComparisonTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("documented private-processing authorization", result.stderr)
         self.assertFalse((self.root / "results").exists())
+
+    def test_ledger_drift_cannot_write_a_queue(self):
+        self.create_manifest()
+        self.assertEqual(self.run_comparison("--medmcqa-manifest", self.manifest).returncode, 0)
+        with (self.root / "results/ledger.jsonl").open("ab") as f:
+            f.write(b"\n")
+        run = self.run_queue()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("ledger hash does not match", run.stderr)
+        self.assertFalse((self.root / "queue").exists())
+
+    def test_stale_taxonomy_cannot_write_a_queue(self):
+        self.create_manifest()
+        self.assertEqual(self.run_comparison("--medmcqa-manifest", self.manifest).returncode, 0)
+        with (self.recall / "concepts.json").open("ab") as f:
+            f.write(b"\n")
+        run = self.run_queue()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("taxonomy hash does not match", run.stderr)
+        self.assertFalse((self.root / "queue").exists())
 
     def test_artifact_drift_cannot_write_results(self):
         self.create_manifest()

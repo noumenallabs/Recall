@@ -17,7 +17,7 @@ MAX_TERM_FREQUENCY_PERCENT = 2
 TERM_FREQUENCY_FLOOR = 100
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 POSITIONAL = re.compile(
-    r"\b(?:above|below|former|latter|first|last|preceding)\b|"
+    r"\b(?:above|below|former|latter|first|second|third|fourth|last|preceding|respectively)\b|"
     r"\b(?:options?|choices?|answers?|statements?)\s*[:(]?\s*[a-h1-9]\b|"
     r"\b[a-h1-9]\s*(?:and|or|[,/&+])\s*[a-h1-9]\b|"
     r"\([a-h1-9]\)",
@@ -135,20 +135,26 @@ def exact_groups(rows):
         keys = {rows[i].choice_text for i in keyed}
         unblocked = [i for i in keyed if not rows[i].blockers]
         has_conflict = len(keys) > 1
-        kind = "exact_key_conflict" if has_conflict else "equivalent" if unblocked else "unresolved_exact"
+        order_changed = len({rows[i].options for i in members}) > 1
+        kind = ("exact_key_conflict" if has_conflict else "option_order_changed" if order_changed
+                else "equivalent" if unblocked else "unresolved_exact")
         winner = min(unblocked, key=lambda i: preference(rows[i])) if kind == "equivalent" else None
         banks = Counter(rows[i].bank for i in members)
-        keyed_banks = {rows[i].bank for i in keyed}
+        keyed_banks = {rows[i].bank for i in unblocked}
         for i in members:
             family_ids[i] = digest
             if has_conflict:
                 rows[i].related.add("exact_key_conflict")
-            elif rows[i].key is None or winner is None:
+            elif order_changed:
+                rows[i].related.add("option_order_changed")
+            elif rows[i].key is None or rows[i].blockers or winner is None:
                 rows[i].related.add("unresolved_exact")
             else:
                 winners[i] = winner
                 if len(keyed_banks) > 1:
                     rows[i].related.add("exact_cross_bank")
+                elif rows[i].bank == "medmcqa" and "recall" in banks:
+                    rows[i].related.add("unresolved_recall_overlap")
         families.append({
             "family": digest,
             "kind": kind,
@@ -218,9 +224,7 @@ def search_row(postings, weights, rows, i):
     # Rare stem words plus option cues keep short stems searchable.
     terms = choose(stem_words, 6) + choose(row.option_words - stem_words, 3)
     if len(terms) < 2:
-        filtered = any(len(postings.get(token, ())) > 1 and token not in weights
-                       for token in stem_words | row.option_words)
-        return i, filtered, []
+        return i, True, []
 
     # Requiring two terms curbs generic one-word matches without repeating a query for each term pair.
     matched, seen = set(), set()

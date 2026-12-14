@@ -12,6 +12,9 @@ import re
 import sys
 import tempfile
 import time
+from uuid import UUID
+
+from source_policy import check_medmcqa_policy
 
 from question_bank_matching import (
     HOLD_FLAGS, LEXICAL_NEIGHBORS_PER_BANK, MAX_TERM_FREQUENCY_PERCENT, PREFIX_THRESHOLD,
@@ -20,7 +23,7 @@ from question_bank_matching import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = "recall-bank-comparison/1"
+SCHEMA = "recall-bank-comparison/2"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 SLUG = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}")
@@ -217,7 +220,7 @@ def rows_file(path, bank, split, taxonomy, released, key_base=None):
     return rows, hasher.hexdigest()
 
 
-def load_external(manifest_path, taxonomy):
+def load_external(manifest_path, approval_path, taxonomy):
     manifest_path = private_path(manifest_path, "MedMCQA manifest")
     manifest, digest = object_file(manifest_path, "MedMCQA manifest")
     if (not isinstance(manifest, dict) or manifest.get("dataset") != "MedMCQA"
@@ -227,6 +230,12 @@ def load_external(manifest_path, taxonomy):
             or not valid_text(manifest.get("revision"))
             or manifest.get("scope") not in ("complete", "subset")):
         raise InputError("MedMCQA manifest must declare a pinned revision, scope, and documented private-processing authorization")
+    try:
+        permission, _ = check_medmcqa_policy(ROOT, manifest, digest, private_path(approval_path, "Approval"))
+    except ValueError as error:
+        raise InputError(str(error)) from None
+    if permission != manifest["permissionRef"]:
+        raise InputError("MedMCQA manifest and scoped approval references differ")
     splits = manifest.get("splits")
     if not isinstance(splits, list) or not splits:
         raise InputError("MedMCQA manifest must name the authorized split files")
@@ -262,6 +271,11 @@ def load_external(manifest_path, taxonomy):
             raise InputError(f"Split {name} differs from the declared checksum or row count")
         rows.extend(parsed)
         files.append({"split": name, "sha256": actual, "rows": count, "keyBase": key_base})
+    # Reject identity collisions across split boundaries as well as within a file.
+    if len({r.source_id for r in rows if r.source_id is not None}) != sum(
+        r.source_id is not None for r in rows
+    ):
+        raise InputError("Duplicate MedMCQA source ID across the supplied splits")
     return rows, {"revision": manifest["revision"], "manifestSha256": digest,
                   "scope": manifest["scope"], "files": files}
 
@@ -380,6 +394,20 @@ def emit_review_queue(out, rows, winners, baseline):
     return basis, len(queue)
 
 
+def stable_source_id(row):
+    if row.source_id is None:
+        return None
+    candidate = row.source_id
+    if row.bank == "recall":
+        if not candidate.startswith("MEDMCQA-"):
+            return f"recall:{candidate}"
+        candidate = candidate[len("MEDMCQA-"):]
+    try:
+        return f"medmcqa:{UUID(candidate)}"
+    except ValueError:
+        return f"{row.bank}:{row.source_id}"
+
+
 def emit_ledger(out, rows, families, family_ids, winners, release_versions, baseline):
     by_bank = defaultdict(Counter)
     by_subject = defaultdict(lambda: defaultdict(Counter))
@@ -388,6 +416,8 @@ def emit_ledger(out, rows, families, family_ids, winners, release_versions, base
     with (out / "exact-families.jsonl").open("w", encoding="utf-8") as handle:
         for family in families:
             json_line(handle, family)
+    legacy_ids = {stable_source_id(row): row.source_id for row in rows
+                  if row.bank == "recall" and row.source_id and row.source_id.startswith("MEDMCQA-")}
     with (out / "ledger.jsonl").open("w", encoding="utf-8") as handle:
         for i, row in enumerate(rows):
             winner = winners.get(i)
@@ -408,7 +438,9 @@ def emit_ledger(out, rows, families, family_ids, winners, release_versions, base
             live_version = release_versions.get(row.source_id) if row.released else None
             json_line(handle, {
                 "ref": row.ref, "bank": row.bank, "split": row.split, "line": row.line,
-                "sourceId": row.source_id, "sourceHash": row.source_hash, "subject": row.subject, "topic": row.topic,
+                "sourceId": row.source_id, "stableSourceId": stable_source_id(row),
+                "legacyRecallId": legacy_ids.get(stable_source_id(row)) if row.bank == "medmcqa" else None,
+                "sourceHash": row.source_hash, "subject": row.subject, "topic": row.topic,
                 "conceptId": row.concept, "conceptMapping": row.mapping,
                 "hasRecordedObjective": row.objective is not None,
                 "mode": row.mode, "family": family_ids.get(i), "equivalentTo": alias,
@@ -438,7 +470,7 @@ def compare(args):
     released_questions = {k for k, v in release_versions.items() if v["kind"] == "question"}
 
     # Inspect the external manifest and permissions before any external split is opened.
-    external, snapshot = load_external(args.medmcqa_manifest, taxonomy) if args.medmcqa_manifest else ([], None)
+    external, snapshot = load_external(args.medmcqa_manifest, args.medmcqa_approval, taxonomy) if args.medmcqa_manifest else ([], None)
     rows, recall_inputs = [], []
     seen_recall_ids = set()
     for file in sorted((recall_dir / "questions").glob("*.jsonl")):
@@ -466,7 +498,8 @@ def compare(args):
         "termFrequencyFloor": TERM_FREQUENCY_FLOOR,
         "toolSha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (Path(__file__).resolve(), Path(__file__).with_name("question_bank_matching.py").resolve())
+            for p in (Path(__file__), Path(__file__).with_name("question_bank_matching.py"),
+                      Path(__file__).with_name("source_policy.py"))
         },
         "llmCalls": 0,
         "scope": ("recall_only" if snapshot is None else
@@ -493,7 +526,11 @@ def compare(args):
                        "exactFamilies": len(families), "pairCounts": {"prefix": lexical, "lexical": fallback},
                        "medmcqaReleasePolicy": "eval_only", "hasReleaseSnapshot": baseline is not None})
         write_json(out / "report.json", report)
-        write_json(out / "snapshot.json", {**settings, "runId": run_id})
+        with (out / "ledger.jsonl").open("rb") as handle:
+            ledger_hasher = hashlib.sha256()
+            while chunk := handle.read(1024 * 1024):
+                ledger_hasher.update(chunk)
+        write_json(out / "snapshot.json", {**settings, "runId": run_id, "ledgerSha256": ledger_hasher.hexdigest()})
         if output.exists():
             raise InputError("Comparison output already exists")
         out.rename(output)
@@ -505,11 +542,14 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--recall-only", action="store_true", help="Run an internal Recall baseline")
     source.add_argument("--medmcqa-manifest", type=Path, help="Private, rights-cleared MedMCQA snapshot declaration")
+    parser.add_argument("--medmcqa-approval", type=Path, help="Private recorded source-scope receipt")
     parser.add_argument("--recall-dir", type=Path, default=ROOT / "data/content/normalized")
     parser.add_argument("--release-snapshot", type=Path, help="Optional private read-only release manifest")
     parser.add_argument("--output-dir", required=True, type=Path, help="New private directory outside the checkout")
     parser.add_argument("--jobs", type=int, default=1, help="Parallel text-search workers on systems with fork")
     args = parser.parse_args()
+    if bool(args.medmcqa_manifest) != bool(args.medmcqa_approval):
+        parser.error("--medmcqa-manifest and --medmcqa-approval must be supplied together")
     if args.jobs < 1 or args.jobs > (os.cpu_count() or 1):
         parser.error("--jobs must be between 1 and the number of visible CPUs")
     if args.jobs > 1 and "fork" not in multiprocessing.get_all_start_methods():

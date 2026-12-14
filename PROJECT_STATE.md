@@ -171,3 +171,11 @@ review status:
 blockers:
 next:
 -->
+
+## MedMCQA intake blocker
+
+The source register still marks MedMCQA (S065, S066, S067, S222) as eval-only and
+unverified. The Parquet intake can be verified with independently authored fixtures.
+A run against real rows requires the founder or medical lead to record the documented
+private-processing scope first. Under the current policy, no raw MedMCQA item is a
+learner-bank addition. See [Bank comparison](docs/BANK-COMPARISON.md).
