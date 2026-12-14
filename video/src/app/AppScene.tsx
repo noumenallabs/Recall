@@ -2,7 +2,7 @@
 import type {ReactNode} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Device, WHOLE, type Camera} from './Device';
-import {Drive, useDriven, type Anchors, type State} from './drive';
+import {Drive, isLive, useDriven, type Anchors, type State} from './drive';
 import {SceneFrame, type Caption} from './SceneFrame';
 import type {DeviceSpec} from './devices';
 
@@ -24,13 +24,16 @@ export type AppSceneDef = {
   marks?: (c: SceneCtx) => ReactNode;
 };
 
+const BUILDING: React.CSSProperties = {position: 'absolute', top: 0, left: 0, width: '100%', visibility: 'hidden', pointerEvents: 'none'};
+
 /** The top of an anchor, less some room above it, never above the page top. */
 export const topOf = (a: Anchors, name: string, room = 24) => Math.max(0, (a[name]?.content.y ?? room) - room);
 
 export const AppScene: React.FC<{def: AppSceneDef; device: DeviceSpec}> = ({def, device}) => {
   const frame = useCurrentFrame();
   const states = def.states?.(device) ?? [{at: 0, steps: []}];
-  const {driven, props} = useDriven(states, def.anchors ?? {});
+  const live = isLive();
+  const {driven, props, propsFor, target} = useDriven(states, def.anchors ?? {});
   const a = driven.anchors;
   const screenH = device.cssHeight - (device.id === 'phone' ? 30 : 0);
   const maxScroll = Math.max(0, (a.__page?.content.h ?? 0) - screenH);
@@ -40,7 +43,7 @@ export const AppScene: React.FC<{def: AppSceneDef; device: DeviceSpec}> = ({def,
   return (
     <SceneFrame device={device} caption={def.caption} duration={def.duration} lineAt={def.lineAt}>
       <Device
-        key={typeof def.path === 'function' ? def.path(driven.idx) : def.path}
+        key={live ? 'live' : typeof def.path === 'function' ? def.path(driven.idx) : def.path}
         device={device}
         path={typeof def.path === 'function' ? def.path(driven.idx) : def.path}
         scrollY={scrollY}
@@ -48,9 +51,18 @@ export const AppScene: React.FC<{def: AppSceneDef; device: DeviceSpec}> = ({def,
         chrome={typeof def.chrome === 'function' ? def.chrome(driven.idx) : def.chrome ?? true}
         overlay={driven.ready && def.marks ? def.marks(ctx) : null}
       >
-        <Drive key={driven.idx} {...props}>
-          {def.screen(device, driven.idx)}
-        </Drive>
+        {live ? (
+          // The finished state stays on screen while the next one is built underneath it.
+          [...new Set(driven.ready ? [driven.idx, target] : [target])].map((i) => (
+            <div key={i} style={driven.ready && i === driven.idx ? undefined : BUILDING}>
+              <Drive {...propsFor(i)}>{def.screen(device, i)}</Drive>
+            </div>
+          ))
+        ) : (
+          <Drive key={driven.idx} {...props}>
+            {def.screen(device, driven.idx)}
+          </Drive>
+        )}
       </Device>
     </SceneFrame>
   );

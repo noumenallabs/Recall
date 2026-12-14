@@ -3520,6 +3520,36 @@ main:has(.guide) {
   max-width: 320px;
 }
 
+/* The explainer player. Its shape picks the version it plays: phone, iPad, then laptop. */
+.guide-tour {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.guide-tour__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 82vh;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+
+@media (min-width: 720px) {
+  .guide-tour__frame {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .guide-tour__frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 /* ---------- First-question margin note ---------- */
 
 .first-q-note {

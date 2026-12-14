@@ -87,6 +87,18 @@ export function GuideView({
         <h1 className="guide__heading">How Recall works</h1>
       </header>
 
+      <figure className="guide-tour">
+        {/* The explainer plays live from its own page: it runs Recall's screens with sample data. */}
+        <iframe
+          className="guide-tour__frame"
+          src="/help-tour/index.html"
+          title="Recall in three minutes"
+          loading="lazy"
+          allow="fullscreen"
+        />
+        <figcaption className="guide-card__caption">Recall in three minutes.</figcaption>
+      </figure>
+
       <div className="guide__grid">
         {plates.map((plate) => (
           <figure key={plate.id} className="guide-card">

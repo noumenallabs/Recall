@@ -1,7 +1,7 @@
 // Drives a real Recall screen into a state by clicking and typing, the way a student would.
 // Each state is rebuilt from scratch, so any frame renders the same on its own.
 import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
-import {cancelRender, continueRender, delayRender, useCurrentFrame} from 'remotion';
+import {cancelRender, continueRender, delayRender, getRemotionEnvironment, useCurrentFrame} from 'remotion';
 import {resetBrowserStore} from '../setup';
 
 export type Step =
@@ -16,6 +16,13 @@ export type Rect = {x: number; y: number; w: number; h: number};
 // Content rects move with the page; screen rects stay put (fixed bars).
 export type Anchor = {content: Rect; screen: Rect};
 export type Anchors = Record<string, Anchor | undefined>;
+
+/**
+ * Live means the video plays in a browser (the help page's player) rather than being rendered.
+ * A render waits for each state with delayRender; live playback can't wait, so it keeps showing
+ * the last finished state while the next one is built out of sight.
+ */
+export const isLive = () => !getRemotionEnvironment().isRendering;
 
 const tick = (ms = 30) => new Promise((r) => setTimeout(r, ms));
 
@@ -118,10 +125,13 @@ function findText(root: HTMLElement, text: string): HTMLElement | null {
 }
 
 export type Driven = {idx: number; anchors: Anchors; ready: boolean};
+export type DriveProps = {steps: Step[]; anchorSpec: Record<string, string>; onSettled: (a: Anchors) => void};
 
 /**
  * Picks the state for this frame, rebuilds it and measures the anchors.
  * Wrap the screen in <Drive {...props}> with key={driven.idx}.
+ * Live, `target` is the state the frame asks for and `driven` the last one that finished;
+ * `propsFor(i)` drives state i, and the screen shows `driven.idx` until `target` is done.
  */
 export function useDriven(states: State[], anchorSpec: Record<string, string> = {}) {
   const frame = useCurrentFrame();
@@ -129,30 +139,41 @@ export function useDriven(states: State[], anchorSpec: Record<string, string> = 
   states.forEach((s, i) => {
     if (frame >= s.at) idx = i;
   });
-  let from = 0;
-  states.forEach((s, i) => {
-    if (s.reset && i <= idx) from = i;
-  });
-  const steps = states.slice(from, idx + 1).flatMap((s) => s.steps);
+  const stepsFor = (i: number) => {
+    let from = 0;
+    states.forEach((s, j) => {
+      if (s.reset && j <= i) from = j;
+    });
+    return states.slice(from, i + 1).flatMap((s) => s.steps);
+  };
   const handle = useRef<{idx: number; id: number; done: boolean} | null>(null);
   if (!handle.current || handle.current.idx !== idx) {
-    if (handle.current && !handle.current.done) continueRender(handle.current.id);
+    if (!isLive() && handle.current && !handle.current.done) continueRender(handle.current.id);
     resetBrowserStore();
-    handle.current = {idx, id: delayRender(`Video state ${idx}`, {timeoutInMilliseconds: 60000}), done: false};
+    handle.current = {idx, id: isLive() ? -1 : delayRender(`Video state ${idx}`, {timeoutInMilliseconds: 60000}), done: false};
   }
   const [settled, setSettled] = useState<{idx: number; anchors: Anchors} | null>(null);
   useLayoutEffect(() => {
+    if (isLive()) return;
     if (settled && settled.idx === idx && handle.current && handle.current.idx === idx && !handle.current.done) {
       handle.current.done = true;
       continueRender(handle.current.id);
     }
   }, [settled, idx]);
+  const propsFor = (i: number): DriveProps => ({
+    steps: stepsFor(i),
+    anchorSpec,
+    onSettled: (anchors: Anchors) => setSettled((cur) => (isLive() && cur && cur.idx === i ? cur : {idx: i, anchors})),
+  });
+  if (isLive()) {
+    const driven: Driven = settled ? {idx: settled.idx, anchors: settled.anchors, ready: true} : {idx, anchors: {}, ready: false};
+    return {driven, props: propsFor(idx), propsFor, target: idx};
+  }
   const driven: Driven = {idx, anchors: settled?.idx === idx ? settled.anchors : {}, ready: settled?.idx === idx};
-  const props = {steps, anchorSpec, onSettled: (anchors: Anchors) => setSettled({idx, anchors})};
-  return {driven, props};
+  return {driven, props: propsFor(idx), propsFor, target: idx};
 }
 
-export const Drive: React.FC<{steps: Step[]; anchorSpec: Record<string, string>; onSettled: (a: Anchors) => void; children: ReactNode}> = ({steps, anchorSpec, onSettled, children}) => {
+export const Drive: React.FC<DriveProps & {children: ReactNode}> = ({steps, anchorSpec, onSettled, children}) => {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let alive = true;
@@ -163,8 +184,12 @@ export const Drive: React.FC<{steps: Step[]; anchorSpec: Record<string, string>;
       try {
         await runSteps(root, steps);
       } catch (e) {
-        cancelRender(e);
-        return;
+        // A render must stop on a broken script; live playback shows what it reached.
+        if (!isLive()) {
+          cancelRender(e);
+          return;
+        }
+        console.warn(e);
       }
       if (alive) onSettled(measure(root, anchorSpec));
     })();
