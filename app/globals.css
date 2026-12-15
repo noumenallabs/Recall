@@ -3534,7 +3534,7 @@ main:has(.guide) {
   max-height: 82vh;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-m);
-  background: #fff;
+  background: var(--surface);
 }
 
 @media (min-width: 720px) {
