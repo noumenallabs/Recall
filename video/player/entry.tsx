@@ -7,7 +7,7 @@ import '../src/fonts';
 import {Player, type PlayerRef} from '@remotion/player';
 import {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Series} from 'remotion';
+import {AbsoluteFill, Series} from 'remotion';
 import {DEVICES, type DeviceId} from '../src/app/devices';
 import {SCENES} from '../src/scenes';
 
@@ -17,14 +17,19 @@ const total = SCENES.reduce((s, x) => s + x.duration, 0);
 // Scenes mount two seconds early, hidden, so each opens already set up.
 const PREMOUNT: React.CSSProperties = {display: 'flex', opacity: 0};
 
+// The scenes are Recall's real screens, so they hold real links, radios and landmarks. In the
+// player they are only pictures: inert keeps them out of the tab order and the accessibility tree,
+// and keeps a click from following a link inside the frame. The player's own controls stay live.
 const Explainer: React.FC<{device: DeviceId}> = ({device}) => (
-  <Series>
-    {SCENES.map((s) => (
-      <Series.Sequence key={s.id} durationInFrames={s.duration} name={s.id} premountFor={2 * FPS} styleWhilePremounted={PREMOUNT}>
-        {s.render(DEVICES[device])}
-      </Series.Sequence>
-    ))}
-  </Series>
+  <AbsoluteFill inert>
+    <Series>
+      {SCENES.map((s) => (
+        <Series.Sequence key={s.id} durationInFrames={s.duration} name={s.id} premountFor={2 * FPS} styleWhilePremounted={PREMOUNT}>
+          {s.render(DEVICES[device])}
+        </Series.Sequence>
+      ))}
+    </Series>
+  </AbsoluteFill>
 );
 
 const params = new URLSearchParams(window.location.search);

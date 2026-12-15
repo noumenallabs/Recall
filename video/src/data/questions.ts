@@ -9,7 +9,7 @@ export type SampleQuestion = QuizItem & {
   sources: {label: string; url: string}[];
 };
 
-const q = (x: Omit<SampleQuestion, 'selectionKind' | 'reviewedAt' | 'reviewBasis' | 'options'> & {options: {text: string; rationale: string}[]}): SampleQuestion => ({
+const q = (x: Omit<SampleQuestion, 'selectionKind' | 'reviewedAt' | 'reviewBasis' | 'options' | 'rationales'> & {options: {text: string; rationale: string}[]}): SampleQuestion => ({
   ...x,
   options: x.options.map((o) => o.text),
   rationales: x.options.map((o) => o.rationale),

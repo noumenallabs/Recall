@@ -2,7 +2,7 @@
 import {interpolate, useCurrentFrame} from 'remotion';
 import {topOf, type AppSceneDef} from '../app/AppScene';
 import {keyframes, SceneFrame} from '../app/SceneFrame';
-import {PenNote, PenRing, PenUnderline, Tap} from '../app/marks';
+import {PenRing, PenUnderline, Tap} from '../app/marks';
 import type {DeviceSpec} from '../app/devices';
 import Landing from '../../../components/Landing';
 import OnboardingFlow from '../../../components/student/OnboardingFlow';
