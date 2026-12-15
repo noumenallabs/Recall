@@ -398,3 +398,45 @@ test('the link-preview image is a PNG',async({request})=>{
  expect(image.status()).toBe(200);
  expect(image.headers()['content-type']).toBe('image/png');
 });
+
+test('the guide page plays the three-minute tour in a same-site frame',async({page,request})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.goto('/guide');
+ await expect(page.getByRole('heading',{name:'How Recall works'})).toBeVisible();
+ const frameEl=page.locator('iframe[title="Recall in three minutes"]');
+ await frameEl.scrollIntoViewIfNeeded();
+ // The player mounts inside the frame: framing is allowed for /help-tour and its script loads.
+ const frame=page.frameLocator('iframe[title="Recall in three minutes"]');
+ const play=frame.getByRole('button',{name:'Play video'});
+ await expect(play).toBeVisible({timeout:20000});
+ // The scenes are pictures of Recall's screens: none of their controls reach the tab order or a
+ // screen reader, and a click on them plays the tour instead of following a link in the frame.
+ // (Playwright's role queries don't apply inert, so check focus directly.)
+ const tourFrame=page.frames().find(f=>f.url().includes('/help-tour/'))!;
+ const scene=await tourFrame.evaluate(()=>{
+  const controls=[...document.querySelectorAll<HTMLElement>('a[href], button, input, [role="radio"]')]
+   .filter(el=>!el.closest('[aria-label="Play video"], [aria-label="Pause video"]')&&el.closest('[inert]'));
+  const focusable=controls.filter(el=>{el.focus();return document.activeElement===el;});
+  const outside=[...document.querySelectorAll('main')].filter(m=>!m.closest('[inert]')).length;
+  return {controls:controls.length,focusable:focusable.length,outside};
+ });
+ expect(scene.controls).toBeGreaterThan(0);
+ expect(scene.focusable).toBe(0);
+ expect(scene.outside).toBe(0);
+ await frameEl.click();
+ await expect(frame.getByRole('button',{name:'Pause video'})).toBeVisible();
+ expect(new URL(await frameEl.evaluate(el=>(el as HTMLIFrameElement).contentWindow!.location.href)).pathname).toBe('/help-tour/index.html');
+ expect(await axeViolations(page)).toEqual([]);
+
+ const tour=await request.get('/help-tour/index.html');
+ expect(tour.headers()['x-frame-options']).toBe('SAMEORIGIN');
+ expect(tour.headers()['content-security-policy']).toBe("frame-ancestors 'self'");
+ const script=(await tour.text()).match(/src="\.\/(player\.[0-9a-f]{8}\.js)"/)![1];
+ const js=await request.head(`/help-tour/${script}`);
+ expect(js.status()).toBe(200);
+ expect(js.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+ // Everything else still refuses to be framed.
+ expect((await request.get('/guide')).headers()['x-frame-options']).toBe('DENY');
+});

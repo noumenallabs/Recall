@@ -1,0 +1,8 @@
+node_modules
+out
+.DS_Store
+build
+# Remotion agent skills: install locally with `npx skills add remotion-dev/skills`; not committed.
+.agents
+.claude
+skills-lock.json

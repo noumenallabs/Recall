@@ -1,0 +1,41 @@
+/* Recall's root layout sets these two through next/font; the video loads the same faces in src/fonts.ts.
+   The interface face is the phone's system font, Roboto on most students' Android phones. */
+:root {
+  --font-serif-face: 'Source Serif 4';
+  --font-hand-face: 'Caveat';
+  --font-ui: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The device screen: Recall's breakpoints resolve against this box, not the video frame. */
+.device-screen {
+  container-name: device;
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+/* Video frames are drawn one at a time; CSS motion would flicker. Movement comes from the scene code. */
+.device-screen *,
+.device-screen *::before,
+.device-screen *::after {
+  animation: none !important;
+  transition: none !important;
+  caret-color: transparent;
+}
+
+/* A script's clicks are not a keyboard, so no focus rings. */
+.device-screen *:focus,
+.device-screen *:focus-visible {
+  outline: none !important;
+}
+
+/* Recall's own rule paints the Enter hint on the primary button white on white (globals.css .mp-kbd--btn
+   keeps the surface background). The video shows the outline it was meant to have. */
+.device-screen .mp-kbd--btn {
+  background: transparent;
+}
