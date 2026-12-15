@@ -136,6 +136,23 @@ test('question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)', async (t) => {
     const fullBank = await drainAll(s1, {subjects: null, sources: ['all'], seed, limit: 10});
     assert.equal(fullBank.length, 31);
     assert.equal(new Set(fullBank.map((x) => x.itemId)).size, 31);
+
+    // posHash is the cursor: 32 hex characters whose text order is the serve order, so a cursor
+    // taken from any question resumes right after it.
+    for (const run of [medAll, fullBank]) {
+      for (const item of run) assert.match(item.posHash, /^[0-9a-f]{32}$/);
+      for (let i = 1; i < run.length; i++) {
+        const a = run[i - 1].posHash + run[i - 1].itemId;
+        const b = run[i].posHash + run[i].itemId;
+        assert.ok(a < b, `posHash order breaks at ${i}`);
+      }
+    }
+    // Seeds whose halves set the sign bit (hex 8-f) must still order correctly.
+    const highSeed = 'fedcba9876543210f0e1d2c3b4a59687';
+    const high = await drainAll(s1, {subjects: null, sources: ['all'], seed: highSeed, limit: 7});
+    assert.equal(high.length, 31);
+    assert.equal(new Set(high.map((x) => x.itemId)).size, 31);
+    for (let i = 1; i < high.length; i++) assert.ok(high[i - 1].posHash < high[i].posHash || (high[i - 1].posHash === high[i].posHash && high[i - 1].itemId < high[i].itemId));
   });
 
   await t.test('2. Same seed gives same order; different seed gives different order', async () => {
@@ -296,6 +313,33 @@ test('question-sets paging SQL (docs/QUESTION-SETS-PAGING.md)', async (t) => {
     const other = await fetchPage(who, {concept: 'MED-pg-2', sources: ['all'], seed});
     assert.ok(other.items.length > 0);
     assert.equal(other.heldInScope, 0);
+  });
+
+  await t.test('5d. Pool helpers stay inlinable (fast on the whole bank) and closed to app roles', async () => {
+    const rows = (await db.query(`select p.proname, l.lanname, p.prosecdef, p.proconfig, p.provolatile,
+        has_function_privilege('recall_web', p.oid, 'execute') web
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_language l on l.oid = p.prolang
+      where n.nspname = 'traps' and p.proname in ('bank_pool', 'bank_pool_flags')`)).rows;
+    assert.equal(rows.length, 2);
+    for (const r of rows) {
+      // Postgres only inlines a SQL set-returning function with no SECURITY DEFINER and no SET clause.
+      assert.equal(r.lanname, 'sql', r.proname);
+      assert.equal(r.prosecdef, false, r.proname);
+      assert.equal(r.proconfig, null, r.proname);
+      assert.notEqual(r.provolatile, 'v', r.proname);
+      assert.equal(r.web, false, r.proname);
+    }
+    // The app reaches Postgres through a pooler, so a cached generic plan (planned without the
+    // student's filters, about 1 s on the whole bank) would take over after five calls.
+    const pub = (await db.query(`select p.proname, p.proconfig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'traps' and p.proname in ('bank_page', 'bank_pool_count', 'bank_pool_source_counts')`)).rows;
+    assert.equal(pub.length, 3);
+    for (const r of pub) assert.ok((r.proconfig ?? []).includes('plan_cache_mode=force_custom_plan'), r.proname);
+
+    const who = await newId('student');
+    await assert.rejects(call(who, 'traps.bank_pool_flags($1::uuid, null, null, $2)', [who, 'any']), /permission denied/);
+    await assert.rejects(call(who, 'traps.bank_page(null, null, array[$1], $2, $3)', ['nope', 'any', 'abcdefabcdefabcdefabcdefabcdef01']), /invalid source filter/);
+    await assert.rejects(call(who, 'traps.bank_pool_source_counts(null, null, $1)', ['extreme']), /invalid difficulty/);
   });
 
   await t.test('6. Question published mid-run sorting before position is skipped in that run, served in a new run', async () => {

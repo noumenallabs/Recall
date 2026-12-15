@@ -58,7 +58,7 @@ Sets, source counts and "N left" all read from it. The Home queues already work 
 ### 3.2 A run: seeded order plus a position
 
 - **Start of a run.** The server picks a random seed.
-- **Order.** Questions are ordered by `md5(seed || item_id)`, ties broken by `item_id`. That gives a shuffle that comes out the same every time for a given seed.
+- **Order.** Questions are ordered by two 64-bit keys, `uuid_hash_extended(item_id, s)` with `s` taken from `hashtextextended(seed, 1)` and `hashtextextended(seed, 2)`, ties broken by `item_id`. That gives a shuffle that comes out the same every time for a given seed. (The first version used `md5(seed || item_id)`; 202612140700 replaced it because hashing ~38,000 ids with md5 cost about 45 ms a page.) The hash in a position is the two keys written as 32 hex characters, in an encoding whose text order matches key order.
 - **Position.** A position is the hash and id of a question in that order. A page asks for questions strictly after a position (`(hash, item_id) > (marker_hash, marker_id)`), never "skip the first N".
 - **Two positions, kept apart.**
   - The **fetch position**: the last question loaded into the client. It moves ahead with load-ahead and stays in memory only.
@@ -115,6 +115,35 @@ Server checks:
 - A page hashes the scope's rows, filters by position and sorts. The seed changes per run, so no index helps; every page is a scan of the scope.
 - One subject is about 3,000 rows, joined to the student's latest answers. That should be cheap.
 - A page from the whole bank (38,000 rows) should still be fine. Measure it on a Neon branch with copied production data before shipping, using `EXPLAIN ANALYZE` on the worst case: all subjects, "All", a student with many answers. Target: under 100 ms per page at p95.
+- **Measured 14 December 2026** (production data on a Neon branch, the student with the most answers, warm runs; database time for one page's work):
+
+  | Page | Before (202612140500) | After (202612140600) |
+  |---|---|---|
+  | One subject, "All" or "Unseen" | 16–33 ms | 11 ms |
+  | Whole bank, "All" | about 185 ms | about 120 ms |
+  | Whole bank, "Unseen" | about 1,250 ms | about 120 ms |
+
+  The slow case came from the pool helpers being plpgsql functions returning every question's body, which Postgres builds in full before filtering. They are now plain SQL functions returning ids only, which the planner inlines; the page reads bodies for its own 10 rows. A SQL test checks the helpers stay inlinable.
+
+  Timing the real public functions afterwards (not just their query) showed a bigger problem. The app reaches Postgres through a pooler, so server processes live long, and after five calls Postgres switched the functions' queries to a cached generic plan, planned without the student's filters: nested loops over every question. On production that made whole-bank pages and the pool counts about 1 s from the sixth call on, whatever the earlier rows say. 202612140700 fixes it and finishes the job:
+
+  - `bank_page`, `bank_pool_count` and `bank_pool_source_counts` set `plan_cache_mode = force_custom_plan`, so every call is planned with its real arguments (a few ms of planning). A SQL test checks the setting stays.
+  - The order uses the built-in uuid hash instead of md5 (see 3.2).
+  - A covering index over question rows (`published_question_pool_idx`) lets the pool read ids without the wide published rows.
+  - The run's working set holds only ids and keys, so it no longer spills to disk.
+
+  Measured the same way, timing the public function call itself, ten calls in a row on one connection:
+
+  | Call | Production before 202612140700 | After |
+  |---|---|---|
+  | One subject page, "All" or "Unseen" | 15–20 ms | 25–30 ms |
+  | Whole-bank page, "All" | 120 ms, about 1,060 ms for the next page | about 63 ms |
+  | Whole-bank page, "Unseen" | about 1,000 ms | about 65 ms |
+  | Whole-bank page, "Wrong" + "Due this week" | about 900 ms | about 35 ms |
+  | Source counts, whole bank | 46 ms, then about 920 ms from the sixth call | about 31 ms |
+  | "N left" count, whole bank, from a position | about 530 ms | about 16 ms |
+
+  One-subject pages are a little slower because they are now planned on every call; that buys never falling into the 1 s plan.
 - **Fallback if it's too slow:** a `traps.runs` table that stores each run's order once. The client interface stays the same; only the database side changes.
 
 ## 5. Tests
