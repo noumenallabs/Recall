@@ -38,6 +38,8 @@ The dry run never connects to a database. Writes require a private, isolated loo
 
 The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite runs as an OpenAI batch job over the whole set; its first 1,000-question file is the trial, and the rest runs only if that file passes the kit's checks.
 
+The 500-question stratified rewrite and verification trial (`seed=20261217`) is complete: 498/500 gate-clear, 2 dropped as `held_editorial`, 0 answer key changes, and 0 verbatim stems; see [the 500-question trial report](MEDMCQA-TRIAL-500.md). Validate reworded trial and scale-up JSONL outputs before import with `node ops/validate-medmcqa-reworded.mjs --file <reworded.jsonl> --source data/content/medmcqa/questions`.
+
 Still open before production:
 
 1. A production import path. This importer writes only to a local `recall_medmcqa_staging` database.
