@@ -28,8 +28,11 @@ not stored in this repository. They are built outside it and loaded through the 
 node ops/import-medmcqa.mjs --file MedMCQA-final-merge.jsonl --dry-run
 node ops/import-medmcqa.mjs --file MedMCQA-final-merge.jsonl --db <postgres-url> --agent <agent-member-uuid>
 ```
-- The NEET PG dev split (`provenance.split` = `validation`, 1,559 questions) is skipped unless `--include-neet-pg`
-  is passed, because compiled NEET PG recalls stay excluded.
+- The NEET PG dev split (`provenance.split` = `validation`, 1,559 questions) does not go to the review gate. It goes
+  to `question_reserve.past_exam_questions` (collection `medmcqa-neet-pg`, migration 202612170100), a separate table
+  that no app or student role can read. `--include-neet-pg` sends it to the gate with the rest instead.
+- MedMCQA's main set has past-exam recalls too: 2,624 of its stems carry labels such as "(AIIMS 07)" or
+  "September 2009". They import with the rest, labels unchanged.
 - Questions whose concept exists in `concepts.json` (2,488) join that concept. The rest go to per-subject sets of
   240 (`MED-medmcqa-001`, ...): 317 sets.
 - Dry run on v1.1: 76,435 questions in 465 packets, none skipped. Every packet uses the source batch `medmcqa`,

@@ -90,7 +90,7 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 | 2026-12-06 | Pilot system: cardiovascular | Dense cross-subject integration; reasonable default | Research or the lead suggests a better first system |
 | 2026-12-06 | Recall-based PYQs excluded | NBEMS treats compiling recalls as an NDA breach | Official public release of past papers |
 | 2026-12-06 | MedMCQA is eval-only (superseded 2026-12-17) | Splits come from coaching mock series and past AIIMS PG / NEET PG papers | Never for student-facing use |
-| 2026-12-17 | Filtered MedMCQA may be shown to students; NEET PG dev split stays out | Owner decision after filtering and AI screening (docs/MEDMCQA.md) | Rights or key-error reports on MedMCQA questions |
+| 2026-12-17 | Filtered MedMCQA may be shown to students; its NEET PG dev split is kept in a separate table, not shown | Owner decision after filtering and AI screening (docs/MEDMCQA.md) | Rights or key-error reports on MedMCQA questions |
 
 ## Session reports (newest first)
 
