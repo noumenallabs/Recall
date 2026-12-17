@@ -1,7 +1,12 @@
 begin;
 
--- Keep S222 private while redistribution rights are unverified. This gate feeds
--- the reviewer queue, review trigger, readiness and new releases.
+-- MedMCQA (S222) questions reach students only in original wording, with every option explained.
+-- The owner decided on 2026-12-17 to show MedMCQA to students (PROJECT_STATE.md). Its questions come
+-- from coaching mock tests and past papers, so each one is rewritten in original words before release:
+-- a version without the reworded flag is held as medmcqa_not_reworded. A version with an empty option
+-- explanation is held as missing_option_rationale, and key_unverified is held with no disposition.
+-- Clearable holds (key_doubtful, multi_key) work as for any other question. These blockers feed the
+-- AI review queue, the AI review trigger, readiness and new releases.
 create function gate.is_medmcqa_body(p_body jsonb) returns boolean
 language sql immutable set search_path=pg_catalog as $$
  select coalesce(upper(btrim(p_body#>>'{provenance,sourceId}'))='S222',false)
@@ -15,7 +20,9 @@ declare blockers text[] := '{}';
         medmcqa boolean := gate.is_medmcqa_body(p_body);
 begin
  if medmcqa then
-  blockers := array['medmcqa_rights_unverified'];
+  if not coalesce(jsonb_typeof(p_body->'flags')='array' and p_body->'flags' @> '["reworded"]'::jsonb,false) then
+   blockers := array['medmcqa_not_reworded'];
+  end if;
   if p_body ? 'stem' then
    if jsonb_typeof(p_body->'options') is distinct from 'array' then
     blockers := array_append(blockers,'missing_option_rationale');

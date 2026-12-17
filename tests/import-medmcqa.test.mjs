@@ -153,14 +153,26 @@ test('intake holds blocked splits, marked exams and every copy of conflicting ID
   const sameSource = record(1016, 'Medicine');
   sameSource.provenance.recordId = duplicateSource.provenance.recordId;
   const restored = {...record(1017, 'Medicine'), flags: ['ai_screened_not_doctor_verified', 'key_restored_from_source']};
+  const multi = {...record(1018, 'Medicine'), format: 'multiple',
+    flags: ['ai_screened_not_doctor_verified', 'key_restored_from_source', 'key_unverified', 'multiple_choice_needs_complete_key']};
+  const badFormat = {...record(1019, 'Medicine'), format: 'matching'};
   const rows = [healthy, validation, testSplit, markedStem, markedFlag, badSource,
     absentProvenance, wrongSplit, missingRevision, badKey, emptyOption, duplicateOption,
-    invalidReserve, duplicateId, sameId, duplicateSource, sameSource, restored];
+    invalidReserve, duplicateId, sameId, duplicateSource, sameSource, restored, multi, badFormat];
   for (const input of [rows, [...rows].reverse()]) {
     const {prep, plan} = planMedmcqa(input, concepts);
     assert.deepEqual(prep.reserve.map(r => r.id), [validation.id]);
-    assert.deepEqual(plan.packets.flatMap(p => p.entries.map(e => e.body.itemId)), [healthy.id, restored.id]);
-    assert.ok(plan.packets.flatMap(p => p.entries).find(e => e.body.itemId === restored.id).body.flags.includes('key_unverified'));
+    const bodies = plan.packets.flatMap(p => p.entries.map(e => e.body));
+    assert.deepEqual(bodies.map(b => b.itemId), [healthy.id, restored.id, multi.id]);
+    const flagsOf = id => bodies.find(b => b.itemId === id).flags;
+    // MedMCQA's own key markers become the gate's clearable holds; key_unverified is never emitted.
+    assert.deepEqual(flagsOf(restored.id), ['ai_screened_not_doctor_verified', 'key_restored_from_source', 'key_doubtful']);
+    assert.deepEqual(flagsOf(multi.id), ['ai_screened_not_doctor_verified', 'key_restored_from_source',
+      'multiple_choice_needs_complete_key', 'key_doubtful', 'multi_key']);
+    const multiBody = bodies.find(b => b.itemId === multi.id);
+    assert.equal(multiBody.answerIndex, multi.answerIndex);
+    assert.equal(multiBody.provenance.sourceFormat, 'multiple');
+    assert.ok(bodies.every(b => !b.flags.includes('key_unverified')));
     assert.equal(prep.stats.records, rows.length);
     assert.equal(plan.stats.questions + prep.reserve.length + plan.skipped.length, rows.length);
   }

@@ -1,14 +1,24 @@
-# MedMCQA: private intake and review
+# MedMCQA in Recall
 
-**Status: evaluation only (source S222, rights unverified).** This PR adds tooling for private intake. It does not approve learner release. No MedMCQA questions or answer keys are stored in Git, and the Recall bank is not replaced.
+**Status: student-facing once reworded (owner decision, 2026-12-17; source S222).** MedMCQA is imported to grow the bank. Its questions come from coaching mock series and past AIIMS PG / NEET PG papers, and its MIT and Apache notices cover the dataset release, not those questions. So no MedMCQA question reaches students in its source wording: each one is rewritten in original words and every option explained before review. No MedMCQA questions or answer keys are stored in Git.
+
+## What the gate enforces
+
+`gate.release_blockers` (migration 202612170110) holds a MedMCQA version, one with `provenance.sourceId` S222 or batch `medmcqa`, until all of these hold:
+
+- its flags include `reworded`, set by the rewrite step after the stem and options are rewritten in original words (blocker `medmcqa_not_reworded`);
+- every option has a non-empty explanation (blocker `missing_option_rationale`);
+- it carries no `key_unverified` flag (no disposition clears it; the importer never emits it).
+
+The usual holds still apply on top: `key_doubtful` and `multi_key` are cleared through the [held review](HELD-REVIEW.md), and `held_clinical`, `held_editorial`, `duplicate` and `image_ref` keep a question out. A held version stays out of the AI review queue and out of releases. A revision cannot drop the MedMCQA provenance to escape these holds.
 
 ## What was reviewed
 
-[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The separate private v1.1 artifact reportedly retained 77,994 records after filtering. These are upstream staging counts, not verified import totals or a count cleared for learners. The artifact reportedly includes 2,624 exam-labelled main-set stems and 16,936 records whose answer keys were restored from the source explanation and marked unverified. The prior sample review is AI screening, not clinical validation.
+[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The separate private v1.1 artifact reportedly retained 77,994 records after filtering. These are upstream staging counts, not verified import totals or a count cleared for learners. The artifact reportedly includes 2,624 exam-labelled main-set stems and 16,936 MedMCQA multi-answer records whose single key was restored from the source explanation. The prior sample review is AI screening, not clinical validation.
 
 ## Local verification
 
-Use synthetic fixtures in CI. For real private work, first confirm written authorization for the source revision, processing, storage and destination under [Recall policy](01_POLICY.md). A previously authorized one-time review is not standing permission. Keep content out of Git, CI artifacts and any unapproved third-party services.
+Use synthetic fixtures in CI. Keep real content out of Git, CI artifacts and any unapproved third-party services.
 
 ```sh
 node --test tests/import-medmcqa.test.mjs
@@ -21,15 +31,20 @@ The dry run never connects to a database. Writes require a private, isolated loo
 
 - Intake validates S222 provenance, source record ID and revision, split, options and answer index. A recognized past-exam label is held; its absence is not proof that the question is original.
 - Validation records only enter the isolated owner reserve. Test records are held. Neither split can be routed into drafts by an override.
-- The subject sets are private batching labels, not instructional concepts. Drafts are separate from Recall’s original packets. Missing rationales are not invented, and no AI result overrides a key or makes S222 eligible for release.
+- MedMCQA's key markers map to the gate's clearable holds: a key restored from the source explanation (`key_restored_from_source`, `key_unverified`) is held as `key_doubtful`, and a multi-answer item (`format` "multiple") imports as single-answer with its restored key, `provenance.sourceFormat` "multiple" and the `multi_key` hold. The held review fixes the options or key, or drops the question.
+- The subject sets are batching labels, not instructional concepts. Drafts are separate from Recall's original packets. Missing rationales are not invented by the importer; they come from the explanation step.
 
 ## Before learner release
 
-1. Record evidence that authorizes redistribution of the underlying material, not just the software license or dataset-card label.
-2. Resolve unverified keys, ambiguity, missing rationales and evidence gaps through the [medical review workflow](03_MEDICAL_REVIEW.md). AI screening is not clinician verification.
-3. Separately review a source control that covers publication, caches and historical learner routes, test that disabling MedMCQA leaves the original bank intact, and add source attribution. This PR does not turn MedMCQA on for learners.
+The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. A 500-question trial on a local staging database comes before the full run.
+
+Still open before production:
+
+1. A production import path. This importer writes only to a local `recall_medmcqa_staging` database.
+2. Source attribution in the app (credit below).
+3. A way to switch MedMCQA off that leaves the original bank intact.
 
 ## Source and license notices
 
 - Pal, A., Umapathi, L. K., & Sankarasubbu, M. (2022). [MedMCQA](https://proceedings.mlr.press/v174/pal22a.html), PMLR 174, 248–260.
-- The [original repository](https://github.com/medmcqa/medmcqa/blob/main/LICENSE.md) carries an [MIT notice](licenses/medmcqa-MIT.txt). The [Hugging Face release card](https://huggingface.co/datasets/openlifescienceai/medmcqa#dataset-card-for-medmcqa) lists Apache-2.0 and describes source material from previous exams and online mock/test series. These notices do not verify redistribution rights for each underlying item.
+- The [original repository](https://github.com/medmcqa/medmcqa/blob/main/LICENSE.md) carries an [MIT notice](licenses/medmcqa-MIT.txt). The [Hugging Face release card](https://huggingface.co/datasets/openlifescienceai/medmcqa#dataset-card-for-medmcqa) lists Apache-2.0 and describes source material from previous exams and online mock/test series. These notices do not cover redistribution of each underlying question, which is why Recall shows MedMCQA only in reworded form.

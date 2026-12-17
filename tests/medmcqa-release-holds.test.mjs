@@ -4,14 +4,14 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 
 const denied = {code: '55000'};
-const sourceHold = 'medmcqa_rights_unverified';
+const sourceHold = 'medmcqa_not_reworded';
 const entry = (itemId, fields = {}) => ({kind: 'question', tier: 'C', body: {
   itemId, conceptId: 'MED-medmcqa-gate-fixture', title: 'Synthetic test item', stem: 'Synthetic test stem?',
   options: [{text: 'Fixture A', rationale: 'Fixture explanation A.'}, {text: 'Fixture B', rationale: 'Fixture explanation B.'}],
   answerIndex: 0, anchors: [], ...fields,
 }});
 
-test('MedMCQA stays private through direct AI review, corrections and release', async (t) => {
+test('MedMCQA reaches release only when reworded and fully explained', async (t) => {
   const db = new PGlite();
   t.after(() => db.close());
   await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
@@ -63,7 +63,21 @@ test('MedMCQA stays private through direct AI review, corrections and release', 
   await mark(current);
   const release = versions => as(lead, 'recall_lead', 'select study_api.release($1::uuid[]) as r', [versions]);
   await assert.rejects(release([base.version_id, current]), denied);
-  const expected = (await release([base.version_id])).rows[0].r;
-  assert.deepEqual((await db.query('select version_id from gate.release_items where release_id=$1', [expected])).rows,
-    [{version_id: base.version_id}]);
+
+  // Reworded with every option explained: no MedMCQA hold, so it can be AI-reviewed and released.
+  const reworded = (await as(lead, 'recall_lead', 'select study_api.revise_approved($1,$2,$3::jsonb,$4) as v',
+    [clean.item_id, current, JSON.stringify({...corrected, flags: ['reworded']}), 'Synthetic rewrite'])).rows[0].v;
+  const after = await db.query('select gate.release_blockers(v.id,v.body) b from gate.versions v where v.id=$1', [reworded]);
+  assert.deepEqual(after.rows[0].b, []);
+  const queued = await as(ai, 'recall_ai_reviewer', 'select version_id from study_api.ai_review_queue(25)');
+  assert.ok(queued.rows.some(r => r.version_id === reworded));
+  await mark(reworded);
+  const expected = (await release([base.version_id, reworded])).rows[0].r;
+  const released = await db.query('select version_id from gate.release_items where release_id=$1 order by version_id', [expected]);
+  assert.deepEqual(released.rows.map(r => r.version_id).sort(), [base.version_id, reworded].sort());
+
+  // The reworded flag alone does not clear a missing explanation or an unverified key.
+  const stillHeld = await db.query('select gate.release_blockers(null,$1::jsonb) b',
+    [JSON.stringify({...incomplete.body, flags: ['key_unverified', 'reworded']})]);
+  assert.deepEqual(stillHeld.rows[0].b, ['key_unverified', 'missing_option_rationale']);
 });

@@ -11,7 +11,8 @@
 // (traps-<conceptId>-medmcqa), so the original bank's packets are never touched.
 //
 // Keyed validation rows go to the private reserve. Test rows and exam-labelled
-// train rows are held. All writes are for an isolated local staging database.
+// train rows are held. Writes go only to an isolated local staging database; a
+// production import is a separate, later change (docs/MEDMCQA.md).
 //
 // Usage:
 //   node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> --dry-run
@@ -75,8 +76,17 @@ const nonblank = (v) => typeof v === 'string' && !!v.trim();
 const compareIds = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 const optionKey = (x) => x.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
 const normalizeOptions = (options) => options.map((o) => ({text: o.text, rationale: typeof o.rationale === 'string' ? o.rationale : ''}));
-const screenFlags = (flags) => flags.includes('key_restored_from_source') && !flags.includes('key_unverified')
-  ? [...flags, 'key_unverified'] : [...flags];
+// Map MedMCQA's own key markers onto the gate's clearable holds. A key restored from MedMCQA's
+// explanation is held as key_doubtful; a MedMCQA multi-answer item imports as single-answer with its
+// restored key and is held as multi_key until the held review fixes or drops it.
+const KEY_MARKERS = new Set(['key_restored_from_source', 'key_unverified']);
+const MULTI_MARKERS = new Set(['multiple_choice_needs_complete_key']);
+function gateFlags(r) {
+  const flags = r.flags.filter(f => f !== 'key_unverified');
+  if (r.flags.some(f => KEY_MARKERS.has(f)) && !flags.includes('key_doubtful')) flags.push('key_doubtful');
+  if ((r.format === 'multiple' || r.flags.some(f => MULTI_MARKERS.has(f))) && !flags.includes('multi_key')) flags.push('multi_key');
+  return flags;
+}
 
 function hasPastExamMarker(r) {
   const labelled = (s) => {
@@ -101,7 +111,7 @@ function questionProblem(r) {
   if (new Set(r.options.map(o => optionKey(o.text))).size !== r.options.length) return 'repeated options';
   if (!Number.isInteger(r.answerIndex) || r.answerIndex < 0 || r.answerIndex >= r.options.length
       || ['formatVersion', 'selectionKind', 'answerIndices'].some(key => Object.hasOwn(r, key))
-      || (r.format !== undefined && r.format !== 'single')) return 'invalid answer key';
+      || (r.format !== undefined && r.format !== 'single' && r.format !== 'multiple')) return 'invalid answer key';
   if (r.flagNote !== undefined && typeof r.flagNote !== 'string') return 'malformed flag note';
   if (!Array.isArray(r.flags) || r.flags.some(f => typeof f !== 'string' || !FLAG_RE.test(f))
       || !r.flags.includes('ai_screened_not_doctor_verified')) return 'missing screening marker or malformed flags';
@@ -153,8 +163,8 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
       ...r,
       options: normalizeOptions(r.options),
       anchors: Array.isArray(r.anchors) ? r.anchors : [],
-      flags: screenFlags(r.flags),
-      provenance: {...r.provenance, batch: BATCH},
+      flags: gateFlags(r),
+      provenance: {...r.provenance, batch: BATCH, ...(r.format === 'multiple' ? {sourceFormat: 'multiple'} : {})},
     };
     const known = byId.get(q.conceptId);
     if (known && known.subject === q.subject && (perConcept.get(q.conceptId)?.length ?? 0) < SET_SIZE) {
@@ -228,7 +238,7 @@ export function reserveRows(records, collection = RESERVE_COLLECTION) {
     return {
       item_id: r.id, collection, source_id: SOURCE_ID, subject: r.subject, stem: r.stem,
       options: normalizeOptions(r.options), answer_index: r.answerIndex,
-      flags: screenFlags(r.flags), provenance: r.provenance,
+      flags: gateFlags(r), provenance: r.provenance,
     };
   });
 }
