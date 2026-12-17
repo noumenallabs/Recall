@@ -36,7 +36,7 @@ The dry run never connects to a database. Writes require a private, isolated loo
 
 ## Before learner release
 
-The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. A 500-question trial on a local staging database comes before the full run.
+The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite runs as an OpenAI batch job over the whole set; its first 1,000-question file is the trial, and the rest runs only if that file passes the kit's checks.
 
 Still open before production:
 

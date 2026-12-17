@@ -91,6 +91,7 @@ Spending, accounts, outreach, deployments. The agent acts only on rows listed he
 | 2026-12-06 | Recall-based PYQs excluded | NBEMS treats compiling recalls as an NDA breach | Official public release of past papers |
 | 2026-12-06 | MedMCQA is eval-only (superseded 2026-12-17) | Splits come from coaching mock series and past AIIMS PG / NEET PG papers | Never for student-facing use |
 | 2026-12-17 | Filtered MedMCQA may be shown to students once each question is rewritten in original words, every option is explained and it passes AI review; exam-labelled questions are held and the NEET PG dev split stays in a separate table | Owner decision: the point of the import is a bigger bank. Rewording addresses the source questions' wording rights (docs/MEDMCQA.md) | Rights complaints or key-error reports on MedMCQA questions |
+| 2026-12-17 | The filtered MedMCQA set (77,994 questions, source wording) is kept in the public repo under data/content/medmcqa | Owner decision: keep the import input versioned with the code. Students still see only reworded versions | A takedown request from MedMCQA's authors or a question's original publisher |
 
 ## Session reports (newest first)
 
