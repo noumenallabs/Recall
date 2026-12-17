@@ -1,6 +1,6 @@
 # MedMCQA in Recall
 
-**Status: student-facing once reworded (owner decision, 2026-12-17; source S222).** MedMCQA is imported to grow the bank. Its questions come from coaching mock series and past AIIMS PG / NEET PG papers, and its MIT and Apache notices cover the dataset release, not those questions. So no MedMCQA question reaches students in its source wording: each one is rewritten in original words and every option explained before review. No MedMCQA questions or answer keys are stored in Git.
+**Status: student-facing once reworded (owner decision, 2026-12-17; source S222).** MedMCQA is imported to grow the bank. Its questions come from coaching mock series and past AIIMS PG / NEET PG papers, and its MIT and Apache notices cover the dataset release, not those questions. So no MedMCQA question reaches students in its source wording: each one is rewritten in original words and every option explained before review. The filtered set (77,994 questions, source wording) is kept in `data/content/medmcqa/` by owner decision on 2026-12-17; see its README.
 
 ## What the gate enforces
 
@@ -14,16 +14,16 @@ The usual holds still apply on top: `key_doubtful` and `multi_key` are cleared t
 
 ## What was reviewed
 
-[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The separate private v1.1 artifact reportedly retained 77,994 records after filtering. These are upstream staging counts, not verified import totals or a count cleared for learners. The artifact reportedly includes 2,624 exam-labelled main-set stems and 16,936 MedMCQA multi-answer records whose single key was restored from the source explanation. The prior sample review is AI screening, not clinical validation.
+[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The filtered v1.1 set in `data/content/medmcqa/questions` keeps 77,994 records. That is the intake count, not a count cleared for learners. It includes 2,624 exam-labelled main-set stems and 16,936 MedMCQA multi-answer records whose single key was restored from the source explanation. The prior sample review is AI screening, not clinical validation.
 
 ## Local verification
 
-Use synthetic fixtures in CI. Keep real content out of Git, CI artifacts and any unapproved third-party services.
+CI tests use synthetic fixtures, plus one check that the committed files are the filtered bank (19 subject files, 77,994 unique S222 records, none marked `reworded`).
 
 ```sh
 node --test tests/import-medmcqa.test.mjs
-node ops/import-medmcqa.mjs --file /absolute/path/to/private-candidates.jsonl --dry-run
-node ops/import-medmcqa.mjs --file /absolute/path/to/private-candidates.jsonl \
+node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
+node ops/import-medmcqa.mjs --file data/content/medmcqa/questions \
   --private-staging --db "$RECALL_LOCAL_STAGING_URL" --agent "$RECALL_STAGING_AGENT_ID"
 ```
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Imports the filtered MedMCQA bank into the review gate as draft packets.
 //
-// The questions are not in this repository. The file is built outside it (MedMCQA-final-merge.jsonl:
-// Dental, untagged, near-repeat and broken questions removed, subjects retagged, every record flagged
-// ai_screened_not_doctor_verified) and passed with --file.
+// The filtered questions are in data/content/medmcqa/questions, one JSONL file per subject (Dental,
+// untagged, near-repeat and broken questions removed, subjects retagged, every record flagged
+// ai_screened_not_doctor_verified). Pass that folder, or one JSONL file, with --file.
 //
 // Each question keeps its conceptId when that concept exists in concepts.json. Every other question goes
 // to a per-subject MedMCQA set (MED-medmcqa-001, ...), at most SET_SIZE questions each, so every packet
@@ -15,12 +15,12 @@
 // production import is a separate, later change (docs/MEDMCQA.md).
 //
 // Usage:
-//   node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> --dry-run
+//   node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
 //   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>
 //
 // Question text and answers are never printed.
 
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir, stat} from 'node:fs/promises';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import pg from 'pg';
@@ -46,6 +46,16 @@ function fail(message) {
   const err = new Error(message);
   err.userError = true;
   return err;
+}
+
+// --file takes one JSONL file or a folder of them (data/content/medmcqa/questions holds one file per subject).
+export async function readBankText(file) {
+  if (!(await stat(file)).isDirectory()) return readFile(file, 'utf8');
+  const names = (await readdir(file)).filter((f) => f.endsWith('.jsonl')).sort();
+  if (names.length === 0) throw fail('no .jsonl files in the --file folder');
+  const parts = [];
+  for (const name of names) parts.push(await readFile(path.join(file, name), 'utf8'));
+  return parts.map((t) => (t.endsWith('\n') ? t : `${t}\n`)).join('');
 }
 
 export function parseBank(text) {
@@ -307,7 +317,7 @@ export function privateStagingConfig(value) {
 }
 
 const USAGE = `Usage:
-  node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> --dry-run
+  node ops/import-medmcqa.mjs --file <file.jsonl | folder of .jsonl> --dry-run
   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>`;
 
 export async function main(argv = process.argv.slice(2)) {
@@ -323,7 +333,7 @@ export async function main(argv = process.argv.slice(2)) {
     db = privateStagingConfig(opts.db);
     if (!UUID_RE.test(opts.agent ?? '')) throw fail('--agent must be a member UUID (or use --dry-run)');
   }
-  const records = parseBank(await readFile(opts.file, 'utf8'));
+  const records = parseBank(await readBankText(opts.file));
   const existing = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
   const {plan, prep} = planMedmcqa(records, existing);
   console.log(`records: ${prep.stats.records}`);

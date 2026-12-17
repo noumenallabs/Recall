@@ -214,3 +214,38 @@ test('CLI dry run redacts row content; unsafe flags and DB destinations fail bef
     assert.match(guarded.stderr, /local recall_medmcqa_staging/);
   }
 });
+
+test('--file takes a folder of per-subject JSONL files', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-folder-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  await writeFile(path.join(dir, 'medicine.jsonl'), JSON.stringify(record(1200, 'Medicine')));
+  await writeFile(path.join(dir, 'surgery.jsonl'), JSON.stringify(record(1201, 'Surgery')) + '\n');
+  await writeFile(path.join(dir, 'notes.txt'), 'not a question file');
+  const entry = path.join(root, 'ops/import-medmcqa.mjs');
+  const dry = spawnSync(process.execPath, [entry, '--file', dir, '--dry-run'], {encoding: 'utf8', timeout: 15_000});
+  assert.ifError(dry.error);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /records:\s*2/);
+});
+
+test('the committed MedMCQA files are the filtered bank, one subject per file', async () => {
+  const dir = path.join(root, 'data/content/medmcqa/questions');
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.jsonl')).sort();
+  assert.equal(files.length, 19);
+  const ids = new Set();
+  for (const file of files) {
+    const lines = (await readFile(path.join(dir, file), 'utf8')).split('\n').filter((l) => l.trim());
+    for (const line of lines) {
+      const r = JSON.parse(line);
+      const slug = r.subject.toLowerCase().replace('&', 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      assert.equal(`${slug}.jsonl`, file, `${r.id} is filed under the wrong subject`);
+      assert.equal(r.provenance?.sourceId, 'S222');
+      assert.ok(r.flags.includes('ai_screened_not_doctor_verified'));
+      assert.ok(!r.flags.includes('reworded'), 'source wording must not carry the reworded flag');
+      assert.equal(r.options.length, 4);
+      assert.ok(!ids.has(r.id), `duplicate id ${r.id}`);
+      ids.add(r.id);
+    }
+  }
+  assert.equal(ids.size, 77994);
+});
