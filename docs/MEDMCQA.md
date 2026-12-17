@@ -1,61 +1,35 @@
-# MedMCQA in Recall
+# MedMCQA: private intake and review
 
-Recall shows a filtered MedMCQA bank to students (decision 2026-12-17, PROJECT_STATE.md). The questions are
-not stored in this repository. They are built outside it and loaded through the review gate.
+**Status: evaluation only (source S222, rights unverified).** This PR adds tooling for private intake. It does not approve learner release. No MedMCQA questions or answer keys are stored in Git, and the Recall bank is not replaced.
 
-## The filtered bank
-`MedMCQA-final-merge.jsonl` (v1.1), 77,994 questions, built from the PR 81 screening list of 84,535:
+## What was reviewed
 
-| Step | Questions |
-|---|---|
-| Screening list | 84,535 |
-| Dental (not on NEET PG) | -4,851 |
-| No subject | -1,210 |
-| Broken (image not shown, unrestorable dates, repeated or empty option) | -27 |
-| Near-repeats, one kept per group | -395 |
-| Near-repeat groups whose keys disagree, all removed | -10 |
-| Exact copies with options reordered | -48 |
-| **Bank** | **77,994** |
+[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The separate private v1.1 artifact reportedly retained 77,994 records after filtering. These are upstream staging counts, not verified import totals or a count cleared for learners. The artifact reportedly includes 2,624 exam-labelled main-set stems and 16,936 records whose answer keys were restored from the source explanation and marked unverified. The prior sample review is AI screening, not clinical validation.
 
-- No question matches an existing Recall question.
-- 99 questions had broken text repaired (flag `text_repaired`).
-- 1,079 subjects were retagged by AI (flag `subject_retagged`).
-- Every record carries `ai_screened_not_doctor_verified`. Answer keys were screened by AI, not checked by a doctor.
-  An audit of 500 found no clear key errors and about 2.4% with two defensible answers or unclear wording.
+## Local verification
 
-## Import
+Use synthetic fixtures in CI. For real private work, first confirm written authorization for the source revision, processing, storage and destination under [Recall policy](01_POLICY.md). A previously authorized one-time review is not standing permission. Keep content out of Git, CI artifacts and any unapproved third-party services.
+
+```sh
+node --test tests/import-medmcqa.test.mjs
+node ops/import-medmcqa.mjs --file /absolute/path/to/private-candidates.jsonl --dry-run
+node ops/import-medmcqa.mjs --file /absolute/path/to/private-candidates.jsonl \
+  --private-staging --db "$RECALL_LOCAL_STAGING_URL" --agent "$RECALL_STAGING_AGENT_ID"
 ```
-node ops/import-medmcqa.mjs --file MedMCQA-final-merge.jsonl --dry-run
-node ops/import-medmcqa.mjs --file MedMCQA-final-merge.jsonl --db <postgres-url> --agent <agent-member-uuid>
-```
-- The NEET PG dev split (`provenance.split` = `validation`, 1,559 questions) does not go to the review gate. It goes
-  to `question_reserve.past_exam_questions` (collection `medmcqa-neet-pg`, migration 202612170100), a separate table
-  that no app or student role can read. `--include-neet-pg` sends it to the gate with the rest instead.
-- MedMCQA's main set has past-exam recalls too: 2,624 of its stems carry labels such as "(AIIMS 07)" or
-  "September 2009". They import with the rest, labels unchanged.
-- Questions whose concept exists in `concepts.json` (2,488) join that concept. The rest go to per-subject sets of
-  240 (`MED-medmcqa-001`, ...): 317 sets.
-- Dry run on v1.1: 76,435 questions in 465 packets, none skipped. Every packet uses the source batch `medmcqa`,
-  so the original bank's packets are untouched, and re-running is safe.
-- Imported questions are drafts. Release still goes through the review gate (`ops/ai-review.mjs`).
 
-## Known gaps
-- MedMCQA questions have no per-option explanations, so options import with empty rationales. The AI reviewer's
-  verify step checks rationales, so most questions will likely be rejected until explanations are written or the
-  reviewer treats a missing explanation differently.
-- The 317 MedMCQA sets are placeholders, not real concepts. Mapping questions to concepts is a later pass.
-- 16,936 questions are MedMCQA multi-answer items whose key was restored from MedMCQA's own explanation
-  (flags `key_restored_from_source`, `key_unverified`).
-- The app does not yet show the MedMCQA credit below.
+The dry run never connects to a database. Writes require a private, isolated loopback PostgreSQL database named `recall_medmcqa_staging` (or with a staging suffix) and a staging-only agent UUID. Never point a local tunnel at a shared or live database. Save the input hash, source revision and aggregate disposition counts in the private run record.
 
-## Credit and licence
-Pal, A., Umapathi, L. K., and Sankarasubbu, M. (2022). MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset
-for Medical domain Question Answering. Proceedings of the Conference on Health, Inference, and Learning (CHIL),
-PMLR 174, 248-260.
+- Intake validates S222 provenance, source record ID and revision, split, options and answer index. A recognized past-exam label is held; its absence is not proof that the question is original.
+- Validation records only enter the isolated owner reserve. Test records are held. Neither split can be routed into drafts by an override.
+- The subject sets are private batching labels, not instructional concepts. Drafts are separate from Recall’s original packets. Missing rationales are not invented, and no AI result overrides a key or makes S222 eligible for release.
 
-- Repository: https://github.com/medmcqa/medmcqa, MIT License (full text: docs/licenses/medmcqa-MIT.txt)
-- Dataset release: openlifescienceai/medmcqa on Hugging Face, listed as Apache-2.0
-  (each record's `provenance.revision` holds the revision used)
+## Before learner release
 
-Recall changed the questions: duplicates removed, some keys taken from MedMCQA's own explanations, broken text
-repaired or removed, subjects retagged, and every question screened by AI.
+1. Record evidence that authorizes redistribution of the underlying material, not just the software license or dataset-card label.
+2. Resolve unverified keys, ambiguity, missing rationales and evidence gaps through the [medical review workflow](03_MEDICAL_REVIEW.md). AI screening is not clinician verification.
+3. Separately review a source control that covers publication, caches and historical learner routes, test that disabling MedMCQA leaves the original bank intact, and add source attribution. This PR does not turn MedMCQA on for learners.
+
+## Source and license notices
+
+- Pal, A., Umapathi, L. K., & Sankarasubbu, M. (2022). [MedMCQA](https://proceedings.mlr.press/v174/pal22a.html), PMLR 174, 248–260.
+- The [original repository](https://github.com/medmcqa/medmcqa/blob/main/LICENSE.md) carries an [MIT notice](licenses/medmcqa-MIT.txt). The [Hugging Face release card](https://huggingface.co/datasets/openlifescienceai/medmcqa#dataset-card-for-medmcqa) lists Apache-2.0 and describes source material from previous exams and online mock/test series. These notices do not verify redistribution rights for each underlying item.

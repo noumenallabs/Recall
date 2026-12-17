@@ -1,21 +1,26 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
 import {PGlite} from '@electric-sql/pglite';
-import {readdir, readFile} from 'node:fs/promises';
+import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {importInto} from '../ops/import-traps-bank.mjs';
+import {buildEntries, importInto} from '../ops/import-traps-bank.mjs';
 import {importReserve, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-async function migratedDb() {
+async function migratedDb({reserveDefaultGrants = false} = {}) {
   const db = new PGlite();
   for (const role of ['authenticated', 'anon', 'recall_web', 'recall_auth_runtime', 'recall_agent', 'recall_lead', 'recall_student']) {
     await db.exec(`do $$ begin create role ${role}; exception when duplicate_object then null; end $$`);
   }
   const files = (await readdir(path.join(root, 'postgres/migrations'))).filter((f) => f.endsWith('.sql')).sort();
   for (const f of files) {
+    if (reserveDefaultGrants && f === '202612170100_past_exam_reserve.sql') {
+      await db.exec('alter default privileges grant select on tables to recall_web; alter default privileges grant usage on schemas to recall_agent;');
+    }
     await db.exec(await readFile(path.join(root, 'postgres/migrations', f), 'utf8'));
   }
   return db;
@@ -38,7 +43,7 @@ function record(n, subject, {conceptId = null, split = 'train'} = {}) {
     anchors: [],
     flags: ['ai_screened_not_doctor_verified'],
     flagNote: 'MedMCQA question, AI-screened, not doctor-verified',
-    provenance: {sourceId: 'S222', split, recordId: `test-${n}`},
+    provenance: {sourceId: 'S222', split, revision: 'synthetic-v1', recordId: `test-${n}`},
   };
 }
 
@@ -55,17 +60,18 @@ test('MedMCQA prep keeps known concepts, groups the rest into sets and skips the
   assert.deepEqual(prep.reserve.map((r) => r.id), ['S222-test-00003']);
   assert.equal(prep.stats.mappedToExistingConcepts, 1);
   assert.equal(prep.stats.medmcqaSets, 2);
-  assert.deepEqual(prep.skipped.map((s) => s.reason), ['unknown subject "Dental"']);
+  assert.equal(prep.skipped.length, 1);
+  assert.match(prep.skipped[0].reason, /subject/i);
   assert.deepEqual(
     prep.concepts.map((c) => c.conceptId),
     ['MED-dka', 'PAT-medmcqa-001', 'PAT-medmcqa-002'],
   );
   assert.ok(prep.questions.every((q) => q.options.every((o) => o.rationale === '') && q.provenance.batch === 'medmcqa'));
-  assert.equal(prepareMedmcqa(records, concepts, {includeNeetPg: true}).stats.reserved, 0);
 
   const {plan} = planMedmcqa(records, concepts);
   assert.equal(plan.stats.questions, SET_SIZE + 3);
   assert.equal(plan.stats.notes, 0);
+  assert.equal(prep.stats.records, plan.stats.questions + prep.reserve.length + prep.skipped.length);
   assert.deepEqual(plan.packets.map((p) => p.key).sort(), ['traps-med-dka-medmcqa', 'traps-pat-medmcqa-001-medmcqa', 'traps-pat-medmcqa-002-medmcqa']);
   assert.ok(plan.packets.every((p) => p.entries.length <= 250));
 });
@@ -76,6 +82,12 @@ test('MedMCQA packets import into the gate as drafts and re-run idempotently', a
   const agent = crypto.randomUUID();
   await db.query('insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())', [agent, 'agent_service']);
 
+  const base = {...record(900, 'Medicine', {conceptId: 'MED-dka'}), id: 'BASE-synthetic-900', provenance: {}};
+  base.options = base.options.map((o) => ({...o, rationale: 'Synthetic rationale'}));
+  await importInto(db, buildEntries({concepts, questions: [base], conceptIds: ['MED-dka'], batch: 'base'}), {agent});
+  const original = "select record_key,item_id,version_id from gate.draft_packet_entries where packet_key='traps-med-dka' order by record_key";
+  const before = (await db.query(original)).rows;
+  assert.ok(before.some((r) => r.item_id === base.id || r.record_key === base.id));
   const records = [record(1, 'Medicine', {conceptId: 'MED-dka'}), record(2, 'Surgery'), record(3, 'Surgery')];
   const {plan} = planMedmcqa(records, concepts);
   const first = await importInto(db, plan, {agent});
@@ -83,13 +95,16 @@ test('MedMCQA packets import into the gate as drafts and re-run idempotently', a
   const {rows} = await db.query("select count(*)::int as n from traps.concepts where concept_id = 'SUR-medmcqa-001'");
   assert.equal(rows[0].n, 1);
 
-  const second = await importInto(db, plan, {agent});
+  const second = await importInto(db, planMedmcqa([...records].reverse(), concepts).plan, {agent});
   assert.equal(second.packets.reduce((n, p) => n + p.inserted, 0), 0);
   assert.equal(second.packets.reduce((n, p) => n + p.unchanged, 0), 3);
+  assert.deepEqual((await db.query(original)).rows, before);
+  const statuses = await db.query("select distinct s.status from gate.draft_packet_entries e join gate.status s on s.id=e.item_id where e.packet_key like '%-medmcqa'");
+  assert.deepEqual(statuses.rows, [{status: 'in_review'}]);
 });
 
-test('the NEET PG split goes to the reserve table, apart from the gate, and re-runs idempotently', async (t) => {
-  const db = await migratedDb();
+test('the NEET PG split goes to the owner reserve and re-runs idempotently', async (t) => {
+  const db = await migratedDb({reserveDefaultGrants: true});
   t.after(() => db.close());
   const prep = prepareMedmcqa([record(1, 'Medicine'), record(2, 'Anatomy', {split: 'validation'}), record(3, 'Surgery', {split: 'validation'})], concepts);
   const rows = reserveRows(prep.reserve);
@@ -103,4 +118,87 @@ test('the NEET PG split goes to the reserve table, apart from the gate, and re-r
   ]);
   const {rows: drafts} = await db.query("select count(*)::int as n from gate.draft_packet_entries");
   assert.equal(drafts[0].n, 0);
+  for (const role of ['authenticated', 'anon', 'recall_web', 'recall_auth_runtime', 'recall_agent', 'recall_lead', 'recall_student']) {
+    const acl = await db.query("select has_schema_privilege($1,'question_reserve','USAGE,CREATE') as schema_access, has_table_privilege($1,'question_reserve.past_exam_questions','SELECT,INSERT,UPDATE,DELETE') as table_access", [role]);
+    assert.deepEqual(acl.rows, [{schema_access: false, table_access: false}], role);
+  }
+  await assert.rejects(importReserve(db, [
+    {...rows[0], item_id: 'S222-test-atomic-good'},
+    {...rows[1], item_id: 'S222-test-atomic-bad', answer_index: rows[1].options.length},
+  ]));
+  assert.deepEqual((await db.query('select count(*)::int as n from question_reserve.past_exam_questions')).rows, [{n: 2}]);
+});
+
+test('intake holds blocked splits, marked exams and every copy of conflicting IDs', () => {
+  const healthy = record(1000, 'Medicine');
+  const validation = record(1001, 'Medicine', {split: 'validation'});
+  const testSplit = record(1002, 'Medicine', {split: 'test'});
+  const markedStem = {...record(1003, 'Medicine'), stem: 'Synthetic past-exam label? (AIIMS 07)'};
+  const markedFlag = {...record(1004, 'Medicine'), flags: ['ai_screened_not_doctor_verified', 'past_exam']};
+  const badSource = record(1005, 'Medicine');
+  badSource.provenance.sourceId = 'S999';
+  const absentProvenance = {...record(1006, 'Medicine'), provenance: null};
+  const wrongSplit = record(1007, 'Medicine', {split: 'unknown'});
+  const missingRevision = record(1008, 'Medicine');
+  delete missingRevision.provenance.revision;
+  const badKey = {...record(1009, 'Medicine'), answerIndex: 4};
+  const emptyOption = record(1010, 'Medicine');
+  emptyOption.options[0].text = ' ';
+  const duplicateOption = record(1011, 'Medicine');
+  duplicateOption.options[2].text = duplicateOption.options[1].text;
+  const invalidReserve = {...record(1012, 'Medicine', {split: 'validation'}), answerIndex: null};
+  const duplicateId = record(1013, 'Medicine');
+  const sameId = {...record(1014, 'Medicine'), id: duplicateId.id};
+  const duplicateSource = record(1015, 'Medicine');
+  const sameSource = record(1016, 'Medicine');
+  sameSource.provenance.recordId = duplicateSource.provenance.recordId;
+  const restored = {...record(1017, 'Medicine'), flags: ['ai_screened_not_doctor_verified', 'key_restored_from_source']};
+  const rows = [healthy, validation, testSplit, markedStem, markedFlag, badSource,
+    absentProvenance, wrongSplit, missingRevision, badKey, emptyOption, duplicateOption,
+    invalidReserve, duplicateId, sameId, duplicateSource, sameSource, restored];
+  for (const input of [rows, [...rows].reverse()]) {
+    const {prep, plan} = planMedmcqa(input, concepts);
+    assert.deepEqual(prep.reserve.map(r => r.id), [validation.id]);
+    assert.deepEqual(plan.packets.flatMap(p => p.entries.map(e => e.body.itemId)), [healthy.id, restored.id]);
+    assert.ok(plan.packets.flatMap(p => p.entries).find(e => e.body.itemId === restored.id).body.flags.includes('key_unverified'));
+    assert.equal(prep.stats.records, rows.length);
+    assert.equal(plan.stats.questions + prep.reserve.length + plan.skipped.length, rows.length);
+  }
+  assert.throws(() => reserveRows([healthy]), /validation-split/);
+});
+
+test('CLI dry run redacts row content; unsafe flags and DB destinations fail before connect', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-test-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const input = path.join(dir, 'synthetic.jsonl');
+  const allowed = record(1100, 'Medicine');
+  allowed.stem = 'SYNTHETIC_STEM_CANARY';
+  allowed.options[0].text = 'SYNTHETIC_OPTION_CANARY';
+  allowed.options[0].rationale = 'SYNTHETIC_RATIONALE_CANARY';
+  const invalid = {...record(1101, 'Medicine'), subject: 'SYNTHETIC_INVALID_SUBJECT_CANARY', id: 'S222-SYNTHETIC_RECORD_ID_CANARY'};
+  await writeFile(input, [allowed, invalid].map(r => JSON.stringify(r)).join('\n'));
+  const entry = path.join(root, 'ops/import-medmcqa.mjs');
+  const run = (...args) => {
+    const result = spawnSync(process.execPath, [entry, '--file', input, ...args], {encoding: 'utf8', timeout: 15_000});
+    assert.ifError(result.error);
+    return result;
+  };
+  const dry = run('--dry-run');
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.match(dry.stdout, /records:\s*2/);
+  assert.match(dry.stdout, /questions in plan:\s*1\b/);
+  assert.doesNotMatch(dry.stdout + dry.stderr, /SYNTHETIC_[A-Z_]+_CANARY/);
+  const override = run('--dry-run', '--include-neet-pg');
+  assert.equal(override.status, 1);
+  assert.match(override.stderr, /--include-neet-pg/);
+  const write = run('--db', 'postgres://fixture:fixture@127.0.0.1:1/fixture', '--agent', crypto.randomUUID());
+  assert.equal(write.status, 1);
+  assert.match(write.stderr, /--private-staging/);
+  for (const url of ['postgres://fixture@db.example.test/recall_medmcqa_staging',
+    'postgres://fixture@127.0.0.1/recall_medmcqa_staging?host=example.test',
+    'postgres://fixture@localhost/recall']) {
+    const guarded = run('--private-staging', '--db', url, '--agent', crypto.randomUUID());
+    assert.equal(guarded.status, 1);
+    assert.match(guarded.stderr, /local recall_medmcqa_staging/);
+  }
 });

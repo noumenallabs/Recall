@@ -10,13 +10,12 @@
 // stays under the importer's packet limit. All packets carry the source batch "medmcqa"
 // (traps-<conceptId>-medmcqa), so the original bank's packets are never touched.
 //
-// The NEET PG dev split (provenance.split "validation") stays out of the study bank. It goes to
-// question_reserve.past_exam_questions (collection RESERVE_COLLECTION) instead, which students never see.
-// --include-neet-pg sends it to the gate with the rest.
+// Keyed validation rows go to the private reserve. Test rows and exam-labelled
+// train rows are held. All writes are for an isolated local staging database.
 //
 // Usage:
-//   node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> [--dry-run]
-//   node ops/import-medmcqa.mjs --file <path> --db <postgres-url> --agent <agent-member-uuid>
+//   node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> --dry-run
+//   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>
 //
 // Question text and answers are never printed.
 
@@ -61,40 +60,101 @@ export function parseBank(text) {
   return rows;
 }
 
-// Pure: turns MedMCQA records into the concepts and questions buildEntries expects.
-// Returns {concepts, questions, skipped, stats}.
-export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false} = {}) {
-  const byId = new Map(existingConcepts.map((c) => [c.conceptId, c]));
-  const skipped = [];
-  const perConcept = new Map();
-  const unmapped = new Map(); // subject -> questions
-  const seen = new Set();
-  const reserve = [];
+const SOURCE_ID = 'S222';
+const ITEM_ID_RE = /^S222-[A-Za-z0-9][A-Za-z0-9-]{0,74}$/;
+const FLAG_RE = /^[a-z][a-z0-9_]{0,63}$/;
+const SPLITS = new Set(['train', 'validation', 'test']);
+const EXAM = String.raw`(?:AIIMS|NEET\s*[-–]?\s*PG|INI\s*[-–]?\s*CET|AIPG(?:MEE)?|PGI(?:MER)?|JIPMER|DNB)`;
+const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const EXAM_LABEL = new RegExp(String.raw`\b${EXAM}\b|^${MONTH}\.?\s+(?:19\d{2}|20\d{2})$`, 'i');
+const SUFFIX_LABEL = new RegExp(String.raw`(?:^|\s|[-–—])(?:${EXAM}\s*[:-]?\s*\d{2,4}|${MONTH}\.?\s+(?:19\d{2}|20\d{2}))\s*[.?!]?\s*$`, 'i');
+const EXAM_FLAGS = new Set(['past_exam', 'past_exam_label', 'exam_recall', 'recall_based', 'memory_based', 'pyq', 'past_paper']);
+const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate']);
+const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const nonblank = (v) => typeof v === 'string' && !!v.trim();
+const compareIds = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+const optionKey = (x) => x.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+const normalizeOptions = (options) => options.map((o) => ({text: o.text, rationale: typeof o.rationale === 'string' ? o.rationale : ''}));
+const screenFlags = (flags) => flags.includes('key_restored_from_source') && !flags.includes('key_unverified')
+  ? [...flags, 'key_unverified'] : [...flags];
 
+function hasPastExamMarker(r) {
+  const labelled = (s) => {
+    const tail = /[\[({]([^\]})]{1,80})[\]})]\s*[.?!]?\s*$/.exec(s)?.[1].trim();
+    return (tail && EXAM_LABEL.test(tail)) || SUFFIX_LABEL.test(s);
+  };
+  return r.flags.some(f => EXAM_FLAGS.has(f)) || labelled(r.stem) || labelled(r.provenance.originalTitle ?? '');
+}
+
+function hasProvenance(p) {
+  return object(p) && p.sourceId === SOURCE_ID && SPLITS.has(p.split)
+    && nonblank(p.recordId) && nonblank(p.revision)
+    && (p.originalTitle === undefined || typeof p.originalTitle === 'string');
+}
+
+function questionProblem(r) {
+  if (!object(r) || !nonblank(r.id) || !ITEM_ID_RE.test(r.id)) return 'invalid item ID';
+  if (typeof r.subject !== 'string' || !Object.hasOwn(SUBJECT_CODES, r.subject)) return 'unknown subject';
+  if (!nonblank(r.stem)) return 'empty stem';
+  if (!Array.isArray(r.options) || r.options.length !== 4
+      || r.options.some(o => !object(o) || !nonblank(o.text))) return 'malformed options';
+  if (new Set(r.options.map(o => optionKey(o.text))).size !== r.options.length) return 'repeated options';
+  if (!Number.isInteger(r.answerIndex) || r.answerIndex < 0 || r.answerIndex >= r.options.length
+      || ['formatVersion', 'selectionKind', 'answerIndices'].some(key => Object.hasOwn(r, key))
+      || (r.format !== undefined && r.format !== 'single')) return 'invalid answer key';
+  if (r.flagNote !== undefined && typeof r.flagNote !== 'string') return 'malformed flag note';
+  if (!Array.isArray(r.flags) || r.flags.some(f => typeof f !== 'string' || !FLAG_RE.test(f))
+      || !r.flags.includes('ai_screened_not_doctor_verified')) return 'missing screening marker or malformed flags';
+  return null;
+}
+
+function duplicates(records, value) {
+  const seen = new Set();
+  const repeated = new Set();
   for (const r of records) {
-    const id = r?.id ?? '(missing)';
-    if (seen.has(id)) {
-      skipped.push({id, reason: 'duplicate id'});
-      continue;
+    const raw = value(r);
+    if (!nonblank(raw)) continue;
+    const key = raw.trim();
+    if (seen.has(key)) repeated.add(key);
+    seen.add(key);
+  }
+  return repeated;
+}
+
+export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false} = {}) {
+  if (includeNeetPg) throw fail('past-exam split override is not supported');
+  const byId = new Map(existingConcepts.map(c => [c.conceptId, c]));
+  const skipped = [], candidates = [], reserve = [];
+  const perConcept = new Map(), unmapped = new Map();
+  const duplicateIds = duplicates(records, r => r?.id);
+  const duplicateRecords = duplicates(records, r => r?.provenance?.recordId);
+  let held = 0;
+  const skip = (r, reason, hold = false) => {
+    if (hold) held++;
+    skipped.push({id: nonblank(r?.id) && ITEM_ID_RE.test(r.id) ? r.id : '(invalid)', reason});
+  };
+  for (const r of records) {
+    if (!hasProvenance(r?.provenance)) { skip(r, 'invalid MedMCQA provenance'); continue; }
+    if ((nonblank(r.id) && duplicateIds.has(r.id.trim())) || duplicateRecords.has(r.provenance.recordId.trim())) {
+      skip(r, 'duplicate item or source record ID'); continue;
     }
-    seen.add(id);
-    if (!Object.hasOwn(SUBJECT_CODES, r?.subject)) {
-      skipped.push({id, reason: `unknown subject ${JSON.stringify(r?.subject)}`});
-      continue;
-    }
-    if (r?.provenance?.split === 'validation' && !includeNeetPg) {
-      reserve.push(r);
-      continue;
-    }
-    if (!Array.isArray(r.options)) {
-      skipped.push({id, reason: 'options missing'});
-      continue;
-    }
+    if (r.provenance.split === 'test') { skip(r, 'test split not imported', true); continue; }
+    const problem = questionProblem(r);
+    if (problem) { skip(r, problem); continue; }
+    if (r.flags.some(f => HOLD_FLAGS.has(f))) { skip(r, 'source record is already held', true); continue; }
+    if (r.provenance.split === 'validation') { reserve.push(r); continue; }
+    if (hasPastExamMarker(r)) { skip(r, 'past-exam label or provenance', true); continue; }
+    candidates.push(r);
+  }
+
+  reserve.sort(compareIds);
+  for (const r of candidates.sort(compareIds)) {
     const q = {
       ...r,
-      options: r.options.map((o) => ({text: o?.text, rationale: typeof o?.rationale === 'string' ? o.rationale : ''})),
+      options: normalizeOptions(r.options),
       anchors: Array.isArray(r.anchors) ? r.anchors : [],
-      provenance: {...(r.provenance ?? {}), batch: BATCH},
+      flags: screenFlags(r.flags),
+      provenance: {...r.provenance, batch: BATCH},
     };
     const known = byId.get(q.conceptId);
     if (known && known.subject === q.subject && (perConcept.get(q.conceptId)?.length ?? 0) < SET_SIZE) {
@@ -139,6 +199,8 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
       medmcqaSets: sets,
       questions: questions.length,
       skipped: skipped.length,
+      held,
+      invalid: skipped.length - held,
     },
   };
 }
@@ -147,24 +209,28 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
 export function planMedmcqa(records, existingConcepts, options = {}) {
   const prep = prepareMedmcqa(records, existingConcepts, options);
   const plan = buildEntries({concepts: prep.concepts, questions: prep.questions, batch: BATCH});
-  // MedMCQA sets have no card, so their missing note is expected, not a problem.
-  const skipped = [...prep.skipped, ...plan.skipped.filter((s) => !/-medmcqa-\d{3}$/.test(s.id) || !s.reason.includes('note skipped'))];
-  return {plan: {...plan, skipped}, prep};
+  // Count source rows, not the builder's expected note messages for batching labels.
+  const planned = new Set(plan.packets.flatMap(p => p.entries.filter(e => e.kind === 'question').map(e => e.body.itemId)));
+  const skipped = [...prep.skipped, ...prep.questions.filter(q => !planned.has(q.id))
+    .map(q => ({id: q.id, reason: 'rejected by draft builder'}))];
+  if (planned.size !== plan.stats.questions || planned.size + prep.reserve.length + skipped.length !== records.length) {
+    throw fail('MedMCQA row accounting mismatch');
+  }
+  return {plan: {...plan, skipped, stats: {...plan.stats, skipped: skipped.length}}, prep};
 }
 
-// One row per reserved question for question_reserve.past_exam_questions.
 export function reserveRows(records, collection = RESERVE_COLLECTION) {
-  return records.map((r) => ({
-    item_id: r.id,
-    collection,
-    source_id: r.provenance?.sourceId ?? 'S222',
-    subject: r.subject,
-    stem: r.stem,
-    options: r.options.map((o) => ({text: o?.text, rationale: typeof o?.rationale === 'string' ? o.rationale : ''})),
-    answer_index: r.answerIndex,
-    flags: r.flags ?? [],
-    provenance: r.provenance ?? {},
-  }));
+  return records.map(r => {
+    if (!hasProvenance(r?.provenance) || r.provenance.split !== 'validation'
+        || questionProblem(r) || r.flags.some(f => HOLD_FLAGS.has(f))) {
+      throw fail('reserve expects validated, keyed validation-split records only');
+    }
+    return {
+      item_id: r.id, collection, source_id: SOURCE_ID, subject: r.subject, stem: r.stem,
+      options: normalizeOptions(r.options), answer_index: r.answerIndex,
+      flags: screenFlags(r.flags), provenance: r.provenance,
+    };
+  });
 }
 
 // Inserts reserved questions in one transaction; existing item_ids are left as they are.
@@ -183,15 +249,15 @@ export async function importReserve(client, rows) {
       inserted += res.rowCount ?? res.affectedRows ?? 0;
     }
     await client.query('commit');
-  } catch (err) {
+  } catch {
     await client.query('rollback').catch(() => {});
-    throw fail(`reserve insert failed: ${err.code ?? ''} ${err.message}`.trim());
+    throw fail('reserve insert failed; reserved rows from this transaction were rolled back');
   }
   return {inserted, unchanged: rows.length - inserted};
 }
 
 function parseArgs(argv) {
-  const opts = {file: null, db: null, agent: null, dryRun: false, includeNeetPg: false, help: false};
+  const opts = {file: null, db: null, agent: null, dryRun: false, privateStaging: false, help: false};
   const takeValue = (i, flag) => {
     const v = argv[i + 1];
     if (v === undefined || v.startsWith('--')) throw fail(`${flag} needs a value`);
@@ -201,18 +267,38 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--help' || a === '-h') opts.help = true;
     else if (a === '--dry-run') opts.dryRun = true;
-    else if (a === '--include-neet-pg') opts.includeNeetPg = true;
+    else if (a === '--private-staging') opts.privateStaging = true;
+    else if (a === '--include-neet-pg') throw fail('--include-neet-pg is not supported');
     else if (a === '--file') opts.file = takeValue(i++, a);
     else if (a === '--db') opts.db = takeValue(i++, a);
     else if (a === '--agent') opts.agent = takeValue(i++, a);
-    else throw fail(`unknown argument: ${a}`);
+    else throw fail('unknown argument (see --help)');
   }
   return opts;
 }
 
+// Reject remote hosts, socket/query overrides and unrelated local databases before connecting.
+export function privateStagingConfig(value) {
+  const invalid = () => fail('--db must point to a local recall_medmcqa_staging database without URL overrides');
+  if (!nonblank(value)) throw invalid();
+  let url;
+  try { url = new URL(value); } catch { throw invalid(); }
+  const database = url.pathname.slice(1);
+  if (!['postgres:', 'postgresql:'].includes(url.protocol)
+      || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+      || url.search || url.hash || !/^recall_medmcqa_staging(?:_[a-z0-9]+)*$/.test(database)
+      || !url.username || (url.port && (!/^\d+$/.test(url.port) || +url.port < 1 || +url.port > 65535))) throw invalid();
+  try {
+    return {
+      host: url.hostname === '[::1]' ? '::1' : '127.0.0.1', port: url.port ? Number(url.port) : 5432,
+      database, user: decodeURIComponent(url.username), password: decodeURIComponent(url.password), ssl: false,
+    };
+  } catch { throw invalid(); }
+}
+
 const USAGE = `Usage:
-  node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> [--dry-run] [--include-neet-pg]
-  node ops/import-medmcqa.mjs --file <path> --db <postgres-url> --agent <agent-member-uuid>`;
+  node ops/import-medmcqa.mjs --file <MedMCQA-final-merge.jsonl> --dry-run
+  node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>`;
 
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
@@ -221,35 +307,45 @@ export async function main(argv = process.argv.slice(2)) {
     return 0;
   }
   if (!opts.file) throw fail('--file is required');
+  let db;
   if (!opts.dryRun) {
-    if (!opts.db) throw fail('--db is required (or use --dry-run)');
+    if (!opts.privateStaging) throw fail('writes require --private-staging (or use --dry-run)');
+    db = privateStagingConfig(opts.db);
     if (!UUID_RE.test(opts.agent ?? '')) throw fail('--agent must be a member UUID (or use --dry-run)');
   }
   const records = parseBank(await readFile(opts.file, 'utf8'));
   const existing = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
-  const {plan, prep} = planMedmcqa(records, existing, {includeNeetPg: opts.includeNeetPg});
+  const {plan, prep} = planMedmcqa(records, existing);
   console.log(`records: ${prep.stats.records}`);
   console.log(`NEET PG dev split kept apart (question_reserve.past_exam_questions): ${prep.stats.reserved}`);
   console.log(`questions on existing concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
   console.log(`MedMCQA sets: ${prep.stats.medmcqaSets}`);
   console.log(`questions in plan: ${plan.stats.questions} in ${plan.stats.packets} packets`);
   console.log(`skipped: ${plan.skipped.length}`);
-  for (const s of plan.skipped.slice(0, 20)) console.log(`  skipped ${s.id}: ${s.reason}`);
+  console.log(`held: ${prep.stats.held}; invalid: ${plan.skipped.length - prep.stats.held}`);
+  const countByReason = new Map();
+  for (const {reason} of plan.skipped) countByReason.set(reason, (countByReason.get(reason) ?? 0) + 1);
+  for (const [reason, count] of [...countByReason].sort()) console.log(`  ${reason}: ${count}`);
   if (opts.dryRun) {
     console.log('dry run: nothing written');
     return 0;
   }
-  const client = new pg.Client({connectionString: opts.db});
-  await client.connect();
+  const client = new pg.Client(db);
   try {
-    const result = await importInto(client, plan, {agent: opts.agent});
+    await client.connect();
+    const reserved = await importReserve(client, reserveRows(prep.reserve));
+    console.log(`reserve: inserted ${reserved.inserted}, unchanged ${reserved.unchanged}`);
+    let result;
+    try {
+      result = await importInto(client, plan, {agent: opts.agent});
+    } catch {
+      throw fail('draft import failed; rerun only the same input to resume committed packets');
+    }
     const inserted = result.packets.reduce((n, p) => n + p.inserted, 0);
     const unchanged = result.packets.reduce((n, p) => n + p.unchanged, 0);
     console.log(`concepts upserted: ${result.conceptsUpserted}; packets: ${result.packets.length}; inserted ${inserted}, unchanged ${unchanged}`);
-    const reserved = await importReserve(client, reserveRows(prep.reserve));
-    console.log(`reserve: inserted ${reserved.inserted}, unchanged ${reserved.unchanged}`);
   } finally {
-    await client.end();
+    await client.end().catch(() => {});
   }
   return 0;
 }
@@ -260,8 +356,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       process.exitCode = code;
     },
     (err) => {
-      console.error(err.userError ? err.message : `import failed: ${err.code ?? 'error'}`);
-      if (!err.userError) console.error('Re-run to continue; committed packets are kept.');
+      console.error(err.userError ? err.message : 'import failed');
       process.exitCode = 1;
     },
   );
