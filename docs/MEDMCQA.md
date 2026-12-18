@@ -8,10 +8,11 @@
 
 | Group | Questions | Where it goes |
 |---|---|---|
-| Rewritten in original words, every option explained, nothing held | 73,163 | draft packets, then AI review |
+| Rewritten in original words, every option explained, nothing held | 72,031 | draft packets, then AI review |
 | Source stem carried an exam label (`past_exam_label`, label kept in `provenance.examLabel`) | 1,971 | owner reserve, collection `medmcqa-past-exam` |
 | NEET PG validation split, source wording | 1,559 | owner reserve, collection `medmcqa-neet-pg` |
 | Held (`held_editorial`, `held_clinical`) | 1,299 | not imported |
+| Held on a concept that is too broad or on the wrong subject (`held_concept`) | 1,132 | not imported |
 
 The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 train records; 2 Orthopaedics records it dropped are not included). Checks run on that export before it came here:
 
@@ -24,12 +25,14 @@ The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 t
 - 8,843 had no StatPearls match (`webVerified` false); they get the AI review only, like the rest.
 - 29 keys were changed on literature evidence (`litVerify.verdict` "confirmed_new_key").
 
-Concepts: 29,855 planned questions sit on 3,913 existing Recall concepts. Most were matched by `data/content/medmcqa/build/concept-match.py` (a text match against concept titles, aliases and cards; about 95% right in a hand check of 36, recorded in `provenance.conceptMatch`); the rest keep the rewrite's own tag. The other 43,308 have no clear existing concept and fall into per-subject batching sets until each gets a concept. That job goes to a coding agent with [MEDMCQA-CONCEPTS-BRIEF.md](MEDMCQA-CONCEPTS-BRIEF.md):
+Concepts: every planned question sits on a named concept, 72,031 questions on 6,280 concepts: 59,822 on 4,408 existing Recall concepts and 12,209 on 1,872 concepts made for MedMCQA. Most existing-concept tags came from `data/content/medmcqa/build/concept-match.py` (a text match against concept titles, aliases and cards; about 95% right in a hand check of 36, recorded in `provenance.conceptMatch`). The 43,308 questions with no clear match were decided by a coding agent with [MEDMCQA-CONCEPTS-BRIEF.md](MEDMCQA-CONCEPTS-BRIEF.md) (PR #85, 2026-12-18): 29,967 onto existing concepts and 13,341 onto 1,953 new ones, `provenance.conceptMatch.method` "agent-decision-v1". The steps:
 
 1. `python3 data/content/medmcqa/build/concept-work.py` writes the open questions in batches, each with its 8 closest existing concepts (git ignores the folder).
 2. The agent writes `data/content/medmcqa/concepts/decisions/` (question to concept) and `proposed/` (new concepts with cards).
 3. `python3 data/content/medmcqa/build/concept-check.py` checks them: every open question decided once, concepts in the right subject, IDs and card lengths valid, no card copying its questions' wording.
 4. `python3 data/content/medmcqa/build/concept-apply.py` re-runs the check, sets the conceptIds in `reworded/` and writes `data/content/medmcqa/concepts/new-concepts.json`, which the importer loads beside `concepts.json`. New cards are marked `readyForStudy: false` and `review.status: ai-generated`.
+
+A review of PR #85 found the cards accurate in a sample, but 81 new concepts that should not reach students as they are, listed in `data/content/medmcqa/concepts/held-concepts.json`: 59 Anatomy concepts holding questions MedMCQA filed under Anatomy that belong to another subject (pathology, psychiatry, pharmacology and so on), each under a broad multi-topic title, and 22 catch-all titles in other subjects ("Allied ... topics", "... topics in surgery"). `concept-apply.py` flags their 1,132 questions `held_concept` and the importer keeps them out. To release them, move each question to its proper subject and a focused concept, then take the concept off the list and re-run the apply.
 
 ## What the gate enforces
 
@@ -47,7 +50,7 @@ The usual holds still apply on top: `key_doubtful` and `multi_key` are cleared t
 
 ## Local verification
 
-CI tests use synthetic fixtures, plus two checks on the committed files: `questions/` is the filtered bank (19 subject files, 77,994 unique S222 records, none marked `reworded`), and `reworded/` matches it record for record, keeps every exam-labelled source question out of drafts, explains every option of every question it plans, and plans exactly 73,163 questions.
+CI tests use synthetic fixtures, plus two checks on the committed files: `questions/` is the filtered bank (19 subject files, 77,994 unique S222 records, none marked `reworded`), and `reworded/` matches it record for record, keeps every exam-labelled source question out of drafts, explains every option of every question it plans, and plans exactly 72,031 questions, every one on a named concept.
 
 ```sh
 node --test tests/import-medmcqa.test.mjs
@@ -65,7 +68,7 @@ The dry run never connects to a database. Writes require a private, isolated loo
 
 ## Before learner release
 
-The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite is done (see The reworded set). Concept mapping and cards for new concepts are still to run.
+The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite is done (see The reworded set). Concept mapping and cards for new concepts are done (see Concepts above), apart from the 1,132 `held_concept` questions.
 
 Still open before production:
 

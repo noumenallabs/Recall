@@ -285,7 +285,7 @@ test('the committed reworded MedMCQA files are the import input, with past exams
   const source = await read(path.join(root, 'data/content/medmcqa/questions'));
   const reworded = await read(path.join(root, 'data/content/medmcqa/reworded'));
   assert.equal(reworded.size, 77992);
-  const holds = new Set(['held_editorial', 'held_clinical', 'duplicate']);
+  const holds = new Set(['held_editorial', 'held_clinical', 'duplicate', 'held_concept']);
   for (const r of reworded.values()) {
     const s = source.get(r.id);
     assert.ok(s, `${r.id} is not in the filtered bank`);
@@ -300,8 +300,12 @@ test('the committed reworded MedMCQA files are the import input, with past exams
     assert.equal(r.options.length, 4);
     assert.ok(r.options.every((o) => typeof o.rationale === 'string' && o.rationale.trim()), `${r.id} has an option without an explanation`);
   }
-  const {plan, prep} = planMedmcqa([...reworded.values()], concepts);
-  assert.equal(plan.stats.questions, 73163);
+  // concepts.json plus the MedMCQA new-concepts.json, as the importer loads them.
+  const {plan, prep} = planMedmcqa([...reworded.values()], await loadConcepts());
+  assert.equal(plan.stats.questions, 72031);
+  // Every planned question sits on a named concept: none falls into a placeholder subject set.
+  assert.equal(prep.stats.mappedToExistingConcepts, 72031);
   assert.equal(prep.reserve.length, 3530);
-  assert.equal(plan.skipped.length, 1299);
+  // 1,299 held in the rewrite check, 1,132 on concepts held as too broad or on the wrong subject.
+  assert.equal(plan.skipped.length, 2431);
 });

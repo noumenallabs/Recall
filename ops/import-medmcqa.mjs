@@ -95,7 +95,7 @@ const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?
 const EXAM_LABEL = new RegExp(String.raw`\b${EXAM}\b|^${MONTH}\.?\s+(?:19\d{2}|20\d{2})$`, 'i');
 const SUFFIX_LABEL = new RegExp(String.raw`(?:^|\s|[-–—])(?:${EXAM}\s*[:-]?\s*\d{2,4}|${MONTH}\.?\s+(?:19\d{2}|20\d{2}))\s*[.?!]?\s*$`, 'i');
 const EXAM_FLAGS = new Set(['past_exam', 'past_exam_label', 'exam_recall', 'recall_based', 'memory_based', 'pyq', 'past_paper']);
-const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate']);
+const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate', 'held_concept']);
 const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonblank = (v) => typeof v === 'string' && !!v.trim();
 const compareIds = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;

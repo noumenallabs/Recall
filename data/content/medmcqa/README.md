@@ -43,4 +43,4 @@ No question matches a Recall question. An audit of 500 found about 2.4% with two
 - `ATTRIBUTION.md`: MedMCQA credit. Licence texts are in `docs/licenses/`.
 - `build/concept-match.py`: tags reworded questions with an existing concept when the text match is clear.
 - `build/concept-work.py`, `build/concept-check.py`, `build/concept-apply.py` (helpers in `build/concept_index.py`): the concept job for the rest, see docs/MEDMCQA-CONCEPTS-BRIEF.md.
-- `concepts/decisions/`, `concepts/proposed/`: the agent's concept decisions and new concepts (empty until that job runs); `concepts/new-concepts.json`: the new concepts after `concept-apply.py`, loaded by the importer.
+- `concepts/decisions/`, `concepts/proposed/`: the agent's concept decisions and new concepts (PR #85); `concepts/new-concepts.json`: the new concepts after `concept-apply.py`, loaded by the importer; `concepts/held-concepts.json`: new concepts whose questions stay held (`held_concept`) until they are moved to the right subject and a focused concept.
