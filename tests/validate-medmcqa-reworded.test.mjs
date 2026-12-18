@@ -2,9 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {SUBJECT_CODES} from '../ops/import-medmcqa.mjs';
 import {hasExamTag, normalizeStem, validateRewordedBank} from '../ops/validate-medmcqa-reworded.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -245,4 +246,70 @@ test('CLI exits 0 on valid input, 1 on invalid input, supports --json, and redac
   const helpRun = run('--help');
   assert.equal(helpRun.status, 0);
   assert.match(helpRun.stdout, /--file/);
+});
+
+test('full-bank reworded-manifest.json is internally consistent across all 19 subjects', async () => {
+  const manifestPath = path.join(root, 'data/content/medmcqa/build/reworded-manifest.json');
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+
+  assert.equal(manifest.sourceId, 'S222');
+  assert.equal(manifest.splitProcessed, 'train');
+  assert.equal(manifest.validationReserveSplit, 'validation');
+  assert.equal(manifest.validationReserveCount, 1559);
+  assert.equal(manifest.webVerified, false);
+
+  const expectedSlugs = Object.keys(SUBJECT_CODES)
+    .map((name) => name.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, '-'))
+    .sort();
+  assert.equal(manifest.subjects.length, expectedSlugs.length);
+  assert.equal(manifest.totals.subjects, expectedSlugs.length);
+
+  const actualSlugs = manifest.subjects.map((s) => s.slug).sort();
+  assert.deepEqual(actualSlugs, expectedSlugs);
+
+  const SHA256_RE = /^[0-9a-f]{64}$/;
+  const sums = {
+    trainTotal: 0,
+    validationReserve: 0,
+    keep: 0,
+    fix: 0,
+    drop: 0,
+    gateClear: 0,
+    keyChanged: 0,
+    convertedMultiple: 0,
+    importReadyRecords: 0,
+  };
+
+  for (const s of manifest.subjects) {
+    assert.equal(s.keep + s.fix + s.drop, s.trainTotal, `${s.slug}: keep+fix+drop !== trainTotal`);
+    assert.equal(s.keep + s.fix, s.gateClear, `${s.slug}: keep+fix !== gateClear`);
+    assert.match(s.importReadySha256, SHA256_RE, `${s.slug}: invalid SHA-256`);
+
+    sums.trainTotal += s.trainTotal;
+    sums.validationReserve += s.validationReserve;
+    sums.keep += s.keep;
+    sums.fix += s.fix;
+    sums.drop += s.drop;
+    sums.gateClear += s.gateClear;
+    sums.keyChanged += s.keyChanged;
+    sums.convertedMultiple += s.convertedMultiple;
+    sums.importReadyRecords += s.importReadyRecords;
+  }
+
+  assert.equal(sums.trainTotal, 76435);
+  assert.equal(sums.keep + sums.fix + sums.drop, 76435);
+  assert.equal(sums.keep + sums.fix, 76105);
+  assert.equal(sums.gateClear, 76105);
+  assert.equal(sums.validationReserve, 1559);
+  assert.equal(sums.trainTotal + sums.validationReserve, 77994);
+
+  assert.equal(manifest.totals.trainTotal, sums.trainTotal);
+  assert.equal(manifest.totals.keep, sums.keep);
+  assert.equal(manifest.totals.fix, sums.fix);
+  assert.equal(manifest.totals.drop, sums.drop);
+  assert.equal(manifest.totals.gateClear, sums.gateClear);
+  assert.equal(manifest.totals.keyChanged, sums.keyChanged);
+  assert.equal(manifest.totals.convertedMultiple, sums.convertedMultiple);
+  assert.equal(manifest.totals.importReadyRecords, sums.importReadyRecords);
+  assert.equal(manifest.totals.validatorErrors, 0);
 });
