@@ -29,7 +29,7 @@ The founder or medical lead changes a status, with evidence (license URL, permis
 
 **Special cases:**
 
-- **MedMCQA** is eval-only and never shown to students. Its train split comes from mock and online test series, its test split from AIIMS PG papers, and its dev split from NEET PG papers. The dataset license does not clear those underlying items.
+- **MedMCQA (S222)** may be shown to students (owner decision, 2026-12-17), but only in original wording. Its questions come from coaching mock series and past AIIMS PG / NEET PG papers, and its MIT and Apache notices cover the dataset release, not those questions. So each question is rewritten in original words and every option explained before review; the gate holds any MedMCQA version without the `reworded` flag or with an empty explanation. Exam-labelled questions are held, and the NEET PG dev split stays in `question_reserve.past_exam_questions`, which students never see. Every question is AI-checked, not doctor-verified. See [MedMCQA intake](MEDMCQA.md).
 - **Indian government documents** (ICMR, MoHFW, NCDC, NMC, NBEMS) carry government copyright. Summarize in original words and cite; reproduce tables or figures only with permission.
 - **WHO, MedEdPORTAL, Radiopaedia and similar** often use non-commercial (NC) or no-derivatives (ND) licenses. For a commercial product, treat those as link-only unless a specific asset says otherwise.
 - **Images** require an asset-level license that allows commercial use and modification, or must be original illustrations labeled as such. Never present a generated image as a clinical photo, slide or scan.
