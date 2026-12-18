@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 // Imports the filtered MedMCQA bank into the review gate as draft packets.
 //
-// The filtered questions are in data/content/medmcqa/questions, one JSONL file per subject (Dental,
-// untagged, near-repeat and broken questions removed, subjects retagged, every record flagged
-// ai_screened_not_doctor_verified). Pass that folder, or one JSONL file, with --file.
+// The import input is data/content/medmcqa/reworded, one JSONL file per subject: the filtered bank's
+// train questions rewritten in original words with every option explained, plus the validation split
+// in source wording for the reserve. data/content/medmcqa/questions keeps the source wording. Every
+// record is flagged ai_screened_not_doctor_verified. Pass a folder, or one JSONL file, with --file.
 //
 // Each question keeps its conceptId when that concept exists in concepts.json. Every other question goes
 // to a per-subject MedMCQA set (MED-medmcqa-001, ...), at most SET_SIZE questions each, so every packet
 // stays under the importer's packet limit. All packets carry the source batch "medmcqa"
 // (traps-<conceptId>-medmcqa), so the original bank's packets are never touched.
 //
-// Keyed validation rows go to the private reserve. Test rows and exam-labelled
-// train rows are held. Writes go only to an isolated local staging database; a
+// Keyed validation rows (NEET PG) and keyed exam-labelled train rows go to the private reserve, each in
+// its own collection; students never see the reserve. Test rows and held rows are skipped. Writes go only to an isolated local staging database; a
 // production import is a separate, later change (docs/MEDMCQA.md).
 //
 // Usage:
-//   node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
+//   node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded --dry-run
 //   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>
 //
 // Question text and answers are never printed.
@@ -32,6 +33,7 @@ const CONCEPTS_PATH = path.resolve(here, '../data/content/normalized/concepts.js
 export const BATCH = 'medmcqa';
 export const SET_SIZE = 240;
 export const RESERVE_COLLECTION = 'medmcqa-neet-pg';
+export const PAST_EXAM_COLLECTION = 'medmcqa-past-exam';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Recall's 19 subjects and the conceptId prefix each uses in concepts.json.
@@ -48,7 +50,7 @@ function fail(message) {
   return err;
 }
 
-// --file takes one JSONL file or a folder of them (data/content/medmcqa/questions holds one file per subject).
+// --file takes one JSONL file or a folder of them (data/content/medmcqa/reworded holds one file per subject).
 export async function readBankText(file) {
   if (!(await stat(file)).isDirectory()) return readFile(file, 'utf8');
   const names = (await readdir(file)).filter((f) => f.endsWith('.jsonl')).sort();
@@ -98,7 +100,7 @@ function gateFlags(r) {
   return flags;
 }
 
-function hasPastExamMarker(r) {
+export function hasPastExamMarker(r) {
   const labelled = (s) => {
     const tail = /[\[({]([^\]})]{1,80})[\]})]\s*[.?!]?\s*$/.exec(s)?.[1].trim();
     return (tail && EXAM_LABEL.test(tail)) || SUFFIX_LABEL.test(s);
@@ -163,7 +165,7 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
     if (problem) { skip(r, problem); continue; }
     if (r.flags.some(f => HOLD_FLAGS.has(f))) { skip(r, 'source record is already held', true); continue; }
     if (r.provenance.split === 'validation') { reserve.push(r); continue; }
-    if (hasPastExamMarker(r)) { skip(r, 'past-exam label or provenance', true); continue; }
+    if (hasPastExamMarker(r)) { reserve.push(r); continue; }
     candidates.push(r);
   }
 
@@ -214,6 +216,7 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
     stats: {
       records: records.length,
       reserved: reserve.length,
+      reservedNeetPg: reserve.filter(r => r.provenance.split === 'validation').length,
       mappedToExistingConcepts: [...perConcept.values()].reduce((n, l) => n + l.length, 0),
       existingConcepts: perConcept.size,
       medmcqaSets: sets,
@@ -239,12 +242,13 @@ export function planMedmcqa(records, existingConcepts, options = {}) {
   return {plan: {...plan, skipped, stats: {...plan.stats, skipped: skipped.length}}, prep};
 }
 
-export function reserveRows(records, collection = RESERVE_COLLECTION) {
+export function reserveRows(records) {
   return records.map(r => {
-    if (!hasProvenance(r?.provenance) || r.provenance.split !== 'validation'
-        || questionProblem(r) || r.flags.some(f => HOLD_FLAGS.has(f))) {
-      throw fail('reserve expects validated, keyed validation-split records only');
+    if (!hasProvenance(r?.provenance) || questionProblem(r) || r.flags.some(f => HOLD_FLAGS.has(f))
+        || !(r.provenance.split === 'validation' || (r.provenance.split === 'train' && hasPastExamMarker(r)))) {
+      throw fail('reserve expects validated, keyed validation-split or past-exam records only');
     }
+    const collection = r.provenance.split === 'validation' ? RESERVE_COLLECTION : PAST_EXAM_COLLECTION;
     return {
       item_id: r.id, collection, source_id: SOURCE_ID, subject: r.subject, stem: r.stem,
       options: normalizeOptions(r.options), answer_index: r.answerIndex,
@@ -317,7 +321,7 @@ export function privateStagingConfig(value) {
 }
 
 const USAGE = `Usage:
-  node ops/import-medmcqa.mjs --file <file.jsonl | folder of .jsonl> --dry-run
+  node ops/import-medmcqa.mjs --file <file.jsonl | folder of .jsonl> --dry-run   (usually data/content/medmcqa/reworded)
   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>`;
 
 export async function main(argv = process.argv.slice(2)) {
@@ -337,7 +341,7 @@ export async function main(argv = process.argv.slice(2)) {
   const existing = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
   const {plan, prep} = planMedmcqa(records, existing);
   console.log(`records: ${prep.stats.records}`);
-  console.log(`NEET PG dev split kept apart (question_reserve.past_exam_questions): ${prep.stats.reserved}`);
+  console.log(`kept apart in question_reserve.past_exam_questions: ${prep.stats.reserved} (NEET PG split ${prep.stats.reservedNeetPg}, exam-labelled ${prep.stats.reserved - prep.stats.reservedNeetPg})`);
   console.log(`questions on existing concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
   console.log(`MedMCQA sets: ${prep.stats.medmcqaSets}`);
   console.log(`questions in plan: ${plan.stats.questions} in ${plan.stats.packets} packets`);

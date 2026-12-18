@@ -7,7 +7,7 @@ import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {buildEntries, importInto} from '../ops/import-traps-bank.mjs';
-import {importReserve, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
+import {hasPastExamMarker, importReserve, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -129,7 +129,7 @@ test('the NEET PG split goes to the owner reserve and re-runs idempotently', asy
   assert.deepEqual((await db.query('select count(*)::int as n from question_reserve.past_exam_questions')).rows, [{n: 2}]);
 });
 
-test('intake holds blocked splits, marked exams and every copy of conflicting IDs', () => {
+test('intake reserves marked exams and holds blocked splits and every copy of conflicting IDs', () => {
   const healthy = record(1000, 'Medicine');
   const validation = record(1001, 'Medicine', {split: 'validation'});
   const testSplit = record(1002, 'Medicine', {split: 'test'});
@@ -161,7 +161,8 @@ test('intake holds blocked splits, marked exams and every copy of conflicting ID
     invalidReserve, duplicateId, sameId, duplicateSource, sameSource, restored, multi, badFormat];
   for (const input of [rows, [...rows].reverse()]) {
     const {prep, plan} = planMedmcqa(input, concepts);
-    assert.deepEqual(prep.reserve.map(r => r.id), [validation.id]);
+    assert.deepEqual(prep.reserve.map(r => r.id), [validation.id, markedStem.id, markedFlag.id]);
+    assert.deepEqual(reserveRows(prep.reserve).map(r => r.collection), ['medmcqa-neet-pg', 'medmcqa-past-exam', 'medmcqa-past-exam']);
     const bodies = plan.packets.flatMap(p => p.entries.map(e => e.body));
     assert.deepEqual(bodies.map(b => b.itemId), [healthy.id, restored.id, multi.id]);
     const flagsOf = id => bodies.find(b => b.itemId === id).flags;
@@ -176,7 +177,7 @@ test('intake holds blocked splits, marked exams and every copy of conflicting ID
     assert.equal(prep.stats.records, rows.length);
     assert.equal(plan.stats.questions + prep.reserve.length + plan.skipped.length, rows.length);
   }
-  assert.throws(() => reserveRows([healthy]), /validation-split/);
+  assert.throws(() => reserveRows([healthy]), /validation-split or past-exam/);
 });
 
 test('CLI dry run redacts row content; unsafe flags and DB destinations fail before connect', async (t) => {
@@ -248,4 +249,43 @@ test('the committed MedMCQA files are the filtered bank, one subject per file', 
     }
   }
   assert.equal(ids.size, 77994);
+});
+
+test('the committed reworded MedMCQA files are the import input, with past exams and doubtful items kept out', async () => {
+  const read = async (dir) => {
+    const out = new Map();
+    for (const file of (await readdir(dir)).filter((f) => f.endsWith('.jsonl')).sort()) {
+      for (const line of (await readFile(path.join(dir, file), 'utf8')).split('\n')) {
+        if (!line.trim()) continue;
+        const r = JSON.parse(line);
+        const slug = r.subject.toLowerCase().replace('&', 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        assert.equal(`${slug}.jsonl`, file, `${r.id} is filed under the wrong subject`);
+        assert.ok(!out.has(r.id), `duplicate id ${r.id}`);
+        out.set(r.id, r);
+      }
+    }
+    return out;
+  };
+  const source = await read(path.join(root, 'data/content/medmcqa/questions'));
+  const reworded = await read(path.join(root, 'data/content/medmcqa/reworded'));
+  assert.equal(reworded.size, 77992);
+  const holds = new Set(['held_editorial', 'held_clinical', 'duplicate']);
+  for (const r of reworded.values()) {
+    const s = source.get(r.id);
+    assert.ok(s, `${r.id} is not in the filtered bank`);
+    assert.equal(r.provenance.recordId, s.provenance.recordId);
+    assert.equal(r.provenance.split, s.provenance.split);
+    assert.ok(r.flags.includes('ai_screened_not_doctor_verified'));
+    if (r.provenance.split === 'validation') continue;
+    // A rewrite can drop the source's exam label, so the label is judged on the source wording.
+    if (hasPastExamMarker(s)) assert.ok(r.flags.includes('past_exam_label') || r.flags.some((f) => holds.has(f)), `${r.id} lost its exam label`);
+    if (r.flags.some((f) => holds.has(f))) continue;
+    assert.ok(r.flags.includes('reworded'), `${r.id} is neither reworded nor held`);
+    assert.equal(r.options.length, 4);
+    assert.ok(r.options.every((o) => typeof o.rationale === 'string' && o.rationale.trim()), `${r.id} has an option without an explanation`);
+  }
+  const {plan, prep} = planMedmcqa([...reworded.values()], concepts);
+  assert.equal(plan.stats.questions, 73163);
+  assert.equal(prep.reserve.length, 3530);
+  assert.equal(plan.skipped.length, 1299);
 });

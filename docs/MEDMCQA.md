@@ -2,6 +2,30 @@
 
 **Status: student-facing once reworded (owner decision, 2026-12-17; source S222).** MedMCQA is imported to grow the bank. Its questions come from coaching mock series and past AIIMS PG / NEET PG papers, and its MIT and Apache notices cover the dataset release, not those questions. So no MedMCQA question reaches students in its source wording: each one is rewritten in original words and every option explained before review. The filtered set (77,994 questions, source wording) is kept in `data/content/medmcqa/` by owner decision on 2026-12-17; see its README.
 
+## The reworded set (2026-12-18)
+
+`data/content/medmcqa/reworded/` is the import input: 77,992 records, one file per subject.
+
+| Group | Questions | Where it goes |
+|---|---|---|
+| Rewritten in original words, every option explained, nothing held | 73,163 | draft packets, then AI review |
+| Source stem carried an exam label (`past_exam_label`, label kept in `provenance.examLabel`) | 1,971 | owner reserve, collection `medmcqa-past-exam` |
+| NEET PG validation split, source wording | 1,559 | owner reserve, collection `medmcqa-neet-pg` |
+| Held (`held_editorial`, `held_clinical`) | 1,299 | not imported |
+
+The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 train records; 2 Orthopaedics records it dropped are not included). Checks run on that export before it came here:
+
+- Every option of every rewritten question has an explanation, and the explanation marked correct is the keyed option.
+- MedMCQA multi-answer items were rewritten as single-best questions; `provenance.sourceFormat` keeps "multiple".
+- 801 stems still read almost like the source (a shared run of 10+ words, or over 85% alike): `near_copy_of_source` + `held_editorial`.
+- 172 where the agent's own literature check disagreed or was unsure: `literature_disagrees` + `held_clinical`.
+- 328 the agent itself held (`held_editorial`).
+- 1,990 exam-labelled source stems lost the label in the rewrite; it is restored as a flag so intake still finds them (19 of them are also held).
+- 8,843 had no StatPearls match (`webVerified` false); they get the AI review only, like the rest.
+- 29 keys were changed on literature evidence (`litVerify.verdict` "confirmed_new_key").
+
+Concept tags are still missing: only 2,372 questions carry a Recall conceptId, so the rest fall into per-subject batching sets until concept mapping runs.
+
 ## What the gate enforces
 
 `gate.release_blockers` (migration 202612170110) holds a MedMCQA version, one with `provenance.sourceId` S222 or batch `medmcqa`, until all of these hold:
@@ -14,29 +38,29 @@ The usual holds still apply on top: `key_doubtful` and `multi_key` are cleared t
 
 ## What was reviewed
 
-[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The filtered v1.1 set in `data/content/medmcqa/questions` keeps 77,994 records. That is the intake count, not a count cleared for learners. It includes 2,624 exam-labelled main-set stems and 16,936 MedMCQA multi-answer records whose single key was restored from the source explanation. The prior sample review is AI screening, not clinical validation.
+[PR #81](https://github.com/noumenallabs/Recall/pull/81) records 84,535 unflagged key matches from a 117,260-item MedMCQA cohort. The filtered v1.1 set in `data/content/medmcqa/questions` keeps 77,994 records. That is the intake count, not a count cleared for learners. It includes exam-labelled main-set stems and 16,936 MedMCQA multi-answer records whose single key was restored from the source explanation. The prior sample review is AI screening, not clinical validation.
 
 ## Local verification
 
-CI tests use synthetic fixtures, plus one check that the committed files are the filtered bank (19 subject files, 77,994 unique S222 records, none marked `reworded`).
+CI tests use synthetic fixtures, plus two checks on the committed files: `questions/` is the filtered bank (19 subject files, 77,994 unique S222 records, none marked `reworded`), and `reworded/` matches it record for record, keeps every exam-labelled source question out of drafts, explains every option of every question it plans, and plans exactly 73,163 questions.
 
 ```sh
 node --test tests/import-medmcqa.test.mjs
-node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
-node ops/import-medmcqa.mjs --file data/content/medmcqa/questions \
+node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded --dry-run
+node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded \
   --private-staging --db "$RECALL_LOCAL_STAGING_URL" --agent "$RECALL_STAGING_AGENT_ID"
 ```
 
 The dry run never connects to a database. Writes require a private, isolated loopback PostgreSQL database named `recall_medmcqa_staging` (or with a staging suffix) and a staging-only agent UUID. Never point a local tunnel at a shared or live database. Save the input hash, source revision and aggregate disposition counts in the private run record.
 
-- Intake validates S222 provenance, source record ID and revision, split, options and answer index. A recognized past-exam label is held; its absence is not proof that the question is original.
-- Validation records only enter the isolated owner reserve. Test records are held. Neither split can be routed into drafts by an override.
+- Intake validates S222 provenance, source record ID and revision, split, options and answer index. A recognized past-exam label (in the stem or as a flag) sends a keyed train question to the owner reserve, collection `medmcqa-past-exam`; its absence is not proof that the question is original.
+- Validation records only enter the isolated owner reserve, collection `medmcqa-neet-pg`. Test records are held. Neither split can be routed into drafts by an override.
 - MedMCQA's key markers map to the gate's clearable holds: a key restored from the source explanation (`key_restored_from_source`, `key_unverified`) is held as `key_doubtful`, and a multi-answer item (`format` "multiple") imports as single-answer with its restored key, `provenance.sourceFormat` "multiple" and the `multi_key` hold. The held review fixes the options or key, or drops the question.
 - The subject sets are batching labels, not instructional concepts. Drafts are separate from Recall's original packets. Missing rationales are not invented by the importer; they come from the explanation step.
 
 ## Before learner release
 
-The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite runs as an OpenAI batch job over the whole set; its first 1,000-question file is the trial, and the rest runs only if that file passes the kit's checks.
+The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite is done (see The reworded set). Concept mapping and cards for new concepts are still to run.
 
 Still open before production:
 
