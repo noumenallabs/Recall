@@ -7,7 +7,7 @@ import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {buildEntries, importInto} from '../ops/import-traps-bank.mjs';
-import {hasPastExamMarker, importReserve, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
+import {hasPastExamMarker, importReserve, loadConcepts, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -214,6 +214,22 @@ test('CLI dry run redacts row content; unsafe flags and DB destinations fail bef
     assert.equal(guarded.status, 1);
     assert.match(guarded.stderr, /local recall_medmcqa_staging/);
   }
+});
+
+test('MedMCQA new concepts load beside concepts.json and may not reuse its IDs', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-concepts-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const base = path.join(dir, 'concepts.json'), added = path.join(dir, 'new-concepts.json');
+  await writeFile(base, JSON.stringify([{conceptId: 'MED-a', subject: 'Medicine', title: 'A', aliases: []}]));
+  assert.deepEqual((await loadConcepts(base, added)).map((c) => c.conceptId), ['MED-a']);
+  const fresh = {conceptId: 'MED-b', subject: 'Medicine', title: 'B', aliases: [], card: {core: 'core', trap: 'Trap: t', sourceIds: []}};
+  await writeFile(added, JSON.stringify([fresh]));
+  const loaded = await loadConcepts(base, added);
+  assert.deepEqual(loaded.map((c) => c.conceptId), ['MED-a', 'MED-b']);
+  const prep = prepareMedmcqa([record(1, 'Medicine', {conceptId: 'MED-b'})], loaded);
+  assert.deepEqual(prep.questions.map((q) => q.conceptId), ['MED-b']);
+  await writeFile(added, JSON.stringify([{...fresh, conceptId: 'MED-a'}]));
+  await assert.rejects(loadConcepts(base, added), /repeats a conceptId/);
 });
 
 test('--file takes a folder of per-subject JSONL files', async (t) => {

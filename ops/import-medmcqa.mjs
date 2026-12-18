@@ -6,7 +6,8 @@
 // in source wording for the reserve. data/content/medmcqa/questions keeps the source wording. Every
 // record is flagged ai_screened_not_doctor_verified. Pass a folder, or one JSONL file, with --file.
 //
-// Each question keeps its conceptId when that concept exists in concepts.json. Every other question goes
+// Each question keeps its conceptId when that concept exists in concepts.json or in the MedMCQA
+// new-concepts.json beside the bank. Every other question goes
 // to a per-subject MedMCQA set (MED-medmcqa-001, ...), at most SET_SIZE questions each, so every packet
 // stays under the importer's packet limit. All packets carry the source batch "medmcqa"
 // (traps-<conceptId>-medmcqa), so the original bank's packets are never touched.
@@ -29,6 +30,8 @@ import {buildEntries, importInto} from './import-traps-bank.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CONCEPTS_PATH = path.resolve(here, '../data/content/normalized/concepts.json');
+// Concepts made for MedMCQA questions that fit none in concepts.json (data/content/medmcqa/build/concept-apply.py).
+const NEW_CONCEPTS_PATH = path.resolve(here, '../data/content/medmcqa/concepts/new-concepts.json');
 
 export const BATCH = 'medmcqa';
 export const SET_SIZE = 240;
@@ -43,6 +46,16 @@ export const SUBJECT_CODES = {
   Ophthalmology: 'OPH', Orthopaedics: 'ORT', Pathology: 'PAT', Pediatrics: 'PED', Pharmacology: 'PHA',
   Physiology: 'PHY', Psychiatry: 'PSY', Radiology: 'RAD', Surgery: 'SUR',
 };
+
+// concepts.json plus the MedMCQA new concepts, when that file exists. A conceptId in both is an error.
+export async function loadConcepts(conceptsPath = CONCEPTS_PATH, newPath = NEW_CONCEPTS_PATH) {
+  const existing = JSON.parse(await readFile(conceptsPath, 'utf8'));
+  let added = [];
+  try { added = JSON.parse(await readFile(newPath, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const ids = new Set(existing.map((c) => c.conceptId));
+  if (added.some((c) => ids.has(c.conceptId))) throw fail('new-concepts.json repeats a conceptId from concepts.json');
+  return [...existing, ...added];
+}
 
 function fail(message) {
   const err = new Error(message);
@@ -338,11 +351,11 @@ export async function main(argv = process.argv.slice(2)) {
     if (!UUID_RE.test(opts.agent ?? '')) throw fail('--agent must be a member UUID (or use --dry-run)');
   }
   const records = parseBank(await readBankText(opts.file));
-  const existing = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
+  const existing = await loadConcepts();
   const {plan, prep} = planMedmcqa(records, existing);
   console.log(`records: ${prep.stats.records}`);
   console.log(`kept apart in question_reserve.past_exam_questions: ${prep.stats.reserved} (NEET PG split ${prep.stats.reservedNeetPg}, exam-labelled ${prep.stats.reserved - prep.stats.reservedNeetPg})`);
-  console.log(`questions on existing concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
+  console.log(`questions on named concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
   console.log(`MedMCQA sets: ${prep.stats.medmcqaSets}`);
   console.log(`questions in plan: ${plan.stats.questions} in ${plan.stats.packets} packets`);
   console.log(`skipped: ${plan.skipped.length}`);

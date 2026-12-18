@@ -24,7 +24,12 @@ The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 t
 - 8,843 had no StatPearls match (`webVerified` false); they get the AI review only, like the rest.
 - 29 keys were changed on literature evidence (`litVerify.verdict` "confirmed_new_key").
 
-Concepts: 29,855 planned questions sit on 3,913 existing Recall concepts. Most were matched by `data/content/medmcqa/build/concept-match.py` (a text match against concept titles, aliases and cards; about 95% right in a hand check of 36, recorded in `provenance.conceptMatch`); the rest keep the rewrite's own tag. The other 43,308 have no clear existing concept and fall into per-subject batching sets until new concepts are made for them.
+Concepts: 29,855 planned questions sit on 3,913 existing Recall concepts. Most were matched by `data/content/medmcqa/build/concept-match.py` (a text match against concept titles, aliases and cards; about 95% right in a hand check of 36, recorded in `provenance.conceptMatch`); the rest keep the rewrite's own tag. The other 43,308 have no clear existing concept and fall into per-subject batching sets until each gets a concept. That job goes to a coding agent with [MEDMCQA-CONCEPTS-BRIEF.md](MEDMCQA-CONCEPTS-BRIEF.md):
+
+1. `python3 data/content/medmcqa/build/concept-work.py` writes the open questions in batches, each with its 8 closest existing concepts (git ignores the folder).
+2. The agent writes `data/content/medmcqa/concepts/decisions/` (question to concept) and `proposed/` (new concepts with cards).
+3. `python3 data/content/medmcqa/build/concept-check.py` checks them: every open question decided once, concepts in the right subject, IDs and card lengths valid, no card copying its questions' wording.
+4. `python3 data/content/medmcqa/build/concept-apply.py` re-runs the check, sets the conceptIds in `reworded/` and writes `data/content/medmcqa/concepts/new-concepts.json`, which the importer loads beside `concepts.json`. New cards are marked `readyForStudy: false` and `review.status: ai-generated`.
 
 ## What the gate enforces
 

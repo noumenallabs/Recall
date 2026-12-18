@@ -41,3 +41,6 @@ No question matches a Recall question. An audit of 500 found about 2.4% with two
 - `build/near-repeat-pairs.csv`: the 403 near-repeat pairs found.
 - `build/subject-retag-changes.csv` and `build/retag-decisions.txt`: the 1,079 subject changes and the review log.
 - `ATTRIBUTION.md`: MedMCQA credit. Licence texts are in `docs/licenses/`.
+- `build/concept-match.py`: tags reworded questions with an existing concept when the text match is clear.
+- `build/concept-work.py`, `build/concept-check.py`, `build/concept-apply.py` (helpers in `build/concept_index.py`): the concept job for the rest, see docs/MEDMCQA-CONCEPTS-BRIEF.md.
+- `concepts/decisions/`, `concepts/proposed/`: the agent's concept decisions and new concepts (empty until that job runs); `concepts/new-concepts.json`: the new concepts after `concept-apply.py`, loaded by the importer.
