@@ -7,7 +7,7 @@ import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {buildEntries, importInto} from '../ops/import-traps-bank.mjs';
-import {importReserve, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
+import {CREDIT, hasPastExamMarker, importReserve, liveConfig, loadConcepts, planMedmcqa, preflightLive, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -129,7 +129,7 @@ test('the NEET PG split goes to the owner reserve and re-runs idempotently', asy
   assert.deepEqual((await db.query('select count(*)::int as n from question_reserve.past_exam_questions')).rows, [{n: 2}]);
 });
 
-test('intake holds blocked splits, marked exams and every copy of conflicting IDs', () => {
+test('intake reserves marked exams and holds blocked splits and every copy of conflicting IDs', () => {
   const healthy = record(1000, 'Medicine');
   const validation = record(1001, 'Medicine', {split: 'validation'});
   const testSplit = record(1002, 'Medicine', {split: 'test'});
@@ -161,7 +161,8 @@ test('intake holds blocked splits, marked exams and every copy of conflicting ID
     invalidReserve, duplicateId, sameId, duplicateSource, sameSource, restored, multi, badFormat];
   for (const input of [rows, [...rows].reverse()]) {
     const {prep, plan} = planMedmcqa(input, concepts);
-    assert.deepEqual(prep.reserve.map(r => r.id), [validation.id]);
+    assert.deepEqual(prep.reserve.map(r => r.id), [validation.id, markedStem.id, markedFlag.id]);
+    assert.deepEqual(reserveRows(prep.reserve).map(r => r.collection), ['medmcqa-neet-pg', 'medmcqa-past-exam', 'medmcqa-past-exam']);
     const bodies = plan.packets.flatMap(p => p.entries.map(e => e.body));
     assert.deepEqual(bodies.map(b => b.itemId), [healthy.id, restored.id, multi.id]);
     const flagsOf = id => bodies.find(b => b.itemId === id).flags;
@@ -176,7 +177,7 @@ test('intake holds blocked splits, marked exams and every copy of conflicting ID
     assert.equal(prep.stats.records, rows.length);
     assert.equal(plan.stats.questions + prep.reserve.length + plan.skipped.length, rows.length);
   }
-  assert.throws(() => reserveRows([healthy]), /validation-split/);
+  assert.throws(() => reserveRows([healthy]), /validation-split or past-exam/);
 });
 
 test('CLI dry run redacts row content; unsafe flags and DB destinations fail before connect', async (t) => {
@@ -215,6 +216,22 @@ test('CLI dry run redacts row content; unsafe flags and DB destinations fail bef
   }
 });
 
+test('MedMCQA new concepts load beside concepts.json and may not reuse its IDs', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-concepts-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const base = path.join(dir, 'concepts.json'), added = path.join(dir, 'new-concepts.json');
+  await writeFile(base, JSON.stringify([{conceptId: 'MED-a', subject: 'Medicine', title: 'A', aliases: []}]));
+  assert.deepEqual((await loadConcepts(base, added)).map((c) => c.conceptId), ['MED-a']);
+  const fresh = {conceptId: 'MED-b', subject: 'Medicine', title: 'B', aliases: [], card: {core: 'core', trap: 'Trap: t', sourceIds: []}};
+  await writeFile(added, JSON.stringify([fresh]));
+  const loaded = await loadConcepts(base, added);
+  assert.deepEqual(loaded.map((c) => c.conceptId), ['MED-a', 'MED-b']);
+  const prep = prepareMedmcqa([record(1, 'Medicine', {conceptId: 'MED-b'})], loaded);
+  assert.deepEqual(prep.questions.map((q) => q.conceptId), ['MED-b']);
+  await writeFile(added, JSON.stringify([{...fresh, conceptId: 'MED-a'}]));
+  await assert.rejects(loadConcepts(base, added), /repeats a conceptId/);
+});
+
 test('--file takes a folder of per-subject JSONL files', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-folder-'));
   t.after(() => rm(dir, {recursive: true, force: true}));
@@ -248,4 +265,98 @@ test('the committed MedMCQA files are the filtered bank, one subject per file', 
     }
   }
   assert.equal(ids.size, 77994);
+});
+
+test('the committed reworded MedMCQA files are the import input, with past exams and doubtful items kept out', async () => {
+  const read = async (dir) => {
+    const out = new Map();
+    for (const file of (await readdir(dir)).filter((f) => f.endsWith('.jsonl')).sort()) {
+      for (const line of (await readFile(path.join(dir, file), 'utf8')).split('\n')) {
+        if (!line.trim()) continue;
+        const r = JSON.parse(line);
+        const slug = r.subject.toLowerCase().replace('&', 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        assert.equal(`${slug}.jsonl`, file, `${r.id} is filed under the wrong subject`);
+        assert.ok(!out.has(r.id), `duplicate id ${r.id}`);
+        out.set(r.id, r);
+      }
+    }
+    return out;
+  };
+  const source = await read(path.join(root, 'data/content/medmcqa/questions'));
+  const reworded = await read(path.join(root, 'data/content/medmcqa/reworded'));
+  assert.equal(reworded.size, 77992);
+  const holds = new Set(['held_editorial', 'held_clinical', 'duplicate', 'held_concept']);
+  for (const r of reworded.values()) {
+    const s = source.get(r.id);
+    assert.ok(s, `${r.id} is not in the filtered bank`);
+    assert.equal(r.provenance.recordId, s.provenance.recordId);
+    assert.equal(r.provenance.split, s.provenance.split);
+    assert.ok(r.flags.includes('ai_screened_not_doctor_verified'));
+    if (r.provenance.split === 'validation') continue;
+    // A rewrite can drop the source's exam label, so the label is judged on the source wording.
+    if (hasPastExamMarker(s)) assert.ok(r.flags.includes('past_exam_label') || r.flags.some((f) => holds.has(f)), `${r.id} lost its exam label`);
+    if (r.flags.some((f) => holds.has(f))) continue;
+    assert.ok(r.flags.includes('reworded'), `${r.id} is neither reworded nor held`);
+    assert.equal(r.options.length, 4);
+    assert.ok(r.options.every((o) => typeof o.rationale === 'string' && o.rationale.trim()), `${r.id} has an option without an explanation`);
+  }
+  // concepts.json plus the MedMCQA new-concepts.json, as the importer loads them.
+  const {plan, prep} = planMedmcqa([...reworded.values()], await loadConcepts());
+  assert.equal(plan.stats.questions, 72031);
+  // Every planned question sits on a named concept: none falls into a placeholder subject set.
+  assert.equal(prep.stats.mappedToExistingConcepts, 72031);
+  assert.equal(prep.reserve.length, 3530);
+  // 1,299 held in the rewrite check, 1,132 on concepts held as too broad or on the wrong subject.
+  assert.equal(plan.skipped.length, 2431);
+  // Every question credits MedMCQA once, and every card made for MedMCQA is marked for the off switch.
+  const entries = plan.packets.flatMap(p => p.entries);
+  const questions = entries.filter(e => e.kind === 'question'), notes = entries.filter(e => e.kind === 'note');
+  assert.ok(questions.every(e => e.body.anchors.filter(a => a.url === CREDIT.url).length === 1 && e.body.anchors.length <= 8));
+  assert.equal(notes.length, 1872);
+  assert.ok(notes.every(e => e.body.provenance?.cardFor === 'medmcqa'));
+});
+
+test('live mode needs a verified remote connection and an exact confirmation', async (t) => {
+  assert.deepEqual(liveConfig('postgres://agent:pw@db.example.test/recall?sslmode=verify-full'),
+    {connectionString: 'postgres://agent:pw@db.example.test/recall?sslmode=verify-full'});
+  assert.ok(liveConfig('postgres://agent@127.0.0.1:5432/recall'));
+  for (const [url, why] of [
+    ['postgres://agent@db.example.test/recall', /verify-full/],
+    ['postgres://agent@db.example.test/recall?sslmode=require', /verify-full/],
+    ['postgres://agent@db.example.test/recall?sslmode=verify-full&host=other.test', /sslmode and channel_binding/],
+    ['postgres://db.example.test/recall?sslmode=verify-full', /valid postgres URL/],
+    ['mysql://agent@db.example.test/recall?sslmode=verify-full', /valid postgres URL/],
+    ['', /required/],
+  ]) assert.throws(() => liveConfig(url), why);
+
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-live-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const input = path.join(dir, 'synthetic.jsonl');
+  await writeFile(input, JSON.stringify(record(1200, 'Medicine')));
+  const run = (...args) => spawnSync(process.execPath, [path.join(root, 'ops/import-medmcqa.mjs'), '--file', input, ...args],
+    {encoding: 'utf8', timeout: 15_000});
+  const agent = crypto.randomUUID();
+  const plain = run('--live', '--db', 'postgres://agent@db.example.test/recall', '--agent', agent);
+  assert.equal(plain.status, 1);
+  assert.match(plain.stderr, /verify-full/);
+  const both = run('--live', '--dry-run', '--db', 'postgres://agent@127.0.0.1:1/recall', '--agent', agent);
+  assert.equal(both.status, 1);
+  assert.match(both.stderr, /one of --dry-run, --private-staging or --live/);
+  const stray = run('--dry-run', '--confirm', 'IMPORT 1');
+  assert.equal(stray.status, 1);
+  assert.match(stray.stderr, /go with --live/);
+  const wrong = run('--live', '--db', 'postgres://agent@127.0.0.1:1/recall', '--agent', agent, '--confirm', 'IMPORT 2');
+  assert.equal(wrong.status, 1);
+  assert.match(wrong.stderr, /exactly "IMPORT 1"/);
+});
+
+test('live preflight finds the gate, the MedMCQA holds, the switch and the reserve', async (t) => {
+  const db = await migratedDb();
+  t.after(() => db.close());
+  assert.deepEqual(await preflightLive(db, db), []);
+  await db.exec('drop function gate.from_medmcqa(jsonb); drop table question_reserve.past_exam_questions;');
+  assert.deepEqual(await preflightLive(db, db), [
+    'migration 202612180100_medmcqa_switch is not applied',
+    'migration 202612170100_past_exam_reserve is not applied on the --reserve-db database',
+  ]);
 });

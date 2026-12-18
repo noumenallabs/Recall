@@ -36,11 +36,16 @@ test('MedMCQA reaches release only when reworded and fully explained', async (t)
   const complete = entry('QA-s222', {provenance: {sourceId: 'S222'}});
   const incomplete = entry('QA-medmcqa', {provenance: {batch: 'medmcqa'}, flags: ['key_unverified'],
     options: [{text: 'Fixture A', rationale: ' \t\n'}, {text: 'Fixture B', rationale: 'Fixture explanation B.'}]});
+  const card = {kind: 'note', tier: 'C', body: {itemId: 'C-MED-medmcqa-gate-fixture', conceptId: 'MED-medmcqa-gate-fixture',
+    title: 'Synthetic card', core: 'Synthetic core.', trap: 'Synthetic trap.', sourceIds: [], anchors: [],
+    provenance: {cardFor: 'medmcqa'}}};
   await as(agent, 'recall_agent', 'select * from study_api.import_draft_packet($1,$2::jsonb)',
-    ['medmcqa-gate-fixture', JSON.stringify([ordinary, complete, incomplete])]);
+    ['medmcqa-gate-fixture', JSON.stringify([card, ordinary, complete, incomplete])]);
   const {rows} = await db.query(`select e.record_key, e.item_id, e.version_id, gate.release_blockers(v.id,v.body) blockers
     from gate.draft_packet_entries e join gate.versions v on v.id=e.version_id where e.packet_key='medmcqa-gate-fixture'`);
-  const [base, clean, held] = ['QA-ordinary', 'QA-s222', 'QA-medmcqa'].map(id => rows.find(r => r.record_key === id));
+  const [base, clean, held, note] = ['QA-ordinary', 'QA-s222', 'QA-medmcqa', 'C-MED-medmcqa-gate-fixture']
+    .map(id => rows.find(r => r.record_key === id));
+  assert.deepEqual(note.blockers, [], 'a card made for MedMCQA is original text and needs no rewording');
   assert.deepEqual(base.blockers, []);
   assert.deepEqual(clean.blockers, [sourceHold]);
   assert.deepEqual(held.blockers, ['key_unverified', sourceHold, 'missing_option_rationale']);
@@ -72,9 +77,23 @@ test('MedMCQA reaches release only when reworded and fully explained', async (t)
   const queued = await as(ai, 'recall_ai_reviewer', 'select version_id from study_api.ai_review_queue(25)');
   assert.ok(queued.rows.some(r => r.version_id === reworded));
   await mark(reworded);
-  const expected = (await release([base.version_id, reworded])).rows[0].r;
+  await mark(note.version_id);
+  const expected = (await release([base.version_id, reworded, note.version_id])).rows[0].r;
   const released = await db.query('select version_id from gate.release_items where release_id=$1 order by version_id', [expected]);
-  assert.deepEqual(released.rows.map(r => r.version_id).sort(), [base.version_id, reworded].sort());
+  assert.deepEqual(released.rows.map(r => r.version_id).sort(), [base.version_id, reworded, note.version_id].sort());
+
+  // The owner switch takes MedMCQA questions and cards out of what students see, and puts them back.
+  const shown = async () => (await db.query('select item_id from traps.published order by item_id')).rows.map(r => r.item_id).sort();
+  const everything = [base.item_id, clean.item_id, note.item_id].sort();
+  assert.deepEqual(await shown(), everything);
+  await assert.rejects(as(lead, 'recall_lead', 'update gate.medmcqa_switch set enabled=false'), {code: '42501'});
+  await db.query("update gate.medmcqa_switch set enabled=false, changed_at=clock_timestamp(), note='fixture off'");
+  assert.deepEqual(await shown(), [base.item_id], 'only the original bank stays');
+  assert.equal(Number((await db.query('select traps.published_drift() n')).rows[0].n), 0);
+  await db.query("update gate.medmcqa_switch set enabled=true, changed_at=clock_timestamp(), note='fixture on'");
+  assert.deepEqual(await shown(), everything);
+  await db.query('delete from gate.medmcqa_switch');
+  assert.deepEqual(await shown(), everything, 'a missing switch row counts as on');
 
   // The reworded flag alone does not clear a missing explanation or an unverified key.
   const stillHeld = await db.query('select gate.release_blockers(null,$1::jsonb) b',

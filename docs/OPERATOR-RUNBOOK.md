@@ -81,6 +81,8 @@ node ops/import-traps-bank.mjs --db "$AGENT_DATABASE_URL" --agent "$AGENT_MEMBER
 
 Imported items are drafts in review. None of them is studyable yet.
 
+MedMCQA (72,031 reworded questions) has its own importer and an owner off switch; see [MEDMCQA.md](MEDMCQA.md), Running it on the live database.
+
 ## 4. Invite reviewers and the lead, then verify credentials
 
 Put the people in a CSV file with the header `email,name,role`. Roles are `reviewer`, `lead_reviewer` and `student`. Addresses must be lowercase.

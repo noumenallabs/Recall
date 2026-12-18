@@ -1,26 +1,37 @@
 #!/usr/bin/env node
 // Imports the filtered MedMCQA bank into the review gate as draft packets.
 //
-// The filtered questions are in data/content/medmcqa/questions, one JSONL file per subject (Dental,
-// untagged, near-repeat and broken questions removed, subjects retagged, every record flagged
-// ai_screened_not_doctor_verified). Pass that folder, or one JSONL file, with --file.
+// The import input is data/content/medmcqa/reworded, one JSONL file per subject: the filtered bank's
+// train questions rewritten in original words with every option explained, plus the validation split
+// in source wording for the reserve. data/content/medmcqa/questions keeps the source wording. Every
+// record is flagged ai_screened_not_doctor_verified. Pass a folder, or one JSONL file, with --file.
 //
-// Each question keeps its conceptId when that concept exists in concepts.json. Every other question goes
+// Each question keeps its conceptId when that concept exists in concepts.json or in the MedMCQA
+// new-concepts.json beside the bank. Every other question goes
 // to a per-subject MedMCQA set (MED-medmcqa-001, ...), at most SET_SIZE questions each, so every packet
 // stays under the importer's packet limit. All packets carry the source batch "medmcqa"
 // (traps-<conceptId>-medmcqa), so the original bank's packets are never touched.
 //
-// Keyed validation rows go to the private reserve. Test rows and exam-labelled
-// train rows are held. Writes go only to an isolated local staging database; a
-// production import is a separate, later change (docs/MEDMCQA.md).
+// Keyed validation rows (NEET PG) and keyed exam-labelled train rows go to the private reserve, each in
+// its own collection; students never see the reserve. Test rows and held rows are skipped.
+//
+// Every question carries a credit to the MedMCQA paper in its sources, and every concept card made
+// for MedMCQA is marked provenance.cardFor "medmcqa", so gate.medmcqa_switch can hide all of it.
 //
 // Usage:
-//   node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
+//   node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded --dry-run
 //   node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>
+//   node ops/import-medmcqa.mjs --file <path> --live --db "$AGENT_DATABASE_URL" --agent <agent-member-uuid> \
+//     [--reserve-db "$OWNER_DATABASE_URL"] [--confirm "IMPORT <questions>"]
+//
+// --live without --confirm connects, checks the target database and writes nothing. With --confirm it
+// imports draft packets as the agent; drafts still go through AI review and a lead's release before
+// any student sees them (docs/MEDMCQA.md, Running it on the live database).
 //
 // Question text and answers are never printed.
 
 import {readFile, readdir, stat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import pg from 'pg';
@@ -28,10 +39,18 @@ import {buildEntries, importInto} from './import-traps-bank.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CONCEPTS_PATH = path.resolve(here, '../data/content/normalized/concepts.json');
+// Concepts made for MedMCQA questions that fit none in concepts.json (data/content/medmcqa/build/concept-apply.py).
+const NEW_CONCEPTS_PATH = path.resolve(here, '../data/content/medmcqa/concepts/new-concepts.json');
 
 export const BATCH = 'medmcqa';
 export const SET_SIZE = 240;
 export const RESERVE_COLLECTION = 'medmcqa-neet-pg';
+export const PAST_EXAM_COLLECTION = 'medmcqa-past-exam';
+// Shown with each question's sources after it is answered.
+export const CREDIT = Object.freeze({
+  label: 'Adapted from MedMCQA (Pal, Umapathi & Sankarasubbu, 2022)',
+  url: 'https://proceedings.mlr.press/v174/pal22a.html',
+});
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Recall's 19 subjects and the conceptId prefix each uses in concepts.json.
@@ -42,13 +61,23 @@ export const SUBJECT_CODES = {
   Physiology: 'PHY', Psychiatry: 'PSY', Radiology: 'RAD', Surgery: 'SUR',
 };
 
+// concepts.json plus the MedMCQA new concepts, when that file exists. A conceptId in both is an error.
+export async function loadConcepts(conceptsPath = CONCEPTS_PATH, newPath = NEW_CONCEPTS_PATH) {
+  const existing = JSON.parse(await readFile(conceptsPath, 'utf8'));
+  let added = [];
+  try { added = JSON.parse(await readFile(newPath, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const ids = new Set(existing.map((c) => c.conceptId));
+  if (added.some((c) => ids.has(c.conceptId))) throw fail('new-concepts.json repeats a conceptId from concepts.json');
+  return [...existing, ...added];
+}
+
 function fail(message) {
   const err = new Error(message);
   err.userError = true;
   return err;
 }
 
-// --file takes one JSONL file or a folder of them (data/content/medmcqa/questions holds one file per subject).
+// --file takes one JSONL file or a folder of them (data/content/medmcqa/reworded holds one file per subject).
 export async function readBankText(file) {
   if (!(await stat(file)).isDirectory()) return readFile(file, 'utf8');
   const names = (await readdir(file)).filter((f) => f.endsWith('.jsonl')).sort();
@@ -80,7 +109,7 @@ const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?
 const EXAM_LABEL = new RegExp(String.raw`\b${EXAM}\b|^${MONTH}\.?\s+(?:19\d{2}|20\d{2})$`, 'i');
 const SUFFIX_LABEL = new RegExp(String.raw`(?:^|\s|[-–—])(?:${EXAM}\s*[:-]?\s*\d{2,4}|${MONTH}\.?\s+(?:19\d{2}|20\d{2}))\s*[.?!]?\s*$`, 'i');
 const EXAM_FLAGS = new Set(['past_exam', 'past_exam_label', 'exam_recall', 'recall_based', 'memory_based', 'pyq', 'past_paper']);
-const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate']);
+const HOLD_FLAGS = new Set(['held_clinical', 'held_editorial', 'duplicate', 'held_concept']);
 const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonblank = (v) => typeof v === 'string' && !!v.trim();
 const compareIds = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
@@ -98,7 +127,7 @@ function gateFlags(r) {
   return flags;
 }
 
-function hasPastExamMarker(r) {
+export function hasPastExamMarker(r) {
   const labelled = (s) => {
     const tail = /[\[({]([^\]})]{1,80})[\]})]\s*[.?!]?\s*$/.exec(s)?.[1].trim();
     return (tail && EXAM_LABEL.test(tail)) || SUFFIX_LABEL.test(s);
@@ -163,7 +192,7 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
     if (problem) { skip(r, problem); continue; }
     if (r.flags.some(f => HOLD_FLAGS.has(f))) { skip(r, 'source record is already held', true); continue; }
     if (r.provenance.split === 'validation') { reserve.push(r); continue; }
-    if (hasPastExamMarker(r)) { skip(r, 'past-exam label or provenance', true); continue; }
+    if (hasPastExamMarker(r)) { reserve.push(r); continue; }
     candidates.push(r);
   }
 
@@ -172,7 +201,7 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
     const q = {
       ...r,
       options: normalizeOptions(r.options),
-      anchors: Array.isArray(r.anchors) ? r.anchors : [],
+      anchors: [...(Array.isArray(r.anchors) ? r.anchors : []).filter(a => a?.url !== CREDIT.url), {...CREDIT}],
       flags: gateFlags(r),
       provenance: {...r.provenance, batch: BATCH, ...(r.format === 'multiple' ? {sourceFormat: 'multiple'} : {})},
     };
@@ -214,6 +243,7 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
     stats: {
       records: records.length,
       reserved: reserve.length,
+      reservedNeetPg: reserve.filter(r => r.provenance.split === 'validation').length,
       mappedToExistingConcepts: [...perConcept.values()].reduce((n, l) => n + l.length, 0),
       existingConcepts: perConcept.size,
       medmcqaSets: sets,
@@ -228,7 +258,10 @@ export function prepareMedmcqa(records, existingConcepts, {includeNeetPg = false
 // Full plan: prepareMedmcqa, then the shared builder, limited to the medmcqa batch.
 export function planMedmcqa(records, existingConcepts, options = {}) {
   const prep = prepareMedmcqa(records, existingConcepts, options);
-  const plan = buildEntries({concepts: prep.concepts, questions: prep.questions, batch: BATCH});
+  const built = buildEntries({concepts: prep.concepts, questions: prep.questions, batch: BATCH});
+  // Cards of concepts made for MedMCQA travel in its packets; mark them so the switch hides them too.
+  const plan = {...built, packets: built.packets.map(p => ({...p, entries: p.entries.map(e => e.kind === 'note'
+    ? {...e, body: {...e.body, provenance: {...(e.body.provenance ?? {}), cardFor: BATCH}}} : e)}))};
   // Count source rows, not the builder's expected note messages for batching labels.
   const planned = new Set(plan.packets.flatMap(p => p.entries.filter(e => e.kind === 'question').map(e => e.body.itemId)));
   const skipped = [...prep.skipped, ...prep.questions.filter(q => !planned.has(q.id))
@@ -239,12 +272,13 @@ export function planMedmcqa(records, existingConcepts, options = {}) {
   return {plan: {...plan, skipped, stats: {...plan.stats, skipped: skipped.length}}, prep};
 }
 
-export function reserveRows(records, collection = RESERVE_COLLECTION) {
+export function reserveRows(records) {
   return records.map(r => {
-    if (!hasProvenance(r?.provenance) || r.provenance.split !== 'validation'
-        || questionProblem(r) || r.flags.some(f => HOLD_FLAGS.has(f))) {
-      throw fail('reserve expects validated, keyed validation-split records only');
+    if (!hasProvenance(r?.provenance) || questionProblem(r) || r.flags.some(f => HOLD_FLAGS.has(f))
+        || !(r.provenance.split === 'validation' || (r.provenance.split === 'train' && hasPastExamMarker(r)))) {
+      throw fail('reserve expects validated, keyed validation-split or past-exam records only');
     }
+    const collection = r.provenance.split === 'validation' ? RESERVE_COLLECTION : PAST_EXAM_COLLECTION;
     return {
       item_id: r.id, collection, source_id: SOURCE_ID, subject: r.subject, stem: r.stem,
       options: normalizeOptions(r.options), answer_index: r.answerIndex,
@@ -277,7 +311,7 @@ export async function importReserve(client, rows) {
 }
 
 function parseArgs(argv) {
-  const opts = {file: null, db: null, agent: null, dryRun: false, privateStaging: false, help: false};
+  const opts = {file: null, db: null, reserveDb: null, agent: null, confirm: null, dryRun: false, privateStaging: false, live: false, help: false};
   const takeValue = (i, flag) => {
     const v = argv[i + 1];
     if (v === undefined || v.startsWith('--')) throw fail(`${flag} needs a value`);
@@ -288,6 +322,9 @@ function parseArgs(argv) {
     if (a === '--help' || a === '-h') opts.help = true;
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--private-staging') opts.privateStaging = true;
+    else if (a === '--live') opts.live = true;
+    else if (a === '--reserve-db') opts.reserveDb = takeValue(i++, a);
+    else if (a === '--confirm') opts.confirm = takeValue(i++, a);
     else if (a === '--include-neet-pg') throw fail('--include-neet-pg is not supported');
     else if (a === '--file') opts.file = takeValue(i++, a);
     else if (a === '--db') opts.db = takeValue(i++, a);
@@ -316,9 +353,58 @@ export function privateStagingConfig(value) {
   } catch { throw invalid(); }
 }
 
+// A live database URL: any host, but a remote one must verify the server's certificate.
+export function liveConfig(value, flag = '--db') {
+  const invalid = (why) => fail(`${flag} ${why}`);
+  if (!nonblank(value)) throw invalid('is required with --live');
+  let url;
+  try { url = new URL(value); } catch { throw invalid('is not a valid postgres URL'); }
+  if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname || !url.username || url.hash) {
+    throw invalid('is not a valid postgres URL');
+  }
+  const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+  const allowed = new Set(['sslmode', 'channel_binding']);
+  if ([...url.searchParams.keys()].some(k => !allowed.has(k))) throw invalid('may only carry sslmode and channel_binding');
+  if (!loopback && url.searchParams.get('sslmode') !== 'verify-full') throw invalid('must set sslmode=verify-full for a remote host');
+  return {connectionString: value};
+}
+
+// Read-only checks on the live database before anything is written. Returns the problems found.
+export async function preflightLive(agentClient, reserveClient = null) {
+  const problems = [];
+  const one = async (client, sql, params = []) => (await client.query(sql, params)).rows[0];
+  const fn = `select exists(select 1 from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid=p.pronamespace
+    where n.nspname=$1 and p.proname=$2) as ok`;
+  const rel = `select exists(select 1 from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
+    where n.nspname=$1 and c.relname=$2) as ok`;
+  if (!(await one(agentClient, "select pg_catalog.pg_has_role(current_user, 'recall_agent', 'MEMBER') as ok")).ok) {
+    problems.push('the --db login cannot act as recall_agent');
+  }
+  for (const [schema, name, migration] of [
+    ['study_api', 'import_draft_packet', 'the review gate'],
+    ['gate', 'is_medmcqa_body', '202612170110_medmcqa_release_holds'],
+    ['gate', 'from_medmcqa', '202612180100_medmcqa_switch'],
+  ]) {
+    if (!(await one(agentClient, fn, [schema, name])).ok) problems.push(`migration ${migration} is not applied`);
+  }
+  if (reserveClient && !(await one(reserveClient, rel, ['question_reserve', 'past_exam_questions'])).ok) {
+    problems.push('migration 202612170100_past_exam_reserve is not applied on the --reserve-db database');
+  }
+  return problems;
+}
+
+// Hash of the exact input, for the run record.
+export function inputHash(text) {
+  return createHash('sha256').update(text).digest('hex');
+}
+
 const USAGE = `Usage:
-  node ops/import-medmcqa.mjs --file <file.jsonl | folder of .jsonl> --dry-run
-  node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>`;
+  node ops/import-medmcqa.mjs --file <file.jsonl | folder of .jsonl> --dry-run   (usually data/content/medmcqa/reworded)
+  node ops/import-medmcqa.mjs --file <path> --private-staging --db <postgres-url> --agent <agent-member-uuid>
+  node ops/import-medmcqa.mjs --file <path> --live --db <agent-url> --agent <agent-member-uuid> \\
+    [--reserve-db <owner-url>] [--confirm "IMPORT <questions>"]
+
+--live without --confirm checks the database and writes nothing.`;
 
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
@@ -327,18 +413,25 @@ export async function main(argv = process.argv.slice(2)) {
     return 0;
   }
   if (!opts.file) throw fail('--file is required');
-  let db;
+  let db, reserveDb = null;
+  if ([opts.dryRun, opts.privateStaging, opts.live].filter(Boolean).length > 1) {
+    throw fail('use one of --dry-run, --private-staging or --live');
+  }
+  if (!opts.live && (opts.reserveDb || opts.confirm)) throw fail('--reserve-db and --confirm go with --live');
   if (!opts.dryRun) {
-    if (!opts.privateStaging) throw fail('writes require --private-staging (or use --dry-run)');
-    db = privateStagingConfig(opts.db);
+    if (!opts.privateStaging && !opts.live) throw fail('writes require --private-staging or --live (or use --dry-run)');
+    db = opts.live ? liveConfig(opts.db) : privateStagingConfig(opts.db);
+    if (opts.live && opts.reserveDb) reserveDb = liveConfig(opts.reserveDb, '--reserve-db');
     if (!UUID_RE.test(opts.agent ?? '')) throw fail('--agent must be a member UUID (or use --dry-run)');
   }
-  const records = parseBank(await readBankText(opts.file));
-  const existing = JSON.parse(await readFile(CONCEPTS_PATH, 'utf8'));
+  const text = await readBankText(opts.file);
+  const records = parseBank(text);
+  const existing = await loadConcepts();
   const {plan, prep} = planMedmcqa(records, existing);
+  console.log(`input sha256: ${inputHash(text)}`);
   console.log(`records: ${prep.stats.records}`);
-  console.log(`NEET PG dev split kept apart (question_reserve.past_exam_questions): ${prep.stats.reserved}`);
-  console.log(`questions on existing concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
+  console.log(`kept apart in question_reserve.past_exam_questions: ${prep.stats.reserved} (NEET PG split ${prep.stats.reservedNeetPg}, exam-labelled ${prep.stats.reserved - prep.stats.reservedNeetPg})`);
+  console.log(`questions on named concepts: ${prep.stats.mappedToExistingConcepts} (${prep.stats.existingConcepts} concepts)`);
   console.log(`MedMCQA sets: ${prep.stats.medmcqaSets}`);
   console.log(`questions in plan: ${plan.stats.questions} in ${plan.stats.packets} packets`);
   console.log(`skipped: ${plan.skipped.length}`);
@@ -350,6 +443,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log('dry run: nothing written');
     return 0;
   }
+  if (opts.live) return runLive(opts, db, reserveDb, plan, prep);
   const client = new pg.Client(db);
   try {
     await client.connect();
@@ -366,6 +460,46 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(`concepts upserted: ${result.conceptsUpserted}; packets: ${result.packets.length}; inserted ${inserted}, unchanged ${unchanged}`);
   } finally {
     await client.end().catch(() => {});
+  }
+  return 0;
+}
+
+async function runLive(opts, db, reserveDb, plan, prep) {
+  const expected = `IMPORT ${plan.stats.questions}`;
+  if (opts.confirm !== null && opts.confirm !== expected) throw fail(`--confirm must be exactly "${expected}"`);
+  const client = new pg.Client(db);
+  const reserveClient = reserveDb ? new pg.Client(reserveDb) : null;
+  try {
+    try {
+      await client.connect();
+      if (reserveClient) await reserveClient.connect();
+    } catch {
+      throw fail('could not connect to the live database');
+    }
+    const problems = await preflightLive(client, reserveClient);
+    if (problems.length) throw fail(`live database not ready:\n  ${problems.join('\n  ')}`);
+    console.log('live database: ready');
+    if (!reserveClient) console.log('reserve: skipped (no --reserve-db)');
+    if (opts.confirm === null) {
+      console.log(`checked only: nothing written. To import, add --confirm "${expected}"`);
+      return 0;
+    }
+    if (reserveClient) {
+      const reserved = await importReserve(reserveClient, reserveRows(prep.reserve));
+      console.log(`reserve: inserted ${reserved.inserted}, unchanged ${reserved.unchanged}`);
+    }
+    let result;
+    try {
+      result = await importInto(client, plan, {agent: opts.agent});
+    } catch {
+      throw fail('draft import failed; committed packets are kept, so re-run the same input to resume');
+    }
+    const inserted = result.packets.reduce((n, p) => n + p.inserted, 0);
+    const unchanged = result.packets.reduce((n, p) => n + p.unchanged, 0);
+    console.log(`concepts upserted: ${result.conceptsUpserted}; packets: ${result.packets.length}; inserted ${inserted}, unchanged ${unchanged}`);
+  } finally {
+    await client.end().catch(() => {});
+    if (reserveClient) await reserveClient.end().catch(() => {});
   }
   return 0;
 }

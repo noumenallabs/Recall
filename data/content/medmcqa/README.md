@@ -2,7 +2,7 @@
 
 77,994 MedMCQA questions, filtered for Recall and split into one JSONL file per subject in `questions/`. Owner decision, 2026-12-17: the filtered set is kept in this repository.
 
-**This is MedMCQA's source wording.** It is not shown to students as is. The gate holds every MedMCQA question until it is rewritten in original words with every option explained and passes AI review (docs/MEDMCQA.md). Every record carries `ai_screened_not_doctor_verified`. Nothing here is doctor-verified.
+**`questions/` is MedMCQA's source wording.** It is not shown to students as is. `reworded/` is the import input: the same records rewritten in original words with every option explained (docs/MEDMCQA.md, The reworded set). The gate holds every MedMCQA question until it is rewritten in original words with every option explained and passes AI review (docs/MEDMCQA.md). Every record carries `ai_screened_not_doctor_verified`. Nothing here is doctor-verified.
 
 ## Record shape
 
@@ -11,7 +11,7 @@
 Import (dry run, no database):
 
 ```sh
-node ops/import-medmcqa.mjs --file data/content/medmcqa/questions --dry-run
+node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded --dry-run
 ```
 
 ## How the set was built (from PR #81's list of 84,535)
@@ -35,8 +35,12 @@ No question matches a Recall question. An audit of 500 found about 2.4% with two
 
 ## Files
 
-- `questions/*.jsonl`: the 77,994 questions, one file per subject.
+- `questions/*.jsonl`: the 77,994 questions, one file per subject, source wording.
+- `reworded/*.jsonl`: 77,992 records: 76,433 train questions rewritten (2 Orthopaedics records were dropped by the rewrite) plus the 1,559 validation records in source wording for the reserve.
 - `build/changes.csv`: every removal and repair with its reason.
 - `build/near-repeat-pairs.csv`: the 403 near-repeat pairs found.
 - `build/subject-retag-changes.csv` and `build/retag-decisions.txt`: the 1,079 subject changes and the review log.
 - `ATTRIBUTION.md`: MedMCQA credit. Licence texts are in `docs/licenses/`.
+- `build/concept-match.py`: tags reworded questions with an existing concept when the text match is clear.
+- `build/concept-work.py`, `build/concept-check.py`, `build/concept-apply.py` (helpers in `build/concept_index.py`): the concept job for the rest, see docs/MEDMCQA-CONCEPTS-BRIEF.md.
+- `concepts/decisions/`, `concepts/proposed/`: the agent's concept decisions and new concepts (PR #85); `concepts/new-concepts.json`: the new concepts after `concept-apply.py`, loaded by the importer; `concepts/held-concepts.json`: new concepts whose questions stay held (`held_concept`) until they are moved to the right subject and a focused concept.
