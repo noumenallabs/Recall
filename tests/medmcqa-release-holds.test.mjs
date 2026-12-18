@@ -50,7 +50,7 @@ test('MedMCQA reaches release only when reworded and fully explained', async (t)
   assert.deepEqual(clean.blockers, [sourceHold]);
   assert.deepEqual(held.blockers, ['key_unverified', sourceHold, 'missing_option_rationale']);
   const queue = await as(ai, 'recall_ai_reviewer', 'select version_id from study_api.ai_review_queue(25)');
-  assert.deepEqual(queue.rows.map(r => r.version_id), [base.version_id]);
+  assert.deepEqual(queue.rows.map(r => r.version_id).sort(), [base.version_id, note.version_id].sort());
   await assert.rejects(as(ai, 'recall_ai_reviewer', "select study_api.submit_ai_review($1,'approve','Fixture review',0)",
     [clean.version_id]), {...denied, message: /unresolved release flags/});
   const corrected = {...complete.body, title: 'Revised fixture'};
