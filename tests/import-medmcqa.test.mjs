@@ -7,7 +7,7 @@ import {mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {buildEntries, importInto} from '../ops/import-traps-bank.mjs';
-import {hasPastExamMarker, importReserve, loadConcepts, planMedmcqa, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
+import {CREDIT, hasPastExamMarker, importReserve, liveConfig, loadConcepts, planMedmcqa, preflightLive, prepareMedmcqa, reserveRows, SET_SIZE} from '../ops/import-medmcqa.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -308,4 +308,55 @@ test('the committed reworded MedMCQA files are the import input, with past exams
   assert.equal(prep.reserve.length, 3530);
   // 1,299 held in the rewrite check, 1,132 on concepts held as too broad or on the wrong subject.
   assert.equal(plan.skipped.length, 2431);
+  // Every question credits MedMCQA once, and every card made for MedMCQA is marked for the off switch.
+  const entries = plan.packets.flatMap(p => p.entries);
+  const questions = entries.filter(e => e.kind === 'question'), notes = entries.filter(e => e.kind === 'note');
+  assert.ok(questions.every(e => e.body.anchors.filter(a => a.url === CREDIT.url).length === 1 && e.body.anchors.length <= 8));
+  assert.equal(notes.length, 1872);
+  assert.ok(notes.every(e => e.body.provenance?.cardFor === 'medmcqa'));
+});
+
+test('live mode needs a verified remote connection and an exact confirmation', async (t) => {
+  assert.deepEqual(liveConfig('postgres://agent:pw@db.example.test/recall?sslmode=verify-full'),
+    {connectionString: 'postgres://agent:pw@db.example.test/recall?sslmode=verify-full'});
+  assert.ok(liveConfig('postgres://agent@127.0.0.1:5432/recall'));
+  for (const [url, why] of [
+    ['postgres://agent@db.example.test/recall', /verify-full/],
+    ['postgres://agent@db.example.test/recall?sslmode=require', /verify-full/],
+    ['postgres://agent@db.example.test/recall?sslmode=verify-full&host=other.test', /sslmode and channel_binding/],
+    ['postgres://db.example.test/recall?sslmode=verify-full', /valid postgres URL/],
+    ['mysql://agent@db.example.test/recall?sslmode=verify-full', /valid postgres URL/],
+    ['', /required/],
+  ]) assert.throws(() => liveConfig(url), why);
+
+  const dir = await mkdtemp(path.join(tmpdir(), 'medmcqa-live-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const input = path.join(dir, 'synthetic.jsonl');
+  await writeFile(input, JSON.stringify(record(1200, 'Medicine')));
+  const run = (...args) => spawnSync(process.execPath, [path.join(root, 'ops/import-medmcqa.mjs'), '--file', input, ...args],
+    {encoding: 'utf8', timeout: 15_000});
+  const agent = crypto.randomUUID();
+  const plain = run('--live', '--db', 'postgres://agent@db.example.test/recall', '--agent', agent);
+  assert.equal(plain.status, 1);
+  assert.match(plain.stderr, /verify-full/);
+  const both = run('--live', '--dry-run', '--db', 'postgres://agent@127.0.0.1:1/recall', '--agent', agent);
+  assert.equal(both.status, 1);
+  assert.match(both.stderr, /one of --dry-run, --private-staging or --live/);
+  const stray = run('--dry-run', '--confirm', 'IMPORT 1');
+  assert.equal(stray.status, 1);
+  assert.match(stray.stderr, /go with --live/);
+  const wrong = run('--live', '--db', 'postgres://agent@127.0.0.1:1/recall', '--agent', agent, '--confirm', 'IMPORT 2');
+  assert.equal(wrong.status, 1);
+  assert.match(wrong.stderr, /exactly "IMPORT 1"/);
+});
+
+test('live preflight finds the gate, the MedMCQA holds, the switch and the reserve', async (t) => {
+  const db = await migratedDb();
+  t.after(() => db.close());
+  assert.deepEqual(await preflightLive(db, db), []);
+  await db.exec('drop function gate.from_medmcqa(jsonb); drop table question_reserve.past_exam_questions;');
+  assert.deepEqual(await preflightLive(db, db), [
+    'migration 202612180100_medmcqa_switch is not applied',
+    'migration 202612170100_past_exam_reserve is not applied on the --reserve-db database',
+  ]);
 });

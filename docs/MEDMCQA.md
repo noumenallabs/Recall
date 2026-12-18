@@ -70,11 +70,32 @@ The dry run never connects to a database. Writes require a private, isolated loo
 
 The import pipeline runs, in order: source explanations joined by record ID, concept mapping, cards for new concepts, a rewrite of each question in original words with an explanation for every option, then import and the existing AI review. The rewrite is done (see The reworded set). Concept mapping and cards for new concepts are done (see Concepts above), apart from the 1,132 `held_concept` questions.
 
-Still open before production:
+The three pieces that production needed are in place:
 
-1. A production import path. This importer writes only to a local `recall_medmcqa_staging` database.
-2. Source attribution in the app (credit below).
-3. A way to switch MedMCQA off that leaves the original bank intact.
+- **Live import**: `--live` (below). It writes draft packets only; students see a question after AI review and a lead's release, as for the original bank.
+- **Credit in the app**: every MedMCQA question lists "Adapted from MedMCQA (Pal, Umapathi & Sankarasubbu, 2022)", linked to the paper, with its sources after it is answered.
+- **Off switch**: `gate.medmcqa_switch` (migration 202612180100). Off takes every MedMCQA question and every card made for MedMCQA (`provenance.cardFor` "medmcqa") out of `traps.published`, which study, the bank, sets and quizzes read. Reviews, releases and attempts are kept, so on puts them back as they were. The original bank is not touched. Owner only:
+
+```sql
+update gate.medmcqa_switch set enabled = false, changed_at = clock_timestamp(), note = '<why>';
+update gate.medmcqa_switch set enabled = true,  changed_at = clock_timestamp(), note = '<why>';
+```
+
+## Running it on the live database
+
+1. As the owner, apply the migrations, including 202612170100 (reserve), 202612170110 (MedMCQA holds) and 202612180100 (switch): `ops/apply-migrations.mjs --check`, then `--apply` ([OPERATOR-RUNBOOK.md](OPERATOR-RUNBOOK.md)).
+2. Check without writing. The agent login (`AGENT_DATABASE_URL`, a login that inherits `recall_agent`) and the agent member UUID are the ones the original bank's import uses. The owner URL is needed only for the reserve. A remote URL must set `sslmode=verify-full`.
+
+   ```sh
+   node ops/import-medmcqa.mjs --file data/content/medmcqa/reworded --live \
+     --db "$AGENT_DATABASE_URL" --agent "$AGENT_MEMBER_UUID" --reserve-db "$OWNER_DATABASE_URL"
+   ```
+
+   It prints the input hash and the plan, checks the login can act as `recall_agent` and that the three migrations are applied, and writes nothing.
+3. Import: the same command with `--confirm "IMPORT 72031"`. The reserve goes first (3,530 rows, owner only), then 6,280 concept upserts and 6,280 draft packets, each in its own transaction. If it stops, re-run the same command: committed packets report as unchanged. Save the printed input hash, the commit and the counts in the private run record.
+4. AI review (`npm run ai:review`, [OPERATOR-RUNBOOK.md](OPERATOR-RUNBOOK.md) section 11), then a lead attests rights and releases (section 6).
+
+Rehearsed on 2026-12-18 on a fresh PostgreSQL 16 database with every migration applied, through the same `traps.upsert_concepts` and `study_api.import_draft_packet` calls as an agent login: 72,031 questions and 1,872 cards in 6,280 packets (about 9 minutes), reserve 3,530. Every question carried the credit, none had a release blocker, so all of them are ready for AI review. A second run inserted nothing (73,903 unchanged). A released MedMCQA question and card left `traps.published` when the switch went off, the original question stayed, and both came back when it went on.
 
 ## Source and license notices
 
