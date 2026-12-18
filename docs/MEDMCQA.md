@@ -24,7 +24,7 @@ The rewrite was done by an AI agent outside this repo (PR #84's export, 76,433 t
 - 8,843 had no StatPearls match (`webVerified` false); they get the AI review only, like the rest.
 - 29 keys were changed on literature evidence (`litVerify.verdict` "confirmed_new_key").
 
-Concept tags are still missing: only 2,372 questions carry a Recall conceptId, so the rest fall into per-subject batching sets until concept mapping runs.
+Concepts: 29,855 planned questions sit on 3,913 existing Recall concepts. Most were matched by `data/content/medmcqa/build/concept-match.py` (a text match against concept titles, aliases and cards; about 95% right in a hand check of 36, recorded in `provenance.conceptMatch`); the rest keep the rewrite's own tag. The other 43,308 have no clear existing concept and fall into per-subject batching sets until new concepts are made for them.
 
 ## What the gate enforces
 
