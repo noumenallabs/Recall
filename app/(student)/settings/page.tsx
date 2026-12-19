@@ -6,7 +6,7 @@ import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {signOut} from '../../actions';
 import {SignOutForm} from '../../../components/student/SignOutForm';
-import {verifiedUser} from '../../../lib/session';
+import {authConfig, verifiedUser} from '../../../lib/session';
 
 export const metadata: Metadata = {title: 'Settings'};
 
@@ -16,6 +16,8 @@ export default async function SettingsPage() {
   await requireStudent();
   const [data, user, resolved] = await Promise.all([overview(), verifiedUser(), resolvedIssuesCount()]);
   const guest = Boolean((user as {isAnonymous?: boolean} | null)?.isAnonymous);
+  const canUpgradeEmail = guest && Boolean(authConfig()?.smtp);
+  const email = !guest && user?.email ? user.email : null;
   if (!data) redirect('/');
   const prefs = data.prefs ?? {exam: 'neetpg' as const, showMarks: false, reminder: null};
   return (
@@ -31,7 +33,9 @@ export default async function SettingsPage() {
         initial={prefs}
         showOnboarding={onboardingEnabled()}
         guest={guest}
-        signOutSlot={<SignOutForm action={signOut} guest={guest} />}
+        canUpgradeEmail={canUpgradeEmail}
+        email={email}
+        signOutSlot={<SignOutForm action={signOut} guest={guest} canUpgradeEmail={canUpgradeEmail} />}
       />
     </main>
   );

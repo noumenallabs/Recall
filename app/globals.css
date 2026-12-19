@@ -1372,7 +1372,7 @@ textarea {
   font-size: 16px;
 }
 
-.accessform button,
+.accessform button:not(.ui-btn),
 .accessmain button:not(.ui-btn),
 .signout button {
   min-height: 44px;
