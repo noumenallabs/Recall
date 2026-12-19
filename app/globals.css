@@ -16,7 +16,7 @@
   --surface-2: #F4F6FA;
   --ink: #15171C;
   --ink-2: #4A5060;
-  --ink-3: #6B7282;
+  --ink-3: #5F6676;
   --line: #DDE3EE;
   --line-strong: #C9D2E3;
   --accent: #2340C8;
@@ -71,7 +71,7 @@
   --surface-2: #1F232C;
   --ink: #ECEEF3;
   --ink-2: #A9B0BF;
-  --ink-3: #7E8596;
+  --ink-3: #8B93A5;
   --line: #2A2F3A;
   --line-strong: #3A4150;
   --accent: #93A5FF;
@@ -120,7 +120,7 @@
     --surface-2: #1F232C;
     --ink: #ECEEF3;
     --ink-2: #A9B0BF;
-    --ink-3: #7E8596;
+    --ink-3: #8B93A5;
     --line: #2A2F3A;
     --line-strong: #3A4150;
     --accent: #93A5FF;
@@ -176,6 +176,15 @@
     --ink-3: #BFC6D4;
     --line: #7A8496;
     --line-strong: #ECEEF3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #FFFFFF;
+      --ink-2: #D8DCE6;
+      --ink-3: #BFC6D4;
+      --line: #7A8496;
+      --line-strong: #ECEEF3;
+    }
   }
 }
 
@@ -1889,7 +1898,9 @@ textarea {
   align-items: center;
   justify-content: center;
   min-height: 44px;
+  border: 0;
   border-radius: var(--radius-s);
+  background: transparent;
   color: var(--ink-2);
   font-weight: 600;
   text-decoration: none;
