@@ -23,8 +23,13 @@ import {
   shouldLoadAhead,
   type SetSize,
 } from '../../lib/paged-run';
-import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {
+  OFFLINE_SAVED_MESSAGE,
+  shouldEnqueueAnswerFailure,
+} from '../../lib/offline-answer-coordinator';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {OfflineQueueBanner} from './OfflineQueueBanner';
+import {useOfflineAnswerQueue} from './useOfflineAnswerQueue';
 import {QuestionView} from './QuestionView';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
@@ -96,15 +101,6 @@ function shortDate(iso?: string | null): string | null {
   return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 }
 
-function currentProfileScope(): string {
-  if (typeof window === 'undefined') return 'default';
-  try {
-    return window.localStorage.getItem('recall.profile') || 'default';
-  } catch {
-    return 'default';
-  }
-}
-
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -156,11 +152,8 @@ export function QuizFlow({
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
-  const [queuedCount, setQueuedCount] = useState(0);
-  const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
-  const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
-  const [flushing, setFlushing] = useState(false);
+  const offlineQueue = useOfflineAnswerQueue({preview});
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -279,58 +272,6 @@ export function QuizFlow({
     });
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview]);
-
-  // Flush any previously queued offline answers on mount and when back online
-  async function flushQueued() {
-    if (preview || typeof window === 'undefined') return;
-    const scope = currentProfileScope();
-    const pending = readOfflineQueue(window.localStorage, scope);
-    setQueuedCount(pending.length);
-    if (pending.length === 0) return;
-    setFlushing(true);
-    try {
-      const result = await flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as {
-            itemId: string;
-            versionId: string;
-            selectedIndices: number[];
-            confidence: Confidence | null;
-            mode: string;
-            requestKey: string;
-          };
-          const r = await realActions.answerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode as 'daily' | 'diagnostic' | 'recheck' | 'practice',
-            requestKey: p.requestKey,
-          });
-          if (r.ok) return {ok: true};
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-          };
-        },
-        window.localStorage,
-        scope,
-      );
-      setQueuedCount(result.remaining);
-      if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
-      if (result.remaining === 0) setSessionExpired(false);
-    } finally {
-      setFlushing(false);
-    }
-  }
-
-  useEffect(() => {
-    if (preview || typeof window === 'undefined') return;
-    void flushQueued();
-    const onOnline = () => { void flushQueued(); };
-    window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
-  }, [preview]);
 
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
@@ -456,44 +397,29 @@ export function QuizFlow({
       requestKey: requestKey.current,
     };
 
-    try {
-      const r = await act.answerAction(payload);
-      sending.current = false;
-      setBusy(false);
-      reportPerf('answer', location.pathname, performance.now() - checkStart);
-      if (!r.ok) {
-        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired && !preview && typeof window !== 'undefined') {
-          const scope = currentProfileScope();
-          const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
-          setQueuedCount(list.length);
-          setSessionExpired(true);
-          setSyncState('local');
-        }
-        setError(r.message);
-        setSkippable('skippable' in r && Boolean(r.skippable));
-        return;
-      }
-      setSyncState('saved');
-      setReveal(r.data);
-      const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
-      setAnswers((list) => [...list, ans]);
-      if (pagedRun) {
-        setStretchAnswers((list) => [...list, ans]);
-        setRunAnswered((n) => n + 1);
-      }
-    } catch {
-      sending.current = false;
-      setBusy(false);
-      if (!preview && typeof window !== 'undefined') {
-        const scope = currentProfileScope();
-        const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
-        setQueuedCount(list.length);
+    const r = await act.answerAction(payload);
+    sending.current = false;
+    setBusy(false);
+    reportPerf('answer', location.pathname, performance.now() - checkStart);
+    if (!r.ok) {
+      const queueDecision = shouldEnqueueAnswerFailure(r);
+      if (queueDecision.enqueue && !preview) {
+        offlineQueue.enqueue(payload, {sessionExpired: queueDecision.sessionExpired});
         setSyncState('local');
-        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
+        setError(queueDecision.networkError ? OFFLINE_SAVED_MESSAGE : r.message);
       } else {
-        setError('Could not reach Recall. Try again.');
+        setError(r.message);
       }
+      setSkippable('skippable' in r && Boolean(r.skippable));
+      return;
+    }
+    setSyncState('saved');
+    setReveal(r.data);
+    const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
+    setAnswers((list) => [...list, ans]);
+    if (pagedRun) {
+      setStretchAnswers((list) => [...list, ans]);
+      setRunAnswered((n) => n + 1);
     }
   }
 
@@ -665,31 +591,13 @@ export function QuizFlow({
         />
         <h1 className="sr-only">{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
 
-        {queuedCount > 0 ? (
-          <div className="mp-offline-banner" role="status" aria-live="polite">
-            <div className="mp-offline-banner__row">
-              <p className="ui-small">
-                <strong>{queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} not saved yet.</strong>{' '}
-                Kept on this phone for 7 days.
-              </p>
-              {sessionExpired ? (
-                <LinkButton href="/sign-in" variant="secondary" size="md">
-                  Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
-                </LinkButton>
-              ) : (
-                <Button variant="secondary" size="md" loading={flushing} onClick={() => void flushQueued()}>
-                  Save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
-                </Button>
-              )}
-            </div>
-          </div>
-        ) : null}
-
-        {queuedVersionChanged > 0 ? (
-          <p className="student-notice" role="status">
-            {queuedVersionChanged} {queuedVersionChanged === 1 ? 'question changed; answer it again.' : 'questions changed; answer them again.'}
-          </p>
-        ) : null}
+        <OfflineQueueBanner
+          queuedCount={offlineQueue.queuedCount}
+          queuedVersionChanged={offlineQueue.queuedVersionChanged}
+          sessionExpired={offlineQueue.sessionExpired}
+          flushing={offlineQueue.flushing}
+          onFlush={() => void offlineQueue.flush()}
+        />
 
         {!reveal ? (
           <div className="q2-meta-row">

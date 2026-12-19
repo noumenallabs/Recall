@@ -4,7 +4,10 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
+import {OFFLINE_SAVED_MESSAGE, shouldEnqueueAnswerFailure} from '../../lib/offline-answer-coordinator';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {OfflineQueueBanner} from './OfflineQueueBanner';
+import {useOfflineAnswerQueue} from './useOfflineAnswerQueue';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -49,6 +52,8 @@ export function HuntFlow({
   const addKeys = useRef<{gt: string; entries: Record<string, string>} | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
+  const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
+  const offlineQueue = useOfflineAnswerQueue({preview});
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (phase === 'asking') stem.current?.focus(); }, [index, phase]);
 
@@ -110,6 +115,7 @@ export function HuntFlow({
     setSkippable(false);
     setConfidence(null);
     setReveal(null);
+    setSyncState(null);
   }
 
   async function check(overrideConfidence?: Confidence) {
@@ -120,14 +126,30 @@ export function HuntFlow({
     setBusy(true);
     setError(null);
     answerKey.current ??= newRequestKey();
-    const r = await act.answerAction({itemId: item.itemId, versionId: item.versionId, selectedIndices: selected, confidence: effectiveConfidence, mode: 'hunt', requestKey: answerKey.current});
+    const payload = {
+      itemId: item.itemId,
+      versionId: item.versionId,
+      selectedIndices: selected,
+      confidence: effectiveConfidence,
+      mode: 'hunt' as const,
+      requestKey: answerKey.current,
+    };
+    const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
-      setError(r.message);
+      const queueDecision = shouldEnqueueAnswerFailure(r);
+      if (queueDecision.enqueue && !preview) {
+        offlineQueue.enqueue(payload, {sessionExpired: queueDecision.sessionExpired});
+        setSyncState('local');
+        setError(queueDecision.networkError ? OFFLINE_SAVED_MESSAGE : r.message);
+      } else {
+        setError(r.message);
+      }
       setSkippable('skippable' in r && Boolean(r.skippable));
       return;
     }
+    setSyncState('saved');
     setReveal(r.data);
     setAnswers((list) => [
       ...list,
@@ -208,6 +230,13 @@ export function HuntFlow({
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
+        <OfflineQueueBanner
+          queuedCount={offlineQueue.queuedCount}
+          queuedVersionChanged={offlineQueue.queuedVersionChanged}
+          sessionExpired={offlineQueue.sessionExpired}
+          flushing={offlineQueue.flushing}
+          onFlush={() => void offlineQueue.flush()}
+        />
         <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
           <HuntReticleMark size={28} />
           <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
@@ -309,6 +338,13 @@ export function HuntFlow({
     <>
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice progress" done={index} total={items.length} mode="hunt" />
+        <OfflineQueueBanner
+          queuedCount={offlineQueue.queuedCount}
+          queuedVersionChanged={offlineQueue.queuedVersionChanged}
+          sessionExpired={offlineQueue.sessionExpired}
+          flushing={offlineQueue.flushing}
+          onFlush={() => void offlineQueue.flush()}
+        />
         <h1 className="student-h1">Subject practice</h1>
         <div className="student-progress">
           <div className="student-card-tags">
@@ -338,6 +374,7 @@ export function HuntFlow({
             if (answerKey.current) return;
             setConfidence(value);
           }}
+          syncState={syncState}
           reveal={reveal}
         />
         {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}

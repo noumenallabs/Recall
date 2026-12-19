@@ -4,7 +4,10 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
+import {OFFLINE_SAVED_MESSAGE, shouldEnqueueAnswerFailure} from '../../lib/offline-answer-coordinator';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {OfflineQueueBanner} from './OfflineQueueBanner';
+import {useOfflineAnswerQueue} from './useOfflineAnswerQueue';
 import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
@@ -25,6 +28,8 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
+  const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
+  const offlineQueue = useOfflineAnswerQueue({preview});
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {if (phase === 'test') stem.current?.focus();}, [phase, position]);
   // Set synchronously: two taps in one frame both see busy === false.
@@ -42,21 +47,30 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setBusy(true);
     setError(null);
     answerKey.current ??= newRequestKey();
-    const r = await act.answerAction({
+    const payload = {
       requestKey: answerKey.current,
       itemId: card.itemId,
       versionId: card.versionId,
       selectedIndices: selected,
       confidence: card.askConfidence ? effectiveConfidence : null,
       mode: card.mode,
-    });
+    };
+    const r = await act.answerAction(payload);
     sending.current = false;
     setBusy(false);
     if (!r.ok) {
-      setError(r.message);
+      const queueDecision = shouldEnqueueAnswerFailure(r);
+      if (queueDecision.enqueue && !preview) {
+        offlineQueue.enqueue(payload, {sessionExpired: queueDecision.sessionExpired});
+        setSyncState('local');
+        setError(queueDecision.networkError ? OFFLINE_SAVED_MESSAGE : r.message);
+      } else {
+        setError(r.message);
+      }
       setSkippable('skippable' in r && Boolean(r.skippable));
       return;
     }
+    setSyncState('saved');
     setGraded(r.data);
   }
 
@@ -77,6 +91,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setSkippable(false);
     setConfidence(null);
     setGraded(null);
+    setSyncState(null);
     if (!r.data.card) {
       setCard(null);
       setPhase('done');
@@ -117,6 +132,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Study session" mode="study" />
+        <OfflineQueueBanner
+          queuedCount={offlineQueue.queuedCount}
+          queuedVersionChanged={offlineQueue.queuedVersionChanged}
+          sessionExpired={offlineQueue.sessionExpired}
+          flushing={offlineQueue.flushing}
+          onFlush={() => void offlineQueue.flush()}
+        />
         <div style={{margin: '8px 0'}}>
           <ClearedStamp size={96} label="All study cards cleared for today" />
         </div>
@@ -156,6 +178,13 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     <>
       <div className="student-stack focus-session">
         <FocusHeader label="Study progress" done={position - 1} total={position - 1 + card.queueRemaining} mode="study" />
+        <OfflineQueueBanner
+          queuedCount={offlineQueue.queuedCount}
+          queuedVersionChanged={offlineQueue.queuedVersionChanged}
+          sessionExpired={offlineQueue.sessionExpired}
+          flushing={offlineQueue.flushing}
+          onFlush={() => void offlineQueue.flush()}
+        />
         <div className="student-card-head">
           <p className="ui-caption student-muted">
             Card {position} of {position - 1 + card.queueRemaining}
@@ -200,6 +229,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
               if (answerKey.current) return;
               setConfidence(value);
             }}
+            syncState={syncState}
             reveal={graded}
           />
         )}
