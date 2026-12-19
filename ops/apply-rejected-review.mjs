@@ -15,21 +15,14 @@
 // the new version (a rerun: in review or approved). Each step is its own transaction, so a rerun picks up
 // whatever a dropped connection left. Output: one JSON summary of counts. Never prints item text.
 import pg from 'pg';
-import {readFile, readdir, writeFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
 import {ownerUrl} from './staging-owner.mjs';
-import {submitReview, reviewerModel} from './ai-review.mjs';
-import {sameQuestion} from './import-external-review.mjs';
-import {fixedCard, loadBank, asLead, pyDumps, parseArgs} from './apply-final-review.mjs';
-import {heldTarget} from './apply-held-review.mjs';
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ROOT = new URL('../', import.meta.url);
-const QDIR = new URL('data/content/normalized/questions/', ROOT);
-const CONCEPTS = new URL('data/content/normalized/concepts.json', ROOT);
-const CLEARABLE = ['key_doubtful', 'multi_key', 'chatgpt_clinical_gate'];
-const fail = (m) => Object.assign(new Error(m), {usage: true});
+import {reviewerModel} from './ai-review.mjs';
+import {
+  UUID_RE, fail, sameQuestion, fixedCard, heldTarget, loadBank,
+  patchBank, parseArgs, runPool, finishHold, applyItem, runCli,
+} from './review-apply-lib.mjs';
 
 export async function readRejected(dir) {
   const out = {question: [], card: []};
@@ -47,7 +40,6 @@ export async function readRejected(dir) {
   return out;
 }
 
-const sameHeld = (a, b) => sameQuestion(a, b) && JSON.stringify(a.flags ?? []) === JSON.stringify(b.flags ?? []);
 const sameCard = (a, b) => a.core === b.core && a.trap === b.trap;
 
 // The body the item should end with, from the bank text the reviewer saw; null if the fix is unusable.
@@ -115,46 +107,25 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
     }
     if (dryRun) return out;
 
-    const finish = async (w, versionId) => {
-      const {rows: [v]} = await pool.query(`select coalesce(gate.release_blockers(v.id, v.body), '{}') b, s.status,
-          exists(select 1 from gate.reviews r where r.version_id = v.id and r.reviewer_id = $2) reviewed
-        from gate.versions v join gate.items i on i.current_version_id = v.id join gate.status s on s.id = i.id where v.id = $1`, [versionId, reviewer]);
-      for (const flag of v.b.filter((f) => CLEARABLE.includes(f))) {
-        await asLead(pool, admin, (c) => c.query('select study_api.resolve_release_hold_ai($1::uuid, $2, $3)',
-          [versionId, flag, `rejected-items review ${w.row.decision}: ${String(w.row.note ?? '').trim().slice(0, 900) || '(no note)'}`]));
-        out.done.cleared += 1;
-      }
-      if (v.b.some((f) => !CLEARABLE.includes(f))) { out.done.stillHeld += 1; return; }
-      if (v.status === 'in_review' && !v.reviewed) {
-        const r = await submitReview(pool, reviewer, versionId, 'approve', summary(model, w.row.decision, w.row.note), w.answer);
-        if (r === 'stale') out.done.stillHeld += 1; else out.done.approved += 1;
-      }
-    };
-    const apply = async (w) => {
-      if (w.action === 'drop') {
-        await asLead(pool, admin, (c) => c.query('select study_api.quarantine($1::uuid)', [w.cur.item_id]));
-        out.done.quarantined += 1;
-        return;
-      }
-      let versionId = w.cur.version_id;
-      if (w.action === 'revise_finish') {
-        versionId = await asLead(pool, admin, async (c) => (await c.query('select study_api.revise_rejected($1::uuid, $2::uuid, $3::jsonb, $4) as v',
-          [w.cur.item_id, w.cur.version_id, JSON.stringify(w.body), `rejected-items review ${w.row.decision}: ${String(w.row.note ?? '').trim().slice(0, 900) || 'reviewed'}`])).rows[0].v);
-        out.done.revised += 1;
-      }
-      await finish(w, versionId);
-    };
-    let next = 0;
-    const worker = async () => {
-      while (next < work.length) {
-        const w = work[next++];
-        try { await apply(w); } catch (e) {
-          if (e.code) throw e;
-          out.done.failed += 1;
-        }
-      }
-    };
-    await Promise.all(Array.from({length: Math.max(1, Math.min(concurrency, 16))}, worker));
+    await runPool(work, concurrency, (item) => applyItem({
+      pool,
+      admin,
+      item,
+      done: out.done,
+      reviseAction: 'revise_finish',
+      reviseFn: 'revise_rejected',
+      reviseNote: (w) => `rejected-items review ${w.row.decision}: ${String(w.row.note ?? '').trim().slice(0, 900) || 'reviewed'}`,
+      afterRevise: (w, versionId) => finishHold({
+        pool,
+        admin,
+        reviewer,
+        item: w,
+        versionId,
+        done: out.done,
+        holdNote: (r) => `rejected-items review ${r.decision}: ${String(r.note ?? '').trim().slice(0, 900) || '(no note)'}`,
+        reviewSummary: (r) => summary(model, r.decision, r.note),
+      }),
+    }), {onError: () => { out.done.failed += 1; }});
     return out;
   } finally {
     await pool.end();
@@ -165,44 +136,10 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
 // on dropped questions, card fixes in concepts.json.
 export async function writeBank({dir = 'reviews/rejected'} = {}) {
   const [rows, bank] = await Promise.all([readRejected(dir), loadBank()]);
-  const out = {questionsFixed: 0, questionsDropped: 0, cardsFixed: 0, skipped: 0};
-  const byId = new Map(rows.question.map((r) => [r.id, r]));
-  for (const [f, list] of bank.files) {
-    let changed = false;
-    for (const qq of list) {
-      const r = byId.get(qq.id);
-      if (!r) continue;
-      if (r.decision === 'fix') {
-        const t = heldTarget({stem: qq.stem, options: qq.options.map((o) => ({text: o.text, rationale: o.rationale})), answerIndex: qq.answerIndex, flags: qq.flags ?? []}, r.fix);
-        if (!t || r.answer !== t.answerIndex) { out.skipped += 1; continue; }
-        qq.stem = t.stem; qq.options = qq.options.map((o, i) => ({...o, text: t.options[i].text, rationale: t.options[i].rationale})); qq.answerIndex = t.answerIndex;
-        if ('flags' in qq) qq.flags = t.flags;
-        out.questionsFixed += 1; changed = true;
-      } else if (r.decision === 'drop') {
-        qq.flags = [...new Set([...(qq.flags ?? []), 'held_editorial'])];
-        out.questionsDropped += 1; changed = true;
-      }
-    }
-    if (changed) await writeFile(new URL(f, QDIR), list.map((x) => pyDumps(x)).join('\n') + '\n');
-  }
-  let cardsChanged = false;
-  for (const r of rows.card) {
-    const c = bank.cards.get(r.conceptId);
-    if (!c || r.decision !== 'fix') continue;
-    const t = fixedCard({core: c.card.core, trap: c.card.trap}, r.fix);
-    if (!t) { out.skipped += 1; continue; }
-    c.card.core = t.core; c.card.trap = t.trap; out.cardsFixed += 1; cardsChanged = true;
-  }
-  if (cardsChanged) await writeFile(CONCEPTS, pyDumps(bank.concepts, 1));
-  return out;
+  return patchBank({rows, bank, transformQuestion: heldTarget, dropKey: 'questionsDropped', updateCards: true});
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  try {
-    const o = parseArgs(process.argv.slice(2));
-    console.log(JSON.stringify(o.writeBank ? await writeBank(o) : await run(o)));
-  } catch (e) {
-    console.error(e.usage ? e.message : `stopped: ${e.code ?? 'error'} ${e.message ?? ''}`.slice(0, 300));
-    process.exitCode = 1;
-  }
-}
+await runCli(import.meta.url, (argv) => {
+  const o = parseArgs(argv);
+  return o.writeBank ? writeBank(o) : run(o);
+});
