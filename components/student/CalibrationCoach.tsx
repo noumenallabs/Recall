@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { ConceptRow, SubjectScore } from '../../lib/traps';
 import {
@@ -16,6 +16,8 @@ export interface CalibrationCoachProps {
   blindSpots: { count: number; subjects: { subject: string; count: number }[] };
   totalAnswered: number;
   concepts?: ConceptRow[];
+  exam?: 'neetpg' | 'inicet' | ExamType;
+  showMarks?: boolean;
 }
 
 const EXAM_OPTIONS: ReadonlyArray<{ id: ExamType; label: string }> = [
@@ -23,16 +25,26 @@ const EXAM_OPTIONS: ReadonlyArray<{ id: ExamType; label: string }> = [
   { id: 'ini-cet', label: 'INI-CET (+1 / -⅓)' },
 ];
 
+function toCalibrationExam(value?: 'neetpg' | 'inicet' | ExamType): ExamType {
+  return value === 'inicet' || value === 'ini-cet' ? 'ini-cet' : 'neet-pg';
+}
+
 export function CalibrationCoach({
   subjects,
   blindSpots,
   totalAnswered,
   concepts = [],
+  exam: savedExam = 'neet-pg',
+  showMarks = true,
 }: CalibrationCoachProps) {
-  const [exam, setExam] = useState<ExamType>('neet-pg');
+  const [exam, setExam] = useState<ExamType>(() => toCalibrationExam(savedExam));
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportingApkg, setExportingApkg] = useState(false);
+
+  useEffect(() => {
+    setExam(toCalibrationExam(savedExam));
+  }, [savedExam]);
 
   const analysis = useMemo(
     () => analyzeCalibration({ subjects, blindSpots, totalAnswered }),
@@ -95,11 +107,14 @@ export function CalibrationCoach({
   }
 
   return (
-    <section className="home-paper student-stack" aria-label="Calibration coach">
+    <div className="home-paper student-stack">
       <div className="home-row">
         <div>
-          <h2 className="home-h3">Calibration coach</h2>
-          <p className="home-muted">Track sure-but-wrong answers and their negative-marking cost.</p>
+          <p className="home-muted">
+            {showMarks
+              ? 'Track sure-but-wrong answers and their negative-marking cost.'
+              : 'Track sure-but-wrong answers across subjects.'}
+          </p>
         </div>
         <div className="platform-chips" role="group" aria-label="Exam marking scheme">
           {EXAM_OPTIONS.map((option) => (
@@ -120,25 +135,31 @@ export function CalibrationCoach({
         <strong>{analysis.calibrationSummary}</strong>
       </p>
 
-      <div style={{ margin: '4px 0' }}>
-        <CalibrationGauge
-          gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
-          penaltyMarks={simulation.marksLostVsSkip}
-          width={280}
-          height={38}
-        />
-      </div>
+      {showMarks ? (
+        <div style={{ margin: '4px 0' }}>
+          <CalibrationGauge
+            gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
+            penaltyMarks={simulation.marksLostVsSkip}
+            width={280}
+            height={38}
+          />
+        </div>
+      ) : null}
 
       <div className="goal-ring-row">
         <span className="goal-ring-row__pill">
           Confident errors: <strong>{simulation.wrongCount}</strong> ({analysis.overallOverconfidencePct}%)
         </span>
-        <span className="goal-ring-row__pill">
-          Marks lost vs. skipping: <strong>{simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}</strong>
-        </span>
-        <span className="goal-ring-row__pill">
-          Swing vs. right: <strong>{simulation.potentialSwingVsRight}</strong>
-        </span>
+        {showMarks ? (
+          <>
+            <span className="goal-ring-row__pill">
+              Marks lost vs. skipping: <strong>{simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}</strong>
+            </span>
+            <span className="goal-ring-row__pill">
+              Swing vs. right: <strong>{simulation.potentialSwingVsRight}</strong>
+            </span>
+          </>
+        ) : null}
       </div>
 
       {topSubjects.length > 0 ? (
@@ -200,6 +221,6 @@ export function CalibrationCoach({
         {exportNotice ? <span role="status" className="ui-small home-muted">{exportNotice}</span> : null}
         {exportError ? <span role="alert" className="ui-small student-error">{exportError}</span> : null}
       </div>
-    </section>
+    </div>
   );
 }

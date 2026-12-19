@@ -57,7 +57,7 @@ export function ProgressTabs({
                 ))}
               </ul>
               <p className="ui-small student-muted">
-                Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from spaced-repetition stability.
+                Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from your recent recall history.
               </p>
             </div>
           ) : null}
