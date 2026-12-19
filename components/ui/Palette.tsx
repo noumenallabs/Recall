@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {memo, useState} from 'react';
 import {cx} from './cx';
 import {useAnnouncer} from './LiveRegion';
 
@@ -23,7 +23,7 @@ export type PaletteProps = {
   className?: string;
 };
 
-export function Palette({items, currentIndex, onSelect, showFilters = true, className}: PaletteProps) {
+export const Palette = memo(function Palette({items, currentIndex, onSelect, showFilters = true, className}: PaletteProps) {
   const {announcePolite} = useAnnouncer();
   const [filter, setFilter] = useState<PaletteFilter>('all');
 
@@ -126,4 +126,4 @@ export function Palette({items, currentIndex, onSelect, showFilters = true, clas
       )}
     </section>
   );
-}
+});
