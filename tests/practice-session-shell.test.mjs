@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {formatReviewDue, getSubmitButtonLabel, resolvePracticeShortcut} from '../lib/practice-session.mjs';
+
+const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+test('getSubmitButtonLabel provides progressive guidance across selection and confidence states', () => {
+  assert.equal(getSubmitButtonLabel({selectedCount: 0, askConfidence: true, confidence: null}), 'Choose an answer');
+  assert.equal(getSubmitButtonLabel({selectedCount: 1, askConfidence: true, confidence: null}), 'Select confidence');
+  assert.equal(getSubmitButtonLabel({selectedCount: 1, askConfidence: true, confidence: 'sure'}), 'Check answer');
+  assert.equal(getSubmitButtonLabel({selectedCount: 1, askConfidence: false, confidence: null}), 'Check answer');
+  assert.equal(getSubmitButtonLabel({selectedCount: 0, askConfidence: false, confidence: null}), 'Choose an answer');
+});
+
+test('resolvePracticeShortcut handles 1-9, A-H, S/U/G, and Enter without DOM class gating', () => {
+  const base = {
+    key: '1',
+    revealed: false,
+    locked: false,
+    optionCount: 4,
+    askConfidence: true,
+    selectedCount: 0,
+  };
+
+  assert.deepEqual(resolvePracticeShortcut({...base, key: '1'}), {type: 'select_option', index: 0});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: '4'}), {type: 'select_option', index: 3});
+  assert.equal(resolvePracticeShortcut({...base, key: '5'}), null);
+
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'a'}), {type: 'select_option', index: 0});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'D'}), {type: 'select_option', index: 3});
+  assert.equal(resolvePracticeShortcut({...base, key: 'e'}), null);
+
+  // Confidence requires an option to be selected first
+  assert.equal(resolvePracticeShortcut({...base, key: 's', selectedCount: 0}), null);
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 's', selectedCount: 1}), {type: 'set_confidence', confidence: 'sure'});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'U', selectedCount: 1}), {type: 'set_confidence', confidence: 'unsure'});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'g', selectedCount: 1}), {type: 'set_confidence', confidence: 'guess'});
+  assert.equal(resolvePracticeShortcut({...base, key: 's', selectedCount: 1, askConfidence: false}), null);
+
+  // Enter checks before reveal and advances after reveal
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'Enter', revealed: false}), {type: 'check'});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'Enter', revealed: true}), {type: 'advance'});
+
+  // Enter on a radio confidence button still checks, while Enter on other interactive buttons defers to native click
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'Enter', isInteractive: true, isRadio: true}), {type: 'check'});
+  assert.equal(resolvePracticeShortcut({...base, key: 'Enter', isInteractive: true, isRadio: false}), null);
+
+  // Shortcuts are disabled inside text inputs, with modifier keys, or when locked/revealed
+  assert.equal(resolvePracticeShortcut({...base, key: '1', isTextField: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'Enter', isTextField: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'a', metaKey: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'a', ctrlKey: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'a', altKey: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: '1', locked: true}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: '1', revealed: true}), null);
+});
+
+test('formatReviewDue renders tomorrow when 1 day away and short date otherwise', () => {
+  assert.equal(formatReviewDue('2026-12-20', '2026-12-19'), 'tomorrow');
+  assert.equal(formatReviewDue('2026-12-23', '2026-12-19'), '23 Dec');
+  assert.equal(formatReviewDue(null, '2026-12-19'), null);
+});
+
+test('all three practice modes share PracticeSessionShell and usePracticeSession without .student-question gating', () => {
+  for (const f of ['components/student/QuizFlow.tsx', 'components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
+    const content = src(f);
+    assert.match(content, /PracticeSessionShell/, `${f} must render through PracticeSessionShell`);
+    assert.match(content, /usePracticeSession/, `${f} must use usePracticeSession`);
+    assert.doesNotMatch(content, /\.student-question/, `${f} must not gate shortcuts on missing .student-question class`);
+  }
+});

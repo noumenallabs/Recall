@@ -1,7 +1,8 @@
 'use client';
 
 import {useCallback, useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
-import {buttonClassName} from '../ui';
+import {createPortal} from 'react-dom';
+import {buttonClassName, useDialogFocusTrap} from '../ui';
 
 /** Seen state lives in this browser, like the guest profile. Settings → "Show tips again" clears it. */
 export const HOME_TOUR_KEY = 'recall:tour:home:v1';
@@ -18,6 +19,7 @@ type Rect = {top: number; left: number; width: number; height: number};
 const PAD = 6;
 const GAP = 12;
 const CARD_W = 320;
+const FALLBACK_FOCUS_SELECTORS = ['#home-h1', 'main.student-main'] as const;
 
 function readSeen(): boolean {
   try {
@@ -49,6 +51,7 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const [live, setLive] = useState<TourStep[]>([]);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const bodyId = useId();
@@ -83,13 +86,32 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
   }, [offer, begin]);
 
   const step = phase === 'touring' ? live[index] : undefined;
+  const isTouring = phase === 'touring' && Boolean(step && rect);
+
+  useDialogFocusTrap({
+    active: isTouring,
+    containerRef: cardRef,
+    portalRef: overlayRef,
+    onEscape: end,
+    fallbackFocusSelector: FALLBACK_FOCUS_SELECTORS,
+    initialFocus: false,
+  });
 
   const measure = useCallback(() => {
     if (!step) return;
     const el = findTarget(step.target);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    setRect({top: r.top - PAD, left: r.left - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2});
+    const next = {top: r.top - PAD, left: r.left - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2};
+    setRect((prev) =>
+      prev &&
+      prev.top === next.top &&
+      prev.left === next.left &&
+      prev.width === next.width &&
+      prev.height === next.height
+        ? prev
+        : next,
+    );
   }, [step]);
 
   useLayoutEffect(() => {
@@ -100,27 +122,28 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     el.scrollIntoView({block: 'center', behavior: smooth ? 'smooth' : 'auto'});
     measure();
     const settle = window.setTimeout(measure, smooth ? 350 : 0);
-    window.addEventListener('resize', measure);
-    window.addEventListener('scroll', measure, true);
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+    window.addEventListener('resize', scheduleMeasure);
+    window.addEventListener('scroll', scheduleMeasure, true);
     return () => {
       window.clearTimeout(settle);
-      window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', measure, true);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('scroll', scheduleMeasure, true);
     };
   }, [step, measure]);
 
   useEffect(() => {
-    if (phase !== 'touring') return;
+    if (!isTouring) return;
     cardRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        end();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [phase, index, end]);
+  }, [isTouring, index]);
 
   if (phase === 'offer') {
     return (
@@ -138,7 +161,7 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     );
   }
 
-  if (!step || !rect) return null;
+  if (!step || !rect || typeof document === 'undefined') return null;
 
   const last = index === live.length - 1;
   const vw = typeof window === 'undefined' ? 1024 : window.innerWidth;
@@ -149,13 +172,17 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
   const cardBottom = below ? undefined : vh - rect.top + GAP;
   const cardLeft = Math.max(12, Math.min(rect.left, vw - cardW - 12));
 
-  return (
-    <div className="tour" role="presentation">
+  return createPortal(
+    <div ref={overlayRef} className="tour" role="presentation">
       <div className="tour__scrim" onClick={end} aria-hidden="true" />
       <div
         className="tour__spot"
         aria-hidden="true"
-        style={{top: rect.top, left: rect.left, width: rect.width, height: rect.height}}
+        style={{
+          width: rect.width,
+          height: rect.height,
+          transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`,
+        }}
       />
       <div
         ref={cardRef}
@@ -192,6 +219,7 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

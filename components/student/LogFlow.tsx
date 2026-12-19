@@ -34,6 +34,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 type Step = 'details' | 'traps';
 type Form = {platform: string; name: string; takenOn: string; nextOn: string; answered: string; flagged: string};
+type FieldErrors = Partial<Record<keyof Form, string>>;
 type EntryStatus = 'saving' | 'saved' | 'failed';
 type Entry = {
   key: string;
@@ -102,6 +103,8 @@ export function LogFlow({
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [pendingFocus, setPendingFocus] = useState<keyof Form | null>(null);
   const [busy, setBusy] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
   const [scoreOpen, setScoreOpen] = useState(false);
@@ -109,6 +112,7 @@ export function LogFlow({
   const sending = useRef(false);
   // One request key per GT until it is logged, reused if the form is sent again.
   const gtKey = useRef<string | null>(null);
+  const firstPlatformRadioRef = useRef<HTMLButtonElement | null>(null);
 
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
   const [indexFailed, setIndexFailed] = useState(false);
@@ -130,17 +134,6 @@ export function LogFlow({
   const [bulkSubmitting, setBulkSubmitting] = useState(false);
   const [bulkRowStatus, setBulkRowStatus] = useState<Record<string, {state: RowSaveState; error?: string | null}>>({});
   const bulkFileInputRef = useRef<HTMLInputElement | null>(null);
-
-  const detailsValid =
-    form.platform.trim().length > 0 &&
-    form.platform.trim().length <= 40 &&
-    form.name.trim().length > 0 &&
-    form.name.trim().length <= 80 &&
-    DATE.test(form.takenOn) &&
-    (form.nextOn === '' || DATE.test(form.nextOn)) &&
-    optionalCount(form.answered) !== undefined &&
-    optionalCount(form.flagged) !== undefined;
-
   const term = query.trim();
   const lookupReleased = !preview && step === 'traps' && term.length >= 2 && term.length <= 80;
   const searchingReleased = lookupReleased && released?.term !== term;
@@ -232,13 +225,90 @@ export function LogFlow({
     window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
   }, [ready, preview, startedAt, step, gtId, form, entries]);
 
+  const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
+  const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
+
+  useEffect(() => {
+    if (!pendingFocus) return;
+    if (pendingFocus === 'platform') {
+      if (showCustomPlatform) {
+        document.getElementById('log-platform-name')?.focus();
+      } else {
+        firstPlatformRadioRef.current?.focus();
+      }
+    } else {
+      const idByField: Record<Exclude<keyof Form, 'platform'>, string> = {
+        name: 'log-test-name',
+        takenOn: 'log-taken-on',
+        nextOn: 'log-next-on',
+        answered: 'log-answered',
+        flagged: 'log-flagged',
+      };
+      document.getElementById(idByField[pendingFocus])?.focus();
+    }
+    setPendingFocus(null);
+  }, [pendingFocus, showCustomPlatform, dateOpen, scoreOpen]);
+
   function setField(name: keyof Form, value: string) {
     setForm((f) => ({...f, [name]: value}));
+    setFieldErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = {...prev};
+      delete next[name];
+      if (Object.keys(next).length === 0) setError(null);
+      return next;
+    });
+  }
+
+  function validateStep1(): FieldErrors {
+    const next: FieldErrors = {};
+    const platform = form.platform.trim();
+    const name = form.name.trim();
+    if (platform.length === 0) {
+      next.platform = showCustomPlatform ? 'Enter the platform name.' : 'Choose which test platform you used.';
+    } else if (platform.length > 40) {
+      next.platform = 'Platform name must be 40 characters or fewer.';
+    }
+    if (name.length === 0) {
+      next.name = 'Enter a test name.';
+    } else if (name.length > 80) {
+      next.name = 'Test name must be 80 characters or fewer.';
+    }
+    if (!DATE.test(form.takenOn)) {
+      next.takenOn = 'Enter the date you took the test.';
+    }
+    if (form.nextOn !== '' && !DATE.test(form.nextOn)) {
+      next.nextOn = 'Enter a valid date for your next GT.';
+    }
+    if (optionalCount(form.answered) === undefined) {
+      next.answered = 'Enter a whole number from 0 to 300.';
+    }
+    if (optionalCount(form.flagged) === undefined) {
+      next.flagged = 'Enter a whole number from 0 to 300.';
+    }
+    return next;
   }
 
   async function startLogging(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!detailsValid || sending.current) return;
+    if (sending.current || !ready) return;
+    const nextErrors = validateStep1();
+    const invalidOrder: Array<keyof Form> = ['platform', 'name', 'takenOn', 'nextOn', 'answered', 'flagged'];
+    const firstInvalid = invalidOrder.find((key) => Boolean(nextErrors[key]));
+    if (firstInvalid) {
+      setFieldErrors(nextErrors);
+      if (nextErrors.takenOn || nextErrors.nextOn) setDateOpen(true);
+      if (nextErrors.answered || nextErrors.flagged) setScoreOpen(true);
+      const count = Object.keys(nextErrors).length;
+      setError(
+        count === 1
+          ? nextErrors[firstInvalid]!
+          : `Please fix the ${count} highlighted fields before continuing.`,
+      );
+      setPendingFocus(firstInvalid);
+      return;
+    }
+    setFieldErrors({});
     sending.current = true;
     setBusy(true);
     setError(null);
@@ -531,8 +601,6 @@ export function LogFlow({
     .join(', ');
   const moreLabel = moreSummary ? `Question no. and key flag: ${moreSummary}` : 'Question no. and key flag';
 
-  const isPresetPlatform = (PLATFORMS as readonly string[]).includes(form.platform) && form.platform !== 'Other';
-  const showCustomPlatform = otherPlatform || (form.platform !== '' && !isPresetPlatform);
   const today = ready ? todayLocal() : '';
   const dateSummary = formatDateSummary(form.takenOn, today);
   const scoreSummary =
@@ -559,13 +627,23 @@ export function LogFlow({
 
         {tipSlot ? <div className="rd-log-tip">{tipSlot}</div> : null}
 
-        <p className="rd-log-label" id="which-test-label">Which test?</p>
-        <div role="radiogroup" aria-labelledby="which-test-label" className="rd-log-platforms">
-          {PLATFORMS.map((p) => {
+        <p className="rd-log-label" id="which-test-label">
+          Which test?<span className="ui-field__req" aria-hidden="true"> *</span>
+        </p>
+        <div
+          role="radiogroup"
+          aria-labelledby="which-test-label"
+          aria-required="true"
+          aria-invalid={!showCustomPlatform && Boolean(fieldErrors.platform) ? true : undefined}
+          aria-describedby={!showCustomPlatform && fieldErrors.platform ? 'log-platform-error' : undefined}
+          className="rd-log-platforms"
+        >
+          {PLATFORMS.map((p, idx) => {
             const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
             return (
               <button
                 key={p}
+                ref={idx === 0 ? firstPlatformRadioRef : undefined}
                 type="button"
                 role="radio"
                 aria-checked={active}
@@ -583,33 +661,41 @@ export function LogFlow({
             );
           })}
         </div>
+        {!showCustomPlatform && fieldErrors.platform ? (
+          <p id="log-platform-error" className="ui-field__error" style={{marginTop: 6}}>
+            {fieldErrors.platform}
+          </p>
+        ) : null}
 
         {showCustomPlatform ? (
           <div className="rd-log-field-wrap">
             <TextField
+              id="log-platform-name"
               label="Platform name"
               name="platform"
+              required
               autoComplete="off"
               value={form.platform === 'Other' ? '' : form.platform}
               onChange={(e) => setField('platform', e.target.value)}
               hint="Where you sat the test."
+              error={fieldErrors.platform}
             />
           </div>
         ) : null}
 
-        <label htmlFor="log-test-name" className="rd-log-label rd-log-label--spaced">
-          Test name
-        </label>
-        <input
-          id="log-test-name"
-          name="gtName"
-          type="text"
-          autoComplete="off"
-          placeholder="e.g. GT 14 or Mini Test 3"
-          value={form.name}
-          onChange={(e) => setField('name', e.target.value)}
-          className="rd-log-input"
-        />
+        <div className="rd-log-field-wrap">
+          <TextField
+            id="log-test-name"
+            label="Test name"
+            name="gtName"
+            required
+            autoComplete="off"
+            placeholder="e.g. GT 14 or Mini Test 3"
+            value={form.name}
+            onChange={(e) => setField('name', e.target.value)}
+            error={fieldErrors.name}
+          />
+        </div>
 
         <div className="rd-card rd-log-card">
           <button
@@ -625,16 +711,21 @@ export function LogFlow({
           {dateOpen ? (
             <div className="rd-log-row__body">
               <DateField
+                id="log-taken-on"
                 label="Date taken"
                 name="takenOn"
+                required
                 value={form.takenOn}
                 onChange={(e) => setField('takenOn', e.target.value)}
+                error={fieldErrors.takenOn}
               />
               <DateField
+                id="log-next-on"
                 label="Next GT date (optional)"
                 name="nextOn"
                 value={form.nextOn}
                 onChange={(e) => setField('nextOn', e.target.value)}
+                error={fieldErrors.nextOn}
               />
             </div>
           ) : null}
@@ -652,6 +743,7 @@ export function LogFlow({
           {scoreOpen ? (
             <div className="rd-log-row__body">
               <NumberField
+                id="log-answered"
                 label="Questions answered (optional)"
                 name="answered"
                 min={0}
@@ -659,16 +751,17 @@ export function LogFlow({
                 value={form.answered}
                 onChange={(e) => setField('answered', e.target.value)}
                 hint="From your result screen. Used only for your unflagged-miss rate."
-                error={optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+                error={fieldErrors.answered ?? (optionalCount(form.answered) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
               />
               <NumberField
+                id="log-flagged"
                 label="Flagged for review (optional)"
                 name="flagged"
                 min={0}
                 max={300}
                 value={form.flagged}
                 onChange={(e) => setField('flagged', e.target.value)}
-                error={optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined}
+                error={fieldErrors.flagged ?? (optionalCount(form.flagged) === undefined ? 'Enter a whole number from 0 to 300.' : undefined)}
               />
             </div>
           ) : null}
@@ -677,7 +770,7 @@ export function LogFlow({
         {error ? <p className="student-error" style={{marginTop: 12}}>{error}</p> : null}
 
         <div className="rd-log-sticky">
-          <Button type="submit" size="lg" className="student-cta" disabled={!detailsValid || !ready} loading={busy}>
+          <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
             Next: mark the questions you missed
           </Button>
         </div>
@@ -827,9 +920,9 @@ export function LogFlow({
               onKeyDown={onSearchKeyDown}
               hint={
                 indexFailed
-                  ? 'The public list did not load. You can still look for released concepts or log by subject.'
+                  ? 'The main topic list did not load. You can still search available topics or log by subject.'
                   : lookupReleased && released?.term === term && released.failed
-                    ? 'Released-concept lookup is unavailable. You can still use the public list or log by subject.'
+                    ? 'Extra topic lookup is unavailable. You can still use the main topic list or log by subject.'
                     : 'A listed name does not guarantee practice content.'
               }
             />

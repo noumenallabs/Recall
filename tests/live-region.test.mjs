@@ -53,10 +53,10 @@ test('QuestionView, QuizFlow, QuestionIssueForm, and LogFlow emit updates via us
   assert.doesNotMatch(qv, /aria-live=/);
   assert.match(qv, /announcePolite\(verdictAnnouncement\)/);
 
-  const qf = src('components/student/QuizFlow.tsx');
-  assert.match(qf, /useAnnouncer/);
-  assert.doesNotMatch(qf, /className="q2-miss__note"[^>]*aria-live/);
-  assert.match(qf, /announcePolite\('Noted\.'\)/);
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /useAnnouncer/);
+  assert.doesNotMatch(shell, /className="q2-miss__note"[^>]*aria-live/);
+  assert.match(shell, /announcePolite\('Noted\.'\)/);
 
   const issue = src('components/student/QuestionIssueForm.tsx');
   assert.match(issue, /useAnnouncer/);

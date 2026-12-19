@@ -65,11 +65,21 @@ export function ActivityCalendar({
       future: iso > today.slice(0, 10),
     });
   }
+  while (cells.length % 7 !== 0) {
+    cells.push({key: `pad-end-${cells.length}`, count: 0, future: false});
+  }
+
+  const weeks: Array<typeof cells> = [];
+  for (let i = 0; i < cells.length; i += 7) {
+    weeks.push(cells.slice(i, i + 7));
+  }
+
+  const headingText = monthLabel(year, month);
 
   return (
     <section className="mp-cal" aria-label="Study calendar">
       <div className="mp-cal__head">
-        <h2 className="ms2-h2">{monthLabel(year, month)}</h2>
+        <h2 className="ms2-h2">{headingText}</h2>
         <div className="student-actions-row" role="group" aria-label="Choose month">
           <button
             type="button"
@@ -90,39 +100,51 @@ export function ActivityCalendar({
         </div>
       </div>
 
-      <div className="mp-cal__grid" role="grid" aria-label={monthLabel(year, month)}>
-        {DOW.map((label) => (
-          <div key={label} className="mp-cal__dow" role="columnheader">
-            {label}
-          </div>
-        ))}
-        {cells.map((cell) => {
-          if (!cell.iso || !cell.dayNum) {
-            return <div key={cell.key} className="mp-cal__cell" data-empty="true" aria-hidden="true" />;
-          }
-          const lvl = cell.future ? 0 : levelFor(cell.count);
-          const aria = cell.future
-            ? `${cell.iso}, upcoming`
-            : cell.count > 0
-              ? `${cell.iso}, ${cell.count} answered`
-              : `${cell.iso}, none answered`;
-          return (
-            <div
-              key={cell.key}
-              role="gridcell"
-              className="mp-cal__cell ui-num"
-              data-level={lvl}
-              data-future={cell.future ? 'true' : undefined}
-              aria-label={aria}
-            >
-              <span>{cell.dayNum}</span>
-              {!cell.future && cell.count > 0 ? (
-                <span className="mp-cal__count">{cell.count}</span>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
+      <table className="mp-cal__grid">
+        <caption className="sr-only">{headingText}</caption>
+        <thead>
+          <tr>
+            {DOW.map((label) => (
+              <th key={label} scope="col" className="mp-cal__dow">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week, weekIdx) => (
+            <tr key={`${year}-${month}-w${weekIdx}`}>
+              {week.map((cell) => {
+                if (!cell.iso || !cell.dayNum) {
+                  return <td key={cell.key} className="mp-cal__cell" data-empty="true" />;
+                }
+                const lvl = cell.future ? 0 : levelFor(cell.count);
+                const statusText = cell.future
+                  ? 'upcoming'
+                  : cell.count > 0
+                    ? `${cell.count} answered`
+                    : 'none answered';
+                return (
+                  <td
+                    key={cell.key}
+                    className="mp-cal__cell ui-num"
+                    data-level={lvl}
+                    data-future={cell.future ? 'true' : undefined}
+                  >
+                    <div className="mp-cal__cell-inner">
+                      <span aria-hidden="true">{cell.dayNum}</span>
+                      {!cell.future && cell.count > 0 ? (
+                        <span className="mp-cal__count" aria-hidden="true">{cell.count}</span>
+                      ) : null}
+                      <span className="sr-only">{`${cell.iso}, ${statusText}`}</span>
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <div className="legend" aria-hidden="true">
         <span>1–9 answered</span>
