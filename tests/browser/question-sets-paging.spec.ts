@@ -70,12 +70,12 @@ test('/bank reuses server initialCounts on mount with zero bankSourceCountsActio
   expect(bankPostCalls).toBe(0);
 
   // Changing difficulty triggers one POST and updates the CTA label.
-  await page.getByRole('radio', {name: 'Hard (<50%)'}).click();
+  await page.getByRole('radio', {name: /^Hard\b/}).click();
   await expect.poll(() => bankPostCalls, {timeout: 10_000}).toBe(1);
   await expect(page.getByRole('button', {name: 'No questions match'})).toBeDisabled();
 
   // Returning to default difficulty uses cached initialCounts with no additional POST.
-  await page.getByRole('radio', {name: 'Any', exact: true}).click();
+  await page.getByRole('radio', {name: /^Any\b/}).click();
   await expect(page.getByRole('button', {name: 'Start practice (25)'})).toBeEnabled();
   expect(bankPostCalls).toBe(1);
 
