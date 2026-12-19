@@ -54,6 +54,35 @@ test('resolvePracticeShortcut handles 1-9, A-H, S/U/G, and Enter without DOM cla
   assert.equal(resolvePracticeShortcut({...base, key: 'a', altKey: true}), null);
   assert.equal(resolvePracticeShortcut({...base, key: '1', locked: true}), null);
   assert.equal(resolvePracticeShortcut({...base, key: '1', revealed: true}), null);
+
+  // When shortcutsEnabled is false, single-character shortcuts are blocked while Enter stays active
+  assert.equal(resolvePracticeShortcut({...base, key: '1', shortcutsEnabled: false}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'a', shortcutsEnabled: false}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 's', selectedCount: 1, shortcutsEnabled: false}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'u', selectedCount: 1, shortcutsEnabled: false}), null);
+  assert.equal(resolvePracticeShortcut({...base, key: 'g', selectedCount: 1, shortcutsEnabled: false}), null);
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'Enter', revealed: false, shortcutsEnabled: false}), {type: 'check'});
+  assert.deepEqual(resolvePracticeShortcut({...base, key: 'Enter', revealed: true, shortcutsEnabled: false}), {type: 'advance'});
+});
+
+test('Keyboard shortcuts toggle in Settings wires through usePracticeSession and PracticeSessionShell', () => {
+  const hook = src('components/student/usePracticeSession.ts');
+  assert.match(hook, /SHORTCUTS_STORAGE_KEY\s*=\s*'recall\.shortcuts\.v1'/);
+  assert.match(hook, /export function useShortcutsEnabled/);
+  assert.match(hook, /shortcutsEnabled,/);
+
+  const shell = src('components/student/PracticeSessionShell.tsx');
+  assert.match(shell, /useShortcutsEnabled/);
+  assert.match(shell, /showShortcuts=\{effectiveShowShortcuts\}/);
+
+  const settings = src('components/student/SettingsForm.tsx');
+  assert.match(settings, /useShortcutsEnabled/);
+  assert.match(settings, /id="shortcuts-label">Keyboard shortcuts</);
+  assert.match(settings, /aria-labelledby="shortcuts-label"/);
+  assert.match(settings, /aria-describedby="shortcuts-hint"/);
+
+  const profileScope = src('components/student/ProfileScope.tsx');
+  assert.match(profileScope, /const PREFIX = 'recall\.'/);
 });
 
 test('formatReviewDue renders tomorrow when 1 day away and short date otherwise', () => {

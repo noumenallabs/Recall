@@ -27,6 +27,7 @@ export function resolvePracticeShortcut(input: {
   optionCount: number;
   askConfidence: boolean;
   selectedCount: number;
+  shortcutsEnabled?: boolean;
 }): PracticeShortcutAction | null;
 
 export function formatReviewDue(iso?: string | null, todayIso?: string | null): string | null;
