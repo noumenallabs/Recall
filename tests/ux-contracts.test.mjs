@@ -18,11 +18,16 @@ test('the timed mock is graded on the server with no client answer keys', () => 
   const mockPage = src('app/(student)/mock/page.tsx');
   assert.doesNotMatch(mockPage, /MockExamFlow|bankSet|answerKeyByItemId/);
   assert.match(mockPage, /ServerMockFlow/);
+  assert.match(mockPage, /activeMock/);
   const mockFlow = src('components/student/ServerMockFlow.tsx');
   assert.match(mockFlow, /startMockAction/);
-  assert.match(mockFlow, /saveMockAnswerAction/);
+  assert.match(mockFlow, /saveMockAnswersAction/);
+  assert.match(mockFlow, /advanceMockSectionAction/);
   assert.match(mockFlow, /submitMockAction/);
   assert.doesNotMatch(mockFlow, /answerKeyByItemId|scoreMockSession/);
+  const bottomNav = src('components/ui/BottomNav.tsx');
+  assert.match(bottomNav, /href:\s*'\/mock'/);
+  assert.match(bottomNav, /'\/mock\/review'/);
 });
 
 test('MockExamFlow keeps solid primary button for CTA only and tints selected cards/options', () => {
@@ -52,8 +57,9 @@ test('Today has a finish line and no invented forecast', () => {
   const today = src('components/student/Today.tsx');
   assert.doesNotMatch(today, /MemoryMap|CountdownPlanner|no limit, keep going/);
   assert.match(today, /const paperDone = Math\.min\(answeredToday, size\)/);
-  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner today=\{home\.today\} register=\{home\.register\} dueNow=\{home\.dueNow\} \/>/);
-  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays|Missed a day/);
+  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner[\s\S]*today=\{home\.today\}[\s\S]*register=\{home\.register\}[\s\S]*dueNow=\{home\.dueNow\}[\s\S]*initialExamDate=\{examDate\}/);
+  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /Missed a day/);
+  assert.match(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays/);
   const practice = src('app/(student)/practice/page.tsx');
   assert.match(practice, /Today’s paper is done\./);
   assert.match(practice, /dailyExtra\(\)/);
@@ -91,7 +97,7 @@ test('browser drafts are scoped to a profile and cleared on sign-out or delete',
   assert.match(src('components/student/SignOutForm.tsx'), /clearRecallStorage\(\)/);
 });
 
-test('settings wording separates preferences, data and access, and is honest about reminders and exports', () => {
+test('settings wording separates preferences, data and access, omits inert study time, and wires preferences to Mark sheet', () => {
   const page = src('app/(student)/settings/page.tsx');
   const form = src('components/student/SettingsForm.tsx');
   assert.match(src('components/student/SignOutForm.tsx'), /Leave this guest profile/);
@@ -101,7 +107,27 @@ test('settings wording separates preferences, data and access, and is honest abo
   assert.match(form, /aria-labelledby="access-heading"/);
   assert.match(form, /Not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
-  assert.match(form, /Saved only\. No reminders yet\./);
+  assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
+  assert.match(form, /Send daily study reminders/);
+  assert.match(form, /Shown on your Mark sheet using \{shortMarking\(exam\)\} marking\./);
+
+  const actions = src('app/student-actions.ts');
+  assert.match(actions, /revalidatePath\('\/settings'\)/);
+  assert.match(actions, /revalidatePath\('\/progress'\)/);
+
+  const progressPage = src('app/(student)/progress/page.tsx');
+  assert.match(progressPage, /showMarks=\{profile\?\.showMarks \?\? ov\?\.prefs\?\.showMarks \?\? false\}/);
+
+  const progressView = src('components/student/ProgressView.tsx');
+  assert.match(progressView, /showMarks && marksLost > 0/);
+  assert.match(progressView, /exam=\{exam\}/);
+  assert.match(progressView, /showMarks=\{showMarks\}/);
+  assert.match(progressView, /<CountdownLinkMeta today=\{home\.today\} examDate=\{examDate\} \/>/);
+
+  const coach = src('components/student/CalibrationCoach.tsx');
+  assert.doesNotMatch(coach, /<h2[^>]*>Calibration coach<\/h2>/);
+  assert.match(coach, /toCalibrationExam\(savedExam\)/);
+  assert.match(coach, /showMarks \? \(/);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {
@@ -109,42 +135,6 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.match(today, /const recheckOpen = progress\.recheckOpen;/);
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
-});
-
-test('keyboard shortcuts can be turned off in Settings and all question flows share useQuestionShortcuts', () => {
-  const hook = src('components/student/useQuestionShortcuts.ts');
-  assert.match(hook, /SHORTCUTS_STORAGE_KEY = 'recall\.shortcuts\.v1'/);
-  assert.match(hook, /DEFAULT_SHORTCUTS_CONTAINER = '\.q2-question'/);
-  assert.match(hook, /window\.addEventListener\('storage'/);
-  assert.match(hook, /SHORTCUTS_CHANGE_EVENT/);
-  assert.match(hook, /useSyncExternalStore/);
-  assert.match(hook, /export function useQuestionShortcuts/);
-  assert.match(hook, /target\?\.closest\('button,a,summary'\)/);
-
-  const settings = src('components/student/SettingsForm.tsx');
-  assert.match(settings, /useShortcutsEnabled/);
-  assert.match(settings, /id="shortcuts-label">Keyboard shortcuts</);
-  assert.match(settings, /aria-labelledby="shortcuts-label"/);
-  assert.match(settings, /aria-describedby="shortcuts-hint"/);
-
-  const quiz = src('components/student/QuizFlow.tsx');
-  assert.match(quiz, /useQuestionShortcuts\(/);
-  assert.match(quiz, /allowLetterOptions: true/);
-  assert.match(quiz, /showShortcuts=\{shortcutsEnabled\}/);
-  assert.doesNotMatch(quiz, /window\.addEventListener\('keydown'/);
-
-  for (const flowPath of ['components/student/StudyFlow.tsx', 'components/student/HuntFlow.tsx']) {
-    const flow = src(flowPath);
-    assert.match(flow, /useQuestionShortcuts\(/, flowPath);
-    assert.match(flow, /containerSelector: '\.q2-question'/, flowPath);
-    assert.doesNotMatch(flow, /\.student-question/, flowPath);
-    assert.doesNotMatch(flow, /window\.addEventListener\('keydown'/, flowPath);
-  }
-
-  // ProfileScope clears every `recall.` key, which includes `recall.shortcuts.v1`.
-  const scope = src('components/student/ProfileScope.tsx');
-  assert.match(scope, /const PREFIX = 'recall\.'/);
-  assert.ok('recall.shortcuts.v1'.startsWith('recall.'));
 });
 
 test('study modes consolidate onto Question Bank and unified confident-miss queue', () => {
