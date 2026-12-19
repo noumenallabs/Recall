@@ -56,7 +56,9 @@ function build(){
   });
  const auth=betterAuth({
   database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
-  advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
+  // Omit defaultValue on disabledAt so Better Auth leaves it out of INSERT/UPDATE under recall_auth_runtime grants.
+  user:{additionalFields:{disabledAt:{type:'date',required:false,input:false}}},
+  advanced:{database:{generateId:'uuid',joins:true},useSecureCookies:cfg.origin.startsWith('https:')},
   // Anonymous visitors and upgraded/email students can use renewable sessions when guest mode
   // is enabled. verifiedUser enforces the 8-hour absolute limit for reviewers, leads, and admins.
   session:cfg.guest?{expiresIn:180*24*60*60,updateAge:24*60*60,cookieCache:{enabled:false}}:{expiresIn:INVITED_SESSION_MAX_AGE_SECONDS,disableSessionRefresh:true,cookieCache:{enabled:false}},
@@ -83,9 +85,7 @@ export const verifiedUser=cache(async function verifiedUser(){
  const p=provider();
  const result=await p.auth.api.getSession({headers:await headers()});
  const guest=p.cfg.guest&&(result?.user as {isAnonymous?:boolean}|undefined)?.isAnonymous===true;
- if(!result||(!guest&&!result.user.emailVerified))return null;
- const active=await p.authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
- if(!active.rowCount)return null;
+ if(!result||result.user.disabledAt!=null||(!guest&&!result.user.emailVerified))return null;
  if(!guest&&!invitedSessionIsCurrent(result.session.createdAt)){
   if(!p.cfg.guest)return null;
   const role=await roleForUser(result.user.id);
@@ -344,10 +344,15 @@ export function errorCode(error:unknown){
 }
 export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
 
-export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
+async function withVerifiedSession<T>(
+ run:(c:import('pg').PoolClient, userId:string, lap:()=>number)=>Promise<T>,
+ timing:RuntimeTiming|undefined,
+ extraMs:(ms:(n:number)=>number)=>Record<string,number>,
+ meta?:{single?:true}
+):Promise<T|null>{
  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
  const start = log ? performance.now() : 0;
- let auth=0, pool=0, claims=0, db=0, commit=0, ok=false;
+ let auth=0, pool=0, ok=false;
  let c: import('pg').PoolClient | undefined;
  let broken=false;
  try{
@@ -355,18 +360,20 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   if(log) auth=performance.now()-start;
   if(!user)return null;
   let mark=log?performance.now():0;
+  const lap=()=>{
+   if(!log)return 0;
+   const now=performance.now();
+   const elapsed=now-mark;
+   mark=now;
+   return elapsed;
+  };
   c=await provider().reviewDb.connect();
-  if(log) { pool=performance.now()-mark; mark=performance.now(); }
-  // Identity comes from a live server-side session, not a browser field or JWT claim.
-  await beginAs(c,user.id);
-  if(log) { claims=performance.now()-mark; mark=performance.now(); }
-  const result=await query(c);
-  if(log) { db=performance.now()-mark; mark=performance.now(); }
-  await c.query('commit');
-  if(log) commit=performance.now()-mark;
+  pool=lap();
+  const result=await run(c,user.id,lap);
   ok=true;
   return result;
  }catch(error){
+  // A failed statement leaves the transaction open and aborted; the commit after it never ran.
   if(c)try{await c.query('rollback');}catch{broken=true;}
   throw error;
  }finally{
@@ -374,10 +381,28 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   if(log) {
    const ms=(n:number)=>Math.round(n*10)/10;
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
-   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,authMs:ms(auth),poolMs:ms(pool),
-    claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit),totalMs:ms(performance.now()-start)}));
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,...meta,authMs:ms(auth),poolMs:ms(pool),
+    ...extraMs(ms),totalMs:ms(performance.now()-start)}));
   }
  }
+}
+
+export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
+ let claims=0, db=0, commit=0;
+ return withVerifiedSession(
+  async (c,userId,lap)=>{
+   // Identity comes from a live server-side session, not a browser field or JWT claim.
+   await beginAs(c,userId);
+   claims=lap();
+   const result=await query(c);
+   db=lap();
+   await c.query('commit');
+   commit=lap();
+   return result;
+  },
+  timing,
+  ms=>({claimsMs:ms(claims),dbMs:ms(db),commitMs:ms(commit)})
+ );
 }
 // Claims for a validated user id, as one SQL literal statement (see beginAs for why inlining is safe).
 function claimsSql(id:string){
@@ -393,34 +418,17 @@ function claimsSql(id:string){
  */
 export async function asVerifiedOnce<T>(sql:string, timing?: RuntimeTiming):Promise<{rows:T[]}|null>{
  if(sql.includes(';'))throw new Error('asVerifiedOnce takes a single statement');
- const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
- const start = log ? performance.now() : 0;
- let auth=0, pool=0, db=0, ok=false;
- let c: import('pg').PoolClient | undefined;
- let broken=false;
- try{
-  const user=await verifiedUser();
-  if(log) auth=performance.now()-start;
-  if(!user)return null;
-  let mark=log?performance.now():0;
-  c=await provider().reviewDb.connect();
-  if(log) { pool=performance.now()-mark; mark=performance.now(); }
-  const results=await c.query(`begin; ${claimsSql(user.id)}; ${sql}; commit`) as unknown as import('pg').QueryResult[];
-  if(log) db=performance.now()-mark;
-  ok=true;
-  return {rows:results[2].rows as T[]};
- }catch(error){
-  // A failed statement leaves the transaction open and aborted; the commit after it never ran.
-  if(c)try{await c.query('rollback');}catch{broken=true;}
-  throw error;
- }finally{
-  c?.release(broken);
-  if(log) {
-   const ms=(n:number)=>Math.round(n*10)/10;
-   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,single:true,authMs:ms(auth),poolMs:ms(pool),
-    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
-  }
- }
+ let db=0;
+ return withVerifiedSession(
+  async (c,userId,lap)=>{
+   const results=await c.query(`begin; ${claimsSql(userId)}; ${sql}; commit`) as unknown as import('pg').QueryResult[];
+   db=lap();
+   return {rows:results[2].rows as T[]};
+  },
+  timing,
+  ms=>({dbMs:ms(db)}),
+  {single:true}
+ );
 }
 export async function entries(tier:string|null,unit:string|null,anchor:string|null,back:boolean){
  return asVerified(async c=>{

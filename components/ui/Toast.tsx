@@ -24,13 +24,13 @@ export function ToastProvider({children}: {children: ReactNode}) {
   }, []);
 
   return (
-    <ToastContext.Provider value={show}>
+    <ToastContext value={show}>
       {children}
       {/* The live region stays mounted so screen readers announce every new message. */}
       <div className="ui-toast-region" role="status" aria-live="polite" aria-atomic="true">
         {message ? <div key={message.id} className="ui-toast">{message.text}</div> : null}
       </div>
-    </ToastContext.Provider>
+    </ToastContext>
   );
 }
 

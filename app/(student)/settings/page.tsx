@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {requireStudent, overview, resolvedIssuesCount} from '../../../lib/traps';
+import {requireStudent, overview, resolvedIssuesCount, SUBJECTS} from '../../../lib/traps';
 import {redirect} from 'next/navigation';
 import {SettingsForm} from '../../../components/student/SettingsForm';
 import {onboardingEnabled} from '../../../lib/onboarding';
@@ -31,6 +31,8 @@ export default async function SettingsPage() {
       </p>
       <SettingsForm
         initial={prefs}
+        subjects={SUBJECTS}
+        concepts={data.concepts}
         showOnboarding={onboardingEnabled()}
         guest={guest}
         canUpgradeEmail={canUpgradeEmail}
