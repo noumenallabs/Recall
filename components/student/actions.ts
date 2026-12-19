@@ -157,11 +157,70 @@ export const previewActions: StudentActions = {
     };
   },
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
-  toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
-  bankPageAction: async (input) => ({
-    ok: true,
-    data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
-  }),
+  toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  bankPageAction: async (input) => {
+    if (input.sources?.includes('saved')) {
+      const allSaved = [
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a1',
+          versionId: '11111111-0000-4000-8000-0000000000a1',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-a',
+          title: 'Fixture concept A',
+          subject: 'Medicine',
+          stem: 'Fixture saved question 1: a placeholder clinical vignette demonstrating how a bookmarked stem appears in the Saved tab without exposing any answer key.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000001',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a2',
+          versionId: '11111111-0000-4000-8000-0000000000a2',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-b',
+          title: 'Fixture concept B',
+          subject: 'Pathology',
+          stem: 'Fixture saved question 2: placeholder stem saved for last-minute exam revision.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'ai' as const,
+          posHash: '00000000000000000000000000000002',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a3',
+          versionId: '11111111-0000-4000-8000-0000000000a3',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-c',
+          title: 'Fixture concept C',
+          subject: 'Pharmacology',
+          stem: 'Fixture saved question 3: placeholder stem for quick pre-exam review.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000003',
+        },
+      ];
+      const filtered = input.subjects && input.subjects.length > 0
+        ? allSaved.filter((item) => item.subject && input.subjects!.includes(item.subject))
+        : allSaved;
+      return {
+        ok: true,
+        data: {
+          seed: input.seed,
+          items: filtered,
+          remainingFromPosition: filtered.length,
+          nextCursor: null,
+          hasMore: false,
+          heldInScope: 0,
+        },
+      };
+    }
+    return {
+      ok: true,
+      data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
+    };
+  },
   bankSourceCountsAction: async () => ({
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
