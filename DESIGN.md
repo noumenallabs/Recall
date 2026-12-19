@@ -155,7 +155,6 @@ Live specimens for every primitive and chart live in `/kit`, and all 21 student 
 | `BaselineRing` | 76×76 segmented progress ring (<=40 segments, continuous fallback >40); `role="img"` with natural-language `aria-label`. |
 | `TwoWeeks` | 14-column past/future ledger (7 days done stacked right/wrong hatch + 7 days due on `--surface-2`); `role="img"` SVG. |
 | `SubjectTreemap` | Squarified subject bank treemap with `SubjectMark` glyphs and due-review indicators; container-query responsive labels. |
-| `ActivityChart` | 14-day stacked activity ledger with `role="img"` SVG and accessible `<details>` data table fallback. |
 | `CoverageBar` | Stacked percentage-width SVG bar (`right`, `wrong` hatch, `unseen`) + `CoverageLegend`; `role="img"` with `aria-label`. |
 | `AnswerStrip` | Answer-order glyph strip pairing shape (check, dashed circle, cross, ringed cross) with colour + `ChartTip`. |
 | `ChartTip` | Shared hover and keyboard-focus tooltip wrapper reading `data-tip` and `data-tip-label`. |
@@ -171,7 +170,7 @@ Live specimens for every primitive and chart live in `/kit`, and all 21 student 
 
 ## Changelog
 
-- 2026-12-19: v4. Upgraded `/kit` and `/preview/[screen]` (`LOCAL_KIT=1`) into a complete in-repo design system lab covering live tokens, all 20 `components/ui/*` primitives, all 8 `components/student/charts/*` modules, and all 21 student routes with `StudentAppBar`; replaced the external artifact reference with in-repo component, motion, and desktop layout rules; extended `tests/design-tokens.test.mjs` with automated parity checks.
+- 2026-12-19: v4. Upgraded `/kit` and `/preview/[screen]` (`LOCAL_KIT=1`) into a complete in-repo design system lab covering live tokens, all 20 `components/ui/*` primitives, all 7 `components/student/charts/*` modules, and all 21 student routes with `StudentAppBar`; replaced the external artifact reference with in-repo component, motion, and desktop layout rules; extended `tests/design-tokens.test.mjs` with automated parity checks.
 - 2026-12-13: v3. Fixed dark values and radii to match the code; added subject marks and `--subject-*` colours, `--pen-ink`, `--scrim`, `--shadow-pop`; `--font-display` now resolves to Source Serif 4 (it pointed at an undefined variable, so big numerals fell back to sans); added the design check in `tests/design-tokens.test.mjs`.
 - 2026-12-12: v2 (Round 2 "Same Recall, less reading"). Aligned tokens with `app/globals.css` (Source Serif 4 + system UI + Caveat, `--accent` blue, `--ink-3`, `--trap` crimson, `--chart-*`), codified the five rules, mobile app bar, focus paper header, and eight redesigned student screens.
 - 2026-12-09: v1. Initial marked-answer-sheet system.

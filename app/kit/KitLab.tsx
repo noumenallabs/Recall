@@ -30,7 +30,6 @@ import {
 } from '../../components/ui';
 import type {PaletteItem, TimelineStep} from '../../components/ui';
 import {KitInteractive} from '../../components/ui/KitInteractive';
-import {ActivityChart} from '../../components/student/charts/ActivityChart';
 import {AnswerStrip} from '../../components/student/charts/AnswerStrip';
 import {BaselineRing} from '../../components/student/charts/BaselineRing';
 import {ChartTip} from '../../components/student/charts/ChartTip';
@@ -433,10 +432,6 @@ export function KitLab() {
               <div className="kit-chart-card kit-stack">
                 <h3 className="ui-heading" style={{margin: 0}}>SubjectTreemap</h3>
                 <SubjectTreemap rows={TREEMAP_ROWS} />
-              </div>
-
-              <div className="kit-chart-card kit-stack">
-                <ActivityChart days={ACTIVITY_DAYS} />
               </div>
 
               <div className="kit-chart-card kit-stack">
