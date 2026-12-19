@@ -39,6 +39,7 @@ type QuestionViewProps = {
   saved?: boolean;
   onToggleSave?: () => void;
   saveBusy?: boolean;
+  saveError?: string | null;
   /** Sync badge for offline-queued vs saved answers (Phase 1 §4.11). */
   syncState?: 'saved' | 'local' | null;
   /** Set after the answer is checked. Shows the verdict and the rationales. */
@@ -186,6 +187,7 @@ export function QuestionView({
   saved = false,
   onToggleSave,
   saveBusy = false,
+  saveError = null,
   syncState = null,
   reveal,
   externalMetaControls = false,
@@ -300,6 +302,7 @@ export function QuestionView({
                 ) : null}
               </div>
             </div>
+            {saveError ? <p className="student-error ui-small" role="alert">{saveError}</p> : null}
             {verdict.lossNote ? <p className="mp-verdict-loss ui-num">{verdict.lossNote}</p> : null}
             {verdict.meta ? <p className="q2-verdict__meta">{verdict.meta}</p> : null}
           </div>

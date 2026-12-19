@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
+import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, savedItemIds, type QueueName} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -26,7 +26,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
 export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string}>}) {
   await requireStudent();
-  const params = await searchParams;
+  const [params, saved] = await Promise.all([searchParams, savedItemIds().catch(() => null)]);
+  const initialSavedIds = saved ?? [];
   const queue = parseQueue(params.queue);
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
@@ -54,7 +55,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     }
     return (
       <main className="student-main">
-        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />
+        <QuizFlow mode="blind" title={title} items={items} initialSavedIds={initialSavedIds} answeredBefore={0} />
       </main>
     );
   }
@@ -82,6 +83,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
           mode={queue === 'confident_misses' ? 'blind' : 'daily'}
           title={QUEUE_TITLES[queue]}
           items={items}
+          initialSavedIds={initialSavedIds}
           answeredBefore={0}
         />
       </main>
@@ -142,7 +144,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
   }
   return (
     <main className="student-main">
-      <QuizFlow mode="daily" extra={extra} items={set.items} answeredBefore={extra ? 0 : set.doneToday} />
+      <QuizFlow mode="daily" extra={extra} items={set.items} initialSavedIds={initialSavedIds} answeredBefore={extra ? 0 : set.doneToday} />
     </main>
   );
 }

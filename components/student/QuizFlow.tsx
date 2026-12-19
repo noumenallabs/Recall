@@ -118,6 +118,7 @@ export function QuizFlow({
   extra = false,
   showFirstNote = false,
   exam = 'neetpg',
+  initialSavedIds,
 }: {
   mode: QuizMode;
   items: QuizItem[];
@@ -134,6 +135,8 @@ export function QuizFlow({
   /** Baseline check only: shows a one-time margin note on the first question when onboarding is enabled. */
   showFirstNote?: boolean;
   exam?: 'neetpg' | 'inicet';
+  /** Server-provided saved item IDs for hydrating initial bookmark state. */
+  initialSavedIds?: readonly string[];
 }) {
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
@@ -154,8 +157,9 @@ export function QuizFlow({
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
-  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
+  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set(initialSavedIds ?? []));
   const [saveBusy, setSaveBusy] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [queuedCount, setQueuedCount] = useState(0);
   const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
   const [sessionExpired, setSessionExpired] = useState(false);
@@ -422,6 +426,7 @@ export function QuizFlow({
   async function toggleSave(itemId: string) {
     if (preview || saveBusy) return;
     setSaveBusy(true);
+    setSaveError(null);
     try {
       const r = await act.toggleSavedItemAction(itemId);
       if (r.ok) {
@@ -431,7 +436,11 @@ export function QuizFlow({
           else next.delete(itemId);
           return next;
         });
+      } else {
+        setSaveError(r.message);
       }
+    } catch {
+      setSaveError('Could not update saved state. Check your connection and try again.');
     } finally {
       setSaveBusy(false);
     }
@@ -503,6 +512,7 @@ export function QuizFlow({
     setSkippable(false);
     setSourcesOpen(false);
     setReportOpen(false);
+    setSaveError(null);
     setSyncState(null);
 
     if (pagedRun) {
@@ -724,6 +734,7 @@ export function QuizFlow({
           saved={savedIds.has(item.itemId)}
           onToggleSave={preview ? undefined : () => void toggleSave(item.itemId)}
           saveBusy={saveBusy}
+          saveError={saveError}
           syncState={syncState}
           reveal={reveal}
           externalMetaControls

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {errorCode, progress, requireStudent, savedItemIds, startDiagnostic} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -39,11 +39,13 @@ export default async function RecheckPage() {
     );
   }
   if (!set) redirect('/');
+  const saved = await savedItemIds().catch(() => null);
   return (
     <main className="student-main">
       <QuizFlow
         mode="recheck"
         items={set.items}
+        initialSavedIds={saved ?? []}
         answeredBefore={set.answeredBefore}
       />
     </main>

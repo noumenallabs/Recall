@@ -1,13 +1,12 @@
 'use client';
 
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton, TextField} from '../ui';
 import type {Prefs} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {previewActions, realActions} from './actions';
-import {replayOnboardingAction} from '../../app/student-actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
 import {MAKER_NAME} from '../../lib/brand';
@@ -84,59 +83,89 @@ export function SettingsForm({
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const [replaying, setReplaying] = useState(false);
-  const [tipsResetNotice, setTipsResetNotice] = useState<string | null>(null);
+  const [tipsResetNotice, setTipsResetNotice] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
   const [confirm, setConfirm] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  const saveSeqRef = useRef(0);
 
-  async function savePrefs(next: {exam: Prefs['exam']; showMarks: boolean; reminder: string}) {
+  type PrefsSnapshot = {exam: Prefs['exam']; showMarks: boolean; reminder: string};
+
+  async function savePrefs(next: PrefsSnapshot, prev: PrefsSnapshot) {
+    const seq = ++saveSeqRef.current;
     setSaving(true);
     setStatus(null);
-    const r = await act.setPrefsAction({
-      exam: next.exam,
-      showMarks: next.showMarks,
-      reminder: next.reminder === '' ? null : next.reminder,
-    });
-    setSaving(false);
-    setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+    try {
+      const r = await act.setPrefsAction({
+        exam: next.exam,
+        showMarks: next.showMarks,
+        reminder: next.reminder === '' ? null : next.reminder,
+      });
+      if (seq !== saveSeqRef.current) return;
+      if (r.ok) {
+        setStatus({tone: 'ok', text: 'Saved.'});
+      } else {
+        setExam(prev.exam);
+        setShowMarks(prev.showMarks);
+        setReminder(prev.reminder);
+        setStatus({tone: 'error', text: r.message});
+      }
+    } catch {
+      if (seq !== saveSeqRef.current) return;
+      setExam(prev.exam);
+      setShowMarks(prev.showMarks);
+      setReminder(prev.reminder);
+      setStatus({tone: 'error', text: 'Could not save settings. Check your connection and try again.'});
+    } finally {
+      if (seq === saveSeqRef.current) setSaving(false);
+    }
   }
 
   function handleExam(nextExam: Prefs['exam']) {
     if (nextExam === exam) return;
+    const prev: PrefsSnapshot = {exam, showMarks, reminder};
     setExam(nextExam);
-    void savePrefs({exam: nextExam, showMarks, reminder});
+    void savePrefs({exam: nextExam, showMarks, reminder}, prev);
   }
 
   function handleShowMarks() {
+    const prev: PrefsSnapshot = {exam, showMarks, reminder};
     const nextShow = !showMarks;
     setShowMarks(nextShow);
-    void savePrefs({exam, showMarks: nextShow, reminder});
+    void savePrefs({exam, showMarks: nextShow, reminder}, prev);
   }
 
   function handleReminder(nextReminder: string) {
+    const prev: PrefsSnapshot = {exam, showMarks, reminder};
     setReminder(nextReminder);
-    void savePrefs({exam, showMarks, reminder: nextReminder});
+    void savePrefs({exam, showMarks, reminder: nextReminder}, prev);
   }
 
   async function showTipsAgain() {
     if (replaying) return;
     setReplaying(true);
     setTipsResetNotice(null);
-    if (preview) {
-      setReplaying(false);
-      setTipsResetNotice('Tips will show again on each page’s next visit.');
-      return;
-    }
-    const r = await replayOnboardingAction();
     try {
-      window.localStorage.removeItem(HOME_TOUR_KEY);
+      if (preview) {
+        setTipsResetNotice({tone: 'ok', text: 'Tips will show again on each page’s next visit.'});
+        return;
+      }
+      const r = await act.replayOnboardingAction();
+      if (r.ok) {
+        try {
+          window.localStorage.removeItem(HOME_TOUR_KEY);
+        } catch {
+          // Storage may be unavailable.
+        }
+        setTipsResetNotice({tone: 'ok', text: 'Tips will show again on each page’s next visit.'});
+      } else {
+        setTipsResetNotice({tone: 'error', text: r.message});
+      }
     } catch {
-      // Storage may be unavailable.
+      setTipsResetNotice({tone: 'error', text: 'Could not reset tips. Check your connection and try again.'});
+    } finally {
+      setReplaying(false);
     }
-    setReplaying(false);
-    setTipsResetNotice(
-      r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
-    );
   }
 
   async function deleteAll() {
@@ -170,12 +199,12 @@ export function SettingsForm({
 
   return (
     <div className="rd-set-wrap">
-      {status ? (
+      {saving || status ? (
         <p
-          role="status"
-          className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+          role={!saving && status?.tone === 'error' ? 'alert' : 'status'}
+          className={`rd-set-status ${!saving && status?.tone === 'error' ? 'student-error' : 'rd-meta'}`}
         >
-          {saving ? 'Saving…' : status.text}
+          {saving ? 'Saving…' : status?.text}
         </p>
       ) : null}
 
@@ -383,7 +412,12 @@ export function SettingsForm({
                     {replaying ? 'Resetting tips…' : 'Show tips again'}
                   </span>
                   {tipsResetNotice ? (
-                    <span className="rd-meta rd-set-row__sub" role="status">{tipsResetNotice}</span>
+                    <span
+                      className={`rd-set-row__sub ${tipsResetNotice.tone === 'error' ? 'student-error' : 'rd-meta'}`}
+                      role={tipsResetNotice.tone === 'error' ? 'alert' : 'status'}
+                    >
+                      {tipsResetNotice.text}
+                    </span>
                   ) : null}
                 </span>
                 <Chevron />

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {useEffect, useRef, useState, useTransition} from 'react';
-import {dismissFirstWeekAction} from '../../app/student-actions';
+import {realActions} from './actions';
 import {VerdictCheck} from '../svg/ExamPrimitives';
 import type {FirstWeekProgress} from '../../lib/onboarding';
 
@@ -25,6 +25,7 @@ export function FirstWeekList({
   preview = false,
 }: FirstWeekListProps) {
   const [hidden, setHidden] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const autoDismissedRef = useRef(false);
   const [, startTransition] = useTransition();
 
@@ -62,7 +63,16 @@ export function FirstWeekList({
     if (!allDone || dismissed || preview || autoDismissedRef.current) return;
     autoDismissedRef.current = true;
     startTransition(() => {
-      void dismissFirstWeekAction();
+      void realActions
+        .dismissFirstWeekAction()
+        .then((r) => {
+          if (!r.ok) {
+            autoDismissedRef.current = false;
+          }
+        })
+        .catch(() => {
+          autoDismissedRef.current = false;
+        });
     });
   }, [allDone, dismissed, preview]);
 
@@ -71,11 +81,25 @@ export function FirstWeekList({
   }
 
   const handleHide = () => {
+    setError(null);
     setHidden(true);
     if (preview || autoDismissedRef.current) return;
     autoDismissedRef.current = true;
     startTransition(() => {
-      void dismissFirstWeekAction();
+      void realActions
+        .dismissFirstWeekAction()
+        .then((r) => {
+          if (!r.ok) {
+            autoDismissedRef.current = false;
+            setHidden(false);
+            setError(r.message);
+          }
+        })
+        .catch(() => {
+          autoDismissedRef.current = false;
+          setHidden(false);
+          setError('Could not hide this list. Check your connection and try again.');
+        });
     });
   };
 
@@ -101,6 +125,8 @@ export function FirstWeekList({
           Hide this list
         </button>
       </header>
+
+      {error ? <p className="student-error ui-small" role="alert">{error}</p> : null}
 
       {allDone ? (
         <p className="first-week__done">

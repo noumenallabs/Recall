@@ -1,7 +1,7 @@
 'use client';
 
 import conceptCatalog from '../../lib/concept-catalog-current.json';
-import {useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import Link from 'next/link';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
@@ -59,22 +59,38 @@ export function BankFilterList({
   const [filter, setFilter] = useState<BankChipFilter>(initialFilter);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<ConceptEntry[] | null>(null);
+  const [indexStatus, setIndexStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const mountedRef = useRef(true);
 
   const term = query.trim();
 
-  // Lazy-load the concept index on first search interaction.
   useEffect(() => {
-    if (term.length < 2 || index !== null) return;
-    let cancelled = false;
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const requestConceptIndex = useCallback(() => {
+    if (indexStatus === 'loading' || indexStatus === 'ready') return;
+    setIndexStatus('loading');
     loadConceptIndex()
       .then((list) => {
-        if (!cancelled) setIndex(list);
+        if (!mountedRef.current) return;
+        setIndex(list);
+        setIndexStatus('ready');
       })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [term.length, index]);
+      .catch(() => {
+        if (!mountedRef.current) return;
+        setIndexStatus('error');
+      });
+  }, [indexStatus]);
+
+  // Lazy-load the concept index on first search interaction.
+  useEffect(() => {
+    if (term.length < 2 || indexStatus !== 'idle') return;
+    requestConceptIndex();
+  }, [term.length, indexStatus, requestConceptIndex]);
 
   function selectFilter(next: BankChipFilter) {
     setFilter(next);
@@ -162,7 +178,7 @@ export function BankFilterList({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => {
-            if (!index) void loadConceptIndex().then(setIndex).catch(() => {});
+            if (indexStatus === 'idle') requestConceptIndex();
           }}
           placeholder={`Search ${n(total)} questions or a concept`}
           aria-label="Search questions or a concept"
@@ -179,6 +195,21 @@ export function BankFilterList({
           </button>
         ) : null}
       </div>
+
+      {term.length >= 2 && indexStatus === 'error' ? (
+        <div className="rd-bank-concepts-error" role="alert">
+          <p className="student-error ui-small">
+            Could not load concept search. Check your connection and try again.
+          </p>
+          <button
+            type="button"
+            className="ui-btn ui-btn--secondary"
+            onClick={requestConceptIndex}
+          >
+            Retry
+          </button>
+        </div>
+      ) : null}
 
       {conceptMatches.length > 0 ? (
         <section className="rd-bank-concepts" aria-label="Matching concepts">
@@ -218,13 +249,23 @@ export function BankFilterList({
       </div>
 
       {visibleSubjects.length === 0 ? (
-        <p className="rd-meta rd-bank-empty">
-          {term
-            ? conceptMatches.length > 0
-              ? 'No subjects match that name. Tap a concept above to practise it.'
-              : `No subjects or concepts match “${term}”.`
-            : 'No subjects in this filter yet.'}
-        </p>
+        term.length >= 2 && indexStatus === 'error' ? (
+          <p className="rd-meta rd-bank-empty">
+            No subjects match “{term}”.
+          </p>
+        ) : term.length >= 2 && indexStatus === 'loading' ? (
+          <p className="rd-meta rd-bank-empty" role="status">
+            Searching concepts…
+          </p>
+        ) : (
+          <p className="rd-meta rd-bank-empty">
+            {term
+              ? conceptMatches.length > 0
+                ? 'No subjects match that name. Tap a concept above to practise it.'
+                : `No subjects or concepts match “${term}”.`
+              : 'No subjects in this filter yet.'}
+          </p>
+        )
       ) : (
         <ul className="rd-bank-list">
           {visibleSubjects.map((s) => {

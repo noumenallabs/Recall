@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useState, useTransition} from 'react';
-import {markTipSeenAction, muteTipsAction} from '../../app/student-actions';
+import {realActions} from './actions';
 import type {TipId} from '../../lib/onboarding';
 
 export type TipSlipProps = {
@@ -30,6 +30,7 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
   const [delayElapsed, setDelayElapsed] = useState(preview);
   const [modalOpen, setModalOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
 
   const active = (enabled || preview) && !dismissed;
@@ -86,21 +87,28 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
 
   if (!visible) return null;
 
-  const handleGotIt = () => {
+  const runDismiss = (action: () => Promise<{ok: boolean; message?: string}>) => {
+    setError(null);
     setDismissed(true);
     if (preview) return;
     startTransition(() => {
-      void markTipSeenAction(tipId);
+      void action()
+        .then((r) => {
+          if (!r.ok) {
+            setDismissed(false);
+            setError(r.message ?? 'Could not save that choice. Try again.');
+          }
+        })
+        .catch(() => {
+          setDismissed(false);
+          setError('Could not save that choice. Check your connection and try again.');
+        });
     });
   };
 
-  const handleTurnOff = () => {
-    setDismissed(true);
-    if (preview) return;
-    startTransition(() => {
-      void muteTipsAction();
-    });
-  };
+  const handleGotIt = () => runDismiss(() => realActions.markTipSeenAction(tipId));
+
+  const handleTurnOff = () => runDismiss(() => realActions.muteTipsAction());
 
   return (
     <aside
@@ -110,6 +118,7 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
       data-tip-id={tipId}
     >
       <p className="tip-slip__body">{TIP_COPY[tipId]}</p>
+      {error ? <p className="student-error ui-small" role="alert">{error}</p> : null}
       <div className="tip-slip__actions">
         <button
           type="button"

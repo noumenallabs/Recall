@@ -16,12 +16,7 @@ const profileKey = (userId: string) =>
   createHash('sha256').update('recall-profile:' + userId).digest('hex').slice(0, 24);
 
 export default async function StudentLayout({children}: {children: ReactNode}) {
-  let role;
-  try {
-    role = await myRole();
-  } catch {
-    redirect('/');
-  }
+  const role = await myRole();
   if (role !== 'student') redirect('/');
   const user = await verifiedUser();
   return (

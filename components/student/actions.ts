@@ -10,11 +10,15 @@ import {
   contrastCardAfterMissesAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
+  dismissFirstWeekAction,
   huntAction,
   logGtAction,
+  markTipSeenAction,
+  muteTipsAction,
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
+  replayOnboardingAction,
   saveMockAnswerAction,
   setPrefsAction,
   startMockAction,
@@ -47,6 +51,10 @@ const serverActions = {
   deleteMyDataAction,
   diagnosticSummaryAction,
   tagMissAction,
+  markTipSeenAction,
+  muteTipsAction,
+  dismissFirstWeekAction,
+  replayOnboardingAction,
 };
 
 export type StudentActions = typeof serverActions;
@@ -193,4 +201,8 @@ export const previewActions: StudentActions = {
     await wait();
     return {ok: true, data: true};
   },
+  markTipSeenAction: async () => ({ok: true, data: true}),
+  muteTipsAction: async () => ({ok: true, data: true}),
+  dismissFirstWeekAction: async () => ({ok: true, data: true}),
+  replayOnboardingAction: async () => ({ok: true, data: true}),
 };

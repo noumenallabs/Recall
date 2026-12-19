@@ -50,6 +50,8 @@ export function SetBuilder({
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
+  const [countsError, setCountsError] = useState<string | null>(null);
+  const [countsRetry, setCountsRetry] = useState(0);
 
   const allSelected = selectedSubjects.length === sortedSubjects.length;
 
@@ -64,18 +66,35 @@ export function SetBuilder({
         saved: 0,
         all: 0,
       });
+      setLoadingCounts(false);
+      setCountsError(null);
       return;
     }
     let alive = true;
     setLoadingCounts(true);
+    setCountsError(null);
     const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
-      if (!alive) return;
-      setLoadingCounts(false);
-      if (r.ok && r.data) setCounts(r.data);
-    });
+    void realActions
+      .bankSourceCountsAction(arg, difficulty)
+      .then((r) => {
+        if (!alive) return;
+        setLoadingCounts(false);
+        if (r.ok && r.data) {
+          setCounts(r.data);
+          setCountsError(null);
+        } else {
+          setCounts(null);
+          setCountsError(r.ok ? 'Could not load question counts. Try again.' : r.message);
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setLoadingCounts(false);
+        setCounts(null);
+        setCountsError('Could not load question counts. Check your connection and try again.');
+      });
     return () => { alive = false; };
-  }, [allSelected, difficulty, selectedSubjects]);
+  }, [allSelected, countsRetry, difficulty, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -237,6 +256,19 @@ export function SetBuilder({
             ))}
           </div>
         </div>
+
+        {countsError ? (
+          <div className="student-count-row" role="alert" style={{marginBottom: 12}}>
+            <p className="ui-small student-error" style={{margin: 0}}>{countsError}</p>
+            <Button
+              variant="secondary"
+              disabled={loadingCounts}
+              onClick={() => setCountsRetry((n) => n + 1)}
+            >
+              Retry
+            </Button>
+          </div>
+        ) : null}
 
         <Button
           size="lg"

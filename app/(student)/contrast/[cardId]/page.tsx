@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import {contrastSet, listReleasedContrasts, requireStudent} from '../../../../lib/traps';
+import {contrastSet, listReleasedContrasts, requireStudent, savedItemIds} from '../../../../lib/traps';
 import {EmptyState, LinkButton, Tag} from '../../../../components/ui';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
@@ -37,7 +37,11 @@ export default async function ContrastCardPage({
   }
 
   if (practice === '1') {
-    const items = (await contrastSet(card.cardId, 5)) ?? [];
+    const [rawItems, saved] = await Promise.all([
+      contrastSet(card.cardId, 5),
+      savedItemIds().catch(() => null),
+    ]);
+    const items = rawItems ?? [];
     if (items.length === 0) {
       return (
         <main className="student-main">
@@ -58,6 +62,7 @@ export default async function ContrastCardPage({
           mode="bank"
           title={`${card.titleA} vs ${card.titleB}`}
           items={items}
+          initialSavedIds={saved ?? []}
           backHref={`/contrast/${card.cardId}`}
         />
       </main>

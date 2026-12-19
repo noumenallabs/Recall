@@ -102,3 +102,85 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
 });
+
+test('transient Home and StudentLayout load failures bubble to ErrorView instead of dead-end AccessShell', () => {
+  const home = src('app/page.tsx');
+  assert.doesNotMatch(home, /Recall couldn’t load|Today couldn’t load|Refresh to try again\./);
+  assert.match(home, /const role = await myRole\(\);/);
+  assert.match(home, /if \(!data \|\| !prog \|\| !h\) \{\s*throw new Error\(/);
+  // Existing unauthenticated and unauthorized access flows are preserved.
+  assert.match(home, /if \(!config\.guest\) redirect\('\/sign-in'\);/);
+  assert.match(home, /<Landing /);
+  assert.match(home, /title="Access required"/);
+
+  const studentLayout = src('app/(student)/layout.tsx');
+  assert.match(studentLayout, /const role = await myRole\(\);/);
+  assert.doesNotMatch(studentLayout, /catch\s*\{\s*redirect\('\/'\);/);
+
+  const trapsLib = src('lib/traps.ts');
+  assert.match(trapsLib, /if\(await myRole\(\)!=='student'\)redirect\('\/'\);/);
+});
+
+test('BankFilterList tracks concept index load state and offers Retry on failure', () => {
+  const bank = src('components/student/BankFilterList.tsx');
+  assert.match(bank, /'idle' \| 'loading' \| 'ready' \| 'error'/);
+  assert.doesNotMatch(bank, /\.catch\(\(\) => \{\}\)/);
+  assert.match(bank, /indexStatus === 'error'/);
+  assert.match(bank, /role="alert"/);
+  assert.match(bank, /onClick=\{requestConceptIndex\}/);
+});
+
+test('SetBuilder clears stale counts and shows Retry when bankSourceCountsAction fails', () => {
+  const builder = src('components/student/SetBuilder.tsx');
+  assert.match(builder, /countsError/);
+  assert.match(builder, /setCounts\(null\)/);
+  assert.match(builder, /role="alert"/);
+  assert.match(builder, /setCountsRetry/);
+});
+
+test('QuizFlow hydrates initialSavedIds from quiz loaders and surfaces bookmark save errors', () => {
+  const quiz = src('components/student/QuizFlow.tsx');
+  assert.match(quiz, /new Set\(initialSavedIds \?\? \[\]\)/);
+  assert.match(quiz, /setSaveError\(r\.message\)/);
+  assert.match(src('components/student/QuestionView.tsx'), /saveError \? <p[^>]*role="alert">\{saveError\}<\/p>/);
+
+  for (const loader of [
+    'app/(student)/practice/page.tsx',
+    'app/(student)/bank/practice/page.tsx',
+    'app/(student)/blind/page.tsx',
+    'app/(student)/diagnostic/page.tsx',
+    'app/(student)/recheck/page.tsx',
+    'app/(student)/contrast/[cardId]/page.tsx',
+  ]) {
+    assert.match(src(loader), /savedItemIds/, loader);
+    assert.match(src(loader), /initialSavedIds=/, loader);
+  }
+});
+
+test('SettingsForm shows Saving…, rolls back failed preference saves, and always resets replaying', () => {
+  const form = src('components/student/SettingsForm.tsx');
+  assert.match(form, /\{saving \|\| status \?/);
+  assert.match(form, /setExam\(prev\.exam\)/);
+  assert.match(form, /setShowMarks\(prev\.showMarks\)/);
+  assert.match(form, /setReminder\(prev\.reminder\)/);
+  assert.doesNotMatch(form, /from '\.\.\/\.\.\/app\/student-actions'/);
+  assert.match(form, /act\.replayOnboardingAction\(\)/);
+  assert.match(form, /finally\s*\{\s*setReplaying\(false\);/);
+});
+
+test('onboarding actions are wrapped with resilient and handled safely in TipSlip and FirstWeekList', () => {
+  const actions = src('components/student/actions.ts');
+  for (const name of ['markTipSeenAction', 'muteTipsAction', 'dismissFirstWeekAction', 'replayOnboardingAction']) {
+    assert.match(actions, new RegExp(`\\b${name}\\b`), name);
+  }
+  const tipSlip = src('components/student/TipSlip.tsx');
+  assert.doesNotMatch(tipSlip, /from '\.\.\/\.\.\/app\/student-actions'/);
+  assert.match(tipSlip, /realActions\.markTipSeenAction/);
+  assert.match(tipSlip, /realActions\.muteTipsAction/);
+  assert.match(tipSlip, /role="alert"/);
+
+  const firstWeek = src('components/student/FirstWeekList.tsx');
+  assert.doesNotMatch(firstWeek, /from '\.\.\/\.\.\/app\/student-actions'/);
+  assert.match(firstWeek, /realActions\s*\.dismissFirstWeekAction/);
+  assert.match(firstWeek, /role="alert"/);
+});

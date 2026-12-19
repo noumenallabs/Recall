@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {errorCode, progress, requireStudent, startDiagnostic} from '../../../lib/traps';
+import {errorCode, progress, requireStudent, savedItemIds, startDiagnostic} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
@@ -35,6 +35,7 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
     );
   }
   if (!set) redirect('/');
+  const saved = await savedItemIds().catch(() => null);
   const answeredBefore = 'answeredBefore' in set && typeof set.answeredBefore === 'number'
     ? set.answeredBefore : set.total - set.items.length;
   return (
@@ -42,6 +43,7 @@ export default async function DiagnosticPage({searchParams}: {searchParams: Prom
       <QuizFlow
         mode="diagnostic"
         items={set.items}
+        initialSavedIds={saved ?? []}
         answeredBefore={answeredBefore}
         showFirstNote={onboardingEnabled() && answeredBefore === 0}
       />

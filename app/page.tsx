@@ -15,10 +15,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  if (process.env.LOCAL_FIXTURE_PREVIEW === '1') redirect('/review');
  const config = authConfig();
  if (!config) return <AccessShell title="Recall isn’t available here"><p>This deployment has no private configuration, so it shows no content.</p></AccessShell>;
- let role;
- try { role = await myRole(); } catch {
-  return <AccessShell title="Recall couldn’t load"><p>Refresh to try again.</p></AccessShell>;
- }
+ const role = await myRole();
  if (role === undefined) {
   if (!config.guest) redirect('/sign-in');
   return <Landing failed={(await searchParams).guest === 'failed'} allowSignIn={Boolean(config.smtp)} />;
@@ -34,7 +31,9 @@ export default async function Home({searchParams}: {searchParams: Search}) {
    queueCounts(),
    resolvedIssuesCount(),
   ]);
-  if (!data || !prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
+  if (!data || !prog || !h) {
+   throw new Error('Home failed to load student data');
+  }
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <>

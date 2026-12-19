@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
-import {blindSpots, requireStudent} from '../../../lib/traps';
+import {blindSpots, requireStudent, savedItemIds} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyState, LinkButton} from '../../../components/ui';
@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 /** Blind spots: questions whose latest answer was "sure" and wrong, asked again. */
 export default async function BlindSpotsPage() {
   await requireStudent();
-  const items = await blindSpots(20);
+  const [items, saved] = await Promise.all([blindSpots(20), savedItemIds().catch(() => null)]);
   if (!items) redirect('/');
   if (items.length === 0) {
     return (
@@ -31,7 +31,7 @@ export default async function BlindSpotsPage() {
   }
   return (
     <main className="student-main">
-      <QuizFlow mode="blind" items={items} />
+      <QuizFlow mode="blind" items={items} initialSavedIds={saved ?? []} />
     </main>
   );
 }
