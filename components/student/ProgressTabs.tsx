@@ -2,7 +2,13 @@
 
 import {useState, type ReactNode} from 'react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
+import {SegmentedTabs} from '../ui';
 import {ActivityCalendar} from './ActivityCalendar';
+
+const PROGRESS_TABS = [
+  {id: 'subjects', label: 'Subjects'},
+  {id: 'calendar', label: 'Calendar'},
+] as const;
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
   ready: 'Ready',
@@ -26,28 +32,13 @@ export function ProgressTabs({
 
   return (
     <section className="ms2-section" aria-label="Subjects and calendar">
-      <div className="student-tabs" role="tablist" aria-label="Mark sheet views">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'subjects'}
-          aria-current={tab === 'subjects' ? 'page' : undefined}
-          className="student-tab"
-          onClick={() => setTab('subjects')}
-        >
-          Subjects
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'calendar'}
-          aria-current={tab === 'calendar' ? 'page' : undefined}
-          className="student-tab"
-          onClick={() => setTab('calendar')}
-        >
-          Calendar
-        </button>
-      </div>
+      <SegmentedTabs
+        mode="tablist"
+        label="Mark sheet views"
+        value={tab}
+        onChange={setTab}
+        items={PROGRESS_TABS}
+      />
 
       {tab === 'subjects' ? (
         <div className="student-section">
@@ -79,7 +70,7 @@ export function ProgressTabs({
                 ))}
               </ul>
               <p className="ui-small student-muted">
-                Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from spaced-repetition stability.
+                Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from your recent recall history.
               </p>
             </div>
           ) : null}

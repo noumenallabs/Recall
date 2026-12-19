@@ -10,7 +10,7 @@ import Today from '../../../components/student/Today';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {examMeta, sittingMonthOptions} from '../../../lib/onboarding';
 import {BASELINE_ITEMS, DAILY_ITEMS, HOOK_ITEMS} from '../data/backend';
-import {FIRST_WEEK, HOME, OVERVIEW, PROGRESS, QUEUES} from '../data/sample';
+import {FIRST_WEEK, HOME, PROGRESS, QUEUES, TRAP_SUMMARY} from '../data/sample';
 import {serif, ui} from '../fonts';
 import {color} from '../theme';
 
@@ -117,7 +117,7 @@ export const HOME_SCENE: AppSceneDef = {
   caption: {head: 'Home shows what’s due today.', line: 'Today’s paper first, then your lists.'},
   screen: () => (
     <main className="student-main">
-      <Today overview={OVERVIEW} progress={PROGRESS} home={HOME} firstWeek={FIRST_WEEK} queues={QUEUES} />
+      <Today trapSummary={TRAP_SUMMARY} progress={PROGRESS} home={HOME} firstWeek={FIRST_WEEK} queues={QUEUES} />
     </main>
   ),
   anchors: {paper: 'text=Today’s paper', cta: 'text=Revise the 13 now', week: 'text=Your first week', queues: 'text=Named queues', bank: 'text=The bank, by subject', traps: 'text=Traps to redo'},
