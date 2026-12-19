@@ -100,6 +100,9 @@ export type RadioGroupProps<T> = {
   style?: CSSProperties;
   'aria-label'?: string;
   'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  'aria-required'?: boolean;
+  'aria-invalid'?: boolean;
   children: (args: RadioGroupRenderItemArgs<T>) => ReactNode;
 };
 
@@ -112,6 +115,9 @@ export function RadioGroup<T>({
   style,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  'aria-required': ariaRequired,
+  'aria-invalid': ariaInvalid,
   children,
 }: RadioGroupProps<T>) {
   const {getOptionProps} = useRovingRadioGroup({options, value, onChange, disabled});
@@ -121,6 +127,9 @@ export function RadioGroup<T>({
       role="radiogroup"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
+      aria-required={ariaRequired}
+      aria-invalid={ariaInvalid}
       className={className}
       style={style}
     >

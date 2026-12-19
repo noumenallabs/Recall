@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag, useAnnouncer} from '../ui';
+import {Button, Chip, DateField, NumberField, RadioGroup, SelectField, TextField, Tag, useAnnouncer} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
@@ -646,37 +646,37 @@ export function LogFlow({
         <p className="rd-log-label" id="which-test-label">
           Which test?<span className="ui-field__req" aria-hidden="true"> *</span>
         </p>
-        <div
-          role="radiogroup"
+        <RadioGroup
+          options={PLATFORMS}
+          value={showCustomPlatform ? 'Other' : (PLATFORMS as readonly string[]).includes(form.platform) ? (form.platform as (typeof PLATFORMS)[number]) : null}
+          onChange={(p) => {
+            setOtherPlatform(p === 'Other');
+            setField('platform', p === 'Other' ? '' : p);
+            if (!form.name.trim() && p !== 'Other') {
+              setField('name', `${p} GT`);
+            }
+          }}
           aria-labelledby="which-test-label"
-          aria-required="true"
+          aria-required
           aria-invalid={!showCustomPlatform && Boolean(fieldErrors.platform) ? true : undefined}
           aria-describedby={!showCustomPlatform && fieldErrors.platform ? 'log-platform-error' : undefined}
           className="rd-log-platforms"
         >
-          {PLATFORMS.map((p, idx) => {
-            const active = p === 'Other' ? showCustomPlatform : !showCustomPlatform && form.platform === p;
-            return (
-              <button
-                key={p}
-                ref={idx === 0 ? firstPlatformRadioRef : undefined}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
-                onClick={() => {
-                  setOtherPlatform(p === 'Other');
-                  setField('platform', p === 'Other' ? '' : p);
-                  if (!form.name.trim() && p !== 'Other') {
-                    setField('name', `${p} GT`);
-                  }
-                }}
-              >
-                {p}
-              </button>
-            );
-          })}
-        </div>
+          {({option: p, index: idx, checked: active, optionProps}) => (
+            <button
+              key={p}
+              type="button"
+              {...optionProps}
+              ref={(node) => {
+                optionProps.ref(node);
+                if (idx === 0) firstPlatformRadioRef.current = node;
+              }}
+              className={`rd-log-platform${active ? ' rd-log-platform--on' : ''}`}
+            >
+              {p}
+            </button>
+          )}
+        </RadioGroup>
         {!showCustomPlatform && fieldErrors.platform ? (
           <p id="log-platform-error" className="ui-field__error" style={{marginTop: 6}}>
             {fieldErrors.platform}
