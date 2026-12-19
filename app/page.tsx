@@ -4,7 +4,7 @@ import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
 import {activity, home, myRole, onboardingState, progress, queueCounts, resolvedIssuesCount, todayTrapSummary} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
-import {BottomNav, StudentAppBar} from '../components/ui';
+import {StudentShell} from '../components/student/StudentShell';
 import {AccessShell} from './shell';
 
 export const dynamic = 'force-dynamic';
@@ -37,8 +37,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
   if (!prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
-   <>
-    <StudentAppBar showGuide={obOn} />
+   <StudentShell showGuide={obOn}>
     <main id="main-content" tabIndex={-1} className="student-main">
      <Today
       trapSummary={trapSummary}
@@ -50,8 +49,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
       resolvedIssues={resolvedIssues ?? 0}
      />
     </main>
-    <BottomNav />
-   </>
+   </StudentShell>
   );
  }
  if (role !== 'reviewer' && role !== 'lead_reviewer') {

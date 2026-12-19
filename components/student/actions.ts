@@ -29,6 +29,7 @@ import {
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
+import {createResilient, type ActionFailure} from '../../lib/resilient-action';
 import type {HuntItem} from '../../lib/traps';
 
 const serverActions = {
@@ -59,8 +60,13 @@ const serverActions = {
   tagMissAction,
 };
 
-export type StudentActions = typeof serverActions;
-type Failure = {ok: false; message: string; sessionExpired?: boolean; versionChanged?: boolean};
+type ServerActions = typeof serverActions;
+export type {ActionFailure};
+export type StudentActions = {
+  [K in keyof ServerActions]: (
+    ...args: Parameters<ServerActions[K]>
+  ) => Promise<Awaited<ReturnType<ServerActions[K]>> | ActionFailure>;
+};
 
 /** A request key for one student action: reuse it when the same action is sent again. */
 export const newRequestKey = (): string => crypto.randomUUID();
@@ -85,25 +91,11 @@ function succeeded(result: unknown): boolean {
 // retries the newest snapshot on failure and must not blindly replay stale payloads.
 const NO_RETRY = new Set(['saveMockAnswersAction']);
 
-function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
-  return async (...args: A) => {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        const result = await action(...args);
-        if (CHANGES_DATA.has(name) && succeeded(result)) markDataChanged();
-        return result;
-      } catch (error) {
-        const text = error instanceof Error ? error.message : '';
-        if (/server action/i.test(text)) {
-          return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
-        }
-        if (NO_RETRY.has(name) || attempt >= 1) {
-          return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
-        }
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
-    }
-  };
+function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | ActionFailure> {
+  return createResilient(action, {
+    onSuccess: CHANGES_DATA.has(name) ? markDataChanged : undefined,
+    noRetry: NO_RETRY.has(name),
+  });
 }
 
 export const realActions = Object.fromEntries(

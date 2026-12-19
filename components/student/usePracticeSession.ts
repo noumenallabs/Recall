@@ -4,8 +4,8 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
-import {resolvePracticeShortcut} from '../../lib/practice-session';
-import {replayAnswerAction, type StudentActions} from './actions';
+import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
   itemId: string;
@@ -272,6 +272,20 @@ export function usePracticeSession({
     [preview],
   );
 
+  const handleAnswerFailure = useCallback(
+    (payload: OfflineAnswerPayload, result: ActionFailure): string => {
+      const decision = shouldEnqueueAnswerFailure(result);
+      if (decision.enqueue) {
+        const queued = enqueueOfflineAnswer(payload, {sessionExpired: decision.sessionExpired});
+        if (decision.networkError && queued) {
+          return 'Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.';
+        }
+      }
+      return result.message;
+    },
+    [enqueueOfflineAnswer],
+  );
+
   const toggleSources = useCallback(() => {
     setSourcesOpen((v) => !v);
     setReportOpen(false);
@@ -302,6 +316,7 @@ export function usePracticeSession({
     flushing,
     flushQueued,
     enqueueOfflineAnswer,
+    handleAnswerFailure,
     sourcesOpen,
     reportOpen,
     toggleSources,

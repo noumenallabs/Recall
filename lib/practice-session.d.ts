@@ -30,3 +30,7 @@ export function resolvePracticeShortcut(input: {
 }): PracticeShortcutAction | null;
 
 export function formatReviewDue(iso?: string | null, todayIso?: string | null): string | null;
+
+export function shouldEnqueueAnswerFailure(
+  result?: {ok?: boolean; networkError?: boolean; sessionExpired?: boolean; versionSkew?: boolean} | null,
+): {enqueue: boolean; sessionExpired: boolean; networkError: boolean};
