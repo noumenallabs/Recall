@@ -4,16 +4,32 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
+import {notifyOfflineStateChange} from '../../lib/offline-pack';
 import {resolvePracticeShortcut} from '../../lib/practice-session';
 import {replayAnswerAction, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
   itemId: string;
   versionId: string;
+  title?: string;
   selectedIndices: number[];
   confidence: Confidence | null;
   mode: Mode;
   requestKey: string;
+};
+
+export type SyncedAnswerSummary = {
+  itemId: string;
+  title: string;
+  correct: boolean;
+  confidence: Confidence | null;
+  dueOn: string | null;
+};
+
+export type SyncedVersionNotice = {
+  itemId: string;
+  title: string;
+  versionId: string;
 };
 
 function currentProfileScope(): string {
@@ -22,6 +38,21 @@ function currentProfileScope(): string {
     return window.localStorage.getItem('recall.profile') || 'default';
   } catch {
     return 'default';
+  }
+}
+
+function readStoredAuthMode(): {guestMode: boolean; allowSignIn: boolean} {
+  if (typeof window === 'undefined') return {guestMode: false, allowSignIn: true};
+  try {
+    const raw = window.localStorage.getItem('recall.authMode');
+    if (!raw) return {guestMode: false, allowSignIn: true};
+    const parsed = JSON.parse(raw) as {guestMode?: boolean; allowSignIn?: boolean};
+    return {
+      guestMode: Boolean(parsed.guestMode),
+      allowSignIn: Boolean(parsed.allowSignIn),
+    };
+  } catch {
+    return {guestMode: false, allowSignIn: true};
   }
 }
 
@@ -43,6 +74,10 @@ export type UsePracticeSessionOptions = {
   disableIntervalPreviewFetch?: boolean;
   /** Optional callback invoked after reveal verdict paint (e.g. performance measurement). */
   onRevealPainted?: () => void;
+  /** Whether guest mode is active on this deployment (enables one-tap session renewal). */
+  guestMode?: boolean;
+  /** Whether email invite sign-in (SMTP) is configured on this deployment. */
+  allowSignIn?: boolean;
 };
 
 export function usePracticeSession({
@@ -61,19 +96,39 @@ export function usePracticeSession({
   onAdvance,
   disableIntervalPreviewFetch = false,
   onRevealPainted,
+  guestMode,
+  allowSignIn,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [saveBusy, setSaveBusy] = useState(false);
   const [queuedCount, setQueuedCount] = useState(0);
   const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
+  const [syncedResults, setSyncedResults] = useState<SyncedAnswerSummary[]>([]);
+  const [syncedVersionChanged, setSyncedVersionChanged] = useState<SyncedVersionNotice[]>([]);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
   const flushingRef = useRef(false);
+  const [renewBusy, setRenewBusy] = useState(false);
+  const [renewError, setRenewError] = useState<string | null>(null);
+  const [canRenewGuest, setCanRenewGuest] = useState<boolean>(() => Boolean(guestMode));
+  const [canEmailSignIn, setCanEmailSignIn] = useState<boolean>(() => allowSignIn ?? true);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
+
+  // Sync auth mode flags from localStorage when not explicitly provided via server props.
+  useEffect(() => {
+    if (guestMode !== undefined || allowSignIn !== undefined) {
+      setCanRenewGuest(Boolean(guestMode));
+      setCanEmailSignIn(Boolean(allowSignIn));
+      return;
+    }
+    const stored = readStoredAuthMode();
+    setCanRenewGuest(stored.guestMode);
+    setCanEmailSignIn(stored.allowSignIn);
+  }, [allowSignIn, guestMode]);
 
   // Fetch spaced-repetition interval preview whenever the active item changes.
   useEffect(() => {
@@ -110,6 +165,7 @@ export function usePracticeSession({
     if (flushingRef.current) return;
     flushingRef.current = true;
     setFlushing(true);
+    const newlyGraded: SyncedAnswerSummary[] = [];
     try {
       const result = await flushOfflineQueue(
         async (entry: OfflineAction) => {
@@ -122,7 +178,16 @@ export function usePracticeSession({
             mode: p.mode,
             requestKey: p.requestKey,
           });
-          if (r.ok) return {ok: true};
+          if (r.ok) {
+            newlyGraded.push({
+              itemId: p.itemId,
+              title: p.title || 'Question',
+              correct: r.data.correct,
+              confidence: p.confidence,
+              dueOn: r.data.dueOn,
+            });
+            return {ok: true};
+          }
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),
@@ -135,7 +200,22 @@ export function usePracticeSession({
       );
       const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
       setQueuedCount(liveRemaining);
-      if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
+      notifyOfflineStateChange();
+      if (newlyGraded.length > 0) {
+        setSyncedResults((prev) => [...prev, ...newlyGraded]);
+      }
+      if (result.versionChanged.length > 0) {
+        setQueuedVersionChanged((n) => n + result.versionChanged.length);
+        const notices = result.versionChanged.map((entry) => {
+          const p = (entry.payload ?? entry) as {itemId?: string; title?: string; versionId?: string};
+          return {
+            itemId: typeof p.itemId === 'string' ? p.itemId : '',
+            title: typeof p.title === 'string' && p.title ? p.title : 'Question',
+            versionId: typeof p.versionId === 'string' ? p.versionId : '',
+          };
+        });
+        setSyncedVersionChanged((prev) => [...prev, ...notices]);
+      }
       if (result.sessionExpired) {
         setSessionExpired(true);
       } else if (liveRemaining === 0) {
@@ -146,6 +226,39 @@ export function usePracticeSession({
       setFlushing(false);
     }
   }, [preview]);
+
+  const renewGuestAndFlush = useCallback(async () => {
+    if (renewBusy) return;
+    setRenewBusy(true);
+    setRenewError(null);
+    try {
+      const res = await fetch('/start', {
+        method: 'POST',
+        headers: {Accept: 'application/json', 'X-Recall-Renew': '1'},
+        credentials: 'same-origin',
+      });
+      if (!res.ok) {
+        setRenewError('Could not renew your guest session. Try again.');
+        return;
+      }
+      const data = (await res.json().catch(() => null)) as {ok?: boolean} | null;
+      if (!data?.ok) {
+        setRenewError('Could not renew your guest session. Try again.');
+        return;
+      }
+      setSessionExpired(false);
+      await flushQueued();
+    } catch {
+      setRenewError('Could not reach Recall to renew your guest session. Check your connection and try again.');
+    } finally {
+      setRenewBusy(false);
+    }
+  }, [flushQueued, renewBusy]);
+
+  const dismissSyncSummary = useCallback(() => {
+    setSyncedResults([]);
+    setSyncedVersionChanged([]);
+  }, []);
 
   useEffect(() => {
     if (preview || typeof window === 'undefined') return;
@@ -265,6 +378,7 @@ export function usePracticeSession({
         scope,
       );
       setQueuedCount(list.length);
+      notifyOfflineStateChange();
       if (options?.sessionExpired) setSessionExpired(true);
       setSyncState('local');
       return true;
@@ -296,11 +410,19 @@ export function usePracticeSession({
     toggleSave,
     queuedCount,
     queuedVersionChanged,
+    syncedResults,
+    syncedVersionChanged,
+    dismissSyncSummary,
     sessionExpired,
     syncState,
     setSyncState,
     flushing,
     flushQueued,
+    renewBusy,
+    renewError,
+    canRenewGuest,
+    canEmailSignIn,
+    renewGuestAndFlush,
     enqueueOfflineAnswer,
     sourcesOpen,
     reportOpen,

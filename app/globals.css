@@ -3416,6 +3416,11 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   margin: 0 auto;
 }
 .pwa-banner__text { margin: 0; }
+.pwa-banner__text--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
 .pwa-banner__actions { display: inline-flex; gap: var(--space-2); }
 .pwa-banner__btn {
   min-height: 36px;
@@ -3429,6 +3434,8 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   cursor: pointer;
 }
 .pwa-banner__dismiss {
+  display: inline-flex;
+  align-items: center;
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--line-strong);
@@ -3436,6 +3443,7 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   background: var(--surface);
   color: var(--ink-2);
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -4702,6 +4710,38 @@ body:has(.ui-nav__pending[data-pending="true"]) main {
   margin-top: var(--space-4);
 }
 .error-view__ref { margin-top: var(--space-4); font-size: 13px; }
+.error-view__ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.error-view__ref-row .error-view__ref { margin-top: 0; }
+.mp-sync-summary {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+.mp-sync-summary__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.mp-sync-summary__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
 
 /* Coach subject rows: on a narrow screen the bar and count drop under the name rather than
    squeezing it until "Pharmacology" breaks mid-word. */

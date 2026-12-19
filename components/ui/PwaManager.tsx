@@ -1,8 +1,12 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 import {BrandMark} from '../svg/BrandMark';
 import {OfflineSyncGlyph} from '../svg/ExamPrimitives';
+import {getOfflineQueueCount} from '../../lib/offline-queue';
+import {OFFLINE_STATE_EVENT, readOfflinePackMeta} from '../../lib/offline-pack';
 import {useAnnouncer} from './LiveRegion';
 
 const SESSION_COUNT_KEY = 'recall.pwa.sessions';
@@ -14,17 +18,29 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{outcome: 'accepted' | 'dismissed'}>;
 };
 
+function currentProfileScope(): string {
+  try {
+    return window.localStorage.getItem('recall.profile') || 'default';
+  } catch {
+    return 'default';
+  }
+}
+
 export type PwaManagerProps = {
   /** Renders a deterministic banner state inline for /kit visual QA without side effects. */
   previewState?: 'offline' | 'install';
 };
 
 /**
- * Registers the Recall service worker, shows a calm offline banner when disconnected,
- * and offers an install prompt after the learner's 3rd session (A16).
+ * Registers the Recall service worker, shows offline pack availability and pending sync counts
+ * when disconnected, and offers an install prompt after the learner's 3rd session (A16).
  */
 export function PwaManager({previewState}: PwaManagerProps = {}) {
+  const pathname = usePathname();
+  const onPracticeRoute = pathname === '/practice' || pathname === '/offline-practice';
   const [offline, setOffline] = useState(previewState === 'offline');
+  const [cachedPackCount, setCachedPackCount] = useState(0);
+  const [pendingCount, setPendingCount] = useState(0);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(previewState === 'install');
   const {announceAssertive, announcePolite} = useAnnouncer();
@@ -37,12 +53,18 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
       void navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
-    const syncOnline = () => {
+    const syncOfflineState = () => {
       setOffline(!navigator.onLine);
+      const scope = currentProfileScope();
+      const meta = readOfflinePackMeta(window.localStorage, scope);
+      setCachedPackCount(meta?.count ?? 0);
+      setPendingCount(getOfflineQueueCount(window.localStorage, scope));
     };
-    syncOnline();
-    window.addEventListener('online', syncOnline);
-    window.addEventListener('offline', syncOnline);
+    syncOfflineState();
+    window.addEventListener('online', syncOfflineState);
+    window.addEventListener('offline', syncOfflineState);
+    window.addEventListener('storage', syncOfflineState);
+    window.addEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
 
     let sessions = Number(window.localStorage.getItem(SESSION_COUNT_KEY) ?? '0');
     if (!Number.isFinite(sessions) || sessions < 0) sessions = 0;
@@ -61,8 +83,10 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
     window.addEventListener('beforeinstallprompt', onInstallPrompt);
 
     return () => {
-      window.removeEventListener('online', syncOnline);
-      window.removeEventListener('offline', syncOnline);
+      window.removeEventListener('online', syncOfflineState);
+      window.removeEventListener('offline', syncOfflineState);
+      window.removeEventListener('storage', syncOfflineState);
+      window.removeEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
       window.removeEventListener('beforeinstallprompt', onInstallPrompt);
     };
   }, [previewState]);
@@ -87,11 +111,15 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
     const wasOffline = prevOfflineRef.current;
     prevOfflineRef.current = offline;
     if (offline && !wasOffline) {
-      announceAssertive('You’re offline. Answers you’ve already checked are saved. Reconnect to check new ones.');
+      announceAssertive(
+        cachedPackCount > 0
+          ? `Offline pack ready with ${cachedPackCount} ${cachedPackCount === 1 ? 'question' : 'questions'}. Keep practising; answers queue locally.`
+          : 'You’re offline. No daily pack cached on this device yet.',
+      );
     } else if (!offline && wasOffline) {
       announcePolite('You’re back online.');
     }
-  }, [previewState, offline, announceAssertive, announcePolite]);
+  }, [previewState, offline, cachedPackCount, announceAssertive, announcePolite]);
 
   useEffect(() => {
     if (previewState) return;
@@ -104,15 +132,54 @@ export function PwaManager({previewState}: PwaManagerProps = {}) {
 
   const isOffline = previewState ? previewState === 'offline' : offline;
   const isInstall = previewState ? previewState === 'install' : showInstall;
-  if (!isOffline && !isInstall) return null;
+  const effectivePendingCount = previewState ? 0 : pendingCount;
+  if (!isOffline && effectivePendingCount === 0 && !isInstall) return null;
+
+  const pendingLabel =
+    effectivePendingCount > 0
+      ? `${effectivePendingCount} ${effectivePendingCount === 1 ? 'answer' : 'answers'} pending sync`
+      : null;
 
   return (
     <div className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'}>
       {isOffline ? (
-        <p className="pwa-banner__text" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
-          <OfflineSyncGlyph mode="offline" size={16} />
-          <span>You’re offline. Answers you’ve already checked are saved. Reconnect to check new ones.</span>
-        </p>
+        <div className="pwa-banner__row">
+          <p className="pwa-banner__text pwa-banner__text--icon">
+            <OfflineSyncGlyph mode="offline" size={16} />
+            <span>
+              {cachedPackCount > 0 ? (
+                <>
+                  <strong>Offline pack ready</strong> ({cachedPackCount} {cachedPackCount === 1 ? 'question' : 'questions'})
+                  {pendingLabel ? ` · ${pendingLabel}` : ' · Keep practising; answers queue locally.'}
+                </>
+              ) : (
+                <>
+                  <strong>You’re offline.</strong> No daily pack cached on this device yet
+                  {pendingLabel ? ` · ${pendingLabel}` : '.'}
+                </>
+              )}
+            </span>
+          </p>
+          {cachedPackCount > 0 && !onPracticeRoute && !previewState ? (
+            <Link href="/practice" className="pwa-banner__dismiss">
+              Open Today’s paper
+            </Link>
+          ) : null}
+        </div>
+      ) : effectivePendingCount > 0 ? (
+        <div className="pwa-banner__row">
+          <p className="pwa-banner__text pwa-banner__text--icon">
+            <OfflineSyncGlyph mode="syncing" size={16} />
+            <span>
+              <strong>{pendingLabel}.</strong> Open Today’s paper to review synced results.
+            </span>
+          </p>
+          {!onPracticeRoute && !previewState ? (
+            <Link href="/practice" className="pwa-banner__dismiss">
+              Open Today’s paper
+            </Link>
+          ) : null}
+        </div>
       ) : (
         <div className="pwa-banner__row">
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>

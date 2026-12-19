@@ -197,7 +197,7 @@ export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]}
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
 export type MockReviewOutcome='wrong'|'skipped'|'correct';
-export type MockReviewItem={itemIndex:number;itemId:string;sectionIndex:number;title:string;subject:string;stem:string;
+export type MockReviewItem={itemIndex:number;itemId:string;versionId:string;sectionIndex:number;title:string;subject:string;stem:string;
  options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
  marked:boolean;outcome:MockReviewOutcome};
 /** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
@@ -206,6 +206,8 @@ export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('selec
 export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
 /** Questions answered Sure at baseline and missed on the day-30 recheck (same version), as a practice set. */
 export const recheckDroppedSet=(limit=20)=>optionalRpc<QuizItem[]>('select traps.recheck_dropped_set($1) as r',[limit]);
+/** A single currently released question for targeted practice (e.g. from a fixed question report). */
+export const practiceItem=(itemId:string)=>optionalRpc<QuizItem>('select traps.practice_item($1::uuid) as r',[itemId]);
 
 export async function logGt(input:{platform:string;name:string;takenOn:string;nextOn:string|null;answered:number|null;flagged:number|null;requestKey:string|null}){
  return rpc<string>('select traps.log_gt($1,$2,$3::date,$4::date,$5,$6,$7::uuid) as r',[input.platform,input.name,input.takenOn,input.nextOn,input.answered,input.flagged,input.requestKey]);

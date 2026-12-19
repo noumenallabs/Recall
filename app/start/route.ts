@@ -16,6 +16,17 @@ export async function POST(req: NextRequest) {
   if (!sameSite) return new NextResponse(null, {status: 403});
   let result: Awaited<ReturnType<typeof startGuest>> = false;
   try { result = await startGuest(); } catch { /* falls through to the retry message */ }
+  const wantsJson = (req.headers.get('accept') ?? '').includes('application/json')
+    || req.headers.get('x-recall-renew') === '1';
+  if (wantsJson) {
+    if (result === 'guest-onboarding' || result === 'guest' || result === 'member') {
+      return NextResponse.json(
+        {ok: true, role: result === 'member' ? 'member' : 'guest'},
+        {status: 200, headers: {'Cache-Control': 'no-store'}},
+      );
+    }
+    return NextResponse.json({ok: false, message: 'Could not renew guest session.'}, {status: 503, headers: {'Cache-Control': 'no-store'}});
+  }
   // When onboarding is enabled, send new guests to /onboarding (which has a one-click skip to
   // /diagnostic?from=start); returning guests go straight to their baseline.
   const guestDest = result === 'guest-onboarding' && onboardingEnabled()

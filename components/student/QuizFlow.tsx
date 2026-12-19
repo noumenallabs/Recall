@@ -26,8 +26,11 @@ import {
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
+import {saveOfflineDailyPack} from '../../lib/offline-pack';
+import {formatReviewDue} from '../../lib/practice-session';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {report as reportPerf} from '../../lib/perf-client';
+import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {AnswerStrip} from './charts/AnswerStrip';
@@ -35,7 +38,7 @@ import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {FirstQuestionNote} from './FirstQuestionNote';
 import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
-import {usePracticeSession} from './usePracticeSession';
+import {usePracticeSession, type SyncedAnswerSummary, type SyncedVersionNotice} from './usePracticeSession';
 
 export {MissPicker};
 
@@ -94,6 +97,15 @@ const ANSWER_MODE = {
   bank: 'practice',
 } as const;
 
+function currentProfileScope(): string {
+  if (typeof window === 'undefined') return 'default';
+  try {
+    return window.localStorage.getItem('recall.profile') || 'default';
+  } catch {
+    return 'default';
+  }
+}
+
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -107,6 +119,9 @@ export function QuizFlow({
   extra = false,
   showFirstNote = false,
   exam = 'neetpg',
+  guestMode,
+  allowSignIn,
+  fromOfflineCache = false,
 }: {
   mode: QuizMode;
   items: QuizItem[];
@@ -123,6 +138,12 @@ export function QuizFlow({
   /** Baseline check only: shows a one-time margin note on the first question when onboarding is enabled. */
   showFirstNote?: boolean;
   exam?: 'neetpg' | 'inicet';
+  /** Whether guest mode is active on this deployment (enables one-tap session renewal). */
+  guestMode?: boolean;
+  /** Whether email invite sign-in (SMTP) is configured on this deployment. */
+  allowSignIn?: boolean;
+  /** True when mounted from the cached offline daily pack shell. */
+  fromOfflineCache?: boolean;
 }) {
   const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<QuizItem[]>(() => (pagedRun ? pagedRun.initialItems : initialItems));
@@ -140,6 +161,8 @@ export function QuizFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
+  const [deferredLocal, setDeferredLocal] = useState(false);
+  const [deferredCount, setDeferredCount] = useState(0);
   const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
@@ -242,6 +265,17 @@ export function QuizFlow({
     }
   }, [checkpointOpen, fetchingMore, finished, hasMore, index, items.length, pagedRun]);
 
+  // Cache Today's paper (stems, options, itemIds, versionIds — never keys/rationales) in IndexedDB when loaded online.
+  useEffect(() => {
+    if (preview || fromOfflineCache || mode !== 'daily' || extra || initialItems.length === 0) return;
+    if (typeof window === 'undefined') return;
+    const scope = currentProfileScope();
+    void saveOfflineDailyPack(
+      {items: initialItems, answeredBefore: initialAnsweredBefore},
+      {scopeKey: scope},
+    );
+  }, [extra, fromOfflineCache, initialAnsweredBefore, initialItems, mode, preview]);
+
   // Fetch interval preview only as a rolling-deploy fallback when the RPC omitted intervalPreview
   useEffect(() => {
     if (!shouldFetchIntervalPreview(currentItem, {preview, finished, checkpointOpen}) || !currentItem) {
@@ -295,7 +329,7 @@ export function QuizFlow({
   async function check(overrideConfidence?: Confidence) {
     const item = items[index];
     const effectiveConfidence = overrideConfidence ?? confidence;
-    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || sending.current) return;
+    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || deferredLocal || sending.current) return;
     sending.current = true;
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
@@ -311,20 +345,38 @@ export function QuizFlow({
       requestKey: requestKey.current,
     };
 
+    const queueDeferredLocally = () => {
+      if (!session.enqueueOfflineAnswer({...payload, title: item.title})) {
+        setError('Could not reach Recall. Try again.');
+        return;
+      }
+      // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
+      requestKey.current = null;
+      setDeferredLocal(true);
+      setDeferredCount((n) => n + 1);
+      setError(null);
+    };
+
     try {
       const r = await act.answerAction(payload);
       sending.current = false;
       setBusy(false);
       reportPerf('answer', location.pathname, performance.now() - checkStart);
       if (!r.ok) {
+        const isNetworkError = Boolean('networkError' in r && r.networkError);
+        if (isNetworkError) {
+          queueDeferredLocally();
+          return;
+        }
         const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired) {
-          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
+        if (expired && session.enqueueOfflineAnswer({...payload, title: item.title}, {sessionExpired: true})) {
+          requestKey.current = null;
         }
         setError(r.message);
         setSkippable('skippable' in r && Boolean(r.skippable));
         return;
       }
+      requestKey.current = null;
       session.setSyncState('saved');
       setReveal(r.data);
       const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
@@ -336,11 +388,7 @@ export function QuizFlow({
     } catch {
       sending.current = false;
       setBusy(false);
-      if (session.enqueueOfflineAnswer(payload)) {
-        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
-      } else {
-        setError('Could not reach Recall. Try again.');
-      }
+      queueDeferredLocally();
     }
   }
 
@@ -348,6 +396,7 @@ export function QuizFlow({
     requestKey.current = null;
     setError(null);
     setSkippable(false);
+    setDeferredLocal(false);
     session.resetForNextQuestion();
 
     if (pagedRun) {
@@ -398,15 +447,15 @@ export function QuizFlow({
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
-    revealed: Boolean(reveal),
-    locked: Boolean(requestKey.current),
+    revealed: Boolean(reveal) || deferredLocal,
+    locked: Boolean(sending.current) || deferredLocal,
     onSelectOption: (i) => {
-      if (currentItem && !reveal && !requestKey.current) {
+      if (currentItem && !reveal && !deferredLocal && !sending.current) {
         setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
       }
     },
     onSelectConfidence: (value) => {
-      if (!requestKey.current) setConfidence(value);
+      if (!reveal && !deferredLocal && !sending.current) setConfidence(value);
     },
     onCheck: () => {
       void check();
@@ -414,6 +463,8 @@ export function QuizFlow({
     onAdvance: advance,
     disableIntervalPreviewFetch: true,
     onRevealPainted,
+    guestMode,
+    allowSignIn,
   });
 
   function keepGoing() {
@@ -488,6 +539,21 @@ export function QuizFlow({
         nextHref={nextHref}
         backHref={backHref}
         bank={bank}
+        deferredCount={deferredCount}
+        queuedCount={session.queuedCount}
+        sessionExpired={session.sessionExpired}
+        useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
+        flushing={session.flushing}
+        renewBusy={session.renewBusy}
+        renewError={session.renewError}
+        onFlush={() => void session.flushQueued()}
+        onRenewGuest={() => {
+          setError(null);
+          void session.renewGuestAndFlush();
+        }}
+        syncedResults={session.syncedResults}
+        syncedVersionChanged={session.syncedVersionChanged}
+        onDismissSyncSummary={session.dismissSyncSummary}
       />
     );
   }
@@ -519,7 +585,7 @@ export function QuizFlow({
   }
 
   const position = answeredBefore + index;
-  const progressDone = reveal ? position + 1 : position;
+  const progressDone = reveal || deferredLocal ? position + 1 : position;
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
@@ -568,10 +634,10 @@ export function QuizFlow({
       askConfidence
       confidence={confidence}
       onSelect={(i) => {
-        if (!reveal && !requestKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        if (!reveal && !deferredLocal && !sending.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
       }}
       onConfidence={(value) => {
-        if (requestKey.current) return;
+        if (reveal || deferredLocal || sending.current) return;
         setConfidence(value);
       }}
       reveal={reveal}
@@ -585,6 +651,23 @@ export function QuizFlow({
       queuedCount={session.queuedCount}
       queuedVersionChanged={session.queuedVersionChanged}
       sessionExpired={session.sessionExpired}
+      useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
+      renewBusy={session.renewBusy}
+      renewError={session.renewError}
+      onRenewGuest={() => {
+        setError(null);
+        void session.renewGuestAndFlush();
+      }}
+      syncSummary={
+        session.syncedResults.length > 0 || session.syncedVersionChanged.length > 0 ? (
+          <ReconnectSyncSummary
+            syncedResults={session.syncedResults}
+            versionChanged={session.syncedVersionChanged}
+            onDismiss={session.dismissSyncSummary}
+          />
+        ) : undefined
+      }
+      deferredLocal={deferredLocal}
       syncState={session.syncState}
       flushing={session.flushing}
       onFlushQueued={() => void session.flushQueued()}
@@ -686,6 +769,99 @@ function PagedCheckpointSummary({
   );
 }
 
+function ReconnectSyncSummary({
+  syncedResults,
+  versionChanged,
+  onDismiss,
+}: {
+  syncedResults: SyncedAnswerSummary[];
+  versionChanged: SyncedVersionNotice[];
+  onDismiss: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const rightCount = syncedResults.filter((r) => r.correct).length;
+  const wrongCount = syncedResults.length - rightCount;
+  const today = typeof window !== 'undefined' ? todayLocal() : null;
+
+  return (
+    <section className="mp-sync-summary" role="status" aria-live="polite" aria-label="Reconnect sync summary">
+      <div className="mp-offline-banner__row">
+        <div>
+          {syncedResults.length > 0 ? (
+            <p className="ui-small">
+              <strong>
+                Synced {syncedResults.length} queued {syncedResults.length === 1 ? 'answer' : 'answers'}:
+              </strong>{' '}
+              {rightCount} right, {wrongCount} wrong.
+            </p>
+          ) : null}
+          {versionChanged.length > 0 ? (
+            <p className="ui-small">
+              <strong>
+                {versionChanged.length} {versionChanged.length === 1 ? 'question was updated' : 'questions were updated'} while you were offline.
+              </strong>{' '}
+              Answer {versionChanged.length === 1 ? 'the new version' : 'the new versions'} again.
+            </p>
+          ) : null}
+        </div>
+        <div className="student-actions-row">
+          {syncedResults.length > 0 || versionChanged.length > 0 ? (
+            <Button
+              variant="secondary"
+              size="md"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded ? 'Hide details' : 'Review synced items'}
+            </Button>
+          ) : null}
+          <Button variant="ghost" size="md" onClick={onDismiss}>
+            Dismiss
+          </Button>
+        </div>
+      </div>
+
+      {expanded ? (
+        <ul className="mp-sync-summary__list">
+          {syncedResults.map((res, idx) => {
+            const due = formatReviewDue(res.dueOn, today);
+            return (
+              <li key={`${res.itemId}-${idx}`} className="mp-sync-summary__item">
+                <div>
+                  <p className="ui-small">
+                    <strong>{res.correct ? 'Right' : 'Wrong'}</strong> · {res.title}
+                  </p>
+                  {due ? (
+                    <p className="ui-small student-muted">Review again {due}</p>
+                  ) : null}
+                </div>
+                <Link href={`/practice?item=${res.itemId}`} className="ui-small">
+                  Practise again
+                </Link>
+              </li>
+            );
+          })}
+          {versionChanged.map((vc, idx) => (
+            <li key={`vc-${vc.itemId}-${idx}`} className="mp-sync-summary__item">
+              <div>
+                <p className="ui-small">
+                  <strong>Version changed</strong> · {vc.title}
+                </p>
+                <p className="ui-small student-muted">Previous version was not graded.</p>
+              </div>
+              {vc.itemId ? (
+                <Link href={`/practice?item=${vc.itemId}`} className="ui-small">
+                  Answer updated question
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
 function Summary({
   mode,
   answers,
@@ -695,6 +871,18 @@ function Summary({
   backHref = '/bank',
   bank,
   extra = false,
+  deferredCount = 0,
+  queuedCount = 0,
+  sessionExpired = false,
+  useGuestRenewal = false,
+  flushing = false,
+  renewBusy = false,
+  renewError = null,
+  onFlush,
+  onRenewGuest,
+  syncedResults = [],
+  syncedVersionChanged = [],
+  onDismissSyncSummary,
 }: {
   mode: QuizMode;
   extra?: boolean;
@@ -704,6 +892,18 @@ function Summary({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  deferredCount?: number;
+  queuedCount?: number;
+  sessionExpired?: boolean;
+  useGuestRenewal?: boolean;
+  flushing?: boolean;
+  renewBusy?: boolean;
+  renewError?: string | null;
+  onFlush?: () => void;
+  onRenewGuest?: () => void;
+  syncedResults?: SyncedAnswerSummary[];
+  syncedVersionChanged?: SyncedVersionNotice[];
+  onDismissSyncSummary?: () => void;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
@@ -723,6 +923,64 @@ function Summary({
         }
       >
         <p>There are questions left in your saved set.</p>
+      </PracticeSessionSummary>
+    );
+  }
+
+  if (mode === 'daily' && answers.length === 0 && (deferredCount > 0 || queuedCount > 0 || syncedResults.length > 0 || syncedVersionChanged.length > 0)) {
+    return (
+      <PracticeSessionSummary
+        headerLabel={LABEL.daily}
+        mode="daily"
+        heading={
+          queuedCount > 0
+            ? `Saved ${queuedCount} ${queuedCount === 1 ? 'answer' : 'answers'} offline.`
+            : 'Offline answers synced.'
+        }
+        actions={
+          <>
+            <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
+            <LinkButton href="/practice" variant="secondary" size="lg" className="student-cta">Open Today’s paper</LinkButton>
+          </>
+        }
+      >
+        <p className="student-muted">
+          {queuedCount > 0
+            ? 'Your answers are queued on this device for 7 days and will be graded as soon as you reconnect.'
+            : 'Your queued answers were graded on reconnect.'}
+        </p>
+        {queuedCount > 0 ? (
+          <div className="mp-offline-banner" role="status" aria-live="polite">
+            <div className="mp-offline-banner__row">
+              <p className="ui-small">
+                <strong>{queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} pending sync.</strong>
+              </p>
+              {sessionExpired ? (
+                useGuestRenewal && onRenewGuest ? (
+                  <Button variant="primary" size="md" loading={renewBusy} onClick={onRenewGuest}>
+                    Renew guest session &amp; save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                  </Button>
+                ) : (
+                  <LinkButton href="/sign-in" variant="secondary" size="md">
+                    Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
+                  </LinkButton>
+                )
+              ) : onFlush ? (
+                <Button variant="secondary" size="md" loading={flushing} onClick={onFlush}>
+                  Sync {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
+                </Button>
+              ) : null}
+            </div>
+            {renewError ? <p className="student-error" role="alert">{renewError}</p> : null}
+          </div>
+        ) : null}
+        {(syncedResults.length > 0 || syncedVersionChanged.length > 0) && onDismissSyncSummary ? (
+          <ReconnectSyncSummary
+            syncedResults={syncedResults}
+            versionChanged={syncedVersionChanged}
+            onDismiss={onDismissSyncSummary}
+          />
+        ) : null}
       </PracticeSessionSummary>
     );
   }
