@@ -102,7 +102,7 @@ async function onceAs<T>(id:string, sql:string):Promise<{rows:T[]}>{
  }
 }
 // Starts a guest: an anonymous account (session cookie set via nextCookies) that joins as a student.
-export async function startGuest(): Promise<'guest' | 'member' | false>{
+export async function startGuest(): Promise<'guest-onboarding' | 'guest' | 'member' | false>{
  const p=provider();
  if(!p.cfg.guest)return false;
  // Reuse a live session: Better Auth refuses a second anonymous sign-in, so a guest whose first
@@ -112,8 +112,22 @@ export async function startGuest(): Promise<'guest' | 'member' | false>{
  if(existing&&(existing as {isAnonymous?:boolean}).isAnonymous!==true)return 'member';
  const id=existing?.id??(await p.auth.api.signInAnonymous({headers:await headers()}))?.user?.id;
  if(!id)return false;
- await onceAs(id,'select traps.join_as_guest()');
- return 'guest';
+ if(process.env.RECALL_ONBOARDING!=='1'){
+  await onceAs(id,'select traps.join_as_guest()');
+  return 'guest';
+ }
+ const c=await p.reviewDb.connect();
+ let needsOnboarding=false;
+ try{
+  await beginAs(c,id);
+  await c.query('select traps.join_as_guest()');
+  const ob=await c.query<{r:{completedAt:string|null;skippedAt:string|null;hasActivity:boolean}|null}>('select traps.onboarding_state() as r');
+  const st=ob.rows[0]?.r;
+  needsOnboarding=Boolean(st&&!st.completedAt&&!st.skippedAt&&!st.hasActivity);
+  await c.query('commit');
+ }catch(error){await c.query('rollback').catch(()=>{});throw error;}
+ finally{c.release();}
+ return needsOnboarding?'guest-onboarding':'guest';
 }
 export async function otpRequest(email:string){
  const p=provider();

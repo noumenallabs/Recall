@@ -23,6 +23,7 @@ import {
   Stat,
   StudentAppBar,
   SubjectMark,
+  Tabs,
   Tag,
   TextField,
   Timeline,
@@ -294,6 +295,15 @@ export function KitLab() {
                     {id: 'all', label: 'All'},
                     {id: 'saved', label: 'Saved'},
                     {id: 'contrasts', label: 'Contrasts'},
+                  ]}
+                />
+                <p className="kit-note">Tabs (accessible tablist with keyboard arrow navigation and tabpanels).</p>
+                <Tabs
+                  label="Analytics views demo"
+                  defaultValue="overview"
+                  items={[
+                    {id: 'overview', label: 'Overview', content: <p className="ui-small">Overview tabpanel content.</p>},
+                    {id: 'subjects', label: 'Subjects', content: <p className="ui-small">Subjects tabpanel content.</p>},
                   ]}
                 />
               </div>

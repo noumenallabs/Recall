@@ -16,7 +16,10 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
  readyNow:number;later:number;waiting:number;cleared:number;disputedOnly:number};
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
-export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type ReminderChannel='email'|'push';
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel};
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
+export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
 export type LatestGtSummary={gtId:string;name:string;traps:number};
 export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
@@ -42,7 +45,7 @@ export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckC
  byConfidence?:{sure:ComparisonConfidencePair;unsure:ComparisonConfidencePair;guess:ComparisonConfidencePair};
  sureDropped?:{itemId:string;conceptId:string;title:string}[]};
 export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
-export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
+export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
@@ -72,10 +75,12 @@ export type QuestionIssueRow={id:string;itemId:string;versionId:string;kind:stri
 export type ContrastCard={cardId:string;versionId:string;conceptA:string;conceptB:string;titleA:string;titleB:string;subject:string|null;
  rows:{feature:string;a:string;b:string}[];tell:string;sources:{label:string;url:string}[];reviewBasis:'ai'|'clinician'|null};
 export type MockProfileId='neet-pg'|'ini-cet';
+export type ServerMockSection={index:number;label:string;startIndex:number;endIndex:number;durationSeconds?:number;
+ startedAt?:string|null;deadlineAt?:string|null;locked?:boolean;lockedAt?:string|null};
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
- totalItems:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
+ totalItems:number;activeSectionIndex:number;lastVisitedIndex?:number;sections:ServerMockSection[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
@@ -180,17 +185,22 @@ export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('selec
 // Phase 4 RPCs (server-graded timed mock)
 export type MockAnswerInput={itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
+export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);
+export const advanceMockSection=(sessionId:string,expectedSection:number|null=null)=>
+ optionalRpc<ServerMockSession>('select traps.advance_mock_section($1::uuid,$2) as r',[sessionId,expectedSection]);
 export const saveMockAnswers=(input:{sessionId:string;answers:MockAnswerInput[]})=>
  optionalRpc<{ok:boolean;savedCount:number;savedAt:string}>('select traps.save_mock_answers($1::uuid,$2::jsonb) as r',
   [input.sessionId,JSON.stringify(input.answers)]);
 export const submitMock=(sessionId:string)=>optionalRpc<ServerMockResult>('select traps.submit_mock($1::uuid) as r',[sessionId]);
 export const recentMocks=(limit=10)=>optionalRpc<RecentMockRow[]>('select traps.recent_mocks($1) as r',[limit]);
-export type MockReviewItem={itemIndex:number;itemId:string;title:string;subject:string;stem:string;
- options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null};
-/** Wrong answers in a submitted mock, with keys and rationales. Refused before submission. */
+export type MockReviewOutcome='wrong'|'skipped'|'correct';
+export type MockReviewItem={itemIndex:number;itemId:string;sectionIndex:number;title:string;subject:string;stem:string;
+ options:{text:string;rationale:string|null}[];selectedIndices:number[];answerIndices:number[];confidence:'sure'|'unsure'|'guess'|null;
+ marked:boolean;outcome:MockReviewOutcome};
+/** All items in a submitted mock with outcomes, keys, and rationales. Refused before submission. */
 export const mockReview=(sessionId:string)=>optionalRpc<MockReviewItem[]>('select traps.mock_review($1::uuid) as r',[sessionId]);
 /** The mock's Sure-and-wrong questions as a practice set (no keys). */
 export const mockMissesSet=(sessionId:string,limit=20)=>optionalRpc<QuizItem[]>('select traps.mock_misses_set($1::uuid,$2) as r',[sessionId,limit]);
@@ -218,14 +228,21 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  });
  return {...graded,sources};
 }
-export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
+export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null]);
+export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
+export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
+ rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);
+export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:string})=>
+ rpc<boolean>('select traps.save_push_subscription($1,$2,$3) as r',[input.endpoint,input.p256dh,input.auth]);
+export const deletePushSubscription=(endpoint:string|null=null)=>
+ rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
 }
-export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
- rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
+ rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
 export const finishOnboarding=(intent:'complete'|'skip')=>
  rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
 export const markTipSeen=(tipId:'traps'|'progress'|'log')=>

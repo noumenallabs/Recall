@@ -9,14 +9,18 @@ import {
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
   deleteMyDataAction,
+  deletePushSubscriptionAction,
   diagnosticSummaryAction,
   huntAction,
   logGtAction,
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
+  advanceMockSectionAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -41,11 +45,15 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  advanceMockSectionAction,
   saveMockAnswersAction,
   submitMockAction,
   nextCardAction,
   huntAction,
   setPrefsAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
+  deletePushSubscriptionAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
   tagMissAction,
@@ -175,12 +183,15 @@ export const previewActions: StudentActions = {
   answerAction: async (input) => {
     await wait();
     const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === PREVIEW_ANSWER_INDEX;
+    const tomorrow = new Date(Date.now() + 86_400_000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const dueOn = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
     return {
       ok: true,
       data: {
         correct,
         versionId: input.versionId, answerIndex: PREVIEW_ANSWER_INDEX, answerIndices: [PREVIEW_ANSWER_INDEX],
-        dueOn: null, sources: [],
+        dueOn, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
@@ -265,6 +276,7 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
@@ -277,6 +289,26 @@ export const previewActions: StudentActions = {
     return {ok: true, data: PREVIEW_HUNT};
   },
   setPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  savePlannerAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        targetSitting: input.examDate,
+        dailyMinutes: input.dailyMinutes,
+        dailyTarget: Math.max(5, Math.floor(input.dailyMinutes / 1.5)),
+        missedDays: 0,
+      },
+    };
+  },
+  savePushSubscriptionAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deletePushSubscriptionAction: async () => {
     await wait();
     return {ok: true, data: true};
   },
