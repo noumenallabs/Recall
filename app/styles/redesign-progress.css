@@ -189,7 +189,7 @@
 }
 
 .ms2-subj-row__due[data-empty="true"] {
-  color: var(--line-strong);
+  color: var(--ink-3);
 }
 
 /* Why you missed rows */
@@ -377,7 +377,7 @@
 
 .mt2-tab[aria-current="page"] {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--control-border);
   color: var(--ink);
   box-shadow: var(--shadow-1);
 }
@@ -409,7 +409,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   color: var(--ink);
   font-size: 14px;

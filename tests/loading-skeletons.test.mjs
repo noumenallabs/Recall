@@ -62,7 +62,7 @@ test('LinkButton and Today secondary link use useLinkStatus() with spinner and a
   assert.match(button, /<PendingLink/);
 
   const today = src('components/student/Today.tsx');
-  assert.match(today, /<PendingLink[^>]*href="\/hunt"/);
+  assert.match(today, /<PendingLink[^>]*href="\/bank"/);
 });
 
 test('SetBuilder wraps startSet() with useTransition() and passes loading state to Button', () => {
