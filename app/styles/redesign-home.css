@@ -6,7 +6,7 @@ main:has(.h2-home) {
 }
 
 .h2-home {
-  width: min(1040px, 100%);
+  width: min(var(--container-wide), 100%);
   margin: 0 auto;
   display: grid;
   gap: 14px;
@@ -309,7 +309,7 @@ main:has(.h2-home) {
 
 /* On a phone, stretch every tile by the same amount so the larger subjects have room for their
    mark above the name and count; areas stay proportional. */
-@media (max-width: 600px) {
+@media (max-width: 639px) {
   .h2-treemap { aspect-ratio: 350 / 224; }
 }
 
@@ -387,6 +387,50 @@ main:has(.h2-home) {
   bottom: 5px;
   width: 9px;
   height: 9px;
+  border-radius: 50%;
+  border: 1.8px solid var(--pen);
+  background: var(--surface);
+}
+
+.h2-treemap__overflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h2-treemap__chip {
+  min-width: 24px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.h2-treemap__chip--due {
+  background: var(--accent-soft);
+}
+
+.h2-treemap__chip:hover {
+  border-color: var(--ink-blue);
+}
+
+.h2-treemap__chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.h2-treemap__chip-count {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.h2-treemap__chip-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
   border-radius: 50%;
   border: 1.8px solid var(--pen);
   background: var(--surface);

@@ -83,7 +83,7 @@ function ConceptStateMark({state}: {state: ConceptState}) {
           height="13.5"
           rx="2.5"
           fill="var(--surface)"
-          stroke="var(--line-strong)"
+          stroke="var(--chart-unseen)"
           strokeWidth="1.25"
         />
       )}

@@ -146,7 +146,7 @@ export function CalibrationCoach({
       ) : null}
 
       <div className="home-actions">
-        <Link href="/blind" className="ui-btn ui-btn--secondary">
+        <Link href="/practice?queue=confident_misses" className="ui-btn ui-btn--secondary">
           Redo sure-but-wrong
         </Link>
         {concepts.length > 0 ? (
@@ -159,5 +159,3 @@ export function CalibrationCoach({
     </section>
   );
 }
-
-export default CalibrationCoach;
