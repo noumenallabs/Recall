@@ -2,18 +2,16 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {mockReview, requireStudent} from '../../../../../lib/traps';
 import {FocusHeader} from '../../../../../components/student/FocusHeader';
-import {QuestionIssueForm} from '../../../../../components/student/QuestionIssueForm';
-import {EmptyState, LinkButton, OptionButton} from '../../../../../components/ui';
+import {MockReviewClient} from '../../../../../components/student/MockReviewClient';
+import {EmptyState, LinkButton} from '../../../../../components/ui';
 
 export const metadata: Metadata = {title: 'Mock review'};
 
 export const dynamic = 'force-dynamic';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const letter = (i: number) => String.fromCharCode(65 + i);
-const CONFIDENCE: Record<'sure' | 'unsure' | 'guess', string> = {sure: 'Sure', unsure: 'Unsure', guess: 'Guess'};
 
-/** Wrong answers from a submitted mock, Sure misses first, with the key and rationales. */
+/** All items from a submitted mock, Sure misses first, filterable across All, Wrong, Skipped, Marked, and Correct. */
 export default async function MockReviewPage({params}: {params: Promise<{session: string}>}) {
   await requireStudent();
   const {session} = await params;
@@ -21,71 +19,20 @@ export default async function MockReviewPage({params}: {params: Promise<{session
   // Refused for an unsubmitted mock or another student's session.
   const items = await mockReview(session).catch(() => null);
   if (items === null) notFound();
-  const sureCount = items.filter((it) => it.confidence === 'sure').length;
 
   return (
     <main className="student-main">
       <div className="student-stack focus-session">
         <FocusHeader label="Mock review" exitHref="/mock" />
-        <h1 className="student-h1">Wrong answers</h1>
+        <h1 className="student-h1">Mock review</h1>
         {items.length === 0 ? (
           <EmptyState
-            title="No wrong answers in this mock."
-            body="Skipped questions aren’t shown here."
+            title="No questions found in this mock."
+            body="Return to Timed mock to start a new paper."
             action={<LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>}
           />
         ) : (
-          <>
-            <p className="ui-small student-muted ui-num">
-              {items.length} {items.length === 1 ? 'question' : 'questions'}
-              {sureCount > 0 ? `, ${sureCount} marked Sure (shown first)` : ''}.
-            </p>
-            {sureCount > 0 ? (
-              <LinkButton href={`/practice?mock=${session}`} size="lg" className="student-cta">
-                Practise the Sure misses
-              </LinkButton>
-            ) : null}
-            <ol className="student-list" aria-label="Wrong answers">
-              {items.map((it) => (
-                <li key={it.itemIndex} className="ui-card student-section">
-                  <p className="ui-small student-muted ui-num">
-                    Q{it.itemIndex + 1} · {it.subject} · {it.title}
-                    {it.confidence ? ` · You chose ${CONFIDENCE[it.confidence]}` : ''}
-                  </p>
-                  <p className="q2-stem">{it.stem}</p>
-                  <div className="student-stack" role="list">
-                    {it.options.map((o, i) => {
-                      const isKey = it.answerIndices.includes(i);
-                      const picked = it.selectedIndices.includes(i);
-                      return (
-                        <div role="listitem" key={i}>
-                          <OptionButton
-                            letter={letter(i)}
-                            state={isKey ? 'correct' : picked ? 'wrong' : 'dimmed'}
-                            disabled
-                            compact
-                          >
-                            {o.text}
-                          </OptionButton>
-                          {o.rationale && (isKey || picked) ? (
-                            <section className={isKey ? 'q2-why q2-why--ok' : 'q2-why q2-why--wrong'}>
-                              <p>
-                                <strong>{isKey ? `Why ${letter(i)}.` : `Why not ${letter(i)}.`}</strong> {o.rationale}
-                              </p>
-                            </section>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
-                  {it.versionId ? (
-                    <QuestionIssueForm itemId={it.itemId} versionId={it.versionId} />
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-            <LinkButton href="/mock" variant="secondary">Back to Timed mock</LinkButton>
-          </>
+          <MockReviewClient sessionId={session} items={items} />
         )}
       </div>
     </main>

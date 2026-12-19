@@ -17,7 +17,8 @@ $$;
 revoke all on function traps.practice_item(uuid) from public, authenticated, anon;
 grant execute on function traps.practice_item(uuid) to recall_web;
 
--- 2. Include versionId in traps.mock_review so learners can report wrong mock questions inline.
+-- 2. Extend main's traps.mock_review (from 202612190205_mock_section_timers.sql) with versionId
+--    while preserving outcomes, sections, marked flags, and ordering.
 create or replace function traps.mock_review(p_session_id uuid) returns jsonb
 language plpgsql stable security definer set search_path=pg_catalog,gate,traps as $$
 declare v_session traps.mock_sessions;
@@ -33,25 +34,46 @@ begin
    'itemIndex', g.item_index,
    'itemId', g.item_id,
    'versionId', g.version_id,
+   'sectionIndex', g.section_index,
    'title', g.title,
    'subject', g.subject,
    'stem', g.body->>'stem',
    'options', (select jsonb_agg(jsonb_build_object('text', o.opt->>'text', 'rationale', o.opt->>'rationale') order by o.ord)
      from jsonb_array_elements(g.body->'options') with ordinality as o(opt, ord)),
    'selectedIndices', to_jsonb(g.selected_indices),
-   'answerIndices', to_jsonb(traps.question_answer_indices(g.body)),
-   'confidence', g.confidence
-  ) order by (g.confidence = 'sure') desc, g.item_index)
+   'answerIndices', to_jsonb(g.answer_indices),
+   'confidence', g.confidence,
+   'marked', g.marked,
+   'outcome', g.outcome
+  ) order by (g.outcome = 'wrong' and g.confidence = 'sure') desc, (g.outcome = 'wrong') desc, g.item_index)
   from (
-   select (u.ord - 1)::int as item_index, u.item_id, u.version_id, v.body,
-    coalesce(c.title, v.body->>'title') as title, coalesce(c.subject, 'General') as subject,
-    ma.selected_indices, ma.confidence
+   select
+    (u.ord - 1)::int as item_index,
+    u.item_id,
+    u.version_id,
+    coalesce((
+     select (sec->>'index')::int
+     from jsonb_array_elements(coalesce(v_session.sections, '[]'::jsonb)) sec
+     where (u.ord - 1)::int >= (sec->>'startIndex')::int
+       and (u.ord - 1)::int < (sec->>'endIndex')::int
+     limit 1
+    ), 0) as section_index,
+    v.body,
+    coalesce(c.title, v.body->>'title', v.body->>'conceptId') as title,
+    coalesce(c.subject, 'General') as subject,
+    coalesce(ma.selected_indices, '{}'::int[]) as selected_indices,
+    traps.question_answer_indices(v.body) as answer_indices,
+    ma.confidence,
+    coalesce(ma.marked, false) as marked,
+    case
+     when cardinality(coalesce(ma.selected_indices, '{}'::int[])) = 0 then 'skipped'
+     when coalesce(ma.selected_indices, '{}'::int[]) = traps.question_answer_indices(v.body) then 'correct'
+     else 'wrong'
+    end as outcome
    from unnest(v_session.item_ids, v_session.version_ids) with ordinality as u(item_id, version_id, ord)
    join gate.versions v on v.id = u.version_id
    left join traps.concepts c on c.concept_id = v.body->>'conceptId'
-   join traps.mock_answers ma on ma.session_id = v_session.id and ma.item_index = (u.ord - 1)::int
-   where cardinality(ma.selected_indices) > 0
-     and ma.selected_indices is distinct from traps.question_answer_indices(v.body)
+   left join traps.mock_answers ma on ma.session_id = v_session.id and ma.item_index = (u.ord - 1)::int
   ) g
  ), '[]'::jsonb);
 end;
@@ -81,13 +103,11 @@ begin
   select exists(
    select 1
    from traps.mock_sessions ms
-   cross join lateral unnest(ms.item_ids, ms.version_ids) with ordinality as u(item_id, version_id, ord)
-   join traps.mock_answers ma on ma.session_id = ms.id and ma.item_index = (u.ord - 1)::int
+   cross join lateral unnest(ms.item_ids, ms.version_ids) as u(item_id, version_id)
    where ms.student_id = v_student
      and ms.submitted_at is not null
      and u.item_id = p_item
      and u.version_id = p_version
-     and cardinality(ma.selected_indices) > 0
   ) into v_in_mock;
   if not v_in_mock then
    raise exception 'no graded version to report' using errcode='55000';
@@ -101,19 +121,23 @@ begin
 end;
 $$;
 
--- Ensure delete_my_data also removes mock-originated question_issues rows (where attempt_id is null).
+-- 4. Extend main's traps.delete_my_data() (from 202612200100_adaptive_study_planner.sql)
+--    to also remove mock-originated question_issues rows (where attempt_id is null).
 create or replace function traps.delete_my_data() returns void
-language plpgsql security definer set search_path=pg_catalog,gate,traps as $$
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
 begin
- if gate.role_of() is distinct from 'student' then raise exception 'not permitted' using errcode='42501'; end if;
- delete from traps.question_issues where student_id = gate.actor();
- delete from traps.item_schedule where student_id = gate.actor();
- delete from traps.diagnostics where student_id = gate.actor();
- delete from traps.attempts where student_id = gate.actor();
- delete from traps.entries where student_id = gate.actor();
- delete from traps.gt_logs where student_id = gate.actor();
- delete from traps.student_concepts where student_id = gate.actor();
- delete from traps.prefs where student_id = gate.actor();
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  delete from traps.question_issues where student_id = gate.actor();
+  delete from traps.push_subscriptions where student_id = gate.actor();
+  delete from traps.item_schedule where student_id = gate.actor();
+  delete from traps.diagnostics where student_id = gate.actor();
+  delete from traps.attempts where student_id = gate.actor();
+  delete from traps.entries where student_id = gate.actor();
+  delete from traps.gt_logs where student_id = gate.actor();
+  delete from traps.student_concepts where student_id = gate.actor();
+  delete from traps.prefs where student_id = gate.actor();
 end;
 $$;
 

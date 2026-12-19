@@ -134,6 +134,13 @@
   background: var(--surface);
   gap: 12px;
   align-items: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.q2-option:not(:disabled):active {
+  transform: scale(0.985);
 }
 
 .q2-option[data-state="selected"] {
@@ -327,6 +334,7 @@
   color: var(--ink);
   max-width: 65ch;
   text-wrap: pretty;
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
 }
 
 .q2-why--ok {
@@ -357,7 +365,7 @@
 }
 
 .q2-others__chev {
-  transition: transform 150ms var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .q2-others__chev--open {
@@ -367,6 +375,22 @@
 .q2-others__list {
   display: grid;
   gap: 8px;
+  animation: ui-rise var(--dur-base) var(--ease-out) both;
+}
+
+.q2-others__list .q2-why {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q2-option,
+  .q2-others__chev {
+    transition: none;
+  }
+  .q2-why,
+  .q2-others__list {
+    animation: none;
+  }
 }
 
 .q2-meta-panel {

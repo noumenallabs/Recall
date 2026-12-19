@@ -1,5 +1,6 @@
 import {NextResponse, type NextRequest} from 'next/server';
 import {startGuest} from '../../lib/session';
+import {onboardingEnabled} from '../../lib/onboarding';
 
 // Guest start as a plain form POST: the browser follows a normal 303 redirect and stores the
 // session cookie itself, so it works before the page's scripts load and with JavaScript off.
@@ -18,14 +19,23 @@ export async function POST(req: NextRequest) {
   const wantsJson = (req.headers.get('accept') ?? '').includes('application/json')
     || req.headers.get('x-recall-renew') === '1';
   if (wantsJson) {
-    if (result === 'guest' || result === 'member') {
-      return NextResponse.json({ok: true, role: result}, {status: 200, headers: {'Cache-Control': 'no-store'}});
+    if (result === 'guest-onboarding' || result === 'guest' || result === 'member') {
+      return NextResponse.json(
+        {ok: true, role: result === 'member' ? 'member' : 'guest'},
+        {status: 200, headers: {'Cache-Control': 'no-store'}},
+      );
     }
     return NextResponse.json({ok: false, message: 'Could not renew guest session.'}, {status: 503, headers: {'Cache-Control': 'no-store'}});
   }
-  // Setup is optional: a new guest lands on the first baseline question. Exam and sitting month
-  // can be set later from the baseline result or Settings.
-  const guestDest = '/diagnostic?from=start';
-  const location = result === 'guest' ? guestDest : result === 'member' ? '/' : '/?guest=failed';
+  // When onboarding is enabled, send new guests to /onboarding (which has a one-click skip to
+  // /diagnostic?from=start); returning guests go straight to their baseline.
+  const guestDest = result === 'guest-onboarding' && onboardingEnabled()
+    ? '/onboarding'
+    : '/diagnostic?from=start';
+  const location = result === 'guest-onboarding' || result === 'guest'
+    ? guestDest
+    : result === 'member'
+      ? '/'
+      : '/?guest=failed';
   return new NextResponse(null, {status: 303, headers: {Location: location}});
 }

@@ -107,3 +107,50 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+// Study-time push reminders: show a concise notification and open Today's paper on click.
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'Recall study reminder',
+    body: 'Your daily reviews are ready.',
+    url: '/practice',
+  };
+  try {
+    const data = event.data ? event.data.json() : null;
+    if (data && typeof data === 'object') {
+      if (typeof data.title === 'string' && data.title) payload.title = data.title;
+      if (typeof data.body === 'string' && data.body) payload.body = data.body;
+      if (typeof data.url === 'string' && data.url.startsWith('/')) payload.url = data.url;
+    }
+  } catch {
+    // Fall back to default copy.
+  }
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/icon.svg',
+      badge: '/icon.svg',
+      tag: 'recall-study-reminder',
+      data: {url: payload.url},
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl =
+    event.notification.data && typeof event.notification.data.url === 'string'
+      ? event.notification.data.url
+      : '/practice';
+  event.waitUntil(
+    self.clients.matchAll({type: 'window', includeUncontrolled: true}).then((clients) => {
+      for (const client of clients) {
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(targetUrl);
+    }),
+  );
+});

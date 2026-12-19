@@ -448,6 +448,9 @@ test('traps.save_mock_answers SQL RPC validates identically to save_mock_answer 
     let beforeLockCount = 0;
 
     for (let i = 0; i < 200; i++) {
+      if (i > 0 && i % 50 === 0) {
+        await call(beforeStudent, 'traps.advance_mock_section($1::uuid, $2)', [beforeSession.sessionId, (i / 50) - 1]);
+      }
       const fin = finalAnswerFor(i);
       const clicks = [
         {selectedIndices: [2], confidence: null, marked: false, visited: true},
@@ -499,6 +502,11 @@ test('traps.save_mock_answers SQL RPC validates identically to save_mock_answer 
     });
 
     for (let i = 0; i < 200; i++) {
+      if (i > 0 && i % 50 === 0) {
+        const sectionDrained = await flusher.drain();
+        assert.equal(sectionDrained.ok, true);
+        await call(afterStudent, 'traps.advance_mock_section($1::uuid, $2)', [afterSession.sessionId, (i / 50) - 1]);
+      }
       const fin = finalAnswerFor(i);
       flusher.markDirty({itemIndex: i, selectedIndices: [2], confidence: null, marked: false, visited: true});
       flusher.markDirty({itemIndex: i, selectedIndices: fin.selectedIndices, confidence: fin.confidence, marked: false, visited: true});

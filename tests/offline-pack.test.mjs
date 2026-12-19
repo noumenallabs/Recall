@@ -205,6 +205,13 @@ test('recovery UIs wire copy-digest/support, targeted report practice, and mock 
   const reports = readFileSync(new URL('../app/(student)/settings/reports/page.tsx', import.meta.url), 'utf8');
   assert.match(reports, /\/practice\?item=\$\{issue\.itemId\}/);
 
-  const mockReview = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
-  assert.match(mockReview, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
+  const mockReviewPage = readFileSync(new URL('../app/(student)/mock/review/[session]/page.tsx', import.meta.url), 'utf8');
+  assert.match(mockReviewPage, /<MockReviewClient sessionId=\{session\} items=\{items\} \/>/);
+
+  const mockReviewClient = readFileSync(new URL('../components/student/MockReviewClient.tsx', import.meta.url), 'utf8');
+  assert.match(mockReviewClient, /<QuestionIssueForm itemId=\{it\.itemId\} versionId=\{it\.versionId\} \/>/);
+
+  const startRoute = readFileSync(new URL('../app/start/route.ts', import.meta.url), 'utf8');
+  assert.match(startRoute, /onboardingEnabled\(\)/);
+  assert.match(startRoute, /'\/onboarding'/);
 });
