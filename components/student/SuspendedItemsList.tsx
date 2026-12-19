@@ -3,10 +3,11 @@
 import {useState} from 'react';
 import {Button, EmptyState, LinkButton, Tag} from '../ui';
 import type {SuspendedItemRow} from '../../lib/traps';
-import {realActions} from './actions';
+import {previewActions, realActions} from './actions';
 import {formatDay} from './format';
 
-export function SuspendedItemsList({initialItems}: {initialItems: SuspendedItemRow[]}) {
+export function SuspendedItemsList({initialItems, preview = false}: {initialItems: SuspendedItemRow[]; preview?: boolean}) {
+  const act = preview ? previewActions : realActions;
   const [items, setItems] = useState<SuspendedItemRow[]>(initialItems);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +17,7 @@ export function SuspendedItemsList({initialItems}: {initialItems: SuspendedItemR
     setBusyId(itemId);
     setError(null);
     try {
-      const r = await realActions.unsuspendItemAction(itemId);
+      const r = await act.unsuspendItemAction(itemId);
       if (!r.ok) {
         setError(r.message);
         return;

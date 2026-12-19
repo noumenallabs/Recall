@@ -10,6 +10,8 @@ export type EmptyFocusScreenProps = {
   body: string;
   actionHref: string;
   actionLabel: string;
+  /** Omit the outer <main> wrapper when already rendered inside a <main> landmark. */
+  bare?: boolean;
 };
 
 /** Shared empty-state scaffold for focus-session student routes. */
@@ -21,18 +23,19 @@ export function EmptyFocusScreen({
   body,
   actionHref,
   actionLabel,
+  bare = false,
 }: EmptyFocusScreenProps) {
-  return (
-    <main className="student-main">
-      <div className="student-stack focus-session">
-        <FocusHeader label={label} mode={mode} />
-        <h1 className="student-h1">{heading}</h1>
-        <EmptyState
-          title={title}
-          body={body}
-          action={<LinkButton href={actionHref} variant="secondary">{actionLabel}</LinkButton>}
-        />
-      </div>
-    </main>
+  const inner = (
+    <div className="student-stack focus-session">
+      <FocusHeader label={label} mode={mode} />
+      <h1 className="student-h1">{heading}</h1>
+      <EmptyState
+        title={title}
+        body={body}
+        action={<LinkButton href={actionHref} variant="secondary">{actionLabel}</LinkButton>}
+      />
+    </div>
   );
+  if (bare) return inner;
+  return <main className="student-main">{inner}</main>;
 }

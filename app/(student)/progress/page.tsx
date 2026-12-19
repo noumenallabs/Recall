@@ -1,17 +1,18 @@
+import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {progressBundle, requireStudent} from '../../../lib/traps';
 import {onboardingEnabled} from '../../../lib/onboarding';
 import {computeMissedDays} from '../../../lib/countdown-planner';
 import {ProgressView} from '../../../components/student/ProgressView';
+import {ProgressSkeleton} from '../../../components/student/LoadingSkeletons';
 import {TipSlip} from '../../../components/student/TipSlip';
 
 export const metadata: Metadata = {title: 'Mark sheet'};
 
 export const dynamic = 'force-dynamic';
 
-export default async function ProgressPage() {
-  await requireStudent();
+async function ProgressContent() {
   const obOn = onboardingEnabled();
   const bundle = await progressBundle();
   const data = bundle?.progress ?? null;
@@ -27,7 +28,7 @@ export default async function ProgressPage() {
   const dailyMinutes = profile?.dailyMinutes ?? ob?.dailyMinutes ?? 60;
   const missedDays = profile?.missedDays ?? data.missedDays ?? computeMissedDays(act, h.today);
   return (
-    <main className="student-main">
+    <>
       {showTip ? <TipSlip tipId="progress" enabled /> : null}
       <ProgressView
         progress={data}
@@ -41,6 +42,17 @@ export default async function ProgressPage() {
         readiness={readiness}
         concepts={ov?.concepts ?? []}
       />
+    </>
+  );
+}
+
+export default async function ProgressPage() {
+  await requireStudent();
+  return (
+    <main className="student-main">
+      <Suspense fallback={<ProgressSkeleton />}>
+        <ProgressContent />
+      </Suspense>
     </main>
   );
 }

@@ -7,6 +7,7 @@ import {HuntFlow} from '../../../../components/student/HuntFlow';
 import {LogFlow} from '../../../../components/student/LogFlow';
 import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
+import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {BankHub} from '../../../../components/student/BankHub';
@@ -17,13 +18,19 @@ import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
+import {
+  BankSkeleton,
+  HomeSkeleton,
+  PracticeSkeleton,
+  ProgressSkeleton,
+  StudentFallbackSkeleton,
+} from '../../../../components/student/LoadingSkeletons';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
 import {FocusHeader} from '../../../../components/student/FocusHeader';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
 import {formatDay} from '../../../../components/student/format';
-import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
 import {PREVIEW_ROUTE_BY_SLUG} from '../../../../lib/preview-routes';
 import type {
@@ -41,6 +48,7 @@ import type {
   Receipt,
   RecentMockRow,
   StudyCard,
+  SuspendedItemRow,
   TodayTrapSummary,
 } from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
@@ -247,6 +255,25 @@ const MOCK_REVIEW_ITEMS: MockReviewItem[] = [
     confidence: 'sure',
     marked: true,
     outcome: 'wrong',
+  },
+];
+
+const PAUSED_ITEMS: SuspendedItemRow[] = [
+  {
+    itemId: '00000000-0000-4000-8000-0000000000p1',
+    conceptId: 'FIX-a',
+    title: 'Fixture concept A',
+    subject: 'Anatomy',
+    stemPreview: 'Fixture question 1: which option is the placeholder answer?',
+    suspendedAt: '2026-12-09T09:00:00Z',
+  },
+  {
+    itemId: '00000000-0000-4000-8000-0000000000p2',
+    conceptId: 'FIX-b',
+    title: 'Fixture concept B',
+    subject: 'Pathology',
+    stemPreview: 'Fixture question 2: which option is the placeholder answer?',
+    suspendedAt: '2026-12-07T14:30:00Z',
   },
 ];
 
@@ -656,23 +683,6 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'guide':
       return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
-    case 'paused':
-      return (
-        <div className="student-stack">
-          <header className="student-section">
-            <h1 className="student-h1">Paused cards</h1>
-          </header>
-          <SuspendedItemsList
-            initialItems={
-              q('state') === 'empty'
-                ? []
-                : [
-                    {itemId: UUID, conceptId: 'FIX-a', title: 'Fixture concept A', subject: 'Anatomy', stemPreview: 'Fixture question stem preview…', suspendedAt: '2026-12-10T08:00:00Z'},
-                  ]
-            }
-          />
-        </div>
-      );
     case 'settings': {
       const isGuest = q('guest') === '1';
       return (
@@ -696,6 +706,19 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         </div>
       );
     }
+    case 'paused':
+      return (
+        <div className="student-stack">
+          <p className="ui-small"><Link href="/settings">Back to Settings</Link></p>
+          <header className="student-section">
+            <h1 className="student-h1">Paused cards</h1>
+            <p className="ui-small student-muted">
+              Suspended questions stay out of your daily practice, review queues, and study cards until you un-suspend them.
+            </p>
+          </header>
+          <SuspendedItemsList initialItems={q('state') === 'empty' ? [] : PAUSED_ITEMS} preview />
+        </div>
+      );
     case 'reports':
       return (
         <div className="student-stack">
@@ -742,6 +765,57 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   if (process.env.LOCAL_KIT !== '1') notFound();
   const {screen: name} = await params;
   if (name === 'landing') return <Landing failed={false} />;
+  if (name === 'loading-home') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/" showGuide />
+        <main className="student-main">
+          <HomeSkeleton />
+        </main>
+        <BottomNav activePath="/" />
+      </>
+    );
+  }
+  if (name === 'loading-progress') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/progress" showGuide />
+        <main className="student-main">
+          <ProgressSkeleton />
+        </main>
+        <BottomNav activePath="/progress" />
+      </>
+    );
+  }
+  if (name === 'loading-bank') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/bank" showGuide />
+        <main className="student-main rd-bank-page">
+          <BankSkeleton />
+        </main>
+        <BottomNav activePath="/bank" />
+      </>
+    );
+  }
+  if (name === 'loading-practice') {
+    return (
+      <main className="student-main">
+        <PracticeSkeleton />
+      </main>
+    );
+  }
+  if (name === 'loading-student') {
+    return (
+      <>
+        <StudentAppBar pathnameOverride="/traps" showGuide />
+        <main className="student-main">
+          <StudentFallbackSkeleton />
+        </main>
+        <BottomNav activePath="/traps" />
+      </>
+    );
+  }
   const route = PREVIEW_ROUTE_BY_SLUG.get(name);
   const content = screen(name, await searchParams);
   if (!route || !content) notFound();

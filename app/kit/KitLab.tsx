@@ -25,6 +25,7 @@ import {
   NumberField,
   OptionButton,
   Palette,
+  PendingLink,
   Progress,
   PwaManager,
   RadioGroup,
@@ -32,6 +33,8 @@ import {
   SegmentedTabs,
   SelectField,
   ShareBar,
+  Skeleton,
+  SkeletonContainer,
   Stat,
   StudentAppBar,
   SubjectMark,
@@ -407,6 +410,20 @@ export function KitLab() {
                 />
                 <PwaManager previewState="offline" />
                 <PwaManager previewState="install" />
+              </div>
+
+              <div className="kit-section kit-stack">
+                <h3 className="ui-heading">Loading skeletons and pending links</h3>
+                <SkeletonContainer label="Loading specimen" className="sk-card">
+                  <Skeleton width="45%" height={18} />
+                  <Skeleton width="100%" height={14} />
+                  <Skeleton width="76%" height={14} radius="pill" />
+                </SkeletonContainer>
+                <div className="kit-row">
+                  <PendingLink href="/preview/today" className="ui-link-inline">
+                    PendingLink specimen
+                  </PendingLink>
+                </div>
               </div>
             </section>
 

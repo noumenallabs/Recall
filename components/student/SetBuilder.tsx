@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, useTransition} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button, RadioGroup} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
@@ -60,6 +60,7 @@ export function SetBuilder({
   preview?: boolean;
 }) {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const sortedSubjects = useMemo(() => {
     return [...subjects].sort((a, b) => {
       const rateA = a.answered > 0 ? a.correct / a.answered : 1;
@@ -74,6 +75,8 @@ export function SetBuilder({
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
+  const [countsError, setCountsError] = useState<string | null>(null);
+  const [countsRetry, setCountsRetry] = useState(0);
 
   const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
   const filterKey = useMemo(
@@ -100,6 +103,7 @@ export function SetBuilder({
   }, [initialCounts]);
 
   useEffect(() => {
+    setCountsError(null);
     if (preview) return;
     if (selectedSubjects.length === 0) {
       setCounts(EMPTY_COUNTS);
@@ -115,16 +119,30 @@ export function SetBuilder({
     let alive = true;
     setLoadingCounts(true);
     const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
-      if (r.ok && r.data) {
-        countsCacheRef.current.set(filterKey, r.data);
-      }
-      if (!alive) return;
-      setLoadingCounts(false);
-      if (r.ok && r.data) setCounts(r.data);
-    });
+    void realActions
+      .bankSourceCountsAction(arg, difficulty)
+      .then((r) => {
+        if (r.ok && r.data) {
+          countsCacheRef.current.set(filterKey, r.data);
+        }
+        if (!alive) return;
+        setLoadingCounts(false);
+        if (r.ok && r.data) {
+          setCounts(r.data);
+          setCountsError(null);
+        } else {
+          setCounts(null);
+          setCountsError(r.ok ? 'Could not load question counts. Try again.' : r.message);
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setLoadingCounts(false);
+        setCounts(null);
+        setCountsError('Could not load question counts. Check your connection and try again.');
+      });
     return () => { alive = false; };
-  }, [allSelected, difficulty, filterKey, preview, selectedSubjects]);
+  }, [allSelected, countsRetry, difficulty, filterKey, preview, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -153,14 +171,16 @@ export function SetBuilder({
   }
 
   function startSet() {
-    if (selectedSubjects.length === 0) return;
+    if (selectedSubjects.length === 0 || isPending) return;
     const params = new URLSearchParams();
     params.set('custom', '1');
     if (!allSelected) params.set('subjects', selectedSubjects.join(','));
     params.set('sources', sources.join(','));
     params.set('difficulty', difficulty);
     params.set('size', String(checkpointSize));
-    router.push(`/bank/practice?${params.toString()}`);
+    startTransition(() => {
+      router.push(`/bank/practice?${params.toString()}`);
+    });
   }
 
   const noSubjects = selectedSubjects.length === 0;
@@ -296,9 +316,23 @@ export function SetBuilder({
           </div>
         </div>
 
+        {countsError ? (
+          <div className="student-count-row rd-bank-builder__error" role="alert">
+            <p className="ui-small student-error">{countsError}</p>
+            <Button
+              variant="secondary"
+              disabled={loadingCounts}
+              onClick={() => setCountsRetry((n) => n + 1)}
+            >
+              Retry
+            </Button>
+          </div>
+        ) : null}
+
         <Button
           size="lg"
           className="student-cta"
+          loading={isPending}
           disabled={noSubjects || loadingCounts || noneMatch}
           onClick={startSet}
         >

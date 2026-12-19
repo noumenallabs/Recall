@@ -1,9 +1,11 @@
+import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {daily, dailyExtra, home, mockMissesSet, queueSet, recheckDroppedSet, requireStudent, type QueueName} from '../../../lib/traps';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
 import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
+import {PracticeSkeleton} from '../../../components/student/LoadingSkeletons';
 import {LinkButton} from '../../../components/ui';
 import {formatDay, plural} from '../../../components/student/format';
 
@@ -24,10 +26,9 @@ function parseQueue(raw?: string): QueueName | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
-export default async function PracticePage({searchParams}: {searchParams: Promise<{extra?: string; queue?: string; mock?: string; recheck?: string}>}) {
-  await requireStudent();
-  const params = await searchParams;
+type PracticeParams = {extra?: string; queue?: string; mock?: string; recheck?: string};
+
+async function PracticeContent({params}: {params: PracticeParams}) {
   const queue = parseQueue(params.queue);
 
   const fromMock = params.mock && UUID.test(params.mock) ? params.mock : null;
@@ -41,6 +42,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
+          bare
           label={title}
           title="Nothing to practise here."
           body="Either nothing matched, or those questions have since been revised or withdrawn."
@@ -49,11 +51,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
         />
       );
     }
-    return (
-      <main className="student-main">
-        <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />
-      </main>
-    );
+    return <QuizFlow mode="blind" title={title} items={items} answeredBefore={0} />;
   }
 
   if (queue) {
@@ -61,6 +59,7 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     if (items.length === 0) {
       return (
         <EmptyFocusScreen
+          bare
           label={QUEUE_TITLES[queue]}
           title="Nothing in this queue right now."
           body="Questions enter this queue as you answer them and come due for review."
@@ -70,14 +69,12 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
       );
     }
     return (
-      <main className="student-main">
-        <QuizFlow
-          mode={queue === 'confident_misses' ? 'blind' : 'daily'}
-          title={QUEUE_TITLES[queue]}
-          items={items}
-          answeredBefore={0}
-        />
-      </main>
+      <QuizFlow
+        mode={queue === 'confident_misses' ? 'blind' : 'daily'}
+        title={QUEUE_TITLES[queue]}
+        items={items}
+        answeredBefore={0}
+      />
     );
   }
 
@@ -89,38 +86,37 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const nextDays = (h?.forecast ?? []).filter((f) => f.day > (h?.today ?? '')).slice(0, 3);
     const next = nextDays.find((f) => f.count > 0) ?? null;
     return (
-      <main className="student-main">
-        <div className="student-stack focus-session">
-          <FocusHeader label="Today’s paper" />
-          <h1 className="student-h1">Today’s paper is done.</h1>
-          <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
-          <p className="student-muted">
-            {h && h.dueNow > 0 ? `${plural(h.dueNow, 'review is', 'reviews are')} still due; extra practice serves them first.` :
-              next ? `Nothing is due now. Next review: ${plural(next.count, 'question', 'questions')} on ${formatDay(next.day)}.` :
-              'Nothing is due now.'}
-          </p>
-          {nextDays.length > 0 ? (
-            <ul className="student-list">
-              {nextDays.map((f) => (
-                <li key={f.day} className="student-row">
-                  <span className="student-row__title">{formatDay(f.day)}</span>
-                  <span className="ui-small ui-num">{plural(f.count, 'review', 'reviews')}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
-          <div className="student-cta-group">
-            <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
-            <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
-          </div>
+      <div className="student-stack focus-session">
+        <FocusHeader label="Today’s paper" />
+        <h1 className="student-h1">Today’s paper is done.</h1>
+        <p>{plural(set.doneToday, 'question', 'questions')} checked today.</p>
+        <p className="student-muted">
+          {h && h.dueNow > 0 ? `${plural(h.dueNow, 'review is', 'reviews are')} still due; extra practice serves them first.` :
+            next ? `Nothing is due now. Next review: ${plural(next.count, 'question', 'questions')} on ${formatDay(next.day)}.` :
+            'Nothing is due now.'}
+        </p>
+        {nextDays.length > 0 ? (
+          <ul className="student-list">
+            {nextDays.map((f) => (
+              <li key={f.day} className="student-row">
+                <span className="student-row__title">{formatDay(f.day)}</span>
+                <span className="ui-small ui-num">{plural(f.count, 'review', 'reviews')}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="ui-small student-muted">Extra questions never move tomorrow’s reviews earlier.</p>
+        <div className="student-cta-group">
+          <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
+          <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">Extra practice</LinkButton>
         </div>
-      </main>
+      </div>
     );
   }
   if (set.items.length === 0 && (extra || set.doneToday === 0)) {
     return (
       <EmptyFocusScreen
+        bare
         label={extra ? 'Extra practice' : 'Today’s paper'}
         title="Nothing to practise right now."
         body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
@@ -129,9 +125,18 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
       />
     );
   }
+  return <QuizFlow mode="daily" extra={extra} items={set.items} answeredBefore={extra ? 0 : set.doneToday} />;
+}
+
+/** Today's paper: the rest of today's set, a named queue, a mock's confident misses, or explicit extra practice. */
+export default async function PracticePage({searchParams}: {searchParams: Promise<PracticeParams>}) {
+  await requireStudent();
+  const params = await searchParams;
   return (
     <main className="student-main">
-      <QuizFlow mode="daily" extra={extra} items={set.items} answeredBefore={extra ? 0 : set.doneToday} />
+      <Suspense fallback={<PracticeSkeleton />}>
+        <PracticeContent params={params} />
+      </Suspense>
     </main>
   );
 }

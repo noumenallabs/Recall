@@ -1,4 +1,5 @@
 import {randomBytes} from 'node:crypto';
+import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {bankConcepts, bankPage, getSetSize, requireStudent} from '../../../../lib/traps';
@@ -14,6 +15,7 @@ import {
   parseSetSize,
 } from '../../../../lib/paged-run';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
+import {PracticeSkeleton} from '../../../../components/student/LoadingSkeletons';
 
 export const metadata: Metadata = {title: 'Subject practice'};
 
@@ -23,17 +25,27 @@ const FILTERS: BankFilter[] = ['unseen', 'wrong', 'all'];
 const one = (v: string | string[] | undefined) => (typeof v === 'string' && v.length > 0 && v.length <= 2000 ? v : null);
 const TITLE: Record<BankFilter, string> = {unseen: 'New questions', wrong: 'Fix my mistakes', all: 'Random'};
 
-/**
- * Seeded, cursor-paged question runs for subjects, concepts, and custom sets
- * (docs/QUESTION-SETS-PAGING.md). Fetches 10 items per page and checkpoints every 10 / 20 / 50.
- */
-export default async function BankPracticePage({
-  searchParams,
+type BankPracticeScope = {
+  subjects: string[] | null;
+  concept: string | null;
+  sources: BankSource[];
+  difficulty: BankDifficulty;
+};
+
+async function BankPracticeContent({
+  q,
+  isCustom,
+  scope,
+  askedSubject,
+  subjectFilter,
 }: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  q: Record<string, string | string[] | undefined>;
+  isCustom: boolean;
+  scope: BankPracticeScope;
+  askedSubject: string | null;
+  subjectFilter: BankFilter;
 }) {
-  await requireStudent();
-  const [q, savedSize] = await Promise.all([searchParams, getSetSize()]);
+  const savedSize = await getSetSize();
 
   const rawSeed = one(q.run);
   const seedValid = isValidSeed(rawSeed);
@@ -42,38 +54,6 @@ export default async function BankPracticePage({
   const rawAt = seedValid ? one(q.at) : null;
   const parsedAt = parseCursor(rawAt);
   const checkpointSize = parseSetSize(one(q.size) ?? one(q.limit), savedSize);
-
-  const isCustom = one(q.custom) === '1';
-  let scope: {subjects: string[] | null; concept: string | null; sources: BankSource[]; difficulty: BankDifficulty};
-  let askedSubject: string | null = null;
-  let subjectFilter: BankFilter = 'unseen';
-
-  if (isCustom) {
-    const rawSubjects = one(q.subjects);
-    const subjects = rawSubjects ? rawSubjects.split(',').map((s) => s.trim()).filter(Boolean) : null;
-    const rawSources = one(q.sources);
-    const parsedSources = (rawSources ? rawSources.split(',') : ['unseen']).filter((s): s is BankSource =>
-      (BANK_SOURCES as readonly string[]).includes(s),
-    );
-    const sources: BankSource[] = parsedSources.length > 0 ? parsedSources : ['all'];
-    const rawDiff = one(q.difficulty);
-    const difficulty: BankDifficulty = (BANK_DIFFICULTIES as readonly string[]).includes(rawDiff ?? '')
-      ? (rawDiff as BankDifficulty)
-      : 'any';
-    scope = {subjects, concept: null, sources, difficulty};
-  } else {
-    const concept = one(q.concept);
-    subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';
-    askedSubject = one(q.subject);
-    if (!askedSubject && !concept) redirect('/bank');
-
-    scope = {
-      subjects: askedSubject ? [askedSubject] : null,
-      concept,
-      sources: [subjectFilter],
-      difficulty: 'any',
-    };
-  }
 
   const page = await bankPage({
     ...scope,
@@ -145,31 +125,88 @@ export default async function BankPracticePage({
   }
 
   return (
+    <QuizFlow
+      mode="bank"
+      items={page.items}
+      title={title}
+      backHref={backHref}
+      pagedRun={{
+        seed,
+        initialResumeCursor: parsedAt ? rawAt : null,
+        initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
+        initialItems: page.items,
+        initialRemainingFromPosition: page.remainingFromPosition,
+        initialNextCursor: page.nextCursor,
+        initialHasMore: page.hasMore,
+        heldInScope: page.heldInScope ?? 0,
+        checkpointSize,
+        scope,
+        scopeName,
+        filter,
+        backHref,
+        backLabel,
+        nextConcept,
+        againHref,
+      }}
+    />
+  );
+}
+
+/**
+ * Seeded, cursor-paged question runs for subjects, concepts, and custom sets
+ * (docs/QUESTION-SETS-PAGING.md). Fetches 10 items per page and checkpoints every 10 / 20 / 50.
+ */
+export default async function BankPracticePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  await requireStudent();
+  const q = await searchParams;
+
+  const isCustom = one(q.custom) === '1';
+  let scope: BankPracticeScope;
+  let askedSubject: string | null = null;
+  let subjectFilter: BankFilter = 'unseen';
+
+  if (isCustom) {
+    const rawSubjects = one(q.subjects);
+    const subjects = rawSubjects ? rawSubjects.split(',').map((s) => s.trim()).filter(Boolean) : null;
+    const rawSources = one(q.sources);
+    const parsedSources = (rawSources ? rawSources.split(',') : ['unseen']).filter((s): s is BankSource =>
+      (BANK_SOURCES as readonly string[]).includes(s),
+    );
+    const sources: BankSource[] = parsedSources.length > 0 ? parsedSources : ['all'];
+    const rawDiff = one(q.difficulty);
+    const difficulty: BankDifficulty = (BANK_DIFFICULTIES as readonly string[]).includes(rawDiff ?? '')
+      ? (rawDiff as BankDifficulty)
+      : 'any';
+    scope = {subjects, concept: null, sources, difficulty};
+  } else {
+    const concept = one(q.concept);
+    subjectFilter = (FILTERS as string[]).includes(one(q.filter) ?? '') ? (q.filter as BankFilter) : 'unseen';
+    askedSubject = one(q.subject);
+    if (!askedSubject && !concept) redirect('/bank');
+
+    scope = {
+      subjects: askedSubject ? [askedSubject] : null,
+      concept,
+      sources: [subjectFilter],
+      difficulty: 'any',
+    };
+  }
+
+  return (
     <main className="student-main">
-      <QuizFlow
-        mode="bank"
-        items={page.items}
-        title={title}
-        backHref={backHref}
-        pagedRun={{
-          seed,
-          initialResumeCursor: parsedAt ? rawAt : null,
-          initialPassed: parsedAt ? parsePassed(one(q.n)) : 0,
-          initialItems: page.items,
-          initialRemainingFromPosition: page.remainingFromPosition,
-          initialNextCursor: page.nextCursor,
-          initialHasMore: page.hasMore,
-          heldInScope: page.heldInScope ?? 0,
-          checkpointSize,
-          scope,
-          scopeName,
-          filter,
-          backHref,
-          backLabel,
-          nextConcept,
-          againHref,
-        }}
-      />
+      <Suspense fallback={<PracticeSkeleton label="Loading practice set" />}>
+        <BankPracticeContent
+          q={q}
+          isCustom={isCustom}
+          scope={scope}
+          askedSubject={askedSubject}
+          subjectFilter={subjectFilter}
+        />
+      </Suspense>
     </main>
   );
 }
