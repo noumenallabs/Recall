@@ -9,13 +9,18 @@ import {
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
   deleteMyDataAction,
+  deletePushSubscriptionAction,
   diagnosticSummaryAction,
   huntAction,
   logGtAction,
   nextCardAction,
   previewIntervalsAction,
   removeEntryAction,
+  advanceMockSectionAction,
   saveMockAnswerAction,
+  saveMockAnswersAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -24,7 +29,6 @@ import {
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
-import {createResilient, type ActionFailure} from '../../lib/resilient-action';
 import type {HuntItem} from '../../lib/traps';
 
 const serverActions = {
@@ -41,18 +45,22 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  advanceMockSectionAction,
+  saveMockAnswersAction,
   submitMockAction,
   nextCardAction,
   huntAction,
   setPrefsAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
+  deletePushSubscriptionAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
   tagMissAction,
 };
 
-type Failure = ActionFailure;
-type WithFailure<F> = F extends (...args: infer A) => Promise<infer R> ? (...args: A) => Promise<R | Failure> : F;
-export type StudentActions = {[K in keyof typeof serverActions]: WithFailure<(typeof serverActions)[K]>};
+export type StudentActions = typeof serverActions;
+type Failure = {ok: false; message: string; sessionExpired?: boolean; versionChanged?: boolean};
 
 /** A request key for one student action: reuse it when the same action is sent again. */
 export const newRequestKey = (): string => crypto.randomUUID();
@@ -69,15 +77,67 @@ const CHANGES_DATA = new Set([
   'submitMockAction',
 ]);
 
+function succeeded(result: unknown): boolean {
+  return !(result && typeof result === 'object' && 'ok' in result && result.ok === false);
+}
+
+// Batched mock answer saves are managed by the single-flight dirty-map flusher, which
+// retries the newest snapshot on failure and must not blindly replay stale payloads.
+const NO_RETRY = new Set(['saveMockAnswersAction']);
+
 function resilient<A extends unknown[], R>(name: string, action: (...args: A) => Promise<R>): (...args: A) => Promise<R | Failure> {
-  return createResilient(action, {
-    onSuccess: CHANGES_DATA.has(name) ? markDataChanged : undefined,
-  });
+  return async (...args: A) => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const result = await action(...args);
+        if (CHANGES_DATA.has(name) && succeeded(result)) markDataChanged();
+        return result;
+      } catch (error) {
+        const text = error instanceof Error ? error.message : '';
+        if (/server action/i.test(text)) {
+          return {ok: false, message: 'Recall was updated. Reload the page to continue; your answers so far are saved.'};
+        }
+        if (NO_RETRY.has(name) || attempt >= 1) {
+          return {ok: false, message: 'Could not reach Recall. Check your connection and try again.'};
+        }
+        await new Promise((resolve) => setTimeout(resolve, 800));
+      }
+    }
+  };
 }
 
 export const realActions = Object.fromEntries(
   Object.entries(serverActions).map(([name, action]) => [name, resilient(name, action as (...args: unknown[]) => Promise<unknown>)]),
 ) as unknown as StudentActions;
+
+export type ReplayAnswerResult =
+  | Awaited<ReturnType<typeof answerAction>>
+  | {ok: false; message: string; transportError: true; sessionExpired?: false; versionChanged?: false};
+
+/** Single-attempt answer replay for offline queue flushing: no 800ms retry sleep, classifies transport errors. */
+export async function replayAnswerAction(
+  input: Parameters<typeof answerAction>[0],
+): Promise<ReplayAnswerResult> {
+  try {
+    const result = await answerAction(input);
+    if (succeeded(result)) markDataChanged();
+    return result;
+  } catch (error) {
+    const text = error instanceof Error ? error.message : '';
+    if (/server action/i.test(text)) {
+      return {
+        ok: false,
+        message: 'Recall was updated. Reload the page to continue; your answers so far are saved.',
+        transportError: true,
+      };
+    }
+    return {
+      ok: false,
+      message: 'Could not reach Recall. Check your connection and try again.',
+      transportError: true,
+    };
+  }
+}
 
 const PREVIEW_DELAY_MS = 350;
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, PREVIEW_DELAY_MS));
@@ -123,12 +183,15 @@ export const previewActions: StudentActions = {
   answerAction: async (input) => {
     await wait();
     const correct = input.selectedIndices.length === 1 && input.selectedIndices[0] === PREVIEW_ANSWER_INDEX;
+    const tomorrow = new Date(Date.now() + 86_400_000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const dueOn = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
     return {
       ok: true,
       data: {
         correct,
         versionId: input.versionId, answerIndex: PREVIEW_ANSWER_INDEX, answerIndices: [PREVIEW_ANSWER_INDEX],
-        dueOn: null, sources: [],
+        dueOn, sources: [],
         cleared: correct,
         conceptId: 'FIX-a',
         options: ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'].map(
@@ -140,11 +203,70 @@ export const previewActions: StudentActions = {
     };
   },
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
-  toggleSavedItemAction: async () => ({ok: true, data: {saved: true}}),
-  bankPageAction: async (input) => ({
-    ok: true,
-    data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
-  }),
+  toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
+  bankPageAction: async (input) => {
+    if (input.sources?.includes('saved')) {
+      const allSaved = [
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a1',
+          versionId: '11111111-0000-4000-8000-0000000000a1',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-a',
+          title: 'Fixture concept A',
+          subject: 'Medicine',
+          stem: 'Fixture saved question 1: a placeholder clinical vignette demonstrating how a bookmarked stem appears in the Saved tab without exposing any answer key.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000001',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a2',
+          versionId: '11111111-0000-4000-8000-0000000000a2',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-b',
+          title: 'Fixture concept B',
+          subject: 'Pathology',
+          stem: 'Fixture saved question 2: placeholder stem saved for last-minute exam revision.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'ai' as const,
+          posHash: '00000000000000000000000000000002',
+        },
+        {
+          itemId: '00000000-0000-4000-8000-0000000000a3',
+          versionId: '11111111-0000-4000-8000-0000000000a3',
+          selectionKind: 'single' as const,
+          reviewedAt: null,
+          conceptId: 'FIX-c',
+          title: 'Fixture concept C',
+          subject: 'Pharmacology',
+          stem: 'Fixture saved question 3: placeholder stem for quick pre-exam review.',
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          reviewBasis: 'clinician' as const,
+          posHash: '00000000000000000000000000000003',
+        },
+      ];
+      const filtered = input.subjects && input.subjects.length > 0
+        ? allSaved.filter((item) => item.subject && input.subjects!.includes(item.subject))
+        : allSaved;
+      return {
+        ok: true,
+        data: {
+          seed: input.seed,
+          items: filtered,
+          remainingFromPosition: filtered.length,
+          nextCursor: null,
+          hasMore: false,
+          heldInScope: 0,
+        },
+      };
+    }
+    return {
+      ok: true,
+      data: {seed: input.seed, items: [], remainingFromPosition: 0, nextCursor: null, hasMore: false, heldInScope: 0},
+    };
+  },
   bankSourceCountsAction: async () => ({
     ok: true,
     data: {unseen: 12, wrong: 4, guessed_right: 2, confident_miss: 1, due_week: 5, saved: 3, all: 20},
@@ -154,6 +276,8 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  advanceMockSectionAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
+  saveMockAnswersAction: async (input) => ({ok: true, data: {ok: true, savedCount: input.answers.length, savedAt: new Date().toISOString()}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {
@@ -165,6 +289,26 @@ export const previewActions: StudentActions = {
     return {ok: true, data: PREVIEW_HUNT};
   },
   setPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  savePlannerAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        targetSitting: input.examDate,
+        dailyMinutes: input.dailyMinutes,
+        dailyTarget: Math.max(5, Math.floor(input.dailyMinutes / 1.5)),
+        missedDays: 0,
+      },
+    };
+  },
+  savePushSubscriptionAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deletePushSubscriptionAction: async () => {
     await wait();
     return {ok: true, data: true};
   },

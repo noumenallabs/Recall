@@ -14,9 +14,18 @@ import './styles/redesign-screens.css';
 // Unified typography (A3): Source Serif 4 for stems/headings, system UI face for interface chrome,
 // and Caveat (non-preloaded) only for short examiner marks.
 const serifFace = localFont({
- src: '../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2',
+ src: '../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2',
  variable: '--font-serif-face',
  weight: '200 900',
+ style: 'normal',
+ display: 'swap',
+});
+const serifItalicFace = localFont({
+ src: '../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-italic.woff2',
+ variable: '--font-serif-italic-face',
+ weight: '200 900',
+ style: 'italic',
+ preload: false,
  display: 'swap',
 });
 const handFace = localFont({
@@ -43,5 +52,5 @@ export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[
 export default function RootLayout({children}:{children:ReactNode}){
  // Real-phone timing (lib/perf-client) is sent only when the server's perf logs are on.
  const perf = process.env.RECALL_PERF_LOGS === '1';
- return <html lang="en-IN" className={`${serifFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
+ return <html lang="en-IN" className={`${serifFace.variable} ${serifItalicFace.variable} ${handFace.variable}`} data-perf={perf ? '1' : undefined}><body><SvgDefs />{children}<FreshAfterChange />{perf ? <PerfNavTimer /> : null}<Analytics /></body></html>;
 }

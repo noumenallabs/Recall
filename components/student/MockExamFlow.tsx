@@ -285,11 +285,11 @@ export function MockExamFlow({
           className="home-paper home-row"
           style={{ flexWrap: 'wrap', gap: 12, padding: '0.9rem 1.1rem' }}
         >
-          <div>
-            <strong>
+          <div style={{ display: 'inline-flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 10px' }}>
+            <h1 style={{ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 700 }}>
               {session.profile.label} · {activeSection.label} of {session.sections.length}
-            </strong>
-            <span className="home-muted" style={{ marginLeft: 10 }}>
+            </h1>
+            <span className="home-muted">
               Q {posInSection} of {sectionLen}
               {item.subject ? ` · ${item.subject}` : ''}
             </span>

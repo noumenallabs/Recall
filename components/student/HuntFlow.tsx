@@ -4,14 +4,11 @@ import {useEffect, useRef, useState} from 'react';
 import {Button, Chip, EmptyState, LinkButton, SelectField} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, HuntItem, Subject} from '../../lib/traps';
-import {OFFLINE_SAVED_MESSAGE, shouldEnqueueAnswerFailure} from '../../lib/offline-answer-coordinator';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
-import {OfflineQueueBanner} from './OfflineQueueBanner';
-import {useOfflineAnswerQueue} from './useOfflineAnswerQueue';
-import {QuestionView} from './QuestionView';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
-import {MissPicker} from './QuizFlow';
+import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {usePracticeSession} from './usePracticeSession';
 import {todayLocal} from './format';
 import {ExaminerScoreMark} from '../svg/Charts';
 import {EmptyArtwork} from '../svg/EditorialArt';
@@ -52,34 +49,12 @@ export function HuntFlow({
   const addKeys = useRef<{gt: string; entries: Record<string, string>} | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
-  const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
-  const offlineQueue = useOfflineAnswerQueue({preview});
   const stem = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { if (phase === 'asking') stem.current?.focus(); }, [index, phase]);
-
   useEffect(() => {
-    if (phase !== 'asking') return;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const tag = (event.target as HTMLElement | null)?.tagName ?? '';
-      if (event.key === 'Enter') {
-        // A confidence choice keeps focus after it is picked; Enter there checks the answer.
-        const onConfidence = (event.target as HTMLElement | null)?.getAttribute('role') === 'radio';
-        if (!onConfidence && ['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A', 'SUMMARY'].includes(tag)) return;
-        event.preventDefault();
-        if (reveal) advance();
-        else void check();
-        return;
-      }
-      if (/^[1-9]$/.test(event.key) && !reveal && (event.target as Element | null)?.closest?.('.student-question')) {
-        const i = Number(event.key) - 1;
-        const item = items[index];
-        if (item && i < item.options.length && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
+    if (phase === 'asking') stem.current?.focus();
+  }, [index, phase]);
+
+  const currentItem = items[index] ?? null;
 
   async function start() {
     if (sending.current) return;
@@ -111,11 +86,11 @@ export function HuntFlow({
 
   function resetQuestion() {
     answerKey.current = null;
+    session.resetForNextQuestion();
     setSelected([]);
     setSkippable(false);
     setConfidence(null);
     setReveal(null);
-    setSyncState(null);
   }
 
   async function check(overrideConfidence?: Confidence) {
@@ -134,27 +109,34 @@ export function HuntFlow({
       mode: 'hunt' as const,
       requestKey: answerKey.current,
     };
-    const r = await act.answerAction(payload);
-    sending.current = false;
-    setBusy(false);
-    if (!r.ok) {
-      const queueDecision = shouldEnqueueAnswerFailure(r);
-      if (queueDecision.enqueue && !preview) {
-        offlineQueue.enqueue(payload, {sessionExpired: queueDecision.sessionExpired});
-        setSyncState('local');
-        setError(queueDecision.networkError ? OFFLINE_SAVED_MESSAGE : r.message);
-      } else {
+    try {
+      const r = await act.answerAction(payload);
+      sending.current = false;
+      setBusy(false);
+      if (!r.ok) {
+        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
+        if (expired) {
+          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
+        }
         setError(r.message);
+        setSkippable('skippable' in r && Boolean(r.skippable));
+        return;
       }
-      setSkippable('skippable' in r && Boolean(r.skippable));
-      return;
+      session.setSyncState('saved');
+      setReveal(r.data);
+      setAnswers((list) => [
+        ...list,
+        {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
+      ]);
+    } catch {
+      sending.current = false;
+      setBusy(false);
+      if (session.enqueueOfflineAnswer(payload)) {
+        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
+      } else {
+        setError('Could not reach Recall. Try again.');
+      }
     }
-    setSyncState('saved');
-    setReveal(r.data);
-    setAnswers((list) => [
-      ...list,
-      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
-    ]);
   }
 
   function advance() {
@@ -166,6 +148,30 @@ export function HuntFlow({
       setPhase('summary');
     }
   }
+
+  const session = usePracticeSession({
+    act,
+    preview,
+    active: phase === 'asking' && Boolean(currentItem),
+    itemId: currentItem?.itemId ?? null,
+    optionCount: currentItem?.options.length ?? 0,
+    askConfidence: true,
+    selectedCount: selected.length,
+    revealed: Boolean(reveal),
+    locked: Boolean(answerKey.current),
+    onSelectOption: (i) => {
+      if (currentItem && !reveal && !answerKey.current) {
+        setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+      }
+    },
+    onSelectConfidence: (value) => {
+      if (!answerKey.current) setConfidence(value);
+    },
+    onCheck: () => {
+      void check();
+    },
+    onAdvance: advance,
+  });
 
   async function addToTraps() {
     if (sending.current || chosenToAdd.length === 0) return;
@@ -193,7 +199,10 @@ export function HuntFlow({
     const failed: string[] = [];
     let failure: string | null = null;
     for (const conceptId of chosenToAdd) {
-      if (failure) { failed.push(conceptId); continue; }
+      if (failure) {
+        failed.push(conceptId);
+        continue;
+      }
       const r = await act.addEntryAction({
         gtId: gt.data,
         conceptId,
@@ -223,20 +232,15 @@ export function HuntFlow({
   }
 
   // One chip per concept, even when two missed questions share it.
-  const sureWrong = answers.filter((a, i) => !a.correct && a.sure && answers.findIndex((b) => !b.correct && b.sure && b.conceptId === a.conceptId) === i);
+  const sureWrong = answers.filter(
+    (a, i) => !a.correct && a.sure && answers.findIndex((b) => !b.correct && b.sure && b.conceptId === a.conceptId) === i,
+  );
   const rightCount = answers.filter((a) => a.correct).length;
 
   if (phase === 'pick') {
     return (
       <div className="student-stack focus-session">
         <FocusHeader label="Subject practice" mode="hunt" />
-        <OfflineQueueBanner
-          queuedCount={offlineQueue.queuedCount}
-          queuedVersionChanged={offlineQueue.queuedVersionChanged}
-          sessionExpired={offlineQueue.sessionExpired}
-          flushing={offlineQueue.flushing}
-          onFlush={() => void offlineQueue.flush()}
-        />
         <div style={{display: 'inline-flex', alignItems: 'center', gap: 10}}>
           <HuntReticleMark size={28} />
           <h1 className="student-h1" style={{margin: 0}}>Subject practice</h1>
@@ -274,10 +278,26 @@ export function HuntFlow({
 
   if (phase === 'summary') {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice" mode="hunt" />
-        {answers.length > 0 ? <ExaminerScoreMark score={rightCount} total={answers.length} /> : null}
-        <h1 className="student-h1">{rightCount} of {answers.length} right.</h1>
+      <PracticeSessionSummary
+        headerLabel="Subject practice"
+        mode="hunt"
+        mark={answers.length > 0 ? <ExaminerScoreMark score={rightCount} total={answers.length} /> : null}
+        heading={
+          <>
+            {rightCount} of {answers.length} right.
+          </>
+        }
+        actions={
+          <>
+            <LinkButton href="/" size="lg" className="student-cta">
+              Back to home
+            </LinkButton>
+            <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
+              Practise again
+            </Button>
+          </>
+        }
+      >
         {sureWrong.length > 0 ? (
           <p>
             {sureWrong.length === 1 ? '1 sure-but-wrong:' : `${sureWrong.length} sure-but-wrong:`}{' '}
@@ -309,7 +329,13 @@ export function HuntFlow({
               ))}
             </div>
             {error ? <p className="student-error" role="alert">{error}</p> : null}
-            <Button size="lg" className="student-cta" disabled={chosenToAdd.length === 0} loading={busy} onClick={() => void addToTraps()}>
+            <Button
+              size="lg"
+              className="student-cta"
+              disabled={chosenToAdd.length === 0}
+              loading={busy}
+              onClick={() => void addToTraps()}
+            >
               {savedSoFar > 0 ? `Retry ${chosenToAdd.length}` : 'Add to my traps'}
             </Button>
           </section>
@@ -320,85 +346,74 @@ export function HuntFlow({
             {added === 0 ? 'Nothing added.' : `Added ${added} ${added === 1 ? 'trap' : 'traps'} to your list.`}
           </p>
         ) : null}
-
-        <div className="student-cta-group">
-          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
-          <Button variant="secondary" size="lg" className="student-cta" onClick={() => setPhase('pick')}>
-            Practise again
-          </Button>
-        </div>
-      </div>
+      </PracticeSessionSummary>
     );
   }
 
-  const item = items[index];
+  const item = currentItem;
   if (!item) return null;
 
   return (
-    <>
-      <div className="student-stack focus-session">
-        <FocusHeader label="Subject practice progress" done={index} total={items.length} mode="hunt" />
-        <OfflineQueueBanner
-          queuedCount={offlineQueue.queuedCount}
-          queuedVersionChanged={offlineQueue.queuedVersionChanged}
-          sessionExpired={offlineQueue.sessionExpired}
-          flushing={offlineQueue.flushing}
-          onFlush={() => void offlineQueue.flush()}
-        />
-        <h1 className="student-h1">Subject practice</h1>
-        <div className="student-progress">
-          <div className="student-card-tags">
-            <p className="ui-caption student-muted">
-              Question {index + 1} of {items.length} · {subject}
-            </p>
-            <ReviewProvenance basis={item.reviewBasis} />
-          </div>
-        </div>
-        <QuestionView
-          stem={item.stem}
-          options={item.options}
-          selected={selected}
-          multiple={item.selectionKind === 'multiple'}
-          stemRef={stem}
-          stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
-          reviewBasis={item.reviewBasis}
-          reviewedAt={item.reviewedAt}
-          itemId={preview ? undefined : item.itemId}
-          versionId={preview ? undefined : item.versionId}
-          onSelect={(i) => {
-            if (!reveal && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-          }}
-          askConfidence
-          confidence={confidence}
-          onConfidence={(value) => {
-            if (answerKey.current) return;
-            setConfidence(value);
-          }}
-          syncState={syncState}
-          reveal={reveal}
-        />
-        {reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
-        {reveal && !reveal.correct ? <MissPicker key={item.itemId} itemId={item.itemId} act={act} confidence={confidence} /> : null}
-      </div>
-      <div className="student-sticky">
-        {error ? <p className="student-error" role="alert">{error}</p> : null}
-        {skippable && !reveal ? <Button variant="secondary" onClick={advance}>Skip this question</Button> : null}
-        {reveal ? (
-          <Button size="lg" className="student-cta" onClick={advance}>
-            {index + 1 < items.length ? 'Next question' : 'See result'}
-          </Button>
-        ) : (
-          <Button
-            size="lg"
-            className="student-cta"
-            disabled={selected.length === 0 || confidence === null || skippable}
-            loading={busy}
-            onClick={() => void check()}
-          >
-            {selected.length === 0 ? 'Choose an answer' : confidence === null ? 'Select confidence' : 'Check answer'}
-          </Button>
-        )}
-      </div>
-    </>
+    <PracticeSessionShell
+      questionRoot={session.questionRoot}
+      headerLabel="Subject practice progress"
+      done={reveal ? index + 1 : index}
+      current={index}
+      total={items.length}
+      mode="hunt"
+      srHeading="Subject practice"
+      subject={subject}
+      provenance={<ReviewProvenance basis={item.reviewBasis} />}
+      itemId={item.itemId}
+      versionId={item.versionId}
+      conceptId={item.conceptId}
+      stem={item.stem}
+      options={item.options}
+      selected={selected}
+      multiple={item.selectionKind === 'multiple'}
+      stemRef={stem}
+      stemLabel={'Question ' + (index + 1) + ' of ' + items.length}
+      reviewBasis={item.reviewBasis}
+      reviewedAt={item.reviewedAt}
+      askConfidence
+      confidence={confidence}
+      onSelect={(i) => {
+        if (!reveal && !answerKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+      }}
+      onConfidence={(value) => {
+        if (answerKey.current) return;
+        setConfidence(value);
+      }}
+      reveal={reveal}
+      preview={preview}
+      act={act}
+      intervalPreview={session.intervalPreview}
+      saved={session.savedIds.has(item.itemId)}
+      onToggleSave={() => void session.toggleSave(item.itemId)}
+      saveBusy={session.saveBusy}
+      queuedCount={session.queuedCount}
+      queuedVersionChanged={session.queuedVersionChanged}
+      sessionExpired={session.sessionExpired}
+      syncState={session.syncState}
+      flushing={session.flushing}
+      onFlushQueued={() => void session.flushQueued()}
+      sourcesOpen={session.sourcesOpen}
+      reportOpen={session.reportOpen}
+      onToggleSources={session.toggleSources}
+      onToggleReport={session.toggleReport}
+      afterQuestion={reveal ? <p className="ui-small student-muted">This question is about {item.title}.</p> : null}
+      error={error}
+      skippable={skippable}
+      skippableActions={
+        <Button variant="secondary" onClick={advance}>
+          Skip this question
+        </Button>
+      }
+      busy={busy}
+      onCheck={() => void check()}
+      onNext={advance}
+      nextLabel={index + 1 < items.length ? 'Next question' : 'See result'}
+      checkLabel="Check answer"
+    />
   );
 }

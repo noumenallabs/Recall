@@ -17,13 +17,21 @@ export interface StorageLike {
 
 export type FlushSenderOutcome =
   | boolean
-  | {ok: boolean; versionChanged?: boolean; error?: string};
+  | {
+      ok: boolean;
+      versionChanged?: boolean;
+      sessionExpired?: boolean;
+      transportError?: boolean;
+      stop?: boolean;
+      error?: string;
+    };
 
 export interface FlushResult {
   sent: number;
   failed: number;
   remaining: number;
   versionChanged: OfflineAction[];
+  sessionExpired?: boolean;
 }
 
 export function queueStorageKey(scopeKey?: string | null): string;
