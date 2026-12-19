@@ -189,7 +189,7 @@
 }
 
 .ms2-subj-row__due[data-empty="true"] {
-  color: var(--line-strong);
+  color: var(--ink-3);
 }
 
 /* Why you missed rows */
