@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {
+  BANK_DIFFICULTIES,
+  BANK_SOURCES,
   buildRunUrl,
   formatCursor,
   isValidSeed,
@@ -86,4 +88,17 @@ test('the questions-passed count rides with the resume position and survives a r
   assert.equal(new URL(buildRunUrl(url, seed, null, 7), 'https://x.invalid').searchParams.get('n'), null);
   assert.equal(parsePassed('7'), 7);
   for (const bad of [null, '', '-1', '1e3', '9999999', 'x']) assert.equal(parsePassed(bad), 0);
+});
+
+test('BANK_SOURCES and BANK_DIFFICULTIES expose the canonical bank filter values', () => {
+  assert.deepEqual(BANK_SOURCES, [
+    'unseen',
+    'wrong',
+    'guessed_right',
+    'confident_miss',
+    'due_week',
+    'saved',
+    'all',
+  ]);
+  assert.deepEqual(BANK_DIFFICULTIES, ['any', 'easy', 'medium', 'hard']);
 });
