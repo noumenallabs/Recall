@@ -30,15 +30,19 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
 export default async function BankPage({
   searchParams,
 }: {
-  searchParams?: Promise<{f?: string | string[]; tab?: string | string[]}>;
+  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
 }) {
   await requireStudent();
-  const [subjects, poolCounts, savedSize, contrasts, params] = await Promise.all([
+  const params = searchParams ? await searchParams : {};
+  const rawSubject = Array.isArray(params.subject) ? params.subject[0] : params.subject;
+  const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
+  if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
+
+  const [subjects, poolCounts, savedSize, contrasts] = await Promise.all([
     bankSubjects(),
     bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
     getSetSize(),
     listReleasedContrasts(),
-    searchParams ? searchParams : Promise.resolve({} as {f?: string | string[]; tab?: string | string[]}),
   ]);
   if (!subjects) redirect('/');
   const total = subjects.reduce((s, x) => s + x.total, 0);

@@ -241,10 +241,12 @@ export function BankHub({
               />
             </div>
           ) : (
-            <>
-              <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
+            <div className="rd-bank-grid">
+              <div className="rd-bank-builder">
+                <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
+              </div>
               <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
-            </>
+            </div>
           )}
         </section>
       ) : null}
