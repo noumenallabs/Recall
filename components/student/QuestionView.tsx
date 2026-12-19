@@ -1,6 +1,6 @@
 import {Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref} from 'react';
 import {Bookmark, ChevronRight} from 'lucide-react';
-import {ConfidenceStrip, OptionButton, ShareBar} from '../ui';
+import {ConfidenceStrip, OptionButton, ShareBar, useAnnouncer} from '../ui';
 import type {Confidence, ConfidencePreview, OptionState} from '../ui';
 import type {Graded, StemFinding} from '../../lib/traps';
 import {formatDay} from './format';
@@ -193,7 +193,9 @@ export function QuestionView({
   reportOpen = false,
 }: QuestionViewProps) {
   const promptId = useId();
+  const {announcePolite} = useAnnouncer();
   const [othersOpen, setOthersOpen] = useState(false);
+  const announcedRevealRef = useRef<GradeFeedback | null>(null);
 
   // Reset disclosure when question changes
   useEffect(() => {
@@ -250,6 +252,32 @@ export function QuestionView({
   }, [confidenceReady, chosenKey]);
 
   const verdict = reveal ? verdictParts(reveal.correct, askConfidence, confidence, exam) : null;
+  const answerLetters = answer.map(letter).join(', ');
+  const chosenLetters = chosen.length > 0 ? chosen.map(letter).join(', ') : 'none';
+  const verdictAnnouncement =
+    reveal && verdict
+      ? [
+          verdict.heading,
+          verdict.lossNote ? `${verdict.lossNote}.` : '',
+          verdict.meta ?? '',
+          reveal.correct
+            ? `Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`
+            : `${multiple ? 'Your choices' : 'Your answer'}: ${chosenLetters}. Correct ${answer.length > 1 ? 'answers' : 'answer'}: ${answerLetters}.`,
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : null;
+
+  useEffect(() => {
+    if (!reveal || !verdictAnnouncement) {
+      announcedRevealRef.current = null;
+      return;
+    }
+    if (announcedRevealRef.current === reveal) return;
+    announcedRevealRef.current = reveal;
+    announcePolite(verdictAnnouncement);
+  }, [reveal, verdictAnnouncement, announcePolite]);
+
   const canReport = Boolean(
     reveal && itemId && versionId && uuid.test(itemId) && uuid.test(versionId) && reveal.versionId === versionId,
   );
@@ -267,8 +295,6 @@ export function QuestionView({
                 className="student-reveal__verdict q2-verdict"
                 data-correct={reveal.correct}
                 data-tone={verdict.tone}
-                role="status"
-                aria-live="polite"
                 tabIndex={-1}
               >
                 {verdict.heading}

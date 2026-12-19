@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Lock} from 'lucide-react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, type Confidence} from '../ui';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, useAnnouncer, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';
@@ -15,6 +15,8 @@ const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> 
 const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 
 const letter = (i: number) => String.fromCharCode(65 + i);
+const FIVE_MIN_MS = 5 * 60 * 1000;
+const ONE_MIN_MS = 60 * 1000;
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -72,10 +74,13 @@ export function MockCountdownTimer({
   initialRemainingMs: number;
   onExpire: () => void;
 }) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [remainingMs, setRemainingMs] = useState(() => Math.max(0, initialRemainingMs));
   const [lowTimeAnnounced, setLowTimeAnnounced] = useState(false);
   const onExpireRef = useRef(onExpire);
   const expiredRef = useRef(false);
+  const prevRemainingMsRef = useRef<number>(Math.max(0, initialRemainingMs));
+  const announcedMilestonesRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     onExpireRef.current = onExpire;
@@ -89,6 +94,7 @@ export function MockCountdownTimer({
       setRemainingMs(0);
       if (!expiredRef.current) {
         expiredRef.current = true;
+        announceAssertive('Time expired. Submitting your mock exam.');
         onExpireRef.current();
       }
       return;
@@ -100,12 +106,35 @@ export function MockCountdownTimer({
         window.clearInterval(id);
         if (!expiredRef.current) {
           expiredRef.current = true;
+          announceAssertive('Time expired. Submitting your mock exam.');
           onExpireRef.current();
         }
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [deadlineEpoch, initialRemainingMs]);
+  }, [deadlineEpoch, initialRemainingMs, announceAssertive]);
+
+  useEffect(() => {
+    const prev = prevRemainingMsRef.current;
+    prevRemainingMsRef.current = remainingMs;
+    if (
+      prev > FIVE_MIN_MS &&
+      remainingMs <= FIVE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(FIVE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(FIVE_MIN_MS);
+      announcePolite('5 minutes remaining.');
+    } else if (
+      prev > ONE_MIN_MS &&
+      remainingMs <= ONE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(ONE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(ONE_MIN_MS);
+      announcePolite('1 minute remaining.');
+    }
+  }, [remainingMs, announcePolite]);
 
   const urgent = remainingMs < 5 * 60 * 1000;
 
@@ -161,6 +190,7 @@ export function ServerMockFlow({
   initialSession?: ServerMockSession | null;
   recent?: ReadonlyArray<RecentMockRow>;
 }) {
+  const {announceAssertive} = useAnnouncer();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
   const [items, setItems] = useState<ServerMockItem[]>(() => initialSession?.items ?? []);
@@ -219,7 +249,9 @@ export function ServerMockFlow({
     const r = await realActions.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not start mock.' : r.message);
+      const msg = r.ok ? 'Could not start mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     applySession(r.data);
@@ -246,7 +278,9 @@ export function ServerMockFlow({
     setBusy(false);
     transitionInFlightRef.current = false;
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not submit mock.' : r.message);
+      const msg = r.ok ? 'Could not submit mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     flusherRef.current?.dispose();
@@ -719,7 +753,7 @@ export function ServerMockFlow({
         </p>
       </header>
 
-      {error ? <p className="student-error" role="alert">{error}</p> : null}
+      {error ? <p className="student-error">{error}</p> : null}
 
       <section className="ui-card student-section" aria-label="Choose mock exam">
         <h2 className="ui-heading">Exam format</h2>

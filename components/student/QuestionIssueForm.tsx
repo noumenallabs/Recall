@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import Link from 'next/link';
-import {Button} from '../ui';
+import {Button, useAnnouncer} from '../ui';
 import {reportQuestionIssue} from '../../app/question-issue-actions';
 
 const categories = [
@@ -17,6 +17,7 @@ const categories = [
  * opened the panel, so the student isn't asked to open it a second time.
  */
 export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: string; versionId: string; inline?: boolean}) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [kind, setKind] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -40,13 +41,18 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
             note: trimmed ? trimmed : null,
           });
           if (result.ok) {
+            const msg = 'Report saved for this question version.';
             setSaved(true);
-            setMessage('Report saved for this question version.');
+            setMessage(msg);
+            announcePolite(msg);
           } else {
             setMessage(result.message);
+            announceAssertive(result.message);
           }
         } catch {
-          setMessage('The report could not be sent. Try again.');
+          const msg = 'The report could not be sent. Try again.';
+          setMessage(msg);
+          announceAssertive(msg);
         } finally {
           setBusy(false);
         }
@@ -92,7 +98,7 @@ export function QuestionIssueForm({itemId, versionId, inline = false}: {itemId: 
           </Link>
         ) : null}
       </div>
-      {message ? <p className="ui-small" role="status">{message}</p> : null}
+      {message ? <p className="ui-small">{message}</p> : null}
     </form>
   );
 

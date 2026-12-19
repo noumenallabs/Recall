@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, SegmentedTabs, TextField} from '../ui';
+import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
 import type {ConceptRow, Prefs, ReminderChannel, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {COMMON_TIMEZONES, isValidTimeZone} from '../../lib/reminder-schedule';
@@ -109,6 +109,7 @@ export function SettingsForm({
   signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
   const [reminder, setReminder] = useState(initial.reminder ?? '');
@@ -175,7 +176,13 @@ export function SettingsForm({
       reminderChannel: next.reminderChannel,
     });
     setSaving(false);
-    setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
+    if (r.ok) {
+      setStatus({tone: 'ok', text: 'Saved.'});
+      announcePolite('Saved.');
+    } else {
+      setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
+    }
   }
 
   function handleExam(nextExam: Prefs['exam']) {
@@ -299,8 +306,10 @@ export function SettingsForm({
     setReplaying(true);
     setTipsResetNotice(null);
     if (preview) {
+      const msg = 'Tips will show again on each page’s next visit.';
       setReplaying(false);
-      setTipsResetNotice('Tips will show again on each page’s next visit.');
+      setTipsResetNotice(msg);
+      announcePolite(msg);
       return;
     }
     const r = await replayOnboardingAction();
@@ -310,9 +319,14 @@ export function SettingsForm({
       // Storage may be unavailable.
     }
     setReplaying(false);
-    setTipsResetNotice(
-      r.ok ? 'Tips will show again on each page’s next visit.' : r.message,
-    );
+    if (r.ok) {
+      const msg = 'Tips will show again on each page’s next visit.';
+      setTipsResetNotice(msg);
+      announcePolite(msg);
+    } else {
+      setTipsResetNotice(r.message);
+      announceAssertive(r.message);
+    }
   }
 
   async function deleteAll() {
@@ -323,9 +337,11 @@ export function SettingsForm({
     setDeleting(false);
     if (!r.ok) {
       setStatus({tone: 'error', text: r.message});
+      announceAssertive(r.message);
       return;
     }
     clearRecallStorage();
+    announcePolite('Your study data was deleted.');
     setDeleted(true);
   }
 
@@ -357,11 +373,13 @@ export function SettingsForm({
       }
       const blob = await response.blob();
       downloadBlob(blob, 'recall-traps.apkg');
-      setAnkiExportNotice(
-        `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`,
-      );
+      const msg = `Downloaded recall-traps.apkg (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
     } catch {
-      setAnkiExportNotice('Could not generate the .apkg deck. Try downloading the .tsv option instead.');
+      const msg = 'Could not generate the .apkg deck. Try downloading the .tsv option instead.';
+      setAnkiExportNotice(msg);
+      announceAssertive(msg);
     } finally {
       setAnkiExporting(false);
     }
@@ -369,12 +387,21 @@ export function SettingsForm({
 
   function handleExportTsv() {
     if (concepts.length === 0) {
-      setAnkiExportNotice('Log at least one trap before exporting to Anki.');
+      const msg = 'Log at least one trap before exporting to Anki.';
+      setAnkiExportNotice(msg);
+      announcePolite(msg);
       return;
     }
     const tsv = buildAnkiTsv(concepts);
     downloadBlob(new Blob([tsv], {type: 'text/tab-separated-values;charset=utf-8'}), 'recall-traps-anki.tsv');
-    setAnkiExportNotice(`Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`);
+    const msg = `Downloaded recall-traps-anki.tsv (${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'}).`;
+    setAnkiExportNotice(msg);
+    announcePolite(msg);
+  }
+
+  function reportAnkiError(error: string, recovery: string) {
+    setAnkiError({error, recovery});
+    announceAssertive(`${error} ${recovery}`);
   }
 
   async function matchAnkiCards(cards: ParsedImportRow[], deckName: string, truncatedInfo: {shown: number; total: number} | null) {
@@ -412,26 +439,26 @@ export function SettingsForm({
     const isText = lower.endsWith('.tsv') || lower.endsWith('.txt');
 
     if (!isApkg && !isText) {
-      setAnkiError({
-        error: 'Unsupported file type.',
-        recovery: 'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
-      });
+      reportAnkiError(
+        'Unsupported file type.',
+        'Upload an Anki packaged deck (.apkg) or tab-separated notes file (.tsv or .txt).',
+      );
       return;
     }
 
     if (isApkg && file.size > MAX_APKG_BYTES) {
-      setAnkiError({
-        error: 'This .apkg file exceeds the 10 MB limit.',
-        recovery: 'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
-      });
+      reportAnkiError(
+        'This .apkg file exceeds the 10 MB limit.',
+        'Export a smaller deck without media, or export notes as a .tsv text file (up to 1 MB).',
+      );
       return;
     }
 
     if (isText && file.size > MAX_CSV_TSV_BYTES) {
-      setAnkiError({
-        error: 'This text file exceeds the 1 MB limit.',
-        recovery: 'Split your Anki export into batches of up to 60 cards and try again.',
-      });
+      reportAnkiError(
+        'This text file exceeds the 1 MB limit.',
+        'Split your Anki export into batches of up to 60 cards and try again.',
+      );
       return;
     }
 
@@ -441,7 +468,7 @@ export function SettingsForm({
         const text = await file.text();
         const parsed = parseAnkiTsv(text, MAX_IMPORT_ROWS);
         if (!parsed.ok) {
-          setAnkiError({error: parsed.error, recovery: parsed.recovery});
+          reportAnkiError(parsed.error, parsed.recovery);
           return;
         }
         const deckTitle = file.name.replace(/\.(tsv|txt)$/i, '').trim() || 'Anki import';
@@ -459,12 +486,11 @@ export function SettingsForm({
           | {error?: string; recovery?: string}
           | null;
         if (!res.ok || !data || !('cards' in data)) {
-          setAnkiError({
-            error: (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
-            recovery:
-              (data && 'recovery' in data && data.recovery) ||
+          reportAnkiError(
+            (data && 'error' in data && data.error) || 'Could not read this .apkg archive.',
+            (data && 'recovery' in data && data.recovery) ||
               'In Anki Desktop, export with "Support older Anki versions" checked, or export as a .tsv text file.',
-          });
+          );
           return;
         }
         await matchAnkiCards(
@@ -474,10 +500,10 @@ export function SettingsForm({
         );
       }
     } catch {
-      setAnkiError({
-        error: 'Could not read the selected Anki file.',
-        recovery: 'Try again or export notes from Anki as a tab-separated .tsv file.',
-      });
+      reportAnkiError(
+        'Could not read the selected Anki file.',
+        'Try again or export notes from Anki as a tab-separated .tsv file.',
+      );
     } finally {
       setAnkiParsing(false);
     }
@@ -522,10 +548,7 @@ export function SettingsForm({
       });
       if (!gtRes.ok) {
         setAnkiSaving(false);
-        setAnkiError({
-          error: gtRes.message,
-          recovery: 'Try again once your session is active.',
-        });
+        reportAnkiError(gtRes.message, 'Try again once your session is active.');
         return;
       }
       gtId = gtRes.data;
@@ -565,14 +588,16 @@ export function SettingsForm({
       setAnkiRows(null);
       setAnkiTruncated(null);
       setAnkiRowStatus({});
-      setAnkiDoneNotice(`Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`);
+      const msg = `Imported ${saved} ${saved === 1 ? 'trap' : 'traps'} from "${ankiDeckName}" into Recall.`;
+      setAnkiDoneNotice(msg);
+      announcePolite(msg);
     }
   }
 
   if (deleted) {
     return (
       <section className="student-section" aria-labelledby="deleted-heading" style={{marginTop: 22}}>
-        <h2 id="deleted-heading" className="ui-heading" role="status">Your study data was deleted.</h2>
+        <h2 id="deleted-heading" className="ui-heading">Your study data was deleted.</h2>
         <p className="ui-small student-muted">
           Removed: your answers, review schedule, baseline and recheck results, logged tests and mistakes, concept
           progress, question reports and settings. Browser drafts on this device were cleared too.
@@ -588,7 +613,6 @@ export function SettingsForm({
     <div className="rd-set-wrap">
       {status ? (
         <p
-          role="status"
           className={`rd-set-status ${status.tone === 'error' ? 'student-error' : 'rd-meta'}`}
         >
           {saving ? 'Saving…' : status.text}
@@ -821,7 +845,7 @@ export function SettingsForm({
                 Packaged .apkg deck with subject tags and study prompts, or plain .tsv.
               </p>
               {ankiExportNotice ? (
-                <p className="rd-meta rd-set-row__sub" role="status">{ankiExportNotice}</p>
+                <p className="rd-meta rd-set-row__sub">{ankiExportNotice}</p>
               ) : null}
             </div>
             <div className="rd-set-anki-actions">
@@ -886,12 +910,12 @@ export function SettingsForm({
                     </Button>
                   </div>
                   {ankiDoneNotice ? (
-                    <p className="student-notice" role="status">
+                    <p className="student-notice">
                       {ankiDoneNotice} <Link href="/traps">View traps</Link>
                     </p>
                   ) : null}
                   {ankiError ? (
-                    <div className="rd-bulk-review__alert" role="alert">
+                    <div className="rd-bulk-review__alert">
                       <p className="student-error" style={{margin: 0}}>{ankiError.error}</p>
                       <p className="ui-small student-muted" style={{margin: 0}}>{ankiError.recovery}</p>
                     </div>
@@ -1053,12 +1077,14 @@ export function SettingsForm({
                   <span className="rd-set-row__title">
                     {replaying ? 'Resetting tips…' : 'Show tips again'}
                   </span>
-                  {tipsResetNotice ? (
-                    <span className="rd-meta rd-set-row__sub" role="status">{tipsResetNotice}</span>
-                  ) : null}
                 </span>
                 <Chevron />
               </button>
+              {tipsResetNotice ? (
+                <p className="rd-meta rd-set-row__sub" style={{padding: '0 14px 10px'}}>
+                  {tipsResetNotice}
+                </p>
+              ) : null}
             </>
           ) : null}
 

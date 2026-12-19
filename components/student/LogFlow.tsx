@@ -3,7 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import type {ChangeEvent, FormEvent, KeyboardEvent, ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag} from '../ui';
+import {Button, Chip, DateField, NumberField, SelectField, TextField, Tag, useAnnouncer} from '../ui';
 import {searchConcepts} from '../../lib/concept-search';
 import type {ConceptEntry} from '../../lib/concept-search';
 import type {Subject} from '../../lib/traps';
@@ -92,6 +92,7 @@ export function LogFlow({
 }) {
   const act = preview ? previewActions : realActions;
   const router = useRouter();
+  const {announceAssertive, announcePolite} = useAnnouncer();
 
   const [step, setStep] = useState<Step>('details');
   const [gtId, setGtId] = useState<string | null>(null);
@@ -168,7 +169,9 @@ export function LogFlow({
       setForm(draft.form);
       setStartedAt(draft.startedAt);
       setEntries(draft.entries.map((e) => (e.status === 'saved' ? e : {...e, status: 'failed' as const})));
-      setNotice(`Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`);
+      const restoredNotice = `Continuing your GT log from ${formatDraftTime(draft.startedAt)}.`;
+      setNotice(restoredNotice);
+      announcePolite(restoredNotice);
     } else {
       window.localStorage.removeItem(DRAFT_KEY);
       const lastPlatform = window.localStorage.getItem(LAST_PLATFORM_KEY) ?? '';
@@ -324,6 +327,7 @@ export function LogFlow({
     setBusy(false);
     if (!r.ok) {
       setError(r.message);
+      announceAssertive(r.message);
       return;
     }
     if (!preview) window.localStorage.setItem(LAST_PLATFORM_KEY, form.platform.trim());
@@ -591,6 +595,7 @@ export function LogFlow({
       const r = await act.removeEntryAction(entry.serverId);
       if (!r.ok) {
         setNotice(r.message);
+        announceAssertive(r.message);
         return;
       }
     }
@@ -778,7 +783,7 @@ export function LogFlow({
           ) : null}
         </div>
 
-        {error ? <p className="student-error" role="alert" style={{marginTop: 12}}>{error}</p> : null}
+        {error ? <p className="student-error" style={{marginTop: 12}}>{error}</p> : null}
 
         <div className="rd-log-sticky">
           <Button type="submit" size="lg" className="student-cta" disabled={!ready} loading={busy}>
@@ -806,7 +811,7 @@ export function LogFlow({
         </div>
 
         <p>Add each answer you got wrong without flagging it.</p>
-        {notice ? <p className="student-notice" role="status">{notice}</p> : null}
+        {notice ? <p className="student-notice">{notice}</p> : null}
 
         <div className="rd-bulk-tabs" role="tablist" aria-label="Entry method">
           <button
