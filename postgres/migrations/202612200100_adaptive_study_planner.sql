@@ -177,7 +177,7 @@ revoke all on function traps.recent_missed_days(uuid), traps.adaptive_daily_plan
   from public, authenticated, anon, recall_web, recall_auth_runtime, recall_agent, recall_lead, recall_student;
 
 -- 5. Update traps.daily_set(p_extra boolean) to honor adaptive daily quota and review/new split
--- while preserving the bounded per-subject LATERAL top-K optimization from 202612190200_daily_set_bounded_lateral.sql.
+-- while preserving the bounded per-subject LATERAL top-K optimization from 202612190220_daily_set_bounded_lateral.sql.
 create or replace function traps.daily_set(p_extra boolean) returns jsonb
 language plpgsql security definer
   set search_path = pg_catalog, gate, traps
@@ -458,7 +458,7 @@ end;
 $$;
 
 -- 6. Update traps.progress() to report adaptive dailySize and missedDays
--- while preserving the single-pass materialized CTE optimization from 202612190200_progress_single_pass.sql.
+-- while preserving the single-pass materialized CTE optimization from 202612190210_progress_single_pass.sql.
 create or replace function traps.progress() returns jsonb
 language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
 declare
