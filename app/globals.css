@@ -1857,6 +1857,33 @@ textarea {
   text-decoration: none;
 }
 
+.student-row--link,
+.student-item--link {
+  padding: var(--space-3) var(--space-2);
+  margin: 0 calc(var(--space-2) * -1);
+  border-radius: var(--radius-m);
+  transition: background-color 140ms ease;
+}
+
+.student-row--link:hover,
+.student-item--link:hover {
+  background: var(--surface-2);
+}
+
+.student-row--link:focus-visible,
+.student-item--link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  background: var(--surface-2);
+}
+
+.student-row--link:hover .ms2-chev,
+.student-row--link:focus-visible .ms2-chev,
+.student-item--link:hover .ms2-chev,
+.student-item--link:focus-visible .ms2-chev {
+  color: var(--ink-2);
+}
+
 .student-row__main,
 .student-item__main {
   display: grid;
@@ -4307,6 +4334,53 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   background: var(--surface-2);
   font-size: 16px;
   font-weight: 600;
+}
+.mp-contrast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.mp-contrast-card {
+  display: grid;
+  gap: var(--space-2);
+}
+.mp-contrast-card__title {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+.mp-contrast-card__heading-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.mp-contrast-card__heading-link:hover,
+.mp-contrast-card__heading-link:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mp-contrast-card__actions {
+  margin-top: var(--space-1);
+  justify-content: space-between;
+  align-items: center;
+}
+.mp-contrast-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.mp-contrast-card__link:hover,
+.mp-contrast-card__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Mock exam header bar (Phase 4 §7.1) */

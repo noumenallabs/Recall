@@ -25,11 +25,11 @@ export default async function ContrastCardPage({
     return (
       <main className="student-main">
         <div className="student-stack">
-          <p className="ui-small"><Link href="/bank">Back to Questions</Link></p>
+          <p className="ui-small"><Link href="/contrast">Back to Look-alikes</Link></p>
           <EmptyState
             title="Look-alike card not available."
             body="Only clinician-reviewed look-alike comparisons appear here."
-            action={<LinkButton href="/bank" variant="secondary">Back to Questions</LinkButton>}
+            action={<LinkButton href="/contrast" variant="secondary">Back to Look-alikes</LinkButton>}
           />
         </div>
       </main>
@@ -67,7 +67,7 @@ export default async function ContrastCardPage({
   return (
     <main className="student-main">
       <div className="student-stack">
-        <p className="ui-small"><Link href="/bank">Back to Questions</Link></p>
+        <p className="ui-small"><Link href="/contrast" className="student-link">Back to Look-alikes</Link></p>
 
         <header className="student-section">
           <div className="student-card-tags">

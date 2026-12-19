@@ -44,10 +44,59 @@
 }
 
 .ms2-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   padding: 12px 12px 11px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ms2-tile--interactive {
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ms2-tile--interactive:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.ms2-tile--interactive:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--focus);
+}
+
+.ms2-tile__chev {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--ink-3);
+  transition: color 140ms ease, transform 140ms ease;
+}
+
+.ms2-tile--interactive:hover .ms2-tile__chev,
+.ms2-tile--interactive:focus-visible .ms2-tile__chev {
+  color: var(--ink-2);
+  transform: translateX(1px);
+}
+
+.ms2-tile__action {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.ms2-tile--interactive:hover .ms2-tile__action,
+.ms2-tile--interactive:focus-visible .ms2-tile__action {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .ms2-tile__oval {
@@ -123,11 +172,49 @@
 }
 
 .ms2-subj-row {
+  border-top: 1px solid var(--rule);
+}
+
+.ms2-subj-row__link {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 42px;
-  border-top: 1px solid var(--rule);
+  min-height: 44px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-m);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.ms2-subj-row__link:hover {
+  background: var(--surface-2);
+}
+
+.ms2-subj-row__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  background: var(--surface-2);
+}
+
+.ms2-subj-row__cta {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.ms2-subj-row__link:hover .ms2-subj-row__cta,
+.ms2-subj-row__link:focus-visible .ms2-subj-row__cta {
+  opacity: 1;
+}
+
+.ms2-subj-row__link:hover .ms2-chev,
+.ms2-subj-row__link:focus-visible .ms2-chev {
+  color: var(--ink-2);
 }
 
 .ms2-subj-row__name {
@@ -200,10 +287,39 @@
 }
 
 .ms2-reason-row {
+  display: block;
+}
+
+.ms2-reason-row__inner,
+.ms2-reason-row__link {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 28px;
+  min-height: 36px;
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-m);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ms2-reason-row__link {
+  transition: background-color 140ms ease;
+}
+
+.ms2-reason-row__link:hover {
+  background: var(--surface-2);
+}
+
+.ms2-reason-row__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  background: var(--surface-2);
+}
+
+.ms2-reason-row__link:hover .ms2-chev,
+.ms2-reason-row__link:focus-visible .ms2-chev {
+  color: var(--ink-2);
 }
 
 .ms2-reason-row__icon {
@@ -214,10 +330,35 @@
   flex: none;
 }
 
-.ms2-reason-row__label {
+.ms2-reason-row__text {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ms2-reason-row__label {
   font-size: 14px;
   color: var(--ink);
+}
+
+.ms2-reason-row__sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.ms2-reason-row__link:hover .ms2-reason-row__sub,
+.ms2-reason-row__link:focus-visible .ms2-reason-row__sub {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ms2-chev-spacer {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .ms2-reason-row[data-muted="true"] .ms2-reason-row__label,
@@ -260,9 +401,28 @@
   align-items: center;
   gap: 10px;
   min-height: 48px;
+  padding: 0 8px;
+  margin: 0 -8px;
   border-top: 1px solid var(--rule);
+  border-radius: var(--radius-m);
   color: var(--ink);
   text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.ms2-link-row:hover {
+  background: var(--surface-2);
+}
+
+.ms2-link-row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  background: var(--surface-2);
+}
+
+.ms2-link-row:hover .ms2-chev,
+.ms2-link-row:focus-visible .ms2-chev {
+  color: var(--ink-2);
 }
 
 .ms2-link-row__title {

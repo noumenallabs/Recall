@@ -1,7 +1,10 @@
 'use client';
 
 import {useState, type ReactNode} from 'react';
+import Link from 'next/link';
+import {ChevronRight} from 'lucide-react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
+import {subjectPracticeHref} from '../../lib/bank-links';
 import {ActivityCalendar} from './ActivityCalendar';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
@@ -58,25 +61,39 @@ export function ProgressTabs({
                 <span className="ms2-meta">weakest first · min 10 studied</span>
               </div>
               <ul className="student-list" aria-labelledby="readiness-h">
-                {readiness.map((row) => (
-                  <li key={row.subject} className="student-row">
-                    <div className="student-row__main">
-                      <span className="student-row__title">{row.subject}</span>
-                      <span className="ui-small student-muted ui-num">
-                        {row.studied} of {row.total} studied
-                        {row.dueNow > 0 ? ` · ${row.dueNow} due` : ''}
-                      </span>
-                    </div>
-                    <div className="student-actions-row">
-                      {row.projectedRecall !== null ? (
-                        <span className="ui-small ui-num">{Math.round(row.projectedRecall * 100)}%</span>
-                      ) : null}
-                      <span className="mp-band" data-band={row.band}>
-                        {BAND_LABEL[row.band]}
-                      </span>
-                    </div>
-                  </li>
-                ))}
+                {readiness.map((row) => {
+                  const href = subjectPracticeHref(row.subject, {
+                    hasDue: row.dueNow > 0,
+                    hasWrong: row.band === 'weak' || row.band === 'close',
+                    includeUnseen: row.band === 'insufficient',
+                  });
+                  return (
+                    <li key={row.subject}>
+                      <Link
+                        href={href}
+                        className="student-row student-row--link"
+                        aria-label={`Practise ${row.subject} (${BAND_LABEL[row.band]}${row.dueNow > 0 ? `, ${row.dueNow} due` : ''})`}
+                      >
+                        <div className="student-row__main">
+                          <span className="student-row__title">{row.subject}</span>
+                          <span className="ui-small student-muted ui-num">
+                            {row.studied} of {row.total} studied
+                            {row.dueNow > 0 ? ` · ${row.dueNow} due` : ''}
+                          </span>
+                        </div>
+                        <div className="student-actions-row">
+                          {row.projectedRecall !== null ? (
+                            <span className="ui-small ui-num">{Math.round(row.projectedRecall * 100)}%</span>
+                          ) : null}
+                          <span className="mp-band" data-band={row.band}>
+                            {BAND_LABEL[row.band]}
+                          </span>
+                          <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               <p className="ui-small student-muted">
                 Ready ≥ 80%, Close 60–79%, Weak &lt; 60%, projected to your exam sitting from spaced-repetition stability.

@@ -44,6 +44,7 @@ export default async function BankPage({
       <div className="rd-bank-head">
         <h1 className="rd-h1">Questions</h1>
         <div className="student-actions-row">
+          <Link href="/contrast" className="rd-link">Look-alikes</Link>
           <Link href="/mock" className="rd-link">Timed mock</Link>
           {subjects.length > 0 ? (
             <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">

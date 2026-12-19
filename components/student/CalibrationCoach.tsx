@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import type { ConceptRow, SubjectScore } from '../../lib/traps';
+import { subjectPracticeHref } from '../../lib/bank-links';
 import {
   analyzeCalibration,
   buildAnkiTsv,
@@ -113,32 +115,40 @@ export function CalibrationCoach({
           {topSubjects.map((item) => {
             // A rate needs answers to divide by: a subject known only from logged traps gets the count alone.
             const overPct = item.answered > 0 ? Math.round((item.sureWrongCount / item.answered) * 100) : null;
+            const href = subjectPracticeHref(item.subject, { confidentMissOnly: true });
             return (
-              <li key={item.subject} className="student-item calib-subject">
-                <div className="student-item__main">
-                  <p className="student-row__title">{item.subject}</p>
-                  <p className="ui-small student-muted">
-                    {item.answered > 0
-                      ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
-                      : 'From logged traps only'}
-                  </p>
-                </div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                  {overPct !== null ? (
-                    <SubjectBulletBar
-                      value={overPct}
-                      max={100}
-                      marker={10}
-                      tone={overPct >= 10 ? 'pen' : 'blue'}
-                      width={100}
-                      height={14}
-                      label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
-                    />
-                  ) : null}
-                  <span className="msheet-pen">
-                    {item.sureWrongCount} sure-wrong
-                  </span>
-                </div>
+              <li key={item.subject}>
+                <Link
+                  href={href}
+                  className="student-item student-item--link calib-subject"
+                  aria-label={`Practise ${item.subject} sure-but-wrong questions (${item.sureWrongCount} sure-wrong)`}
+                >
+                  <div className="student-item__main">
+                    <p className="student-row__title">{item.subject}</p>
+                    <p className="ui-small student-muted">
+                      {item.answered > 0
+                        ? `${item.answered} answered · ${item.accuracyPct}% accuracy`
+                        : 'From logged traps only'}
+                    </p>
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                    {overPct !== null ? (
+                      <SubjectBulletBar
+                        value={overPct}
+                        max={100}
+                        marker={10}
+                        tone={overPct >= 10 ? 'pen' : 'blue'}
+                        width={100}
+                        height={14}
+                        label={`${item.subject} confident error rate ${overPct}% (10% alert threshold)`}
+                      />
+                    ) : null}
+                    <span className="msheet-pen">
+                      {item.sureWrongCount} sure-wrong
+                    </span>
+                    <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />
+                  </div>
+                </Link>
               </li>
             );
           })}

@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import {ChevronRight} from 'lucide-react';
 import {LinkButton} from '../ui';
 import {CountdownLinkMeta, CountdownPlanner} from './CountdownPlanner';
 import {ProgressTabs} from './ProgressTabs';
 import type {ActivityDay, DiagnosticComparison, DiagnosticResult, Home, MissReason, Progress, SubjectReadinessRow, SubjectScore} from '../../lib/traps';
+import {missReasonHref, subjectPracticeHref} from '../../lib/bank-links';
 import {formatDay, formatOpensAt} from './format';
 import {PairedRecall} from './PairedRecall';
 import {CalibrationCoach} from './CalibrationCoach';
@@ -88,19 +90,28 @@ function SubjectRows({rows, home}: {rows: SubjectScore[]; home: Home}) {
         const p = pctN(s.correct, s.answered) ?? 0;
         const d = due.get(s.subject) ?? 0;
         const isLow = p < 50;
+        const href = subjectPracticeHref(s.subject, {hasWrong: s.correct < s.answered, hasDue: d > 0});
         return (
           <li key={s.subject} className="ms2-subj-row">
-            <span className="ms2-subj-row__name">{s.subject}</span>
-            <span className="ms2-subj-row__frac ms2-meta ui-num">{s.correct}/{s.answered}</span>
-            <span className="ms2-subj-row__pct ui-num" data-low={isLow ? 'true' : 'false'}>
-              {p}%
-            </span>
-            <span className="ms2-subj-row__bar" role="img" aria-label={`${s.subject} ${p}% right`}>
-              <span className="ms2-subj-row__fill" style={{width: `${p}%`}} />
-            </span>
-            <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
-              {d > 0 ? `${d} due` : '–'}
-            </span>
+            <Link
+              href={href}
+              className="ms2-subj-row__link"
+              aria-label={`Practise ${s.subject} (${s.correct} of ${s.answered} right, ${p}%${d > 0 ? `, ${d} due` : ''})`}
+            >
+              <span className="ms2-subj-row__name">{s.subject}</span>
+              <span className="ms2-subj-row__frac ms2-meta ui-num">{s.correct}/{s.answered}</span>
+              <span className="ms2-subj-row__pct ui-num" data-low={isLow ? 'true' : 'false'}>
+                {p}%
+              </span>
+              <span className="ms2-subj-row__bar" aria-hidden="true">
+                <span className="ms2-subj-row__fill" style={{width: `${p}%`}} />
+              </span>
+              <span className="ms2-subj-row__cta" aria-hidden="true">Practise</span>
+              <span className="ms2-subj-row__due ui-num" data-empty={d === 0 ? 'true' : undefined}>
+                {d > 0 ? `${d} due` : '–'}
+              </span>
+              <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />
+            </Link>
           </li>
         );
       })}
@@ -116,16 +127,46 @@ function Reasons({home}: {home: Home}) {
         const n = home.missReasons[r.key] ?? 0;
         const pctW = (n * 100) / max;
         const muted = n === 0;
-        return (
-          <li key={r.key} className="ms2-reason-row" data-muted={muted ? 'true' : undefined}>
+        const isMixedUp = r.key === 'mixed_up';
+        const content = (
+          <>
             <span className="ms2-reason-row__icon" aria-hidden="true">
               <MissReasonGlyph reason={r.key} size={16} />
             </span>
-            <span className="ms2-reason-row__label">{r.label}</span>
+            <span className="ms2-reason-row__text">
+              <span className="ms2-reason-row__label">{r.label}</span>
+              {!muted && isMixedUp ? (
+                <span className="ms2-reason-row__sub">Browse look-alikes</span>
+              ) : null}
+            </span>
             <span className="ms2-reason-row__track" aria-hidden="true">
               <span className="ms2-reason-row__fill" style={{width: `${pctW.toFixed(1)}%`}} />
             </span>
             <span className="ms2-reason-row__count ui-num">{n}</span>
+            {!muted ? (
+              <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />
+            ) : (
+              <span className="ms2-chev-spacer" aria-hidden="true" />
+            )}
+          </>
+        );
+        return (
+          <li key={r.key} className="ms2-reason-row" data-muted={muted ? 'true' : undefined}>
+            {muted ? (
+              <div className="ms2-reason-row__inner">{content}</div>
+            ) : (
+              <Link
+                href={missReasonHref(r.key)}
+                className="ms2-reason-row__link"
+                aria-label={
+                  isMixedUp
+                    ? `Mixed it up (${n}) — browse look-alike comparisons`
+                    : `${r.label} (${n}) — practise these mistakes`
+                }
+              >
+                {content}
+              </Link>
+            )}
           </li>
         );
       })}
@@ -144,12 +185,14 @@ export function ProgressView({
   exam = 'neetpg',
   activityDays = null,
   readiness = null,
+  contrastCount = 0,
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  contrastCount?: number;
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -200,15 +243,41 @@ export function ProgressView({
           <p className="ms2-tile__label">right overall</p>
         </div>
 
-        <div className="ms2-tile">
-          <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
-          <p className="ms2-tile__label">sure, and wrong</p>
-        </div>
+        {blindCount > 0 ? (
+          <Link
+            href="/blind"
+            className="ms2-tile ms2-tile--interactive"
+            aria-label={`${blindCount} sure, and wrong — redo misses`}
+          >
+            <ChevronRight size={15} className="ms2-tile__chev" aria-hidden="true" />
+            <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
+            <p className="ms2-tile__label">sure, and wrong</p>
+            <span className="ms2-tile__action">Redo misses</span>
+          </Link>
+        ) : (
+          <div className="ms2-tile">
+            <p className="ms2-tile__num ms2-tile__num--trap ui-num">{blindCount}</p>
+            <p className="ms2-tile__label">sure, and wrong</p>
+          </div>
+        )}
 
-        <div className="ms2-tile">
-          <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
-          <p className="ms2-tile__label">due today</p>
-        </div>
+        {progress.dueToday > 0 ? (
+          <Link
+            href="/practice"
+            className="ms2-tile ms2-tile--interactive"
+            aria-label={`${progress.dueToday} due today — start due set`}
+          >
+            <ChevronRight size={15} className="ms2-tile__chev" aria-hidden="true" />
+            <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
+            <p className="ms2-tile__label">due today</p>
+            <span className="ms2-tile__action">Start due set</span>
+          </Link>
+        ) : (
+          <div className="ms2-tile">
+            <p className="ms2-tile__num ui-num">{progress.dueToday}</p>
+            <p className="ms2-tile__label">due today</p>
+          </div>
+        )}
       </div>
 
       {marksLost > 0 ? (
@@ -242,6 +311,13 @@ export function ProgressView({
             <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
           </a>
         ) : null}
+        <Link href="/contrast" className="ms2-link-row">
+          <span className="ms2-link-row__title">Look-alike comparisons</span>
+          <span className="ms2-meta">
+            {contrastCount > 0 ? `${contrastCount} ${contrastCount === 1 ? 'pair' : 'pairs'}` : 'Browse'}
+          </span>
+          <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="ms2-details">

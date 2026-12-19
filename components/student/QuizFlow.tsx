@@ -2,9 +2,10 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Clock, Flag} from 'lucide-react';
+import {ChevronRight, Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence, ConfidencePreview} from '../ui';
+import {practiceHref, subjectPracticeHref} from '../../lib/bank-links';
 import type {
   BankDifficulty,
   BankSource,
@@ -36,7 +37,7 @@ import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {FirstQuestionNote} from './FirstQuestionNote';
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
-type Answer = {title: string; correct: boolean; sure: boolean};
+type Answer = {title: string; conceptId: string; subject: string | null; correct: boolean; sure: boolean};
 
 export type BankContext = {
   filter: 'unseen' | 'wrong' | 'all';
@@ -476,7 +477,13 @@ export function QuizFlow({
       }
       setSyncState('saved');
       setReveal(r.data);
-      const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
+      const ans: Answer = {
+        title: item.title,
+        conceptId: r.data.conceptId ?? item.conceptId,
+        subject: item.subject ?? null,
+        correct: r.data.correct,
+        sure: effectiveConfidence === 'sure',
+      };
       setAnswers((list) => [...list, ans]);
       if (pagedRun) {
         setStretchAnswers((list) => [...list, ans]);
@@ -562,6 +569,8 @@ export function QuizFlow({
         scopeName={pagedRun.scopeName}
         backHref={pagedRun.backHref}
         onKeepGoing={keepGoing}
+        act={act}
+        preview={preview}
       />
     );
   }
@@ -598,7 +607,7 @@ export function QuizFlow({
         />
       );
     }
-    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
+    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} act={act} />;
   }
 
   const item = items[index];
@@ -910,6 +919,92 @@ export function MissPicker({
   );
 }
 
+type TrapConcept = {conceptId: string; title: string; subject: string | null};
+
+function uniqueTraps(answers: Answer[]): TrapConcept[] {
+  const seen = new Set<string>();
+  const out: TrapConcept[] = [];
+  for (const a of answers) {
+    if (a.correct || !a.sure) continue;
+    const key = a.conceptId || a.title;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({conceptId: a.conceptId, title: a.title, subject: a.subject});
+  }
+  return out;
+}
+
+function TrappedConceptsNote({
+  answers,
+  act,
+  preview = false,
+}: {
+  answers: Answer[];
+  act: typeof realActions;
+  preview?: boolean;
+}) {
+  const traps = uniqueTraps(answers);
+  const trapKey = traps.map((t) => t.conceptId).join(',');
+  const [contrasts, setContrasts] = useState<Record<string, ContrastCard>>({});
+
+  useEffect(() => {
+    if (preview || traps.length === 0) return;
+    let alive = true;
+    void Promise.all(
+      traps
+        .filter((t) => Boolean(t.conceptId))
+        .map(async (t) => {
+          const r = await act.contrastCardForConceptAction(t.conceptId).catch(() => null);
+          return r && r.ok && r.data ? ([t.conceptId, r.data] as const) : null;
+        }),
+    ).then((pairs) => {
+      if (!alive) return;
+      const next: Record<string, ContrastCard> = {};
+      for (const p of pairs) {
+        if (p) next[p[0]] = p[1];
+      }
+      setContrasts(next);
+    });
+    return () => { alive = false; };
+  }, [act, preview, trapKey]);
+
+  if (traps.length === 0) return null;
+
+  return (
+    <div className="student-section" aria-label="Trapped concepts">
+      <p>
+        {traps.length === 1 ? '1 trap' : `${traps.length} traps`}: you were sure but wrong on{' '}
+        {traps.map((t, i) => {
+          const card = t.conceptId ? contrasts[t.conceptId] : undefined;
+          const href = t.conceptId
+            ? practiceHref({subject: t.subject, concept: t.conceptId}, 'all')
+            : '/blind';
+          return (
+            <span key={t.conceptId || t.title}>
+              {i > 0 ? ', ' : null}
+              <Link href={href} className="student-link" aria-label={`Practise ${t.title}`}>
+                {t.title}
+              </Link>
+              {card ? (
+                <>
+                  {' '}
+                  (
+                  <Link href={`/contrast/${card.cardId}`} className="student-link">
+                    compare {card.titleA} vs {card.titleB}
+                  </Link>
+                  )
+                </>
+              ) : null}
+            </span>
+          );
+        })}
+        . {traps.length === 1 ? 'It comes' : 'They come'} back tomorrow.{' '}
+        <Link href="/contrast" className="student-link">Browse look-alikes</Link>.
+      </p>
+    </div>
+  );
+}
+
 function PagedCheckpointSummary({
   answers,
   runAnswered,
@@ -917,6 +1012,8 @@ function PagedCheckpointSummary({
   scopeName,
   backHref,
   onKeepGoing,
+  act,
+  preview,
 }: {
   answers: Answer[];
   runAnswered: number;
@@ -924,9 +1021,10 @@ function PagedCheckpointSummary({
   scopeName: string;
   backHref: string;
   onKeepGoing: () => void;
+  act: typeof realActions;
+  preview?: boolean;
 }) {
   const right = answers.filter((a) => a.correct).length;
-  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
 
   return (
     <div className="student-stack focus-session">
@@ -937,11 +1035,7 @@ function PagedCheckpointSummary({
         {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
       </p>
       <AnswerStrip answers={answers} />
-      {sureWrong.length > 0 ? (
-        <p>
-          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
-        </p>
-      ) : null}
+      <TrappedConceptsNote answers={answers} act={act} preview={preview} />
       <div className="student-cta-group">
         <Button size="lg" className="student-cta" onClick={onKeepGoing}>
           Keep going
@@ -963,6 +1057,7 @@ function Summary({
   backHref = '/bank',
   bank,
   extra = false,
+  act,
 }: {
   mode: QuizMode;
   extra?: boolean;
@@ -972,9 +1067,9 @@ function Summary({
   nextHref?: string;
   backHref?: string;
   bank?: BankContext;
+  act: typeof realActions;
 }) {
   const right = answers.filter((a) => a.correct).length;
-  const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
 
   if (mode === 'bank') return <BankSummary answers={answers} nextHref={nextHref} backHref={backHref} bank={bank} />;
 
@@ -1055,9 +1150,18 @@ function Summary({
               <h2 className="ui-heading">Subjects to watch</h2>
               <ul className="student-list">
                 {weakestSubjects.map((s) => (
-                  <li key={s.subject} className="student-row">
-                    <span className="student-row__title">{s.subject}</span>
-                    <span className="ui-small ui-num">{s.correct} / {s.answered}</span>
+                  <li key={s.subject}>
+                    <Link
+                      href={subjectPracticeHref(s.subject, {hasWrong: s.correct < s.answered})}
+                      className="student-row student-row--link"
+                      aria-label={`Practise ${s.subject} (${s.correct} of ${s.answered} right)`}
+                    >
+                      <span className="student-row__title">{s.subject}</span>
+                      <span className="student-actions-row">
+                        <span className="ui-small ui-num">{s.correct} / {s.answered}</span>
+                        <ChevronRight size={16} className="ms2-chev" aria-hidden="true" />
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -1083,11 +1187,7 @@ function Summary({
         </>
       )}
       {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
-      {sureWrong.length > 0 ? (
-        <p>
-          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
-        </p>
-      ) : null}
+      <TrappedConceptsNote answers={answers} act={act} preview={preview} />
       <div className="student-cta-group">
         {mode === 'daily' ? (
           <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
