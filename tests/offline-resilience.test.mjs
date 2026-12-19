@@ -256,5 +256,5 @@ test('StudentShell unifies ProfileScope, PwaManager, and OfflineQueueFlusher on 
   assert.match(home, /redirect\(query\.size \? `\/review\?\$\{query\}` : '\/review'\)/);
 
   const layout = src('app/(student)/layout.tsx');
-  assert.match(layout, /<StudentShell showGuide=\{onboardingEnabled\(\)\}>\{children\}<\/StudentShell>/);
+  assert.match(layout, /<StudentShell showGuide=\{onboardingEnabled\(\)\}>[\s\S]*\{children\}[\s\S]*<\/StudentShell>/);
 });

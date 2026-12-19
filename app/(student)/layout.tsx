@@ -14,5 +14,11 @@ export default async function StudentLayout({children}: {children: ReactNode}) {
     redirect('/');
   }
   if (role !== 'student') redirect('/');
-  return <StudentShell showGuide={onboardingEnabled()}>{children}</StudentShell>;
+  return (
+    <StudentShell showGuide={onboardingEnabled()}>
+      <div id="main-content" tabIndex={-1}>
+        {children}
+      </div>
+    </StudentShell>
+  );
 }

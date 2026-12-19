@@ -38,7 +38,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
    <StudentShell showGuide={obOn}>
-    <main className="student-main">
+    <main id="main-content" tabIndex={-1} className="student-main">
      <Today
       overview={data}
       progress={prog}

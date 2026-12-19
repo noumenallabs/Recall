@@ -13,9 +13,11 @@ export default function Landing({failed, allowSignIn = false}: {failed: boolean;
   return (
     <main className="land">
       <header className="land-bar">
-        <div style={{display: 'inline-flex', flexDirection: 'column', gap: 2}}>
-          <p className="land-word" style={{margin: 0}}>Recall</p>
-          <TrapUnderline width={48} />
+        <div className="land-bar__inner">
+          <div style={{display: 'inline-flex', flexDirection: 'column', gap: 2}}>
+            <p className="land-word">Recall</p>
+            <TrapUnderline width={48} />
+          </div>
         </div>
       </header>
       <section className="land-hero">

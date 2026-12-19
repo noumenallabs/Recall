@@ -144,7 +144,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         </div>
         <h1 className="student-h1">Clear. Nothing left for today.</h1>
         <div className="student-cta-group">
-          <LinkButton href="/hunt" size="lg" variant="secondary" className="student-cta">
+          <LinkButton href="/bank" size="lg" variant="secondary" className="student-cta">
             Keep going: practise a subject
           </LinkButton>
           <LinkButton href="/" size="lg" variant="ghost" className="student-cta">
