@@ -131,14 +131,25 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return q('state') === 'first' ? (
         <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
-        <Today overview={OVERVIEW} progress={PROGRESS} home={HOME} />
+        <Today
+          overview={OVERVIEW}
+          progress={PROGRESS}
+          home={HOME}
+          queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
+        />
       );
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'progress':
-      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} home={q('state') === 'first' ? FIRST_HOME : HOME} />;
+      return (
+        <ProgressView
+          progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
+          home={q('state') === 'first' ? FIRST_HOME : HOME}
+          concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
+        />
+      );
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
@@ -174,7 +185,13 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return (
         <div className="student-stack">
           <h1 className="student-h1">Settings</h1>
-          <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: null}} showOnboarding preview />
+          <SettingsForm
+            initial={{exam: 'neetpg', showMarks: false, reminder: null}}
+            subjects={SUBJECTS}
+            concepts={OVERVIEW.concepts}
+            showOnboarding
+            preview
+          />
         </div>
       );
     default:

@@ -39,6 +39,8 @@ export type UsePracticeSessionOptions = {
   onSelectConfidence: (confidence: Confidence) => void;
   onCheck: () => void;
   onAdvance: () => void;
+  /** Skip fetching interval previews in this hook when the caller resolves embedded previews directly. */
+  disableIntervalPreviewFetch?: boolean;
   /** Optional callback invoked after reveal verdict paint (e.g. performance measurement). */
   onRevealPainted?: () => void;
 };
@@ -57,6 +59,7 @@ export function usePracticeSession({
   onSelectConfidence,
   onCheck,
   onAdvance,
+  disableIntervalPreviewFetch = false,
   onRevealPainted,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
@@ -73,7 +76,7 @@ export function usePracticeSession({
 
   // Fetch spaced-repetition interval preview whenever the active item changes.
   useEffect(() => {
-    if (!active || !itemId || !askConfidence) {
+    if (disableIntervalPreviewFetch || !active || !itemId || !askConfidence) {
       setIntervalPreview(null);
       return;
     }
@@ -93,7 +96,7 @@ export function usePracticeSession({
     return () => {
       alive = false;
     };
-  }, [act, active, askConfidence, itemId]);
+  }, [act, active, askConfidence, disableIntervalPreviewFetch, itemId]);
 
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
