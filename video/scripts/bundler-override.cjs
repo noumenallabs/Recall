@@ -23,7 +23,7 @@ module.exports = function makeOverride(here) {
     plugins: [
       ...(config.plugins ?? []),
       // Recall's server actions reach the database; the video swaps in ones that do nothing.
-      new NormalModuleReplacementPlugin(/[\\/]app[\\/](student|question-issue)-actions$/, shim('server-actions.ts')),
+      new NormalModuleReplacementPlugin(/[\\/]app[\\/]((?:student|question-issue)-)?actions$/, shim('server-actions.ts')),
     ],
     module: {
       ...config.module,

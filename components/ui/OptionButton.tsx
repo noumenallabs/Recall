@@ -22,6 +22,7 @@ export function OptionButton({
   ref,
   letter,
   state = 'idle',
+  ringedWrong = false,
   compact = false,
   children,
   className,
@@ -38,6 +39,7 @@ export function OptionButton({
       role={role}
       className={cx('ui-option q2-option', compact && 'q2-option--compact', className)}
       data-state={state}
+      data-ringed-wrong={ringedWrong && state === 'wrong' ? 'true' : undefined}
       aria-pressed={pressed}
       {...rest}
     >

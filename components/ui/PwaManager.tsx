@@ -1,12 +1,13 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {BrandMark} from '../svg/BrandMark';
 import {OfflineSyncGlyph} from '../svg/ExamPrimitives';
 import {getOfflineQueueCount} from '../../lib/offline-queue';
 import {OFFLINE_STATE_EVENT, readOfflinePackMeta} from '../../lib/offline-pack';
+import {useAnnouncer} from './LiveRegion';
 
 const SESSION_COUNT_KEY = 'recall.pwa.sessions';
 const INSTALL_DISMISSED_KEY = 'recall.pwa.installDismissed';
@@ -25,20 +26,29 @@ function currentProfileScope(): string {
   }
 }
 
+export type PwaManagerProps = {
+  /** Renders a deterministic banner state inline for /kit visual QA without side effects. */
+  previewState?: 'offline' | 'install';
+};
+
 /**
  * Registers the Recall service worker, shows offline pack availability and pending sync counts
  * when disconnected, and offers an install prompt after the learner's 3rd session (A16).
  */
-export function PwaManager() {
+export function PwaManager({previewState}: PwaManagerProps = {}) {
   const pathname = usePathname();
   const onPracticeRoute = pathname === '/practice' || pathname === '/offline-practice';
-  const [offline, setOffline] = useState(false);
+  const [offline, setOffline] = useState(previewState === 'offline');
   const [cachedPackCount, setCachedPackCount] = useState(0);
   const [pendingCount, setPendingCount] = useState(0);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [showInstall, setShowInstall] = useState(false);
+  const [showInstall, setShowInstall] = useState(previewState === 'install');
+  const {announceAssertive, announcePolite} = useAnnouncer();
+  const prevOfflineRef = useRef(false);
+  const prevShowInstallRef = useRef(false);
 
   useEffect(() => {
+    if (previewState) return;
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       void navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
@@ -79,9 +89,10 @@ export function PwaManager() {
       window.removeEventListener(OFFLINE_STATE_EVENT, syncOfflineState);
       window.removeEventListener('beforeinstallprompt', onInstallPrompt);
     };
-  }, []);
+  }, [previewState]);
 
   async function triggerInstall() {
+    if (previewState) return;
     if (!installPrompt) return;
     await installPrompt.prompt();
     await installPrompt.userChoice;
@@ -90,22 +101,50 @@ export function PwaManager() {
   }
 
   function dismissInstall() {
+    if (previewState) return;
     window.localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
     setShowInstall(false);
   }
 
-  if (!offline && pendingCount === 0 && !showInstall) return null;
+  useEffect(() => {
+    if (previewState) return;
+    const wasOffline = prevOfflineRef.current;
+    prevOfflineRef.current = offline;
+    if (offline && !wasOffline) {
+      announceAssertive(
+        cachedPackCount > 0
+          ? `Offline pack ready with ${cachedPackCount} ${cachedPackCount === 1 ? 'question' : 'questions'}. Keep practising; answers queue locally.`
+          : 'You’re offline. No daily pack cached on this device yet.',
+      );
+    } else if (!offline && wasOffline) {
+      announcePolite('You’re back online.');
+    }
+  }, [previewState, offline, cachedPackCount, announceAssertive, announcePolite]);
+
+  useEffect(() => {
+    if (previewState) return;
+    const wasShown = prevShowInstallRef.current;
+    prevShowInstallRef.current = showInstall;
+    if (showInstall && !wasShown && !offline) {
+      announcePolite('Install Recall on your home screen for faster daily sessions.');
+    }
+  }, [previewState, showInstall, offline, announcePolite]);
+
+  const isOffline = previewState ? previewState === 'offline' : offline;
+  const isInstall = previewState ? previewState === 'install' : showInstall;
+  const effectivePendingCount = previewState ? 0 : pendingCount;
+  if (!isOffline && effectivePendingCount === 0 && !isInstall) return null;
 
   const pendingLabel =
-    pendingCount > 0
-      ? `${pendingCount} ${pendingCount === 1 ? 'answer' : 'answers'} pending sync`
+    effectivePendingCount > 0
+      ? `${effectivePendingCount} ${effectivePendingCount === 1 ? 'answer' : 'answers'} pending sync`
       : null;
 
   return (
-    <div className="pwa-banner" role="status" aria-live="polite">
-      {offline ? (
+    <div className={previewState ? 'pwa-banner pwa-banner--inline' : 'pwa-banner'}>
+      {isOffline ? (
         <div className="pwa-banner__row">
-          <p className="pwa-banner__text" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+          <p className="pwa-banner__text pwa-banner__text--icon">
             <OfflineSyncGlyph mode="offline" size={16} />
             <span>
               {cachedPackCount > 0 ? (
@@ -121,22 +160,22 @@ export function PwaManager() {
               )}
             </span>
           </p>
-          {cachedPackCount > 0 && !onPracticeRoute ? (
-            <Link href="/practice" className="pwa-banner__dismiss" style={{display: 'inline-flex', alignItems: 'center', textDecoration: 'none'}}>
+          {cachedPackCount > 0 && !onPracticeRoute && !previewState ? (
+            <Link href="/practice" className="pwa-banner__dismiss">
               Open Today’s paper
             </Link>
           ) : null}
         </div>
-      ) : pendingCount > 0 ? (
+      ) : effectivePendingCount > 0 ? (
         <div className="pwa-banner__row">
-          <p className="pwa-banner__text" style={{display: 'inline-flex', alignItems: 'center', gap: 8}}>
+          <p className="pwa-banner__text pwa-banner__text--icon">
             <OfflineSyncGlyph mode="syncing" size={16} />
             <span>
               <strong>{pendingLabel}.</strong> Open Today’s paper to review synced results.
             </span>
           </p>
-          {!onPracticeRoute ? (
-            <Link href="/practice" className="pwa-banner__dismiss" style={{display: 'inline-flex', alignItems: 'center', textDecoration: 'none'}}>
+          {!onPracticeRoute && !previewState ? (
+            <Link href="/practice" className="pwa-banner__dismiss">
               Open Today’s paper
             </Link>
           ) : null}

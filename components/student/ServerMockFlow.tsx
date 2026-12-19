@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Lock} from 'lucide-react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, useAnnouncer, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';
@@ -12,8 +12,11 @@ const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> 
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
   {id: 'ini-cet', title: 'INI-CET', meta: 'Up to 200 questions · 4 sections · +1 / −⅓ · break-even 25%'},
 ];
+const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 
 const letter = (i: number) => String.fromCharCode(65 + i);
+const FIVE_MIN_MS = 5 * 60 * 1000;
+const ONE_MIN_MS = 60 * 1000;
 
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -71,10 +74,13 @@ export function MockCountdownTimer({
   initialRemainingMs: number;
   onExpire: () => void;
 }) {
+  const {announceAssertive, announcePolite} = useAnnouncer();
   const [remainingMs, setRemainingMs] = useState(() => Math.max(0, initialRemainingMs));
   const [lowTimeAnnounced, setLowTimeAnnounced] = useState(false);
   const onExpireRef = useRef(onExpire);
   const expiredRef = useRef(false);
+  const prevRemainingMsRef = useRef<number>(Math.max(0, initialRemainingMs));
+  const announcedMilestonesRef = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     onExpireRef.current = onExpire;
@@ -88,6 +94,7 @@ export function MockCountdownTimer({
       setRemainingMs(0);
       if (!expiredRef.current) {
         expiredRef.current = true;
+        announceAssertive('Time expired. Submitting your mock exam.');
         onExpireRef.current();
       }
       return;
@@ -99,12 +106,35 @@ export function MockCountdownTimer({
         window.clearInterval(id);
         if (!expiredRef.current) {
           expiredRef.current = true;
+          announceAssertive('Time expired. Submitting your mock exam.');
           onExpireRef.current();
         }
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [deadlineEpoch, initialRemainingMs]);
+  }, [deadlineEpoch, initialRemainingMs, announceAssertive]);
+
+  useEffect(() => {
+    const prev = prevRemainingMsRef.current;
+    prevRemainingMsRef.current = remainingMs;
+    if (
+      prev > FIVE_MIN_MS &&
+      remainingMs <= FIVE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(FIVE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(FIVE_MIN_MS);
+      announcePolite('5 minutes remaining.');
+    } else if (
+      prev > ONE_MIN_MS &&
+      remainingMs <= ONE_MIN_MS &&
+      remainingMs > 0 &&
+      !announcedMilestonesRef.current.has(ONE_MIN_MS)
+    ) {
+      announcedMilestonesRef.current.add(ONE_MIN_MS);
+      announcePolite('1 minute remaining.');
+    }
+  }, [remainingMs, announcePolite]);
 
   const urgent = remainingMs < 5 * 60 * 1000;
 
@@ -160,6 +190,7 @@ export function ServerMockFlow({
   initialSession?: ServerMockSession | null;
   recent?: ReadonlyArray<RecentMockRow>;
 }) {
+  const {announceAssertive} = useAnnouncer();
   const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
   const [items, setItems] = useState<ServerMockItem[]>(() => initialSession?.items ?? []);
@@ -218,7 +249,9 @@ export function ServerMockFlow({
     const r = await realActions.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not start mock.' : r.message);
+      const msg = r.ok ? 'Could not start mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     applySession(r.data);
@@ -245,7 +278,9 @@ export function ServerMockFlow({
     setBusy(false);
     transitionInFlightRef.current = false;
     if (!r.ok || !r.data) {
-      setError(r.ok ? 'Could not submit mock.' : r.message);
+      const msg = r.ok ? 'Could not submit mock.' : r.message;
+      setError(msg);
+      announceAssertive(msg);
       return;
     }
     flusherRef.current?.dispose();
@@ -549,28 +584,53 @@ export function ServerMockFlow({
             <h2 className="student-stem">{item.stem}</h2>
           </div>
           <div className="mp-quiz-split__right">
-            <div
-              role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
-              aria-label="Options"
-              className="student-options"
-            >
-              {item.options.map((opt, idx) => (
-                <OptionButton
-                  key={idx}
-                  letter={letter(idx)}
-                  state={item.selectedIndices.includes(idx) ? 'selected' : 'idle'}
-                  role={item.selectionKind === 'multiple' ? 'checkbox' : 'radio'}
-                  aria-checked={item.selectedIndices.includes(idx)}
-                  onClick={() =>
-                    updateCurrent({
-                      selectedIndices: chooseOption(item.selectedIndices, idx, item.selectionKind === 'multiple'),
-                    })
-                  }
-                >
-                  {opt}
-                </OptionButton>
-              ))}
-            </div>
+            {item.selectionKind === 'multiple' ? (
+              <div
+                role="group"
+                aria-label="Options"
+                className="student-options"
+              >
+                {item.options.map((opt, idx) => (
+                  <OptionButton
+                    key={idx}
+                    letter={letter(idx)}
+                    state={item.selectedIndices.includes(idx) ? 'selected' : 'idle'}
+                    role="checkbox"
+                    aria-checked={item.selectedIndices.includes(idx)}
+                    onClick={() =>
+                      updateCurrent({
+                        selectedIndices: chooseOption(item.selectedIndices, idx, true),
+                      })
+                    }
+                  >
+                    {opt}
+                  </OptionButton>
+                ))}
+              </div>
+            ) : (
+              <RadioGroup
+                options={item.options.map((_, idx) => idx)}
+                value={item.selectedIndices[0] ?? null}
+                onChange={(idx) =>
+                  updateCurrent({
+                    selectedIndices: chooseOption(item.selectedIndices, idx, false),
+                  })
+                }
+                aria-label="Options"
+                className="student-options"
+              >
+                {({option: idx, checked, optionProps}) => (
+                  <OptionButton
+                    key={idx}
+                    {...optionProps}
+                    letter={letter(idx)}
+                    state={checked ? 'selected' : 'idle'}
+                  >
+                    {item.options[idx]}
+                  </OptionButton>
+                )}
+              </RadioGroup>
+            )}
 
             <div className="student-question__confidence">
               <p className="ui-small"><strong>How sure are you?</strong></p>
@@ -693,26 +753,33 @@ export function ServerMockFlow({
         </p>
       </header>
 
-      {error ? <p className="student-error" role="alert">{error}</p> : null}
+      {error ? <p className="student-error">{error}</p> : null}
 
       <section className="ui-card student-section" aria-label="Choose mock exam">
         <h2 className="ui-heading">Exam format</h2>
-        <div className="onboard__choices" role="radiogroup" aria-label="Exam profile">
-          {PROFILES.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              role="radio"
-              className="onboard-card"
-              aria-checked={profile === p.id}
-              data-selected={profile === p.id ? 'true' : undefined}
-              onClick={() => setProfile(p.id)}
-            >
-              <span className="onboard-card__title">{p.title}</span>
-              <span className="onboard-card__meta">{p.meta}</span>
-            </button>
-          ))}
-        </div>
+        <RadioGroup
+          options={PROFILE_IDS}
+          value={profile}
+          onChange={setProfile}
+          className="onboard__choices"
+          aria-label="Exam profile"
+        >
+          {({index, checked, optionProps}) => {
+            const p = PROFILES[index];
+            return (
+              <button
+                key={p.id}
+                type="button"
+                {...optionProps}
+                className="onboard-card"
+                data-selected={checked ? 'true' : undefined}
+              >
+                <span className="onboard-card__title">{p.title}</span>
+                <span className="onboard-card__meta">{p.meta}</span>
+              </button>
+            );
+          }}
+        </RadioGroup>
         <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
           Start timed mock
         </Button>
