@@ -175,10 +175,12 @@ test('flushOfflineQueue stops immediately on transportError, thrown error, or se
   assert.deepEqual(readOfflineQueue(store3, 'ff-session').map((x) => x.idempotencyKey), ['s2', 's3']);
 });
 
-test('QuizFlow gates offline flush on navigator.onLine, uses single-attempt replay, and handles sessionExpired', () => {
+test('usePracticeSession (used by QuizFlow) gates offline flush on navigator.onLine, uses single-attempt replay, and handles sessionExpired', () => {
   const quizFlow = readFileSync(new URL('../components/student/QuizFlow.tsx', import.meta.url), 'utf8');
-  const flushMatch = quizFlow.match(/async function flushQueued\(\) \{[\s\S]*?\n {2}\}/);
-  assert.ok(flushMatch, 'flushQueued function should exist in QuizFlow.tsx');
+  assert.match(quizFlow, /usePracticeSession\(/, 'QuizFlow should delegate offline flush to usePracticeSession');
+  const practiceSession = readFileSync(new URL('../components/student/usePracticeSession.ts', import.meta.url), 'utf8');
+  const flushMatch = practiceSession.match(/const flushQueued = useCallback\(async \(\) => \{[\s\S]*?\n {2}\}, \[preview\]\);/);
+  assert.ok(flushMatch, 'flushQueued callback should exist in usePracticeSession.ts');
   const flushBody = flushMatch[0];
 
   // Reads pending count before online gate, then skips network flush when offline

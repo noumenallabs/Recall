@@ -1,14 +1,9 @@
 'use client';
 
-import {useState, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
-import {SegmentedTabs} from '../ui';
+import {Tabs, type TabItem} from '../ui';
 import {ActivityCalendar} from './ActivityCalendar';
-
-const PROGRESS_TABS = [
-  {id: 'subjects', label: 'Subjects'},
-  {id: 'calendar', label: 'Calendar'},
-] as const;
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
   ready: 'Ready',
@@ -28,19 +23,11 @@ export function ProgressTabs({
   activityDays: ReadonlyArray<ActivityDay> | null;
   today: string;
 }) {
-  const [tab, setTab] = useState<'subjects' | 'calendar'>('subjects');
-
-  return (
-    <section className="ms2-section" aria-label="Subjects and calendar">
-      <SegmentedTabs
-        mode="tablist"
-        label="Mark sheet views"
-        value={tab}
-        onChange={setTab}
-        items={PROGRESS_TABS}
-      />
-
-      {tab === 'subjects' ? (
+  const items: ReadonlyArray<TabItem<'subjects' | 'calendar'>> = [
+    {
+      id: 'subjects',
+      label: 'Subjects',
+      content: (
         <div className="student-section">
           {readiness && readiness.length > 0 ? (
             <div className="student-section">
@@ -76,9 +63,23 @@ export function ProgressTabs({
           ) : null}
           {subjectsSlot}
         </div>
-      ) : (
-        <ActivityCalendar days={activityDays ?? []} today={today} />
-      )}
+      ),
+    },
+    {
+      id: 'calendar',
+      label: 'Calendar',
+      content: <ActivityCalendar days={activityDays ?? []} today={today} />,
+    },
+  ];
+
+  return (
+    <section className="ms2-section" aria-label="Subjects and calendar">
+      <Tabs
+        items={items}
+        defaultValue="subjects"
+        label="Mark sheet views"
+        className="ms2-section"
+      />
     </section>
   );
 }

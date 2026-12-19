@@ -105,7 +105,16 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     const el = findTarget(step.target);
     if (!el) return;
     const r = el.getBoundingClientRect();
-    setRect({top: r.top - PAD, left: r.left - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2});
+    const next = {top: r.top - PAD, left: r.left - PAD, width: r.width + PAD * 2, height: r.height + PAD * 2};
+    setRect((prev) =>
+      prev &&
+      prev.top === next.top &&
+      prev.left === next.left &&
+      prev.width === next.width &&
+      prev.height === next.height
+        ? prev
+        : next,
+    );
   }, [step]);
 
   useLayoutEffect(() => {
@@ -116,13 +125,22 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     el.scrollIntoView({block: 'center', behavior: smooth ? 'smooth' : 'auto'});
     const initial = window.requestAnimationFrame(measure);
     const settle = window.setTimeout(measure, smooth ? 350 : 0);
-    window.addEventListener('resize', measure);
-    window.addEventListener('scroll', measure, true);
+    let rafId = 0;
+    const scheduleMeasure = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        measure();
+      });
+    };
+    window.addEventListener('resize', scheduleMeasure);
+    window.addEventListener('scroll', scheduleMeasure, true);
     return () => {
       window.cancelAnimationFrame(initial);
       window.clearTimeout(settle);
-      window.removeEventListener('resize', measure);
-      window.removeEventListener('scroll', measure, true);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('scroll', scheduleMeasure, true);
     };
   }, [step, measure]);
 
@@ -164,7 +182,11 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
       <div
         className="tour__spot"
         aria-hidden="true"
-        style={{top: rect.top, left: rect.left, width: rect.width, height: rect.height}}
+        style={{
+          width: rect.width,
+          height: rect.height,
+          transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`,
+        }}
       />
       <div
         ref={cardRef}

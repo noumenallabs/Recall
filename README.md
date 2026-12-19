@@ -37,12 +37,21 @@ Students see only items that passed review (two clinicians, or at least two inde
 ## Local commands
 
 ```sh
-npm ci
+npm install               # installs dependencies and sets up Lefthook pre-commit hooks in a Git checkout
+npm ci                    # clean install (CI=true npm ci skips Git hook installation)
 npm run lint              # eslint . --max-warnings 0 (Next.js, TypeScript, and .mjs scripts)
+node --test tests/design-tokens.test.mjs tests/ux-contracts.test.mjs  # fast static design-token and UX guards
 npm test                  # node --test tests/*.test.mjs (database checks use PGlite)
 npm run typecheck
 npm run build
 npm run check             # lint, test, build and typecheck together
+```
+
+Pre-commit hooks are managed by [Lefthook](lefthook.yml) and run fast static checks in parallel on staged files (`design-tokens`, `ux-contracts`, `typecheck`, and `video-lint` when `video/node_modules` is installed). To install or run them manually:
+
+```sh
+npx lefthook install
+npx lefthook run pre-commit
 ```
 
 Browser suites (Playwright, needs Chromium; set `CHROMIUM_PATH` if it is not on the default path):

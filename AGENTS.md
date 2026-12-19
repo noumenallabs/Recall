@@ -7,7 +7,42 @@ Instructions for contributors and coding agents working in this repository.
 - Root (`app/`, `components/`, `lib/`, `tests/`): Next.js 16 (App Router, TypeScript) web app.
 - `video/`: Remotion explainer video and help-tour player subproject. Files in `video/src/` import live components, types, and stylesheets directly from `components/`, `lib/`, and `app/`.
 
+## Pre-commit hooks
+
+This repository uses [Lefthook](lefthook.yml) to run fast static checks in parallel on staged files before commits.
+
+- Install dependencies and Git hooks in a local checkout:
+  ```sh
+  npm install
+  ```
+- Install or repair hooks manually:
+  ```sh
+  npx lefthook install
+  ```
+- Run all configured pre-commit checks against currently staged files:
+  ```sh
+  npx lefthook run pre-commit
+  ```
+- In CI or non-Git environments, `prepare` skips hook installation automatically (`CI=true npm ci` exits `0` without touching `.git/hooks`).
+
 ## Local verification commands
+
+### Fast static checks
+
+Run these before committing UI, library, or TypeScript changes:
+
+```sh
+node --test tests/design-tokens.test.mjs
+node --test tests/ux-contracts.test.mjs
+npm run typecheck
+```
+
+For quick staged/format checks under `video/src/` (when `video/node_modules` is installed):
+
+```sh
+cd video && npm run lint
+cd video && ./node_modules/.bin/prettier --check src
+```
 
 ### Root app checks
 

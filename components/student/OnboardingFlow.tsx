@@ -16,6 +16,7 @@ export type SetupResult = {ok: false; message: string; field?: 'sitting'} | void
 export type OnboardingFlowProps = {
   initialExam: ExamKey;
   initialTargetSitting: string | null;
+  initialDailyMinutes?: number;
   sittingOptions: {value: string; label: string}[];
   examMarks: {neetpg: string; inicet: string};
   nextPath?: string | null;
@@ -23,15 +24,17 @@ export type OnboardingFlowProps = {
   /** Questions in the baseline, from the server (at most 20, fewer when the bank is small). */
   baselineCount?: number;
   /**
-   * One action for the whole setup: saves exam and sitting, marks setup done, then redirects.
-   * Form fields: exam, targetSitting, destination, intent ('complete' | 'skip'), nextPath.
+   * One action for the whole setup: saves exam, target date and daily study budget, marks setup done, then redirects.
+   * Form fields: exam, targetSitting, dailyMinutes, destination, intent ('complete' | 'skip'), nextPath.
    */
   setupAction: (formData: FormData) => Promise<SetupResult>;
 };
 
 export const ONBOARDING_DRAFT_KEY = 'recall:onboarding:v1';
 const SAVE_ERROR_COPY = 'Couldn’t save. Check your connection and try again.';
-const SITTING_RANGE_ERROR_COPY = 'Pick a month from now to two years ahead.';
+const SITTING_RANGE_ERROR_COPY = 'Pick a date from this month to two years ahead.';
+const DAILY_MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Days from today to the first of the chosen month. An estimate: boards announce the exact date later. */
 function daysUntilSitting(value: string, now: Date = new Date()): number | null {
@@ -45,6 +48,7 @@ function daysUntilSitting(value: string, now: Date = new Date()): number | null 
 type StoredDraft = {
   exam: ExamKey;
   targetSitting: string | null;
+  dailyMinutes?: number;
 };
 
 function readDraft(): StoredDraft | null {
@@ -56,7 +60,11 @@ function readDraft(): StoredDraft | null {
     const candidate = parsed as Record<string, unknown>;
     if (candidate.exam !== 'neetpg' && candidate.exam !== 'inicet') return null;
     const targetSitting = typeof candidate.targetSitting === 'string' ? candidate.targetSitting : null;
-    return {exam: candidate.exam, targetSitting};
+    const dailyMinutes =
+      typeof candidate.dailyMinutes === 'number' && DAILY_MINUTE_OPTIONS.includes(candidate.dailyMinutes)
+        ? candidate.dailyMinutes
+        : undefined;
+    return {exam: candidate.exam, targetSitting, dailyMinutes};
   } catch {
     return null;
   }
@@ -85,6 +93,7 @@ function clearDraft(): void {
 export default function OnboardingFlow({
   initialExam,
   initialTargetSitting,
+  initialDailyMinutes = 60,
   sittingOptions,
   examMarks,
   nextPath = null,
@@ -95,6 +104,9 @@ export default function OnboardingFlow({
   const [hydrated, setHydrated] = useState(false);
   const [exam, setExam] = useState<ExamKey>(initialExam);
   const [targetSitting, setTargetSitting] = useState<string>(initialTargetSitting ?? '');
+  const [dailyMinutes, setDailyMinutes] = useState<number>(
+    DAILY_MINUTE_OPTIONS.includes(initialDailyMinutes) ? initialDailyMinutes : 60,
+  );
   const [saveError, setSaveError] = useState<string | null>(null);
   const [sittingError, setSittingError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -107,9 +119,12 @@ export default function OnboardingFlow({
   const sittingSelectId = useId();
   const sittingHintId = useId();
   const sittingErrorId = useId();
+  const minutesLabelId = useId();
   const examGroupLabelId = useId();
   const ctaHintId = useId();
   const daysLeft = targetSitting ? daysUntilSitting(targetSitting) : null;
+  const minSittingDate = sittingOptions[0]?.value ?? '';
+  const maxSittingDate = sittingOptions[sittingOptions.length - 1]?.value ?? '';
 
   useEffect(() => {
     let alive = true;
@@ -123,6 +138,9 @@ export default function OnboardingFlow({
         if (draft.targetSitting !== null) {
           setTargetSitting(draft.targetSitting);
         }
+        if (draft.dailyMinutes) {
+          setDailyMinutes(draft.dailyMinutes);
+        }
       }
     });
     return () => { alive = false; };
@@ -130,15 +148,18 @@ export default function OnboardingFlow({
 
   useEffect(() => {
     if (!hydrated || preview) return;
-    writeDraft({exam, targetSitting: targetSitting || null});
-  }, [hydrated, preview, exam, targetSitting]);
+    writeDraft({exam, targetSitting: targetSitting || null, dailyMinutes});
+  }, [hydrated, preview, exam, targetSitting, dailyMinutes]);
 
   const validateSitting = useCallback(
     (value: string): boolean => {
       if (!value) return true;
-      return sittingOptions.some((opt) => opt.value === value);
+      if (!ISO_DATE_RE.test(value)) return false;
+      if (minSittingDate && value < minSittingDate) return false;
+      if (maxSittingDate && value > maxSittingDate) return false;
+      return true;
     },
-    [sittingOptions],
+    [minSittingDate, maxSittingDate],
   );
 
   const run = useCallback(
@@ -155,6 +176,7 @@ export default function OnboardingFlow({
       const formData = new FormData();
       formData.set('exam', exam);
       formData.set('targetSitting', targetSitting);
+      formData.set('dailyMinutes', String(dailyMinutes));
       formData.set('destination', destination);
       formData.set('intent', intent);
       if (nextPath) formData.set('nextPath', nextPath);
@@ -174,7 +196,7 @@ export default function OnboardingFlow({
         }
       });
     },
-    [exam, nextPath, preview, setupAction, targetSitting, validateSitting],
+    [dailyMinutes, exam, nextPath, preview, setupAction, targetSitting, validateSitting],
   );
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -197,15 +219,12 @@ export default function OnboardingFlow({
     {value: 'inicet', label: 'INI-CET', marks: examMarks.inicet},
   ];
 
-  // The raw Server Action reference on <form action> keeps setup working with JavaScript off.
-  const noJsSetupAction = setupAction as unknown as (formData: FormData) => Promise<void>;
-
   return (
     <div className="onboard onboard--step1">
       <div className="onboard__shell">
         <form
           method="post"
-          action={noJsSetupAction}
+          action="/onboarding/submit"
           onSubmit={handleSubmit}
           className="onboard__controls"
           noValidate
@@ -278,11 +297,14 @@ export default function OnboardingFlow({
 
           <div className="onboard__field">
             <label htmlFor={sittingSelectId} className="onboard__label">
-              Month of your sitting (optional)
+              Target exam date (optional)
             </label>
-            <select
+            <input
               id={sittingSelectId}
+              type="date"
               name="targetSitting"
+              min={minSittingDate || undefined}
+              max={maxSittingDate || undefined}
               value={targetSitting}
               onChange={(event) => {
                 const nextVal = event.target.value;
@@ -292,24 +314,45 @@ export default function OnboardingFlow({
               aria-describedby={sittingError ? `${sittingHintId} ${sittingErrorId}` : sittingHintId}
               aria-invalid={sittingError ? true : undefined}
               className="onboard__input"
-            >
-              <option value="">Choose a month</option>
-              {sittingOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            />
             <p id={sittingHintId} className="onboard__hint">
               {hydrated && daysLeft !== null
-                ? `About ${daysLeft.toLocaleString('en-IN')} ${daysLeft === 1 ? 'day' : 'days'} left. An estimate until the board announces the date.`
-                : 'Leave it blank if you’re not sure yet.'}
+                ? `${daysLeft.toLocaleString('en-IN')} ${daysLeft === 1 ? 'day' : 'days'} left. Builds your daily review and new-question split.`
+                : 'Leave it blank if you’re not sure yet. You can set or change it any time on Mark sheet.'}
             </p>
             {sittingError ? (
               <p id={sittingErrorId} role="alert" className="onboard__error">
                 {sittingError}
               </p>
             ) : null}
+          </div>
+
+          <div className="onboard__field">
+            <span id={minutesLabelId} className="onboard__label">
+              Daily study budget
+            </span>
+            <div className="platform-chips" role="radiogroup" aria-labelledby={minutesLabelId}>
+              {DAILY_MINUTE_OPTIONS.map((minutes) => {
+                const isSelected = dailyMinutes === minutes;
+                return (
+                  <label
+                    key={minutes}
+                    className="platform-chip"
+                    data-selected={isSelected ? 'true' : 'false'}
+                  >
+                    <input
+                      type="radio"
+                      name="dailyMinutes"
+                      value={minutes}
+                      checked={isSelected}
+                      onChange={() => setDailyMinutes(minutes)}
+                      className="sr-only"
+                    />
+                    {minutes} min
+                  </label>
+                );
+              })}
+            </div>
           </div>
 
           <div className="onboard__actions">
