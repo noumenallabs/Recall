@@ -12,8 +12,9 @@ test.describe('quiz & study reveal polish regressions (1280x800)', () => {
 
     await page.goto('/preview/practice');
 
-    // Before selection: primary Check answer button is disabled; Enter badge must still have legible contrast (not solid white).
-    const checkBtn = page.getByRole('button', {name: /Check answer/});
+    // Before selection: the primary button is disabled (labelled "Choose an answer"); Enter badge must still have legible contrast (not solid white).
+    const checkBtn = page.locator('.student-sticky .ui-btn--primary').first();
+    await expect(checkBtn).toHaveAccessibleName(/Choose an answer/);
     await expect(checkBtn).toBeDisabled();
     const disabledKbd = checkBtn.locator('.mp-kbd--btn');
     await expect(disabledKbd).toBeVisible();
@@ -30,6 +31,7 @@ test.describe('quiz & study reveal polish regressions (1280x800)', () => {
     await page.getByRole('radio', {name: /Sure/}).click();
 
     // Enabled primary button: Enter badge must not be white-on-white.
+    await expect(checkBtn).toHaveAccessibleName(/Check answer/);
     await expect(checkBtn).toBeEnabled();
     const enabledStyles = await disabledKbd.evaluate((el) => {
       const cs = getComputedStyle(el);
