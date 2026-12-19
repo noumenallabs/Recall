@@ -2,9 +2,9 @@ import {redirect} from 'next/navigation';
 import Today from '../components/student/Today';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {activity, home, myRole, onboardingState, progress, queueCounts, resolvedIssuesCount, todayTrapSummary} from '../lib/traps';
+import {homeBundle, myRole} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
-import {BottomNav, StudentAppBar} from '../components/ui';
+import {StudentShell} from '../components/student/StudentShell';
 import {AccessShell} from './shell';
 
 export const dynamic = 'force-dynamic';
@@ -25,20 +25,18 @@ export default async function Home({searchParams}: {searchParams: Search}) {
  }
  if (role === 'student') {
   const obOn = onboardingEnabled();
-  const [trapSummary, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
-   todayTrapSummary(),
-   progress(),
-   home(),
-   activity(7),
-   obOn ? onboardingState() : Promise.resolve(null),
-   queueCounts(),
-   resolvedIssuesCount(),
-  ]);
+  const bundle = await homeBundle(obOn);
+  const trapSummary = bundle?.trapSummary ?? null;
+  const prog = bundle?.progress ?? null;
+  const h = bundle?.home ?? null;
+  const act = bundle?.activity ?? null;
+  const ob = bundle?.onboarding ?? null;
+  const queues = bundle?.queues ?? null;
+  const resolvedIssues = bundle?.resolvedIssues ?? null;
   if (!prog || !h) return <AccessShell title="Today couldn’t load"><p>Refresh to try again.</p></AccessShell>;
   const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
   return (
-   <>
-    <StudentAppBar showGuide={obOn} />
+   <StudentShell showGuide={obOn}>
     <main id="main-content" tabIndex={-1} className="student-main">
      <Today
       trapSummary={trapSummary}
@@ -50,8 +48,7 @@ export default async function Home({searchParams}: {searchParams: Search}) {
       resolvedIssues={resolvedIssues ?? 0}
      />
     </main>
-    <BottomNav />
-   </>
+   </StudentShell>
   );
  }
  if (role !== 'reviewer' && role !== 'lead_reviewer') {

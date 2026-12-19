@@ -148,12 +148,28 @@ test('practice_item, mock_review versionId, and mock-originated question issue r
     assert.equal(myIssues[0].itemId, first.itemId);
     assert.equal(myIssues[0].versionId, first.versionId);
 
-    // delete_my_data removes both mock-originated question_issues and push_subscriptions
+    // delete_my_data removes mock-originated question_issues, push_subscriptions, item_deferrals, and last_attempt_undo
     await call(studentA, 'traps.save_push_subscription($1,$2,$3)', ['https://push.example/sub-1', 'p256dh-key', 'auth-key']);
+    await call(studentA, "traps.bury_item($1::uuid, 'daily')", [qRows[0].item_id]);
+    await call(studentA, "traps.answer($1::uuid, $2::uuid, $3::int[], 'sure', 'daily', $4::uuid)", [
+      qRows[1].item_id,
+      qRows[1].version_id,
+      [1],
+      crypto.randomUUID(),
+    ]);
+    const deferralsBefore = (await db.query('select count(*)::int as c from traps.item_deferrals where student_id = $1', [studentA])).rows[0].c;
+    const undoBefore = (await db.query('select count(*)::int as c from traps.last_attempt_undo where student_id = $1', [studentA])).rows[0].c;
+    assert.equal(deferralsBefore, 1);
+    assert.equal(undoBefore, 1);
+
     await call(studentA, 'traps.delete_my_data()');
     const afterDelete = await call(studentA, 'traps.my_question_issues()');
     assert.deepEqual(afterDelete, []);
     const remainingSubs = (await db.query('select count(*)::int as c from traps.push_subscriptions where student_id = $1', [studentA])).rows[0].c;
     assert.equal(remainingSubs, 0);
+    const remainingDeferrals = (await db.query('select count(*)::int as c from traps.item_deferrals where student_id = $1', [studentA])).rows[0].c;
+    assert.equal(remainingDeferrals, 0);
+    const remainingUndo = (await db.query('select count(*)::int as c from traps.last_attempt_undo where student_id = $1', [studentA])).rows[0].c;
+    assert.equal(remainingUndo, 0);
   });
 });

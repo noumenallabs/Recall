@@ -29,6 +29,7 @@ import {
 import {saveOfflineDailyPack} from '../../lib/offline-pack';
 import {formatReviewDue} from '../../lib/practice-session';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {useReviewShortcuts} from './useReviewShortcuts';
 import {report as reportPerf} from '../../lib/perf-client';
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
@@ -161,9 +162,11 @@ export function QuizFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
-  const [deferredLocal, setDeferredLocal] = useState(false);
-  const [deferredCount, setDeferredCount] = useState(0);
   const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
+  const [canUndo, setCanUndo] = useState(false);
+  const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [previewReload, setPreviewReload] = useState(0);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -298,7 +301,7 @@ export function QuizFlow({
       }
     });
     return () => { alive = false; };
-  }, [act, checkpointOpen, currentItem, finished, preview]);
+  }, [act, checkpointOpen, currentItem, finished, preview, previewReload]);
 
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
@@ -326,10 +329,79 @@ export function QuizFlow({
     }
   }, []);
 
+  const allowDeferAndUndo = !diagnosticMode;
+
+  async function undo() {
+    if (!allowDeferAndUndo || !reveal || !canUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.undoLastAttemptAction({itemId: currentItem.itemId, mode: ANSWER_MODE[mode]});
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      requestKey.current = null;
+      setReveal(null);
+      setCanUndo(false);
+      session.resetForNextQuestion();
+      setAnswers((list) => list.slice(0, -1));
+      if (pagedRun) {
+        setStretchAnswers((list) => list.slice(0, -1));
+        setRunAnswered((n) => Math.max(0, n - 1));
+      }
+      setPreviewReload((n) => n + 1);
+      setActionNotice('Last answer undone. Choose again.');
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function bury() {
+    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('bury');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.buryItemAction(currentItem.itemId, ANSWER_MODE[mode]);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      advance();
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function suspend() {
+    if (!allowDeferAndUndo || !currentItem || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('suspend');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.suspendItemAction(currentItem.itemId, ANSWER_MODE[mode]);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      advance();
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
   async function check(overrideConfidence?: Confidence) {
     const item = items[index];
     const effectiveConfidence = overrideConfidence ?? confidence;
-    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || deferredLocal || sending.current) return;
+    if (!item || selected.length === 0 || effectiveConfidence === null || skippable || session.deferredLocal || sending.current) return;
     sending.current = true;
     const checkStart = performance.now();
     checkStartedAt.current = checkStart;
@@ -345,58 +417,35 @@ export function QuizFlow({
       requestKey: requestKey.current,
     };
 
-    const queueDeferredLocally = () => {
-      if (!session.enqueueOfflineAnswer({...payload, title: item.title})) {
-        setError('Could not reach Recall. Try again.');
-        return;
-      }
-      // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
-      requestKey.current = null;
-      setDeferredLocal(true);
-      setDeferredCount((n) => n + 1);
-      setError(null);
-    };
-
-    try {
-      const r = await act.answerAction(payload);
-      sending.current = false;
-      setBusy(false);
-      reportPerf('answer', location.pathname, performance.now() - checkStart);
-      if (!r.ok) {
-        const isNetworkError = Boolean('networkError' in r && r.networkError);
-        if (isNetworkError) {
-          queueDeferredLocally();
-          return;
-        }
-        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired && session.enqueueOfflineAnswer({...payload, title: item.title}, {sessionExpired: true})) {
-          requestKey.current = null;
-        }
-        setError(r.message);
-        setSkippable('skippable' in r && Boolean(r.skippable));
-        return;
-      }
-      requestKey.current = null;
-      session.setSyncState('saved');
-      setReveal(r.data);
-      const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
-      setAnswers((list) => [...list, ans]);
-      if (pagedRun) {
-        setStretchAnswers((list) => [...list, ans]);
-        setRunAnswered((n) => n + 1);
-      }
-    } catch {
-      sending.current = false;
-      setBusy(false);
-      queueDeferredLocally();
+    const r = await act.answerAction(payload);
+    sending.current = false;
+    setBusy(false);
+    reportPerf('answer', location.pathname, performance.now() - checkStart);
+    if (!r.ok) {
+      const msg = session.handleAnswerFailure(payload, r);
+      setError(msg || null);
+      setSkippable('skippable' in r && Boolean(r.skippable));
+      return;
+    }
+    requestKey.current = null;
+    session.setSyncState('saved');
+    setReveal(r.data);
+    setCanUndo(allowDeferAndUndo);
+    setActionNotice(null);
+    const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
+    setAnswers((list) => [...list, ans]);
+    if (pagedRun) {
+      setStretchAnswers((list) => [...list, ans]);
+      setRunAnswered((n) => n + 1);
     }
   }
 
   function advance() {
     requestKey.current = null;
     setError(null);
+    setActionNotice(null);
+    setCanUndo(false);
     setSkippable(false);
-    setDeferredLocal(false);
     session.resetForNextQuestion();
 
     if (pagedRun) {
@@ -439,32 +488,66 @@ export function QuizFlow({
     }
   }
 
+  const clearRequestKeyOnQueued = useCallback(() => {
+    // Clear requestKey only after the answer is safely queued so duplicate submissions stay idempotent.
+    requestKey.current = null;
+  }, []);
+
   const session = usePracticeSession({
     act,
     preview,
     active: !finished && !checkpointOpen && Boolean(currentItem),
     itemId: currentItem?.itemId ?? null,
+    itemTitle: currentItem?.title,
     optionCount: currentItem?.options.length ?? 0,
     askConfidence: true,
     selectedCount: selected.length,
-    revealed: Boolean(reveal) || deferredLocal,
-    locked: Boolean(sending.current) || deferredLocal,
+    revealed: Boolean(reveal),
+    locked: Boolean(sending.current),
     onSelectOption: (i) => {
-      if (currentItem && !reveal && !deferredLocal && !sending.current) {
+      if (currentItem && !reveal && !sending.current) {
         setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
       }
     },
     onSelectConfidence: (value) => {
-      if (!reveal && !deferredLocal && !sending.current) setConfidence(value);
+      if (!reveal && !sending.current) setConfidence(value);
     },
     onCheck: () => {
       void check();
     },
     onAdvance: advance,
     disableIntervalPreviewFetch: true,
+    disableShortcuts: true,
     onRevealPainted,
     guestMode,
     allowSignIn,
+    deferOnNetworkError: true,
+    onAnswerQueued: clearRequestKeyOnQueued,
+  });
+
+  useReviewShortcuts({
+    enabled: !finished && !checkpointOpen && Boolean(currentItem),
+    phase: reveal || session.deferredLocal ? 'reveal' : 'test',
+    optionCount: currentItem?.options.length ?? 0,
+    hasSelection: selected.length > 0,
+    locked: Boolean(requestKey.current) || session.deferredLocal,
+    canAskConfidence: true,
+    canUndo: allowDeferAndUndo && Boolean(reveal) && canUndo && !actionBusy,
+    canBury: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
+    canSuspend: allowDeferAndUndo && !session.deferredLocal && !actionBusy,
+    onSelectOption: (i) => {
+      if (!currentItem || reveal || session.deferredLocal || requestKey.current) return;
+      setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+    },
+    onSelectConfidence: (value) => {
+      if (reveal || session.deferredLocal || requestKey.current) return;
+      setConfidence(value);
+    },
+    onSubmit: () => { void check(); },
+    onNext: advance,
+    onUndo: () => { void undo(); },
+    onBury: () => { void bury(); },
+    onSuspend: () => { void suspend(); },
   });
 
   function keepGoing() {
@@ -539,7 +622,7 @@ export function QuizFlow({
         nextHref={nextHref}
         backHref={backHref}
         bank={bank}
-        deferredCount={deferredCount}
+        deferredCount={session.deferredCount}
         queuedCount={session.queuedCount}
         sessionExpired={session.sessionExpired}
         useGuestRenewal={session.canRenewGuest || !session.canEmailSignIn}
@@ -585,7 +668,7 @@ export function QuizFlow({
   }
 
   const position = answeredBefore + index;
-  const progressDone = reveal || deferredLocal ? position + 1 : position;
+  const progressDone = reveal || session.deferredLocal ? position + 1 : position;
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
@@ -634,10 +717,10 @@ export function QuizFlow({
       askConfidence
       confidence={confidence}
       onSelect={(i) => {
-        if (!reveal && !deferredLocal && !sending.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+        if (!reveal && !session.deferredLocal && !sending.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
       }}
       onConfidence={(value) => {
-        if (reveal || deferredLocal || sending.current) return;
+        if (reveal || session.deferredLocal || sending.current) return;
         setConfidence(value);
       }}
       reveal={reveal}
@@ -667,7 +750,7 @@ export function QuizFlow({
           />
         ) : undefined
       }
-      deferredLocal={deferredLocal}
+      deferredLocal={session.deferredLocal}
       syncState={session.syncState}
       flushing={session.flushing}
       onFlushQueued={() => void session.flushQueued()}
@@ -695,6 +778,14 @@ export function QuizFlow({
         </>
       }
       error={error}
+      actionNotice={actionNotice}
+      canUndo={allowDeferAndUndo && canUndo}
+      canBury={allowDeferAndUndo}
+      canSuspend={allowDeferAndUndo}
+      actionBusy={actionBusy}
+      onUndo={() => void undo()}
+      onBury={() => void bury()}
+      onSuspend={() => void suspend()}
       skippable={Boolean(error && skippable)}
       skippableActions={
         <div className="student-cta-group">

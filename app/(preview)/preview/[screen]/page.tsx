@@ -23,6 +23,7 @@ import {ReviewProvenance} from '../../../../components/student/ReviewProvenance'
 import {ChartTip} from '../../../../components/student/charts/ChartTip';
 import {CoverageBar, CoverageLegend} from '../../../../components/student/charts/CoverageBar';
 import {formatDay} from '../../../../components/student/format';
+import {SuspendedItemsList} from '../../../../components/student/SuspendedItemsList';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
 import {PREVIEW_ROUTE_BY_SLUG} from '../../../../lib/preview-routes';
 import type {
@@ -656,6 +657,23 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'guide':
       return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
+    case 'paused':
+      return (
+        <div className="student-stack">
+          <header className="student-section">
+            <h1 className="student-h1">Paused cards</h1>
+          </header>
+          <SuspendedItemsList
+            initialItems={
+              q('state') === 'empty'
+                ? []
+                : [
+                    {itemId: UUID, conceptId: 'FIX-a', title: 'Fixture concept A', subject: 'Anatomy', stemPreview: 'Fixture question stem preview…', suspendedAt: '2026-12-10T08:00:00Z'},
+                  ]
+            }
+          />
+        </div>
+      );
     case 'settings': {
       const isGuest = q('guest') === '1';
       return (

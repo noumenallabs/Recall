@@ -86,10 +86,12 @@ test('browser drafts are scoped to a profile and cleared on sign-out or delete',
   assert.match(scope, /startsWith\(PREFIX\)/);
   assert.match(scope, /const PREFIX = 'recall\.'/);
   assert.match(scope, /export function clearRecallStorage/);
-  const layout = src('app/(student)/layout.tsx');
-  assert.match(layout, /<ProfileScope/);
-  assert.match(layout, /createHash\('sha256'\)/);
-  assert.doesNotMatch(layout, /profile=\{user\.id\}/);
+  const shell = src('components/student/StudentShell.tsx');
+  assert.match(shell, /<ProfileScope/);
+  assert.match(shell, /createHash\('sha256'\)/);
+  assert.doesNotMatch(shell, /profile=\{user\.id\}/);
+  assert.match(src('app/(student)/layout.tsx'), /<StudentShell/);
+  assert.match(src('app/page.tsx'), /<StudentShell/);
   const settingsForm = src('components/student/SettingsForm.tsx');
   assert.doesNotMatch(settingsForm, /router\.replace\('\/'\)/);
   assert.match(settingsForm, /clearRecallStorage\(\)/);

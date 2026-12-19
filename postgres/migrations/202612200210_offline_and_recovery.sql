@@ -121,7 +121,7 @@ begin
 end;
 $$;
 
--- 4. Extend main's traps.delete_my_data() (from 202612200100_adaptive_study_planner.sql)
+-- 4. Extend main's traps.delete_my_data() (from 202612200200_undo_bury_suspend.sql)
 --    to also remove mock-originated question_issues rows (where attempt_id is null).
 create or replace function traps.delete_my_data() returns void
 language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
@@ -131,6 +131,8 @@ begin
   end if;
   delete from traps.question_issues where student_id = gate.actor();
   delete from traps.push_subscriptions where student_id = gate.actor();
+  delete from traps.last_attempt_undo where student_id = gate.actor();
+  delete from traps.item_deferrals where student_id = gate.actor();
   delete from traps.item_schedule where student_id = gate.actor();
   delete from traps.diagnostics where student_id = gate.actor();
   delete from traps.attempts where student_id = gate.actor();
