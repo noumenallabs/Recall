@@ -117,6 +117,11 @@
   background: var(--surface-2);
 }
 
+.rd-bank-concept-row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
 .rd-bank-concept-row__title {
   flex: 1;
   min-width: 0;
@@ -367,6 +372,11 @@
   cursor: pointer;
 }
 
+.rd-log-row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
 .rd-log-row--rule {
   border-top: 1px solid var(--rule);
 }
@@ -447,6 +457,11 @@
   align-items: center;
   gap: 12px;
   cursor: pointer;
+}
+
+.rd-set-row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
 .rd-set-row--static {
