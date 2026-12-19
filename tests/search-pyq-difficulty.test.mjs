@@ -128,12 +128,29 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
   }
   await as(lead, 'recall_lead', 'select study_api.release($1::uuid[])', [releasedRows.map((r) => r.version_id)]);
 
-  await t.test('1. Postgres GIN indexes exist on traps.published and traps.concepts search_tsv', async () => {
+  await t.test('1. Zero-rewrite schema: traps.published untouched, sparse traps.question_tags, computed expression GIN indexes, and _v2 inlinability', async () => {
+    // traps.published must NOT have added metadata or search_tsv columns (no table rewrite!)
+    const pubCols = (
+      await db.query(
+        `select column_name from information_schema.columns
+         where table_schema = 'traps' and table_name = 'published'`,
+      )
+    ).rows.map((r) => r.column_name);
+    for (const forbidden of ['pyq_exam', 'pyq_year', 'high_yield', 'author_difficulty', 'search_tsv']) {
+      assert.ok(!pubCols.includes(forbidden), `traps.published must not add column ${forbidden}`);
+    }
+
+    // traps.question_tags is sparse: 3 tagged questions have rows, untagged MED-nephrotic-q2 does NOT
+    const tagRows = (await db.query('select item_id from traps.question_tags')).rows;
+    assert.equal(tagRows.length, 3);
+    assert.ok(!tagRows.some((r) => r.item_id === itemByKey.get('MED-nephrotic-q2').item_id));
+
+    // Computed expression GIN indexes exist
     const idx = (
       await db.query(
         `select schemaname, tablename, indexname, indexdef
          from pg_indexes
-         where schemaname = 'traps' and indexname in ('published_search_tsv_idx', 'concepts_search_tsv_idx')
+         where schemaname = 'traps' and indexname in ('published_question_search_idx', 'concepts_search_tsv_idx')
          order by indexname`,
       )
     ).rows;
@@ -141,6 +158,32 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     for (const row of idx) {
       assert.match(row.indexdef, /USING gin/i, row.indexname);
     }
+
+    // New _v2 pool helpers stay inlinable and closed to recall_web; public _v2 RPCs force custom plan
+    const helpers = (
+      await db.query(
+        `select p.proname, l.lanname, p.prosecdef, p.proconfig, p.provolatile,
+           has_function_privilege('recall_web', p.oid, 'execute') web
+         from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_language l on l.oid = p.prolang
+         where n.nspname = 'traps' and p.proname in ('bank_pool_v2', 'bank_pool_flags_v2')`,
+      )
+    ).rows;
+    assert.equal(helpers.length, 2);
+    for (const r of helpers) {
+      assert.equal(r.lanname, 'sql', r.proname);
+      assert.equal(r.prosecdef, false, r.proname);
+      assert.equal(r.proconfig, null, r.proname);
+      assert.notEqual(r.provolatile, 'v', r.proname);
+      assert.equal(r.web, false, r.proname);
+    }
+    const pubV2 = (
+      await db.query(
+        `select p.proname, p.proconfig from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+         where n.nspname = 'traps' and p.proname in ('bank_page_v2', 'bank_pool_count_v2', 'bank_pool_source_counts_v2', 'search_bank')`,
+      )
+    ).rows;
+    assert.equal(pubV2.length, 4);
+    for (const r of pubV2) assert.ok((r.proconfig ?? []).includes('plan_cache_mode=force_custom_plan'), r.proname);
   });
 
   await t.test('2. search_bank returns ranked subjects, concepts, and stems without leaking keys or explanations', async () => {
@@ -181,14 +224,14 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     await assert.rejects(call(student, 'traps.search_bank($1, $2)', ['a', 8]), INVALID);
     await assert.rejects(call(student, 'traps.search_bank($1, $2)', ['nephrotic', 25]), INVALID);
     await assert.rejects(
-      call(student, 'traps.bank_pool_source_counts($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', ['bad_exam'], false]),
+      call(student, 'traps.bank_pool_source_counts_v2($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', ['bad_exam'], false]),
       INVALID,
     );
   });
 
   await t.test('5. PYQ exam filters, high-yield filter, and untagged defaults work in pool counts and pages', async () => {
     const seed = '1234567890abcdef1234567890abcdef';
-    const allCounts = await call(student, 'traps.bank_pool_source_counts($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
+    const allCounts = await call(student, 'traps.bank_pool_source_counts_v2($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
     assert.equal(allCounts.all, 4);
     assert.deepEqual(allCounts.byPyq, {neet_pg: 1, ini_cet: 1, fmge: 1});
     assert.equal(allCounts.highYield, 2);
@@ -197,7 +240,7 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     // Filter by NEET PG + INI-CET PYQs
     const pyqPage = await call(
       student,
-      'traps.bank_page($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
+      'traps.bank_page_v2($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
       [null, null, ['all'], 'any', seed, null, null, 10, ['neet_pg', 'ini_cet'], false],
     );
     assert.equal(pyqPage.items.length, 2);
@@ -207,7 +250,7 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     );
 
     // Filter by high-yield only
-    const hyCounts = await call(student, 'traps.bank_pool_source_counts($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, true]);
+    const hyCounts = await call(student, 'traps.bank_pool_source_counts_v2($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, true]);
     assert.equal(hyCounts.all, 2);
     assert.deepEqual(hyCounts.byDifficulty, {any: 2, easy: 1, medium: 0, hard: 1});
 
@@ -215,7 +258,7 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     const untaggedId = itemByKey.get('MED-nephrotic-q2').item_id;
     const anyPage = await call(
       student,
-      'traps.bank_page($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
+      'traps.bank_page_v2($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
       [null, null, ['all'], 'any', seed, null, null, 10, null, false],
     );
     assert.ok(anyPage.items.some((x) => x.itemId === untaggedId && x.pyqExam === null && x.highYield === false && x.authorDifficulty === null));
@@ -228,7 +271,7 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     // With 0 attempts (author_difficulty = 'hard'): appears in Hard, NOT Easy
     const hardBefore = await call(
       student,
-      'traps.bank_page($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
+      'traps.bank_page_v2($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
       [null, null, ['all'], 'hard', seed, null, null, 10, null, false],
     );
     assert.deepEqual(hardBefore.items.map((x) => x.itemId), [hardItem.item_id]);
@@ -238,7 +281,7 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
       'insert into traps.option_share_totals (version_id, attempts, correct_picks) values ($1, 49, 49)',
       [hardItem.version_id],
     );
-    const counts49 = await call(student, 'traps.bank_pool_source_counts($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
+    const counts49 = await call(student, 'traps.bank_pool_source_counts_v2($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
     assert.deepEqual(counts49.byDifficulty, {any: 4, easy: 1, medium: 1, hard: 1});
 
     // At 50 attempts with 42/50 = 84% accuracy (> 70%): switches from authored Hard to crowd Easy!
@@ -246,25 +289,25 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
       'update traps.option_share_totals set attempts = 50, correct_picks = 42 where version_id = $1',
       [hardItem.version_id],
     );
-    const counts50 = await call(student, 'traps.bank_pool_source_counts($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
+    const counts50 = await call(student, 'traps.bank_pool_source_counts_v2($1::text[], $2, $3, $4::text[], $5)', [null, null, 'any', null, false]);
     assert.deepEqual(counts50.byDifficulty, {any: 4, easy: 2, medium: 1, hard: 0});
 
     const easyAfter = await call(
       student,
-      'traps.bank_page($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
+      'traps.bank_page_v2($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
       [null, null, ['all'], 'easy', seed, null, null, 10, null, false],
     );
     assert.ok(easyAfter.items.some((x) => x.itemId === hardItem.item_id));
 
     const hardAfter = await call(
       student,
-      'traps.bank_page($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
+      'traps.bank_page_v2($1::text[], $2, $3::text[], $4, $5, $6, $7::uuid, $8, $9::text[], $10)',
       [null, null, ['all'], 'hard', seed, null, null, 10, null, false],
     );
     assert.equal(hardAfter.items.length, 0);
   });
 
-  await t.test('7. Quarantining a question immediately removes it from search_bank', async () => {
+  await t.test('7. Quarantining a question immediately removes it from search_bank and traps.question_tags', async () => {
     const herniaItem = itemByKey.get('SUR-hernia-q1').item_id;
     const before = await call(student, 'traps.search_bank($1, $2)', ['Hesselbach', 8]);
     assert.ok(before.questions.some((q) => q.itemId === herniaItem));
@@ -273,6 +316,9 @@ test('full-text search, PYQ tags, high-yield, and hybrid difficulty SQL', async 
     const afterQuarantine = await call(student, 'traps.search_bank($1, $2)', ['Hesselbach', 8]);
     assert.equal(afterQuarantine.questions.length, 0);
     assert.equal(afterQuarantine.concepts.length, 0);
+
+    const remainingTag = (await db.query('select 1 from traps.question_tags where item_id = $1', [herniaItem])).rows;
+    assert.equal(remainingTag.length, 0);
   });
 });
 

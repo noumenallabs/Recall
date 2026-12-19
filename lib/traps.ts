@@ -161,27 +161,26 @@ export const getSetSize=async():Promise<10|20|50>=>{
  return n===10||n===50?n:20;
 };
 export const setSetSize=(size:10|20|50)=>optionalRpc<number>('select traps.set_set_size($1) as r',[size]);
-export const bankPage=(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;pyqExams?:PyqExam[]|null;highYield?:boolean;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>
- optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10) as r',[
-  input.subjects??null,
-  input.concept??null,
-  input.sources&&input.sources.length>0?input.sources:['all'],
-  input.difficulty??'any',
-  input.seed,
-  input.afterHash??null,
-  input.afterId??null,
-  input.limit??10,
-  input.pyqExams&&input.pyqExams.length>0?input.pyqExams:null,
-  Boolean(input.highYield),
+export const bankPage=async(input:{subjects?:string[]|null;concept?:string|null;sources?:BankSource[];difficulty?:BankDifficulty;pyqExams?:PyqExam[]|null;highYield?:boolean;seed:string;afterHash?:string|null;afterId?:string|null;limit?:number})=>{
+ const pyq=input.pyqExams&&input.pyqExams.length>0?input.pyqExams:null;
+ const hy=Boolean(input.highYield);
+ const sources=input.sources&&input.sources.length>0?input.sources:['all'];
+ const difficulty=input.difficulty??'any';
+ const v2=await optionalRpc<BankPage>('select traps.bank_page_v2($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8,$9::text[],$10) as r',[
+  input.subjects??null,input.concept??null,sources,difficulty,input.seed,input.afterHash??null,input.afterId??null,input.limit??10,pyq,hy,
  ]);
-export const bankPoolSourceCounts=(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',pyqExams:PyqExam[]|null=null,highYield=false)=>
- optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3,$4::text[],$5) as r',[
-  subjects,
-  concept,
-  difficulty,
-  pyqExams&&pyqExams.length>0?pyqExams:null,
-  Boolean(highYield),
+ if(v2!==null)return v2;
+ return optionalRpc<BankPage>('select traps.bank_page($1::text[],$2,$3::text[],$4,$5,$6,$7::uuid,$8) as r',[
+  input.subjects??null,input.concept??null,sources,difficulty,input.seed,input.afterHash??null,input.afterId??null,input.limit??10,
  ]);
+};
+export const bankPoolSourceCounts=async(subjects:string[]|null=null,concept:string|null=null,difficulty:BankDifficulty='any',pyqExams:PyqExam[]|null=null,highYield=false)=>{
+ const v2=await optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts_v2($1::text[],$2,$3,$4::text[],$5) as r',[
+  subjects,concept,difficulty,pyqExams&&pyqExams.length>0?pyqExams:null,Boolean(highYield),
+ ]);
+ if(v2!==null)return v2;
+ return optionalRpc<BankSourceCounts>('select traps.bank_pool_source_counts($1::text[],$2,$3) as r',[subjects,concept,difficulty]);
+};
 export const searchBank=(query:string,limit=8)=>
  optionalRpc<BankSearchResult>('select traps.search_bank($1,$2) as r',[query,limit]);
 export const subjectReadiness=()=>optionalRpc<SubjectReadinessRow[]>('select traps.subject_readiness() as r');
