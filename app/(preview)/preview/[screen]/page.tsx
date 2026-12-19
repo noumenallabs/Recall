@@ -138,7 +138,16 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     case 'diagnostic':
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'progress':
-      return <ProgressView progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS} home={q('state') === 'first' ? FIRST_HOME : HOME} />;
+      return (
+        <ProgressView
+          progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
+          home={q('state') === 'first' ? FIRST_HOME : HOME}
+          examDate={q('state') === 'first' ? null : '2027-03-10'}
+          dailyMinutes={60}
+          missedDays={q('state') === 'first' ? 0 : 2}
+          preview
+        />
+      );
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
@@ -156,11 +165,14 @@ function screen(name: string, query: Record<string, string | string[] | undefine
         />
       );
     case 'onboarding': {
-      const noopSetup = async () => {};
+      const noopSetup = async () => {
+        'use server';
+      };
       return (
         <OnboardingFlow
           initialExam="neetpg"
           initialTargetSitting="2027-05-01"
+          initialDailyMinutes={60}
           sittingOptions={sittingMonthOptions()}
           examMarks={{neetpg: examMeta('neetpg').marksLine, inicet: examMeta('inicet').marksLine}}
           preview
@@ -170,13 +182,27 @@ function screen(name: string, query: Record<string, string | string[] | undefine
     }
     case 'guide':
       return <GuideView exam="neetpg" targetSitting="2027-05-01" from={q('from') ?? null} />;
-    case 'settings':
+    case 'settings': {
+      const isGuest = q('guest') === '1';
       return (
         <div className="student-stack">
           <h1 className="student-h1">Settings</h1>
-          <SettingsForm initial={{exam: 'neetpg', showMarks: false, reminder: null}} showOnboarding preview />
+          <SettingsForm
+            initial={{
+              exam: 'neetpg',
+              showMarks: false,
+              reminder: '08:30',
+              reminderTz: 'Asia/Kolkata',
+              reminderEnabled: !isGuest,
+              reminderChannel: 'email',
+            }}
+            guest={isGuest}
+            showOnboarding
+            preview
+          />
         </div>
       );
+    }
     default:
       return null;
   }

@@ -1,89 +1,64 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   addDaysIso,
   buildCountdownPlan,
+  replanAfterMissedDays,
 } from '../../lib/countdown-planner';
 import type { RegisterRow } from '../../lib/traps';
 import { TimelineBar } from '../svg/Charts';
+import { previewActions, realActions } from './actions';
 
-const STORAGE_KEY = 'recall.planner.v1';
 const DEFAULT_HORIZON_DAYS = 90;
 const DEFAULT_DAILY_MINUTES = 60;
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-interface StoredPlannerSettings {
-  /** Left out until the learner picks a date: the planner never stores a date it made up. */
-  examDate?: string;
-  dailyMinutes: number;
-}
 
 export interface CountdownPlannerProps {
   today: string;
   register: RegisterRow[];
   /** Questions due for review today, from the server: the planner's review figure for today. */
   dueNow: number;
+  /** Server-saved target exam date (YYYY-MM-DD) or null when not yet picked. */
+  initialExamDate?: string | null;
+  /** Server-saved daily study minutes (defaults to 60). */
+  initialDailyMinutes?: number;
+  /** Consecutive missed days computed on the server from recent activity. */
+  missedDays?: number;
+  /** Visual preview mode (uses local stand-in actions). */
+  preview?: boolean;
 }
 
-function readStoredSettings(): Partial<StoredPlannerSettings> | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return null;
-    const record = parsed as Record<string, unknown>;
-    const result: Partial<StoredPlannerSettings> = {};
-    if (typeof record.examDate === 'string' && ISO_DATE_PATTERN.test(record.examDate)) {
-      result.examDate = record.examDate;
-    }
-    if (
-      typeof record.dailyMinutes === 'number' &&
-      Number.isFinite(record.dailyMinutes) &&
-      record.dailyMinutes > 0
-    ) {
-      result.dailyMinutes = Math.round(record.dailyMinutes);
-    }
-    return result;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredSettings(settings: StoredPlannerSettings): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-  } catch {
-    // Ignore storage quota or private-mode errors calmly.
-  }
-}
-
-export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerProps) {
+export function CountdownPlanner({
+  today,
+  register,
+  dueNow,
+  initialExamDate = null,
+  initialDailyMinutes = DEFAULT_DAILY_MINUTES,
+  missedDays = 0,
+  preview = false,
+}: CountdownPlannerProps) {
+  const act = preview ? previewActions : realActions;
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
     [today]
   );
 
-  const [examDate, setExamDate] = useState<string>(defaultExamDate);
+  const hasInitialDate = Boolean(initialExamDate && ISO_DATE_PATTERN.test(initialExamDate));
+  const [examDate, setExamDate] = useState<string>(
+    hasInitialDate ? initialExamDate! : defaultExamDate
+  );
   // No invented exam date: until the learner sets one, the planner only asks for it.
-  const [dateSet, setDateSet] = useState<boolean>(false);
-  const [dailyMinutes, setDailyMinutes] = useState<number>(DEFAULT_DAILY_MINUTES);
-
-  useEffect(() => {
-    const saved = readStoredSettings();
-    if (!saved) return;
-    if (saved.examDate) {
-      setExamDate(saved.examDate);
-      setDateSet(true);
-    }
-    if (saved.dailyMinutes) {
-      setDailyMinutes(saved.dailyMinutes);
-    }
-  }, []);
+  const [dateSet, setDateSet] = useState<boolean>(hasInitialDate);
+  const [dailyMinutes, setDailyMinutes] = useState<number>(
+    Number.isFinite(initialDailyMinutes) && initialDailyMinutes >= 15
+      ? Math.round(initialDailyMinutes)
+      : DEFAULT_DAILY_MINUTES
+  );
+  const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
 
   const plan = useMemo(() => {
     const baseInput = {
@@ -93,19 +68,42 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
       register,
       dueNow,
     };
+    if (missedDays > 0) {
+      return replanAfterMissedDays(baseInput, missedDays);
+    }
     return buildCountdownPlan(baseInput);
-  }, [examDate, today, dailyMinutes, register, dueNow]);
+  }, [examDate, today, dailyMinutes, register, dueNow, missedDays]);
+
+  async function persist(nextDate: string | null, nextMinutes: number): Promise<void> {
+    setSaving(true);
+    setSaveStatus(null);
+    const result = await act.savePlannerAction({
+      examDate: nextDate,
+      dailyMinutes: nextMinutes,
+    });
+    setSaving(false);
+    setSaveStatus(
+      result.ok
+        ? { tone: 'ok', text: 'Plan saved across devices.' }
+        : { tone: 'error', text: result.message }
+    );
+  }
 
   function handleExamDateChange(nextDate: string): void {
+    if (nextDate === '') {
+      setDateSet(false);
+      void persist(null, dailyMinutes);
+      return;
+    }
     if (!ISO_DATE_PATTERN.test(nextDate)) return;
     setExamDate(nextDate);
     setDateSet(true);
-    writeStoredSettings({ examDate: nextDate, dailyMinutes });
+    void persist(nextDate, dailyMinutes);
   }
 
   function handleDailyMinutesChange(nextMinutes: number): void {
     setDailyMinutes(nextMinutes);
-    writeStoredSettings(dateSet ? { examDate, dailyMinutes: nextMinutes } : { dailyMinutes: nextMinutes });
+    void persist(dateSet ? examDate : null, nextMinutes);
   }
 
   const daysLabel =
@@ -203,13 +201,22 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
         </div>
       </div>
 
+      {saving || saveStatus ? (
+        <p
+          role="status"
+          className={saveStatus?.tone === 'error' ? 'student-error' : 'home-muted'}
+          style={{ margin: 0 }}
+        >
+          {saving ? 'Saving plan…' : saveStatus?.text}
+        </p>
+      ) : null}
+
       {dateSet ? <>
       <div className="home-row" style={{ flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
         <p className="home-muted" style={{ margin: 0 }}>
           Today&apos;s split: <strong>{plan.dailyReviewTarget} Review</strong> ·{' '}
           <strong>{plan.dailyNewTarget} New</strong> (budget {plan.dailyQuestionBudget}/day)
         </p>
-
       </div>
 
       {plan.replanNote ? (
@@ -266,17 +273,28 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
   );
 }
 
-/** The Mark sheet's "Exam countdown" row: the saved date's days left, or a prompt to set one. */
-export function CountdownLinkMeta({ today }: { today: string }) {
-  const [label, setLabel] = useState('Set a date');
-  useEffect(() => {
-    const saved = readStoredSettings();
-    if (!saved?.examDate) return;
+/** The Mark sheet's "Exam countdown" row: the server-saved date's days left, or a prompt to set one. */
+export function CountdownLinkMeta({
+  today,
+  examDate = null,
+}: {
+  today: string;
+  examDate?: string | null;
+}) {
+  let label = 'Set a date';
+  if (examDate && ISO_DATE_PATTERN.test(examDate)) {
     const days = Math.round(
-      (Date.parse(`${saved.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+      (Date.parse(`${examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
     );
-    setLabel(days > 1 ? `${days} days left` : days === 1 ? '1 day left' : days === 0 ? 'Exam day' : 'Date passed');
-  }, [today]);
+    label =
+      days > 1
+        ? `${days} days left`
+        : days === 1
+          ? '1 day left'
+          : days === 0
+            ? 'Exam day'
+            : 'Date passed';
+  }
   return <span className="ms2-meta">{label}</span>;
 }
 

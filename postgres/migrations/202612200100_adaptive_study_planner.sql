@@ -1,0 +1,933 @@
+begin;
+
+-- Unified server-backed exam target, adaptive study planner, and study-time reminders.
+-- Additive migration: preserves compatibility with existing 3-arg set_prefs and 2-arg save_onboarding_paper callers.
+
+-- 1. Extend traps.prefs with daily study budget and active reminder settings
+alter table traps.prefs
+  add column if not exists daily_minutes smallint not null default 60
+    check (daily_minutes between 15 and 360),
+  add column if not exists reminder_tz text not null default 'Asia/Kolkata'
+    check (length(reminder_tz) between 1 and 64),
+  add column if not exists reminder_enabled boolean not null default false,
+  add column if not exists reminder_channel text not null default 'email'
+    check (reminder_channel in ('email', 'push')),
+  add column if not exists last_reminded_on date;
+
+-- 2. Web push subscriptions per student (private table; accessed only through security-definer RPCs)
+create table if not exists traps.push_subscriptions (
+  student_id uuid not null references gate.members on delete cascade,
+  endpoint text not null check (length(endpoint) between 1 and 2048),
+  p256dh text not null check (length(p256dh) between 1 and 512),
+  auth text not null check (length(auth) between 1 and 256),
+  created_at timestamptz not null default clock_timestamp(),
+  primary key (student_id, endpoint)
+);
+
+revoke all on table traps.push_subscriptions from public, authenticated, anon, recall_web, recall_auth_runtime, recall_agent, recall_lead, recall_student;
+
+-- 3. Internal helper: consecutive missed days strictly before today since last active day (0..14)
+create or replace function traps.recent_missed_days(p_student uuid) returns int
+language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_today date;
+  v_last_day date;
+begin
+  v_today := traps.today();
+  select max((a.created_at at time zone 'Asia/Kolkata')::date)
+  into v_last_day
+  from traps.attempts a
+  where a.student_id = p_student
+    and (a.created_at at time zone 'Asia/Kolkata')::date < v_today
+    and a.created_at > clock_timestamp() - interval '60 days';
+
+  if v_last_day is null or v_last_day >= v_today - 1 then
+    return 0;
+  end if;
+
+  return least(greatest((v_today - 1 - v_last_day)::int, 0), 14);
+end;
+$$;
+
+-- 4. Internal helper: server-side adaptive daily quota matching lib/countdown-planner.mjs
+create or replace function traps.adaptive_daily_plan(
+  p_student uuid,
+  out daily_target int,
+  out review_target int,
+  out new_target int,
+  out missed_days int,
+  out has_plan boolean
+) returns record
+language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_target date;
+  v_daily_minutes int;
+  v_today date;
+  v_days_left int;
+  v_buffer_days int := 7;
+  v_in_buffer boolean;
+  v_base_study_days int;
+  v_effective_days int;
+  v_budget int;
+  v_due_now int;
+  v_total_unseen int;
+  v_total_holding int;
+  v_total_solid int;
+  v_is_maint boolean;
+  v_review_cap int;
+  v_maint_need int;
+  v_fallback_solid int;
+  v_remaining_budget int;
+  v_required_new int;
+begin
+  missed_days := traps.recent_missed_days(p_student);
+
+  select p.target_sitting, coalesce(p.daily_minutes, 60)
+  into v_target, v_daily_minutes
+  from traps.prefs p
+  where p.student_id = p_student;
+
+  if v_target is null then
+    has_plan := false;
+    daily_target := traps.daily_size();
+    review_target := traps.daily_size();
+    new_target := traps.daily_size();
+    return;
+  end if;
+
+  has_plan := true;
+  v_today := traps.today();
+  v_days_left := greatest(0, (v_target - v_today)::int);
+  v_in_buffer := v_days_left <= v_buffer_days;
+  v_base_study_days := case
+    when v_days_left > v_buffer_days then greatest(1, v_days_left - v_buffer_days)
+    else greatest(1, v_days_left)
+  end;
+  v_effective_days := greatest(1, v_base_study_days - missed_days);
+  v_budget := greatest(5, least(100, floor(v_daily_minutes::numeric / 1.5)::int));
+
+  -- Counts over currently published questions (excluding unfinished baseline items)
+  with pub as (
+    select p.item_id
+    from traps.published p
+    join traps.concepts c on c.concept_id = p.concept_id
+    where p.kind = 'question'
+  ),
+  sched as (
+    select s.item_id, s.due_on, s.interval_days
+    from traps.item_schedule s
+    where s.student_id = p_student
+  ),
+  attempted as (
+    select distinct a.item_id
+    from traps.attempts a
+    where a.student_id = p_student
+  )
+  select
+    count(*) filter (where s.item_id is not null and s.due_on <= v_today)::int,
+    count(*) filter (where s.item_id is null and at.item_id is null)::int,
+    count(*) filter (where s.item_id is not null and s.due_on > v_today and s.interval_days < 14)::int,
+    count(*) filter (where s.item_id is not null and s.due_on > v_today and s.interval_days >= 14)::int
+  into v_due_now, v_total_unseen, v_total_holding, v_total_solid
+  from pub p
+  left join sched s on s.item_id = p.item_id
+  left join attempted at on at.item_id = p.item_id;
+
+  v_is_maint := v_total_unseen = 0;
+  v_review_cap := case
+    when v_in_buffer or v_is_maint then v_budget
+    else floor(v_budget * 0.6)::int
+  end;
+
+  if v_is_maint then
+    v_maint_need := v_due_now + ceil(v_total_holding::numeric / v_effective_days)::int;
+    v_fallback_solid := case
+      when v_maint_need = 0 and v_total_solid > 0 then ceil(v_total_solid::numeric / v_effective_days)::int
+      else 0
+    end;
+    review_target := least(v_budget, case when v_maint_need > 0 then v_maint_need else v_fallback_solid end);
+  else
+    review_target := least(v_due_now, v_review_cap);
+  end if;
+
+  v_remaining_budget := greatest(0, v_budget - review_target);
+  v_required_new := case
+    when v_total_unseen > 0 then ceil(v_total_unseen::numeric / v_effective_days)::int
+    else 0
+  end;
+  new_target := least(v_required_new, v_remaining_budget);
+  daily_target := greatest(1, least(100, review_target + new_target));
+  if review_target + new_target = 0 then
+    daily_target := least(v_budget, traps.daily_size());
+  end if;
+end;
+$$;
+
+create or replace function traps.student_daily_size(p_student uuid) returns int
+language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_plan record;
+begin
+  select * into v_plan from traps.adaptive_daily_plan(p_student);
+  return v_plan.daily_target;
+end;
+$$;
+
+revoke all on function traps.recent_missed_days(uuid), traps.adaptive_daily_plan(uuid), traps.student_daily_size(uuid)
+  from public, authenticated, anon, recall_web, recall_auth_runtime, recall_agent, recall_lead, recall_student;
+
+-- 5. Update traps.daily_set(p_extra boolean) to honor adaptive daily quota and review/new split
+create or replace function traps.daily_set(p_extra boolean) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_done int;
+  v_left int;
+  v_items jsonb;
+  v_due int;
+  v_new int;
+  v_day date;
+  v_start timestamptz;
+  v_end timestamptz;
+  v_plan record;
+  v_daily_size int;
+  v_review_cap int;
+  v_new_cap int;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  v_student := gate.actor();
+  v_day := traps.today();
+  v_start := v_day::timestamp at time zone 'Asia/Kolkata';
+  v_end := (v_day + 1)::timestamp at time zone 'Asia/Kolkata';
+
+  select * into v_plan from traps.adaptive_daily_plan(v_student);
+  v_daily_size := v_plan.daily_target;
+
+  select count(*)::int into v_done
+  from traps.attempts a
+  where a.student_id = v_student
+    and a.mode = 'daily'
+    and a.created_at >= v_start
+    and a.created_at < v_end;
+
+  v_left := case when p_extra then traps.daily_size() else greatest(v_daily_size - v_done, 0) end;
+  if v_left = 0 then
+    return jsonb_build_object(
+      'items', '[]'::jsonb,
+      'due', 0,
+      'fresh', 0,
+      'doneToday', v_done,
+      'size', v_daily_size,
+      'extra', p_extra
+    );
+  end if;
+
+  -- When no planner target is set (or during extra practice), preserve the fast due-only path.
+  if p_extra or not v_plan.has_plan then
+    with due_pick as materialized (
+      select p.item_id, p.concept_id, s.due_on::text as k1, md5(v_student::text || p.item_id::text) as k3
+      from traps.item_schedule s
+      join traps.published p on p.item_id = s.item_id and p.kind = 'question'
+      join traps.concepts c on c.concept_id = p.concept_id
+      where s.student_id = v_student and s.due_on <= v_day
+        and not exists (select 1 from traps.attempts a
+          where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
+            and a.item_id = s.item_id)
+        and not exists (select 1 from traps.diagnostics d
+          where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
+            and s.item_id = any(d.item_ids))
+      order by k1, k3
+      limit v_left
+    )
+    select jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.k1, k.k3)
+    into v_items
+    from due_pick k join traps.published p on p.item_id = k.item_id
+    where (select count(*) from due_pick) = v_left;
+
+    if v_items is not null then
+      return jsonb_build_object(
+        'items', v_items,
+        'due', v_left,
+        'fresh', 0,
+        'doneToday', v_done,
+        'size', v_daily_size,
+        'extra', p_extra
+      );
+    end if;
+  end if;
+
+  v_review_cap := case
+    when p_extra or not v_plan.has_plan then v_left
+    else least(v_left, v_plan.review_target)
+  end;
+  v_new_cap := case
+    when p_extra or not v_plan.has_plan then v_left
+    else least(v_left, v_plan.new_target)
+  end;
+
+  with pub as (
+    select p.item_id, p.concept_id
+    from traps.published_items() p
+    join traps.concepts c on c.concept_id = p.concept_id
+    where p.kind = 'question'
+  ),
+  answered_today as (
+    select distinct a.item_id
+    from traps.attempts a
+    where a.student_id = v_student and a.created_at >= v_start and a.created_at < v_end
+  ),
+  due_all as (
+    select p.item_id, p.concept_id, 0 as bucket, s.due_on::text as k1, 0 as k2, md5(v_student::text || p.item_id::text) as k3,
+      row_number() over (order by s.due_on::text, md5(v_student::text || p.item_id::text)) as rn
+    from traps.item_schedule s join pub p on p.item_id = s.item_id
+    where s.student_id = v_student and s.due_on <= v_day
+      and s.item_id not in (select item_id from answered_today)
+      and not exists (select 1 from traps.diagnostics d
+        where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
+          and s.item_id = any(d.item_ids))
+  ),
+  subject_rank as (
+    select c.subject,
+      row_number() over (order by
+        coalesce(avg(case when a.correct then 1.0 else 0.0 end), 0.5),
+        count(a.id), c.subject) as r
+    from traps.concepts c
+    left join traps.attempts a on a.student_id = v_student and a.concept_id = c.concept_id
+    group by c.subject
+  ),
+  fresh_all as (
+    select t.item_id, t.concept_id, 1 as bucket, t.k1,
+      row_number() over (partition by t.k1, t.subject order by t.k3)::int * 100 + t.r::int as k2,
+      t.k3
+    from (
+      select p.item_id, p.concept_id, c.subject, sr.r,
+        case when exists (select 1 from traps.student_concepts sc
+          where sc.student_id = v_student and sc.concept_id = p.concept_id and sc.cleared_at is null) then '0' else '1' end as k1,
+        md5(v_student::text || p.item_id::text) as k3
+      from pub p
+      join traps.concepts c on c.concept_id = p.concept_id
+      join subject_rank sr on sr.subject = c.subject
+      where not exists (select 1 from traps.item_schedule s where s.student_id = v_student and s.item_id = p.item_id)
+        and not exists (select 1 from traps.attempts a where a.student_id = v_student and a.item_id = p.item_id)
+        and not exists (select 1 from traps.diagnostics d
+          where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is null
+            and p.item_id = any(d.item_ids))
+    ) t
+  ),
+  due_primary as (
+    select item_id, concept_id, bucket, k1, k2, k3
+    from due_all
+    where rn <= v_review_cap
+  ),
+  fresh_primary as (
+    select item_id, concept_id, bucket, k1, k2, k3
+    from fresh_all
+    order by k1, k2, k3
+    limit greatest(v_left - (select count(*)::int from due_primary), v_new_cap)
+  ),
+  due_overflow as (
+    select item_id, concept_id, bucket, k1, k2, k3
+    from due_all
+    where rn > v_review_cap
+  ),
+  pick as (
+    select item_id, concept_id, bucket, k1, k2, k3 from (
+      select 0 as tier, * from due_primary
+      union all
+      select 1 as tier, * from fresh_primary
+      union all
+      select 2 as tier, * from due_overflow
+    ) x
+    order by tier, bucket, k1, k2, k3
+    limit v_left
+  )
+  select coalesce(jsonb_agg(traps.question_view(k.item_id, k.concept_id, p.body) order by k.bucket, k.k1, k.k2, k.k3), '[]'::jsonb),
+    count(*) filter (where k.bucket = 0)::int,
+    count(*) filter (where k.bucket = 1)::int
+  into v_items, v_due, v_new
+  from pick k join traps.published p on p.item_id = k.item_id;
+
+  return jsonb_build_object(
+    'items', v_items,
+    'due', v_due,
+    'fresh', v_new,
+    'doneToday', v_done,
+    'size', v_daily_size,
+    'extra', p_extra
+  );
+end;
+$$;
+
+-- 6. Update traps.progress() to report adaptive dailySize and missedDays
+create or replace function traps.progress() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_base traps.diagnostics;
+  v_re traps.diagnostics;
+  v_days date[];
+  v_streak int := 0;
+  v_day date;
+  v_plan record;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  v_student := gate.actor();
+  select * into v_base from traps.diagnostics d where d.student_id = v_student and d.kind = 'baseline';
+  select * into v_re from traps.diagnostics d where d.student_id = v_student and d.kind = 'recheck';
+  select * into v_plan from traps.adaptive_daily_plan(v_student);
+
+  select array_agg(distinct (a.created_at at time zone 'Asia/Kolkata')::date) into v_days
+  from traps.attempts a
+  where a.student_id = v_student and a.created_at > clock_timestamp() - interval '400 days';
+  v_day := traps.today();
+  if v_days is not null and not (v_day = any(v_days)) then v_day := v_day - 1; end if;
+  while v_days is not null and v_day = any(v_days) loop
+    v_streak := v_streak + 1;
+    v_day := v_day - 1;
+  end loop;
+
+  return jsonb_build_object(
+    'streak', v_streak,
+    'answered', (select count(*)::int from traps.attempts a where a.student_id = v_student),
+    'answeredToday', (select count(*)::int from traps.attempts a where a.student_id = v_student
+      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
+    'dailyDoneToday', (select count(*)::int from traps.attempts a where a.student_id = v_student and a.mode = 'daily'
+      and (a.created_at at time zone 'Asia/Kolkata')::date = traps.today()),
+    'dueToday', (select count(*)::int from traps.item_schedule s where s.student_id = v_student and s.due_on <= traps.today()
+      and s.item_id in (select item_id from traps.published_items())),
+    'dailySize', v_plan.daily_target,
+    'missedDays', v_plan.missed_days,
+    'subjects', coalesce((select jsonb_agg(jsonb_build_object('subject', x.subject, 'answered', x.n, 'correct', x.ok) order by x.subject)
+      from (select c.subject, count(*)::int as n, count(*) filter (where a.correct)::int as ok
+        from traps.attempts a join traps.concepts c on c.concept_id = a.concept_id
+        where a.student_id = v_student group by c.subject) x), '[]'::jsonb),
+    'retention', (select jsonb_build_object('answered', count(*)::int, 'correct', count(*) filter (where a.correct)::int)
+      from traps.attempts a
+      where a.student_id = v_student and exists (select 1 from traps.attempts f
+        where f.student_id = v_student and f.item_id = a.item_id and f.version_id = a.version_id
+          and f.created_at <= a.created_at - interval '7 days')),
+    'baseline', traps.diagnostic_result(v_student, v_base),
+    'recheck', traps.diagnostic_result(v_student, v_re),
+    'comparison', traps.diagnostic_comparison(v_base, v_re),
+    'recheckOpensOn', case when v_base.finished_at is null then null
+      else ((v_base.finished_at + interval '30 days') at time zone 'Asia/Kolkata')::date end,
+    'recheckOpensAt', case when v_base.finished_at is null then null
+      else v_base.finished_at + interval '30 days' end,
+    'recheckOpen', v_base.finished_at is not null
+      and clock_timestamp() >= v_base.finished_at + interval '30 days'
+      and v_re.finished_at is null
+  );
+end;
+$$;
+
+-- 7. Unified student study profile RPC (keeps traps.overview().prefs backward-compatible)
+create or replace function traps.study_profile() returns jsonb
+language plpgsql stable security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_has_push boolean;
+  v_plan record;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  v_student := gate.actor();
+  v_has_push := exists (select 1 from traps.push_subscriptions ps where ps.student_id = v_student);
+  select * into v_plan from traps.adaptive_daily_plan(v_student);
+
+  return coalesce((
+    select jsonb_build_object(
+      'exam', p.exam,
+      'showMarks', p.show_marks,
+      'reminder', p.reminder,
+      'targetSitting', to_char(p.target_sitting, 'YYYY-MM-DD'),
+      'dailyMinutes', p.daily_minutes,
+      'reminderTz', p.reminder_tz,
+      'reminderEnabled', p.reminder_enabled,
+      'reminderChannel', p.reminder_channel,
+      'hasPushSubscription', v_has_push,
+      'dailyTarget', v_plan.daily_target,
+      'reviewTarget', v_plan.review_target,
+      'newTarget', v_plan.new_target,
+      'missedDays', v_plan.missed_days
+    )
+    from traps.prefs p where p.student_id = v_student
+  ), jsonb_build_object(
+    'exam', 'neetpg',
+    'showMarks', false,
+    'reminder', null,
+    'targetSitting', null,
+    'dailyMinutes', 60,
+    'reminderTz', 'Asia/Kolkata',
+    'reminderEnabled', false,
+    'reminderChannel', 'email',
+    'hasPushSubscription', v_has_push,
+    'dailyTarget', v_plan.daily_target,
+    'reviewTarget', v_plan.review_target,
+    'newTarget', v_plan.new_target,
+    'missedDays', v_plan.missed_days
+  ));
+end;
+$$;
+
+revoke all on function traps.study_profile() from public, authenticated, anon;
+grant execute on function traps.study_profile() to recall_web, recall_student;
+
+-- 8. Update traps.onboarding_state() to include dailyMinutes
+create or replace function traps.onboarding_state() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_pref traps.prefs%rowtype;
+  v_has_activity boolean;
+  v_baseline_done boolean;
+  v_daily_done boolean;
+  v_blind_spot_redone boolean;
+  v_gt_logged boolean;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  v_student := gate.actor();
+
+  insert into traps.prefs (student_id, onboarding_started_at)
+  values (v_student, clock_timestamp())
+  on conflict (student_id) do update
+    set onboarding_started_at = coalesce(traps.prefs.onboarding_started_at, excluded.onboarding_started_at)
+  returning * into v_pref;
+
+  v_has_activity :=
+    exists (select 1 from traps.attempts where student_id = v_student)
+    or exists (select 1 from traps.diagnostics where student_id = v_student)
+    or exists (select 1 from traps.gt_logs where student_id = v_student);
+
+  v_baseline_done := exists (
+    select 1 from traps.diagnostics d
+    where d.student_id = v_student and d.kind = 'baseline' and d.finished_at is not null
+  );
+
+  v_daily_done := exists (
+    select 1 from traps.attempts a
+    where a.student_id = v_student and a.mode = 'daily'
+    group by (a.created_at at time zone 'Asia/Kolkata')::date
+    having count(*) >= traps.student_daily_size(v_student)
+  );
+
+  v_blind_spot_redone := exists (
+    select 1 from traps.attempts p
+    where p.student_id = v_student and p.mode = 'practice'
+      and exists (
+        select 1 from traps.attempts b
+        where b.student_id = v_student and b.concept_id = p.concept_id
+          and b.confidence = 'sure' and b.correct = false
+          and (b.created_at < p.created_at or (b.created_at = p.created_at and b.id < p.id))
+      )
+  );
+
+  v_gt_logged := exists (select 1 from traps.gt_logs g where g.student_id = v_student);
+
+  return jsonb_build_object(
+    'exam', v_pref.exam,
+    'targetSitting', to_char(v_pref.target_sitting, 'YYYY-MM-DD'),
+    'dailyMinutes', v_pref.daily_minutes,
+    'step', v_pref.onboarding_step,
+    'version', v_pref.onboarding_version,
+    'startedAt', v_pref.onboarding_started_at,
+    'completedAt', v_pref.onboarding_completed_at,
+    'skippedAt', v_pref.onboarding_skipped_at,
+    'seenTips', to_jsonb(v_pref.seen_tips),
+    'tipsMuted', v_pref.tips_muted,
+    'firstWeekDismissedAt', v_pref.first_week_dismissed_at,
+    'hasActivity', v_has_activity,
+    'firstWeek', jsonb_build_object(
+      'baselineDone', v_baseline_done,
+      'dailyDone', v_daily_done,
+      'blindSpotRedone', v_blind_spot_redone,
+      'gtLogged', v_gt_logged
+    )
+  );
+end;
+$$;
+
+-- 9. Update traps.save_onboarding_paper to accept optional daily_minutes
+drop function if exists traps.save_onboarding_paper(text, date);
+
+create or replace function traps.save_onboarding_paper(
+  p_exam text,
+  p_target_sitting date default null,
+  p_daily_minutes int default null
+) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_min_date date;
+  v_max_date date;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_exam is null or p_exam not in ('neetpg', 'inicet') then
+    raise exception 'invalid exam' using errcode = '22023';
+  end if;
+
+  if p_daily_minutes is not null and (p_daily_minutes < 15 or p_daily_minutes > 360) then
+    raise exception 'invalid daily minutes' using errcode = '22023';
+  end if;
+
+  v_min_date := date_trunc('month', traps.today())::date;
+  v_max_date := (date_trunc('month', traps.today()) + interval '2 years')::date;
+
+  if p_target_sitting is not null and (p_target_sitting < v_min_date or p_target_sitting > v_max_date) then
+    raise exception 'target sitting out of range' using errcode = '22023';
+  end if;
+
+  v_student := gate.actor();
+
+  insert into traps.prefs (
+    student_id,
+    exam,
+    target_sitting,
+    daily_minutes,
+    onboarding_step,
+    onboarding_started_at
+  )
+  values (
+    v_student,
+    p_exam,
+    p_target_sitting,
+    coalesce(p_daily_minutes, 60)::smallint,
+    2,
+    clock_timestamp()
+  )
+  on conflict (student_id) do update
+    set exam = excluded.exam,
+        target_sitting = excluded.target_sitting,
+        daily_minutes = coalesce(p_daily_minutes::smallint, traps.prefs.daily_minutes),
+        onboarding_step = 2,
+        onboarding_started_at = coalesce(traps.prefs.onboarding_started_at, excluded.onboarding_started_at);
+
+  return traps.onboarding_state();
+end;
+$$;
+
+revoke all on function traps.save_onboarding_paper(text, date, int) from public, authenticated, anon;
+grant execute on function traps.save_onboarding_paper(text, date, int) to recall_web, recall_student;
+
+-- 10. Dedicated planner save RPC for CountdownPlanner edits
+create or replace function traps.save_planner(
+  p_target_sitting date,
+  p_daily_minutes int
+) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+  v_min_date date;
+  v_max_date date;
+  v_plan record;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_daily_minutes is null or p_daily_minutes < 15 or p_daily_minutes > 360 then
+    raise exception 'invalid daily minutes' using errcode = '22023';
+  end if;
+
+  v_min_date := date_trunc('month', traps.today())::date;
+  v_max_date := (date_trunc('month', traps.today()) + interval '2 years')::date;
+
+  if p_target_sitting is not null and (p_target_sitting < v_min_date or p_target_sitting > v_max_date) then
+    raise exception 'target sitting out of range' using errcode = '22023';
+  end if;
+
+  v_student := gate.actor();
+
+  insert into traps.prefs (student_id, target_sitting, daily_minutes)
+  values (v_student, p_target_sitting, p_daily_minutes::smallint)
+  on conflict (student_id) do update
+    set target_sitting = excluded.target_sitting,
+        daily_minutes = excluded.daily_minutes;
+
+  select * into v_plan from traps.adaptive_daily_plan(v_student);
+
+  return jsonb_build_object(
+    'targetSitting', to_char(p_target_sitting, 'YYYY-MM-DD'),
+    'dailyMinutes', p_daily_minutes,
+    'dailyTarget', v_plan.daily_target,
+    'missedDays', v_plan.missed_days
+  );
+end;
+$$;
+
+revoke all on function traps.save_planner(date, int) from public, authenticated, anon;
+grant execute on function traps.save_planner(date, int) to recall_web, recall_student;
+
+-- 11. Extend traps.set_prefs with reminder timezone, enabled flag, and channel (backward compatible with 3 args)
+drop function if exists traps.set_prefs(text, boolean, text);
+
+create or replace function traps.set_prefs(
+  p_exam text,
+  p_show_marks boolean,
+  p_reminder text,
+  p_reminder_tz text default null,
+  p_reminder_enabled boolean default null,
+  p_reminder_channel text default null
+) returns void
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_enabled boolean;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_exam is null or p_exam not in ('neetpg', 'inicet') or p_show_marks is null
+    or (p_reminder is not null and p_reminder !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$')
+    or (p_reminder_tz is not null and (length(trim(p_reminder_tz)) < 1 or length(trim(p_reminder_tz)) > 64))
+    or (p_reminder_channel is not null and p_reminder_channel not in ('email', 'push')) then
+    raise exception 'invalid preferences' using errcode = '22023';
+  end if;
+
+  v_enabled := case
+    when p_reminder is null then false
+    else p_reminder_enabled
+  end;
+
+  insert into traps.prefs (
+    student_id, exam, show_marks, reminder, reminder_tz, reminder_enabled, reminder_channel
+  )
+  values (
+    gate.actor(),
+    p_exam,
+    p_show_marks,
+    p_reminder,
+    coalesce(nullif(trim(p_reminder_tz), ''), 'Asia/Kolkata'),
+    coalesce(v_enabled, false),
+    coalesce(p_reminder_channel, 'email')
+  )
+  on conflict (student_id) do update set
+    exam = excluded.exam,
+    show_marks = excluded.show_marks,
+    reminder = excluded.reminder,
+    reminder_tz = coalesce(nullif(trim(p_reminder_tz), ''), traps.prefs.reminder_tz),
+    reminder_enabled = case
+      when excluded.reminder is null then false
+      when p_reminder_enabled is not null then p_reminder_enabled
+      else traps.prefs.reminder_enabled
+    end,
+    reminder_channel = coalesce(p_reminder_channel, traps.prefs.reminder_channel);
+end;
+$$;
+
+revoke all on function traps.set_prefs(text, boolean, text, text, boolean, text) from public, authenticated, anon;
+grant execute on function traps.set_prefs(text, boolean, text, text, boolean, text) to recall_web, recall_student;
+
+-- 12. Push subscription RPCs for web push reminders
+create or replace function traps.save_push_subscription(
+  p_endpoint text,
+  p_p256dh text,
+  p_auth text
+) returns boolean
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_endpoint is null or p_endpoint !~ '^https://' or length(p_endpoint) > 2048
+    or p_p256dh is null or length(trim(p_p256dh)) < 8 or length(p_p256dh) > 512
+    or p_auth is null or length(trim(p_auth)) < 8 or length(p_auth) > 256 then
+    raise exception 'invalid push subscription' using errcode = '22023';
+  end if;
+
+  insert into traps.push_subscriptions (student_id, endpoint, p256dh, auth)
+  values (gate.actor(), p_endpoint, p_p256dh, p_auth)
+  on conflict (student_id, endpoint) do update
+    set p256dh = excluded.p256dh,
+        auth = excluded.auth,
+        created_at = clock_timestamp();
+
+  return true;
+end;
+$$;
+
+create or replace function traps.delete_push_subscription(p_endpoint text default null) returns boolean
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_endpoint is null then
+    delete from traps.push_subscriptions where student_id = gate.actor();
+  else
+    delete from traps.push_subscriptions where student_id = gate.actor() and endpoint = p_endpoint;
+  end if;
+
+  return true;
+end;
+$$;
+
+revoke all on function traps.save_push_subscription(text, text, text), traps.delete_push_subscription(text)
+  from public, authenticated, anon;
+grant execute on function traps.save_push_subscription(text, text, text), traps.delete_push_subscription(text)
+  to recall_web, recall_student;
+
+-- 13. Update traps.delete_my_data() to also clear push subscriptions & reminder state
+create or replace function traps.delete_my_data() returns void
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+  delete from traps.push_subscriptions where student_id = gate.actor();
+  delete from traps.item_schedule where student_id = gate.actor();
+  delete from traps.diagnostics where student_id = gate.actor();
+  delete from traps.attempts where student_id = gate.actor();
+  delete from traps.entries where student_id = gate.actor();
+  delete from traps.gt_logs where student_id = gate.actor();
+  delete from traps.student_concepts where student_id = gate.actor();
+  delete from traps.prefs where student_id = gate.actor();
+end;
+$$;
+
+-- 14. Update traps.export_my_data() to include planner & reminder prefs while preserving projection rules
+create or replace function traps.export_my_data() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_student uuid;
+begin
+  if gate.role_of() is distinct from 'student' then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  v_student := gate.actor();
+
+  return jsonb_build_object(
+    'gtLogs', coalesce((
+      select jsonb_agg(to_jsonb(g) order by g.created_at)
+      from traps.gt_logs g where g.student_id = v_student
+    ), '[]'::jsonb),
+    'entries', coalesce((
+      select jsonb_agg(to_jsonb(e) order by e.created_at)
+      from traps.entries e where e.student_id = v_student
+    ), '[]'::jsonb),
+    'studentConcepts', coalesce((
+      select jsonb_agg(to_jsonb(sc))
+      from traps.student_concepts sc where sc.student_id = v_student
+    ), '[]'::jsonb),
+    'attempts', coalesce((
+      select jsonb_agg(to_jsonb(a) order by a.id)
+      from traps.attempts a where a.student_id = v_student
+    ), '[]'::jsonb),
+    'schedule', coalesce((
+      select jsonb_agg(to_jsonb(s) order by s.item_id)
+      from traps.item_schedule s where s.student_id = v_student
+    ), '[]'::jsonb),
+    'diagnostics', coalesce((
+      select jsonb_agg(to_jsonb(d) order by d.started_at)
+      from traps.diagnostics d where d.student_id = v_student
+    ), '[]'::jsonb),
+    'prefs', coalesce((
+      select jsonb_build_object(
+        'exam', p.exam,
+        'showMarks', p.show_marks,
+        'reminder', p.reminder,
+        'reminderTz', p.reminder_tz,
+        'reminderEnabled', p.reminder_enabled,
+        'reminderChannel', p.reminder_channel,
+        'targetSitting', to_char(p.target_sitting, 'YYYY-MM-DD'),
+        'dailyMinutes', p.daily_minutes,
+        'onboardingStartedAt', p.onboarding_started_at,
+        'onboardingCompletedAt', p.onboarding_completed_at,
+        'onboardingSkippedAt', p.onboarding_skipped_at
+      )
+      from traps.prefs p where p.student_id = v_student
+    ), 'null'::jsonb)
+  );
+end;
+$$;
+
+-- 15. Server-only reminder dispatcher RPCs (refuse any request carrying user JWT claims)
+create or replace function traps.reminder_candidates() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+declare
+  v_today date;
+begin
+  if nullif(current_setting('request.jwt.claims', true), '') is not null then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  v_today := traps.today();
+
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+      'studentId', p.student_id,
+      'exam', p.exam,
+      'reminder', p.reminder,
+      'reminderTz', p.reminder_tz,
+      'reminderChannel', p.reminder_channel,
+      'lastRemindedOn', to_char(p.last_reminded_on, 'YYYY-MM-DD'),
+      'targetSitting', to_char(p.target_sitting, 'YYYY-MM-DD'),
+      'dailyMinutes', p.daily_minutes,
+      'dailySize', traps.student_daily_size(p.student_id),
+      'dailyDoneToday', (
+        select count(*)::int from traps.attempts a
+        where a.student_id = p.student_id and a.mode = 'daily'
+          and (a.created_at at time zone p.reminder_tz)::date = (clock_timestamp() at time zone p.reminder_tz)::date
+      ),
+      'dueNow', (
+        select count(*)::int from traps.item_schedule s
+        where s.student_id = p.student_id and s.due_on <= v_today
+          and s.item_id in (select item_id from traps.published_items())
+      ),
+      'pushSubscriptions', coalesce((
+        select jsonb_agg(jsonb_build_object(
+          'endpoint', ps.endpoint,
+          'p256dh', ps.p256dh,
+          'auth', ps.auth
+        ))
+        from traps.push_subscriptions ps
+        where ps.student_id = p.student_id
+      ), '[]'::jsonb)
+    ))
+    from traps.prefs p
+    join gate.members m on m.user_id = p.student_id and m.role = 'student'
+    where p.reminder_enabled = true
+      and p.reminder is not null
+  ), '[]'::jsonb);
+end;
+$$;
+
+create or replace function traps.mark_reminded(p_student uuid, p_local_date date) returns boolean
+language plpgsql security definer set search_path = pg_catalog, gate, traps as $$
+begin
+  if nullif(current_setting('request.jwt.claims', true), '') is not null then
+    raise exception 'not permitted' using errcode = '42501';
+  end if;
+
+  if p_student is null or p_local_date is null then
+    raise exception 'invalid reminder mark' using errcode = '22023';
+  end if;
+
+  update traps.prefs
+  set last_reminded_on = p_local_date
+  where student_id = p_student
+    and (last_reminded_on is null or last_reminded_on < p_local_date);
+
+  return found;
+end;
+$$;
+
+revoke all on function traps.reminder_candidates(), traps.mark_reminded(uuid, date)
+  from public, authenticated, anon, recall_student;
+grant execute on function traps.reminder_candidates(), traps.mark_reminded(uuid, date)
+  to recall_web, recall_agent;
+
+commit;

@@ -15,7 +15,10 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
  readyNow:number;later:number;waiting:number;cleared:number;disputedOnly:number};
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
-export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type ReminderChannel='email'|'push';
+export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;reminderTz?:string;reminderEnabled?:boolean;reminderChannel?:ReminderChannel};
+export type StudyProfile={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null;targetSitting:string|null;dailyMinutes:number;reminderTz:string;reminderEnabled:boolean;reminderChannel:ReminderChannel;hasPushSubscription:boolean;dailyTarget:number;reviewTarget:number;newTarget:number;missedDays:number};
+export type SavedPlanner={targetSitting:string|null;dailyMinutes:number;dailyTarget:number;missedDays:number};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -39,7 +42,7 @@ export type DiagnosticComparison={matched:number;baselineCorrect:number;recheckC
  byConfidence?:{sure:ComparisonConfidencePair;unsure:ComparisonConfidencePair;guess:ComparisonConfidencePair};
  sureDropped?:{itemId:string;conceptId:string;title:string}[]};
 export type DiagnosticSummary={result:DiagnosticResult|null;comparison:DiagnosticComparison|null};
-export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;
+export type Progress={streak:number;answered:number;answeredToday:number;dailyDoneToday:number;dueToday:number;dailySize:number;missedDays?:number;
  subjects:SubjectScore[];retention:{answered:number;correct:number};baseline:DiagnosticResult|null;recheck:DiagnosticResult|null;comparison:DiagnosticComparison|null;recheckOpensOn:string|null;recheckOpensAt:string|null;recheckOpen:boolean};
 
 export type MissReason='didnt_know'|'mixed_up'|'misread'|'trap';
@@ -227,14 +230,21 @@ export async function answer(input:{itemId:string;versionId:string;selectedIndic
  });
  return {...graded,sources};
 }
-export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3) as r',[p.exam,p.showMarks,p.reminder]);
+export const setPrefs=(p:Prefs)=>exec('select traps.set_prefs($1,$2,$3,$4,$5,$6) as r',[p.exam,p.showMarks,p.reminder,p.reminderTz??null,p.reminderEnabled??null,p.reminderChannel??null]);
+export const studyProfile=()=>optionalRpc<StudyProfile>('select traps.study_profile() as r');
+export const savePlanner=(targetSitting:string|null,dailyMinutes:number)=>
+ rpc<SavedPlanner>('select traps.save_planner($1::date,$2) as r',[targetSitting,dailyMinutes]);
+export const savePushSubscription=(input:{endpoint:string;p256dh:string;auth:string})=>
+ rpc<boolean>('select traps.save_push_subscription($1,$2,$3) as r',[input.endpoint,input.p256dh,input.auth]);
+export const deletePushSubscription=(endpoint:string|null=null)=>
+ rpc<boolean>('select traps.delete_push_subscription($1) as r',[endpoint]);
 export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
 }
-export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
- rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);
+export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
+ rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);
 export const finishOnboarding=(intent:'complete'|'skip')=>
  rpc<import('./onboarding').OnboardingState>('select traps.finish_onboarding($1) as r',[intent]);
 export const markTipSeen=(tipId:'traps'|'progress'|'log')=>

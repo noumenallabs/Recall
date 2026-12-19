@@ -2740,6 +2740,9 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   gap: var(--space-2);
 }
 .platform-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: 999px;
@@ -2751,7 +2754,9 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
   font-weight: 500;
   cursor: pointer;
 }
-.platform-chip[aria-pressed="true"] {
+.platform-chip[aria-pressed="true"],
+.platform-chip[data-selected="true"],
+.platform-chip:has(input:checked) {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);

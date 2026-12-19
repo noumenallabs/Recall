@@ -142,14 +142,22 @@ export function ProgressView({
   progress,
   home,
   exam = 'neetpg',
+  examDate = null,
+  dailyMinutes = 60,
+  missedDays = 0,
   activityDays = null,
   readiness = null,
+  preview = false,
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
+  examDate?: string | null;
+  dailyMinutes?: number;
+  missedDays?: number;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
+  preview?: boolean;
 }) {
   const correct = progress.subjects.reduce((n, s) => n + s.correct, 0);
   const total = pctN(correct, progress.answered);
@@ -238,7 +246,7 @@ export function ProgressView({
         {home.register.some((r) => r.total > 0) ? (
           <a href="#planner" className="ms2-link-row">
             <span className="ms2-link-row__title">Exam countdown</span>
-            <CountdownLinkMeta today={home.today} />
+            <CountdownLinkMeta today={home.today} examDate={examDate} />
             <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
           </a>
         ) : null}
@@ -278,7 +286,15 @@ export function ProgressView({
 
         {home.register.some((r) => r.total > 0) ? (
           <div id="planner" className="ms2-section">
-            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
+            <CountdownPlanner
+              today={home.today}
+              register={home.register}
+              dueNow={home.dueNow}
+              initialExamDate={examDate}
+              initialDailyMinutes={dailyMinutes}
+              missedDays={missedDays}
+              preview={preview}
+            />
           </div>
         ) : null}
       </div>

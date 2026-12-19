@@ -44,8 +44,9 @@ test('Today has a finish line and no invented forecast', () => {
   const today = src('components/student/Today.tsx');
   assert.doesNotMatch(today, /MemoryMap|CountdownPlanner|no limit, keep going/);
   assert.match(today, /const paperDone = Math\.min\(answeredToday, size\)/);
-  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner today=\{home\.today\} register=\{home\.register\} dueNow=\{home\.dueNow\} \/>/);
-  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays|Missed a day/);
+  assert.match(src('components/student/ProgressView.tsx'), /<CountdownPlanner[\s\S]*today=\{home\.today\}[\s\S]*register=\{home\.register\}[\s\S]*dueNow=\{home\.dueNow\}[\s\S]*initialExamDate=\{examDate\}/);
+  assert.doesNotMatch(src('components/student/CountdownPlanner.tsx'), /Missed a day/);
+  assert.match(src('components/student/CountdownPlanner.tsx'), /replanAfterMissedDays/);
   const practice = src('app/(student)/practice/page.tsx');
   assert.match(practice, /Today’s paper is done\./);
   assert.match(practice, /dailyExtra\(\)/);
@@ -93,7 +94,8 @@ test('settings wording separates preferences, data and access, and is honest abo
   assert.match(form, /aria-labelledby="access-heading"/);
   assert.match(form, /Not a sign-in or restore code/);
   assert.match(form, /Preferred study time \(optional\)/);
-  assert.match(form, /Saved only\. No reminders yet\./);
+  assert.doesNotMatch(form, /Saved only\. No reminders yet\./);
+  assert.match(form, /Send daily study reminders/);
 });
 
 test('the recheck opens when the server says so, to the minute', () => {

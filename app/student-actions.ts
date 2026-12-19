@@ -1,6 +1,8 @@
 'use server';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
+import {isValidSittingDate} from '../lib/onboarding';
+import {isValidTimeZone} from '../lib/reminder-schedule';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -196,14 +198,56 @@ export async function huntAction(subject:string){
 export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
+ if(p.reminderTz!==undefined&&!isValidTimeZone(p.reminderTz))
+  return {ok:false,message:'Choose a valid timezone.'} as const;
+ if(p.reminderEnabled!==undefined&&typeof p.reminderEnabled!=='boolean')
+  return {ok:false,message:'Check your reminder settings.'} as const;
+ if(p.reminderChannel!==undefined&&p.reminderChannel!=='email'&&p.reminderChannel!=='push')
+  return {ok:false,message:'Choose email or push reminders.'} as const;
  const r=await run(()=>traps.setPrefs(p));
+ if(r.ok){
+  revalidatePath('/settings');
+  revalidatePath('/progress');
+ }
+ return r;
+}
+export async function savePlannerAction(input:{examDate:string|null;dailyMinutes:number}){
+ if(!input||!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
+  return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
+ if(input.examDate!==null&&(typeof input.examDate!=='string'||!isValidSittingDate(input.examDate)))
+  return {ok:false,message:'Pick an exam date from this month to two years ahead.'} as const;
+ const r=await run(()=>traps.savePlanner(input.examDate,input.dailyMinutes));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+ }
+ return r;
+}
+export async function savePushSubscriptionAction(input:{endpoint:string;p256dh:string;auth:string}){
+ if(!input||typeof input.endpoint!=='string'||!input.endpoint.startsWith('https://')||input.endpoint.length>2048
+  ||typeof input.p256dh!=='string'||input.p256dh.trim().length<8||input.p256dh.length>512
+  ||typeof input.auth!=='string'||input.auth.trim().length<8||input.auth.length>256)
+  return {ok:false,message:'Browser push subscription is invalid.'} as const;
+ const r=await run(()=>traps.savePushSubscription(input));
+ if(r.ok)revalidatePath('/settings');
+ return r;
+}
+export async function deletePushSubscriptionAction(endpoint:string|null=null){
+ if(endpoint!==null&&(typeof endpoint!=='string'||endpoint.length>2048))
+  return {ok:false,message:'Invalid push subscription.'} as const;
+ const r=await run(()=>traps.deletePushSubscription(endpoint));
  if(r.ok)revalidatePath('/settings');
  return r;
 }
 export async function deleteMyDataAction(confirm:string){
  if(confirm!=='DELETE')return {ok:false,message:'Type DELETE to confirm.'} as const;
  const r=await run(()=>traps.deleteMyData());
- if(r.ok)revalidatePath('/');
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/progress');
+  revalidatePath('/settings');
+ }
  return r;
 }
 
