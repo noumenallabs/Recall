@@ -186,7 +186,7 @@ export function ProgressView({
           href="/settings/export"
           download
           className="ms2-export"
-          aria-label="Download my study history"
+          aria-label="Export my study history"
         >
           <Download size={16} aria-hidden="true" focusable="false" />
           <span>Export</span>

@@ -124,5 +124,5 @@ test('mobile StudentAppBar persists Guide and Settings and Mark sheet keeps expo
   assert.doesNotMatch(appBar, /\/settings\/export/);
   const progressView = src('components/student/ProgressView.tsx');
   assert.match(progressView, /href="\/settings\/export"/);
-  assert.match(progressView, /Download my study history/);
+  assert.match(progressView, /Export my study history/);
 });
