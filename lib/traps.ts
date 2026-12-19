@@ -17,6 +17,8 @@ export type Receipt={gtId:string;name:string;platform:string;takenOn:string;trap
 export type ConceptRow={conceptId:string;title:string;subject:string;timesLogged:number;firstLoggedAt:string;clearedAt:string|null;studyable:boolean;sureCorrect:number};
 export type GtRow={gtId:string;name:string;takenOn:string;traps:number;rate:number|null};
 export type Prefs={exam:'neetpg'|'inicet';showMarks:boolean;reminder:string|null};
+export type LatestGtSummary={gtId:string;name:string;traps:number};
+export type TodayTrapSummary={studyableTraps:number;latestGt:LatestGtSummary|null};
 export type Overview={concepts:ConceptRow[];gts:GtRow[];prefs:Prefs|null};
 export type StudyCard={conceptId:string;title:string;subject:string;card:{core:string;trap:string;itemId?:string;reviewBasis?:'ai'|'clinician'|null};mode:'practice'|'retest';
  itemId:string;versionId:string;selectionKind:'single'|'multiple';reviewedAt:string|null;stem:string;options:string[];askConfidence:boolean;queueRemaining:number;reviewBasis:'ai'|'clinician'|null};
@@ -114,6 +116,8 @@ export const myRole=cache(async():Promise<Role|undefined>=>{
  return r===null?undefined:((r.rows[0]?.r??null) as Role);
 });
 export const overview=()=>rpc<Overview>('select traps.overview() as r');
+export const studentPrefs=()=>optionalRpc<Prefs>('select traps.student_prefs() as r');
+export const todayTrapSummary=()=>optionalRpc<TodayTrapSummary>('select traps.today_trap_summary() as r');
 export const receipt=(gt:string)=>rpc<Receipt>('select traps.receipt($1::uuid) as r',[gt]);
 export const nextCard=()=>rpcBox<StudyCard>('select traps.next_card() as r');
 export const weakestSubject=()=>rpc<string|null>('select traps.weakest_subject() as r');

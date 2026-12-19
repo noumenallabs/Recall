@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui';
-import type {ActivityDay, Home, Overview, Progress, QueueCounts} from '../../lib/traps';
+import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
@@ -12,7 +12,7 @@ import type {FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
 export default function Today({
-  overview,
+  trapSummary = null,
   progress,
   home,
   activityDays = null,
@@ -20,7 +20,7 @@ export default function Today({
   queues = null,
   resolvedIssues = 0,
 }: {
-  overview: Overview;
+  trapSummary?: TodayTrapSummary | null;
   progress: Progress;
   home: Home;
   activityDays?: ActivityDay[] | null;
@@ -39,8 +39,8 @@ export default function Today({
   const questionCount = home.register.reduce((n, row) => n + row.total, 0);
   const seenCount = home.register.reduce((n, row) => n + Math.max(0, row.total - row.unseen), 0);
   const subjectCount = home.register.filter((row) => row.total > 0).length;
-  const latestGt = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn))[0] ?? null;
-  const studyableTraps = overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length;
+  const latestGt = trapSummary?.latestGt ?? null;
+  const studyableTraps = trapSummary?.studyableTraps ?? 0;
   const caughtUp = baselineDone && paperLeft === 0 && home.dueNow === 0;
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
   const weakestSubjectRow = home.register
