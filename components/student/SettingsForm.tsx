@@ -29,6 +29,7 @@ import {todayLocal} from './format';
 import {replayOnboardingAction} from '../../app/student-actions';
 import {HOME_TOUR_KEY} from './HomeTour';
 import {clearRecallStorage} from './ProfileScope';
+import {GuestUpgradeForm} from './GuestUpgradeForm';
 import {MAKER_NAME} from '../../lib/brand';
 import {Chevron} from './Chevron';
 
@@ -91,6 +92,8 @@ export function SettingsForm({
   preview = false,
   showOnboarding = false,
   guest = false,
+  canUpgradeEmail = false,
+  email = null,
   signOutSlot = null,
 }: {
   initial: Prefs;
@@ -101,6 +104,8 @@ export function SettingsForm({
   preview?: boolean;
   showOnboarding?: boolean;
   guest?: boolean;
+  canUpgradeEmail?: boolean;
+  email?: string | null;
   signOutSlot?: ReactNode;
 }) {
   const act = preview ? previewActions : realActions;
@@ -121,6 +126,7 @@ export function SettingsForm({
   const [timeOpen, setTimeOpen] = useState(Boolean(initial.reminder));
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   // Anki export state
@@ -955,9 +961,45 @@ export function SettingsForm({
       <section aria-labelledby="access-heading">
         <p id="access-heading" className="rd-caps rd-set-group-label">ACCOUNT</p>
         <div className="rd-card rd-set-card">
+          {guest && canUpgradeEmail ? (
+            <>
+              <button
+                type="button"
+                className="rd-set-row"
+                aria-expanded={upgradeOpen}
+                onClick={() => setUpgradeOpen((v) => !v)}
+              >
+                <span className="rd-set-row__main">
+                  <span className="rd-set-row__title">Save progress with email</span>
+                  <span className="rd-meta rd-set-row__sub">
+                    Link an email code to keep your history across devices.
+                  </span>
+                </span>
+                <Chevron open={upgradeOpen} />
+              </button>
+              {upgradeOpen ? (
+                <div className="rd-set-expand">
+                  <GuestUpgradeForm onDone={() => setUpgradeOpen(false)} />
+                </div>
+              ) : null}
+            </>
+          ) : null}
+
+          {!guest && email ? (
+            <div className="rd-set-row rd-set-row--static">
+              <div className="rd-set-row__main">
+                <p className="rd-set-row__title">Email</p>
+                <p className="rd-meta rd-set-row__sub">
+                  Sign in on any device with a 6-digit code sent to this address.
+                </p>
+              </div>
+              <span className="rd-meta rd-set-row__val">{email}</span>
+            </div>
+          ) : null}
+
           <button
             type="button"
-            className="rd-set-row"
+            className={`rd-set-row${(guest && canUpgradeEmail) || (!guest && email) ? ' rd-set-row--rule' : ''}`}
             aria-expanded={aboutOpen}
             onClick={() => setAboutOpen((v) => !v)}
           >
