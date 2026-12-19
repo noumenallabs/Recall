@@ -214,15 +214,12 @@ export default function OnboardingFlow({
     {value: 'inicet', label: 'INI-CET', marks: examMarks.inicet},
   ];
 
-  // The raw Server Action reference on <form action> keeps setup working with JavaScript off.
-  const noJsSetupAction = setupAction as unknown as (formData: FormData) => Promise<void>;
-
   return (
     <div className="onboard onboard--step1">
       <div className="onboard__shell">
         <form
           method="post"
-          action={noJsSetupAction}
+          action="/onboarding/submit"
           onSubmit={handleSubmit}
           className="onboard__controls"
           noValidate

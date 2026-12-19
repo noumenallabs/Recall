@@ -143,11 +143,13 @@ test('baseline check, then daily practice and progress; keys stay on the server'
  await expect(examDate).toHaveValue('');
  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(0);
  await page.getByRole('button',{name:'45 min'}).click();
+ await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(examDate).toHaveValue('');
  await expect(countdownRow).toContainText('Set a date');
  await examDate.fill('2099-01-01');
  await expect(page.getByRole('img',{name:/^Exam runway/})).toHaveCount(1);
+ await expect(page.getByText('Plan saved across devices.')).toBeVisible();
  await page.reload();
  await expect(countdownRow).toContainText(/\d+ days left/);
  await expect(page.getByRole('button',{name:'45 min'})).toHaveAttribute('aria-pressed','true');

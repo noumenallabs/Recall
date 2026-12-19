@@ -1,7 +1,6 @@
 'use server';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
-import {isValidSittingDate} from '../lib/onboarding';
 import {isValidTimeZone} from '../lib/reminder-schedule';
 
 // Every server action validates its input shape before any database call.
@@ -211,11 +210,22 @@ export async function setPrefsAction(p:traps.Prefs){
  }
  return r;
 }
+function isValidPlannerDate(iso:string):boolean{
+ if(!date.test(iso))return false;
+ const [yStr,mStr,dStr]=iso.split('-');
+ const y=Number(yStr),m=Number(mStr),d=Number(dStr);
+ const parsed=new Date(Date.UTC(y,m-1,d));
+ if(parsed.getUTCFullYear()!==y||parsed.getUTCMonth()!==m-1||parsed.getUTCDate()!==d)return false;
+ const now=new Date();
+ const minDate=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1);
+ const maxDate=Date.UTC(2100,11,31);
+ return parsed.getTime()>=minDate&&parsed.getTime()<=maxDate;
+}
 export async function savePlannerAction(input:{examDate:string|null;dailyMinutes:number}){
  if(!input||!Number.isInteger(input.dailyMinutes)||input.dailyMinutes<15||input.dailyMinutes>360)
   return {ok:false,message:'Choose a daily study budget between 15 and 360 minutes.'} as const;
- if(input.examDate!==null&&(typeof input.examDate!=='string'||!isValidSittingDate(input.examDate)))
-  return {ok:false,message:'Pick an exam date from this month to two years ahead.'} as const;
+ if(input.examDate!==null&&(typeof input.examDate!=='string'||!isValidPlannerDate(input.examDate)))
+  return {ok:false,message:'Pick a valid upcoming exam date.'} as const;
  const r=await run(()=>traps.savePlanner(input.examDate,input.dailyMinutes));
  if(r.ok){
   revalidatePath('/');

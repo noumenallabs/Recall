@@ -640,7 +640,7 @@ begin
   end if;
 
   v_min_date := date_trunc('month', traps.today())::date;
-  v_max_date := (date_trunc('month', traps.today()) + interval '2 years')::date;
+  v_max_date := date '2100-12-31';
 
   if p_target_sitting is not null and (p_target_sitting < v_min_date or p_target_sitting > v_max_date) then
     raise exception 'target sitting out of range' using errcode = '22023';
