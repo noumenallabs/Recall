@@ -68,13 +68,15 @@ Reply with counts only, per subject: questions reviewed, skipped, step 1 answers
 
 ## After Gemini
 
-Run these from a checkout of main with Gemini's review pull requests merged, so the git history is there.
+CI (`medmcqa-checks` in `.github/workflows/ci.yml`) runs the review validator pre-merge on pull requests touching `reviews/medmcqa-g1/` with full git history, checking JSONL syntax, bank IDs, blind-answer matching, anti-copying rules, and commit order (`--git-since <base-sha>`) before squash-merge collapses commit history.
 
-1. Check the files. It needs no database and fails on anything an import would refuse, on a missing or later blind answers file, and on blind answers that copy the key every time:
+1. Run the same check locally before or after merge. It needs no database and fails on anything an import would refuse, on a missing or later blind answers file, and on blind answers that copy the key every time:
 
 ```sh
-node scripts/check-medmcqa-review.mjs --dir reviews/medmcqa-g1
+npm run check:medmcqa-review
 ```
+
+On a pull request branch against a squash-merged `main`, pass `-- --git-since origin/main` to scope commit-order checks to files added in your branch; on a squash-merged checkout of `main`, pass `-- --no-git` to validate all files without re-checking historical squash-merged commit order.
 
 2. Dry run, then import. `--approve-only` leaves every flagged item in review, because a reject is final:
 

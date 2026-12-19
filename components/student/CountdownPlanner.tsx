@@ -15,6 +15,33 @@ const DEFAULT_DAILY_MINUTES = 60;
 const MINUTE_OPTIONS: readonly number[] = [30, 45, 60, 90, 120];
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function parseValidIsoDate(value?: string | null): string | null {
+  if (typeof value !== 'string') return null;
+  return ISO_DATE_PATTERN.test(value) ? value : null;
+}
+
+function formatSittingMonth(iso: string): string {
+  const parsed = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return iso;
+  return MONTH_LABEL_FORMATTER.format(parsed);
+}
+
+function formatCountdownMeta(examDate: string, today: string, estimate: boolean): string {
+  const days = Math.round(
+    (Date.parse(`${examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
+  );
+  if (days < 0) return 'Date passed';
+  if (days === 0) return estimate ? 'Exam day (est.)' : 'Exam day';
+  const unit = days === 1 ? '1 day left' : `${days} days left`;
+  return estimate ? `~${unit} (est.)` : unit;
+}
+
 interface StoredPlannerSettings {
   /** Left out until the learner picks a date: the planner never stores a date it made up. */
   examDate?: string;
@@ -26,6 +53,8 @@ export interface CountdownPlannerProps {
   register: RegisterRow[];
   /** Questions due for review today, from the server: the planner's review figure for today. */
   dueNow: number;
+  /** Optional saved sitting month (YYYY-MM-DD) used as an estimate until an exact date is saved. */
+  targetSitting?: string | null;
 }
 
 function readStoredSettings(): Partial<StoredPlannerSettings> | null {
@@ -62,28 +91,31 @@ function writeStoredSettings(settings: StoredPlannerSettings): void {
   }
 }
 
-export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerProps) {
+export function CountdownPlanner({ today, register, dueNow, targetSitting = null }: CountdownPlannerProps) {
   const defaultExamDate = useMemo(
     () => addDaysIso(today, DEFAULT_HORIZON_DAYS),
     [today]
   );
 
-  const [examDate, setExamDate] = useState<string>(defaultExamDate);
-  // No invented exam date: until the learner sets one, the planner only asks for it.
-  const [dateSet, setDateSet] = useState<boolean>(false);
+  const validSitting = parseValidIsoDate(targetSitting);
+  const [exactExamDate, setExactExamDate] = useState<string | null>(null);
   const [dailyMinutes, setDailyMinutes] = useState<number>(DEFAULT_DAILY_MINUTES);
 
   useEffect(() => {
     const saved = readStoredSettings();
     if (!saved) return;
     if (saved.examDate) {
-      setExamDate(saved.examDate);
-      setDateSet(true);
+      setExactExamDate(saved.examDate);
     }
     if (saved.dailyMinutes) {
       setDailyMinutes(saved.dailyMinutes);
     }
   }, []);
+
+  const activeExamDate = exactExamDate ?? validSitting;
+  const dateSet = activeExamDate !== null;
+  const isEstimate = exactExamDate === null && validSitting !== null;
+  const examDate = activeExamDate ?? defaultExamDate;
 
   const plan = useMemo(() => {
     const baseInput = {
@@ -98,22 +130,22 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
 
   function handleExamDateChange(nextDate: string): void {
     if (!ISO_DATE_PATTERN.test(nextDate)) return;
-    setExamDate(nextDate);
-    setDateSet(true);
+    setExactExamDate(nextDate);
     writeStoredSettings({ examDate: nextDate, dailyMinutes });
   }
 
   function handleDailyMinutesChange(nextMinutes: number): void {
     setDailyMinutes(nextMinutes);
-    writeStoredSettings(dateSet ? { examDate, dailyMinutes: nextMinutes } : { dailyMinutes: nextMinutes });
+    writeStoredSettings(exactExamDate ? { examDate: exactExamDate, dailyMinutes: nextMinutes } : { dailyMinutes: nextMinutes });
   }
 
   const daysLabel =
     plan.daysLeft === 0
       ? 'Exam day'
       : plan.daysLeft === 1
-        ? '1 day remaining'
-        : `${plan.daysLeft} days remaining`;
+        ? isEstimate ? '~1 day remaining' : '1 day remaining'
+        : isEstimate ? `~${plan.daysLeft} days remaining` : `${plan.daysLeft} days remaining`;
+  const sittingLabel = validSitting ? formatSittingMonth(validSitting) : null;
 
   return (
     <section
@@ -132,6 +164,7 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
               : plan.daysLeft > 0
                 ? ' · Final review window'
                 : ' · Focus on calm recall'}
+            {isEstimate && sittingLabel ? ` · estimated from ${sittingLabel}` : null}
           </p>
         </div>
         {dateSet ? <div className="goal-ring-row">
@@ -203,6 +236,12 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
         </div>
       </div>
 
+      {isEstimate && sittingLabel ? (
+        <p className="home-muted" style={{ margin: 0 }}>
+          Estimated from your {sittingLabel} sitting. Enter an exact exam date anytime.
+        </p>
+      ) : null}
+
       {dateSet ? <>
       <div className="home-row" style={{ flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
         <p className="home-muted" style={{ margin: 0 }}>
@@ -266,16 +305,25 @@ export function CountdownPlanner({ today, register, dueNow }: CountdownPlannerPr
   );
 }
 
-/** The Mark sheet's "Exam countdown" row: the saved date's days left, or a prompt to set one. */
-export function CountdownLinkMeta({ today }: { today: string }) {
-  const [label, setLabel] = useState('Set a date');
+/** The Mark sheet's "Exam countdown" row: the saved date's days left, a sitting estimate, or a prompt to set one. */
+export function CountdownLinkMeta({
+  today,
+  targetSitting = null,
+}: {
+  today: string;
+  targetSitting?: string | null;
+}) {
+  const validSitting = parseValidIsoDate(targetSitting);
+  const [label, setLabel] = useState(() =>
+    validSitting ? formatCountdownMeta(validSitting, today, true) : 'Set a date'
+  );
   useEffect(() => {
     const saved = readStoredSettings();
-    if (!saved?.examDate) return;
-    const days = Math.round(
-      (Date.parse(`${saved.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000
-    );
-    setLabel(days > 1 ? `${days} days left` : days === 1 ? '1 day left' : days === 0 ? 'Exam day' : 'Date passed');
-  }, [today]);
+    if (saved?.examDate) {
+      setLabel(formatCountdownMeta(saved.examDate, today, false));
+      return;
+    }
+    setLabel(validSitting ? formatCountdownMeta(validSitting, today, true) : 'Set a date');
+  }, [today, validSitting]);
   return <span className="ms2-meta">{label}</span>;
 }

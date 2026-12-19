@@ -4,7 +4,8 @@ import {daily, dailyExtra, home, mockMissesSet, practiceItem, queueSet, recheckD
 import {authConfig} from '../../../lib/session';
 import {QuizFlow} from '../../../components/student/QuizFlow';
 import {FocusHeader} from '../../../components/student/FocusHeader';
-import {EmptyState, LinkButton} from '../../../components/ui';
+import {EmptyFocusScreen} from '../../../components/student/EmptyFocusScreen';
+import {LinkButton} from '../../../components/ui';
 import {formatDay, plural} from '../../../components/student/format';
 
 export const metadata: Metadata = {title: 'Today’s paper'};
@@ -38,17 +39,13 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const item = await practiceItem(singleItemId).catch(() => null);
     if (!item) {
       return (
-        <main className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label="Updated question" exitHref="/settings/reports" />
-            <h1 className="student-h1">Updated question</h1>
-            <EmptyState
-              title="This question is no longer available."
-              body="It may have been withdrawn or replaced. You can return to your reports or continue with Today’s paper."
-              action={<LinkButton href="/settings/reports" variant="secondary">Back to your reports</LinkButton>}
-            />
-          </div>
-        </main>
+        <EmptyFocusScreen
+          label="Updated question"
+          title="This question is no longer available."
+          body="It may have been withdrawn or replaced. You can return to your reports or continue with Today’s paper."
+          actionHref="/settings/reports"
+          actionLabel="Back to your reports"
+        />
       );
     }
     return (
@@ -76,17 +73,13 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const back = fromMock ? {href: '/mock', label: 'Back to Timed mock'} : {href: '/progress', label: 'Back to Mark sheet'};
     if (items.length === 0) {
       return (
-        <main className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label={title} />
-            <h1 className="student-h1">{title}</h1>
-            <EmptyState
-              title="Nothing to practise here."
-              body="Either nothing matched, or those questions have since been revised or withdrawn."
-              action={<LinkButton href={back.href} variant="secondary">{back.label}</LinkButton>}
-            />
-          </div>
-        </main>
+        <EmptyFocusScreen
+          label={title}
+          title="Nothing to practise here."
+          body="Either nothing matched, or those questions have since been revised or withdrawn."
+          actionHref={back.href}
+          actionLabel={back.label}
+        />
       );
     }
     return (
@@ -100,17 +93,13 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
     const items = (await queueSet(queue, 10)) ?? [];
     if (items.length === 0) {
       return (
-        <main className="student-main">
-          <div className="student-stack focus-session">
-            <FocusHeader label={QUEUE_TITLES[queue]} />
-            <h1 className="student-h1">{QUEUE_TITLES[queue]}</h1>
-            <EmptyState
-              title="Nothing in this queue right now."
-              body="Questions enter this queue as you answer them and come due for review."
-              action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-            />
-          </div>
-        </main>
+        <EmptyFocusScreen
+          label={QUEUE_TITLES[queue]}
+          title="Nothing in this queue right now."
+          body="Questions enter this queue as you answer them and come due for review."
+          actionHref="/"
+          actionLabel="Back to home"
+        />
       );
     }
     return (
@@ -166,17 +155,13 @@ export default async function PracticePage({searchParams}: {searchParams: Promis
   }
   if (set.items.length === 0 && (extra || set.doneToday === 0)) {
     return (
-      <main className="student-main">
-        <div className="student-stack focus-session">
-          <FocusHeader label={extra ? 'Extra practice' : 'Today’s paper'} />
-          <h1 className="student-h1">{extra ? 'Extra practice' : 'Today’s paper'}</h1>
-          <EmptyState
-            title="Nothing to practise right now."
-            body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
-            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-          />
-        </div>
-      </main>
+      <EmptyFocusScreen
+        label={extra ? 'Extra practice' : 'Today’s paper'}
+        title="Nothing to practise right now."
+        body="New questions appear once they pass review, and questions you’ve answered come back when they’re due."
+        actionHref="/"
+        actionLabel="Back to home"
+      />
     );
   }
   return (
