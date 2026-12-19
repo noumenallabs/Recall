@@ -279,5 +279,3 @@ export function CountdownLinkMeta({ today }: { today: string }) {
   }, [today]);
   return <span className="ms2-meta">{label}</span>;
 }
-
-export default CountdownPlanner;
