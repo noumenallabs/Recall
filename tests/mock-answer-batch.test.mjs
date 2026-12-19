@@ -1,0 +1,538 @@
+import {PGlite} from '@electric-sql/pglite';
+import assert from 'node:assert/strict';
+import {readdir, readFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {createMockAnswerFlusher} from '../lib/mock-answer-flusher.mjs';
+
+const DENIED = {code: '42501'};
+const INVALID = {code: '22023'};
+const WRONG_STATE = {code: '55000'};
+
+function makeFakeClock() {
+  let nextId = 1;
+  const timers = new Map();
+  return {
+    setTimer(fn, ms) {
+      const id = nextId++;
+      timers.set(id, {fn, ms});
+      return id;
+    },
+    clearTimer(id) {
+      timers.delete(id);
+    },
+    pendingCount() {
+      return timers.size;
+    },
+    fireAll() {
+      const entries = Array.from(timers.entries());
+      timers.clear();
+      for (const [, t] of entries) t.fn();
+    },
+  };
+}
+
+function deferred() {
+  let resolve;
+  let reject;
+  const promise = new Promise((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return {promise, resolve, reject};
+}
+
+test('flusher coalesces 4 rapid clicks (option, confidence, mark, clear) into 1 saveMockAnswersAction call', async () => {
+  const clock = makeFakeClock();
+  const calls = [];
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      calls.push(answers);
+      return {ok: true};
+    },
+  });
+
+  // 4 rapid clicks on question 0 within the debounce window
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: null, marked: false, visited: true});
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+  flusher.markDirty({itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: true, visited: true});
+  flusher.markDirty({itemIndex: 0, selectedIndices: [], confidence: null, marked: true, visited: true});
+
+  assert.equal(calls.length, 0);
+  assert.equal(clock.pendingCount(), 1);
+
+  clock.fireAll();
+  await flusher.drain();
+
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0], [
+    {itemIndex: 0, selectedIndices: [], confidence: null, marked: true, visited: true},
+  ]);
+  assert.equal(flusher.dirtySize(), 0);
+});
+
+test('flusher enforces single-flight and runs one trailing flush only for items edited mid-flight', async () => {
+  const clock = makeFakeClock();
+  const firstGate = deferred();
+  const secondGate = deferred();
+  const calls = [];
+  let inFlightNow = 0;
+  let maxInFlight = 0;
+
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      inFlightNow++;
+      maxInFlight = Math.max(maxInFlight, inFlightNow);
+      calls.push(answers);
+      try {
+        if (calls.length === 1) await firstGate.promise;
+        else await secondGate.promise;
+        return {ok: true};
+      } finally {
+        inFlightNow--;
+      }
+    },
+  });
+
+  flusher.markDirty({itemIndex: 0, selectedIndices: [0], confidence: 'guess', marked: false, visited: true});
+  flusher.markDirty({itemIndex: 1, selectedIndices: [2], confidence: 'unsure', marked: false, visited: true});
+
+  // Start first flush immediately (e.g. navigation)
+  const firstFlush = flusher.flushNow();
+  assert.equal(calls.length, 1);
+  assert.equal(flusher.hasInFlight(), true);
+
+  // While first flush is in flight, edit item 1 again and edit item 2; item 0 is untouched.
+  flusher.markDirty({itemIndex: 1, selectedIndices: [3], confidence: 'sure', marked: true, visited: true});
+  flusher.markDirty({itemIndex: 2, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+
+  // Still only 1 request in flight
+  assert.equal(calls.length, 1);
+  assert.equal(maxInFlight, 1);
+
+  // Resolve first flush -> trailing flush should automatically start with only items 1 and 2
+  firstGate.resolve();
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(calls.length, 2);
+  assert.equal(maxInFlight, 1);
+  assert.deepEqual(
+    calls[1].map((a) => a.itemIndex).sort((a, b) => a - b),
+    [1, 2],
+  );
+  assert.deepEqual(
+    calls[1].find((a) => a.itemIndex === 1),
+    {itemIndex: 1, selectedIndices: [3], confidence: 'sure', marked: true, visited: true},
+  );
+
+  secondGate.resolve();
+  const res = await firstFlush;
+  assert.equal(res.ok, true);
+  assert.equal(flusher.dirtySize(), 0);
+});
+
+test('transient failure on earlier edit never overwrites newer edit on same itemIndex when retry runs', async () => {
+  const clock = makeFakeClock();
+  const firstGate = deferred();
+  const calls = [];
+
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      calls.push(answers);
+      if (calls.length === 1) {
+        await firstGate.promise;
+        return {ok: false, message: 'Temporary network drop'};
+      }
+      return {ok: true};
+    },
+  });
+
+  // Earlier edit starts flushing
+  flusher.markDirty({itemIndex: 0, selectedIndices: [0], confidence: 'guess', marked: false, visited: true});
+  const p1 = flusher.flushNow();
+  assert.equal(calls.length, 1);
+
+  // Newer edit arrives while earlier edit is failing in flight
+  flusher.markDirty({itemIndex: 0, selectedIndices: [2], confidence: 'sure', marked: true, visited: true});
+
+  // First flush fails -> dirty entry must retain the NEWER edit, not the failed older one
+  firstGate.resolve();
+  const r1 = await p1;
+  assert.equal(r1.ok, false);
+  assert.equal(flusher.dirtySize(), 1);
+
+  // Retry (via next flush/drain) sends the newer snapshot
+  const r2 = await flusher.drain();
+  assert.equal(r2.ok, true);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1], [
+    {itemIndex: 0, selectedIndices: [2], confidence: 'sure', marked: true, visited: true},
+  ]);
+  assert.equal(flusher.dirtySize(), 0);
+});
+
+test('submit barrier drains pending edits before submit and aborts manual submit on drain failure', async () => {
+  const clock = makeFakeClock();
+  const events = [];
+  let failSave = true;
+
+  const flusher = createMockAnswerFlusher({
+    debounceMs: 500,
+    setTimer: clock.setTimer,
+    clearTimer: clock.clearTimer,
+    saveBatch: async (answers) => {
+      events.push({type: 'save', answers});
+      if (failSave) return {ok: false, message: 'Offline'};
+      return {ok: true};
+    },
+  });
+
+  // Student edits last answer and immediately submits before 500ms debounce fires
+  flusher.markDirty({itemIndex: 5, selectedIndices: [1], confidence: 'sure', marked: false, visited: true});
+  assert.equal(clock.pendingCount(), 1);
+
+  // First submit attempt: drain fails -> submit must NOT run and dirty entry stays queued
+  const firstDrain = await flusher.drain();
+  assert.equal(firstDrain.ok, false);
+  assert.equal(firstDrain.message, 'Offline');
+  assert.equal(clock.pendingCount(), 0);
+  assert.equal(flusher.dirtySize(), 1);
+
+  // Connection recovers; student retries submit -> drain succeeds BEFORE submitMockAction
+  failSave = false;
+  const secondDrain = await flusher.drain();
+  assert.equal(secondDrain.ok, true);
+  events.push({type: 'submit'});
+
+  assert.deepEqual(
+    events.map((e) => e.type),
+    ['save', 'save', 'submit'],
+  );
+  assert.deepEqual(events[1].answers, [
+    {itemIndex: 5, selectedIndices: [1], confidence: 'sure', marked: false, visited: true},
+  ]);
+});
+
+test('source-level regression guards: submit flush barrier, visibility flush, and no blind retry', () => {
+  const flow = readFileSync(new URL('../components/student/ServerMockFlow.tsx', import.meta.url), 'utf8');
+  assert.match(flow, /createMockAnswerFlusher/);
+  assert.match(flow, /flusherRef\.current\?\.drain\(\)/);
+  assert.match(flow, /visibilitychange/);
+  assert.match(flow, /goToQuestion/);
+  const drainPos = flow.indexOf('flusherRef.current?.drain()');
+  const submitPos = flow.indexOf('realActions.submitMockAction');
+  assert.ok(drainPos > 0 && submitPos > drainPos, 'drain() must execute before submitMockAction');
+
+  const actions = readFileSync(new URL('../components/student/actions.ts', import.meta.url), 'utf8');
+  assert.match(actions, /NO_RETRY\s*=\s*new Set\(\['saveMockAnswersAction'\]\)/);
+});
+
+async function createPgliteWithMigrations() {
+  const db = new PGlite();
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  for (const file of (await readdir('postgres/migrations')).filter((f) => f.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  }
+  return db;
+}
+
+test('traps.save_mock_answers SQL RPC validates identically to save_mock_answer and grades with exact parity', async (t) => {
+  const db = await createPgliteWithMigrations();
+  t.after(async () => {
+    await db.close();
+  });
+
+  const as = (who, role, sql, args = []) =>
+    db.transaction(async (tx) => {
+      await tx.exec(`set local role ${role}`);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({sub: who})]);
+      return tx.query(sql, args);
+    });
+  const call = async (who, expr, args = [], role = 'recall_web') =>
+    (await as(who, role, `select ${expr} as r`, args)).rows[0].r;
+  const newId = async (role) => {
+    const id = crypto.randomUUID();
+    await db.query('insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())', [id, role]);
+    return id;
+  };
+
+  // Seed 200 published questions through the gate tables so traps.start_mock('ini-cet') serves 200 items.
+  const studentA = await newId('student');
+  const studentB = await newId('student');
+  const reviewer = await newId('reviewer');
+  const reviewer2 = await newId('reviewer');
+  const lead = await newId('lead_reviewer');
+
+  await db.query(`
+    insert into traps.concepts (concept_id, subject, title, aliases)
+    values ('MED-bench-1', 'Medicine', 'Bench Medicine', '{}'),
+           ('PHR-bench-1', 'Pharmacology', 'Bench Pharm', '{}')
+  `);
+  await db.query(`
+    with nums as (select generate_series(1, 200) as n),
+    ins_items as (
+      insert into gate.items (kind, tier, purpose)
+      select 'question', 'C', 'normal' from nums
+      returning id
+    ),
+    numbered_items as (
+      select id, row_number() over () as n from ins_items
+    )
+    insert into gate.versions (item_id, body)
+    select ni.id, jsonb_build_object(
+      'itemId', 'BENCH-' || ni.n,
+      'conceptId', case when ni.n % 2 = 0 then 'MED-bench-1' else 'PHR-bench-1' end,
+      'title', 'Bench Q ' || ni.n,
+      'stem', 'Bench stem ' || ni.n,
+      'options', jsonb_build_array(
+        jsonb_build_object('text', 'Opt A', 'rationale', 'Rat A'),
+        jsonb_build_object('text', 'Opt B', 'rationale', 'Rat B'),
+        jsonb_build_object('text', 'Opt C', 'rationale', 'Rat C'),
+        jsonb_build_object('text', 'Opt D', 'rationale', 'Rat D')
+      ),
+      'answerIndex', 1,
+      'anchors', '[]'::jsonb
+    )
+    from numbered_items ni
+  `);
+  await db.query(`
+    update gate.items i
+    set current_version_id = v.id
+    from gate.versions v
+    where v.item_id = i.id
+  `);
+  await db.query(`
+    insert into gate.reviews (version_id, reviewer_id, lead_at_review, decision, rationale)
+    select v.id, $1::uuid, false, 'approve', 'Bench reviewed 1' from gate.versions v
+    union all
+    select v.id, $2::uuid, false, 'approve', 'Bench reviewed 2' from gate.versions v
+  `, [reviewer, reviewer2]);
+  await db.query(`
+    insert into gate.rights_attestations (version_id, lead_id, evidence)
+    select v.id, $1::uuid, 'Bench original fixture' from gate.versions v
+  `, [lead]);
+  await db.query(`
+    with ins_rel as (
+      insert into gate.releases (created_by) values ($1::uuid) returning id
+    ),
+    ins_rel_items as (
+      insert into gate.release_items (release_id, item_id, version_id)
+      select r.id, i.id, i.current_version_id from ins_rel r cross join gate.items i
+      returning release_id
+    )
+    insert into gate.active_release (singleton, release_id)
+    select true, id from ins_rel
+    on conflict (singleton) do update set release_id = excluded.release_id
+  `, [lead]);
+  await db.query('select traps.refresh_published(null)');
+
+  await t.test('validation rules match traps.save_mock_answer', async () => {
+    const mock = await call(studentA, 'traps.start_mock($1)', ['ini-cet']);
+    assert.equal(mock.items.length, 200);
+
+    // Non-student denied
+    await assert.rejects(
+      call(reviewer, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+        mock.sessionId,
+        JSON.stringify([{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}]),
+      ]),
+      DENIED,
+    );
+
+    // Wrong student rejected
+    await assert.rejects(
+      call(studentB, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+        mock.sessionId,
+        JSON.stringify([{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}]),
+      ]),
+      WRONG_STATE,
+    );
+
+    // Invalid batch shapes and item fields
+    const badPayloads = [
+      [], // empty
+      {itemIndex: 0}, // not array
+      Array.from({length: 201}, (_, i) => ({itemIndex: i % 200, selectedIndices: [0], confidence: 'sure', marked: false, visited: true})), // >200
+      [{itemIndex: -1, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}], // negative itemIndex
+      [{itemIndex: 200, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}], // out of range itemIndex
+      [{itemIndex: 1.5, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}], // non-integer itemIndex
+      [{itemIndex: '0', selectedIndices: [1], confidence: 'sure', marked: false, visited: true}], // string itemIndex
+      [{itemIndex: 0, selectedIndices: [1], confidence: 'maybe', marked: false, visited: true}], // invalid confidence
+      [{itemIndex: 0, selectedIndices: [12], confidence: 'sure', marked: false, visited: true}], // option >= 12
+      [{itemIndex: 0, selectedIndices: [-1], confidence: 'sure', marked: false, visited: true}], // negative option
+      [{itemIndex: 0, selectedIndices: 'bad', confidence: 'sure', marked: false, visited: true}], // non-array selectedIndices
+      [{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: 'yes', visited: true}], // non-boolean marked
+      [{itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: false, visited: 1}], // non-boolean visited
+    ];
+    for (const payload of badPayloads) {
+      await assert.rejects(
+        call(studentA, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [mock.sessionId, JSON.stringify(payload)]),
+        INVALID,
+        `expected 22023 for ${JSON.stringify(payload).slice(0, 100)}`,
+      );
+    }
+
+    // Valid batch with duplicate itemIndex: last entry wins
+    const res = await call(studentA, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+      mock.sessionId,
+      JSON.stringify([
+        {itemIndex: 0, selectedIndices: [0], confidence: 'guess', marked: false, visited: true},
+        {itemIndex: 0, selectedIndices: [1], confidence: 'sure', marked: true, visited: true},
+        {itemIndex: 1, selectedIndices: [2, 0, 2], confidence: 'unsure', marked: false, visited: true},
+      ]),
+    ]);
+    assert.equal(res.ok, true);
+    assert.equal(res.savedCount, 2);
+
+    const rows = (await db.query('select item_index, selected_indices, confidence, marked, visited from traps.mock_answers where session_id = $1 order by item_index', [mock.sessionId])).rows;
+    assert.deepEqual(rows, [
+      {item_index: 0, selected_indices: [1], confidence: 'sure', marked: true, visited: true},
+      {item_index: 1, selected_indices: [0, 2], confidence: 'unsure', marked: false, visited: true},
+    ]);
+
+    // Within 60s grace window after deadline: succeeds
+    await db.query("update traps.mock_sessions set deadline_at = clock_timestamp() - interval '30 seconds' where id = $1", [mock.sessionId]);
+    const graceRes = await call(studentA, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+      mock.sessionId,
+      JSON.stringify([{itemIndex: 2, selectedIndices: [1], confidence: 'guess', marked: false, visited: true}]),
+    ]);
+    assert.equal(graceRes.ok, true);
+
+    // Past 60s grace window: rejected with 55000 (mock deadline passed)
+    await db.query("update traps.mock_sessions set deadline_at = clock_timestamp() - interval '90 seconds' where id = $1", [mock.sessionId]);
+    await assert.rejects(
+      call(studentA, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+        mock.sessionId,
+        JSON.stringify([{itemIndex: 3, selectedIndices: [1], confidence: 'sure', marked: false, visited: true}]),
+      ]),
+      WRONG_STATE,
+    );
+
+    // Restore deadline, submit, verify post-submit save rejected
+    await db.query("update traps.mock_sessions set deadline_at = clock_timestamp() + interval '1 hour' where id = $1", [mock.sessionId]);
+    await call(studentA, 'traps.submit_mock($1::uuid)', [mock.sessionId]);
+    await assert.rejects(
+      call(studentA, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+        mock.sessionId,
+        JSON.stringify([{itemIndex: 0, selectedIndices: [0], confidence: 'sure', marked: false, visited: true}]),
+      ]),
+      WRONG_STATE,
+    );
+  });
+
+  await t.test('before vs after benchmark: 200 questions x 3 rapid clicks + immediate submit', async () => {
+    // Deterministic 3-click sequence per question for 200 questions:
+    // click 1: pick option, click 2: change option or set confidence, click 3: toggle mark or finalize confidence
+    const finalAnswerFor = (i) => ({
+      itemIndex: i,
+      selectedIndices: [i % 3 === 0 ? 1 : 0], // option 1 is correct on every bench question
+      confidence: i % 3 === 0 ? 'sure' : i % 3 === 1 ? 'unsure' : 'guess',
+      marked: i % 5 === 0,
+      visited: true,
+    });
+
+    // BEFORE: unthrottled save_mock_answer on every click (600 calls + 1 submit)
+    const beforeStudent = await newId('student');
+    const beforeSession = await call(beforeStudent, 'traps.start_mock($1)', ['ini-cet']);
+    let beforeActionCalls = 0;
+    let beforeTxCount = 0;
+    let beforeLockCount = 0;
+
+    for (let i = 0; i < 200; i++) {
+      const fin = finalAnswerFor(i);
+      const clicks = [
+        {selectedIndices: [2], confidence: null, marked: false, visited: true},
+        {selectedIndices: fin.selectedIndices, confidence: fin.confidence, marked: false, visited: true},
+        {selectedIndices: fin.selectedIndices, confidence: fin.confidence, marked: fin.marked, visited: true},
+      ];
+      for (const c of clicks) {
+        beforeActionCalls++;
+        beforeTxCount++;
+        beforeLockCount++;
+        await call(beforeStudent, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [
+          beforeSession.sessionId, i, c.selectedIndices, c.confidence, c.marked, c.visited,
+        ]);
+      }
+    }
+    const beforeResult = await call(beforeStudent, 'traps.submit_mock($1::uuid)', [beforeSession.sessionId]);
+
+    // AFTER: coalesced dirty-map flusher + batched traps.save_mock_answers + submit drain barrier
+    // Simulate answering 200 questions with 3 rapid clicks each, flushing every 5 questions (debounce/nav) + immediate submit on Q200
+    const afterStudent = await newId('student');
+    const afterSession = await call(afterStudent, 'traps.start_mock($1)', ['ini-cet']);
+    const clock = makeFakeClock();
+    let afterActionCalls = 0;
+    let afterTxCount = 0;
+    let afterLockCount = 0;
+    let activeInFlight = 0;
+    let maxConcurrentLocks = 0;
+
+    const flusher = createMockAnswerFlusher({
+      debounceMs: 500,
+      setTimer: clock.setTimer,
+      clearTimer: clock.clearTimer,
+      saveBatch: async (answers) => {
+        activeInFlight++;
+        maxConcurrentLocks = Math.max(maxConcurrentLocks, activeInFlight);
+        afterActionCalls++;
+        afterTxCount++;
+        afterLockCount++;
+        try {
+          const r = await call(afterStudent, 'traps.save_mock_answers($1::uuid, $2::jsonb)', [
+            afterSession.sessionId,
+            JSON.stringify(answers),
+          ]);
+          return {ok: Boolean(r?.ok)};
+        } finally {
+          activeInFlight--;
+        }
+      },
+    });
+
+    for (let i = 0; i < 200; i++) {
+      const fin = finalAnswerFor(i);
+      flusher.markDirty({itemIndex: i, selectedIndices: [2], confidence: null, marked: false, visited: true});
+      flusher.markDirty({itemIndex: i, selectedIndices: fin.selectedIndices, confidence: fin.confidence, marked: false, visited: true});
+      flusher.markDirty({itemIndex: i, selectedIndices: fin.selectedIndices, confidence: fin.confidence, marked: fin.marked, visited: true});
+      // Flush at debounce window boundaries (every 5 questions), leaving the last question unflushed until immediate submit
+      if ((i + 1) % 5 === 0 && i < 199) {
+        clock.fireAll();
+      }
+    }
+
+    // Immediate submit after Q200's 3rd click -> drain() flushes remaining dirty entries before submit_mock
+    const drained = await flusher.drain();
+    assert.equal(drained.ok, true);
+    const afterResult = await call(afterStudent, 'traps.submit_mock($1::uuid)', [afterSession.sessionId]);
+
+    const reductionPct = Math.round(((beforeActionCalls - afterActionCalls) / beforeActionCalls) * 1000) / 10;
+    console.info(
+      `[mock-answer-batch benchmark] BEFORE: ${beforeActionCalls} action calls, ${beforeTxCount} tx, ${beforeLockCount} FOR UPDATE locks | ` +
+      `AFTER: ${afterActionCalls} action calls, ${afterTxCount} tx, ${afterLockCount} FOR UPDATE locks (${reductionPct}% reduction, maxConcurrentLocks=${maxConcurrentLocks})`,
+    );
+
+    assert.equal(beforeActionCalls, 600);
+    assert.ok(afterActionCalls <= 40, `expected <=40 batched calls, got ${afterActionCalls}`);
+    assert.ok(reductionPct > 75, `expected >75% reduction, got ${reductionPct}%`);
+    assert.equal(maxConcurrentLocks, 1);
+
+    // Exact grading & confidence parity across all 200 items
+    assert.equal(afterResult.answered, beforeResult.answered);
+    assert.equal(afterResult.correct, beforeResult.correct);
+    assert.equal(afterResult.wrong, beforeResult.wrong);
+    assert.equal(afterResult.skipped, beforeResult.skipped);
+    assert.equal(afterResult.score, beforeResult.score);
+    assert.deepEqual(afterResult.byConfidence, beforeResult.byConfidence);
+    assert.deepEqual(afterResult.guessAccuracy, beforeResult.guessAccuracy);
+    assert.equal(afterResult.confidentMisses.count, beforeResult.confidentMisses.count);
+  });
+});

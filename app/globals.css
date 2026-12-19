@@ -471,6 +471,85 @@ main:has(.workspace) {
   color: var(--ink-2);
 }
 
+/* ---------- Segmented tabs ---------- */
+
+.ui-segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+
+.ui-segmented--compact {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-s);
+}
+
+.ui-segmented__item {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ui-segmented__item:hover:not([data-active="true"]):not(:disabled) {
+  color: var(--ink);
+}
+
+.ui-segmented__item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ui-segmented__item[data-active="true"],
+.ui-segmented__item[aria-selected="true"],
+.ui-segmented__item[aria-checked="true"],
+.ui-segmented__item[aria-current="page"] {
+  background: var(--surface);
+  border-color: var(--control-border);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.ui-segmented--compact .ui-segmented__item {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+}
+
+.ui-segmented__count {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-segmented__item {
+    transition: none;
+  }
+}
+
 .ui-spinner {
   flex: none;
   width: 16px;
@@ -609,10 +688,20 @@ main:has(.workspace) {
   text-decoration: none;
 }
 
+.ui-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
 @media (max-width: 479px) {
   .ui-nav__link {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: -0.02em;
+    padding: var(--space-2) 2px;
   }
 }
 
@@ -747,6 +836,16 @@ article {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
+}
+
+.ui-field__req {
+  color: var(--trap);
+  font-weight: 700;
+}
+
+.ui-textarea {
+  min-height: 96px;
+  resize: vertical;
 }
 
 .ui-input {
@@ -1300,6 +1399,10 @@ legend {
   font-weight: 650;
 }
 
+.rationale-field {
+  margin-top: var(--space-3);
+}
+
 textarea {
   width: 100%;
   min-height: 96px;
@@ -1311,6 +1414,10 @@ textarea {
   font-size: 16px;
   line-height: 24px;
   resize: vertical;
+}
+
+textarea[aria-invalid="true"] {
+  border-color: var(--trap);
 }
 
 .actions {
@@ -1921,34 +2028,6 @@ textarea {
 .student-tag--ready {
   background: var(--ok-soft);
   color: var(--ok);
-}
-
-.student-tabs {
-  display: flex;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  background: var(--surface-2);
-  border-radius: var(--radius-m);
-}
-
-.student-tab {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: transparent;
-  color: var(--ink-2);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.student-tab[aria-current="page"] {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .student-notes {
@@ -4370,7 +4449,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   border-radius: var(--radius-s);
   background: var(--surface);
 }
+.mp-mock-bar__title {
+  margin: 0;
+  font-weight: 400;
+}
 .mp-mock-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 700;
@@ -4378,6 +4464,20 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 }
 .mp-mock-timer[data-urgent="true"] {
   color: var(--pen);
+  padding: 2px 8px;
+  border: 1.5px solid var(--pen);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+.mp-mock-timer__icon {
+  flex: none;
+}
+.mp-mock-timer__badge {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 /* ==========================================================================
