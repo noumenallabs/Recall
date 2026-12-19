@@ -2,6 +2,7 @@
 
 import {useId} from 'react';
 import type {ActivityDay} from '../../../lib/traps';
+import {twoWeeksBandLabels} from './twoWeeksLayout';
 
 export type ForecastDay = {day: string; count: number};
 
@@ -40,6 +41,7 @@ export function TwoWeeks({
   if (pastTotal === 0 && futureTotal === 0) return null;
 
   const hasPast = past.length > 0;
+  const labels = twoWeeksBandLabels(hasPast, future.length > 0);
   const colCount = (hasPast ? past.length : 0) + future.length;
   if (colCount === 0) return null;
 
@@ -86,8 +88,8 @@ export function TwoWeeks({
   return (
     <section className="h2-card h2-tw" aria-labelledby="h2-tw-heading">
       <div className="h2-tw__head">
-        <h2 id="h2-tw-heading" className="h2-section-title">{hasPast ? 'Two weeks' : 'This week'}</h2>
-        <span className="h2-meta">{hasPast ? 'done, then due' : 'coming up'}</span>
+        <h2 id="h2-tw-heading" className="h2-section-title">{labels.title}</h2>
+        <span className="h2-meta">{labels.meta}</span>
       </div>
       <div className="h2-tw__chart">
         <svg
@@ -124,7 +126,7 @@ export function TwoWeeks({
 
           <line x1={0} y1={axisY} x2={width} y2={axisY} stroke="var(--line-strong)" />
 
-          {hasPast ? (
+          {labels.showDoneBandLabel ? (
             <text
               x={2}
               y={capsY}
@@ -138,7 +140,7 @@ export function TwoWeeks({
             </text>
           ) : null}
 
-          {future.length > 0 ? (
+          {labels.showComingUpBandLabel ? (
             <text
               x={futureStartX + 8}
               y={capsY}
