@@ -29,14 +29,18 @@ test('production deploy pins Vercel CLI and attests prebuilt CI artifacts', asyn
 
   // Requirement 2 & guardrail: setup-node cache: npm, npm ci without VERCEL_TOKEN, no npx --yes
   assert.doesNotMatch(deployYml, /npx\s+--yes/, 'deploy.yml must never run npx --yes');
-  assert.match(deployYml, /uses: actions\/setup-node@v4\n\s+with:\n\s+node-version: 24\n\s+cache: npm\n/);
+  assert.match(deployYml, /uses: actions\/setup-node@\S+(?: # [^\n]+)?\n\s+with:\n\s+node-version: 24\n\s+cache: npm\n/);
   assert.match(deployYml, /- name: Install locked dependencies\n\s+run: npm ci\n/);
 
-  // Job-level env must not expose VERCEL_TOKEN
+  // Job-level env must not expose Vercel secrets
   const jobEnvBlock = deployYml.match(/\n    env:\n([\s\S]*?)\n    steps:/)?.[1] ?? '';
-  assert.doesNotMatch(jobEnvBlock, /VERCEL_TOKEN/, 'VERCEL_TOKEN must not be in job-level env');
+  assert.doesNotMatch(jobEnvBlock, /VERCEL_TOKEN|VERCEL_ORG_ID|VERCEL_PROJECT_ID/, 'Vercel secrets must not be in job-level env');
 
   // Requirement 3 & 4: local vercel binary pull, build with RECALL_BUILD_SHA, and prebuilt deploy
+  assert.match(
+    deployYml,
+    /- name: Pull Vercel production project settings\n\s+env:\n\s+VERCEL_TOKEN: \$\{\{ secrets\.VERCEL_TOKEN \}\}\n\s+VERCEL_ORG_ID: \$\{\{ secrets\.VERCEL_ORG_ID \}\}\n\s+VERCEL_PROJECT_ID: \$\{\{ secrets\.VERCEL_PROJECT_ID \}\}\n/,
+  );
   assert.match(deployYml, /\.\/node_modules\/\.bin\/vercel pull --yes --environment=production --token="\$VERCEL_TOKEN"/);
   assert.match(deployYml, /commit_sha=\$\(git rev-parse HEAD\)/);
   assert.match(deployYml, /RECALL_BUILD_SHA="\$commit_sha" \.\/node_modules\/\.bin\/vercel build --prod/);
