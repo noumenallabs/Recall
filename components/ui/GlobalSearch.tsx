@@ -61,7 +61,7 @@ export function GlobalSearch() {
         ref={triggerRef}
         type="button"
         className="ui-appbar__search-btn"
-        aria-label="Search questions, concepts, and subjects"
+        aria-label="Search Recall"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
