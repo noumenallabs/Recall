@@ -199,5 +199,3 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     </div>
   );
 }
-
-export default HomeTour;

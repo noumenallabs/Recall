@@ -1,11 +1,32 @@
 'use client';
 
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
+
+const DEFAULT_FILTER_KEY = 'all|any';
+
+const EMPTY_COUNTS: BankSourceCounts = {
+  unseen: 0,
+  wrong: 0,
+  guessed_right: 0,
+  confident_miss: 0,
+  due_week: 0,
+  saved: 0,
+  all: 0,
+};
+
+function makeFilterKey(
+  allSelected: boolean,
+  selectedSubjects: ReadonlyArray<string>,
+  difficulty: BankDifficulty,
+): string {
+  const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
+  return `${subjectKey}|${difficulty}`;
+}
 
 const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'unseen', label: 'Unseen'},
@@ -49,36 +70,68 @@ export function SetBuilder({
   const [difficulty, setDifficulty] = useState<BankDifficulty>('any');
   const [checkpointSize, setCheckpointSize] = useState<SetSize>(initialSetSize);
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
-  const allSelected = selectedSubjects.length === sortedSubjects.length;
-  const countsKey = `${allSelected ? '*' : selectedSubjects.join(',')}|${difficulty}`;
-  const [loadedKey, setLoadedKey] = useState<string | null>(initialCounts ? '*|any' : null);
+  const [loadingCounts, setLoadingCounts] = useState(false);
+
+  const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
+  const filterKey = useMemo(
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty),
+    [allSelected, difficulty, selectedSubjects],
+  );
+
+  const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
+    new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
+  );
+  const activeFilterKeyRef = useRef(filterKey);
 
   useEffect(() => {
-    if (selectedSubjects.length === 0) {
-      return;
-    }
+    activeFilterKeyRef.current = filterKey;
+  }, [filterKey]);
+
+  useEffect(() => {
     let alive = true;
-    const arg = allSelected ? null : selectedSubjects;
-    void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
+    if (initialCounts) {
+      countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
+      if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
+        queueMicrotask(() => {
+          if (!alive) return;
+          setCounts(initialCounts);
+          setLoadingCounts(false);
+        });
+      }
+    } else {
+      countsCacheRef.current.delete(DEFAULT_FILTER_KEY);
+    }
+    return () => { alive = false; };
+  }, [initialCounts]);
+
+  useEffect(() => {
+    let alive = true;
+    queueMicrotask(() => {
       if (!alive) return;
-      setLoadedKey(countsKey);
-      if (r.ok && r.data) setCounts(r.data);
+      if (selectedSubjects.length === 0) {
+        setCounts(EMPTY_COUNTS);
+        setLoadingCounts(false);
+        return;
+      }
+      const cached = countsCacheRef.current.get(filterKey);
+      if (cached) {
+        setCounts(cached);
+        setLoadingCounts(false);
+        return;
+      }
+      setLoadingCounts(true);
+      const arg = allSelected ? null : selectedSubjects;
+      void realActions.bankSourceCountsAction(arg, difficulty).then((r) => {
+        if (r.ok && r.data) {
+          countsCacheRef.current.set(filterKey, r.data);
+        }
+        if (!alive) return;
+        setLoadingCounts(false);
+        if (r.ok && r.data) setCounts(r.data);
+      });
     });
     return () => { alive = false; };
-  }, [allSelected, countsKey, difficulty, selectedSubjects]);
-
-  const activeCounts: BankSourceCounts | null = selectedSubjects.length === 0
-    ? {
-        unseen: 0,
-        wrong: 0,
-        guessed_right: 0,
-        confident_miss: 0,
-        due_week: 0,
-        saved: 0,
-        all: 0,
-      }
-    : counts;
-  const loadingCounts = selectedSubjects.length > 0 && loadedKey !== countsKey;
+  }, [allSelected, difficulty, filterKey, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {
@@ -120,7 +173,7 @@ export function SetBuilder({
   const noSubjects = selectedSubjects.length === 0;
   // Sources overlap (a question can be both wrong and due this week), so with several picked the
   // sum is a ceiling, not an exact count. One source, or All, gives the exact number.
-  const sourceSum = activeCounts ? sources.reduce((n, id) => n + (activeCounts[id] ?? 0), 0) : null;
+  const sourceSum = counts ? sources.reduce((n, id) => n + (counts[id] ?? 0), 0) : null;
   const exact = sources.length === 1;
   const noneMatch = sourceSum === 0;
   const startLabel = noSubjects
@@ -134,7 +187,7 @@ export function SetBuilder({
           : `Start practice (up to ${fmt(sourceSum)})`;
 
   return (
-    <details className="student-more" style={{marginTop: 16, marginBottom: 16}}>
+    <details className="student-more rd-bank-builder__details">
       <summary>Build a custom set</summary>
       <div className="student-more__body">
         <div className="student-section">
@@ -142,7 +195,7 @@ export function SetBuilder({
           <div className="student-chips" role="group" aria-label="Question sources">
             {SOURCES.map((s) => {
               const pressed = sources.includes(s.id);
-              const n = activeCounts ? activeCounts[s.id] : null;
+              const n = counts ? counts[s.id] : null;
               return (
                 <button
                   key={s.id}

@@ -1,0 +1,65 @@
+// Accessibility contracts for WCAG 2.4.1 (Bypass Blocks), 2.4.7 (Focus Visible),
+// and 2.4.11 (Focus Not Obscured - Minimum).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+test('globals.css defines token-based global scroll-padding and preserves student-sticky override', () => {
+  const css = src('app/globals.css');
+  assert.match(
+    css,
+    /html\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--nav-h\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-top\)\);/,
+    'html sets scroll-padding-top using --nav-h, --space-4, and safe-area-inset-top',
+  );
+  assert.match(
+    css,
+    /html\s*\{[^}]*scroll-padding-bottom:\s*calc\(var\(--nav-h\)\s*\+\s*var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom\)\);/,
+    'html sets scroll-padding-bottom using --nav-h, --space-4, and safe-area-inset-bottom',
+  );
+  assert.match(
+    css,
+    /@media\s*\(min-width:\s*960px\)\s*\{[\s\S]*?html\s*\{[^}]*scroll-padding-bottom:\s*calc\(var\(--space-4\)\s*\+\s*env\(safe-area-inset-bottom\)\);/,
+    'desktop media query adjusts scroll-padding-bottom when .ui-nav is hidden',
+  );
+  assert.match(
+    css,
+    /html:has\(\.student-sticky\)\s*\{\s*scroll-padding-bottom:\s*112px;\s*\}/,
+    'focus-mode sticky bar preserves 112px scroll-padding-bottom',
+  );
+});
+
+test('interactive rows inside overflow: hidden containers use inset 2px focus-visible rings', () => {
+  const globals = src('app/globals.css');
+  const screens = src('app/styles/redesign-screens.css');
+
+  assert.match(
+    globals,
+    /\.ui-nav--inline\s+\.ui-nav__link:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--focus\);[^}]*outline-offset:\s*-2px;/,
+  );
+  for (const selector of ['\\.rd-bank-concept-row', '\\.rd-log-row', '\\.rd-set-row']) {
+    assert.match(
+      screens,
+      new RegExp(`${selector}:focus-visible\\s*\\{[^}]*outline:\\s*2px solid var\\(--focus\\);[^}]*outline-offset:\\s*-2px;`),
+      `${selector} uses inset 2px --focus outline`,
+    );
+  }
+});
+
+test('student chrome renders a skip link to a focusable #main-content target on non-focus routes', () => {
+  const appBar = src('components/ui/StudentAppBar.tsx');
+  const home = src('app/page.tsx');
+  const layout = src('app/(student)/layout.tsx');
+
+  // Skip link is omitted on focus paths because StudentAppBar returns null early.
+  assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
+  assert.match(appBar, /<a className="skip" href="#main-content">[\s\S]*?Skip to main content[\s\S]*?<\/a>/);
+  assert.ok(
+    appBar.indexOf('className="skip"') < appBar.indexOf('<AppBar'),
+    'skip link appears before AppBar',
+  );
+
+  assert.match(home, /<main id="main-content" tabIndex=\{-1\} className="student-main">/);
+  assert.match(layout, /<div id="main-content" tabIndex=\{-1\}>/);
+});
