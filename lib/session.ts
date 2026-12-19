@@ -8,6 +8,16 @@ import { createHmac } from 'node:crypto';
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent } from './session-policy';
+import {
+ attachFluidDatabasePool,
+ claimsSql,
+ errorCode,
+ executeVerifiedBatch,
+ resolvePoolConfig,
+ type RuntimeTiming,
+ type VerifiedBatchClient,
+ type VerifiedBatchOptions,
+} from './session-runtime';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -37,8 +47,10 @@ export function authConfig(){
 function build(){
  const cfg=authConfig();
  if(!cfg)throw Error('Private staging is not configured.');
- const authDb=new Pool({connectionString:cfg.authDb,max:4});
- const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4});
+ const authDb=new Pool(resolvePoolConfig('auth',cfg.authDb));
+ const reviewDb=new Pool(resolvePoolConfig('review',cfg.reviewDb));
+ attachFluidDatabasePool(authDb);
+ attachFluidDatabasePool(reviewDb);
  const endpoint=cfg.smtp?new URL(cfg.smtp):null;
  const secure=endpoint?.protocol==='smtps:';
  const mail=endpoint&&createTransport({
@@ -76,7 +88,6 @@ export const verifiedUser=cache(async function verifiedUser(){
  return active.rowCount?result.user:null;
 });
 
-const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Opens the transaction and sets the identity claim in one round trip (the database is far
 // from some app regions, so each round trip counts). The id is a validated uuid, so the
 // literal is safe to inline; anything else is refused.
@@ -129,10 +140,8 @@ async function budget(email:string,kind:string,limit:number){
  return Boolean(found.rowCount);
 }
 
-export function errorCode(error:unknown){
- return typeof error==='object'&&error&&'code' in error&&typeof error.code==='string'?error.code:undefined;
-}
-export type RuntimeTiming = 'rpc' | 'answer' | 'home' | 'progress' | 'daily';
+export {errorCode};
+export type {RuntimeTiming, VerifiedBatchClient, VerifiedBatchOptions};
 
 export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>, timing?: RuntimeTiming){
  const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
@@ -169,10 +178,22 @@ export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T
   }
  }
 }
-// Claims for a validated user id, as one SQL literal statement (see beginAs for why inlining is safe).
-function claimsSql(id:string){
- if(!UUID.test(id))throw new Error('invalid user id');
- return `select set_config('request.jwt.claims','{"sub":"${id.toLowerCase()}"}',true)`;
+/**
+ * Checks out one reviewDb PoolClient, opens one transaction (read-only by default)
+ * with transaction-local `request.jwt.claims`, runs multiple statements sequentially
+ * on that same connection (supporting SAVEPOINT-guarded optional RPCs), and commits
+ * before releasing the client.
+ */
+export async function asVerifiedBatch<T>(
+ run:(batch:VerifiedBatchClient)=>Promise<T>,
+ options?:Omit<VerifiedBatchOptions,'authMs'>,
+):Promise<T|null>{
+ const log=Boolean(options?.timing)&&process.env.RECALL_PERF_LOGS==='1';
+ const start=log?performance.now():0;
+ const user=await verifiedUser();
+ const authMs=log?performance.now()-start:0;
+ if(!user)return null;
+ return executeVerifiedBatch(()=>provider().reviewDb.connect(),user.id,run,{...options,authMs});
 }
 
 /**

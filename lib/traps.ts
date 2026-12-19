@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerified,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerified,asVerifiedBatch,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming,type VerifiedBatchClient} from './session';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -232,6 +232,65 @@ export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
+}
+
+async function batchRpc<T>(batch:VerifiedBatchClient,sql:string,args:readonly unknown[]=[]):Promise<T|null>{
+ const {rows}=await batch.query<{r:T}>(sql,args);
+ return (rows[0]?.r??null) as T|null;
+}
+async function batchOptionalRpc<T>(batch:VerifiedBatchClient,sql:string,args:readonly unknown[]=[]):Promise<T|null>{
+ const r=await batch.optionalQuery<{r:T}>(sql,args);
+ return r?((r.rows[0]?.r??null) as T|null):null;
+}
+
+export type HomeBundle={
+ overview:Overview|null;
+ progress:Progress|null;
+ home:Home|null;
+ activity:ActivityDay[]|null;
+ onboarding:import('./onboarding').OnboardingState|null;
+ queues:QueueCounts|null;
+ resolvedIssues:number|null;
+};
+
+/** Loads all Student Home datasets on a single reviewDb checkout and transaction. */
+export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
+ return asVerifiedBatch(async batch=>{
+  const ov=await batchRpc<Overview>(batch,'select traps.overview() as r');
+  const prog=await batchRpc<Progress>(batch,'select traps.progress() as r');
+  const h=await batchRpc<Home>(batch,'select traps.home() as r');
+  const act=await batchOptionalRpc<ActivityDay[]>(batch,'select traps.activity($1) as r',[7]);
+  const ob=includeOnboarding
+   ? await batchOptionalRpc<import('./onboarding').OnboardingState>(batch,'select traps.onboarding_state() as r')
+   : null;
+  const queues=await batchOptionalRpc<QueueCounts>(batch,'select traps.queue_counts() as r');
+  const resolvedIssues=await batchOptionalRpc<number>(batch,'select traps.resolved_issues_count() as r');
+  return {overview:ov,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+ },{timing:'home',readOnly:!includeOnboarding});
+}
+
+export type ProgressBundle={
+ progress:Progress|null;
+ home:Home|null;
+ onboarding:import('./onboarding').OnboardingState|null;
+ overview:Overview|null;
+ activity:ActivityDay[]|null;
+ readiness:SubjectReadinessRow[]|null;
+};
+
+/** Loads all Mark sheet datasets on a single reviewDb checkout and transaction. */
+export async function progressBundle(includeOnboarding:boolean):Promise<ProgressBundle|null>{
+ return asVerifiedBatch(async batch=>{
+  const prog=await batchRpc<Progress>(batch,'select traps.progress() as r');
+  const h=await batchRpc<Home>(batch,'select traps.home() as r');
+  const ob=includeOnboarding
+   ? await batchOptionalRpc<import('./onboarding').OnboardingState>(batch,'select traps.onboarding_state() as r')
+   : null;
+  const ov=await batchRpc<Overview>(batch,'select traps.overview() as r');
+  const act=await batchOptionalRpc<ActivityDay[]>(batch,'select traps.activity($1) as r',[60]);
+  const readiness=await batchOptionalRpc<SubjectReadinessRow[]>(batch,'select traps.subject_readiness() as r');
+  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness};
+ },{timing:'progress',readOnly:!includeOnboarding});
 }
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null)=>
  rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date) as r',[exam,targetSitting]);
