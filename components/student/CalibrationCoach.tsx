@@ -159,5 +159,3 @@ export function CalibrationCoach({
     </section>
   );
 }
-
-export default CalibrationCoach;

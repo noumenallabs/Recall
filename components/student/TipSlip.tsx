@@ -129,5 +129,3 @@ export function TipSlip({tipId, enabled, preview = false}: TipSlipProps) {
     </aside>
   );
 }
-
-export default TipSlip;
