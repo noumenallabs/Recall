@@ -13,6 +13,13 @@ import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
+import {
+  BankSkeleton,
+  HomeSkeleton,
+  PracticeSkeleton,
+  ProgressSkeleton,
+  StudentFallbackSkeleton,
+} from '../../../../components/student/LoadingSkeletons';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
 import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
@@ -186,6 +193,47 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   if (process.env.LOCAL_KIT !== '1') notFound();
   const {screen: name} = await params;
   if (name === 'landing') return <Landing failed={false} />;
+  if (name === 'loading-home') {
+    return (
+      <>
+        <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/" />} />
+        <main className="student-main">
+          <HomeSkeleton />
+        </main>
+        <BottomNav activePath="/" />
+      </>
+    );
+  }
+  if (name === 'loading-progress') {
+    return (
+      <>
+        <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/progress" />} />
+        <ProgressSkeleton />
+        <BottomNav activePath="/progress" />
+      </>
+    );
+  }
+  if (name === 'loading-bank') {
+    return (
+      <>
+        <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/bank" />} />
+        <BankSkeleton />
+        <BottomNav activePath="/bank" />
+      </>
+    );
+  }
+  if (name === 'loading-practice') {
+    return <PracticeSkeleton />;
+  }
+  if (name === 'loading-student') {
+    return (
+      <>
+        <AppBar as="p" title="Recall" className="student-bar" right={<TopNav activePath="/traps" />} />
+        <StudentFallbackSkeleton />
+        <BottomNav activePath="/traps" />
+      </>
+    );
+  }
   const content = screen(name, await searchParams);
   if (!content) notFound();
   // Study, trap-hunt, and onboarding are focus mode in the app, so the preview hides the navigation there too.

@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import type {ButtonHTMLAttributes, ComponentProps} from 'react';
+import type {ButtonHTMLAttributes} from 'react';
 import {cx} from './cx';
+import {PendingLink, type PendingLinkProps} from './PendingLink';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger-ghost';
 export type ButtonSize = 'md' | 'lg';
@@ -30,11 +30,11 @@ export function Button({variant = 'primary', size = 'md', loading = false, class
   );
 }
 
-export type LinkButtonProps = ComponentProps<typeof Link> & {
+export type LinkButtonProps = PendingLinkProps & {
   variant?: ButtonVariant;
   size?: ButtonSize;
 };
 
 export function LinkButton({variant = 'primary', size = 'md', className, ...rest}: LinkButtonProps) {
-  return <Link className={buttonClassName(variant, size, className)} {...rest} />;
+  return <PendingLink className={buttonClassName(variant, size, className)} {...rest} />;
 }
