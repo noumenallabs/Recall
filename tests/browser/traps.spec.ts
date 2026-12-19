@@ -82,8 +82,10 @@ test('student: log a GT, read the receipt, study a released card, keys stay on t
  const beforeCheck=bodies.filter(b=>b.includes('Fixture stem')&&!b.includes('rationale'));
  for(const b of beforeCheck)expect(b).not.toContain('answerIndex');
 
- // Traps list shows the concept; settings can export data.
+ // Traps list defaults to Tests hub and switches to Open traps; settings can export data.
  await page.goto('/traps');
+ await expect(page.getByRole('link',{name:'Start timed mock'})).toBeVisible();
+ await page.getByRole('link',{name:/Open/}).click();
  await expect(page.getByText('Wenckebach (Mobitz I)')).toBeVisible();
  await axe(page);
  const exp=await page.request.get('/settings/export');

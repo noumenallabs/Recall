@@ -1,33 +1,58 @@
 import Link from 'next/link';
 import {Plus} from 'lucide-react';
-import {Tag} from '../ui';
-import type {Overview} from '../../lib/traps';
+import {LinkButton, Tag} from '../ui';
+import type {Overview, RecentMockRow} from '../../lib/traps';
 import {formatDay, percent, plural} from './format';
 import {ClearedMark, RepeatLoopIcon} from '../svg/ExamPrimitives';
 
 const TRAP_TABS = [
+  {id: 'gts', label: 'Tests'},
   {id: 'open', label: 'Open'},
   {id: 'cleared', label: 'Cleared'},
-  {id: 'gts', label: 'Tests'},
 ] as const;
 type TrapTab = (typeof TRAP_TABS)[number]['id'];
 
 export function parseTab(value: string | undefined): TrapTab {
-  return TRAP_TABS.some((t) => t.id === value) ? (value as TrapTab) : 'open';
+  if (value === 'tests' || value === 'gts') return 'gts';
+  if (value === 'open' || value === 'cleared') return value;
+  return 'gts';
 }
 
-export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
+function fmtMarks(n: number): string {
+  return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+}
+
+export function TrapsView({
+  overview,
+  recentMocks = [],
+  tab,
+}: {
+  overview: Overview;
+  recentMocks?: ReadonlyArray<RecentMockRow>;
+  tab: TrapTab;
+}) {
   const open = overview.concepts.filter((c) => c.clearedAt === null);
   const cleared = overview.concepts.filter((c) => c.clearedAt !== null);
   const counts: Record<TrapTab, number> = {
+    gts: recentMocks.length + overview.gts.length,
     open: open.length,
     cleared: cleared.length,
-    gts: overview.gts.length,
   };
 
   return (
     <div className="mt2">
-      <h1 className="mt2-h1">My tests</h1>
+      <header className="mt2-header">
+        <h1 className="mt2-h1">My tests</h1>
+        <div className="mt2-actions">
+          <LinkButton href="/mock" variant="primary" className="mt2-action-btn">
+            Start timed mock
+          </LinkButton>
+          <LinkButton href="/log" variant="secondary" className="mt2-action-btn">
+            <Plus size={16} strokeWidth={2} aria-hidden="true" />
+            <span>Log a miss</span>
+          </LinkButton>
+        </div>
+      </header>
 
       <nav aria-label="My tests tabs" className="mt2-tabs">
         {TRAP_TABS.map((t) => (
@@ -43,9 +68,9 @@ export function TrapsView({overview, tab}: {overview: Overview; tab: TrapTab}) {
         ))}
       </nav>
 
+      {tab === 'gts' ? <TestsList recentMocks={recentMocks} gts={overview.gts} /> : null}
       {tab === 'open' ? <OpenList open={open} /> : null}
       {tab === 'cleared' ? <ClearedList cleared={cleared} /> : null}
-      {tab === 'gts' ? <GtList gts={overview.gts} /> : null}
     </div>
   );
 }
@@ -171,36 +196,73 @@ function ClearedList({cleared}: {cleared: Overview['concepts']}) {
   );
 }
 
-function GtList({gts}: {gts: Overview['gts']}) {
-  if (gts.length === 0) {
+function TestsList({
+  recentMocks,
+  gts,
+}: {
+  recentMocks: ReadonlyArray<RecentMockRow>;
+  gts: Overview['gts'];
+}) {
+  if (recentMocks.length === 0 && gts.length === 0) {
     return (
       <section className="mt2-empty">
-        <h2 className="mt2-h2">No tests logged yet</h2>
+        <h2 className="mt2-h2">No tests yet</h2>
         <p className="mt2-meta mt2-empty__body">
-          Log your last grand test to turn missed questions into a revision queue.
+          Take a Recall timed mock or log an external grand test to track scores and turn misses into revision.
         </p>
-        <Link href="/log" className="mt2-btn2">
-          <Plus size={16} strokeWidth={2} aria-hidden="true" />
-          <span>Log a miss</span>
-        </Link>
       </section>
     );
   }
   return (
-    <ul className="mt2-list">
-      {gts.map((g) => (
-        <li key={g.gtId}>
-          <Link href={`/receipt/${g.gtId}`} className="mt2-row mt2-row--link">
-            <span className="mt2-row__main">
-              <span className="mt2-row__title">{g.name}</span>
-              <span className="mt2-meta">
-                {formatDay(g.takenOn)} · {g.rate === null ? 'No rate' : `${percent(g.rate)} wrong unflagged`}
-              </span>
-            </span>
-            <span className="mt2-meta ui-num">{plural(g.traps, 'trap', 'traps')}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="mt2-stack">
+      {recentMocks.length > 0 ? (
+        <section className="mt2-group" aria-labelledby="recall-mocks-h">
+          <h2 id="recall-mocks-h" className="mt2-section-kicker">Recall timed mocks</h2>
+          <ul className="mt2-list">
+            {recentMocks.map((m) => (
+              <li key={m.sessionId}>
+                <Link href={`/mock/review/${m.sessionId}`} className="mt2-row mt2-row--link">
+                  <span className="mt2-row__main">
+                    <span className="mt2-row__title">
+                      {m.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · {formatDay(m.submittedAt.slice(0, 10))}
+                    </span>
+                    <span className="mt2-meta ui-num">
+                      {m.correct} right, {m.wrong} wrong, {m.skipped} skipped
+                    </span>
+                  </span>
+                  <span className="mt2-mock-score">
+                    <span className="mt2-mock-score__marks ui-num">
+                      {fmtMarks(m.score)} / {fmtMarks(m.maxScore)}
+                    </span>
+                    <span className="mt2-mock-score__action">Review</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {gts.length > 0 ? (
+        <section className="mt2-group" aria-labelledby="logged-gts-h">
+          <h2 id="logged-gts-h" className="mt2-section-kicker">Logged grand tests</h2>
+          <ul className="mt2-list">
+            {gts.map((g) => (
+              <li key={g.gtId}>
+                <Link href={`/receipt/${g.gtId}`} className="mt2-row mt2-row--link">
+                  <span className="mt2-row__main">
+                    <span className="mt2-row__title">{g.name}</span>
+                    <span className="mt2-meta">
+                      {formatDay(g.takenOn)} · {g.rate === null ? 'No rate' : `${percent(g.rate)} wrong unflagged`}
+                    </span>
+                  </span>
+                  <span className="mt2-meta ui-num">{plural(g.traps, 'trap', 'traps')}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
   );
 }

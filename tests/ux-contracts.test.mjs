@@ -102,3 +102,27 @@ test('the recheck opens when the server says so, to the minute', () => {
   assert.doesNotMatch(today, /progress\.recheckOpensOn <= home\.today/);
   assert.match(src('app/(student)/recheck/page.tsx'), /It opens at \$\{formatOpensAt\(p\.recheckOpensAt\)\}/);
 });
+
+test('My tests defaults to a unified Tests hub with timed mocks and external GTs', () => {
+  const page = src('app/(student)/traps/page.tsx');
+  assert.match(page, /recentMocks\(/);
+  assert.match(page, /recentMocks=\{mocks \?\? \[\]\}/);
+  const view = src('components/student/TrapsView.tsx');
+  assert.match(view, /export function parseTab[\s\S]*?return 'gts';/);
+  assert.match(view, /href="\/mock"/);
+  assert.match(view, /Start timed mock/);
+  assert.match(view, /href=\{`\/mock\/review\/\$\{m\.sessionId\}`\}/);
+  assert.match(view, /href=\{`\/receipt\/\$\{g\.gtId\}`\}/);
+});
+
+test('mobile StudentAppBar persists Guide and Settings and Mark sheet keeps export in header', () => {
+  const appBar = src('components/ui/StudentAppBar.tsx');
+  assert.match(appBar, /if \(isFocusPath\(pathname\)\) return null;/);
+  assert.match(appBar, /href="\/guide"/);
+  assert.match(appBar, /href="\/settings"/);
+  assert.doesNotMatch(appBar, /pathname === '\/'/);
+  assert.doesNotMatch(appBar, /\/settings\/export/);
+  const progressView = src('components/student/ProgressView.tsx');
+  assert.match(progressView, /href="\/settings\/export"/);
+  assert.match(progressView, /Download my study history/);
+});
