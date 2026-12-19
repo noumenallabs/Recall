@@ -56,123 +56,6 @@ export function ProgressRing({
   );
 }
 
-export function StreakDots({
-  days,
-  className,
-}: {
-  days: Array<{ label: string; met: boolean; today?: boolean }>;
-  className?: string;
-}) {
-  const count = Math.max(days.length, 1);
-  const pitch = 12;
-  const width = count * pitch;
-  const metCount = days.filter((d) => d.met).length;
-
-  return (
-    <svg
-      width={width}
-      height={14}
-      viewBox={`0 0 ${width} 14`}
-      role="img"
-      aria-label={`${metCount} of ${days.length} recent days completed`}
-      className={className}
-    >
-      {days.map((d, i) => {
-        const cx = i * pitch + pitch / 2;
-        return (
-          <g key={`${d.label}-${i}`}>
-            {d.today && (
-              <circle cx={cx} cy={7} r={5.6} fill="none" stroke="var(--ink-2)" strokeWidth="1" />
-            )}
-            <circle
-              cx={cx}
-              cy={7}
-              r={3.4}
-              fill={d.met ? 'var(--ink-blue)' : 'none'}
-              stroke={d.met ? 'var(--ink-blue)' : 'var(--line-strong)'}
-              strokeWidth="1.4"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-export function DecaySparkline({
-  rStart,
-  rEnd,
-  rNow,
-  nowFrac = 0.45,
-  width = 112,
-  height = 28,
-  className,
-}: {
-  rStart: number;
-  rEnd: number;
-  rNow: number;
-  nowFrac?: number;
-  width?: number;
-  height?: number;
-  className?: string;
-}) {
-  const pad = 3;
-  const clamp = (v: number) => Math.min(1, Math.max(0, v));
-  const yOf = (r: number) => pad + (1 - clamp(r)) * (height - pad * 2);
-  const y0 = yOf(rStart);
-  const y1 = yOf(rEnd);
-  const y70 = yOf(0.7);
-  const xc = width * 0.36;
-  const yc = y0 + 0.72 * (y1 - y0);
-  const xNow = pad + clamp(nowFrac) * (width - pad * 2);
-  const yNow = yOf(rNow);
-  const danger = rNow < 0.45;
-  const curve = `M ${pad} ${y0.toFixed(1)} Q ${xc.toFixed(1)} ${yc.toFixed(1)} ${width - pad} ${y1.toFixed(1)}`;
-
-  return (
-    <svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={`Estimated recall ${Math.round(clamp(rNow) * 100)} percent`}
-      className={className}
-    >
-      <line
-        x1={pad}
-        y1={y70}
-        x2={width - pad}
-        y2={y70}
-        stroke="var(--line-strong)"
-        strokeWidth="1"
-        strokeDasharray="2.5 2.5"
-      />
-      {danger && (
-        <path
-          d={`${curve} L ${width - pad} ${height - pad} L ${pad} ${height - pad} Z`}
-          fill="url(#recall-hatch-ink)"
-          opacity="0.35"
-        />
-      )}
-      <path
-        d={curve}
-        fill="none"
-        stroke={danger ? 'var(--ink)' : 'var(--ink-blue)'}
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle
-        cx={xNow}
-        cy={yNow}
-        r="2.75"
-        fill={danger ? 'var(--ink)' : 'var(--ink-blue)'}
-        stroke="var(--bg)"
-        strokeWidth="1.2"
-      />
-    </svg>
-  );
-}
-
 export function CalibrationGauge({
   gainMarks,
   penaltyMarks,
@@ -344,78 +227,6 @@ export function TimelineBar({
   );
 }
 
-export function ActivityBars({
-  days,
-  goal,
-  width = 280,
-  height = 96,
-  label,
-  className,
-}: {
-  days: Array<{ label: string; count: number; overflow?: boolean }>;
-  goal?: number;
-  width?: number;
-  height?: number;
-  label: string;
-  className?: string;
-}) {
-  const maxVal = Math.max(goal ?? 0, ...days.map((d) => d.count), 1);
-  const topPad = 8;
-  const bottomPad = 14;
-  const plotH = height - topPad - bottomPad;
-  const slotW = width / Math.max(days.length, 1);
-  const barW = Math.max(4, Math.min(24, slotW - 4));
-  const goalY = goal !== undefined ? topPad + (1 - Math.min(1, goal / maxVal)) * plotH : undefined;
-
-  return (
-    <svg
-      width="100%"
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={label}
-      className={className}
-      style={{ display: 'block' }}
-    >
-      <line x1="0" y1={height - bottomPad} x2={width} y2={height - bottomPad} stroke="var(--line-strong)" strokeWidth="1" />
-      {goalY !== undefined && (
-        <line
-          x1="0"
-          y1={goalY}
-          x2={width}
-          y2={goalY}
-          stroke="var(--ink-2)"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-        />
-      )}
-      {days.map((d, i) => {
-        const h = d.count > 0 ? Math.max(3, (d.count / maxVal) * plotH) : 0;
-        const x = i * slotW + (slotW - barW) / 2;
-        const y = height - bottomPad - h;
-        const isOverflow = Boolean(d.overflow || (goal !== undefined && d.count > goal));
-        return (
-          <g key={`${d.label}-${i}`}>
-            {h > 0 && (
-              <rect
-                x={x}
-                y={y}
-                width={barW}
-                height={h}
-                rx="1.5"
-                shapeRendering="crispEdges"
-                fill={isOverflow ? 'url(#recall-hatch-ink)' : 'var(--ink-blue)'}
-                stroke={isOverflow ? 'var(--ink-2)' : 'none'}
-                strokeWidth={isOverflow ? 1.2 : 0}
-              />
-            )}
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
 export function ExamStructureDiagram({
   exam,
   width = 300,
@@ -481,8 +292,8 @@ export function ExaminerScoreMark({
     <span
       className={className ? `examiner-score-mark ${className}` : 'examiner-score-mark'}
       style={{ width, height }}
-      aria-label={`Score ${score} out of ${total}`}
     >
+      <span className="sr-only">Score {score} out of {total}</span>
       <svg
         width={width}
         height={height}
@@ -499,32 +310,13 @@ export function ExaminerScoreMark({
           strokeLinecap="round"
         />
       </svg>
-      <span style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}>
+      <span
+        aria-hidden="true"
+        style={{ position: 'relative', fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.25rem', color: 'var(--ink)' }}
+      >
         {score}/{total}
       </span>
     </span>
-  );
-}
-
-export function HeroScoreRing({ size = 160, className }: { size?: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 160 160"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-    >
-      <path
-        d="M84 8 C126 6 153 38 151 81 C149 124 117 152 76 151 C34 150 7 118 9 77 C11 37 41 11 76 10"
-        stroke="var(--ink-blue)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
 

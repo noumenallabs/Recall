@@ -18,17 +18,16 @@
 import pg from 'pg';
 import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
 import {ownerUrl} from './staging-owner.mjs';
 import {decide, summarise, submitReview, reviewerModel} from './ai-review.mjs';
 import {reviewBank as medmcqaBank} from './medmcqa-review-bank.mjs';
+import {QDIR, UUID_RE, fail, sameQuestion, runPool, runCli} from './review-apply-lib.mjs';
 
-const BANK_DIR = new URL('../data/content/normalized/questions/', import.meta.url);
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export {sameQuestion};
+
 const FLAGS = ['well_formed', 'key_correct', 'rationale_correct', 'explanations_correct'];
 const NOTE_FLAGS = ['factually_correct', 'trap_correct'];
 const ANSWERS = '.answers.jsonl';
-const fail = (m) => Object.assign(new Error(m), {usage: true});
 
 export function validReview(r) {
   if (!r || typeof r !== 'object' || typeof r.id !== 'string') return false;
@@ -45,13 +44,6 @@ export function validNoteReview(r) {
 
 export function sameNote(body, n) {
   return !!body && !!n && body.conceptId === n.conceptId && body.title === n.title && body.core === n.core && body.trap === n.trap;
-}
-
-// The stored body must say exactly what the reviewer read in the bank file.
-export function sameQuestion(body, q) {
-  if (!body || !q || body.stem !== q.stem || body.answerIndex !== q.answerIndex) return false;
-  if (!Array.isArray(body.options) || body.options.length !== q.options.length) return false;
-  return body.options.every((o, i) => o.text === q.options[i].text && o.rationale === q.options[i].rationale);
 }
 
 function parseLines(text, f) {
@@ -96,8 +88,8 @@ export function blindProblems(files) {
 
 async function loadNormalizedBank() {
   const bank = new Map();
-  for (const f of (await readdir(BANK_DIR)).filter((f) => f.endsWith('.jsonl'))) {
-    for (const l of (await readFile(new URL(f, BANK_DIR), 'utf8')).split('\n')) if (l.trim()) { const q = JSON.parse(l); bank.set(q.id, q); }
+  for (const f of (await readdir(QDIR)).filter((f) => f.endsWith('.jsonl'))) {
+    for (const l of (await readFile(new URL(f, QDIR), 'utf8')).split('\n')) if (l.trim()) { const q = JSON.parse(l); bank.set(q.id, q); }
   }
   return bank;
 }
@@ -162,16 +154,11 @@ export async function run({db = process.env.STAGING_OWNER_DATABASE_URL, reviewer
     const p = plan(reviews, bank, current, {approveOnly});
     const out = {model, reviews: reviews.length, planned: p.counts, skipped: p.skipped, submitted: {approve: 0, reject: 0, stale: 0}};
     if (dryRun) return out;
-    let next = 0;
-    const worker = async () => {
-      while (next < p.submit.length) {
-        const s = p.submit[next++];
-        const rationale = summarise({model, kind: s.kind, body: s.body, blind: s.blind, verify: s.verify, decision: s.decision});
-        const r = await submitReview(pool, reviewer, s.versionId, s.decision, rationale, s.answer);
-        if (r === 'stale') out.submitted.stale += 1; else out.submitted[s.decision] += 1;
-      }
-    };
-    await Promise.all(Array.from({length: Math.max(1, Math.min(concurrency, 16))}, worker));
+    await runPool(p.submit, concurrency, async (s) => {
+      const rationale = summarise({model, kind: s.kind, body: s.body, blind: s.blind, verify: s.verify, decision: s.decision});
+      const r = await submitReview(pool, reviewer, s.versionId, s.decision, rationale, s.answer);
+      if (r === 'stale') out.submitted.stale += 1; else out.submitted[s.decision] += 1;
+    });
     return out;
   } finally {
     await pool.end();
@@ -191,11 +178,4 @@ export function parseArgs(argv) {
   return o;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  try {
-    console.log(JSON.stringify(await run(parseArgs(process.argv.slice(2)))));
-  } catch (e) {
-    console.error(e.usage ? e.message : `stopped: ${e.code ?? 'error'}`);
-    process.exitCode = 1;
-  }
-}
+await runCli(import.meta.url, (argv) => run(parseArgs(argv)), {includeMessage: false});

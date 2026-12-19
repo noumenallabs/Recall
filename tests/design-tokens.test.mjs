@@ -58,7 +58,7 @@ const RADIUS_OK = /^(?:0|50%|999px|9999px|var\(--radius-[sm]\)(?: var\(--radius-
 const SIZE_OK = new Set(['39px', '25px', '24px', '20px', '18.5px', '16.5px', '16px', '14px', '13px', '28px', 'inherit', '1em', '100%']);
 // Ratchet: today's counts of off-system values. Lower these when you clean up; never raise them.
 const MAX_RAW_RADIUS = 67;
-const MAX_RAW_FONT_SIZE = 108;
+const MAX_RAW_FONT_SIZE = 100;
 
 function count(prop, ok) {
   let n = 0;

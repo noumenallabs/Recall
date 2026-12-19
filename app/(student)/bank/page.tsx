@@ -1,11 +1,18 @@
+import {randomBytes} from 'node:crypto';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {bankPoolSourceCounts, bankSourceCounts, bankSubjects, getSetSize, requireStudent} from '../../../lib/traps';
-import {EmptyState, LinkButton} from '../../../components/ui';
-import {BankFilterList} from '../../../components/student/BankFilterList';
+import {
+  bankPoolSourceCounts,
+  bankSourceCounts,
+  bankSubjects,
+  getSetSize,
+  listReleasedContrasts,
+  requireStudent,
+} from '../../../lib/traps';
+import {parseBankTab} from '../../../lib/bank-tabs';
 import type {BankChipFilter} from '../../../components/student/BankFilterList';
-import {SetBuilder} from '../../../components/student/SetBuilder';
+import {BankHub} from '../../../components/student/BankHub';
 
 export const metadata: Metadata = {title: 'Questions'};
 
@@ -19,11 +26,11 @@ function parseFilter(raw: string | string[] | undefined): BankChipFilter {
   return 'all';
 }
 
-/** Questions: every released question, by subject. No cap, no cool-down. */
+/** Questions: every released question, by subject, plus saved bookmarks and look-alike contrast cards. */
 export default async function BankPage({
   searchParams,
 }: {
-  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]}>;
+  searchParams?: Promise<{f?: string | string[]; subject?: string | string[]; tab?: string | string[]}>;
 }) {
   await requireStudent();
   const params = searchParams ? await searchParams : {};
@@ -31,10 +38,11 @@ export default async function BankPage({
   const requestedSubject = typeof rawSubject === 'string' ? rawSubject.trim() : '';
   if (requestedSubject) redirect(`/bank/${encodeURIComponent(requestedSubject)}`);
 
-  const [subjects, poolCounts, savedSize] = await Promise.all([
+  const [subjects, poolCounts, savedSize, contrasts] = await Promise.all([
     bankSubjects(),
     bankPoolSourceCounts(null, null, 'any').then((c) => c ?? bankSourceCounts(null)),
     getSetSize(),
+    listReleasedContrasts(),
   ]);
   if (!subjects) redirect('/');
   const total = subjects.reduce((s, x) => s + x.total, 0);
@@ -42,6 +50,8 @@ export default async function BankPage({
   const correct = subjects.reduce((s, x) => s + x.correct, 0);
   const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const initialFilter = parseFilter(params?.f);
+  const initialTab = parseBankTab(params?.tab);
+  const savedSeed = randomBytes(16).toString('hex');
 
   return (
     <main className="student-main rd-bank-page">
@@ -57,20 +67,16 @@ export default async function BankPage({
         </div>
       </div>
 
-      {subjects.length === 0 ? (
-        <div className="student-stack" style={{marginTop: 18}}>
-          <EmptyState
-            title="No questions yet."
-            body="Questions appear here once they pass review."
-            action={<LinkButton href="/" variant="secondary">Back to home</LinkButton>}
-          />
-        </div>
-      ) : (
-        <>
-          <SetBuilder subjects={subjects} initialCounts={poolCounts} initialSetSize={savedSize} />
-          <BankFilterList subjects={subjects} total={total} initialFilter={initialFilter} />
-        </>
-      )}
+      <BankHub
+        subjects={subjects}
+        total={total}
+        poolCounts={poolCounts}
+        savedSize={savedSize}
+        contrasts={contrasts ?? []}
+        initialFilter={initialFilter}
+        initialTab={initialTab}
+        savedSeed={savedSeed}
+      />
     </main>
   );
 }

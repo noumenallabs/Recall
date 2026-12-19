@@ -4,7 +4,7 @@ import Today from '../components/student/Today';
 import {HomeSkeleton} from '../components/student/LoadingSkeletons';
 import Landing from '../components/Landing';
 import {authConfig} from '../lib/session';
-import {activity, home, myRole, onboardingState, overview, progress, queueCounts, resolvedIssuesCount} from '../lib/traps';
+import {activity, home, myRole, onboardingState, progress, queueCounts, resolvedIssuesCount, todayTrapSummary} from '../lib/traps';
 import {onboardingEnabled} from '../lib/onboarding';
 import {BottomNav, StudentAppBar} from '../components/ui';
 import {AccessShell} from './shell';
@@ -13,8 +13,8 @@ export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
 async function StudentHomeContent({obOn}: {obOn: boolean}) {
- const [data, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
-  overview(),
+ const [trapSummary, prog, h, act, ob, queues, resolvedIssues] = await Promise.all([
+  todayTrapSummary(),
   progress(),
   home(),
   activity(7),
@@ -22,7 +22,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
   queueCounts(),
   resolvedIssuesCount(),
  ]);
- if (!data || !prog || !h) {
+ if (!prog || !h) {
   return (
    <article className="error-view">
     <p className="eyebrow">RECALL</p>
@@ -34,7 +34,7 @@ async function StudentHomeContent({obOn}: {obOn: boolean}) {
  const firstWeek = obOn && ob ? {items: ob.firstWeek, dismissed: ob.firstWeekDismissedAt !== null} : null;
  return (
   <Today
-   overview={data}
+   trapSummary={trapSummary}
    progress={prog}
    home={h}
    activityDays={act}

@@ -179,7 +179,7 @@ export function SetBuilder({
           : `Start practice (up to ${fmt(sourceSum)})`;
 
   return (
-    <details className="student-more" style={{marginTop: 16, marginBottom: 16}}>
+    <details className="student-more rd-bank-builder__details">
       <summary>Build a custom set</summary>
       <div className="student-more__body">
         <div className="student-section">
