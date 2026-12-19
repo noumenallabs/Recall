@@ -12,6 +12,7 @@ import {formatReviewDue, getSubmitButtonLabel} from '../../lib/practice-session'
 import {todayLocal} from './format';
 import {FocusHeader} from './FocusHeader';
 import {QuestionView} from './QuestionView';
+import {useShortcutsEnabled} from './usePracticeSession';
 import type {StudentActions} from './actions';
 
 const REASONS = [
@@ -137,6 +138,7 @@ export type PracticeSessionShellProps = {
   reveal: Graded | null;
   exam?: 'neetpg' | 'inicet';
   preview?: boolean;
+  showShortcuts?: boolean;
 
   /** Shared hook state */
   act: StudentActions;
@@ -200,6 +202,7 @@ export function PracticeSessionShell({
   reveal,
   exam = 'neetpg',
   preview = false,
+  showShortcuts,
   act,
   intervalPreview,
   saved,
@@ -225,6 +228,8 @@ export function PracticeSessionShell({
   nextLabel,
   checkLabel = 'Check answer',
 }: PracticeSessionShellProps) {
+  const [shortcutsEnabled] = useShortcutsEnabled();
+  const effectiveShowShortcuts = showShortcuts ?? shortcutsEnabled;
   const dueText = formatReviewDue(reveal?.dueOn, typeof window !== 'undefined' ? todayLocal() : null);
   const canSubmit = !skippable && selected.length > 0 && (!askConfidence || confidence !== null);
   const submitLabel = getSubmitButtonLabel({
@@ -306,7 +311,7 @@ export function PracticeSessionShell({
           confidence={confidence}
           onConfidence={onConfidence}
           intervalPreview={intervalPreview}
-          showShortcuts
+          showShortcuts={effectiveShowShortcuts}
           exam={exam}
           saved={saved}
           onToggleSave={onToggleSave}

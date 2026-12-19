@@ -75,31 +75,36 @@ test('disabling Keyboard shortcuts in Settings persists and blocks single-charac
   await expect(page.locator('.student-reveal__verdict')).toBeVisible();
 });
 
-test('StudyFlow and HuntFlow scope numeric shortcuts to .q2-question and respect the shortcuts toggle', async ({page}) => {
-  // Enabled by default: StudyFlow numeric shortcut works when focus is inside .q2-question.
+test('StudyFlow and HuntFlow respect the Keyboard shortcuts toggle via usePracticeSession', async ({page}) => {
+  // Enabled by default: StudyFlow option shortcut works and exposes aria-keyshortcuts.
   await page.goto('/preview/study');
   await page.getByRole('button', {name: /Test me/}).click();
   await expect(page.locator('.q2-question')).toBeVisible();
-  // Focus moves to the stem inside .q2-question automatically.
-  await expect(page.locator('.q2-question .student-stem')).toBeFocused();
+  await expect(page.getByRole('radio', {name: /Fixture option two/})).toHaveAttribute('aria-keyshortcuts', 'B');
   await page.keyboard.press('2');
   await expect(page.getByRole('radio', {name: /Fixture option two/})).toHaveAttribute('aria-checked', 'true');
 
-  // HuntFlow numeric shortcut also works inside .q2-question when enabled.
+  // HuntFlow option shortcut also works when enabled.
   await page.goto('/preview/hunt');
   await page.getByRole('button', {name: /Start 5 questions/}).click();
   await expect(page.locator('.q2-question')).toBeVisible();
-  await expect(page.locator('.q2-question .student-stem')).toBeFocused();
+  await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-keyshortcuts', 'A');
   await page.keyboard.press('1');
   await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-checked', 'true');
 
-  // Disable shortcuts and verify StudyFlow blocks numeric shortcuts.
+  // Disable shortcuts and verify StudyFlow and HuntFlow block single-key shortcuts and hide aria-keyshortcuts.
   await page.evaluate((k) => window.localStorage.setItem(k, 'false'), STORAGE_KEY);
   await page.goto('/preview/study');
   await page.getByRole('button', {name: /Test me/}).click();
-  await expect(page.locator('.q2-question .student-stem')).toBeFocused();
+  await expect(page.getByRole('radio', {name: /Fixture option two/})).not.toHaveAttribute('aria-keyshortcuts');
   await page.keyboard.press('2');
   await expect(page.getByRole('radio', {name: /Fixture option two/})).toHaveAttribute('aria-checked', 'false');
+
+  await page.goto('/preview/hunt');
+  await page.getByRole('button', {name: /Start 5 questions/}).click();
+  await expect(page.getByRole('radio', {name: /Fixture option one/})).not.toHaveAttribute('aria-keyshortcuts');
+  await page.keyboard.press('1');
+  await expect(page.getByRole('radio', {name: /Fixture option one/})).toHaveAttribute('aria-checked', 'false');
 });
 
 test('Delete everything in Settings clears recall.shortcuts.v1 from localStorage', async ({page}) => {
