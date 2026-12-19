@@ -28,6 +28,10 @@ jobs:
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     environment:
       name: production
       url: ${{ steps.deploy.outputs.url }}
@@ -42,12 +46,78 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Deploy this commit to production (Vercel builds it)
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Pull Vercel production project settings
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          ./node_modules/.bin/vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build production artifacts in CI
+        id: build
+        run: |
+          set -euo pipefail
+          commit_sha=$(git rev-parse HEAD)
+          echo "commit_sha=$commit_sha" >> "$GITHUB_OUTPUT"
+          RECALL_BUILD_SHA="$commit_sha" ./node_modules/.bin/vercel build --prod
+      - name: Generate deterministic SHA-256 release manifest
+        id: manifest
+        run: |
+          set -euo pipefail
+          test -d .vercel/output
+          commit_sha="${{ steps.build.outputs.commit_sha }}"
+          manifest_name="recall-release-manifest-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          manifest_filename="${manifest_name}.sha256"
+          manifest_path="$RUNNER_TEMP/$manifest_filename"
+          {
+            printf '# commit: %s\n' "$commit_sha"
+            sha256sum package-lock.json
+            find .vercel/output -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum
+          } > "$manifest_path"
+          grep -q '  \.vercel/output/' "$manifest_path"
+          manifest_sha256=$(sha256sum "$manifest_path" | awk '{print $1}')
+          {
+            echo "manifest_name=$manifest_name"
+            echo "manifest_filename=$manifest_filename"
+            echo "manifest_path=$manifest_path"
+            echo "manifest_sha256=$manifest_sha256"
+          } >> "$GITHUB_OUTPUT"
+      - name: Upload release SHA-256 manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.manifest.outputs.manifest_name }}
+          path: ${{ steps.manifest.outputs.manifest_path }}
+          if-no-files-found: error
+      - name: Attest build provenance
+        id: attest
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: ${{ steps.manifest.outputs.manifest_path }}
+      - name: Deploy prebuilt artifacts to production
         id: deploy
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
-          url=$(npx --yes vercel@69.1.0 deploy --prod --yes --token="$VERCEL_TOKEN")
+          commit_sha="${{ steps.build.outputs.commit_sha }}"
+          manifest_name="${{ steps.manifest.outputs.manifest_name }}"
+          manifest_filename="${{ steps.manifest.outputs.manifest_filename }}"
+          manifest_sha256="${{ steps.manifest.outputs.manifest_sha256 }}"
+          url=$(./node_modules/.bin/vercel deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN")
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Deployed $(git rev-parse --short HEAD) to $url" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "### Production Deployment Provenance"
+            echo ""
+            echo "- **Commit SHA:** \`$commit_sha\`"
+            echo "- **Deployment URL:** $url"
+            echo "- **Release manifest artifact:** \`$manifest_name\`"
+            echo "- **Manifest SHA-256:** \`$manifest_sha256\`"
+            echo ""
+            echo "Verify the downloaded manifest attestation with:"
+            echo ""
+            echo '```sh'
+            echo "gh attestation verify $manifest_filename --repo $GITHUB_REPOSITORY"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
