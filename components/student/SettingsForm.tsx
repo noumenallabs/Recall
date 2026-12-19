@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, TextField} from '../ui';
+import {Button, LinkButton, SegmentedTabs, TextField} from '../ui';
 import type {ConceptRow, Prefs, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {buildAnkiTsv} from '../../lib/calibration';
@@ -442,26 +442,17 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
-            <div className="rd-set-seg" role="radiogroup" aria-label="Exam">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'neetpg'}
-                className={`rd-set-seg__btn${exam === 'neetpg' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('neetpg')}
-              >
-                NEET PG
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'inicet'}
-                className={`rd-set-seg__btn${exam === 'inicet' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('inicet')}
-              >
-                INI-CET
-              </button>
-            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Exam"
+              value={exam}
+              onChange={handleExam}
+              items={[
+                {id: 'neetpg', label: 'NEET PG'},
+                {id: 'inicet', label: 'INI-CET'},
+              ]}
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
