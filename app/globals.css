@@ -220,6 +220,9 @@
   --container-narrow: 760px;
   --container-wide: 1040px;
   --nav-h: 56px;
+  --dur-fast: 80ms;
+  --dur-base: 150ms;
+  --dur-slow: 200ms;
   --ease-out: cubic-bezier(.2,.7,.2,1);
 }
 
@@ -511,7 +514,13 @@ main:has(.workspace) {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.ui-segmented__item:not(:disabled):active {
+  transform: scale(0.97);
 }
 
 .ui-segmented__item:hover:not([data-active="true"]):not(:disabled) {
@@ -1098,7 +1107,7 @@ article {
 }
 
 .ui-sheet[open] {
-  animation: ui-rise 150ms var(--ease-out);
+  animation: ui-rise var(--dur-base) var(--ease-out);
 }
 
 .ui-sheet::backdrop {
@@ -1162,7 +1171,7 @@ article {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
-  animation: ui-rise 150ms var(--ease-out);
+  animation: ui-rise var(--dur-base) var(--ease-out);
 }
 
 /* ---------- Empty state and progress ---------- */
@@ -1201,10 +1210,12 @@ article {
 }
 
 .ui-progress__bar {
+  width: 100%;
   height: 100%;
   background: var(--accent);
   border-radius: inherit;
-  transition: width 150ms var(--ease-out);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 /* ---------- Reviewer-desk classes (kept working with the tokens above) ---------- */
@@ -2336,7 +2347,7 @@ textarea[aria-invalid="true"] {
   background: var(--surface);
   border-radius: 50%;
   box-shadow: var(--shadow-1);
-  transition: transform 150ms var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .student-switch input:checked {
@@ -3999,7 +4010,7 @@ main:has(.guide) {
   position: relative;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 80ms ease, opacity 80ms ease;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 }
 .ui-nav__link:active,
 .ui-topnav__link:active { transform: scale(0.96); }
@@ -4026,7 +4037,7 @@ main:has(.guide) {
 }
 
 .student-main,
-main { transition: opacity 120ms ease; }
+main { transition: opacity var(--dur-base) var(--ease-out); }
 /* While a tapped tab's page renders, the current page dims and stops taking taps, so the press is
    visibly received. Pure CSS off the pending mark, so pages work unchanged without JavaScript. */
 body:has(.ui-nav__pending[data-pending="true"]) main {
@@ -4638,10 +4649,12 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 
 .q2-header__bar-fill {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--accent);
   border-radius: inherit;
-  transition: width 150ms var(--ease-out);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 
