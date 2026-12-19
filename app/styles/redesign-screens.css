@@ -286,6 +286,19 @@
   margin-top: 24px;
 }
 
+.rd-bank-concepts-error {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rd-bank-concepts-error p {
+  margin: 0;
+}
+
 .rd-bank-hub {
   margin-top: 14px;
 }
