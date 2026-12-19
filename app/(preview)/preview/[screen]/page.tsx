@@ -136,7 +136,12 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return q('state') === 'first' ? (
         <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
-        <Today trapSummary={TRAP_SUMMARY} progress={PROGRESS} home={HOME} />
+        <Today
+          trapSummary={TRAP_SUMMARY}
+          progress={PROGRESS}
+          home={HOME}
+          queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
+        />
       );
     case 'practice':
       return <QuizFlow mode="daily" items={QUIZ} answeredBefore={7} preview />;
