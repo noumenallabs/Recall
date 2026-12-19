@@ -19,7 +19,22 @@ async function signIn(page:Page,email:string){
  await page.getByLabel('Email code').fill((await code(email))!);
  await page.getByRole('button',{name:'Sign in',exact:true}).click();
 }
-const axe=async(page:Page)=>{const v=(await new AxeBuilder({page}).analyze()).violations;for(const x of v)console.log('AXE',x.id,JSON.stringify(x.nodes.map(n=>[n.target,n.any[0]?.message])));expect(v.map(x=>x.id)).toEqual([]);};
+const axe = async (page: Page) => {
+  // Next.js 16 streaming metadata briefly removes and re-inserts <title> during
+  // background router.refresh() / revalidatePath() reconciliation. Wait for a
+  // non-empty title and re-run if <title> was swapped mid-analysis.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await expect(page).toHaveTitle(/\S/);
+    const v = (await new AxeBuilder({page}).analyze()).violations;
+    if (v.length === 1 && v[0].id === 'document-title' && attempt < 2) {
+      await page.waitForTimeout(150);
+      continue;
+    }
+    for (const x of v) console.log('AXE', x.id, JSON.stringify(x.nodes.map((n) => [n.target, n.any[0]?.message])));
+    expect(v.map((x) => x.id)).toEqual([]);
+    return;
+  }
+};
 
 test('student: log a GT, read the receipt, study a released card, keys stay on the server',async({page})=>{
  const bodies:string[]=[];
