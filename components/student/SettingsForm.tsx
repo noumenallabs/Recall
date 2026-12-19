@@ -3,7 +3,7 @@
 import {useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
-import {Button, LinkButton, TextField} from '../ui';
+import {Button, LinkButton, SegmentedTabs, TextField} from '../ui';
 import type {ConceptRow, Prefs, Subject} from '../../lib/traps';
 import {examMeta} from '../../lib/onboarding';
 import {buildAnkiTsv} from '../../lib/calibration';
@@ -79,11 +79,9 @@ export function SettingsForm({
   const act = preview ? previewActions : realActions;
   const [exam, setExam] = useState<Prefs['exam']>(initial.exam);
   const [showMarks, setShowMarks] = useState(initial.showMarks);
-  const [reminder, setReminder] = useState(initial.reminder ?? '');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{tone: 'ok' | 'error'; text: string} | null>(null);
 
-  const [timeOpen, setTimeOpen] = useState(false);
   const [ankiImportOpen, setAnkiImportOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -111,13 +109,13 @@ export function SettingsForm({
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
-  async function savePrefs(next: {exam: Prefs['exam']; showMarks: boolean; reminder: string}) {
+  async function savePrefs(next: {exam: Prefs['exam']; showMarks: boolean}) {
     setSaving(true);
     setStatus(null);
     const r = await act.setPrefsAction({
       exam: next.exam,
       showMarks: next.showMarks,
-      reminder: next.reminder === '' ? null : next.reminder,
+      reminder: initial.reminder ?? null,
     });
     setSaving(false);
     setStatus(r.ok ? {tone: 'ok', text: 'Saved.'} : {tone: 'error', text: r.message});
@@ -126,18 +124,13 @@ export function SettingsForm({
   function handleExam(nextExam: Prefs['exam']) {
     if (nextExam === exam) return;
     setExam(nextExam);
-    void savePrefs({exam: nextExam, showMarks, reminder});
+    void savePrefs({exam: nextExam, showMarks});
   }
 
   function handleShowMarks() {
     const nextShow = !showMarks;
     setShowMarks(nextShow);
-    void savePrefs({exam, showMarks: nextShow, reminder});
-  }
-
-  function handleReminder(nextReminder: string) {
-    setReminder(nextReminder);
-    void savePrefs({exam, showMarks, reminder: nextReminder});
+    void savePrefs({exam, showMarks: nextShow});
   }
 
   async function showTipsAgain() {
@@ -449,33 +442,24 @@ export function SettingsForm({
             <div className="rd-set-row__main">
               <p className="rd-set-row__title">Exam</p>
             </div>
-            <div className="rd-set-seg" role="radiogroup" aria-label="Exam">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'neetpg'}
-                className={`rd-set-seg__btn${exam === 'neetpg' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('neetpg')}
-              >
-                NEET PG
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={exam === 'inicet'}
-                className={`rd-set-seg__btn${exam === 'inicet' ? ' rd-set-seg__btn--on' : ''}`}
-                onClick={() => handleExam('inicet')}
-              >
-                INI-CET
-              </button>
-            </div>
+            <SegmentedTabs
+              mode="radiogroup"
+              size="compact"
+              label="Exam"
+              value={exam}
+              onChange={handleExam}
+              items={[
+                {id: 'neetpg', label: 'NEET PG'},
+                {id: 'inicet', label: 'INI-CET'},
+              ]}
+            />
           </div>
 
           <div className="rd-set-row rd-set-row--static rd-set-row--rule">
             <div className="rd-set-row__main">
               <p className="rd-set-row__title" id="marks-label">Show marks lost</p>
               <p className="rd-meta rd-set-row__sub" id="marks-hint">
-                Uses your exam&apos;s marking, {shortMarking(exam)}
+                Shown on your Mark sheet using {shortMarking(exam)} marking.
               </p>
             </div>
             <button
@@ -490,43 +474,6 @@ export function SettingsForm({
               <span className="rd-switch__thumb" />
             </button>
           </div>
-
-          <button
-            type="button"
-            className="rd-set-row rd-set-row--rule"
-            aria-expanded={timeOpen}
-            onClick={() => setTimeOpen((v) => !v)}
-          >
-            <span className="rd-set-row__main">
-              <span className="rd-set-row__title">Study time</span>
-              <span className="rd-meta rd-set-row__sub">Saved only. No reminders yet.</span>
-            </span>
-            <span className="rd-meta rd-set-row__val">{reminder || 'Not set'}</span>
-            <Chevron open={timeOpen} />
-          </button>
-          {timeOpen ? (
-            <div className="rd-set-expand">
-              <div className="rd-set-time-controls">
-                <TextField
-                  label="Preferred study time (optional)"
-                  type="time"
-                  value={reminder}
-                  onChange={(e) => handleReminder(e.target.value)}
-                  hint="Saved only. No reminders yet."
-                />
-                {reminder ? (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={() => handleReminder('')}
-                    style={{marginTop: 8}}
-                  >
-                    Clear study time
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
         </div>
       </section>
 
@@ -542,7 +489,7 @@ export function SettingsForm({
             <span className="rd-set-row__main">
               <span className="rd-set-row__title">Download my study history</span>
               <span className="rd-meta rd-set-row__sub">
-                JSON copy of your answers, logs and settings. Not a sign-in or restore code.
+                A backup file of your answers, logs, and settings (JSON format). Not a sign-in or restore code.
               </span>
             </span>
             <DownloadIcon />

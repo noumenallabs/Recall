@@ -173,6 +173,21 @@ export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:num
   return {ok:false,message:'Check your mock answer.'} as const;
  return run(()=>traps.saveMockAnswer(input));
 }
+const MAX_MOCK_ANSWER_BATCH=200;
+export async function saveMockAnswersAction(input:{sessionId:string;answers:traps.MockAnswerInput[]}){
+ if(!input||!uuid.test(input.sessionId)||!Array.isArray(input.answers)
+  ||input.answers.length<1||input.answers.length>MAX_MOCK_ANSWER_BATCH)
+  return {ok:false,message:'Check your mock answers.'} as const;
+ for(const a of input.answers){
+  if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
+   ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
+   ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean')
+   return {ok:false,message:'Check your mock answers.'} as const;
+ }
+ return run(()=>traps.saveMockAnswers(input));
+}
 export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
  const r=await run(()=>traps.submitMock(sessionId));
@@ -197,7 +212,10 @@ export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
  const r=await run(()=>traps.setPrefs(p));
- if(r.ok)revalidatePath('/settings');
+ if(r.ok){
+  revalidatePath('/settings');
+  revalidatePath('/progress');
+ }
  return r;
 }
 export async function deleteMyDataAction(confirm:string){
