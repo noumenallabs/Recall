@@ -1,6 +1,6 @@
 'use server';
 
-import {asVerified, errorCode} from '../lib/session';
+import {asVerifiedPipelined, errorCode} from '../lib/session';
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const kinds = ['answer_key', 'wording', 'media', 'explanation'];
@@ -12,12 +12,11 @@ export async function reportQuestionIssue(input: {itemId: string; versionId: str
   }
   const note = typeof input.note === 'string' && input.note.trim() ? input.note.trim().slice(0, 500) : null;
   try {
-    const saved = await asVerified(async db => {
-      const {rows} = await db.query('select traps.report_question_issue($1::uuid,$2::uuid,$3,$4) as saved',
-        [input.itemId, input.versionId, input.kind, note]);
-      return rows[0]?.saved === true;
-    });
-    if (saved) return {ok: true} as const;
+    const r = await asVerifiedPipelined<{saved?: boolean}>(
+      'select traps.report_question_issue($1::uuid,$2::uuid,$3,$4) as saved',
+      [input.itemId, input.versionId, input.kind, note],
+    );
+    if (r?.rows[0]?.saved === true) return {ok: true} as const;
     return {ok: false, message: 'Your session ended. Reopen Recall and try again.'} as const;
   } catch (error) {
     return {ok: false, message: errorCode(error) === '55000'

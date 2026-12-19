@@ -12,8 +12,8 @@ export {Card} from './Card';
 export type {CardProps} from './Card';
 export {Stat} from './Stat';
 export type {StatProps} from './Stat';
-export {TextField, NumberField, DateField, SelectField} from './Field';
-export type {TextFieldProps, NumberFieldProps, DateFieldProps, SelectFieldProps} from './Field';
+export {TextField, NumberField, DateField, SelectField, TextareaField} from './Field';
+export type {TextFieldProps, NumberFieldProps, DateFieldProps, SelectFieldProps, TextareaFieldProps} from './Field';
 export {Chip, Tag} from './Chip';
 export type {ChipProps} from './Chip';
 export {OptionButton} from './OptionButton';
@@ -22,6 +22,8 @@ export {ConfidenceStrip, formatIntervalDays} from './ConfidenceStrip';
 export type {Confidence, ConfidencePreview, ConfidenceStripProps} from './ConfidenceStrip';
 export {Sheet} from './Sheet';
 export type {SheetProps} from './Sheet';
+export {useDialogFocusTrap, restoreDialogFocus} from './useDialogFocusTrap';
+export type {UseDialogFocusTrapOptions} from './useDialogFocusTrap';
 export {ToastProvider, useToast} from './Toast';
 export {EmptyState} from './EmptyState';
 export type {EmptyStateProps} from './EmptyState';
@@ -36,3 +38,10 @@ export {ShareBar} from './ShareBar';
 export type {ShareBarProps} from './ShareBar';
 export {Timeline} from './Timeline';
 export type {TimelineProps, TimelineStep, TimelineStepState} from './Timeline';
+export {SegmentedTabs} from './SegmentedTabs';
+export type {
+  SegmentedTabButtonItem,
+  SegmentedTabLinkItem,
+  SegmentedTabsProps,
+  SegmentedTabsSize,
+} from './SegmentedTabs';

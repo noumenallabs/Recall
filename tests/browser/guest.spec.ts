@@ -441,6 +441,128 @@ test('the guide page plays the three-minute tour in a same-site frame',async({pa
  expect((await request.get('/guide')).headers()['x-frame-options']).toBe('DENY');
 });
 
+test('HomeTour traps keyboard focus, marks background landmarks inert, and restores focus on Escape and Done',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:startName}).click();
+ await expect(page.getByRole('heading',{name:'Baseline check'})).toBeVisible();
+ await page.goto('/');
+ await expect(page.locator('#home-h1')).toBeVisible();
+
+ // Open the tour from the offer banner (which unmounts its trigger button on start).
+ const showMe=page.getByRole('button',{name:'Show me'});
+ await expect(showMe).toBeVisible();
+ await showMe.click();
+
+ const dialog=page.locator('.tour__card[role="dialog"][aria-modal="true"]');
+ await expect(dialog).toBeVisible();
+ await expect(dialog).toBeFocused();
+
+ // Background landmarks are inert and aria-hidden while touring; .tour is a direct child of body.
+ const whileTouring=await page.evaluate(()=>{
+  const tour=document.querySelector('.tour');
+  const main=document.querySelector('body > main.student-main');
+  const header=document.querySelector('body > header');
+  const nav=document.querySelector('body > nav');
+  return {
+   tourParentIsBody:tour?.parentElement===document.body,
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+   headerInert:header?.hasAttribute('inert')??false,
+   headerAriaHidden:header?.getAttribute('aria-hidden')??null,
+   navInert:nav?.hasAttribute('inert')??false,
+   navAriaHidden:nav?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(whileTouring).toEqual({
+  tourParentIsBody:true,
+  mainInert:true,
+  mainAriaHidden:'true',
+  headerInert:true,
+  headerAriaHidden:'true',
+  navInert:true,
+  navAriaHidden:'true',
+ });
+
+ // Tab and Shift+Tab stay confined and cycle inside .tour__card.
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Skip tour'})).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Next'})).toBeFocused();
+ // Wrapping forward from last button returns to first button inside the dialog.
+ await page.keyboard.press('Tab');
+ await expect(dialog.getByRole('button',{name:'Skip tour'})).toBeFocused();
+ // Wrapping backward from first button jumps to last button inside the dialog.
+ await page.keyboard.press('Shift+Tab');
+ await expect(dialog.getByRole('button',{name:'Next'})).toBeFocused();
+
+ // Advance to step 2 and verify focus moves to the dialog and traps all three buttons.
+ await page.keyboard.press('Enter');
+ await expect(dialog.getByRole('button',{name:'Back'})).toBeVisible();
+ await expect(dialog).toBeFocused();
+ await page.keyboard.press('Shift+Tab');
+ await expect(dialog.getByRole('button',{name:/^(Next|Done)$/})).toBeFocused();
+
+ // Pressing Escape closes the tour, clears inert/aria-hidden on landmarks, and restores focus to #home-h1.
+ await page.keyboard.press('Escape');
+ await expect(dialog).toHaveCount(0);
+ const afterEscape=await page.evaluate(()=>{
+  const active=document.activeElement as HTMLElement|null;
+  const main=document.querySelector('main.student-main');
+  const header=document.querySelector('header');
+  const nav=document.querySelector('nav');
+  const svgDefs=document.querySelector('body > svg');
+  return {
+   activeId:active?.id??'',
+   activeTag:active?.tagName??'',
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+   headerInert:header?.hasAttribute('inert')??false,
+   headerAriaHidden:header?.getAttribute('aria-hidden')??null,
+   navInert:nav?.hasAttribute('inert')??false,
+   navAriaHidden:nav?.getAttribute('aria-hidden')??null,
+   svgDefsInert:svgDefs?.hasAttribute('inert')??false,
+   svgDefsAriaHidden:svgDefs?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(afterEscape.activeTag).not.toBe('BODY');
+ expect(afterEscape.activeId==='home-h1'||afterEscape.activeTag==='MAIN').toBe(true);
+ expect(afterEscape.mainInert).toBe(false);
+ expect(afterEscape.mainAriaHidden).toBeNull();
+ expect(afterEscape.headerInert).toBe(false);
+ expect(afterEscape.headerAriaHidden).toBeNull();
+ expect(afterEscape.navInert).toBe(false);
+ expect(afterEscape.navAriaHidden).toBeNull();
+ expect(afterEscape.svgDefsInert).toBe(false);
+ expect(afterEscape.svgDefsAriaHidden).toBe('true');
+
+ // Re-opening via /?tour=1 and completing via Done also restores focus and clears inert background.
+ await page.goto('/?tour=1');
+ await expect(dialog).toBeVisible();
+ for(let step=0;step<5;step++){
+  const done=dialog.getByRole('button',{name:'Done'});
+  if(await done.count()>0){
+   await done.click();
+   break;
+  }
+  await dialog.getByRole('button',{name:'Next'}).click();
+ }
+ await expect(dialog).toHaveCount(0);
+ const afterDone=await page.evaluate(()=>{
+  const active=document.activeElement as HTMLElement|null;
+  const main=document.querySelector('main.student-main');
+  return {
+   activeId:active?.id??'',
+   activeTag:active?.tagName??'',
+   mainInert:main?.hasAttribute('inert')??false,
+   mainAriaHidden:main?.getAttribute('aria-hidden')??null,
+  };
+ });
+ expect(afterDone.activeTag).not.toBe('BODY');
+ expect(afterDone.activeId==='home-h1'||afterDone.activeTag==='MAIN').toBe(true);
+ expect(afterDone.mainInert).toBe(false);
+ expect(afterDone.mainAriaHidden).toBeNull();
+});
+
 test('landing TrapUnderline aligns with Recall and selected mock cards do not use solid --accent',async({page})=>{
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
   await page.setViewportSize(viewport);

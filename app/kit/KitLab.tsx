@@ -17,6 +17,7 @@ import {
   Progress,
   PwaManager,
   ReviewBadge,
+  SegmentedTabs,
   SelectField,
   ShareBar,
   Stat,
@@ -180,6 +181,7 @@ export function KitLab() {
   const [theme, setTheme] = useState<Theme>('light');
   const [activeCategory, setActiveCategory] = useState<Category>('primitives');
   const [paletteIndex, setPaletteIndex] = useState(2);
+  const [segmentedTab, setSegmentedTab] = useState<'all' | 'saved' | 'contrasts'>('all');
 
   return (
     <ToastProvider>
@@ -270,6 +272,30 @@ export function KitLab() {
                 </div>
                 <p className="kit-note">Bottom navigation, shown inline. Log a miss is active.</p>
                 <BottomNav inline activePath="/log" label={`Primary, bottom bar demo, ${theme}`} />
+                <p className="kit-note">Segmented tabs (tablist and compact variants).</p>
+                <SegmentedTabs
+                  mode="tablist"
+                  label="Questions hub tabs demo"
+                  value={segmentedTab}
+                  onChange={setSegmentedTab}
+                  items={[
+                    {id: 'all', label: 'All'},
+                    {id: 'saved', label: 'Saved', count: 3},
+                    {id: 'contrasts', label: 'Contrasts', count: 2},
+                  ]}
+                />
+                <SegmentedTabs
+                  mode="radiogroup"
+                  size="compact"
+                  label="Compact segmented demo"
+                  value={segmentedTab}
+                  onChange={setSegmentedTab}
+                  items={[
+                    {id: 'all', label: 'All'},
+                    {id: 'saved', label: 'Saved'},
+                    {id: 'contrasts', label: 'Contrasts'},
+                  ]}
+                />
               </div>
 
               <div className="kit-section kit-stack">

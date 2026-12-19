@@ -9,14 +9,14 @@ import {ReceiptView} from '../../../../components/student/ReceiptView';
 import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
+import {BankHub} from '../../../../components/student/BankHub';
+import {parseBankTab} from '../../../../lib/bank-tabs';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
 import {MockExamFlow} from '../../../../components/student/MockExamFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
-import {BankFilterList} from '../../../../components/student/BankFilterList';
-import {SetBuilder} from '../../../../components/student/SetBuilder';
 import {SubjectPracticeShell} from '../../../../components/student/SubjectPracticeShell';
 import {FocusHeader} from '../../../../components/student/FocusHeader';
 import {ReviewProvenance} from '../../../../components/student/ReviewProvenance';
@@ -39,6 +39,7 @@ import type {
   QuizItem,
   Receipt,
   StudyCard,
+  TodayTrapSummary,
 } from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
@@ -63,7 +64,12 @@ const OVERVIEW: Overview = {
   prefs: {exam: 'neetpg', showMarks: false, reminder: null},
 };
 
-const EMPTY_OVERVIEW: Overview = {concepts: [], gts: [], prefs: null};
+const TRAP_SUMMARY: TodayTrapSummary = {
+  studyableTraps: 1,
+  latestGt: {gtId: UUID, name: 'Fixture GT 3', traps: 3},
+};
+
+const EMPTY_TRAP_SUMMARY: TodayTrapSummary = {studyableTraps: 0, latestGt: null};
 
 const PROGRESS: Progress = {
   streak: 4, answered: 86, answeredToday: 7, dailyDoneToday: 7, dueToday: 5, dailySize: 20,
@@ -323,34 +329,62 @@ function screen(name: string, query: Record<string, string | string[] | undefine
   switch (name) {
     case 'today':
       return q('state') === 'first' ? (
-        <Today overview={EMPTY_OVERVIEW} progress={FIRST_PROGRESS} home={FIRST_HOME} />
+        <Today trapSummary={EMPTY_TRAP_SUMMARY} progress={FIRST_PROGRESS} home={FIRST_HOME} />
       ) : (
         <Today
-          overview={OVERVIEW}
+          trapSummary={TRAP_SUMMARY}
           progress={PROGRESS}
           home={HOME}
           queues={{slipping: 5, recentMistakes: 8, confidentMisses: 14}}
         />
       );
     case 'bank': {
+      const emptySaved = q('state') === 'empty';
       const total = BANK_SUBJECTS.reduce((s, x) => s + x.total, 0);
-      const answered = BANK_SUBJECTS.reduce((s, x) => s + x.answered, 0);
-      const correct = BANK_SUBJECTS.reduce((s, x) => s + x.correct, 0);
-      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const bankContrasts = [
+        {
+          cardId: '00000000-0000-4000-8000-0000000000c1',
+          versionId: '11111111-0000-4000-8000-0000000000c1',
+          conceptA: 'FIX-a',
+          conceptB: 'FIX-b',
+          titleA: 'Fixture condition A',
+          titleB: 'Fixture condition B',
+          subject: 'Medicine',
+          rows: [{feature: 'Key finding', a: 'Finding A', b: 'Finding B'}],
+          tell: 'Placeholder distinguishing feature separating condition A from condition B.',
+          sources: [],
+          reviewBasis: 'clinician' as const,
+        },
+        {
+          cardId: '00000000-0000-4000-8000-0000000000c2',
+          versionId: '11111111-0000-4000-8000-0000000000c2',
+          conceptA: 'FIX-c',
+          conceptB: 'FIX-d',
+          titleA: 'Fixture syndrome C',
+          titleB: 'Fixture syndrome D',
+          subject: 'Pathology',
+          rows: [{feature: 'Biopsy', a: 'Pattern C', b: 'Pattern D'}],
+          tell: 'Placeholder biopsy hallmark that separates syndrome C from syndrome D.',
+          sources: [],
+          reviewBasis: 'clinician' as const,
+        },
+      ];
       return (
-        <>
+        <div className="rd-bank-page">
           <div className="rd-bank-head">
             <h1 className="rd-h1">Questions</h1>
-            <div className="student-actions-row">
-              <Link href="/mock" className="rd-link">Timed mock</Link>
-              <Link href="/progress" className="rd-link rd-num rd-bank-head__stat">
-                {n(answered)} answered · {pct}% right
-              </Link>
-            </div>
           </div>
-          <SetBuilder subjects={BANK_SUBJECTS} initialCounts={BANK_POOL_COUNTS} initialSetSize={20} preview />
-          <BankFilterList subjects={BANK_SUBJECTS} total={total} initialFilter="all" />
-        </>
+          <BankHub
+            subjects={BANK_SUBJECTS}
+            total={total}
+            poolCounts={{...BANK_POOL_COUNTS, saved: emptySaved ? 0 : 3}}
+            savedSize={20}
+            contrasts={bankContrasts}
+            initialTab={parseBankTab(q('tab'))}
+            savedSeed="00000000000000000000000000000001"
+            preview
+          />
+        </div>
       );
     }
     case 'bank-subject': {
@@ -435,14 +469,21 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <QuizFlow mode="diagnostic" items={QUIZ} preview />;
     case 'recheck':
       return <QuizFlow mode="recheck" items={QUIZ} answeredBefore={4} preview />;
-    case 'progress':
+    case 'progress': {
+      const previewExam = q('exam') === 'inicet' ? 'inicet' : 'neetpg';
+      const previewShowMarks = q('showMarks') !== '0' && q('showMarks') !== 'false';
+      const previewTargetSitting = q('targetSitting') ?? null;
       return (
         <ProgressView
           progress={q('state') === 'first' ? FIRST_PROGRESS : PROGRESS}
           home={q('state') === 'first' ? FIRST_HOME : HOME}
+          exam={previewExam}
+          showMarks={previewShowMarks}
+          targetSitting={previewTargetSitting}
           concepts={q('state') === 'first' ? [] : OVERVIEW.concepts}
         />
       );
+    }
     case 'log':
       return <LogFlow subjects={SUBJECTS} preview />;
     case 'study':
