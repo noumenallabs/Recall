@@ -576,10 +576,20 @@ main:has(.workspace) {
   text-decoration: none;
 }
 
-@media (max-width: 340px) {
+.ui-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+@media (max-width: 420px) {
   .ui-nav__link {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: -0.02em;
+    padding: var(--space-2) 2px;
   }
 }
 
