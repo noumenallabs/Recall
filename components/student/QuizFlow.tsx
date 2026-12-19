@@ -2,13 +2,11 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
-import {Clock, Flag} from 'lucide-react';
 import {Button, LinkButton, buttonClassName} from '../ui';
 import type {Confidence} from '../ui';
 import type {
   BankDifficulty,
   BankSource,
-  ContrastCard,
   DiagnosticSummary,
   Graded,
   PagedQuizItem,
@@ -23,22 +21,23 @@ import {
   shouldLoadAhead,
   type SetSize,
 } from '../../lib/paged-run';
-import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {
   resolveIntervalPreview,
   shouldFetchIntervalPreview,
   type FetchedIntervalPreview,
 } from '../../lib/interval-preview';
-import {chooseOption, newRequestKey, previewActions, realActions, replayAnswerAction} from './actions';
-import {QuestionView} from './QuestionView';
+import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
 import {report as reportPerf} from '../../lib/perf-client';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {AnswerStrip} from './charts/AnswerStrip';
 import {PairedRecall} from './PairedRecall';
 import {ExaminerScoreMark} from '../svg/Charts';
-import {MissReasonGlyph} from '../svg/ExamPrimitives';
 import {FirstQuestionNote} from './FirstQuestionNote';
+import {MissPicker, PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
+import {usePracticeSession} from './usePracticeSession';
+
+export {MissPicker};
 
 type QuizMode = 'daily' | 'diagnostic' | 'recheck' | 'blind' | 'bank';
 type Answer = {title: string; correct: boolean; sure: boolean};
@@ -95,21 +94,6 @@ const ANSWER_MODE = {
   bank: 'practice',
 } as const;
 
-function shortDate(iso?: string | null): string | null {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return null;
-  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-}
-
-function currentProfileScope(): string {
-  if (typeof window === 'undefined') return 'default';
-  try {
-    return window.localStorage.getItem('recall.profile') || 'default';
-  } catch {
-    return 'default';
-  }
-}
-
 export function QuizFlow({
   mode,
   items: initialItems,
@@ -156,17 +140,7 @@ export function QuizFlow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
   const [fetchedIntervalPreview, setFetchedIntervalPreview] = useState<FetchedIntervalPreview | null>(null);
-  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
-  const [saveBusy, setSaveBusy] = useState(false);
-  const [queuedCount, setQueuedCount] = useState(0);
-  const [queuedVersionChanged, setQueuedVersionChanged] = useState(0);
-  const [sessionExpired, setSessionExpired] = useState(false);
-  const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
-  const [flushing, setFlushing] = useState(false);
-  const flushingRef = useRef(false);
 
   // Paged run state: fetch cursor stays in memory only; resume cursor goes in the URL.
   const [hasMore, setHasMore] = useState<boolean>(() => Boolean(pagedRun?.initialHasMore));
@@ -181,7 +155,6 @@ export function QuizFlow({
 
   const requestKey = useRef<string | null>(null);
   const sending = useRef(false);
-  const questionRoot = useRef<HTMLDivElement>(null);
   const stem = useRef<HTMLHeadingElement>(null);
   const focusNewQuestion = useRef(false);
   const checkStartedAt = useRef<number | null>(null);
@@ -293,69 +266,6 @@ export function QuizFlow({
     return () => { alive = false; };
   }, [act, checkpointOpen, currentItem, finished, preview]);
 
-  // Flush any previously queued offline answers on mount and when back online
-  async function flushQueued() {
-    if (preview || typeof window === 'undefined') return;
-    const scope = currentProfileScope();
-    const pending = readOfflineQueue(window.localStorage, scope);
-    setQueuedCount(pending.length);
-    if (pending.length === 0) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-    if (flushingRef.current) return;
-    flushingRef.current = true;
-    setFlushing(true);
-    try {
-      const result = await flushOfflineQueue(
-        async (entry: OfflineAction) => {
-          const p = (entry.payload ?? entry) as {
-            itemId: string;
-            versionId: string;
-            selectedIndices: number[];
-            confidence: Confidence | null;
-            mode: string;
-            requestKey: string;
-          };
-          const r = await replayAnswerAction({
-            itemId: p.itemId,
-            versionId: p.versionId,
-            selectedIndices: p.selectedIndices,
-            confidence: p.confidence,
-            mode: p.mode as 'daily' | 'diagnostic' | 'recheck' | 'practice',
-            requestKey: p.requestKey,
-          });
-          if (r.ok) return {ok: true};
-          return {
-            ok: false,
-            versionChanged: Boolean('versionChanged' in r && r.versionChanged),
-            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
-            transportError: Boolean('transportError' in r && r.transportError),
-          };
-        },
-        window.localStorage,
-        scope,
-      );
-      const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
-      setQueuedCount(liveRemaining);
-      if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
-      if (result.sessionExpired) {
-        setSessionExpired(true);
-      } else if (liveRemaining === 0) {
-        setSessionExpired(false);
-      }
-    } finally {
-      flushingRef.current = false;
-      setFlushing(false);
-    }
-  }
-
-  useEffect(() => {
-    if (preview || typeof window === 'undefined') return;
-    void flushQueued();
-    const onOnline = () => { void flushQueued(); };
-    window.addEventListener('online', onOnline);
-    return () => window.removeEventListener('online', onOnline);
-  }, [preview]);
-
   useEffect(() => {
     if (!focusNewQuestion.current || checkpointOpen) return;
     focusNewQuestion.current = false;
@@ -370,96 +280,17 @@ export function QuizFlow({
       if (r.ok) setDiagnostic(r.data);
       else setSummaryError(r.message);
     });
-    return () => { current = false; };
+    return () => {
+      current = false;
+    };
   }, [diagnosticMode, finished, mode, preview, summaryRetry]);
 
-  useEffect(() => {
-    if (!reveal) return;
-    const verdict = questionRoot.current?.querySelector<HTMLElement>('.student-reveal__verdict');
-    if (!verdict) return;
-    const sticky = document.querySelector('.student-sticky')?.getBoundingClientRect().top ?? window.innerHeight;
-    if (verdict.getBoundingClientRect().bottom > sticky - 24) {
-      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      verdict.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'});
-    }
-    verdict.focus({preventScroll: true});
+  const onRevealPainted = useCallback(() => {
     const start = checkStartedAt.current;
-    if (preview || start === null) return;
-    let painted = 0;
-    const paint = requestAnimationFrame(() => {
-      painted = requestAnimationFrame(() => {
-        performance.measure('recall:check-to-verdict', {start, end: performance.now()});
-      });
-    });
-    return () => {cancelAnimationFrame(paint); cancelAnimationFrame(painted);};
-  }, [preview, reveal]);
-
-  // Keyboard shortcuts: A-D / 1-9 for options, S/U/G for confidence, Enter for Check/Next
-  useEffect(() => {
-    if (finished || checkpointOpen) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target instanceof HTMLElement ? event.target : null;
-      const textField = target?.closest('input,select,textarea,[contenteditable=true]');
-      if (textField) return;
-      const interactive = target?.closest('button,a,summary');
-
-      if (event.key === 'Enter') {
-        const onConfidence = target?.getAttribute('role') === 'radio';
-        if (!onConfidence && interactive) return;
-        event.preventDefault();
-        if (reveal) advance();
-        else void check();
-        return;
-      }
-
-      if (reveal || requestKey.current) return;
-      const item = items[index];
-      if (!item) return;
-
-      const lower = event.key.toLowerCase();
-      if (/^[1-9]$/.test(event.key)) {
-        const i = Number(event.key) - 1;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (lower >= 'a' && lower <= 'h') {
-        const i = lower.charCodeAt(0) - 97;
-        if (i < item.options.length) {
-          event.preventDefault();
-          setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-        }
-        return;
-      }
-      if (selected.length > 0 && (lower === 's' || lower === 'u' || lower === 'g')) {
-        event.preventDefault();
-        setConfidence(lower === 's' ? 'sure' : lower === 'u' ? 'unsure' : 'guess');
-      }
+    if (start !== null) {
+      performance.measure('recall:check-to-verdict', {start, end: performance.now()});
     }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-
-  async function toggleSave(itemId: string) {
-    if (preview || saveBusy) return;
-    setSaveBusy(true);
-    try {
-      const r = await act.toggleSavedItemAction(itemId);
-      if (r.ok) {
-        setSavedIds((prev) => {
-          const next = new Set(prev);
-          if (r.data.saved) next.add(itemId);
-          else next.delete(itemId);
-          return next;
-        });
-      }
-    } finally {
-      setSaveBusy(false);
-    }
-  }
+  }, []);
 
   async function check(overrideConfidence?: Confidence) {
     const item = items[index];
@@ -487,18 +318,14 @@ export function QuizFlow({
       reportPerf('answer', location.pathname, performance.now() - checkStart);
       if (!r.ok) {
         const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired && !preview && typeof window !== 'undefined') {
-          const scope = currentProfileScope();
-          const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
-          setQueuedCount(list.length);
-          setSessionExpired(true);
-          setSyncState('local');
+        if (expired) {
+          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
         }
         setError(r.message);
         setSkippable('skippable' in r && Boolean(r.skippable));
         return;
       }
-      setSyncState('saved');
+      session.setSyncState('saved');
       setReveal(r.data);
       const ans: Answer = {title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'};
       setAnswers((list) => [...list, ans]);
@@ -509,11 +336,7 @@ export function QuizFlow({
     } catch {
       sending.current = false;
       setBusy(false);
-      if (!preview && typeof window !== 'undefined') {
-        const scope = currentProfileScope();
-        const list = enqueueOfflineAction({idempotencyKey: payload.requestKey, type: 'answer', payload}, window.localStorage, scope);
-        setQueuedCount(list.length);
-        setSyncState('local');
+      if (session.enqueueOfflineAnswer(payload)) {
         setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
       } else {
         setError('Could not reach Recall. Try again.');
@@ -525,9 +348,7 @@ export function QuizFlow({
     requestKey.current = null;
     setError(null);
     setSkippable(false);
-    setSourcesOpen(false);
-    setReportOpen(false);
-    setSyncState(null);
+    session.resetForNextQuestion();
 
     if (pagedRun) {
       const currentPaged = items[index] as PagedQuizItem | undefined;
@@ -569,6 +390,32 @@ export function QuizFlow({
     }
   }
 
+  const session = usePracticeSession({
+    act,
+    preview,
+    active: !finished && !checkpointOpen && Boolean(currentItem),
+    itemId: currentItem?.itemId ?? null,
+    optionCount: currentItem?.options.length ?? 0,
+    askConfidence: true,
+    selectedCount: selected.length,
+    revealed: Boolean(reveal),
+    locked: Boolean(requestKey.current),
+    onSelectOption: (i) => {
+      if (currentItem && !reveal && !requestKey.current) {
+        setSelected((p) => chooseOption(p, i, currentItem.selectionKind === 'multiple'));
+      }
+    },
+    onSelectConfidence: (value) => {
+      if (!requestKey.current) setConfidence(value);
+    },
+    onCheck: () => {
+      void check();
+    },
+    onAdvance: advance,
+    disableIntervalPreviewFetch: true,
+    onRevealPainted,
+  });
+
   function keepGoing() {
     setStretchAnswers([]);
     setCheckpointOpen(false);
@@ -597,7 +444,16 @@ export function QuizFlow({
           <FocusHeader label={extra ? EXTRA_LABEL : LABEL[mode]} mode={mode} />
           <h1 className="student-h1">Your check result</h1>
           <p role={summaryError ? 'alert' : 'status'}>{summaryError ?? 'Loading all saved answers…'}</p>
-          {summaryError ? <Button onClick={() => {setSummaryError(null); setSummaryRetry((n) => n + 1);}}>Try again</Button> : null}
+          {summaryError ? (
+            <Button
+              onClick={() => {
+                setSummaryError(null);
+                setSummaryRetry((n) => n + 1);
+              }}
+            >
+              Try again
+            </Button>
+          ) : null}
         </div>
       );
     }
@@ -622,10 +478,21 @@ export function QuizFlow({
         />
       );
     }
-    return <Summary mode={mode} extra={extra} answers={answers} diagnostic={diagnostic} preview={preview} nextHref={nextHref} backHref={backHref} bank={bank} />;
+    return (
+      <Summary
+        mode={mode}
+        extra={extra}
+        answers={answers}
+        diagnostic={diagnostic}
+        preview={preview}
+        nextHref={nextHref}
+        backHref={backHref}
+        bank={bank}
+      />
+    );
   }
 
-  const item = items[index];
+  const item = currentItem;
   if (!item) {
     if (pagedRun) {
       return (
@@ -653,7 +520,6 @@ export function QuizFlow({
 
   const position = answeredBefore + index;
   const progressDone = reveal ? position + 1 : position;
-  const dueText = shortDate(reveal?.dueOn);
 
   const pagedLeft = pagedRun ? remainingAfterCurrent(items.length, index, remainingAfterLoaded) : null;
   const pagedStatus = pagedRun && pagedLeft !== null
@@ -676,261 +542,93 @@ export function QuizFlow({
       : 'See result';
 
   return (
-    <>
-      <div className="student-stack focus-session q2-session" ref={questionRoot}>
-        <FocusHeader
-          label={`${pagedRun ? pagedRun.scopeName : (extra ? EXTRA_LABEL : LABEL[mode])} progress`}
-          done={pagedStretchDone}
-          current={Math.max(0, pagedStretchCurrent)}
-          total={pagedStretchTotal}
-          exitHref={pagedRun?.backHref ?? bank?.backHref}
-          mode={mode}
-          runStatus={pagedStatus}
-        />
-        <h1 className="sr-only">{title ?? (extra ? EXTRA_LABEL : LABEL[mode])}</h1>
+    <PracticeSessionShell
+      questionRoot={session.questionRoot}
+      headerLabel={`${pagedRun ? pagedRun.scopeName : (extra ? EXTRA_LABEL : LABEL[mode])} progress`}
+      done={pagedStretchDone}
+      current={Math.max(0, pagedStretchCurrent)}
+      total={pagedStretchTotal}
+      exitHref={pagedRun?.backHref ?? bank?.backHref}
+      mode={mode}
+      runStatus={pagedStatus}
+      srHeading={title ?? (extra ? EXTRA_LABEL : LABEL[mode])}
+      subject={item.subject}
+      provenance={<ReviewProvenance basis={item.reviewBasis} />}
+      itemId={item.itemId}
+      versionId={item.versionId}
+      conceptId={item.conceptId}
+      stem={item.stem}
+      options={item.options}
+      selected={selected}
+      multiple={item.selectionKind === 'multiple'}
+      stemRef={stem}
+      stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
+      reviewBasis={item.reviewBasis}
+      reviewedAt={item.reviewedAt}
+      askConfidence
+      confidence={confidence}
+      onSelect={(i) => {
+        if (!reveal && !requestKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
+      }}
+      onConfidence={(value) => {
+        if (requestKey.current) return;
+        setConfidence(value);
+      }}
+      reveal={reveal}
+      exam={exam}
+      preview={preview}
+      act={act}
+      intervalPreview={intervalPreview}
+      saved={session.savedIds.has(item.itemId)}
+      onToggleSave={() => void session.toggleSave(item.itemId)}
+      saveBusy={session.saveBusy}
+      queuedCount={session.queuedCount}
+      queuedVersionChanged={session.queuedVersionChanged}
+      sessionExpired={session.sessionExpired}
+      syncState={session.syncState}
+      flushing={session.flushing}
+      onFlushQueued={() => void session.flushQueued()}
+      sourcesOpen={session.sourcesOpen}
+      reportOpen={session.reportOpen}
+      onToggleSources={session.toggleSources}
+      onToggleReport={session.toggleReport}
+      afterQuestion={
+        <>
+          {showFirstNote && mode === 'diagnostic' && position === 0 ? (
+            <FirstQuestionNote
+              picked={selected.length > 0}
+              revealed={Boolean(reveal)}
+              correct={Boolean(reveal?.correct)}
+              confidence={confidence}
+            />
+          ) : null}
 
-        {queuedCount > 0 ? (
-          <div className="mp-offline-banner" role="status" aria-live="polite">
-            <div className="mp-offline-banner__row">
-              <p className="ui-small">
-                <strong>{queuedCount} {queuedCount === 1 ? 'answer is' : 'answers are'} not saved yet.</strong>{' '}
-                Kept on this phone for 7 days.
-              </p>
-              {sessionExpired ? (
-                <LinkButton href="/sign-in" variant="secondary" size="md">
-                  Sign in and save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'}
-                </LinkButton>
-              ) : (
-                <Button variant="secondary" size="md" loading={flushing} onClick={() => void flushQueued()}>
-                  Save {queuedCount} {queuedCount === 1 ? 'answer' : 'answers'} now
-                </Button>
-              )}
+          {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
+            <div className="q2-pause-row">
+              <span className="ui-small student-muted">Three done. Stop after any answer; it’s kept.</span>
+              <LinkButton href="/" variant="secondary">Stop for now</LinkButton>
             </div>
-          </div>
-        ) : null}
-
-        {queuedVersionChanged > 0 ? (
-          <p className="student-notice" role="status">
-            {queuedVersionChanged} {queuedVersionChanged === 1 ? 'question changed; answer it again.' : 'questions changed; answer them again.'}
-          </p>
-        ) : null}
-
-        {!reveal ? (
-          <div className="q2-meta-row">
-            {item.subject ? <span className="q2-meta-row__subject">{item.subject}</span> : null}
-            <ReviewProvenance basis={item.reviewBasis} />
-          </div>
-        ) : null}
-
-        <QuestionView
-          stem={item.stem}
-          options={item.options}
-          selected={selected}
-          multiple={item.selectionKind === 'multiple'}
-          stemRef={stem}
-          stemLabel={pagedRun ? `Question ${runOffset + index + 1}` : `Question ${position + 1} of ${total}`}
-          reviewBasis={item.reviewBasis}
-          reviewedAt={item.reviewedAt}
-          itemId={preview ? undefined : item.itemId}
-          versionId={preview ? undefined : item.versionId}
-          onSelect={(i) => {
-            if (!reveal && !requestKey.current) setSelected((p) => chooseOption(p, i, item.selectionKind === 'multiple'));
-          }}
-          askConfidence
-          confidence={confidence}
-          onConfidence={(value) => {
-            if (requestKey.current) return;
-            setConfidence(value);
-          }}
-          intervalPreview={intervalPreview}
-          showShortcuts
-          exam={exam}
-          saved={savedIds.has(item.itemId)}
-          onToggleSave={preview ? undefined : () => void toggleSave(item.itemId)}
-          saveBusy={saveBusy}
-          syncState={syncState}
-          reveal={reveal}
-          externalMetaControls
-          sourcesOpen={sourcesOpen}
-          reportOpen={reportOpen}
-        />
-
-        {showFirstNote && mode === 'diagnostic' && position === 0 ? (
-          <FirstQuestionNote
-            picked={selected.length > 0}
-            revealed={Boolean(reveal)}
-            correct={Boolean(reveal?.correct)}
-            confidence={confidence}
-          />
-        ) : null}
-
-        {reveal && mode === 'diagnostic' && !preview && position === 2 && total > 3 ? (
-          <div className="q2-pause-row">
-            <span className="ui-small student-muted">Three done. Stop after any answer; it’s kept.</span>
-            <LinkButton href="/" variant="secondary">Stop for now</LinkButton>
-          </div>
-        ) : null}
-
-        {reveal && !reveal.correct ? (
-          <MissPicker
-            key={item.itemId}
-            itemId={item.itemId}
-            conceptId={reveal.conceptId ?? item.conceptId}
-            act={act}
-            confidence={confidence}
-          />
-        ) : null}
-      </div>
-
-      <div className="student-sticky q2-sticky">
-        {error ? <p className="student-error" role="alert">{error}</p> : null}
-        {error && skippable && !reveal ? (
-          <div className="student-cta-group">
-            <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>Skip this question</Button>
-            <Button variant="ghost" onClick={() => window.location.reload()}>Refresh this set</Button>
-          </div>
-        ) : null}
-
-        {reveal ? (
-          <>
-            <div className="q2-sticky__meta">
-              <span className="q2-sticky__due">
-                {dueText ? (
-                  <>
-                    <Clock size={15} strokeWidth={1.7} aria-hidden="true" />
-                    <span>Review again {dueText}</span>
-                  </>
-                ) : null}
-              </span>
-              <span className="q2-sticky__actions">
-                <button
-                  type="button"
-                  className="q2-sticky__link"
-                  aria-expanded={sourcesOpen}
-                  onClick={() => {
-                    setSourcesOpen((v) => !v);
-                    setReportOpen(false);
-                  }}
-                >
-                  Sources
-                </button>
-                {!preview ? (
-                  <button
-                    type="button"
-                    className="q2-sticky__link"
-                    aria-expanded={reportOpen}
-                    onClick={() => {
-                      setReportOpen((v) => !v);
-                      setSourcesOpen(false);
-                    }}
-                  >
-                    <Flag size={14} strokeWidth={1.7} aria-hidden="true" />
-                    <span>Report</span>
-                  </button>
-                ) : null}
-              </span>
-            </div>
-            <Button size="lg" className="student-cta q2-sticky__btn" onClick={advance} aria-keyshortcuts="Enter">
-              {nextLabel}
-              <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
-            </Button>
-          </>
-        ) : (
-          <Button
-            size="lg"
-            className="student-cta q2-sticky__btn"
-            disabled={selected.length === 0 || confidence === null || skippable}
-            loading={busy}
-            onClick={() => void check()}
-            aria-keyshortcuts="Enter"
-          >
-            Check answer
-            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Enter</kbd>
+          ) : null}
+        </>
+      }
+      error={error}
+      skippable={Boolean(error && skippable)}
+      skippableActions={
+        <div className="student-cta-group">
+          <Button variant="secondary" size="lg" className="student-cta" onClick={advance}>
+            Skip this question
           </Button>
-        )}
-      </div>
-    </>
-  );
-}
-
-const REASONS = [
-  {value: 'didnt_know', label: 'Didn’t know'},
-  {value: 'mixed_up', label: 'Mixed it up'},
-  {value: 'misread', label: 'Misread'},
-  {value: 'trap', label: 'Fell for a trap'},
-] as const;
-
-/** After a wrong answer: 2x2 grid of one-tap reason chips. */
-export function MissPicker({
-  itemId,
-  conceptId,
-  act,
-}: {
-  itemId: string;
-  conceptId?: string;
-  act: typeof realActions;
-  confidence?: Confidence | null;
-}) {
-  const [picked, setPicked] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
-  const [contrast, setContrast] = useState<ContrastCard | null>(null);
-
-  // A second miss on either look-alike concept within 30 days offers the card without a tag.
-  useEffect(() => {
-    if (!conceptId) return;
-    let alive = true;
-    void act.contrastCardAfterMissesAction(conceptId).then((c) => {
-      if (alive && c.ok && c.data) setContrast((prev) => prev ?? c.data);
-    });
-    return () => { alive = false; };
-  }, [act, conceptId]);
-
-  async function pick(reason: (typeof REASONS)[number]['value']) {
-    if (picked === reason) return;
-    const before = picked;
-    setPicked(reason);
-    setNote(null);
-    const r = await act.tagMissAction(itemId, reason);
-    if (!r.ok) {
-      setPicked(before);
-      setNote(`Not saved. ${r.message}`);
-      return;
-    }
-    setNote('Noted.');
-    if (reason === 'mixed_up' && conceptId) {
-      const c = await act.contrastCardForConceptAction(conceptId);
-      if (c.ok && c.data) setContrast(c.data);
-    }
-  }
-  return (
-    <div className="q2-miss" role="group" aria-labelledby={`miss-${itemId}`}>
-      <p id={`miss-${itemId}`} className="q2-miss__title">
-        Why did you miss it? <span className="q2-miss__hint">One tap</span>
-      </p>
-      <div className="q2-miss__grid">
-        {REASONS.map((r) => (
-          <button
-            key={r.value}
-            type="button"
-            className="q2-miss__chip"
-            aria-pressed={picked === r.value}
-            onClick={() => void pick(r.value)}
-          >
-            <MissReasonGlyph reason={r.value} size={16} />
-            <span>{r.label}</span>
-          </button>
-        ))}
-      </div>
-      {note ? <p className="q2-miss__note" aria-live="polite">{note}</p> : null}
-      {contrast ? (
-        <p className="ui-small">
-          Compare look-alikes:{' '}
-          <Link href={`/contrast/${contrast.cardId}`}>
-            {contrast.titleA} vs {contrast.titleB}
-          </Link>
-        </p>
-      ) : null}
-    </div>
+          <Button variant="ghost" onClick={() => window.location.reload()}>
+            Refresh this set
+          </Button>
+        </div>
+      }
+      busy={busy}
+      onCheck={() => void check()}
+      onNext={advance}
+      nextLabel={nextLabel}
+      checkLabel="Check answer"
+    />
   );
 }
 
@@ -953,28 +651,38 @@ function PagedCheckpointSummary({
   const sureWrong = [...new Set(answers.filter((a) => !a.correct && a.sure).map((a) => a.title))];
 
   return (
-    <div className="student-stack focus-session">
-      <FocusHeader label={`${scopeName} checkpoint`} exitHref={backHref} mode="bank" />
-      <ExaminerScoreMark score={right} total={answers.length} />
-      <h1 className="student-h1">{right} of {answers.length} right.</h1>
+    <PracticeSessionSummary
+      headerLabel={`${scopeName} checkpoint`}
+      exitHref={backHref}
+      mode="bank"
+      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      heading={
+        <>
+          {right} of {answers.length} right.
+        </>
+      }
+      actions={
+        <>
+          <Button size="lg" className="student-cta" onClick={onKeepGoing}>
+            Keep going
+          </Button>
+          <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
+            Stop here
+          </LinkButton>
+        </>
+      }
+    >
       <p className="student-muted ui-num">
         {fmt(runAnswered)} answered in this run · {fmt(leftInScope)} left in {scopeName}.
       </p>
       <AnswerStrip answers={answers} />
       {sureWrong.length > 0 ? (
         <p>
-          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
+          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
+          {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
         </p>
       ) : null}
-      <div className="student-cta-group">
-        <Button size="lg" className="student-cta" onClick={onKeepGoing}>
-          Keep going
-        </Button>
-        <LinkButton href={backHref} variant="secondary" size="lg" className="student-cta">
-          Stop here
-        </LinkButton>
-      </div>
-    </div>
+    </PracticeSessionSummary>
   );
 }
 
@@ -1004,28 +712,38 @@ function Summary({
 
   if ((mode === 'diagnostic' || mode === 'recheck') && !preview && !diagnostic?.result?.finishedAt) {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label={LABEL[mode]} mode={mode} />
-        <h1 className="student-h1">Your check is still in progress</h1>
+      <PracticeSessionSummary
+        headerLabel={LABEL[mode]}
+        mode={mode}
+        heading="Your check is still in progress"
+        actions={
+          <a className={buttonClassName('primary', 'lg', 'student-cta')} href={mode === 'recheck' ? '/recheck' : '/diagnostic'}>
+            Resume your check
+          </a>
+        }
+      >
         <p>There are questions left in your saved set.</p>
-        <a className={buttonClassName('primary', 'lg', 'student-cta')} href={mode === 'recheck' ? '/recheck' : '/diagnostic'}>Resume your check</a>
-      </div>
+      </PracticeSessionSummary>
     );
   }
 
   if (mode === 'daily' && answers.length === 0) {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label={LABEL.daily} mode="daily" />
-        <h1 className="student-h1">You have answered everything available.</h1>
+      <PracticeSessionSummary
+        headerLabel={LABEL.daily}
+        mode="daily"
+        heading="You have answered everything available."
+        actions={
+          <>
+            <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
+            <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          </>
+        }
+      >
         <p className="student-muted">
           New questions appear as they pass review. Questions you missed come back tomorrow; ones you knew come back later.
         </p>
-        <div className="student-cta-group">
-          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
-          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
-        </div>
-      </div>
+      </PracticeSessionSummary>
     );
   }
 
@@ -1037,14 +755,50 @@ function Summary({
     .sort((a, b) => (a.answered ? a.correct / a.answered : 1) - (b.answered ? b.correct / b.answered : 1))
     .slice(0, 3);
 
+  const heading =
+    mode === 'diagnostic' ? (
+      <>Your starting line: {shownRight} of {shownTotal} right.</>
+    ) : mode === 'recheck' ? (
+      'Recheck done.'
+    ) : (
+      <>{right} of {answers.length} right.</>
+    );
+
   return (
-    <div className="student-stack focus-session">
-      <FocusHeader label={LABEL[mode]} mode={mode} />
-      {shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
+    <PracticeSessionSummary
+      headerLabel={LABEL[mode]}
+      mode={mode}
+      mark={shownTotal > 0 ? <ExaminerScoreMark score={shownRight} total={shownTotal} /> : null}
+      eyebrow={mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
+      heading={heading}
+      actions={
+        <>
+          {mode === 'daily' ? (
+            <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
+          ) : mode === 'blind' ? (
+            <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
+          ) : mode === 'diagnostic' ? (
+            <LinkButton href="/practice" size="lg" className="student-cta">Start today’s paper</LinkButton>
+          ) : (
+            <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
+          )}
+          {mode === 'daily' ? (
+            <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">
+              {extra ? 'Another extra set' : 'Extra practice'}
+            </LinkButton>
+          ) : mode === 'diagnostic' ? (
+            <LinkButton href="/progress" variant="secondary" size="lg" className="student-cta">See my mark sheet</LinkButton>
+          ) : (
+            <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
+          )}
+        </>
+      }
+    >
       {mode === 'diagnostic' ? (
         <>
-          <h1 className="student-h1">Your starting line: {shownRight} of {shownTotal} right.</h1>
-          <p className="student-muted">Today’s paper is built from these answers. Recheck opens 30 days from today so you can see what stuck on the same questions.</p>
+          <p className="student-muted">
+            Today’s paper is built from these answers. Recheck opens 30 days from today so you can see what stuck on the same questions.
+          </p>
           {byConf ? (
             <table className="student-table">
               <caption className="ui-small student-muted">Answers by how sure you were</caption>
@@ -1088,49 +842,29 @@ function Summary({
               <p className="ui-small student-muted">1 question a subject is a hint, not a verdict.</p>
             </div>
           ) : null}
-          <p className="student-muted">Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.</p>
+          <p className="student-muted">
+            Your exam sets the marking. <Link href="/settings" className="student-link">Pick NEET-PG or INI-CET in Settings</Link>.
+          </p>
           {diagnostic?.result && diagnostic.result.answered < diagnostic.result.total ? (
             <p className="student-muted">{diagnostic.result.total - diagnostic.result.answered} questions were not scored because they have since been retired.</p>
           ) : null}
         </>
       ) : mode === 'recheck' ? (
         <>
-          <h1 className="student-h1">Recheck done.</h1>
           <p>{shownRight} of {shownTotal} checked answers right across all sittings.</p>
           <PairedRecall comparison={diagnostic?.comparison ?? null} />
         </>
       ) : (
-        <>
-          {mode === 'daily' && !extra ? <p className="ui-caption student-muted">Today’s paper is done.</p> : null}
-          <h1 className="student-h1">{right} of {answers.length} right.</h1>
-          <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
-        </>
+        <p className="student-muted">Missed questions come back tomorrow. Ones you knew come back later, further apart.</p>
       )}
       {answers.length > 0 ? <AnswerStrip answers={answers} /> : null}
       {sureWrong.length > 0 ? (
         <p>
-          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}. {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
+          {sureWrong.length === 1 ? '1 trap' : `${sureWrong.length} traps`}: you were sure but wrong on {sureWrong.join(', ')}.{' '}
+          {sureWrong.length === 1 ? 'It comes' : 'They come'} back tomorrow.
         </p>
       ) : null}
-      <div className="student-cta-group">
-        {mode === 'daily' ? (
-          <LinkButton href="/" size="lg" className="student-cta">Done for today</LinkButton>
-        ) : mode === 'blind' ? (
-          <LinkButton href="/" size="lg" className="student-cta">Back to home</LinkButton>
-        ) : mode === 'diagnostic' ? (
-          <LinkButton href="/practice" size="lg" className="student-cta">Start today’s paper</LinkButton>
-        ) : (
-          <LinkButton href="/progress" size="lg" className="student-cta">See your progress</LinkButton>
-        )}
-        {mode === 'daily' ? (
-          <LinkButton href="/practice?extra=1" variant="secondary" size="lg" className="student-cta">{extra ? 'Another extra set' : 'Extra practice'}</LinkButton>
-        ) : mode === 'diagnostic' ? (
-          <LinkButton href="/progress" variant="secondary" size="lg" className="student-cta">See my mark sheet</LinkButton>
-        ) : (
-          <LinkButton href="/bank" variant="secondary" size="lg" className="student-cta">Practise a subject</LinkButton>
-        )}
-      </div>
-    </div>
+    </PracticeSessionSummary>
   );
 }
 
@@ -1165,46 +899,70 @@ function BankSummary({
   const nextConcept = bank?.nextConcept ?? null;
   const again = bank?.againHref ?? null;
 
-  const steps = (
-    <div className="student-cta-group">
+  const actions = (
+    <>
       {left > 0 ? (
         <a href={nextHref} className={buttonClassName('primary', 'lg', 'student-cta')}>
           {left === Infinity ? 'Next 20 questions' : `Next ${fmt(Math.min(20, left))} ${Math.min(20, left) === 1 ? 'question' : 'questions'}`}
         </a>
       ) : null}
       {left === 0 && nextConcept ? (
-        <a href={nextConcept.href} className={buttonClassName('primary', 'lg', 'student-cta')}>Next concept: {nextConcept.title}</a>
+        <a href={nextConcept.href} className={buttonClassName('primary', 'lg', 'student-cta')}>
+          Next concept: {nextConcept.title}
+        </a>
       ) : null}
       {left === 0 && again ? (
-        <a href={again} className={buttonClassName(nextConcept ? 'secondary' : 'primary', 'lg', 'student-cta')}>Practise {scope} again</a>
+        <a href={again} className={buttonClassName(nextConcept ? 'secondary' : 'primary', 'lg', 'student-cta')}>
+          Practise {scope} again
+        </a>
       ) : null}
       <LinkButton href={back} variant="secondary" size="lg" className="student-cta">{backLabel}</LinkButton>
-    </div>
+    </>
   );
 
   if (answers.length === 0) {
     return (
-      <div className="student-stack focus-session">
-        <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
-        <h1 className="student-h1">{filter === 'wrong' ? 'No mistakes to fix here.' : filter === 'unseen' ? `You have answered every question in ${scope}.` : 'No questions here.'}</h1>
+      <PracticeSessionSummary
+        headerLabel={LABEL.bank}
+        exitHref={back}
+        mode="bank"
+        heading={
+          filter === 'wrong'
+            ? 'No mistakes to fix here.'
+            : filter === 'unseen'
+              ? `You have answered every question in ${scope}.`
+              : 'No questions here.'
+        }
+        actions={actions}
+      >
         {heldInScope > 0 ? (
           <p className="student-muted">
-            {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
+            {heldInScope === 1 ? '1 question here is' : `${fmt(heldInScope)} questions here are`} in your unfinished baseline or recheck, so{' '}
+            {heldInScope === 1 ? 'it is' : 'they are'} held back until you finish it.{' '}
             <Link href="/" className="student-link">Back to Home</Link>
           </p>
         ) : (
-          <p className="student-muted">{filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}</p>
+          <p className="student-muted">
+            {filter === 'all' ? 'Nothing matches this choice. Pick a different subject or concept.' : 'Pick what to do next.'}
+          </p>
         )}
-        {steps}
-      </div>
+      </PracticeSessionSummary>
     );
   }
 
   return (
-    <div className="student-stack focus-session">
-      <FocusHeader label={LABEL.bank} exitHref={back} mode="bank" />
-      <ExaminerScoreMark score={right} total={answers.length} />
-      <h1 className="student-h1">{right} of {answers.length} right.</h1>
+    <PracticeSessionSummary
+      headerLabel={LABEL.bank}
+      exitHref={back}
+      mode="bank"
+      mark={<ExaminerScoreMark score={right} total={answers.length} />}
+      heading={
+        <>
+          {right} of {answers.length} right.
+        </>
+      }
+      actions={actions}
+    >
       {runAnswered && runAnswered > answers.length ? (
         <p className="student-muted ui-num">{fmt(runAnswered)} answered in this run.</p>
       ) : null}
@@ -1220,7 +978,6 @@ function BankSummary({
             ? 'Missed questions also come back in today’s paper.'
             : `${fmt(left)} ${filter === 'wrong' ? 'to fix' : 'new'} left in ${scope}. Missed questions also come back in today’s paper.`}
       </p>
-      {steps}
-    </div>
+    </PracticeSessionSummary>
   );
 }

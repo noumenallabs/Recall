@@ -2030,6 +2030,36 @@ textarea[aria-invalid="true"] {
   color: var(--ok);
 }
 
+.student-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-2);
+  border-radius: var(--radius-m);
+}
+
+.student-tab {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.student-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
 .student-notes {
   display: grid;
   gap: var(--space-2);
@@ -2744,6 +2774,11 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .cov__seg[data-s="unseen"] { background: var(--surface-2); }
 .cov__seg:hover { filter: brightness(1.12); }
 
+.chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.chart-table th[scope="row"], .chart-table thead th:first-child { text-align: left; font-weight: 500; }
+
 .concepts { display: grid; gap: var(--space-3); }
 .concepts__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip-filter {
@@ -2755,6 +2790,37 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .chip-filter:disabled { opacity: .45; cursor: default; }
 .chip-filter__n { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .concepts__map { display: flex; flex-wrap: wrap; gap: 3px; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.concepts__matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 18px);
+  gap: 3px;
+  max-width: 375px;
+}
+.concepts__cell {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  cursor: pointer;
+}
+.concepts__cell-svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.concepts__cell[data-dim="true"] { opacity: 0.2; }
+.concepts__cell[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.concepts__cell:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+}
 .concepts__sq { display: block; width: 14px; height: 14px; border-radius: 3px; }
 .concepts__sq[data-s="done"] { background: var(--chart-right); }
 .concepts__sq[data-s="progress"] { background: var(--chart-hold); }
@@ -4151,9 +4217,11 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
 /* Key badges are for the keyboard layout only (Phase 1 §4.6). */
 .mp-kbd--btn {
   margin-left: var(--space-2);
+  padding: 0 6px;
+  background: transparent;
   color: inherit;
   border-color: currentColor;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 @media (max-width: 959px) {
   .mp-kbd {
@@ -4251,9 +4319,10 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   gap: var(--space-2);
 }
 .mp-cal__grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-1);
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: var(--space-1);
 }
 .mp-cal__dow {
   text-align: center;
@@ -4263,9 +4332,7 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   padding: var(--space-1) 0;
 }
 .mp-cal__cell {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
+  height: 44px;
   padding: var(--space-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
@@ -4273,6 +4340,11 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   color: var(--ink);
   font-size: 13px;
   text-align: center;
+  vertical-align: middle;
+}
+.mp-cal__cell-inner {
+  display: grid;
+  place-items: center;
 }
 .mp-cal__cell[data-level="1"] { background: var(--accent-soft); border-color: var(--ink-blue-soft); }
 .mp-cal__cell[data-level="2"] { background: var(--ink-blue-soft); border-color: var(--ink-blue); }
