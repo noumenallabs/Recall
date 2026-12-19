@@ -219,7 +219,9 @@ function phraseScore(phrase: string, p: Prepared): number {
   return best;
 }
 
-export function searchConcepts(index: ConceptEntry[], query: string, limit = 8): ConceptEntry[] {
+export type ScoredConceptMatch = {entry: ConceptEntry; score: number};
+
+export function searchConceptsWithScores(index: ConceptEntry[], query: string, limit = 8): ScoredConceptMatch[] {
   const phrase = normalise(query);
   if (phrase.length < 2 || limit <= 0) return [];
   const tokens = phrase.split(' ');
@@ -237,7 +239,7 @@ export function searchConcepts(index: ConceptEntry[], query: string, limit = 8):
     }
   }
 
-  const matches: {entry: ConceptEntry; score: number}[] = [];
+  const matches: ScoredConceptMatch[] = [];
   for (let i = 0; i < n; i++) {
     let s = score[i];
     if (s === 0) continue;
@@ -254,5 +256,9 @@ export function searchConcepts(index: ConceptEntry[], query: string, limit = 8):
     if (x.entry.t !== y.entry.t) return x.entry.t < y.entry.t ? -1 : 1;
     return x.entry.id < y.entry.id ? -1 : x.entry.id > y.entry.id ? 1 : 0;
   });
-  return matches.slice(0, limit).map((m) => m.entry);
+  return matches.slice(0, limit);
+}
+
+export function searchConcepts(index: ConceptEntry[], query: string, limit = 8): ConceptEntry[] {
+  return searchConceptsWithScores(index, query, limit).map((m) => m.entry);
 }
