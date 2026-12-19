@@ -1,6 +1,7 @@
 import 'server-only';
 import {cache} from 'react';
 import {asVerified,asVerifiedOnce,authConfig,errorCode,type RuntimeTiming} from './session';
+import type {BankDifficulty,BankSource} from './paged-run';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
 // session (asVerified sets request.jwt.claims); nothing here trusts the client.
@@ -56,8 +57,7 @@ export type ConceptClearance={conceptId:string;title:string;subject:string;episo
  sureCorrect:{itemId:string;at:string}[];clearedAt:string|null;nextEligibleOn:string|null;
  attempts:{itemId:string;answeredAt:string;confidence:'sure'|'unsure'|'guess'|null;correct:boolean;mode:Mode;missReason:MissReason|null}[];
  missReasons:Partial<Record<MissReason,number>>;answeredToday:boolean};
-export type BankSource='unseen'|'wrong'|'guessed_right'|'confident_miss'|'due_week'|'saved'|'all';
-export type BankDifficulty='any'|'easy'|'medium'|'hard';
+export type {BankSource,BankDifficulty};
 export type BankSourceCounts=Record<BankSource,number>;
 export type PagedQuizItem=QuizItem&{posHash:string};
 export type BankPage={seed:string;items:PagedQuizItem[];remainingFromPosition:number;nextCursor:string|null;hasMore:boolean;heldInScope:number};
