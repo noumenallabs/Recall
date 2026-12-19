@@ -93,3 +93,64 @@ jobs:
       - name: Build help-tour player
         working-directory: video
         run: node scripts/build-player.mjs "$RUNNER_TEMP/help-tour-check"
+
+  medmcqa-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detect MedMCQA path changes
+        id: changes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only "${PR_BASE_SHA}...HEAD")
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$PUSH_BEFORE" HEAD)
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD)
+          else
+            CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD)
+          fi
+
+          concepts=false
+          if grep -Eq '^(data/content/medmcqa/|data/content/normalized/concepts\.json$)' <<< "$CHANGED"; then
+            concepts=true
+          fi
+
+          review=false
+          if [ -d reviews/medmcqa-g1 ] && grep -Eq '^(reviews/medmcqa-g1/|scripts/check-medmcqa-review\.mjs$|ops/import-external-review\.mjs$)' <<< "$CHANGED"; then
+            review=true
+          fi
+
+          echo "concepts=$concepts" >> "$GITHUB_OUTPUT"
+          echo "review=$review" >> "$GITHUB_OUTPUT"
+      - name: Check MedMCQA concept decisions
+        if: steps.changes.outputs.concepts == 'true'
+        run: npm run check:medmcqa-concepts
+      - uses: actions/setup-node@v4
+        if: steps.changes.outputs.review == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies for MedMCQA review check
+        if: steps.changes.outputs.review == 'true'
+        run: npm ci
+      - name: Check MedMCQA external reviews
+        if: steps.changes.outputs.review == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            npm run check:medmcqa-review -- --git-since "$PR_BASE_SHA"
+          else
+            npm run check:medmcqa-review -- --no-git
+          fi
