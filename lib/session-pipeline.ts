@@ -101,3 +101,54 @@ export async function runVerifiedPipelined<T>(
     c.release(broken);
   }
 }
+
+/**
+ * Runs multiple parameter-free constant statements as the verified user in a single
+ * simple-protocol round trip (`begin; set_config(...); sql1; sql2; ...; commit`) on
+ * one PoolClient checkout. Each entry in `sqls` must be a single constant statement
+ * from this codebase (never user input).
+ */
+export async function runVerifiedOnceBatch(
+  connect: () => Promise<PipelineClient>,
+  userId: string,
+  sqls: readonly string[],
+  hooks?: {
+    onConnected?: () => void;
+    onSettled?: () => void;
+  },
+): Promise<{ rows: unknown[] }[]> {
+  if (sqls.length === 0) throw new Error('asVerifiedOnceBatch requires at least one statement');
+  for (const sql of sqls) {
+    if (sql.includes(';')) throw new Error('asVerifiedOnceBatch takes single statements');
+  }
+  const batchSql = `begin; ${claimsSql(userId)}; ${sqls.join('; ')}; commit`;
+  const c = await connect();
+  hooks?.onConnected?.();
+  let broken = false;
+  const onError = () => {
+    broken = true;
+  };
+  c.on?.('error', onError);
+  try {
+    const results = (await c.query(batchSql)) as unknown as { rows: unknown[] }[];
+    hooks?.onSettled?.();
+    if (c._queryable === false) broken = true;
+    return results.slice(2, 2 + sqls.length).map(r => ({ rows: r?.rows ?? [] }));
+  } catch (error) {
+    hooks?.onSettled?.();
+    if (c._queryable === false || isConnectionOrProtocolError(error)) {
+      broken = true;
+    } else {
+      // A failed statement leaves the transaction open and aborted; the commit after it never ran.
+      try {
+        await c.query('rollback');
+      } catch {
+        broken = true;
+      }
+    }
+    throw error;
+  } finally {
+    if (!broken) c.removeListener?.('error', onError);
+    c.release(broken);
+  }
+}

@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {readdir, readFile} from 'node:fs/promises';
 import {test} from 'node:test';
+import {PGlite} from '@electric-sql/pglite';
 import {
   claimsSql,
   errorCode,
   isConnectionOrProtocolError,
+  runVerifiedOnceBatch,
   runVerifiedPipelined,
 } from '../lib/session-pipeline.ts';
 
@@ -284,4 +287,213 @@ test('pool configuration and single-statement caller routing contracts', () => {
   const exportSrc = readFileSync('app/(student)/settings/export/route.ts', 'utf8');
   assert.doesNotMatch(exportSrc, /\basVerified\s*\(/);
   assert.match(exportSrc, /\basVerifiedOnce\s*[<(]/);
+
+  const homeSrc = readFileSync('app/page.tsx', 'utf8');
+  assert.match(homeSrc, /\bhomeBundle\(/);
+  assert.doesNotMatch(homeSrc, /Promise\.all\(\[\s*todayTrapSummary\(\)/);
+
+  const progressSrc = readFileSync('app/(student)/progress/page.tsx', 'utf8');
+  assert.match(progressSrc, /\bprogressBundle\(/);
+  assert.doesNotMatch(progressSrc, /Promise\.all\(\[\s*progress\(\)/);
+});
+
+test('runVerifiedOnceBatch sends begin, claims, all statements, and commit in one query on one checkout', async () => {
+  const calls = [];
+  const released = [];
+  const hooks = [];
+  const client = {
+    _queryable: true,
+    query(text) {
+      calls.push(text);
+      return Promise.resolve([
+        {rows: []},
+        {rows: [{set_config: '{}'}]},
+        {rows: [{r: 'a'}]},
+        {rows: [{r: 'b'}]},
+        {rows: []},
+      ]);
+    },
+    release(err) {
+      released.push(err);
+    },
+  };
+
+  const results = await runVerifiedOnceBatch(
+    async () => client,
+    USER_ID,
+    ['select 1 as r', 'select 2 as r'],
+    {
+      onConnected: () => hooks.push('connected'),
+      onSettled: () => hooks.push('settled'),
+    },
+  );
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0], `begin; ${claimsSql(USER_ID)}; select 1 as r; select 2 as r; commit`);
+  assert.deepEqual(results, [{rows: [{r: 'a'}]}, {rows: [{r: 'b'}]}]);
+  assert.deepEqual(hooks, ['connected', 'settled']);
+  assert.deepEqual(released, [false]);
+});
+
+test('runVerifiedOnceBatch validates inputs before connecting', async () => {
+  let connected = false;
+  const connect = async () => {
+    connected = true;
+    throw new Error('should not connect');
+  };
+
+  await assert.rejects(() => runVerifiedOnceBatch(connect, USER_ID, []), /at least one statement/);
+  await assert.rejects(
+    () => runVerifiedOnceBatch(connect, USER_ID, ['select 1; select 2']),
+    /single statements/,
+  );
+  await assert.rejects(
+    () => runVerifiedOnceBatch(connect, 'not-a-uuid', ['select 1']),
+    /invalid user id/,
+  );
+  assert.equal(connected, false);
+});
+
+test('runVerifiedOnceBatch rolls back cleanly on SQL errors and evicts client on connection errors', async () => {
+  // SQL error (42883): rolls back and releases cleanly.
+  const sqlCalls = [];
+  const sqlReleased = [];
+  const missingFnErr = pgError('function does not exist', '42883');
+  const healthyClient = {
+    _queryable: true,
+    query(text) {
+      sqlCalls.push(text);
+      if (sqlCalls.length === 1) return Promise.reject(missingFnErr);
+      return Promise.resolve({rows: [], command: 'ROLLBACK'});
+    },
+    release(err) {
+      sqlReleased.push(err);
+    },
+  };
+
+  await assert.rejects(
+    () => runVerifiedOnceBatch(async () => healthyClient, USER_ID, ['select traps.missing() as r']),
+    err => err === missingFnErr && errorCode(err) === '42883',
+  );
+  assert.equal(sqlCalls.length, 2);
+  assert.equal(sqlCalls[1], 'rollback');
+  assert.deepEqual(sqlReleased, [false]);
+
+  // Connection error (08006): skips rollback and evicts client.
+  const connCalls = [];
+  const connReleased = [];
+  const connErr = pgError('connection failure', '08006');
+  const brokenClient = {
+    _queryable: false,
+    query(text) {
+      connCalls.push(text);
+      return Promise.reject(connErr);
+    },
+    release(err) {
+      connReleased.push(err);
+    },
+  };
+
+  await assert.rejects(
+    () => runVerifiedOnceBatch(async () => brokenClient, USER_ID, ['select 1']),
+    err => err === connErr,
+  );
+  assert.equal(connCalls.length, 1);
+  assert.deepEqual(connReleased, [true]);
+});
+
+test('runVerifiedOnceBatch runs Home and Mark sheet bundles in 1 checkout against real Recall migrations', async (t) => {
+  const db = new PGlite();
+  t.after(async () => {
+    await db.close();
+  });
+
+  await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
+  for (const file of (await readdir('postgres/migrations')).filter(f => f.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(`postgres/migrations/${file}`, 'utf8'));
+  }
+
+  const studentId = crypto.randomUUID();
+  await db.query(
+    'insert into gate.members (user_id, role, credential_verified_at) values ($1, $2, now())',
+    [studentId, 'student'],
+  );
+
+  const createClient = () => ({
+    _queryable: true,
+    query(sql) {
+      return sql.includes(';') ? db.exec(sql) : db.query(sql);
+    },
+    release() {},
+  });
+
+  let homeConnects = 0;
+  const homeRes = await runVerifiedOnceBatch(
+    async () => {
+      homeConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.today_trap_summary() as r',
+      'select traps.progress() as r',
+      'select traps.home() as r',
+      'select traps.activity(7) as r',
+      'select traps.onboarding_state() as r',
+      'select traps.queue_counts() as r',
+      'select traps.resolved_issues_count() as r',
+    ],
+  );
+  assert.equal(homeConnects, 1);
+  assert.equal(homeRes.length, 7);
+  assert.equal(typeof homeRes[1].rows[0]?.r?.answered, 'number');
+  assert.equal(typeof homeRes[2].rows[0]?.r?.today, 'string');
+  assert.equal(homeRes[3].rows[0]?.r?.length, 7);
+  assert.equal(typeof homeRes[4].rows[0]?.r?.exam, 'string');
+  assert.equal(typeof homeRes[5].rows[0]?.r?.slipping, 'number');
+  assert.equal(homeRes[6].rows[0]?.r, 0);
+
+  let progressConnects = 0;
+  const progressRes = await runVerifiedOnceBatch(
+    async () => {
+      progressConnects += 1;
+      return createClient();
+    },
+    studentId,
+    [
+      'select traps.progress() as r',
+      'select traps.home() as r',
+      'select traps.onboarding_state() as r',
+      'select traps.overview() as r',
+      'select traps.activity(60) as r',
+      'select traps.subject_readiness() as r',
+      'select traps.study_profile() as r',
+    ],
+  );
+  assert.equal(progressConnects, 1);
+  assert.equal(progressRes.length, 7);
+  assert.equal(typeof progressRes[0].rows[0]?.r?.answered, 'number');
+  assert.equal(typeof progressRes[1].rows[0]?.r?.today, 'string');
+  assert.equal(typeof progressRes[2].rows[0]?.r?.exam, 'string');
+  assert.ok(Array.isArray(progressRes[3].rows[0]?.r?.concepts));
+  assert.equal(progressRes[4].rows[0]?.r?.length, 60);
+  assert.ok(Array.isArray(progressRes[5].rows[0]?.r));
+  assert.equal(typeof progressRes[6].rows[0]?.r?.exam, 'string');
+
+  // Missing optional RPC triggers 42883 and rolls back cleanly without poisoning subsequent queries.
+  await assert.rejects(
+    () =>
+      runVerifiedOnceBatch(
+        async () => createClient(),
+        studentId,
+        ['select traps.home() as r', 'select traps.nonexistent_optional_fn() as r'],
+      ),
+    {code: '42883'},
+  );
+  const afterError = await runVerifiedOnceBatch(
+    async () => createClient(),
+    studentId,
+    ['select traps.home() as r'],
+  );
+  assert.equal(typeof afterError[0].rows[0]?.r?.today, 'string');
 });

@@ -8,7 +8,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { INVITED_SESSION_MAX_AGE_SECONDS, invitedSessionIsCurrent, sessionIsCurrentForRole } from './session-policy';
-import { claimsSql, errorCode, runVerifiedPipelined } from './session-pipeline';
+import { claimsSql, errorCode, runVerifiedOnceBatch, runVerifiedPipelined } from './session-pipeline';
 
 const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
 const postgres=(raw:string)=>{
@@ -480,6 +480,41 @@ export async function asVerifiedPipelined<T = any>(sql:string, args:unknown[], t
    const ms=(n:number)=>Math.round(n*10)/10;
    // Static labels and durations only: no URLs, IDs, IPs or request payloads.
    console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,pipelined:true,authMs:ms(auth),poolMs:ms(pool),
+    dbMs:ms(db),totalMs:ms(performance.now()-start)}));
+  }
+ }
+}
+
+/**
+ * Runs multiple parameter-free constant statements as the verified user in a single
+ * simple-protocol round trip on one `reviewDb` checkout (`begin; claims; sql1; ...; commit`).
+ * Eliminates multi-checkout pool queuing on pages that load several independent RPCs.
+ */
+export async function asVerifiedOnceBatch(sqls:readonly string[], timing?: RuntimeTiming):Promise<{rows:unknown[]}[]|null>{
+ const log = Boolean(timing) && process.env.RECALL_PERF_LOGS === '1';
+ const start = log ? performance.now() : 0;
+ let auth=0, pool=0, db=0, ok=false;
+ try{
+  const user=await verifiedUser();
+  if(log) auth=performance.now()-start;
+  if(!user)return null;
+  let mark=log?performance.now():0;
+  const result=await runVerifiedOnceBatch(
+   ()=>provider().reviewDb.connect(),
+   user.id,
+   sqls,
+   log?{
+    onConnected:()=>{ pool=performance.now()-mark; mark=performance.now(); },
+    onSettled:()=>{ db=performance.now()-mark; },
+   }:undefined,
+  );
+  ok=true;
+  return result;
+ }finally{
+  if(log) {
+   const ms=(n:number)=>Math.round(n*10)/10;
+   // Static labels and durations only: no URLs, IDs, IPs or request payloads.
+   console.info(JSON.stringify({event:'recall_rpc_timing',op:timing,ok,single:true,batch:true,authMs:ms(auth),poolMs:ms(pool),
     dbMs:ms(db),totalMs:ms(performance.now()-start)}));
   }
  }
