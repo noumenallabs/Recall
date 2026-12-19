@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {LinkButton} from '../ui';
-import type {ActivityDay, Home, Overview, Progress, QueueCounts} from '../../lib/traps';
+import type {ActivityDay, Home, Progress, QueueCounts, TodayTrapSummary} from '../../lib/traps';
 import {formatDay, plural} from './format';
 import {BlueprintEmptyPreview} from '../svg/EditorialArt';
 import {BaselineRing} from './charts/BaselineRing';
@@ -12,7 +12,7 @@ import type {FirstWeekProgress} from '../../lib/onboarding';
 
 /** Round 2 Home: same Recall, less reading. One screen above the nav on mobile. */
 export default function Today({
-  overview,
+  trapSummary = null,
   progress,
   home,
   activityDays = null,
@@ -20,7 +20,7 @@ export default function Today({
   queues = null,
   resolvedIssues = 0,
 }: {
-  overview: Overview;
+  trapSummary?: TodayTrapSummary | null;
   progress: Progress;
   home: Home;
   activityDays?: ActivityDay[] | null;
@@ -39,8 +39,8 @@ export default function Today({
   const questionCount = home.register.reduce((n, row) => n + row.total, 0);
   const seenCount = home.register.reduce((n, row) => n + Math.max(0, row.total - row.unseen), 0);
   const subjectCount = home.register.filter((row) => row.total > 0).length;
-  const latestGt = [...overview.gts].sort((a, b) => b.takenOn.localeCompare(a.takenOn))[0] ?? null;
-  const studyableTraps = overview.concepts.filter((c) => c.clearedAt === null && c.studyable).length;
+  const latestGt = trapSummary?.latestGt ?? null;
+  const studyableTraps = trapSummary?.studyableTraps ?? 0;
   const caughtUp = baselineDone && paperLeft === 0 && home.dueNow === 0;
   const nextThreeDays = home.forecast.filter((f) => f.day > home.today).slice(0, 3);
   const weakestSubjectRow = home.register
@@ -110,7 +110,7 @@ export default function Today({
       ? {
           mark: String(home.blindSpots.count),
           hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
-          href: '/blind',
+          href: '/practice?queue=confident_misses',
           action: 'Redo',
           tone: 'pen',
         }
@@ -156,13 +156,6 @@ export default function Today({
       rule: 'Missed on your latest try, in the last 3 days.',
       href: '/practice?queue=recent_mistakes',
     },
-    {
-      key: 'confident_misses',
-      title: 'Confident misses',
-      count: queues.confidentMisses,
-      rule: 'Missed while Sure, and not right since.',
-      href: '/practice?queue=confident_misses',
-    },
   ] : [];
   // Start the largest queue, 10 at a time (what /practice?queue= serves).
   const largestQueue = queueCards.reduce<(typeof queueCards)[number] | null>(
@@ -204,7 +197,7 @@ export default function Today({
             <div className="student-actions-row">
               <LinkButton href="/practice?extra=1" variant="secondary">Extra practice</LinkButton>
               {weakestSubjectRow ? (
-                <LinkButton href={`/bank?subject=${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
+                <LinkButton href={`/bank/${encodeURIComponent(weakestSubjectRow.subject)}`} variant="ghost">
                   Practise {weakestSubjectRow.subject}
                 </LinkButton>
               ) : null}
@@ -234,7 +227,7 @@ export default function Today({
                 ) : null
               ) : (
                 <p className="h2-primary__sub h2-meta">
-                  <Link href="/hunt" className="h2-link">Practise a subject</Link>
+                  <Link href="/bank" className="h2-link">Browse Question Bank</Link>
                 </p>
               )}
             </div>
@@ -258,8 +251,8 @@ export default function Today({
         ) : null}
 
         {baselineDone && queueCards.some((q) => q.count > 0) ? (
-          <section className="student-section" aria-label="Study queues">
-            <h2 className="h2-section-title">Named queues</h2>
+          <section className="student-section" aria-label="Focused review sets">
+            <h2 className="h2-section-title">Focused review sets</h2>
             <div className="mp-queue-grid">
               {queueCards.map((q) => (
                 <Link key={q.key} href={q.href} className="mp-queue-card">
@@ -274,12 +267,12 @@ export default function Today({
               ))}
             </div>
             {largestQueue ? (
-              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta">
+              <LinkButton href={largestQueue.href} variant="secondary" className="student-cta ui-num">
                 Start {largestQueue.title.toLowerCase()} ({Math.min(10, largestQueue.count)})
               </LinkButton>
             ) : null}
             {queueCards.some((q) => q.count > 10) ? (
-              <p className="ui-small student-muted">Queues are served 10 at a time.</p>
+              <p className="ui-small student-muted">Each set runs 10 questions at a time.</p>
             ) : null}
           </section>
         ) : null}

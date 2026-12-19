@@ -70,6 +70,40 @@ test('the answers file must be committed before its review file', async (t) => {
   assert.deepEqual(orderProblems(dir, await readReviewFiles(dir)), ['b-1-1.jsonl: answers file not committed before the review file']);
 });
 
+test('orderProblems scopes commit-order checks to files added after since', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'revgit-since-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.test', ...a], {cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
+  git('init', '-q', '-b', 'main');
+  // Simulate an earlier squash-merged subject on main where answers and review share one commit.
+  await writeFile(path.join(dir, 'old-1-1.answers.jsonl'), `${JSON.stringify({id: q.id, answer: 1})}\n`);
+  await writeFile(path.join(dir, 'old-1-1.jsonl'), `${JSON.stringify(qr)}\n`);
+  git('add', '.'); git('commit', '-qm', 'squash-merged subject');
+  const baseSha = git('rev-parse', 'HEAD');
+
+  // Open a PR branch that adds one valid subject and one same-commit subject.
+  git('checkout', '-qb', 'pr-branch');
+  await writeFile(path.join(dir, 'good-1-1.answers.jsonl'), `${JSON.stringify({id: q.id, answer: 1})}\n`);
+  git('add', '.'); git('commit', '-qm', 'good answers');
+  await writeFile(path.join(dir, 'good-1-1.jsonl'), `${JSON.stringify(qr)}\n`);
+  await writeFile(path.join(dir, 'bad-1-1.answers.jsonl'), `${JSON.stringify({id: q.id, answer: 1})}\n`);
+  await writeFile(path.join(dir, 'bad-1-1.jsonl'), `${JSON.stringify(qr)}\n`);
+  git('add', '.'); git('commit', '-qm', 'good review and bad pair');
+
+  const files = await readReviewFiles(dir);
+  assert.deepEqual(orderProblems(dir, files, {since: baseSha}), ['bad-1-1.jsonl: answers file not committed before the review file']);
+
+  // Also simulate GitHub Actions pull_request merge commit (merging pr-branch into main).
+  git('checkout', '-q', 'main');
+  await writeFile(path.join(dir, 'unrelated.txt'), 'main moved\n');
+  git('add', '.'); git('commit', '-qm', 'unrelated main commit');
+  const movedBaseSha = git('rev-parse', 'HEAD');
+  git('merge', '--no-ff', '-qm', 'merge pr', 'pr-branch');
+  assert.deepEqual(orderProblems(dir, await readReviewFiles(dir), {since: movedBaseSha}), ['bad-1-1.jsonl: answers file not committed before the review file']);
+
+  assert.throws(() => orderProblems(dir, files, {since: 'nonexistent-ref-12345'}), /invalid --git-since commit/);
+});
+
 test('the MedMCQA review bank and copies match what the importer loads', async () => {
   const live = await reviewBank();
   const kinds = [...live.values()].reduce((m, x) => ({...m, [x.kind]: (m[x.kind] ?? 0) + 1}), {});

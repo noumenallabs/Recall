@@ -18,7 +18,7 @@ test('authorized local reviewer can read all drafts, including sources and propo
  await expect(page.getByRole('heading',{name:'Pulmonary and systemic circuits · question 1'})).toBeVisible();
  await expect(page.getByRole('link',{name:/How blood flows through the heart/})).toBeVisible();
  await expect(page.getByText('A tracer has just passed from lung capillaries into a pulmonary vein. Which chamber receives it next?',{exact:true})).toBeVisible();
- await expect(page.getByRole('button',{name:'Approve version'})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Approve version'})).toBeEnabled();
  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
  await page.screenshot({path:'cardiovascular-test-results/draft-review-mobile.png',fullPage:true});
  const firstIds=await picker.locator('option').evaluateAll(options=>options.map(o=>(o as HTMLOptionElement).value));

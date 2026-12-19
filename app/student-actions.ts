@@ -1,6 +1,7 @@
 'use server';
 import {revalidatePath} from 'next/cache';
 import * as traps from '../lib/traps';
+import {BANK_DIFFICULTIES,BANK_SOURCES} from '../lib/paged-run';
 
 // Every server action validates its input shape before any database call.
 // The database re-checks ownership, ranges and rate limits.
@@ -23,6 +24,7 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
   const msg=typeof error==='object'&&error&&'message' in error&&typeof error.message==='string'?error.message:'';
   const known:Record<string,string>={
    'too many attempts today':'You have reached today’s answer limit. Come back tomorrow.',
+   'too many entries for this GT':'This test already has the maximum of 60 logged traps.',
    'item not available':'This question is no longer available. It was not graded.',
    'question version changed':'This question changed since you opened it. It was not graded. Refresh to load the current set.',
    'question version required':'Recall was updated. Refresh the page to keep practising.',
@@ -136,15 +138,13 @@ export async function bankSourceCountsAction(subjects:string[]|null,difficulty:t
  const clean=Array.isArray(subjects)&&subjects.length>0
   ?subjects.filter(s=>(traps.SUBJECTS as readonly string[]).includes(s))
   :null;
- const diff:traps.BankDifficulty=['any','easy','medium','hard'].includes(difficulty)?difficulty:'any';
+ const diff:traps.BankDifficulty=BANK_DIFFICULTIES.includes(difficulty)?difficulty:'any';
  return run(async()=>{
   const fresh=await traps.bankPoolSourceCounts(clean,null,diff);
   if(fresh!==null)return fresh;
   return traps.bankSourceCounts(clean);
  });
 }
-const VALID_SOURCES:readonly traps.BankSource[]=['unseen','wrong','guessed_right','confident_miss','due_week','saved','all'];
-const VALID_DIFFS:readonly traps.BankDifficulty[]=['any','easy','medium','hard'];
 const hex32=/^[0-9a-f]{32}$/;
 export async function bankPageAction(input:{
  subjects?:string[]|null;
@@ -172,9 +172,9 @@ export async function bankPageAction(input:{
  const cleanConcept=typeof input.concept==='string'&&conceptId.test(input.concept)?input.concept:null;
  if(input.concept&&!cleanConcept)return {ok:false,message:'Invalid concept.'} as const;
  const cleanSources=Array.isArray(input.sources)&&input.sources.length>0
-  ?input.sources.filter((s):s is traps.BankSource=>VALID_SOURCES.includes(s))
+  ?input.sources.filter((s):s is traps.BankSource=>BANK_SOURCES.includes(s))
   :(['all'] as traps.BankSource[]);
- const cleanDiff:traps.BankDifficulty=input.difficulty&&VALID_DIFFS.includes(input.difficulty)?input.difficulty:'any';
+ const cleanDiff:traps.BankDifficulty=input.difficulty&&BANK_DIFFICULTIES.includes(input.difficulty)?input.difficulty:'any';
  return run(()=>traps.bankPage({
   subjects:cleanSubjects,
   concept:cleanConcept,
@@ -215,6 +215,21 @@ export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:num
   return {ok:false,message:'Check your mock answer.'} as const;
  return run(()=>traps.saveMockAnswer(input));
 }
+const MAX_MOCK_ANSWER_BATCH=200;
+export async function saveMockAnswersAction(input:{sessionId:string;answers:traps.MockAnswerInput[]}){
+ if(!input||!uuid.test(input.sessionId)||!Array.isArray(input.answers)
+  ||input.answers.length<1||input.answers.length>MAX_MOCK_ANSWER_BATCH)
+  return {ok:false,message:'Check your mock answers.'} as const;
+ for(const a of input.answers){
+  if(!a||!Number.isInteger(a.itemIndex)||a.itemIndex<0||a.itemIndex>=MAX_MOCK_ANSWER_BATCH
+   ||!Array.isArray(a.selectedIndices)||a.selectedIndices.length>12
+   ||a.selectedIndices.some(i=>!Number.isInteger(i)||i<0||i>11)
+   ||!(a.confidence===null||['sure','unsure','guess'].includes(a.confidence))
+   ||typeof a.marked!=='boolean'||typeof a.visited!=='boolean')
+   return {ok:false,message:'Check your mock answers.'} as const;
+ }
+ return run(()=>traps.saveMockAnswers(input));
+}
 export async function submitMockAction(sessionId:string){
  if(!uuid.test(sessionId))return {ok:false,message:'Invalid mock session.'} as const;
  const r=await run(()=>traps.submitMock(sessionId));
@@ -239,7 +254,10 @@ export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
  const r=await run(()=>traps.setPrefs(p));
- if(r.ok)revalidatePath('/settings');
+ if(r.ok){
+  revalidatePath('/settings');
+  revalidatePath('/progress');
+ }
  return r;
 }
 export async function deleteMyDataAction(confirm:string){

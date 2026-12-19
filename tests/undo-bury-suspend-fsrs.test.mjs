@@ -147,7 +147,7 @@ test('SQL: FSRS-5 parity, deterministic SM-2 backfill, Undo, Bury, Suspend, and 
 
   await db.exec(await readFile('postgres/bootstrap-roles.sql', 'utf8'));
   const migrationFiles = (await readdir('postgres/migrations')).filter((f) => f.endsWith('.sql')).sort();
-  const targetMigration = '202612190200_undo_bury_suspend_fsrs5.sql';
+  const targetMigration = '202612190205_undo_bury_suspend_fsrs5.sql';
   const preMigrations = migrationFiles.filter((f) => f < targetMigration);
   const postMigrations = migrationFiles.filter((f) => f >= targetMigration);
 

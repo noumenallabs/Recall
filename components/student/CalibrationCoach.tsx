@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { ConceptRow, SubjectScore } from '../../lib/traps';
 import {
@@ -16,6 +16,8 @@ export interface CalibrationCoachProps {
   blindSpots: { count: number; subjects: { subject: string; count: number }[] };
   totalAnswered: number;
   concepts?: ConceptRow[];
+  exam?: 'neetpg' | 'inicet' | ExamType;
+  showMarks?: boolean;
 }
 
 const EXAM_OPTIONS: ReadonlyArray<{ id: ExamType; label: string }> = [
@@ -23,14 +25,26 @@ const EXAM_OPTIONS: ReadonlyArray<{ id: ExamType; label: string }> = [
   { id: 'ini-cet', label: 'INI-CET (+1 / -⅓)' },
 ];
 
+function toCalibrationExam(value?: 'neetpg' | 'inicet' | ExamType): ExamType {
+  return value === 'inicet' || value === 'ini-cet' ? 'ini-cet' : 'neet-pg';
+}
+
 export function CalibrationCoach({
   subjects,
   blindSpots,
   totalAnswered,
   concepts = [],
+  exam: savedExam = 'neet-pg',
+  showMarks = true,
 }: CalibrationCoachProps) {
-  const [exam, setExam] = useState<ExamType>('neet-pg');
+  const [exam, setExam] = useState<ExamType>(() => toCalibrationExam(savedExam));
   const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [exportingApkg, setExportingApkg] = useState(false);
+
+  useEffect(() => {
+    setExam(toCalibrationExam(savedExam));
+  }, [savedExam]);
 
   const analysis = useMemo(
     () => analyzeCalibration({ subjects, blindSpots, totalAnswered }),
@@ -44,29 +58,63 @@ export function CalibrationCoach({
 
   const topSubjects = analysis.topOverconfidentSubjects.slice(0, 5);
 
-  function handleExportAnki() {
-    if (concepts.length === 0) return;
-    const tsv = buildAnkiTsv(concepts);
-    const blob = new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' });
+  function triggerDownload(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'recall-traps-anki.tsv';
+    anchor.download = filename;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
     URL.revokeObjectURL(url);
+  }
+
+  function handleExportAnkiTsv() {
+    if (concepts.length === 0) return;
+    setExportError(null);
+    const tsv = buildAnkiTsv(concepts);
+    const blob = new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' });
+    triggerDownload(blob, 'recall-traps-anki.tsv');
     setExportNotice(
       `Exported ${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'} to Anki (.tsv).`
     );
   }
 
+  async function handleExportAnkiApkg() {
+    if (concepts.length === 0 || exportingApkg) return;
+    setExportingApkg(true);
+    setExportNotice(null);
+    setExportError(null);
+    try {
+      const response = await fetch('/api/anki/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ concepts, deckName: 'Recall Traps' }),
+      });
+      if (!response.ok) {
+        throw new Error('Could not build .apkg deck.');
+      }
+      const blob = await response.blob();
+      triggerDownload(blob, 'recall-traps.apkg');
+      setExportNotice(
+        `Exported ${concepts.length} ${concepts.length === 1 ? 'card' : 'cards'} as a packaged Anki deck (.apkg).`
+      );
+    } catch {
+      setExportError('Could not generate the .apkg package right now. You can still export as .tsv.');
+    } finally {
+      setExportingApkg(false);
+    }
+  }
+
   return (
-    <section className="home-paper student-stack" aria-label="Calibration coach">
+    <div className="home-paper student-stack">
       <div className="home-row">
         <div>
-          <h2 className="home-h3">Calibration coach</h2>
-          <p className="home-muted">Track sure-but-wrong answers and their negative-marking cost.</p>
+          <p className="home-muted">
+            {showMarks
+              ? 'Track sure-but-wrong answers and their negative-marking cost.'
+              : 'Track sure-but-wrong answers across subjects.'}
+          </p>
         </div>
         <div className="platform-chips" role="group" aria-label="Exam marking scheme">
           {EXAM_OPTIONS.map((option) => (
@@ -87,25 +135,31 @@ export function CalibrationCoach({
         <strong>{analysis.calibrationSummary}</strong>
       </p>
 
-      <div style={{ margin: '4px 0' }}>
-        <CalibrationGauge
-          gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
-          penaltyMarks={simulation.marksLostVsSkip}
-          width={280}
-          height={38}
-        />
-      </div>
+      {showMarks ? (
+        <div style={{ margin: '4px 0' }}>
+          <CalibrationGauge
+            gainMarks={Math.max(0, simulation.potentialSwingVsRight - simulation.marksLostVsSkip)}
+            penaltyMarks={simulation.marksLostVsSkip}
+            width={280}
+            height={38}
+          />
+        </div>
+      ) : null}
 
       <div className="goal-ring-row">
         <span className="goal-ring-row__pill">
           Confident errors: <strong>{simulation.wrongCount}</strong> ({analysis.overallOverconfidencePct}%)
         </span>
-        <span className="goal-ring-row__pill">
-          Marks lost vs. skipping: <strong>{simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}</strong>
-        </span>
-        <span className="goal-ring-row__pill">
-          Swing vs. right: <strong>{simulation.potentialSwingVsRight}</strong>
-        </span>
+        {showMarks ? (
+          <>
+            <span className="goal-ring-row__pill">
+              Marks lost vs. skipping: <strong>{simulation.marksLostVsSkip > 0 ? `-${simulation.marksLostVsSkip}` : '0'}</strong>
+            </span>
+            <span className="goal-ring-row__pill">
+              Swing vs. right: <strong>{simulation.potentialSwingVsRight}</strong>
+            </span>
+          </>
+        ) : null}
       </div>
 
       {topSubjects.length > 0 ? (
@@ -146,16 +200,27 @@ export function CalibrationCoach({
       ) : null}
 
       <div className="home-actions">
-        <Link href="/blind" className="ui-btn ui-btn--secondary">
+        <Link href="/practice?queue=confident_misses" className="ui-btn ui-btn--secondary">
           Redo sure-but-wrong
         </Link>
         {concepts.length > 0 ? (
-          <button type="button" className="ui-btn ui-btn--ghost" onClick={handleExportAnki}>
-            Export traps to Anki (.tsv)
-          </button>
+          <>
+            <button
+              type="button"
+              className="ui-btn ui-btn--secondary"
+              disabled={exportingApkg}
+              onClick={() => void handleExportAnkiApkg()}
+            >
+              {exportingApkg ? 'Building .apkg…' : 'Export to Anki (.apkg)'}
+            </button>
+            <button type="button" className="ui-btn ui-btn--ghost" onClick={handleExportAnkiTsv}>
+              Export traps to Anki (.tsv)
+            </button>
+          </>
         ) : null}
         {exportNotice ? <span role="status" className="ui-small home-muted">{exportNotice}</span> : null}
+        {exportError ? <span role="alert" className="ui-small student-error">{exportError}</span> : null}
       </div>
-    </section>
+    </div>
   );
 }
