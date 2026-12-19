@@ -116,6 +116,10 @@ export type UsePracticeSessionOptions = {
   onAdvance: () => void;
   /** Skip fetching interval previews in this hook when the caller resolves embedded previews directly. */
   disableIntervalPreviewFetch?: boolean;
+  /** Increment to force re-fetching interval previews (e.g. after undo). */
+  intervalPreviewReload?: number;
+  /** Disable built-in keydown listener when caller uses useReviewShortcuts. */
+  disableShortcuts?: boolean;
   /** Optional callback invoked after reveal verdict paint (e.g. performance measurement). */
   onRevealPainted?: () => void;
 };
@@ -135,6 +139,8 @@ export function usePracticeSession({
   onCheck,
   onAdvance,
   disableIntervalPreviewFetch = false,
+  intervalPreviewReload = 0,
+  disableShortcuts = false,
   onRevealPainted,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
@@ -173,7 +179,7 @@ export function usePracticeSession({
     return () => {
       alive = false;
     };
-  }, [act, active, askConfidence, disableIntervalPreviewFetch, itemId]);
+  }, [act, active, askConfidence, disableIntervalPreviewFetch, intervalPreviewReload, itemId]);
 
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
@@ -262,7 +268,7 @@ export function usePracticeSession({
   callbacksRef.current = {onSelectOption, onSelectConfidence, onCheck, onAdvance};
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
@@ -300,7 +306,7 @@ export function usePracticeSession({
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, askConfidence, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
+  }, [active, askConfidence, disableShortcuts, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
 
   const toggleSave = useCallback(
     async (targetItemId: string) => {

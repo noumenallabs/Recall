@@ -56,6 +56,10 @@ export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[
 
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
+export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
+export type BuryResult={itemId:string;buriedUntil:string};
+export type SuspendResult={itemId:string;suspended:boolean};
+export type SuspendedItemRow={itemId:string;conceptId:string;title:string;subject:string|null;stemPreview:string;suspendedAt:string};
 export type QueueName='slipping'|'recent_mistakes'|'confident_misses';
 export type QueueCounts={slipping:number;recentMistakes:number;confidentMisses:number};
 export type ConceptClearance={conceptId:string;title:string;subject:string;episodeStart:string|null;
@@ -146,6 +150,15 @@ export async function activity(days=14):Promise<ActivityDay[]|null>{
 
 // Phase 1 RPCs
 export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
+export const undoLastAttempt=(itemId:string|null=null,mode:Mode|null=null)=>
+ optionalRpc<UndoResult>('select traps.undo_last_attempt($1::uuid,$2) as r',[itemId,mode]);
+export const buryItem=(itemId:string,mode:Mode='daily')=>
+ optionalRpc<BuryResult>('select traps.bury_item($1::uuid,$2) as r',[itemId,mode]);
+export const suspendItem=(itemId:string,mode:Mode='daily')=>
+ optionalRpc<SuspendResult>('select traps.suspend_item($1::uuid,$2) as r',[itemId,mode]);
+export const unsuspendItem=(itemId:string)=>
+ optionalRpc<SuspendResult>('select traps.unsuspend_item($1::uuid) as r',[itemId]);
+export const suspendedItems=()=>optionalRpc<SuspendedItemRow[]>('select traps.suspended_items() as r');
 export const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
 export const queueSet=(queue:QueueName,limit=10)=>optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit]);
 export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>('select traps.concept_clearance($1) as r',[conceptId]);

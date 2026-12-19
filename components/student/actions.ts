@@ -5,6 +5,7 @@ import {
   answerAction,
   bankPageAction,
   bankSourceCountsAction,
+  buryItemAction,
   setSetSizeAction,
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
@@ -24,8 +25,12 @@ import {
   setPrefsAction,
   startMockAction,
   submitMockAction,
+  suspendItemAction,
+  suspendedItemsAction,
   tagMissAction,
   toggleSavedItemAction,
+  undoLastAttemptAction,
+  unsuspendItemAction,
 } from '../../app/student-actions';
 import type {ConceptEntry} from '../../lib/concept-search';
 import {markDataChanged} from '../../lib/data-freshness';
@@ -38,6 +43,11 @@ const serverActions = {
   removeEntryAction,
   answerAction,
   previewIntervalsAction,
+  undoLastAttemptAction,
+  buryItemAction,
+  suspendItemAction,
+  unsuspendItemAction,
+  suspendedItemsAction,
   toggleSavedItemAction,
   bankPageAction,
   bankSourceCountsAction,
@@ -81,6 +91,10 @@ const CHANGES_DATA = new Set([
   'nextCardAction',
   'toggleSavedItemAction',
   'submitMockAction',
+  'undoLastAttemptAction',
+  'buryItemAction',
+  'suspendItemAction',
+  'unsuspendItemAction',
 ]);
 
 function succeeded(result: unknown): boolean {
@@ -195,6 +209,32 @@ export const previewActions: StudentActions = {
     };
   },
   previewIntervalsAction: async () => ({ok: true, data: {sure: 3, unsure: 2, guess: 1, wrong: 1, sameDay: false}}),
+  undoLastAttemptAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        undone: true,
+        itemId: input?.itemId ?? '00000000-0000-4000-8000-000000000001',
+        conceptId: 'FIX-a',
+        mode: input?.mode ?? 'daily',
+      },
+    };
+  },
+  buryItemAction: async (itemId) => {
+    await wait();
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    return {ok: true, data: {itemId, buriedUntil: tomorrow}};
+  },
+  suspendItemAction: async (itemId) => {
+    await wait();
+    return {ok: true, data: {itemId, suspended: true}};
+  },
+  unsuspendItemAction: async (itemId) => {
+    await wait();
+    return {ok: true, data: {itemId, suspended: false}};
+  },
+  suspendedItemsAction: async () => ({ok: true, data: []}),
   toggleSavedItemAction: async () => ({ok: true, data: {saved: false}}),
   bankPageAction: async (input) => {
     if (input.sources?.includes('saved')) {
