@@ -20,6 +20,13 @@ export {OptionButton} from './OptionButton';
 export type {OptionButtonProps, OptionState} from './OptionButton';
 export {ConfidenceStrip, formatIntervalDays} from './ConfidenceStrip';
 export type {Confidence, ConfidencePreview, ConfidenceStripProps} from './ConfidenceStrip';
+export {RadioGroup, useRovingRadioGroup} from './RadioGroup';
+export type {
+  RadioGroupProps,
+  RadioGroupRenderItemArgs,
+  RovingRadioOptionProps,
+  UseRovingRadioGroupOptions,
+} from './RadioGroup';
 export {Sheet} from './Sheet';
 export type {SheetProps} from './Sheet';
 export {useDialogFocusTrap, restoreDialogFocus} from './useDialogFocusTrap';

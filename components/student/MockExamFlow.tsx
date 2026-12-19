@@ -17,7 +17,7 @@ import {
   type MockSession,
 } from '../../lib/mock-exam';
 import { CalibrationGauge, ExamStructureDiagram, ProgressRing, TimelineBar } from '../svg/Charts';
-import { OptionButton } from '../ui';
+import { OptionButton, RadioGroup } from '../ui';
 
 export interface MockExamFlowProps {
   items: MockItem[];
@@ -211,19 +211,22 @@ export function MockExamFlow({
         <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
           <h2 className="home-h3">Choose exam profile</h2>
 
-          <div className="onboard__choices" role="radiogroup" aria-label="Exam profile">
-            {PROFILE_ORDER.map((profileId) => {
+          <RadioGroup
+            options={PROFILE_ORDER}
+            value={selectedProfile}
+            onChange={setSelectedProfile}
+            aria-label="Exam profile"
+            className="onboard__choices"
+          >
+            {({ option: profileId, checked: isSelected, optionProps }) => {
               const profile = MOCK_PROFILES[profileId];
-              const isSelected = selectedProfile === profileId;
               return (
                 <button
                   key={profile.id}
                   type="button"
-                  role="radio"
+                  {...optionProps}
                   className="onboard-card"
-                  aria-checked={isSelected}
                   data-selected={isSelected ? 'true' : undefined}
-                  onClick={() => setSelectedProfile(profile.id)}
                 >
                   <span className="onboard-card__title">{profile.shortLabel}</span>
                   <span className="onboard-card__meta">
@@ -232,8 +235,8 @@ export function MockExamFlow({
                   </span>
                 </button>
               );
-            })}
-          </div>
+            }}
+          </RadioGroup>
 
           <div style={{ margin: '4px 0' }}>
             <ExamStructureDiagram exam={selectedProfile} width={300} height={48} />
@@ -312,27 +315,48 @@ export function MockExamFlow({
         <div className="home-paper student-stack" style={{ padding: '1.25rem' }}>
           <p style={{ margin: 0, lineHeight: 1.6, fontSize: '1.02rem' }}>{item.stem}</p>
 
-          <div
-            role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
-            aria-label="Answer options"
-            className="student-options"
-          >
-            {item.options.map((opt, idx) => {
-              const isSelected = selected.includes(idx);
-              return (
+          {item.selectionKind === 'multiple' ? (
+            <div
+              role="group"
+              aria-label="Answer options"
+              className="student-options"
+            >
+              {item.options.map((opt, idx) => {
+                const isSelected = selected.includes(idx);
+                return (
+                  <OptionButton
+                    key={idx}
+                    letter={LETTERS[idx] ?? String(idx + 1)}
+                    state={isSelected ? 'selected' : 'idle'}
+                    role="checkbox"
+                    aria-checked={isSelected}
+                    onClick={() => handleSelectOption(idx)}
+                  >
+                    {opt}
+                  </OptionButton>
+                );
+              })}
+            </div>
+          ) : (
+            <RadioGroup
+              options={item.options.map((_, idx) => idx)}
+              value={selected[0] ?? null}
+              onChange={handleSelectOption}
+              aria-label="Answer options"
+              className="student-options"
+            >
+              {({ option: idx, checked: isSelected, optionProps }) => (
                 <OptionButton
                   key={idx}
+                  {...optionProps}
                   letter={LETTERS[idx] ?? String(idx + 1)}
                   state={isSelected ? 'selected' : 'idle'}
-                  role={item.selectionKind === 'multiple' ? 'checkbox' : 'radio'}
-                  aria-checked={isSelected}
-                  onClick={() => handleSelectOption(idx)}
                 >
-                  {opt}
+                  {item.options[idx]}
                 </OptionButton>
-              );
-            })}
-          </div>
+              )}
+            </RadioGroup>
+          )}
 
           <div className="home-row" style={{ flexWrap: 'wrap', gap: 8 }}>
             <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>

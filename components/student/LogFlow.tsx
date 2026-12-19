@@ -118,6 +118,7 @@ export function LogFlow({
   const [query, setQuery] = useState('');
   const [released, setReleased] = useState<{term: string; matches: ConceptEntry[]; failed: boolean} | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [listDismissed, setListDismissed] = useState(false);
   const [questionNo, setQuestionNo] = useState('');
   const [keyDisputed, setKeyDisputed] = useState(false);
   const [showNotListed, setShowNotListed] = useState(false);
@@ -148,7 +149,7 @@ export function LogFlow({
     !searchingReleased &&
     (indexFailed || index !== null || (lookupReleased && released?.term === term)) &&
     results.length === 0;
-  const listOpen = results.length > 0;
+  const listOpen = results.length > 0 && !listDismissed;
   const activeIndex = listOpen ? Math.max(0, results.findIndex((c) => c.id === activeId)) : -1;
 
   // Restore an in-progress log from this phone, or start a fresh one.
@@ -355,6 +356,7 @@ export function LogFlow({
     setNotice(null);
     setQuery('');
     setActiveId(null);
+    setListDismissed(false);
     setQuestionNo('');
     setKeyDisputed(false);
     setShowNotListed(false);
@@ -365,7 +367,21 @@ export function LogFlow({
   }
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (!listOpen) return;
+    if (event.key === 'Escape') {
+      if (!listOpen) return;
+      event.preventDefault();
+      setListDismissed(true);
+      setActiveId(null);
+      return;
+    }
+    if (!listOpen) {
+      if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && results.length > 0) {
+        event.preventDefault();
+        setListDismissed(false);
+        setActiveId(event.key === 'ArrowUp' ? results[results.length - 1].id : results[0].id);
+      }
+      return;
+    }
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActiveId(results[(activeIndex + 1) % results.length].id);
@@ -911,6 +927,7 @@ export function LogFlow({
               onChange={(e) => {
                 setQuery(e.target.value);
                 setActiveId(null);
+                setListDismissed(false);
               }}
               onKeyDown={onSearchKeyDown}
               hint={

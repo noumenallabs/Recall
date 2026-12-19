@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {Button} from '../ui';
+import {Button, RadioGroup} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
@@ -44,6 +44,7 @@ const DIFFICULTIES: ReadonlyArray<{id: BankDifficulty; label: string}> = [
   {id: 'medium', label: 'Medium (50–70%)'},
   {id: 'hard', label: 'Hard (<50%)'},
 ];
+const DIFFICULTY_IDS: readonly BankDifficulty[] = DIFFICULTIES.map((d) => d.id);
 
 const fmt = (x: number) => x.toLocaleString('en-IN');
 
@@ -206,21 +207,27 @@ export function SetBuilder({
 
         <div className="student-section">
           <p className="ui-small"><strong>Difficulty</strong></p>
-          <div className="student-chips" role="radiogroup" aria-label="Difficulty">
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                role="radio"
-                className="ui-chip"
-                aria-checked={difficulty === d.id}
-                aria-pressed={difficulty === d.id}
-                onClick={() => setDifficulty(d.id)}
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
+          <RadioGroup
+            options={DIFFICULTY_IDS}
+            value={difficulty}
+            onChange={setDifficulty}
+            className="student-chips"
+            aria-label="Difficulty"
+          >
+            {({index, optionProps}) => {
+              const d = DIFFICULTIES[index];
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  {...optionProps}
+                  className="ui-chip"
+                >
+                  {d.label}
+                </button>
+              );
+            }}
+          </RadioGroup>
           <p className="ui-small student-muted">
             Easy &gt;70%, Medium 50–70%, Hard &lt;50% on student first attempts (questions with 50+ attempts).
           </p>
@@ -228,21 +235,24 @@ export function SetBuilder({
 
         <div className="student-section">
           <p className="ui-small"><strong>Checkpoint every</strong></p>
-          <div className="student-chips" role="radiogroup" aria-label="Questions before checkpoint">
-            {SET_SIZES.map((c) => (
+          <RadioGroup
+            options={SET_SIZES}
+            value={checkpointSize}
+            onChange={pickCheckpointSize}
+            className="student-chips"
+            aria-label="Questions before checkpoint"
+          >
+            {({option: c, optionProps}) => (
               <button
                 key={c}
                 type="button"
-                role="radio"
+                {...optionProps}
                 className="ui-chip ui-num"
-                aria-checked={checkpointSize === c}
-                aria-pressed={checkpointSize === c}
-                onClick={() => pickCheckpointSize(c)}
               >
                 {c}
               </button>
-            ))}
-          </div>
+            )}
+          </RadioGroup>
           <p className="ui-small student-muted">
             Summary appears every {checkpointSize} questions; keep going until the pool runs out.
           </p>

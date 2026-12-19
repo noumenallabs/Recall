@@ -919,7 +919,8 @@ article {
   font-weight: 600;
 }
 
-.ui-chip[aria-pressed="true"] {
+.ui-chip[aria-pressed="true"],
+.ui-chip[aria-checked="true"] {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);

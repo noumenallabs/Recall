@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Lock} from 'lucide-react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, RadioGroup, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSection, ServerMockSession} from '../../lib/traps';
 import {createMockAnswerFlusher, type MockAnswerFlusher} from '../../lib/mock-answer-flusher';
 import {chooseOption, realActions} from './actions';
@@ -12,6 +12,7 @@ const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> 
   {id: 'neet-pg', title: 'NEET-PG', meta: 'Up to 180 questions · 5 sections · +4 / −1 · break-even 20%'},
   {id: 'ini-cet', title: 'INI-CET', meta: 'Up to 200 questions · 4 sections · +1 / −⅓ · break-even 25%'},
 ];
+const PROFILE_IDS: readonly MockProfileId[] = PROFILES.map((p) => p.id);
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
@@ -549,28 +550,53 @@ export function ServerMockFlow({
             <h2 className="student-stem">{item.stem}</h2>
           </div>
           <div className="mp-quiz-split__right">
-            <div
-              role={item.selectionKind === 'multiple' ? 'group' : 'radiogroup'}
-              aria-label="Options"
-              className="student-options"
-            >
-              {item.options.map((opt, idx) => (
-                <OptionButton
-                  key={idx}
-                  letter={letter(idx)}
-                  state={item.selectedIndices.includes(idx) ? 'selected' : 'idle'}
-                  role={item.selectionKind === 'multiple' ? 'checkbox' : 'radio'}
-                  aria-checked={item.selectedIndices.includes(idx)}
-                  onClick={() =>
-                    updateCurrent({
-                      selectedIndices: chooseOption(item.selectedIndices, idx, item.selectionKind === 'multiple'),
-                    })
-                  }
-                >
-                  {opt}
-                </OptionButton>
-              ))}
-            </div>
+            {item.selectionKind === 'multiple' ? (
+              <div
+                role="group"
+                aria-label="Options"
+                className="student-options"
+              >
+                {item.options.map((opt, idx) => (
+                  <OptionButton
+                    key={idx}
+                    letter={letter(idx)}
+                    state={item.selectedIndices.includes(idx) ? 'selected' : 'idle'}
+                    role="checkbox"
+                    aria-checked={item.selectedIndices.includes(idx)}
+                    onClick={() =>
+                      updateCurrent({
+                        selectedIndices: chooseOption(item.selectedIndices, idx, true),
+                      })
+                    }
+                  >
+                    {opt}
+                  </OptionButton>
+                ))}
+              </div>
+            ) : (
+              <RadioGroup
+                options={item.options.map((_, idx) => idx)}
+                value={item.selectedIndices[0] ?? null}
+                onChange={(idx) =>
+                  updateCurrent({
+                    selectedIndices: chooseOption(item.selectedIndices, idx, false),
+                  })
+                }
+                aria-label="Options"
+                className="student-options"
+              >
+                {({option: idx, checked, optionProps}) => (
+                  <OptionButton
+                    key={idx}
+                    {...optionProps}
+                    letter={letter(idx)}
+                    state={checked ? 'selected' : 'idle'}
+                  >
+                    {item.options[idx]}
+                  </OptionButton>
+                )}
+              </RadioGroup>
+            )}
 
             <div className="student-question__confidence">
               <p className="ui-small"><strong>How sure are you?</strong></p>
@@ -697,22 +723,29 @@ export function ServerMockFlow({
 
       <section className="ui-card student-section" aria-label="Choose mock exam">
         <h2 className="ui-heading">Exam format</h2>
-        <div className="onboard__choices" role="radiogroup" aria-label="Exam profile">
-          {PROFILES.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              role="radio"
-              className="onboard-card"
-              aria-checked={profile === p.id}
-              data-selected={profile === p.id ? 'true' : undefined}
-              onClick={() => setProfile(p.id)}
-            >
-              <span className="onboard-card__title">{p.title}</span>
-              <span className="onboard-card__meta">{p.meta}</span>
-            </button>
-          ))}
-        </div>
+        <RadioGroup
+          options={PROFILE_IDS}
+          value={profile}
+          onChange={setProfile}
+          className="onboard__choices"
+          aria-label="Exam profile"
+        >
+          {({index, checked, optionProps}) => {
+            const p = PROFILES[index];
+            return (
+              <button
+                key={p.id}
+                type="button"
+                {...optionProps}
+                className="onboard-card"
+                data-selected={checked ? 'true' : undefined}
+              >
+                <span className="onboard-card__title">{p.title}</span>
+                <span className="onboard-card__meta">{p.meta}</span>
+              </button>
+            );
+          }}
+        </RadioGroup>
         <Button size="lg" className="student-cta" loading={busy} onClick={() => void start()}>
           Start timed mock
         </Button>
