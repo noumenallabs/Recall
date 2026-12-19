@@ -109,34 +109,20 @@ export function HuntFlow({
       mode: 'hunt' as const,
       requestKey: answerKey.current,
     };
-    try {
-      const r = await act.answerAction(payload);
-      sending.current = false;
-      setBusy(false);
-      if (!r.ok) {
-        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired) {
-          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
-        }
-        setError(r.message);
-        setSkippable('skippable' in r && Boolean(r.skippable));
-        return;
-      }
-      session.setSyncState('saved');
-      setReveal(r.data);
-      setAnswers((list) => [
-        ...list,
-        {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
-      ]);
-    } catch {
-      sending.current = false;
-      setBusy(false);
-      if (session.enqueueOfflineAnswer(payload)) {
-        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
-      } else {
-        setError('Could not reach Recall. Try again.');
-      }
+    const r = await act.answerAction(payload);
+    sending.current = false;
+    setBusy(false);
+    if (!r.ok) {
+      setError(session.handleAnswerFailure(payload, r));
+      setSkippable('skippable' in r && Boolean(r.skippable));
+      return;
     }
+    session.setSyncState('saved');
+    setReveal(r.data);
+    setAnswers((list) => [
+      ...list,
+      {conceptId: item.conceptId, title: item.title, correct: r.data.correct, sure: effectiveConfidence === 'sure'},
+    ]);
   }
 
   function advance() {

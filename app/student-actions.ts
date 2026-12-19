@@ -37,6 +37,9 @@ function fail(error:unknown):{ok:false;message:string;skippable?:boolean;session
    'mock session not found':'That mock session could not be found.',
    'mock already submitted':'This mock has already been submitted.',
    'mock deadline passed':'The time limit for this mock has passed.',
+   'undo not allowed in assessment mode':'Undo is disabled during baseline and recheck assessments.',
+   'not allowed in assessment mode':'Bury and suspend are disabled during baseline and recheck assessments.',
+   'nothing to undo':'There is no recent answer to undo.',
    'section is locked':'This section is locked and can no longer be edited.',
    'section not open yet':'This section is not open yet.',
    'section deadline passed':'Time for this section has expired.',
@@ -92,6 +95,45 @@ export async function answerAction(input:{itemId:string;versionId:string;selecte
 export async function previewIntervalsAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
  return run(()=>traps.previewIntervals(itemId));
+}
+export async function undoLastAttemptAction(input:{itemId?:string|null;mode?:traps.Mode|null}={}){
+ const itemId=input?.itemId??null;
+ const mode=input?.mode??null;
+ if(itemId!==null&&!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ if(mode!==null&&!MODES.includes(mode))return {ok:false,message:'Invalid mode.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Undo is disabled during baseline and recheck assessments.'} as const;
+ const r=await run(()=>traps.undoLastAttempt(itemId,mode));
+ if(r.ok)revalidatePath('/');
+ return r;
+}
+export async function buryItemAction(itemId:string,mode:traps.Mode='daily'){
+ if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ const r=await run(()=>traps.buryItem(itemId,mode));
+ if(r.ok)revalidatePath('/');
+ return r;
+}
+export async function suspendItemAction(itemId:string,mode:traps.Mode='daily'){
+ if(!uuid.test(itemId)||!MODES.includes(mode))return {ok:false,message:'Invalid item.'} as const;
+ if(mode==='diagnostic'||mode==='recheck')return {ok:false,message:'Bury and suspend are disabled during baseline and recheck assessments.'} as const;
+ const r=await run(()=>traps.suspendItem(itemId,mode));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/settings/paused');
+ }
+ return r;
+}
+export async function unsuspendItemAction(itemId:string){
+ if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;
+ const r=await run(()=>traps.unsuspendItem(itemId));
+ if(r.ok){
+  revalidatePath('/');
+  revalidatePath('/settings/paused');
+ }
+ return r;
+}
+export async function suspendedItemsAction(){
+ return run(()=>traps.suspendedItems());
 }
 export async function toggleSavedItemAction(itemId:string){
  if(!uuid.test(itemId))return {ok:false,message:'Invalid item.'} as const;

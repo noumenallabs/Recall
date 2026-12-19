@@ -1,11 +1,11 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
-import {resolvePracticeShortcut} from '../../lib/practice-session';
-import {replayAnswerAction, type StudentActions} from './actions';
+import {resolvePracticeShortcut, shouldEnqueueAnswerFailure} from '../../lib/practice-session';
+import {replayAnswerAction, type ActionFailure, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
   itemId: string;
@@ -15,6 +15,81 @@ export type OfflineAnswerPayload = {
   mode: Mode;
   requestKey: string;
 };
+
+export const SHORTCUTS_STORAGE_KEY = 'recall.shortcuts.v1';
+export const SHORTCUTS_CHANGE_EVENT = 'recall:shortcuts-change';
+
+// Fallback used only when localStorage throws (e.g. private browsing or restricted storage).
+let shortcutsMemoryFallback: boolean | null = null;
+
+/**
+ * Reads the persisted keyboard shortcuts preference from localStorage.
+ * Defaults to `true` when unset, invalid, on the server, or if storage is blocked.
+ */
+export function readShortcutsEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  try {
+    const raw = window.localStorage.getItem(SHORTCUTS_STORAGE_KEY);
+    if (raw === null) return true;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed === 'boolean') return parsed;
+    return true;
+  } catch {
+    return shortcutsMemoryFallback ?? true;
+  }
+}
+
+/**
+ * Persists the keyboard shortcuts preference to localStorage and notifies
+ * listeners in the current tab.
+ */
+export function writeShortcutsEnabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(enabled));
+    shortcutsMemoryFallback = null;
+  } catch {
+    shortcutsMemoryFallback = enabled;
+  }
+  window.dispatchEvent(new Event(SHORTCUTS_CHANGE_EVENT));
+}
+
+function subscribeShortcutsEnabled(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === SHORTCUTS_STORAGE_KEY) {
+      listener();
+    }
+  };
+  const onCustom = () => {
+    listener();
+  };
+  window.addEventListener('storage', onStorage);
+  window.addEventListener(SHORTCUTS_CHANGE_EVENT, onCustom);
+  return () => {
+    window.removeEventListener('storage', onStorage);
+    window.removeEventListener(SHORTCUTS_CHANGE_EVENT, onCustom);
+  };
+}
+
+function getShortcutsServerSnapshot(): boolean {
+  return true;
+}
+
+/**
+ * React hook returning the synchronized keyboard shortcuts preference and a setter.
+ */
+export function useShortcutsEnabled(): readonly [boolean, (enabled: boolean) => void] {
+  const enabled = useSyncExternalStore(
+    subscribeShortcutsEnabled,
+    readShortcutsEnabled,
+    getShortcutsServerSnapshot,
+  );
+  const setEnabled = useCallback((next: boolean) => {
+    writeShortcutsEnabled(next);
+  }, []);
+  return [enabled, setEnabled] as const;
+}
 
 function currentProfileScope(): string {
   if (typeof window === 'undefined') return 'default';
@@ -41,6 +116,10 @@ export type UsePracticeSessionOptions = {
   onAdvance: () => void;
   /** Skip fetching interval previews in this hook when the caller resolves embedded previews directly. */
   disableIntervalPreviewFetch?: boolean;
+  /** Increment to force re-fetching interval previews (e.g. after undo). */
+  intervalPreviewReload?: number;
+  /** Disable built-in keydown listener when caller uses useReviewShortcuts. */
+  disableShortcuts?: boolean;
   /** Optional callback invoked after reveal verdict paint (e.g. performance measurement). */
   onRevealPainted?: () => void;
 };
@@ -60,6 +139,8 @@ export function usePracticeSession({
   onCheck,
   onAdvance,
   disableIntervalPreviewFetch = false,
+  intervalPreviewReload = 0,
+  disableShortcuts = false,
   onRevealPainted,
 }: UsePracticeSessionOptions) {
   const [intervalPreview, setIntervalPreview] = useState<ConfidencePreview | null>(null);
@@ -74,6 +155,7 @@ export function usePracticeSession({
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
+  const [shortcutsEnabled] = useShortcutsEnabled();
 
   // Fetch spaced-repetition interval preview whenever the active item changes.
   useEffect(() => {
@@ -97,7 +179,7 @@ export function usePracticeSession({
     return () => {
       alive = false;
     };
-  }, [act, active, askConfidence, disableIntervalPreviewFetch, itemId]);
+  }, [act, active, askConfidence, disableIntervalPreviewFetch, intervalPreviewReload, itemId]);
 
   // Flush any previously queued offline answers on mount and when reconnecting.
   const flushQueued = useCallback(async () => {
@@ -186,7 +268,7 @@ export function usePracticeSession({
   callbacksRef.current = {onSelectOption, onSelectConfidence, onCheck, onAdvance};
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || disableShortcuts) return;
     function onKey(event: KeyboardEvent) {
       const target = event.target instanceof HTMLElement ? event.target : null;
       const isTextField = Boolean(target?.closest('input,select,textarea,[contenteditable=true]'));
@@ -207,6 +289,7 @@ export function usePracticeSession({
         optionCount,
         askConfidence,
         selectedCount,
+        shortcutsEnabled,
       });
 
       if (!action) return;
@@ -223,7 +306,7 @@ export function usePracticeSession({
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, askConfidence, locked, optionCount, revealed, selectedCount]);
+  }, [active, askConfidence, disableShortcuts, locked, optionCount, revealed, selectedCount, shortcutsEnabled]);
 
   const toggleSave = useCallback(
     async (targetItemId: string) => {
@@ -272,6 +355,20 @@ export function usePracticeSession({
     [preview],
   );
 
+  const handleAnswerFailure = useCallback(
+    (payload: OfflineAnswerPayload, result: ActionFailure): string => {
+      const decision = shouldEnqueueAnswerFailure(result);
+      if (decision.enqueue) {
+        const queued = enqueueOfflineAnswer(payload, {sessionExpired: decision.sessionExpired});
+        if (decision.networkError && queued) {
+          return 'Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.';
+        }
+      }
+      return result.message;
+    },
+    [enqueueOfflineAnswer],
+  );
+
   const toggleSources = useCallback(() => {
     setSourcesOpen((v) => !v);
     setReportOpen(false);
@@ -290,6 +387,7 @@ export function usePracticeSession({
 
   return {
     questionRoot,
+    shortcutsEnabled,
     intervalPreview,
     savedIds,
     saveBusy,
@@ -302,6 +400,7 @@ export function usePracticeSession({
     flushing,
     flushQueued,
     enqueueOfflineAnswer,
+    handleAnswerFailure,
     sourcesOpen,
     reportOpen,
     toggleSources,

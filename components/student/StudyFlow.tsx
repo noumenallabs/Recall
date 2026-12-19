@@ -1,10 +1,12 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {EyeOff, PauseCircle} from 'lucide-react';
 import {Button, LinkButton, Tag} from '../ui';
 import type {Confidence} from '../ui';
 import type {Graded, StudyCard} from '../../lib/traps';
 import {chooseOption, newRequestKey, previewActions, realActions} from './actions';
+import {useReviewShortcuts} from './useReviewShortcuts';
 import {FocusHeader} from './FocusHeader';
 import {ReviewProvenance} from './ReviewProvenance';
 import {PracticeSessionShell, PracticeSessionSummary} from './PracticeSessionShell';
@@ -25,6 +27,10 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [skippable, setSkippable] = useState(false);
+  const [canUndo, setCanUndo] = useState(false);
+  const [actionBusy, setActionBusy] = useState<'undo' | 'bury' | 'suspend' | null>(null);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [previewReload, setPreviewReload] = useState(0);
   const stem = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (phase === 'test') stem.current?.focus();
@@ -33,7 +39,6 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
   const sending = useRef(false);
   // One request key per card answer, reused if Check is sent again.
   const answerKey = useRef<string | null>(null);
-
   async function check(overrideConfidence?: Confidence) {
     const effectiveConfidence = overrideConfidence ?? confidence;
     const canSubmit = !skippable && selected.length > 0 && (!card?.askConfidence || effectiveConfidence !== null);
@@ -41,6 +46,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setBusy(true);
     setError(null);
+    setActionNotice(null);
     answerKey.current ??= newRequestKey();
     const payload = {
       requestKey: answerKey.current,
@@ -50,30 +56,17 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
       confidence: card.askConfidence ? effectiveConfidence : null,
       mode: card.mode,
     };
-    try {
-      const r = await act.answerAction(payload);
-      sending.current = false;
-      setBusy(false);
-      if (!r.ok) {
-        const expired = Boolean('sessionExpired' in r && r.sessionExpired);
-        if (expired) {
-          session.enqueueOfflineAnswer(payload, {sessionExpired: true});
-        }
-        setError(r.message);
-        setSkippable('skippable' in r && Boolean(r.skippable));
-        return;
-      }
-      session.setSyncState('saved');
-      setGraded(r.data);
-    } catch {
-      sending.current = false;
-      setBusy(false);
-      if (session.enqueueOfflineAnswer(payload)) {
-        setError('Could not reach Recall. Kept on this phone for 7 days; it will save when you reconnect.');
-      } else {
-        setError('Could not reach Recall. Try again.');
-      }
+    const r = await act.answerAction(payload);
+    sending.current = false;
+    setBusy(false);
+    if (!r.ok) {
+      setError(session.handleAnswerFailure(payload, r));
+      setSkippable('skippable' in r && Boolean(r.skippable));
+      return;
     }
+    session.setSyncState('saved');
+    setGraded(r.data);
+    setCanUndo(true);
   }
 
   async function next() {
@@ -81,6 +74,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     sending.current = true;
     setBusy(true);
     setError(null);
+    setActionNotice(null);
     const r = await act.nextCardAction();
     sending.current = false;
     setBusy(false);
@@ -94,6 +88,7 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setSkippable(false);
     setConfidence(null);
     setGraded(null);
+    setCanUndo(false);
     if (!r.data.card) {
       setCard(null);
       setPhase('done');
@@ -102,6 +97,74 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     setCard(r.data.card);
     setPosition((p) => p + 1);
     setPhase('read');
+  }
+
+  async function undo() {
+    if (!card || !graded || !canUndo || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('undo');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.undoLastAttemptAction({itemId: card.itemId, mode: card.mode});
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      answerKey.current = null;
+      session.resetForNextQuestion();
+      setGraded(null);
+      setCanUndo(false);
+      setPreviewReload((n) => n + 1);
+      setActionNotice('Last answer undone. Choose again.');
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function bury() {
+    if (!card || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('bury');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.buryItemAction(card.itemId, card.mode);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      sending.current = false;
+      setActionBusy(null);
+      await next();
+      return;
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
+  }
+
+  async function suspend() {
+    if (!card || sending.current || actionBusy) return;
+    sending.current = true;
+    setActionBusy('suspend');
+    setError(null);
+    setActionNotice(null);
+    try {
+      const r = await act.suspendItemAction(card.itemId, card.mode);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      sending.current = false;
+      setActionBusy(null);
+      await next();
+      return;
+    } finally {
+      sending.current = false;
+      setActionBusy(null);
+    }
   }
 
   const session = usePracticeSession({
@@ -128,6 +191,34 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
     onAdvance: () => {
       void next();
     },
+    intervalPreviewReload: previewReload,
+    disableShortcuts: true,
+  });
+
+  useReviewShortcuts({
+    enabled: phase !== 'done' && Boolean(card),
+    phase: phase === 'read' ? 'read' : graded ? 'reveal' : 'test',
+    optionCount: card?.options.length ?? 0,
+    hasSelection: selected.length > 0,
+    locked: Boolean(answerKey.current),
+    canAskConfidence: Boolean(card?.askConfidence),
+    canUndo: Boolean(graded) && canUndo && !actionBusy,
+    canBury: !actionBusy,
+    canSuspend: !actionBusy,
+    onStartTest: () => setPhase('test'),
+    onSelectOption: (index) => {
+      if (!card || graded || answerKey.current) return;
+      setSelected((p) => chooseOption(p, index, card.selectionKind === 'multiple'));
+    },
+    onSelectConfidence: (value) => {
+      if (graded || answerKey.current) return;
+      setConfidence(value);
+    },
+    onSubmit: () => { void check(); },
+    onNext: () => { void next(); },
+    onUndo: () => { void undo(); },
+    onBury: () => { void bury(); },
+    onSuspend: () => { void suspend(); },
   });
 
   if (phase === 'done' || !card) {
@@ -188,14 +279,46 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
             </section>
           </div>
         </div>
-        <div className="student-sticky">
+        <div className="student-sticky q2-sticky">
           {error ? (
             <p className="student-error" role="alert">
               {error}
             </p>
           ) : null}
-          <Button size="lg" className="student-cta" onClick={() => setPhase('test')}>
+          {actionNotice ? (
+            <p className="student-notice" role="status">
+              {actionNotice}
+            </p>
+          ) : null}
+          <div className="q2-sticky__meta">
+            <span className="q2-sticky__due" />
+            <span className="q2-sticky__actions">
+              <button
+                type="button"
+                className="q2-sticky__link"
+                disabled={Boolean(actionBusy)}
+                aria-keyshortcuts="b"
+                onClick={() => void bury()}
+              >
+                <EyeOff size={14} strokeWidth={1.7} aria-hidden="true" />
+                <span>{actionBusy === 'bury' ? 'Burying…' : 'Bury'}</span>
+                <kbd className="mp-kbd" aria-hidden="true">B</kbd>
+              </button>
+              <button
+                type="button"
+                className="q2-sticky__link"
+                disabled={Boolean(actionBusy)}
+                aria-keyshortcuts="Shift+S"
+                onClick={() => void suspend()}
+              >
+                <PauseCircle size={14} strokeWidth={1.7} aria-hidden="true" />
+                <span>{actionBusy === 'suspend' ? 'Suspending…' : 'Suspend'}</span>
+              </button>
+            </span>
+          </div>
+          <Button size="lg" className="student-cta q2-sticky__btn" onClick={() => setPhase('test')} aria-keyshortcuts="Space Enter">
             I’ve read it. Test me
+            <kbd className="mp-kbd mp-kbd--btn" aria-hidden="true">Space</kbd>
           </Button>
         </div>
       </>
@@ -260,6 +383,14 @@ export function StudyFlow({initial, preview = false}: {initial: StudyCard | null
         ) : null
       }
       error={error}
+      actionNotice={actionNotice}
+      canUndo={Boolean(graded) && canUndo}
+      canBury
+      canSuspend
+      actionBusy={actionBusy}
+      onUndo={() => void undo()}
+      onBury={() => void bury()}
+      onSuspend={() => void suspend()}
       skippable={skippable}
       skippableActions={
         <Button size="lg" variant="secondary" className="student-cta" loading={busy} onClick={() => void next()}>

@@ -1,6 +1,6 @@
 import 'server-only';
 import {cache} from 'react';
-import {asVerifiedOnce,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
+import {asVerifiedOnce,asVerifiedOnceBatch,asVerifiedPipelined,authConfig,errorCode,type RuntimeTiming} from './session';
 import type {BankDifficulty,BankSource} from './paged-run';
 
 // Typed wrappers over the traps.* RPCs. Identity always comes from the server
@@ -56,6 +56,10 @@ export type Home={today:string;dueNow:number;forecast:{day:string;count:number}[
 
 // Missing Pieces types (Phases 1-4)
 export type IntervalPreview={sure:number;unsure:number;guess:number;wrong:number;sameDay:boolean};
+export type UndoResult={undone:boolean;itemId:string;conceptId:string;mode:Mode};
+export type BuryResult={itemId:string;buriedUntil:string};
+export type SuspendResult={itemId:string;suspended:boolean};
+export type SuspendedItemRow={itemId:string;conceptId:string;title:string;subject:string|null;stemPreview:string;suspendedAt:string};
 export type QueueName='slipping'|'recent_mistakes'|'confident_misses';
 export type QueueCounts={slipping:number;recentMistakes:number;confidentMisses:number};
 export type ConceptClearance={conceptId:string;title:string;subject:string;episodeStart:string|null;
@@ -146,6 +150,15 @@ export async function activity(days=14):Promise<ActivityDay[]|null>{
 
 // Phase 1 RPCs
 export const previewIntervals=(itemId:string)=>optionalRpc<IntervalPreview>('select traps.preview_intervals($1::uuid) as r',[itemId]);
+export const undoLastAttempt=(itemId:string|null=null,mode:Mode|null=null)=>
+ optionalRpc<UndoResult>('select traps.undo_last_attempt($1::uuid,$2) as r',[itemId,mode]);
+export const buryItem=(itemId:string,mode:Mode='daily')=>
+ optionalRpc<BuryResult>('select traps.bury_item($1::uuid,$2) as r',[itemId,mode]);
+export const suspendItem=(itemId:string,mode:Mode='daily')=>
+ optionalRpc<SuspendResult>('select traps.suspend_item($1::uuid,$2) as r',[itemId,mode]);
+export const unsuspendItem=(itemId:string)=>
+ optionalRpc<SuspendResult>('select traps.unsuspend_item($1::uuid) as r',[itemId]);
+export const suspendedItems=()=>optionalRpc<SuspendedItemRow[]>('select traps.suspended_items() as r');
 export const queueCounts=()=>optionalRpc<QueueCounts>('select traps.queue_counts() as r');
 export const queueSet=(queue:QueueName,limit=10)=>optionalRpc<QuizItem[]>('select traps.queue_set($1,$2) as r',[queue,limit]);
 export const conceptClearance=(conceptId:string)=>optionalRpc<ConceptClearance>('select traps.concept_clearance($1) as r',[conceptId]);
@@ -240,6 +253,106 @@ export const deleteMyData=()=>exec('select traps.delete_my_data() as r');
 
 export async function onboardingState():Promise<import('./onboarding').OnboardingState|null>{
  return optionalRpc<import('./onboarding').OnboardingState>('select traps.onboarding_state() as r');
+}
+
+function unwrapRow<T>(result:{rows:unknown[]}|undefined):T|null{
+ return ((result?.rows[0] as {r?:T}|undefined)?.r??null) as T|null;
+}
+
+export type HomeBundle={
+ trapSummary:TodayTrapSummary|null;
+ progress:Progress|null;
+ home:Home|null;
+ activity:ActivityDay[]|null;
+ onboarding:import('./onboarding').OnboardingState|null;
+ queues:QueueCounts|null;
+ resolvedIssues:number|null;
+};
+
+/** Loads all Student Home datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function homeBundle(includeOnboarding:boolean):Promise<HomeBundle|null>{
+ const sqls=[
+  'select traps.today_trap_summary() as r',
+  'select traps.progress() as r',
+  'select traps.home() as r',
+  'select traps.activity(7) as r',
+  ...(includeOnboarding?['select traps.onboarding_state() as r']:[]),
+  'select traps.queue_counts() as r',
+  'select traps.resolved_issues_count() as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'home');
+  if(!res)return null;
+  let i=0;
+  const trapSummary=unwrapRow<TodayTrapSummary>(res[i++]);
+  const prog=unwrapRow<Progress>(res[i++]);
+  const h=unwrapRow<Home>(res[i++]);
+  const act=unwrapRow<ActivityDay[]>(res[i++]);
+  const ob=includeOnboarding?unwrapRow<import('./onboarding').OnboardingState>(res[i++]):null;
+  const queues=unwrapRow<QueueCounts>(res[i++]);
+  const resolvedIssues=unwrapRow<number>(res[i++]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [trapSummary,prog,h,act,ob,queues,resolvedIssues]=await Promise.all([
+   todayTrapSummary(),
+   progress(),
+   home(),
+   activity(7),
+   includeOnboarding?onboardingState():Promise.resolve(null),
+   queueCounts(),
+   resolvedIssuesCount(),
+  ]);
+  return {trapSummary,progress:prog,home:h,activity:act,onboarding:ob,queues,resolvedIssues};
+ }
+}
+
+export type ProgressBundle={
+ progress:Progress|null;
+ home:Home|null;
+ onboarding:import('./onboarding').OnboardingState|null;
+ overview:Overview|null;
+ activity:ActivityDay[]|null;
+ readiness:SubjectReadinessRow[]|null;
+ profile:StudyProfile|null;
+};
+
+/** Loads all Mark sheet datasets in one reviewDb checkout and round trip, falling back on 42883. */
+export async function progressBundle():Promise<ProgressBundle|null>{
+ const sqls=[
+  'select traps.progress() as r',
+  'select traps.home() as r',
+  'select traps.onboarding_state() as r',
+  'select traps.overview() as r',
+  'select traps.activity(60) as r',
+  'select traps.subject_readiness() as r',
+  'select traps.study_profile() as r',
+ ];
+ try{
+  const res=await asVerifiedOnceBatch(sqls,'progress');
+  if(!res)return null;
+  return {
+   progress:unwrapRow<Progress>(res[0]),
+   home:unwrapRow<Home>(res[1]),
+   onboarding:unwrapRow<import('./onboarding').OnboardingState>(res[2]),
+   overview:unwrapRow<Overview>(res[3]),
+   activity:unwrapRow<ActivityDay[]>(res[4]),
+   readiness:unwrapRow<SubjectReadinessRow[]>(res[5]),
+   profile:unwrapRow<StudyProfile>(res[6]),
+  };
+ }catch(e){
+  if(errorCode(e)!=='42883')throw e;
+  const [prog,h,ob,ov,act,readiness,profile]=await Promise.all([
+   progress(),
+   home(),
+   onboardingState(),
+   overview(),
+   activity(60),
+   subjectReadiness(),
+   studyProfile(),
+  ]);
+  return {progress:prog,home:h,onboarding:ob,overview:ov,activity:act,readiness,profile};
+ }
 }
 export const saveOnboardingPaper=(exam:'neetpg'|'inicet',targetSitting:string|null,dailyMinutes:number|null=null)=>
  rpc<import('./onboarding').OnboardingState>('select traps.save_onboarding_paper($1,$2::date,$3) as r',[exam,targetSitting,dailyMinutes]);

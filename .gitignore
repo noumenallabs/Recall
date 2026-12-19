@@ -14,4 +14,5 @@ traps-test-results/
 .neon
 guest-test-results/
 paging-test-results/
+shortcuts-test-results/
 __pycache__/

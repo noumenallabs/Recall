@@ -31,6 +31,12 @@ export async function answerAction(input: {itemId: string; selectedIndices: numb
 }
 
 export const previewIntervalsAction = async () => ok(INTERVALS);
+export const undoLastAttemptAction = async (input?: {itemId?: string; mode?: string}) =>
+  ok({undone: true, itemId: input?.itemId ?? THORACIC_DUCT.itemId, conceptId: THORACIC_DUCT.conceptId, mode: input?.mode ?? 'daily'});
+export const buryItemAction = async (itemId: string) => ok({itemId, buriedUntil: addDays(1)});
+export const suspendItemAction = async (itemId: string) => ok({itemId, suspended: true});
+export const unsuspendItemAction = async (itemId: string) => ok({itemId, suspended: false});
+export const suspendedItemsAction = async () => ok([]);
 export const toggleSavedItemAction = async () => ok({saved: true});
 export const setSetSizeAction = async (size: number) => ok(size);
 
