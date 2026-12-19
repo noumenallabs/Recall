@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import type {ChangeEvent, ReactNode} from 'react';
 import Link from 'next/link';
 import {Button, LinkButton, SegmentedTabs, TextField, useAnnouncer} from '../ui';
@@ -229,6 +229,10 @@ export function SettingsForm({
     setReminderChannel(nextChannel);
     void savePrefs({exam, showMarks, reminder, reminderTz, reminderEnabled, reminderChannel: nextChannel});
   }
+
+  useEffect(() => {
+    if (pushNotice) announcePolite(pushNotice);
+  }, [pushNotice, announcePolite]);
 
   async function enableBrowserPush() {
     if (pushBusy) return;
@@ -712,7 +716,6 @@ export function SettingsForm({
 
                 {reminder && guest ? (
                   <div
-                    role="status"
                     style={{
                       padding: '10px 12px',
                       borderRadius: 'var(--radius-sm, 6px)',
@@ -798,7 +801,7 @@ export function SettingsForm({
                 ) : null}
 
                 {pushNotice ? (
-                  <p role="status" className="rd-meta" style={{margin: 0}}>
+                  <p className="rd-meta" style={{margin: 0}}>
                     {pushNotice}
                   </p>
                 ) : null}

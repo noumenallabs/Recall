@@ -520,6 +520,7 @@ function SourcesList({
   shownVersion?: string;
   sources: ReadonlyArray<{label: string; url: string}>;
 }) {
+  const {announcePolite} = useAnnouncer();
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -543,8 +544,10 @@ function SourcesList({
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(shownVersion);
       setCopyState('copied');
+      announcePolite('Copied');
     } catch {
       setCopyState('failed');
+      announcePolite('Could not copy');
     }
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
@@ -603,7 +606,7 @@ function SourcesList({
               >
                 Copy reference ID
               </button>
-              <span className="q2-support-details__feedback" role="status" aria-live="polite">
+              <span className="q2-support-details__feedback">
                 {copyState === 'copied'
                   ? 'Copied'
                   : copyState === 'failed'

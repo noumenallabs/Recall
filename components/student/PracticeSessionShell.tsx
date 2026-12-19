@@ -90,7 +90,7 @@ export function MissPicker({
         ))}
       </div>
       {note ? (
-        <p className="q2-miss__note" aria-live="polite">
+        <p className="q2-miss__note">
           {note}
         </p>
       ) : null}
