@@ -16,6 +16,7 @@ import {
   previewIntervalsAction,
   removeEntryAction,
   saveMockAnswerAction,
+  lockMockSectionAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -40,6 +41,7 @@ const serverActions = {
   contrastCardAfterMissesAction,
   startMockAction,
   saveMockAnswerAction,
+  lockMockSectionAction,
   submitMockAction,
   nextCardAction,
   huntAction,
@@ -171,6 +173,7 @@ export const previewActions: StudentActions = {
   contrastCardAfterMissesAction: async () => ({ok: true, data: null}),
   startMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   saveMockAnswerAction: async () => ({ok: true, data: {ok: true, savedAt: new Date().toISOString()}}),
+  lockMockSectionAction: async (_sessionId, sectionIndex) => ({ok: true, data: {ok: true, activeSection: sectionIndex + 1}}),
   submitMockAction: async () => ({ok: false, message: 'Preview mode has no live mock session.'}),
   diagnosticSummaryAction: async () => ({ok: true, data: {result: null, comparison: null}}),
   nextCardAction: async () => {

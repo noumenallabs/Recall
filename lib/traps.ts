@@ -73,7 +73,7 @@ export type MockProfileId='neet-pg'|'ini-cet';
 export type ServerMockItem={itemIndex:number;itemId:string;versionId:string;subject:string|null;selectionKind:'single'|'multiple';
  stem:string;options:string[];selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean};
 export type ServerMockSession={sessionId:string;profileId:MockProfileId;startedAt:string;deadlineAt:string;serverNow:string;
- totalItems:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
+ totalItems:number;activeSection?:number;sections:{index:number;label:string;startIndex:number;endIndex:number}[];items:ServerMockItem[]};
 export type MockConfidenceStat={right:number;wrong:number;marks:number};
 export type ServerMockResult={sessionId:string;profileId:MockProfileId;submittedAt:string;totalItems:number;answered:number;
  correct:number;wrong:number;skipped:number;score:number;maxScore:number;markCorrect:number;markWrong:number;
@@ -190,7 +190,10 @@ export const contrastCardAfterMisses=(conceptId:string)=>optionalRpc<ContrastCar
 export const contrastSet=(cardId:string,limit=5)=>optionalRpc<QuizItem[]>('select traps.contrast_set($1::uuid,$2) as r',[cardId,limit]);
 
 // Phase 4 RPCs (server-graded timed mock)
+export const activeMock=()=>optionalRpc<ServerMockSession>('select traps.active_mock() as r');
 export const startMock=(profile:MockProfileId='neet-pg')=>optionalRpc<ServerMockSession>('select traps.start_mock($1) as r',[profile]);
+export const lockMockSection=(sessionId:string,sectionIndex:number)=>
+ optionalRpc<{ok:boolean;activeSection:number}>('select traps.lock_mock_section($1::uuid,$2) as r',[sessionId,sectionIndex]);
 export const saveMockAnswer=(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean})=>
  optionalRpc<{ok:boolean;savedAt:string}>('select traps.save_mock_answer($1::uuid,$2,$3::int[],$4,$5,$6) as r',
   [input.sessionId,input.itemIndex,input.selectedIndices,input.confidence,input.marked,input.visited]);

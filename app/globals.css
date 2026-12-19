@@ -4309,7 +4309,14 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   font-weight: 600;
 }
 
-/* Mock exam header bar (Phase 4 §7.1) */
+/* Mock exam header bar & focus shell (Phase 4 §7.1) */
+.mp-mock-lobby-nav {
+  display: flex;
+  align-items: center;
+}
+.mp-mock-shell {
+  gap: var(--space-3);
+}
 .mp-mock-bar {
   display: flex;
   flex-wrap: wrap;
@@ -4318,17 +4325,189 @@ main .error-view > p.maker-line { margin-top: var(--space-6); font-size: 13px; c
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-m);
   background: var(--surface);
+}
+.mp-mock-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.mp-mock-bar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+.mp-mock-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mp-mock-exit:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.mp-mock-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+.mp-mock-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.mp-mock-meta__exam {
+  color: var(--ink);
+  font-weight: 700;
+}
+.mp-mock-meta__sec {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mp-mock-meta__sep {
+  color: var(--line-strong);
+}
+.mp-mock-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.mp-mock-save__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+.mp-mock-save[data-state="saving"] .mp-mock-save__dot {
+  background: var(--ink-blue);
+}
+.mp-mock-save[data-state="failed"] {
+  color: var(--pen);
+}
+.mp-mock-save[data-state="failed"] .mp-mock-save__dot {
+  background: var(--pen);
 }
 .mp-mock-timer {
   font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: 4px var(--space-2);
+  white-space: nowrap;
 }
 .mp-mock-timer[data-urgent="true"] {
   color: var(--pen);
+  border-color: var(--pen);
+  background: var(--trap-soft);
+}
+.mp-mock-sections {
+  display: grid;
+  gap: var(--space-2);
+}
+.mp-mock-section-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mp-mock-section-tab[data-state="active"] {
+  background: var(--ink-blue);
+  border-color: var(--ink-blue);
+  color: var(--accent-ink);
+}
+.mp-mock-section-tab[data-state="completed"] {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.mp-mock-section-tab__short {
+  display: none;
+}
+@media (max-width: 639px) {
+  .mp-mock-divider {
+    display: none;
+  }
+  .mp-mock-meta__subj {
+    display: none;
+  }
+  .mp-mock-section-tab__full {
+    display: none;
+  }
+  .mp-mock-section-tab__short {
+    display: inline;
+  }
+}
+.mp-mock-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--pen);
+  border-radius: var(--radius-s);
+  background: var(--trap-soft);
+  color: var(--pen);
+  font-size: 14px;
+}
+.mp-mock-banner__text {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.mp-mock-palette-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-mock-palette-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+.mp-mock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.mp-mock-actions__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* ==========================================================================

@@ -390,6 +390,60 @@ test('missing-pieces SQL migrations (Phases 1-4)', async (t) => {
     assert.equal(recent[0].sessionId, mock.sessionId);
   });
 
+  await t.test('7.3 active_mock resumes unsubmitted session and lock_mock_section locks prior sections', async () => {
+    const who = await newId('student');
+    assert.equal(await call(who, 'traps.active_mock()'), null);
+
+    const mock = await call(who, 'traps.start_mock($1)', ['neet-pg']);
+    assert.equal(mock.activeSection, 0);
+    assert.ok(mock.sections.length >= 2);
+
+    // active_mock returns the active session with saved answers intact and no keys
+    await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [1], 'sure', true, true]);
+    const active = await call(who, 'traps.active_mock()');
+    assert.equal(active.sessionId, mock.sessionId);
+    assert.equal(active.activeSection, 0);
+    assert.deepEqual(active.items[0].selectedIndices, [1]);
+    assert.equal(active.items[0].confidence, 'sure');
+    assert.equal(active.items[0].marked, true);
+    assert.ok(!JSON.stringify(active).includes('answerIndex') && !JSON.stringify(active).includes('Rationale'));
+
+    // Another student does not see this active session or lock its sections
+    assert.equal(await call(s2, 'traps.active_mock()'), null);
+    await assert.rejects(
+      call(s2, 'traps.lock_mock_section($1::uuid, $2)', [mock.sessionId, 0]),
+      WRONG_STATE,
+    );
+
+    // Locking section 0 advances activeSection to 1 and prevents editing section 0 items
+    const locked = await call(who, 'traps.lock_mock_section($1::uuid, $2)', [mock.sessionId, 0]);
+    assert.equal(locked.ok, true);
+    assert.equal(locked.activeSection, 1);
+
+    const afterLock = await call(who, 'traps.active_mock()');
+    assert.equal(afterLock.activeSection, 1);
+
+    await assert.rejects(
+      call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, 0, [2], 'guess', false, true]),
+      WRONG_STATE,
+    );
+
+    // Editing section 1's first item succeeds
+    const sec1Start = mock.sections[1].startIndex;
+    const savedSec1 = await call(who, 'traps.save_mock_answer($1::uuid, $2, $3::int[], $4, $5, $6)', [mock.sessionId, sec1Start, [1], 'unsure', false, true]);
+    assert.equal(savedSec1.ok, true);
+
+    // Cannot lock the final section (it must be submitted instead)
+    await assert.rejects(
+      call(who, 'traps.lock_mock_section($1::uuid, $2)', [mock.sessionId, mock.sections.length - 1]),
+      INVALID,
+    );
+
+    // Once submitted, active_mock returns null
+    await call(who, 'traps.submit_mock($1::uuid)', [mock.sessionId]);
+    assert.equal(await call(who, 'traps.active_mock()'), null);
+  });
+
   await t.test('7 mock review and confident-miss practice only after submit; held baseline items stay out', async () => {
     const who = await newId('student');
     // An unfinished baseline holds its questions: the mock and the builder must not serve them.

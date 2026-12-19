@@ -1,9 +1,18 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, type Confidence} from '../ui';
+import {useRouter} from 'next/navigation';
+import {ChevronLeft, Lock} from 'lucide-react';
+import {Button, ConfidenceStrip, LinkButton, OptionButton, Palette, Sheet, type Confidence} from '../ui';
 import type {MockProfileId, RecentMockRow, ServerMockItem, ServerMockResult, ServerMockSession} from '../../lib/traps';
-import {chooseOption, realActions} from './actions';
+import {
+  aggregateSaveStatus,
+  clampActiveSection,
+  computeResumeIndex,
+  normalizeMockSections,
+  type ItemSaveState,
+} from '../../lib/mock-flow-helpers';
+import {chooseOption, previewActions, realActions, type StudentActions} from './actions';
 import {formatDay} from './format';
 
 const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> = [
@@ -13,12 +22,14 @@ const PROFILES: ReadonlyArray<{id: MockProfileId; title: string; meta: string}> 
 
 const letter = (i: number) => String.fromCharCode(65 + i);
 
+const POS_STORAGE_PREFIX = 'recall.mock.pos.';
+
 function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.floor(ms / 1000));
   const h = Math.floor(totalSec / 3600);
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;
-  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
@@ -26,70 +37,282 @@ function fmtMarks(n: number): string {
   return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
 }
 
+function computeInitialRemainingMs(s: ServerMockSession | null): number {
+  if (!s) return 0;
+  return Math.max(0, Date.parse(s.deadlineAt) - Date.parse(s.serverNow));
+}
+
+export type MockFlowActions = Pick<
+  StudentActions,
+  'startMockAction' | 'saveMockAnswerAction' | 'lockMockSectionAction' | 'submitMockAction'
+>;
+
 export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   recent = [],
+  initialSession = null,
+  preview = false,
+  actions: actionsProp,
 }: {
   defaultProfile?: MockProfileId;
   recent?: ReadonlyArray<RecentMockRow>;
+  initialSession?: ServerMockSession | null;
+  preview?: boolean;
+  actions?: MockFlowActions;
 }) {
-  const [profile, setProfile] = useState<MockProfileId>(defaultProfile);
-  const [session, setSession] = useState<ServerMockSession | null>(null);
-  const [items, setItems] = useState<ServerMockItem[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [remainingMs, setRemainingMs] = useState(0);
+  const actions = actionsProp ?? (preview ? previewActions : realActions);
+  const router = useRouter();
+  const initialSections = useMemo(
+    () => (initialSession ? normalizeMockSections(initialSession.sections, initialSession.items.length) : []),
+    [initialSession],
+  );
+  const initialSectionIdx = clampActiveSection(initialSession?.activeSection, initialSections);
+  const initialResumeIdx = initialSession
+    ? computeResumeIndex(initialSession.items, initialSections[initialSectionIdx])
+    : 0;
+
+  const [profile, setProfile] = useState<MockProfileId>(initialSession?.profileId ?? defaultProfile);
+  const [session, setSession] = useState<ServerMockSession | null>(initialSession);
+  const [items, setItems] = useState<ServerMockItem[]>(initialSession?.items ?? []);
+  const [activeSectionIndex, setActiveSectionIndex] = useState<number>(initialSectionIdx);
+  const [currentIndex, setCurrentIndex] = useState<number>(initialResumeIdx);
+  const [remainingMs, setRemainingMs] = useState<number>(() => computeInitialRemainingMs(initialSession));
   const [result, setResult] = useState<ServerMockResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
-  const deadlineEpochRef = useRef<number>(0);
+  const [confirmExit, setConfirmExit] = useState(false);
+  const [confirmLockSection, setConfirmLockSection] = useState(false);
+  const [saveStates, setSaveStates] = useState<Record<number, ItemSaveState>>({});
+  const [saveErrors, setSaveErrors] = useState<Record<number, string>>({});
+
+  const deadlineEpochRef = useRef<number>(
+    initialSession ? Date.now() + computeInitialRemainingMs(initialSession) : 0,
+  );
+  const itemsRef = useRef<ServerMockItem[]>(items);
+  itemsRef.current = items;
+  const saveStatesRef = useRef<Record<number, ItemSaveState>>(saveStates);
+  saveStatesRef.current = saveStates;
+  const saveSeqRef = useRef<Map<number, number>>(new Map());
+  const inFlightSavesRef = useRef<Map<number, Promise<boolean>>>(new Map());
+  const finishMockRef = useRef<() => Promise<void>>(async () => {});
+
+  const sections = useMemo(
+    () => (session ? normalizeMockSections(session.sections, items.length) : []),
+    [session, items.length],
+  );
+  const activeSection = sections[activeSectionIndex] ?? sections[0];
+  const isFinalSection = sections.length <= 1 || activeSectionIndex >= sections.length - 1;
+
+  // Restore exact tab-local question position on reload if it falls within the active section.
+  useEffect(() => {
+    if (!initialSession) return;
+    deadlineEpochRef.current = Date.now() + computeInitialRemainingMs(initialSession);
+    try {
+      const raw = window.sessionStorage.getItem(`${POS_STORAGE_PREFIX}${initialSession.sessionId}`);
+      if (raw !== null) {
+        const parsed = Number.parseInt(raw, 10);
+        const restored = computeResumeIndex(initialSession.items, initialSections[initialSectionIdx], parsed);
+        setCurrentIndex(restored);
+      }
+    } catch {
+      // sessionStorage may be unavailable in restricted contexts
+    }
+  }, [initialSession, initialSections, initialSectionIdx]);
+
+  // Persist current question index for same-tab refresh resume.
+  useEffect(() => {
+    if (!session) return;
+    try {
+      window.sessionStorage.setItem(`${POS_STORAGE_PREFIX}${session.sessionId}`, String(currentIndex));
+    } catch {
+      // ignore storage errors
+    }
+  }, [session, currentIndex]);
+
+  // Browser tab-close / reload guard while an exam session is active.
+  useEffect(() => {
+    if (!session) return;
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [session]);
 
   async function start() {
     if (busy) return;
     setBusy(true);
     setError(null);
-    const r = await realActions.startMockAction(profile);
+    const r = await actions.startMockAction(profile);
     setBusy(false);
     if (!r.ok || !r.data) {
       setError(r.ok ? 'Could not start mock.' : r.message);
       return;
     }
     const s = r.data;
-    const serverDelta = Date.parse(s.deadlineAt) - Date.parse(s.serverNow);
-    deadlineEpochRef.current = Date.now() + Math.max(0, serverDelta);
+    const serverDelta = computeInitialRemainingMs(s);
+    deadlineEpochRef.current = Date.now() + serverDelta;
+    const nextSections = normalizeMockSections(s.sections, s.items.length);
+    const nextSectionIdx = clampActiveSection(s.activeSection, nextSections);
+    const resumeIdx = computeResumeIndex(s.items, nextSections[nextSectionIdx]);
+    saveSeqRef.current.clear();
+    inFlightSavesRef.current.clear();
+    setSaveStates({});
+    setSaveErrors({});
     setSession(s);
     setItems(s.items);
-    setCurrentIndex(0);
-    setRemainingMs(Math.max(0, serverDelta));
+    itemsRef.current = s.items;
+    setActiveSectionIndex(nextSectionIdx);
+    setCurrentIndex(resumeIdx);
+    setRemainingMs(serverDelta);
     setResult(null);
     setConfirmSubmit(false);
+    setConfirmExit(false);
+    setConfirmLockSection(false);
   }
 
-  async function persistItem(nextItem: ServerMockItem) {
-    if (!session) return;
-    await realActions.saveMockAnswerAction({
-      sessionId: session.sessionId,
-      itemIndex: nextItem.itemIndex,
-      selectedIndices: nextItem.selectedIndices,
-      confidence: nextItem.confidence,
-      marked: nextItem.marked,
-      visited: true,
+  function updateSaveState(itemIndex: number, nextState: ItemSaveState, errorMsg?: string) {
+    setSaveStates((prev) => {
+      const updated = {...prev, [itemIndex]: nextState};
+      saveStatesRef.current = updated;
+      return updated;
     });
+    setSaveErrors((prev) => {
+      if (nextState === 'failed') {
+        return {...prev, [itemIndex]: errorMsg || 'Could not save answer.'};
+      }
+      if (!(itemIndex in prev)) return prev;
+      const copy = {...prev};
+      delete copy[itemIndex];
+      return copy;
+    });
+  }
+
+  function persistItem(nextItem: ServerMockItem): Promise<boolean> {
+    if (!session) return Promise.resolve(true);
+    const {itemIndex} = nextItem;
+    const seq = (saveSeqRef.current.get(itemIndex) ?? 0) + 1;
+    saveSeqRef.current.set(itemIndex, seq);
+    updateSaveState(itemIndex, 'saving');
+
+    const promise = (async (): Promise<boolean> => {
+      const r = await actions.saveMockAnswerAction({
+        sessionId: session.sessionId,
+        itemIndex,
+        selectedIndices: nextItem.selectedIndices,
+        confidence: nextItem.confidence,
+        marked: nextItem.marked,
+        visited: true,
+      });
+      if (saveSeqRef.current.get(itemIndex) !== seq) {
+        return Boolean(r.ok);
+      }
+      if (r.ok) {
+        updateSaveState(itemIndex, 'saved');
+        return true;
+      }
+      updateSaveState(itemIndex, 'failed', r.message || 'Could not save answer.');
+      return false;
+    })();
+
+    inFlightSavesRef.current.set(itemIndex, promise);
+    void promise.finally(() => {
+      if (inFlightSavesRef.current.get(itemIndex) === promise) {
+        inFlightSavesRef.current.delete(itemIndex);
+      }
+    });
+    return promise;
+  }
+
+  async function retryFailedSaves(): Promise<boolean> {
+    const failed = aggregateSaveStatus(saveStatesRef.current).failedIndices;
+    if (failed.length === 0) return true;
+    setError(null);
+    const latestItems = itemsRef.current;
+    const results = await Promise.all(
+      failed.map((idx) => {
+        const target = latestItems.find((it) => it.itemIndex === idx);
+        return target ? persistItem(target) : Promise.resolve(true);
+      }),
+    );
+    return results.every(Boolean);
+  }
+
+  async function flushPendingSaves(): Promise<boolean> {
+    while (inFlightSavesRef.current.size > 0) {
+      await Promise.all(Array.from(inFlightSavesRef.current.values()));
+    }
+    const {failedIndices} = aggregateSaveStatus(saveStatesRef.current);
+    if (failedIndices.length > 0) {
+      await retryFailedSaves();
+      while (inFlightSavesRef.current.size > 0) {
+        await Promise.all(Array.from(inFlightSavesRef.current.values()));
+      }
+    }
+    return aggregateSaveStatus(saveStatesRef.current).failedIndices.length === 0;
+  }
+
+  async function lockCurrentSection() {
+    if (!session || busy || isFinalSection) return;
+    setBusy(true);
+    setError(null);
+    const allSaved = await flushPendingSaves();
+    if (!allSaved) {
+      setBusy(false);
+      setConfirmLockSection(false);
+      setError('Some answers in this section could not be saved. Use Retry save before locking the section.');
+      return;
+    }
+    const r = await actions.lockMockSectionAction(session.sessionId, activeSectionIndex);
+    setBusy(false);
+    if (!r.ok) {
+      setError(r.message || 'Could not lock section. Please try again.');
+      return;
+    }
+    const nextSectionIdx = clampActiveSection(r.data?.activeSection ?? activeSectionIndex + 1, sections);
+    setActiveSectionIndex(nextSectionIdx);
+    const nextSection = sections[nextSectionIdx];
+    if (nextSection) {
+      setCurrentIndex(nextSection.startIndex);
+    }
+    setConfirmLockSection(false);
   }
 
   async function finishMock() {
     if (!session || busy) return;
     setBusy(true);
     setError(null);
-    const r = await realActions.submitMockAction(session.sessionId);
+    const allSaved = await flushPendingSaves();
+    if (!allSaved) {
+      setBusy(false);
+      setConfirmSubmit(false);
+      setError('Some answers could not be saved. Use Retry save before submitting your mock.');
+      return;
+    }
+    const r = await actions.submitMockAction(session.sessionId);
     setBusy(false);
     if (!r.ok || !r.data) {
       setError(r.ok ? 'Could not submit mock.' : r.message);
       return;
     }
+    try {
+      window.sessionStorage.removeItem(`${POS_STORAGE_PREFIX}${session.sessionId}`);
+    } catch {
+      // ignore storage errors
+    }
     setResult(r.data);
     setSession(null);
+    setConfirmSubmit(false);
+    setConfirmExit(false);
+    setConfirmLockSection(false);
+    setSaveStates({});
+    saveStatesRef.current = {};
+    setSaveErrors({});
   }
+
+  finishMockRef.current = finishMock;
 
   useEffect(() => {
     if (!session) return;
@@ -98,19 +321,40 @@ export function ServerMockFlow({
       setRemainingMs(left);
       if (left === 0) {
         window.clearInterval(id);
-        void finishMock();
+        void finishMockRef.current();
       }
     }, 1000);
     return () => window.clearInterval(id);
   }, [session]);
 
-  const paletteItems = useMemo(
+  const saveSummary = useMemo(() => aggregateSaveStatus(saveStates), [saveStates]);
+
+  const sectionItems = useMemo(() => {
+    if (!activeSection) return [];
+    return items.slice(activeSection.startIndex, activeSection.endIndex);
+  }, [items, activeSection]);
+
+  const sectionPaletteItems = useMemo(
     () =>
-      items.map((it, idx) => ({
-        index: idx,
-        answered: it.selectedIndices.length > 0 && it.confidence !== null,
+      sectionItems.map((it, localIdx) => ({
+        index: it.itemIndex,
+        label: String(localIdx + 1),
+        answered: it.selectedIndices.length > 0,
         marked: it.marked,
       })),
+    [sectionItems],
+  );
+
+  const sectionAnsweredCount = useMemo(
+    () => sectionItems.filter((it) => it.selectedIndices.length > 0).length,
+    [sectionItems],
+  );
+  const sectionMarkedCount = useMemo(
+    () => sectionItems.filter((it) => it.marked).length,
+    [sectionItems],
+  );
+  const totalAnsweredCount = useMemo(
+    () => items.filter((it) => it.selectedIndices.length > 0).length,
     [items],
   );
 
@@ -127,6 +371,13 @@ export function ServerMockFlow({
 
     return (
       <div className="student-stack">
+        <div className="mp-mock-lobby-nav">
+          <LinkButton href="/" variant="ghost">
+            <ChevronLeft size={16} aria-hidden="true" focusable="false" />
+            Back to Home
+          </LinkButton>
+        </div>
+
         <header className="student-section">
           <p className="ui-small student-muted">{result.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG'} · Server-graded</p>
           <h1 className="student-h1">Where the marks went</h1>
@@ -251,28 +502,132 @@ export function ServerMockFlow({
     );
   }
 
-  // Active exam screen (§7.1)
-  if (session && items[currentIndex]) {
+  // Active exam screen (§7.1 — Focus Mode)
+  if (session && activeSection && items[currentIndex]) {
     const item = items[currentIndex];
     const urgent = remainingMs < 5 * 60 * 1000;
+    const profileLabel = session.profileId === 'ini-cet' ? 'INI-CET' : 'NEET-PG';
+    const sectionStart = activeSection.startIndex;
+    const sectionEnd = activeSection.endIndex;
+    const sectionLen = Math.max(1, sectionEnd - sectionStart);
+    const posInSection = Math.max(1, Math.min(sectionLen, currentIndex - sectionStart + 1));
+    const saveStatusLabel =
+      saveSummary.status === 'failed'
+        ? 'Unsaved changes'
+        : saveSummary.status === 'saving'
+          ? 'Saving...'
+          : 'All answers saved';
+    const failedCount = saveSummary.failedIndices.length;
+    const firstFailedError = failedCount > 0 ? saveErrors[saveSummary.failedIndices[0]] : null;
 
     function updateCurrent(patch: Partial<ServerMockItem>) {
       const next = {...item, ...patch, visited: true};
-      setItems((prev) => prev.map((it, idx) => (idx === currentIndex ? next : it)));
+      setItems((prev) => {
+        const updated = prev.map((it, idx) => (idx === currentIndex ? next : it));
+        itemsRef.current = updated;
+        return updated;
+      });
       void persistItem(next);
     }
 
     return (
-      <div className="student-stack focus-session">
-        <header className="mp-mock-bar">
-          <span className="ui-small ui-num">
-            <strong>Q {currentIndex + 1} of {items.length}</strong>
-            {item.subject ? ` · ${item.subject}` : ''}
-          </span>
-          <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined}>
-            {formatClock(remainingMs)}
-          </span>
+      <div className="student-stack focus-session mp-mock-shell">
+        <header className="mp-mock-bar" data-purpose="exam-focus-header">
+          <div className="mp-mock-bar__left">
+            <button
+              type="button"
+              className="mp-mock-exit"
+              onClick={() => setConfirmExit(true)}
+            >
+              <ChevronLeft size={16} aria-hidden="true" focusable="false" />
+              <span>Exit exam</span>
+            </button>
+            <span className="mp-mock-divider" aria-hidden="true" />
+            <div className="mp-mock-meta ui-num">
+              <strong className="mp-mock-meta__exam">{profileLabel}</strong>
+              <span className="mp-mock-meta__sep" aria-hidden="true">·</span>
+              <span className="mp-mock-meta__sec">
+                Section {activeSectionIndex + 1} of {sections.length}
+              </span>
+              <span className="mp-mock-meta__sep" aria-hidden="true">·</span>
+              <span>Q {posInSection} of {sectionLen}</span>
+              {item.subject ? (
+                <>
+                  <span className="mp-mock-meta__sep" aria-hidden="true">·</span>
+                  <span className="mp-mock-meta__subj">{item.subject}</span>
+                </>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="mp-mock-bar__right">
+            <span
+              className="mp-mock-save"
+              data-state={saveSummary.status}
+              role="status"
+              aria-live="polite"
+            >
+              <span className="mp-mock-save__dot" aria-hidden="true" />
+              <span>{saveStatusLabel}</span>
+            </span>
+            <span
+              className="mp-mock-timer ui-num"
+              data-urgent={urgent ? 'true' : undefined}
+              aria-label="Remaining time"
+            >
+              {formatClock(remainingMs)}
+            </span>
+          </div>
         </header>
+
+        {sections.length > 1 ? (
+          <nav
+            aria-label="Exam sections"
+            className="mp-mock-sections"
+            style={{gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))`}}
+          >
+            {sections.map((sec, idx) => {
+              const state = idx < activeSectionIndex ? 'completed' : idx === activeSectionIndex ? 'active' : 'locked';
+              return (
+                <div
+                  key={sec.index}
+                  className="mp-mock-section-tab"
+                  data-state={state}
+                  aria-current={state === 'active' ? 'step' : undefined}
+                >
+                  {state !== 'active' ? (
+                    <Lock size={13} aria-hidden="true" focusable="false" />
+                  ) : null}
+                  <span className="mp-mock-section-tab__full">{sec.label}</span>
+                  <span className="mp-mock-section-tab__short">S{idx + 1}</span>
+                </div>
+              );
+            })}
+          </nav>
+        ) : null}
+
+        {failedCount > 0 ? (
+          <div className="mp-mock-banner" role="alert">
+            <div className="mp-mock-banner__text">
+              <strong>
+                {failedCount === 1
+                  ? '1 answer could not be saved.'
+                  : `${failedCount} answers could not be saved.`}
+              </strong>{' '}
+              <span>
+                {firstFailedError ? `${firstFailedError} ` : ''}
+                Your selections remain on screen until retry succeeds.
+              </span>
+            </div>
+            <Button
+              variant="secondary"
+              loading={saveSummary.savingCount > 0}
+              onClick={() => void retryFailedSaves()}
+            >
+              Retry save
+            </Button>
+          </div>
+        ) : null}
 
         {error ? <p className="student-error" role="alert">{error}</p> : null}
 
@@ -314,69 +669,178 @@ export function ServerMockFlow({
               />
             </div>
 
-            <div className="student-actions-row">
-              <Button
-                variant="secondary"
-                aria-pressed={item.marked}
-                onClick={() => updateCurrent({marked: !item.marked})}
-              >
-                {item.marked ? 'Marked for review' : 'Mark for review'}
-              </Button>
-              <Button
-                variant="ghost"
-                disabled={item.selectedIndices.length === 0 && item.confidence === null}
-                onClick={() => updateCurrent({selectedIndices: [], confidence: null})}
-              >
-                Clear
-              </Button>
-              <Button
-                variant="secondary"
-                disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="secondary"
-                disabled={currentIndex >= items.length - 1}
-                onClick={() => setCurrentIndex((i) => Math.min(items.length - 1, i + 1))}
-              >
-                Next
-              </Button>
+            <div className="mp-mock-actions">
+              <div className="mp-mock-actions__group">
+                <Button
+                  variant="secondary"
+                  aria-pressed={item.marked}
+                  onClick={() => updateCurrent({marked: !item.marked})}
+                >
+                  {item.marked ? 'Marked for review' : 'Mark for review'}
+                </Button>
+                <Button
+                  variant="ghost"
+                  disabled={item.selectedIndices.length === 0 && item.confidence === null}
+                  onClick={() => updateCurrent({selectedIndices: [], confidence: null})}
+                >
+                  Clear
+                </Button>
+              </div>
+              <div className="mp-mock-actions__group">
+                <Button
+                  variant="secondary"
+                  disabled={currentIndex <= sectionStart}
+                  onClick={() => setCurrentIndex((i) => Math.max(sectionStart, i - 1))}
+                >
+                  Previous
+                </Button>
+                <Button
+                  variant="secondary"
+                  disabled={currentIndex >= sectionEnd - 1}
+                  onClick={() => setCurrentIndex((i) => Math.min(sectionEnd - 1, i + 1))}
+                >
+                  Next
+                </Button>
+              </div>
             </div>
           </div>
         </div>
 
         <section className="ui-card student-section" aria-label="Paper navigation">
+          <div className="mp-mock-palette-head">
+            <h2 className="ui-heading">
+              {sections.length > 1
+                ? `${activeSection.label} palette (locked sections cannot be reopened)`
+                : 'Question palette'}
+            </h2>
+          </div>
+
           <Palette
-            items={paletteItems}
+            key={activeSectionIndex}
+            items={sectionPaletteItems}
             currentIndex={currentIndex}
-            onSelect={(idx) => setCurrentIndex(idx)}
+            onSelect={(idx) => {
+              if (idx >= sectionStart && idx < sectionEnd) {
+                setCurrentIndex(idx);
+              }
+            }}
           />
-          <div className="student-actions-row">
-            {!confirmSubmit ? (
-              <Button size="lg" className="student-cta" onClick={() => setConfirmSubmit(true)}>
-                Submit mock
+
+          <div className="mp-mock-palette-foot">
+            {!isFinalSection ? (
+              <Button
+                size="lg"
+                className="student-cta"
+                disabled={busy}
+                onClick={() => setConfirmLockSection(true)}
+              >
+                Lock {activeSection.label} &amp; continue
               </Button>
             ) : (
-              <>
-                <Button size="lg" loading={busy} onClick={() => void finishMock()}>
-                  Yes, grade my paper
-                </Button>
-                <Button variant="secondary" onClick={() => setConfirmSubmit(false)}>
-                  Keep working
-                </Button>
-              </>
+              <Button
+                size="lg"
+                className="student-cta"
+                disabled={busy}
+                onClick={() => setConfirmSubmit(true)}
+              >
+                Submit mock
+              </Button>
             )}
           </div>
         </section>
+
+        <Sheet
+          open={confirmExit}
+          onClose={() => setConfirmExit(false)}
+          title="Exit exam?"
+        >
+          <div className="student-stack">
+            <p className="ui-small">
+              Your saved answers stay intact and you can resume from Timed mock. The exam timer keeps running while you are away.
+            </p>
+            {failedCount > 0 ? (
+              <p className="student-error" role="alert">
+                {failedCount === 1
+                  ? '1 answer has not been saved yet. Retry save before leaving so you do not lose it.'
+                  : `${failedCount} answers have not been saved yet. Retry save before leaving so you do not lose them.`}
+              </p>
+            ) : null}
+            <div className="student-actions-row">
+              <Button onClick={() => setConfirmExit(false)}>Stay in exam</Button>
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setConfirmExit(false);
+                  router.push('/');
+                }}
+              >
+                Exit to Home
+              </Button>
+            </div>
+          </div>
+        </Sheet>
+
+        <Sheet
+          open={confirmLockSection}
+          onClose={() => setConfirmLockSection(false)}
+          title={`Lock ${activeSection.label}?`}
+        >
+          <div className="student-stack">
+            <p className="ui-small ui-num">
+              <strong>{sectionAnsweredCount} of {sectionLen}</strong> answered
+              {sectionMarkedCount > 0 ? ` · ${sectionMarkedCount} marked for review` : ''}.
+            </p>
+            <p className="ui-small student-muted">
+              Once locked, you cannot return to {activeSection.label}. You will move straight to{' '}
+              {sections[activeSectionIndex + 1]?.label ?? `Section ${activeSectionIndex + 2}`}.
+            </p>
+            <div className="student-actions-row">
+              <Button loading={busy} onClick={() => void lockCurrentSection()}>
+                Lock {activeSection.label}
+              </Button>
+              <Button variant="secondary" disabled={busy} onClick={() => setConfirmLockSection(false)}>
+                Keep working
+              </Button>
+            </div>
+          </div>
+        </Sheet>
+
+        <Sheet
+          open={confirmSubmit}
+          onClose={() => setConfirmSubmit(false)}
+          title="Submit mock exam?"
+        >
+          <div className="student-stack">
+            <p className="ui-small ui-num">
+              <strong>{totalAnsweredCount} of {items.length}</strong> questions answered across the paper.
+            </p>
+            <p className="ui-small student-muted">
+              Your paper will be graded on the server immediately and cannot be reopened.
+            </p>
+            <div className="student-actions-row">
+              <Button loading={busy} onClick={() => void finishMock()}>
+                Yes, grade my paper
+              </Button>
+              <Button variant="secondary" disabled={busy} onClick={() => setConfirmSubmit(false)}>
+                Keep working
+              </Button>
+            </div>
+          </div>
+        </Sheet>
       </div>
     );
   }
 
-  // Pre-start screen
+  // Pre-start lobby screen
   return (
     <div className="student-stack">
+      <div className="mp-mock-lobby-nav">
+        <LinkButton href="/" variant="ghost">
+          <ChevronLeft size={16} aria-hidden="true" focusable="false" />
+          Back to Home
+        </LinkButton>
+      </div>
+
       <header className="student-section">
         <h1 className="student-h1">Timed mock</h1>
         <p className="ui-small student-muted">

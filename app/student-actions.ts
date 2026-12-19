@@ -166,6 +166,11 @@ export async function startMockAction(profile:traps.MockProfileId){
  if(profile!=='neet-pg'&&profile!=='ini-cet')return {ok:false,message:'Choose an exam profile.'} as const;
  return run(()=>traps.startMock(profile));
 }
+export async function lockMockSectionAction(sessionId:string,sectionIndex:number){
+ if(!uuid.test(sessionId)||!Number.isInteger(sectionIndex)||sectionIndex<0)
+  return {ok:false,message:'Invalid mock section.'} as const;
+ return run(()=>traps.lockMockSection(sessionId,sectionIndex));
+}
 export async function saveMockAnswerAction(input:{sessionId:string;itemIndex:number;selectedIndices:number[];confidence:'sure'|'unsure'|'guess'|null;marked:boolean;visited:boolean}){
  if(!input||!uuid.test(input.sessionId)||!Number.isInteger(input.itemIndex)||input.itemIndex<0
   ||!Array.isArray(input.selectedIndices)

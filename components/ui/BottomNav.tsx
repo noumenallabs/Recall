@@ -22,7 +22,7 @@ const TOP_NAV_ITEMS: ReadonlyArray<{href: string; label: string; icon: LucideIco
 ];
 
 /** Question sessions and setup are focus mode: the navigation hides so the session has one job. */
-const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding'];
+const FOCUS_PATHS = ['/study', '/hunt', '/practice', '/diagnostic', '/recheck', '/blind', '/bank/practice', '/onboarding', '/mock'];
 
 /**
  * Lives inside each nav Link: marks the tapped tab as loading the moment it is pressed, so a slow

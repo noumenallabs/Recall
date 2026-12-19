@@ -8,13 +8,13 @@ import {SettingsForm} from '../../../../components/student/SettingsForm';
 import {StudyFlow} from '../../../../components/student/StudyFlow';
 import {TrapsView, parseTab} from '../../../../components/student/TrapsView';
 import {QuizFlow} from '../../../../components/student/QuizFlow';
-import {MockExamFlow} from '../../../../components/student/MockExamFlow';
+import {ServerMockFlow} from '../../../../components/student/ServerMockFlow';
 import Landing from '../../../../components/Landing';
 import {ProgressView} from '../../../../components/student/ProgressView';
 import OnboardingFlow from '../../../../components/student/OnboardingFlow';
 import {GuideView} from '../../../../components/student/GuideView';
 import {examMeta, sittingMonthOptions} from '../../../../lib/onboarding';
-import type {Home, Overview, Progress, QuizItem, Receipt, StudyCard} from '../../../../lib/traps';
+import type {Home, Overview, Progress, QuizItem, Receipt, ServerMockSession, StudyCard} from '../../../../lib/traps';
 import {SUBJECTS} from '../../../../lib/traps';
 
 // Visual QA only. Every screen renders fixture data with obviously fake text, and only when LOCAL_KIT=1.
@@ -149,12 +149,58 @@ function screen(name: string, query: Record<string, string | string[] | undefine
       return <TrapsView overview={OVERVIEW} tab={parseTab(q('tab'))} />;
     case 'hunt':
       return <HuntFlow subjects={SUBJECTS} defaultSubject="Anatomy" preview />;
-    case 'mock':
+    case 'mock': {
+      const now = Date.now();
+      const total = 180;
+      const perSec = 36;
+      const subjects = ['Anatomy', 'Physiology', 'Pathology', 'Pharmacology', 'Medicine'];
+      const previewSession: ServerMockSession = {
+        sessionId: UUID,
+        profileId: 'neet-pg',
+        startedAt: new Date(now - 29 * 60 * 1000).toISOString(),
+        deadlineAt: new Date(now + (2 * 3600 + 41 * 60 + 18) * 1000).toISOString(),
+        serverNow: new Date(now).toISOString(),
+        totalItems: total,
+        activeSection: 0,
+        sections: Array.from({length: 5}, (_, s) => ({
+          index: s,
+          label: `Section ${s + 1}`,
+          startIndex: s * perSec,
+          endIndex: (s + 1) * perSec,
+        })),
+        items: Array.from({length: total}, (_, i) => ({
+          itemIndex: i,
+          itemId: `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+          versionId: `11111111-0000-4000-8000-${String(i + 1).padStart(12, '0')}`,
+          subject: i === 13 ? 'Anatomy' : subjects[i % subjects.length],
+          selectionKind: 'single',
+          stem:
+            i === 13
+              ? 'A 34-year-old woman presents with numbness and tingling over the palmar aspect of her thumb, index, and middle fingers, which worsens at night. On examination, there is wasting of the thenar eminence, but sensation over the central palm is spared. Which anatomical structure is most likely compressed?'
+              : `Fixture question ${i + 1}: which option is the placeholder answer?`,
+          options:
+            i === 13
+              ? [
+                  "Ulnar nerve within Guyon's canal",
+                  'Median nerve beneath the flexor retinaculum',
+                  'Superficial branch of the radial nerve',
+                  'Palmar cutaneous branch of the median nerve',
+                ]
+              : ['Fixture option one', 'Fixture option two', 'Fixture option three', 'Fixture option four'],
+          selectedIndices: i < 13 && i !== 4 && i !== 11 ? [1] : [],
+          confidence: i < 13 && i !== 4 && i !== 11 ? 'sure' : null,
+          marked: i === 4 || i === 6 || i === 10 || i === 11,
+          visited: i <= 13,
+        })),
+      };
       return (
-        <MockExamFlow
-          items={QUIZ.map((item, idx) => ({...item, subject: ['Anatomy', 'Pathology', 'Medicine'][idx % 3], answerIndices: [idx % 4]}))}
+        <ServerMockFlow
+          defaultProfile="neet-pg"
+          initialSession={q('state') === 'lobby' ? null : previewSession}
+          preview
         />
       );
+    }
     case 'onboarding': {
       const noopSetup = async () => {};
       return (
@@ -188,11 +234,11 @@ export default async function PreviewPage({params, searchParams}: {params: Promi
   if (name === 'landing') return <Landing failed={false} />;
   const content = screen(name, await searchParams);
   if (!content) notFound();
-  // Study, trap-hunt, and onboarding are focus mode in the app, so the preview hides the navigation there too.
-  const focus = ['study', 'hunt', 'practice', 'diagnostic', 'onboarding'].includes(name);
+  // Study, trap-hunt, mock, and onboarding are focus mode in the app, so the preview hides the navigation there too.
+  const focus = ['study', 'hunt', 'practice', 'diagnostic', 'onboarding', 'mock'].includes(name);
   return (
     <>
-      <AppBar as="p" title="Recall" className="student-bar" right={focus ? null : <TopNav />} />
+      {name === 'mock' ? null : <AppBar as="p" title="Recall" className="student-bar" right={focus ? null : <TopNav />} />}
       <main className="student-main">{content}</main>
       {focus ? null : <BottomNav />}
     </>
