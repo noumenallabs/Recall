@@ -33,7 +33,8 @@ Owner and agent tools in `ops/`:
 - `invite-batch.mjs`: invites many people from a CSV, using the same `invite` path.
 - `import-traps-bank.mjs`: imports the question bank as the agent role.
 - `import-review-packet.mjs`: imports the cardiovascular draft packet as the agent role.
-- `verify-private-url.mjs`: anonymous check of a private HTTPS URL.
+- `verify-private-url.mjs`: deployment smoke probe checking `/build-info` commit provenance and `/` health (guest landing or private `/sign-in` redirect).
+- `check-integrity.mjs`: read-only runner executing `assert_published_integrity.sql` and `assert_release_dispositions.sql` in `READ ONLY` transactions (used locally and by `.github/workflows/integrity-check.yml`).
 - `assert_published_integrity.sql`: read-only check of the active release against the gate rules (approval status, purpose, rights attestation, reviewer counts, tier A lead approval). It must return 0 rows; run it after every release.
 
 ## 3. Database roles

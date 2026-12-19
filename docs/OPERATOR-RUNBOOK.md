@@ -11,6 +11,7 @@ This runbook covers a private pilot on a PostgreSQL 17 host you control, after t
 | `AGENT_DATABASE_URL` | `ops/import-traps-bank.mjs` | `recall_agent_login` |
 | `DATABASE_AUTH_URL` | the app (sign-in) | `recall_auth_login` |
 | `DATABASE_REVIEW_URL` | the app (desk and students) | `recall_web_login` |
+| `INTEGRITY_DATABASE_URL` | `ops/check-integrity.mjs`, `.github/workflows/integrity-check.yml` | read-only integrity login (or owner in read-only transactions) |
 
 Remote URLs must use `sslmode=verify-full`. The app also needs `BETTER_AUTH_URL` (an exact HTTPS origin), `BETTER_AUTH_SECRET` (32 or more characters), `SMTP_URL` (`smtp:` with STARTTLS or `smtps:`) and `SMTP_FROM`. See `lib/session.ts`.
 
@@ -178,7 +179,21 @@ select count(*) from traps.published_items(); -- released, approved, attested it
 select * from traps.studyable_concepts();     -- concepts with a released note and question
 ```
 
-Then run `ops/assert_published_integrity.sql` as the owner. It checks the live release against the gate's publishing rules, and it must return 0 rows. Any row is a stop-the-line alert.
+Then run the read-only integrity assertions (`ops/assert_published_integrity.sql` and `ops/assert_release_dispositions.sql`). They check the live release against the gate's publishing rules and release blockers, and must return 0 rows. Any row is a stop-the-line alert:
+
+```sh
+INTEGRITY_DATABASE_URL="$OWNER_URL" node ops/check-integrity.mjs
+```
+
+In GitHub Actions, `.github/workflows/integrity-check.yml` runs this same command automatically after every successful `Deploy to production` on `main` and on a nightly schedule using the `INTEGRITY_DATABASE_URL` secret (isolated from the `production` deploy environment so scheduled checks never wait for manual approval).
+
+To verify a live staging or production deployment URL (checking `/build-info` provenance and `/` health in guest or private sign-in mode):
+
+```sh
+node ops/verify-private-url.mjs https://<deployment-host> --expect-commit "$(git rev-parse HEAD)"
+# For private invite-only deployments without guest mode:
+node ops/verify-private-url.mjs https://<deployment-host> --mode private --expect-commit "$(git rev-parse HEAD)"
+```
 
 ## 7. Invite students
 
@@ -260,7 +275,7 @@ npm run ai:review -- --reviewer <ai-reviewer-uuid> --resume <batch-id>
 
 **Independence.** The two AI reviewers are independent because the operator runs each one with its own member ID. They share the one database role `recall_ai_reviewer`, so the database cannot tell them apart by role. Each run must name its own `--reviewer`.
 
-**Disabling or unverifying an AI reviewer.** Disabling or unverifying an approving AI reviewer takes its approvals away at once. An item that it helped approve drops back to in review and leaves what students see, until it is reviewed again. `ops/assert_published_integrity.sql` flags any item on the active release that no longer meets its basis, so run it after either change.
+**Disabling or unverifying an AI reviewer.** Disabling or unverifying an approving AI reviewer takes its approvals away at once. An item that it helped approve drops back to in review and leaves what students see, until it is reviewed again. `ops/assert_published_integrity.sql` flags any item on the active release that no longer meets its basis, so run `INTEGRITY_DATABASE_URL="$OWNER_URL" node ops/check-integrity.mjs` (or dispatch `.github/workflows/integrity-check.yml`) after either change.
 
 **Rejections.** An AI reject blocks the version. The item stays out of release until a verified admin or lead redrafts it with `study_api.revise_rejected(<item-uuid>, <current-version-uuid>, '<corrected body as json>'::jsonb, '<reason>')`. The redraft goes back into review, and the AI reviewers review it again.
 

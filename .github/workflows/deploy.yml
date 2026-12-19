@@ -51,3 +51,11 @@ jobs:
           url=$(npx --yes vercel@69.1.0 deploy --prod --yes --token="$VERCEL_TOKEN")
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed $(git rev-parse --short HEAD) to $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify live deployment
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          set -euo pipefail
+          expected_sha=$(git rev-parse HEAD)
+          node ops/verify-private-url.mjs "$DEPLOY_URL" --expect-commit "$expected_sha"
+          echo "Verified $DEPLOY_URL serves commit $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"

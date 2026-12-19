@@ -1,0 +1,46 @@
+name: Published integrity check
+# Runs read-only clinical gate integrity assertions against the active release:
+#   - ops/assert_published_integrity.sql
+#   - ops/assert_release_dispositions.sql
+#
+# Triggers automatically after a successful "Deploy to production" on main,
+# every night on a schedule, or manually via workflow_dispatch.
+# Intentionally does NOT use the "production" environment so scheduled runs
+# never block on manual deploy approval.
+#
+# Setup (repo Settings -> Secrets and variables -> Actions):
+#   - Secret: INTEGRITY_DATABASE_URL (read-only PostgreSQL URL with sslmode=verify-full)
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy to production"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: integrity-check
+  cancel-in-progress: false
+jobs:
+  integrity:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Run read-only published integrity assertions
+        env:
+          INTEGRITY_DATABASE_URL: ${{ secrets.INTEGRITY_DATABASE_URL }}
+        run: node ops/check-integrity.mjs
