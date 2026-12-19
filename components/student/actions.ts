@@ -9,6 +9,7 @@ import {
   contrastCardForConceptAction,
   contrastCardAfterMissesAction,
   deleteMyDataAction,
+  deletePushSubscriptionAction,
   diagnosticSummaryAction,
   huntAction,
   logGtAction,
@@ -18,6 +19,8 @@ import {
   advanceMockSectionAction,
   saveMockAnswerAction,
   saveMockAnswersAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
   setPrefsAction,
   startMockAction,
   submitMockAction,
@@ -48,6 +51,9 @@ const serverActions = {
   nextCardAction,
   huntAction,
   setPrefsAction,
+  savePlannerAction,
+  savePushSubscriptionAction,
+  deletePushSubscriptionAction,
   deleteMyDataAction,
   diagnosticSummaryAction,
   tagMissAction,
@@ -283,6 +289,26 @@ export const previewActions: StudentActions = {
     return {ok: true, data: PREVIEW_HUNT};
   },
   setPrefsAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  savePlannerAction: async (input) => {
+    await wait();
+    return {
+      ok: true,
+      data: {
+        targetSitting: input.examDate,
+        dailyMinutes: input.dailyMinutes,
+        dailyTarget: Math.max(5, Math.floor(input.dailyMinutes / 1.5)),
+        missedDays: 0,
+      },
+    };
+  },
+  savePushSubscriptionAction: async () => {
+    await wait();
+    return {ok: true, data: true};
+  },
+  deletePushSubscriptionAction: async () => {
     await wait();
     return {ok: true, data: true};
   },
