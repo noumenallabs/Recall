@@ -1,11 +1,40 @@
 'use client';
 
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {Button} from '../ui';
 import type {BankDifficulty, BankSource, BankSourceCounts, BankSubject, PyqExam} from '../../lib/traps';
 import {DEFAULT_SET_SIZE, SET_SIZES, type SetSize} from '../../lib/paged-run';
 import {realActions} from './actions';
+
+const DEFAULT_FILTER_KEY = 'all|any';
+
+const EMPTY_COUNTS: BankSourceCounts = {
+  unseen: 0,
+  wrong: 0,
+  guessed_right: 0,
+  confident_miss: 0,
+  due_week: 0,
+  saved: 0,
+  all: 0,
+  byPyq: {neet_pg: 0, ini_cet: 0, fmge: 0},
+  highYield: 0,
+  byDifficulty: {any: 0, easy: 0, medium: 0, hard: 0},
+};
+
+function makeFilterKey(
+  allSelected: boolean,
+  selectedSubjects: ReadonlyArray<string>,
+  difficulty: BankDifficulty,
+  pyqExams: ReadonlyArray<PyqExam>,
+  highYieldOnly: boolean,
+): string {
+  const subjectKey = allSelected ? 'all' : [...selectedSubjects].sort().join(',');
+  const base = `${subjectKey}|${difficulty}`;
+  if (pyqExams.length === 0 && !highYieldOnly) return base;
+  const pyqKey = [...pyqExams].sort().join(',');
+  return `${base}|${pyqKey}|${highYieldOnly ? '1' : '0'}`;
+}
 
 const SOURCES: ReadonlyArray<{id: BankSource; label: string}> = [
   {id: 'unseen', label: 'Unseen'},
@@ -59,22 +88,40 @@ export function SetBuilder({
   const [counts, setCounts] = useState<BankSourceCounts | null>(initialCounts);
   const [loadingCounts, setLoadingCounts] = useState(false);
 
-  const allSelected = selectedSubjects.length === sortedSubjects.length;
+  const allSelected = sortedSubjects.length > 0 && selectedSubjects.length === sortedSubjects.length;
+  const filterKey = useMemo(
+    () => makeFilterKey(allSelected, selectedSubjects, difficulty, pyqExams, highYieldOnly),
+    [allSelected, difficulty, highYieldOnly, pyqExams, selectedSubjects],
+  );
+
+  const countsCacheRef = useRef<Map<string, BankSourceCounts>>(
+    new Map(initialCounts ? [[DEFAULT_FILTER_KEY, initialCounts]] : []),
+  );
+  const activeFilterKeyRef = useRef(filterKey);
+  activeFilterKeyRef.current = filterKey;
+
+  useEffect(() => {
+    if (initialCounts) {
+      countsCacheRef.current.set(DEFAULT_FILTER_KEY, initialCounts);
+      if (activeFilterKeyRef.current === DEFAULT_FILTER_KEY) {
+        setCounts(initialCounts);
+        setLoadingCounts(false);
+      }
+    } else {
+      countsCacheRef.current.delete(DEFAULT_FILTER_KEY);
+    }
+  }, [initialCounts]);
 
   useEffect(() => {
     if (selectedSubjects.length === 0) {
-      setCounts({
-        unseen: 0,
-        wrong: 0,
-        guessed_right: 0,
-        confident_miss: 0,
-        due_week: 0,
-        saved: 0,
-        all: 0,
-        byPyq: {neet_pg: 0, ini_cet: 0, fmge: 0},
-        highYield: 0,
-        byDifficulty: {any: 0, easy: 0, medium: 0, hard: 0},
-      });
+      setCounts(EMPTY_COUNTS);
+      setLoadingCounts(false);
+      return;
+    }
+    const cached = countsCacheRef.current.get(filterKey);
+    if (cached) {
+      setCounts(cached);
+      setLoadingCounts(false);
       return;
     }
     let alive = true;
@@ -82,12 +129,15 @@ export function SetBuilder({
     const arg = allSelected ? null : selectedSubjects;
     const pyqArg = pyqExams.length > 0 ? pyqExams : null;
     void realActions.bankSourceCountsAction(arg, difficulty, pyqArg, highYieldOnly).then((r) => {
+      if (r.ok && r.data) {
+        countsCacheRef.current.set(filterKey, r.data);
+      }
       if (!alive) return;
       setLoadingCounts(false);
       if (r.ok && r.data) setCounts(r.data);
     });
     return () => { alive = false; };
-  }, [allSelected, difficulty, highYieldOnly, pyqExams, selectedSubjects]);
+  }, [allSelected, difficulty, filterKey, highYieldOnly, pyqExams, selectedSubjects]);
 
   function toggleSource(id: BankSource) {
     if (id === 'all') {

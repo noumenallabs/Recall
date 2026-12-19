@@ -110,7 +110,7 @@ export default function Today({
       ? {
           mark: String(home.blindSpots.count),
           hand: home.blindSpots.count === 1 ? 'Trap to redo: sure, and wrong.' : 'Traps to redo: sure, and wrong.',
-          href: '/blind',
+          href: '/practice?queue=confident_misses',
           action: 'Redo',
           tone: 'pen',
         }
@@ -155,13 +155,6 @@ export default function Today({
       count: queues.recentMistakes,
       rule: 'Missed on your latest try, in the last 3 days.',
       href: '/practice?queue=recent_mistakes',
-    },
-    {
-      key: 'confident_misses',
-      title: 'Confident misses',
-      count: queues.confidentMisses,
-      rule: 'Missed while Sure, and not right since.',
-      href: '/practice?queue=confident_misses',
     },
   ] : [];
   // Start the largest queue, 10 at a time (what /practice?queue= serves).
@@ -234,7 +227,7 @@ export default function Today({
                 ) : null
               ) : (
                 <p className="h2-primary__sub h2-meta">
-                  <Link href="/hunt" className="h2-link">Practise a subject</Link>
+                  <Link href="/bank" className="h2-link">Browse Question Bank</Link>
                 </p>
               )}
             </div>
@@ -259,7 +252,7 @@ export default function Today({
 
         {baselineDone && queueCards.some((q) => q.count > 0) ? (
           <section className="student-section" aria-label="Study queues">
-            <h2 className="h2-section-title">Named queues</h2>
+            <h2 className="h2-section-title">Study queues</h2>
             <div className="mp-queue-grid">
               {queueCards.map((q) => (
                 <Link key={q.key} href={q.href} className="mp-queue-card">

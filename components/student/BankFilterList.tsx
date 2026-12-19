@@ -5,30 +5,12 @@ import Link from 'next/link';
 import type {BankSubject} from '../../lib/traps';
 import {practiceHref} from '../../lib/bank-links';
 import {SubjectMark} from '../ui/SubjectMark';
+import {Chevron} from './Chevron';
 import {formatPyqTag, useBankSearch} from './useBankSearch';
 
 export type BankChipFilter = 'all' | 'fix' | 'started' | 'new';
 
 const n = (x: number) => x.toLocaleString('en-IN');
-
-function Chevron() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="rd-chev"
-      aria-hidden="true"
-    >
-      <path d="M9 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export function BankFilterList({
   subjects,
