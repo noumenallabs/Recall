@@ -25,7 +25,6 @@ postgres/              bootstrap-roles.sql and migrations/*.sql
 ops/                   owner and agent tools (see below)
 data/content/normalized/  the Traps question bank
 tests/                 node:test suites and browser suites
-workers/               Python prototypes; the app does not call them
 ```
 
 Owner and agent tools in `ops/`:
@@ -112,7 +111,6 @@ Clearance: two sure-and-correct, non-hunt answers on different items at least se
 - There is no release screen. Release is a SQL call by a lead (see the runbook).
 - No function in the repo can undo quarantine.
 - Reminders are stored in `traps.prefs.reminder`, but nothing sends them.
-- The Python `workers/` are not on the current path.
 
 ## Request speed (December 2026)
 

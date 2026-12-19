@@ -35,7 +35,7 @@ Design system: [DESIGN.md](DESIGN.md).
 - **Quarantine cannot be undone.** No function reverses it.
 - **Reminders are stored, not sent.** `traps.prefs.reminder` is written but nothing reads it to send mail or push.
 - **Students can export and delete their own data** (Settings). Revoking an invite disables sign-in and keeps review history.
-- **`ts-fsrs` is installed but unused.** The `workers/` Python code is not called by the app.
+- **`ts-fsrs` is installed but unused.**
 - **Hosting, SMTP and an approved host** are not set up. Gate items in `STAGING.md` remain open.
 
 ## Next steps
