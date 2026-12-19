@@ -5,7 +5,7 @@ import type {Confidence, ConfidencePreview} from '../ui';
 import type {Mode} from '../../lib/traps';
 import {enqueueOfflineAction, flushOfflineQueue, readOfflineQueue, type OfflineAction} from '../../lib/offline-queue';
 import {resolvePracticeShortcut} from '../../lib/practice-session';
-import {realActions, type StudentActions} from './actions';
+import {replayAnswerAction, type StudentActions} from './actions';
 
 export type OfflineAnswerPayload = {
   itemId: string;
@@ -70,6 +70,7 @@ export function usePracticeSession({
   const [sessionExpired, setSessionExpired] = useState(false);
   const [syncState, setSyncState] = useState<'saved' | 'local' | null>(null);
   const [flushing, setFlushing] = useState(false);
+  const flushingRef = useRef(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const questionRoot = useRef<HTMLDivElement>(null);
@@ -105,12 +106,15 @@ export function usePracticeSession({
     const pending = readOfflineQueue(window.localStorage, scope);
     setQueuedCount(pending.length);
     if (pending.length === 0) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (flushingRef.current) return;
+    flushingRef.current = true;
     setFlushing(true);
     try {
       const result = await flushOfflineQueue(
         async (entry: OfflineAction) => {
           const p = (entry.payload ?? entry) as OfflineAnswerPayload;
-          const r = await realActions.answerAction({
+          const r = await replayAnswerAction({
             itemId: p.itemId,
             versionId: p.versionId,
             selectedIndices: p.selectedIndices,
@@ -122,15 +126,23 @@ export function usePracticeSession({
           return {
             ok: false,
             versionChanged: Boolean('versionChanged' in r && r.versionChanged),
+            sessionExpired: Boolean('sessionExpired' in r && r.sessionExpired),
+            transportError: Boolean('transportError' in r && r.transportError),
           };
         },
         window.localStorage,
         scope,
       );
-      setQueuedCount(result.remaining);
+      const liveRemaining = readOfflineQueue(window.localStorage, scope).length;
+      setQueuedCount(liveRemaining);
       if (result.versionChanged.length > 0) setQueuedVersionChanged((n) => n + result.versionChanged.length);
-      if (result.remaining === 0) setSessionExpired(false);
+      if (result.sessionExpired) {
+        setSessionExpired(true);
+      } else if (liveRemaining === 0) {
+        setSessionExpired(false);
+      }
     } finally {
+      flushingRef.current = false;
       setFlushing(false);
     }
   }, [preview]);

@@ -4,11 +4,13 @@ import {readFileSync} from 'node:fs';
 
 const setBuilderSrc = readFileSync(new URL('../components/student/SetBuilder.tsx', import.meta.url), 'utf8');
 const bankPageSrc = readFileSync(new URL('../app/(student)/bank/page.tsx', import.meta.url), 'utf8');
+const bankHubSrc = readFileSync(new URL('../components/student/BankHub.tsx', import.meta.url), 'utf8');
 
 test('SetBuilder seeds a filter-key cache from initialCounts and skips redundant mount fetch', () => {
-  // BankPage computes default counts on SSR and passes them as initialCounts.
+  // BankPage computes default counts on SSR and threads them through BankHub as initialCounts.
   assert.match(bankPageSrc, /bankPoolSourceCounts\(null,\s*null,\s*'any'\)/);
-  assert.match(bankPageSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
+  assert.match(bankPageSrc, /<BankHub[\s\S]*?poolCounts=\{poolCounts\}/);
+  assert.match(bankHubSrc, /<SetBuilder[^>]*initialCounts=\{poolCounts\}/);
 
   // SetBuilder builds a canonical filter key from sorted selectedSubjects (or 'all') and difficulty.
   assert.match(setBuilderSrc, /const DEFAULT_FILTER_KEY = 'all\|any'/);
