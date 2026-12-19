@@ -131,12 +131,12 @@ describe('BottomNav mobile spacing and uniform icon alignment', () => {
     }
   });
 
-  it('applies 11px compact nav styling up to 420px width with 2px horizontal padding', () => {
+  it('applies 11px compact nav styling up to 479px width with 2px horizontal padding', () => {
     const css = src('app/globals.css');
     assert.doesNotMatch(css, /@media \(max-width: 340px\)/);
     assert.match(
       css,
-      /@media \(max-width: 420px\)\s*\{\s*\.ui-nav__link\s*\{[^}]*font-size:\s*11px;[^}]*letter-spacing:\s*-0\.02em;[^}]*padding:\s*var\(--space-2\)\s*2px;/,
+      /@media \(max-width: 479px\)\s*\{\s*\.ui-nav__link\s*\{[^}]*font-size:\s*11px;[^}]*letter-spacing:\s*-0\.02em;[^}]*padding:\s*var\(--space-2\)\s*2px;/,
     );
     assert.match(css, /\.ui-nav__icon\s*\{[^}]*width:\s*24px;[^}]*height:\s*24px;/);
   });

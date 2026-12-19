@@ -56,5 +56,3 @@ export function FirstQuestionNote({
     </aside>
   );
 }
-
-export default FirstQuestionNote;
