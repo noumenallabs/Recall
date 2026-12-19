@@ -1,6 +1,6 @@
 import type {NextConfig} from 'next';
 import conceptCatalog from './lib/concept-catalog-current.json';
-const settings:NextConfig={poweredByHeader:false,async headers(){return [{source:'/:path*',headers:[
+const settings:NextConfig={poweredByHeader:false,htmlLimitedBots:/.*/,async headers(){return [{source:'/:path*',headers:[
  {key:'Cache-Control',value:'private, no-store'},
  {key:'X-Content-Type-Options',value:'nosniff'},
  {key:'X-Frame-Options',value:'DENY'},
