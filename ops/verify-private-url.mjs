@@ -17,7 +17,8 @@ const FORBIDDEN_HTML_STRINGS = [
 ];
 
 const USAGE = `Usage:
-  node ops/verify-private-url.mjs <https-url> [--expect-commit <40-hex-sha>] [--mode auto|guest|private] [--attempts <n>] [--retry-delay-ms <ms>] [--timeout-ms <ms>]`;
+  node ops/verify-private-url.mjs <https-url> [--expect-commit <40-hex-sha>] [--mode auto|guest|private] [--attempts <n>] [--retry-delay-ms <ms>] [--timeout-ms <ms>]
+  Set VERCEL_AUTOMATION_BYPASS_SECRET in the environment to send the x-vercel-protection-bypass header.`;
 
 function isLoopbackHost(hostname) {
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
@@ -127,16 +128,51 @@ async function readTextWithLimit(response, maxBytes, label) {
   return text;
 }
 
+function buildHeaders(base, vercelBypassSecret) {
+  const headers = {...base};
+  const secret = typeof vercelBypassSecret === 'string' ? vercelBypassSecret.trim() : '';
+  if (secret) {
+    headers['x-vercel-protection-bypass'] = secret;
+  }
+  return headers;
+}
+
+function isVercelSsoRedirect(response, origin) {
+  if (!REDIRECT_STATUSES.has(response.status)) return false;
+  const location = response.headers.get('location');
+  if (!location) return false;
+  try {
+    const resolved = new URL(location, origin);
+    return (
+      (resolved.hostname === 'vercel.com' || resolved.hostname.endsWith('.vercel.com')) &&
+      resolved.pathname.startsWith('/sso-api')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function vercelSsoError(path) {
+  const err = new Error(
+    `${path} redirected to Vercel SSO (vercel.com/sso-api); configure VERCEL_AUTOMATION_BYPASS_SECRET to bypass Deployment Protection.`,
+  );
+  err.nonRetryable = true;
+  return err;
+}
+
 export async function probeBuildInfo(
   origin,
-  {expectCommit = null, mode = 'auto', timeoutMs = 10000, fetchImpl = fetch} = {},
+  {expectCommit = null, mode = 'auto', timeoutMs = 10000, vercelBypassSecret = null, fetchImpl = fetch} = {},
 ) {
   const endpoint = new URL('/build-info', origin);
   const response = await fetchImpl(endpoint, {
     redirect: 'manual',
     signal: AbortSignal.timeout(timeoutMs),
-    headers: {Accept: 'application/json'},
+    headers: buildHeaders({Accept: 'application/json'}, vercelBypassSecret),
   });
+  if (isVercelSsoRedirect(response, origin)) {
+    throw vercelSsoError('/build-info');
+  }
   if (mode === 'private' && !expectCommit && (response.status === 401 || response.status === 403)) {
     return {edgeGated: true, commit: null};
   }
@@ -176,14 +212,18 @@ export async function probeBuildInfo(
 
 export async function probeHome(
   origin,
-  {mode = 'auto', timeoutMs = 10000, fetchImpl = fetch} = {},
+  {mode = 'auto', timeoutMs = 10000, vercelBypassSecret = null, fetchImpl = fetch} = {},
 ) {
   const endpoint = new URL('/', origin);
   const response = await fetchImpl(endpoint, {
     redirect: 'manual',
     signal: AbortSignal.timeout(timeoutMs),
-    headers: {Accept: 'text/html'},
+    headers: buildHeaders({Accept: 'text/html'}, vercelBypassSecret),
   });
+
+  if (isVercelSsoRedirect(response, origin)) {
+    throw vercelSsoError('/');
+  }
 
   if (response.status >= 500) {
     throw new Error(`/ returned server error HTTP ${response.status}.`);
@@ -268,6 +308,7 @@ export async function verifyDeployment({
   attempts = 6,
   retryDelayMs = 3000,
   timeoutMs = 10000,
+  vercelBypassSecret = null,
   allowHttp = false,
   fetchImpl = fetch,
   sleepImpl = sleep,
@@ -280,17 +321,21 @@ export async function verifyDeployment({
   }
   const target = validateTargetUrl(url, {allowHttp});
   let lastError = null;
+  let completedAttempts = 0;
   for (let attempt = 1; attempt <= attempts; attempt++) {
+    completedAttempts = attempt;
     try {
       const buildInfo = await probeBuildInfo(target.origin, {
         expectCommit,
         mode,
         timeoutMs,
+        vercelBypassSecret,
         fetchImpl,
       });
       const home = await probeHome(target.origin, {
         mode,
         timeoutMs,
+        vercelBypassSecret,
         fetchImpl,
       });
       return {
@@ -303,20 +348,26 @@ export async function verifyDeployment({
       };
     } catch (err) {
       lastError = err;
+      if (err?.nonRetryable) {
+        break;
+      }
       if (attempt < attempts && retryDelayMs > 0) {
         await sleepImpl(retryDelayMs);
       }
     }
   }
   throw new Error(
-    `Smoke check failed after ${attempts} attempt(s): ${describeError(lastError)}`,
+    `Smoke check failed after ${completedAttempts} attempt(s): ${describeError(lastError)}`,
   );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const opts = parseArgs(process.argv.slice(2));
-    const result = await verifyDeployment(opts);
+    const result = await verifyDeployment({
+      ...opts,
+      vercelBypassSecret: process.env.VERCEL_AUTOMATION_BYPASS_SECRET ?? null,
+    });
     const commitLabel = result.commit ?? (result.edgeGated ? 'edge-gated' : 'null');
     console.log(
       `Smoke check passed (${result.url}): home=${result.home}, commit=${commitLabel}, mode=${result.mode}, attempts=${result.attempts}`,

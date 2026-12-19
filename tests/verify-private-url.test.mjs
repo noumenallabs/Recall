@@ -275,3 +275,76 @@ test('verifyDeployment fails on timeout and retries transient failures', async t
   assert.equal(recovered.attempts, 2);
   assert.equal(recovered.commit, VALID_SHA);
 });
+
+test('verifyDeployment sends x-vercel-protection-bypass header and detects Vercel SSO redirects', async t => {
+  const BYPASS_SECRET = 'test-bypass-secret-value-never-leak';
+  let requestCount = 0;
+  const protectedUrl = await withServer(t, (req, res) => {
+    requestCount += 1;
+    if (req.headers['x-vercel-protection-bypass'] !== BYPASS_SECRET) {
+      res.writeHead(307, {
+        Location: 'https://vercel.com/sso-api?url=https%3A%2F%2Frecall.vercel.app%2F&nonce=abc',
+      });
+      res.end();
+      return;
+    }
+    if (req.url === '/build-info') {
+      res.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
+      res.end(JSON.stringify({commit: VALID_SHA}));
+      return;
+    }
+    if (req.url === '/') {
+      res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
+      res.end(GUEST_HTML);
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  // Without bypass secret, fails immediately on attempt 1 with actionable Vercel SSO error.
+  requestCount = 0;
+  await assert.rejects(
+    verifyDeployment({
+      url: protectedUrl,
+      expectCommit: VALID_SHA,
+      attempts: 3,
+      retryDelayMs: 5,
+    }),
+    err => {
+      assert.match(err.message, /after 1 attempt\(s\)/);
+      assert.match(err.message, /Vercel SSO \(vercel\.com\/sso-api\)/);
+      assert.match(err.message, /VERCEL_AUTOMATION_BYPASS_SECRET/);
+      return true;
+    },
+  );
+  assert.equal(requestCount, 1);
+
+  // With wrong bypass secret, error never leaks the secret value.
+  const WRONG_SECRET = 'wrong-secret-must-not-appear';
+  await assert.rejects(
+    verifyDeployment({
+      url: protectedUrl,
+      expectCommit: VALID_SHA,
+      vercelBypassSecret: WRONG_SECRET,
+      attempts: 2,
+      retryDelayMs: 5,
+    }),
+    err => {
+      assert.match(err.message, /Vercel SSO/);
+      assert.ok(!err.message.includes(WRONG_SECRET), 'error message must never leak bypass secret');
+      return true;
+    },
+  );
+
+  // With valid bypass secret, both /build-info and / succeed.
+  const passed = await verifyDeployment({
+    url: protectedUrl,
+    expectCommit: VALID_SHA,
+    vercelBypassSecret: BYPASS_SECRET,
+    attempts: 1,
+  });
+  assert.equal(passed.commit, VALID_SHA);
+  assert.equal(passed.home, 'guest-landing');
+  assert.equal(passed.attempts, 1);
+});

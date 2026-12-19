@@ -42,7 +42,7 @@ Design system: [DESIGN.md](DESIGN.md).
 
 1. Name a medical lead and at least two subject reviewers. Run runbook steps 4 to 6 on a private staging database for one subject, with real credential checks and real rights references.
 2. Decide whether quarantine needs a reversal path, and whether release needs a screen or stays SQL.
-3. Configure the `INTEGRITY_DATABASE_URL` Actions secret for `.github/workflows/integrity-check.yml` (which runs `ops/check-integrity.mjs` against `ops/assert_published_integrity.sql` and `ops/assert_release_dispositions.sql` nightly and after production deploys).
+3. Provision the `INTEGRITY_DATABASE_URL` Actions secret (read-only PostgreSQL login) for `.github/workflows/integrity-check.yml` and the `VERCEL_AUTOMATION_BYPASS_SECRET` `production` environment secret for `.github/workflows/deploy.yml` (both workflows skip cleanly with a warning until their secrets are configured).
 4. Decide who sends reminders, and how. Until then, do not describe reminders as working.
 5. Write an owner procedure for full erasure of a sign-in account, covering the append-only audit log.
 

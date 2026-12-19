@@ -12,6 +12,7 @@ This runbook covers a private pilot on a PostgreSQL 17 host you control, after t
 | `DATABASE_AUTH_URL` | the app (sign-in) | `recall_auth_login` |
 | `DATABASE_REVIEW_URL` | the app (desk and students) | `recall_web_login` |
 | `INTEGRITY_DATABASE_URL` | `ops/check-integrity.mjs`, `.github/workflows/integrity-check.yml` | read-only integrity login (or owner in read-only transactions) |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | `ops/verify-private-url.mjs`, `.github/workflows/deploy.yml` | Vercel Protection Bypass for Automation secret (optional; enables live smoke probes behind Vercel SSO) |
 
 Remote URLs must use `sslmode=verify-full`. The app also needs `BETTER_AUTH_URL` (an exact HTTPS origin), `BETTER_AUTH_SECRET` (32 or more characters), `SMTP_URL` (`smtp:` with STARTTLS or `smtps:`) and `SMTP_FROM`. See `lib/session.ts`.
 
@@ -185,15 +186,17 @@ Then run the read-only integrity assertions (`ops/assert_published_integrity.sql
 INTEGRITY_DATABASE_URL="$OWNER_URL" node ops/check-integrity.mjs
 ```
 
-In GitHub Actions, `.github/workflows/integrity-check.yml` runs this same command automatically after every successful `Deploy to production` on `main` and on a nightly schedule using the `INTEGRITY_DATABASE_URL` secret (isolated from the `production` deploy environment so scheduled checks never wait for manual approval).
+In GitHub Actions, `.github/workflows/integrity-check.yml` runs this same command automatically after every successful `Deploy to production` on `main` and on a nightly schedule using the `INTEGRITY_DATABASE_URL` secret (isolated from the `production` deploy environment so scheduled checks never wait for manual approval). Until `INTEGRITY_DATABASE_URL` is configured, the workflow skips cleanly with a warning instead of failing.
 
-To verify a live staging or production deployment URL (checking `/build-info` provenance and `/` health in guest or private sign-in mode):
+To verify a live staging or production deployment URL (checking `/build-info` provenance and `/` health in guest or private sign-in mode; set `VERCEL_AUTOMATION_BYPASS_SECRET` when the deployment sits behind Vercel SSO):
 
 ```sh
-node ops/verify-private-url.mjs https://<deployment-host> --expect-commit "$(git rev-parse HEAD)"
+VERCEL_AUTOMATION_BYPASS_SECRET="$VERCEL_AUTOMATION_BYPASS_SECRET" node ops/verify-private-url.mjs https://<deployment-host> --expect-commit "$(git rev-parse HEAD)"
 # For private invite-only deployments without guest mode:
-node ops/verify-private-url.mjs https://<deployment-host> --mode private --expect-commit "$(git rev-parse HEAD)"
+VERCEL_AUTOMATION_BYPASS_SECRET="$VERCEL_AUTOMATION_BYPASS_SECRET" node ops/verify-private-url.mjs https://<deployment-host> --mode private --expect-commit "$(git rev-parse HEAD)"
 ```
+
+In `.github/workflows/deploy.yml`, the post-deploy smoke step uses `VERCEL_AUTOMATION_BYPASS_SECRET` from the `production` environment secrets to send `x-vercel-protection-bypass`. Until that secret is configured, the step skips with a warning so production deploys are not blocked by Vercel SSO.
 
 ## 7. Invite students
 

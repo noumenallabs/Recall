@@ -9,6 +9,7 @@ name: Deploy to production
 #   - Required reviewers: the owner
 #   - Deployment branches: main only
 #   - Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+#   - Optional secret: VERCEL_AUTOMATION_BYPASS_SECRET (enables live smoke verification behind Vercel Deployment Protection)
 on:
   workflow_run:
     workflows: ["Recall checks"]
@@ -53,8 +54,14 @@ jobs:
       - name: Verify live deployment
         env:
           DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           set -euo pipefail
+          if [ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]; then
+            echo "::warning::VERCEL_AUTOMATION_BYPASS_SECRET is not configured in the production environment; skipping live deployment smoke check."
+            echo "Skipped live deployment smoke check for $DEPLOY_URL (configure \`VERCEL_AUTOMATION_BYPASS_SECRET\` in the \`production\` environment to enable)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           expected_sha=$(git rev-parse HEAD)
           node ops/verify-private-url.mjs "$DEPLOY_URL" --expect-commit "$expected_sha"
           echo "Verified $DEPLOY_URL serves commit $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"

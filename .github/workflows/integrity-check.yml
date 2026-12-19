@@ -10,6 +10,7 @@ name: Published integrity check
 #
 # Setup (repo Settings -> Secrets and variables -> Actions):
 #   - Secret: INTEGRITY_DATABASE_URL (read-only PostgreSQL URL with sslmode=verify-full)
+#   - Until INTEGRITY_DATABASE_URL is configured, runs skip with a warning rather than failing.
 on:
   schedule:
     - cron: '0 2 * * *'
@@ -31,16 +32,36 @@ jobs:
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check configuration
+        id: config
+        env:
+          INTEGRITY_DATABASE_URL: ${{ secrets.INTEGRITY_DATABASE_URL }}
+        run: |
+          if [ -z "${INTEGRITY_DATABASE_URL:-}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::INTEGRITY_DATABASE_URL secret is not configured; skipping read-only published integrity check."
+            {
+              echo "## Published Integrity Check"
+              echo ""
+              echo "Skipped: \`INTEGRITY_DATABASE_URL\` Actions secret is not configured. Provision a read-only PostgreSQL login (see \`docs/OPERATOR-RUNBOOK.md\`) and add \`INTEGRITY_DATABASE_URL\` in repository Settings -> Secrets and variables -> Actions to enable automated checks."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.config.outputs.configured == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - run: npm ci --omit=dev
+      - if: steps.config.outputs.configured == 'true'
+        run: npm ci --omit=dev
       - name: Run read-only published integrity assertions
+        if: steps.config.outputs.configured == 'true'
         env:
           INTEGRITY_DATABASE_URL: ${{ secrets.INTEGRITY_DATABASE_URL }}
         run: node ops/check-integrity.mjs
