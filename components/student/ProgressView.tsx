@@ -142,12 +142,16 @@ export function ProgressView({
   progress,
   home,
   exam = 'neetpg',
+  showMarks = true,
+  targetSitting = null,
   activityDays = null,
   readiness = null,
 }: {
   progress: Progress;
   home: Home;
   exam?: 'neetpg' | 'inicet';
+  showMarks?: boolean;
+  targetSitting?: string | null;
   activityDays?: ActivityDay[] | null;
   readiness?: SubjectReadinessRow[] | null;
 }) {
@@ -211,7 +215,7 @@ export function ProgressView({
         </div>
       </div>
 
-      {marksLost > 0 ? (
+      {showMarks && marksLost > 0 ? (
         <p className="ms2-meta ms2-cost">
           Sure-and-wrong answers cost you <strong className="ms2-cost__num">{marksText(marksLost)}</strong> against skipping them.
         </p>
@@ -238,7 +242,7 @@ export function ProgressView({
         {home.register.some((r) => r.total > 0) ? (
           <a href="#planner" className="ms2-link-row">
             <span className="ms2-link-row__title">Exam countdown</span>
-            <CountdownLinkMeta today={home.today} />
+            <CountdownLinkMeta today={home.today} targetSitting={targetSitting} />
             <ChevronRight size={18} className="ms2-chev" aria-hidden="true" />
           </a>
         ) : null}
@@ -273,12 +277,14 @@ export function ProgressView({
             subjects={progress.subjects}
             blindSpots={home.blindSpots}
             totalAnswered={progress.answered}
+            exam={exam}
+            showMarks={showMarks}
           />
         </section>
 
         {home.register.some((r) => r.total > 0) ? (
           <div id="planner" className="ms2-section">
-            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} />
+            <CountdownPlanner today={home.today} register={home.register} dueNow={home.dueNow} targetSitting={targetSitting} />
           </div>
         ) : null}
       </div>

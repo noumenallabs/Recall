@@ -197,7 +197,10 @@ export async function setPrefsAction(p:traps.Prefs){
  if(!p||!['neetpg','inicet'].includes(p.exam)||typeof p.showMarks!=='boolean'||!(p.reminder===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(p.reminder)))
   return {ok:false,message:'Check your settings.'} as const;
  const r=await run(()=>traps.setPrefs(p));
- if(r.ok)revalidatePath('/settings');
+ if(r.ok){
+  revalidatePath('/settings');
+  revalidatePath('/progress');
+ }
  return r;
 }
 export async function deleteMyDataAction(confirm:string){
