@@ -61,6 +61,57 @@ function initialIndexForSession(s: ServerMockSession): number {
   return sec.startIndex;
 }
 
+export function MockCountdownTimer({
+  deadlineEpoch,
+  initialRemainingMs,
+  onExpire,
+}: {
+  deadlineEpoch: number;
+  initialRemainingMs: number;
+  onExpire: () => void;
+}) {
+  const [remainingMs, setRemainingMs] = useState(() => Math.max(0, initialRemainingMs));
+  const onExpireRef = useRef(onExpire);
+  const expiredRef = useRef(false);
+
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  useEffect(() => {
+    expiredRef.current = false;
+    const initialLeft = Math.max(0, deadlineEpoch - Date.now());
+    setRemainingMs(initialLeft);
+    if (initialRemainingMs <= 0 || initialLeft === 0) {
+      setRemainingMs(0);
+      if (!expiredRef.current) {
+        expiredRef.current = true;
+        onExpireRef.current();
+      }
+      return;
+    }
+    const id = window.setInterval(() => {
+      const left = Math.max(0, deadlineEpoch - Date.now());
+      setRemainingMs(left);
+      if (left === 0) {
+        window.clearInterval(id);
+        if (!expiredRef.current) {
+          expiredRef.current = true;
+          onExpireRef.current();
+        }
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [deadlineEpoch, initialRemainingMs]);
+
+  const urgent = remainingMs < 5 * 60 * 1000;
+  return (
+    <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined} aria-label="Section time remaining">
+      {formatClock(remainingMs)}
+    </span>
+  );
+}
+
 export function ServerMockFlow({
   defaultProfile = 'neet-pg',
   initialSession = null,
@@ -74,22 +125,27 @@ export function ServerMockFlow({
   const [session, setSession] = useState<ServerMockSession | null>(initialSession);
   const [items, setItems] = useState<ServerMockItem[]>(() => initialSession?.items ?? []);
   const [currentIndex, setCurrentIndex] = useState<number>(() => (initialSession ? initialIndexForSession(initialSession) : 0));
-  const [remainingMs, setRemainingMs] = useState<number>(() => (initialSession ? computeSectionRemainingMs(initialSession) : 0));
+  const [timerConfig, setTimerConfig] = useState<{deadlineEpoch: number; initialRemainingMs: number}>(() => {
+    if (!initialSession) return {deadlineEpoch: 0, initialRemainingMs: 0};
+    const left = computeSectionRemainingMs(initialSession);
+    return {deadlineEpoch: Date.now() + left, initialRemainingMs: left};
+  });
   const [result, setResult] = useState<ServerMockResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmAdvance, setConfirmAdvance] = useState(false);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
-  const deadlineEpochRef = useRef<number>(initialSession ? Date.now() + computeSectionRemainingMs(initialSession) : 0);
+  const prevIndexRef = useRef<number>(initialSession ? initialIndexForSession(initialSession) : 0);
   const transitionInFlightRef = useRef(false);
 
   const applySession = useCallback((s: ServerMockSession) => {
     const left = computeSectionRemainingMs(s);
-    deadlineEpochRef.current = Date.now() + left;
+    const nextIdx = initialIndexForSession(s);
+    prevIndexRef.current = nextIdx;
+    setTimerConfig({deadlineEpoch: Date.now() + left, initialRemainingMs: left});
     setSession(s);
     setItems(s.items);
-    setCurrentIndex(initialIndexForSession(s));
-    setRemainingMs(left);
+    setCurrentIndex(nextIdx);
     setResult(null);
     setConfirmAdvance(false);
     setConfirmSubmit(false);
@@ -108,7 +164,7 @@ export function ServerMockFlow({
     applySession(r.data);
   }
 
-  async function persistItem(nextItem: ServerMockItem) {
+  const persistItem = useCallback(async (nextItem: ServerMockItem) => {
     if (!session) return;
     const r = await realActions.saveMockAnswerAction({
       sessionId: session.sessionId,
@@ -121,7 +177,7 @@ export function ServerMockFlow({
     if (!r.ok) {
       setError(r.message);
     }
-  }
+  }, [session]);
 
   const finishMock = useCallback(async () => {
     if (!session || transitionInFlightRef.current) return;
@@ -156,30 +212,27 @@ export function ServerMockFlow({
     applySession(r.data);
   }, [applySession, session]);
 
-  useEffect(() => {
+  const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
+
+  const handleTimerExpire = useCallback(() => {
     if (!session) return;
-    const hasNext = session.activeSectionIndex < session.sections.length - 1;
-    const tick = () => {
-      const left = Math.max(0, deadlineEpochRef.current - Date.now());
-      setRemainingMs(left);
-      if (left === 0) {
-        if (hasNext) {
-          void advanceSection();
-        } else {
-          void finishMock();
-        }
-        return true;
-      }
-      return false;
-    };
-    if (tick()) return;
-    const id = window.setInterval(() => {
-      if (tick()) window.clearInterval(id);
-    }, 1000);
-    return () => window.clearInterval(id);
+    if (session.activeSectionIndex < session.sections.length - 1) {
+      void advanceSection();
+    } else {
+      void finishMock();
+    }
   }, [advanceSection, finishMock, session]);
 
-  const activeSection = useMemo(() => (session ? getActiveSection(session) : null), [session]);
+  useEffect(() => {
+    if (!session || !activeSection) return;
+    if (prevIndexRef.current === currentIndex) return;
+    prevIndexRef.current = currentIndex;
+    const target = items[currentIndex];
+    if (!target) return;
+    const visitedTarget = {...target, visited: true};
+    setItems((prev) => prev.map((it, idx) => (idx === currentIndex ? visitedTarget : it)));
+    void persistItem(visitedTarget);
+  }, [activeSection, currentIndex, items, persistItem, session]);
 
   const paletteItems = useMemo(() => {
     if (!activeSection) return [];
@@ -331,7 +384,6 @@ export function ServerMockFlow({
   // Active exam screen (§7.1)
   if (session && activeSection && items[currentIndex]) {
     const item = items[currentIndex];
-    const urgent = remainingMs < 5 * 60 * 1000;
     const sectionSize = activeSection.endIndex - activeSection.startIndex;
     const posInSection = currentIndex - activeSection.startIndex + 1;
     const hasNextSection = session.activeSectionIndex < session.sections.length - 1;
@@ -343,12 +395,6 @@ export function ServerMockFlow({
       const clamped = Math.max(activeSection.startIndex, Math.min(activeSection.endIndex - 1, nextIdx));
       if (clamped === currentIndex) return;
       setCurrentIndex(clamped);
-      const target = items[clamped];
-      if (target) {
-        const visitedTarget = {...target, visited: true};
-        setItems((prev) => prev.map((it, idx) => (idx === clamped ? visitedTarget : it)));
-        void persistItem(visitedTarget);
-      }
     }
 
     function updateCurrent(patch: Partial<ServerMockItem>) {
@@ -364,9 +410,12 @@ export function ServerMockFlow({
             <strong>{activeSection.label} of {session.sections.length}</strong> · Q {posInSection} of {sectionSize} (Paper Q{currentIndex + 1}/{items.length})
             {item.subject ? ` · ${item.subject}` : ''}
           </span>
-          <span className="mp-mock-timer ui-num" data-urgent={urgent ? 'true' : undefined} aria-label="Section time remaining">
-            {formatClock(remainingMs)}
-          </span>
+          <MockCountdownTimer
+            key={session.sessionId}
+            deadlineEpoch={timerConfig.deadlineEpoch}
+            initialRemainingMs={timerConfig.initialRemainingMs}
+            onExpire={handleTimerExpire}
+          />
         </header>
 
         {session.sections.length > 1 ? (
@@ -471,7 +520,7 @@ export function ServerMockFlow({
           <Palette
             items={paletteItems}
             currentIndex={currentIndex}
-            onSelect={(idx) => goToIndex(idx)}
+            onSelect={setCurrentIndex}
           />
           <div className="student-actions-row">
             {hasNextSection && nextSection ? (
