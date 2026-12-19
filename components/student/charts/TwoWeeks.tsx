@@ -9,8 +9,14 @@ function dayMeta(iso: string) {
   const d = new Date(`${iso}T00:00:00Z`);
   const shortDay = d.toLocaleDateString('en-IN', {weekday: 'short', timeZone: 'UTC'});
   const fullDay = d.toLocaleDateString('en-IN', {weekday: 'long', timeZone: 'UTC'});
+  const tableDay = d.toLocaleDateString('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
   const num = d.getUTCDate();
-  return {initial: shortDay.slice(0, 1), shortDay, fullDay, num};
+  return {initial: shortDay.slice(0, 1), shortDay, fullDay, tableDay, num};
 }
 
 /**
@@ -31,6 +37,7 @@ export function TwoWeeks({
 }) {
   const uid = useId().replace(/:/g, '');
   const hatchId = `tw-hatch-${uid}`;
+  const tableSummaryId = `tw-table-${uid}`;
 
   const past = activity ? activity.slice(-7) : [];
   const future = forecast.slice(0, 7);
@@ -63,7 +70,7 @@ export function TwoWeeks({
   const futureStartX = hasPast ? past.length * colW : 0;
   const futureBandW = future.length * colW;
 
-  // Build descriptive aria-label
+  // Build concise summary aria-label referencing the full data table below
   const pastSummary = hasPast
     ? (() => {
         const todayEntry = past.find((d) => d.day === today);
@@ -73,15 +80,17 @@ export function TwoWeeks({
         return `Last 7 days: ${pastTotal} answered.`;
       })()
     : '';
-  const dueParts = future
-    .filter((d) => d.count > 0)
-    .slice(0, 4)
-    .map((d) => `${d.count} due ${dayMeta(d.day).fullDay}`);
   const futureSummary =
-    dueParts.length > 0
-      ? `Next 7 days: ${dueParts.join(', ')}.`
+    futureTotal > 0
+      ? `Next 7 days: ${futureTotal} due for review.`
       : 'Next 7 days: none scheduled.';
-  const ariaLabel = [pastSummary, futureSummary].filter(Boolean).join(' ');
+  const ariaLabel = [
+    pastSummary,
+    futureSummary,
+    'Complete daily counts are in the table below.',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <section className="h2-card h2-tw" aria-labelledby="h2-tw-heading">
@@ -96,6 +105,7 @@ export function TwoWeeks({
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={ariaLabel}
+          aria-describedby={tableSummaryId}
           className="h2-tw__svg"
         >
           <defs>
@@ -307,6 +317,57 @@ export function TwoWeeks({
           Due for review
         </span>
       </div>
+      <details className="chart-table h2-tw__table">
+        <summary id={tableSummaryId}>Show as table</summary>
+        {hasPast ? (
+          <table>
+            <caption className="sr-only">Last 7 days answered</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Answered</th>
+                <th scope="col">Right</th>
+                <th scope="col">Wrong</th>
+              </tr>
+            </thead>
+            <tbody>
+              {past.map((d) => {
+                const wrong = Math.max(0, d.answered - d.correct);
+                return (
+                  <tr key={`tp-${d.day}`}>
+                    <th scope="row">
+                      {dayMeta(d.day).tableDay}
+                      {d.day === today ? ' (Today)' : ''}
+                    </th>
+                    <td>{d.answered.toLocaleString('en-IN')}</td>
+                    <td>{d.correct.toLocaleString('en-IN')}</td>
+                    <td>{wrong.toLocaleString('en-IN')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : null}
+        {future.length > 0 ? (
+          <table>
+            <caption className="sr-only">Next 7 days due for review</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Due for review</th>
+              </tr>
+            </thead>
+            <tbody>
+              {future.map((d) => (
+                <tr key={`tf-${d.day}`}>
+                  <th scope="row">{dayMeta(d.day).tableDay}</th>
+                  <td>{d.count.toLocaleString('en-IN')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : null}
+      </details>
     </section>
   );
 }

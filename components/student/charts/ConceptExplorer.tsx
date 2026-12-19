@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useMemo, useState} from 'react';
+import {useMemo, useRef, useState, type KeyboardEvent} from 'react';
 import type {BankConcept} from '../../../lib/traps';
 import type {SetSize} from '../../../lib/paged-run';
 import {conceptState, practiceHref} from '../../../lib/bank-links';
@@ -15,13 +15,6 @@ const ORDER: ConceptState[] = ['done', 'progress', 'weak', 'unseen'];
 const NAME: Record<ConceptState, string> = {done: 'Done', progress: 'In progress', weak: 'Weak', unseen: 'Not started'};
 type Filter = 'all' | ConceptState;
 
-const FILL_BY_STATE: Record<ConceptState, string> = {
-  done: 'var(--ok)',
-  progress: 'var(--ink-blue)',
-  weak: 'var(--pen)',
-  unseen: 'var(--line-strong)',
-};
-
 const FILTER_GLYPH: Record<ConceptState, 'filter-mastered' | 'filter-all' | 'filter-weak' | 'filter-unseen'> = {
   done: 'filter-mastered',
   progress: 'filter-all',
@@ -29,14 +22,86 @@ const FILTER_GLYPH: Record<ConceptState, 'filter-mastered' | 'filter-all' | 'fil
   unseen: 'filter-unseen',
 };
 
+function ConceptStateMark({state}: {state: ConceptState}) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+      className="concepts__cell-svg"
+    >
+      {state === 'done' && (
+        <>
+          <rect x="1" y="1" width="14" height="14" rx="2.5" fill="var(--ok)" />
+          <path
+            d="M4.2 8.3 L6.8 10.9 L11.8 5.3"
+            fill="none"
+            stroke="var(--bg)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      )}
+      {state === 'progress' && (
+        <>
+          <rect x="1" y="1" width="14" height="14" rx="2.5" fill="var(--ink-blue-soft)" />
+          <rect
+            x="1"
+            y="1"
+            width="14"
+            height="14"
+            rx="2.5"
+            fill="url(#recall-hatch-ink)"
+            stroke="var(--ink-blue)"
+            strokeWidth="1.25"
+          />
+        </>
+      )}
+      {state === 'weak' && (
+        <>
+          <rect x="1.25" y="1.25" width="13.5" height="13.5" rx="2.5" fill="var(--trap-soft)" />
+          <rect
+            x="1.25"
+            y="1.25"
+            width="13.5"
+            height="13.5"
+            rx="2.5"
+            fill="url(#recall-hatch-pen)"
+            stroke="var(--pen)"
+            strokeWidth="2.25"
+          />
+        </>
+      )}
+      {state === 'unseen' && (
+        <rect
+          x="1.25"
+          y="1.25"
+          width="13.5"
+          height="13.5"
+          rx="2.5"
+          fill="var(--surface)"
+          stroke="var(--line-strong)"
+          strokeWidth="1.25"
+        />
+      )}
+    </svg>
+  );
+}
+
 /**
- * A subject's concepts: single-SVG vector grid (14×14 cells on 17px pitch) with a docked 44px
- * Concept Inspector Strip (eliminating 300–600 tiny Link DOM nodes), plus filter chips and list.
+ * A subject's concepts: keyboard-navigable button matrix with non-color pattern/glyph cues
+ * and a docked 44px Concept Inspector Strip, plus filter chips and list.
  */
 export function ConceptExplorer({subject, concepts, setSize}: {subject: string; concepts: BankConcept[]; setSize?: SetSize}) {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [inspectedId, setInspectedId] = useState<string | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const matrixRef = useRef<HTMLDivElement | null>(null);
+  const cellRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rows = useMemo(() => concepts.map((c) => ({...c, state: conceptState(c), key: fold(c.title)})), [concepts]);
   const counts = useMemo(() => {
     const k: Record<ConceptState, number> = {done: 0, progress: 0, weak: 0, unseen: 0};
@@ -49,13 +114,39 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
   const list = rows.filter(shown);
   const href = (c: BankConcept) => practiceHref({subject, concept: c.conceptId}, c.wrong > 0 ? 'wrong' : c.answered < c.total ? 'unseen' : 'all', setSize);
 
-  const cols = 18;
-  const pitch = 17;
-  const cell = 14;
-  const gridRows = Math.max(1, Math.ceil(map.length / cols));
-  const svgW = cols * pitch;
-  const svgH = gridRows * pitch;
   const inspected = map.find((c) => c.conceptId === inspectedId) ?? list[0] ?? null;
+  const safeActiveIdx = Math.min(activeIdx, Math.max(0, map.length - 1));
+
+  const getColumnCount = () => {
+    const el = matrixRef.current;
+    if (!el || typeof window === 'undefined') return 18;
+    const cols = window.getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length;
+    return cols > 0 ? cols : 18;
+  };
+
+  const handleCellKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (map.length === 0) return;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') {
+      nextIdx = Math.min(map.length - 1, idx + 1);
+    } else if (e.key === 'ArrowLeft') {
+      nextIdx = Math.max(0, idx - 1);
+    } else if (e.key === 'ArrowDown') {
+      nextIdx = Math.min(map.length - 1, idx + getColumnCount());
+    } else if (e.key === 'ArrowUp') {
+      nextIdx = Math.max(0, idx - getColumnCount());
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = map.length - 1;
+    } else {
+      return;
+    }
+
+    e.preventDefault();
+    setActiveIdx(nextIdx);
+    cellRefs.current[nextIdx]?.focus();
+  };
 
   return (
     <section className="concepts" aria-labelledby="concepts-h">
@@ -83,43 +174,42 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
       </div>
 
       <div className="concepts__map-frame">
-        {/* Pointer overview only: role="grid" needs row and gridcell children, so the matrix is one image. Every square is also a row in the list below, which is the keyboard and screen-reader path. */}
-        <svg
-          width="100%"
-          viewBox={`0 0 ${svgW} ${svgH}`}
-          role="img"
+        <div
+          ref={matrixRef}
+          className="concepts__matrix"
+          role="group"
           aria-label={`${subject} concept matrix, ${rows.length} concepts`}
-          style={{display: 'block', maxWidth: svgW, height: 'auto', cursor: 'pointer'}}
-          onClick={(e) => {
-            const target = e.target as SVGElement | null;
-            const id = target?.getAttribute('data-cid');
-            if (id) setInspectedId(id);
-          }}
         >
           {map.map((c, idx) => {
-            const x = (idx % cols) * pitch + 1;
-            const y = Math.floor(idx / cols) * pitch + 1;
             const isDim = !shown(c);
             const isSelected = inspected?.conceptId === c.conceptId;
+            const label = `${c.title}, ${NAME[c.state]}, ${n(c.answered)} of ${n(c.total)} answered${c.wrong > 0 ? `, ${n(c.wrong)} wrong` : ''}`;
             return (
-              <rect
+              <button
                 key={c.conceptId}
-                data-cid={c.conceptId}
-                x={x}
-                y={y}
-                width={cell}
-                height={cell}
-                rx={2.5}
-                fill={FILL_BY_STATE[c.state]}
-                opacity={isDim ? 0.2 : 1}
-                stroke={isSelected ? 'var(--ink)' : 'none'}
-                strokeWidth={isSelected ? 1.8 : 0}
+                ref={(el) => {
+                  cellRefs.current[idx] = el;
+                }}
+                type="button"
+                className="concepts__cell"
+                data-state={c.state}
+                data-dim={isDim ? 'true' : undefined}
+                aria-pressed={isSelected}
+                aria-label={label}
+                title={`${c.title} — ${NAME[c.state]} (${n(c.answered)}/${n(c.total)})`}
+                tabIndex={idx === safeActiveIdx ? 0 : -1}
+                onFocus={() => setActiveIdx(idx)}
+                onClick={() => {
+                  setActiveIdx(idx);
+                  setInspectedId(c.conceptId);
+                }}
+                onKeyDown={(e) => handleCellKeyDown(e, idx)}
               >
-                <title>{`${c.title} — ${NAME[c.state]} (${n(c.answered)}/${n(c.total)})`}</title>
-              </rect>
+                <ConceptStateMark state={c.state} />
+              </button>
             );
           })}
-        </svg>
+        </div>
         {inspected ? (
           <div className="concept-inspector" aria-live="polite">
             <div style={{minWidth: 0}}>
@@ -135,7 +225,7 @@ export function ConceptExplorer({subject, concepts, setSize}: {subject: string; 
           </div>
         ) : null}
       </div>
-      <p className="ui-caption student-muted">Tap any square to inspect it, or pick a concept from the list below.</p>
+      <p className="ui-caption student-muted">Select any square to inspect it, or pick a concept from the list below.</p>
 
       <label className="concepts__search">
         <span className="ui-caption">Find a concept</span>

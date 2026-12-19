@@ -259,6 +259,14 @@ main:has(.h2-home) {
   background: var(--chart-hold);
 }
 
+.h2-tw__table {
+  padding: 2px 14px 2px;
+}
+
+.h2-tw__table table + table {
+  margin-top: var(--space-3);
+}
+
 /* Empty schedule preview */
 .h2-empty-sched {
   padding: 14px;

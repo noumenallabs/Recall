@@ -1,7 +1,8 @@
 'use client';
 
-import {useState, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import type {ActivityDay, ReadinessBand, SubjectReadinessRow} from '../../lib/traps';
+import {Tabs, type TabItem} from '../ui';
 import {ActivityCalendar} from './ActivityCalendar';
 
 const BAND_LABEL: Record<ReadinessBand, string> = {
@@ -22,34 +23,11 @@ export function ProgressTabs({
   activityDays: ReadonlyArray<ActivityDay> | null;
   today: string;
 }) {
-  const [tab, setTab] = useState<'subjects' | 'calendar'>('subjects');
-
-  return (
-    <section className="ms2-section" aria-label="Subjects and calendar">
-      <div className="student-tabs" role="tablist" aria-label="Mark sheet views">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'subjects'}
-          aria-current={tab === 'subjects' ? 'page' : undefined}
-          className="student-tab"
-          onClick={() => setTab('subjects')}
-        >
-          Subjects
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'calendar'}
-          aria-current={tab === 'calendar' ? 'page' : undefined}
-          className="student-tab"
-          onClick={() => setTab('calendar')}
-        >
-          Calendar
-        </button>
-      </div>
-
-      {tab === 'subjects' ? (
+  const items: ReadonlyArray<TabItem<'subjects' | 'calendar'>> = [
+    {
+      id: 'subjects',
+      label: 'Subjects',
+      content: (
         <div className="student-section">
           {readiness && readiness.length > 0 ? (
             <div className="student-section">
@@ -85,9 +63,23 @@ export function ProgressTabs({
           ) : null}
           {subjectsSlot}
         </div>
-      ) : (
-        <ActivityCalendar days={activityDays ?? []} today={today} />
-      )}
+      ),
+    },
+    {
+      id: 'calendar',
+      label: 'Calendar',
+      content: <ActivityCalendar days={activityDays ?? []} today={today} />,
+    },
+  ];
+
+  return (
+    <section className="ms2-section" aria-label="Subjects and calendar">
+      <Tabs
+        items={items}
+        defaultValue="subjects"
+        label="Mark sheet views"
+        className="ms2-section"
+      />
     </section>
   );
 }
