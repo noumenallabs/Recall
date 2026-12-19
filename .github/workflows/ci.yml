@@ -288,7 +288,7 @@ jobs:
       - name: Check MedMCQA concept decisions
         if: steps.changes.outputs.concepts == 'true'
         run: npm run check:medmcqa-concepts
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.changes.outputs.review == 'true'
         with:
           node-version: 24
