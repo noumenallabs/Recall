@@ -2642,6 +2642,11 @@ body:has(main .msheet) .ui-appbar__inner { padding-inline: calc(max(0px, 50% - 5
 .cov__seg[data-s="unseen"] { background: var(--surface-2); }
 .cov__seg:hover { filter: brightness(1.12); }
 
+.chart-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.chart-table table { margin-top: var(--space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.chart-table th[scope="row"], .chart-table thead th:first-child { text-align: left; font-weight: 500; }
+
 .concepts { display: grid; gap: var(--space-3); }
 .concepts__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip-filter {

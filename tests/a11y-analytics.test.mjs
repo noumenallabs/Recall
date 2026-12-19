@@ -78,4 +78,8 @@ test('TwoWeeks exposes a collapsible chart-table with all past and upcoming days
   assert.match(tw, /<th scope="col">Right<\/th>/);
   assert.match(tw, /<th scope="col">Wrong<\/th>/);
   assert.match(tw, /<th scope="col">Due for review<\/th>/);
+
+  const css = src('app/globals.css');
+  assert.match(css, /\.chart-table summary\b/);
+  assert.match(css, /\.chart-table table\b/);
 });
