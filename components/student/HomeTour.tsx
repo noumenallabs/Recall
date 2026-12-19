@@ -201,5 +201,3 @@ export function HomeTour({steps, offer}: {steps: TourStep[]; offer: boolean}) {
     document.body,
   );
 }
-
-export default HomeTour;
